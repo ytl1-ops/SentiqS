@@ -1,5 +1,5 @@
 {
- "genere": "2026-11-29T00:20:47.868Z",
+ "genere": "2026-11-29T13:28:23.164Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,43 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 230
+   "evenements": 260
   }
  },
  "evenements": [
-  {
-   "id": "ferie-CG-2026-11-28",
-   "date": "2026-11-28",
-   "cy": "CG",
-   "titre": "Jour de la République (Republic Day)",
-   "titreEn": "Republic Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/CG/2026"
-  },
-  {
-   "id": "ferie-MR-2026-11-28",
-   "date": "2026-11-28",
-   "cy": "MR",
-   "titre": "Independence Day",
-   "titreEn": "Independence Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/MR/2026"
-  },
-  {
-   "id": "ferie-TD-2026-11-28",
-   "date": "2026-11-28",
-   "cy": "TD",
-   "titre": "Republic Day",
-   "titreEn": "Republic Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/TD/2026"
-  },
   {
    "id": "ferie-LR-2026-11-29",
    "date": "2026-11-29",
@@ -2594,6 +2561,369 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/ZM/2027"
+  },
+  {
+   "id": "ferie-BF-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "BF",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/BF/2027"
+  },
+  {
+   "id": "ferie-BJ-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "BJ",
+   "titre": "Lundi de Pâques (Easter Monday)",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/BJ/2027"
+  },
+  {
+   "id": "ferie-BW-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "BW",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/BW/2027"
+  },
+  {
+   "id": "ferie-CF-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "CF",
+   "titre": "Barthelemy Boganda Day",
+   "titreEn": "Barthelemy Boganda Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CF/2027"
+  },
+  {
+   "id": "ferie-CF-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "CF",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CF/2027"
+  },
+  {
+   "id": "ferie-CG-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "CG",
+   "titre": "Lundi de Pâques (Easter Monday)",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CG/2027"
+  },
+  {
+   "id": "ferie-CI-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "CI",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CI/2027"
+  },
+  {
+   "id": "ferie-GA-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "GA",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GA/2027"
+  },
+  {
+   "id": "ferie-GH-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "GH",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GH/2027"
+  },
+  {
+   "id": "ferie-GM-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "GM",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GM/2027"
+  },
+  {
+   "id": "ferie-GN-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "GN",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GN/2027"
+  },
+  {
+   "id": "ferie-KE-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "KE",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/KE/2027"
+  },
+  {
+   "id": "ferie-LS-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "LS",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/LS/2027"
+  },
+  {
+   "id": "ferie-MG-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "MG",
+   "titre": "Martyrs' Day",
+   "titreEn": "Martyrs' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/MG/2027"
+  },
+  {
+   "id": "ferie-MG-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "MG",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/MG/2027"
+  },
+  {
+   "id": "ferie-ML-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "ML",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ML/2027"
+  },
+  {
+   "id": "ferie-MW-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "MW",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/MW/2027"
+  },
+  {
+   "id": "ferie-NA-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "NA",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/NA/2027"
+  },
+  {
+   "id": "ferie-NE-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "NE",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/NE/2027"
+  },
+  {
+   "id": "ferie-NG-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "NG",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/NG/2027"
+  },
+  {
+   "id": "ferie-RW-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "RW",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/RW/2027"
+  },
+  {
+   "id": "ferie-SC-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "SC",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SC/2027"
+  },
+  {
+   "id": "ferie-SL-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "SL",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SL/2027"
+  },
+  {
+   "id": "ferie-SN-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "SN",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SN/2027"
+  },
+  {
+   "id": "ferie-SS-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "SS",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SS/2027"
+  },
+  {
+   "id": "ferie-SZ-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "SZ",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SZ/2027"
+  },
+  {
+   "id": "ferie-TD-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "TD",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TD/2027"
+  },
+  {
+   "id": "ferie-TG-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "TG",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TG/2027"
+  },
+  {
+   "id": "ferie-TZ-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "TZ",
+   "titre": "Jumatatu ya Pasaka (Easter Monday)",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TZ/2027"
+  },
+  {
+   "id": "ferie-UG-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "UG",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/UG/2027"
+  },
+  {
+   "id": "ferie-ZA-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "ZA",
+   "titre": "Family Day",
+   "titreEn": "Family Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ZA/2027"
+  },
+  {
+   "id": "ferie-ZM-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "ZM",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ZM/2027"
+  },
+  {
+   "id": "ferie-ZW-2027-03-29",
+   "date": "2027-03-29",
+   "cy": "ZW",
+   "titre": "Easter Monday",
+   "titreEn": "Easter Monday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ZW/2027"
   }
  ]
 }
