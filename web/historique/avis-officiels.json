@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-11-29T00:20:46.465Z",
+ "lu": "2026-11-29T14:31:43.049Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -1155,7 +1155,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 38
+   "revuIlYaJ": 39
   },
   {
    "code": "KM",
@@ -1163,7 +1163,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 3
+   "revuIlYaJ": 4
   },
   {
    "code": "MG",
@@ -1171,7 +1171,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 12
+   "revuIlYaJ": 13
   },
   {
    "code": "UG",
@@ -1179,7 +1179,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 22
+   "revuIlYaJ": 23
   }
  ]
 }
