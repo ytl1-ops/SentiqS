@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-02T00:18:23.860Z",
+ "lu": "2026-12-03T00:04:24.184Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -100,7 +100,7 @@
     {
      "source": "Canada",
      "degre": "prudence",
-     "revu": "2026-10-14T12:32:51.000Z",
+     "revu": "2026-12-02T14:04:44.000Z",
      "url": "https://travel.gc.ca/destinations/botswana"
     },
     {
@@ -270,7 +270,7 @@
     {
      "source": "Canada",
      "degre": "prudence_partie",
-     "revu": "2026-12-01T20:37:48.000Z",
+     "revu": "2026-12-02T12:04:58.000Z",
      "url": "https://travel.gc.ca/destinations/algeria"
     },
     {
@@ -394,8 +394,8 @@
   },
   "GM": {
    "statuts": [],
-   "revu": "2026-11-11T16:50:01Z",
-   "maj": "2026-11-11T16:50:01+00:00",
+   "revu": "2026-12-02T11:26:03Z",
+   "maj": "2026-12-02T11:26:03+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/the-gambia",
    "temoins": [
     {
@@ -1155,7 +1155,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 41
+   "revuIlYaJ": 42
   },
   {
    "code": "KM",
@@ -1163,7 +1163,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 6
+   "revuIlYaJ": 7
   },
   {
    "code": "MG",
@@ -1171,7 +1171,23 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 15
+   "revuIlYaJ": 16
+  },
+  {
+   "code": "MU",
+   "niveau": "orange",
+   "source": "FCDO",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 6
+  },
+  {
+   "code": "MU",
+   "niveau": "orange",
+   "source": "Canada",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 29
   },
   {
    "code": "UG",
@@ -1179,7 +1195,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 25
+   "revuIlYaJ": 26
   }
  ]
 }
