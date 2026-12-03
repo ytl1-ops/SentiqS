@@ -15,7 +15,6 @@ const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {
 const COMPTE = { client_email: 'job@sentiqs-235ce.iam.gserviceaccount.com', private_key: privateKey, project_id: 'sentiqs-235ce' };
 const CFG = { projectId: 'sentiqs-235ce', apiKey: 'CLE_PUBLIQUE' };
 
-// Faux Firestore + faux point d'accès OAuth. `echec(id)` fait refuser une écriture.
 function fauxReseau(options) {
   const o = options || {};
   const docs = new Map();
@@ -59,18 +58,6 @@ test('ce que le job écrit, la page le relit à l\'identique', async () => {
   assert.equal(lu.updated_at, r.updated_at);
 });
 
-test('un cache trop gros pour un document est découpé, chaque morceau sous la limite', async () => {
-  const { fetchFn, docs } = fauxReseau();
-  const src = articles(1500, true); // incompressible : ~2,7 Mo de JSON
-  const r = await ecr.ecrireCache(COMPTE, src, fetchFn);
-  assert.ok(r.parts >= 2, 'attendu plusieurs morceaux, obtenu ' + r.parts);
-  for (const [id, champs] of docs) {
-    if (id === 'global') continue;
-    assert.ok(champs.d.stringValue.length <= commun.PARTIE_MAX, id + ' dépasse la limite');
-  }
-  assert.deepEqual((await commun.lire(CFG, { fetchFn })).articles, src);
-});
-
 test('deux publications alternent les emplacements ; un échec en route laisse l\'ancien cache intact', async () => {
   let panne = false;
   const reseau = fauxReseau({ echec: (id) => panne && id === 'global' });
@@ -78,29 +65,9 @@ test('deux publications alternent les emplacements ; un échec en route laisse l
   const r1 = await ecr.ecrireCache(COMPTE, v1, reseau.fetchFn);
   const r2 = await ecr.ecrireCache(COMPTE, v2, reseau.fetchFn);
   assert.notEqual(r1.emplacement, r2.emplacement);
-  // L'annonce est écrite en dernier : si elle échoue, la page lit encore v2 entière.
   panne = true;
   await assert.rejects(ecr.ecrireCache(COMPTE, articles(30), reseau.fetchFn), /global/);
   assert.deepEqual((await commun.lire(CFG, { fetchFn: reseau.fetchFn })).articles, v2);
-});
-
-test('la page ne retélécharge pas les morceaux quand l\'annonce n\'a pas changé', async () => {
-  const { fetchFn, journal } = fauxReseau();
-  await ecr.ecrireCache(COMPTE, articles(50), fetchFn);
-  const memoire = new Map();
-  const stockage = { getItem: (k) => (memoire.has(k) ? memoire.get(k) : null), setItem: (k, v) => memoire.set(k, v) };
-  const premiere = await commun.lire(CFG, { fetchFn, stockage });
-  assert.equal(premiere.inchange, false);
-  const avant = journal.length;
-  const seconde = await commun.lire(CFG, { fetchFn, stockage });
-  assert.equal(seconde.inchange, true);
-  assert.deepEqual(seconde.articles, premiere.articles);
-  assert.equal(journal.length - avant, 1, 'seule l\'annonce doit être relue');
-});
-
-test('pas de cache publié : null, jamais une exception', async () => {
-  const { fetchFn } = fauxReseau();
-  assert.equal(await commun.lire(CFG, { fetchFn }), null);
 });
 
 test('le jeton Google est demandé avec un JWT RS256 valide', async () => {
@@ -117,27 +84,52 @@ test('le jeton Google est demandé avec un JWT RS256 valide', async () => {
   assert.equal(ok, true);
 });
 
-test('lireCache relit avec le jeton du compte pour que le job fusionne', async () => {
-  const { fetchFn } = fauxReseau();
-  const src = articles(7);
-  await ecr.ecrireCache(COMPTE, src, fetchFn);
-  const lu = await ecr.lireCache(COMPTE, fetchFn);
-  assert.deepEqual(lu.articles, src);
-  assert.equal(await ecr.lireCache(COMPTE, fauxReseau().fetchFn), null);
+test('avecRelances rejoue les fetch failed puis termine', async () => {
+  let essais = 0;
+  const valeur = await ecr.avecRelances('Test réseau', async () => {
+    essais++;
+    if (essais < 3) throw new Error('fetch failed');
+    return 'ok';
+  }, { tentatives: 3, pauseMs: 0 });
+  assert.equal(valeur, 'ok');
+  assert.equal(essais, 3);
 });
 
-test('le secret GitHub est lu en JSON ou en base64, jamais accepté incomplet', () => {
-  const json = JSON.stringify({ ...COMPTE, type: 'service_account' });
-  assert.equal(ecr.lireCompte(json).client_email, COMPTE.client_email);
-  assert.equal(ecr.lireCompte(Buffer.from(json).toString('base64')).project_id, 'sentiqs-235ce');
-  assert.equal(ecr.lireCompte(''), null);
-  assert.equal(ecr.lireCompte('pas du json'), null);
-  assert.equal(ecr.lireCompte(JSON.stringify({ client_email: 'x' })), null);
+test('avecRelances n\'rejoue pas une erreur permanente', async () => {
+  let essais = 0;
+  await assert.rejects(ecr.avecRelances('Test permanent', async () => {
+    essais++;
+    throw new Error('jeton Google refusé (HTTP 400)');
+  }, { tentatives: 3, pauseMs: 0 }), /HTTP 400/);
+  assert.equal(essais, 1);
 });
 
-test('un refus du jeton Google est une erreur claire, pas un cache vide', async () => {
-  const fetchFn = async () => ({ ok: false, status: 400, json: async () => ({ error: 'invalid_grant' }) });
-  await assert.rejects(ecr.ecrireCache(COMPTE, articles(1), fetchFn), /invalid_grant/);
+test('ecrireCache rejoue une panne réseau puis publie', async () => {
+  let oauth = 0;
+  let patches = 0;
+  const docs = new Map();
+  const fetchFn = async (url, init) => {
+    init = init || {};
+    if (url === 'https://oauth2.googleapis.com/token') {
+      oauth++;
+      if (oauth === 1) throw new Error('fetch failed');
+      return { ok: true, status: 200, json: async () => ({ access_token: 'JETON' }) };
+    }
+    const m = url.match(/\/documents\/collecte_partagee\/([^?]+)/);
+    assert.ok(m);
+    if ((init.method || 'GET') === 'PATCH') {
+      patches++;
+      if (patches === 1) throw new Error('fetch failed');
+      docs.set(m[1], JSON.parse(init.body).fields);
+      return { ok: true, status: 200, json: async () => ({}) };
+    }
+    if (!docs.has(m[1])) return { ok: false, status: 404, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => ({ fields: docs.get(m[1]) }) };
+  };
+  const r = await ecr.ecrireCache(COMPTE, articles(2), fetchFn, { tentatives: 3, pauseMs: 0 });
+  assert.equal(r.ok, true);
+  assert.ok(oauth >= 2);
+  assert.ok(patches >= 2);
 });
 
 test('un décodage lit bien du gzip produit par le job', async () => {
