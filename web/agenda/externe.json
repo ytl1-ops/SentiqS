@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-02T00:20:16.097Z",
+ "genere": "2026-12-03T00:04:24.872Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,32 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 259
+   "evenements": 257
   }
  },
  "evenements": [
-  {
-   "id": "ferie-CF-2026-12-01",
-   "date": "2026-12-01",
-   "cy": "CF",
-   "titre": "National Day",
-   "titreEn": "National Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/CF/2026"
-  },
-  {
-   "id": "ferie-TD-2026-12-01",
-   "date": "2026-12-01",
-   "cy": "TD",
-   "titre": "Freedom and Democracy Day",
-   "titreEn": "Freedom and Democracy Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/TD/2026"
-  },
   {
    "id": "ferie-GH-2026-12-04",
    "date": "2026-12-04",
