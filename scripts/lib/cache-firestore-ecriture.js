@@ -1,14 +1,4 @@
 // Écriture du cache d'actus partagé sur Firestore, par le job de collecte.
-//
-// Pas de dépendance (firebase-admin pèse plus de 100 Mo pour trois appels) :
-// le compte de service signe un JWT (RS256, module crypto de Node), l'échange
-// contre un jeton OAuth2, puis l'API REST de Firestore reçoit les documents.
-// Un compte de service passe par IAM et n'est donc pas soumis aux règles
-// Firestore : c'est ce qui permet de garder `allow write: if false` pour tous
-// les navigateurs (firebase/firestore.rules).
-//
-// Le format (annonce + morceaux gzip/base64 sur deux emplacements) est décrit
-// dans web/js/cache-firestore.js, qui porte aussi la lecture.
 const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 const commun = require('../../web/js/cache-firestore.js');
@@ -20,14 +10,12 @@ function b64url(x) {
   return Buffer.from(x).toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
 }
 
-// Le secret GitHub contient le JSON du compte de service ; on accepte aussi
-// ce même JSON encodé en base64 (certains copier-coller préfèrent une ligne).
 function lireCompte(brut) {
   const texte = String(brut || '').trim();
   if (!texte) return null;
   let j = null;
   try { j = JSON.parse(texte); } catch (_) {
-    try { j = JSON.parse(Buffer.from(texte, 'base64').toString('utf8')); } catch (__) { j = null; }
+    try { j = JSON.parse(Buffer.from(texte, 'base64').toString('utf8')); } catch (_) { j = null; }
   }
   if (!j || typeof j.client_email !== 'string' || typeof j.private_key !== 'string' || !j.project_id) return null;
   return { client_email: j.client_email, private_key: j.private_key, project_id: j.project_id };
@@ -49,9 +37,8 @@ async function avecRelances(nom, operation, options) {
   const pauseMs = Number.isFinite(o.pauseMs) ? o.pauseMs : 500;
   let derniere;
   for (let n = 1; n <= tentatives; n++) {
-    try {
-      return await operation(n);
-    } catch (e) {
+    try { return await operation(n); }
+    catch (e) {
       derniere = e;
       const message = e && e.message ? e.message : String(e);
       const status = e && e.status;
@@ -59,7 +46,7 @@ async function avecRelances(nom, operation, options) {
         || /HTTP (?:429|500|502|503|504)/.test(message)
         || [429, 500, 502, 503, 504].includes(status);
       if (!transient || n >= tentatives) break;
-      const delai = pauseMs * (n === 1 ? 1 : 2);
+      const delai = pauseMs * n;
       console.warn(nom + ' — nouvelle tentative ' + (n + 1) + '/' + tentatives + ' dans ' + delai + ' ms (' + message + ')');
       await dormir(delai);
     }
@@ -78,14 +65,12 @@ async function jetonAcces(compte, fetchFn, portee, options) {
           + '&assertion=' + encodeURIComponent(signerJwt(compte, null, portee)),
         signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
       });
-    } catch (e) {
-      throw e;
-    }
+    } catch (e) { throw e; }
     const d = await r.json().catch(() => null);
     if (!r.ok || !d || !d.access_token) {
-      const erreur = new Error('jeton Google refusé (HTTP ' + r.status + (d && d.error ? ' ' + d.error : '') + ')');
-      erreur.status = r.status;
-      throw erreur;
+      const e = new Error('jeton Google refusé (HTTP ' + r.status + (d && d.error ? ' ' + d.error : '') + ')');
+      e.status = r.status;
+      throw e;
     }
     return d.access_token;
   }, options);
@@ -105,20 +90,16 @@ async function ecrireDocument(cfg, fetchFn, jeton, id, champs, options) {
         body: JSON.stringify({ fields: champs }),
         signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
       });
-    } catch (e) {
-      throw e;
-    }
+    } catch (e) { throw e; }
     if (!r.ok) {
       const d = await r.json().catch(() => null);
-      const erreur = new Error('écriture de ' + id + ' refusée (HTTP ' + r.status + (d && d.error && d.error.message ? ' : ' + d.error.message : '') + ')');
-      erreur.status = r.status;
-      throw erreur;
+      const e = new Error('écriture de ' + id + ' refusée (HTTP ' + r.status + (d && d.error && d.error.message ? ' : ' + d.error.message : '') + ')');
+      e.status = r.status;
+      throw e;
     }
   }, options);
 }
 
-// Lecture authentifiée : le job relit le cache qu'il s'apprête à remplacer
-// pour le fusionner, sans dépendre de la lecture publique.
 async function lireCache(compte, fetchFn, options) {
   const o = options || {};
   const jeton = o.jeton || await jetonAcces(compte, fetchFn, undefined, o);
@@ -130,28 +111,22 @@ async function lireCache(compte, fetchFn, options) {
         headers: { Authorization: 'Bearer ' + jeton },
         signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
       });
-    } catch (e) {
-      throw e;
-    }
+    } catch (e) { throw e; }
     if (!r.ok) {
       const d = await r.json().catch(() => null);
-      const erreur = new Error('lecture Firestore refusée (HTTP ' + r.status + (d && d.error && d.error.message ? ' : ' + d.error.message : '') + ')');
-      erreur.status = r.status;
-      throw erreur;
+      const e = new Error('lecture Firestore refusée (HTTP ' + r.status + (d && d.error && d.error.message ? ' : ' + d.error.message : '') + ')');
+      e.status = r.status;
+      throw e;
     }
     return r;
   }, o);
-  const enveloppe = (url, entetes) => lire(url);
-  const annonce = await commun.lireAnnonce(cfg, enveloppe);
+  const annonce = await commun.lireAnnonce(cfg, (url) => lire(url));
   if (!annonce) return null;
-  const b64 = await commun.lireMorceaux(cfg, enveloppe, annonce);
+  const b64 = await commun.lireMorceaux(cfg, (url) => lire(url));
   const articles = await commun.decoder(b64);
   return { articles: Array.isArray(articles) ? articles : [], updated_at: annonce.updated_at, annonce };
 }
 
-// Publie `articles`. Remplit l'emplacement non annoncé, puis bascule
-// l'annonce : l'annonce est écrite en DERNIER, un échec en route laisse donc
-// l'ancien cache intact et lisible.
 async function ecrireCache(compte, articles, fetchFn, options) {
   const o = options || {};
   const jeton = o.jeton || await jetonAcces(compte, fetchFn, undefined, o);
@@ -164,14 +139,8 @@ async function ecrireCache(compte, articles, fetchFn, options) {
         let r;
         try {
           r = await fetchFn(url.replace(/\?key=$/, ''), { headers: { Authorization: 'Bearer ' + jeton }, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
-        } catch (e) {
-          throw e;
-        }
-        if (!r.ok) {
-          const erreur = new Error('lecture annonce refusée (HTTP ' + r.status + ')');
-          erreur.status = r.status;
-          throw erreur;
-        }
+        } catch (e) { throw e; }
+        if (!r.ok) { const e = new Error('lecture annonce refusée (HTTP ' + r.status + ')'); e.status = r.status; throw e; }
         return r;
       }, o));
     courant = a && a.emplacement;
