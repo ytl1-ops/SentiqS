@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-03T05:34:21.244Z",
+ "lu": "2026-12-04T00:18:24.602Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -80,7 +80,7 @@
     {
      "source": "Canada",
      "degre": "prudence_partie",
-     "revu": "2026-12-01T20:06:43.000Z",
+     "revu": "2026-12-03T15:46:50.000Z",
      "url": "https://travel.gc.ca/destinations/benin"
     },
     {
@@ -138,8 +138,8 @@
    "statuts": [
     "avoid_all_travel_to_parts"
    ],
-   "revu": "2026-05-28T11:08:37Z",
-   "maj": "2026-05-28T12:08:37+01:00",
+   "revu": "2026-12-03T12:05:31Z",
+   "maj": "2026-12-03T12:05:31+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/central-african-republic",
    "temoins": [
     {
@@ -461,7 +461,7 @@
     {
      "source": "Canada",
      "degre": "prudence_partie",
-     "revu": "2026-11-30T18:39:45.000Z",
+     "revu": "2026-12-03T20:23:50.000Z",
      "url": "https://travel.gc.ca/destinations/guinea-bissau"
     },
     {
@@ -1155,7 +1155,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 42
+   "revuIlYaJ": 43
   },
   {
    "code": "KM",
@@ -1163,7 +1163,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 7
+   "revuIlYaJ": 8
   },
   {
    "code": "MG",
@@ -1171,23 +1171,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 16
-  },
-  {
-   "code": "MU",
-   "niveau": "orange",
-   "source": "FCDO",
-   "avis": "aucun",
-   "libelle": "aucune restriction",
-   "revuIlYaJ": 6
-  },
-  {
-   "code": "MU",
-   "niveau": "orange",
-   "source": "Canada",
-   "avis": "aucun",
-   "libelle": "aucune restriction",
-   "revuIlYaJ": 29
+   "revuIlYaJ": 17
   },
   {
    "code": "UG",
@@ -1195,7 +1179,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 26
+   "revuIlYaJ": 27
   }
  ]
 }
