@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-04T06:19:44.290Z",
+ "lu": "2026-12-05T00:03:57.569Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -286,8 +286,8 @@
     "avoid_all_travel_to_parts",
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "revu": "2026-10-27T16:03:56Z",
-   "maj": "2026-10-27T16:03:56+00:00",
+   "revu": "2026-12-04T14:25:02Z",
+   "maj": "2026-12-04T14:25:02+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/egypt",
    "temoins": [
     {
@@ -1155,7 +1155,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 43
+   "revuIlYaJ": 44
   },
   {
    "code": "KM",
@@ -1163,7 +1163,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 8
+   "revuIlYaJ": 9
   },
   {
    "code": "MG",
@@ -1171,7 +1171,15 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 17
+   "revuIlYaJ": 18
+  },
+  {
+   "code": "SN",
+   "niveau": "orange",
+   "source": "FCDO",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 50
   },
   {
    "code": "UG",
@@ -1179,7 +1187,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 27
+   "revuIlYaJ": 28
   }
  ]
 }
