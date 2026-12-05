@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-05T00:03:54.878Z",
+ "genere": "2026-12-05T13:26:43.183Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,21 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 257
+   "evenements": 258
   }
  },
  "evenements": [
-  {
-   "id": "ferie-GH-2026-12-04",
-   "date": "2026-12-04",
-   "cy": "GH",
-   "titre": "Farmers' Day",
-   "titreEn": "Farmers' Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/GH/2026"
-  },
   {
    "id": "ferie-GQ-2026-12-08",
    "date": "2026-12-08",
@@ -2891,6 +2880,28 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/ZW/2027"
+  },
+  {
+   "id": "ferie-AO-2027-04-04",
+   "date": "2027-04-04",
+   "cy": "AO",
+   "titre": "Dia da Paz (Peace Day)",
+   "titreEn": "Peace Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/AO/2027"
+  },
+  {
+   "id": "ferie-SN-2027-04-04",
+   "date": "2027-04-04",
+   "cy": "SN",
+   "titre": "Independence Day",
+   "titreEn": "Independence Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SN/2027"
   }
  ]
 }
