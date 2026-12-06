@@ -55,6 +55,10 @@ const TERMES_AMBIGUS_MASQUES = {
   // etait rattache a l'ile Maurice, classe eleve, et faisait passer l'ile de
   // jaune a orange. Un prenom n'est pas un pays.
   maurice: ['maurice kamto'],
+  // « Benin City » (Etat d'Edo, Nigeria) et l'ancien royaume du Benin :
+  // audit du 15/11/2026, faits nigerians rattaches au Benin dans la
+  // Presentation 1 de novembre (« Oba of Benin », « TCN Benin 330kV »).
+  benin:   ['benin city', 'benin-city', 'oba of benin', 'benin kingdom', 'kingdom of benin', 'university of benin', 'benin-ore', 'benin-lagos', 'lagos-benin', 'benin-auchi'],
 };
 function masquerTermesComposes(texte, terme) {
   const masques = TERMES_AMBIGUS_MASQUES[terme];
@@ -506,6 +510,105 @@ const CONFIANCE_SOCLE_RECENT_J = DECROISSANCE_PLEIN_J;
 const CONFIANCE_SOCLE_ANCIEN_J = 90;
 const CONFIANCE_LIBELLES = { elevee: 'élevée', moyenne: 'moyenne', faible: 'faible' };
 
+// ── Avis officiel : un second témoin quand la collecte se tait ─────────────
+//
+// Audit du 15/11/2026 : 35 pays sur 54 étaient à confiance faible, presque
+// tous parce que leur socle avait plus de 90 jours et qu'aucune source n'en
+// parlait ce jour-là. Le Lesotho s'affichait orange sur un socle de 502 jours.
+// Le niveau ne baisse jamais (arbitrage du 20/10/2026) ; reste à dire s'il est
+// encore tenu. L'avis aux voyageurs du FCDO britannique est un témoin public,
+// gratuit, revu par une administration et daté : s'il a été revu depuis moins
+// de CONFIANCE_SOCLE_ANCIEN_J jours ET que son degré est compatible avec le
+// niveau affiché, le socle ancien est corroboré et la confiance remonte à
+// « moyenne », jamais au-delà (un avis n'est pas un fait daté). S'il diverge,
+// la confiance reste faible et le motif le dit : c'est le socle à relire.
+//
+// Degré FCDO (le plus sévère des statuts `alert_status`) → niveaux compatibles.
+// Les bornes sont larges exprès : un avis national ne se lit pas comme un
+// barème, il ne doit signaler que les écarts francs (un pays « sans
+// restriction » affiché marron, un pays « déconseillé en totalité » au jaune).
+const DEGRES_AVIS_FCDO = ['aucun', 'aabe_partie', 'aat_partie', 'aabe_total', 'aat_total'];
+const AVIS_COMPATIBLE = {
+  aucun:       ['vert', 'jaune'],
+  aabe_partie: ['jaune', 'orange', 'marron'],
+  aat_partie:  ['jaune', 'orange', 'marron', 'rouge'],
+  aabe_total:  ['orange', 'marron', 'rouge'],
+  aat_total:   ['marron', 'rouge'],
+  // Degrés des deux témoins ajoutés le 18/11/2026 (Canada, États-Unis), dont
+  // l'échelle n'a pas d'équivalent FCDO : « grande prudence » nationale, sans
+  // zone déconseillée (prudence) ou avec (prudence_partie, qui peut couvrir
+  // une zone rouge).
+  //
+  // « Grande prudence » inclut le vert : le Canada l'applique à des pays
+  // stables pour la seule délinquance (Botswana, Namibie au 18/11/2026, et
+  // la France elle-même). La lire comme incompatible avec un pays vert
+  // faisait tomber BW à « faible » sur un avis qui ne dit rien d'un danger.
+  prudence:        ['vert', 'jaune', 'orange', 'marron'],
+  prudence_partie: ['vert', 'jaune', 'orange', 'marron', 'rouge'],
+};
+const AVIS_LIBELLES = {
+  aucun: 'aucune restriction', aabe_partie: 'voyages non essentiels déconseillés dans une partie du pays',
+  aat_partie: 'voyages déconseillés dans une partie du pays', aabe_total: 'voyages non essentiels déconseillés dans tout le pays',
+  aat_total: 'voyages déconseillés dans tout le pays',
+  prudence: 'grande prudence', prudence_partie: 'grande prudence, voyages déconseillés dans une partie du pays',
+};
+
+// Les statuts tels que les publie l'API de contenu de gov.uk
+// (`details.alert_status`) ramenés à un seul degré, le plus sévère.
+function degreAvisFcdo(statuts) {
+  let rang = 0;
+  (Array.isArray(statuts) ? statuts : []).forEach((s) => {
+    s = String(s || '');
+    const total = /whole/.test(s);
+    const r = /avoid_all_travel/.test(s) ? (total ? 4 : 2)
+      : /avoid_all_but_essential/.test(s) ? (total ? 3 : 1) : 0;
+    if (r > rang) rang = r;
+  });
+  return DEGRES_AVIS_FCDO[rang];
+}
+
+// null quand l'avis manque, est illisible ou trop ancien pour témoigner.
+function lectureAvisOfficiel(avis, cleNiveau, maintenant) {
+  if (!avis || !Array.isArray(avis.statuts)) return null;
+  const ms = Date.parse(avis.revu || avis.maj || '');
+  if (!isFinite(ms)) return null;
+  const ageJ = Math.max(0, Math.floor((maintenant - ms) / 86400000));
+  if (ageJ > CONFIANCE_SOCLE_ANCIEN_J) return null;
+  const degre = degreAvisFcdo(avis.statuts);
+  return { degre, ageJ, compatible: (AVIS_COMPATIBLE[degre] || []).includes(cleNiveau) };
+}
+
+// ── Plusieurs témoins officiels (18/11/2026) ────────────────────────────────
+//
+// Le FCDO seul laissait 14 pays sur 54 à confiance faible le 18/11/2026 :
+// Guinée équatoriale, Guinée-Bissau, Comores, Lesotho, São Tomé n'avaient pas
+// été revus par Londres depuis 342 jours. Deux administrations publient aussi
+// un avis daté, gratuit et réutilisable : Affaires mondiales Canada (données
+// ouvertes, Licence du gouvernement ouvert — Canada) et le Département d'État
+// (domaine public). scripts/avis-officiels.js les ramène au même vocabulaire
+// de degrés ; chacun est rangé dans `avis.temoins` : [{source, degre, revu, url}].
+//
+// Règle : seuls les avis revus depuis moins de CONFIANCE_SOCLE_ANCIEN_J jours
+// comptent. Le socle ancien est corroboré quand les avis compatibles sont
+// STRICTEMENT plus nombreux que les divergents. À égalité (un pour, un
+// contre), deux administrations se contredisent : la confiance reste faible et
+// le socle est à relire. Rien de tout cela ne touche au niveau.
+function lectureTemoinsOfficiels(avis, cleNiveau, maintenant) {
+  const out = [];
+  const fcdo = lectureAvisOfficiel(avis, cleNiveau, maintenant);
+  if (fcdo) out.push(Object.assign({ source: 'FCDO' }, fcdo));
+  ((avis && Array.isArray(avis.temoins)) ? avis.temoins : []).forEach((t) => {
+    if (!t || !AVIS_COMPATIBLE[t.degre]) return;
+    const ms = Date.parse(t.revu || '');
+    if (!isFinite(ms)) return;
+    const ageJ = Math.max(0, Math.floor((maintenant - ms) / 86400000));
+    if (ageJ > CONFIANCE_SOCLE_ANCIEN_J) return;
+    out.push({ source: String(t.source || 'avis officiel'), degre: t.degre, ageJ,
+      compatible: AVIS_COMPATIBLE[t.degre].includes(cleNiveau) });
+  });
+  return out;
+}
+
 function indiceConfiance(o) {
   o = o || {};
   const now = (o.maintenant === undefined) ? Date.now() : o.maintenant;
@@ -519,13 +622,28 @@ function indiceConfiance(o) {
   let cle = 'elevee';
   if (!recent || signaux === 0 || muet) cle = 'moyenne';
   if (ancien && signaux === 0) cle = 'faible';
+  // Second témoin : l'avis officiel récent et compatible corrobore un socle
+  // ancien (voir lectureAvisOfficiel). Il ne fait jamais monter au-delà de
+  // « moyenne » et ne touche pas au niveau.
+  const avis = (o.avisOfficiel && o.niveau) ? lectureAvisOfficiel(o.avisOfficiel, o.niveau, now) : null;
+  const temoins = (o.avisOfficiel && o.niveau) ? lectureTemoinsOfficiels(o.avisOfficiel, o.niveau, now) : [];
+  const pour = temoins.filter((t) => t.compatible);
+  const contre = temoins.filter((t) => !t.compatible);
+  if (cle === 'faible' && pour.length > contre.length) cle = 'moyenne';
 
   const socle = ageSocleJ === null ? 'aucun incident vérifié daté'
     : ('incident vérifié le plus récent : ' + ageSocleJ + (ageSocleJ === 1 ? ' jour' : ' jours'));
   const jour = muet ? 'aucune publication sur ce pays'
     : signaux === 0 ? 'aucun signal du jour'
     : (signaux + (signaux === 1 ? ' signal du jour' : ' signaux du jour'));
-  return { cle, libelle: CONFIANCE_LIBELLES[cle], ageSocleJ, signauxDuJour: signaux, muet, motif: socle + ' ; ' + jour };
+  const nomTemoin = (t) => t.source === 'FCDO' ? 'du FCDO' : (t.source === 'Canada' ? 'du Canada' : (t.source === 'États-Unis' ? 'des États-Unis' : 'de ' + t.source));
+  const jours = (n) => n + (n === 1 ? ' jour' : ' jours');
+  const temoin = temoins.map((t) => t.compatible
+    ? ' ; niveau cohérent avec l\'avis ' + nomTemoin(t) + ' revu il y a ' + jours(t.ageJ) + ' (' + AVIS_LIBELLES[t.degre] + ')'
+    : ' ; avis ' + nomTemoin(t) + ' divergent (' + AVIS_LIBELLES[t.degre] + ')').join('')
+    + (contre.length && pour.length <= contre.length ? ' : socle à relire' : '');
+  return { cle, libelle: CONFIANCE_LIBELLES[cle], ageSocleJ, signauxDuJour: signaux, muet,
+    avisOfficiel: avis, temoins, motif: socle + ' ; ' + jour + temoin };
 }
 
 // ── Où l'outil est aveugle : « Ce que nous ne savons pas » ──────────────────
@@ -737,6 +855,7 @@ const API = {
   DISJONCTEUR_SEUIL, creerDisjoncteur, avecDisjoncteur,
   tendanceNiveaux,
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
+  DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
   angleMort, estRequeteGoogleNews, peutAlerter,
   COTATION_LIBELLES, cotationArticle,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,

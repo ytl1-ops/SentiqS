@@ -36,6 +36,8 @@ const LOCUTIONS_NEUTRES = [
   /enlevement des (marchandises|ordures|dechets|conteneurs|vehicules)/g,
   /gestion de crise/g, /cellule de crise/g, /exercice (de simulation|de secours)/g,
   /annonce mort/g, /millions? de morts/g, /crise de legitimite/g,
+  // « manifest » est dans la garde (manifestation de rue) : l'appel d'offres non.
+  /manifestation d'interet/g,
 ];
 
 // Vocabulaire d'atteinte : sa présence garde le fait, quel que soit le thème.
@@ -64,6 +66,11 @@ const THEMES = {
   sante_chronique: /\b(diabete|cancer|tuberculose|inactivite physique|prevalence|bilharziose|hypertension|obesite)\b/,
   sport: /\b(can 20\d\d|qualifs?|qualification[s]? (pour|a) la (can|coupe)|eliminatoires|match|matchday|ligue \d|ligue des champions|championnat|champion(ne)?s|coupe (du monde|d'afrique|de la confederation|inter)|selection nationale|selectionneur|buteur|mercato|footballeur|handball|basket(ball)?|athletisme|lutteurs?|lutte (avec frappe|traditionnelle)|combat royal|special combat|beach wrestling|jeux olympiques| vs )\b/,
   culture_people: /\b(festival|concert|album|clip officiel|film|cinema|miss |artiste|chanteu[rs]e?|comedien|celebrite|kardashian|tupac|mariage de|anniversaire de|defile de mode|vernissage|ecrivains?|celebre (\d+|les)|fausse rumeur|recompensee?s?)\b/,
+  // Avis administratifs (27/11/2026) : relus dans la Présentation 1 de Mali
+  // et de Niger, classés « élevé » (« AVIS À MANIFESTATION D'INTÉRÊT …
+  // RECRUTEMENT D'UN CABINET »). 9 sur les cumuls d'octobre et novembre, tous
+  // des appels d'offres ou de candidatures.
+  avis_administratif: /\b(manifestation d'interet|avis d'appel|appels? a candidatures?|avis de recrutement|recrutement d'un (cabinet|consultant|bureau)|avis de vacance|dossier d'appel|avis general de passation|demande de cotation|demande de propositions)\b/,
   communication: /\b(tournee (nationale )?d'information|journee portes ouvertes)\b/,
   carriere: /\b(depart a la retraite|admis a la retraite|prise de fonction|passation de (charges|service)|distinction honorifique)\b/,
   presse_opinion: /^(revue de (la )?presse|editorial|edito|chronique|billet|lu pour vous)\b|\brevue de (la )?presse\b/,
@@ -107,6 +114,54 @@ function themeHorsSurete(f, cy) {
   return null;
 }
 
+// Le sport n'entre dans le rapport que s'il a un impact avéré sur la sûreté
+// (YORO, 27/11/2026 : « Retire le sport sauf si après analyse, il a un impact
+// avéré sur la sûreté pays ou autre »). La garde générale ne suffit pas ici :
+// « attaque », « blessé », « condamné », « frappe fort » ont un sens sportif
+// (« Tour du Faso : Tom Wijfje frappe fort », « Football scolaire : 38 jeunes
+// à l'assaut de la phase zonale », classés critiques). Mesure sur les cumuls
+// d'octobre et novembre 2026 : 38 faits sportifs passaient le filtre ; 8 ont
+// un impact (convoi d'un lutteur attaqué, supporters qui s'affrontent, combat
+// interdit par le préfet, alerte de la CNDH sur les violences) et restent.
+// « lutte contre … » n'est pas un sport, « course-poursuite » non plus, et
+// « stade » ne compte qu'avec une majuscule (« à un stade avancé »). « JOJ »
+// seul ne fait pas un fait sportif : la presse sénégalaise date tout par
+// rapport aux Jeux (grève suspendue « pour les JOJ », budget des armées
+// « après les JOJ »), et le dispositif de sécurité des Jeux est de la sûreté.
+const SPORT_RE = new RegExp([
+  "\\bfootball", "\\bsoccer\\b", "\\bfifa\\b", "\\bla caf\\b", "\\bcoupe (de la caf|assep|du monde|d'afrique|de la confederation)",
+  "\\bcan (beach|20\\d\\d|u\\d\\d)", "\\bafcon\\b", "\\bchan 20\\d\\d", "\\bmondial u\\d+", "\\bu1[5-9]\\b", "\\bu2[0-3]\\b",
+  "\\bufoa", "\\bmedailles?\\b", "\\bdecroche l'or\\b", "\\btour du faso\\b", "\\bcyclis", "\\bmarathon\\b", "\\bboxe(ur)?s?\\b",
+  "\\bbasket", "\\bhandball\\b", "\\bvolley", "\\btennis\\b", "\\bathletisme\\b", "\\blutteurs?\\b",
+  "\\blutte (senegalaise|olympique|avec frappe|traditionnelle)", "^lutte ?:", "\\bcombat royal\\b", "\\bopen press\\b",
+  "\\blamb\\b", "\\barene nationale\\b", "\\btournoi", "\\bmaracana\\b", "\\bequipe nationale\\b", "\\bselection nationale\\b",
+  "\\bselectionneur", "\\bentraineur", "\\bcoach\\b", "\\bmercato\\b", "\\bchampionnat", "\\bchampionship\\b",
+  "\\bligue (\\d|des champions)", "\\bpremier league\\b", "\\bmatch(s)?\\b", "\\bderby\\b", "\\bsupporters?\\b",
+  "\\bfeguifoot\\b", "\\btribunal arbitral du sport\\b", "\\ble sport\\b", "\\bsportifs?\\b", "\\bsuper eagles\\b",
+  "\\bblack stars\\b", "\\bbeach soccer\\b", "\\bqualifs?\\b", "\\beliminatoires\\b",
+].join('|'));
+const STADE_RE = /\b(Stade|Stadium)\s+[A-ZÉÈ]/;
+// Ce qu'un fait sportif doit dire pour rester : une atteinte aux personnes,
+// une violence collective, ou une mesure des autorités.
+const IMPACT_SPORT_RE = new RegExp([
+  "\\btue[es]?\\b", "\\bmort[s]?\\b", "\\bmorte[s]?\\b", "\\bmeurt\\b", "\\bdeces\\b", "\\bblesses\\b", "\\bblessee?s? (grave|par)",
+  "\\battaqu(e|es|ee|ees)\\b(?! par l'adversaire)", "\\battentat", "\\baffrontements?\\b", "\\bviolences?\\b", "\\bemeute",
+  "\\bbousculade", "\\bheurts?\\b", "\\bhooligan", "\\bvandal", "\\bsaccag", "\\bpillage",
+  "\\binterdit\\b", "\\binterdiction\\b", "\\bsecuritaires?\\b", "\\bsecurite\\b", "\\bagents de securite\\b", "\\bhuis clos\\b", "\\bmesures? de securite\\b", "\\bdispositif (securitaire|de securite)",
+  "\\barrete?s\\b", "\\binterpell", "\\bterror", "\\bdjihad", "\\bstampede\\b", "\\briots?\\b", "\\bclash", "\\bkilled\\b",
+].join('|'));
+
+/** Fait sportif (catégorie ou vocabulaire du titre). */
+function estSport(f) {
+  if (!f) return false;
+  const brut = String(f.titreFr || f.titre || '');
+  return f.cat === 'sport' || SPORT_RE.test(norm(brut)) || STADE_RE.test(brut);
+}
+/** Un fait sportif sans impact avéré sur la sûreté : hors du rapport. */
+function estSportSansImpact(f) {
+  return estSport(f) && !IMPACT_SPORT_RE.test(norm(f.titreFr || f.titre));
+}
+
 function estHorsSurete(f, cy) { return themeHorsSurete(f, cy) !== null; }
 
-module.exports = { themeHorsSurete, estHorsSurete, THEMES, GARDE_RE };
+module.exports = { themeHorsSurete, estHorsSurete, estSport, estSportSansImpact, THEMES, GARDE_RE };

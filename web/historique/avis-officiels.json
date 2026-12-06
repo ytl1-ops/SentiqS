@@ -1,0 +1,1185 @@
+{
+ "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
+ "lu": "2026-12-06T14:40:06.699Z",
+ "pays": {
+  "AO": {
+   "statuts": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-05-28T10:50:56Z",
+   "maj": "2026-05-28T11:50:56+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/angola",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/angola"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-03-05T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ago.html"
+    }
+   ]
+  },
+  "BF": {
+   "statuts": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "revu": "2026-10-26T15:58:48Z",
+   "maj": "2026-10-26T15:58:48+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/burkina-faso",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-11-26T19:44:16.000Z",
+     "url": "https://travel.gc.ca/destinations/burkina-faso"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-05-04T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bfa.html"
+    }
+   ]
+  },
+  "BI": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-05-21T15:02:33Z",
+   "maj": "2026-05-21T16:02:33+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/burundi",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aabe_total",
+     "revu": "2026-12-01T08:55:38.000Z",
+     "url": "https://travel.gc.ca/destinations/burundi"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aabe_total",
+     "revu": "2025-04-29T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bdi.html"
+    }
+   ]
+  },
+  "BJ": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-11-04T16:27:24Z",
+   "maj": "2026-11-04T16:27:24+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/benin",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-03T15:46:50.000Z",
+     "url": "https://travel.gc.ca/destinations/benin"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-01-07T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ben.html"
+    }
+   ]
+  },
+  "BW": {
+   "statuts": [],
+   "revu": "2026-11-06T14:39:38Z",
+   "maj": "2026-11-06T14:39:38+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/botswana",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-02T14:04:44.000Z",
+     "url": "https://travel.gc.ca/destinations/botswana"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-06-17T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bwa.html"
+    }
+   ]
+  },
+  "CD": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-10-08T12:20:38Z",
+   "maj": "2026-10-08T13:20:38+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/democratic-republic-of-the-congo",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/congo-kinshasa"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-07-15T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cod.html"
+    }
+   ]
+  },
+  "CF": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-12-03T12:05:31Z",
+   "maj": "2026-12-03T12:05:31+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/central-african-republic",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/central-african-republic"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-01-15T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.caf.html"
+    }
+   ]
+  },
+  "CG": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-10-27T12:00:20Z",
+   "maj": "2026-10-27T12:00:20+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/congo",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T10:54:04.000Z",
+     "url": "https://travel.gc.ca/destinations/congo-brazzaville"
+    }
+   ]
+  },
+  "CI": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-11-09T16:16:31Z",
+   "maj": "2026-11-09T16:16:31+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T20:16:11.000Z",
+     "url": "https://travel.gc.ca/destinations/cote-d-ivoire-ivory-coast"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-02-18T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.civ.html"
+    }
+   ]
+  },
+  "CM": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-11-06T16:22:46Z",
+   "maj": "2026-11-06T16:22:46+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/cameroon",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T15:44:03.000Z",
+     "url": "https://travel.gc.ca/destinations/cameroon"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-05-15T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cmr.html"
+    }
+   ]
+  },
+  "CV": {
+   "statuts": [],
+   "revu": "2026-07-28T15:13:41Z",
+   "maj": "2026-07-28T16:13:41+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/cape-verde",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T08:56:42.000Z",
+     "url": "https://travel.gc.ca/destinations/cabo-verde"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aucun",
+     "revu": "2025-12-18T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cpv.html"
+    }
+   ]
+  },
+  "DJ": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-07-27T14:03:02Z",
+   "maj": "2026-07-27T15:03:02+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/djibouti",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T20:16:42.000Z",
+     "url": "https://travel.gc.ca/destinations/djibouti"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dji.html"
+    }
+   ]
+  },
+  "DZ": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-09-25T15:01:59Z",
+   "maj": "2026-09-25T16:01:59+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/algeria",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-02T12:04:58.000Z",
+     "url": "https://travel.gc.ca/destinations/algeria"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-08-25T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dza.html"
+    }
+   ]
+  },
+  "EG": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-12-04T14:25:02Z",
+   "maj": "2026-12-04T14:25:02+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/egypt",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T20:11:57.000Z",
+     "url": "https://travel.gc.ca/destinations/egypt"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-11-24T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.egy.html"
+    }
+   ]
+  },
+  "ER": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-11-09T16:20:13Z",
+   "maj": "2026-11-09T16:20:13+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/eritrea",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aabe_total",
+     "revu": "2026-10-21T13:25:17.000Z",
+     "url": "https://travel.gc.ca/destinations/eritrea"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html"
+    }
+   ]
+  },
+  "ET": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-11-30T14:39:48Z",
+   "maj": "2026-11-30T14:39:48+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/ethiopia",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aabe_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/ethiopia"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aabe_total",
+     "revu": "2026-08-27T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html"
+    }
+   ]
+  },
+  "GA": {
+   "statuts": [],
+   "revu": "2025-12-10T13:37:09Z",
+   "maj": "2025-12-10T13:37:09+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/gabon",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-11-30T18:42:39.000Z",
+     "url": "https://travel.gc.ca/destinations/gabon"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-03-30T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gab.html"
+    }
+   ]
+  },
+  "GH": {
+   "statuts": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-11-04T17:07:08Z",
+   "maj": "2026-11-04T17:07:08+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/ghana",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T20:14:00.000Z",
+     "url": "https://travel.gc.ca/destinations/ghana"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-07-07T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gha.html"
+    }
+   ]
+  },
+  "GM": {
+   "statuts": [],
+   "revu": "2026-12-02T11:26:03Z",
+   "maj": "2026-12-02T11:26:03+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/the-gambia",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-11-25T18:47:09.000Z",
+     "url": "https://travel.gc.ca/destinations/gambia-the"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-01-16T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gmb.html"
+    }
+   ]
+  },
+  "GN": {
+   "statuts": [],
+   "revu": "2026-08-12T15:34:39Z",
+   "maj": "2026-08-12T16:34:39+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/guinea",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/guinea"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-02-25T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gin.html"
+    }
+   ]
+  },
+  "GQ": {
+   "statuts": [],
+   "revu": "2026-01-08T10:25:07Z",
+   "maj": "2026-01-08T10:25:07+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/equatorial-guinea",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T10:08:17.000Z",
+     "url": "https://travel.gc.ca/destinations/equatorial-guinea"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2025-10-07T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gnq.html"
+    }
+   ]
+  },
+  "GW": {
+   "statuts": [],
+   "revu": "2025-12-10T13:55:45Z",
+   "maj": "2025-12-10T13:55:45+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/guinea-bissau",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-03T20:23:50.000Z",
+     "url": "https://travel.gc.ca/destinations/guinea-bissau"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aabe_total",
+     "revu": "2025-12-11T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gnb.html"
+    }
+   ]
+  },
+  "KE": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-11-06T17:00:48Z",
+   "maj": "2026-11-06T17:00:48+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/kenya",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T20:22:12.000Z",
+     "url": "https://travel.gc.ca/destinations/kenya"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aabe_total",
+     "revu": "2026-10-19T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html"
+    }
+   ]
+  },
+  "KM": {
+   "statuts": [],
+   "revu": "2026-11-25T10:50:56Z",
+   "maj": "2026-11-25T10:50:56+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/comoros",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T09:01:48.000Z",
+     "url": "https://travel.gc.ca/destinations/comoros"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-01-12T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.com.html"
+    }
+   ]
+  },
+  "LR": {
+   "statuts": [],
+   "revu": "2026-11-11T16:56:17Z",
+   "maj": "2026-11-11T16:56:17+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/liberia",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T20:15:18.000Z",
+     "url": "https://travel.gc.ca/destinations/liberia"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2025-12-11T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lbr.html"
+    }
+   ]
+  },
+  "LS": {
+   "statuts": [],
+   "revu": "2025-12-10T13:12:05Z",
+   "maj": "2025-12-10T13:12:05+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/lesotho",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-10-15T08:59:33.000Z",
+     "url": "https://travel.gc.ca/destinations/lesotho"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-06-17T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lso.html"
+    }
+   ]
+  },
+  "LY": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-07-21T09:00:09Z",
+   "maj": "2026-07-21T10:00:09+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/libya",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-12-01T20:23:33.000Z",
+     "url": "https://travel.gc.ca/destinations/libya"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-08-31T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lby.html"
+    }
+   ]
+  },
+  "MA": {
+   "statuts": [],
+   "revu": "2026-08-19T11:00:36Z",
+   "maj": "2026-08-19T12:00:36+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/morocco",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-11-30T15:17:36.000Z",
+     "url": "https://travel.gc.ca/destinations/morocco"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-09-04T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mar.html"
+    }
+   ]
+  },
+  "MG": {
+   "statuts": [],
+   "revu": "2026-11-16T10:56:40Z",
+   "maj": "2026-11-16T10:56:40+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/madagascar",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T20:24:14.000Z",
+     "url": "https://travel.gc.ca/destinations/madagascar"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2025-12-05T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mdg.html"
+    }
+   ]
+  },
+  "ML": {
+   "statuts": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "revu": "2026-07-10T13:24:11Z",
+   "maj": "2026-07-10T14:24:11+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/mali",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-12-01T20:06:44.000Z",
+     "url": "https://travel.gc.ca/destinations/mali"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-06-08T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mli.html"
+    }
+   ]
+  },
+  "MR": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-10-19T19:07:15Z",
+   "maj": "2026-10-19T20:07:15+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/mauritania",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aabe_total",
+     "revu": "2026-10-20T16:46:46.000Z",
+     "url": "https://travel.gc.ca/destinations/mauritania"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aabe_total",
+     "revu": "2026-08-18T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mrt.html"
+    }
+   ]
+  },
+  "MU": {
+   "statuts": [],
+   "revu": "2026-11-26T16:39:27Z",
+   "maj": "2026-11-26T16:39:27+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/mauritius",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aucun",
+     "revu": "2026-11-03T15:12:54.000Z",
+     "url": "https://travel.gc.ca/destinations/mauritius"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2025-12-08T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mus.html"
+    }
+   ]
+  },
+  "MW": {
+   "statuts": [],
+   "revu": "2026-11-26T10:49:53Z",
+   "maj": "2026-11-26T10:49:53+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/malawi",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T20:06:44.000Z",
+     "url": "https://travel.gc.ca/destinations/malawi"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-05-14T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mwi.html"
+    }
+   ]
+  },
+  "MZ": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-08-20T13:50:43Z",
+   "maj": "2026-08-20T14:50:43+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/mozambique",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T20:16:12.000Z",
+     "url": "https://travel.gc.ca/destinations/mozambique"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-08-21T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.moz.html"
+    }
+   ]
+  },
+  "NA": {
+   "statuts": [],
+   "revu": "2025-12-10T13:15:46Z",
+   "maj": "2025-12-10T13:15:46+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/namibia",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/namibia"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-05-15T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nam.html"
+    }
+   ]
+  },
+  "NE": {
+   "statuts": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "revu": "2026-10-23T15:14:29Z",
+   "maj": "2026-10-23T16:14:29+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/niger",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/niger"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-07-09T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ner.html"
+    }
+   ]
+  },
+  "NG": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-11-10T14:13:23Z",
+   "maj": "2026-11-10T14:13:23+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/nigeria",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aabe_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/nigeria"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aabe_total",
+     "revu": "2026-06-12T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nga.html"
+    }
+   ]
+  },
+  "RW": {
+   "statuts": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-09-04T09:15:14Z",
+   "maj": "2026-09-04T10:15:14+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/rwanda",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_partie",
+     "revu": "2026-12-01T10:59:10.000Z",
+     "url": "https://travel.gc.ca/destinations/rwanda"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aabe_total",
+     "revu": "2026-06-04T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.rwa.html"
+    }
+   ]
+  },
+  "SC": {
+   "statuts": [],
+   "revu": "2026-10-23T15:17:13Z",
+   "maj": "2026-10-23T16:17:13+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/seychelles",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aucun",
+     "revu": "2026-12-01T11:22:45.000Z",
+     "url": "https://travel.gc.ca/destinations/seychelles"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aucun",
+     "revu": "2025-12-09T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.syc.html"
+    }
+   ]
+  },
+  "SD": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-05-11T15:07:13Z",
+   "maj": "2026-05-11T16:07:13+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/sudan",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/sudan"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-05-15T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sdn.html"
+    }
+   ]
+  },
+  "SL": {
+   "statuts": [],
+   "revu": "2026-06-19T14:34:37Z",
+   "maj": "2026-06-19T15:34:37+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/sierra-leone",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T20:17:02.000Z",
+     "url": "https://travel.gc.ca/destinations/sierra-leone"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2025-09-15T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sle.html"
+    }
+   ]
+  },
+  "SN": {
+   "statuts": [],
+   "revu": "2026-10-15T09:00:14Z",
+   "maj": "2026-10-15T10:00:14+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/senegal",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-10-15T12:16:43.000Z",
+     "url": "https://travel.gc.ca/destinations/senegal"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aucun",
+     "revu": "2025-12-01T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sen.html"
+    }
+   ]
+  },
+  "SO": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-06-04T14:57:41Z",
+   "maj": "2026-06-04T15:57:41+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/somalia",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/somalia"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-05-21T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.som.html"
+    }
+   ]
+  },
+  "SS": {
+   "statuts": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "revu": "2026-08-25T09:10:08Z",
+   "maj": "2026-08-25T10:10:08+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/south-sudan",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/south-sudan"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-05-17T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ssd.html"
+    }
+   ]
+  },
+  "ST": {
+   "statuts": [],
+   "revu": "2025-12-10T13:33:54Z",
+   "maj": "2025-12-10T13:33:54+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/sao-tome-and-principe",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aucun",
+     "revu": "2026-12-01T11:19:49.000Z",
+     "url": "https://travel.gc.ca/destinations/sao-tome-and-principe"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-09-04T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.stp.html"
+    }
+   ]
+  },
+  "SZ": {
+   "statuts": [],
+   "revu": "2026-11-09T14:38:31Z",
+   "maj": "2026-11-09T14:38:31+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/eswatini",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-10-14T19:51:22.000Z",
+     "url": "https://travel.gc.ca/destinations/eswatini"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-07-10T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.swz.html"
+    }
+   ]
+  },
+  "TD": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-11-04T14:33:29Z",
+   "maj": "2026-11-04T14:33:29+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/chad",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aabe_total",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/chad"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-04-28T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tcd.html"
+    }
+   ]
+  },
+  "TG": {
+   "statuts": [
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-11-04T16:27:18Z",
+   "maj": "2026-11-04T16:27:18+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/togo",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T20:06:44.000Z",
+     "url": "https://travel.gc.ca/destinations/togo"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-03-09T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tgo.html"
+    }
+   ]
+  },
+  "TN": {
+   "statuts": [
+    "avoid_all_travel_to_parts"
+   ],
+   "revu": "2026-07-24T16:07:53Z",
+   "maj": "2026-07-24T17:07:53+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/tunisia",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-11-24T20:52:29.000Z",
+     "url": "https://travel.gc.ca/destinations/tunisia"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-05-21T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tun.html"
+    }
+   ]
+  },
+  "TZ": {
+   "statuts": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "revu": "2026-10-30T14:45:53Z",
+   "maj": "2026-10-30T14:45:53+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/tanzania",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T20:06:43.000Z",
+     "url": "https://travel.gc.ca/destinations/tanzania"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-10-16T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tza.html"
+    }
+   ]
+  },
+  "UG": {
+   "statuts": [],
+   "revu": "2026-11-06T10:16:14Z",
+   "maj": "2026-11-06T10:16:14+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/uganda",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aabe_total",
+     "revu": "2026-12-01T20:17:49.000Z",
+     "url": "https://travel.gc.ca/destinations/uganda"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aat_total",
+     "revu": "2026-06-04T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.uga.html"
+    }
+   ]
+  },
+  "ZA": {
+   "statuts": [],
+   "revu": "2026-11-05T11:07:46Z",
+   "maj": "2026-11-05T11:07:46+00:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/south-africa",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-11-23T15:04:50.000Z",
+     "url": "https://travel.gc.ca/destinations/south-africa"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2025-05-27T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zaf.html"
+    }
+   ]
+  },
+  "ZM": {
+   "statuts": [],
+   "revu": "2026-06-01T13:58:33Z",
+   "maj": "2026-06-01T14:58:33+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/zambia",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "aat_partie",
+     "revu": "2026-12-01T20:06:44.000Z",
+     "url": "https://travel.gc.ca/destinations/zambia"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "aucun",
+     "revu": "2023-07-31T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zmb.html"
+    }
+   ]
+  },
+  "ZW": {
+   "statuts": [],
+   "revu": "2026-07-15T08:15:29Z",
+   "maj": "2026-07-15T09:15:29+01:00",
+   "url": "https://www.gov.uk/foreign-travel-advice/zimbabwe",
+   "temoins": [
+    {
+     "source": "Canada",
+     "degre": "prudence",
+     "revu": "2026-12-01T20:18:21.000Z",
+     "url": "https://travel.gc.ca/destinations/zimbabwe"
+    },
+    {
+     "source": "États-Unis",
+     "degre": "prudence_partie",
+     "revu": "2026-12-01T00:00:00.000Z",
+     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zwe.html"
+    }
+   ]
+  }
+ },
+ "divergences": [
+  {
+   "code": "ER",
+   "niveau": "jaune",
+   "source": "Canada",
+   "avis": "aabe_total",
+   "libelle": "voyages non essentiels déconseillés dans tout le pays",
+   "revuIlYaJ": 46
+  },
+  {
+   "code": "KM",
+   "niveau": "orange",
+   "source": "FCDO",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 11
+  },
+  {
+   "code": "MG",
+   "niveau": "marron",
+   "source": "FCDO",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 20
+  },
+  {
+   "code": "UG",
+   "niveau": "marron",
+   "source": "FCDO",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 30
+  }
+ ]
+}

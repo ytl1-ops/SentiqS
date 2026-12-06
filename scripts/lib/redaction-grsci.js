@@ -14,7 +14,10 @@
 //   d'ouverture du rapport le dit, et l'analyste la reprend dans le Word.
 //
 // Pur : ni réseau ni page. Testé par scripts/test/grsci-marquants.test.js.
-const { nettoyerTitre } = require('./faits-grsci');
+const { nettoyerTitre, langueTexte } = require('./faits-grsci');
+
+// Langues d'origine qu'un rapport en français ne cite jamais telles quelles.
+const LANGUES_ETRANGERES = new Set(['en', 'pt', 'ar']);
 
 // Combien de faits rédigés : quatre pour la Côte d'Ivoire (pays du groupe),
 // un par pays de la sous-région. Les autres restent en liste, comme le modèle.
@@ -41,51 +44,81 @@ const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
 const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const RUBRIQUE = { politique: 'politique', humanitaire: 'sociale', securite: 'sécuritaire', economique: 'économique', economie: 'économique' };
 
-function sansAccents(s) {
-  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// Familles d'événement, repères et « à surveiller » : web/js/reperes-surete.js,
+// partagé avec la fiche de synthèse de la page (26/11/2026).
+const { sansAccents, enjeuxSurete, SURVEILLER } = require('../../web/js/reperes-surete');
+
+// L'ANALYSE APRÈS CHAQUE ACTU (demande de YORO du 24/11/2026 : « Présentation 1,
+// réalise des analyses après chaque actu publiée »). Comme le reste de ce
+// module, elle n'invente rien et n'appelle aucun modèle de langue :
+// - « Lecture » dit ce que les données du mois établissent sur le fait : son
+//   recoupement, et sa place
+//   parmi les faits de même nature relevés dans le pays sur la période
+//   (premier, ou n-ième, avec la date du précédent) ;
+// - « Implications » reprend le repère par famille d'événement (ENJEUX) ;
+// - « À surveiller » donne, par famille, les signaux qui feraient évoluer la
+//   lecture — ce qu'un analyste chercherait dans les jours suivants.
+// Ni gravité, ni niveau d'alerte, ni score : le modèle du rapport n'en a pas.
+const FAMILLE_LIB = {
+  coup: 'd\'instabilité institutionnelle', enlevement: 'd\'enlèvement', attaque: 'de violence armée',
+  manifestation: 'de mobilisation sociale', criminalite: 'de criminalité', homicide: 'de violence criminelle', drame: 'de drame individuel', politique: 'politique',
+  justice: 'judiciaire ou réglementaire', accident: 'accidentel', naturel: 'naturel ou sanitaire', frontiere: 'frontalier ou migratoire',
+};
+function dateBreve(ms) {
+  const d = new Date(ms);
+  return (d.getUTCDate() === 1 ? '1er' : d.getUTCDate()) + ' ' + MOIS[d.getUTCMonth()];
 }
 
-// Familles d'événements, testées dans l'ordre : la première qui reconnaît le
-// titre ou le chapô donne le repère. Mots en français ET en anglais, comme
-// les lexiques de la page (62 titres sur 262 étaient en anglais).
-const ENJEUX = [
-  { cle: 'coup', re: /\b(coup d.?etat|putsch|junte|mutinerie|mutin|coup attempt|military takeover|junta)\b/,
-    texte: 'Instabilité institutionnelle : couvre-feu, fermeture des frontières ou coupure des communications possibles. Vérifier les plans d\'évacuation et de continuité d\'activité, et les moyens de joindre les personnels.' },
-  { cle: 'enlevement', re: /\b(enlev|kidnapp|otage|hostage|rapt|abduct)/,
-    texte: 'Risque d\'enlèvement : discrétion des déplacements, suivi des personnels en mission et des visiteurs, vérification des procédures de crise et des contacts d\'urgence.' },
-  { cle: 'attaque', re: /\b(attaqu|attack|embuscade|ambush|jihad|djihad|terror|insurg|bandits? arm|hommes armes|gunmen|assaillant|engin explosif|\bied\b|kamikaze|suicide bomb|massacre|frappe aerienne|airstrike|drone)/,
-    texte: 'Menace armée sur les axes et localités de la zone : réévaluer les déplacements terrestres (horaires, convois, itinéraires de repli) et les consignes des sites et des personnels présents à proximité.' },
-  { cle: 'manifestation', re: /\b(manifest|greve|strike|protest|emeute|riot|marche|sit-in|barricade|soulevement|boycott|syndicat)/,
-    texte: 'Perturbations possibles de l\'activité et de la circulation : éviter les rassemblements, prévoir des horaires décalés ou le travail à distance, informer les personnels.' },
-  { cle: 'criminalite', re: /\b(braquage|braqueur|robbery|vol a main|cambriol|coupeurs? de route|gang|criminal|cybercrim|escroquer|fraude|trafic|drogue|drug)/,
-    texte: 'Criminalité de droit commun : vigilance sur les trajets et les arrêts, sécurisation des sites, des véhicules et des transferts de fonds.' },
-  { cle: 'politique', re: /\b(election|electoral|scrutin|vote|campagne|candidat|opposition|partis?\b|referendum|constitution|parlement|assemblee nationale|gouvernement|ministre|president|arrestation|arrest|detention)/,
-    texte: 'Climat politique à suivre : tensions possibles autour des échéances et des décisions institutionnelles. Adapter la veille et les déplacements aux dates sensibles.' },
-  { cle: 'justice', re: /\b(peine de mort|death penalty|condamn|sentenc|tribunal|proces|trial|code penal|loi |law )/,
-    texte: 'Évolution du cadre juridique et sécuritaire : à intégrer à l\'analyse pays et à la sensibilisation des personnels expatriés et locaux.' },
-  { cle: 'accident', re: /\b(accident|crash|collision|incendie|fire|explosion|effondr|collapse|naufrage|chavir)/,
-    texte: 'Risque accidentel ou technique : rappeler les consignes de sécurité routière et incendie, vérifier l\'exposition des sites et des prestataires.' },
-  { cle: 'naturel', re: /\b(inondation|flood|pluie|rain|secheresse|drought|epidemi|cholera|ebola|mpox|paludisme|malaria|dengue|sanitaire|outbreak)/,
-    texte: 'Risque naturel ou sanitaire : anticiper les perturbations logistiques et les mesures de protection des personnels (vaccination, consignes d\'hygiène, déplacements).' },
-  { cle: 'frontiere', re: /\b(frontiere|border|refugi|refugee|deplac|displaced|migrant)/,
-    texte: 'Pression aux frontières et mouvements de population : suivre l\'état des points de passage et des zones d\'accueil sur les itinéraires utilisés.' },
-];
-const ENJEU_PAR_CATEGORIE = {
-  securite: 'Fait sécuritaire à suivre : vérifier son incidence sur les sites, les itinéraires et les personnels présents dans la zone.',
-  politique: 'Climat politique à suivre : en mesurer l\'incidence sur la stabilité locale et les déplacements.',
-  humanitaire: 'Contexte social à suivre : incidence possible sur l\'activité, la circulation et l\'environnement des sites.',
-  economique: 'Incidence possible sur l\'environnement des affaires, les approvisionnements et la sûreté des opérations.',
-};
-
-function enjeuxSurete(f) {
-  // Le titre décide, le chapô ne sert qu'à défaut (même règle que classify) :
-  // « Le Burkina Faso rétablit la peine de mort », dont le chapô cite les
-  // crimes de terrorisme, est un fait juridique, pas une attaque armée.
-  const titre = sansAccents([f.titreFr, f.titre].filter(Boolean).join(' '));
-  const chapo = sansAccents([f.resumeFr, f.resume].filter(Boolean).join(' '));
-  const famille = ENJEUX.find((e) => e.re.test(titre)) || ENJEUX.find((e) => e.re.test(chapo));
-  if (famille) return { cle: famille.cle, texte: famille.texte };
-  return { cle: 'categorie', texte: ENJEU_PAR_CATEGORIE[f.cat] || ENJEU_PAR_CATEGORIE.economique };
+/**
+ * L'analyse d'un fait : { lecture, implications, surveiller }. `faitsPays`
+ * est la liste de tous les faits du pays sur la période (le fait compris) :
+ * c'est elle qui situe le fait parmi ceux de même nature.
+ */
+const FAMILLES_INCIDENT = new Set(['coup', 'enlevement', 'attaque', 'manifestation', 'criminalite', 'accident', 'homicide', 'naturel', 'frontiere']);
+function analyserFait(f, faitsPays) {
+  const famille = enjeuxSurete(f);
+  const sources = (f.sources && f.sources.length ? f.sources : [f.source]).filter(Boolean);
+  const morceaux = [];
+  const recoupe = sources.length > 1
+    ? 'recoupé par ' + sources.length + ' médias distincts'
+    : 'rapporté par une seule source, à confirmer';
+  // Pas de mot de gravité : le niveau qu'attribue la veille à un article
+  // (« crit » pour « 2 morts par jour sur les routes ») n'est pas une gravité
+  // de terrain, et l'écrire ici l'aurait fait passer pour une.
+  morceaux.push('Fait ' + recoupe + '.');
+  // La récurrence n'est lue que pour les incidents : « fait politique relevé
+  // pour le 13e jour » ne dit rien qu'un lecteur ne sache, la politique fait
+  // l'actualité tous les jours.
+  if (FAMILLES_INCIDENT.has(famille.cle) && Array.isArray(faitsPays) && f.publieMs) {
+    // Un même événement est souvent repris par plusieurs médias sous des
+    // titres que le regroupement n'a pas réunis (le naufrage du lac Togo du
+    // 9 novembre : deux fiches, qui se comptaient l'une l'autre et faisaient
+    // une « série »). Les faits de même nature sont donc comptés par JOUR : un
+    // jour avec ce type de fait compte une fois, et celui du fait ne compte pas.
+    const jour = (ms) => Math.floor(ms / 86400000);
+    const jf = jour(f.publieMs);
+    const jours = new Map();
+    for (const x of faitsPays) {
+      if (!x || x === f || !x.publieMs || jour(x.publieMs) === jf || enjeuxSurete(x).cle !== famille.cle) continue;
+      const j = jour(x.publieMs);
+      if (!jours.has(j) || x.publieMs > jours.get(j)) jours.set(j, x.publieMs);
+    }
+    const avant = [...jours.entries()].filter(([j]) => j < jf).sort((a, b) => b[0] - a[0]).map(([, ms]) => ms);
+    const apres = [...jours.keys()].filter((j) => j > jf).length;
+    const lib = FAMILLE_LIB[famille.cle];
+    if (!avant.length) {
+      morceaux.push('Premier fait ' + lib + ' relevé dans le pays sur la période'
+        + (apres ? ' ; d\'autres ont suivi sur ' + apres + ' jour' + (apres > 1 ? 's.' : '.') : '.'));
+    } else {
+      const n = avant.length + 1;
+      // Trois jours en quatorze avec un fait de même nature : c'est une série,
+      // pas un fait isolé — le mot qui change la lecture d'un responsable sûreté.
+      const serie = n >= 3 && f.publieMs - avant[1] <= 14 * 86400000;
+      morceaux.push('Fait ' + lib + ' relevé dans le pays pour le ' + n + 'e jour distinct sur la période (précédent : '
+        + dateBreve(avant[0]) + ')' + (serie ? ' ; une série, pas un fait isolé.' : '.'));
+    }
+  }
+  return { cle: famille.cle, lecture: morceaux.join(' '), implications: famille.texte, surveiller: 'À surveiller : ' + SURVEILLER[famille.cle] };
 }
 
 function dateRedigee(ms) {
@@ -128,9 +161,28 @@ function phraseDe(f) {
 }
 
 const EXTRAITS_MAX = 2;
-const EXTRAIT_MAX_CAR = 420;
+// 420 caractères jusqu'au 25/11/2026. YORO : « donner plus de texte dans
+// l'actu ». Le texte cité vient du début de l'article quand le job a pu le
+// lire (`long`, texte-article.js), sinon du chapô du flux. Il reste une COURTE
+// citation : entre guillemets, attribuée au média, avec le lien vers
+// l'article et « © site » sur la photo — jamais l'article entier.
+const EXTRAIT_MAX_CAR = 650;
+// Ce que les flux ajoutent au texte de l'article et qui n'en est pas : la
+// mention WordPress « The post … appeared first on … » (vue le 27/11/2026 dans
+// les extraits de Présentation 1, en anglais au milieu d'un document en
+// français), la ligne d'en-tête « Source: … Please refer to the attached
+// file. » de ReliefWeb, et le « […] » de coupe du flux.
+function sansMentionsDeFlux(t) {
+  return String(t || '')
+    // Mention coupée par le flux avant « appeared first » : après « […] ».
+    .replace(/\s*\[(…|\.\.\.)\]\s*The post\b[\s\S]*$/i, ' …')
+    .replace(/\s*The post\b[\s\S]*?\bappeared first on\b[^.]*\.?/gi, ' ')
+    .replace(/^\s*Source\s*:[^.]*?(Please refer to the attached file\.?|\.)\s*/i, '')
+    .replace(/\s*Please refer to the attached file\.?\s*/gi, ' ')
+    .replace(/\s*\[(…|\.\.\.)\]\s*$/, ' …');
+}
 function couper(t, max) {
-  const s = nettoyerTitre(t);
+  const s = nettoyerTitre(sansMentionsDeFlux(t));
   return s.length > max ? s.slice(0, max).replace(/\s+\S*$/, '') + ' …' : s;
 }
 
@@ -154,13 +206,24 @@ function rediger(f, nomPays) {
   const vus = new Set();
   const extraits = [];
   const candidats = (f.extraits && f.extraits.length ? f.extraits
-    : (f.resume ? [{ source: f.source, resume: f.resumeFr || f.resume, url: f.url }] : []));
+    : ((f.resume || f.texte) ? [{ source: f.source, resume: f.resumeFr || f.resume, url: f.url, langue: f.langue || null, fr: !!f.resumeFr,
+      long: f.texteFr || f.texte || null, longFr: !!f.texteFr }] : []));
   for (const e of candidats) {
-    if (!e || !e.resume || extraits.length >= EXTRAITS_MAX) continue;
-    const k = sansAccents(e.resume).slice(0, 80);
+    if (!e || !(e.resume || e.long) || extraits.length >= EXTRAITS_MAX) continue;
+    // Une seule langue par document (YORO, 19/11/2026) : un texte en langue
+    // étrangère que le job n'a pas pu traduire n'est pas cité.
+    // La langue se lit aussi dans le texte (27/11/2026, voir langueTexte) :
+    // un extrait anglais noté « other » se citait tel quel.
+    const etranger = (x) => { const l = langueTexte(x, e.langue); return LANGUES_ETRANGERES.has(l) || l === 'es'; };
+    const chapo = e.resume && (e.fr || !etranger(e.resume)) ? e.resume : null;
+    const long = e.long && (e.longFr || !etranger(e.long)) ? e.long : null;
+    // Le début de l'article, quand il dit plus que le chapô (25/11/2026).
+    const brut = long && long.length > (chapo || '').length + 40 ? long : chapo;
+    if (!brut) continue;
+    const k = sansAccents(brut).slice(0, 80);
     if (vus.has(k)) continue;
     vus.add(k);
-    extraits.push({ source: e.source || 'la source', texte: couper(e.resume, EXTRAIT_MAX_CAR) });
+    extraits.push({ source: e.source || 'la source', texte: couper(brut, EXTRAIT_MAX_CAR) });
   }
   const liens = (f.liens && f.liens.length ? f.liens : (f.url ? [{ source: f.source, url: f.url }] : []))
     .filter((l) => l && typeof l.url === 'string' && /^https?:\/\//.test(l.url));
@@ -176,7 +239,12 @@ function rediger(f, nomPays) {
   };
 }
 
-const NOTE_REDACTION = 'Faits marquants : textes établis à partir des médias cités, dont les chapôs sont reproduits entre guillemets. '
-  + 'Les « enjeux sûreté » sont des repères par type d\'événement, à valider et compléter par l\'analyste.';
+// Le texte qui suit chaque citation n'est plus annoncé par « Analyse » (YORO,
+// 25/11/2026 : « fait l'analyse en dessous de l'actu sans indiquer
+// analyse ») ; ce qu'il est, et d'où il vient, reste dit ici une fois.
+const NOTE_REDACTION = 'Faits marquants : textes établis à partir des médias cités, dont les extraits sont reproduits entre guillemets, en courte citation, avec le lien vers l\'article. '
+  + 'Le paragraphe qui suit chaque citation situe le fait parmi ceux de même nature relevés dans le pays sur la période ; '
+  + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter par l\'analyste.';
 
-module.exports = { phraseDe, choisirMarquants, rediger, enjeuxSurete, MARQUANTS_CI, MARQUANTS_PAYS, NOTE_REDACTION, dateRedigee };
+module.exports = {
+  sansMentionsDeFlux, LANGUES_ETRANGERES, phraseDe, choisirMarquants, rediger, enjeuxSurete, analyserFait, SURVEILLER, MARQUANTS_CI, MARQUANTS_PAYS, NOTE_REDACTION, dateRedigee };

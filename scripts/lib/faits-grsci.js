@@ -67,7 +67,14 @@ function cumuler(racine, mois, parPays) {
         cotation: f.cotation || null,
         resume: f.resume ? nettoyerTitre(f.resume) : null, ville: f.ville || null,
         img: f.img || null, video: f.video || null,
+        // Traductions déjà faites par le job de traduction du cache (a.tr,
+        // 19/11/2026) : versées avec le fait, elles rendent lisibles en
+        // français les faits des 54 pays sans nouvel appel (25/11/2026).
+        titreFr: f.titreFr ? nettoyerTitre(f.titreFr) : null,
+        resumeFr: f.resumeFr ? nettoyerTitre(f.resumeFr) : null,
       };
+      if (!propre.titreFr) delete propre.titreFr;
+      if (!propre.resumeFr) delete propre.resumeFr;
       const k = cleFait(propre);
       if (index.has(k)) {
         const ancien = liste[index.get(k)];
@@ -77,7 +84,7 @@ function cumuler(racine, mois, parPays) {
         ancien.cotation = meilleureCotation(ancien.cotation, propre.cotation);
         // Un chapô, une ville ou une image arrivés plus tard (aperçu de la
         // source chargé après coup) complètent l'entrée ; jamais ne l'effacent.
-        for (const k of ['resume', 'ville', 'img', 'video', 'langue']) if (!ancien[k] && propre[k]) ancien[k] = propre[k];
+        for (const k of ['resume', 'ville', 'img', 'video', 'langue', 'titreFr', 'resumeFr']) if (!ancien[k] && propre[k]) ancien[k] = propre[k];
       } else {
         index.set(k, liste.length);
         liste.push(propre);
@@ -85,6 +92,84 @@ function cumuler(racine, mois, parPays) {
     }
   }
   return ecrireCumul(racine, c);
+}
+
+// reattribuer(cumul, paysDe) : déplace les faits que la règle courante
+// rattache à un autre pays (paysDe(fait, cy) rend le code). Jamais vers
+// « INT » : un fait ne sort pas du rapport par cette voie. Rend la liste des
+// déplacements, pour le journal du job.
+function reattribuer(c, paysDe) {
+  const deplaces = [];
+  for (const cy of Object.keys(c.pays || {})) {
+    const garde = [];
+    for (const f of c.pays[cy]) {
+      const n = paysDe(f, cy);
+      if (n && n !== cy && n !== 'INT' && /^[A-Z]{2}$/.test(n)) {
+        const cible = c.pays[n] = c.pays[n] || [];
+        if (!cible.some((x) => cleFait(x) === cleFait(f))) cible.push(f);
+        deplaces.push({ de: cy, vers: n, titre: f.titre });
+      } else garde.push(f);
+    }
+    c.pays[cy] = garde;
+  }
+  return deplaces;
+}
+
+// reclasser(cumul, classerDe) : rejoue le classement courant (niveau,
+// catégorie) sur les faits déjà versés. `classerDe(f, cy)` rend
+// { niveau, cat }. Audit du 27/11/2026 : `cumuler` ne revoit un fait que s'il
+// repasse dans la collecte, donc un correctif de classement (piqûre de
+// scorpion en « politique ») laissait les erreurs du mois en place. La
+// cotation n'est jamais touchée. Rend la liste des changements.
+function reclasser(c, classerDe) {
+  const changes = [];
+  for (const cy of Object.keys(c.pays || {})) {
+    for (const f of c.pays[cy]) {
+      const r = classerDe(f, cy);
+      if (!r) continue;
+      const avant = { niveau: f.niveau, cat: f.cat };
+      if (r.niveau && r.niveau !== f.niveau) f.niveau = r.niveau;
+      if (r.cat && r.cat !== f.cat) f.cat = r.cat;
+      if (avant.niveau !== f.niveau || avant.cat !== f.cat) changes.push({ cy, titre: f.titre, avant, apres: { niveau: f.niveau, cat: f.cat } });
+    }
+  }
+  return changes;
+}
+
+// retirerDoublonsEntrePays(cumul, prioritaire) : un même article (même adresse,
+// ou même titre à l'identique) ne figure qu'une fois dans le cumul du mois.
+// Audit du 26/11/2026 : 23 titres identiques dans le cumul, 3 d'un pays à
+// l'autre (le même article HCR au Bénin et au Niger). `cumuler` ne
+// dédoublonne que DANS un pays. Le fait reste dans le pays prioritaire (la
+// Côte d'Ivoire dans le rapport), sinon dans le premier par ordre de code ;
+// il garde la meilleure cotation et le meilleur niveau des exemplaires, et
+// complète ses champs vides. Rend la liste des retraits pour le journal.
+function retirerDoublonsEntrePays(c, prioritaire) {
+  const retires = [];
+  const codes = Object.keys((c && c.pays) || {}).sort((a, b) => (a === prioritaire ? -1 : b === prioritaire ? 1 : a < b ? -1 : 1));
+  const vus = new Map();
+  const RANG_NIVEAU = { crit: 0, high: 1, mod: 2 };
+  for (const cy of codes) {
+    const garde = [];
+    for (const f of c.pays[cy]) {
+      const cles = [];
+      if (f.url) cles.push('u:' + f.url);
+      const t = nettoyerTitre(f.titre).toLowerCase();
+      if (t.length >= 25) cles.push('t:' + t);
+      const ancien = cles.map((k) => vus.get(k)).find(Boolean);
+      if (ancien && ancien.cy !== cy) {
+        ancien.f.cotation = meilleureCotation(ancien.f.cotation, f.cotation);
+        if ((RANG_NIVEAU[f.niveau] ?? 9) < (RANG_NIVEAU[ancien.f.niveau] ?? 9)) ancien.f.niveau = f.niveau;
+        for (const k of ['resume', 'ville', 'img', 'video', 'langue', 'titreFr']) if (!ancien.f[k] && f[k]) ancien.f[k] = f[k];
+        retires.push({ de: cy, garde: ancien.cy, titre: f.titre });
+        continue;
+      }
+      garde.push(f);
+      cles.forEach((k) => { if (!vus.has(k)) vus.set(k, { cy, f }); });
+    }
+    c.pays[cy] = garde;
+  }
+  return retires;
 }
 
 function ecrireCumul(racine, c) {
@@ -136,6 +221,14 @@ function trier(faits) {
   return faits.slice().sort((x, y) => ((RANG[x.niveau] ?? 3) - (RANG[y.niveau] ?? 3)) || ((y.publieMs || 0) - (x.publieMs || 0)));
 }
 
+// Ce qu'un média dit d'un fait : son chapô (flux RSS) et, depuis le
+// 25/11/2026, le début de son article quand le job a pu le lire (`texte`,
+// texte-article.js), chacun avec sa traduction française quand elle existe.
+function extraitDe(f) {
+  return { source: f.source || null, resume: f.resumeFr || f.resume || null, url: f.url || null, langue: f.langue || null, fr: !!f.resumeFr,
+    long: f.texteFr || f.texte || null, longFr: !!f.texteFr };
+}
+
 /**
  * Regroupe les faits d'un même pays qui décrivent le même événement. Le
  * premier (le plus grave, puis le plus récent) porte le titre et le lien ;
@@ -156,7 +249,7 @@ function regrouper(faits, nomPays) {
         g.fait.sources.push(f.source);
         // Ce que chaque autre média en dit : la matière du texte rédigé
         // d'un fait marquant (redaction-grsci.js).
-        if (f.resume) g.fait.extraits.push({ source: f.source, resume: f.resumeFr || f.resume, url: f.url || null, langue: f.langue || null, fr: !!f.resumeFr });
+        if (f.resume || f.texte || f.url) g.fait.extraits.push(extraitDe(f));
         if (f.url) g.fait.liens.push({ source: f.source, url: f.url });
       }
       for (const k of ['ville', 'img', 'video']) if (!g.fait[k] && f[k]) g.fait[k] = f[k];
@@ -168,7 +261,7 @@ function regrouper(faits, nomPays) {
     } else {
       groupes.push({ membres: [r], fait: Object.assign({}, f, {
         titre: nettoyerTitre(f.titre), sources: f.source ? [f.source] : [],
-        extraits: f.resume ? [{ source: f.source || null, resume: f.resumeFr || f.resume, url: f.url || null, langue: f.langue || null, fr: !!f.resumeFr }] : [],
+        extraits: (f.resume || f.texte || f.url) ? [extraitDe(f)] : [],
         liens: f.url ? [{ source: f.source || null, url: f.url }] : [],
       }) });
     }
@@ -183,7 +276,76 @@ function regrouper(faits, nomPays) {
  */
 function faitsDuMois(cumul, cy, nomPays) {
   const liste = (cumul && cumul.pays && cumul.pays[cy]) || [];
-  return regrouper(liste.filter((f) => !horsSurete.estHorsSurete(f, cy)), nomPays);
+  // Un fait que le classement courant ramène au niveau normal, au sport ou à
+  // la culture (reclasser, 27/11/2026) n'est plus un fait du mois.
+  return regrouper(liste.filter((f) => !horsSurete.estHorsSurete(f, cy) && !estSortiDuRadar(f)), nomPays)
+    .filter(faitEnFrancais);
 }
 
-module.exports = { cheminCumul, cumuler, ecrireCumul, lireCumul, nettoyerTitre, regrouper, faitsDuMois, trier };
+// Ce que la règle de langue écarte, sur une période (27/11/2026) : le
+// composeur le dit au lieu de le taire, sinon un pays anglophone paraît
+// calme. debut / fin en AAAA-MM-JJ, bornes comprises (UTC).
+function faitsNonTraduits(cumul, cy, nomPays, debut, fin) {
+  const liste = (cumul && cumul.pays && cumul.pays[cy]) || [];
+  const d = debut ? Date.parse(debut + 'T00:00:00Z') : -Infinity;
+  const f2 = fin ? Date.parse(fin + 'T23:59:59Z') : Infinity;
+  return regrouper(liste.filter((f) => !horsSurete.estHorsSurete(f, cy) && !estSortiDuRadar(f)
+    && (f.publieMs || 0) >= d && (f.publieMs || 0) <= f2), nomPays)
+    .filter((f) => !faitEnFrancais(f)).length;
+}
+
+// Le sport reste seulement avec un impact avéré sur la sûreté
+// (horsSurete.estSportSansImpact, YORO 27/11/2026) : une rixe de supporters
+// classée « sport » ne doit pas disparaître, un match oui.
+function estSortiDuRadar(f) {
+  return !!f && (f.niveau === 'ok' || f.cat === 'culture' || horsSurete.estSportSansImpact(f));
+}
+
+// Une seule langue par document (YORO, 19/11/2026 : « tout type de rapport
+// sera soit en FR soit en ENG ») : un fait dont le titre en langue étrangère
+// n'a pas encore été traduit par le job n'entre pas dans le rapport, au lieu
+// d'y figurer en « (EN) … ». Il y entre au passage qui le traduit.
+const LANGUES_ETRANGERES = new Set(['en', 'pt', 'ar']);
+// La langue notée par la collecte ne suffit pas (27/11/2026) : seuls les dix
+// pays du rapport du job passaient par la détection, les 44 autres versés au
+// cumul depuis le 25/11 n'en ont pas (ou « other »). Mesure sur le cumul de
+// novembre : 45 titres anglais notés « other » ; une Présentation 1 « Afrique
+// de l'Ouest » sur 7 jours en portait 13 en anglais et 1 en portugais, et 12
+// extraits anglais, au milieu d'un document français. On lit donc aussi le
+// texte : mots-outils anglais ou portugais sans mot-outil français, ou
+// alphabet arabe. Prudent dans le doute : un texte qui ne tranche pas garde
+// la langue notée.
+// « on », « as », « us » sont aussi français ou ambigus : écartés.
+const MOTS_EN = new Set('the of and to in for with at by from is are was were after over says say into against amid his her their its that this be has have will not than more who while'.split(' '));
+const MOTS_PT = new Set('o os da do das dos em com para uma pelo pela seu sua não são ao à no na nos nas foi e'.split(' '));
+const MOTS_ES = new Set('el los las del contra sus por con establece una y'.split(' '));
+const MOTS_FR = new Set('le la les des du de un une et en pour sur par dans au aux est sont qui que ce se sa son ses il elle ou à'.split(' '));
+function langueTexte(texte, declaree) {
+  if (LANGUES_ETRANGERES.has(declaree)) return declaree;
+  const t = String(texte || '');
+  // Arabe : quand l'alphabet arabe domine (un nom propre cité ne compte pas).
+  if ((t.match(/[\u0600-\u06FF]/g) || []).length > (t.match(/[A-Za-zÀ-ÿ]/g) || []).length) return 'ar';
+  const mots = t.toLowerCase().match(/[a-zà-ÿ']+/g) || [];
+  let en = 0, pt = 0, fr = 0;
+  for (const m of mots) { if (MOTS_EN.has(m)) en++; if (MOTS_PT.has(m)) pt++; if (MOTS_FR.has(m)) fr++; }
+  if (/ção|ções|ões\b|ã[oe]?\b/i.test(t)) pt += 2;
+  // Le génitif anglais (« Ghana’s ») n'existe pas en français.
+  if (/[a-z][’']s\b/i.test(t)) en++;
+  let es = 0;
+  for (const m of mots) if (MOTS_ES.has(m)) es++;
+  if (es >= 2 && es > fr) return 'es';
+  if (/[éèêàâçùûôîïë]/i.test(t) && !/ç[ãõ]|ção/i.test(t)) fr += 1;
+  if (en >= 2 && en > fr) return 'en';
+  // Un seul mot-outil anglais suffit sans aucun indice français (même règle
+  // que ressembleAnglais, traduction-job.js).
+  if (en >= 1 && fr === 0) return 'en';
+  if (pt >= 3 && pt > fr + 1) return 'pt';
+  return declaree || null;
+}
+function faitEnFrancais(f) {
+  if (!f || f.titreFr) return true;
+  const l = langueTexte(f.titre, f.langue);
+  return !(LANGUES_ETRANGERES.has(l) || l === 'es');
+}
+
+module.exports = { langueTexte, faitEnFrancais, faitsNonTraduits, cheminCumul, cumuler, ecrireCumul, lireCumul, nettoyerTitre, regrouper, faitsDuMois, trier, reattribuer, reclasser, estSortiDuRadar, retirerDoublonsEntrePays };

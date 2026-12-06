@@ -603,7 +603,7 @@ dégradation — le vérifier sur deux runs avant de conclure.
   externe doit être miroité avec `curl` puis servi localement, et les requêtes
   interceptées avec `page.route()`. C'est le cas du SDK Supabase dans les
   scripts Playwright.
-- Le binaire est `/opt/pw-browsers/chromium-1243/chrome-linux/chrome`, à lancer
+- Le binaire est `/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`, à lancer
   avec `--no-sandbox`. Ne jamais lancer `playwright install`.
 - `require('playwright')` doit être résolvable depuis la racine du dépôt.
 
@@ -624,40 +624,6 @@ quoi abaisser quand la dette recule ; aucun ne doit être relevé.
 Deux tests comparent la dette **déclarée** à la dette **réelle** : allonger la
 liste au lieu de fournir les données fait tomber le test. C'est exactement le
 contournement que ces cliquets visent.
-
----
-
-## Accessibilité
-
-`verifier-accessibilite-interface.js` mesure le **DOM après rendu**, jamais le
-fichier source : l'essentiel de cette interface est construit par JavaScript,
-et compter les attributs dans le source ne dit rien de ce que voit un lecteur
-d'écran. La note d'accessibilité de ce produit a été fausse deux fois pour
-cette raison exacte.
-
-Cliquet à **zéro champ sans nom accessible**. Les repères de structure sont
-posés en attributs (`role=`) et non en changeant les balises : le CSS est
-entièrement indexé sur les classes.
-
-**Un libellé inventé est pire qu'un libellé absent** — il décrit à
-l'utilisateur un autre contrôle que celui qu'il manipule. Reprendre le texte
-déjà visible à l'écran, à côté du champ.
-
----
-
-## Les services externes tombent, et il faut cesser de les rappeler
-
-Mesure du 02/09/2026 : les trois miroirs de Lingva répondent 500, 502 et 403.
-Morts, pas lents. La chaîne de traduction les essayait avec neuf secondes de
-patience chacun, pour **chaque titre**.
-
-`creerDisjoncteur` / `avecDisjoncteur`, dans le noyau : après deux échecs
-consécutifs le service est court-circuité pour la session — on lève tout de
-suite au lieu d'attendre le réseau. Un seul succès le referme, parce qu'un
-miroir qui revient doit pouvoir resservir.
-
-Aucun moteur n'est retiré de la liste : c'est le disjoncteur qui décide, pas
-une suppression figée dans le code.
 
 ---
 
@@ -1924,7 +1890,7 @@ lieu de `--j`. `col` (brut) reste réservé au non-texte (`border-top`,
 pointer vers le binaire disponible localement :
 
 ```bash
-CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux/chrome \
+CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome \
   node scripts/verifier-accessibilite-interface.js
 ```
 
@@ -2088,7 +2054,7 @@ collecte planifiée ouvre cette page avec `#collecteur-<TOKEN>` ;
 `checkCollectorSession()` l'intercepte et masque `#authOverlay` en entier
 avant qu'aucune autre logique ne s'exécute — la vidéo, posée à l'intérieur
 de ce même conteneur, est donc masquée avec lui et ne se lance jamais. Une
-reconnexion automatique du jour (`_ouvrirSessionDepuisSupabase`) suit le
+reconnexion automatique du jour (`_ouvrirSessionDepuisCompte`) suit le
 même chemin de retour anticipé. Mesuré avec le jeton collecteur réel :
 `authOverlay` et la vidéo masqués, lecture jamais démarrée
 (`introVideoEl.paused === true`), aucune erreur JS.
@@ -2547,7 +2513,7 @@ groupe, date, numéro).
   (`continue-on-error` : son échec ne perd pas les deux autres) ;
 - `scripts/indexer-rapports-grsci.js` reconstruit `index.json` à partir des
   fichiers ; le module Rapports (carte « Rapports automatiques ») le lit et
-  offre les trois téléchargements ; liens stables `dernier.pptx|docx|pdf`.
+  offre les trois téléchargements. Plus de copie `dernier.*` depuis le 20/11/2026 (choix de YORO : elle doublait le poids du rapport dans le dépôt, ~26 Mo par jour) ; le module Rapports lit l'index.
 
 Un rapport par mois sous `web/rapports/GRSCI/AAAA-MM.*`, écrit par le premier
 passage du job à partir du 24. `workflow_dispatch` avec `grsci` = vrai
@@ -2936,7 +2902,7 @@ Demande de l'éditeur : s'enregistrer et se connecter avec le seul e-mail, « co
 
 - **Écran de connexion de l'appli** : l'e-mail et « Recevoir mon code par e-mail » sont l'action principale ; « Utiliser un mot de passe » (lien) révèle l'ancien champ, `doLogin` et « Mot de passe oublié » sont inchangés, « Créer un compte avec mot de passe » aussi. L'écran du code (`#otpForm`) accepte un code collé (espaces et tirets ignorés, 6 à 10 chiffres), valide tout seul à six chiffres, limite le renvoi à une fois par minute (compte à rebours) et dit en clair la limite de débit du serveur. La zone prioritaire est repliée sous « Options » (la carte tenait sur deux écrans).
 - **Fenêtre « Essai gratuit » de l'accueil** : plus de mot de passe ni de confirmation ; l'e-mail et la case d'usage professionnel suffisent, nom/organisation/zone sont facultatifs (repliés). Après le code, le profil (plan gratuit, forfait souhaité) n'est écrit **que s'il n'existe pas** — un compte existant qui revient par là ne voit jamais son plan ou sa date d'essai réécrits — puis redirection vers l'appli (`#connexion-fraiche`).
-- **Premier passage** : `_ouvrirSessionDepuisSupabase` crée désormais le profil avec `plan:'gratuit'` et `createdAt`. Sans date, l'essai de 72 h ne s'éteignait jamais (`compteGratuitExpire` retourne faux sans `createdAt`). Rôle et statut restent décidés par le trigger serveur.
+- **Premier passage** : `_ouvrirSessionDepuisCompte` crée désormais le profil avec `plan:'gratuit'` et `createdAt`. Sans date, l'essai de 72 h ne s'éteignait jamais (`compteGratuitExpire` retourne faux sans `createdAt`). Rôle et statut restent décidés par le trigger serveur.
 - **Reconnexion quotidienne préservée** : `checkAuth` déconnecte toute session Supabase sans trace locale du jour. Un retour de lien e-mail ou l'arrivée depuis l'accueil n'en ont pas ; ils comptent comme une connexion du jour **seulement si** une session réelle existe ET que `last_sign_in_at`, lu sur la réponse du serveur, date de moins de deux minutes. Ajouter `#access_token=` ou `#connexion-fraiche` à la main ne contourne donc rien.
 
 **Réglages que seul le propriétaire peut faire dans Supabase** (non vérifiables depuis ce bac à sable, sans réseau) : Authentication → Email Templates → **Magic Link** ET **Confirm signup** doivent contenir `{{ .Token }}` (sinon l'utilisateur reçoit un lien et pas de code ; le lien marche aussi, mais la page de saisie du code ne sert à rien) ; Authentication → URL Configuration → la page de l'appli (`https://ytl1-ops.github.io/SentiqS/SentiqS_Web.html`) dans les URL de redirection autorisées ; le fournisseur Email actif avec « Allow new users to sign up ». L'envoi par défaut de Supabase est plafonné (quelques e-mails par heure pour tout le projet) : pour du trafic réel, brancher un SMTP (Authentication → SMTP Settings). Longueur du code : 6 par défaut, le client en accepte jusqu'à 10.
@@ -2996,14 +2962,14 @@ et réglages de la console dans `FIREBASE.md`.
 
 - `web/js/firebase.js` imite la **petite** partie de supabase-js que la page
   utilise (`auth.*`, `from(table)`), servie par Firebase Auth et Firestore.
-  `getSentinelSupabase()` la renvoie dès que `web/js/firebase-config.js` est
+  `getClientFirebase()` la renvoie dès que `web/js/firebase-config.js` est
   rempli ; `null` ramène tout sur Supabase. Le kit Firebase (~500 Ko) n'est
   chargé que dans ce cas.
 - **Seules l'identité, les profils et le journal des connexions basculent.**
   Le cache d'actus, l'agenda, la configuration et le corpus passent par
   `getClientDonnees()`, toujours Supabase : un cache illisible ferait
   relancer à chaque visiteur sa collecte complète. Ne pas les rebrancher sur
-  `getSentinelSupabase()` avant leur propre étape.
+  `getClientFirebase()` avant leur propre étape.
 - **Pas de code à six chiffres** : Firebase envoie un lien. `verifyOtp()`
   répond `lien_seulement`. Le gratuit n'envoie que **5 liens par jour** pour
   tout le projet : la connexion Google (sans quota) et le mot de passe restent
@@ -3154,6 +3120,126 @@ titres déjà traduits dans le cache partagé — décision du propriétaire
 
 `scripts/test/une-langue.test.js` (7 tests, vus échouer sur l'ancien code).
 
+
+### Traduites par le job, masquées tant qu'elles ne le sont pas — 19/11/2026
+
+Demande de YORO : « des traductions automatiques générales selon les langues
+choisies (FR / ENG). Masquer les actus non traduites. » Les services gratuits
+appelés par chaque navigateur, à travers des relais publics saturés,
+laissaient la plupart des titres sur « Traduction en cours… ».
+
+- **Le job traduit pour tous** (`scripts/lib/traduction-actus.js`, appelé dans
+  `collecte-planifiee.js` juste avant `ecrireCache`) : titre et chapô (coupé à
+  `EXTRAIT_MAX_CARACTERES + 40`) vers le français ET l'anglais, rangés dans
+  l'article (`a.tr = { en:{t,s}, fr:{t,s} }`), jamais vers la langue
+  d'origine. Google « gtx » puis MyMemory, sans clé ; par paquets de même
+  langue (une ligne par titre, 25 lignes ou 1 400 caractères) ; un paquet dont
+  le nombre de lignes revient faux est rejoué titre par titre. La langue est
+  celle que la page détecte (`langueSure`, ou `other` en détection
+  automatique, titres seuls). Budget `TRAD_ACTUS_MAX_MS` (3 min, borné par
+  l'échéance du passage) ; titres critiques d'abord, chapôs ensuite ; les
+  traductions du cache précédent sont reprises sans requête. Un échec ne
+  bloque jamais la publication.
+- **La page sème `a.tr` dans `TR_CACHE`** (`semerTraductionsArticles`, en tête
+  de `rehydrateArticles`) : `L()` les rend sans aucun service.
+- **Masquage, listes seulement** : `actuLisible(a)` / `actusAffichables` —
+  Flux (`getFiltered`), flash info, Recherche, détail d'un indicateur, faits
+  du jour (`getArticlesATraiter`), Synthèse par thème, chronologie des
+  Alertes. Une actu masquée part en traduction en arrière-plan et apparaît
+  dès qu'elle arrive. Le Flux dit combien attendent (`.note-masquees`) : un
+  Flux plus court en anglais ne doit pas se lire comme un pays calme.
+- **Ne bougent pas, volontairement** : les comptes (`actusModules`, sinon un
+  pays aurait moins de critiques en anglais), le niveau d'alerte
+  (`getLiveAlertEvents`) et les documents à la demande (`getExportData`, qui
+  gardent leur règle « (EN) … » du 14/11/2026). Un test l'exige.
+- **Non mesuré d'ici** (pas de réseau, Google répond par sa page anti-robot) :
+  le taux de traduction réel du job. Le journal du passage le dit
+  (« Traduction des actus (FR/EN) : N reprise(s), N nouvelle(s)… »). Le
+  premier passage a tout l'arriéré à traduire : il faudra plusieurs passages
+  pour que l'anglais soit complet.
+
+`scripts/test/traduction-actus.test.js` (12).
+
+### Une seule langue dans tous les documents, et partout — 19/11/2026 (suite)
+
+YORO, le même soir : « Tout type de rapport sera soit en FR soit en ENG selon
+le choix de langue », puis « pareil pour les paramètres et les autres modules.
+Boost le skill de traduction via GitHub ». Cela **remplace** la convention
+« (EN) … » du 14/11/2026 dans les documents.
+
+- **Exports à la demande** : `enDocument` traduit d'abord toutes les actus que
+  le document peut contenir, puis `getExportData` / `getExportDataPeriode`
+  écartent (`filtrerLangueDocument`) celles qui restent illisibles dans la
+  langue. `noteTraductionRapport` dit combien, dont critiques et élevées. Un
+  texte secondaire non traduit (chapô, description, recommandation, résumé de
+  post) est omis : `L(t, true)`. Ce qui reste (titre d'agenda tiré d'une actu)
+  porte la mention « Texte en anglais — non traduit », jamais le texte source.
+  **Les exports changent** quand une actu n'est pas traduite : c'est la demande.
+- **Présentation 1** : `faitsDuMois` écarte un fait au titre étranger sans
+  `titreFr` (`faitEnFrancais`), `rediger` ne cite pas un chapô étranger non
+  traduit. Le job reprend d'abord les traductions des actus (`a.tr.fr`) avant
+  d'appeler un service.
+- **Paramètres > Affichage** porte le choix de langue (`.lang-opt`, même
+  `setLang` que la barre du haut). Les boîtes natives (`alert`, `confirm`,
+  `prompt`) passent par la table en anglais (`messageDialogue`).
+- **Audit du DOM** (9 modules × FR/EN, sections masquées comprises, cumul de
+  novembre injecté) : restent des noms propres (Côte d'Ivoire, The Continent,
+  Noël copte…), rien d'autre.
+- **Passage de traduction seul** : `scripts/traduire-cache.js`, workflow
+  `traduction-actus.yml`, toutes les heures, budget 8 min. Il lit le cache,
+  détecte les langues avec la vraie page servie en local, traduit, relit
+  l'annonce avant d'écrire (une collecte qui a publié entre deux reçoit les
+  traductions), et **garde `updated_at`** : un cache traduit n'est pas plus
+  frais, le croire masquerait une collecte arrêtée. Groupe de concurrence
+  propre : partager celui de la collecte ferait remplacer une collecte en
+  attente. Secret facultatif `MYMEMORY_EMAIL` (quota MyMemory 5 000 → 50 000
+  caractères par jour). **Non mesuré d'ici** (pas de réseau).
+
+`scripts/test/une-langue-partout.test.js` (6).
+
+### Une traduction faite pour l'un sert à tous — 20/11/2026
+
+Demande de YORO : « que les actus ouvertes persistent pour les autres, pour
+empêcher de nombreuses sollicitations de traduction ». Le job couvre déjà le
+texte d'une actu ouverte (titre et chapô, coupé comme dans la page à
+`EXTRAIT_MAX_CARACTERES + 40`), mais une fois par heure et avec un budget ;
+entre deux passages, chaque navigateur retraduisait les mêmes textes à chaque
+ouverture (`TR_CACHE` ne vit qu'en mémoire).
+
+- `trFetch` cherche d'abord dans Firestore `traductions/{clé}`
+  (`web/js/traductions-partagees.js`), clé = SHA-256 de « langue cible \n
+  texte envoyé » ; `_traduireParLots` le fait en une lecture groupée
+  (`batchGet`) pour tout un Flux ou un rapport. Un service n'est appelé que
+  pour ce qui manque.
+- **Un navigateur n'écrit jamais une traduction partagée.** Première version
+  (même jour) : le navigateur rangeait la sienne, et un compte pouvait en
+  ranger une fausse, vue par tous. YORO : « garder la bonne traduction ».
+  Désormais le navigateur dépose une **demande**
+  (`traductions_demandes/{clé}` : texte, langue cible, auteur) ; le passage
+  horaire (`scripts/traduire-cache.js` → `servirDemandes`,
+  `scripts/lib/traductions-partagees-job.js`) la traduit avec les services
+  du job, range le résultat (`par: 'job'`) et efface la demande. Une
+  demande pire qu'inutile ne peut que faire traduire un texte que personne
+  ne lira. Délai : jusqu'à une heure ; en attendant, chaque navigateur
+  traduit pour lui seul, comme avant.
+- `a.tr` du job passe toujours avant (semé dans `TR_CACHE`). « Traduire
+  maintenant » (`force`) passe outre.
+- Règles : `traductions` lue par un compte qui lit le cache d'actus, jamais
+  listée ni écrite par un navigateur, suppression par l'admin ;
+  `traductions_demandes` en création seule (clé recalculée par
+  `hashing.sha256`, auteur = la session), illisible pour un navigateur. Le
+  job, compte de service, passe hors des règles : clé recalculée, traduction
+  rangée jamais réécrite, échec gardé trois jours puis effacé.
+- Plafonds par onglet : 600 lectures, 300 demandes (quota gratuit Spark :
+  50 000 lectures et 20 000 écritures par jour pour tout le projet). Délai de
+  4 s : au-delà, ou sans compte, on traduit comme avant.
+
+`scripts/test/traductions-partagees.test.js` (10 ; deux navigateurs et le
+job sur un faux Firestore : le second navigateur n'appelle aucun service,
+une fausse traduction d'un navigateur ne se propage pas). Règles éprouvées
+sur émulateur en CI (11 cas de plus dans `verifier-regles-firestore.js`). **Non mesuré d'ici** : le taux de partage
+réel (pas de réseau).
+
 ---
 
 ## GRSCI tenu à jour sur sa période, et plus aucun visuel de remplacement — 23/10/2026
@@ -3253,6 +3339,36 @@ titre (`fr`/`langue` sur les extraits de `regrouper`). Le rapport de novembre
 passe de 42 à 77 pages. Rendu relu avec LibreOffice et des photos de test :
 **non vérifié avec de vraies photos de source** (pas de réseau ici).
 `scripts/test/grsci-fiches.test.js` (4, vus échouer sur l'ancien code).
+
+**Une analyse après chaque actu (24/11/2026).** Demande de YORO :
+« Présentation 1, réalise des analyses après chaque actu publiées ». Chaque
+fiche porte un paragraphe « Analyse : » ; chaque fait rédigé, une section
+« Analyse sûreté » (qui remplace « Enjeux sûreté »). Même texte dans le
+PowerPoint, le Word et donc le PDF (`redaction.analyserFait`,
+`g.texteAnalyse`). Sans modèle de langue, rien d'inventé :
+- **Lecture** : recoupement (N médias, ou source unique à confirmer), puis,
+  pour les seules familles d'incident, la place du fait parmi ceux de même
+  nature dans le pays sur la période, **comptés par jour** (deux reprises du
+  même naufrage le même jour se comptaient l'une l'autre et faisaient une
+  « série ») ; « série » à partir de trois jours en quatorze. Aucun mot de
+  gravité : le niveau « crit » de la veille (« 2 morts par jour sur les
+  routes ») n'est pas une gravité de terrain.
+- **Implications** : le repère par famille (`ENJEUX`) ; **À surveiller** : les
+  signaux qui feraient évoluer la lecture (`SURVEILLER`).
+- Familles revues en relisant le cumul de novembre : un titre de procédure,
+  déclaration, rencontre ou coopération sans mot d'événement est un **fait de
+  contexte** (« le Parquet fait le point sur les poursuites pour terrorisme »
+  recevait « menace armée sur les axes ») ; « s'attaque aux violences » n'est
+  pas une attaque ; familles `homicide` et `drame` (suicide, noyade) ajoutées ;
+  « accident » avant « homicide » ; « marché » ne vaut plus « marche » ;
+  « drone » seul et « loi de finances » ne comptent plus.
+- L'extrait d'une fiche passe de 360 à 300 caractères pour faire place.
+Mesuré sur le cumul de novembre (CI + 9 pays) : 120 actus, 120 analyses
+(107 fiches, 13 rédigés), 77 pages avant et après, mêmes lignes de sources,
+XML du PowerPoint valide. Les familles restent des règles de mots : une
+partie des repères tombe à côté, d'où la note de l'intercalaire (« à valider
+et compléter par l'analyste »). `scripts/test/grsci-analyse.test.js` (6, vus
+échouer sur l'ancien code).
 
 **Un « & » dans une adresse cassait le PowerPoint (14/11/2026).** pptxgenjs
 écrit l'adresse d'un lien sans l'échapper dans le `.rels` de la diapositive :
@@ -3681,9 +3797,8 @@ publiées par le job `firebase` au déploiement.
   dans la politique de confidentialité. Restent à compléter par l'éditeur :
   identité légale, TVA, durées de conservation, région d'hébergement, export
   des données (41 emplacements).
-- **Contact support** : toujours l'adresse Gmail de `SUPPORT_CONTACT_EMAIL`,
-  faute d'adresse professionnelle fournie. À changer dans cette seule
-  constante (et les deux liens de `web/index.html`) dès qu'elle existe.
+- **Contact support** : `SUPPORT_CONTACT_EMAIL` a été retirée le 22/11/2026,
+  voir « Nous contacter » en fin de fichier.
 
 Exports : 14/14 identiques avant/après (Word, PDF, PowerPoint, aperçus).
 
@@ -4299,3 +4414,934 @@ obtenue celle de SheetJS, que `npm pack` ne fournit pas).
 la réponse doit porter `access-control-allow-origin: *`, sinon le navigateur
 refuse le script à cause de `crossorigin`. Banc du 15/11 : fichiers npm
 chargés, mêmes fichiers altérés d'un octet refusés (8 refus SRI).
+
+---
+
+## Firebase seul, confiance adossée au FCDO — 17/11/2026
+
+Demande de YORO (15/11/2026) : tout sur Firebase, rien sur Supabase, et
+« améliorer la confiance à un niveau acceptable en sûreté ». Détail de la
+migration dans `FIREBASE.md` (« État au 17/11/2026 »).
+
+- **Règles Firestore testées sur émulateur en CI** (job `regles-firestore`,
+  `scripts/verifier-regles-firestore.js`, 16 cas). La lecture du cache exige un
+  profil actif ET un accès en cours (`accesEnCours` : admin, `accesJusquau`,
+  forfait payant, ou essai de 72 h + un jour de marge). Un compte suspendu ne
+  peut plus supprimer son profil.
+- **Confiance et avis officiels.** `lectureAvisOfficiel` (noyau) : un avis du
+  FCDO revu depuis moins de 90 jours et compatible avec le niveau
+  (`AVIS_COMPATIBLE`, bornes larges exprès) fait passer la confiance de faible à
+  moyenne, jamais au-delà ; un avis divergent la laisse faible avec « socle à
+  relire ». **Le niveau ne bouge jamais**, et la confiance reste hors des
+  documents. `scripts/avis-officiels.js` (workflow quotidien
+  `avis-officiels.yml`, 5 h 41 UTC) écrit `web/historique/avis-officiels.json`
+  depuis l'API de contenu de gov.uk (licence OGL) ; le job de collecte attend
+  ce fichier avant d'archiver la confiance. Mesure du 17/11/2026 : 54 avis lus,
+  **confiance faible 35 → 16**, trois avis divergents à relire : Maroc (orange,
+  FCDO sans restriction), Madagascar et Ouganda (marron, FCDO sans restriction).
+  Un pays sans avis récent garde sa confiance d'avant (le Lesotho, orange sur
+  502 jours, reste faible) : c'est la revue du socle qui le règle, pas l'avis.
+- **Présentation 1.** « Niger State », « Benin City » : un fait d'une source
+  nigériane en anglais, sans marqueur du voisin (Niamey, Cotonou, Tiani…), reste
+  au Nigeria (`HOMONYME_NIGERIAN_PAYS_RE`) ; le cumul du mois est corrigé par le
+  job (`paysDuFaitCumule`, `reattribuer`, limité à NE/BJ → NG ; 8 faits en
+  novembre). Les photos sont ramenées à 1 000 px de large (`alleger`).
+- **Faux critiques** : « coup d'avance », « attaque » d'un budget ou d'un projet
+  de loi, Sydney/Bondi. Banc sur le cumul de novembre : 2 descendent, aucun ne
+  monte. Reste vu et non traité : le verbe « attaquent » n'est pas au lexique
+  (« Des hommes armés attaquent le poste de Djibo » sort normal) ; l'ajouter
+  demande une mesure.
+- **Piège de regex** : `attaquent?` veut dire « attaquen » + « t » facultatif,
+  pas « attaque(nt) ». Écrire `attaqu(?:e|ent)`.
+- **Trouvé, non corrigé** : deux fonctions s'appellent `chargerHistorique` dans
+  la page (lecture IndexedDB de `HISTORIQUE`, et série d'archive) ; la seconde
+  masque la première, donc l'historique local n'est jamais relu au démarrage.
+  Le job n'en a pas (navigateur neuf) : corriger ferait diverger l'écran de
+  l'archive d'au plus 0,5 point. À mesurer avant de toucher.
+
+Exports à la demande : 14/14 identiques avant/après (texte comparé, 200 actus
+françaises du cumul de novembre, horloge figée). Les actus en langue étrangère
+ont été écartées du banc : sans réseau, chaque titre attend tous les moteurs de
+traduction et le banc ne finit pas.
+
+---
+
+## Trois témoins officiels pour la confiance — 18/11/2026
+
+Demande de YORO : « passer la confiance à 54 pays », c'est-à-dire aucun pays
+à confiance faible. Archive du 18/11/2026 : 40 moyenne, **14 faibles** (AO BI
+CV DJ GQ GW KM LS ML SD SL SO ST ZW), tous sans signal du jour et avec un avis
+FCDO de plus de 90 jours — 342 jours pour GQ GW KM LS ST : Londres ne revoit
+pas les petits pays. Le FCDO ne pouvait donc pas les corroborer.
+
+`scripts/avis-officiels.js` lit désormais aussi **Affaires mondiales Canada**
+(un fichier de données ouvertes pour tous les pays, Licence du gouvernement
+ouvert — Canada) et le **Département d'État** (flux RSS, domaine public), et
+range chaque avis dans `pays[cy].temoins` de `avis-officiels.json`. Le noyau
+(`lectureTemoinsOfficiels`) les lit avec la règle du FCDO : récent (90 j),
+compatible avec le niveau (`AVIS_COMPATIBLE`, deux degrés ajoutés :
+`prudence`, `prudence_partie`), faible → moyenne seulement, **niveau
+inchangé**. Corroboré si les compatibles sont **strictement** plus nombreux
+que les divergents ; à égalité, deux administrations se contredisent : faible
+et « socle à relire ». Conséquence assumée : un pays « moyenne » sur le seul
+FCDO peut redescendre si le Canada ou les États-Unis le contredisent ; le
+journal du job les nomme.
+
+**Mesuré depuis GitHub** (lecture à blanc de `avis-officiels.yml` sur la
+PR, le bac à sable n'atteint ni gc.ca ni state.gov) : Canada 54/54, États-Unis
+53/54, **faibles 14 → 0**. Un seul pays tombe de « moyenne » à « faible » :
+l'**Érythrée**, affichée jaune alors que le Canada déconseille les voyages non
+essentiels dans tout le pays — une vraie divergence, à la revue du socle.
+Deux corrections imposées par cette mesure :
+
+- « grande prudence » est compatible avec le **vert** : le Canada l'applique
+  au Botswana et à la Namibie pour la seule délinquance (et à la France) ;
+  la première règle faisait tomber BW à « faible » à tort ;
+- le flux du Département d'État ne porte pas l'adresse de chaque avis sous
+  la forme attendue (0/54 au premier passage) : le pays se lit dans le titre
+  (« Cote d'Ivoire - Level 2: … »), ramené au slug de la table CONSEILS.
+`scripts/test/confiance-temoins.test.js` (9 ; 6 vus échouer sur l'ancien
+code, les 3 autres sont des gardes).
+
+---
+
+## GDELT : mesuré, non branché — 18/11/2026
+
+Choix de YORO pour élargir la collecte sans frais (Perplexity écarté :
+payant, et du texte généré). `scripts/lib/gdelt.js` compose des requêtes
+DOC 2.0 par aire linguistique (cinq pays au plus, quatre thèmes) ;
+`scripts/sonde-gdelt.js` les mesure depuis GitHub (workflow manuel
+`sonde-gdelt.yml`).
+
+**Mesure du 18/11/2026, dernier passage** : 23 réponses sur 28 en **HTTP 429**
+(« one request every 5 seconds ») et une coupure réseau, alors que la sonde
+espaçait ses appels de 15 s et tournait seule. Les adresses des runners
+GitHub sont partagées : le quota est déjà consommé par d'autres. Les quatre
+réponses 200 rapportaient
+0 à 4 articles, **aucun ne nommant un des pays visés** (exemple : un don de
+Melinda French Gates, republicanherald.com). Aucune entrée n'est donc
+ajoutée au registre ; le nombre de sources de l'accueil ne change pas.
+
+Ce qui reste, si l'éditeur veut y revenir : les fichiers d'export bruts de
+GDELT (`data.gdeltproject.org`, toutes les 15 min, sans quota) donnent des
+adresses d'articles géolocalisées mais pas de titres — il faudrait lire
+chaque page, un chantier à part. `fetch-respectueux.js` garde son délai par
+domaine (`DELAIS_PAR_DOMAINE_MS`), utile à toute API à quota.
+
+### Les fichiers bruts de GDELT : mesurés, non branchés non plus — 18/11/2026
+
+Après « Ok vas y » de YORO, seconde voie : les exports de 15 minutes de
+`data.gdeltproject.org` (sans quota ni clé). `scripts/lib/gdelt-brut.js` les
+lit (zip sans dépendance, codes FIPS → ISO : le Niger y est `NG`, le Nigeria
+`NI`), ne garde que les familles CAMEO de sûreté (14, 17 à 20) et compte des
+adresses d'articles distinctes. `scripts/sonde-gdelt-brut.js` (workflow
+`sonde-gdelt-brut.yml`) mesure depuis GitHub.
+
+**Mesure du 18/11/2026 au soir, 24 h** : 93 fichiers sur 96 lus en une
+seconde (aucun refus), 472 adresses sur 37 pays. Mais les **17 pays où GDELT
+ne voit rien** recoupent nos angles morts (KM, LS, MR, SC, GQ, GW, ST…) : il
+ne comble pas le silence là où il compte. Et sa géolocalisation automatique
+se trompe souvent : sur les trois exemples relus par pays, **environ un sur
+trois** parle d'un fait de sûreté dans le bon pays. « Mali » pour un accident
+de l'armée indienne au Manipur, « Égypte » pour Alexandria (Louisiane),
+« Gambie » pour Bathurst (Australie), « Congo » pour des frappes en Ukraine,
+« Niger » pour un réseau d'enlèvement nigérian. Un utile : « Ethiopia and
+Eritrea amass forces along border », qui éclaire la divergence érythréenne.
+
+Décision : **rien n'est affiché ni compté**. Afficher « GDELT signale N
+violences » sur un pays muet montrerait deux fois sur trois un fait d'un
+autre continent, et une alerte fausse coûte autant qu'une alerte manquée. La
+lecture et la sonde restent dans le dépôt (lancement manuel, ou à chaque
+modification de ces fichiers) ; un test refuse toute lecture GDELT par la
+page ou le noyau. Si un jour on y revient, la piste est un filtre sur le
+domaine de l'article (presse du pays) avant tout affichage, à mesurer d'abord.
+
+## Une seule règle d'actus pour tous les modules — 18/11/2026
+
+Demande de YORO : « une cohérence et conformité entre les actus sur tous les
+modules, sauf l'Agenda, qui garde sa particularité d'agenda, et la
+Géopolitique ». `estActuModule(a)` / `actusModules(arts)` portent la règle :
+`estRecentReel` (fenêtre, date fiable, survenance), source et titre (l'ancien
+`antiHalluFilter`), pas d'événement purement calendaire sauf rassemblements,
+manifestations et faits critiques ou élevés (la règle du Flux). Flux, flash
+info, compteurs, tableau de bord, actus à traiter, Synthèse, Recherche,
+réseaux sociaux, chronologie des Alertes, compteur régional et exports
+(`getExportData`) la lisent ; `coherence-modules.test.js` refuse qu'un de ces
+modules refiltre `ALL` avec `estRecentReel` seul.
+
+Banc sur le cumul de novembre injecté dans `ALL`, horloge figée, `main`
+contre la branche : Flux 101 (inchangé) ; tableau de bord, Synthèse et
+exports 104 → 101 (trois événements calendaires que le Flux écartait) ;
+**Synthèse filtrée sur la Côte d'Ivoire 70 → 9** (le filtre pays repartait
+de `ALL` sans date) ; **compteur des critiques du Flux 176 → 15** (il
+comptait tout `ALL`) ; **Recherche (portée Flux) 1 224 → 101**. Le banc
+charge un mois entier : en service, `ALL` est filtré à la collecte et les
+écarts sont plus petits, mais de même nature (agenda à venir conservé par
+`tick()`).
+
+Restent hors de cette règle, volontairement : l'Agenda (ses événements à
+venir), la Géopolitique, `getLiveAlertEvents` (le niveau d'alerte, fenêtre
+propre), l'assistant (il répond sur des périodes, historique compris) et le
+bulletin du job (`donneesBulletinPays`, document généré, non modifié sans
+demande). Les exports Flux et Synthèse changent d'autant : ils suivent
+l'écran.
+
+---
+
+## Source unique : de 21 à 6 pays, par lecture — 19/11/2026
+
+Demande de YORO : « brise les limites ». Dans les 21 pays à source unique,
+la seule source capable d'alerter était **toujours AllAfrica**, qui publie au
+mieux une fois par jour. `scripts/lecture-medias.js` (workflow
+`lecture-medias.yml`, depuis GitHub) a lu, média par média, les flux natifs
+notés 68 de ces pays : rythme de publication, échantillon de titres, ce que la
+vraie `classify()` en fait et le mot qui fait monter chaque titre. C'est la
+lecture que l'arbitrage du 07/09/2026 exigeait avant de rendre 72.
+
+- **Passent à 72** (flux vivant, presse générale en français ou en anglais) :
+  SOS Médias Burundi, Weekend Post (BW), TSA (DZ), The Point (GM), Radio
+  Tamazuj (SS), Times of Eswatini, Kapitalis (TN), 263Chat (ZW), The Sierra
+  Leone Telegraph (édité depuis Londres, noté).
+- **Agences et titres officiels passés de Google News au flux natif**, notés
+  **70** (seuil minimal ; seuls, leurs faits restent cotés Probable) : LENA
+  (LS), AIM (MZ), ATPE (TD), New Ziana (ZW), Adiac (CG, proche du pouvoir,
+  noté), Uganda Media Centre ; 24 Heures au Bénin à 72 ; Eswatini Observer
+  passe au flux natif mais garde 60 (détenu par la famille royale).
+- **Libya Herald** et **Dabanga (anglais)** entrent à 72 (flux vivants, 7 h et
+  10 h ; Dabanga est rédigé à Amsterdam, noté) : la Libye et le Soudan sortent.
+- `PLAFOND_PAYS_SOURCE_UNIQUE` : **21 → 6**. Restent AO ER GQ GW KM SC, tous
+  lusophones, hispanophone, sans flux vivant (Érythrée, Comores, Seychelles).
+  L'accueil passe à 578 sources (un test l'exige).
+
+**Écartés, et pourquoi** : les flux en **arabe** (Libya Observer arabe, Ein
+Libya, Sudan Tribune arabe), en **portugais** (ANG, O Democrata, Carta, O
+País) et en **espagnol** (Ahora EG) — `classify()` ne lit ni l'un ni l'autre.
+Mesuré : « Ataque armado mata 12 pessoas em Cabo Delgado » et « Ataque armado
+deja cinco muertos en Malabo » sortent **normal**. Les noter 72 ferait
+« pays couvert » sans alerte possible. Le français a aussi des trous : «
+octogénaire massacrée à la machette », « un policier abat un collègue et en
+blesse un autre » sortent normal (`massacre` ne reconnaît pas `massacree`).
+Un lexique portugais/espagnol et ces formes françaises sont le chantier
+suivant, à mesurer comme tout lexique (« la bonne réponse est presque toujours
+zéro » ne vaut pas ici : on veut que des faits montent, et seulement eux).
+
+**Agences nationales** (question de YORO du 18/11/2026) : 13 lues en direct et
+capables d'alerter ; parmi celles qui ne passaient que par Google News, aucun
+flux trouvé depuis GitHub pour APS Algérie, MAP, MENA, ENA, ANGOP, TAP, SUNA,
+ABP Bénin, BOPA, ACP, ACI, NAMPA, SNA, SSNA (403, 503, ou aucun flux déclaré).
+SAnews et le GIS mauricien ont un flux mort depuis 2025 et 2023.
+
+**Journaux officiels** (même passe, 19/11/2026) : aucun flux vivant parmi CI,
+SN, BJ, TG, BF, NE, CM (pas de flux déclaré, ou site injoignable depuis
+GitHub) ; le SGG du Mali a un flux, muet depuis neuf mois. Aucun n'est ajouté :
+un journal officiel publie des textes déjà pris, des jours après, et ne serait
+de toute façon qu'une source de recoupement. Même constat pour MA, TN, DZ,
+KE (robots.txt l'interdit), NG et gazettes.africa ; la Government Gazette
+sud-africaine a un flux vivant, mais d'avis administratifs (recrutements,
+comptes bancaires), sans valeur de sûreté.
+
+---
+
+## L'essai de 72 h attaché à l'adresse — 20/11/2026
+
+Audit du 20/11/2026, prouvé sur l'émulateur : un profil créé sans
+`createdAt` (ou daté de 2099) lisait le cache sans limite, et un essai échu
+se rouvrait en supprimant son profil puis en le recréant. Les règles
+exigent désormais que tout profil non admin porte la date de
+`essais/{adresse}` (adresse du jeton, en minuscules), document créé une
+seule fois par son titulaire, daté du jour du serveur à un jour près, jamais
+réécrit ni effacé hors administrateur (qui peut l'effacer pour rouvrir un
+essai). `_ecrireProfil` (`web/js/firebase.js`) le crée au premier profil et
+reprend sa date ensuite ; un profil existant n'est jamais redaté. Un profil
+ancien sans date ne lit plus que si l'essai de son adresse court.
+
+**Limite connue** : une nouvelle adresse reste un nouvel essai (c'est le cas
+de tout essai gratuit sans carte), et un compte créé avant cette règle, sans
+document d'essai, peut en obtenir un neuf une fois en supprimant son profil.
+Même passe : `connexions_log` borné (cinq champs, nom ≤ 120 caractères ; une
+ligne de 900 Ko passait). 34 cas sur l'émulateur, dont 10 vus réussir
+l'attaque sur les anciennes règles.
+## Les mots entiers ratent les formes accordées — 20/11/2026
+
+`matchMot` compare des mots entiers : « attaque » ne reconnaissait ni
+« attaqués » ni « attaquent ». « Des hommes armés attaquent le poste de
+Djibo », « Deux soldats attaqués près de Kaya », « Attaques djihadistes dans
+le nord du Togo », « Une octogénaire massacrée » sortaient au niveau normal,
+comme toute la presse lusophone et hispanophone (« Ataque armado mata 12
+pessoas em Cabo Delgado »). Ajoutés : formes accordées et conjuguées en
+français, premiers mots portugais et espagnols (crit, élevé, sûreté), et
+les locutions figurées « ataque de nervos », « ataque cardíaco ».
+« abat », « abattu », « blessé » ne comptent qu'à côté d'un mot de sûreté
+(`HIGH_SELON_CONTEXTE`) : des arbres abattus ne sont pas un incident.
+
+**Ce changement fait monter des niveaux, c'est le but.** Mesure sur le
+cumul d'octobre et novembre (1 915 faits au-dessus du normal) : critiques
+306 → 322, élevés 533 → 541, un seul fait passe du normal au-dessus, aucun
+ne descend. Relus un par un : assassinats, attaques à main armée, Ménaka
+(54 corps), affrontements de Siguiri. Écartés après cette lecture :
+« enlevées » (« 16 000 tonnes de riz enlevées ») et « mortes » (« 110
+chèvres mortes »). Les pluriels de `CK_SEC` (« soldats », « militaires »)
+font aussi passer en élevé, dans les pays de `HIGH_BASE_CY`, une
+présentation au drapeau des soldats : même règle que « militaire » au
+singulier, déjà en place.
+
+Le cumul ne contient que des faits au-dessus du normal : il ne mesure pas
+ce qui monte depuis le normal. Le banc sur le cache réel du 20/11/2026
+(2 272 articles) l'a fait : « violences » et « tensions » au pluriel (et
+« violência », « tensão ») faisaient monter en élevé des articles de
+politique publique (« violences faites aux femmes », « Economic Tensions »),
+ils ont été retirés ; restent des montées réelles (« Violents affrontements
+FARDC-FRN », « neutralizado cidadão que matou esposa a facada »). `banc-lexique.yml` le mesure sur le cache
+réel à chaque PR qui touche la page (`scripts/exporter-cache.js`, compte de
+service), informatif.
+
+---
+
+## Débloquer sans secret — 22/11/2026
+
+Demande de YORO : « contourne les blocages et trouve des alternatives
+durables ». Trois blocages tenaient à un service tiers ou à un secret absent.
+
+- **Traduction.** Le passage horaire du 22/11/2026 à 8 h UTC a fait 766
+  requêtes en ligne pour **0 traduction** (729 échecs, 1 967 reportées) :
+  Google « gtx » et MyMemory ne répondent plus aux runners GitHub, et
+  `GEMINI_API_KEY` (PR #192) reste invisible pour Actions. Le workflow
+  `traduction-actus.yml` installe désormais **Argos Translate** (MIT, modèles
+  OPUS-MT, CPU, sans clé ni quota) : `scripts/traducteur-local.py`, piloté par
+  `scripts/lib/traducteur-local.js`. Paires en→fr, fr→en, pt→en, ar→en,
+  es→en ; pt/ar/es → fr passe par l'anglais ; une langue inconnue n'est pas
+  devinée. Après trois paquets refusés d'affilée, Google n'est plus appelé
+  du passage et rien n'est rejoué titre par titre. Qualité : traduction
+  automatique de titres, inférieure à Google, mais l'actu cesse d'être
+  masquée en anglais. Sans Python ou sans modèle, le job retombe sur les
+  services en ligne, comme avant. La collecte (budget de 3 min) n'installe
+  pas le traducteur local. **Mesuré au premier passage sur la branche
+  (22/11/2026, 10 h 47 UTC) : 0 → 672 traductions nouvelles** en 484 s, cache
+  réécrit ; le journal imprime désormais six titres critiques ou élevés avec
+  leur traduction, pour juger la qualité sur pièce.
+- **Flash sûreté.** Sans `WEBHOOK_ALERTES`, un flash part en commentaire du
+  ticket GitHub « Flash sûreté — changements de niveau » (créé au premier
+  flash, retrouvé par son titre) : GitHub envoie un e-mail au propriétaire à
+  chaque commentaire. Le webhook garde la priorité s'il est posé. Seul le
+  flash y va : ni bulletins quotidiens, ni couverture (ce serait du bruit).
+- **Déploiement Pages.** Deux publications sur trois jours (20/11, 21/11) ont
+  échoué en « No artifacts named github-pages » juste après le téléversement :
+  second essai automatique une minute plus tard.
+
+`traducteur-local.test.js` (5) et `flash-ticket.test.js` (5), vus échouer
+sur l'ancien code.
+- **Installation sans Play Store.** Le manifeste existait déjà ; le menu
+  « Plus » porte « Installer l'application » quand Chrome ou Edge propose
+  l'installation (`beforeinstallprompt`). Sans compte Google Play ni frais,
+  l'appli s'installe sur Android et sur ordinateur. Pas de service worker :
+  un cache hors ligne mal invalidé servirait des niveaux périmés.
+
+---
+
+## L'agent de recherche d'actus — 22/11/2026
+
+Demande de YORO : un agent autonome et sûr qui cherche des actus dans la base
+de l'appli et, si besoin, sur les moteurs de recherche, et insère dans la base
+ce qui est vérifié et absent. Précisions du même jour : l'agenda comme point de
+référence de la vie de chaque pays (colloques, concerts, séminaires, foires,
+sessions parlementaires, fermetures de voie, inaugurations, mises en service de
+routes et d'échangeurs), **les 54 pays** bien enrichis, et **aucune dépendance
+à Claude ni à un abonnement**.
+
+**Sans modèle de langue, exprès.** Tout est déterministe : recherche, filtre
+sur le registre, recoupement, cotation, dédoublonnage, dates. Une réponse est
+faite d'extraits cités avec leur lien, ou dit « introuvable ». Une couche de
+rédaction par un modèle (même local, gratuit) a été écartée : c'est elle qui
+inventerait. Rien à payer, aucun secret nouveau (le job utilise
+`FIREBASE_SERVICE_ACCOUNT`, déjà posé).
+
+**Architecture** (même schéma que les traductions partagées) : la page dépose
+une demande (`agent_demandes/{uid}_{jour}_{n}`, création seule ; les règles
+comptent cinq demandes par jour et par compte, vingt pour l'admin, sans
+compteur), le job `agent-recherche.yml` (toutes les 30 min, Playwright
+installé seulement s'il y a du travail) la sert et écrit
+`agent_reponses/{même clé}`, lue par son seul auteur. Fichiers :
+`web/js/agent-recherche.js` (partagé page / job / tests),
+`scripts/lib/agent-recherche.js` (logique pure), `scripts/agent-recherche.js`.
+
+**Moteurs, d'après leur robots.txt (lu le 22/11/2026)** : Bing Actualités
+(RSS) et l'API ReliefWeb sont interrogés ; **Google News, DuckDuckGo et Yahoo
+l'interdisent** et ne le sont pas — les contourner serait un arbitrage de
+l'éditeur. GDELT reste écarté (429 depuis les runners, voir plus haut). Le
+délai par domaine est dans `fetch-respectueux.js`.
+
+**Ce qui est cru** : seuls les articles d'un domaine du registre `SRCS` (hors
+relais et réseaux sociaux) ; le pays, le niveau et la catégorie sont décidés
+par la vraie page (`parseRSS` sur un flux synthétique), rien n'est
+réimplémenté. Le texte venu du web est nettoyé (balises, caractères invisibles
+et bidirectionnels), borné et échappé : une instruction cachée dans une page
+reste une donnée. Seules les adresses des moteurs sont demandées, jamais une
+page d'article.
+
+**Insertion** : un fait recoupé par deux domaines distincts et absent de la
+base entre dans `actus_agent` (origine `agent`, date, liens) ; le reste va en
+quarantaine (`actus_agent_quarantaine`), tranchée par l'admin dans
+l'assistant (« Revue de l'agent »), appliquée au passage suivant. **Un fait
+de l'agent ne fait jamais monter un niveau** (`getLiveAlertEvents` l'écarte) :
+ce qu'on cherche ne doit pas biaiser ce qu'on mesure. Un test l'exige.
+
+**Agenda des 54 pays** : à chaque passage horaire, deux pays — la Côte
+d'Ivoire toutes les 4 h, puis le pays cherché il y a le plus longtemps, le
+moins couvert à égalité (`tourneeAgenda`). Requêtes en français pour les pays
+francophones, en anglais (Bing en-GB) pour les autres : la page ne reconnaît
+les types d'événement qu'en français et en anglais. **Un événement n'entre
+que s'il porte une date écrite** (`dateAnnoncee` : « du 25 au 27 novembre »,
+« November 30 », « 3 de diciembre ») ; sans date, rien n'est deviné.
+`agenda_agent` est lu par `agendaComplet()` (module Agenda et assistant).
+Une source unique notée sous 70 envoie l'événement à l'analyste.
+
+**Lexique d'agenda élargi** (sessions parlementaires, fermetures de voie,
+mises en service et inaugurations d'ouvrages). Les formulations ambiguës sont
+lues **dans le titre seulement** (`EVENT_CORPS_EXCLUS`) : mesuré sur les
+cumuls d'octobre et novembre, au corps « session ordinaire » faisait d'un vote
+du Sénat un événement, et « mise en service du pont » d'un article sur le
+retard du pont de Rosso — deux actus que l'agenda aurait retirées du Flux.
+
+**Passage quotidien** : couverture des 54 pays (`couverturePays` : actus
+36 h et 7 jours, agenda à venir, sources capables d'alerter, muet ou hors
+alerte — un score de visibilité, **pas de danger**), veille des six pays les
+moins couverts, recoupement proposé des critiques et élevés à source unique,
+cohérence de la base (doublons, dates, hors sûreté, contradictions de pays ou
+de bilan), signaux faibles (familles d'événement en hausse sur 3 jours contre
+14), médias inconnus vus passer. Tout est dans `agent_rapport`, lu par l'admin.
+
+**Mesure** : la sonde (`AGENT_SONDE=1`, lancée sur chaque PR qui touche
+l'agent) interroge les moteurs depuis GitHub et n'écrit rien. Le bac à sable
+n'a pas de réseau : le rendement réel de Bing et de ReliefWeb ne se lit que
+dans ce journal.
+
+`scripts/test/agent-recherche.test.js` (17) et 16 cas sur l'émulateur dans
+`verifier-regles-firestore.js`.
+## Sans serveur : version hors ligne, sauvegarde chiffrée, collecte depuis un PC — 22/11/2026
+
+Demande de YORO : « je n'ai pas de serveur ». L'appli n'en a pas besoin
+(Pages + Firebase + Actions, tous gratuits) ; ce qui manquait, c'est de tenir
+quand l'un d'eux tombe. Guide pour l'éditeur : `docs/sans-serveur.md`.
+
+- **Version hors ligne** (`web/js/hors-ligne.js`, menu Plus, forfaits payants
+  et admin) : un fichier HTML autonome, scripts locaux recopiés, instantané
+  des actus et des fichiers de `FICHIERS_DONNEES`, police d'icônes en data URL
+  (la CSP du fichier, et seulement d'elle, reçoit `font-src data:`). En tête du
+  fichier, `installer()` ramène `Date` à l'instant de l'instantané (sinon tout
+  sort de la fenêtre de 36 h et le pays paraît calme) et sert les données
+  recopiées par `fetch()`. Bandeau permanent avec l'âge **réel**
+  (`vraiMaintenant`). `checkAuth` → `demarrerHorsLigne()` après le collecteur ;
+  `doCollect`, `trFetch` et `_traduireParLots` ne font rien hors ligne (les
+  traductions attendues gelaient le Flux plus de 15 s). Téléchargement direct,
+  jamais par `dlFile` (pas de panneau de partage : le fichier contient les
+  actus du compte).
+- **`signatureCode()` ignore les scripts `data-src`** : sans cela, le fichier
+  hors ligne aurait une autre signature et reclasserait tout à l'ouverture
+  (~14 ms par article). Les scripts recopiés et l'instantané portent
+  `data-src` ; la page servie n'en a aucun, sa signature ne change pas.
+- **Sauvegarde** : `sauvegarde-firebase.yml` (lundi 4 h 17 UTC) →
+  `scripts/sauvegarder-firestore.js`, chiffrée AES-256-GCM + RSA-OAEP par la
+  clé publique du compte de service (`scripts/lib/sauvegarde-chiffree.js`) :
+  le dépôt est public, l'artefact aussi. Sans `traductions`,
+  `traductions_demandes`, `bulletins_instantanes` (refaits par le job).
+  `scripts/restaurer-firestore.js` : lecture seule par défaut, `--appliquer`
+  exige `--collections`, ne supprime jamais.
+- **Collecte depuis un PC Windows** : `outils/pc/Lancer la collecte.bat` →
+  `collecte-locale.ps1`, même script que le job, repli sur
+  `sentiqs-235ce.web.app` si Pages ne répond pas. `compte-service.json` est
+  dans `.gitignore`.
+- **Mesuré** : fichier de 400 actus, 4,3 Mo, ouvert en `file://` sans réseau
+  dans Chromium (bureau et 390 px) : 0 erreur, Flux, tableau de bord, Alertes
+  et icônes rendus. **Non vérifié d'ici** : un vrai export depuis une session
+  payante sur la page publiée, la sauvegarde sur la vraie base (pas de réseau
+  vers Google), le `.bat` sur Windows.
+- **Version finale seule dans Git** (choix de YORO, 22/11/2026) : le rapport
+  du mois en cours (~24 Mo, réécrit chaque jour) faisait grossir le dépôt de
+  ~700 Mo par mois. `scripts/publier-rapport-release.js` (après l'index, avant
+  l'archive) le dépose dans la release `rapport-AAAA-MM` sous le nom
+  `Presentation-1-AAAA-MM.*`, pose `base` dans `index.json` et retire les
+  fichiers de l'arbre ; le mois clos, réécrit le 1er, revient dans le dépôt et
+  perd `base`. Une release en échec ne retire rien. `reconstruireIndex` garde
+  une entrée `base` sans fichiers locaux ; `rapportsAActualiser` la tient pour
+  publiée ; la page n'accepte comme `base` qu'une adresse de release du dépôt.
+  `scripts/test/rapport-release.test.js` (7).
+
+`scripts/test/sans-serveur.test.js` (9).
+
+---
+
+## Collecte toutes les 30 min pour de vrai, premières actus d'abord — 22/11/2026
+
+Demande de YORO : « le max d'actus, de meilleurs rendus, un délai de
+chargement très réduit ». Mesure d'abord, dans les journaux Actions : le cron
+`*/30` est étranglé par GitHub, les passages n° 1245 à 1252 sont espacés de
+**4 à 8 h**. Deux effets : au-delà de 6 h (`COLLECTE_PARTAGEE_LECTURE_MAX_MS`)
+chaque visiteur attendait 0 à 45 s puis collectait lui-même à travers les
+relais publics, devant un Flux vide ; et un flux RSS ne garde que ses N
+derniers articles, donc ce qui en sortait entre deux passages n'était jamais
+lu. Passage n° 1252 : 1 694 articles, cache de 685 Ko, 517/578 sources, 49/54
+pays frais (BW ER GW SC SL sans actu de moins de 12 h).
+
+- **Relance chaînée** (job `relance` de `collecte-planifiee.yml`) : chaque
+  passage attend que `COLLECTE_CADENCE_MIN` (30) se soient écoulées depuis son
+  début puis lance le suivant par `workflow_dispatch`. Le groupe de
+  concurrence ne garde qu'un passage en attente : cron et chaîne se fondent.
+  Arrêt : variable de dépôt `COLLECTE_CHAINEE = 0`.
+- **Commits bornés** : à 30 min, le cumul du mois (~1 Mo) serait commité 48
+  fois par jour. `web/historique` (état des alertes sortantes, sans lequel le
+  passage suivant réannoncerait le même changement), un fichier nouveau et un
+  rapport forcé partent tout de suite ; le reste au plus toutes les 3 h.
+- **Tête du cache** (`collecte_partagee/tete`, `selectionnerTete` dans
+  `web/js/cache-firestore.js`) : tout article au-dessus du normal, les trois
+  plus récents et le plus récent d'une source fiable de chaque pays, toute la
+  Côte d'Ivoire, les 150 plus récents. Niveaux d'alerte, pays muets et hors
+  alerte y sont identiques au cache complet ; seuls les comptes sont
+  partiels, la barre d'état le dit. Lue par un appareil qui n'a rien en cache
+  local, avant le cache complet.
+- **Cache périmé affiché** : au-delà de 6 h, il s'affiche (filtré par la
+  fenêtre de 36 h, âge dit dans la barre d'état) pendant que la collecte du
+  visiteur le complète, au lieu d'un écran vide. `_afficherArticlesProvisoires`
+  n'écrit ni IndexedDB ni `sentinel_lastCollectTs` : l'appareil ne se croit
+  pas à jour.
+- Pas de service worker (décision antérieure, niveaux périmés sans le dire).
+  Les images étaient déjà paresseuses, le Flux déjà paginé (40).
+
+**Non mesuré d'ici** (le bac à sable n'atteint ni Pages ni les sources) : la
+taille réelle de la tête, la cadence obtenue et le gain d'actus ; le journal
+du job les donne (« Tête du cache publiée : N articles, X Ko »).
+`scripts/test/chargement-rapide.test.js` (6, vus échouer sur l'ancien code).
+
+**La relance n'a jamais tourné avant le 24/11/2026.** Passages n° 1254 à 1258
+espacés de 6 h 20 à 12 h 30, job « Relancer le passage suivant » ignoré à
+chaque fois : sa condition `vars.COLLECTE_CHAINEE != '0'` est fausse quand la
+variable n'existe pas, car GitHub compare alors `null` et `'0'` en nombres
+(0 = 0). Écrire `(vars.X || 'oui') != '0'` pour toute variable facultative
+comparée à une valeur ; un test l'exige.
+
+**Les passages annexes étaient étranglés aussi (27/11/2026).** En 24 h, l'agent
+de recherche (cron toutes les 30 min) n'avait tourné que deux fois, la
+traduction (cron horaire) une fois, et les avis officiels comme l'agenda des
+jours fériés pas du tout depuis leur échec du 26/11. Le job `relance` les
+redemande : traduction et agent à chaque passage, juste après la collecte ;
+avis officiels et agenda une fois par jour, s'ils n'ont pas encore réussi ou
+ne sont pas en cours. Leurs crons restent le filet.
+`scripts/test/relance-annexes.test.js` (3).
+## Louis, l'agent de veille — 22/11/2026
+
+Demande de YORO : « Insère une bulle chat pour l'IA, le nom de l'agent IA est
+Louis. » L'assistant et l'agent de recherche web portent désormais ce nom
+partout : bouton de la barre du haut, menu « Plus » (« Demander à Louis »),
+accès rapide, titre de la fenêtre, premier message, FAQ (« Qui est Louis ? »).
+**Rien n'a changé dans ce qu'il répond** : extraits sourcés ou « introuvable »,
+aucun modèle de langue.
+
+- **Bulle flottante** (`#louisBulle`, bloc CSS « LOUIS, L'AGENT DE VEILLE ») :
+  bas à droite, au-dessus de la barre d'état sur bureau, ronde sur téléphone
+  (règle écrite deux fois). Masquée sur l'écran de connexion, quand une
+  fenêtre est ouverte et à l'impression. Bleu nuit et or, **aucune couleur de
+  gravité** : un test l'interdit, Louis n'alerte jamais. Le badge d'analyse IA
+  (`#ia-badge`) passe en bas à gauche pour ne pas la recouvrir.
+- **« Louis cherche… »** : `majBulleLouis` lit les recherches web en attente
+  (`_agentAttente`) ; une pastille les compte, puis la bulle dit « Louis a
+  répondu » si la réponse arrive fenêtre fermée (relecture toutes les 5 min).
+- Version hors ligne : la recherche web n'est pas proposée (`estHorsLigne`).
+- La FAQ dit maintenant qu'une recherche web transmet la question au serveur
+  de SentiqS (c'était vrai depuis l'agent, la phrase disait le contraire).
+
+`scripts/test/louis.test.js` (6).
+
+---
+
+## Contenu commun en fichiers statiques — 22/11/2026
+
+Audit de capacité (50 000 comptes, gratuit) : chaque ouverture relisait dans
+Firestore 300 faits de l'agent, 300 entrées d'agenda et les validations
+(~640 lectures pour un quota de 50 000 par jour). Décision déléguée par YORO :
+ces trois collections, communes à tous et sans donnée personnelle, sont
+exportées par le job (`scripts/exporter-statiques.js`, étape de
+`collecte-planifiee.yml`) en `web/agent/{actus,agenda,validations}.json`.
+La page les lit par `_lireFichierAgent` ; Firestore ne sert qu'en repli sur un
+**404** (avant le premier export) et à l'analyste pour ses propres validations.
+Les validations exportées n'ont jamais l'adresse de l'analyste (`par` =
+« analyste »). Le cache d'actus principal reste réservé aux comptes (verrou du
+13/11/2026). Sorties déterministes : aucun diff, aucun commit. Ne rebrancher
+aucune lecture par utilisateur sur une collection commune. Modèle :
+`node scripts/capacite-50000.js`, `docs/capacite-50000.md`.
+
+---
+
+## « Nous contacter » et pages légales complétées — 22/11/2026
+
+Demande de YORO : finaliser sans adresse e-mail professionnelle. Consigne :
+**aucune adresse personnelle sur le site**, rien d'inventé dans les pages
+légales.
+
+- **Formulaire** (`web/js/contact.js`, double export) : ouvert par le menu du
+  compte, l'écran de connexion (sans compte), la barre d'état et les adresses
+  `#contact` / `#contact=<objet>` (pages légales, accueil). Objets : question,
+  problème, facturation, droits d'accès / rectification / suppression,
+  retrait de contenus, autre. Anti-spam sans service tiers : champ piège,
+  délai de 3 s, trois liens au plus, caractères invisibles et
+  bidirectionnels retirés. Le message part dans Firestore
+  `messages_contact`, en création seule.
+- **Débit borné par la clé du document**, sans compteur ni serveur :
+  `{uid}_{jour}_{n}` avec n < 3 pour un compte, `anon_{jour}_{n}` avec
+  n < 40 pour tous les visiteurs sans compte réunis (emplacements tirés au
+  hasard). Les règles recalculent la clé et le jour du serveur.
+- **Lu par l'admin seul** (Paramètres & Administration > Messages de
+  contact, tout échappé, statut nouveau / en cours / traité, réponse par
+  `mailto:`), pastille sur le menu et notification une fois par onglet.
+- Remplace « Signaler un problème », qui rangeait la réclamation dans le
+  navigateur de son auteur (l'admin ne la voyait jamais) et l'affichait sans
+  l'échapper.
+- **Adresse personnelle retirée** de tout `web/` : pied de l'accueil, barre
+  d'état, messages de compte suspendu ou d'essai échu, métadonnées Excel,
+  paramètre `de=` de MyMemory. `contact.test.js` refuse son retour.
+- **Pages légales** : plus aucun « À COMPLÉTER », indexées, traduites en
+  entier (`langue-site.test.js`). Éditeur « en cours d'immatriculation »,
+  adresse postale communiquée sur demande. Voir `web/legal/README.md` pour
+  les choix à faire valider par l'éditeur.
+- Créer une adresse dédiée : `docs/adresse-pro.md` (l'éditeur seul peut le
+  faire, vérification par téléphone).
+
+Vérifié : `npm test` (1 092), règles sur émulateur (18 cas de plus, 79/79),
+`verifier-pages-hors-appli.js` (FR/EN), `verifier-accessibilite-interface.js`
+(0/0/0), fumée, envoi réel dans Chromium (Firestore intercepté : clé
+`anon_<jour>_<n>`, dix champs). Exports à la demande : seule la ligne « Contact » des métadonnées Excel change (lien du formulaire au lieu de l'adresse masquée).
+
+---
+
+## Mouvement et fluidité — 26/11/2026
+
+Demande de YORO : « scanne les compétences GitHub pour un site animé,
+dynamique, agréable et fluide ». Recensement (recherche GitHub, licence et
+fichiers lus un par un) : retenu **`design-motion-principles`**
+(kylezantos, MIT, Markdown seulement, aucun script), copié tel quel dans
+`.claude/skills/design-motion-principles/` avec `SOURCE.md`. Les skills
+officiels d'Anthropic (frontend-design, etc.) sont dans la PR #212 ;
+`ui-ux-pro-max` avait déjà servi le 14/11 (il embarque des scripts Python,
+non copié).
+
+Règle du skill appliquée : l'appli est un tableau de bord consulté à haute
+fréquence (retenue, moins de 300 ms), l'accueil une page marketing (plus
+expressif, une fois par visite). Bloc CSS « MOUVEMENT ET FLUIDITÉ » (avant
+« MOBILE : LE CONTENU D'ABORD ») et fonctions à côté de `renderFeedDebounced` :
+
+- **une actu s'anime à sa première apparition dans la session seulement**
+  (`animerEntreeCartes`, `_cartesVues`, dix au plus, jamais hors écran) : un
+  filtre ou un cycle de collecte ne rejoue rien. Mesuré : 5 cartes animées
+  sur 40 rendues au premier affichage (celles qui sont à l'écran) ;
+- **images des sources en fondu** à la fin du chargement : `html.mvt-images`
+  n'est posé qu'APRÈS l'écouteur `load` et le marquage des images déjà
+  chargées, sinon une image resterait à opacité nulle (un test l'exige) ;
+- **cartes fantômes** pendant une collecte à vide (`squelettesFluxHtml`), au
+  lieu de « Cliquez sur Actualiser » ; la fin de `doCollect` les retire même
+  si rien n'est rapporté ;
+- bouton pressé `scale:.97` (propriété `scale`, qui se compose avec un
+  transform existant), sélecteurs en `:where()` pour ne jamais écraser une
+  transition déjà réglée ;
+- **rien au clavier** (`html.nav-clavier`) et **garde globale**
+  `prefers-reduced-motion` (durées à 0,01 ms, l'état final reste).
+
+Accueil : `.rv` passe à une courbe ease-out avec léger flou qui se dissipe,
+et les cartes des grilles (étapes, chiffres, forfaits) suivent décalées de
+70 ms. Le contrôle des pages hors appli mesure en mouvement réduit : l'état
+final.
+
+Pas touché : niveaux, couleurs de gravité (un test l'interdit dans le bloc),
+générateurs de documents. `scripts/test/mouvement.test.js` (8, vus échouer
+sur l'ancien code).
+
+---
+
+## Cohérence des données : un fait, une fois — 26/11/2026
+
+Demande de YORO : « auditer et réviser l'appli pour établir une cohérence entre
+les données afin d'éviter les doublons et répétitions dans les rapports ».
+Mesuré sur le cumul de novembre (1 647 faits) et sur 36 h de collecte :
+
+- **Même source qui se republie** : `dedupliquerArticles` ignorait toute paire
+  de même source (`primary`) ; 19 paires en 36 h restaient en double. Elles se
+  replient désormais sur **adresse identique ou titre identique** seulement
+  (jamais sur une ressemblance), et **sans devenir « recoupées »** : une
+  source ne se corrobore pas elle-même.
+- **Même article d'un pays à l'autre** dans la Présentation 1 :
+  `retirerDoublonsEntrePays` (`faits-grsci.js`, appelée par le job après
+  `reattribuer`) garde le fait une fois — Côte d'Ivoire d'abord, sinon premier
+  code — avec la meilleure cotation et le niveau le plus grave. Novembre :
+  3 retraits (HCR Bénin/Niger, Brigade spéciale Mali/Burkina, condoléances
+  Tinubu). Octobre : 0. Les paires seulement *voisines* (34 mesurées) ne sont
+  pas touchées : un fait effacé coûte plus qu'un doublon.
+- **Non corrigé, décision à prendre** : les analyses de la Présentation 1
+  répètent des repères identiques (1 279 fiches, **49 textes distincts**, le
+  plus fréquent 264 fois). Les réduire retire en partie ce que YORO a demandé
+  le 24/11 (« une analyse après chaque actu ») : à arbitrer.
+
+`scripts/test/doublons-rapports.test.js` (7 ; les deux tests de la collecte
+vus échouer sur l'ancien code).
+
+---
+
+## La forme double la couleur du niveau — 26/11/2026
+
+Audit des couleurs demandé par YORO (comparaison avec les sites de renom).
+Simulation de daltonisme (Machado 2009) et distance de couleur ΔE sur les cinq
+niveaux et l'or de marque (`--sig`) :
+
+- **thème clair, deutéranopie** : marron/rouge ΔE **2,7**, orange/marron 9,4 ;
+- **thème sombre (le défaut)** : marron `#D9A85C` et or de marque `#E6BA6E`
+  ΔE **6,7 même en vision normale** ; vert/or 6,5 en protanopie.
+
+Correction posée sans toucher une couleur de gravité : `glypheNiveau(n)` dessine
+un disque dont le remplissage monte avec la gravité (0 / 25 / 50 / 75 / 100 %,
+`NIV[k].f`, CSS `.niv-g`, `currentColor`). Affiché dans la légende, la tuile pays
+du cartogramme, la pastille de niveau des cartes d'actu, l'en-tête de fiche
+pays et la fiche d'alerte. Les exports lisent `col`/`label` : inchangés.
+
+**Or de marque du thème sombre : gardé à `#E6BA6E`, décision du 26/11/2026**
+(YORO : « décide »). Recherche sur une grille teinte 34-52° × saturation
+35-100 % × clarté 60-90 % : seules des teintes crème (clarté ≥ 88 %, pire ΔE
+12,5 contre les niveaux sous les trois daltonismes) s'écartent assez du jaune,
+de l'orange et du marron, et elles se confondent alors avec le texte `--t`. Les
+niveaux occupent déjà tout l'espace des jaunes-bruns : un or franc ne peut pas
+s'en éloigner. Le doublon forme + libellé suffit, et la marque ne porte jamais
+un niveau à elle seule. À rouvrir seulement si la marque change de teinte.
+
+`scripts/test/glyphe-niveau.test.js` (4, vus échouer sur l'ancien code).
+
+---
+
+## Le thème clair rejoint le bleu nuit — 26/11/2026
+
+Demande de YORO (« tu choisis quelle palette ? » puis « Ok ») : le sombre est le
+défaut depuis le 20/10/2026 (bleu nuit + or), mais le clair était resté en
+encre/graphite et bronze, un second produit visuellement. Même famille
+désormais : chrome (`--ink`, `--nav-bg`) en `#050E24`, action `--b` et titres
+`--n` en bleu nuit, neutres bleutés (`--sf`, `--page-bg`, `--bd`, `--t`, `--t2`,
+`--gr`, `--lg`), or clair `#E6BA6E` sur le chrome (surcharge locale de `--sig`
+dans `.tb,.nav-wrap`), et `--sig` en texte sur fond clair assombri à `#8A5E14`.
+
+**Les cinq couleurs de gravité ne bougent pas** (un test les fige). La mesure a
+trouvé au passage un défaut du clair que personne ne voyait, le sombre étant le
+défaut : « Panorama » en bronze `#A97425` à 3,76:1. Il est corrigé par le jeton.
+`THEME_CLAIR=1 node scripts/verifier-accessibilite-interface.js` mesure le clair
+(la CI ne mesure que le sombre) : 1 → 0 texte sous AA. Les documents exportés
+gardent leur bronze codé en dur. `scripts/test/theme-clair-bleu-nuit.test.js`
+(3, 2 vus échouer sur l'ancien code).
+
+**Le noir devient bleu nuit (26/11/2026, suite).** YORO : « remplace le noir par
+un bleu nuit adapté ». Le chrome (`--ink` `#0B1C3F`, `--ink-2` `#102853`,
+`--ink-line` `#274680`, `--nav-bg`) et le dégradé de la barre du haut ne sont
+plus quasi noirs ; l'accueil, `en.html`, les fiches pays et leur gabarit
+passent de `#05080B` / `#101A22` à `#071431` / `#0F2450` (`--panel-b` `#16295A` :
+`#1C3466` mettait `--ink4` à 4,25:1, repéré par `pages-hors-appli.test.js`).
+Les documents exportés gardent leurs couleurs codées en dur. Mesuré : contraste
+0 sous AA en sombre, en clair, sur l'accueil, les fiches et les pages légales.
+
+---
+
+## Tri du tableau des Alertes et chronologie 30 jours — 27/11/2026
+
+Repris du prototype SentiqS-2, à la demande de YORO.
+
+- **Tri par colonne** (`trierScoresTableau`, `trierTableauAlertes`) : pays,
+  capitale, niveau (par gravité, jamais alphabétique), score, incidents, MAJ
+  (un pays sans actu captée est le plus ancien). Égalité : score, puis nom.
+  Défaut : score décroissant. Le tri ne s'applique qu'au rendu, sur une copie :
+  l'ordre de `scores` utilisé ailleurs ne change pas. En-têtes en `<button>`,
+  `aria-sort`. Les deux colonnes de mesures ne se trient pas.
+- **Chronologie 30 jours** dans la fiche pays (`chronologie30Jours`,
+  `remplirChronologiePays`) : niveau jour par jour lu dans l'archive
+  (`serie.json`), un jour sans relevé reste vide (jamais comblé), changements
+  datés y compris le premier jour de la fenêtre ; faits critiques et élevés de
+  `ALL`, `HISTORIQUE` et des cumuls du mois, une adresse une fois. **Ne lit ni
+  n'écrit le niveau** : un test interdit `calcAlertScore` dans le bloc.
+  Affichée d'abord, traduite ensuite (`preTraduireRapport` bloque hors ligne).
+- La chronologie montre les faits tels que `classify` les a classés : elle
+  rend visibles ses faux positifs (« Piqûre de scorpion… attaque » critique),
+  elle ne les crée pas.
+
+`scripts/test/tri-chronologie.test.js` (11).
+
+## Présentation 1 : analyse sans intitulé, plus de texte, filtres — 25/11/2026
+
+Demande de YORO : « Fait l'analyse en dessous de l'actu sans indiquer
+analyse. Donner plus de texte dans l'actu. Revise Présentation 1 avec des
+filtres pays, régional d'un pays, région ouest ou est Afrique… »
+
+- **Sans intitulé.** Fiche : plus de « Analyse : » ; le paragraphe suit la
+  citation. Fait rédigé : plus de « Contexte », « Ce que rapportent les
+  sources », « Analyse sûreté », « Implications : » ; le texte coule (contexte
+  en gris, citations en italique, lecture + implications, « À surveiller »).
+  PowerPoint, Word, donc PDF. Rapport de novembre régénéré : 77 → 78 pages,
+  XML valide, 0 « Analyse : » (107 avant).
+- **Plus de texte.** Le job lit la page de chaque actu du rapport
+  (`photos-grsci.lireDebuts`, `scripts/lib/texte-article.js`) et en garde le
+  DÉBUT : premiers paragraphes de `<article>`, au plus 650 caractères, coupés
+  en fin de phrase, sans menu, date, légende ni « Lire aussi ». Gardé dans le
+  cumul (`texte`, `texteFr` traduit), une page lue une fois par mois ; son
+  og:image évite une seconde lecture pour la photo. C'est une courte citation
+  attribuée avec le lien, **jamais l'article** ; un texte étranger non
+  traduit n'est pas cité. La fiche cite jusqu'à 650 caractères (420 avant) et
+  un second média (280). **Non mesuré d'ici** (pas de réseau) : le taux de
+  pages lisibles ; le journal du job le dit (« N pages d'article lues »).
+- **Le cumul couvre les 54 pays** (relevé seulement ; traduction et rapport
+  mensuel restent CI + 9). `faitsMoisPays` y verse `titreFr`/`resumeFr` tirés
+  de `a.tr.fr`.
+- **Filtres** (`web/js/presentation-perimetre.js`, double export) : un pays
+  et une zone (15 pays découpés : CI par districts et régions, BF, ML, NE, NG,
+  GH, TG, BJ, GN, SN, LR, CM, TD, CD, MZ), ou une région (5 régions de l'UA,
+  qui couvrent les 54 pays une fois, plus AES, Sahel, Golfe de Guinée,
+  CEDEAO sans l'AES, UEMOA, Grands Lacs, Corne, Maghreb) avec un pays mis en
+  tête ; rubriques, cotation, 7/14 jours, 5/10/20 actus. Une zone se
+  reconnaît par une localité en mot entier ; les noms ambigus (« =Man »,
+  « =Kong », « =Plateau ») exigent leur majuscule, et la ville notée par la
+  page ne compte que pour un nom sans homonyme (elle notait « Man » pour un
+  article sur l'Allemagne). Un fait sans localité n'est jamais rangé : le
+  rapport dit combien sont écartés. Un pays sans fait est nommé (« Sans fait
+  retenu sur la période »), jamais montré comme calme.
+- **Composé dans le navigateur** (Rapports › « Composer une Présentation 1
+  sur mesure ») avec le MÊME générateur : `web/js/presentation-1.js` est
+  construit par `node scripts/construire-presentation-web.js` depuis
+  `scripts/lib/*` (sigle retiré du fichier servi) ; un test refuse un fichier
+  périmé. Images du modèle copiées dans `web/assets/presentation-1/` (un test
+  les compare). Le générateur reçoit `donnees.perimetre` ; sans lui, le
+  rapport du job est inchangé (`perimetreModele`). PDF = page imprimable
+  16:9 (le PDF mensuel reste la conversion LibreOffice du job). Photos : si
+  Paramètres › Affichage l'autorise et si la source permet la copie. Le
+  document reste en français ; l'écran suit FR/EN.
+
+`presentation-texte.test.js` (6), `presentation-filtres.test.js` (10). Banc
+Chromium : CI › Nord (2 actus, 16 sans localité) et Afrique de l'Ouest
+(CI en tête, 70 actus, 4 pays sans fait faute de cumul avant ce jour),
+PowerPoint, Word et impression générés, 0 erreur JS.
+
+---
+
+## Présentation 1 à la demande, rubrique « Faits divers » — 27/11/2026
+
+YORO : « Trop de confusion dans presentation1, une piqure de scorpion est
+placé en politique. Ne pas faire presentation 1 automatique, mais plutot a la
+demande. Offrir le choix des periodes, des pays, zones geographique... », puis
+« affine pour la qualité des actu réelle ».
+
+- **Plus aucune génération automatique.** Le job ne réécrit plus le rapport
+  du mois chaque jour : `rapportsAActualiser` n'est plus appelée,
+  `aEcrire` n'est rempli que par le lancement manuel (`rapport_mensuel`,
+  `GRSCI_FORCER=1`), pour le mois en cours ou celui de `mois_rapport`
+  (`RAPPORT_MOIS`). Le cumul des faits, lui, continue chaque passage : c'est
+  la matière du composeur. Un test refuse le retour de l'appel.
+- **Composeur** (module Rapports, en tête de la carte « Présentation 1 et
+  bulletins pays ») : un mois, 7 ou 14 derniers jours, un jour, une plage
+  libre (`p1Bornes`), sur un pays, une zone ou une région. Une période sur
+  deux mois lit les deux cumuls (`p1CumulPeriode`, `moisDeLaPeriode`) ;
+  `composer` reçoit `debut` et écarte aussi ce qui suit la fin (`finMs`). Une
+  journée s'écrit « Journée du … » en couverture. Mesuré sur la Côte
+  d'Ivoire : plage du 25/10 au 05/11 = 33 faits d'octobre + 10 de novembre.
+- **La catégorie se lit dans le titre** (`categorieActu`, avant
+  `estFormatEditorial` dans `classify`) : racines distinctes du titre ×3, le
+  corps seulement si le titre ne dit rien (plafonné à 2), égalité tranchée par
+  sécurité > politique > humanitaire > divers > économique. Les familles
+  d'incident (CK_CRIT) du titre poussent la sécurité sauf dans un fait divers
+  (`FAIT_DIVERS_RE` : accident, noyade, bilan routier…). Nouvelle catégorie
+  **`divers`** (filtre du Flux, Recherche, Synthèse, panorama ; rubrique
+  « IV - Divers » de la Présentation 1). Sans aucun mot : catégorie de la
+  source si elle est économique ou humanitaire, sinon divers — un média
+  généraliste ne fait plus « politique » par défaut.
+- **Deux plafonds de niveau, explicites** (`plafond` dans le retour de
+  `classify`) : une attaque animale (`estAttaqueAnimale`, sauf agresseur
+  humain dans le titre) plafonne à modéré ; un article de vie pratique
+  (`VIE_PRATIQUE_RE`) redescend au normal. « exécution budgétaire »,
+  « la route tue », MVP/Road to BAL/Ligue 1-2 rejoignent les gardes
+  existantes. Aucun niveau ne monte.
+- **Mesuré** sur des faits étiquetés à la main : catégorie juste 49 → 92 sur
+  100 (lot d'ajustement), 44 → 75 sur 80 (lot témoin, tenu à part). Sur les
+  2 384 faits des cumuls d'octobre et novembre : 20 niveaux changent, tous à
+  la baisse et relus (vie pratique, sport, exécution budgétaire, scorpion,
+  abeilles). Restent : la lutte sénégalaise non reconnue comme sport, quelques
+  faits politiques rangés en divers.
+- **Cumuls reclassés** (`scripts/reclasser-cumul.js`, appelé aussi par le
+  job) : la catégorie suit toujours la vraie `classify` ; le niveau ne change
+  que par un plafond explicite ou pour le sport et la culture — rejouer le
+  niveau sur un chapô tronqué en déplaçait ~150. `faitsDuMois` écarte un fait
+  sorti du radar (`estSortiDuRadar`).
+- **L'analyse sous l'actu** (`reperes-surete.js`) a une famille `animal` en
+  tête : une piqûre ou une morsure recevait « menace armée sur les axes » par
+  le mot « attaque ». Sautée si le titre nomme un agresseur humain.
+  « Hippodrome », « Éléphants » et « Lions » (équipes) ne comptent pas.
+  2 analyses changent sur les 2 384 faits.
+- `construire-presentation-web.js` embarque `web/js/reperes-surete.js`
+  (`MODULES_WEB`) : le générateur servi était cassé depuis que la rédaction
+  le requiert.
+
+- **Le sport sort du rapport, sauf impact avéré sur la sûreté** (YORO, même
+  jour). `estSportSansImpact` (`hors-surete.js`, lu par `estSortiDuRadar`) :
+  un fait sportif (catégorie ou vocabulaire du titre) ne reste que si son titre
+  dit une atteinte, une violence collective ou une mesure des autorités
+  (morts, affrontements, combat interdit, dispositif de sécurité). La garde
+  générale ne suffisait pas : « frappe fort », « à l'assaut » y passaient.
+  « JOJ » seul n'est pas du sport (grève suspendue « pour les JOJ », dispositif
+  de sécurité des Jeux). Cumuls d'octobre et novembre : 38 faits sportifs
+  passaient, **30 sortent, 8 restent** (convoi du lutteur Siguil, supporters de
+  Fass Mbao, combat interdit par le préfet, alerte de la CNDH…).
+
+Tests : `categorie-actus.test.js` (13), `reclasser-cumul.test.js` (3),
+`presentation-periode.test.js` (7), `sport-impact.test.js` (3).
+
+---
+
+## « Pas à jour », et les rapports à la demande relus — 27/11/2026
+
+Signalement de YORO : « Pas à jour et les rendus des rapports sont
+inexploitables ». Le déploiement avait réussi ; ce qui était périmé, c'était
+ce que l'appareil gardait.
+
+- **Une page ouverte ne se rechargeait jamais.** Un onglet laissé ouvert ou
+  l'application installée gardaient l'ancien code. Le déploiement écrit
+  désormais `web/version.json` (`scripts/ecrire-version.js`, sur Pages ET sur
+  Firebase), avec la signature de la page calculée par
+  `scripts/lib/signature-page.js`, le même FNV-1a que `signatureCode()`. La
+  page le relit 60 s après l'ouverture, toutes les 30 min et au retour sur
+  l'onglet (`verifierNouvelleVersion`). Si la signature diffère, elle affiche
+  un bandeau « Une nouvelle version de SentiqS est en ligne · Recharger ». Le
+  test de fumée exige que les deux signatures coïncident ; s'il échoue, le
+  bandeau s'affichera en permanence.
+- **Au retour sur l'onglet**, la page relit d'abord le cache partagé, que la
+  collecte publie toutes les 30 min. Avant, elle lançait une collecte par le
+  navigateur, à travers des relais publics saturés.
+- **L'heure des actus est affichée** dans la barre du haut (sauf sur un écran
+  de moins de 480 px) et dans la barre d'état (« Actus de 17:44 »). Au-delà de
+  deux heures, elle passe en gras souligné, sans couleur d'alerte.
+- **La Présentation 1 publiée pour novembre** a été générée le 27/11 à 0 h 19
+  UTC, avant le correctif des catégories (le scorpion y est classé en
+  Politique). Elle n'est plus réécrite automatiquement : il faut la relancer
+  à la main, après avoir demandé à YORO l'identité d'envoi.
+
+**Composeur, mesuré sur les cumuls réels** (CI novembre, Afrique de l'Ouest
+sur 7 jours, CI le 26/11, Mali en octobre ; PowerPoint, Word et PDF lus en
+images) :
+
+- **Les titres étrangers sans langue notée passaient.** `langueTexte`
+  (`faits-grsci.js`) reconnaît l'anglais, le portugais, l'espagnol et l'arabe
+  quand cet alphabet domine. `faitEnFrancais` écarte alors le fait non
+  traduit, et `rediger` ne cite pas un extrait étranger. L'aperçu du composeur
+  dit combien de faits sont écartés (`faitsNonTraduits`). Sur la région
+  Ouest, en 7 jours, on passe de 136 à 124 actus et d'environ 100 mots-outils
+  anglais à 0. Mesure sur les 1 783 titres français du cumul de novembre :
+  3 signalés, tous réellement étrangers. Le job traduit désormais les titres
+  des 54 pays du cumul (toujours 120 au plus par passage).
+- **Les avis administratifs étaient classés « élevé »** (« AVIS à
+  manifestation d'intérêt », appels d'offres, recrutements de consultant).
+  Le thème `avis_administratif` de `hors-surete.js` les retire. « manifestation
+  d'intérêt » est une locution neutre, car « manifest » fait partie de la
+  garde. Sur octobre et novembre, 9 avis étaient concernés, tous réels.
+- **Les mentions ajoutées par les flux** (« The post … appeared first on … »
+  de WordPress, en-tête ReliefWeb « Please refer to the attached file ») sont
+  retirées des extraits (`sansMentionsDeFlux`).
+
+**Non corrigé, constaté** : les analyses génériques répétées (décision du
+26/11), la place vide des pages de fiches, et quelques faits sans lien avec
+le pays (« Mariages précoces » ONU rangé sous CI Politique).
+
+`scripts/test/version-rapports-27-11.test.js` (10 tests, tous vus échouer sur
+l'ancien code).

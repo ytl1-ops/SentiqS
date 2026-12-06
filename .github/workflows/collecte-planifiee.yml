@@ -2,7 +2,7 @@ name: Collecte planifiée (cache partagé)
 
 # Déclenche une collecte RSS réelle toutes les ~30 minutes via un navigateur
 # headless pointé sur l'application déployée, et publie le résultat dans le
-# cache partagé Supabase (collecte_partagee) — voir scripts/collecte-planifiee.js
+# cache partagé Firestore (collecte_partagee) — voir scripts/collecte-planifiee.js
 # et checkCollectorSession() dans web/SentiqS_Web.html.
 #
 # Objectif : garder ce cache quasi toujours frais, INDÉPENDAMMENT du trafic
@@ -27,9 +27,13 @@ on:
   workflow_dispatch:
     inputs:
       rapport_mensuel:
-        description: "Réécrire tout de suite la Présentation 1 (rapport mensuel de sûreté) du mois (sinon : premier passage de chaque jour)"
+        description: "Écrire la Présentation 1 (rapport mensuel de sûreté) du mois. Elle ne s'écrit plus d'elle-même depuis le 27/11/2026 : à la demande seulement (ou composée dans le module Rapports)."
         type: boolean
         default: false
+      mois_rapport:
+        description: "Mois du rapport (AAAA-MM). Vide : le mois en cours."
+        type: string
+        default: ''
       identite_envoi:
         description: "Identité d'envoi du rapport (nom de l'organisation). Vide : SentiqS par défaut. Retenue pour le mois."
         type: string
@@ -62,7 +66,10 @@ jobs:
     # (borne a 8 min) + archive + marge. A 20, le passage n° 1143 (27/10/2026)
     # a ete tue pendant l'installation de LibreOffice, avant le commit : le
     # rapport regenere n'a jamais ete publie.
-    timeout-minutes: 30
+    # 36 depuis le 20/11/2026 : la collecte a desormais sa propre garde (20 min,
+    # etape « Lancer la collecte planifiee ») ; il reste au moins 12 min au PDF,
+    # a l'index et au commit de l'archive meme quand elle la depasse.
+    timeout-minutes: 36
     permissions:
       # Ecriture necessaire au seul commit de l'archive des niveaux
       # (web/historique/). Le reste du job ne touche pas au depot.
@@ -95,6 +102,29 @@ jobs:
         run: |
           npm install playwright@1 pptxgenjs@3.12.0 docx@8.5.0
           npx playwright install --with-deps chromium
+
+      # Traducteur hors ligne (25/11/2026) : la collecte traduit elle-même
+      # les actus nouvelles avec les modèles OPUS-MT (CTranslate2, sans clé ni
+      # quota), au lieu de les laisser masquées en anglais jusqu'au passage de
+      # traduction suivant (cadence réelle : 6 à 12 h). Modèles relus dans le
+      # cache rempli par traduction-actus.yml (restauration seule : ce job ne
+      # l'écrit pas). Un échec ici ne bloque rien : services en ligne seuls.
+      - uses: actions/setup-python@v5
+        continue-on-error: true
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/traducteur-local.requirements.txt
+      - name: Restaurer les modèles de traduction
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ~/.local/share/argos-translate
+          key: argos-modeles-${{ runner.os }}-v1-${{ hashFiles('scripts/traducteur-local.py') }}
+          restore-keys: argos-modeles-${{ runner.os }}-v1-
+      - name: Installer le traducteur hors ligne
+        continue-on-error: true
+        run: pip install -r scripts/traducteur-local.requirements.txt
 
       # Echeance absolue du passage, lue par scripts/collecte-planifiee.js :
       # si l'installation a ete lente, la fenetre de collecte se raccourcit
@@ -133,25 +163,27 @@ jobs:
             sante-collecte-
 
       - name: Lancer la collecte planifiée
+        # Garde propre a l'etape (20/11/2026). Une etape qui depasse sa garde
+        # ECHOUE, elle n'annule pas le job : les etapes suivantes en
+        # !cancelled() (PDF, index, archive, bulletins) s'executent quand
+        # meme. Passages 1239 a 1243 : la garde du job a annule le tout, et
+        # l'archive comme les bulletins publics sont restes figes au 18/11.
+        timeout-minutes: 20
         env:
           GRSCI_FORCER: ${{ inputs.rapport_mensuel && '1' || '' }}
           RAPPORT_IDENTITE: ${{ inputs.identite_envoi }}
           RAPPORT_SIGNATURE: ${{ inputs.signature_envoi }}
           RAPPORT_LOGO: ${{ inputs.logo_envoi }}
-          # Firebase Hosting retire (voir suppression du workflow
-          # firebase-hosting-deploy.yml) — GitHub Pages est desormais
-          # l'unique hebergement reellement mis a jour a chaque push.
-          # L'ancienne cible sentinel-surete.web.app ne recoit plus aucun
-          # deploiement depuis ce changement et aurait fini par servir une
-          # version figee/perimee de l'app a ce job planifie.
-          SENTINEL_URL: https://ytl1-ops.github.io/SentiqS/SentiqS_Web.html
-          # Jeton de publication vers la fonction Edge publier-collecte.
-          # Optionnel tant que la migration de verrouillage n'est pas
-          # appliquee : sans lui, le job publie par ecriture directe et le
-          # signale dans ses journaux. A definir dans Settings > Secrets and
-          # variables > Actions, avec la MEME valeur que le secret de la
-          # fonction Edge.
-          COLLECTEUR_JETON: ${{ secrets.COLLECTEUR_JETON }}
+          RAPPORT_MOIS: ${{ inputs.mois_rapport }}
+          # Cible : le miroir Firebase Hosting (sentiqs-235ce), publié par le
+          # job « firebase » de gh-pages-deploy.yml à chaque push et à chaque
+          # archive. Le 24/11/2026 vers 19 h 30 UTC le dépôt est passé en
+          # privé : GitHub Pages ne sert plus rien (« There isn't a GitHub
+          # Pages site here »), la page ne chargeait plus, la session
+          # collecteur ne s'ouvrait jamais (« waitForFunction: Timeout ») et
+          # 46 passages d'affilée ont échoué, cache figé au 24/11 19 h 18.
+          # Firebase sert la même page, quel que soit l'état de Pages.
+          SENTINEL_URL: https://sentiqs-235ce.web.app/SentiqS_Web.html
           # Canal d'alerte sortant : URL d'un webhook entrant Slack, d'un
           # connecteur Teams, ou de n'importe quel relais acceptant
           # {"text": "..."}. OPTIONNEL — sans lui, le job calcule quand meme
@@ -161,11 +193,17 @@ jobs:
           # Actions. Ne jamais l'ecrire dans le depot : une URL de webhook
           # est une capacite d'ecriture sur le canal, pas une simple adresse.
           WEBHOOK_ALERTES: ${{ secrets.WEBHOOK_ALERTES }}
-          # Compte de service Firebase (JSON du projet sentiqs-235ce) : des qu'il
-          # est pose, le cache d'actus partage est publie sur Firestore au lieu
-          # de Supabase (quota de transfert depasse le 27/10/2026). Voir
+          # Repli sans secret (22/11/2026) : sans webhook, le flash part en
+          # commentaire du ticket « Flash sûreté » (GitHub prévient le
+          # propriétaire par e-mail). Le job a déjà issues: write.
+          GITHUB_TOKEN: ${{ github.token }}
+          # Compte de service Firebase (JSON du projet sentiqs-235ce) : seule
+          # destination du cache d'actus et de l'agenda depuis le 15/11/2026
+          # (Supabase retire). Sans lui la publication echoue. Voir
           # FIREBASE.md. Jamais ecrit dans le depot.
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          # Facultatif : relève le quota gratuit de MyMemory (voir traduction-job.js).
+          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
         run: node scripts/collecte-planifiee.js
 
       - name: Sauvegarder la mémoire inter-runs de collecte
@@ -194,8 +232,8 @@ jobs:
       - name: PDF du rapport mensuel de sûreté
         # Le PDF est le PowerPoint du mois converti par LibreOffice : mêmes
         # pages, mêmes couleurs. Seulement quand le PDF manque ou que le PowerPoint
-        # vient d'être réécrit (premier passage de chaque jour : le rapport du
-        # mois est tenu à jour sur sa période), pour ne pas installer
+        # vient d'être réécrit (à la demande seulement depuis le 27/11/2026 : un
+        # passage ordinaire n'écrit plus de PowerPoint), pour ne pas installer
         # LibreOffice à chaque passage. Un échec ne fait pas échouer la
         # collecte : le PowerPoint et le Word sont déjà écrits.
         # !cancelled() et non success() : le 28/10/2026 la publication du cache
@@ -216,7 +254,6 @@ jobs:
             if [ ! -f "${f%.pptx}.pdf" ] || [ -n "$(git status --porcelain -- "$f")" ]; then
               sudo apt-get install -y --no-install-recommends libreoffice-impress fonts-liberation >/dev/null
               soffice --headless --convert-to pdf "$f" >/dev/null
-              cp "${f%.pptx}.pdf" dernier.pdf
             fi
           done
 
@@ -226,6 +263,28 @@ jobs:
         # !cancelled() : voir l'etape du PDF (publication Supabase refusee le 28/10).
         if: ${{ !cancelled() }}
         run: node scripts/indexer-rapports-grsci.js
+
+      - name: Rapport du mois en cours dans sa release
+        # Choix de YORO du 22/11/2026 (« version finale seule dans Git ») : le
+        # rapport du mois en cours (~24 Mo) était recommité chaque jour et
+        # chaque version restait dans l'historique, ~700 Mo par mois. Il est
+        # désormais déposé dans la release rapport-AAAA-MM (remplacé chaque
+        # jour, sans historique) et retiré de l'arbre ; seule la version finale
+        # d'un mois clos est commitée. En cas d'échec les fichiers restent et
+        # sont commités comme avant (scripts/publier-rapport-release.js).
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/publier-rapport-release.js
+
+      - name: Fichiers statiques de l'agent (faits, agenda, validations)
+        # Contenu commun lu par tous les comptes, servi sans lecture Firestore
+        # (audit de capacité du 22/11/2026). Voir scripts/lib/exporter-statiques.js.
+        if: ${{ !cancelled() }}
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/exporter-statiques.js
 
       - name: Archiver l'instantané du jour
         # Un instantané par jour, écrit par le premier passage (voir
@@ -242,15 +301,38 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GRSCI_FORCER: ${{ inputs.rapport_mensuel && '1' || '' }}
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain web/historique web/bulletins web/rapports)" ]; then
+          if [ -z "$(git status --porcelain --untracked-files=all web/historique web/bulletins web/rapports web/agent)" ]; then
             echo "Rien de neuf dans l'archive — journée déjà couverte."
             exit 0
+          fi
+          # Cadence de 30 min (22/11/2026, voir le job « relance ») : sans
+          # garde, le cumul du mois (faits-AAAA-MM.json, ~1 Mo réécrit à chaque
+          # passage) et l'index des bulletins seraient commités 48 fois par
+          # jour. On commite toujours ce qui ne doit pas attendre — l'état des
+          # alertes sortantes (web/historique : sans lui le passage suivant
+          # réannoncerait le même changement), un fichier nouveau (instantané
+          # ou bulletins du jour), un rapport forcé — et le reste au plus une
+          # fois toutes les trois heures, la cadence d'avant. Un fait vu par un
+          # passage non commité reste dans les flux et le cache de 36 h : le
+          # passage commité suivant le reprend.
+          if [ -z "$(git status --porcelain web/historique)" ] \
+             && [ -z "$(git status --porcelain web/agent/validations.json)" ] \
+             && [ -z "$(git status --porcelain --untracked-files=all web/bulletins web/rapports web/agent | grep '^??' || true)" ] \
+             && [ "${GRSCI_FORCER:-}" != "1" ]; then
+            dernier=$(git log -1 --format=%ct --author=collecte-planifiee -- web/rapports web/bulletins web/agent 2>/dev/null || echo 0)
+            if [ -n "$dernier" ] && [ $(( $(date +%s) - ${dernier:-0} )) -lt 10800 ]; then
+              echo "Cumul et bulletins déjà commités il y a moins de 3 h — gardés pour le passage suivant."
+              exit 0
+            fi
           fi
           git config user.name  "collecte-planifiee[bot]"
           git config user.email "collecte-planifiee@users.noreply.github.com"
           git add web/historique
+          # Faits, agenda et validations de l'agent, en fichiers statiques.
+          [ -d web/agent ] && git add web/agent
           # Bulletin quotidien des pays pilotes (scripts/lib/bulletin.js).
           [ -d web/bulletins ] && git add web/bulletins
           # Rapport mensuel de sûreté (scripts/lib/rapport-grsci.js).
@@ -295,13 +377,95 @@ jobs:
           echo "::warning::Archive du $jour non poussée après trois tentatives."
 
 
+  # ── Relance du passage suivant (22/11/2026) ──────────────────────────────
+  # Le cron « */30 » est étranglé par GitHub : passages réels n° 1245 à 1252
+  # espacés de 4 à 8 h (13 h 26, 21 h 25, 02 h 41, 10 h 41, 17 h 52, 22 h 49,
+  # 02 h 50, 10 h 47 UTC). Au-delà de six heures
+  # (COLLECTE_PARTAGEE_LECTURE_MAX_MS), chaque visiteur relançait sa propre
+  # collecte à travers les relais publics : 0 à 45 s d'attente puis plusieurs
+  # minutes. Et un flux RSS ne garde que ses N derniers articles : à 6 h
+  # d'écart, ce qui en était sorti entre deux passages n'était jamais lu.
+  #
+  # Chaque passage relance donc le suivant par workflow_dispatch (exception
+  # documentée au garde-fou du GITHUB_TOKEN, déjà utilisée pour Pages), après
+  # avoir attendu que COLLECTE_CADENCE_MIN (30 par défaut) se soient écoulées
+  # depuis son début. Le groupe de concurrence ne garde qu'un passage en
+  # attente : si le cron en ajoute un, les deux chaînes se fondent en une. Le
+  # cron reste le filet qui relance la chaîne si elle casse.
+  # Arrêt : variable de dépôt COLLECTE_CHAINEE = 0. Dépôt public : les
+  # minutes d'Actions de l'attente ne coûtent rien.
+  relance:
+    name: Relancer le passage suivant
+    runs-on: ubuntu-latest
+    needs: collecte
+    # Variable absente = null, et GitHub compare null à '0' en nombres
+    # (null → 0, '0' → 0) : « vars.X != '0' » était FAUX sans variable, et le
+    # job a été ignoré à chaque passage du 22 au 24/11/2026 (n° 1254 à 1258,
+    # espacés de 6 à 12 h). Le repli « || 'oui' » garde une chaîne.
+    if: always() && github.ref == 'refs/heads/main' && (vars.COLLECTE_CHAINEE || 'oui') != '0'
+    timeout-minutes: 32
+    permissions:
+      actions: write
+    steps:
+      # Les crons des passages annexes sont étranglés comme celui de la
+      # collecte. Mesuré le 27/11/2026 : l'agent de recherche (« 7,37 * * * * »)
+      # n'a tourné que deux fois en 24 h (23 h 16 et 5 h 19 GMT), la traduction
+      # (« 17 * * * * ») une seule fois (2 h 52), et les avis officiels comme
+      # l'agenda des jours fériés pas du tout depuis leur échec du 26/11 (quota
+      # du dépôt privé). La traduction et l'agent repartent donc à chaque
+      # passage, juste après la collecte (le cache est frais), et les deux
+      # passages quotidiens une fois par jour s'ils n'ont pas encore réussi.
+      # Chaque workflow garde son groupe de concurrence : un seul passage en
+      # attente, jamais deux en même temps. Le cron de chacun reste le filet.
+      - name: Relancer traduction, agent et passages quotidiens
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          for wf in traduction-actus.yml agent-recherche.yml; do
+            gh workflow run "$wf" -R "$GITHUB_REPOSITORY" --ref main \
+              && echo "$wf demandé." \
+              || echo "::warning::$wf non demandé — son cron prendra le relais."
+          done
+          jour=$(date -u +%Y-%m-%d)
+          for wf in avis-officiels.yml sources-agenda.yml; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?created=%3E%3D$jour&per_page=20" \
+                  --jq '[.workflow_runs[] | select(.conclusion == "success" or .status != "completed")] | length' 2>/dev/null || echo 1)
+            if [ "${n:-1}" = "0" ]; then
+              gh workflow run "$wf" -R "$GITHUB_REPOSITORY" --ref main \
+                && echo "$wf demandé (aucun passage réussi aujourd'hui)." \
+                || echo "::warning::$wf non demandé."
+            else
+              echo "$wf : déjà passé ou en cours aujourd'hui."
+            fi
+          done
+      - name: Attendre la cadence puis relancer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CADENCE_MIN: ${{ vars.COLLECTE_CADENCE_MIN || '30' }}
+        run: |
+          set -euo pipefail
+          debut=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          ecoule=$(( $(date +%s) - $(date -d "$debut" +%s) ))
+          attente=$(( CADENCE_MIN * 60 - ecoule ))
+          [ "$attente" -lt 0 ] && attente=0
+          [ "$attente" -gt 1680 ] && attente=1680
+          echo "Passage commencé à $debut, il y a $ecoule s ; relance dans $attente s."
+          sleep "$attente"
+          gh workflow run collecte-planifiee.yml -R "$GITHUB_REPOSITORY" --ref main \
+            && echo "Passage suivant demandé." \
+            || echo "::warning::Relance non demandée — le cron prendra le relais."
+
   alerte:
     name: Signaler l'échec
     runs-on: ubuntu-latest
     needs: collecte
     # cancelled() : un job tue par sa garde de temps n'est pas « en echec » pour
     # GitHub, et deux cycles ont ete perdus sans un mot les 03 et 04/09/2026.
-    if: failure() || cancelled()
+    # always() + resultat : le 20/11/2026, cinq passages annules par la garde
+    # du job n'ont declenche aucune alerte (job « skipped ») avec
+    # failure() || cancelled().
+    if: always() && needs.collecte.result != 'success'
     permissions:
       issues: write
     steps:
@@ -313,6 +477,10 @@ jobs:
         uses: actions/github-script@v8
         with:
           script: |
+            // Dépôt privé, Issues coupées (25/11/2026) : l'API répond 410. Le
+            // signal passe alors par l'échec visible du passage lui-même, et ce
+            // job ne doit pas ajouter un second échec par-dessus le premier.
+            try {
             const titre = 'Collecte planifiée en échec';
             const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const ouvertes = await github.rest.issues.listForRepo({
@@ -330,4 +498,7 @@ jobs:
                 owner: context.repo.owner, repo: context.repo.repo,
                 title: titre, body: corps, labels: ['collecte-en-panne'],
               });
+            }
+            } catch (e) {
+              core.warning("Ticket d'incident impossible (Issues coupées ?) : " + (e && e.message));
             }

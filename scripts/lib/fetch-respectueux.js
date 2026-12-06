@@ -27,7 +27,7 @@
 //     jamais les autres).
 // ============================================================
 
-const USER_AGENT = 'SentiqSBot/1.0 (+https://ytl1-ops.github.io/SentiqS; veille de surete pour 54 pays d Afrique; contact: yorot225@gmail.com)';
+const USER_AGENT = 'SentiqSBot/1.0 (+https://sentiqs-235ce.web.app; veille de surete pour 54 pays d Afrique; contact: yorot225@gmail.com)';
 
 const DELAI_MIN_PAR_DOMAINE_MS = 1500;
 const TIMEOUT_MS = 10000;
@@ -84,10 +84,38 @@ async function robotsAutorise(url) {
 
 // attendreQuota(url) : impose un ecart minimal entre deux requetes vers le
 // MEME domaine, quel que soit le nombre de sources SRCS qui le partagent.
+//
+// Un domaine peut exiger plus : l'API GDELT demande au plus une requete
+// toutes les cinq secondes (DELAIS_PAR_DOMAINE_MS, 18/11/2026).
+//
+// Pour ces domaines a quota declare, le creneau est RESERVE avant
+// l'attente : sans cela, plusieurs appels paralleles lisaient le meme
+// « dernier appel », calculaient la meme attente et partaient ensemble.
+//
+// Pour TOUS LES AUTRES domaines, pas de reservation : l'ecart ne vaut
+// qu'entre deux appels successifs, comme avant le 18/11/2026. La
+// reservation generalisee ce jour-la a mis en file les 57 sources
+// AllAfrica et leurs relais (1,5 s chacune, plus de 10 min de file) : la
+// page abandonnait ces requetes, les sources passaient en veille (48 → 377,
+// sources qui repondent 90 % → 28 %) et les minuteries encore en attente
+// empechaient le job de se terminer. Les passages 1239 a 1243
+// (18-20/11/2026) ont tous ete annules au plafond de 30 minutes, archive,
+// bulletins et PDF du rapport compris. Un test l'interdit desormais.
+// Moteurs interrogés par l'agent de recherche (22/11/2026) : une requête
+// toutes les trois secondes au plus, même si plusieurs demandes s'enchaînent.
+const DELAIS_PAR_DOMAINE_MS = { 'api.gdeltproject.org': 5500, 'www.bing.com': 3000, 'api.reliefweb.int': 2000 };
 async function attendreQuota(url) {
   const domaine = domaineDe(url);
   if (!domaine) return;
   const dernier = domaineDernierAppel.get(domaine) || 0;
+  const strict = DELAIS_PAR_DOMAINE_MS[domaine];
+  if (strict) {
+    const creneau = Math.max(Date.now(), dernier + strict);
+    domaineDernierAppel.set(domaine, creneau);
+    const attente = creneau - Date.now();
+    if (attente > 0) await new Promise(resolve => setTimeout(resolve, attente));
+    return;
+  }
   const attente = DELAI_MIN_PAR_DOMAINE_MS - (Date.now() - dernier);
   if (attente > 0) await new Promise(resolve => setTimeout(resolve, attente));
   domaineDernierAppel.set(domaine, Date.now());
@@ -130,4 +158,4 @@ async function fetchRespectueux(url) {
   return { ok: false, raison: derniereErreur, tentatives: MAX_TENTATIVES };
 }
 
-module.exports = { fetchRespectueux, USER_AGENT, DELAI_MIN_PAR_DOMAINE_MS, TIMEOUT_MS, MAX_TENTATIVES };
+module.exports = { fetchRespectueux, USER_AGENT, DELAI_MIN_PAR_DOMAINE_MS, DELAIS_PAR_DOMAINE_MS, TIMEOUT_MS, MAX_TENTATIVES, attendreQuota };

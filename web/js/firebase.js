@@ -7,11 +7,12 @@
 //  envoie lui-même ses e-mails de connexion, sans SMTP.
 //
 //  Le choix de conception : cet adaptateur expose la PETITE partie de l'API
-//  supabase-js que la page utilise réellement (auth.* et from(table)), mais
+//  de l’ancien client Supabase que la page utilise réellement (auth.* et from(table)), mais
 //  servie par Firebase Authentication et Firestore. La page garde donc toute
 //  sa logique (essai de 72 h, compte suspendu, reconnexion du jour, droits),
-//  et une seule ligne, dans getSentinelSupabase(), choisit le fournisseur.
-//  Tant que web/js/firebase-config.js vaut null, rien ne change.
+//  Supabase est retiré depuis le 15/11/2026 : Firebase est le seul
+//  fournisseur. Si web/js/firebase-config.js vaut null, la page dit
+//  « service indisponible » (getClientFirebase() rend null).
 //
 //  Trois différences avec Supabase, à connaître :
 //    · pas de code à six chiffres : Firebase envoie un LIEN de connexion.
@@ -25,8 +26,7 @@
 //      refusent toute écriture qu'un client n'a pas le droit de faire.
 //
 //  Le kit Firebase (compat, version figée) n'est chargé que si la
-//  configuration est remplie : il pèse ~500 Ko et ne doit rien coûter tant
-//  que Supabase reste le fournisseur.
+//  configuration est remplie (~500 Ko).
 //
 //  Module à injection (l'espace de noms firebase, le stockage, l'adresse se
 //  passent en paramètre) : testable sans navigateur, comme web/js/intro.js.
@@ -124,7 +124,7 @@
   }
 
   // Firestore refuse `undefined` : un aller-retour JSON donne exactement ce
-  // que supabase-js aurait envoyé à PostgREST.
+  // que l’ancien client Supabase aurait envoyé à PostgREST.
   function propre(v) { return JSON.parse(JSON.stringify(v === undefined ? null : v)); }
 
   // ── Requêtes : sous-ensemble de PostgREST utilisé par la page ──────────
@@ -266,11 +266,39 @@
       _ecrireProfil: function (col, row) {
         var ref = col.doc(String(row.id));
         if (row.role || row.status) return ref.set(row).then(function () { return row; });
-        var admin = Object.assign({}, row, { role: 'admin', status: 'active' });
-        var normal = Object.assign({}, row, { role: 'user', status: 'active' });
-        return ref.set(admin).then(function () { return admin; }, function (e) {
-          if (String(e && e.code) !== 'permission-denied') throw e;
-          return ref.set(normal).then(function () { return normal; });
+        return client._dateEssai(ref, row).then(function (row) {
+          var admin = Object.assign({}, row, { role: 'admin', status: 'active' });
+          var normal = Object.assign({}, row, { role: 'user', status: 'active' });
+          return ref.set(admin).then(function () { return admin; }, function (e) {
+            if (String(e && e.code) !== 'permission-denied') throw e;
+            return ref.set(normal).then(function () { return normal; });
+          });
+        });
+      },
+      // Essai gratuit attaché à l'adresse (audit du 20/11/2026, C2) : les
+      // règles exigent qu'un profil créé porte la date de essais/{adresse}.
+      // Premier profil de l'adresse : on crée l'essai avec la date du profil.
+      // Profil supprimé puis recréé : on reprend la date de l'essai existant,
+      // donc un essai échu le reste. Un profil qui existe déjà n'est pas
+      // touché (sa date de création ne se réécrit pas).
+      _dateEssai: function (ref, row) {
+        var u = auth.currentUser;
+        var cree = row && row.data && row.data.createdAt;
+        if (!u || !u.email || String(row.id) !== u.uid || typeof cree !== 'string') return Promise.resolve(row);
+        var essai = db.collection('essais').doc(String(u.email).toLowerCase());
+        return ref.get().then(function (p) {
+          if (p && p.exists) return row;
+          return essai.get().then(function (e) {
+            if (e && e.exists && e.data() && typeof e.data().debut === 'string') {
+              return Object.assign({}, row, { data: Object.assign({}, row.data, { createdAt: e.data().debut }) });
+            }
+            return essai.set({ debut: cree, uid: u.uid }).then(function () { return row; }, function (err) {
+              // Règles plus anciennes (essais inconnu) : le profil s'écrit
+              // comme avant. Toute autre erreur remonte.
+              if (String(err && err.code) === 'permission-denied') return row;
+              throw err;
+            });
+          });
         });
       },
       auth: {
@@ -413,7 +441,7 @@
       };
     },
     // null tant que le kit n'est pas chargé : la page le traite comme
-    // « service indisponible », exactement comme un supabase-js absent.
+    // « service indisponible », sans fournisseur de repli.
     client: function () {
       if (!api.actif() || !global.firebase || !global.firebase.auth) return null;
       if (!_client) _client = creerClient(global.firebase, global.SENTIQ_FIREBASE_CONFIG, {}, api.envNavigateur());

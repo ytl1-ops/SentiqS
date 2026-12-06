@@ -20,16 +20,14 @@ aucune pub).
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <!-- Content-Security-Policy — voir SentiqS_Web.html pour le detail
-     du raisonnement. script-src/connect-src etendus a cdn.jsdelivr.net/
-     *.supabase.co : le formulaire d'inscription public utilise desormais
-     Supabase Auth (authentification reelle, voir submitSignup()) au lieu
-     d'un code d'acces local genere cote client. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://apis.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://*.supabase.co https://*.googleapis.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self';">
+     du raisonnement. Le formulaire d'inscription passe par Firebase Auth
+     (voir submitSignup()) ; Supabase est retire depuis le 15/11/2026. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://apis.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self';">
 <!-- SEO:debut — bloc écrit par scripts/generer-seo.js, ne pas modifier à la main -->
 <script src="js/domaine-canonique.js"></script>
 <script>window.SENTIQ_LANGUE_PAGE='fr';</script>
 <title>SentiqS — Veille sûreté et risque pays sur les 54 pays d'Afrique</title>
-<meta name="description" content="Veille sûreté en temps réel sur les 54 pays d'Afrique : niveau d'alerte par pays, faits cotés et recoupés, bulletin quotidien et rapports Word, PDF, PowerPoint. 576 sources suivies, essai gratuit 72 h.">
+<meta name="description" content="Veille sûreté en temps réel sur les 54 pays d'Afrique : niveau d'alerte par pays, faits cotés et recoupés, bulletin quotidien et rapports Word, PDF, PowerPoint. 578 sources suivies, essai gratuit 72 h.">
 <meta name="author" content="SentiqS">
 <link rel="preload" as="image" href="assets/capitales/abidjan.jpg" fetchpriority="high">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -53,14 +51,14 @@ aucune pub).
 <meta name="twitter:description" content="Niveaux d'alerte, faits cotés et recoupés, bulletin quotidien : la veille sûreté des responsables qui opèrent en Afrique.">
 <meta name="twitter:image" content="https://sentiqs-235ce.web.app/assets/partage-fr.png">
 <meta name="twitter:image:alt" content="SentiqS — veille sûreté sur les 54 pays d'Afrique">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sentiqs-235ce.web.app/#organisation","name":"SentiqS","url":"https://sentiqs-235ce.web.app/","logo":{"@type":"ImageObject","url":"https://sentiqs-235ce.web.app/icons/icone-512.png","width":512,"height":512},"areaServed":{"@type":"Place","name":"Africa"}},{"@type":"WebSite","@id":"https://sentiqs-235ce.web.app/#site","name":"SentiqS","url":"https://sentiqs-235ce.web.app/","inLanguage":["fr","en"],"publisher":{"@id":"https://sentiqs-235ce.web.app/#organisation"}},{"@type":"FAQPage","@id":"https://sentiqs-235ce.web.app/#faq","inLanguage":"fr","url":"https://sentiqs-235ce.web.app/","mainEntity":[{"@type":"Question","name":"Comment le niveau d'alerte d'un pays est-il calculé ?","acceptedAnswer":{"@type":"Answer","text":"Il part d'un socle d'incidents vérifiés et datés, auquel s'ajoutent les faits du jour. Un article isolé et non recoupé ne suffit pas à faire passer un pays au rouge. Chaque niveau est accompagné de son indice de confiance."}},{"@type":"Question","name":"D'où viennent les informations ?","acceptedAnswer":{"@type":"Answer","text":"De 576 sources suivies : presse nationale, agences de presse, institutions et organisations régionales. Les articles en anglais, portugais ou arabe sont traduits ; l'écran n'affiche que le français ou l'anglais, selon votre choix."}},{"@type":"Question","name":"Que se passe-t-il après les 72 heures d'essai ?","acceptedAnswer":{"@type":"Answer","text":"Le compte gratuit s'arrête de lui-même, sans prélèvement : aucune carte bancaire n'est demandée. Pour continuer, vous choisissez un forfait et payez par Orange Money, Wave ou virement ; le forfait est actif à votre prochaine connexion après vérification du paiement."}},{"@type":"Question","name":"Puis-je l'utiliser sur téléphone ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'application s'ouvre dans le navigateur d'un ordinateur, d'une tablette ou d'un téléphone, avec une présentation adaptée à chaque écran."}},{"@type":"Question","name":"Que deviennent mes données ?","acceptedAnswer":{"@type":"Answer","text":"Votre compte sert à vous connecter et à appliquer votre forfait. Vous pouvez le supprimer vous-même depuis Paramètres, à tout moment et sans frais."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sentiqs-235ce.web.app/#organisation","name":"SentiqS","url":"https://sentiqs-235ce.web.app/","logo":{"@type":"ImageObject","url":"https://sentiqs-235ce.web.app/icons/icone-512.png","width":512,"height":512},"areaServed":{"@type":"Place","name":"Africa"}},{"@type":"WebSite","@id":"https://sentiqs-235ce.web.app/#site","name":"SentiqS","url":"https://sentiqs-235ce.web.app/","inLanguage":["fr","en"],"publisher":{"@id":"https://sentiqs-235ce.web.app/#organisation"}},{"@type":"FAQPage","@id":"https://sentiqs-235ce.web.app/#faq","inLanguage":"fr","url":"https://sentiqs-235ce.web.app/","mainEntity":[{"@type":"Question","name":"Comment le niveau d'alerte d'un pays est-il calculé ?","acceptedAnswer":{"@type":"Answer","text":"Il part d'un socle d'incidents vérifiés et datés, auquel s'ajoutent les faits du jour. Un article isolé et non recoupé ne suffit pas à faire passer un pays au rouge. Chaque niveau est accompagné de son indice de confiance."}},{"@type":"Question","name":"D'où viennent les informations ?","acceptedAnswer":{"@type":"Answer","text":"De 578 sources suivies : presse nationale, agences de presse, institutions et organisations régionales. Les articles en anglais, portugais ou arabe sont traduits ; l'écran n'affiche que le français ou l'anglais, selon votre choix."}},{"@type":"Question","name":"Que se passe-t-il après les 72 heures d'essai ?","acceptedAnswer":{"@type":"Answer","text":"Le compte gratuit s'arrête de lui-même, sans prélèvement : aucune carte bancaire n'est demandée. Pour continuer, vous choisissez un forfait et payez par Orange Money, Wave ou virement ; le forfait est actif à votre prochaine connexion après vérification du paiement."}},{"@type":"Question","name":"Puis-je l'utiliser sur téléphone ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'application s'ouvre dans le navigateur d'un ordinateur, d'une tablette ou d'un téléphone, avec une présentation adaptée à chaque écran."}},{"@type":"Question","name":"Que deviennent mes données ?","acceptedAnswer":{"@type":"Answer","text":"Votre compte sert à vous connecter et à appliquer votre forfait. Vous pouvez le supprimer vous-même depuis Paramètres, à tout moment et sans frais."}}]}]}</script>
 <!-- SEO:fin -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05080B; --bg2:#070C11; --panel:#101A22; --panel-b:#1C2E3D; --line:#2E4E63; --line2:#1B2A36;
+  --bg:#071431; --bg2:#0A1A3D; --panel:#0F2450; --panel-b:#16295A; --line:#2E5088; --line2:#1B3262;
   --ink:#F5F7FA; --ink2:rgba(245,247,250,.78); --ink3:rgba(245,247,250,.64); --ink4:rgba(245,247,250,.56);
   --blue:#2C5AAE; --sky:#7FB2CC; --navy:#16212C;
   --red:#8B1A1A; --amber:#7C4A00; --sblue:#2C5AAE; --green:#0F4F2A;
@@ -78,9 +76,20 @@ img,svg{display:block;max-width:100%}
 ::selection{background:var(--sblue);color:#fff}
 
 /* ── reveal-on-scroll ─────────────────────────────────────────────── */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:translateY(0)}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* 26/11/2026 : courbe ease-out franche et léger flou qui se dissipe (le bloc
+   « se met au point » en arrivant). Rare (une fois
+   par bloc et par visite) : c'est la place d'un mouvement plus expressif. */
+.rv{opacity:0;transform:translateY(16px);filter:blur(4px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1),filter .6s cubic-bezier(.23,1,.32,1)}
+.rv.in{opacity:1;transform:translateY(0);filter:none}
+/* Grilles (étapes, chiffres, forfaits) : les cartes suivent leur bloc,
+   décalées de 70 ms, pour se lire de gauche à droite. */
+.rv:is(.steps,.cov-stats,.plans)>*{opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .5s cubic-bezier(.23,1,.32,1)}
+.rv.in:is(.steps,.cov-stats,.plans)>*{opacity:1;transform:none}
+.rv:is(.steps,.cov-stats,.plans)>:nth-child(2){transition-delay:70ms}
+.rv:is(.steps,.cov-stats,.plans)>:nth-child(3){transition-delay:140ms}
+.rv:is(.steps,.cov-stats,.plans)>:nth-child(4){transition-delay:210ms}
+.rv:is(.steps,.cov-stats,.plans)>:nth-child(n+5){transition-delay:280ms}
+@media (prefers-reduced-motion:reduce){.rv,.rv:is(.steps,.cov-stats,.plans)>*{opacity:1;transform:none;filter:none;transition:none}}
 
 /* ── NAV ──────────────────────────────────────────────────────────── */
 .nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;
@@ -153,7 +162,7 @@ img,svg{display:block;max-width:100%}
   background:radial-gradient(ellipse closest-side at 40% 50%,rgba(6,14,38,.5) 0%,rgba(6,14,38,.36) 60%,rgba(6,14,38,0) 100%)}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;
   padding:7px 16px;border-radius:20px;font-family:var(--mono);font-size:11px;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;border:1px solid #2E4E63}
+  letter-spacing:.14em;text-transform:uppercase;border:1px solid #2E5088}
 .hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--sky);flex-shrink:0}
 .hero h1{text-shadow:0 2px 18px rgba(0,0,0,.45);font-family:var(--sans);font-weight:800;font-size:clamp(40px,7.2vw,92px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#fff;margin:0 0 18px}
 .hero h1 em{display:block}
@@ -310,7 +319,7 @@ footer{padding:60px 0 36px;border-top:1px solid var(--line2);margin-top:60px}
 .modal-overlay{position:fixed;inset:0;background:rgba(4,6,8,.86);backdrop-filter:blur(4px);z-index:2000;
   display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
 .modal-overlay.open{opacity:1;pointer-events:auto}
-.modal-box{position:relative;background:#1C2E3D;border:1px solid #2E4E63;border-radius:14px;padding:34px 38px;
+.modal-box{position:relative;background:#1C3466;border:1px solid #2E5088;border-radius:14px;padding:34px 38px;
   width:100%;max-width:460px;max-height:88vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.6);
   transform:translateY(14px);transition:transform .2s}
 .modal-overlay.open .modal-box{transform:translateY(0)}
@@ -320,7 +329,7 @@ footer{padding:60px 0 36px;border-top:1px solid var(--line2);margin-top:60px}
 .modal-sub{font-size:12px;color:var(--ink3);margin-bottom:24px;line-height:1.55}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
-.field input,.field select{width:100%;padding:10px 13px;background:#0F2A1E;border:1px solid #2E4E63;border-radius:7px;
+.field input,.field select{width:100%;padding:10px 13px;background:#0F2A1E;border:1px solid #2E5088;border-radius:7px;
   color:#fff;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s}
 .field input:focus,.field select:focus{border-color:var(--blue)}
 .field input::placeholder{color:rgba(255,255,255,.22)}
@@ -344,7 +353,7 @@ footer{padding:60px 0 36px;border-top:1px solid var(--line2);margin-top:60px}
 .modal-success .ico{width:52px;height:52px;border-radius:50%;background:rgba(15,79,42,.3);border:1px solid #1f7a45;
   display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:24px;color:#4ade80}
 .code-box{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:.14em;color:#fff;
-  background:#0F2A1E;border:1px solid #2E4E63;border-radius:8px;padding:14px;margin:16px 0;text-align:center}
+  background:#0F2A1E;border:1px solid #2E5088;border-radius:8px;padding:14px;margin:16px 0;text-align:center}
 /* ── PAGE DE GARDE : animation d'ouverture plein écran ───────────────────
    Joue une fois par onglet avant le contenu (et donc avant le formulaire
    d'inscription, mot de passe compris). Logique : js/intro.js, partagée avec
@@ -411,7 +420,7 @@ html.intro-actif{overflow:hidden}
    · lien d'évitement vers #main ;
    · défilement doux coupé pour qui réduit les animations ;
    · bouton fantôme de l'accueil lisible sur la vidéo. */
-.skip-link{position:absolute;left:12px;top:-64px;z-index:4000;background:#fff;color:#05080B;padding:10px 16px;
+.skip-link{position:absolute;left:12px;top:-64px;z-index:4000;background:#fff;color:#071431;padding:10px 16px;
   border-radius:8px;font-weight:700;font-size:13px;transition:top .15s}
 .skip-link:focus{top:12px}
 main:focus{outline:none}
@@ -586,7 +595,7 @@ section p a{padding:5px 0}
     <div class="hero-content">
       <h1>SentiqS <em>Sûreté Afrique</em></h1>
       <p class="hero-sub">Chaque matin, le point sûreté des pays où vous opérez.</p>
-      <p class="hero-sub2">576 sources suivies sur 54 pays. Chaque fait est daté, coté et relié à sa source : vous décidez sans relire toute la presse.</p>
+      <p class="hero-sub2">578 sources suivies sur 54 pays. Chaque fait est daté, coté et relié à sa source : vous décidez sans relire toute la presse.</p>
       <div class="hero-ctas">
         <button class="btn btn-primary btn-lg" onclick="openSignup()">Essayer 72 h gratuitement</button>
         <a class="btn btn-contour btn-lg" href="bulletins/CI/dernier.html">Voir le bulletin du jour</a>
@@ -594,7 +603,7 @@ section p a{padding:5px 0}
       <p class="hero-note">Votre e-mail suffit, sans mot de passe ni carte bancaire · exemple : le bulletin public de la Côte d'Ivoire, réécrit chaque jour</p>
       <div class="hero-stats">
         <div class="hstat"><b>54</b><span>Pays couverts</span></div>
-        <div class="hstat"><b>576</b><span>Sources suivies</span></div>
+        <div class="hstat"><b>578</b><span>Sources suivies</span></div>
         <div class="hstat"><b>36 h</b><span>Fenêtre d'actualité vérifiée</span></div>
         <div class="hstat"><b>5</b><span>Formats de rapport</span></div>
       </div>
@@ -823,7 +832,7 @@ section p a{padding:5px 0}
       </div>
       <div class="cov-stats rv">
         <div class="cov-stat"><b>54</b><span>Pays suivis</span></div>
-        <div class="cov-stat"><b>576</b><span>Sources suivies</span></div>
+        <div class="cov-stat"><b>578</b><span>Sources suivies</span></div>
         <div class="cov-stat"><b>8</b><span>Zones régionales</span></div>
         <div class="cov-stat"><b>36 h</b><span>Fenêtre d'actualité vérifiée</span></div>
       </div>
@@ -842,7 +851,7 @@ section p a{padding:5px 0}
     </div>
     <div class="plans rv" id="pricingCards"></div>
     <div style="text-align:center;margin-top:24px;font-size:12px;color:var(--ink3)">
-      Facturation possible en USD/EUR pour les organismes internationaux — <a href="mailto:yorot225@gmail.com?subject=SentiqS%20S%C3%BBret%C3%A9%20—%20Facturation%20internationale" style="color:var(--sky);text-decoration:underline;padding:5px 0">nous contacter</a>.
+      Facturation possible en USD/EUR pour les organismes internationaux — <a href="SentiqS_Web.html#contact=facturation" style="color:var(--sky);text-decoration:underline;padding:5px 0">nous contacter</a>.
     </div>
   </div>
 </section>
@@ -858,7 +867,7 @@ section p a{padding:5px 0}
       <details><summary>Comment le niveau d'alerte d'un pays est-il calculé ?</summary>
         <p>Il part d'un socle d'incidents vérifiés et datés, auquel s'ajoutent les faits du jour. Un article isolé et non recoupé ne suffit pas à faire passer un pays au rouge. Chaque niveau est accompagné de son indice de confiance.</p></details>
       <details><summary>D'où viennent les informations ?</summary>
-        <p>De 576 sources suivies : presse nationale, agences de presse, institutions et organisations régionales. Les articles en anglais, portugais ou arabe sont traduits ; l'écran n'affiche que le français ou l'anglais, selon votre choix.</p></details>
+        <p>De 578 sources suivies : presse nationale, agences de presse, institutions et organisations régionales. Les articles en anglais, portugais ou arabe sont traduits ; l'écran n'affiche que le français ou l'anglais, selon votre choix.</p></details>
       <details><summary>Que se passe-t-il après les 72 heures d'essai ?</summary>
         <p>Le compte gratuit s'arrête de lui-même, sans prélèvement : aucune carte bancaire n'est demandée. Pour continuer, vous choisissez un forfait et payez par Orange Money, Wave ou virement ; le forfait est actif à votre prochaine connexion après vérification du paiement.</p></details>
       <details><summary>Puis-je l'utiliser sur téléphone ?</summary>
@@ -912,7 +921,15 @@ section p a{padding:5px 0}
         </div>
         <div class="foot-col">
           <h2>Contact</h2>
-          <a href="mailto:yorot225@gmail.com">yorot225@gmail.com</a>
+          <a href="SentiqS_Web.html#contact">Nous contacter</a>
+          <a href="SentiqS_Web.html#contact=droits_acces">Vos données personnelles</a>
+        </div>
+        <div class="foot-col">
+          <h2>Informations légales</h2>
+          <a href="legal/mentions-legales.html">Mentions légales</a>
+          <a href="legal/cgu.html">Conditions d'utilisation</a>
+          <a href="legal/cgv.html">Conditions de vente</a>
+          <a href="legal/confidentialite.html">Confidentialité</a>
         </div>
       </div>
     </div>
@@ -989,9 +1006,6 @@ section p a{padding:5px 0}
   </div>
 </div>
 
-<!-- Supabase JS : authentification reelle (voir submitSignup()) — meme
-     projet que l'application (SentiqS_Web.html). -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
 <!-- Firebase des que js/firebase-config.js est rempli (voir FIREBASE.md). -->
 <script src="js/firebase-config.js"></script>
 <script src="js/firebase.js"></script>
@@ -1125,22 +1139,16 @@ function closeSignup() {
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSignup(); });
 
-// ── Account creation — authentification REELLE via Supabase Auth (meme
-// projet que l'application, voir SentiqS_Web.html), pour qu'un
-// compte cree ici se connecte directement dans SentiqS_Web.html —
-// aucun compte local, aucun code genere cote client. Kept intentionally
-// separate from the app's existing "Demander un accès" flow (which still
-// requires admin validation for users who prefer/need manual review).
-const SENTINEL_SUPABASE_URL      = 'https://zpdwqmliogxbuwirziny.supabase.co';
-const SENTINEL_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpwZHdxbWxpb2d4YnV3aXJ6aW55Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM4NzUyOTYsImV4cCI6MjA5OTQ1MTI5Nn0.fQsTrrV5CIB77l0hxTHHN7oVICVzZdhwa9-d0WsCYI0';
-let _sentinelSupabaseClient = null;
+// ── Creation de compte — Firebase Auth, meme projet que l'application
+// (SentiqS_Web.html) : un compte cree ici se connecte directement dans
+// l'application. Supabase est retire depuis le 15/11/2026.
 // Firebase (plan gratuit, sans SMTP) des que js/firebase-config.js est
 // rempli : meme adaptateur que l'application. Le lien envoye ici ouvre
 // SentiqS_Web.html, qui conclut la connexion et cree le profil.
 function _fournisseurFirebase() { return !!(window.SentiqFirebase && window.SentiqFirebase.actif()); }
 async function _clientInscription() {
   if (_fournisseurFirebase()) { try { await window.SentiqFirebase.charger(); } catch (_) {} return window.SentiqFirebase.client(); }
-  return getSentinelSupabase();
+  return null;
 }
 // Avec Firebase l'e-mail porte un lien : textes et saisie du code s'adaptent,
 // et la connexion Google (sans quota d'e-mail) est proposee.
@@ -1183,13 +1191,8 @@ async function _suCreerProfilSiAbsent(client, id, email, profil) {
     }
   } catch (_) {}
 }
-function getSentinelSupabase() {
-  if (typeof window.supabase === 'undefined' || typeof window.supabase.createClient !== 'function') return null;
-  if (!_sentinelSupabaseClient) {
-    try { _sentinelSupabaseClient = window.supabase.createClient(SENTINEL_SUPABASE_URL, SENTINEL_SUPABASE_ANON_KEY); }
-    catch (_) { return null; }
-  }
-  return _sentinelSupabaseClient;
+function getClientFirebase() {
+  return _fournisseurFirebase() ? window.SentiqFirebase.client() : null;
 }
 const OTP_RENVOI_MS = 60000;
 let _suEmail = '', _suProfil = {}, _suProchainEnvoi = 0, _suMinuteur = null, _suVerifEnCours = false;
@@ -1258,7 +1261,7 @@ async function verifierCodeInscription() {
   _suErr('suCodeErr', '');
   const code = document.getElementById('suCode').value.replace(/[\s-]/g, '');
   if (!/^\d{6,10}$/.test(code)) { _suErr('suCodeErr', 'Code incorrect ou expiré. Vérifiez-le ou demandez-en un nouveau.'); return; }
-  const client = getSentinelSupabase();
+  const client = getClientFirebase();
   if (!client) { _suErr('suCodeErr', "Service d'inscription indisponible pour le moment. Réessayez dans un instant."); return; }
   _suVerifEnCours = true;
   const btn = document.getElementById('suVerifyBtn'); if (btn) btn.disabled = true;

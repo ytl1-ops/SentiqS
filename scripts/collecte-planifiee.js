@@ -4,7 +4,7 @@
 //
 // Déclenche UNE collecte réelle (~495 sources RSS) via un navigateur
 // headless pointé sur l'application déployée, puis publie le résultat dans
-// le cache partagé Supabase (collecte_partagee) — pour que ce cache reste
+// le cache partagé Firestore (collecte_partagee) — pour que ce cache reste
 // quasi toujours frais, indépendamment du trafic réel de visiteurs.
 // Auparavant, le cache n'était alimenté que par hasard (un visiteur
 // déclenchant lui-même une collecte) : dès qu'il expirait, le prochain
@@ -38,12 +38,15 @@ const faitsGrsci = require('./lib/faits-grsci');
 const photosGrsci = require('./lib/photos-grsci');
 const { traduire: traduireJob, ressembleAnglais } = require('./lib/traduction-job');
 const cacheFirestore = require('./lib/cache-firestore-ecriture');
+const commun = require('../web/js/cache-firestore.js');
+const { traduireActus, memoire: memoireTraductionsActus, cleMemoire: cleMemoireTraduction } = require('./lib/traduction-actus');
+const { demarrerTraducteurLocal } = require('./lib/traducteur-local');
 const { fusionnerAgenda } = require('./lib/agenda-firestore');
 const santeCollecte = require('./lib/sante-collecte');
 
 // Firebase Hosting retire (sentinel-surete.web.app ne recoit plus de
 // deploiement) — GitHub Pages est desormais l'hebergement reel.
-const TARGET_URL = process.env.SENTINEL_URL || 'https://ytl1-ops.github.io/SentiqS/SentiqS_Web.html';
+const TARGET_URL = process.env.SENTINEL_URL || 'https://sentiqs-235ce.web.app/SentiqS_Web.html';
 const HTML_PATH = process.env.SENTINEL_HTML_PATH || path.join(__dirname, '..', 'web', 'SentiqS_Web.html');
 // Premier run réel (18/07) : les proxys CORS partagés (allorigins,
 // corsproxy.org, codetabs...) renvoient énormément de 429 (rate-limit) face
@@ -64,6 +67,10 @@ const HTML_PATH = process.env.SENTINEL_HTML_PATH || path.join(__dirname, '..', '
 // job entier tenant en 13 min pour une garde de 18. La mesure d'effet est
 // dans le journal : « Sources terminees a l'arret » (ci-dessous).
 const COLLECT_TIMEOUT_MS = 11 * 60 * 1000;
+// Budget de la traduction des actus avant publication (19/11/2026) : borné,
+// pour que la publication du cache ne soit jamais repoussée au-delà de la
+// garde du job. Le reliquat attend le passage suivant.
+const TRAD_ACTUS_MAX_MS = 3 * 60 * 1000;
 
 // Fenetre de collecte REELLE : voir scripts/lib/fenetre-collecte.js (le
 // plafond, raccourci si le passage a deja consomme son budget).
@@ -173,10 +180,9 @@ function ecrireResumeActions(md) {
     // c'est exactement le temps pendant lequel les visiteurs ont vu une
     // donnée périmée. Lecture directe (lireCollectePartagee renvoie null
     // au-delà de la fenêtre de fraîcheur, donc ne peut pas servir ici).
-    // Cache partage sur Firestore (etape 2 de FIREBASE.md) des que le secret
-    // FIREBASE_SERVICE_ACCOUNT est pose ; sinon Supabase, comme avant. Illisible
-    // alors que pose : on ne retombe PAS sur Supabase en silence, la publication
-    // echoue bruyamment plus bas.
+    // Cache partage sur Firestore, seule destination depuis le 15/11/2026
+    // (Supabase retire). Sans FIREBASE_SERVICE_ACCOUNT lisible, la
+    // publication echoue bruyamment plus bas : aucun repli silencieux.
     const secretFirebase = process.env.FIREBASE_SERVICE_ACCOUNT || '';
     const compteLu = secretFirebase ? cacheFirestore.lireCompte(secretFirebase) : null;
     // La clé doit venir du projet que la page LIT (web/js/firebase-config.js).
@@ -200,16 +206,7 @@ function ecrireResumeActions(md) {
         const a = await cacheFirestore.lireCache(compteFirebase, fetch);
         return a && a.updated_at ? Date.now() - new Date(a.updated_at).getTime() : null;
       } catch (_) { return null; }
-    })() : await page.evaluate(async () => {
-      try {
-        const client = (typeof getClientDonnees === 'function' ? getClientDonnees() : getSentinelSupabase());
-        if (!client) return null;
-        const { data, error } = await client.from('collecte_partagee')
-          .select('updated_at').eq('id', COLLECTE_PARTAGEE_ID).maybeSingle();
-        if (error || !data || !data.updated_at) return null;
-        return Date.now() - new Date(data.updated_at).getTime();
-      } catch (_) { return null; }
-    });
+    })() : null;
     if (ageCachePrecedent !== null) {
       const min = Math.round(ageCachePrecedent / 60000);
       const attendu = 30;
@@ -221,29 +218,6 @@ function ecrireResumeActions(md) {
       }
     } else {
       console.log('Cadence réelle : aucune publication précédente lisible (première collecte ?).');
-    }
-
-    // Jeton de publication : injecté dans la session, JAMAIS écrit dans le
-    // fichier public ni dans ce dépôt. Il autorise l'appel à la fonction
-    // Edge `publier-collecte`, qui détient la clé de service et écrit à
-    // notre place — de sorte que la table n'ait plus à être ouverte au rôle
-    // anon (voir supabase/README.md).
-    //
-    // Absent : la publication retombe sur l'écriture directe, encore valide
-    // tant que la migration de verrouillage n'est pas appliquée. On le
-    // signale, sans faire échouer le job — l'ordre de bascule est
-    // volontairement progressif.
-    const jetonPublication = process.env.COLLECTEUR_JETON || '';
-    if (jetonPublication) {
-      await page.evaluate((jeton) => {
-        if (typeof _MEM_SESSION === 'object' && _MEM_SESSION) _MEM_SESSION.collecteurJeton = jeton;
-      }, jetonPublication);
-      console.log('Jeton de publication injecté : publication via la fonction Edge.');
-    } else {
-      console.warn(
-        'COLLECTEUR_JETON absent : publication par écriture directe (voie héritée). ' +
-        'Définissez ce secret avant d\'appliquer la migration de verrouillage.'
-      );
     }
 
     // Orchestration explicite (voir checkCollectorSession, volontairement
@@ -278,11 +252,13 @@ function ecrireResumeActions(md) {
     }
 
     // Publication sur Firestore : le job relit le cache en place, la page le
-    // fusionne avec ALL (fusionnerCachePartage, la meme fonction que la voie
-    // Supabase), puis Node l'ecrit. Lecture impossible (reseau, jeton) : on
+    // fusionne avec ALL (fusionnerCachePartage), puis Node l'ecrit. Lecture impossible (reseau, jeton) : on
     // n'ecrit PAS — publier ALL seul ecraserait la couverture accumulee des
     // cycles precedents (voir fusionnerCachePartage).
-    let publicationExterne = null;
+    let publicationExterne = { ok: false, raison: 'FIREBASE_SERVICE_ACCOUNT absent : rien a publier ailleurs que sur Firestore' };
+    // Traductions françaises des actus (a.tr), reprises par la Présentation 1 :
+    // un titre déjà traduit pour l'écran ne coûte pas une seconde requête.
+    let memoireTraductions = null;
     if (secretFirebase) {
       try {
         if (!compteFirebase) throw new Error('FIREBASE_SERVICE_ACCOUNT illisible ou d\'un autre projet que la page');
@@ -292,10 +268,60 @@ function ecrireResumeActions(md) {
           return fusionnerCachePartage(existants, ALL);
         }, existant ? existant.articles : []);
         if (!fusionnes) throw new Error('Aucun article dans ALL');
+        // Traduction FR et EN des titres et chapôs, rangée dans chaque article
+        // (a.tr) : chaque visiteur la lit sans appeler aucun service (voir
+        // scripts/lib/traduction-actus.js). Best-effort et bornée : un échec
+        // ou un budget épuisé ne bloque jamais la publication, le passage
+        // suivant reprend la suite (les traductions faites sont reprises).
+        try {
+          const textes = [...new Set(fusionnes.flatMap((a) => [a && a.title, a && a.analysis]).filter((t) => typeof t === 'string' && t))];
+          const det = await page.evaluate((liste) => {
+            if (typeof langueSure !== 'function') return null;
+            const aff = (t) => (typeof _trTexteAffichable === 'function' ? _trTexteAffichable(t) : t);
+            return {
+              langues: liste.map((t) => langueSure(aff(t)) || (detectLangue(aff(t)) === 'other' ? 'other' : null)),
+              resumeMax: typeof EXTRAIT_MAX_CARACTERES === 'number' ? EXTRAIT_MAX_CARACTERES + 40 : 320,
+            };
+          }, textes);
+          if (det) {
+            const langues = new Map(textes.map((t, i) => [t, det.langues[i]]));
+            const echeanceEnv = Number(process.env.COLLECTE_ECHEANCE_EPOCH || 0) * 1000;
+            const echeance = Math.max(Date.now() + 45 * 1000,
+              Math.min(Date.now() + TRAD_ACTUS_MAX_MS, echeanceEnv ? echeanceEnv - 60 * 1000 : Infinity));
+            // Traducteur hors ligne (25/11/2026), installé par le workflow :
+            // sans lui (ou sans modèle), les services en ligne seuls, comme
+            // avant. Démarrage borné à 60 s : les modèles viennent du cache.
+            const local = process.env.TRADUCTEUR_LOCAL === '0' ? null
+              : await demarrerTraducteurLocal({ delaiDemarrageMs: 60 * 1000 }).catch(() => null);
+            let st;
+            try {
+              st = await traduireActus(fusionnes, { existants: existant ? existant.articles : [], langues, resumeMax: det.resumeMax, echeance, traducteurLocal: local });
+            } finally {
+              if (local) local.arreter();
+            }
+            memoireTraductions = memoireTraductionsActus(fusionnes);
+            console.log('Traduction des actus (FR/EN) : ' + st.repris + ' reprise(s), ' + st.traduits + ' nouvelle(s), '
+              + st.echecs + ' échec(s), ' + (st.locaux || 0) + ' hors ligne' + (local ? '' : ' (traducteur hors ligne absent)') + ', '
+              + st.reportes + ' reportée(s) au passage suivant, ' + st.requetes + ' requête(s).');
+          }
+        } catch (e) {
+          console.warn('::warning::Traduction des actus non faite : ' + ((e && e.message) || e));
+        }
         const pubFs = await cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch);
         console.log('Cache Firestore publié : ' + pubFs.nbArticles + ' articles, ' + pubFs.parts
           + ' morceau(x), ' + Math.round(pubFs.octets / 1024) + ' Ko (emplacement ' + pubFs.emplacement + ').');
         publicationExterne = { ok: true, nbArticles: pubFs.nbArticles };
+        // Tête du cache (collecte_partagee/tete) : ce qu'un nouvel appareil lit
+        // en premier pour afficher les actus sans attendre le cache complet
+        // (voir selectionnerTete, web/js/cache-firestore.js). Best-effort : sans
+        // elle, la page lit le cache complet, comme avant.
+        try {
+          const tete = commun.selectionnerTete(fusionnes);
+          const pubTete = await cacheFirestore.ecrireCache(compteFirebase, tete, fetch, { cle: commun.CLE_TETE, maintenant: pubFs.updated_at });
+          console.log('Tête du cache publiée : ' + pubTete.nbArticles + ' articles, ' + Math.round(pubTete.octets / 1024) + ' Ko.');
+        } catch (e) {
+          console.warn('::warning::Tête du cache non publiée : ' + ((e && e.message) || e));
+        }
         // Agenda partagé (collecte_partagee/agenda), best-effort : un échec ici
         // ne fait pas tomber la publication du cache d'actus, qui a réussi.
         try {
@@ -315,63 +341,15 @@ function ecrireResumeActions(md) {
       }
     }
 
+    // La raison d'etre UNIQUE de ce job est de garder le cache partage a jour
+    // pour tous les visiteurs : la publication doit REELLEMENT reussir, sinon
+    // le run echoue bruyamment (une donnee perimee presentee comme a jour est
+    // un facteur de risque grave pour un outil de surete).
     const resultat = await page.evaluate(async (pubExterne) => {
       if (!Array.isArray(ALL) || !ALL.length) return { ok: false, raison: 'Aucun article dans ALL' };
-      if (!pubExterne && typeof publierCollectePartagee !== 'function') return { ok: false, raison: 'publierCollectePartagee indisponible (Supabase non chargé ?)' };
-      // La raison d'etre UNIQUE de ce job est de garder collecte_partagee a
-      // jour pour tous les visiteurs (voir en-tete du fichier) — publier ne
-      // suffit pas, la publication doit REELLEMENT reussir. Avant ce
-      // controle, ce job rapportait "succes" meme quand la table
-      // n'existait pas / que Supabase refusait l'ecriture (RLS, quota...) :
-      // publierCollectePartagee avalait l'erreur en interne (console.warn
-      // seul), rien ne la faisait remonter jusqu'ici. Consequence reelle
-      // constatee : la table collecte_partagee est restee absente du projet
-      // Supabase pendant des semaines sans qu'aucun run planifie ne l'ait
-      // jamais signale — dans une application de surete, une donnee perimee
-      // presentee comme a jour est un facteur de risque grave ; ce job doit
-      // echouer BRUYAMMENT (exit code non nul, run rouge dans GitHub
-      // Actions) plutot que de masquer une panne de publication.
-      const pub = pubExterne || await publierCollectePartagee(ALL, true);
-      if (!pub || !pub.ok) return { ok: false, raison: 'publierCollectePartagee a echoue : ' + (pub && pub.raison || 'raison inconnue') };
-      // Alimente aussi l'index de recherche de l'Assistant IA (RAG) — best-
-      // effort, ne doit jamais faire echouer la publication du cache
-      // principal si absent/en echec (voir articles_rag, migration
-      // 20260718030000).
-      // Publication passee par Firestore : Supabase (402) n'est plus sollicite
-      // pour le RAG ni l'agenda — l'agenda part sur Firestore cote Node.
-      if (!pubExterne && typeof publierArticlesRagPartages === 'function') { try { await publierArticlesRagPartages(ALL); } catch (_) {} }
-      // Persiste les evenements Agenda detectes automatiquement (agent
-      // AGENDA, voir agenda_partagee/migration 20260719000000) —
-      // best-effort, meme raisonnement que le RAG ci-dessus. C'est ce job
-      // planifie (toutes les ~30 min, sans dependre qu'un visiteur ait la
-      // page ouverte) qui couvre effectivement les 54 pays de facon fiable :
-      // sans lui, un evenement detecte reste invisible des que l'article
-      // source sort de ALL (12h), quel que soit le trafic reel de visiteurs.
-      //
-      // Le verdict est distingue en trois : un succes ayant publie, un succes
-      // sans rien a publier (le cas courant), et un echec. L'ancienne version
-      // ne distinguait rien : elle criait « a echoue : raison inconnue » des
-      // que le retour etait falsy, et la fonction ne retournait alors JAMAIS
-      // rien. Chaque cycle vert portait donc une fausse alarme.
-      if (!pubExterne && typeof publierAgendaPartagee === 'function') {
-        try {
-          const pubAgenda = await publierAgendaPartagee(ALL);
-          if (!pubAgenda || typeof pubAgenda.ok !== 'boolean') {
-            console.error('[collecte-planifiee] publierAgendaPartagee n\'a rendu aucun verdict '
-              + '— contrat rompu, publication non verifiable.');
-          } else if (!pubAgenda.ok) {
-            console.error('[collecte-planifiee] publierAgendaPartagee a echoue :', pubAgenda.raison);
-          } else if (pubAgenda.publiees > 0) {
-            console.log('[collecte-planifiee] agenda partage : ' + pubAgenda.publiees + ' entree(s) publiee(s).');
-          } else {
-            console.log('[collecte-planifiee] agenda partage : rien a publier (' + pubAgenda.raison + ').');
-          }
-        } catch (e) {
-          console.error('[collecte-planifiee] publierAgendaPartagee a leve une exception :', (e && e.message) || e);
-        }
-      }
-      return { ok: true, nbArticles: pub.nbArticles, bestProxy: String(typeof bestProxy !== 'undefined' ? bestProxy : '?') };
-   }, publicationExterne);
+      if (!pubExterne || !pubExterne.ok) return { ok: false, raison: 'publication du cache a echoue : ' + ((pubExterne && pubExterne.raison) || 'raison inconnue') };
+      return { ok: true, nbArticles: pubExterne.nbArticles, bestProxy: String(typeof bestProxy !== 'undefined' ? bestProxy : '?') };
+    }, publicationExterne);
 
     // ── COUVERTURE DE LA COLLECTE ────────────────────────────────────────
     // Un run vert disait seulement « N articles publiés ». Il ne disait pas
@@ -482,6 +460,10 @@ function ecrireResumeActions(md) {
     // Le calcul n'est pas reimplemente ici : c'est calcAlertScore de la page
     // qui repond, comme partout ailleurs dans ce depot.
     try {
+      // L'avis officiel du FCDO est un témoin de la confiance (voir
+      // lectureAvisOfficiel dans le noyau) : attendre qu'il soit lu, sinon
+      // l'archive dirait une autre confiance que l'écran.
+      await page.evaluate(() => (typeof chargerAvisOfficiels === 'function' ? chargerAvisOfficiels() : null)).catch(() => null);
       const niveaux = await page.evaluate(() => {
         if (typeof calcAlertScore !== 'function' || typeof CYS === 'undefined') return null;
         return CYS.filter((c) => c && c.code && c.code !== 'all').map((c) => {
@@ -542,14 +524,17 @@ function ecrireResumeActions(md) {
           console.log('  Alerte : aucun changement au-dessus du seuil du flash depuis le dernier signalement'
             + (mouvement.descentes ? ' (' + mouvement.descentes + ' amelioration(s))' : '')
             + (mouvement.sousSeuil ? ' (' + mouvement.sousSeuil + ' montee(s) sous le seuil)' : '') + '.');
-        } else if (!process.env.WEBHOOK_ALERTES) {
+        } else if (!process.env.WEBHOOK_ALERTES && !process.env.GITHUB_TOKEN) {
           console.log('  Alerte : ' + mouvement.montees.length
             + ' aggravation(s) — aucun canal configure (WEBHOOK_ALERTES absent). Message qui serait parti :');
           message.text.split('\n').forEach((l) => console.log('    | ' + l));
         } else {
-          const envoi = await alerteSortante.envoyer(process.env.WEBHOOK_ALERTES, message);
+          // Webhook s'il est configure, sinon ticket GitHub « Flash surete »
+          // (e-mail de GitHub au proprietaire, sans secret) : 22/11/2026.
+          message.text.split('\n').forEach((l) => console.log('    | ' + l));
+          const envoi = await alerteSortante.diffuser(message, process.env);
           console.log('  Alerte : ' + mouvement.montees.length + ' aggravation(s) — '
-            + (envoi.ok ? 'envoyee.' : 'NON envoyee (' + envoi.raison + ').'));
+            + (envoi.ok ? 'envoyee (' + envoi.canal + ').' : 'NON envoyee (' + envoi.raison + ').'));
           if (!envoi.ok) console.warn('::warning::Sortie d\'alerte en echec : ' + envoi.raison);
         }
 
@@ -641,9 +626,8 @@ function ecrireResumeActions(md) {
         // ── RAPPORT MENSUEL GRSCI ───────────────────────────────────────
         // Demande du 20/10/2026 : « Faits marquants en Côte d'Ivoire » et
         // « Dynamiques régionales » dans la forme du modèle d'octobre 2024,
-        // automatisés. Le rapport du mois en cours est réécrit chaque jour
-        // sur la période du 1er à aujourd'hui (demande du 23/10/2026) ; voir
-        // rapportsAActualiser dans scripts/lib/rapport-grsci.js.
+        // Le cumul du mois est tenu à chaque passage ; le document, lui, ne
+        // s'écrit qu'à la demande depuis le 27/11/2026 (voir plus bas).
         try {
           // Cumul du mois, à CHAQUE passage : le rapport du 24 lit ce que la
           // collecte a vu depuis le 1er, pas seulement la fenêtre de 36 h
@@ -662,27 +646,79 @@ function ecrireResumeActions(md) {
           const dansBudget = () => Date.now() < limiteGrsci;
           const TRAD_DELAI_MS = 15000;
           let horsBudget = 0;
+          // Le relevé couvre les 54 pays depuis le 25/11/2026 : une
+          // Présentation 1 filtrée (un pays, une région d'Afrique) se compose
+          // dans le module Rapports à partir de ce cumul. Traductions et
+          // rapport mensuel restent sur leur périmètre (paysGrsci) : le budget
+          // du passage ne s'étend pas.
+          let paysReleve = paysGrsci;
+          try {
+            const tous = await page.evaluate(() => (typeof PAYS_INFO === 'object') ? Object.keys(PAYS_INFO).filter((c) => /^[A-Z]{2}$/.test(c) && c !== 'INT') : []);
+            if (Array.isArray(tous) && tous.length >= paysGrsci.length) paysReleve = paysGrsci.concat(tous.filter((c) => !paysGrsci.includes(c)));
+          } catch (e) { /* relevé restreint au périmètre du rapport */ }
           const releve = {};
-          for (const cy of paysGrsci) {
+          for (const cy of paysReleve) {
             releve[cy] = await page.evaluate(([c, d]) => (typeof faitsMoisPays === 'function') ? faitsMoisPays(c, d) : [], [cy, debutReleve]);
           }
           if (Number(jour.slice(8, 10)) <= 2) faitsGrsci.cumuler(RACINE_GRSCI, depuis, releve);
           const cumul = faitsGrsci.cumuler(RACINE_GRSCI, mois, releve);
+          // Faits déjà versés : rattachés de nouveau avec la règle courante
+          // (audit du 15/11/2026 : enlèvement dans l'État de Niger compté au
+          // Niger). Chaque déplacement est écrit dans le journal.
+          try {
+            const plats = [];
+            Object.entries(cumul.pays || {}).forEach(([cy, l]) => l.forEach((f) => plats.push({ cy, titre: f.titre, resume: f.resume, source: f.source })));
+            const nouveaux = await page.evaluate((liste) => (typeof paysDuFaitCumule === 'function') ? liste.map((f) => paysDuFaitCumule(f, f.cy)) : null, plats);
+            if (Array.isArray(nouveaux)) {
+              const parCle = new Map(plats.map((f, i) => [f.cy + '|' + f.titre, nouveaux[i]]));
+              const deplaces = faitsGrsci.reattribuer(cumul, (f, cy) => parCle.get(cy + '|' + f.titre));
+              deplaces.forEach((d) => console.log('  Présentation 1 : fait rattaché de ' + d.de + ' à ' + d.vers + ' — ' + d.titre));
+              if (deplaces.length) faitsGrsci.ecrireCumul(RACINE_GRSCI, cumul);
+            }
+          } catch (e) { console.warn('::warning::Rattachement des faits du mois non revu : ' + ((e && e.message) || e)); }
+          // Classement courant rejoué sur les faits déjà versés (audit du
+          // 27/11/2026 : une piqûre de scorpion restait en « politique » tout
+          // le mois). Catégorie toujours, niveau seulement par une règle qui
+          // l'abaisse expressément (voir scripts/reclasser-cumul.js).
+          try {
+            const reclasses = require('./reclasser-cumul').reclasserCumul(cumul);
+            if (reclasses.length) {
+              console.log('  Présentation 1 : ' + reclasses.length + ' fait(s) du mois reclassé(s) par la règle courante');
+              faitsGrsci.ecrireCumul(RACINE_GRSCI, cumul);
+            }
+          } catch (e) { console.warn('::warning::Classement des faits du mois non revu : ' + ((e && e.message) || e)); }
+          // Un même article ne figure qu'une fois dans le cumul, d'un pays à
+          // l'autre aussi (audit du 26/11/2026).
+          try {
+            const retires = faitsGrsci.retirerDoublonsEntrePays(cumul, 'CI');
+            retires.forEach((d) => console.log('  Présentation 1 : doublon retiré de ' + d.de + ' (gardé à ' + d.garde + ') — ' + d.titre));
+            if (retires.length) faitsGrsci.ecrireCumul(RACINE_GRSCI, cumul);
+          } catch (e) { console.warn('::warning::Doublons du mois non revus : ' + ((e && e.message) || e)); }
           // Une seule langue dans un document du groupe : les titres en
           // anglais, portugais ou arabe sont traduits en français par la
           // chaîne de la page, une fois, et le titre traduit est gardé dans
           // le cumul. Plafonné par passage : le reste attend le suivant.
           let aTraduire = 0;
           let titresTraduits = 0;
-          for (const cy of paysGrsci) {
+          // Les 54 pays depuis le 27/11/2026 : le composeur de la Présentation 1
+          // couvre toute l'Afrique, et un titre non traduit en est écarté (une
+          // seule langue par document). Les pays du rapport du job d'abord.
+          const paysATraduire = [...new Set([...paysGrsci, ...Object.keys(cumul.pays || {})])];
+          for (const cy of paysATraduire) {
             for (const f of (cumul.pays[cy] || [])) {
               // Entrées versées avant le 27/10/2026 (premier cumul, PR #125) :
               // sans langue notée, elles ne seraient jamais traduites.
               if ((!f.langue || f.langue === 'other') && !f.titreFr) {
                 try { f.langue = await page.evaluate((t) => (typeof detectLangue === 'function') ? detectLangue(t) : null, f.titre); } catch (e) { /* passage suivant */ }
                 if ((!f.langue || f.langue === 'other') && ressembleAnglais(f.titre)) f.langue = 'en';
+                // Repli sur le texte (faits-grsci.langueTexte) : portugais, espagnol, anglais sans indice.
+                if (!f.langue || f.langue === 'other') { const l = faitsGrsci.langueTexte(f.titre, f.langue); if (l && l !== 'other') f.langue = l; }
               }
-              if (f.titreFr || !['en', 'pt', 'ar'].includes(f.langue) || aTraduire >= 120) continue;
+              if (!f.titreFr && memoireTraductions) {
+                const connu = memoireTraductions.get(cleMemoireTraduction('fr', f.titre));
+                if (connu && connu.trim() !== f.titre.trim()) { f.titreFr = faitsGrsci.nettoyerTitre(connu); titresTraduits++; continue; }
+              }
+              if (f.titreFr || !['en', 'pt', 'ar', 'es'].includes(f.langue) || aTraduire >= 120) continue;
               if (!dansBudget()) { horsBudget++; continue; }
               aTraduire++;
               try {
@@ -698,16 +734,27 @@ function ecrireResumeActions(md) {
           console.log('  Présentation 1 : ' + total + ' faits cumules pour ' + mois + ' (' + aTraduire + ' titres soumis a traduction, ' + titresTraduits + ' traduits'
             + (horsBudget ? ', ' + horsBudget + ' reportes au passage suivant faute de temps' : '') + ').');
 
-          // Rapport du mois en cours réécrit au premier passage de chaque jour
-          // (période du 1er à aujourd'hui), mois écoulé finalisé le lendemain
-          // de sa fin. GRSCI_FORCER=1 réécrit le mois en cours tout de suite.
-          const aEcrire = rapportGrsci.rapportsAActualiser(RACINE_GRSCI, jour);
-          if (process.env.GRSCI_FORCER === '1' && !aEcrire.some((r) => r.mois === mois)) aEcrire.push({ mois, fin: jour });
+          // La Présentation 1 ne s'écrit plus d'elle-même (YORO, 27/11/2026 :
+          // « Ne pas faire Présentation 1 automatique, mais plutôt à la
+          // demande »). Le cumul ci-dessus continue d'être tenu à chaque
+          // passage : c'est la matière du composeur du module Rapports. Le
+          // document du job ne s'écrit que sur lancement manuel
+          // (rapport_mensuel = vrai, GRSCI_FORCER=1), pour le mois en cours ou
+          // pour celui que donne RAPPORT_MOIS (AAAA-MM, un mois clos est écrit
+          // jusqu'à son dernier jour). Un test refuse le retour de
+          // rapportsAActualiser ici.
+          const aEcrire = [];
+          if (process.env.GRSCI_FORCER === '1') {
+            const demande = /^\d{4}-\d{2}$/.test(process.env.RAPPORT_MOIS || '') ? process.env.RAPPORT_MOIS : mois;
+            const finDemande = demande === mois ? jour
+              : new Date(Date.UTC(Number(demande.slice(0, 4)), Number(demande.slice(5, 7)), 0)).toISOString().slice(0, 10);
+            if (demande <= mois) aEcrire.push({ mois: demande, fin: finDemande });
+          }
           // Identité d'envoi saisie au lancement manuel : retenue pour le mois
           // (voir fixerEmetteurMois). Rien de saisi : SentiqS par défaut, et le
           // journal le dit.
           if (process.env.GRSCI_FORCER === '1') {
-            const saisie = rapportGrsci.fixerEmetteurMois(RACINE_GRSCI, mois, {
+            const saisie = rapportGrsci.fixerEmetteurMois(RACINE_GRSCI, aEcrire.length ? aEcrire[0].mois : mois, {
               identite: process.env.RAPPORT_IDENTITE, signature: process.env.RAPPORT_SIGNATURE, logo: process.env.RAPPORT_LOGO,
             });
             if (!saisie) console.warn('  Présentation 1 : aucune identité d\'envoi précisée au lancement — émetteur par défaut.');
@@ -743,6 +790,8 @@ function ecrireResumeActions(md) {
                 for (const e of (marquants.includes(f) ? extraits : extraits.slice(0, 1))) {
                   const entree = e.url ? parUrl.get(e.url) : null;
                   if (entree && entree.resumeFr) { e.resume = entree.resumeFr; e.fr = true; continue; }
+                  const connu = memoireTraductions && memoireTraductions.get(cleMemoireTraduction('fr', e.resume));
+                  if (connu) { e.resume = faitsGrsci.nettoyerTitre(connu); e.fr = true; if (entree) entree.resumeFr = e.resume; continue; }
                   if (!dansBudget()) continue;
                   try {
                     const lg = await page.evaluate((t) => (typeof detectLangue === 'function') ? detectLangue(t) : 'fr', e.resume);
@@ -758,7 +807,52 @@ function ecrireResumeActions(md) {
                   } catch (err) { /* chapô gardé dans sa langue : le passage suivant réessaiera */ }
                 }
               }
-              const avecPhoto = await photosGrsci.illustrer(illustres, undefined, limiteGrsci);
+              // Plus de texte dans l'actu (25/11/2026) : le début de l'article,
+              // lu sur sa page (au plus 650 caractères, courte citation
+              // attribuée, voir texte-article.js). Gardé dans le cumul par
+              // adresse : une page n'est lue qu'une fois dans le mois. Son
+              // og:image est posée sur le fait au passage, illustrer() ne relit
+              // donc pas la même page. Un texte dans une autre langue est
+              // traduit ; non traduit, il n'est pas cité (rediger()).
+              const lues = await photosGrsci.lireDebuts(illustres, {
+                limiteMs: limiteGrsci,
+                connu: (u) => { const x = parUrl.get(u); return x && x.texte ? { texte: x.texteFr || x.texte, fr: !!x.texteFr } : null; },
+                garder: (u, t) => { const x = parUrl.get(u); if (x) x.texte = t; },
+              });
+              let textesTraduits = 0;
+              for (const f of illustres) {
+                for (const e of (f.extraits || []).slice(0, 2)) {
+                  if (!e.long || e.longFr || !['en', 'pt', 'ar'].includes(e.langue)) continue;
+                  const entree = parUrl.get(e.url);
+                  if (!dansBudget()) break;
+                  try {
+                    const fr = await avecDelai(traduireJob(e.long, e.langue), TRAD_DELAI_MS);
+                    if (typeof fr === 'string' && fr.trim() && fr.trim() !== e.long.trim()) {
+                      e.long = faitsGrsci.nettoyerTitre(fr); e.longFr = true; textesTraduits++;
+                      if (entree) entree.texteFr = e.long;
+                    }
+                  } catch (err) { /* cité au passage suivant, une fois traduit */ }
+                }
+              }
+              console.log('  Présentation 1 : ' + lues + ' pages d\'article lues pour leur début, ' + textesTraduits + ' textes traduits.');
+              // Photos ramenées à 1 000 px en JPEG par le navigateur déjà ouvert
+              // (audit du 15/11/2026 : 45 Mo pour le rapport de novembre).
+              const reduirePhoto = async (buf, largeur) => {
+                const b64 = await page.evaluate(async ([donnees, l]) => {
+                  const octets = Uint8Array.from(atob(donnees), (c) => c.charCodeAt(0));
+                  const bmp = await createImageBitmap(new Blob([octets]));
+                  const k = Math.min(1, l / bmp.width);
+                  const c = new OffscreenCanvas(Math.round(bmp.width * k), Math.round(bmp.height * k));
+                  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+                  g.drawImage(bmp, 0, 0, c.width, c.height);
+                  const blob = await c.convertToBlob({ type: 'image/jpeg', quality: 0.8 });
+                  const t = new Uint8Array(await blob.arrayBuffer());
+                  let s = ''; for (let i = 0; i < t.length; i += 32768) s += String.fromCharCode.apply(null, t.subarray(i, i + 32768));
+                  return btoa(s);
+                }, [buf.toString('base64'), largeur]);
+                return { data: Buffer.from(b64, 'base64') };
+              };
+              const avecPhoto = await photosGrsci.illustrer(illustres, undefined, limiteGrsci, reduirePhoto);
               illustres.forEach((f) => (f.liens || []).forEach((l) => { const x = parUrl.get(l.url); if (x && f.img && !x.img) x.img = f.img; }));
               faitsGrsci.ecrireCumul(RACINE_GRSCI, cumulR);
               console.log('  Présentation 1 : ' + illustres.length + ' actus (' + marquants.length + ' rédigées), ' + avecPhoto + ' avec photo, ' + chapos + ' chapôs traduits.');
@@ -904,6 +998,14 @@ function ecrireResumeActions(md) {
     if (erreursPage.length) {
       console.warn('Erreurs JS détectées sur la page :', JSON.stringify(erreursPage));
     }
-    await browser.close();
+    // Fermeture bornee puis sortie explicite (20/11/2026) : passages 1239 a
+    // 1243, le cache etait publie mais le processus restait vivant 17 min de
+    // plus (requetes et minuteries encore en attente) jusqu'a l'annulation
+    // du job, archive et bulletins compris. Le travail utile est fini ici.
+    await Promise.race([
+      browser.close().catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, 30000).unref()),
+    ]);
   }
+  process.exit(process.exitCode || 0);
 })();

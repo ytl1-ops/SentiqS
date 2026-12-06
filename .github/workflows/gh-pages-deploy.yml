@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.premier-essai.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
@@ -31,10 +31,26 @@ jobs:
       # commite sans le régénérer) : voir scripts/generer-seo.js.
       - name: Sitemap à jour
         run: node scripts/generer-seo.js
+      # Signature du code servi (27/11/2026) : la page ouverte la compare à la
+      # sienne et propose de recharger (scripts/ecrire-version.js).
+      - name: Version de la page
+        run: node scripts/ecrire-version.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
+      # Les 20/11 et 21/11/2026, deux publications sur trois jours ont échoué en
+      # « No artifacts named github-pages were found » alors que l'artefact
+      # venait d'être téléversé : l'API d'Actions ne le voyait pas encore. Une
+      # minute plus tard il est visible ; on réessaie au lieu d'attendre la
+      # collecte suivante (3 à 5 h) pour republier.
+      - id: premier-essai
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Attendre avant le second essai
+        if: steps.premier-essai.outcome == 'failure'
+        run: sleep 60
       - id: deployment
+        if: steps.premier-essai.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
   # ── Firebase Hosting + règles Firestore (01/11/2026) ─────────────────────
@@ -79,6 +95,9 @@ jobs:
         # en 403 sur Service Usage avant même de toucher aux règles.
         if: steps.secret.outputs.present == 'true'
         run: node scripts/publier-regles-firestore.js
+      - name: Version de la page
+        if: steps.secret.outputs.present == 'true'
+        run: node scripts/ecrire-version.js
       - name: Déployer Hosting et règles Firestore
         if: steps.secret.outputs.present == 'true'
         run: |
@@ -103,10 +122,20 @@ jobs:
           # TWA_SHA256 (vide tant que l'app n'existe pas dans la Play Console).
           TWA_SHA256="${{ vars.TWA_SHA256 }}" node scripts/assetlinks.js
           node scripts/generer-seo.js
+          # Fichier de preuve Google Search Console (web/google<jeton>.html),
+          # publié avec le site. Informatif : un refus ne bloque rien.
+          node scripts/search-console.js preparer || true
           npx -y firebase-tools@15.34.0 deploy --only hosting \
             --project "$projet" --non-interactive --force \
             --message "commit ${GITHUB_SHA::7}"
           echo "### Firebase Hosting publié : https://$projet.web.app" >> "$GITHUB_STEP_SUMMARY"
+      - name: Google Search Console (vérification, propriétaires, sitemap)
+        # Le compte de service prouve la propriété du site publié, ajoute les
+        # administrateurs de firebase/firestore.rules comme propriétaires et
+        # déclare le sitemap. Informatif : jamais bloquant.
+        if: steps.secret.outputs.present == 'true'
+        continue-on-error: true
+        run: node scripts/search-console.js verifier
       - name: Prévenir les moteurs (IndexNow)
         # Bing, Yandex, Seznam, Naver… Informatif : jamais bloquant.
         if: steps.secret.outputs.present == 'true'
