@@ -5321,3 +5321,16 @@ le pays (« Mariages précoces » ONU rangé sous CI Politique).
 
 `scripts/test/version-rapports-27-11.test.js` (10 tests, tous vus échouer sur
 l'ancien code).
+
+---
+
+## Quota de stockage Firebase Hosting atteint — 06/12/2026
+
+Depuis le 06/12/2026 vers 15 h UTC, le job `firebase` de `gh-pages-deploy.yml`
+échoue en HTTP 429 (« exceeded the Hosting storage quota ») : le plan gratuit
+garde 10 Go, et Firebase gardait toutes les versions publiées (web/ ≈ 30 Mo,
+plusieurs déploiements par jour). Le miroir `sentiqs-235ce.web.app` ne se met
+plus à jour ; Pages n'est pas touché. `scripts/borner-versions-hosting.js`
+règle `maxVersions` à 10 par l'API Hosting avant chaque déploiement ; Firebase
+supprime lui-même les plus anciennes. Un refus ne bloque rien et dit quoi
+régler dans la console. `scripts/test/versions-hosting.test.js` (3).
