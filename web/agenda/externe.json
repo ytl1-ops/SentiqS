@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-07T00:07:14.899Z",
+ "genere": "2026-12-07T15:32:41.089Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,7 +61,7 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 258
+   "evenements": 260
   }
  },
  "evenements": [
@@ -2902,6 +2902,28 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/SN/2027"
+  },
+  {
+   "id": "ferie-BI-2027-04-06",
+   "date": "2027-04-06",
+   "cy": "BI",
+   "titre": "Ntaryamira Day",
+   "titreEn": "Ntaryamira Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/BI/2027"
+  },
+  {
+   "id": "ferie-CD-2027-04-06",
+   "date": "2027-04-06",
+   "cy": "CD",
+   "titre": "Kimbangu's Day",
+   "titreEn": "Kimbangu's Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CD/2027"
   }
  ]
 }
