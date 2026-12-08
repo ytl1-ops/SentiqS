@@ -1,8 +1,11 @@
 {
- "cle": "ER,KM,SL",
+ "cle": "CG,EG,ER,KM,SC,SL",
  "pays": [
+  "CG",
+  "EG",
   "ER",
   "KM",
+  "SC",
   "SL"
  ]
 }
