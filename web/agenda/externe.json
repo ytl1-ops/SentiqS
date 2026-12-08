@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-08T00:14:49.679Z",
+ "genere": "2026-12-08T15:35:34.514Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,7 +61,7 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 260
+   "evenements": 263
   }
  },
  "evenements": [
@@ -2924,6 +2924,39 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/CD/2027"
+  },
+  {
+   "id": "ferie-MZ-2027-04-07",
+   "date": "2027-04-07",
+   "cy": "MZ",
+   "titre": "Dia da Mulher (Women's Day)",
+   "titreEn": "Women's Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/MZ/2027"
+  },
+  {
+   "id": "ferie-RW-2027-04-07",
+   "date": "2027-04-07",
+   "cy": "RW",
+   "titre": "Tutsi Genocide Memorial Day",
+   "titreEn": "Tutsi Genocide Memorial Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/RW/2027"
+  },
+  {
+   "id": "ferie-TZ-2027-04-07",
+   "date": "2027-04-07",
+   "cy": "TZ",
+   "titre": "Siku ya Karume (Karume Day)",
+   "titreEn": "Karume Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TZ/2027"
   }
  ]
 }
