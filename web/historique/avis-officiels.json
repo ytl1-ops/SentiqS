@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-08T00:14:40.820Z",
+ "lu": "2026-12-08T17:08:44.815Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -374,14 +374,14 @@
    "statuts": [
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "revu": "2026-11-04T17:07:08Z",
-   "maj": "2026-11-04T17:07:08+00:00",
+   "revu": "2026-12-08T13:33:52Z",
+   "maj": "2026-12-08T13:33:52+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/ghana",
    "temoins": [
     {
      "source": "Canada",
      "degre": "prudence",
-     "revu": "2026-12-01T20:14:00.000Z",
+     "revu": "2026-12-08T15:33:28.000Z",
      "url": "https://travel.gc.ca/destinations/ghana"
     },
     {
@@ -394,8 +394,8 @@
   },
   "GM": {
    "statuts": [],
-   "revu": "2026-12-02T11:26:03Z",
-   "maj": "2026-12-02T11:26:03+00:00",
+   "revu": "2026-12-08T09:23:40Z",
+   "maj": "2026-12-08T09:23:40+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/the-gambia",
    "temoins": [
     {
@@ -779,7 +779,7 @@
     {
      "source": "Canada",
      "degre": "aabe_total",
-     "revu": "2026-12-01T20:06:43.000Z",
+     "revu": "2026-12-08T12:07:22.000Z",
      "url": "https://travel.gc.ca/destinations/nigeria"
     },
     {
@@ -1155,7 +1155,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 47
+   "revuIlYaJ": 48
   },
   {
    "code": "KM",
@@ -1163,7 +1163,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 12
+   "revuIlYaJ": 13
   },
   {
    "code": "MG",
@@ -1171,7 +1171,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 21
+   "revuIlYaJ": 22
   },
   {
    "code": "SN",
@@ -1179,7 +1179,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 53
+   "revuIlYaJ": 54
   },
   {
    "code": "UG",
@@ -1187,7 +1187,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 31
+   "revuIlYaJ": 32
   }
  ]
 }
