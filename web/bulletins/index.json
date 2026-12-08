@@ -5,110 +5,110 @@
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 0,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.349Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.498Z"
   },
   "AO": {
    "nom": "Angola",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 0,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.354Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.506Z"
   },
   "BF": {
    "nom": "Burkina Faso",
    "niveau": "rouge",
    "libelle": "ROUGE",
    "sous": "Grave",
-   "faitsNotables": 2,
+   "faitsNotables": 5,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.357Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.513Z"
   },
   "BI": {
    "nom": "Burundi",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 0,
-   "confirmes": 0,
-   "muet": true,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.360Z"
+   "faitsNotables": 1,
+   "confirmes": 1,
+   "muet": false,
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.517Z"
   },
   "BJ": {
    "nom": "Bénin",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 1,
+   "faitsNotables": 2,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.362Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.521Z"
   },
   "BW": {
    "nom": "Botswana",
    "niveau": "vert",
    "libelle": "VERT",
    "sous": "Stable",
-   "faitsNotables": 0,
+   "faitsNotables": 2,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.364Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.526Z"
   },
   "CD": {
    "nom": "RD Congo",
    "niveau": "rouge",
    "libelle": "ROUGE",
    "sous": "Grave",
-   "faitsNotables": 13,
+   "faitsNotables": 16,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.368Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.536Z"
   },
   "CF": {
    "nom": "Centrafrique",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 4,
+   "faitsNotables": 5,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.373Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.542Z"
   },
   "CG": {
    "nom": "Congo-Brazzaville",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 2,
+   "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.377Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.546Z"
   },
   "CM": {
    "nom": "Cameroun",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 2,
+   "faitsNotables": 6,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.381Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.552Z"
   },
   "CV": {
    "nom": "Cap-Vert",
@@ -117,31 +117,31 @@
    "sous": "Modéré",
    "faitsNotables": 0,
    "confirmes": 0,
-   "muet": true,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.384Z"
+   "muet": false,
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.555Z"
   },
   "DJ": {
    "nom": "Djibouti",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 1,
+   "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.386Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.558Z"
   },
   "DZ": {
    "nom": "Algérie",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 8,
+   "faitsNotables": 3,
    "confirmes": 1,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.391Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.566Z"
   },
   "EG": {
    "nom": "Égypte",
@@ -151,8 +151,8 @@
    "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.393Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.569Z"
   },
   "ER": {
    "nom": "Érythrée",
@@ -162,8 +162,8 @@
    "faitsNotables": 0,
    "confirmes": 0,
    "muet": true,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.395Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.573Z"
   },
   "ET": {
    "nom": "Éthiopie",
@@ -173,8 +173,8 @@
    "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.397Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.577Z"
   },
   "GA": {
    "nom": "Gabon",
@@ -184,8 +184,8 @@
    "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.399Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.581Z"
   },
   "GH": {
    "nom": "Ghana",
@@ -195,41 +195,41 @@
    "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.402Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.587Z"
   },
   "GM": {
    "nom": "Gambie",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 0,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.404Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.593Z"
   },
   "GN": {
    "nom": "Guinée",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 0,
+   "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.407Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.598Z"
   },
   "GQ": {
    "nom": "Guinée équatoriale",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 2,
+   "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.409Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.605Z"
   },
   "GW": {
    "nom": "Guinée-Bissau",
@@ -238,20 +238,20 @@
    "sous": "Critique",
    "faitsNotables": 0,
    "confirmes": 0,
-   "muet": true,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.410Z"
+   "muet": false,
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.609Z"
   },
   "KE": {
    "nom": "Kenya",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 2,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.415Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.614Z"
   },
   "KM": {
    "nom": "Comores",
@@ -261,19 +261,19 @@
    "faitsNotables": 0,
    "confirmes": 0,
    "muet": true,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.418Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.618Z"
   },
   "LR": {
    "nom": "Liberia",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 2,
+   "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.421Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.622Z"
   },
   "LS": {
    "nom": "Lesotho",
@@ -283,140 +283,140 @@
    "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.423Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.626Z"
   },
   "LY": {
    "nom": "Libye",
    "niveau": "rouge",
    "libelle": "ROUGE",
    "sous": "Grave",
-   "faitsNotables": 0,
+   "faitsNotables": 2,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.426Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.632Z"
   },
   "MA": {
    "nom": "Maroc",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 2,
+   "faitsNotables": 6,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.434Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.638Z"
   },
   "MG": {
    "nom": "Madagascar",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 0,
+   "faitsNotables": 5,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.436Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.643Z"
   },
   "ML": {
    "nom": "Mali",
    "niveau": "rouge",
    "libelle": "ROUGE",
    "sous": "Grave",
-   "faitsNotables": 3,
+   "faitsNotables": 6,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.439Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.649Z"
   },
   "MR": {
    "nom": "Mauritanie",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 1,
+   "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.441Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.654Z"
   },
   "MU": {
    "nom": "Maurice",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 0,
+   "faitsNotables": 2,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.444Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.658Z"
   },
   "MW": {
    "nom": "Malawi",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 2,
+   "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.447Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.666Z"
   },
   "MZ": {
    "nom": "Mozambique",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 1,
+   "faitsNotables": 2,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.449Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.671Z"
   },
   "NA": {
    "nom": "Namibie",
    "niveau": "vert",
    "libelle": "VERT",
    "sous": "Stable",
-   "faitsNotables": 0,
+   "faitsNotables": 6,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.451Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.679Z"
   },
   "NE": {
    "nom": "Niger",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 0,
+   "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.453Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.687Z"
   },
   "NG": {
    "nom": "Nigeria",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 21,
-   "confirmes": 0,
+   "faitsNotables": 23,
+   "confirmes": 2,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.460Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.699Z"
   },
   "RW": {
    "nom": "Rwanda",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 1,
+   "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.463Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.703Z"
   },
   "SC": {
    "nom": "Seychelles",
@@ -425,20 +425,20 @@
    "sous": "Stable",
    "faitsNotables": 0,
    "confirmes": 0,
-   "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.465Z"
+   "muet": true,
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.706Z"
   },
   "SD": {
    "nom": "Soudan",
    "niveau": "rouge",
    "libelle": "ROUGE",
    "sous": "Grave",
-   "faitsNotables": 4,
-   "confirmes": 0,
+   "faitsNotables": 6,
+   "confirmes": 1,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.467Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.713Z"
   },
   "SL": {
    "nom": "Sierra Leone",
@@ -448,52 +448,52 @@
    "faitsNotables": 0,
    "confirmes": 0,
    "muet": true,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.469Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.717Z"
   },
   "SN": {
    "nom": "Sénégal",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 8,
+   "faitsNotables": 12,
    "confirmes": 1,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.473Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.724Z"
   },
   "SO": {
    "nom": "Somalie",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 2,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.475Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.728Z"
   },
   "SS": {
    "nom": "Soudan du Sud",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 1,
+   "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.477Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.732Z"
   },
   "ST": {
    "nom": "Sao Tomé-et-Principe",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 0,
+   "faitsNotables": 2,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.479Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.736Z"
   },
   "SZ": {
    "nom": "Eswatini",
@@ -503,97 +503,97 @@
    "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.482Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.742Z"
   },
   "TD": {
    "nom": "Tchad",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 2,
+   "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.485Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.746Z"
   },
   "TG": {
    "nom": "Togo",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 2,
+   "faitsNotables": 4,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.487Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.750Z"
   },
   "TN": {
    "nom": "Tunisie",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 2,
+   "faitsNotables": 5,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.490Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.756Z"
   },
   "TZ": {
    "nom": "Tanzanie",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 0,
+   "faitsNotables": 2,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.493Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.761Z"
   },
   "UG": {
    "nom": "Ouganda",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 0,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.495Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.766Z"
   },
   "ZA": {
    "nom": "Afrique du Sud",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 2,
+   "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.498Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.771Z"
   },
   "ZM": {
    "nom": "Zambie",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 2,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.501Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.775Z"
   },
   "ZW": {
    "nom": "Zimbabwe",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 2,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-07",
-   "genere": "2026-12-07T06:05:58.504Z"
+   "jour": "2026-12-08",
+   "genere": "2026-12-08T06:03:26.780Z"
   }
  },
- "genere": "2026-12-07T06:05:58.504Z"
+ "genere": "2026-12-08T06:03:26.780Z"
 }
