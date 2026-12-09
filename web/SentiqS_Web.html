@@ -3354,6 +3354,15 @@ body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,htm
 }
 html.force-mobile .louis-bulle{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));padding:6px;min-height:0}
 html.force-mobile .louis-bulle-txt{display:none}
+/* ═══ REFONTE LOT 4 : RAPPORTS À L'ÉCRAN ═══
+   Les cartes de documents gagnent une hiérarchie : titre serif plus grand,
+   description lisible, filet de signature en tête. Rien n'est retiré ni
+   déplacé ; aucune couleur de gravité. Une colonne sur mobile (règles doubles). */
+.rp-grille>.acard{border-top:3px solid var(--sig)}
+.rp-grille>.acard>div:first-child span{font-family:var(--font-serif);font-size:15px!important;font-weight:700!important}
+.rp-grille>.acard>div:nth-child(2){font-size:12px!important;line-height:1.5}
+@media(max-width:760px){html:not(.force-web) .rp-grille{grid-template-columns:1fr!important}}
+html.force-mobile .rp-grille{grid-template-columns:1fr!important}
 /* ═══ REFONTE LOT 2 : FICHES D'ALERTE ═══
    Le score passe en grand (serif, chiffres tabulaires), le badge de niveau porte
    son glyphe, « Niveau N/5 » reste dessous. Aucune couleur de gravité ici :
@@ -4487,7 +4496,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <div id="rpBulletins" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);font-size:11px;color:var(--t)">Chargement des bulletins pays…</div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="rp-grille" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div class="acard" style="padding:14px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
                 <i class="ti ti-file-invoice" style="font-size:16px;color:var(--b)"></i>

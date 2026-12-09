@@ -5442,3 +5442,9 @@ L'en-tête de chaque fiche pays (`renderAlertCard`) mettait « ROUGE », « Nive
 ## Refonte de fond, lot 3 : l'accueil, Fiabilité et Diffusion — 09/12/2026
 
 Les deux sections qui disent ce que l'outil garantit étaient des grilles de cartes identiques. Elles passent à un titre collant à gauche et une liste à filets à droite (`web/index.html`, bloc « REFONTE LOT 3 », en fin de feuille). **Aucun texte n'a changé** (donc `dico-site-en.js` non touché), le héros non plus (contraste mesuré au pixel le 15/10, à ne pas défaire). Mesuré : `verifier-pages-hors-appli.js` 0/0/0/0 (FR et EN, 390 px), captures bureau et mobile. `scripts/test/accueil-lot3.test.js` (3). Restent à l'accueil : Plateforme, Fonctionnement, Tarifs, inchangés.
+
+---
+
+## Refonte de fond, lot 4 : Rapports à l'écran — 09/12/2026
+
+Les cinq cartes de documents du module Rapports (`.rp-grille`) étaient cinq gabarits plats à texte de 10 à 12 px. Elles gagnent un filet de signature en tête, un titre serif de 15 px et une description à 12 px ; une colonne sur mobile (la grille à deux colonnes n'avait aucune règle mobile). Rien n'est retiré ni déplacé : composeur de la Présentation 1, bulletins, identités d'envoi, partage et aperçus gardent leur balisage. Bloc CSS « REFONTE LOT 4 » avant « REFONTE LOT 2 » (donc avant « FENÊTRES »). Les documents exportés ne sont pas touchés. `scripts/test/rapports-lot4.test.js` (3). **Fin du plan en quatre lots** (Tableau de bord, Alertes, Accueil, Rapports) ; le composeur lui-même n'a pas été redessiné.
