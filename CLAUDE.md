@@ -906,18 +906,19 @@ interdit, et la sonde l'avait lu. `creerLecteur` relit désormais robots.txt
 redirections, sinon la sonde deviendrait plus permissive. Journal du
 Cameroun a été retiré de l'ajout.
 
-**Mesure du 09/12/2026** (moisson de 18 h 50 UTC, 308 flux natifs, 256
-lisibles), page de `main` puis page de la PR :
+**Mesure du 09/12/2026** (moisson de 18 h 59 UTC, 307 flux natifs, 256
+lisibles, aucun refusé par robots.txt parmi les ajouts), page de `main` puis
+page de la PR ; une moisson neuf minutes plus tôt donnait les mêmes écarts :
 
 | | Avant | Après |
 |---|---:|---:|
-| Actus de la fenêtre (54 pays) | 1 021 | 1 376 |
-| dont recoupées (Confirmé) | 31 | 41 |
+| Actus de la fenêtre (54 pays) | 1 021 | 1 375 |
+| dont recoupées (Confirmé) | 33 | 43 |
 | Sources actives | 169 | 218 |
 | Pays avec une actu de moins de 12 h | 50 | 52 |
 | Pays lus par leur propre presse | 48 | 52 |
 | Pays lus par au moins deux sources | 47 | 51 |
-| Pays avec une source capable d'alerter active | 45 | 45 |
+| Pays avec une source capable d'alerter active | 46 | 46 |
 
 Les 46 médias ajoutés sont notés **68** : ils couvrent le pays mais ne
 peuvent pas faire monter un niveau (même règle que le 07/09/2026), en
@@ -937,7 +938,7 @@ faut changer, en mesurant, pas le registre.
 
 - **Sans actu sur 36 h** : ER, SC (aucun flux vivant trouvé, comme en
   septembre).
-- **Sans source capable d'alerter active** : BW ER GQ KM MW NA SC SL ST.
+- **Sans source capable d'alerter active** : BW ER GQ KM NA SC SL ST.
   Leur presse est maintenant lue (SL : 0 → 16 actus) mais notée 68 : le
   chemin vers l'alerte est la lecture éditoriale, titre par titre.
 - **Côte d'Ivoire** : Koaci, Abidjan.net et Fraternité Matin répondent 404
@@ -951,6 +952,10 @@ faut changer, en mesurant, pas le registre.
 - Flux portugais et espagnols ajoutés (Expresso das Ilhas, A Nação, O País,
   Conosaba, Real Equatorial Guinea) : le lexique ne les lit qu'en partie, et
   ils ne peuvent pas alerter.
+- **Huit entrées du registre sont refusées par robots.txt** à chaque passage
+  (Gabon Review, ReliefWeb ×2, The Namibian, Realnews, Journal du Tchad,
+  Togo Actualité, The Citizen) : le job les respecte, elles ne produisent
+  rien. Les retirer est une décision de registre.
 
 ---
 
