@@ -10651,6 +10651,23 @@ function computeConfidence(a, allArts) {
 // rapport — et l'un des deux disparaissait alors du flux.
 
 function dedupliquerArticles(arts) {
+  // doublonParTrace(a, b) : quand un article a déjà replié une republication
+  // de sa propre source, le titre replié compte encore pour reconnaître le même
+  // fait chez un autre média. Sans cela, l'ordre des replis décidait du
+  // recoupement : mesure du 09/12/2026, AllAfrica publie « Koussanar - … projet
+  // d'accès à l'eau potable … 10 milliards » puis « Renforcement de l'accès à
+  // l'eau potable … 10 milliards » ; le second gardé, Alwihda (« un projet
+  // d'urgence de 10 milliards … eau potable ») ne le reconnaissait plus, et le
+  // fait perdait « Confirmé ». Seules les traces d'une MÊME source sont lues :
+  // un repli entre médias ne sert pas d'appui à un second, pour ne pas
+  // enchaîner les rapprochements.
+  function doublonParTrace(a, b) {
+    const traces = (x) => (Array.isArray(x._fusionnes) ? x._fusionnes : [])
+      .filter(f => f && f.title && f.primary === x.primary);
+    return traces(a).some(f => articlesSontDoublons({ title: f.title }, b))
+      || traces(b).some(f => articlesSontDoublons(a, { title: f.title }));
+  }
+
   // Les traces deja repetees dans le cache partage (heritees d'avant la
   // garde ci-dessous : 28 fois le meme article sur un seul titre) ne se
   // nettoient pas d'elles-memes — un article dont le jumeau ne revient pas
@@ -10682,7 +10699,7 @@ function dedupliquerArticles(arts) {
         if (memeSource) {
           const tA = titreNormalise(a.title || '');
           if (!((a.url && a.url === b.url) || (tA && tA === titreNormalise(b.title || '')))) continue;
-        } else if (!articlesSontDoublons(a, b)) continue;
+        } else if (!articlesSontDoublons(a, b) && !doublonParTrace(a, b)) continue;
         // Fusion : on garde la version de la source la mieux notee, on unit
         // les listes de sources/corroboration des deux versions.
         const garde = (a.score >= b.score) ? a : b;
@@ -10690,6 +10707,15 @@ function dedupliquerArticles(arts) {
         garde.srcs = [...new Set([...(garde.srcs||[garde.primary]), ...(fusionne.srcs||[fusionne.primary])])];
         garde.crosses = [...new Set([...(garde.crosses||[]), ...(fusionne.crosses||[fusionne.n||fusionne.primary])])];
         if (!memeSource) garde.verified = true;
+        // Le replié transmet ce qu'il portait déjà (09/12/2026) : un article
+        // recoupé puis replié sous une republication mieux notée de sa propre
+        // source perdait son recoupement et la trace de l'autre média.
+        if (fusionne.verified === true) garde.verified = true;
+        (fusionne._fusionnes || []).forEach(f => {
+          if (f && f.id !== garde.id && !(garde._fusionnes || []).some(g => g.id === f.id)) {
+            garde._fusionnes = [...(garde._fusionnes || []), f];
+          }
+        });
         // Trace de la fusion : l'article replie n'est plus perdu sans laisser
         // d'empreinte — son titre et sa source restent consultables (panneau
         // de detail, rapports) et une fusion erronee reste diagnosticable.
@@ -12162,7 +12188,7 @@ function archiverHistorique(rejetes) {
   // Le sport (transferts, matchs...) n'est jamais une reference de securite :
   // exclu de l'archive pour ne jamais alimenter, meme faiblement, le bonus
   // historique de calcAlertScore (voir garde-fou classify()/estContenuSportif).
-  rejetes.filter(a => a.cat !== 'sport' && a.cat !== 'culture').forEach(a => { if (!map[a.id]) map[a.id] = { id:a.id, title:a.title, cy:a.cy, cat:a.cat, level:a.level, pubDate:a.pubDate||0, primary:a.primary, score:a.score||0, url:a.url||null, analysis: resumeFaitMois(a) || undefined, _media: (a._media && a._media.img) ? { img: a._media.img } : undefined, _dateNonFiable: sourceDateNonFiable(a) || undefined, verified: (a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0)) || undefined }; });
+  rejetes.filter(a => a.cat !== 'sport' && a.cat !== 'culture').forEach(a => { if (!map[a.id]) map[a.id] = { id:a.id, title:a.title, cy:a.cy, cat:a.cat, level:a.level, pubDate:a.pubDate||0, primary:a.primary, score:a.score||0, url:a.url||null, analysis: resumeFaitMois(a) || undefined, _media: (a._media && a._media.img) ? { img: a._media.img } : undefined, _dateNonFiable: sourceDateNonFiable(a) || undefined, verified: (estRecoupe(a)) || undefined }; });
   const seuil = Date.now() - HISTORIQUE_MAX_AGE_MS;
   let vals = Object.values(map).filter(a => (a.pubDate||0) === 0 || a.pubDate >= seuil || true); // pas de pubDate fiable : on garde quand meme comme reference qualitative
   if (vals.length > HISTORIQUE_MAX) vals = vals.sort((a,b)=>(b.pubDate||0)-(a.pubDate||0)).slice(0, HISTORIQUE_MAX);
@@ -24019,7 +24045,8 @@ function getLiveAlertEvents(cy) {
     if (a.level !== 'crit') return true; // les niveaux modérés passent sans corroboration
     // Un article deja fusionne au dedoublonnage porte la trace de ses doublons :
     // il est corrobore par construction.
-    if (Array.isArray(a._fusionnes) && a._fusionnes.length) return true;
+    // Une republication de la même source n'est pas une corroboration (09/12/2026).
+    if (estRecoupe(a)) return true;
     const motsA = new Set(motsSignificatifs(a.title));
     if (motsA.size < CORROB_MIN_COMMUNS) return false;
     return candidats.some(b => {
@@ -24050,7 +24077,7 @@ function getLiveAlertEvents(cy) {
         // point qui fait franchir le rouge doit venir d'un article recoupe par
         // une seconde source, ou classe critique. `verified` ci-dessus est un
         // drapeau d'affichage, force a false : on transmet la realite a part.
-        recoupe: a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0),
+        recoupe: estRecoupe(a),
         niveauArticle: a.level,
       };
     });
@@ -26534,7 +26561,7 @@ function proposerGrille(a) {
   const s = gs(a.primary) || {};
   const sc = Number(s.score) || 0;
   const source = sc >= 85 ? 'B' : sc >= 70 ? 'C' : sc >= 60 ? 'D' : 'F';
-  const recoupe = a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0);
+  const recoupe = estRecoupe(a);
   return { source, info: recoupe ? '2' : '3' };
 }
 
