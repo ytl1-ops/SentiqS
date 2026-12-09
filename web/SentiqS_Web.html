@@ -3354,6 +3354,18 @@ body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,htm
 }
 html.force-mobile .louis-bulle{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));padding:6px;min-height:0}
 html.force-mobile .louis-bulle-txt{display:none}
+/* ═══ REFONTE LOT 2 : FICHES D'ALERTE ═══
+   Le score passe en grand (serif, chiffres tabulaires), le badge de niveau porte
+   son glyphe, « Niveau N/5 » reste dessous. Aucune couleur de gravité ici :
+   elles viennent des styles en ligne (n.col, n.txt). */
+.al-tete-niv{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.al-score{font-family:var(--font-serif);font-weight:700;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.al-score small{font-size:var(--fs-micro);font-weight:600;margin-left:2px;opacity:.8}
+.al-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--r-sm);font-size:var(--fs-micro);font-weight:700;letter-spacing:.04em}
+.al-rang{font-size:var(--fs-micro);font-weight:600}
+.al-chiffre{font-size:var(--fs-micro)!important}
+@media(max-width:760px){html:not(.force-web) .al-score{font-size:26px}}
+html.force-mobile .al-score{font-size:26px}
 /* ═══ RÉSUMÉ DU TABLEAU DE BORD — 09/12/2026 (refonte, lot 1) ═══
    Une bande en tête : ce qui est en tension, les pays les plus exposés, les faits à lire.
    Aucune couleur de gravité écrite ici : elles viennent des jetons, posées en ligne. */
@@ -24762,10 +24774,10 @@ async function renderAlertCard(score) {
           ${ligneVerifiee}
         </div>
       </div>
-      <div style="text-align:right;">
-        <div style="padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;color:#fff;background:${n.col};display:inline-block;">${n.label}</div>
-        <div style="font-size:9px;color:${n.txt};margin-top:3px;font-weight:600;">${rangAlertePays(n)}</div>
-        <div style="font-size:10px;font-weight:700;color:${n.col};margin-top:2px;">Score : ${score.total100}/100</div>
+      <div class="al-tete-niv">
+        <div class="al-score" style="color:${n.txt};" aria-label="Score ${score.total100}/100">${score.total100}<small>/100</small></div>
+        <div class="al-badge" style="color:#fff;background:${n.col};">${glypheNiveau(n)}${n.label}</div>
+        <div class="al-rang" style="color:${n.txt};">${rangAlertePays(n)}</div>
       </div>
     </div>
     ${ligneCouverture ? `<div style="padding:6px 12px 0 12px;background:${n.bgLight};">${ligneCouverture}</div>` : ''}

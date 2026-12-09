@@ -5430,3 +5430,9 @@ YORO : « lève le quiproco entre niveau d'alerte pays et niveau d'importance ac
 ## Refonte de fond, lot 1 : le résumé du tableau de bord — 09/12/2026
 
 Une bande `.dash-resume` (`resumeDashboard`) ouvre le tableau de bord, avant les indicateurs : nombre de pays en tension (orange, marron, rouge) avec leur répartition en « Niveau N/5 », les trois pays les plus exposés (fiche au clic), et les actus critiques / élevées de la fenêtre (Flux filtré au clic). Elle ne lit que ce que la page calcule déjà (`scores`, `enTension`, `nbCrit`, `nbHigh`) et ne calcule aucun niveau ; les couleurs de gravité viennent de `scoreColor` en ligne, jamais du CSS. Bloc CSS placé **avant** « FENÊTRES ET NOTIFICATIONS » : le test de parité mobile de ce bloc lit tout jusqu'à « MOBILE : LE CONTENU D'ABORD ». Règles mobiles écrites deux fois. Mesuré (faits de décembre, 1 360 et 390 px) : bande de 168 px (bureau) et 252 px (mobile), aucun débordement. `scripts/test/resume-dashboard.test.js` (3).
+
+---
+
+## Refonte de fond, lot 2 : la fiche d'alerte — 09/12/2026
+
+L'en-tête de chaque fiche pays (`renderAlertCard`) mettait « ROUGE », « Niveau 5/5 » et « Score : N/100 » en trois lignes de 9 à 10 px, puis répétait le total dans la rangée de chiffres. Désormais le **score passe en grand** (`.al-score`, serif, chiffres tabulaires, 30 px, 26 px sur mobile), le badge de niveau porte son **glyphe** (`.al-badge`) et « Niveau N/5 » reste dessous (`.al-rang`). Les chiffres cliquables (Incidents, Aggravants, Total) passent au plancher `--fs-micro`. Aucune couleur de gravité dans le CSS (`n.col`, `n.txt` restent en ligne), niveaux, scores, exports inchangés. Bloc CSS « REFONTE LOT 2 » placé avant « RÉSUMÉ DU TABLEAU DE BORD » (donc avant « FENÊTRES », dont le test de parité mobile lit la suite). Mesuré (faits de décembre, 1 360 et 390 px) : fiches rendues, aucun débordement, 0 erreur JS, 0 texte sous AA. `scripts/test/alertes-lot2.test.js` (3).

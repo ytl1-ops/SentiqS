@@ -14,7 +14,7 @@ test('rangAlertePays donne un rang de 1 à 5', () => {
 test('les écrans de niveau pays écrivent le rang, pas le mot', () => {
   assert.match(HTML, /\$\{glypheNiveau\(NIV\[s\.key\]\)\}\$\{rangAlertePays\(NIV\[s\.key\]\)\}/);
   assert.match(HTML, /\$\{n\.label\} — \$\{rangAlertePays\(n\)\}/);
-  assert.match(HTML, /margin-top:3px;font-weight:600;">\$\{rangAlertePays\(n\)\}/);
+  assert.match(HTML, /class="al-rang"[^>]*>\$\{rangAlertePays\(n\)\}/);
   assert.match(HTML, /n\.label \+ ' — ' \+ rangAlertePays\(n\)/);
 });
 test('la pastille pays dit « Pays » et la pastille actu dit son importance', () => {
