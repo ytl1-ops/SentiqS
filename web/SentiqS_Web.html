@@ -120,7 +120,12 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/dist/tabler-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Polices chargées sans bloquer le premier affichage (09/12/2026) : la
+     feuille Google Fonts retenait l'écran le temps d'une connexion de plus
+     (DNS + TLS vers fonts.googleapis.com), alors que display=swap affiche de
+     toute façon le texte d'abord avec la police du système. -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   /* Jetons de la revision du 15/10/2026 (texte sur accent, bleu et violet de texte). */
@@ -3536,6 +3541,8 @@ html.force-mobile .view-note{display:none}
 html.force-mobile #dashEntete{display:none}
 html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-start;gap:2px;text-transform:none;letter-spacing:0;font-weight:500}
 </style>
+<!-- Sélecteurs [style*=…] compilés en classes : voir web/js/styles-rapides.js (recalcul de style ÷ 10). -->
+<script src="js/styles-rapides.js"></script>
 
   <!-- Bibliotheques d'export (Word, PowerPoint, PDF, Excel) : chargees A LA
        DEMANDE par chargerBibliotheque(), au premier clic sur un export.
@@ -10744,7 +10751,24 @@ const JOURS_SEMAINE_FR = ['dimanche','lundi','mardi','mercredi','jeudi','vendred
 // Approche volontairement prudente : en cas de doute, on privilegie le
 // filtrage (mieux vaut ecarter un article ambigu que laisser passer du
 // contenu perime dans les modules "temps reel").
+//
+// Mémoire, 09/12/2026 : estRecentReel la recalculait pour chaque article à
+// chaque rendu (Flux, compteurs, tableau de bord, Alertes) — une dizaine
+// d'expressions régulières sur titre + résumé, des milliers de fois par
+// changement d'onglet. Mesuré sur téléphone ralenti ×4, 275 articles :
+// 440 ms dans updStats, 110 ms à l'ouverture du tableau de bord. Le résultat
+// ne dépend que du titre, du résumé et de la date de publication : il est
+// gardé par article et recalculé dès que l'un des trois change.
+const _SURVENANCE_MEMO = typeof WeakMap === 'function' ? new WeakMap() : null;
 function extraireDateSurvenance(article) {
+  if (!_SURVENANCE_MEMO || !article || typeof article !== 'object' || !article.pubDate) return _calculerDateSurvenance(article);
+  const m = _SURVENANCE_MEMO.get(article);
+  if (m && m.t === article.title && m.a === article.analysis && m.p === article.pubDate) return m.r;
+  const r = _calculerDateSurvenance(article);
+  _SURVENANCE_MEMO.set(article, { t: article.title, a: article.analysis, p: article.pubDate, r });
+  return r;
+}
+function _calculerDateSurvenance(article) {
   const pubDate = article.pubDate || Date.now();
   const texte = ((article.title||'') + ' ' + (article.analysis||'')).toLowerCase();
   const JOUR_MS = 24*60*60*1000;
@@ -15946,6 +15970,13 @@ async function renderFeed() {
     }
   });
 
+  function resumeEcran(a) {
+    const brut = L(a.analysis);
+    if (typeof SentiqResume === 'undefined' || !SentiqResume.resumeSansTitre) return brut;
+    const propre = SentiqResume.resumeSansTitre(brut, [L(a.title), a.title]);
+    // Rien d'autre que le titre : pas de résumé plutôt que le titre deux fois.
+    return propre;
+  }
   function renderOneArt(a){
     const ps=gs(a.primary);
     const pl=a.flagged?lp('u'):lp(a.level);
@@ -16003,7 +16034,12 @@ async function renderFeed() {
         // ── Contenu editorial : remonte au-dessus du reste des badges ──
         '<div class="atit" id="trt-'+a.id+'" role="button" tabindex="0">'+escHtml(L(a.title))+'</div>'+
         balisesArticleHtml(a, balArt)+
-        '<div class="asum" id="tra-'+a.id+'">'+escHtml(L(a.analysis))+'</div>'+
+        // Le résumé sans le titre recopié (09/12/2026) : beaucoup de flux
+        // mettent le titre, ou « Média - site.net - <titre> », en tête de leur
+        // description ; la carte le lisait deux fois. Même règle que les
+        // rapports (web/js/resume-propre.js), appliquée au texte AFFICHÉ, donc
+        // traduit : la traduction reste cherchée sur le résumé d'origine.
+        '<div class="asum" id="tra-'+a.id+'">'+escHtml(resumeEcran(a))+'</div>'+
         // ── Meta secondaire : portee, ville, categorie, source RSS, sentiment, viralite ──
         '<div class="meta2">'+
           '<span class="stag">'+(scl[a.sc]||'Régional')+'</span>'+
@@ -16247,12 +16283,18 @@ function animerEntreeCartes(racine) {
   const reduit = mouvementReduit() || document.documentElement.classList.contains('nav-clavier');
   const hauteur = window.innerHeight || 800;
   let n = 0;
+  // Lire toutes les positions AVANT d'écrire (09/12/2026) : une écriture de
+  // style entre deux lectures forçait une mise en page par carte.
+  const aAnimer = [];
   racine.querySelectorAll('.art[data-id], .une-carte[data-id]').forEach((el) => {
     const id = el.getAttribute('data-id');
     if (_cartesVues.has(id)) return;
     _cartesVues.add(id);
     // Une carte hors de l'écran n'a personne pour la voir arriver.
-    if (reduit || n >= CARTES_ANIMEES_MAX || el.getBoundingClientRect().top > hauteur) return;
+    if (reduit || aAnimer.length >= CARTES_ANIMEES_MAX || el.getBoundingClientRect().top > hauteur) return;
+    aAnimer.push(el);
+  });
+  aAnimer.forEach((el) => {
     el.style.animationDelay = (n++ * 28) + 'ms';
     el.classList.add('entre');
     el.addEventListener('animationend', () => { el.classList.remove('entre'); el.style.animationDelay = ''; }, { once: true });
@@ -18437,14 +18479,23 @@ function accessibiliserCliquables(racine) {
   const liste = [];
   if (base.nodeType === 1 && base.hasAttribute && base.hasAttribute('onclick')) liste.push(base);
   if (base.querySelectorAll) base.querySelectorAll('[onclick]').forEach(e => liste.push(e));
-  liste.forEach(el => {
+  // Deux passes (09/12/2026) : toutes les lectures de style d'abord, les
+  // écritures ensuite. Mêlées, chaque setAttribute rendait le style suivant
+  // à recalculer (getComputedStyle) : un recalcul par élément cliquable.
+  const aTraiter = liste.filter(el => {
+    if (el.hasAttribute('tabindex') || el.dataset.kbd) return false;
+    if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY|OPTION|LABEL)$/.test(el.tagName)) return false;
+    if (el instanceof SVGElement || el.closest('#navTabs, svg')) return false;
+    return true;
+  });
+  const fixes = new Set(aTraiter.filter(el => getComputedStyle(el).position === 'fixed'));
+  aTraiter.forEach(el => {
+    // Un titre de carte a pu recevoir son tabindex plus haut dans ce lot.
     if (el.hasAttribute('tabindex') || el.dataset.kbd) return;
-    if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY|OPTION|LABEL)$/.test(el.tagName)) return;
-    if (el instanceof SVGElement || el.closest('#navTabs, svg')) return;
     el.dataset.kbd = '1';
     // Voile / fond de fenetre (position fixe) : jamais un arret, ni son titre
     // (un <h3> de fenetre modale ne doit pas devenir un « bouton »).
-    if (getComputedStyle(el).position === 'fixed') return;
+    if (fixes.has(el)) return;
     const interne = el.querySelector(SEL_FOCALISABLE);
     if (interne) {
       // Conteneur (carte) : son titre devient l'arret de tabulation.
@@ -18505,10 +18556,17 @@ function switchView(name,el){
   // Un module peut apparaitre ou disparaitre (Parametres n'est visible qu'aux
   // administrateurs) : la largeur de la barre change alors sans que la
   // fenetre bouge.
-  if (typeof majDebordementOnglets === 'function') majDebordementOnglets();
-  if (el && typeof el.scrollIntoView === 'function') {
-    try { el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); } catch(_) {}
-  }
+  // Mesure et défilement au prochain rafraîchissement (09/12/2026) : lus
+  // ici, ils forçaient la mise en page du module qu'on vient d'afficher AVANT
+  // son rendu, puis une seconde après — deux recalculs complets par
+  // changement d'onglet (630 ms sur téléphone ralenti ×4, tableau de bord).
+  const _apresRendu = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame : (f) => setTimeout(f, 0);
+  _apresRendu(() => {
+    if (typeof majDebordementOnglets === 'function') majDebordementOnglets();
+    if (el && typeof el.scrollIntoView === 'function') {
+      try { el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); } catch(_) {}
+    }
+  });
   const _lpEl = document.getElementById('lp');
   if (_lpEl) _lpEl.style.display=(name==='rapports'||name==='params')?'none':'flex';
   if(name==='agenda')    { renderAgenda(); }

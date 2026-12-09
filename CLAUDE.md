@@ -5362,3 +5362,49 @@ le pays (« Mariages précoces » ONU rangé sous CI Politique).
 
 `scripts/test/version-rapports-27-11.test.js` (10 tests, tous vus échouer sur
 l'ancien code).
+
+---
+
+## Le rendu, mesuré : 340 sélecteurs d'attribut style — 09/12/2026
+
+Demande de YORO : « améliorer le rendu pour le rendre plus performant ».
+Banc Chromium sur les faits réels de décembre (275 actus, horloge figée,
+téléphone 390 px ralenti ×4). Le coût n'était ni dans le JavaScript ni dans
+la mise en page, mais dans le **recalcul des styles** : ouvrir le tableau de
+bord coûtait 1 359 ms de recalcul, dont 695 ms pour 816 éléments.
+
+**Cause** : les ~340 sélecteurs `[style*="…" i]` / `[style^="…" i]` de la
+revue du 15/10/2026 (recolorations du thème sombre, plancher de 10 px).
+Chromium les range sous le seul nom d'attribut « style » : chaque élément à
+style en ligne est confronté à tous, par recherche de sous-chaîne, à chaque
+recalcul. Les retirer pour l'essai : 1 359 → 116 ms.
+
+**Correctif** (`web/js/styles-rapides.js`, chargé juste après la feuille
+principale) : chaque sélecteur est réécrit dans le CSSOM en classe `sxr-N`,
+et chaque élément reçoit les classes des motifs que son style contient
+(synchrone après `innerHTML` / `insertAdjacentHTML`, MutationObserver pour le
+reste). La source CSS ne change pas, la spécificité non plus. **Écran
+identique au pixel** : 36 captures (9 modules × sombre/clair × bureau/mobile),
+seules différences = bruit déjà présent entre deux passages de `main`.
+**Un nouveau `[style*=…]` dans la feuille est compilé tout seul** ; ne pas
+en ajouter quand une classe suffit.
+
+Aussi : `extraireDateSurvenance` mémorisée par article (titre, résumé,
+date) ; `switchView` ne mesure plus la barre d'onglets avant le rendu
+(rAF) ; `animerEntreeCartes` et `accessibiliserCliquables` lisent avant
+d'écrire ; polices Google en `media="print" onload` ; résumé du Flux sans le
+titre recopié (`resumeEcran`, même règle que les rapports).
+
+| Téléphone ×4, jusqu'à l'affichage | avant | après |
+|---|---:|---|
+| Tableau de bord | 1 642 ms | 337 ms |
+| Alertes | 892 ms | 285 ms |
+| Flux | 562 ms | 281 ms |
+| Synthèse | 352 ms | 170 ms |
+| Calcul au chargement (tâches longues) | 2,2 s | 1,0 s |
+
+Premier affichage en réseau lent : +150 ms (le script de plus), à mettre en
+regard de 1,2 s de calcul en moins. Exports (aperçus Flux, Synthèse, Agenda,
+rapport complet, données d'export) identiques au texte près.
+`scripts/test/rendu-rapide.test.js` (5, dont 3 vus échouer sur l'ancien code).
+**Non mesuré d'ici** : le poids réel des images des sources (pas de réseau).
