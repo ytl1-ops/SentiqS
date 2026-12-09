@@ -108,15 +108,28 @@ function creerLecteur(o) {
   const echecsReseau = new Map();
   const COUPURE = 2;
 
-  async function brut(url, accept) {
+  // Les redirections ne sont pas suivies en aveugle (suivre = false) : lire()
+  // les suit une à une et relit robots.txt à chaque saut. Mesure du
+  // 09/12/2026 : « /rss » de journalducameroun.com renvoyait vers
+  // fr.journalducameroun.com/feed/, que le robots.txt de ce sous-domaine
+  // interdit ; la sonde l'avait lu quand même. robots.txt, lui, se lit en
+  // suivant ses redirections : le perdre rendrait la sonde plus permissive.
+  async function brut(url, accept, suivre) {
     const t0 = Date.now();
     stats.requetes++;
     try {
       const r = await opt.fetchFn(url, {
         headers: { 'user-agent': UA, accept: accept || '*/*', 'accept-language': 'fr,en;q=0.8,pt;q=0.6' },
-        redirect: 'follow',
+        redirect: suivre ? 'follow' : 'manual',
         signal: AbortSignal.timeout(opt.delaiMs),
       });
+      if (!suivre && r.status >= 300 && r.status < 400) {
+        const loc = r.headers && r.headers.get && r.headers.get('location');
+        let cible = null;
+        try { cible = loc ? new URL(loc, url).href : null; } catch (_) { cible = null; }
+        if (r.body && r.body.cancel) { try { await r.body.cancel(); } catch (_) { /* corps déjà fermé */ } }
+        if (cible) return { ok: false, statut: r.status, texte: '', url, redirection: cible, ms: Date.now() - t0, type: '' };
+      }
       let texte = await r.text();
       if (texte.length > opt.maxOctets) texte = texte.slice(0, opt.maxOctets);
       return { ok: r.ok, statut: r.status, texte: r.ok ? texte : '', url: r.url || url, ms: Date.now() - t0,
@@ -156,14 +169,27 @@ function creerLecteur(o) {
       robots.set(origine, (async () => {
         let hote = '';
         try { hote = new URL(origine).hostname; } catch (_) { /* origine illisible */ }
-        const r = noter(hote, await brut(origine + '/robots.txt', 'text/plain'));
+        const r = noter(hote, await brut(origine + '/robots.txt', 'text/plain', true));
         return r.ok && !/<html[\s>]/i.test(r.texte.slice(0, 500)) ? lireRobots(r.texte) : { regles: [], sitemaps: [] };
       })());
     }
     return robots.get(origine);
   }
 
+  // lire(url) : suit au plus cinq redirections, chacune soumise à robots.txt
+  // et à la file de son hôte ; rend l'adresse finale dans .url.
   async function lire(url, accept) {
+    let cible = url;
+    for (let saut = 0; saut <= 5; saut++) {
+      const r = await lireUn(cible, accept);
+      if (!r.redirection) return saut ? Object.assign(r, { url: r.url || cible, demandee: url }) : r;
+      if (r.redirection === cible) break;
+      cible = r.redirection;
+    }
+    return { ok: false, statut: 0, texte: '', url, raison: 'trop de redirections' };
+  }
+
+  async function lireUn(url, accept) {
     let x;
     try { x = new URL(url); } catch (_) { return { ok: false, statut: 0, texte: '', url, raison: 'adresse invalide' }; }
     if (x.protocol !== 'https:' && x.protocol !== 'http:') return { ok: false, statut: 0, texte: '', url, raison: 'schéma refusé' };

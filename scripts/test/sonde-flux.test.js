@@ -41,7 +41,8 @@ function fauxReseau(table, o) {
     const rep = typeof table === 'function' ? table(url) : table[url];
     if (rep instanceof Error) throw rep;
     if (!rep) return { ok: false, status: 404, url, text: async () => '', headers: { get: () => 'text/html' } };
-    return { ok: (rep.status || 200) < 400, status: rep.status || 200, url, text: async () => rep.body || '', headers: { get: () => rep.type || 'text/html' } };
+    return { ok: (rep.status || 200) < 400, status: rep.status || 200, url, text: async () => rep.body || '',
+      headers: { get: (n) => (/^location$/i.test(n) ? (rep.location || null) : (rep.type || 'text/html')) } };
   }
   return { fetchFn, appels, maxParHote };
 }
@@ -105,6 +106,29 @@ test('le lecteur ne demande jamais une adresse que robots.txt interdit', async (
   assert.equal(r.robots, true);
   assert.equal(l.stats.interdites, 1);
   assert.ok(!net.appels.includes('https://media.test/feed/'), 'le flux interdit n a pas été demandé');
+});
+
+test('une redirection est suivie saut par saut, et jamais vers une adresse que robots.txt interdit', async () => {
+  // Cas réel du 09/12/2026 : /rss de journalducameroun.com renvoyait vers
+  // fr.journalducameroun.com/feed/, interdit par le robots.txt du sous-domaine.
+  const net = fauxReseau({
+    'https://www.journal.test/robots.txt': { body: '', type: 'text/plain' },
+    'https://www.journal.test/rss': { status: 301, location: 'https://fr.journal.test/feed/' },
+    'https://fr.journal.test/robots.txt': { body: 'User-agent: *\nDisallow: /feed/', type: 'text/plain' },
+    'https://fr.journal.test/feed/': { body: rss([{ titre: 'x', date: MAINTENANT }]), type: 'application/rss+xml' },
+    'https://ouvert.test/robots.txt': { body: '', type: 'text/plain' },
+    'https://ouvert.test/rss': { status: 302, location: '/feed/' },
+    'https://ouvert.test/feed/': { body: rss([{ titre: 'y', date: MAINTENANT }]), type: 'application/rss+xml' },
+  });
+  const l = creerLecteur({ ecartMs: 0, fetchFn: net.fetchFn });
+  const interdit = await l.lire('https://www.journal.test/rss');
+  assert.equal(interdit.ok, false);
+  assert.equal(interdit.robots, true);
+  assert.ok(!net.appels.includes('https://fr.journal.test/feed/'), 'la cible interdite n a pas été demandée');
+  const permis = await l.lire('https://ouvert.test/rss');
+  assert.equal(permis.ok, true);
+  assert.equal(permis.url, 'https://ouvert.test/feed/', 'l adresse finale est rendue');
+  assert.match(permis.texte, /<item>/);
 });
 
 test('un seul appel à la fois par site, plusieurs sites en parallèle', async () => {
