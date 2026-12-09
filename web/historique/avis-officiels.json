@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-09T00:03:31.233Z",
+ "lu": "2026-12-09T19:24:48.798Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -401,7 +401,7 @@
     {
      "source": "Canada",
      "degre": "prudence",
-     "revu": "2026-11-25T18:47:09.000Z",
+     "revu": "2026-12-09T15:51:44.000Z",
      "url": "https://travel.gc.ca/destinations/gambia-the"
     },
     {
@@ -1034,7 +1034,7 @@
     {
      "source": "Canada",
      "degre": "prudence_partie",
-     "revu": "2026-11-24T20:52:29.000Z",
+     "revu": "2026-12-09T11:43:25.000Z",
      "url": "https://travel.gc.ca/destinations/tunisia"
     },
     {
@@ -1155,7 +1155,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 48
+   "revuIlYaJ": 49
   },
   {
    "code": "KM",
@@ -1163,7 +1163,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 13
+   "revuIlYaJ": 14
   },
   {
    "code": "MG",
@@ -1171,7 +1171,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 22
+   "revuIlYaJ": 23
   },
   {
    "code": "UG",
@@ -1179,7 +1179,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 32
+   "revuIlYaJ": 33
   }
  ]
 }
