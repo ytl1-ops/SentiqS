@@ -64,10 +64,17 @@ async function moissonner(repertoire, registres, o) {
   return { sante, requetes: lecteur.stats };
 }
 
+// Un « 200 » qui n'est pas un flux (page HTML, consentement) se dit par ce
+// qu'il est, pas par son code : c'est une adresse à réparer, pas un refus.
+function motif(s) {
+  if (s.statut === 200 && s.raison) return s.raison;
+  return s.statut ? 'HTTP ' + s.statut : (s.raison || '?');
+}
+
 function resumer(sante) {
   const ok = sante.filter((s) => s.ok);
   const raisons = {};
-  sante.filter((s) => !s.ok).forEach((s) => { const k = s.statut ? 'HTTP ' + s.statut : (s.raison || '?'); raisons[k] = (raisons[k] || 0) + 1; });
+  sante.filter((s) => !s.ok).forEach((s) => { const k = motif(s); raisons[k] = (raisons[k] || 0) + 1; });
   const lignes = [];
   lignes.push('Flux natifs moissonnés : ' + sante.length + ' ; lisibles : ' + ok.length + ' ; frais sous 36 h : '
     + ok.filter((s) => s.frais36h > 0).length + ' ; muets depuis plus de 30 jours : ' + ok.filter((s) => s.dernierH === null || s.dernierH > 720).length);
@@ -93,7 +100,7 @@ if (require.main === module) {
     console.log('\nFlux en échec ou muets (pays, source, motif) :');
     sante.filter((s) => !s.ok || s.dernierH === null || s.dernierH > 720)
       .forEach((s) => console.log('  ' + s.cy + ' ' + s.ids.join('/') + ' (' + s.score + ') → '
-        + (s.ok ? 'muet, dernier article à ' + (s.dernierH === null ? '?' : Math.round(s.dernierH / 24) + ' j') : (s.statut ? 'HTTP ' + s.statut : s.raison)) + ' — ' + s.rss));
+        + (s.ok ? 'muet, dernier article à ' + (s.dernierH === null ? '?' : Math.round(s.dernierH / 24) + ' j') : motif(s)) + ' — ' + s.rss));
   }).catch((e) => { console.error('✗ ' + (e && e.message || e)); process.exit(1); });
 }
 

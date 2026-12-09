@@ -5656,7 +5656,7 @@ const SRCS=[
  {id:'apanews_ci',n:'APA News — Cote d\'Ivoire (Google News)',col:'#1B6CA8',cy:'CI',sc:'national',cat:'securite',score:74,url:'https://news.google.com/search?q=site:apanews.net+%22Cote+d%27Ivoire%22&hl=fr&gl=CI',rss:'https://news.google.com/rss/search?q=site:apanews.net+%22Cote+d%27Ivoire%22&hl=fr&gl=CI&ceid=CI:fr',rss_method:'Google News RSS'},
  {id:'seneweb',n:'Seneweb',col:'#16A34A',cy:'SN',sc:'national',cat:'politique',score:78,url:'https://seneweb.com/?s=securite',rss:'https://www.seneweb.com/rss.xml'},
  {id:'pressafrik',n:'Pressafrik',col:'#15803D',cy:'SN',sc:'national',cat:'politique',score:72,url:'https://pressafrik.com/?s=securite',rss:'https://www.pressafrik.com/xml/syndication.rss'},
- {id:'dakaractu',n:'Dakar Actu',col:'#166534',cy:'SN',sc:'local',cat:'politique',score:70,url:'https://dakaractu.com/?s=securite',rss:'https://www.dakaractu.com/xml/syndication.rss'},
+ {id:'dakaractu',n:'Dakar Actu',col:'#166534',cy:'SN',sc:'local',cat:'politique',score:70,url:'https://dakaractu.com/?s=securite',rss:'https://www.dakaractu.com/xml/atom.xml',rss_method:'RSS natif',note:'flux repare le 09/12/2026 : syndication.rss coupait la connexion depuis GitHub ; atom.xml, declare par la page, donne 20 articles de moins de 36 h'},
  {id:'xibaaru',n:'Xibaaru',col:'#14532D',cy:'SN',sc:'local',cat:'politique',score:65,url:'https://xibaaru.com/?s=senegal',rss:'https://xibaaru.com/feed/'},
  {id:'haubenin',n:'24h Benin',col:'#8B1A1A',cy:'BJ',sc:'local',cat:'securite',score:72,url:'https://24haubenin.info/',rss:'https://24haubenin.info/spip.php?page=backend',rss_method:'RSS natif',note:'flux natif trouve et lu le 19/11/2026 depuis GitHub (requete Google News auparavant, donc muette)'},
  {id:'togoweb',n:'Togoweb',col:'#0F766E',cy:'TG',sc:'national',cat:'politique',score:68,url:'https://togoweb.net/?s=securite',rss:'https://togoweb.net/feed/'},
@@ -5672,7 +5672,7 @@ const SRCS=[
  {id:'mauritanieenligne',n:'Mauritanie.mr',col:'#4B5563',cy:'MR',sc:'local',cat:'politique',score:64,url:'https://mauritanie.mr/?s=securite',rss:'https://mauritanie.mr/feed/'},
 
  // ── AGENCES NATIONALES DE PRESSE (via RSSHub/conversion) ──────────────
- {id:'aip',n:'AIP — Agence Ivoirienne Presse',col:'#F97316',cy:'CI',sc:'national',cat:'securite',score:90,url:'https://www.aip.ci/',rss:'https://www.aip.ci/?feed=rss2',rss_method:'RSS natif'},
+ {id:'aip',n:'AIP — Agence Ivoirienne Presse',col:'#F97316',cy:'CI',sc:'national',cat:'securite',score:90,url:'https://www.aip.ci/',rss:'https://www.aip.ci/feed/',rss_method:'RSS natif',note:'flux repare le 09/12/2026 : ?feed=rss2 repondait 403 depuis GitHub, /feed/ donne 10 articles de moins de 36 h'},
  {id:'aib',n:'AIB — Agence Info Burkina',col:'#92400E',cy:'BF',sc:'national',cat:'securite',score:88,url:'https://www.aib.media/',rss:'https://www.aib.media/feed/',rss_method:'RSS natif'},
  {id:'amap',n:'AMAP — Agence Malienne Presse',col:'#854F0B',cy:'ML',sc:'national',cat:'securite',score:85,url:'https://amap.ml/',rss:'https://amap.ml/feed/',rss_method:'RSS natif'},
  {id:'anp',n:'ANP — Agence Nigérienne Presse',col:'#0E7490',cy:'NE',sc:'national',cat:'securite',score:82,url:'https://anp.ne/',rss:'https://anp.ne/feed/',rss_method:'RSS natif'},
@@ -5771,7 +5771,7 @@ const SRCS=[
  {id:'hrw_africa',n:'Human Rights Watch — Afrique',col:'#CC0000',cy:'INT',sc:'regional',cat:'securite',score:92,url:'https://www.hrw.org/fr/region/africa',rss:'https://www.hrw.org/fr/rss/region/africa',rss_method:'RSS natif'},
  {id:'iss_africa',n:'ISS Africa — Analyses securite',col:'#003580',cy:'INT',sc:'regional',cat:'securite',score:91,url:'https://issafrica.org/fr',rss:'https://news.google.com/rss/search?q=site:issafrica.org&hl=fr&gl=FR&ceid=FR:fr',rss_method:'Google News RSS'},
  {id:'crisisgroup_africa',n:'International Crisis Group — Afrique',col:'#003153',cy:'INT',sc:'regional',cat:'securite',score:93,url:'https://www.crisisgroup.org/fr/regions/afrique',rss:'https://news.google.com/rss/search?q=site:crisisgroup.org&hl=fr&gl=FR&ceid=FR:fr',rss_method:'Google News RSS'},
- {id:'africa_radio',n:'Africa Radio — Actualite Afrique',col:'#FF6600',cy:'INT',sc:'regional',cat:'securite',score:82,url:'https://www.africaradio.com/',rss:'https://www.africaradio.com/feed/',rss_method:'RSS natif'},
+ {id:'africa_radio',n:'Africa Radio — Actualite Afrique',col:'#FF6600',cy:'INT',sc:'regional',cat:'securite',score:82,url:'https://www.africaradio.com/',rss:'https://www.africaradio.com/cron/sitemaps_news.php',rss_method:'Plan de site (actualités)',note:'09/12/2026 : /feed/ en 404 ; plan de site d actualites, 33 articles de moins de 36 h'},
  {id:'africa_inside',n:'Africa Inside — Analyses geopolitiques',col:'#1A3A5C',cy:'INT',sc:'regional',cat:'politique',score:74,url:'https://africainside.net/',rss:'https://news.google.com/rss/search?q=site:africainside.net&hl=fr&gl=FR&ceid=FR:fr',rss_method:'Google News RSS'},
 
  // ══ RESEAUX SOCIAUX — COMPTES X/TWITTER D'ALERTE VIA RSSHub ══════════════
@@ -5857,7 +5857,7 @@ const SRCS=[
  {id:'nation_ke',n:'Daily Nation (Kenya)',col:'#006600',cy:'KE',sc:'national',cat:'securite',score:88,url:'https://nation.africa/',rss:'https://news.google.com/rss/search?q=site:nation.africa&hl=en&gl=KE&ceid=KE:en',rss_method:'Google News RSS'},
  {id:'addisfortune_et',n:'Addis Fortune (Ethiopie)',col:'#078930',cy:'ET',sc:'national',cat:'securite',score:75,url:'https://addisfortune.news/',rss:'https://addisfortune.news/feed/',rss_method:'RSS natif'},
  {id:'thecitizen_tz',n:'The Citizen (Tanzanie)',col:'#1EB53A',cy:'TZ',sc:'national',cat:'securite',score:78,url:'https://www.thecitizen.co.tz/',rss:'https://www.thecitizen.co.tz/rss.xml',rss_method:'RSS natif'},
- {id:'newsoftime_rw',n:'New Times Rwanda',col:'#20603D',cy:'RW',sc:'national',cat:'politique',score:72,url:'https://www.newtimes.co.rw/',rss:'https://www.newtimes.co.rw/rss',rss_method:'RSS natif'},
+ {id:'newsoftime_rw',n:'New Times Rwanda',col:'#20603D',cy:'RW',sc:'national',cat:'politique',score:72,url:'https://www.newtimes.co.rw/',rss:'https://www.newtimes.co.rw/sitemaps/newsSitemap.xml',rss_method:'Plan de site (actualités)',note:'09/12/2026 : robots.txt interdit /rss ; le plan de site d actualites est autorise, 58 articles dont 48 de moins de 36 h'},
  {id:'igihe_rw',n:'Igihe Rwanda',col:'#20603D',cy:'RW',sc:'national',cat:'securite',score:70,url:'https://igihe.com/',rss:'https://news.google.com/rss/search?q=site:igihe.com&hl=en&gl=RW&ceid=RW:en',rss_method:'Google News RSS'},
  // Afrique du Nord
  {id:'hespress_ma',n:'Hespress (Maroc)',col:'#006233',cy:'MA',sc:'national',cat:'securite',score:75,url:'https://www.hespress.com/',rss:'https://www.hespress.com/feed',rss_method:'RSS natif'},
@@ -6261,7 +6261,7 @@ const SRCS=[
  {id:'sundaystandard_bw',n:'Sunday Standard',col:'#4B5563',cy:'BW',sc:'national',cat:'securite',score:68,url:'https://sundaystandard.info/',rss:'https://sundaystandard.info/feed/',rss_method:'RSS natif'},
  {id:'lestimes_ls',n:'Lesotho Times',col:'#4B5563',cy:'LS',sc:'national',cat:'securite',score:68,url:'https://lestimes.com/',rss:'https://lestimes.com/?feed=rss2',rss_method:'RSS natif'},
  {id:'thepost_ls',n:'The Post',col:'#4B5563',cy:'LS',sc:'national',cat:'securite',score:68,url:'https://thepost.co.ls/',rss:'https://thepost.co.ls/feed/',rss_method:'RSS natif'},
- {id:'standard_gm',n:'The Standard',col:'#4B5563',cy:'GM',sc:'national',cat:'securite',score:68,url:'https://standard.gm/',rss:'https://standard.gm/feed/',rss_method:'RSS natif'},
+ {id:'standard_gm',n:'The Standard',col:'#4B5563',cy:'GM',sc:'national',cat:'securite',score:68,url:'https://standard.gm/',rss:'https://standard.gm/news-sitemap.xml',rss_method:'Plan de site (actualités)',note:'09/12/2026 : /feed/ en 404 ; plan de site d actualites, 35 articles dont 34 de moins de 36 h'},
  {id:'fatunetwork_gm',n:'The Fatu Network',col:'#4B5563',cy:'GM',sc:'national',cat:'securite',score:68,url:'https://thefatunetwork.com/',rss:'https://thefatunetwork.com/feed/',rss_method:'RSS natif'},
  // Rwanda, recensement nominatif du 07/09/2026 : aucune source rwandaise du
  // registre ne fonctionnait — Igihe et KigaliToday derriere un defi
@@ -6332,6 +6332,53 @@ const SRCS=[
  {id:'businesstech_za',n:'businesstech.co.za',col:'#4B5563',cy:'ZA',sc:'national',cat:'economique',score:68,url:'https://businesstech.co.za/',rss:'https://businesstech.co.za/feed/',rss_method:'RSS natif'},
  {id:'263chat_zw',n:'263Chat',col:'#4B5563',cy:'ZW',sc:'national',cat:'securite',score:72,url:'https://263chat.com/',rss:'https://www.263chat.com/feed/',rss_method:'RSS natif',note:'lu le 19/11/2026 : flux natif vivant depuis GitHub, titres relus, 68 -> 72'},
  {id:'iharare_zw',n:'iHarare News',col:'#4B5563',cy:'ZW',sc:'national',cat:'securite',score:68,url:'https://iharare.com/',rss:'https://iharare.com/feed/',rss_method:'RSS natif'},
+ {id:'expressodasilhas_cv',n:'Expresso das Ilhas',col:'#4B5563',cy:'CV',sc:'national',cat:'securite',score:68,url:'https://expressodasilhas.cv/',rss:'https://expressodasilhas.cv/rss',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; en portugais, lexique partiel ; 68 = couverture, non lu pour l alerte'},
+ {id:'anacao_cv',n:'A Nação',col:'#4B5563',cy:'CV',sc:'national',cat:'securite',score:68,url:'https://www.anacao.cv/',rss:'https://www.anacao.cv/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 3 de moins de 36 h (mesure depuis GitHub) ; en portugais, lexique partiel ; 68 = couverture, non lu pour l alerte'},
+ {id:'egyptindependent_eg',n:'Egypt Independent',col:'#4B5563',cy:'EG',sc:'national',cat:'securite',score:68,url:'https://www.egyptindependent.com/',rss:'https://www.egyptindependent.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; edition anglaise d Al-Masry Al-Youm ; 68 = couverture, non lu pour l alerte'},
+ {id:'egyptianstreets_eg',n:'Egyptian Streets',col:'#4B5563',cy:'EG',sc:'national',cat:'securite',score:68,url:'https://egyptianstreets.com/',rss:'https://egyptianstreets.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 9 articles dont 5 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'beninwebtv_bj',n:'Bénin Web TV',col:'#4B5563',cy:'BJ',sc:'national',cat:'securite',score:68,url:'https://beninwebtv.com/',rss:'https://beninwebtv.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 50 articles dont 50 de moins de 36 h (mesure depuis GitHub) ; couvre aussi le reste de l Afrique ; 68 = couverture, non lu pour l alerte'},
+ {id:'actualite_cd',n:'Actualité.cd',col:'#4B5563',cy:'CD',sc:'national',cat:'securite',score:68,url:'https://actualite.cd/',rss:'https://actualite.cd/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'kivumorningpost_cd',n:'Kivu Morning Post',col:'#4B5563',cy:'CD',sc:'national',cat:'securite',score:68,url:'https://kivumorningpost.com/',rss:'https://kivumorningpost.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; edite a Goma, couvre l Est ; 68 = couverture, non lu pour l alerte'},
+ {id:'connectionivoirienne_ci',n:'Connection ivoirienne',col:'#4B5563',cy:'CI',sc:'national',cat:'securite',score:68,url:'https://connectionivoirienne.net/',rss:'https://connectionivoirienne.net/feed/',rss_method:'RSS natif',note:'09/12/2026 : 15 articles dont 11 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'thereporter_et',n:'The Reporter Ethiopia',col:'#4B5563',cy:'ET',sc:'national',cat:'securite',score:68,url:'https://www.thereporterethiopia.com/',rss:'https://www.thereporterethiopia.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 3 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'fana_et',n:'Fana Broadcasting (anglais)',col:'#4B5563',cy:'ET',sc:'national',cat:'securite',score:68,url:'https://www.fanamc.com/english/',rss:'https://www.fanamc.com/english/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; proche du gouvernement ; 68 = couverture, non lu pour l alerte'},
+ {id:'ionnews_mu',n:'ION News',col:'#4B5563',cy:'MU',sc:'national',cat:'securite',score:68,url:'https://ionnews.mu/',rss:'https://ionnews.mu/feed/',rss_method:'RSS natif',note:'09/12/2026 : 12 articles dont 12 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'sierraloaded_sl',n:'Sierraloaded',col:'#4B5563',cy:'SL',sc:'national',cat:'securite',score:68,url:'https://sierraloaded.sl/',rss:'https://sierraloaded.sl/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'ayvnews_sl',n:'AYV News',col:'#4B5563',cy:'SL',sc:'national',cat:'securite',score:68,url:'https://ayvnews.com/',rss:'https://ayvnews.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 7 de moins de 36 h (mesure depuis GitHub) ; television privee ; 68 = couverture, non lu pour l alerte'},
+ {id:'garoweonline_so',n:'Garowe Online',col:'#4B5563',cy:'SO',sc:'national',cat:'securite',score:68,url:'https://www.garoweonline.com/',rss:'https://www.garoweonline.com/feed/en',rss_method:'RSS natif',note:'09/12/2026 : 30 articles dont 13 de moins de 36 h (mesure depuis GitHub) ; edite au Puntland ; 68 = couverture, non lu pour l alerte'},
+ {id:'mustaqbal_so',n:'Mustaqbal Media',col:'#4B5563',cy:'SO',sc:'national',cat:'securite',score:68,url:'https://mustaqbalmedia.net/en/',rss:'https://mustaqbalmedia.net/en/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'news24_za',n:'News24',col:'#4B5563',cy:'ZA',sc:'national',cat:'securite',score:68,url:'https://www.news24.com/',rss:'https://www.news24.com/arc/outboundfeeds/rss/?outputType=xml',rss_method:'RSS natif',note:'09/12/2026 : 100 articles dont 90 de moins de 36 h (mesure depuis GitHub) ; publie aussi de l international ; 68 = couverture, non lu pour l alerte'},
+ {id:'dailymaverick_za',n:'Daily Maverick',col:'#4B5563',cy:'ZA',sc:'national',cat:'securite',score:68,url:'https://www.dailymaverick.co.za/',rss:'https://www.dailymaverick.co.za/dmrss/',rss_method:'RSS natif',note:'09/12/2026 : 51 articles dont 33 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'diggers_zm',n:'News Diggers',col:'#4B5563',cy:'ZM',sc:'national',cat:'securite',score:68,url:'https://diggers.news/',rss:'https://diggers.news/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'opais_ao',n:'O País (Angola)',col:'#4B5563',cy:'AO',sc:'national',cat:'securite',score:68,url:'https://opais.ao/',rss:'https://opais.ao/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; en portugais, lexique partiel ; 68 = couverture, non lu pour l alerte'},
+ {id:'gazette_bw',n:'The Botswana Gazette',col:'#4B5563',cy:'BW',sc:'national',cat:'securite',score:68,url:'https://www.thegazette.news/',rss:'https://www.thegazette.news/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 7 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'oubanguimedias_cf',n:'Oubangui Médias',col:'#4B5563',cy:'CF',sc:'national',cat:'securite',score:68,url:'https://oubanguimedias.com/',rss:'https://oubanguimedias.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'lanation_dj',n:'La Nation (Djibouti)',col:'#4B5563',cy:'DJ',sc:'national',cat:'securite',score:68,url:'https://www.lanation.dj/',rss:'https://www.lanation.dj/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; quotidien d Etat ; 68 = couverture, non lu pour l alerte'},
+ {id:'gabonactu_ga',n:'Gabonactu',col:'#4B5563',cy:'GA',sc:'national',cat:'securite',score:68,url:'https://gabonactu.com/',rss:'https://gabonactu.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'gabonmediatime_ga',n:'Gabon Media Time',col:'#4B5563',cy:'GA',sc:'national',cat:'securite',score:68,url:'https://gabonmediatime.com/',rss:'https://gabonmediatime.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 20 articles dont 20 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'alkambatimes_gm',n:'The Alkamba Times',col:'#4B5563',cy:'GM',sc:'national',cat:'securite',score:68,url:'https://alkambatimes.com/',rss:'https://alkambatimes.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 5 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'realeg_gq',n:'Real Equatorial Guinea',col:'#4B5563',cy:'GQ',sc:'national',cat:'securite',score:68,url:'https://realequatorialguinea.com/',rss:'https://realequatorialguinea.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 30 articles dont 14 de moins de 36 h (mesure depuis GitHub) ; en espagnol, lexique partiel ; 68 = couverture, non lu pour l alerte'},
+ {id:'conosaba_gw',n:'Conosaba do Porto',col:'#4B5563',cy:'GW',sc:'national',cat:'securite',score:68,url:'https://conosaba.blogspot.com/',rss:'https://conosaba.blogspot.com/feeds/posts/default',rss_method:'RSS natif',note:'09/12/2026 : 25 articles dont 13 de moins de 36 h (mesure depuis GitHub) ; blog d information, en portugais, lexique partiel ; 68 = couverture, non lu pour l alerte'},
+ {id:'newdawn_lr',n:'The New Dawn',col:'#4B5563',cy:'LR',sc:'national',cat:'securite',score:68,url:'https://www.thenewdawnliberia.com/',rss:'https://www.thenewdawnliberia.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'lecalame_mr',n:'Le Calame',col:'#4B5563',cy:'MR',sc:'national',cat:'securite',score:68,url:'https://lecalame.info/',rss:'https://lecalame.info/?q=rss.xml',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'clubofmozambique_mz',n:'Club of Mozambique',col:'#4B5563',cy:'MZ',sc:'national',cat:'securite',score:68,url:'https://clubofmozambique.com/',rss:'https://clubofmozambique.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'zitamar_mz',n:'Zitamar News',col:'#4B5563',cy:'MZ',sc:'national',cat:'securite',score:68,url:'https://www.zitamar.com/',rss:'https://www.zitamar.com/rss/',rss_method:'RSS natif',note:'09/12/2026 : 15 articles dont 4 de moins de 36 h (mesure depuis GitHub) ; suit Cabo Delgado ; 68 = couverture, non lu pour l alerte'},
+ {id:'newera_na',n:'New Era',col:'#4B5563',cy:'NA',sc:'national',cat:'securite',score:68,url:'https://neweralive.na/',rss:'https://neweralive.na/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; quotidien public ; 68 = couverture, non lu pour l alerte'},
+ {id:'eyeradio_ss',n:'Eye Radio',col:'#4B5563',cy:'SS',sc:'national',cat:'securite',score:68,url:'https://eyeradio.org/',rss:'https://eyeradio.org/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; radio de Djouba ; 68 = couverture, non lu pour l alerte'},
+ {id:'realites_tn',n:'Réalités',col:'#4B5563',cy:'TN',sc:'national',cat:'securite',score:68,url:'https://realites.com.tn/fr/',rss:'https://realites.com.tn/fr/feed/',rss_method:'RSS natif',note:'09/12/2026 : 25 articles dont 23 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'dailynews_tz',n:'Daily News (Tanzanie)',col:'#4B5563',cy:'TZ',sc:'national',cat:'securite',score:68,url:'https://dailynews.co.tz/',rss:'https://dailynews.co.tz/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; quotidien public ; 68 = couverture, non lu pour l alerte'},
+ {id:'thechanzo_tz',n:'The Chanzo',col:'#4B5563',cy:'TZ',sc:'national',cat:'securite',score:68,url:'https://thechanzo.com/',rss:'https://thechanzo.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 5 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'iwacu_bi',n:'Iwacu',col:'#4B5563',cy:'BI',sc:'national',cat:'securite',score:68,url:'https://www.iwacu-burundi.org/',rss:'https://www.iwacu-burundi.org/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 3 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'journalducameroun_cm',n:'Journal du Cameroun',col:'#4B5563',cy:'CM',sc:'national',cat:'securite',score:68,url:'https://fr.journalducameroun.com/',rss:'https://fr.journalducameroun.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 2 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'mimimefo_cm',n:'Mimi Mefo Info',col:'#4B5563',cy:'CM',sc:'national',cat:'securite',score:68,url:'https://mimimefoinfos.com/',rss:'https://mimimefoinfos.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 1 de moins de 36 h (mesure depuis GitHub) ; suit les regions anglophones ; 68 = couverture, non lu pour l alerte'},
+ {id:'studiotamani_ml',n:'Studio Tamani',col:'#4B5563',cy:'ML',sc:'national',cat:'securite',score:68,url:'https://www.studiotamani.org/',rss:'https://www.studiotamani.org/feed',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; radio de la Fondation Hirondelle ; 68 = couverture, non lu pour l alerte'},
+ {id:'journaldumali_ml',n:'Journal du Mali',col:'#4B5563',cy:'ML',sc:'national',cat:'securite',score:68,url:'https://journaldumali.com/',rss:'https://journaldumali.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 8 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'lesoleil_sn',n:'Le Soleil',col:'#4B5563',cy:'SN',sc:'national',cat:'securite',score:68,url:'https://lesoleil.sn/',rss:'https://lesoleil.sn/feed/',rss_method:'RSS natif',note:'09/12/2026 : 24 articles dont 24 de moins de 36 h (mesure depuis GitHub) ; quotidien national ; 68 = couverture, non lu pour l alerte'},
+ {id:'dailytrust_ng',n:'Daily Trust',col:'#4B5563',cy:'NG',sc:'national',cat:'securite',score:68,url:'https://dailytrust.com/',rss:'https://dailytrust.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 14 articles dont 14 de moins de 36 h (mesure depuis GitHub) ; suit le Nord ; 68 = couverture, non lu pour l alerte'},
+ {id:'sidwaya_bf',n:'Sidwaya',col:'#4B5563',cy:'BF',sc:'national',cat:'securite',score:68,url:'https://www.sidwaya.info/',rss:'https://www.sidwaya.info/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; quotidien d Etat ; 68 = couverture, non lu pour l alerte'},
+ {id:'libyareview_ly',n:'Libya Review',col:'#4B5563',cy:'LY',sc:'national',cat:'securite',score:68,url:'https://libyareview.com/',rss:'https://libyareview.com/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 8 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'nilepost_ug',n:'Nile Post',col:'#4B5563',cy:'UG',sc:'national',cat:'securite',score:68,url:'https://nilepost.co.ug/',rss:'https://nilepost.co.ug/feed',rss_method:'RSS natif',note:'09/12/2026 : 300 articles dont 131 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
+ {id:'observer_ug',n:'The Observer (Ouganda)',col:'#4B5563',cy:'UG',sc:'national',cat:'securite',score:68,url:'https://observer.ug/',rss:'https://observer.ug/feed/',rss_method:'RSS natif',note:'09/12/2026 : 10 articles dont 10 de moins de 36 h (mesure depuis GitHub) ; 68 = couverture, non lu pour l alerte'},
 ];
 
 const CYS=[
@@ -8700,7 +8747,7 @@ async function proxyFetchOne(rssUrl, T, cy) {
         if (txt.trim().startsWith('{') && txt.includes('"contents"')) {
           try { const w = JSON.parse(txt); if (w?.contents) txt = w.contents; } catch(_) {}
         }
-        if (txt && txt.length > 100 && (txt.includes('<item') || txt.includes('<entry') || txt.includes('<feed') || txt.includes('<?xml'))) {
+        if (txt && txt.length > 100 && (txt.includes('<item') || txt.includes('<entry') || txt.includes('<feed') || txt.includes('<?xml') || txt.includes('<urlset'))) {
           recordProxyResultPays(cy, proxyPrefPays, true);
           return { type: 'xml', data: txt };
         }
@@ -8720,7 +8767,7 @@ async function proxyFetchOne(rssUrl, T, cy) {
         if (txt.trim().startsWith('{') && txt.includes('"contents"')) {
           try { const w = JSON.parse(txt); if (w?.contents) txt = w.contents; } catch(_) {}
         }
-        if (txt && txt.length > 100 && (txt.includes('<item') || txt.includes('<entry') || txt.includes('<feed') || txt.includes('<?xml'))) {
+        if (txt && txt.length > 100 && (txt.includes('<item') || txt.includes('<entry') || txt.includes('<feed') || txt.includes('<?xml') || txt.includes('<urlset'))) {
           recordProxyResultPays(cy, bestProxy, true);
           return { type: 'xml', data: txt };
         }
@@ -8752,7 +8799,7 @@ async function proxyFetchOne(rssUrl, T, cy) {
           if (txt.trim().startsWith('{') && txt.includes('"contents"')) {
             try { const w = JSON.parse(txt); if (w?.contents) txt = w.contents; } catch(_) {}
           }
-          if (txt && txt.length > 100 && (txt.includes('<item') || txt.includes('<entry') || txt.includes('<feed') || txt.includes('<?xml'))) {
+          if (txt && txt.length > 100 && (txt.includes('<item') || txt.includes('<entry') || txt.includes('<feed') || txt.includes('<?xml') || txt.includes('<urlset'))) {
             if (typeof bestProxy !== 'number') bestProxy = idx;
             recordProxyResultPays(cy, idx, true);
             return { type: 'xml', data: txt };
@@ -11986,6 +12033,43 @@ async function chargerImagesRapport(arts, max) {
   return res;
 }
 
+// Plan de site d'actualites (format des moteurs : <urlset> + <news:news>).
+// Des sites qui n'ont plus de flux RSS le publient pour Google Actualites, et
+// leur robots.txt l'annonce. Mesure du 09/12/2026 depuis GitHub : The New
+// Times (Rwanda) interdit /rss a tous les robots mais publie son plan
+// d'actualites (58 articles, 48 de moins de 36 h) ; The Standard (Gambie) n'a
+// plus de /feed/ (404) mais un plan de 35 articles. On le lit comme un flux :
+// titre, adresse, date, image. Le plan n'est pas range par date : on le trie du
+// plus recent au plus ancien AVANT le plafond de douze articles de parseRSS,
+// sinon on lirait douze articles pris au hasard dans les deux derniers jours.
+// Rend un flux RSS equivalent, ou null si le document n'est pas un plan
+// d'actualites (un plan de site ordinaire n'a ni titre ni date : rien a lire).
+function planActusVersRss(doc) {
+  const racine = doc && doc.documentElement;
+  if (!racine || racine.localName !== 'urlset') return null;
+  const enfant = (parent, nom) => (parent ? [...parent.children].find((e) => e.localName === nom) || null : null);
+  const texte = (e) => (e && e.textContent ? e.textContent : '').trim();
+  const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const lus = [];
+  for (const u of [...racine.children]) {
+    if (u.localName !== 'url') continue;
+    const news = enfant(u, 'news');
+    const titre = texte(enfant(news, 'title'));
+    const lien = texte(enfant(u, 'loc'));
+    if (!news || !titre || !lien) continue;
+    const t = new Date(texte(enfant(news, 'publication_date')) || texte(enfant(u, 'lastmod'))).getTime();
+    lus.push({ titre, lien, t: isNaN(t) ? 0 : t, image: texte(enfant(enfant(u, 'image'), 'loc')) });
+  }
+  if (!lus.length) return null;
+  lus.sort((a, b) => b.t - a.t);
+  return '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>plan</title>'
+    + lus.map((i) => '<item><title>' + esc(i.titre) + '</title><link>' + esc(i.lien) + '</link>'
+      + (i.t ? '<pubDate>' + new Date(i.t).toUTCString() + '</pubDate>' : '')
+      + (/^https:\/\//.test(i.image) ? '<enclosure url="' + esc(i.image) + '" type="image/jpeg"/>' : '')
+      + '</item>').join('')
+    + '</channel></rss>';
+}
+
 function parseRSS(xml, src) {
   // Un flux qui commence par un retour a la ligne, un espace ou une marque
   // d'ordre d'octets (BOM) avant « <?xml » est REFUSE en bloc par DOMParser :
@@ -11996,6 +12080,8 @@ function parseRSS(xml, src) {
   // parse. Un site WordPress avec une extension bavarde suffit a produire ca.
   const doc  = new DOMParser().parseFromString(String(xml || '').replace(/^[\s\uFEFF]+/, ''), 'text/xml');
   if (doc.querySelector('parsererror')) return [];
+  const plan = planActusVersRss(doc);
+  if (plan) return parseRSS(plan, src);
   const items = [...doc.querySelectorAll('item,entry')];
   const res   = [];
   const now   = Date.now();
@@ -16810,6 +16896,47 @@ function marqueSilence(cy) {
     + 'style="font-family:var(--font-mono,\'Roboto Mono\',monospace);font-size:8.5px;font-weight:700;'
     + 'color:var(--lg);border:1px dashed var(--bd);border-radius:3px;padding:0 3px;margin-left:4px;white-space:nowrap;">'
     + libelle + '</span>';
+}
+
+// Qui couvre ce pays (09/12/2026, demande de YORO : s'inspirer des grands
+// agrégateurs). Ground News montre, pour un fait, la répartition des médias
+// qui le couvrent ; Google Actualités signale la « source locale ». Ici, pour
+// un pays : les sources qui ont publié sur lui dans la fenêtre, réparties en
+// presse du pays, agrégateur (AllAfrica) et presse étrangère ou régionale
+// (couvertureMediatique, noyau). Même parti pris que marqueSilence : aucune
+// couleur d'alerte. Un pays lu sans sa propre presse n'est pas plus
+// dangereux ; c'est un pays où un incident de province arrive tard, s'il
+// arrive. Calculée une fois par état de ALL, lue par les 54 fiches.
+let _couverturePays = { ref: null, n: -1, t: 0, val: {} };
+function couverturePaysCourante(cy) {
+  if (typeof ALL === 'undefined' || !Array.isArray(ALL)) return null;
+  const maintenant = Date.now();
+  if (_couverturePays.ref !== ALL || _couverturePays.n !== ALL.length || maintenant - _couverturePays.t > 60000) {
+    const parId = new Map(SRCS.map(s => [s.id, s]));
+    _couverturePays = { ref: ALL, n: ALL.length, t: maintenant,
+      val: couvertureMediatique(actusModules(ALL), id => parId.get(id), SEUIL_SOURCE_ALERTE) };
+  }
+  return _couverturePays.val[cy] || null;
+}
+
+function ligneSourcesPays(cy) {
+  const c = couverturePaysCourante(cy);
+  if (!c || !c.sources) return '';
+  const en = typeof LANG !== 'undefined' && LANG === 'en';
+  const parts = [];
+  // Espace insécable entre le libellé et son nombre : dans une fiche étroite,
+  // un « 1 » seul en début de ligne ne se rattache plus à rien.
+  if (c.locales) parts.push((en ? 'national press' : 'presse du pays') + '\u00a0' + c.locales);
+  if (c.agregateurs) parts.push((en ? 'aggregator' : 'agrégateur') + '\u00a0' + c.agregateurs);
+  if (c.etrangeres) parts.push((en ? 'foreign press' : 'presse étrangère') + '\u00a0' + c.etrangeres);
+  const titre = en
+    ? 'Sources that published on this country in the last ' + libelleFenetre() + '. National press: media from this country; aggregator: AllAfrica, which republishes once a day at best; foreign press: regional or international media. Able to move the level: ' + c.alerte + '.'
+    : 'Sources qui ont publié sur ce pays depuis ' + libelleFenetre() + '. Presse du pays : médias de ce pays ; agrégateur : AllAfrica, qui republie au mieux une fois par jour ; presse étrangère : médias régionaux ou internationaux. Capables de faire bouger le niveau : ' + c.alerte + '.';
+  const manque = c.locales ? '' : ' · <strong style="color:var(--t);">' + (en ? 'no national press' : 'aucune presse du pays') + '</strong>';
+  return '<div class="ligne-sources-pays" data-locales="' + c.locales + '" title="' + escHtml(titre) + '" '
+    + 'style="font-size:var(--fs-micro,10px);color:var(--t2);">'
+    + (en ? 'Read by ' : 'Lu par ') + c.sources + ' source' + (c.sources > 1 ? 's' : '') + (en ? ': ' : ' : ') + parts.join(' · ') + manque
+    + '</div>';
 }
 
 // Confiance d'un niveau d'alerte, posee a cote de lui (audit du 20/10/2026 :
@@ -24580,6 +24707,7 @@ async function renderAlertCard(score) {
   const ligneVerifiee = dateVerifie
     ? `<div style="font-size:8px;color:#6B7280;opacity:.8;">Dernier incident vérifié/corroboré : ${dateVerifie}</div>` : '';
   const ligneCouverture = pastilleCouvertureFaible(derniereActuTs, dateVerifie);
+  const ligneSources = ligneSourcesPays(score.cy);
   return `<div id="alerteCard-${score.cy}" data-niv="${String(n.label||'').toLowerCase()}" style="background:${n.bg};border:1px solid ${n.border};border-radius:10px;overflow:hidden;box-shadow:${surligne?'0 0 0 3px rgba(138,93,26,.5), 0 4px 12px rgba(0,0,0,.12)':'0 1px 3px rgba(0,0,0,.06)'};scroll-margin-top:12px;">
     ${surligne?'<div style="background:var(--b);color:#fff;font-size:9px;font-weight:700;text-align:center;padding:3px;text-transform:uppercase;letter-spacing:.05em;">Filtre pays actif</div>':''}    <!-- EN-TÊTE PAYS -->
     <div style="padding:10px 12px;background:${n.bgLight};display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid ${n.border};">
@@ -24590,6 +24718,7 @@ async function renderAlertCard(score) {
           <div style="font-size:9px;color:#6B7280;">${pays.capital}</div>
           ${ligneFraicheur}
           ${ligneVerifiee}
+          ${ligneSources}
         </div>
       </div>
       <div style="text-align:right;">

@@ -13,6 +13,10 @@ name: Couverture des 54 pays
 #   reparations  : cherche une nouvelle adresse pour les flux du registre en
 #                  panne, à partir de la santé mesurée par la moisson.
 #
+# Une PR qui touche la page (donc le registre) ne lance que la mesure : la
+# découverte et les réparations sont des recherches, lancées à la main
+# (Actions > Couverture des 54 pays > Run workflow).
+#
 # Le bac à sable de développement n'atteint pas les sites de presse : seule
 # cette exécution depuis GitHub mesure. Robots.txt respecté, un appel à la
 # fois par site. Informatif : n'écrit rien dans le dépôt, n'échoue jamais une PR.
@@ -27,6 +31,7 @@ on:
       - 'scripts/lib/registre-page.js'
       - 'scripts/lib/candidats-medias.js'
       - '.github/workflows/couverture-pays.yml'
+      - 'web/SentiqS_Web.html'
 
 permissions:
   contents: read
@@ -79,6 +84,7 @@ jobs:
           if-no-files-found: ignore
 
   decouverte:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -101,7 +107,7 @@ jobs:
 
   reparations:
     needs: mesure
-    if: always()
+    if: always() && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

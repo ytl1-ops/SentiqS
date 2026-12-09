@@ -687,6 +687,58 @@ function peutAlerter(source, seuil) {
   return !estRequeteGoogleNews(source);
 }
 
+// ── Qui couvre un pays : presse du pays, agrégateur, presse étrangère ───────
+//
+// Demande du 09/12/2026 : s'inspirer des grands agrégateurs. Pour un fait,
+// Ground News montre la répartition des médias qui le couvrent ; Google
+// Actualités signale la « source locale », celle qui écrit d'habitude sur ce
+// lieu. Transposé à un pays : parmi les sources qui ont publié sur lui dans la
+// fenêtre, combien sont sa propre presse, combien un agrégateur (AllAfrica,
+// qui republie au mieux une fois par jour), combien une presse étrangère ou
+// régionale. Un pays lu par la seule presse étrangère paraît couvert alors
+// qu'un incident de province n'y arrive qu'une fois repris par la presse
+// nationale, s'il l'est : c'est l'ambiguïté que paysMuet() combat déjà, un
+// cran plus fin.
+//
+// Ne note rien et ne touche pas au niveau : elle compte.
+function typeSourcePays(source, cy) {
+  if (!source) return 'etrangere';
+  const ident = String(source.id || '') + ' ' + String(source.url || '') + ' ' + String(source.rss || '');
+  if (/allafrica/i.test(ident)) return 'agregateur';
+  return source.cy === cy ? 'locale' : 'etrangere';
+}
+
+// couvertureMediatique(articles, sourceDe, seuil) → { CY: {actus, sources,
+// locales, agregateurs, etrangeres, alerte, derniereMs} }. `articles` : les
+// actus déjà passées par la règle commune des modules ; `sourceDe(id)` : la
+// source du registre. Un article fusionné compte chacune de ses sources.
+function couvertureMediatique(articles, sourceDe, seuil) {
+  const parPays = {};
+  for (const a of Array.isArray(articles) ? articles : []) {
+    if (!a || !a.cy || a.cy === 'INT') continue;
+    const p = parPays[a.cy] || (parPays[a.cy] = { actus: 0, ids: new Set(), derniereMs: 0 });
+    p.actus++;
+    const ids = Array.isArray(a.srcs) && a.srcs.length ? a.srcs : [a.primary];
+    ids.forEach(id => { if (id) p.ids.add(id); });
+    const t = Number(a.pubDate) || 0;
+    if (t > p.derniereMs) p.derniereMs = t;
+  }
+  const res = {};
+  Object.keys(parPays).forEach(cy => {
+    const p = parPays[cy];
+    const c = { actus: p.actus, sources: p.ids.size, locales: 0, agregateurs: 0, etrangeres: 0, alerte: 0,
+      derniereMs: p.derniereMs || null };
+    p.ids.forEach(id => {
+      const s = typeof sourceDe === 'function' ? sourceDe(id) : null;
+      const t = typeSourcePays(s, cy);
+      if (t === 'locale') c.locales++; else if (t === 'agregateur') c.agregateurs++; else c.etrangeres++;
+      if (peutAlerter(s, seuil)) c.alerte++;
+    });
+    res[cy] = c;
+  });
+  return res;
+}
+
 // ── Cotation d'un fait pour le client ───────────────────────────────────────
 //
 // Décision du 20/10/2026 (profil pilote : responsable sûreté d'entreprise) :
@@ -856,7 +908,7 @@ const API = {
   tendanceNiveaux,
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
-  angleMort, estRequeteGoogleNews, peutAlerter,
+  angleMort, estRequeteGoogleNews, peutAlerter, typeSourcePays, couvertureMediatique,
   COTATION_LIBELLES, cotationArticle,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,
   NIVEAUX_A_VALIDER, trierPourValidation, MOTS_FINANCE_RE, PROFILS_USAGE, correspondProfil,

@@ -29,16 +29,13 @@ const path = require('node:path');
 const { peutAlerter } = require('./lib/capacite-alerte');
 const { lireRegistreFichier } = require('./lib/registre-page');
 
+const { typeSourcePays } = require('../web/js/noyau.js');
+
 const HEURE = 3600000;
-const estAgregateur = (s) => /allafrica/i.test((s.id || '') + ' ' + (s.url || '') + ' ' + (s.rss || ''));
 
 // typeSource(s, cy) : presse du pays, agrégateur, ou presse étrangère et
-// régionale. Le même partage que l'écran (couvertureMediatique, noyau).
-function typeSource(s, cy) {
-  if (!s) return 'etrangere';
-  if (estAgregateur(s)) return 'agregateur';
-  return s.cy === cy ? 'locale' : 'etrangere';
-}
+// régionale. La règle de l'écran (typeSourcePays, noyau), pas une copie.
+const typeSource = typeSourcePays;
 
 async function rejouer(repertoire, cheminPage) {
   const { srcs, seuil } = lireRegistreFichier(cheminPage);
@@ -82,8 +79,15 @@ async function rejouer(repertoire, cheminPage) {
       const pays = {};
       for (const a of mods) {
         if (!a.cy || a.cy === 'INT') continue;
-        const p = pays[a.cy] || (pays[a.cy] = { actus: 0, actus12h: 0, ids: {}, derniere: 0 });
+        const p = pays[a.cy] || (pays[a.cy] = { actus: 0, actus12h: 0, recoupees: 0, ids: {}, derniere: 0 });
         p.actus++;
+        // Même règle que cotationArticle (noyau) : « Confirmé » = recoupé par
+        // une seconde source. Une source ajoutée peut recouper un fait et
+        // changer sa cotation : la mesure doit le montrer, pas le taire.
+        if (a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0)) {
+          p.recoupees++;
+          (p.recoupeesDetail || (p.recoupeesDetail = [])).push({ titre: String(a.title || '').slice(0, 110), niveau: a.level || null, srcs: a.srcs || [a.primary] });
+        }
         if (maintenant - a.pubDate < 12 * 3600000) p.actus12h++;
         (Array.isArray(a.srcs) && a.srcs.length ? a.srcs : [a.primary]).forEach((id) => { p.ids[id] = (p.ids[id] || 0) + 1; });
         p.derniere = Math.max(p.derniere, a.pubDate || 0);
@@ -102,11 +106,11 @@ async function rejouer(repertoire, cheminPage) {
     const parId = new Map(srcs.map((s) => [s.id, s]));
     const pays = {};
     Object.keys(r.niveaux).sort().forEach((cy) => {
-      const p = r.pays[cy] || { actus: 0, actus12h: 0, ids: {}, derniere: 0 };
+      const p = r.pays[cy] || { actus: 0, actus12h: 0, recoupees: 0, ids: {}, derniere: 0 };
       const ids = Object.keys(p.ids);
       const compte = (t) => ids.filter((id) => typeSource(parId.get(id), cy) === t).length;
       pays[cy] = {
-        actus36h: p.actus, actus12h: p.actus12h, sources: ids.length,
+        actus36h: p.actus, actus12h: p.actus12h, recoupees: p.recoupees || 0, recoupeesDetail: p.recoupeesDetail || [], sources: ids.length,
         locales: compte('locale'), agregateurs: compte('agregateur'), etrangeres: compte('etrangere'),
         alerte: ids.filter((id) => parId.get(id) && peutAlerter(parId.get(id), seuil)).length,
         derniereH: p.derniere ? Math.round(((instant - p.derniere) / HEURE) * 10) / 10 : null,
@@ -125,6 +129,7 @@ function resume(m) {
   const P = Object.values(m.pays);
   return {
     actus: P.reduce((s, p) => s + p.actus36h, 0),
+    recoupees: P.reduce((s, p) => s + (p.recoupees || 0), 0),
     paysAvecActu: P.filter((p) => p.actus36h > 0).length,
     paysAvecActu12h: P.filter((p) => p.actus12h > 0).length,
     paysAvecLocale: P.filter((p) => p.locales > 0).length,
@@ -143,6 +148,7 @@ function comparer(avant, apres) {
   lignes.push('| Mesure | Avant | Après |');
   lignes.push('|---|---:|---:|');
   lignes.push('| Actus de la fenêtre (54 pays) | ' + A.actus + ' | ' + B.actus + ' |');
+  lignes.push('| Dont recoupées par une seconde source (cotées Confirmé) | ' + A.recoupees + ' | ' + B.recoupees + ' |');
   lignes.push('| Sources actives | ' + A.sourcesActives + ' | ' + B.sourcesActives + ' |');
   lignes.push('| Pays avec au moins une actu (36 h) | ' + A.paysAvecActu + ' | ' + B.paysAvecActu + ' |');
   lignes.push('| Pays avec une actu de moins de 12 h | ' + A.paysAvecActu12h + ' | ' + B.paysAvecActu12h + ' |');
@@ -150,15 +156,26 @@ function comparer(avant, apres) {
   lignes.push('| Pays lus par au moins deux sources | ' + A.paysDeuxSources + ' | ' + B.paysDeuxSources + ' |');
   lignes.push('| Pays avec une source capable d alerter active | ' + A.paysAlerte + ' | ' + B.paysAlerte + ' |');
   lignes.push('');
-  lignes.push('| Pays | Actus 36 h | Sources | Presse du pays | Agrégateur | Étrangère | Niveau |');
-  lignes.push('|---|---:|---:|---:|---:|---:|---|');
+  lignes.push('| Pays | Actus 36 h | Recoupées | Sources | Presse du pays | Agrégateur | Étrangère | Niveau |');
+  lignes.push('|---|---:|---:|---:|---:|---:|---:|---|');
   Object.keys(apres.pays).sort().forEach((cy) => {
     const a = avant.pays[cy] || {}, b = apres.pays[cy];
-    const change = ['actus36h', 'sources', 'locales', 'agregateurs', 'etrangeres', 'niveau'].some((k) => a[k] !== b[k]);
+    const change = ['actus36h', 'recoupees', 'sources', 'locales', 'agregateurs', 'etrangeres', 'niveau'].some((k) => a[k] !== b[k]);
     if (!change) return;
-    lignes.push('| ' + cy + ' | ' + fl(a.actus36h, b.actus36h) + ' | ' + fl(a.sources, b.sources) + ' | ' + fl(a.locales, b.locales)
+    lignes.push('| ' + cy + ' | ' + fl(a.actus36h, b.actus36h) + ' | ' + fl(a.recoupees, b.recoupees) + ' | ' + fl(a.sources, b.sources) + ' | ' + fl(a.locales, b.locales)
       + ' | ' + fl(a.agregateurs, b.agregateurs) + ' | ' + fl(a.etrangeres, b.etrangeres) + ' | ' + fl(a.niveau, b.niveau) + ' |');
   });
+  // Les faits qui deviennent « Confirmé » grâce à la nouvelle version : à
+  // relire un par un (un recoupement faux est une cotation fausse).
+  const nouveauxRecoupes = [];
+  Object.keys(apres.pays).sort().forEach((cy) => {
+    const deja = new Set(((avant.pays[cy] || {}).recoupeesDetail || []).map((e) => e.titre));
+    ((apres.pays[cy] || {}).recoupeesDetail || []).filter((e) => !deja.has(e.titre))
+      .forEach((e) => nouveauxRecoupes.push('  ' + cy + ' [' + e.niveau + '] ' + e.titre + ' — ' + e.srcs.join(', ')));
+  });
+  lignes.push('');
+  lignes.push('Faits nouvellement recoupés : ' + (nouveauxRecoupes.length || 'aucun'));
+  nouveauxRecoupes.forEach((l) => lignes.push(l));
   const bougent = Object.keys(apres.pays).filter((cy) => avant.pays[cy] && avant.pays[cy].niveau !== apres.pays[cy].niveau);
   lignes.push('');
   lignes.push('Niveaux qui changent : ' + (bougent.length ? bougent.length : 'aucun'));
@@ -189,9 +206,16 @@ if (require.main === module) {
       fs.writeFileSync(args[1], JSON.stringify(m, null, 1));
       const r = resume(m);
       console.log('Page : ' + page + ' ; sources rejouées : ' + m.rejouees + '/' + m.registre + ' ; articles lus : ' + m.articlesLus
-        + ' ; retenus : ' + m.articles + ' ; actus : ' + m.actus);
+        + ' ; retenus : ' + m.articles + ' ; actus : ' + m.actus + ' ; recoupées : ' + r.recoupees);
       console.log('Pays avec actu (36 h) : ' + r.paysAvecActu + ' ; sous 12 h : ' + r.paysAvecActu12h + ' ; lus par leur presse : '
         + r.paysAvecLocale + ' ; deux sources ou plus : ' + r.paysDeuxSources + ' ; sources actives : ' + r.sourcesActives);
+      // Le détail par pays va dans le journal : les artefacts d'Actions ne se
+      // téléchargent pas depuis tous les postes, le journal se lit partout.
+      const liste = (f) => Object.keys(m.pays).filter((cy) => f(m.pays[cy])).sort().join(' ') || 'aucun';
+      console.log('Sans actu (36 h) : ' + liste((p) => p.actus36h === 0));
+      console.log('Lus sans leur presse : ' + liste((p) => p.actus36h > 0 && p.locales === 0));
+      console.log('Une seule source : ' + liste((p) => p.sources === 1));
+      console.log('Sans source capable d alerter active : ' + liste((p) => p.alerte === 0));
       if (m.erreursPage.length) console.log('Erreurs de la page : ' + m.erreursPage.join(' | '));
     }).catch((e) => { console.error('✗ ' + (e && e.message || e)); process.exit(1); });
   } else {
@@ -200,4 +224,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { rejouer, resume, comparer, typeSource, estAgregateur };
+module.exports = { rejouer, resume, comparer, typeSource };
