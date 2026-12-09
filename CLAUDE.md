@@ -5418,3 +5418,9 @@ Suite de « propose des mises en forme » : YORO a délégué le choix, la carte
 Même carte, même contenu : on redispose, on ne retire rien. Chaque carte porte désormais, masqués hors de ces trois présentations, `.var-niv` (la gravité de l'actu, la pastille de `.al` étant cachée) et `.var-cot` (la cotation Confirmé / Probable / Non confirmé, que la carte n'écrivait que si l'analyste avait validé). La bordure suit `data-level` avec les jetons `--r/--a/--j/--g` : aucune couleur de gravité nouvelle. Les listes du Flux portent la classe `.flux-liste` (la grille en dépend). Bloc CSS « PRÉSENTATIONS DU FLUX », placé avant « GLYPHE DE NIVEAU » (deux tests lisent des tranches qui s'arrêtent à lui et au bloc de mouvement) ; règles mobiles écrites deux fois.
 
 Mesuré (banc Chromium, 40 cartes de décembre, 1 360 et 390 px, sombre) : hauteur moyenne d'une carte 186 px (éditorial), **79 px (veille)**, 460 px (grille, par rangée), 206 px (compacte) ; aucun débordement horizontal ; niveau et cotation visibles sur 40 cartes sur 40, absents en compacte. `scripts/test/presentations-flux.test.js` (5). Non vérifié : thème clair, et le poids réel des images des sources (pas de réseau).
+
+---
+
+## Niveau du pays, importance de l'actu : deux vocabulaires — 09/12/2026
+
+YORO : « lève le quiproco entre niveau d'alerte pays et niveau d'importance actu dans tous les modules ». À l'écran, `NIV[k].sous` écrivait « Critique / Élevé / Modéré / Stable » pour un PAYS, les mêmes mots que la pastille d'une ACTU (`lp()`). Règle : le pays se dit **couleur + « Niveau N/5 »** (`rangAlertePays`, tuile du cartogramme, fiche et tableau des Alertes, légende), la pastille pays des cartes d'actu dit « Pays MARRON », la pastille d'actu garde CRITIQUE / ÉLEVÉ / MODÉRÉ avec l'info-bulle « Importance de cette actu ». `NIV` et les exports (Word, PDF, PowerPoint, bulletins) ne sont pas touchés. `scripts/test/niveau-pays-vs-actu.test.js` (4).

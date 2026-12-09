@@ -15063,7 +15063,7 @@ async function majFlashInfo(force) {
     return '<span class="flashinfo-item" onclick="switchView(\'flux\',document.querySelector(\'.ntab[onclick*=flux]\'));showDet(\''+a.id+'\')" role="button" tabindex="0">'+
       '<span class="tt-niv" style="background:'+col+';color:#fff;" title="Niveau de cette actu">'+lb+'</span>'+
       '<span class="tt-pays">'+c.flag+' '+c.name+'</span>'+
-      (npy ? '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)"><i class="ti ti-shield-half" style="font-size:8px"></i>'+glypheNiveau(npy)+npy.label+'</span>' : '')+
+      (npy ? '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)"><i class="ti ti-shield-half" style="font-size:8px"></i>'+glypheNiveau(npy)+(LANG==='en'?'Country ':'Pays ')+npy.label+'</span>' : '')+
       '<span class="tt-date"><i class="ti ti-calendar"></i>'+dateTxt+'</span>'+
       '<span class="tt-heure"><i class="ti ti-clock"></i>'+heureTxt+'</span>'+
       '<span data-tt="'+ttKey+'">'+shown+'</span>'+
@@ -16070,14 +16070,14 @@ async function renderFeed() {
     return '<div class="art l'+a.level.charAt(0)+'2'+isnew+'" data-level="'+a.level+'" data-id="'+escHtml(String(a.id))+'" onclick="showDet(\''+a.id+'\')">'+
       // Visuel de l'actu (image de la source, video, ou repli) — voir visuelActu().
       visuelActu(a, 'vignette')+
-      '<div class="al"><span class="rpill '+pl[0]+'"'+attrFiltreNiveau(a)+'>'+pl[1]+'</span>'+
+      '<div class="al"><span class="rpill '+pl[0]+'" title="'+(LANG==='en'?'Importance of this news item (not the country alert level)':'Importance de cette actu (distincte du niveau d\'alerte du pays)')+'"'+attrFiltreNiveau(a)+'>'+pl[1]+'</span>'+
       sico+'</div>'+
       '<div class="ab">'+
         // ── Ligne meta prioritaire : pays + heure de survenance (mono), avant tout le reste ──
         '<div class="art-top">'+
-          '<span class="rpill var-niv '+pl[0]+'"'+attrFiltreNiveau(a)+'>'+pl[1]+'</span>'+
+          '<span class="rpill var-niv '+pl[0]+'" title="'+(LANG==='en'?'Importance of this news item (not the country alert level)':'Importance de cette actu (distincte du niveau d\'alerte du pays)')+'"'+attrFiltreNiveau(a)+'>'+pl[1]+'</span>'+
           '<span class="flagcy" onclick="event.stopPropagation();ouvrirVuePays(\''+a.cy+'\')" role="button" tabindex="0">'+cc.flag+' <span class="cy-nom">'+cc.name+'</span></span>'+
-          (a.cy && a.cy!=='INT' ? (()=>{ const npy=niveauAlertePays(a.cy); return '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)" onclick="event.stopPropagation();ouvrirVuePays(\''+a.cy+'\')" role="button" tabindex="0"><i class="ti ti-shield-half" style="font-size:8px"></i>'+npy.label+'</span>'; })() : '')+
+          (a.cy && a.cy!=='INT' ? (()=>{ const npy=niveauAlertePays(a.cy); return '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)" onclick="event.stopPropagation();ouvrirVuePays(\''+a.cy+'\')" role="button" tabindex="0"><i class="ti ti-shield-half" style="font-size:8px"></i>'+(LANG==='en'?'Country ':'Pays ')+npy.label+'</span>'; })() : '')+
           // Impact-sur-le-score : 3e info distincte (voir _idsImpactParPays plus
           // haut) — une actu grave n'est pas forcement comptee dans le score du
           // pays (ex. non corroboree), et une actu comptee n'est pas forcement
@@ -17319,14 +17319,14 @@ const cartogramme = () => {
             // col (couleur d'alerte brute) reste reserve au non-texte
             // (border-top, outline) ; le texte (score, libelle) prend txt,
             // sa variante lisible — voir textColor ci-dessus.
-            return `<div class="carto-tile" onclick="ouvrirVuePays('${s.cy}')" title="${s.pays.name} — ${s.score}/100 — ${NIV[s.key].sous}" style="cursor:pointer;padding:8px 9px;border-radius:6px;background:var(--w);border:1px solid var(--bd);border-top:2px solid ${col};box-shadow:var(--card-shadow);transition:transform .12s,box-shadow .12s;min-width:0;${GLOBAL_CY_FILTER===s.cy?`outline:2px solid ${col};outline-offset:-1px;`:''}">
+            return `<div class="carto-tile" onclick="ouvrirVuePays('${s.cy}')" title="${s.pays.name} — ${s.score}/100 — ${rangAlertePays(NIV[s.key])}" style="cursor:pointer;padding:8px 9px;border-radius:6px;background:var(--w);border:1px solid var(--bd);border-top:2px solid ${col};box-shadow:var(--card-shadow);transition:transform .12s,box-shadow .12s;min-width:0;${GLOBAL_CY_FILTER===s.cy?`outline:2px solid ${col};outline-offset:-1px;`:''}">
               <div style="font-size:10px;font-weight:700;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px;">${s.pays.flag} ${s.pays.name}</div>
               <div style="display:flex;align-items:baseline;gap:2px;flex-wrap:wrap;">
                 <span style="font-family:var(--font-mono,'Roboto Mono',monospace);font-size:17px;font-weight:700;color:${txt};line-height:1;">${Math.round(s.score)}</span>
                 ${chipTendance(s.cy)}
               </div>
               <div style="display:flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap;">
-                <span style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:${txt};">${glypheNiveau(NIV[s.key])}${NIV[s.key].sous}</span>
+                <span style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:${txt};">${glypheNiveau(NIV[s.key])}${rangAlertePays(NIV[s.key])}</span>
                 ${marqueSilence(s.cy)}
                 ${marqueConfiance(s.confiance)}
               </div>
@@ -24206,11 +24206,18 @@ const NIV = {
 function glypheNiveau(n) {
   return (n && typeof n.f === 'number') ? '<i class="niv-g" aria-hidden="true" style="--f:' + n.f + '"></i>' : '';
 }
+// Écran seulement (09/12/2026) : le niveau d'alerte d'un PAYS se dit « Niveau N/5 »
+// (couleur + rang), jamais « Critique / Élevé / Modéré », mots réservés à
+// l'importance d'une ACTU. NIV[k].sous reste lu par les exports, inchangé.
+function rangAlertePays(n) {
+  const r = (n && typeof n.f === 'number') ? Math.round(n.f / 25) + 1 : 1;
+  return (LANG === 'en' ? 'Level ' : 'Niveau ') + r + '/5';
+}
 function renderLegendeNiveaux() {
   return '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
     Object.keys(NIV).map(k => {
       const n = NIV[k];
-      return '<span style="padding:3px 10px;border-radius:4px;background:' + n.col + ';border:1px solid ' + n.border + ';color:#fff;font-size:9px;font-weight:700;letter-spacing:.05em" data-filtre="alniv:' + k + '" role="button" tabindex="0" title="' + n.descr + ' — ' + (LANG === 'en' ? 'go to the first country at this level' : 'aller au premier pays de ce niveau') + '">' + glypheNiveau(n) + n.label + ' — ' + n.descr + '</span>';
+      return '<span style="padding:3px 10px;border-radius:4px;background:' + n.col + ';border:1px solid ' + n.border + ';color:#fff;font-size:9px;font-weight:700;letter-spacing:.05em" data-filtre="alniv:' + k + '" role="button" tabindex="0" title="' + n.descr + ' — ' + (LANG === 'en' ? 'go to the first country at this level' : 'aller au premier pays de ce niveau') + '">' + glypheNiveau(n) + n.label + ' — ' + rangAlertePays(n) + '</span>';
     }).join('') +
   '</div>';
 }
@@ -24717,7 +24724,7 @@ async function renderAlertCard(score) {
       </div>
       <div style="text-align:right;">
         <div style="padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;color:#fff;background:${n.col};display:inline-block;">${n.label}</div>
-        <div style="font-size:9px;color:${n.txt};margin-top:3px;font-weight:600;">${n.sous}</div>
+        <div style="font-size:9px;color:${n.txt};margin-top:3px;font-weight:600;">${rangAlertePays(n)}</div>
         <div style="font-size:10px;font-weight:700;color:${n.col};margin-top:2px;">Score : ${score.total100}/100</div>
       </div>
     </div>
@@ -24860,7 +24867,7 @@ async function renderAlertTable(scores) {
     return `<tr style="background:${bg};cursor:pointer;" onclick="ouvrirVuePays('${s.cy}')" onmouseover="this.style.background='var(--bl)'" onmouseout="this.style.background='${bg}'">
       <td style="padding:7px 10px;font-size:11px;font-weight:700;color:var(--t);">${pays.flag} ${pays.name}</td>
       <td style="padding:7px 10px;font-size:10px;color:var(--t2);">${pays.capital}</td>
-      <td style="padding:7px 10px;"><div style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;color:#fff;background:${n.col};display:inline-block;">${n.label} — ${n.sous}</div></td>
+      <td style="padding:7px 10px;"><div style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;color:#fff;background:${n.col};display:inline-block;">${n.label} — ${rangAlertePays(n)}</div></td>
       <td style="padding:7px 10px;font-size:11px;font-weight:700;color:${n.col};">${s.total100}</td>
       <td style="padding:7px 10px;font-size:10px;color:var(--t2);">${s.events.length}</td>
       <td style="padding:7px 10px;font-size:9px;color:var(--t2);">${escHtml(L(m.expatries[0]))}</td>
