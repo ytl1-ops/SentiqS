@@ -5266,6 +5266,47 @@ Tests : `categorie-actus.test.js` (13), `reclasser-cumul.test.js` (3),
 
 ---
 
+## Doublons et actus reprises dans les rendus — 09/12/2026
+
+YORO : « Audit les rendus des rapports, il y a des doublons et des actus
+reprises ». Banc : les 316 faits français des 40 dernières heures du cumul de
+décembre repassés par le vrai `parseRSS` et `dedupliquerArticles`, horloge
+figée au 09/12 12 h UTC, Word / PDF / PowerPoint générés par la page et lus
+en texte. Présentation 1 mesurée sur les cumuls de novembre et décembre.
+
+- **Le résumé recopiait le titre.** Le flux met le titre dans sa description
+  (« Mali Actu - maliactu.net - … <titre> »), le pied WordPress (« L'article
+  <titre> est apparu en premier sur … ») ou un lecteur audio (« Listen to «
+  <titre> » on Spreaker »). `detailRapportActu` ne retirait qu'un résumé
+  identique au titre. Règle partagée page / Présentation 1 :
+  `web/js/resume-propre.js` (`resumeSansTitre`, `sansMentionsDeFlux`). Le titre
+  n'est retiré qu'ENTIER ; un titre cité entre guillemets au fil d'une phrase
+  reste (citation) ; un chapô court de la source reste.
+- **« Corrélations entre pays » réimprimait la même actu sous plusieurs
+  thèmes.** Les mots vides sont sans accent, les titres avec : « après »,
+  « état » passaient ; « mort » et « morts » faisaient deux thèmes ; « deux »,
+  « affaire », « président » étaient des thèmes. `_corrBuildSignaux` compare
+  sans accent, écarte `CORR_MOTS_GENERIQUES`, réunit singulier et pluriel, et
+  range **chaque actu sous un seul thème** (le plus partagé).
+
+Mesuré, occurrences en trop d'une même actu : Flux Word/PDF 22 → 1, Alertes
+22 → 1, Synthèse Word 20 → 11, rapport complet Word 60 → 39. Présentation 1 :
+extrait qui redit le titre 328 → 50 fiches sur 4 715 (les 50 sont des chapôs
+qui reprennent une partie du titre, normal), mention WordPress 136 → 0.
+
+**Ce qui reste, volontairement** : la section « Corrélations » et l'agenda du
+rapport complet citent des actus détaillées plus haut (renvoi, pas recopie) ;
+six paires d'articles de sources différentes sur le même fait ne sont pas
+fusionnées à la collecte (« Ghana suspend ses exportations d'électricité » /
+« … son électricité ») — toucher `articlesSontDoublons` change le recoupement,
+donc la cotation et la borne du rouge : à mesurer à part. La Présentation 1
+n'avait ni doublon de lien ni de titre (composeur, jour / 7 j / mois / région) ;
+deux semaines disjointes ne reprennent aucun lien. L'écran (cartes du Flux)
+n'est pas touché. `scripts/test/doublons-rendus.test.js` (7, vus échouer sur
+`main`).
+
+---
+
 ## « Pas à jour », et les rapports à la demande relus — 27/11/2026
 
 Signalement de YORO : « Pas à jour et les rendus des rapports sont

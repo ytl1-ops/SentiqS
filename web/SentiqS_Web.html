@@ -35,6 +35,7 @@
 <script src="js/hors-ligne.js"></script>
 <script src="js/noyau.js"></script>
 <script src="js/reperes-surete.js"></script>
+<script src="js/resume-propre.js"></script>
 <script src="js/assistant.js"></script>
 <script src="js/calendrier-foules.js"></script>
 <script src="js/bulletin-message.js"></script>
@@ -11172,23 +11173,69 @@ function extractTopTermes(articles, n) {
 // Construit, pour la fenêtre temps réel, la table terme -> {pays, articles}
 // en reutilisant la meme tokenisation que extractTopTermes (mots >=4
 // caracteres, hors mots vides et nombres purs).
+//
+// Audit des rapports du 09/12/2026 (YORO : « des doublons et des actus
+// reprises ») : sur 180 actus exportées, la section « Corrélations entre pays »
+// de la Synthèse et du rapport complet réimprimait la même actu sous plusieurs
+// « thèmes » — « Nigeria : 98 morts… » sous #après, #morts et #violences,
+// « Une femme menacée de mort… » sous #après et #mort. Trois causes :
+// - les mots vides sont écrits sans accent (« apres ») et le titre avec
+//   (« après ») : la liste ne filtrait jamais « après », « état », « déjà » ;
+// - des mots sans valeur de thème (« deux », « affaire », « président ») ;
+// - « mort » et « morts » comptaient pour deux thèmes.
+// Désormais : comparaison sans accent, mots génériques écartés, singulier et
+// pluriel réunis, et CHAQUE ACTU N'EST RANGÉE QUE SOUS UN THÈME, le plus
+// partagé. Un thème qui ne garde pas deux pays après ce partage disparaît :
+// une corrélation se compte en actus distinctes, pas en répétitions.
+const CORR_MOTS_GENERIQUES = new Set(('deux trois quatre cinq sept huit neuf cent mille millions milliards '
+  + 'nouveau nouvelle nouveaux nouvelles premier premiere derniere dernier annee annees jour jours mois semaine '
+  + 'pendant lors ainsi encore chez contre sous plusieurs grand grande petit petite fois suite cours face '
+  + 'voici comment pourquoi quand direct video photos lire etat affaire president presidente ministre ministere '
+  + 'gouvernement directeur general generale national nationale nationaux pays afrique africain africaine africains '
+  + 'after with from over their this that says said will into about more than have been what when where which '
+  + 'while also amid week year years first news under against before between '
+  // Verbes de dépêche : « la RDC défend… », « l'Algérie défend… » ne disent
+  // pas un thème commun (#défend, mesuré le 09/12/2026).
+  + 'defend annonce lance appelle denonce renforce reclame exhorte recoit presente salue plaide').split(' '));
+function _corrCleMot(mot) {
+  const m = String(mot).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (m.length < 4 || SOC_STOPWORDS.has(m) || CORR_MOTS_GENERIQUES.has(m) || /^\d+$/.test(m)) return null;
+  // Singulier et pluriel : un seul thème (« mort » / « morts »).
+  return m.length > 4 ? m.replace(/[sx]$/, '') : m;
+}
 function _corrBuildSignaux(arts) {
-  const table = {}; // terme -> { pays:Set, articles:[] }
+  const table = {}; // cle -> { formes:{}, articles:[] }
   arts.forEach(a => {
     if (!a.cy || a.cy === 'INT') return; // signal regional generique, pas de correlation pays-a-pays exploitable
     const txt = (a.title||'').toLowerCase().replace(/[«»"'’,.:;!?()\/\-–—]/g,' ');
     const vus = new Set(); // eviter de compter 2x le meme terme pour le meme article
     txt.split(/\s+/).forEach(mot => {
-      if (mot.length < 4 || SOC_STOPWORDS.has(mot) || /^\d+$/.test(mot) || vus.has(mot)) return;
-      vus.add(mot);
-      if (!table[mot]) table[mot] = { pays: new Set(), articles: [] };
-      table[mot].pays.add(a.cy);
-      table[mot].articles.push(a);
+      const k = _corrCleMot(mot);
+      if (!k || vus.has(k)) return;
+      vus.add(k);
+      if (!table[k]) table[k] = { formes: {}, articles: [] };
+      table[k].formes[mot] = (table[k].formes[mot] || 0) + 1;
+      table[k].articles.push(a);
     });
   });
-  return Object.entries(table)
-    .filter(([,v]) => v.pays.size >= 2) // signal "correle" = present dans au moins 2 pays distincts
-    .map(([terme,v]) => ({ terme, pays:[...v.pays], articles:v.articles }))
+  const nbPays = (l) => new Set(l.map(a => a.cy)).size;
+  const ordre = (x, y) => nbPays(y.articles) - nbPays(x.articles) || y.articles.length - x.articles.length || (x.k < y.k ? -1 : 1);
+  const candidats = Object.entries(table)
+    .map(([k, v]) => ({ k, v, articles: v.articles }))
+    .filter(x => nbPays(x.articles) >= 2)
+    .sort(ordre);
+  // Une actu, un thème : le plus partagé d'abord.
+  const pris = new Set();
+  const out = [];
+  for (const c of candidats) {
+    const propres = c.articles.filter(a => !pris.has(a));
+    const pays = [...new Set(propres.map(a => a.cy))];
+    if (pays.length < 2) continue; // signal "correle" = present dans au moins 2 pays distincts
+    propres.forEach(a => pris.add(a));
+    const terme = Object.entries(c.v.formes).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1))[0][0];
+    out.push({ terme, pays, articles: propres });
+  }
+  return out
     .sort((a,b) => b.pays.length - a.pays.length || b.articles.length - a.articles.length)
     .slice(0, 40);
 }
@@ -11841,7 +11888,12 @@ function detailRapportActu(a) {
   const en = LANG === 'en';
   const titre = String(L(a.title) || '').replace(/\s+/g, ' ').trim();
   let resume = String(L(a.analysis, true) || '').replace(/\s+/g, ' ').trim();
-  if (resume.toLowerCase() === titre.toLowerCase()) resume = '';
+  // Un résumé qui recopie le titre (en-tête de site, pied WordPress, lecteur
+  // audio) faisait imprimer l'actu deux fois de suite : 21 actus sur 180 dans
+  // les exports du 09/12/2026. Voir web/js/resume-propre.js.
+  resume = (typeof SentiqResume !== 'undefined')
+    ? SentiqResume.resumeSansTitre(resume, [titre, a.title])
+    : (resume.toLowerCase() === titre.toLowerCase() ? '' : resume);
   resume = resumeCourt(resume, RESUME_RAPPORT_MAX);
   const voir = typeof sourcesVisibles === 'function' && sourcesVisibles();
   const cot = typeof cotationArticle === 'function' ? cotationActu(a) : null;
