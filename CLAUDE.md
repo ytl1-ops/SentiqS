@@ -5436,3 +5436,9 @@ Une bande `.dash-resume` (`resumeDashboard`) ouvre le tableau de bord, avant les
 ## Refonte de fond, lot 2 : la fiche d'alerte — 09/12/2026
 
 L'en-tête de chaque fiche pays (`renderAlertCard`) mettait « ROUGE », « Niveau 5/5 » et « Score : N/100 » en trois lignes de 9 à 10 px, puis répétait le total dans la rangée de chiffres. Désormais le **score passe en grand** (`.al-score`, serif, chiffres tabulaires, 30 px, 26 px sur mobile), le badge de niveau porte son **glyphe** (`.al-badge`) et « Niveau N/5 » reste dessous (`.al-rang`). Les chiffres cliquables (Incidents, Aggravants, Total) passent au plancher `--fs-micro`. Aucune couleur de gravité dans le CSS (`n.col`, `n.txt` restent en ligne), niveaux, scores, exports inchangés. Bloc CSS « REFONTE LOT 2 » placé avant « RÉSUMÉ DU TABLEAU DE BORD » (donc avant « FENÊTRES », dont le test de parité mobile lit la suite). Mesuré (faits de décembre, 1 360 et 390 px) : fiches rendues, aucun débordement, 0 erreur JS, 0 texte sous AA. `scripts/test/alertes-lot2.test.js` (3).
+
+---
+
+## Refonte de fond, lot 3 : l'accueil, Fiabilité et Diffusion — 09/12/2026
+
+Les deux sections qui disent ce que l'outil garantit étaient des grilles de cartes identiques. Elles passent à un titre collant à gauche et une liste à filets à droite (`web/index.html`, bloc « REFONTE LOT 3 », en fin de feuille). **Aucun texte n'a changé** (donc `dico-site-en.js` non touché), le héros non plus (contraste mesuré au pixel le 15/10, à ne pas défaire). Mesuré : `verifier-pages-hors-appli.js` 0/0/0/0 (FR et EN, 390 px), captures bureau et mobile. `scripts/test/accueil-lot3.test.js` (3). Restent à l'accueil : Plateforme, Fonctionnement, Tarifs, inchangés.
