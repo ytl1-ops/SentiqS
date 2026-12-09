@@ -3354,6 +3354,25 @@ body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,htm
 }
 html.force-mobile .louis-bulle{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));padding:6px;min-height:0}
 html.force-mobile .louis-bulle-txt{display:none}
+/* ═══ RÉSUMÉ DU TABLEAU DE BORD — 09/12/2026 (refonte, lot 1) ═══
+   Une bande en tête : ce qui est en tension, les pays les plus exposés, les faits à lire.
+   Aucune couleur de gravité écrite ici : elles viennent des jetons, posées en ligne. */
+.dash-resume{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px 22px;background:var(--w);border:1px solid var(--bd);border-radius:9px;padding:14px 16px;margin-bottom:10px;}
+.dash-resume .dr-n{font-family:var(--font-serif);font-size:34px;line-height:1;font-weight:600;color:var(--t);}
+.dash-resume .dr-t{font-family:var(--font-serif);font-size:15px;color:var(--t);margin-left:8px;}
+.dash-resume .dr-niv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.dash-resume .dr-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--bd);border-left-width:3px;border-radius:5px;font-size:11px;color:var(--t);cursor:pointer;background:transparent;}
+.dash-resume .dr-liste{display:flex;flex-direction:column;gap:2px;}
+.dash-resume .dr-pays{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;font-size:12px;color:var(--t);cursor:pointer;}
+.dash-resume .dr-pays:hover{background:var(--sf);}
+.dash-resume .dr-pays b{flex:1;font-weight:600;}
+.dash-resume .dr-pays span{font-size:11px;color:var(--t2);}
+.dash-resume .dr-faits{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:10px;border-top:1px solid var(--bd);font-size:12px;color:var(--t2);}
+.dash-resume .dr-faits [data-filtre]{cursor:pointer;color:var(--t);font-weight:600;text-decoration:underline;text-decoration-color:var(--bd);text-underline-offset:3px;}
+@media (max-width:760px){html:not(.force-web) .dash-resume{grid-template-columns:1fr;padding:12px;}html:not(.force-web) .dash-resume .dr-n{font-size:28px;}}
+html.force-mobile .dash-resume{grid-template-columns:1fr;padding:12px;}
+html.force-mobile .dash-resume .dr-n{font-size:28px;}
+
 /* ═══ FENÊTRES ET NOTIFICATIONS — 15/11/2026 (voir CLAUDE.md) ═══
    Capture de YORO sur téléphone : le popup d'une actu fraîche laissait lire
    la page au travers (fond --gl translucide en sombre). Un seul style pour
@@ -17008,6 +17027,26 @@ function paysEnTensionJour(serie, jour) {
   });
   return out.sort((a, b) => rang[a.key] - rang[b.key] || a.cy.localeCompare(b.cy));
 }
+// Résumé en tête du tableau de bord (09/12/2026) : lit ce que la page calcule déjà.
+function resumeDashboard(scores, enTension, nbCrit, nbHigh, couleurNiv) {
+  const en = LANG === 'en';
+  const comp = k => scores.filter(s => s.key === k).length;
+  const chips = ['rouge','marron','orange'].filter(k => comp(k)).map(k => {
+    const n = NIV[k];
+    return '<span class="dr-chip" role="button" tabindex="0" data-filtre="alniv:' + k + '" style="border-left-color:' + couleurNiv(k) + '">' + glypheNiveau(n) + '<span>' + (en ? 'Level ' : 'Niveau ') + (Math.round(n.f / 25) + 1) + '/5 · ' + escHtml(n.label) + '</span><b>' + comp(k) + '</b></span>';
+  }).join('');
+  const top = enTension.slice(0, 3).map(s =>
+    '<div class="dr-pays" role="button" tabindex="0" data-filtre="pays:' + s.cy + '">' + glypheNiveau(s.niv) + '<b>' + escHtml(s.pays.name) + '</b><span>' + rangAlertePays(s.niv) + '</span></div>').join('');
+  const titre = en ? (enTension.length === 1 ? 'country under tension' : 'countries under tension') : 'pays en tension';
+  return '<section class="dash-resume" aria-label="' + (en ? 'Summary' : 'Résumé') + '">'
+    + '<div><div><span class="dr-n">' + enTension.length + '</span><span class="dr-t">' + titre + '</span></div>'
+    + '<div class="dr-niv">' + (chips || '<span style="font-size:12px;color:var(--t2);">' + (en ? 'No country at Level 3/5 or above.' : 'Aucun pays au niveau 3/5 ou plus.') + '</span>') + '</div></div>'
+    + '<div class="dr-liste">' + (top || '') + '</div>'
+    + '<div class="dr-faits"><span>' + (en ? 'Last ' : 'Dernières ') + libelleFenetre() + ' : </span>'
+    + '<span data-filtre="niveau:crit" role="button" tabindex="0">' + nbCrit + (en ? ' critical news' : ' actus critiques') + '</span>'
+    + '<span data-filtre="niveau:high" role="button" tabindex="0">' + nbHigh + (en ? ' high news' : ' actus élevées') + '</span></div>'
+    + '</section>';
+}
 function panoramaDashboard(scores, artsActifs, couleurNiv) {
   const en = LANG === 'en';
   const nb = {}; PANO_NIVEAUX.forEach(k => { nb[k] = scores.filter(s => s.key === k).length; });
@@ -17359,6 +17398,7 @@ const cartogramme = () => {
   const panelATraiterHTML = await renderPanelATraiter(GLOBAL_CY_FILTER);
   requestAnimationFrame(() => {
     el.innerHTML = `
+      ${resumeDashboard(scores, enTension.slice().sort((a,b)=>b.score-a.score), nbCrit, nbHigh, k => scoreColor({key:k}))}
       <!-- KPI globaux -->
       <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:10px;">
         ${kpiCard(artsActifs.length,'Articles actifs','var(--t)','ti-file-text','articles')}

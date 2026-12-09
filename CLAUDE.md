@@ -5424,3 +5424,9 @@ Mesuré (banc Chromium, 40 cartes de décembre, 1 360 et 390 px, sombre) : haute
 ## Niveau du pays, importance de l'actu : deux vocabulaires — 09/12/2026
 
 YORO : « lève le quiproco entre niveau d'alerte pays et niveau d'importance actu dans tous les modules ». À l'écran, `NIV[k].sous` écrivait « Critique / Élevé / Modéré / Stable » pour un PAYS, les mêmes mots que la pastille d'une ACTU (`lp()`). Règle : le pays se dit **couleur + « Niveau N/5 »** (`rangAlertePays`, tuile du cartogramme, fiche et tableau des Alertes, légende), la pastille pays des cartes d'actu dit « Pays MARRON », la pastille d'actu garde CRITIQUE / ÉLEVÉ / MODÉRÉ avec l'info-bulle « Importance de cette actu ». `NIV` et les exports (Word, PDF, PowerPoint, bulletins) ne sont pas touchés. `scripts/test/niveau-pays-vs-actu.test.js` (4).
+
+---
+
+## Refonte de fond, lot 1 : le résumé du tableau de bord — 09/12/2026
+
+Une bande `.dash-resume` (`resumeDashboard`) ouvre le tableau de bord, avant les indicateurs : nombre de pays en tension (orange, marron, rouge) avec leur répartition en « Niveau N/5 », les trois pays les plus exposés (fiche au clic), et les actus critiques / élevées de la fenêtre (Flux filtré au clic). Elle ne lit que ce que la page calcule déjà (`scores`, `enTension`, `nbCrit`, `nbHigh`) et ne calcule aucun niveau ; les couleurs de gravité viennent de `scoreColor` en ligne, jamais du CSS. Bloc CSS placé **avant** « FENÊTRES ET NOTIFICATIONS » : le test de parité mobile de ce bloc lit tout jusqu'à « MOBILE : LE CONTENU D'ABORD ». Règles mobiles écrites deux fois. Mesuré (faits de décembre, 1 360 et 390 px) : bande de 168 px (bureau) et 252 px (mobile), aucun débordement. `scripts/test/resume-dashboard.test.js` (3).
