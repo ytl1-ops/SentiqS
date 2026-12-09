@@ -5408,3 +5408,13 @@ regard de 1,2 s de calcul en moins. Exports (aperçus Flux, Synthèse, Agenda,
 rapport complet, données d'export) identiques au texte près.
 `scripts/test/rendu-rapide.test.js` (5, dont 3 vus échouer sur l'ancien code).
 **Non mesuré d'ici** : le poids réel des images des sources (pas de réseau).
+
+---
+
+## Trois présentations du Flux, au choix — 09/12/2026
+
+Suite de « propose des mises en forme » : YORO a délégué le choix, la carte de décision a été close sur « les trois en réglage » (voir le fil). Paramètres > Affichage > Présentation des actus : **Éditorial** (défaut : photo à gauche, titre en serif, trois lignes de résumé), **Veille dense** (une ligne par fait, vignette de 72 px à droite), **Grille** (deux colonnes, photo en tête), plus les deux anciennes (Compacte, Magazine). Un choix déjà enregistré par l'utilisateur est conservé ; seuls ceux qui n'en ont jamais fait reçoivent l'Éditorial.
+
+Même carte, même contenu : on redispose, on ne retire rien. Chaque carte porte désormais, masqués hors de ces trois présentations, `.var-niv` (la gravité de l'actu, la pastille de `.al` étant cachée) et `.var-cot` (la cotation Confirmé / Probable / Non confirmé, que la carte n'écrivait que si l'analyste avait validé). La bordure suit `data-level` avec les jetons `--r/--a/--j/--g` : aucune couleur de gravité nouvelle. Les listes du Flux portent la classe `.flux-liste` (la grille en dépend). Bloc CSS « PRÉSENTATIONS DU FLUX », placé avant « GLYPHE DE NIVEAU » (deux tests lisent des tranches qui s'arrêtent à lui et au bloc de mouvement) ; règles mobiles écrites deux fois.
+
+Mesuré (banc Chromium, 40 cartes de décembre, 1 360 et 390 px, sombre) : hauteur moyenne d'une carte 186 px (éditorial), **79 px (veille)**, 460 px (grille, par rangée), 206 px (compacte) ; aucun débordement horizontal ; niveau et cotation visibles sur 40 cartes sur 40, absents en compacte. `scripts/test/presentations-flux.test.js` (5). Non vérifié : thème clair, et le poids réel des images des sources (pas de réseau).
