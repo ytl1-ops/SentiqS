@@ -14917,9 +14917,10 @@ async function renderToast(a) {
   const cc = CYS.find(x=>x.code===a.cy) || {flag:'🌍', name:a.cy};
   const ps = (typeof gs === 'function') ? gs(a.primary) : null;
   const id = 'toast_' + a.id + '_' + Date.now();
-  const vignette = (a._media && a._media.img)
+  const imgToast = urlImageSure(a._media && a._media.img);
+  const vignette = imgToast
     ? '<div style="width:58px;height:58px;flex-shrink:0;border-radius:8px;overflow:hidden;background:var(--sf);">'+
-        '<img src="'+a._media.img+'" alt="" loading="lazy" onerror="this.parentElement.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block;">'+
+        '<img src="'+escHtml(imgToast)+'" alt="" loading="lazy" onerror="this.parentElement.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block;">'+
       '</div>'
     : '';
 
