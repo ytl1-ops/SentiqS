@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-10T00:05:14.521Z",
+ "genere": "2026-12-10T19:47:39.496Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,21 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 261
+   "evenements": 262
   }
  },
  "evenements": [
-  {
-   "id": "ferie-TZ-2026-12-09",
-   "date": "2026-12-09",
-   "cy": "TZ",
-   "titre": "Siku ya Uhuru (Independence Day)",
-   "titreEn": "Independence Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/TZ/2026"
-  },
   {
    "id": "ferie-NA-2026-12-10",
    "date": "2026-12-10",
@@ -2935,6 +2924,28 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/TZ/2027"
+  },
+  {
+   "id": "ferie-LR-2027-04-09",
+   "date": "2027-04-09",
+   "cy": "LR",
+   "titre": "Fast and Prayer Day",
+   "titreEn": "Fast and Prayer Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/LR/2027"
+  },
+  {
+   "id": "ferie-TN-2027-04-09",
+   "date": "2027-04-09",
+   "cy": "TN",
+   "titre": "عيد الشهداء (Martyrs' Day)",
+   "titreEn": "Martyrs' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TN/2027"
   }
  ]
 }
