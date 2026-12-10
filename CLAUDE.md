@@ -5454,3 +5454,13 @@ Les cinq cartes de documents du module Rapports (`.rp-grille`) étaient cinq gab
 ## Audit des couleurs après la refonte — 09/12/2026
 
 Banc (Chromium, faits de décembre injectés, 9 modules × sombre/clair × bureau/mobile, **36 rendus**, ~25 000 textes) : contraste WCAG de chaque nœud de texte contre la composition réelle de ses fonds. Résultat : **un seul vrai défaut**, « Recalculer » (Alertes) dont le gris `#9CA3AF` en dur tombait à **2,15:1 sur le thème clair** (invisible au contrôle de la CI, qui ne mesure que le sombre) ; il lit désormais `var(--t2)`. Les trois autres lignes sont des **faux positifs du banc** : « Tester l'envoi » est un bouton désactivé (exempté, WCAG 1.4.3), et la bulle de Louis a un fond en dégradé que le banc ne compose pas (or sur bleu nuit, ~9:1). Les lots 1 à 4 n'ont introduit aucun défaut : chips « Niveau N/5 », score en grand, filets et titres serif passent tous. Gravité inchangée ; la forme (glyphe) double toujours la couleur sur les nouveaux éléments. Piège de méthode : un fond en `linear-gradient` n'est pas lu par un calcul de `background-color` ; vérifier à l'œil avant de croire un contraste à 1:1. `scripts/test/audit-couleurs-09-12.test.js` (1, vu échouer sur l'ancien bouton).
+
+---
+
+## Indigo encre et effets de chargement — 10/12/2026
+
+YORO : « Ok pour indigo encre » après comparaison de cinq palettes (page https://claude.ai/artifact/1Zqw573B7eaviPg2Va1Au1). Thème sombre seulement : page `#0A0E27`, surface `#0F1538`, carte `#161E4D`, bordure `#2A3573`, or de marque `#E6BA6E` → champagne `#EBD9A8` (écart à la couleur de niveau la plus proche 6,7 → 26,6, mesuré en ΔE CIE76). Les exports, le thème clair, l'accueil et les cinq couleurs de gravité ne bougent pas.
+
+Mesure du validateur dataviz sur les niveaux (sombre) : orange/marron `#F3AB3D`/`#D9A85C` à 4,8 sur 15 visés. Cinq teintes chaudes ordonnées ne se séparent pas par la couleur seule ; le glyphe et le libellé restent le séparateur. Orange `#FB923C` + marron `#D08040` donnerait 9,1 mais rapproche marron et rouge sous deutéranopie : non appliqué, à l'arbitrage de YORO.
+
+Effets (bloc « INDIGO ENCRE ET LUEUR », avant « FENÊTRES ») : lueur de fond lente (écran à souris seulement, démarre à 1,2 s, transform/opacity), reflet champagne unique sur la barre du haut, vague des cartes fantômes teintée, lueur au survol. Aucun JS, rien avant la fin du premier chargement, coupés sous mouvement réduit. `indigo-encre.test.js` (3). Accessibilité du DOM rendu : 0 texte sous AA.

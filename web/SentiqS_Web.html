@@ -5,7 +5,7 @@
 <!-- Application installable (13/11/2026) : manifeste lu par Chrome et par
      l'application Android (TWA), qui ouvre ce même site. -->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#071431">
+<meta name="theme-color" content="#0A0E27">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <!-- Content-Security-Policy — audit de securite : limite les scripts/styles/
@@ -239,19 +239,19 @@ html[data-theme="dark"]{
      le plus clair du degrade de page. */
   --on-b:#0A1733;
   --n:#EEF3FB;
-  --b:#E6BA6E;--bl:rgba(230,186,110,.14);--bb:rgba(230,186,110,.42);
+  --b:#EBD9A8;--bl:rgba(235,217,168,.14);--bb:rgba(235,217,168,.42);
   --rl:rgba(139,26,26,.22);--rb:rgba(248,113,113,.4);--r:#F87171;
   --al:rgba(124,74,0,.22);--ab:rgba(243,171,61,.4);--a:#F3AB3D;
   --gl:rgba(15,79,42,.24);--gb:rgba(74,222,128,.4);--g:#4ADE80;--m:#D9A85C;--j:#FDE047;--j-txt:#FDE047;
-  --gr:#AFBDD6;--lg:#9FB0CC;--bd:#1E3A6E;
-  --sf:#0B1C3F;--w:#0F2450;--t:#EEF3FB;--t2:#C5D1E6;
+  --gr:#AFBDD6;--lg:#9FB0CC;--bd:#2A3573;
+  --sf:#0F1538;--w:#161E4D;--t:#EEF3FB;--t2:#C5D1E6;
   --voile:rgba(3,9,24,.74);--fenetre-ombre:0 24px 64px rgba(0,0,0,.5);
-  --ink:#0B1C3F;--ink-2:#102853;--ink-line:#274680;--ink-txt:#EEF3FB;--ink-mute:#A9B8D2;
-  --nav-bg:#0B1C3F;--nav-border:#274680;--nav-active:#E6BA6E;
-  --sigl:rgba(230,186,110,.16);--sigb:rgba(230,186,110,.42);--sig:#E6BA6E;
+  --ink:#0F1538;--ink-2:#1B2560;--ink-line:#2A3573;--ink-txt:#EEF3FB;--ink-mute:#A9B8D2;
+  --nav-bg:#0F1538;--nav-border:#2A3573;--nav-active:#EBD9A8;
+  --sigl:rgba(235,217,168,.16);--sigb:rgba(235,217,168,.42);--sig:#EBD9A8;
   --card-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -18px rgba(0,0,0,.7);
-  --card-shadow-hover:0 0 0 1px rgba(230,186,110,.45),0 14px 34px -16px rgba(0,0,0,.75);
-  --page-bg:#071431;
+  --card-shadow-hover:0 0 0 1px rgba(235,217,168,.45),0 14px 34px -16px rgba(0,0,0,.75);
+  --page-bg:#0A0E27;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 /* width:100% + overflow-x:hidden explicites (pas seulement le comportement
@@ -2734,38 +2734,38 @@ html[data-theme="dark"]{--r-sm:6px;--r-md:10px;--r-lg:14px;--card-radius:10px}
 html[data-theme="dark"] body{
   background-color:var(--page-bg);
   background-image:
-    radial-gradient(1100px 620px at -5% -10%,rgba(46,92,190,.38),transparent 62%),
-    radial-gradient(900px 560px at 105% 0%,rgba(112,72,180,.20),transparent 60%),
-    linear-gradient(180deg,#0A1A3D 0%,#071431 55%,#0A1A3D 100%);
+    radial-gradient(1100px 620px at -5% -10%,rgba(64,72,196,.32),transparent 62%),
+    radial-gradient(900px 560px at 105% 0%,rgba(124,82,196,.18),transparent 60%),
+    linear-gradient(180deg,#0F1538 0%,#0A0E27 55%,#0F1538 100%);
   background-attachment:fixed;
 }
-html[data-theme="dark"] .tb{background:linear-gradient(90deg,#061127 0%,#0B1F4A 55%,#0A1A3D 100%) !important;
-  border-bottom:1px solid rgba(230,186,110,.55) !important;box-shadow:0 8px 24px -16px rgba(0,0,0,.8)}
-html[data-theme="dark"] .tb,html[data-theme="dark"] .nav-wrap{--t2:#C5D1E6;--b:var(--sig);--bl:rgba(230,186,110,.14);--bb:rgba(230,186,110,.42);--on-b:#0A1733}
-html[data-theme="dark"] .tb .logo-ico{border-color:var(--sig) !important;background:rgba(230,186,110,.10) !important;border-radius:8px}
+html[data-theme="dark"] .tb{background:linear-gradient(90deg,#080B20 0%,#141C54 55%,#0F1538 100%) !important;
+  border-bottom:1px solid rgba(235,217,168,.55) !important;box-shadow:0 8px 24px -16px rgba(0,0,0,.8)}
+html[data-theme="dark"] .tb,html[data-theme="dark"] .nav-wrap{--t2:#C5D1E6;--b:var(--sig);--bl:rgba(235,217,168,.14);--bb:rgba(235,217,168,.42);--on-b:#0A1733}
+html[data-theme="dark"] .tb .logo-ico{border-color:var(--sig) !important;background:rgba(235,217,168,.10) !important;border-radius:8px}
 html[data-theme="dark"] .tb .logo-n{font-family:var(--font-serif) !important;text-transform:none;letter-spacing:.01em !important;font-size:19px !important}
-html[data-theme="dark"] .tb .actu-btn,html[data-theme="dark"] .tb .disp-switch{border-color:rgba(230,186,110,.35) !important;border-radius:999px}
-html[data-theme="dark"] .tb .actu-btn:hover:not(:disabled){background:rgba(230,186,110,.14) !important;color:#fff}
+html[data-theme="dark"] .tb .actu-btn,html[data-theme="dark"] .tb .disp-switch{border-color:rgba(235,217,168,.35) !important;border-radius:999px}
+html[data-theme="dark"] .tb .actu-btn:hover:not(:disabled){background:rgba(235,217,168,.14) !important;color:#fff}
 html[data-theme="dark"] .nav-wrap,html[data-theme="dark"] .nav-wrap .nav{background:linear-gradient(180deg,#081633 0%,#06112A 100%) !important}
 html[data-theme="dark"] .nav-wrap{border-right-color:#16305E !important}
 html[data-theme="dark"] .nav-wrap .ntab{letter-spacing:.06em !important;border-radius:0 10px 10px 0 !important}
-html[data-theme="dark"] .nav-wrap .ntab.on{background:linear-gradient(90deg,rgba(230,186,110,.18),rgba(230,186,110,.04)) !important;color:#fff !important}
+html[data-theme="dark"] .nav-wrap .ntab.on{background:linear-gradient(90deg,rgba(235,217,168,.18),rgba(235,217,168,.04)) !important;color:#fff !important}
 html[data-theme="dark"] .main,html[data-theme="dark"] .layout{background:transparent}
 html[data-theme="dark"] .art{background:var(--w);border:1px solid var(--bd);border-left-width:3px;border-radius:12px;margin:0 var(--sp-3) var(--sp-2);box-shadow:var(--card-shadow)}
 html[data-theme="dark"] .art:hover{background:#132B5C;box-shadow:var(--card-shadow-hover)}
 html[data-theme="dark"] .art.lc2{border-left-color:var(--r)}html[data-theme="dark"] .art.lh2{border-left-color:var(--a)}
 html[data-theme="dark"] .art.lm2{border-left-color:var(--j)}html[data-theme="dark"] .art.lo2{border-left-color:var(--g)}
-html[data-theme="dark"] .art.new-art{background:#14306A}
+html[data-theme="dark"] .art.new-art{background:#1D2866}
 html[data-theme="dark"] .auth-btn:hover,html[data-theme="dark"] .dbt.p:hover,
 html[data-theme="dark"] .dlp:hover,html[data-theme="dark"] .user-form button:hover{background:#F0CB8A}
-html[data-theme="dark"] .cbar-fill{background:linear-gradient(90deg,#B98A3E,#E6BA6E) !important}
+html[data-theme="dark"] .cbar-fill{background:linear-gradient(90deg,#B9A36A,#EBD9A8) !important}
 html[data-theme="dark"] .acard,html[data-theme="dark"] .si-card,html[data-theme="dark"] .rp-card{box-shadow:var(--card-shadow)}
-html[data-theme="dark"] .kpi-tile{background:linear-gradient(160deg,#14306A 0%,#0F2450 70%) !important;border-color:#24447D !important}
+html[data-theme="dark"] .kpi-tile{background:linear-gradient(160deg,#1D2866 0%,#161E4D 70%) !important;border-color:#34408A !important}
 html[data-theme="dark"] .kpi-tile:hover{box-shadow:var(--card-shadow-hover)}
 html[data-theme="dark"] .kpi-tile .kpi-v{font-family:var(--font-serif);font-weight:700 !important}
-html[data-theme="dark"] .auth-overlay,html[data-theme="dark"] .skyline-scene{background:radial-gradient(1000px 600px at 20% 10%,#17336F 0%,transparent 60%),linear-gradient(180deg,#0A1A3D,#050D24) !important}
+html[data-theme="dark"] .auth-overlay,html[data-theme="dark"] .skyline-scene{background:radial-gradient(1000px 600px at 20% 10%,#17336F 0%,transparent 60%),linear-gradient(180deg,#0F1538,#050D24) !important}
 html[data-theme="dark"] .ops-vignette{background:radial-gradient(ellipse 75% 65% at 50% 42%,rgba(7,20,49,0) 0%,rgba(7,20,49,.55) 68%,rgba(5,13,36,.92) 100%)}
-html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#24447D}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#34408A}
 html[data-theme="dark"] .feed-pays-hd{background:rgba(7,20,49,.92);backdrop-filter:blur(6px)}
 /* Boutons d'export : pastels clairs en dur, eblouissants sur le bleu nuit.
    En sombre, fond de carte et filet de la couleur du format. */
@@ -2782,7 +2782,7 @@ html[data-theme="dark"] .btn-dl-pdf i{color:var(--r)}html[data-theme="dark"] .bt
   padding:6px 8px;border-top:3px solid var(--vact-niv);color:#6E4A12;
   background-color:#F3ECE1;background-image:repeating-linear-gradient(135deg,rgba(138,93,26,.08) 0 1px,transparent 1px 10px)}
 html[data-theme="dark"] .vact,html[data-theme="dark"] .vact-repli{background-color:#13306A;color:#F1D9AC}
-html[data-theme="dark"] .vact-repli{background-image:linear-gradient(150deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 60%),repeating-linear-gradient(135deg,rgba(230,186,110,.07) 0 1px,transparent 1px 10px)}
+html[data-theme="dark"] .vact-repli{background-image:linear-gradient(150deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 60%),repeating-linear-gradient(135deg,rgba(235,217,168,.07) 0 1px,transparent 1px 10px)}
 .vact-cat{font-size:var(--fs-micro);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .vact-code{font-family:var(--font-serif);font-size:26px;font-weight:700;line-height:1}
 .vact-repli .ti{position:absolute;right:8px;bottom:6px;font-size:20px}
@@ -3320,31 +3320,31 @@ html.force-mobile .as-boite{margin:0;width:100%;height:100%;border-radius:0;bord
    « introuvable »). Bleu nuit et or, comme la barre du haut ; aucune
    couleur de gravité : Louis n'alerte jamais. */
 .louis-avatar{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(145deg,#0F2450,#071431);color:#E6BA6E;border:1.5px solid #E6BA6E;
+  background:linear-gradient(145deg,#161E4D,#0A0E27);color:#EBD9A8;border:1.5px solid #EBD9A8;
   font-family:var(--font-serif,serif);font-weight:700;font-size:17px;line-height:1}
 .louis-avatar.petit{width:28px;height:28px;font-size:14px}
 .as-louis{flex-direction:row !important;align-items:flex-start;gap:10px !important}
 .as-louis-txt{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--sf);border:1px solid var(--bd);border-radius:4px 14px 14px 14px;padding:10px 12px}
-.louis-cherche{display:flex;align-items:center;gap:8px;border-left-color:#E6BA6E}
+.louis-cherche{display:flex;align-items:center;gap:8px;border-left-color:#EBD9A8}
 .louis-points{display:inline-flex;gap:3px}
 .louis-points i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;animation:louisPoint 1.2s infinite ease-in-out}
 .louis-points i:nth-child(2){animation-delay:.2s}.louis-points i:nth-child(3){animation-delay:.4s}
 @keyframes louisPoint{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .louis-bulle{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:9500;
   display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;cursor:pointer;
-  background:linear-gradient(145deg,#15306A,#071431);color:#F4F1EA;border:1px solid rgba(230,186,110,.55);
-  box-shadow:0 10px 28px rgba(4,10,26,.45),0 0 0 4px rgba(230,186,110,.08);font:inherit;font-weight:700;font-size:15px;
+  background:linear-gradient(145deg,#1D2866,#0A0E27);color:#F4F1EA;border:1px solid rgba(235,217,168,.55);
+  box-shadow:0 10px 28px rgba(4,10,26,.45),0 0 0 4px rgba(235,217,168,.08);font:inherit;font-weight:700;font-size:15px;
   transition:transform .15s ease,box-shadow .15s ease}
-.louis-bulle:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(4,10,26,.5),0 0 0 5px rgba(230,186,110,.14)}
-.louis-bulle:focus-visible{outline:3px solid #E6BA6E;outline-offset:3px}
+.louis-bulle:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(4,10,26,.5),0 0 0 5px rgba(235,217,168,.14)}
+.louis-bulle:focus-visible{outline:3px solid #EBD9A8;outline-offset:3px}
 .louis-bulle .louis-avatar{width:44px;height:44px;font-size:22px}
 .louis-bulle-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
-.louis-bulle-etat{font-size:var(--fs-micro,11px);font-weight:600;color:#E6BA6E}
+.louis-bulle-etat{font-size:var(--fs-micro,11px);font-weight:600;color:#EBD9A8}
 .louis-bulle-etat:empty{display:none}
-.louis-pastille{position:absolute;top:2px;left:38px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#E6BA6E;color:#071431;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #071431}
+.louis-pastille{position:absolute;top:2px;left:38px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#EBD9A8;color:#0A0E27;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #0A0E27}
 .louis-pastille[hidden]{display:none}
 .louis-bulle.cherche .louis-avatar{animation:louisHalo 2s infinite ease-in-out}
-@keyframes louisHalo{0%,100%{box-shadow:0 0 0 0 rgba(230,186,110,.5)}50%{box-shadow:0 0 0 6px rgba(230,186,110,0)}}
+@keyframes louisHalo{0%,100%{box-shadow:0 0 0 0 rgba(235,217,168,.5)}50%{box-shadow:0 0 0 6px rgba(235,217,168,0)}}
 body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,html.fenetre-ouverte .louis-bulle{display:none}
 @media (prefers-reduced-motion:reduce){.louis-points i,.louis-bulle.cherche .louis-avatar{animation:none}.louis-bulle{transition:none}}
 @media print{.louis-bulle{display:none !important}}
@@ -3393,6 +3393,35 @@ html.force-mobile .al-score{font-size:26px}
 @media (max-width:760px){html:not(.force-web) .dash-resume{grid-template-columns:1fr;padding:12px;}html:not(.force-web) .dash-resume .dr-n{font-size:28px;}}
 html.force-mobile .dash-resume{grid-template-columns:1fr;padding:12px;}
 html.force-mobile .dash-resume .dr-n{font-size:28px;}
+
+/* ═══ INDIGO ENCRE ET LUEUR — 10/12/2026 (voir CLAUDE.md) ═══
+   Palette sombre indigo + champagne (l'or #E6BA6E tombait a un ecart de 6,7 du
+   marron). Effets : tout est transform/opacity (compositeur), aucun JS, rien
+   avant 1,2 s (le chargement passe d'abord), coupe sous mouvement reduit, et
+   la lueur de fond ne tourne que sur ecran a souris (pas sur telephone).
+   Aucune couleur de gravite touchee. */
+@media (hover:hover) and (pointer:fine){
+  html[data-theme="dark"] body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+    background:radial-gradient(40% 35% at 25% 30%,rgba(235,217,168,.07),transparent 70%),radial-gradient(45% 40% at 78% 70%,rgba(110,120,255,.10),transparent 70%);
+    opacity:0;animation:lueurEntre 2.4s ease 1.2s forwards,lueurDerive 48s ease-in-out 1.2s infinite alternate;will-change:transform,opacity}
+}
+@keyframes lueurEntre{to{opacity:1}}
+@keyframes lueurDerive{from{transform:translate3d(-2%,-1%,0) rotate(0deg)}to{transform:translate3d(2%,1.5%,0) rotate(6deg)}}
+/* Un seul moment orchestre : un reflet champagne traverse la barre du haut a l'ouverture. */
+html[data-theme="dark"] .tb{position:relative}
+html[data-theme="dark"] .tb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(235,217,168,.95),transparent) no-repeat;background-size:35% 100%;background-position:-40% 0;animation:reflet 1.6s cubic-bezier(.2,.7,.2,1) .6s 1 both}
+@keyframes reflet{to{background-position:140% 0}}
+/* Cartes fantomes : la vague prend la teinte champagne. */
+html[data-theme="dark"] .squelette i{background:linear-gradient(90deg,var(--sf) 0%,rgba(235,217,168,.16) 50%,var(--sf) 100%);background-size:200% 100%}
+/* Reponse au geste seulement : lueur au survol des tuiles et cartes. */
+@media (hover:hover){
+  html[data-theme="dark"] .kpi-tile,html[data-theme="dark"] .art{transition:box-shadow .2s ease,transform .2s ease}
+  html[data-theme="dark"] .kpi-tile:hover,html[data-theme="dark"] .art:hover{box-shadow:0 0 0 1px rgba(235,217,168,.35),0 12px 30px -14px rgba(235,217,168,.18)}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme="dark"] body::before,html[data-theme="dark"] .tb::after{animation:none !important;opacity:0}
+}
 
 /* ═══ FENÊTRES ET NOTIFICATIONS — 15/11/2026 (voir CLAUDE.md) ═══
    Capture de YORO sur téléphone : le popup d'une actu fraîche laissait lire
