@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-10T00:05:13.331Z",
+ "lu": "2026-12-10T21:19:25.807Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -772,8 +772,8 @@
     "avoid_all_travel_to_parts",
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "revu": "2026-11-10T14:13:23Z",
-   "maj": "2026-11-10T14:13:23+00:00",
+   "revu": "2026-12-10T15:42:23Z",
+   "maj": "2026-12-10T15:42:23+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/nigeria",
    "temoins": [
     {
@@ -1155,7 +1155,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 49
+   "revuIlYaJ": 50
   },
   {
    "code": "KM",
@@ -1163,7 +1163,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 14
+   "revuIlYaJ": 15
   },
   {
    "code": "MG",
@@ -1171,7 +1171,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 23
+   "revuIlYaJ": 24
   },
   {
    "code": "UG",
@@ -1179,7 +1179,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 33
+   "revuIlYaJ": 34
   }
  ]
 }
