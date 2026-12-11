@@ -98,6 +98,14 @@ jobs:
       - name: Version de la page
         if: steps.secret.outputs.present == 'true'
         run: node scripts/ecrire-version.js
+      - name: Borner les versions Hosting conservées
+        # Le 06/12/2026 le quota de stockage Hosting du plan gratuit (10 Go)
+        # a été atteint : Firebase gardait toutes les versions publiées. Au-delà
+        # de dix, il supprime lui-même les plus anciennes. Un refus ne bloque
+        # pas le déploiement (le script dit quoi régler dans la console).
+        if: steps.secret.outputs.present == 'true'
+        continue-on-error: true
+        run: node scripts/borner-versions-hosting.js
       - name: Déployer Hosting et règles Firestore
         if: steps.secret.outputs.present == 'true'
         run: |

@@ -5,7 +5,7 @@
 <!-- Application installable (13/11/2026) : manifeste lu par Chrome et par
      l'application Android (TWA), qui ouvre ce même site. -->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#071431">
+<meta name="theme-color" content="#0A0E27">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <!-- Content-Security-Policy — audit de securite : limite les scripts/styles/
@@ -35,6 +35,7 @@
 <script src="js/hors-ligne.js"></script>
 <script src="js/noyau.js"></script>
 <script src="js/reperes-surete.js"></script>
+<script src="js/resume-propre.js"></script>
 <script src="js/assistant.js"></script>
 <script src="js/calendrier-foules.js"></script>
 <script src="js/bulletin-message.js"></script>
@@ -119,7 +120,12 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/dist/tabler-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Polices chargées sans bloquer le premier affichage (09/12/2026) : la
+     feuille Google Fonts retenait l'écran le temps d'une connexion de plus
+     (DNS + TLS vers fonts.googleapis.com), alors que display=swap affiche de
+     toute façon le texte d'abord avec la police du système. -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   /* Jetons de la revision du 15/10/2026 (texte sur accent, bleu et violet de texte). */
@@ -233,19 +239,19 @@ html[data-theme="dark"]{
      le plus clair du degrade de page. */
   --on-b:#0A1733;
   --n:#EEF3FB;
-  --b:#E6BA6E;--bl:rgba(230,186,110,.14);--bb:rgba(230,186,110,.42);
+  --b:#EBD9A8;--bl:rgba(235,217,168,.14);--bb:rgba(235,217,168,.42);
   --rl:rgba(139,26,26,.22);--rb:rgba(248,113,113,.4);--r:#F87171;
   --al:rgba(124,74,0,.22);--ab:rgba(243,171,61,.4);--a:#F3AB3D;
   --gl:rgba(15,79,42,.24);--gb:rgba(74,222,128,.4);--g:#4ADE80;--m:#D9A85C;--j:#FDE047;--j-txt:#FDE047;
-  --gr:#AFBDD6;--lg:#9FB0CC;--bd:#1E3A6E;
-  --sf:#0B1C3F;--w:#0F2450;--t:#EEF3FB;--t2:#C5D1E6;
+  --gr:#AFBDD6;--lg:#9FB0CC;--bd:#2A3573;
+  --sf:#0F1538;--w:#161E4D;--t:#EEF3FB;--t2:#C5D1E6;
   --voile:rgba(3,9,24,.74);--fenetre-ombre:0 24px 64px rgba(0,0,0,.5);
-  --ink:#0B1C3F;--ink-2:#102853;--ink-line:#274680;--ink-txt:#EEF3FB;--ink-mute:#A9B8D2;
-  --nav-bg:#0B1C3F;--nav-border:#274680;--nav-active:#E6BA6E;
-  --sigl:rgba(230,186,110,.16);--sigb:rgba(230,186,110,.42);--sig:#E6BA6E;
+  --ink:#0F1538;--ink-2:#1B2560;--ink-line:#2A3573;--ink-txt:#EEF3FB;--ink-mute:#A9B8D2;
+  --nav-bg:#0F1538;--nav-border:#2A3573;--nav-active:#EBD9A8;
+  --sigl:rgba(235,217,168,.16);--sigb:rgba(235,217,168,.42);--sig:#EBD9A8;
   --card-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -18px rgba(0,0,0,.7);
-  --card-shadow-hover:0 0 0 1px rgba(230,186,110,.45),0 14px 34px -16px rgba(0,0,0,.75);
-  --page-bg:#071431;
+  --card-shadow-hover:0 0 0 1px rgba(235,217,168,.45),0 14px 34px -16px rgba(0,0,0,.75);
+  --page-bg:#0A0E27;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 /* width:100% + overflow-x:hidden explicites (pas seulement le comportement
@@ -2728,38 +2734,38 @@ html[data-theme="dark"]{--r-sm:6px;--r-md:10px;--r-lg:14px;--card-radius:10px}
 html[data-theme="dark"] body{
   background-color:var(--page-bg);
   background-image:
-    radial-gradient(1100px 620px at -5% -10%,rgba(46,92,190,.38),transparent 62%),
-    radial-gradient(900px 560px at 105% 0%,rgba(112,72,180,.20),transparent 60%),
-    linear-gradient(180deg,#0A1A3D 0%,#071431 55%,#0A1A3D 100%);
+    radial-gradient(1100px 620px at -5% -10%,rgba(64,72,196,.32),transparent 62%),
+    radial-gradient(900px 560px at 105% 0%,rgba(124,82,196,.18),transparent 60%),
+    linear-gradient(180deg,#0F1538 0%,#0A0E27 55%,#0F1538 100%);
   background-attachment:fixed;
 }
-html[data-theme="dark"] .tb{background:linear-gradient(90deg,#061127 0%,#0B1F4A 55%,#0A1A3D 100%) !important;
-  border-bottom:1px solid rgba(230,186,110,.55) !important;box-shadow:0 8px 24px -16px rgba(0,0,0,.8)}
-html[data-theme="dark"] .tb,html[data-theme="dark"] .nav-wrap{--t2:#C5D1E6;--b:var(--sig);--bl:rgba(230,186,110,.14);--bb:rgba(230,186,110,.42);--on-b:#0A1733}
-html[data-theme="dark"] .tb .logo-ico{border-color:var(--sig) !important;background:rgba(230,186,110,.10) !important;border-radius:8px}
+html[data-theme="dark"] .tb{background:linear-gradient(90deg,#080B20 0%,#141C54 55%,#0F1538 100%) !important;
+  border-bottom:1px solid rgba(235,217,168,.55) !important;box-shadow:0 8px 24px -16px rgba(0,0,0,.8)}
+html[data-theme="dark"] .tb,html[data-theme="dark"] .nav-wrap{--t2:#C5D1E6;--b:var(--sig);--bl:rgba(235,217,168,.14);--bb:rgba(235,217,168,.42);--on-b:#0A1733}
+html[data-theme="dark"] .tb .logo-ico{border-color:var(--sig) !important;background:rgba(235,217,168,.10) !important;border-radius:8px}
 html[data-theme="dark"] .tb .logo-n{font-family:var(--font-serif) !important;text-transform:none;letter-spacing:.01em !important;font-size:19px !important}
-html[data-theme="dark"] .tb .actu-btn,html[data-theme="dark"] .tb .disp-switch{border-color:rgba(230,186,110,.35) !important;border-radius:999px}
-html[data-theme="dark"] .tb .actu-btn:hover:not(:disabled){background:rgba(230,186,110,.14) !important;color:#fff}
+html[data-theme="dark"] .tb .actu-btn,html[data-theme="dark"] .tb .disp-switch{border-color:rgba(235,217,168,.35) !important;border-radius:999px}
+html[data-theme="dark"] .tb .actu-btn:hover:not(:disabled){background:rgba(235,217,168,.14) !important;color:#fff}
 html[data-theme="dark"] .nav-wrap,html[data-theme="dark"] .nav-wrap .nav{background:linear-gradient(180deg,#081633 0%,#06112A 100%) !important}
 html[data-theme="dark"] .nav-wrap{border-right-color:#16305E !important}
 html[data-theme="dark"] .nav-wrap .ntab{letter-spacing:.06em !important;border-radius:0 10px 10px 0 !important}
-html[data-theme="dark"] .nav-wrap .ntab.on{background:linear-gradient(90deg,rgba(230,186,110,.18),rgba(230,186,110,.04)) !important;color:#fff !important}
+html[data-theme="dark"] .nav-wrap .ntab.on{background:linear-gradient(90deg,rgba(235,217,168,.18),rgba(235,217,168,.04)) !important;color:#fff !important}
 html[data-theme="dark"] .main,html[data-theme="dark"] .layout{background:transparent}
 html[data-theme="dark"] .art{background:var(--w);border:1px solid var(--bd);border-left-width:3px;border-radius:12px;margin:0 var(--sp-3) var(--sp-2);box-shadow:var(--card-shadow)}
 html[data-theme="dark"] .art:hover{background:#132B5C;box-shadow:var(--card-shadow-hover)}
 html[data-theme="dark"] .art.lc2{border-left-color:var(--r)}html[data-theme="dark"] .art.lh2{border-left-color:var(--a)}
 html[data-theme="dark"] .art.lm2{border-left-color:var(--j)}html[data-theme="dark"] .art.lo2{border-left-color:var(--g)}
-html[data-theme="dark"] .art.new-art{background:#14306A}
+html[data-theme="dark"] .art.new-art{background:#1D2866}
 html[data-theme="dark"] .auth-btn:hover,html[data-theme="dark"] .dbt.p:hover,
 html[data-theme="dark"] .dlp:hover,html[data-theme="dark"] .user-form button:hover{background:#F0CB8A}
-html[data-theme="dark"] .cbar-fill{background:linear-gradient(90deg,#B98A3E,#E6BA6E) !important}
+html[data-theme="dark"] .cbar-fill{background:linear-gradient(90deg,#B9A36A,#EBD9A8) !important}
 html[data-theme="dark"] .acard,html[data-theme="dark"] .si-card,html[data-theme="dark"] .rp-card{box-shadow:var(--card-shadow)}
-html[data-theme="dark"] .kpi-tile{background:linear-gradient(160deg,#14306A 0%,#0F2450 70%) !important;border-color:#24447D !important}
+html[data-theme="dark"] .kpi-tile{background:linear-gradient(160deg,#1D2866 0%,#161E4D 70%) !important;border-color:#34408A !important}
 html[data-theme="dark"] .kpi-tile:hover{box-shadow:var(--card-shadow-hover)}
 html[data-theme="dark"] .kpi-tile .kpi-v{font-family:var(--font-serif);font-weight:700 !important}
-html[data-theme="dark"] .auth-overlay,html[data-theme="dark"] .skyline-scene{background:radial-gradient(1000px 600px at 20% 10%,#17336F 0%,transparent 60%),linear-gradient(180deg,#0A1A3D,#050D24) !important}
+html[data-theme="dark"] .auth-overlay,html[data-theme="dark"] .skyline-scene{background:radial-gradient(1000px 600px at 20% 10%,#17336F 0%,transparent 60%),linear-gradient(180deg,#0F1538,#050D24) !important}
 html[data-theme="dark"] .ops-vignette{background:radial-gradient(ellipse 75% 65% at 50% 42%,rgba(7,20,49,0) 0%,rgba(7,20,49,.55) 68%,rgba(5,13,36,.92) 100%)}
-html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#24447D}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#34408A}
 html[data-theme="dark"] .feed-pays-hd{background:rgba(7,20,49,.92);backdrop-filter:blur(6px)}
 /* Boutons d'export : pastels clairs en dur, eblouissants sur le bleu nuit.
    En sombre, fond de carte et filet de la couleur du format. */
@@ -2776,7 +2782,7 @@ html[data-theme="dark"] .btn-dl-pdf i{color:var(--r)}html[data-theme="dark"] .bt
   padding:6px 8px;border-top:3px solid var(--vact-niv);color:#6E4A12;
   background-color:#F3ECE1;background-image:repeating-linear-gradient(135deg,rgba(138,93,26,.08) 0 1px,transparent 1px 10px)}
 html[data-theme="dark"] .vact,html[data-theme="dark"] .vact-repli{background-color:#13306A;color:#F1D9AC}
-html[data-theme="dark"] .vact-repli{background-image:linear-gradient(150deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 60%),repeating-linear-gradient(135deg,rgba(230,186,110,.07) 0 1px,transparent 1px 10px)}
+html[data-theme="dark"] .vact-repli{background-image:linear-gradient(150deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 60%),repeating-linear-gradient(135deg,rgba(235,217,168,.07) 0 1px,transparent 1px 10px)}
 .vact-cat{font-size:var(--fs-micro);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .vact-code{font-family:var(--font-serif);font-size:26px;font-weight:700;line-height:1}
 .vact-repli .ti{position:absolute;right:8px;bottom:6px;font-size:20px}
@@ -3314,31 +3320,31 @@ html.force-mobile .as-boite{margin:0;width:100%;height:100%;border-radius:0;bord
    « introuvable »). Bleu nuit et or, comme la barre du haut ; aucune
    couleur de gravité : Louis n'alerte jamais. */
 .louis-avatar{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(145deg,#0F2450,#071431);color:#E6BA6E;border:1.5px solid #E6BA6E;
+  background:linear-gradient(145deg,#161E4D,#0A0E27);color:#EBD9A8;border:1.5px solid #EBD9A8;
   font-family:var(--font-serif,serif);font-weight:700;font-size:17px;line-height:1}
 .louis-avatar.petit{width:28px;height:28px;font-size:14px}
 .as-louis{flex-direction:row !important;align-items:flex-start;gap:10px !important}
 .as-louis-txt{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--sf);border:1px solid var(--bd);border-radius:4px 14px 14px 14px;padding:10px 12px}
-.louis-cherche{display:flex;align-items:center;gap:8px;border-left-color:#E6BA6E}
+.louis-cherche{display:flex;align-items:center;gap:8px;border-left-color:#EBD9A8}
 .louis-points{display:inline-flex;gap:3px}
 .louis-points i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;animation:louisPoint 1.2s infinite ease-in-out}
 .louis-points i:nth-child(2){animation-delay:.2s}.louis-points i:nth-child(3){animation-delay:.4s}
 @keyframes louisPoint{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .louis-bulle{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:9500;
   display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;cursor:pointer;
-  background:linear-gradient(145deg,#15306A,#071431);color:#F4F1EA;border:1px solid rgba(230,186,110,.55);
-  box-shadow:0 10px 28px rgba(4,10,26,.45),0 0 0 4px rgba(230,186,110,.08);font:inherit;font-weight:700;font-size:15px;
+  background:linear-gradient(145deg,#1D2866,#0A0E27);color:#F4F1EA;border:1px solid rgba(235,217,168,.55);
+  box-shadow:0 10px 28px rgba(4,10,26,.45),0 0 0 4px rgba(235,217,168,.08);font:inherit;font-weight:700;font-size:15px;
   transition:transform .15s ease,box-shadow .15s ease}
-.louis-bulle:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(4,10,26,.5),0 0 0 5px rgba(230,186,110,.14)}
-.louis-bulle:focus-visible{outline:3px solid #E6BA6E;outline-offset:3px}
+.louis-bulle:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(4,10,26,.5),0 0 0 5px rgba(235,217,168,.14)}
+.louis-bulle:focus-visible{outline:3px solid #EBD9A8;outline-offset:3px}
 .louis-bulle .louis-avatar{width:44px;height:44px;font-size:22px}
 .louis-bulle-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
-.louis-bulle-etat{font-size:var(--fs-micro,11px);font-weight:600;color:#E6BA6E}
+.louis-bulle-etat{font-size:var(--fs-micro,11px);font-weight:600;color:#EBD9A8}
 .louis-bulle-etat:empty{display:none}
-.louis-pastille{position:absolute;top:2px;left:38px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#E6BA6E;color:#071431;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #071431}
+.louis-pastille{position:absolute;top:2px;left:38px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#EBD9A8;color:#0A0E27;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #0A0E27}
 .louis-pastille[hidden]{display:none}
 .louis-bulle.cherche .louis-avatar{animation:louisHalo 2s infinite ease-in-out}
-@keyframes louisHalo{0%,100%{box-shadow:0 0 0 0 rgba(230,186,110,.5)}50%{box-shadow:0 0 0 6px rgba(230,186,110,0)}}
+@keyframes louisHalo{0%,100%{box-shadow:0 0 0 0 rgba(235,217,168,.5)}50%{box-shadow:0 0 0 6px rgba(235,217,168,0)}}
 body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,html.fenetre-ouverte .louis-bulle{display:none}
 @media (prefers-reduced-motion:reduce){.louis-points i,.louis-bulle.cherche .louis-avatar{animation:none}.louis-bulle{transition:none}}
 @media print{.louis-bulle{display:none !important}}
@@ -3348,6 +3354,75 @@ body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,htm
 }
 html.force-mobile .louis-bulle{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));padding:6px;min-height:0}
 html.force-mobile .louis-bulle-txt{display:none}
+/* ═══ REFONTE LOT 4 : RAPPORTS À L'ÉCRAN ═══
+   Les cartes de documents gagnent une hiérarchie : titre serif plus grand,
+   description lisible, filet de signature en tête. Rien n'est retiré ni
+   déplacé ; aucune couleur de gravité. Une colonne sur mobile (règles doubles). */
+.rp-grille>.acard{border-top:3px solid var(--sig)}
+.rp-grille>.acard>div:first-child span{font-family:var(--font-serif);font-size:15px!important;font-weight:700!important}
+.rp-grille>.acard>div:nth-child(2){font-size:12px!important;line-height:1.5}
+@media(max-width:760px){html:not(.force-web) .rp-grille{grid-template-columns:1fr!important}}
+html.force-mobile .rp-grille{grid-template-columns:1fr!important}
+/* ═══ REFONTE LOT 2 : FICHES D'ALERTE ═══
+   Le score passe en grand (serif, chiffres tabulaires), le badge de niveau porte
+   son glyphe, « Niveau N/5 » reste dessous. Aucune couleur de gravité ici :
+   elles viennent des styles en ligne (n.col, n.txt). */
+.al-tete-niv{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.al-score{font-family:var(--font-serif);font-weight:700;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.al-score small{font-size:var(--fs-micro);font-weight:600;margin-left:2px;opacity:.8}
+.al-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--r-sm);font-size:var(--fs-micro);font-weight:700;letter-spacing:.04em}
+.al-rang{font-size:var(--fs-micro);font-weight:600}
+.al-chiffre{font-size:var(--fs-micro)!important}
+@media(max-width:760px){html:not(.force-web) .al-score{font-size:26px}}
+html.force-mobile .al-score{font-size:26px}
+/* ═══ RÉSUMÉ DU TABLEAU DE BORD — 09/12/2026 (refonte, lot 1) ═══
+   Une bande en tête : ce qui est en tension, les pays les plus exposés, les faits à lire.
+   Aucune couleur de gravité écrite ici : elles viennent des jetons, posées en ligne. */
+.dash-resume{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px 22px;background:var(--w);border:1px solid var(--bd);border-radius:9px;padding:14px 16px;margin-bottom:10px;}
+.dash-resume .dr-n{font-family:var(--font-serif);font-size:34px;line-height:1;font-weight:600;color:var(--t);}
+.dash-resume .dr-t{font-family:var(--font-serif);font-size:15px;color:var(--t);margin-left:8px;}
+.dash-resume .dr-niv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.dash-resume .dr-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--bd);border-left-width:3px;border-radius:5px;font-size:11px;color:var(--t);cursor:pointer;background:transparent;}
+.dash-resume .dr-liste{display:flex;flex-direction:column;gap:2px;}
+.dash-resume .dr-pays{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;font-size:12px;color:var(--t);cursor:pointer;}
+.dash-resume .dr-pays:hover{background:var(--sf);}
+.dash-resume .dr-pays b{flex:1;font-weight:600;}
+.dash-resume .dr-pays span{font-size:11px;color:var(--t2);}
+.dash-resume .dr-faits{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:10px;border-top:1px solid var(--bd);font-size:12px;color:var(--t2);}
+.dash-resume .dr-faits [data-filtre]{cursor:pointer;color:var(--t);font-weight:600;text-decoration:underline;text-decoration-color:var(--bd);text-underline-offset:3px;}
+@media (max-width:760px){html:not(.force-web) .dash-resume{grid-template-columns:1fr;padding:12px;}html:not(.force-web) .dash-resume .dr-n{font-size:28px;}}
+html.force-mobile .dash-resume{grid-template-columns:1fr;padding:12px;}
+html.force-mobile .dash-resume .dr-n{font-size:28px;}
+
+/* ═══ INDIGO ENCRE ET LUEUR — 10/12/2026 (voir CLAUDE.md) ═══
+   Palette sombre indigo + champagne (l'or #E6BA6E tombait a un ecart de 6,7 du
+   marron). Effets : tout est transform/opacity (compositeur), aucun JS, rien
+   avant 1,2 s (le chargement passe d'abord), coupe sous mouvement reduit, et
+   la lueur de fond ne tourne que sur ecran a souris (pas sur telephone).
+   Aucune couleur de gravite touchee. */
+@media (hover:hover) and (pointer:fine){
+  html[data-theme="dark"] body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+    background:radial-gradient(40% 35% at 25% 30%,rgba(235,217,168,.07),transparent 70%),radial-gradient(45% 40% at 78% 70%,rgba(110,120,255,.10),transparent 70%);
+    opacity:0;animation:lueurEntre 2.4s ease 1.2s forwards,lueurDerive 48s ease-in-out 1.2s infinite alternate;will-change:transform,opacity}
+}
+@keyframes lueurEntre{to{opacity:1}}
+@keyframes lueurDerive{from{transform:translate3d(-2%,-1%,0) rotate(0deg)}to{transform:translate3d(2%,1.5%,0) rotate(6deg)}}
+/* Un seul moment orchestre : un reflet champagne traverse la barre du haut a l'ouverture. */
+html[data-theme="dark"] .tb{position:relative}
+html[data-theme="dark"] .tb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(235,217,168,.95),transparent) no-repeat;background-size:35% 100%;background-position:-40% 0;animation:reflet 1.6s cubic-bezier(.2,.7,.2,1) .6s 1 both}
+@keyframes reflet{to{background-position:140% 0}}
+/* Cartes fantomes : la vague prend la teinte champagne. */
+html[data-theme="dark"] .squelette i{background:linear-gradient(90deg,var(--sf) 0%,rgba(235,217,168,.16) 50%,var(--sf) 100%);background-size:200% 100%}
+/* Reponse au geste seulement : lueur au survol des tuiles et cartes. */
+@media (hover:hover){
+  html[data-theme="dark"] .kpi-tile,html[data-theme="dark"] .art{transition:box-shadow .2s ease,transform .2s ease}
+  html[data-theme="dark"] .kpi-tile:hover,html[data-theme="dark"] .art:hover{box-shadow:0 0 0 1px rgba(235,217,168,.35),0 12px 30px -14px rgba(235,217,168,.18)}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme="dark"] body::before,html[data-theme="dark"] .tb::after{animation:none !important;opacity:0}
+}
+
 /* ═══ FENÊTRES ET NOTIFICATIONS — 15/11/2026 (voir CLAUDE.md) ═══
    Capture de YORO sur téléphone : le popup d'une actu fraîche laissait lire
    la page au travers (fond --gl translucide en sombre). Un seul style pour
@@ -3397,6 +3472,66 @@ html.force-mobile .admin-box,html.force-mobile .val-boite,html.force-mobile #kpi
     border-radius:16px 16px 0 0 !important;border-bottom:0 !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;animation:fenetreMonte .22s ease-out}
 html.force-mobile .admin-box{padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px)) !important}
 html.force-mobile .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:8px;max-height:calc(100dvh - 72px);overflow-y:auto}
+
+/* ═══ PRÉSENTATIONS DU FLUX — 09/12/2026 ═══
+   Trois mises en forme au choix (Paramètres > Affichage) : éditorial (défaut),
+   veille dense, grille. Même carte, même contenu : on ne retire ni le niveau,
+   ni la cotation, ni le crédit de l'image, on les redispose. Les couleurs de
+   gravité restent celles de la carte (bordure par data-level). Règles mobiles
+   écrites deux fois (écran étroit et html.force-mobile). */
+.flux-liste{display:flex;flex-direction:column}
+.var-niv,.var-cot{display:none}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art{--vact-niv:var(--lg);border-left:4px solid var(--vact-niv)!important;background:linear-gradient(135deg,var(--w),var(--sf))!important}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art[data-level="crit"]{--vact-niv:var(--r)}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art[data-level="high"]{--vact-niv:var(--a)}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art[data-level="mod"]{--vact-niv:var(--j)}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art[data-level="ok"]{--vact-niv:var(--g)}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art > .al,
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art .balises,
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art .meta2{display:none!important}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art .var-niv,
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art .var-cot{display:inline-flex}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art .var-cot{font-size:var(--fs-micro);padding:2px 7px;align-items:center}
+html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art > .vact-vignette.sans-img{display:none}
+html:is(.actus-editorial,.actus-grille) #v-flux .art .atit{font-family:var(--font-serif)!important;line-height:1.25!important;font-weight:700!important}
+html:is(.actus-editorial,.actus-grille) #v-flux .art .asum{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55;color:var(--t2)}
+/* Éditorial : photo à gauche, titre en serif, trois lignes de résumé */
+html.actus-editorial #v-flux .art{display:grid!important;grid-template-columns:auto 1fr;column-gap:20px;padding:16px 18px!important;border-radius:14px!important}
+html.actus-editorial #v-flux .art > .vact-vignette{grid-row:1 / span 2;grid-column:1;width:260px;height:auto;aspect-ratio:16/10;margin:0;float:none;border-radius:10px;overflow:hidden}
+html.actus-editorial #v-flux .art > .ab{grid-column:2;min-width:0}
+html.actus-editorial #v-flux .art .atit{font-size:21px!important;margin:6px 0 8px!important}
+html.actus-editorial #v-flux .art .asum{-webkit-line-clamp:3;font-size:14.5px}
+html.actus-editorial #v-flux .art .aftr{border-top:1px solid var(--bd);margin-top:10px;padding-top:8px}
+/* Veille dense : une ligne par fait, le détail au clic */
+html.actus-veille #v-flux .art{display:grid!important;grid-template-columns:1fr auto;align-items:center;column-gap:14px;padding:9px 14px!important;margin:0 12px 4px!important;border-radius:8px!important;box-shadow:none!important}
+html.actus-veille #v-flux .art .asum,html.actus-veille #v-flux .art .score-bar,html.actus-veille #v-flux .art .rtg,
+html.actus-veille #v-flux .art .share-trigger,html.actus-veille #v-flux .art .impact-pill,html.actus-veille #v-flux .art .social-badge{display:none!important}
+html.actus-veille #v-flux .art > .vact-vignette{grid-column:2;grid-row:1;width:72px!important;height:48px!important;margin:0!important;float:none!important;border-radius:6px}
+html.actus-veille #v-flux .art > .ab{grid-column:1;grid-row:1;min-width:0}
+html.actus-veille #v-flux .art .art-top{order:2;margin:0!important;gap:6px;font-size:11.5px}
+html.actus-veille #v-flux .art .atit{order:1;flex-basis:100%;font-size:15px!important;line-height:1.3!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.actus-veille #v-flux .art .aftr{order:3;border:0!important;padding:0!important;margin:0!important;gap:6px}
+html.actus-veille #v-flux .art .aftr > *:not(.utg):not(.vtg):not(.val-tg):not(.var-cot):not(.pub-time){display:none!important}
+/* Grille : deux colonnes, la photo en tête de carte */
+html.actus-grille #v-flux .flux-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;padding:0 12px 12px}
+html.actus-grille #v-flux .art{display:flex!important;flex-direction:column;margin:0!important;padding:0!important;overflow:hidden;border-radius:14px!important;border-left-width:1px!important;border-top:4px solid var(--vact-niv)!important}
+html.actus-grille #v-flux .art > .vact-vignette{order:-1;width:100%!important;height:auto!important;aspect-ratio:16/9;margin:0!important;float:none!important;border-radius:0}
+html.actus-grille #v-flux .art > .ab{padding:12px 16px 14px;display:flex;flex-direction:column;flex:1}
+html.actus-grille #v-flux .art .atit{font-size:19px!important;margin:6px 0!important}
+html.actus-grille #v-flux .art .asum{-webkit-line-clamp:4;font-size:14px}
+html.actus-grille #v-flux .art .aftr{margin-top:auto;padding-top:10px;border-top:1px solid var(--bd)}
+@media (max-width:760px){
+ html.actus-editorial:not(.force-web) #v-flux .art{display:block!important;padding:0!important;overflow:hidden}
+ html.actus-editorial:not(.force-web) #v-flux .art > .vact-vignette{width:100%!important;height:auto!important;aspect-ratio:16/9;border-radius:0;float:none!important;margin:0!important}
+ html.actus-editorial:not(.force-web) #v-flux .art > .ab{padding:12px 14px}
+ html.actus-editorial:not(.force-web) #v-flux .art .atit{font-size:19px!important}
+ html.actus-grille:not(.force-web) #v-flux .flux-liste{grid-template-columns:1fr;padding:0 8px 8px}
+}
+html.force-mobile.actus-editorial #v-flux .art{display:block!important;padding:0!important;overflow:hidden}
+html.force-mobile.actus-editorial #v-flux .art > .vact-vignette{width:100%!important;height:auto!important;aspect-ratio:16/9;border-radius:0;float:none!important;margin:0!important}
+html.force-mobile.actus-editorial #v-flux .art > .ab{padding:12px 14px}
+html.force-mobile.actus-editorial #v-flux .art .atit{font-size:19px!important}
+html.force-mobile.actus-grille #v-flux .flux-liste{grid-template-columns:1fr;padding:0 8px 8px}
 
 /* ═══ GLYPHE DE NIVEAU — 26/11/2026 : la forme double la couleur ═══ */
 .niv-g{display:inline-block;width:.9em;height:.9em;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box;margin-right:.35em;vertical-align:-.12em;flex-shrink:0;background:conic-gradient(currentColor calc(var(--f,0)*1%),transparent 0)}
@@ -3535,6 +3670,8 @@ html.force-mobile .view-note{display:none}
 html.force-mobile #dashEntete{display:none}
 html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-start;gap:2px;text-transform:none;letter-spacing:0;font-weight:500}
 </style>
+<!-- Sélecteurs [style*=…] compilés en classes : voir web/js/styles-rapides.js (recalcul de style ÷ 10). -->
+<script src="js/styles-rapides.js"></script>
 
   <!-- Bibliotheques d'export (Word, PowerPoint, PDF, Excel) : chargees A LA
        DEMANDE par chargerBibliotheque(), au premier clic sur un export.
@@ -4388,7 +4525,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <div id="rpBulletins" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);font-size:11px;color:var(--t)">Chargement des bulletins pays…</div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="rp-grille" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div class="acard" style="padding:14px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
                 <i class="ti ti-file-invoice" style="font-size:16px;color:var(--b)"></i>
@@ -4487,7 +4624,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
               <button class="corr-dim on" id="alVueGrille" onclick="setAlerteVue('grille')" style="border:none;border-radius:0;background:var(--b);color:#fff;"><i class="ti ti-layout-grid"></i><span data-i18n="btn_grille">Grille</span></button>
               <button class="corr-dim" id="alVueChrono" onclick="setAlerteVue('chrono')" style="border:none;border-radius:0;background:var(--sf);color:var(--t2);"><i class="ti ti-timeline"></i><span data-i18n="btn_chronologie">Chronologie</span></button>
             </div>
-            <button onclick="recalcAlertes()" style="padding:6px 14px;background:rgba(156,163,175,.12);border:1px solid #9CA3AF;border-radius:6px;color:#9CA3AF;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;">
+            <button onclick="recalcAlertes()" style="padding:6px 14px;background:rgba(156,163,175,.12);border:1px solid #9CA3AF;border-radius:6px;color:var(--t2);font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;">
               <i class="ti ti-calculator"></i> <span data-i18n="btn_recalculer">Recalculer</span>
             </button>
           </div>
@@ -4649,7 +4786,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <div class="aff-groupe" role="group" aria-labelledby="aff_langue-l"><div class="aff-leg" id="aff_langue-l">Langue de l'interface et des rapports</div><div class="aff-choix"><button type="button" class="aff-opt lang-opt" data-lang="fr" aria-pressed="false" onclick="setLang('fr')" lang="fr" translate="no"><i class="ti ti-language" aria-hidden="true"></i><span>Français</span></button><button type="button" class="aff-opt lang-opt" data-lang="en" aria-pressed="false" onclick="setLang('en')" lang="en" translate="no"><i class="ti ti-language" aria-hidden="true"></i><span>English</span></button></div><div class="aff-aide">Une seule langue à l'écran et dans tous les documents : une actu pas encore traduite attend sa traduction.</div></div>
             <div class="aff-groupe" role="group" aria-labelledby="aff_format-l"><div class="aff-leg" id="aff_format-l" data-i18n="aff_format">Format d'écran</div><div class="aff-choix"><button type="button" class="aff-opt" data-aff-format="auto" aria-pressed="false" onclick="changerAffichage(&#39;format&#39;,&#39;auto&#39;)"><i class="ti ti-wand" aria-hidden="true"></i><span data-i18n="aff_auto">Automatique</span></button><button type="button" class="aff-opt" data-aff-format="web" aria-pressed="false" onclick="changerAffichage(&#39;format&#39;,&#39;web&#39;)"><i class="ti ti-device-desktop" aria-hidden="true"></i><span data-i18n="aff_ordinateur">Ordinateur</span></button><button type="button" class="aff-opt" data-aff-format="tablette" aria-pressed="false" onclick="changerAffichage(&#39;format&#39;,&#39;tablette&#39;)"><i class="ti ti-device-tablet" aria-hidden="true"></i><span data-i18n="aff_tablette">Tablette</span></button><button type="button" class="aff-opt" data-aff-format="mobile" aria-pressed="false" onclick="changerAffichage(&#39;format&#39;,&#39;mobile&#39;)"><i class="ti ti-device-mobile" aria-hidden="true"></i><span data-i18n="aff_mobile">Mobile</span></button></div><div class="aff-aide" id="affFormatAide" aria-live="polite"></div></div>
             <div class="aff-groupe" role="group" aria-labelledby="aff_texte-l"><div class="aff-leg" id="aff_texte-l" data-i18n="aff_texte">Taille du texte</div><div class="aff-choix"><button type="button" class="aff-opt" data-aff-texte="normal" aria-pressed="false" onclick="changerAffichage(&#39;texte&#39;,&#39;normal&#39;)"><i class="ti ti-letter-case" aria-hidden="true"></i><span data-i18n="aff_texte_normal">Normale</span></button><button type="button" class="aff-opt" data-aff-texte="grand" aria-pressed="false" onclick="changerAffichage(&#39;texte&#39;,&#39;grand&#39;)"><i class="ti ti-text-increase" aria-hidden="true"></i><span data-i18n="aff_texte_grand">Grande</span></button><button type="button" class="aff-opt" data-aff-texte="tres-grand" aria-pressed="false" onclick="changerAffichage(&#39;texte&#39;,&#39;tres-grand&#39;)"><i class="ti ti-zoom-in" aria-hidden="true"></i><span data-i18n="aff_texte_tres_grand">Très grande</span></button></div></div>
-            <div class="aff-groupe" role="group" aria-labelledby="aff_presentation-l"><div class="aff-leg" id="aff_presentation-l" data-i18n="aff_presentation">Présentation des actus</div><div class="aff-choix"><button type="button" class="aff-opt" data-aff-presentation="compacte" aria-pressed="false" onclick="changerAffichage(&#39;presentation&#39;,&#39;compacte&#39;)"><i class="ti ti-layout-list" aria-hidden="true"></i><span data-i18n="aff_compacte">Compacte (vignette à côté)</span></button><button type="button" class="aff-opt" data-aff-presentation="magazine" aria-pressed="false" onclick="changerAffichage(&#39;presentation&#39;,&#39;magazine&#39;)"><i class="ti ti-layout-cards" aria-hidden="true"></i><span data-i18n="aff_magazine">Magazine (grande image au-dessus)</span></button></div></div>
+            <div class="aff-groupe" role="group" aria-labelledby="aff_presentation-l"><div class="aff-leg" id="aff_presentation-l" data-i18n="aff_presentation">Présentation des actus</div><div class="aff-choix"><button type="button" class="aff-opt" data-aff-presentation="editorial" aria-pressed="false" onclick="changerAffichage(&#39;presentation&#39;,&#39;editorial&#39;)"><i class="ti ti-news" aria-hidden="true"></i><span data-i18n="aff_editorial">Éditorial (photo à côté, titre en serif)</span></button><button type="button" class="aff-opt" data-aff-presentation="veille" aria-pressed="false" onclick="changerAffichage(&#39;presentation&#39;,&#39;veille&#39;)"><i class="ti ti-list-details" aria-hidden="true"></i><span data-i18n="aff_veille">Veille dense (une ligne par fait)</span></button><button type="button" class="aff-opt" data-aff-presentation="grille" aria-pressed="false" onclick="changerAffichage(&#39;presentation&#39;,&#39;grille&#39;)"><i class="ti ti-layout-grid" aria-hidden="true"></i><span data-i18n="aff_grille">Grille (photo en tête, deux colonnes)</span></button><button type="button" class="aff-opt" data-aff-presentation="compacte" aria-pressed="false" onclick="changerAffichage(&#39;presentation&#39;,&#39;compacte&#39;)"><i class="ti ti-layout-list" aria-hidden="true"></i><span data-i18n="aff_compacte">Compacte (vignette à côté)</span></button><button type="button" class="aff-opt" data-aff-presentation="magazine" aria-pressed="false" onclick="changerAffichage(&#39;presentation&#39;,&#39;magazine&#39;)"><i class="ti ti-layout-cards" aria-hidden="true"></i><span data-i18n="aff_magazine">Magazine (grande image au-dessus)</span></button></div></div>
             <div class="aff-groupe" role="group" aria-labelledby="aff_images-l"><div class="aff-leg" id="aff_images-l" data-i18n="aff_images">Images et vidéos des sources</div><div class="aff-choix"><button type="button" class="aff-opt" data-aff-images="oui" aria-pressed="false" onclick="changerAffichage(&#39;images&#39;,&#39;oui&#39;)"><i class="ti ti-photo" aria-hidden="true"></i><span data-i18n="aff_images_oui">Afficher</span></button><button type="button" class="aff-opt" data-aff-images="non" aria-pressed="false" onclick="changerAffichage(&#39;images&#39;,&#39;non&#39;)"><i class="ti ti-photo-off" aria-hidden="true"></i><span data-i18n="aff_images_non">Économiser les données</span></button></div></div><div class="aff-groupe" role="group" aria-labelledby="aff_documents-l"><div class="aff-leg" id="aff_documents-l" data-i18n="aff_documents">Images des sources dans les documents exportés</div><div class="aff-choix"><button type="button" class="aff-opt" data-aff-documents="non" aria-pressed="false" onclick="changerAffichage(&#39;documents&#39;,&#39;non&#39;)"><i class="ti ti-file-text" aria-hidden="true"></i><span data-i18n="aff_documents_non">Texte seul</span></button><button type="button" class="aff-opt" data-aff-documents="oui" aria-pressed="false" onclick="changerAffichage(&#39;documents&#39;,&#39;oui&#39;)"><i class="ti ti-photo" aria-hidden="true"></i><span data-i18n="aff_documents_oui">Inclure (droits à vérifier)</span></button></div></div>
             </div>
           </div>
@@ -6574,7 +6711,7 @@ const I18N = {
     aff_titre:'Affichage', aff_sous:'Format d\'écran, taille du texte et présentation des actus, enregistrés sur cet appareil',
     aff_format:'Format d\'écran', aff_auto:'Automatique', aff_ordinateur:'Ordinateur', aff_tablette:'Tablette', aff_mobile:'Mobile',
     aff_texte:'Taille du texte', aff_texte_normal:'Normale', aff_texte_grand:'Grande', aff_texte_tres_grand:'Très grande',
-    aff_presentation:'Présentation des actus', aff_compacte:'Compacte (vignette à côté)', aff_magazine:'Magazine (grande image au-dessus)',
+    aff_presentation:'Présentation des actus', aff_editorial:'Éditorial (photo à côté, titre en serif)', aff_veille:'Veille dense (une ligne par fait)', aff_grille:'Grille (photo en tête, deux colonnes)', aff_compacte:'Compacte (vignette à côté)', aff_magazine:'Magazine (grande image au-dessus)',
     aff_images:'Images et vidéos des sources', aff_images_oui:'Afficher', aff_images_non:'Économiser les données',
     suppr_titre:'Supprimer mon compte', suppr_sous:'Supprime votre identité et votre profil. Les rapports déjà téléchargés restent sur vos appareils.', suppr_label:'Tapez SUPPRIMER pour confirmer', suppr_btn:'Supprimer définitivement',
     aff_documents:'Images des sources dans les documents exportés', aff_documents_non:'Texte seul', aff_documents_oui:'Inclure (droits à vérifier)',
@@ -6731,7 +6868,7 @@ const I18N = {
     aff_titre:'Display', aff_sous:'Screen format, text size and news layout, saved on this device',
     aff_format:'Screen format', aff_auto:'Automatic', aff_ordinateur:'Computer', aff_tablette:'Tablet', aff_mobile:'Mobile',
     aff_texte:'Text size', aff_texte_normal:'Normal', aff_texte_grand:'Large', aff_texte_tres_grand:'Extra large',
-    aff_presentation:'News layout', aff_compacte:'Compact (thumbnail beside)', aff_magazine:'Magazine (large image above)',
+    aff_presentation:'News layout', aff_editorial:'Editorial (photo beside, serif headline)', aff_veille:'Dense watch (one line per fact)', aff_grille:'Grid (photo on top, two columns)', aff_compacte:'Compact (thumbnail beside)', aff_magazine:'Magazine (large image above)',
     aff_images:'Source images and videos', aff_images_oui:'Show', aff_images_non:'Save data',
     suppr_titre:'Delete my account', suppr_sous:'Deletes your identity and profile. Reports already downloaded stay on your devices.', suppr_label:'Type DELETE to confirm', suppr_btn:'Delete permanently',
     aff_documents:'Source images in exported documents', aff_documents_non:'Text only', aff_documents_oui:'Include (check rights)',
@@ -7029,7 +7166,7 @@ function setDisplayMode(mode) {
 // demandees (visuelActu lit affichageImagesActif()).
 const REGLAGES_AFFICHAGE = {
   texte:        { cle: 'sentinel_aff_texte',        valeurs: ['normal', 'grand', 'tres-grand'], defaut: 'normal',   classe: v => v === 'normal' ? '' : 'texte-' + v },
-  presentation: { cle: 'sentinel_aff_presentation', valeurs: ['compacte', 'magazine'],          defaut: 'compacte', classe: v => v === 'magazine' ? 'actus-magazine' : '' },
+  presentation: { cle: 'sentinel_aff_presentation', valeurs: ['editorial', 'veille', 'grille', 'compacte', 'magazine'], defaut: 'editorial', classe: v => ({ editorial: 'actus-editorial', veille: 'actus-veille', grille: 'actus-grille', magazine: 'actus-magazine' })[v] || '' },
   images:       { cle: 'sentinel_aff_images',       valeurs: ['oui', 'non'],                    defaut: 'oui',      classe: v => v === 'non' ? 'sans-images' : '' },
   // Images des sources DANS LES DOCUMENTS exportes (13/11/2026). Un rapport
   // vendu et transmis qui recopie la photo d'un journal sort du droit de
@@ -10694,6 +10831,23 @@ function computeConfidence(a, allArts) {
 // rapport — et l'un des deux disparaissait alors du flux.
 
 function dedupliquerArticles(arts) {
+  // doublonParTrace(a, b) : quand un article a déjà replié une republication
+  // de sa propre source, le titre replié compte encore pour reconnaître le même
+  // fait chez un autre média. Sans cela, l'ordre des replis décidait du
+  // recoupement : mesure du 09/12/2026, AllAfrica publie « Koussanar - … projet
+  // d'accès à l'eau potable … 10 milliards » puis « Renforcement de l'accès à
+  // l'eau potable … 10 milliards » ; le second gardé, Alwihda (« un projet
+  // d'urgence de 10 milliards … eau potable ») ne le reconnaissait plus, et le
+  // fait perdait « Confirmé ». Seules les traces d'une MÊME source sont lues :
+  // un repli entre médias ne sert pas d'appui à un second, pour ne pas
+  // enchaîner les rapprochements.
+  function doublonParTrace(a, b) {
+    const traces = (x) => (Array.isArray(x._fusionnes) ? x._fusionnes : [])
+      .filter(f => f && f.title && f.primary === x.primary);
+    return traces(a).some(f => articlesSontDoublons({ title: f.title }, b))
+      || traces(b).some(f => articlesSontDoublons(a, { title: f.title }));
+  }
+
   // Les traces deja repetees dans le cache partage (heritees d'avant la
   // garde ci-dessous : 28 fois le meme article sur un seul titre) ne se
   // nettoient pas d'elles-memes — un article dont le jumeau ne revient pas
@@ -10725,7 +10879,7 @@ function dedupliquerArticles(arts) {
         if (memeSource) {
           const tA = titreNormalise(a.title || '');
           if (!((a.url && a.url === b.url) || (tA && tA === titreNormalise(b.title || '')))) continue;
-        } else if (!articlesSontDoublons(a, b)) continue;
+        } else if (!articlesSontDoublons(a, b) && !doublonParTrace(a, b)) continue;
         // Fusion : on garde la version de la source la mieux notee, on unit
         // les listes de sources/corroboration des deux versions.
         const garde = (a.score >= b.score) ? a : b;
@@ -10733,6 +10887,15 @@ function dedupliquerArticles(arts) {
         garde.srcs = [...new Set([...(garde.srcs||[garde.primary]), ...(fusionne.srcs||[fusionne.primary])])];
         garde.crosses = [...new Set([...(garde.crosses||[]), ...(fusionne.crosses||[fusionne.n||fusionne.primary])])];
         if (!memeSource) garde.verified = true;
+        // Le replié transmet ce qu'il portait déjà (09/12/2026) : un article
+        // recoupé puis replié sous une republication mieux notée de sa propre
+        // source perdait son recoupement et la trace de l'autre média.
+        if (fusionne.verified === true) garde.verified = true;
+        (fusionne._fusionnes || []).forEach(f => {
+          if (f && f.id !== garde.id && !(garde._fusionnes || []).some(g => g.id === f.id)) {
+            garde._fusionnes = [...(garde._fusionnes || []), f];
+          }
+        });
         // Trace de la fusion : l'article replie n'est plus perdu sans laisser
         // d'empreinte — son titre et sa source restent consultables (panneau
         // de detail, rapports) et une fusion erronee reste diagnosticable.
@@ -10787,7 +10950,24 @@ const JOURS_SEMAINE_FR = ['dimanche','lundi','mardi','mercredi','jeudi','vendred
 // Approche volontairement prudente : en cas de doute, on privilegie le
 // filtrage (mieux vaut ecarter un article ambigu que laisser passer du
 // contenu perime dans les modules "temps reel").
+//
+// Mémoire, 09/12/2026 : estRecentReel la recalculait pour chaque article à
+// chaque rendu (Flux, compteurs, tableau de bord, Alertes) — une dizaine
+// d'expressions régulières sur titre + résumé, des milliers de fois par
+// changement d'onglet. Mesuré sur téléphone ralenti ×4, 275 articles :
+// 440 ms dans updStats, 110 ms à l'ouverture du tableau de bord. Le résultat
+// ne dépend que du titre, du résumé et de la date de publication : il est
+// gardé par article et recalculé dès que l'un des trois change.
+const _SURVENANCE_MEMO = typeof WeakMap === 'function' ? new WeakMap() : null;
 function extraireDateSurvenance(article) {
+  if (!_SURVENANCE_MEMO || !article || typeof article !== 'object' || !article.pubDate) return _calculerDateSurvenance(article);
+  const m = _SURVENANCE_MEMO.get(article);
+  if (m && m.t === article.title && m.a === article.analysis && m.p === article.pubDate) return m.r;
+  const r = _calculerDateSurvenance(article);
+  _SURVENANCE_MEMO.set(article, { t: article.title, a: article.analysis, p: article.pubDate, r });
+  return r;
+}
+function _calculerDateSurvenance(article) {
   const pubDate = article.pubDate || Date.now();
   const texte = ((article.title||'') + ' ' + (article.analysis||'')).toLowerCase();
   const JOUR_MS = 24*60*60*1000;
@@ -11216,23 +11396,69 @@ function extractTopTermes(articles, n) {
 // Construit, pour la fenêtre temps réel, la table terme -> {pays, articles}
 // en reutilisant la meme tokenisation que extractTopTermes (mots >=4
 // caracteres, hors mots vides et nombres purs).
+//
+// Audit des rapports du 09/12/2026 (YORO : « des doublons et des actus
+// reprises ») : sur 180 actus exportées, la section « Corrélations entre pays »
+// de la Synthèse et du rapport complet réimprimait la même actu sous plusieurs
+// « thèmes » — « Nigeria : 98 morts… » sous #après, #morts et #violences,
+// « Une femme menacée de mort… » sous #après et #mort. Trois causes :
+// - les mots vides sont écrits sans accent (« apres ») et le titre avec
+//   (« après ») : la liste ne filtrait jamais « après », « état », « déjà » ;
+// - des mots sans valeur de thème (« deux », « affaire », « président ») ;
+// - « mort » et « morts » comptaient pour deux thèmes.
+// Désormais : comparaison sans accent, mots génériques écartés, singulier et
+// pluriel réunis, et CHAQUE ACTU N'EST RANGÉE QUE SOUS UN THÈME, le plus
+// partagé. Un thème qui ne garde pas deux pays après ce partage disparaît :
+// une corrélation se compte en actus distinctes, pas en répétitions.
+const CORR_MOTS_GENERIQUES = new Set(('deux trois quatre cinq sept huit neuf cent mille millions milliards '
+  + 'nouveau nouvelle nouveaux nouvelles premier premiere derniere dernier annee annees jour jours mois semaine '
+  + 'pendant lors ainsi encore chez contre sous plusieurs grand grande petit petite fois suite cours face '
+  + 'voici comment pourquoi quand direct video photos lire etat affaire president presidente ministre ministere '
+  + 'gouvernement directeur general generale national nationale nationaux pays afrique africain africaine africains '
+  + 'after with from over their this that says said will into about more than have been what when where which '
+  + 'while also amid week year years first news under against before between '
+  // Verbes de dépêche : « la RDC défend… », « l'Algérie défend… » ne disent
+  // pas un thème commun (#défend, mesuré le 09/12/2026).
+  + 'defend annonce lance appelle denonce renforce reclame exhorte recoit presente salue plaide').split(' '));
+function _corrCleMot(mot) {
+  const m = String(mot).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (m.length < 4 || SOC_STOPWORDS.has(m) || CORR_MOTS_GENERIQUES.has(m) || /^\d+$/.test(m)) return null;
+  // Singulier et pluriel : un seul thème (« mort » / « morts »).
+  return m.length > 4 ? m.replace(/[sx]$/, '') : m;
+}
 function _corrBuildSignaux(arts) {
-  const table = {}; // terme -> { pays:Set, articles:[] }
+  const table = {}; // cle -> { formes:{}, articles:[] }
   arts.forEach(a => {
     if (!a.cy || a.cy === 'INT') return; // signal regional generique, pas de correlation pays-a-pays exploitable
     const txt = (a.title||'').toLowerCase().replace(/[«»"'’,.:;!?()\/\-–—]/g,' ');
     const vus = new Set(); // eviter de compter 2x le meme terme pour le meme article
     txt.split(/\s+/).forEach(mot => {
-      if (mot.length < 4 || SOC_STOPWORDS.has(mot) || /^\d+$/.test(mot) || vus.has(mot)) return;
-      vus.add(mot);
-      if (!table[mot]) table[mot] = { pays: new Set(), articles: [] };
-      table[mot].pays.add(a.cy);
-      table[mot].articles.push(a);
+      const k = _corrCleMot(mot);
+      if (!k || vus.has(k)) return;
+      vus.add(k);
+      if (!table[k]) table[k] = { formes: {}, articles: [] };
+      table[k].formes[mot] = (table[k].formes[mot] || 0) + 1;
+      table[k].articles.push(a);
     });
   });
-  return Object.entries(table)
-    .filter(([,v]) => v.pays.size >= 2) // signal "correle" = present dans au moins 2 pays distincts
-    .map(([terme,v]) => ({ terme, pays:[...v.pays], articles:v.articles }))
+  const nbPays = (l) => new Set(l.map(a => a.cy)).size;
+  const ordre = (x, y) => nbPays(y.articles) - nbPays(x.articles) || y.articles.length - x.articles.length || (x.k < y.k ? -1 : 1);
+  const candidats = Object.entries(table)
+    .map(([k, v]) => ({ k, v, articles: v.articles }))
+    .filter(x => nbPays(x.articles) >= 2)
+    .sort(ordre);
+  // Une actu, un thème : le plus partagé d'abord.
+  const pris = new Set();
+  const out = [];
+  for (const c of candidats) {
+    const propres = c.articles.filter(a => !pris.has(a));
+    const pays = [...new Set(propres.map(a => a.cy))];
+    if (pays.length < 2) continue; // signal "correle" = present dans au moins 2 pays distincts
+    propres.forEach(a => pris.add(a));
+    const terme = Object.entries(c.v.formes).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1))[0][0];
+    out.push({ terme, pays, articles: propres });
+  }
+  return out
     .sort((a,b) => b.pays.length - a.pays.length || b.articles.length - a.articles.length)
     .slice(0, 40);
 }
@@ -11885,7 +12111,12 @@ function detailRapportActu(a) {
   const en = LANG === 'en';
   const titre = String(L(a.title) || '').replace(/\s+/g, ' ').trim();
   let resume = String(L(a.analysis, true) || '').replace(/\s+/g, ' ').trim();
-  if (resume.toLowerCase() === titre.toLowerCase()) resume = '';
+  // Un résumé qui recopie le titre (en-tête de site, pied WordPress, lecteur
+  // audio) faisait imprimer l'actu deux fois de suite : 21 actus sur 180 dans
+  // les exports du 09/12/2026. Voir web/js/resume-propre.js.
+  resume = (typeof SentiqResume !== 'undefined')
+    ? SentiqResume.resumeSansTitre(resume, [titre, a.title])
+    : (resume.toLowerCase() === titre.toLowerCase() ? '' : resume);
   resume = resumeCourt(resume, RESUME_RAPPORT_MAX);
   const voir = typeof sourcesVisibles === 'function' && sourcesVisibles();
   const cot = typeof cotationArticle === 'function' ? cotationActu(a) : null;
@@ -12154,7 +12385,7 @@ function archiverHistorique(rejetes) {
   // Le sport (transferts, matchs...) n'est jamais une reference de securite :
   // exclu de l'archive pour ne jamais alimenter, meme faiblement, le bonus
   // historique de calcAlertScore (voir garde-fou classify()/estContenuSportif).
-  rejetes.filter(a => a.cat !== 'sport' && a.cat !== 'culture').forEach(a => { if (!map[a.id]) map[a.id] = { id:a.id, title:a.title, cy:a.cy, cat:a.cat, level:a.level, pubDate:a.pubDate||0, primary:a.primary, score:a.score||0, url:a.url||null, analysis: resumeFaitMois(a) || undefined, _media: (a._media && a._media.img) ? { img: a._media.img } : undefined, _dateNonFiable: sourceDateNonFiable(a) || undefined, verified: (a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0)) || undefined }; });
+  rejetes.filter(a => a.cat !== 'sport' && a.cat !== 'culture').forEach(a => { if (!map[a.id]) map[a.id] = { id:a.id, title:a.title, cy:a.cy, cat:a.cat, level:a.level, pubDate:a.pubDate||0, primary:a.primary, score:a.score||0, url:a.url||null, analysis: resumeFaitMois(a) || undefined, _media: (a._media && a._media.img) ? { img: a._media.img } : undefined, _dateNonFiable: sourceDateNonFiable(a) || undefined, verified: (estRecoupe(a)) || undefined }; });
   const seuil = Date.now() - HISTORIQUE_MAX_AGE_MS;
   let vals = Object.values(map).filter(a => (a.pubDate||0) === 0 || a.pubDate >= seuil || true); // pas de pubDate fiable : on garde quand meme comme reference qualitative
   if (vals.length > HISTORIQUE_MAX) vals = vals.sort((a,b)=>(b.pubDate||0)-(a.pubDate||0)).slice(0, HISTORIQUE_MAX);
@@ -14756,9 +14987,10 @@ async function renderToast(a) {
   const cc = CYS.find(x=>x.code===a.cy) || {flag:'🌍', name:a.cy};
   const ps = (typeof gs === 'function') ? gs(a.primary) : null;
   const id = 'toast_' + a.id + '_' + Date.now();
-  const vignette = (a._media && a._media.img)
+  const imgToast = urlImageSure(a._media && a._media.img);
+  const vignette = imgToast
     ? '<div style="width:58px;height:58px;flex-shrink:0;border-radius:8px;overflow:hidden;background:var(--sf);">'+
-        '<img src="'+a._media.img+'" alt="" loading="lazy" onerror="this.parentElement.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block;">'+
+        '<img src="'+escHtml(imgToast)+'" alt="" loading="lazy" onerror="this.parentElement.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block;">'+
       '</div>'
     : '';
 
@@ -14971,7 +15203,7 @@ async function majFlashInfo(force) {
     return '<span class="flashinfo-item" onclick="switchView(\'flux\',document.querySelector(\'.ntab[onclick*=flux]\'));showDet(\''+a.id+'\')" role="button" tabindex="0">'+
       '<span class="tt-niv" style="background:'+col+';color:#fff;" title="Niveau de cette actu">'+lb+'</span>'+
       '<span class="tt-pays">'+c.flag+' '+c.name+'</span>'+
-      (npy ? '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)"><i class="ti ti-shield-half" style="font-size:8px"></i>'+glypheNiveau(npy)+npy.label+'</span>' : '')+
+      (npy ? '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)"><i class="ti ti-shield-half" style="font-size:8px"></i>'+glypheNiveau(npy)+(LANG==='en'?'Country ':'Pays ')+npy.label+'</span>' : '')+
       '<span class="tt-date"><i class="ti ti-calendar"></i>'+dateTxt+'</span>'+
       '<span class="tt-heure"><i class="ti ti-clock"></i>'+heureTxt+'</span>'+
       '<span data-tt="'+ttKey+'">'+shown+'</span>'+
@@ -16008,6 +16240,13 @@ async function renderFeed() {
     }
   });
 
+  function resumeEcran(a) {
+    const brut = L(a.analysis);
+    if (typeof SentiqResume === 'undefined' || !SentiqResume.resumeSansTitre) return brut;
+    const propre = SentiqResume.resumeSansTitre(brut, [L(a.title), a.title]);
+    // Rien d'autre que le titre : pas de résumé plutôt que le titre deux fois.
+    return propre;
+  }
   function renderOneArt(a){
     const ps=gs(a.primary);
     const pl=a.flagged?lp('u'):lp(a.level);
@@ -16041,13 +16280,14 @@ async function renderFeed() {
     return '<div class="art l'+a.level.charAt(0)+'2'+isnew+'" data-level="'+a.level+'" data-id="'+escHtml(String(a.id))+'" onclick="showDet(\''+a.id+'\')">'+
       // Visuel de l'actu (image de la source, video, ou repli) — voir visuelActu().
       visuelActu(a, 'vignette')+
-      '<div class="al"><span class="rpill '+pl[0]+'"'+attrFiltreNiveau(a)+'>'+pl[1]+'</span>'+
+      '<div class="al"><span class="rpill '+pl[0]+'" title="'+(LANG==='en'?'Importance of this news item (not the country alert level)':'Importance de cette actu (distincte du niveau d\'alerte du pays)')+'"'+attrFiltreNiveau(a)+'>'+pl[1]+'</span>'+
       sico+'</div>'+
       '<div class="ab">'+
         // ── Ligne meta prioritaire : pays + heure de survenance (mono), avant tout le reste ──
         '<div class="art-top">'+
+          '<span class="rpill var-niv '+pl[0]+'" title="'+(LANG==='en'?'Importance of this news item (not the country alert level)':'Importance de cette actu (distincte du niveau d\'alerte du pays)')+'"'+attrFiltreNiveau(a)+'>'+pl[1]+'</span>'+
           '<span class="flagcy" onclick="event.stopPropagation();ouvrirVuePays(\''+a.cy+'\')" role="button" tabindex="0">'+cc.flag+' <span class="cy-nom">'+cc.name+'</span></span>'+
-          (a.cy && a.cy!=='INT' ? (()=>{ const npy=niveauAlertePays(a.cy); return '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)" onclick="event.stopPropagation();ouvrirVuePays(\''+a.cy+'\')" role="button" tabindex="0"><i class="ti ti-shield-half" style="font-size:8px"></i>'+npy.label+'</span>'; })() : '')+
+          (a.cy && a.cy!=='INT' ? (()=>{ const npy=niveauAlertePays(a.cy); return '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)" onclick="event.stopPropagation();ouvrirVuePays(\''+a.cy+'\')" role="button" tabindex="0"><i class="ti ti-shield-half" style="font-size:8px"></i>'+(LANG==='en'?'Country ':'Pays ')+npy.label+'</span>'; })() : '')+
           // Impact-sur-le-score : 3e info distincte (voir _idsImpactParPays plus
           // haut) — une actu grave n'est pas forcement comptee dans le score du
           // pays (ex. non corroboree), et une actu comptee n'est pas forcement
@@ -16065,7 +16305,12 @@ async function renderFeed() {
         // ── Contenu editorial : remonte au-dessus du reste des badges ──
         '<div class="atit" id="trt-'+a.id+'" role="button" tabindex="0">'+escHtml(L(a.title))+'</div>'+
         balisesArticleHtml(a, balArt)+
-        '<div class="asum" id="tra-'+a.id+'">'+escHtml(L(a.analysis))+'</div>'+
+        // Le résumé sans le titre recopié (09/12/2026) : beaucoup de flux
+        // mettent le titre, ou « Média - site.net - <titre> », en tête de leur
+        // description ; la carte le lisait deux fois. Même règle que les
+        // rapports (web/js/resume-propre.js), appliquée au texte AFFICHÉ, donc
+        // traduit : la traduction reste cherchée sur le résumé d'origine.
+        '<div class="asum" id="tra-'+a.id+'">'+escHtml(resumeEcran(a))+'</div>'+
         // ── Meta secondaire : portee, ville, categorie, source RSS, sentiment, viralite ──
         '<div class="meta2">'+
           '<span class="stag">'+(scl[a.sc]||'Régional')+'</span>'+
@@ -16104,6 +16349,10 @@ async function renderFeed() {
           (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+(a.crosses?.length||1)+(LANG==='en'?' sources':' sources')+'</span>':
                       '<span class="utg" title="'+(LANG==='en'?'Reported by one source only':'Rapporté par une seule source')+'">'+(LANG==='en'?'Single source':'Source unique')+'</span>')+
           (typeof badgeValidation==='function' ? badgeValidation(a) : '')+
+          // Cotation en clair sur la carte (présentations éditoriales : masquée
+          // ailleurs, la ligne ci-dessus portait déjà « Recoupé / Source unique »).
+          (()=>{ const ct = (typeof cotationArticle==='function') ? cotationActu(a, ps) : null;
+            return ct ? '<span class="var-cot une-cot une-cot-'+ct.cle+'" title="'+(LANG==='en'?'Rating':'Cotation')+'">'+ct.libelle+'</span>' : ''; })()+
           (()=>{
             const diffMin=a.pubDate?Math.floor((Date.now()-a.pubDate)/60000):999;
             const cls=diffMin<30?'fresh':diffMin>600?'crit':'';
@@ -16155,13 +16404,13 @@ async function renderFeed() {
         '<i class="ti ti-map-pin" style="color:var(--b);font-size:10px"></i>'+commune+
         '<span class="feed-ville-n">'+g.communes[commune].length+'</span>'+
       '</div>';
-      h += '<div style="display:flex;flex-direction:column">'+g.communes[commune].map(renderOneArt).join('')+'</div>';
+      h += '<div class="flux-liste">'+g.communes[commune].map(renderOneArt).join('')+'</div>';
     });
     if (g.sansCommune.length) {
       if (communesTriees.length) {
         h += '<div class="geo-subgroup-hd feed-commune feed-commune-autres">Autres quartiers / non précisé</div>';
       }
-      h += '<div style="display:flex;flex-direction:column">'+g.sansCommune.map(renderOneArt).join('')+'</div>';
+      h += '<div class="flux-liste">'+g.sansCommune.map(renderOneArt).join('')+'</div>';
     }
     return h;
   }
@@ -16240,7 +16489,7 @@ async function renderFeed() {
       '<i class="ti ti-map" style="color:var(--b)"></i>Ville non précisée'+
       '<span class="feed-ville-n">'+sansVilleGlobal.length+'</span>'+
     '</div>';
-    html += '<div style="display:flex;flex-direction:column">'+sansVilleGlobal.map(renderOneArt).join('')+'</div>';
+    html += '<div class="flux-liste">'+sansVilleGlobal.map(renderOneArt).join('')+'</div>';
   }
 
   // ── Bandeau tableau de bord pays : deja construit en tete de fonction
@@ -16309,12 +16558,18 @@ function animerEntreeCartes(racine) {
   const reduit = mouvementReduit() || document.documentElement.classList.contains('nav-clavier');
   const hauteur = window.innerHeight || 800;
   let n = 0;
+  // Lire toutes les positions AVANT d'écrire (09/12/2026) : une écriture de
+  // style entre deux lectures forçait une mise en page par carte.
+  const aAnimer = [];
   racine.querySelectorAll('.art[data-id], .une-carte[data-id]').forEach((el) => {
     const id = el.getAttribute('data-id');
     if (_cartesVues.has(id)) return;
     _cartesVues.add(id);
     // Une carte hors de l'écran n'a personne pour la voir arriver.
-    if (reduit || n >= CARTES_ANIMEES_MAX || el.getBoundingClientRect().top > hauteur) return;
+    if (reduit || aAnimer.length >= CARTES_ANIMEES_MAX || el.getBoundingClientRect().top > hauteur) return;
+    aAnimer.push(el);
+  });
+  aAnimer.forEach((el) => {
     el.style.animationDelay = (n++ * 28) + 'ms';
     el.classList.add('entre');
     el.addEventListener('animationend', () => { el.classList.remove('entre'); el.style.animationDelay = ''; }, { once: true });
@@ -16963,6 +17218,26 @@ function paysEnTensionJour(serie, jour) {
   });
   return out.sort((a, b) => rang[a.key] - rang[b.key] || a.cy.localeCompare(b.cy));
 }
+// Résumé en tête du tableau de bord (09/12/2026) : lit ce que la page calcule déjà.
+function resumeDashboard(scores, enTension, nbCrit, nbHigh, couleurNiv) {
+  const en = LANG === 'en';
+  const comp = k => scores.filter(s => s.key === k).length;
+  const chips = ['rouge','marron','orange'].filter(k => comp(k)).map(k => {
+    const n = NIV[k];
+    return '<span class="dr-chip" role="button" tabindex="0" data-filtre="alniv:' + k + '" style="border-left-color:' + couleurNiv(k) + '">' + glypheNiveau(n) + '<span>' + (en ? 'Level ' : 'Niveau ') + (Math.round(n.f / 25) + 1) + '/5 · ' + escHtml(n.label) + '</span><b>' + comp(k) + '</b></span>';
+  }).join('');
+  const top = enTension.slice(0, 3).map(s =>
+    '<div class="dr-pays" role="button" tabindex="0" data-filtre="pays:' + s.cy + '">' + glypheNiveau(s.niv) + '<b>' + escHtml(s.pays.name) + '</b><span>' + rangAlertePays(s.niv) + '</span></div>').join('');
+  const titre = en ? (enTension.length === 1 ? 'country under tension' : 'countries under tension') : 'pays en tension';
+  return '<section class="dash-resume" aria-label="' + (en ? 'Summary' : 'Résumé') + '">'
+    + '<div><div><span class="dr-n">' + enTension.length + '</span><span class="dr-t">' + titre + '</span></div>'
+    + '<div class="dr-niv">' + (chips || '<span style="font-size:12px;color:var(--t2);">' + (en ? 'No country at Level 3/5 or above.' : 'Aucun pays au niveau 3/5 ou plus.') + '</span>') + '</div></div>'
+    + '<div class="dr-liste">' + (top || '') + '</div>'
+    + '<div class="dr-faits"><span>' + (en ? 'Last ' : 'Dernières ') + libelleFenetre() + ' : </span>'
+    + '<span data-filtre="niveau:crit" role="button" tabindex="0">' + nbCrit + (en ? ' critical news' : ' actus critiques') + '</span>'
+    + '<span data-filtre="niveau:high" role="button" tabindex="0">' + nbHigh + (en ? ' high news' : ' actus élevées') + '</span></div>'
+    + '</section>';
+}
 function panoramaDashboard(scores, artsActifs, couleurNiv) {
   const en = LANG === 'en';
   const nb = {}; PANO_NIVEAUX.forEach(k => { nb[k] = scores.filter(s => s.key === k).length; });
@@ -17274,14 +17549,14 @@ const cartogramme = () => {
             // col (couleur d'alerte brute) reste reserve au non-texte
             // (border-top, outline) ; le texte (score, libelle) prend txt,
             // sa variante lisible — voir textColor ci-dessus.
-            return `<div class="carto-tile" onclick="ouvrirVuePays('${s.cy}')" title="${s.pays.name} — ${s.score}/100 — ${NIV[s.key].sous}" style="cursor:pointer;padding:8px 9px;border-radius:6px;background:var(--w);border:1px solid var(--bd);border-top:2px solid ${col};box-shadow:var(--card-shadow);transition:transform .12s,box-shadow .12s;min-width:0;${GLOBAL_CY_FILTER===s.cy?`outline:2px solid ${col};outline-offset:-1px;`:''}">
+            return `<div class="carto-tile" onclick="ouvrirVuePays('${s.cy}')" title="${s.pays.name} — ${s.score}/100 — ${rangAlertePays(NIV[s.key])}" style="cursor:pointer;padding:8px 9px;border-radius:6px;background:var(--w);border:1px solid var(--bd);border-top:2px solid ${col};box-shadow:var(--card-shadow);transition:transform .12s,box-shadow .12s;min-width:0;${GLOBAL_CY_FILTER===s.cy?`outline:2px solid ${col};outline-offset:-1px;`:''}">
               <div style="font-size:10px;font-weight:700;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px;">${s.pays.flag} ${s.pays.name}</div>
               <div style="display:flex;align-items:baseline;gap:2px;flex-wrap:wrap;">
                 <span style="font-family:var(--font-mono,'Roboto Mono',monospace);font-size:17px;font-weight:700;color:${txt};line-height:1;">${Math.round(s.score)}</span>
                 ${chipTendance(s.cy)}
               </div>
               <div style="display:flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap;">
-                <span style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:${txt};">${glypheNiveau(NIV[s.key])}${NIV[s.key].sous}</span>
+                <span style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:${txt};">${glypheNiveau(NIV[s.key])}${rangAlertePays(NIV[s.key])}</span>
                 ${marqueSilence(s.cy)}
                 ${marqueConfiance(s.confiance)}
               </div>
@@ -17314,6 +17589,7 @@ const cartogramme = () => {
   const panelATraiterHTML = await renderPanelATraiter(GLOBAL_CY_FILTER);
   requestAnimationFrame(() => {
     el.innerHTML = `
+      ${resumeDashboard(scores, enTension.slice().sort((a,b)=>b.score-a.score), nbCrit, nbHigh, k => scoreColor({key:k}))}
       <!-- KPI globaux -->
       <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:10px;">
         ${kpiCard(artsActifs.length,'Articles actifs','var(--t)','ti-file-text','articles')}
@@ -18496,14 +18772,23 @@ function accessibiliserCliquables(racine) {
   const liste = [];
   if (base.nodeType === 1 && base.hasAttribute && base.hasAttribute('onclick')) liste.push(base);
   if (base.querySelectorAll) base.querySelectorAll('[onclick]').forEach(e => liste.push(e));
-  liste.forEach(el => {
+  // Deux passes (09/12/2026) : toutes les lectures de style d'abord, les
+  // écritures ensuite. Mêlées, chaque setAttribute rendait le style suivant
+  // à recalculer (getComputedStyle) : un recalcul par élément cliquable.
+  const aTraiter = liste.filter(el => {
+    if (el.hasAttribute('tabindex') || el.dataset.kbd) return false;
+    if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY|OPTION|LABEL)$/.test(el.tagName)) return false;
+    if (el instanceof SVGElement || el.closest('#navTabs, svg')) return false;
+    return true;
+  });
+  const fixes = new Set(aTraiter.filter(el => getComputedStyle(el).position === 'fixed'));
+  aTraiter.forEach(el => {
+    // Un titre de carte a pu recevoir son tabindex plus haut dans ce lot.
     if (el.hasAttribute('tabindex') || el.dataset.kbd) return;
-    if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY|OPTION|LABEL)$/.test(el.tagName)) return;
-    if (el instanceof SVGElement || el.closest('#navTabs, svg')) return;
     el.dataset.kbd = '1';
     // Voile / fond de fenetre (position fixe) : jamais un arret, ni son titre
     // (un <h3> de fenetre modale ne doit pas devenir un « bouton »).
-    if (getComputedStyle(el).position === 'fixed') return;
+    if (fixes.has(el)) return;
     const interne = el.querySelector(SEL_FOCALISABLE);
     if (interne) {
       // Conteneur (carte) : son titre devient l'arret de tabulation.
@@ -18564,10 +18849,17 @@ function switchView(name,el){
   // Un module peut apparaitre ou disparaitre (Parametres n'est visible qu'aux
   // administrateurs) : la largeur de la barre change alors sans que la
   // fenetre bouge.
-  if (typeof majDebordementOnglets === 'function') majDebordementOnglets();
-  if (el && typeof el.scrollIntoView === 'function') {
-    try { el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); } catch(_) {}
-  }
+  // Mesure et défilement au prochain rafraîchissement (09/12/2026) : lus
+  // ici, ils forçaient la mise en page du module qu'on vient d'afficher AVANT
+  // son rendu, puis une seconde après — deux recalculs complets par
+  // changement d'onglet (630 ms sur téléphone ralenti ×4, tableau de bord).
+  const _apresRendu = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame : (f) => setTimeout(f, 0);
+  _apresRendu(() => {
+    if (typeof majDebordementOnglets === 'function') majDebordementOnglets();
+    if (el && typeof el.scrollIntoView === 'function') {
+      try { el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); } catch(_) {}
+    }
+  });
   const _lpEl = document.getElementById('lp');
   if (_lpEl) _lpEl.style.display=(name==='rapports'||name==='params')?'none':'flex';
   if(name==='agenda')    { renderAgenda(); }
@@ -24078,7 +24370,8 @@ function getLiveAlertEvents(cy) {
     if (a.level !== 'crit') return true; // les niveaux modérés passent sans corroboration
     // Un article deja fusionne au dedoublonnage porte la trace de ses doublons :
     // il est corrobore par construction.
-    if (Array.isArray(a._fusionnes) && a._fusionnes.length) return true;
+    // Une republication de la même source n'est pas une corroboration (09/12/2026).
+    if (estRecoupe(a)) return true;
     const motsA = new Set(motsSignificatifs(a.title));
     if (motsA.size < CORROB_MIN_COMMUNS) return false;
     return candidats.some(b => {
@@ -24109,7 +24402,7 @@ function getLiveAlertEvents(cy) {
         // point qui fait franchir le rouge doit venir d'un article recoupe par
         // une seconde source, ou classe critique. `verified` ci-dessus est un
         // drapeau d'affichage, force a false : on transmet la realite a part.
-        recoupe: a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0),
+        recoupe: estRecoupe(a),
         niveauArticle: a.level,
       };
     });
@@ -24142,11 +24435,18 @@ const NIV = {
 function glypheNiveau(n) {
   return (n && typeof n.f === 'number') ? '<i class="niv-g" aria-hidden="true" style="--f:' + n.f + '"></i>' : '';
 }
+// Écran seulement (09/12/2026) : le niveau d'alerte d'un PAYS se dit « Niveau N/5 »
+// (couleur + rang), jamais « Critique / Élevé / Modéré », mots réservés à
+// l'importance d'une ACTU. NIV[k].sous reste lu par les exports, inchangé.
+function rangAlertePays(n) {
+  const r = (n && typeof n.f === 'number') ? Math.round(n.f / 25) + 1 : 1;
+  return (LANG === 'en' ? 'Level ' : 'Niveau ') + r + '/5';
+}
 function renderLegendeNiveaux() {
   return '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
     Object.keys(NIV).map(k => {
       const n = NIV[k];
-      return '<span style="padding:3px 10px;border-radius:4px;background:' + n.col + ';border:1px solid ' + n.border + ';color:#fff;font-size:9px;font-weight:700;letter-spacing:.05em" data-filtre="alniv:' + k + '" role="button" tabindex="0" title="' + n.descr + ' — ' + (LANG === 'en' ? 'go to the first country at this level' : 'aller au premier pays de ce niveau') + '">' + glypheNiveau(n) + n.label + ' — ' + n.descr + '</span>';
+      return '<span style="padding:3px 10px;border-radius:4px;background:' + n.col + ';border:1px solid ' + n.border + ';color:#fff;font-size:9px;font-weight:700;letter-spacing:.05em" data-filtre="alniv:' + k + '" role="button" tabindex="0" title="' + n.descr + ' — ' + (LANG === 'en' ? 'go to the first country at this level' : 'aller au premier pays de ce niveau') + '">' + glypheNiveau(n) + n.label + ' — ' + rangAlertePays(n) + '</span>';
     }).join('') +
   '</div>';
 }
@@ -24651,10 +24951,10 @@ async function renderAlertCard(score) {
           ${ligneVerifiee}
         </div>
       </div>
-      <div style="text-align:right;">
-        <div style="padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;color:#fff;background:${n.col};display:inline-block;">${n.label}</div>
-        <div style="font-size:9px;color:${n.txt};margin-top:3px;font-weight:600;">${n.sous}</div>
-        <div style="font-size:10px;font-weight:700;color:${n.col};margin-top:2px;">Score : ${score.total100}/100</div>
+      <div class="al-tete-niv">
+        <div class="al-score" style="color:${n.txt};" aria-label="Score ${score.total100}/100">${score.total100}<small>/100</small></div>
+        <div class="al-badge" style="color:#fff;background:${n.col};">${glypheNiveau(n)}${n.label}</div>
+        <div class="al-rang" style="color:${n.txt};">${rangAlertePays(n)}</div>
       </div>
     </div>
     ${ligneCouverture ? `<div style="padding:6px 12px 0 12px;background:${n.bgLight};">${ligneCouverture}</div>` : ''}
@@ -24796,7 +25096,7 @@ async function renderAlertTable(scores) {
     return `<tr style="background:${bg};cursor:pointer;" onclick="ouvrirVuePays('${s.cy}')" onmouseover="this.style.background='var(--bl)'" onmouseout="this.style.background='${bg}'">
       <td style="padding:7px 10px;font-size:11px;font-weight:700;color:var(--t);">${pays.flag} ${pays.name}</td>
       <td style="padding:7px 10px;font-size:10px;color:var(--t2);">${pays.capital}</td>
-      <td style="padding:7px 10px;"><div style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;color:#fff;background:${n.col};display:inline-block;">${n.label} — ${n.sous}</div></td>
+      <td style="padding:7px 10px;"><div style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;color:#fff;background:${n.col};display:inline-block;">${n.label} — ${rangAlertePays(n)}</div></td>
       <td style="padding:7px 10px;font-size:11px;font-weight:700;color:${n.col};">${s.total100}</td>
       <td style="padding:7px 10px;font-size:10px;color:var(--t2);">${s.events.length}</td>
       <td style="padding:7px 10px;font-size:9px;color:var(--t2);">${escHtml(L(m.expatries[0]))}</td>
@@ -26593,7 +26893,7 @@ function proposerGrille(a) {
   const s = gs(a.primary) || {};
   const sc = Number(s.score) || 0;
   const source = sc >= 85 ? 'B' : sc >= 70 ? 'C' : sc >= 60 ? 'D' : 'F';
-  const recoupe = a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0);
+  const recoupe = estRecoupe(a);
   return { source, info: recoupe ? '2' : '3' };
 }
 

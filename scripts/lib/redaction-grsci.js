@@ -172,15 +172,10 @@ const EXTRAIT_MAX_CAR = 650;
 // les extraits de Présentation 1, en anglais au milieu d'un document en
 // français), la ligne d'en-tête « Source: … Please refer to the attached
 // file. » de ReliefWeb, et le « […] » de coupe du flux.
-function sansMentionsDeFlux(t) {
-  return String(t || '')
-    // Mention coupée par le flux avant « appeared first » : après « […] ».
-    .replace(/\s*\[(…|\.\.\.)\]\s*The post\b[\s\S]*$/i, ' …')
-    .replace(/\s*The post\b[\s\S]*?\bappeared first on\b[^.]*\.?/gi, ' ')
-    .replace(/^\s*Source\s*:[^.]*?(Please refer to the attached file\.?|\.)\s*/i, '')
-    .replace(/\s*Please refer to the attached file\.?\s*/gi, ' ')
-    .replace(/\s*\[(…|\.\.\.)\]\s*$/, ' …');
-}
+// Mentions des flux et titre recopié : web/js/resume-propre.js, partagé avec
+// la page depuis le 09/12/2026 (la version d'ici ne connaissait pas le pied
+// WordPress en français : 136 fiches sur 4 715 le citaient).
+const { sansMentionsDeFlux, resumeSansTitre } = require('../../web/js/resume-propre');
 function couper(t, max) {
   const s = nettoyerTitre(sansMentionsDeFlux(t));
   return s.length > max ? s.slice(0, max).replace(/\s+\S*$/, '') + ' …' : s;
@@ -218,7 +213,10 @@ function rediger(f, nomPays) {
     const chapo = e.resume && (e.fr || !etranger(e.resume)) ? e.resume : null;
     const long = e.long && (e.longFr || !etranger(e.long)) ? e.long : null;
     // Le début de l'article, quand il dit plus que le chapô (25/11/2026).
-    const brut = long && long.length > (chapo || '').length + 40 ? long : chapo;
+    const choisi = long && long.length > (chapo || '').length + 40 ? long : chapo;
+    // Un extrait qui recopie le titre le faisait lire deux fois dans la fiche :
+    // 328 fiches sur 4 715 en novembre-décembre (audit du 09/12/2026).
+    const brut = choisi ? resumeSansTitre(choisi, (e.titres || []).concat([f.titreFr, f.titre]).filter(Boolean)) : '';
     if (!brut) continue;
     const k = sansAccents(brut).slice(0, 80);
     if (vus.has(k)) continue;

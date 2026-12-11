@@ -94,7 +94,7 @@ test('seuls les niveaux critique et élevé sont des filtres (pas de puce pour l
 });
 
 test('les pastilles sont câblées sur les cartes, la synthèse, l\'agenda et les alertes', () => {
-  assert.match(HTML, /'<div class="al"><span class="rpill '\+pl\[0\]\+'"'\+attrFiltreNiveau\(a\)\+'>'/);
+  assert.match(HTML, /'<div class="al"><span class="rpill '\+pl\[0\]\+'" title="'[\s\S]{0,260}'"'\+attrFiltreNiveau\(a\)\+'>'/);
   assert.match(HTML, /<span class="balise" data-famille="' \+ b\.famille \+ '"' \+ attrFiltre\('balise:'/);
   assert.match(HTML, /id="syCrit" data-filtre="niveau:crit"/);
   assert.match(HTML, /attrFiltre\('agtype:'/);
