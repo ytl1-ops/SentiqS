@@ -29,7 +29,9 @@ test('un salon, un anniversaire, une signature, un chantier ne dépassent pas mo
     ['Guinée : le Barreau célèbre « 40 ans de combat pour la défense et pour les libertés »', 'GN'],
     ['Une tour de 94 mètres au cœur du Plateau : La CBAO lance le chantier spectaculaire de son futur siège à Dakar', 'SN'],
     ['Daouda Coulibaly, PDG de Sama Money, à la cérémonie de signature de convention : « La digitalisation n’est pas une menace pour vos emplois »', 'ML'],
-  ]) assert.strictEqual(niv(t, cy), 'mod', t);
+  // « ne dépassent pas » : normal ou modéré. Depuis le 11/12/2026, « combat
+  // pour la » est retiré (combat-figure.test.js) et le Barreau sort normal.
+  ]) assert.ok(['ok', 'mod'].includes(niv(t, cy)), t + ' : ' + niv(t, cy));
 });
 
 test('« pièces d’exécution » n’est pas une exécution', () => {

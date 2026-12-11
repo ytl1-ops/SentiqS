@@ -1,0 +1,134 @@
+name: Couverture des 54 pays
+
+# Mesure ce qu'un changement du registre des sources apporte à la couverture
+# des 54 pays, et cherche de nouveaux flux (09/12/2026, demande de YORO :
+# s'inspirer de la collecte des grands agrégateurs).
+#
+#   mesure       : moissonne UNE fois les flux natifs de main et de la PR, puis
+#                  rejoue la page de main et celle de la PR sur cette même
+#                  moisson (scripts/couverture-pays.js) : actus, pays couverts,
+#                  presse du pays, et les niveaux d'alerte qui changeraient.
+#   decouverte   : sonde les médias nommés et l'annuaire des éditeurs de Bing
+#                  Actualités (scripts/sonde-decouverte.js).
+#   reparations  : cherche une nouvelle adresse pour les flux du registre en
+#                  panne, à partir de la santé mesurée par la moisson.
+#
+# Une PR qui touche la page (donc le registre) ne lance que la mesure : la
+# découverte et les réparations sont des recherches, lancées à la main
+# (Actions > Couverture des 54 pays > Run workflow).
+#
+# Le bac à sable de développement n'atteint pas les sites de presse : seule
+# cette exécution depuis GitHub mesure. Robots.txt respecté, un appel à la
+# fois par site. Informatif : n'écrit rien dans le dépôt, n'échoue jamais une PR.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/moisson-couverture.js'
+      - 'scripts/couverture-pays.js'
+      - 'scripts/sonde-decouverte.js'
+      - 'scripts/lib/sonde-flux.js'
+      - 'scripts/lib/registre-page.js'
+      - 'scripts/lib/candidats-medias.js'
+      - '.github/workflows/couverture-pays.yml'
+      - 'web/SentiqS_Web.html'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: couverture-pays-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Installe Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Page de main, chargée depuis son propre répertoire web/
+        run: git worktree add "$RUNNER_TEMP/main" origin/main
+      - name: Registres de main et de la PR
+        run: |
+          node scripts/couverture-pays.js --registre "$RUNNER_TEMP/main/web/SentiqS_Web.html" "$RUNNER_TEMP/registre-main.json"
+          node scripts/couverture-pays.js --registre web/SentiqS_Web.html "$RUNNER_TEMP/registre-pr.json"
+      - name: Moisson des flux natifs (une seule, pour les deux versions)
+        run: node scripts/moisson-couverture.js "$RUNNER_TEMP/moisson" "$RUNNER_TEMP/registre-main.json" "$RUNNER_TEMP/registre-pr.json"
+        continue-on-error: true
+      - name: Rejoue la page de main
+        run: SENTINEL_HTML_PATH="$RUNNER_TEMP/main/web/SentiqS_Web.html" node scripts/couverture-pays.js "$RUNNER_TEMP/moisson" "$RUNNER_TEMP/avant.json"
+        continue-on-error: true
+      - name: Rejoue la page de la PR
+        run: node scripts/couverture-pays.js "$RUNNER_TEMP/moisson" "$RUNNER_TEMP/apres.json"
+        continue-on-error: true
+      - name: Compare
+        run: node scripts/couverture-pays.js --diff "$RUNNER_TEMP/avant.json" "$RUNNER_TEMP/apres.json"
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: couverture-pays
+          path: |
+            ${{ runner.temp }}/moisson/sante.json
+            ${{ runner.temp }}/avant.json
+            ${{ runner.temp }}/apres.json
+          if-no-files-found: ignore
+
+  decouverte:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Sonde les médias nommés et l'annuaire des éditeurs
+        run: node scripts/sonde-decouverte.js "$RUNNER_TEMP/decouverte.json"
+        env:
+          PARTIES: candidats,annuaire
+          SONDE_BUDGET_MIN: '38'
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decouverte
+          path: ${{ runner.temp }}/decouverte.json
+          if-no-files-found: ignore
+
+  reparations:
+    needs: mesure
+    if: always() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - uses: actions/download-artifact@v4
+        with:
+          name: couverture-pays
+          path: ${{ runner.temp }}/couverture
+        continue-on-error: true
+      - name: Cherche une adresse vivante pour les flux en panne
+        run: node scripts/sonde-decouverte.js "$RUNNER_TEMP/reparations.json" "$RUNNER_TEMP/couverture/moisson/sante.json"
+        env:
+          PARTIES: reparations
+          SONDE_BUDGET_MIN: '20'
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reparations
+          path: ${{ runner.temp }}/reparations.json
+          if-no-files-found: ignore

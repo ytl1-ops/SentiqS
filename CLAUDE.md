@@ -887,6 +887,103 @@ sort. Restent l'Érythrée, la Guinée équatoriale et la Guinée-Bissau.
 
 ---
 
+## Ce que les agrégateurs font mieux, et ce qu'on en a pris — 09/12/2026
+
+Demande de YORO : s'inspirer d'Opera News, Inoreader, Feedly et Ground News
+pour couvrir les 54 pays en temps réel. Reconnaissance en salle blanche
+(`replica/recon.md`, `replica/features.csv`) : aides, blogs et pages
+publiques seulement, aucun code, texte, marque ni API privée repris.
+
+| Ce qu'ils font | Ce que SentiqS en fait |
+|---|---|
+| Relève adaptée au rythme de chaque flux, GET conditionnel, WebSub (Inoreader, Feedly) | **Pas fait** : la collecte tourne dans une page toutes les 30 min ; c'est un chantier d'architecture |
+| Lire les **plans de site d'actualités** des éditeurs (Google Actualités) | **Fait** : `planActusVersRss`, en tête de `parseRSS` |
+| Barre de répartition des sources d'un fait (Ground News), « source locale » (Google) | **Fait** : ligne « Lu par N sources : presse du pays… » de chaque fiche d'alerte |
+| Regrouper le même fait écrit autrement ou dans une autre langue | Déjà en partie (`memeEvenementEntreLangues`) ; le reste est la PR #227, pas touché ici |
+
+**Mesurer depuis GitHub, jamais d'ici.** Le bac à sable n'atteint pas la
+presse. `couverture-pays.yml` (job `mesure`, lancé par toute PR qui touche la
+page) moissonne UNE fois les flux natifs des deux registres
+(`moisson-couverture.js`, robots.txt respecté, un appel à la fois par site),
+puis rejoue la page de `main` et celle de la PR sur cette même moisson
+(`couverture-pays.js`, horloge figée) : actus, pays couverts, presse du pays,
+faits recoupés (cotés Confirmé, listés pour relecture) et niveaux qui
+bougent. Les artefacts d'Actions ne se téléchargent pas depuis le bac à
+sable : tout ce qu'il faut lire est **imprimé dans le journal**. La
+découverte de médias (`sonde-decouverte.js`, médias nommés de
+`scripts/lib/candidats-medias.js` et annuaire des éditeurs de Bing
+Actualités) et la recherche d'adresses de remplacement se lancent à la main.
+
+**Le plan de site d'actualités.** Beaucoup de sites n'ont plus de flux mais
+publient `news-sitemap.xml` (titre, date, image), que robots.txt déclare et
+autorise. `parseRSS` le lit comme un flux (`<urlset>` + `news:news`), du plus
+récent au plus ancien, plafond de 12 inchangé ; `rss_method:'Plan de site
+(actualités)'`. Test de fumée : vu échouer sur `main` (« 0 article »).
+Sources passées par là : The Standard (GM, `/feed/` en 404), New Times (RW,
+**robots.txt interdit `/rss`**, autorise le plan), Africa Radio (INT, `/feed/`
+en 404).
+
+**Une redirection se suit saut par saut.** La sonde suivait les redirections
+en aveugle : `/rss` de journalducameroun.com renvoyait vers
+`fr.journalducameroun.com/feed/`, que le robots.txt du sous-domaine
+interdit, et la sonde l'avait lu. `creerLecteur` relit désormais robots.txt
+à chaque saut (cinq au plus) ; robots.txt lui-même se lit en suivant ses
+redirections, sinon la sonde deviendrait plus permissive. Journal du
+Cameroun a été retiré de l'ajout.
+
+**Mesure du 09/12/2026** (moisson de 18 h 59 UTC, 307 flux natifs, 256
+lisibles, aucun refusé par robots.txt parmi les ajouts), page de `main` puis
+page de la PR ; une moisson neuf minutes plus tôt donnait les mêmes écarts :
+
+| | Avant | Après |
+|---|---:|---:|
+| Actus de la fenêtre (54 pays) | 1 021 | 1 375 |
+| dont recoupées (Confirmé) | 33 | 43 |
+| Sources actives | 169 | 218 |
+| Pays avec une actu de moins de 12 h | 50 | 52 |
+| Pays lus par leur propre presse | 48 | 52 |
+| Pays lus par au moins deux sources | 47 | 51 |
+| Pays avec une source capable d'alerter active | 46 | 46 |
+
+Les 46 médias ajoutés sont notés **68** : ils couvrent le pays mais ne
+peuvent pas faire monter un niveau (même règle que le 07/09/2026), en
+attente de lecture éditoriale. Les dix faits nouvellement recoupés ont été
+relus : dix fois le même fait. **Ils peuvent pourtant ouvrir le rouge** :
+`borneRougeRecoupe` accepte un recoupement par n'importe quelle seconde
+source, sans seuil de note. Sur cette moisson, le **Niger** passe de marron
+à rouge (total 16 inchangé) parce que « Hafter's forces deliver military
+weapons and equipment to the Joint Libyan Nigerien Force » est recoupé par
+Libya Herald (72) et Libya Review (68, ajouté). Ce n'est pas un incident ;
+le total dépassait déjà le seuil du rouge, et le Niger rejoint le Mali et le
+Burkina Faso. Si l'éditeur veut qu'un recoupement ne compte pour le rouge
+qu'avec deux sources capables d'alerter, c'est `borneRougeRecoupe` qu'il
+faut changer, en mesurant, pas le registre.
+
+**Ce qui reste, mesuré :**
+
+- **Sans actu sur 36 h** : ER, SC (aucun flux vivant trouvé, comme en
+  septembre).
+- **Sans source capable d'alerter active** : BW ER GQ KM NA SC SL ST.
+  Leur presse est maintenant lue (SL : 0 → 16 actus) mais notée 68 : le
+  chemin vers l'alerte est la lecture éditoriale, titre par titre.
+- **Côte d'Ivoire** : Koaci, Abidjan.net et Fraternité Matin répondent 404
+  sur leur flux, sans flux ni plan d'actualités de remplacement ; AIP a été
+  réparée (`/feed/`). Le pays pilote n'est lu que par deux médias ivoiriens.
+- **Écartés après mesure** : Botswana Guardian (domaine devenu un site de
+  paris), Fraternité (BJ, contenus américains traduits), Politico.cd (renvoie
+  ailleurs), Mada Masr et l'AMI (arabe), Maka Angola (muet), Gabon Review
+  (flux des commentaires), DW (plan de site en russe), HRW et OCHA (flux
+  mondiaux, même règle que le 07/09).
+- Flux portugais et espagnols ajoutés (Expresso das Ilhas, A Nação, O País,
+  Conosaba, Real Equatorial Guinea) : le lexique ne les lit qu'en partie, et
+  ils ne peuvent pas alerter.
+- **Huit entrées du registre sont refusées par robots.txt** à chaque passage
+  (Gabon Review, ReliefWeb ×2, The Namibian, Realnews, Journal du Tchad,
+  Togo Actualité, The Citizen) : le job les respecte, elles ne produisent
+  rien. Les retirer est une décision de registre.
+
+---
+
 ## Le registre vieillit : 74 flux natifs en panne, et ce qu'on peut en faire
 
 Second recensement du 07/09/2026, sur les 560 sources : **74 flux natifs ne
@@ -5621,3 +5718,40 @@ plus à jour ; Pages n'est pas touché. `scripts/borner-versions-hosting.js`
 règle `maxVersions` à 10 par l'API Hosting avant chaque déploiement ; Firebase
 supprime lui-même les plus anciennes. Un refus ne bloque rien et dit quoi
 régler dans la console. `scripts/test/versions-hosting.test.js` (3).
+
+---
+
+## Le rouge exige deux sources capables d'alerter — 11/12/2026
+
+Décision prise par délégation de l'éditeur (« cadrer avec la réalité sans
+alarmisme »), à la fusion de la couverture des 54 pays. Mesure de cette PR :
+un seul niveau bougeait, le **Niger marron → rouge**, sur un fait recoupé par
+Libya Herald (72) et Libya Review (68) — un média noté 68 est « couverture
+seulement », il ne peut pas faire monter un niveau seul, il ne doit pas non
+plus faire franchir le rouge en second.
+
+`recoupeParSourcesAlerte` (noyau) : un recoupement n'ouvre le rouge que s'il
+réunit **deux sources distinctes qui passent `peutAlerter`**.
+`getLiveAlertEvents` pose `ouvreRouge` sur chaque signal (ce recoupement, ou
+un critique corroboré par un autre candidat, déjà à 70 par construction), et
+`borneRougeRecoupe` le lit. La cotation ne change pas : 72 + 68 reste
+« Confirmé ». Un signal sans `ouvreRouge` (ancien appelant) garde la règle du
+07/09/2026. `scripts/test/rouge-deux-sources.test.js` (5).
+
+Le motif affiché quand le rouge est borné (`motifPlafond`, FR/EN) dit
+désormais cette règle : « ni rapporté par deux sources capables d'alerter
+(note 70 ou plus), ni un critique corroboré ». L'ancien « vient d'un article
+seul, ni recoupé » contredisait la fiche, qui affiche le même fait
+« Confirmé » et « Lu par 2 sources ».
+
+**Même mesure, second écart : « combat » au sens d'engagement.** Après la
+règle ci-dessus, le job `mesure` ne changeait plus qu'un niveau : Sénégal
+jaune → orange sur « Forum économique… : « Notre combat est de faire en sorte
+que les femmes enceintes n'accouchent… » » (Dakar Actu, réparé par cette PR).
+`SENS_ADMINISTRATIFS` retire le possessif de la première personne
+(« notre / mon combat ») et « combat pour la / le / les / l' ». Banc sur les
+5 210 faits français des cumuls d'octobre à décembre : **12 descendent, aucun
+ne monte**, tous relus (Barreau de Guinée, Chahana Takiou, « Mali Propre Mon
+Combat »…). Les « combats » au pluriel, « tombés au combat », « avions de
+combat », « poursuivre le combat » gardent leur poids.
+`scripts/test/combat-figure.test.js` (2, vus échouer sur l'ancien code).
