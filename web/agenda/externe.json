@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-09T00:03:35.450Z",
+ "genere": "2026-12-11T20:59:10.121Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,54 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 263
+   "evenements": 261
   }
  },
  "evenements": [
-  {
-   "id": "ferie-GQ-2026-12-08",
-   "date": "2026-12-08",
-   "cy": "GQ",
-   "titre": "Immaculate Conception",
-   "titreEn": "Immaculate Conception",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/GQ/2026"
-  },
-  {
-   "id": "ferie-SC-2026-12-08",
-   "date": "2026-12-08",
-   "cy": "SC",
-   "titre": "The Feast of the Immaculate Conception",
-   "titreEn": "The Feast of the Immaculate Conception",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/SC/2026"
-  },
-  {
-   "id": "ferie-TZ-2026-12-09",
-   "date": "2026-12-09",
-   "cy": "TZ",
-   "titre": "Siku ya Uhuru (Independence Day)",
-   "titreEn": "Independence Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/TZ/2026"
-  },
-  {
-   "id": "ferie-NA-2026-12-10",
-   "date": "2026-12-10",
-   "cy": "NA",
-   "titre": "Human Rights Day",
-   "titreEn": "Human Rights Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/NA/2026"
-  },
   {
    "id": "ferie-BF-2026-12-11",
    "date": "2026-12-11",
@@ -2957,6 +2913,28 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/TZ/2027"
+  },
+  {
+   "id": "ferie-LR-2027-04-09",
+   "date": "2027-04-09",
+   "cy": "LR",
+   "titre": "Fast and Prayer Day",
+   "titreEn": "Fast and Prayer Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/LR/2027"
+  },
+  {
+   "id": "ferie-TN-2027-04-09",
+   "date": "2027-04-09",
+   "cy": "TN",
+   "titre": "عيد الشهداء (Martyrs' Day)",
+   "titreEn": "Martyrs' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TN/2027"
   }
  ]
 }

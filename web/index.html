@@ -482,6 +482,20 @@ section p a{padding:5px 0}
 .faq details[open] summary::after{content:'−'}
 .faq summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .faq details p{padding:0 4px 18px;font-size:14px;line-height:1.7;color:var(--ink2);max-width:720px}
+/* ── REFONTE LOT 3 : FIABILITÉ ET DIFFUSION (09/12/2026) ───────────────────
+   Les deux sections qui disent ce que l'outil garantit passent de cartes
+   identiques à une colonne de titre à gauche et une liste à filets à droite :
+   on lit une suite d'engagements, pas une grille de gabarits. Hors héros,
+   aucun texte sur photo : les contrastes restent ceux de --ink2/--ink3 sur --bg. */
+#fiabilite .wrap,#diffusion .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+#fiabilite .sec-head,#diffusion .sec-head{text-align:left;margin:0;position:sticky;top:96px}
+#fiabilite .steps,#diffusion .steps{display:block}
+#fiabilite .step,#diffusion .step{background:transparent;border:0;border-top:1px solid var(--line2);border-radius:0;padding:22px 0}
+#fiabilite .step:last-child,#diffusion .step:last-child{border-bottom:1px solid var(--line2)}
+@media (max-width:860px){
+  #fiabilite .wrap,#diffusion .wrap{grid-template-columns:1fr;gap:28px}
+  #fiabilite .sec-head,#diffusion .sec-head{position:static}
+}
 </style>
 <script src="js/langue.js"></script>
 <script src="js/dico-site-en.js"></script>

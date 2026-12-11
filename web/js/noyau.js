@@ -192,9 +192,46 @@ function articlesSontDoublons(a, b) {
     const communs = new Set(motsA.filter(m => setB.has(m))).size;
     if (communs >= DEDUP_MIN_COMMUNS && communs / Math.min(motsA.length, motsB.length) >= DEDUP_MIN_RATIO) return true;
   }
+  if (memeFaitParRacines(a, b)) return true;
   // Meme langue, pas assez de mots communs — ou langues differentes, aucun
   // mot commun : le pont par nombre et famille d'evenement tranche.
   return memeEvenementEntreLangues(a, b);
+}
+
+// memeFaitParRacines(a, b) : deux médias qui écrivent le même fait avec des
+// mots accordés ou conjugués autrement. Audit des rendus du 09/12/2026 :
+// « JNIM attaque l'armée… Ségou » / « des jihadistes du JNIM attaquent
+// l'armée… Ségou », « condamnées à mort… fillette albinos » / « condamnés à
+// mort… » restaient en double, faute d'un mot identique de plus. On compare les RACINES (six
+// premières lettres : attaque/attaquent, condamnees/condamnes) et l'on exige
+// plus que la règle des mots entiers : quatre racines et deux tiers du titre
+// le plus court, ou trois racines qui forment TOUT le titre le plus court.
+// Deux bilans chiffrés différents (« 10 tués » / « 8 tués ») ne sont jamais
+// rapprochés ici : ce sont peut-être deux faits.
+// Mesure sur les cumuls de novembre et décembre (3 976 faits français,
+// sources différentes, même pays, moins de 36 h d'écart) : voir CLAUDE.md,
+// « Le même fait, deux médias, d'autres mots ».
+const DEDUP_RACINE_LONGUEUR = 6;
+const DEDUP_RACINE_MIN = 4;
+const DEDUP_RACINE_RATIO = 2 / 3;
+const DEDUP_RACINE_COURT_MIN = 3;
+
+function racinesSignificatives(titre) {
+  return new Set(motsSignificatifs(titre).map(m => m.slice(0, DEDUP_RACINE_LONGUEUR)));
+}
+
+function memeFaitParRacines(a, b) {
+  const rA = racinesSignificatives(a.title);
+  const rB = racinesSignificatives(b.title);
+  const plusCourt = Math.min(rA.size, rB.size);
+  if (plusCourt < DEDUP_RACINE_COURT_MIN) return false;
+  const communs = [...rA].filter(r => rB.has(r)).length;
+  const assez = (communs >= DEDUP_RACINE_MIN && communs / plusCourt >= DEDUP_RACINE_RATIO)
+    || (communs >= DEDUP_RACINE_COURT_MIN && communs === plusCourt);
+  if (!assez) return false;
+  const nA = nombresDuTitre(a.title), nB = nombresDuTitre(b.title);
+  if (nA.size && nB.size && ![...nA].some(n => nB.has(n))) return false;
+  return true;
 }
 
 // ── Seuils de niveau d'alerte ───────────────────────────────────
@@ -806,6 +843,21 @@ function validationValide(v) {
 }
 
 
+// estRecoupe(a) : un fait est recoupé quand une AUTRE source le rapporte.
+// Depuis le 26/11/2026, le dédoublonnage replie aussi les republications d'une
+// même source et en garde la trace dans _fusionnes : compter toute trace comme
+// un recoupement faisait coter « Confirmé » un article que son propre média
+// avait publié deux fois, et lui ouvrait la voie du rouge (borneRougeRecoupe)
+// et des critiques corroborés de getLiveAlertEvents. Rejeu du 09/12/2026 sur
+// cinq fenêtres de 40 h des cumuls : un fait « Confirmé » sur sa seule
+// republication (30/11). Une trace sans source connue (ancien cache) compte
+// encore, comme avant.
+function estRecoupe(a) {
+  if (!a) return false;
+  if (a.verified === true) return true;
+  return Array.isArray(a._fusionnes) && a._fusionnes.some(f => !f || !f.primary || f.primary !== a.primary);
+}
+
 function cotationArticle(article, source, seuil, validation) {
   const a = article || {};
   // Validation par un analyste (13/11/2026) : quand elle existe et qu'elle est
@@ -816,7 +868,7 @@ function cotationArticle(article, source, seuil, validation) {
     const cleV = v.decision === 'confirme' ? 'valide' : 'infirme';
     return { cle: cleV, libelle: COTATION_LIBELLES[cleV], grille: v.source + v.info };
   }
-  const recoupe = a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0);
+  const recoupe = estRecoupe(a);
   const cle = recoupe ? 'confirme' : (peutAlerter(source, seuil) ? 'probable' : 'non_confirme');
   return { cle, libelle: COTATION_LIBELLES[cle] };
 }
@@ -852,7 +904,7 @@ function trierPourValidation(arts, o) {
   (arts || []).forEach((a) => {
     if (!a || a.flagged || !(a.level in NIVEAUX_A_VALIDER) || suivis.indexOf(a.cy) < 0) return;
     if (dejaValide(a) || !recent(a)) return;
-    const recoupe = a.verified === true || (Array.isArray(a._fusionnes) && a._fusionnes.length > 0);
+    const recoupe = estRecoupe(a);
     const fiable = peutAlerter(sourceDe(a), seuil);
     if (a.level === 'crit' || (a.level === 'high' && !recoupe)) r.jugement.push(a);
     else if (recoupe && fiable) r.lot.push(a);
@@ -896,7 +948,7 @@ function correspondProfil(article, profil) {
 // tests. Aucun appelant n'a eu a changer.
 const API = {
   normaliserAccents, TERMES_AMBIGUS_MASQUES, masquerTermesComposes, matchMot,
-  MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons,
+  MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons, memeFaitParRacines,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,
   getNivKey,
@@ -909,7 +961,7 @@ const API = {
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
   angleMort, estRequeteGoogleNews, peutAlerter, typeSourcePays, couvertureMediatique,
-  COTATION_LIBELLES, cotationArticle,
+  COTATION_LIBELLES, cotationArticle, estRecoupe,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,
   NIVEAUX_A_VALIDER, trierPourValidation, MOTS_FINANCE_RE, PROFILS_USAGE, correspondProfil,
   MAX_LIVE_EVENTS_PAR_PAYS,

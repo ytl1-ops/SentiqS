@@ -5404,6 +5404,44 @@ n'est pas touché. `scripts/test/doublons-rendus.test.js` (7, vus échouer sur
 
 ---
 
+## Le même fait, deux médias, d'autres mots — 09/12/2026
+
+Suite de l'audit des rendus : des paires de médias **différents** restaient en
+double parce que `articlesSontDoublons` compare des mots ENTIERS
+(« attaque » ≠ « attaquent », « condamnées » ≠ « condamnés »).
+`memeFaitParRacines` (noyau) compare les six premières lettres : quatre
+racines communes et deux tiers du titre le plus court, ou trois racines qui
+forment tout le titre le plus court ; deux bilans chiffrés sans nombre commun
+ne sont jamais rapprochés. Mesure sur les cumuls de novembre et décembre
+(3 976 faits français, même pays, sources différentes, moins de 36 h) :
+533 → 570 paires reconnues, **37 nouvelles, relues : 34 justes, 3 fausses**
+(« premier véhicule » / « deuxième usine » au Sénégal, mandat contre Makosso /
+mandats contre vingt journalistes, deux commémorations de Thiaroye). Une
+règle plus large (trois racines à 50 %) ajoutait plus de 300 paires, en
+majorité des faits distincts du même thème : écartée.
+
+**Une republication n'est pas un recoupement** (`estRecoupe`, noyau). Depuis
+le 26/11, une source qui se republie est repliée et laisse une trace dans
+`_fusionnes` ; la cotation, `getLiveAlertEvents` (critique corroboré),
+`borneRougeRecoupe`, le pré-tri de validation et la grille proposée comptaient
+toute trace comme un recoupement. Seule une trace d'une AUTRE source compte.
+Et un article replié sous une republication mieux notée de sa source
+transmet désormais son recoupement et ses traces (il les perdait).
+
+**La même source qui reformule son titre reste en deux articles** (règle du
+26/11/2026, deux tests l'exigent) : un média peut publier deux attaques
+voisines le même jour. Trois paires de ce type subsistent au 09/12 (Wakat
+Sera, Defimedia, ReliefWeb).
+
+Rejeu de la vraie page (cinq fenêtres de 40 h, 54 pays) : **aucun niveau
+d'alerte ne change** ; « Confirmé » 60 → 60, dont un faux en moins (30/11,
+republication) et un recoupé en plus (Guinée, conseillers régionaux).
+Limite de mesure : le cumul est déjà regroupé par le job, le rejeu
+sous-estime les paires d'un cache réel. `scripts/test/doublons-sources.test.js`
+(6, dont 4 vus échouer sur `main`).
+
+---
+
 ## « Pas à jour », et les rapports à la demande relus — 27/11/2026
 
 Signalement de YORO : « Pas à jour et les rendus des rapports sont
@@ -5459,3 +5497,105 @@ le pays (« Mariages précoces » ONU rangé sous CI Politique).
 
 `scripts/test/version-rapports-27-11.test.js` (10 tests, tous vus échouer sur
 l'ancien code).
+
+---
+
+## Le rendu, mesuré : 340 sélecteurs d'attribut style — 09/12/2026
+
+Demande de YORO : « améliorer le rendu pour le rendre plus performant ».
+Banc Chromium sur les faits réels de décembre (275 actus, horloge figée,
+téléphone 390 px ralenti ×4). Le coût n'était ni dans le JavaScript ni dans
+la mise en page, mais dans le **recalcul des styles** : ouvrir le tableau de
+bord coûtait 1 359 ms de recalcul, dont 695 ms pour 816 éléments.
+
+**Cause** : les ~340 sélecteurs `[style*="…" i]` / `[style^="…" i]` de la
+revue du 15/10/2026 (recolorations du thème sombre, plancher de 10 px).
+Chromium les range sous le seul nom d'attribut « style » : chaque élément à
+style en ligne est confronté à tous, par recherche de sous-chaîne, à chaque
+recalcul. Les retirer pour l'essai : 1 359 → 116 ms.
+
+**Correctif** (`web/js/styles-rapides.js`, chargé juste après la feuille
+principale) : chaque sélecteur est réécrit dans le CSSOM en classe `sxr-N`,
+et chaque élément reçoit les classes des motifs que son style contient
+(synchrone après `innerHTML` / `insertAdjacentHTML`, MutationObserver pour le
+reste). La source CSS ne change pas, la spécificité non plus. **Écran
+identique au pixel** : 36 captures (9 modules × sombre/clair × bureau/mobile),
+seules différences = bruit déjà présent entre deux passages de `main`.
+**Un nouveau `[style*=…]` dans la feuille est compilé tout seul** ; ne pas
+en ajouter quand une classe suffit.
+
+Aussi : `extraireDateSurvenance` mémorisée par article (titre, résumé,
+date) ; `switchView` ne mesure plus la barre d'onglets avant le rendu
+(rAF) ; `animerEntreeCartes` et `accessibiliserCliquables` lisent avant
+d'écrire ; polices Google en `media="print" onload` ; résumé du Flux sans le
+titre recopié (`resumeEcran`, même règle que les rapports).
+
+| Téléphone ×4, jusqu'à l'affichage | avant | après |
+|---|---:|---|
+| Tableau de bord | 1 642 ms | 337 ms |
+| Alertes | 892 ms | 285 ms |
+| Flux | 562 ms | 281 ms |
+| Synthèse | 352 ms | 170 ms |
+| Calcul au chargement (tâches longues) | 2,2 s | 1,0 s |
+
+Premier affichage en réseau lent : +150 ms (le script de plus), à mettre en
+regard de 1,2 s de calcul en moins. Exports (aperçus Flux, Synthèse, Agenda,
+rapport complet, données d'export) identiques au texte près.
+`scripts/test/rendu-rapide.test.js` (5, dont 3 vus échouer sur l'ancien code).
+**Non mesuré d'ici** : le poids réel des images des sources (pas de réseau).
+
+---
+
+## Trois présentations du Flux, au choix — 09/12/2026
+
+Suite de « propose des mises en forme » : YORO a délégué le choix, la carte de décision a été close sur « les trois en réglage » (voir le fil). Paramètres > Affichage > Présentation des actus : **Éditorial** (défaut : photo à gauche, titre en serif, trois lignes de résumé), **Veille dense** (une ligne par fait, vignette de 72 px à droite), **Grille** (deux colonnes, photo en tête), plus les deux anciennes (Compacte, Magazine). Un choix déjà enregistré par l'utilisateur est conservé ; seuls ceux qui n'en ont jamais fait reçoivent l'Éditorial.
+
+Même carte, même contenu : on redispose, on ne retire rien. Chaque carte porte désormais, masqués hors de ces trois présentations, `.var-niv` (la gravité de l'actu, la pastille de `.al` étant cachée) et `.var-cot` (la cotation Confirmé / Probable / Non confirmé, que la carte n'écrivait que si l'analyste avait validé). La bordure suit `data-level` avec les jetons `--r/--a/--j/--g` : aucune couleur de gravité nouvelle. Les listes du Flux portent la classe `.flux-liste` (la grille en dépend). Bloc CSS « PRÉSENTATIONS DU FLUX », placé avant « GLYPHE DE NIVEAU » (deux tests lisent des tranches qui s'arrêtent à lui et au bloc de mouvement) ; règles mobiles écrites deux fois.
+
+Mesuré (banc Chromium, 40 cartes de décembre, 1 360 et 390 px, sombre) : hauteur moyenne d'une carte 186 px (éditorial), **79 px (veille)**, 460 px (grille, par rangée), 206 px (compacte) ; aucun débordement horizontal ; niveau et cotation visibles sur 40 cartes sur 40, absents en compacte. `scripts/test/presentations-flux.test.js` (5). Non vérifié : thème clair, et le poids réel des images des sources (pas de réseau).
+
+---
+
+## Niveau du pays, importance de l'actu : deux vocabulaires — 09/12/2026
+
+YORO : « lève le quiproco entre niveau d'alerte pays et niveau d'importance actu dans tous les modules ». À l'écran, `NIV[k].sous` écrivait « Critique / Élevé / Modéré / Stable » pour un PAYS, les mêmes mots que la pastille d'une ACTU (`lp()`). Règle : le pays se dit **couleur + « Niveau N/5 »** (`rangAlertePays`, tuile du cartogramme, fiche et tableau des Alertes, légende), la pastille pays des cartes d'actu dit « Pays MARRON », la pastille d'actu garde CRITIQUE / ÉLEVÉ / MODÉRÉ avec l'info-bulle « Importance de cette actu ». `NIV` et les exports (Word, PDF, PowerPoint, bulletins) ne sont pas touchés. `scripts/test/niveau-pays-vs-actu.test.js` (4).
+
+---
+
+## Refonte de fond, lot 1 : le résumé du tableau de bord — 09/12/2026
+
+Une bande `.dash-resume` (`resumeDashboard`) ouvre le tableau de bord, avant les indicateurs : nombre de pays en tension (orange, marron, rouge) avec leur répartition en « Niveau N/5 », les trois pays les plus exposés (fiche au clic), et les actus critiques / élevées de la fenêtre (Flux filtré au clic). Elle ne lit que ce que la page calcule déjà (`scores`, `enTension`, `nbCrit`, `nbHigh`) et ne calcule aucun niveau ; les couleurs de gravité viennent de `scoreColor` en ligne, jamais du CSS. Bloc CSS placé **avant** « FENÊTRES ET NOTIFICATIONS » : le test de parité mobile de ce bloc lit tout jusqu'à « MOBILE : LE CONTENU D'ABORD ». Règles mobiles écrites deux fois. Mesuré (faits de décembre, 1 360 et 390 px) : bande de 168 px (bureau) et 252 px (mobile), aucun débordement. `scripts/test/resume-dashboard.test.js` (3).
+
+---
+
+## Refonte de fond, lot 2 : la fiche d'alerte — 09/12/2026
+
+L'en-tête de chaque fiche pays (`renderAlertCard`) mettait « ROUGE », « Niveau 5/5 » et « Score : N/100 » en trois lignes de 9 à 10 px, puis répétait le total dans la rangée de chiffres. Désormais le **score passe en grand** (`.al-score`, serif, chiffres tabulaires, 30 px, 26 px sur mobile), le badge de niveau porte son **glyphe** (`.al-badge`) et « Niveau N/5 » reste dessous (`.al-rang`). Les chiffres cliquables (Incidents, Aggravants, Total) passent au plancher `--fs-micro`. Aucune couleur de gravité dans le CSS (`n.col`, `n.txt` restent en ligne), niveaux, scores, exports inchangés. Bloc CSS « REFONTE LOT 2 » placé avant « RÉSUMÉ DU TABLEAU DE BORD » (donc avant « FENÊTRES », dont le test de parité mobile lit la suite). Mesuré (faits de décembre, 1 360 et 390 px) : fiches rendues, aucun débordement, 0 erreur JS, 0 texte sous AA. `scripts/test/alertes-lot2.test.js` (3).
+
+---
+
+## Refonte de fond, lot 3 : l'accueil, Fiabilité et Diffusion — 09/12/2026
+
+Les deux sections qui disent ce que l'outil garantit étaient des grilles de cartes identiques. Elles passent à un titre collant à gauche et une liste à filets à droite (`web/index.html`, bloc « REFONTE LOT 3 », en fin de feuille). **Aucun texte n'a changé** (donc `dico-site-en.js` non touché), le héros non plus (contraste mesuré au pixel le 15/10, à ne pas défaire). Mesuré : `verifier-pages-hors-appli.js` 0/0/0/0 (FR et EN, 390 px), captures bureau et mobile. `scripts/test/accueil-lot3.test.js` (3). Restent à l'accueil : Plateforme, Fonctionnement, Tarifs, inchangés.
+
+---
+
+## Refonte de fond, lot 4 : Rapports à l'écran — 09/12/2026
+
+Les cinq cartes de documents du module Rapports (`.rp-grille`) étaient cinq gabarits plats à texte de 10 à 12 px. Elles gagnent un filet de signature en tête, un titre serif de 15 px et une description à 12 px ; une colonne sur mobile (la grille à deux colonnes n'avait aucune règle mobile). Rien n'est retiré ni déplacé : composeur de la Présentation 1, bulletins, identités d'envoi, partage et aperçus gardent leur balisage. Bloc CSS « REFONTE LOT 4 » avant « REFONTE LOT 2 » (donc avant « FENÊTRES »). Les documents exportés ne sont pas touchés. `scripts/test/rapports-lot4.test.js` (3). **Fin du plan en quatre lots** (Tableau de bord, Alertes, Accueil, Rapports) ; le composeur lui-même n'a pas été redessiné.
+
+---
+
+## Audit des couleurs après la refonte — 09/12/2026
+
+Banc (Chromium, faits de décembre injectés, 9 modules × sombre/clair × bureau/mobile, **36 rendus**, ~25 000 textes) : contraste WCAG de chaque nœud de texte contre la composition réelle de ses fonds. Résultat : **un seul vrai défaut**, « Recalculer » (Alertes) dont le gris `#9CA3AF` en dur tombait à **2,15:1 sur le thème clair** (invisible au contrôle de la CI, qui ne mesure que le sombre) ; il lit désormais `var(--t2)`. Les trois autres lignes sont des **faux positifs du banc** : « Tester l'envoi » est un bouton désactivé (exempté, WCAG 1.4.3), et la bulle de Louis a un fond en dégradé que le banc ne compose pas (or sur bleu nuit, ~9:1). Les lots 1 à 4 n'ont introduit aucun défaut : chips « Niveau N/5 », score en grand, filets et titres serif passent tous. Gravité inchangée ; la forme (glyphe) double toujours la couleur sur les nouveaux éléments. Piège de méthode : un fond en `linear-gradient` n'est pas lu par un calcul de `background-color` ; vérifier à l'œil avant de croire un contraste à 1:1. `scripts/test/audit-couleurs-09-12.test.js` (1, vu échouer sur l'ancien bouton).
+
+---
+
+## Indigo encre et effets de chargement — 10/12/2026
+
+YORO : « Ok pour indigo encre » après comparaison de cinq palettes (page https://claude.ai/artifact/1Zqw573B7eaviPg2Va1Au1). Thème sombre seulement : page `#0A0E27`, surface `#0F1538`, carte `#161E4D`, bordure `#2A3573`, or de marque `#E6BA6E` → champagne `#EBD9A8` (écart à la couleur de niveau la plus proche 6,7 → 26,6, mesuré en ΔE CIE76). Les exports, le thème clair, l'accueil et les cinq couleurs de gravité ne bougent pas.
+
+Mesure du validateur dataviz sur les niveaux (sombre) : orange/marron `#F3AB3D`/`#D9A85C` à 4,8 sur 15 visés. Cinq teintes chaudes ordonnées ne se séparent pas par la couleur seule ; le glyphe et le libellé restent le séparateur. Orange `#FB923C` + marron `#D08040` donnerait 9,1 mais rapproche marron et rouge sous deutéranopie : non appliqué, à l'arbitrage de YORO.
+
+Effets (bloc « INDIGO ENCRE ET LUEUR », avant « FENÊTRES ») : lueur de fond lente (écran à souris seulement, démarre à 1,2 s, transform/opacity), reflet champagne unique sur la barre du haut, vague des cartes fantômes teintée, lueur au survol. Aucun JS, rien avant la fin du premier chargement, coupés sous mouvement réduit. `indigo-encre.test.js` (3). Accessibilité du DOM rendu : 0 texte sous AA.

@@ -121,5 +121,5 @@ test('la marque est cablee dans la tuile du cartogramme', () => {
   // placer a cote du nom du niveau (NIV[s.key].sous) ; ce test verifie
   // desormais cette adjacence-la, pas l'ancienne.
   const { HTML } = require('./_bac.js');
-  assert.match(HTML, /\$\{NIV\[s\.key\]\.sous\}<\/span>\s*\$\{marqueSilence\(s\.cy\)\}/);
+  assert.match(HTML, /\$\{rangAlertePays\(NIV\[s\.key\]\)\}<\/span>\s*\$\{marqueSilence\(s\.cy\)\}/);
 });
