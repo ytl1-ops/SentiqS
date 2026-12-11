@@ -41,3 +41,11 @@ test('getLiveAlertEvents pose ouvreRouge sur chaque signal', () => {
   assert.match(bloc, /ouvreRouge: ouvreRouge\(a\)/);
   assert.match(bloc, /recoupeParSourcesAlerte\(a, sourceDe, SEUIL_SOURCE_ALERTE\)/);
 });
+
+test('le motif affiché dit la règle des deux sources (FR et EN)', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+  const dico = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js', 'dico-en.js'), 'utf8');
+  assert.doesNotMatch(html, /vient d\\'un article seul, ni recoupe/);
+  assert.match(html, /ni rapporte par deux sources capables d\\'alerter/);
+  assert.match(dico, /neither reported by two alert-capable sources/);
+});

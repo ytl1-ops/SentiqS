@@ -9414,6 +9414,15 @@ const SENS_ADMINISTRATIFS = [
   // contre des personnes ou des lieux garde son poids.
   /\battacks?\s+(?:the\s+|on\s+the\s+)?(?:\d{4}\s+)?(?:budget\w*|bill|policy|policies|proposals?|plans?|reports?|decisions?|reforms?|manifesto|appointments?|ruling|verdict|mid-year\s+budget)\b/g,
   /\b(?:s'attaqu(?:e|ent)|attaqu(?:e|ent))\s+(?:a\s+la\s+|au\s+|aux\s+|le\s+|la\s+|les\s+)(?:budget\w*|projet\s+de\s+loi|reformes?|loi\s+de\s+finances|politique\s+\w+|decisions?|rapports?)/g,
+  // « combat » au sens d'engagement (11/12/2026) : « Notre combat est de faire
+  // en sorte que les femmes enceintes n'accouchent… » (Dakar Actu, forum
+  // économique) sortait ÉLEVÉ et faisait passer le Sénégal de jaune à orange.
+  // Seuls le possessif de la première personne (un plaidoyer, jamais un
+  // récit de bataille) et « combat pour la/le/les/l' » sont retirés ; les
+  // « combats » au pluriel, « tombés au combat », « avions de combat »,
+  // « poursuivre le combat » gardent leur poids.
+  /\b(?:notre|nos|mon|ma|mes)\s+(?:\w+\s+)?combats?\b/g,
+  /\bcombat\s+pour\s+(?:la|le|les|l')\b/g,
 ];
 
 // neutraliserExpressions(t) : retire les expressions ci-dessus du texte avant
@@ -24738,7 +24747,7 @@ function calcAlertScore(cy) {
   const motifPlafond = (keyVerifie !== keyBrut)
     ? 'niveau borne au marron : le passage au rouge demande qu\'un incident verifie place deja ce pays au marron'
     : (key !== keyVerifie)
-      ? 'niveau borne au marron : le point qui ferait passer au rouge vient d\'un article seul, ni recoupe par une seconde source ni critique'
+      ? 'niveau borne au marron : le point qui ferait passer au rouge n\'est ni rapporte par deux sources capables d\'alerter (note 70 ou plus), ni un critique corrobore'
       : null;
   return {cy, events, specials, baseScore: baseScoreVerifie + baseScoreLive, specialScore, total, total100, key, niv,
           motifPlafond, dernierVerifieMs, fraicheurVerifiee, confiance,

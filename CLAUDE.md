@@ -5618,3 +5618,21 @@ un critique corroboré par un autre candidat, déjà à 70 par construction), et
 `borneRougeRecoupe` le lit. La cotation ne change pas : 72 + 68 reste
 « Confirmé ». Un signal sans `ouvreRouge` (ancien appelant) garde la règle du
 07/09/2026. `scripts/test/rouge-deux-sources.test.js` (5).
+
+Le motif affiché quand le rouge est borné (`motifPlafond`, FR/EN) dit
+désormais cette règle : « ni rapporté par deux sources capables d'alerter
+(note 70 ou plus), ni un critique corroboré ». L'ancien « vient d'un article
+seul, ni recoupé » contredisait la fiche, qui affiche le même fait
+« Confirmé » et « Lu par 2 sources ».
+
+**Même mesure, second écart : « combat » au sens d'engagement.** Après la
+règle ci-dessus, le job `mesure` ne changeait plus qu'un niveau : Sénégal
+jaune → orange sur « Forum économique… : « Notre combat est de faire en sorte
+que les femmes enceintes n'accouchent… » » (Dakar Actu, réparé par cette PR).
+`SENS_ADMINISTRATIFS` retire le possessif de la première personne
+(« notre / mon combat ») et « combat pour la / le / les / l' ». Banc sur les
+5 210 faits français des cumuls d'octobre à décembre : **12 descendent, aucun
+ne monte**, tous relus (Barreau de Guinée, Chahana Takiou, « Mali Propre Mon
+Combat »…). Les « combats » au pluriel, « tombés au combat », « avions de
+combat », « poursuivre le combat » gardent leur poids.
+`scripts/test/combat-figure.test.js` (2, vus échouer sur l'ancien code).
