@@ -225,7 +225,10 @@ function trier(faits) {
 // 25/11/2026, le début de son article quand le job a pu le lire (`texte`,
 // texte-article.js), chacun avec sa traduction française quand elle existe.
 function extraitDe(f) {
+  // Les titres de CE média : un chapô qui recopie son propre titre se
+  // reconnaît par lui, pas par celui du fait regroupé (09/12/2026).
   return { source: f.source || null, resume: f.resumeFr || f.resume || null, url: f.url || null, langue: f.langue || null, fr: !!f.resumeFr,
+    titres: [f.titreFr, f.titre].filter(Boolean),
     long: f.texteFr || f.texte || null, longFr: !!f.texteFr };
 }
 

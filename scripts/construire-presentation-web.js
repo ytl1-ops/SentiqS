@@ -17,7 +17,7 @@ const RACINE = path.join(__dirname, '..');
 const MODULES = ['hors-surete', 'faits-grsci', 'redaction-grsci', 'rapport-grsci', 'rapport-grsci-word'];
 // Modules partagés avec la page (double export), lus hors de scripts/lib :
 // la rédaction lit les repères de sûreté de web/js depuis le 26/11/2026.
-const MODULES_WEB = ['reperes-surete'];
+const MODULES_WEB = ['reperes-surete', 'resume-propre'];
 const cheminSource = (m) => MODULES_WEB.includes(m)
   ? path.join(RACINE, 'web', 'js', m + '.js')
   : path.join(RACINE, 'scripts', 'lib', m + '.js');
