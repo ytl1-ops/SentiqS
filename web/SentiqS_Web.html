@@ -24381,12 +24381,9 @@ function getLiveAlertEvents(cy) {
   // que celui du dedoublonnage : il s'agit ici de reconnaitre deux recits d'un
   // meme fait, pas deux copies du meme article.
   const CORROB_MIN_COMMUNS = 3;
-  const filtresParCorroboration = candidats.filter(a => {
-    if (a.level !== 'crit') return true; // les niveaux modérés passent sans corroboration
-    // Un article deja fusionne au dedoublonnage porte la trace de ses doublons :
-    // il est corrobore par construction.
-    // Une republication de la même source n'est pas une corroboration (09/12/2026).
-    if (estRecoupe(a)) return true;
+  // Corroboré par un AUTRE candidat : celui-ci a passé le seuil de 70, donc
+  // deux sources capables d'alerter rapportent le fait.
+  const corroboreParCandidat = (a) => {
     const motsA = new Set(motsSignificatifs(a.title));
     if (motsA.size < CORROB_MIN_COMMUNS) return false;
     return candidats.some(b => {
@@ -24394,6 +24391,19 @@ function getLiveAlertEvents(cy) {
       const communs = motsSignificatifs(b.title).filter(m => motsA.has(m));
       return new Set(communs).size >= CORROB_MIN_COMMUNS;
     });
+  };
+  const sourceDe = (id) => SRCS.find(s => s.id === id);
+  // Le rouge (borneRougeRecoupe) ne s'ouvre que sur un fait rapporté par deux
+  // sources capables d'alerter (décision du 11/12/2026, voir le noyau).
+  const ouvreRouge = (a) => recoupeParSourcesAlerte(a, sourceDe, SEUIL_SOURCE_ALERTE)
+    || (a.level === 'crit' && corroboreParCandidat(a));
+  const filtresParCorroboration = candidats.filter(a => {
+    if (a.level !== 'crit') return true; // les niveaux modérés passent sans corroboration
+    // Un article deja fusionne au dedoublonnage porte la trace de ses doublons :
+    // il est corrobore par construction.
+    // Une republication de la même source n'est pas une corroboration (09/12/2026).
+    if (estRecoupe(a)) return true;
+    return corroboreParCandidat(a);
   });
   return filtresParCorroboration
     .sort((a,b) => (b.pubDate||0) - (a.pubDate||0))
@@ -24419,6 +24429,7 @@ function getLiveAlertEvents(cy) {
         // drapeau d'affichage, force a false : on transmet la realite a part.
         recoupe: estRecoupe(a),
         niveauArticle: a.level,
+        ouvreRouge: ouvreRouge(a),
       };
     });
 }

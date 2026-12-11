@@ -390,7 +390,11 @@ function borneRougeVerifie(niveauCalcule, niveauPlancher) {
 function borneRougeRecoupe(niveauCalcule, niveauPlancher, eventsLive) {
   if (niveauCalcule !== 'rouge') return niveauCalcule;
   if (niveauPlancher === 'rouge') return 'rouge';
-  const porte = (eventsLive || []).some(e => e && (e.recoupe === true || e.niveauArticle === 'crit'));
+  // `ouvreRouge`, quand le signal le porte, applique la borne du 11/12/2026
+  // (deux sources capables d'alerter) ; sinon règle du 07/09/2026.
+  const porte = (eventsLive || []).some(e => e && (typeof e.ouvreRouge === 'boolean'
+    ? e.ouvreRouge
+    : (e.recoupe === true || e.niveauArticle === 'crit')));
   return porte ? 'rouge' : NIVEAU_MIN_POUR_ROUGE_AUTO;
 }
 
@@ -858,6 +862,26 @@ function estRecoupe(a) {
   return Array.isArray(a._fusionnes) && a._fusionnes.some(f => !f || !f.primary || f.primary !== a.primary);
 }
 
+// Troisième borne du rouge, décidée le 11/12/2026 (délégation de l'éditeur,
+// « cadrer avec la réalité sans alarmisme ») : un recoupement n'ouvre le rouge
+// que s'il réunit DEUX sources distinctes capables d'alerter (peutAlerter :
+// note au seuil, hors requête Google News). Mesure de la PR #229 : le Niger
+// passait marron → rouge sur Libya Herald (72) recoupé par Libya Review (68),
+// deux titres libyens dont l'un est noté « couverture seulement ». Un média à
+// 68 corrobore la cotation (« Confirmé ») ; il ne fait pas franchir le rouge.
+function sourcesAlertantesDuFait(a, sourceDe, seuil) {
+  if (!a || typeof sourceDe !== 'function') return 0;
+  const ids = new Set();
+  if (a.primary) ids.add(a.primary);
+  (Array.isArray(a._fusionnes) ? a._fusionnes : []).forEach(f => { if (f && f.primary) ids.add(f.primary); });
+  let n = 0;
+  ids.forEach(id => { if (peutAlerter(sourceDe(id), seuil)) n++; });
+  return n;
+}
+function recoupeParSourcesAlerte(a, sourceDe, seuil) {
+  return estRecoupe(a) && sourcesAlertantesDuFait(a, sourceDe, seuil) >= 2;
+}
+
 function cotationArticle(article, source, seuil, validation) {
   const a = article || {};
   // Validation par un analyste (13/11/2026) : quand elle existe et qu'elle est
@@ -961,7 +985,7 @@ const API = {
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
   angleMort, estRequeteGoogleNews, peutAlerter, typeSourcePays, couvertureMediatique,
-  COTATION_LIBELLES, cotationArticle, estRecoupe,
+  COTATION_LIBELLES, cotationArticle, estRecoupe, sourcesAlertantesDuFait, recoupeParSourcesAlerte,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,
   NIVEAUX_A_VALIDER, trierPourValidation, MOTS_FINANCE_RE, PROFILS_USAGE, correspondProfil,
   MAX_LIVE_EVENTS_PAR_PAYS,

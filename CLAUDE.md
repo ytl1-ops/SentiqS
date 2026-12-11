@@ -5599,3 +5599,22 @@ YORO : « Ok pour indigo encre » après comparaison de cinq palettes (page http
 Mesure du validateur dataviz sur les niveaux (sombre) : orange/marron `#F3AB3D`/`#D9A85C` à 4,8 sur 15 visés. Cinq teintes chaudes ordonnées ne se séparent pas par la couleur seule ; le glyphe et le libellé restent le séparateur. Orange `#FB923C` + marron `#D08040` donnerait 9,1 mais rapproche marron et rouge sous deutéranopie : non appliqué, à l'arbitrage de YORO.
 
 Effets (bloc « INDIGO ENCRE ET LUEUR », avant « FENÊTRES ») : lueur de fond lente (écran à souris seulement, démarre à 1,2 s, transform/opacity), reflet champagne unique sur la barre du haut, vague des cartes fantômes teintée, lueur au survol. Aucun JS, rien avant la fin du premier chargement, coupés sous mouvement réduit. `indigo-encre.test.js` (3). Accessibilité du DOM rendu : 0 texte sous AA.
+
+---
+
+## Le rouge exige deux sources capables d'alerter — 11/12/2026
+
+Décision prise par délégation de l'éditeur (« cadrer avec la réalité sans
+alarmisme »), à la fusion de la couverture des 54 pays. Mesure de cette PR :
+un seul niveau bougeait, le **Niger marron → rouge**, sur un fait recoupé par
+Libya Herald (72) et Libya Review (68) — un média noté 68 est « couverture
+seulement », il ne peut pas faire monter un niveau seul, il ne doit pas non
+plus faire franchir le rouge en second.
+
+`recoupeParSourcesAlerte` (noyau) : un recoupement n'ouvre le rouge que s'il
+réunit **deux sources distinctes qui passent `peutAlerter`**.
+`getLiveAlertEvents` pose `ouvreRouge` sur chaque signal (ce recoupement, ou
+un critique corroboré par un autre candidat, déjà à 70 par construction), et
+`borneRougeRecoupe` le lit. La cotation ne change pas : 72 + 68 reste
+« Confirmé ». Un signal sans `ouvreRouge` (ancien appelant) garde la règle du
+07/09/2026. `scripts/test/rouge-deux-sources.test.js` (5).
