@@ -5307,6 +5307,44 @@ n'est pas touché. `scripts/test/doublons-rendus.test.js` (7, vus échouer sur
 
 ---
 
+## Le même fait, deux médias, d'autres mots — 09/12/2026
+
+Suite de l'audit des rendus : des paires de médias **différents** restaient en
+double parce que `articlesSontDoublons` compare des mots ENTIERS
+(« attaque » ≠ « attaquent », « condamnées » ≠ « condamnés »).
+`memeFaitParRacines` (noyau) compare les six premières lettres : quatre
+racines communes et deux tiers du titre le plus court, ou trois racines qui
+forment tout le titre le plus court ; deux bilans chiffrés sans nombre commun
+ne sont jamais rapprochés. Mesure sur les cumuls de novembre et décembre
+(3 976 faits français, même pays, sources différentes, moins de 36 h) :
+533 → 570 paires reconnues, **37 nouvelles, relues : 34 justes, 3 fausses**
+(« premier véhicule » / « deuxième usine » au Sénégal, mandat contre Makosso /
+mandats contre vingt journalistes, deux commémorations de Thiaroye). Une
+règle plus large (trois racines à 50 %) ajoutait plus de 300 paires, en
+majorité des faits distincts du même thème : écartée.
+
+**Une republication n'est pas un recoupement** (`estRecoupe`, noyau). Depuis
+le 26/11, une source qui se republie est repliée et laisse une trace dans
+`_fusionnes` ; la cotation, `getLiveAlertEvents` (critique corroboré),
+`borneRougeRecoupe`, le pré-tri de validation et la grille proposée comptaient
+toute trace comme un recoupement. Seule une trace d'une AUTRE source compte.
+Et un article replié sous une republication mieux notée de sa source
+transmet désormais son recoupement et ses traces (il les perdait).
+
+**La même source qui reformule son titre reste en deux articles** (règle du
+26/11/2026, deux tests l'exigent) : un média peut publier deux attaques
+voisines le même jour. Trois paires de ce type subsistent au 09/12 (Wakat
+Sera, Defimedia, ReliefWeb).
+
+Rejeu de la vraie page (cinq fenêtres de 40 h, 54 pays) : **aucun niveau
+d'alerte ne change** ; « Confirmé » 60 → 60, dont un faux en moins (30/11,
+republication) et un recoupé en plus (Guinée, conseillers régionaux).
+Limite de mesure : le cumul est déjà regroupé par le job, le rejeu
+sous-estime les paires d'un cache réel. `scripts/test/doublons-sources.test.js`
+(6, dont 4 vus échouer sur `main`).
+
+---
+
 ## « Pas à jour », et les rapports à la demande relus — 27/11/2026
 
 Signalement de YORO : « Pas à jour et les rendus des rapports sont
