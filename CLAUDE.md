@@ -5502,3 +5502,16 @@ YORO : « Ok pour indigo encre » après comparaison de cinq palettes (page http
 Mesure du validateur dataviz sur les niveaux (sombre) : orange/marron `#F3AB3D`/`#D9A85C` à 4,8 sur 15 visés. Cinq teintes chaudes ordonnées ne se séparent pas par la couleur seule ; le glyphe et le libellé restent le séparateur. Orange `#FB923C` + marron `#D08040` donnerait 9,1 mais rapproche marron et rouge sous deutéranopie : non appliqué, à l'arbitrage de YORO.
 
 Effets (bloc « INDIGO ENCRE ET LUEUR », avant « FENÊTRES ») : lueur de fond lente (écran à souris seulement, démarre à 1,2 s, transform/opacity), reflet champagne unique sur la barre du haut, vague des cartes fantômes teintée, lueur au survol. Aucun JS, rien avant la fin du premier chargement, coupés sous mouvement réduit. `indigo-encre.test.js` (3). Accessibilité du DOM rendu : 0 texte sous AA.
+
+---
+
+## Quota de stockage Firebase Hosting atteint — 06/12/2026
+
+Depuis le 06/12/2026 vers 15 h UTC, le job `firebase` de `gh-pages-deploy.yml`
+échoue en HTTP 429 (« exceeded the Hosting storage quota ») : le plan gratuit
+garde 10 Go, et Firebase gardait toutes les versions publiées (web/ ≈ 30 Mo,
+plusieurs déploiements par jour). Le miroir `sentiqs-235ce.web.app` ne se met
+plus à jour ; Pages n'est pas touché. `scripts/borner-versions-hosting.js`
+règle `maxVersions` à 10 par l'API Hosting avant chaque déploiement ; Firebase
+supprime lui-même les plus anciennes. Un refus ne bloque rien et dit quoi
+régler dans la console. `scripts/test/versions-hosting.test.js` (3).
