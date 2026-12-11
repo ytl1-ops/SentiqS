@@ -30,7 +30,8 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 - **Le niveau d'alerte ne se touche pas à l'intuition** : mesurer avec
   `scripts/tableau-niveaux.js` ou `banc-tri.js` avant de proposer.
 - **Jamais de fusion, de secret, de Supabase/Firebase en production ni de
-  paiement** : on propose une PR, le propriétaire décide.
+  paiement sans demande explicite du propriétaire** : appelé depuis GitHub,
+  on propose une PR et le propriétaire décide.
 
 ---
 
