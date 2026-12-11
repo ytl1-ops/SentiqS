@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-10T21:19:25.807Z",
+ "lu": "2026-12-11T00:07:53.336Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -1172,6 +1172,22 @@
    "avis": "aucun",
    "libelle": "aucune restriction",
    "revuIlYaJ": 24
+  },
+  {
+   "code": "MU",
+   "niveau": "orange",
+   "source": "FCDO",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 14
+  },
+  {
+   "code": "MU",
+   "niveau": "orange",
+   "source": "Canada",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 37
   },
   {
    "code": "UG",
