@@ -42,7 +42,7 @@ function signerJwt(compte, maintenantS, portee) {
 }
 
 async function jetonAcces(compte, fetchFn, portee) {
-  const r = await fetchFn(URL_JETON, {
+  const r = await fetchAvecReessai(fetchFn, URL_JETON, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=' + encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer')
@@ -59,12 +59,33 @@ function encoder(articles) {
   return zlib.gzipSync(Buffer.from(JSON.stringify(articles), 'utf8'), { level: 9 }).toString('base64');
 }
 
-async function ecrireDocument(cfg, fetchFn, jeton, id, champs) {
-  const r = await fetchFn(commun.racine(cfg) + '/' + id, {
+// Coupures réseau passagères (audit du 12/12/2026) : deux passages de la
+// collecte sur 48 en 24 h (n° 2100 et 2108) ont échoué en « publication
+// Firestore a echoue : fetch failed », collecte faite, cache non publié. Une
+// écriture PATCH est idempotente : on la rejoue deux fois, après 2 puis 6 s,
+// sur une coupure réseau ou une réponse 429/5xx. Un refus 4xx (droits,
+// format) ne se rejoue pas : il ne passerait pas mieux la seconde fois.
+const PAUSES_REESSAI_MS = [2000, 6000];
+async function fetchAvecReessai(fetchFn, url, init, pauses) {
+  const attentes = pauses || PAUSES_REESSAI_MS;
+  for (let essai = 0; ; essai++) {
+    let r = null; let erreur = null;
+    try { r = await fetchFn(url, init); } catch (e) { erreur = e; }
+    const passager = erreur || (r && (r.status === 429 || r.status >= 500));
+    if (!passager || essai >= attentes.length) {
+      if (erreur) throw erreur;
+      return r;
+    }
+    await new Promise((ok) => setTimeout(ok, attentes[essai]));
+  }
+}
+
+async function ecrireDocument(cfg, fetchFn, jeton, id, champs, pauses) {
+  const r = await fetchAvecReessai(fetchFn, commun.racine(cfg) + '/' + id, {
     method: 'PATCH',
     headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + jeton },
     body: JSON.stringify({ fields: champs }),
-  });
+  }, pauses);
   if (!r.ok) {
     const d = await r.json().catch(() => null);
     throw new Error('écriture de ' + id + ' refusée (HTTP ' + r.status + (d && d.error && d.error.message ? ' : ' + d.error.message : '') + ')');
@@ -117,4 +138,4 @@ async function ecrireCache(compte, articles, fetchFn, options) {
   return { ok: true, nbArticles: articles.length, parts: morceaux.length, octets: b64.length, emplacement, updated_at: maintenant };
 }
 
-module.exports = { lireCompte, signerJwt, jetonAcces, encoder, ecrireCache, lireCache, ecrireDocument };
+module.exports = { lireCompte, signerJwt, jetonAcces, encoder, ecrireCache, lireCache, ecrireDocument, fetchAvecReessai };

@@ -5755,3 +5755,36 @@ ne monte**, tous relus (Barreau de Guinée, Chahana Takiou, « Mali Propre Mon
 Combat »…). Les « combats » au pluriel, « tombés au combat », « avions de
 combat », « poursuivre le combat » gardent leur poids.
 `scripts/test/combat-figure.test.js` (2, vus échouer sur l'ancien code).
+
+---
+
+## Audit complet du 12/12/2026 : faux critiques et faits étrangers
+
+Banc : les 7 942 faits des cumuls d'octobre à décembre rejoués par la vraie
+`classify()` et le vrai `parseRSS`, `main` contre la branche.
+
+- **Plafonds ajoutés** : un verdict (« condamné à 10 ans », « sentenced »,
+  `VERDICT_RE`) rejoint `estSuiteJudiciaire` ; une rétrospective (« 30 ans
+  après », « en 1994 ») rejoint `estNonEvenement` ; chavirement, renversement
+  et électrocution rejoignent `estAccident`. `SENS_ADMINISTRATIFS` retire
+  « cyberattaque », « attaque contre la souveraineté », « morts par an »,
+  « peine de mort », « massacre des karités » ; « menace de mort » vaut une
+  menace, pas un mort. Effet : **115 faits baissent, aucun ne monte**, tous
+  relus ; les niveaux des 54 pays au 12/12 ne changent pas.
+- **Faits étrangers** : les gentilés au pluriel et au féminin (« Palestiniens »,
+  « Israéliens », Cisjordanie, Hamas…) et « Maldives », « Milwaukee » vont à
+  INT. **Gaza est une province du Mozambique** : le mot ne vaut l'étranger que
+  hors d'une source mozambicaine. **Ne pas ajouter de noms américains** :
+  « Florida » est un quartier de Maurice (Baie-du-Tombeau), « Chicago » revenait
+  dans un souvenir togolais de 1992. « Nigéria » (accent) n'était pas reconnu :
+  des faits nigérians partaient au Niger ou au Bénin. 28 faits changent de pays.
+- **Publication du cache** : deux passages sur 30 ont échoué en « fetch
+  failed » sur Firestore ; `fetchAvecReessai` rejoue une erreur réseau, un 429
+  ou un 5xx (pauses de 2 et 6 s), jamais un 4xx.
+- **Restent, vus et non traités** : « frappe fort », « contre-attaque »
+  politique, interviews classées critiques ; le fichier
+  `scripts/__pycache__/traducteur-local.cpython-313.pyc` est suivi par git et
+  change à chaque `npm test` (le restaurer avant de commiter).
+
+`scripts/test/audit-12-12.test.js` (9, 8 vus échouer sur `main`),
+`publication-reessai.test.js` (3).
