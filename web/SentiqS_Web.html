@@ -9423,6 +9423,23 @@ const SENS_ADMINISTRATIFS = [
   // « poursuivre le combat » gardent leur poids.
   /\b(?:notre|nos|mon|ma|mes)\s+(?:\w+\s+)?combats?\b/g,
   /\bcombat\s+pour\s+(?:la|le|les|l')\b/g,
+  // Audit du 12/12/2026, 40 h de faits de décembre, critiques relus un par
+  // un. La cybercriminalité n'est pas un thème suivi (décision du
+  // 20/10/2026) : « NIS cyber attack: We fixed data leaks », « DHQ moves to
+  // tackle phishing, impersonation attacks » sortaient CRITIQUES.
+  /\bcyber[- ]?(?:attacks?|attacked|attaques?)\b/g,
+  /\b(?:phishing|impersonation|ransomware|ddos|hacking)\s+attacks?\b/g,
+  // « APC to Atiku: Miami anti-Tinubu campaign an attack on Nigeria's
+  // sovereignty » : une attaque verbale contre une institution.
+  /\battacks?\s+on\s+(?:\w+'s\s+|the\s+)?(?:sovereignty|democracy|press\s+freedom|constitution|judiciary|integrity|credibility)\b/g,
+  // Statistiques et débats, pas des faits : « Tabagisme au Sénégal : 4 500
+  // morts par an », « appelle à rétablir la peine de mort ».
+  /\bmorts?\s+par\s+an\b/g,
+  /\bdeaths?\s+(?:a|per)\s+year\b/g,
+  /\bpeine\s+de\s+mort\b/g,
+  /\bdeath\s+penalty\b/g,
+  // « Massacre de karités protégés et fumées toxiques » : des arbres.
+  /\bmassacres?\s+(?:de|des|du)\s+(?:karites?|arbres?|forets?|baobabs?|mangroves?|eleph\w+)\b/g,
 ];
 
 // neutraliserExpressions(t) : retire les expressions ci-dessus du texte avant
@@ -9436,6 +9453,10 @@ const SENS_ADMINISTRATIFS = [
 // gardait « coup d » et ouvrait « À la une » en CRITIQUE (13/11/2026).
 function neutraliserExpressions(t) {
   let out = neutraliserFrappeFiguree(neutraliserTournuresJudiciaires(t.replace(/[‘’ʼ]/g, "'")));
+  // « Menaces de mort contre une directrice » : une menace, pas un mort.
+  // Le fait reste ÉLEVÉ par « menace » ; il ne passe plus CRITIQUE par
+  // « mort » (audit du 12/12/2026).
+  out = out.replace(/\b(menaces?)\s+de\s+mort\b/g, ' $1 ').replace(/\bdeath\s+threats?\b/g, ' menace ');
   for (const motif of SENS_ADMINISTRATIFS) out = out.replace(motif, ' ');
   for (const expr of EXPRESSIONS_NON_SECURITAIRES) {
     if (out.includes(expr)) out = out.split(expr).join(' ');
@@ -9461,7 +9482,7 @@ const PAYS_DETECT = {
   GW:['guinée-bissau','guinee-bissau','bissau','bissau-guinéen','bissau-guineen','bissau-guinéenne','Guinea-Bissau','Guiné-Bissau','غينيا بيساو'],
   CI:['ivoire','abidjan','ivoirien','yamoussoukro','bouaké','korhogo','san-pedro','Ivory Coast','Costa do Marfim','ساحل العاج'],
   SN:['sénégal','senegal','dakar','sénégalais','senegalais','ziguinchor','casamance','thiès','السنغال'],
-  NG:['nigeria','abuja','nigérian','nigerian','lagos','kano','maiduguri','borno','kaduna','zamfara','نيجيريا'],
+  NG:['nigeria','nigéria','nigérians','nigerians','abuja','nigérian','nigerian','lagos','kano','maiduguri','borno','kaduna','zamfara','نيجيريا'],
   GH:['ghana','accra','ghanéen','ghaneen','kumasi','tamale','bawku','غانا'],
   BJ:['bénin','benin','cotonou','béninois','beninois','porto-novo','parakou','بنين'],
   TG:['togo','lomé','lome','togolais','توغو'],
@@ -9618,6 +9639,21 @@ const PAYS_HORS_AFRIQUE = [
   // « Armed police start patrols in Sydney after Bondi Beach attack »
   // (JoyOnline) comptait pour le Ghana, en CRITIQUE (audit du 15/11/2026).
   'sydney','melbourne','brisbane','bondi',
+  // Audit du 12/12/2026 (40 h de faits de décembre) : « Gaza : trois
+  // Palestiniens tués dans des frappes israéliennes » (Sénégal), « shooting at
+  // Milwaukee mosque » (Nigeria, Somalie, Afrique du Sud), « Maldives : le
+  // cyclone Kaani frappe l'archipel » (Maurice) sortaient CRITIQUES au pays de
+  // la source. matchMot compare des mots entiers : le pluriel et le féminin
+  // de « palestinien », « israélien » n'étaient pas reconnus. « Gaza » seul
+  // n'est pas ici : c'est aussi une province du Mozambique (règle à part dans
+  // _detecterPaysCoeur).
+  'palestiniens','palestinienne','palestiniennes','palestinians','israeliens','israéliens',
+  'israelienne','israélienne','israeliennes','israéliennes','israelis','sioniste','sionistes',
+  'hamas','hezbollah','cisjordanie','west bank','bande de gaza','gaza strip','faixa de gaza',
+  // Les noms d'États et de villes des États-Unis ne sont pas tous ici :
+  // « Florida » est aussi un quartier de Maurice, et le corps d'un article
+  // mauricien sur un délit de fuite à Baie-du-Tombeau le citait (mesuré).
+  'maldives','milwaukee',
   'white house','beijing','moscow','tehran','baghdad','jerusalem','geneva','vienna',
   // — Equivalents portugais et espagnols —
   //
@@ -9762,6 +9798,10 @@ const SPORT_CONTENU_KW = [
   'handball','basketball','basket-ball','volleyball','volley-ball','rugby','athletisme','athletics',
   'tour preliminaire','preliminary round','s\'incline face','battu au','battu par','l\'emporte face',
   'syli national','syli juniors','frappe fort d\'entree',
+  // « Fédération ivoirienne de taekwondo : Malgré les attaques, Jean Marc
+  // Yacé à 24 heures d'un nouveau sacre ? » sortait CRITIQUE (audit du
+  // 12/12/2026).
+  'taekwondo','judo','karate','kickboxing','kick-boxing',
 ];
 
 // TRANSFERT_MONTANT_RE : montant type "30M€"/"15 millions d'euros" — quasi
@@ -9875,6 +9915,13 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
     return false;
   })();
   if (!paysAfricainDansTitre && estHorsPerimetreNational(titreL)) {
+    return { cy: 'INT', confiant: true };
+  }
+  // « Gaza » : la bande de Gaza, sauf pour la presse mozambicaine, où c'est
+  // la province du sud du pays (« Govenador de Gaza admite risco de vida… »,
+  // O País). Audit du 12/12/2026 : « Gaza : quatre morts dans des
+  // effondrements » (Tunisie) sortait CRITIQUE au pays de la source.
+  if (!paysAfricainDansTitre && srcCy !== 'MZ' && matchMot(titreL, 'gaza')) {
     return { cy: 'INT', confiant: true };
   }
 
@@ -10506,7 +10553,13 @@ function estFormatEditorial(tTitre) { return FORMATS_EDITORIAUX_RE.test(tTitre.t
 // le meurtre a eu lieu il y a des mois. Le titre commence par le verdict :
 // on plafonne au niveau MODERE au lieu de laisser « meurtre » ouvrir la file.
 const SUITE_JUDICIAIRE_RE = /^(?:condamnes?|condamnation|proces|verdict|tribunal|cour d appel|acquitte|relaxe|mis en examen|inculpe)\b/;
-function estSuiteJudiciaire(tTitre) { return SUITE_JUDICIAIRE_RE.test(tTitre.trim()); }
+// Le motif d'en-tête ci-dessus ne voyait ni un lieu en tête (« Labé : une
+// femme condamnée à 10 ans de prison pour avoir tué son enfant ») ni le
+// féminin, ni la peine écrite en clair (« Togo : 15 ans de réclusion pour
+// deux femmes après la mort d'une fillette »), ni l'anglais. Les deux
+// sortaient CRITIQUES (audit du 12/12/2026).
+const VERDICT_RE = /\b(?:condamne(?:e|s|es)?\s+a\s+(?:\d+|perpetuite|la\s+perpetuite|mort|vie)|\d+\s+ans\s+de\s+(?:prison|reclusion|detention)|reclusion\s+(?:a\s+perpetuite|criminelle)|sentenced|jailed|\d+-year\s+(?:sentence|jail|prison)|(?:years?|life)\s+(?:in\s+)?(?:prison|jail|imprisonment))\b/;
+function estSuiteJudiciaire(tTitre) { const t = tTitre.trim(); return SUITE_JUDICIAIRE_RE.test(t) || VERDICT_RE.test(t); }
 
 // ACCIDENTS : un carambolage n'est pas une attaque. Le vocabulaire est le
 // meme — « morts », « tues », « killed » — et sans distinction un bilan
@@ -10518,7 +10571,7 @@ function estSuiteJudiciaire(tTitre) { return SUITE_JUDICIAIRE_RE.test(tTitre.tri
 // reste VISIBLE — un autocar a vingt-cinq morts doit se voir, plafond
 // ELEVE — mais ne peut plus atteindre CRITIQUE ; le bilan routier
 // periodique, lui, redescend a MODERE.
-const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic)\b/;
+const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic)\b/;
 const BILAN_ROUTIER_RE = /\b(bilan routier|la route tue|morts sur (?:les|la|nos) routes?|tues sur (?:les|la|nos) routes?|road deaths|road toll|securite routiere)\b/;
 // Une attaque contre un vehicule reste une attaque : le plafond ne
 // s'applique jamais si le titre porte du vocabulaire d'agression. Sans
@@ -10533,7 +10586,11 @@ function estBilanRoutier(tTitre) { return !AGRESSION_RE.test(tTitre) && BILAN_RO
 // commemoration), « Plateau Police warn against illegal drone operations »
 // (un avis). Meme traitement que les suites judiciaires : plafond MODERE,
 // l'information reste consultable sans ouvrir la file d'alerte.
-const NON_EVENEMENT_RE = /\b(to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre)\b/;
+// Rétrospectives (audit du 12/12/2026) : « Génocide de 1972 : l'ONPGH
+// réclame une reconnaissance », « les victimes des massacres de Kabambare
+// réclament justice, plus de vingt ans après », « deux ans après
+// l'enlèvement du journaliste… » parlent d'un fait passé.
+const NON_EVENEMENT_RE = /\b(\w+ ans apres|\w+ years (?:after|on)|(?:de|en|of|in) (?:19\d\d|200\d|201\d)|to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre)\b/;
 function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
 
 // ACTIVITES INSTITUTIONNELLES : une remise de dons, un salon, un anniversaire,
