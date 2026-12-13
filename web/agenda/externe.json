@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-13T00:10:23.595Z",
+ "genere": "2026-12-13T19:11:16.068Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,21 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 260
+   "evenements": 259
   }
  },
  "evenements": [
-  {
-   "id": "ferie-KE-2026-12-12",
-   "date": "2026-12-12",
-   "cy": "KE",
-   "titre": "Jamhuri Day",
-   "titreEn": "Jamhuri Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/KE/2026"
-  },
   {
    "id": "ferie-ZA-2026-12-16",
    "date": "2026-12-16",
