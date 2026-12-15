@@ -5828,3 +5828,36 @@ jamais un texte ni une marque. `ouvrirVuePays` :
 Ne bougent pas : le niveau, le score, les exports. Mesuré (Chromium, faits
 de décembre, CI et Mali, 1 360 et 390 px) : 0 erreur JS, aucun débordement.
 `scripts/test/fiche-pays-deux-colonnes.test.js` (6).
+
+---
+
+## Seules les actus de sûreté font le niveau — 15/12/2026
+
+YORO : « prendre en compte dans le niveau d'alerte les actus pouvant réellement
+impacter la sûreté pays ». Mesure sur le cumul de décembre : 2 407 actus
+critiques ou élevées, dont 1 401 seulement classées sécurité. Accidents,
+naufrages, procès, commémorations (« Massacre de Thiaroye »), alertes météo,
+cyberattaques, grèves annoncées et sens figurés (« pâtissiers en embuscade »)
+pouvaient chacun ajouter un point à un pays.
+
+`compteDansNiveau(f)` (`web/js/reperes-surete.js`, lu sur le TITRE ou sa
+traduction française) ne retient que l'attaque armée ou terroriste,
+l'enlèvement, le coup de force, les troubles à l'ordre public (pas une grève
+seule), le braquage et la criminalité violente, les combats et les évasions,
+et l'homicide commis par des hommes armés ou dans une violence collective.
+Mots portugais et espagnols compris. `actuFaitLeNiveau(a)` l'applique dans
+`getLiveAlertEvents` ; module absent : on compte, comme avant. Le reste garde
+son importance à l'écran et dans les documents.
+
+Même passe : les cinq places de `MAX_LIVE_EVENTS_PAR_PAYS` vont d'abord aux
+faits qui pèsent, puis au plus récent. Triées par date seule, des modérés de
+poids nul occupaient les places et effaçaient un critique plus ancien.
+
+Rejeu de la vraie page (main contre la branche, cumul de décembre injecté,
+8 instants du 1er au 15/12, 53 pays) : points de collecte comptés 163 → 42 ;
+niveaux qui bougent : Maurice orange → jaune (accidents, cyclone, grève),
+Liberia orange → jaune (rapports, analyses), Maroc marron → orange (Ceuta,
+diplomatie), Nigeria marron → rouge le 10/12 (Plateau, Kogi : enlèvement de
+25 élèves). `scripts/test/actus-niveau-surete.test.js` (6, vus échouer sur
+main). Limite : règle de mots ; un titre qui ne nomme pas l'incident (« La
+tension monte à Uvira ») ne compte pas.

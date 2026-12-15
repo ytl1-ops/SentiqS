@@ -24834,6 +24834,22 @@ const WEIGHT_PAR_LEVEL_LIVE = {crit:1, high:1, mod:0};
 // On conserve les poids standards pour les incidents manuels (ALERTE_EVENTS)
 const WEIGHT_PAR_LEVEL      = {crit:3, high:2, mod:1};
 
+// actuFaitLeNiveau(a) — 15/12/2026, demande de YORO : seules les actus qui
+// peuvent réellement toucher la sûreté du pays font monter son niveau
+// (attaque, enlèvement, coup de force, troubles, criminalité organisée,
+// violence armée ou collective). La règle est dans js/reperes-surete.js
+// (compteDansNiveau), lue sur le titre. Un accident, un procès, une
+// commémoration, une alerte météo, une grève annoncée gardent leur importance
+// à l'écran et dans les documents ; ils ne comptent plus dans le niveau.
+// Module absent : on compte, comme avant. Un niveau qui baisse en silence
+// parce qu'un fichier n'a pas chargé serait le faux négatif à éviter.
+function actuFaitLeNiveau(a) {
+  const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+  if (!R || typeof R.compteDansNiveau !== 'function') return true;
+  const fr = a && a.tr && a.tr.fr && a.tr.fr.t;
+  return R.compteDansNiveau({ titre: a.title, titreFr: fr, cat: a.cat });
+}
+
 function getLiveAlertEvents(cy) {
   if (typeof ALL === 'undefined') return [];
   const MAX_AGE = 12*60*60*1000;
@@ -24857,7 +24873,8 @@ function getLiveAlertEvents(cy) {
     a.pubDate && (now - a.pubDate) < MAX_AGE &&
     a.primary &&                      // source identifiée
     (a.score || 0) >= 70 &&           // source de fiabilité suffisante
-    NIV_PAR_LEVEL[a.level]            // niveau de risque reconnu
+    NIV_PAR_LEVEL[a.level] &&         // niveau de risque reconnu
+    actuFaitLeNiveau(a)               // incident de sûreté réel (15/12/2026)
   );
 
   // Un article critique n'est retenu comme signal live que s'il est corroboré
@@ -24895,8 +24912,14 @@ function getLiveAlertEvents(cy) {
     if (estRecoupe(a)) return true;
     return corroboreParCandidat(a);
   });
+  // Les places comptées (MAX_LIVE_EVENTS_PAR_PAYS) vont d'abord aux faits qui
+  // pèsent (critique, élevé), puis au plus récent (15/12/2026). Triés par date
+  // seule, cinq modérés récents, de poids nul, occupaient les cinq places et
+  // effaçaient un critique publié trois heures plus tôt : mesuré sur le cumul
+  // de décembre, le Ghana restait à 0 point de collecte avec cinq manifestations
+  // élevées dans la fenêtre.
   return filtresParCorroboration
-    .sort((a,b) => (b.pubDate||0) - (a.pubDate||0))
+    .sort((a,b) => ((WEIGHT_PAR_LEVEL_LIVE[b.level]||0) - (WEIGHT_PAR_LEVEL_LIVE[a.level]||0)) || ((b.pubDate||0) - (a.pubDate||0)))
     .slice(0, MAX_LIVE_EVENTS_PAR_PAYS)
     .map(a => {
       const d = new Date(a.pubDate);
