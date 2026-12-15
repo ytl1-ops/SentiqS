@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-12T00:09:27.455Z",
+ "lu": "2026-12-15T00:08:28.497Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -980,10 +980,11 @@
   },
   "TD": {
    "statuts": [
-    "avoid_all_travel_to_parts"
+    "avoid_all_travel_to_parts",
+    "avoid_all_but_essential_travel_to_parts"
    ],
-   "revu": "2026-11-04T14:33:29Z",
-   "maj": "2026-11-04T14:33:29+00:00",
+   "revu": "2026-12-14T16:38:42Z",
+   "maj": "2026-12-14T16:38:42+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/chad",
    "temoins": [
     {
@@ -1155,7 +1156,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 51
+   "revuIlYaJ": 54
   },
   {
    "code": "KM",
@@ -1163,7 +1164,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 16
+   "revuIlYaJ": 19
   },
   {
    "code": "MG",
@@ -1171,15 +1172,23 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 25
+   "revuIlYaJ": 28
   },
   {
-   "code": "SZ",
+   "code": "MU",
    "niveau": "orange",
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 32
+   "revuIlYaJ": 18
+  },
+  {
+   "code": "MU",
+   "niveau": "orange",
+   "source": "Canada",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 41
   },
   {
    "code": "UG",
@@ -1187,7 +1196,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 35
+   "revuIlYaJ": 38
   }
  ]
 }
