@@ -3501,6 +3501,18 @@ html.force-mobile .vp-bande{padding:10px 12px;}
 html.force-mobile .vp-entete{flex-wrap:wrap;position:static !important;padding:12px !important;}
 html.force-mobile .vp-entete .vp-niv{order:3;flex-basis:100%;text-align:left !important;}
 
+/* ═══ BANDES D'OUTILS RÉTRACTABLES — 15/12/2026 (voir CLAUDE.md) ═══
+   Un seul bouton en tête de chaque module replie les bandes de filtres,
+   d'export et de statistiques (initBandes) : la lecture prend l'écran. */
+html.bandes-repliees [data-bande]{display:none !important}
+.bande-barre{display:flex;align-items:center;flex-shrink:0;padding:4px 14px;border-bottom:1px solid var(--bd);background:var(--w)}
+.bande-btn{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);color:var(--t);font-family:inherit;font-size:var(--fs-xs,11px);font-weight:700;letter-spacing:.04em;cursor:pointer}
+.bande-btn:hover{border-color:var(--sig)}
+.bande-btn:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.bande-btn .ti{font-size:14px}
+.bande-n{padding:1px 8px;border-radius:999px;background:var(--sig);color:var(--on-b);font-size:var(--fs-micro,10px);font-weight:800;letter-spacing:0}
+@media print{.bande-barre{display:none !important}}
+
 /* ═══ INDIGO ENCRE ET LUEUR — 10/12/2026 (voir CLAUDE.md) ═══
    Palette sombre indigo + champagne (l'or #E6BA6E tombait a un ecart de 6,7 du
    marron). Effets : tout est transform/opacity (compositeur), aucun JS, rien
@@ -31515,6 +31527,100 @@ updStats = function(){
     }
   }
 };
+
+// ═══ BANDES D'OUTILS RÉTRACTABLES — 15/12/2026 ═══
+// Demande de YORO : « augmentation de la vue des actu, bande horizontale à
+// rendre rétractable », puis « fait pareil pour tout module ». Sur téléphone,
+// barre de recherche, filtres, thèmes, importance, export et statistiques
+// occupaient 430 px avant la première actu (sur 844). Un seul réglage, le même
+// bouton en tête de chaque module : il replie ou déplie les bandes d'outils de
+// TOUS les modules. Replié par défaut (c'est la demande : la lecture d'abord), et
+// le choix de l'utilisateur est retenu (sentinel_bandes). Rien n'est retiré :
+// les éléments repliés gardent leur état, et le bouton dit combien de filtres
+// restent actifs, pour qu'un module filtré ne se lise pas comme un module calme
+// (le rappel des filtres du Flux, lui, reste toujours visible).
+// Les bandes sont désignées ici par sélecteur, pas dans le HTML : le balisage
+// des modules ne change pas.
+const BANDES_OUTILS = {
+  flux: ['#v-flux > .tlbr', '#v-flux > .imp-filtre', '#dlBarFlux', '#v-flux > .sstrip-hd', '#fluxSstrip'],
+  recherche: ['#v-recherche > div:first-child > .tlbr'],
+  analyse: ['#dlBarSynthese', '#ana-synthese > .tlbr'],
+  agenda: ['#dlBarAgenda', '#v-agenda .ag-flt', '#v-agenda .ag-wrap > .tlbr'],
+  rapports: ['#v-rapports .tlbr'],
+  alertes: [() => { const b = document.getElementById('alVueGrille'); return b && b.parentElement && b.parentElement.parentElement; }],
+  dashboard: ['#dashEntete'],
+};
+// Listes qui ne filtrent pas : signature, tri, période d'un PowerPoint.
+const BANDES_NON_FILTRES = '.idmod-sel,#sortSel,#rpPeriode';
+function bandesRepliees() {
+  let v = null;
+  try { v = localStorage.getItem('sentinel_bandes'); } catch (_) {}
+  if (v === 'replie') return true;
+  if (v === 'deplie') return false;
+  return true;
+}
+function filtresActifsModule(vue) {
+  if (vue === 'flux' && typeof filtresFluxActifs === 'function') return filtresFluxActifs().length;
+  let n = (typeof fCy !== 'undefined' && fCy && fCy !== 'all') ? 1 : 0;
+  document.querySelectorAll('#v-' + vue + ' [data-bande]').forEach(b => {
+    b.querySelectorAll('select').forEach(s => { if (!s.matches(BANDES_NON_FILTRES) && s.selectedIndex > 0) n++; });
+    b.querySelectorAll('input[type="text"],input[type="search"],input:not([type])').forEach(i => { if (String(i.value || '').trim()) n++; });
+    const af = b.querySelector('.af.on');
+    if (af && af !== b.querySelector('.af')) n++;
+  });
+  return n;
+}
+function majBandes() {
+  const replie = bandesRepliees();
+  document.documentElement.classList.toggle('bandes-repliees', replie);
+  // Sur téléphone, une barre d'export est précédée de son bouton « Exporter »
+  // (initMobileCollapsibles) : il se replie avec elle.
+  document.querySelectorAll('.dl-toolbar[data-bande]').forEach(b => { const t = b.previousElementSibling; if (t && t.classList.contains('mob-toggle')) t.setAttribute('data-bande', ''); });
+  const en = LANG === 'en';
+  document.querySelectorAll('.bande-btn').forEach(btn => {
+    const vue = btn.getAttribute('data-vue');
+    const n = filtresActifsModule(vue);
+    btn.setAttribute('aria-expanded', replie ? 'false' : 'true');
+    btn.setAttribute('aria-label', (en ? 'Filters and tools' : 'Filtres et outils') + (n ? ' (' + n + ')' : ''));
+    btn.title = replie ? (en ? 'Show filters and tools' : 'Afficher les filtres et outils') : (en ? 'Hide filters and tools to read more' : 'Masquer les filtres et outils pour agrandir la lecture');
+    btn.innerHTML = '<i class="ti ti-adjustments-horizontal" aria-hidden="true"></i><span>' + (en ? 'Filters and tools' : 'Filtres et outils') + '</span>'
+      + (n ? '<span class="bande-n">' + n + ' ' + (en ? (n > 1 ? 'active' : 'active') : (n > 1 ? 'actifs' : 'actif')) + '</span>' : '')
+      + '<i class="ti ti-chevron-' + (replie ? 'down' : 'up') + '" aria-hidden="true"></i>';
+  });
+}
+function basculerBandes() {
+  try { localStorage.setItem('sentinel_bandes', bandesRepliees() ? 'deplie' : 'replie'); } catch (_) {}
+  majBandes();
+}
+function initBandes() {
+  // Bandes communes : filtre pays (téléphone), bandeau « Cliquez sur
+  // Actualiser » (sa croix reste maîtresse quand la bande est dépliée) et
+  // notes d'aide en pied de module. Ni le Flash info ni la barre de collecte :
+  // ils disent ce qui se passe.
+  document.querySelectorAll('.compact-filters, .proxy-bar, .view-note').forEach(e => e.setAttribute('data-bande', ''));
+  Object.keys(BANDES_OUTILS).forEach(vue => {
+    const v = document.getElementById('v-' + vue);
+    if (!v) return;
+    let trouve = false;
+    BANDES_OUTILS[vue].forEach(sel => {
+      const els = typeof sel === 'function' ? [sel()].filter(Boolean) : [...document.querySelectorAll(sel)];
+      els.forEach(e => { e.setAttribute('data-bande', ''); trouve = true; });
+    });
+    if (!trouve || v.querySelector(':scope > .bande-barre')) return;
+    const barre = document.createElement('div');
+    barre.className = 'bande-barre';
+    barre.innerHTML = '<button type="button" class="bande-btn" data-vue="' + vue + '" aria-label="Filtres et outils" onclick="basculerBandes()"></button>';
+    v.insertBefore(barre, v.firstChild);
+  });
+  // Un filtre changé met le compte à jour, replié ou non.
+  let t = null;
+  const recompter = () => { clearTimeout(t); t = setTimeout(majBandes, 150); };
+  document.addEventListener('change', recompter, true);
+  document.addEventListener('input', recompter, true);
+  document.addEventListener('click', recompter, true);
+  majBandes();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBandes); else initBandes();
 
 // initMobileCollapsibles() : les blocs statistiques (.sstrip) et export
 // (.dl-toolbar) sont repliés par défaut sur mobile (voir CSS @media max-width:760px).
