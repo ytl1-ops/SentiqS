@@ -5797,3 +5797,34 @@ débordement à 390 px, accessibilité 0/0/0 en sombre et en clair.
 **Non repris des captures** : la carte avec rayon d'impact (pas de
 géolocalisation fiable des faits) et les niveaux par catégorie d'un pays
 (ce serait un nouveau calcul de niveau, à mesurer d'abord).
+
+---
+
+## La fiche pays en deux colonnes — 15/12/2026
+
+YORO : « regarde comment améliorer la fiche pays avec la capture » (fiche
+pays d'une plateforme de supervision). On en reprend l'ordre de lecture,
+jamais un texte ni une marque. `ouvrirVuePays` :
+
+- en-tête : « Niveau d'alerte du pays », badge « ROUGE — Niveau 5/5 » et une
+  échelle de cinq points aux couleurs de `NIV` (`echelleNiveauPays`), le
+  pays plein ; le score reste dessous. Sur téléphone, l'en-tête passe à la
+  ligne et n'est plus collant ;
+- bande « Thèmes actifs · dernières 36 h » (`themesActifsPays`) : un NOMBRE
+  d'actus par thème et l'importance la plus haute, cliquable vers le Flux
+  (`payscat:`). **Ce n'est pas un niveau par catégorie** : ce serait un
+  nouveau calcul, à mesurer d'abord ;
+- sommaire qui fait défiler sans toucher l'adresse (`allerSectionPays` :
+  `#contact`, `#collecteur…` sont des routes) ;
+- deux colonnes : analyse à gauche (briefing, chronologie, incidents, zones,
+  veille régionale, réseaux sociaux), « Dernières actus du pays » et agenda à
+  droite. Chaque section se replie (`<details>`), chaque actu se déplie
+  (résumé, survenance, « Ouvrir dans le Flux ») ;
+- les actus passent par `actusModules` (la fiche relisait tout `ALL`, actus
+  périmées comprises) et l'agenda par `agendaComplet()`, à venir seulement
+  (des entrées passées s'affichaient « planifié ») ;
+- accents rétablis dans les postures par niveau, traduites en anglais.
+
+Ne bougent pas : le niveau, le score, les exports. Mesuré (Chromium, faits
+de décembre, CI et Mali, 1 360 et 390 px) : 0 erreur JS, aucun débordement.
+`scripts/test/fiche-pays-deux-colonnes.test.js` (6).
