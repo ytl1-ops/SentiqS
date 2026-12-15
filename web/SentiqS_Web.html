@@ -2574,10 +2574,6 @@ tr[onclick][tabindex="0"]:focus-visible{outline:2px solid var(--b);outline-offse
 .sico{font-size:var(--fs-micro);width:24px;height:24px}
 .feed-estime{font-size:var(--fs-micro);font-weight:700;color:#1E2530;background:#D1D5DB;
   padding:1px var(--sp-2);border-radius:var(--r-sm);margin-left:var(--sp-2)}
-/* Puce « Reseaux sociaux » : etait en bleu #1DA1F2 sur #EFF6FF (2,9:1) avec un
-   style en ligne ; le bleu de texte suit le theme (jeton --bleu-txt). */
-.chip.chip-social{border-color:var(--bleu-txt);color:var(--bleu-txt);background:rgba(29,161,242,.08)}
-.chip.chip-social.on{background:rgba(29,161,242,.2)}
 .art.new-art::after,.art-ent.new-art::after{font-size:var(--fs-micro)}
 /* Barre d'outils du Flux : recherche / pays / tri / Actualiser sur une
    premiere ligne, les filtres sur la seconde (avant, « Actualiser » restait
@@ -4150,7 +4146,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
     </div>
     <div>
       <div class="logo-n">SentiqS</div>
-      <div class="logo-s" data-i18n="logo_sub">Veille multi-sources · Médias + Réseaux sociaux · 54 pays d'Afrique</div>
+      <div class="logo-s" data-i18n="logo_sub">Veille multi-sources · Médias et agences · 54 pays d'Afrique</div>
     </div>
   </div>
   <div class="tb-r">
@@ -4331,7 +4327,6 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           <span class="chip" onclick="setCat(this,&#39;politique&#39;)" role="button" tabindex="0">Politique</span>
           <span class="chip" onclick="setCat(this,&#39;economique&#39;)" role="button" tabindex="0">Économique</span>
           <span class="chip" onclick="setCat(this,&#39;divers&#39;)" role="button" tabindex="0">Faits divers</span>
-          <span class="chip chip-social" onclick="setSocialFilter(this)" role="button" tabindex="0"><i class="ti ti-social"></i>Réseaux sociaux</span>
           <span class="chip" onclick="setCat(this,&#39;valides&#39;)" role="button" tabindex="0"><i class="ti ti-user-check"></i><span data-i18n="chip_valides">Validés analyste</span></span>
         </div>
         <div class="geo-w">
@@ -4402,7 +4397,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
         <div class="ss" title="Sources isolees, non encore corroborees"><div class="sn" style="color:#7A5D00" id="stConfNV">0</div><div class="sl" data-i18n="lbl_non_ver">? Non ver.</div></div>
         <div class="ss" title="Sources dont le contenu contredit d&#39;autres sources"><div class="sn" id="stConfCon">0</div><div class="sl">⚡ Contrad.</div></div>
         <div class="ss"><div class="sn" style="color:#ffb84d" id="stNew">0</div><div class="sl" data-i18n="lbl_nouveaux">Nouveaux</div></div>
-        <div class="ss" title="Agences nationales, presse locale et reseaux sociaux ancres dans un pays precis"><div class="sn" style="color:#0B6E4F" id="stRegional">0</div><div class="sl" data-i18n="lbl_regional">Régional</div></div>
+        <div class="ss" title="Agences nationales et presse locale ancrees dans un pays precis"><div class="sn" style="color:#0B6E4F" id="stRegional">0</div><div class="sl" data-i18n="lbl_regional">Régional</div></div>
         <div class="ss"><div class="sn" style="color:var(--lg)" id="stUpd">--:--</div><div class="sl">MaJ</div></div>
       </div>
       <div class="feed" id="feed">
@@ -4767,7 +4762,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <strong>Score composite</strong> = (Nb incidents CRITIQUE × 4) + (Nb incidents ÉLEVÉ × 2) + (Nb incidents MODÉRÉ × 1) + bonus évènements agenda urgents.
             <br><strong>Seuils :</strong> Score ≥ 14 → ROUGE · Score 10-13 → MARRON · Score 6-9 → ORANGE · Score 2-5 → JAUNE · Score 0-1 → VERT.
             <br><strong>Facteurs aggravants :</strong> rupture accès humanitaire (+2), attaque capitale (+3), rupture diplomatique (+2), inondations actives (+1).
-            <br><strong>Sources :</strong> Flux RSS agences nationales, réseaux sociaux, ACLED, OCHA, ReliefWeb — actualisés à chaque collecte.
+            <br><strong>Sources :</strong> Flux RSS agences nationales, presse, ACLED, OCHA, ReliefWeb — actualisés à chaque collecte.
           </div>
         </div>
         </div>
@@ -6047,16 +6042,8 @@ const SRCS=[
  {id:'bceao_pub',n:'BCEAO — Publications officielles',col:'#003087',cy:'INT',sc:'regional',cat:'economique',score:92,url:'https://www.bceao.int/fr/publications',rss:'https://www.bceao.int/rss.xml',rss_method:'RSS natif'},
  {id:'festival_africa',n:'Agenda festivals et colloques Afrique',col:'#FF6B35',cy:'INT',sc:'regional',cat:'politique',score:65,url:'https://www.cityzeum.com/evenement/afrique',rss:'https://news.google.com/rss/search?q=festival+colloque+seminaire+Afrique+Ouest+2026&hl=fr&gl=SN&ceid=SN:fr',rss_method:'Google News RSS'},
 
- // ══ CANAUX TELEGRAM D'ALERTE SECURITAIRE VIA RSSHub ══════════════════════
- // Canaux publics uniquement — contenu accessible sans inscription
- {id:'tg_sahelinfo',n:'SahelInfo (Telegram canal public)',col:'#26A5E4',cy:'INT',sc:'regional',cat:'securite',score:70,url:'https://t.me/sahelinfo',rss:'https://rsshub.app/telegram/channel/sahelinfo',rss_method:'RSSHub/Telegram',note:'Canal de veille securitaire Sahel. Score modere : sources primaires non systematiquement identifiees.'},
- {id:'tg_afrique24',n:'Afrique 24 Info (Telegram)',col:'#26A5E4',cy:'INT',sc:'regional',cat:'securite',score:75,url:'https://t.me/afrique24info',rss:'https://rsshub.app/telegram/channel/afrique24info',rss_method:'RSSHub/Telegram'},
- {id:'tg_burkina_info',n:'Burkina Info (Telegram)',col:'#26A5E4',cy:'BF',sc:'national',cat:'securite',score:66,url:'https://t.me/burkinainfos',rss:'https://rsshub.app/telegram/channel/burkinainfos',rss_method:'RSSHub/Telegram'},
- {id:'tg_mali_actu',n:'Mali Actu (Telegram)',col:'#26A5E4',cy:'ML',sc:'national',cat:'securite',score:65,url:'https://t.me/maliactu_officiel',rss:'https://rsshub.app/telegram/channel/maliactu_officiel',rss_method:'RSSHub/Telegram'},
- {id:'tg_niger_direct',n:'Niger Direct (Telegram)',col:'#26A5E4',cy:'NE',sc:'national',cat:'securite',score:64,url:'https://t.me/nigerdirect',rss:'https://rsshub.app/telegram/channel/nigerdirect',rss_method:'RSSHub/Telegram'},
- {id:'tg_africa_news',n:'Africa News Network (Telegram)',col:'#26A5E4',cy:'INT',sc:'regional',cat:'securite',score:72,url:'https://t.me/africanewsnetwork',rss:'https://rsshub.app/telegram/channel/africanewsnetwork',rss_method:'RSSHub/Telegram'},
- {id:'tg_rdc_actualite',n:'RDC Actualite (Telegram)',col:'#26A5E4',cy:'CD',sc:'national',cat:'securite',score:67,url:'https://t.me/rdcactualite',rss:'https://rsshub.app/telegram/channel/rdcactualite',rss_method:'RSSHub/Telegram'},
- {id:'tg_soudaninfo',n:'Soudan Info (Telegram)',col:'#26A5E4',cy:'SD',sc:'national',cat:'securite',score:65,url:'https://t.me/soudaninfo',rss:'https://rsshub.app/telegram/channel/soudaninfo',rss_method:'RSSHub/Telegram'},
+ // Canaux Telegram (RSSHub) retirés le 15/12/2026 : instance publique morte,
+ // aucun article produit ; module réseaux sociaux retiré (voir CLAUDE.md).
  {id:'agp_ga',n:'AGP — Agence Gabonaise de Presse',col:'#3A75C4',cy:'GA',sc:'national',cat:'securite',score:70,url:'https://agpgabon.ga/',rss:'https://agpgabon.ga/feed/',rss_method:'RSS natif'},
  {id:'bopa_bw',n:'BOPA — Botswana Press Agency',col:'#75AADB',cy:'BW',sc:'national',cat:'securite',score:72,url:'https://dailynews.gov.bw/',rss:'https://news.google.com/rss/search?q=site:dailynews.gov.bw&hl=en&gl=BW&ceid=BW:en',rss_method:'Google News RSS'},
  // ── RÉSEAUX SOCIAUX / VILLES INTÉRIEURES ─────────────────────────────
@@ -6096,10 +6083,6 @@ const SRCS=[
  // Guinée — villes intérieures
  {id:'gn_nzerekore',n:'Nzérékoré/Forêt Guinée (GN)',col:'#7C3AED',cy:'GN',sc:'local',cat:'securite',score:60,url:'https://twitter.com/search?q=Nzerekore+Guinee',rss:'https://news.google.com/rss/search?q=Nzerekore+Guinee&hl=fr&gl=GN&ceid=GN:fr',rss_method:'Google News RSS'},
  {id:'gn_kankan',n:'Kankan/Haute Guinée (GN)',col:'#6D28D9',cy:'GN',sc:'local',cat:'securite',score:61,url:'https://twitter.com/search?q=Kankan+Guinee',rss:'https://news.google.com/rss/search?q=Kankan+Guinee&hl=fr&gl=GN&ceid=GN:fr',rss_method:'Google News RSS'},
- // Telegram — canaux d'alerte régionaux
- {id:'tg_mali_24',n:'Mali 24 (Telegram)',col:'#0EA5E9',cy:'ML',sc:'national',cat:'securite',score:67,url:'https://t.me/mali24news',rss:'https://rsshub.app/telegram/channel/mali24news',rss_method:'RSSHub/Telegram'},
- {id:'tg_niger_actu',n:'Niger Actu (Telegram)',col:'#0EA5E9',cy:'NE',sc:'national',cat:'securite',score:66,url:'https://t.me/nigeractu',rss:'https://rsshub.app/telegram/channel/nigeractu',rss_method:'RSSHub/Telegram'},
- {id:'tg_ci_breaking',n:'CI Breaking (Telegram)',col:'#0EA5E9',cy:'CI',sc:'national',cat:'securite',score:65,url:'https://t.me/cibreaking',rss:'https://rsshub.app/telegram/channel/cibreaking',rss_method:'RSSHub/Telegram'},
 // ── SOURCES PANAFRICAINES — Couverture complete du continent ─────────────
  // Afrique Centrale
  {id:'radio_ndeke_cf',n:'Radio Ndeke Luka (RCA)',col:'#003082',cy:'CF',sc:'national',cat:'securite',score:72,url:'https://www.radiondekeluka.org/',rss:'https://www.radiondekeluka.org/feed/',rss_method:'RSS natif'},
@@ -6902,7 +6885,7 @@ const I18N = {
     empty_aucun:'Aucun article ne correspond à ces critères.',
     empty_filtres:"Essayez d'élargir les filtres actifs.",
     empty_actualiser:'Cliquez sur Actualiser pour lancer la collecte des flux.',
-    logo_sub:"Veille multi-sources · Médias + Réseaux sociaux · 54 pays d'Afrique",
+    logo_sub:"Veille multi-sources · Médias et agences · 54 pays d'Afrique",
     live_pret:'Collecte...', version_nouvelle:'Une nouvelle version de SentiqS est en ligne', version_recharger:'Recharger', version_plus_tard:'Plus tard', donnees_maj:'Actus de {q}', donnees_maj_titre:'Actus mises à jour à {q} (il y a {a})', btn_actualiser:'Actualiser', btn_diagnostic:'Diagnostic', btn_aller_a:'Aller à…', btn_assistant:'Louis', btn_assistant_q:'Demander à Louis', louis_bulle:'Louis', btn_installer_app:'Installer l\'application', btn_hors_ligne:'Version hors ligne', hl_pas_de_collecte:'Version hors ligne : aucune collecte. Ouvrez l\'appli en ligne pour la veille en direct.', hl_reserve:'La version hors ligne est réservée aux forfaits payants.', hl_generation:'Préparation de la version hors ligne…', hl_pret:'Version hors ligne téléchargée. Ne la publiez pas : elle contient vos actus.', hl_echec:'Version hors ligne impossible pour le moment (réseau). Réessayez.', hl_depuis_fichier:'Ce fichier est déjà une version hors ligne.', btn_aller_pays:'Aller à un pays', btn_theme_sombre:'Sombre',
     menu_params:'Paramètres & Administration', menu_access:'Gestion des accès', menu_logout:'Se déconnecter',
     menu_reclam:'Nous contacter', menu_paiement:'Déclarer un paiement',
@@ -7060,7 +7043,7 @@ const I18N = {
     empty_aucun:'No articles match these criteria.',
     empty_filtres:'Try widening the active filters.',
     empty_actualiser:'Click Refresh to start collecting feeds.',
-    logo_sub:'Multi-source monitoring · Media + Social networks · 54 African countries',
+    logo_sub:'Multi-source monitoring · Media and agencies · 54 African countries',
     live_pret:'Collecting...', version_nouvelle:'A new version of SentiqS is online', version_recharger:'Reload', version_plus_tard:'Later', donnees_maj:'News as of {q}', donnees_maj_titre:'News updated at {q} ({a} ago)', btn_actualiser:'Refresh', btn_diagnostic:'Diagnostic', btn_aller_a:'Go to…', btn_assistant:'Louis', btn_assistant_q:'Ask Louis', louis_bulle:'Louis', btn_installer_app:'Install the app', btn_hors_ligne:'Offline version', hl_pas_de_collecte:'Offline version: no collection. Open the online app for live monitoring.', hl_reserve:'The offline version is reserved for paid plans.', hl_generation:'Preparing the offline version…', hl_pret:'Offline version downloaded. Do not publish it: it contains your news.', hl_echec:'Offline version unavailable right now (network). Try again.', hl_depuis_fichier:'This file is already an offline version.', btn_aller_pays:'Go to a country', btn_theme_sombre:'Dark',
     menu_params:'Settings & Administration', menu_access:'Access management', menu_logout:'Log out',
     menu_reclam:'Contact us', menu_paiement:'Declare a payment',
@@ -9189,10 +9172,10 @@ function rehydrateArticles(arts, opts) {
       a._srcRssMethod = src ? (src.rss_method || null) : null;
       a._srcRssUrl = src ? (src.rss || '') : '';
     }
-    if (a._isSocial !== undefined) return;
-    if (!src) { a._isSocial = false; return; }
-    const rm = src.rss_method || '';
-    a._isSocial = rm.includes('Twitter') || rm.includes('Telegram') || rm.includes('Facebook');
+    // Module réseaux sociaux retiré (15/12/2026) : aucun article n'est plus
+    // marqué social, y compris ceux d'un cache écrit avant ce jour.
+    a._isSocial = false;
+    if (!src) return;
     if (!a._srcBadge) a._srcBadge = srcTypeBadge(src);
   });
   rehydrateArticles.reste = _reste; rehydrateArticles.change = (rehydrateArticles.change || 0) + _change;
@@ -9346,7 +9329,7 @@ function parseJSON(d, src) {
       verified: false, fiable: src.score >= 80,
       crosses: [src.n],
       recos: [], flagged: false, fromRSS: true,
-      _srcBadge: badge, _isSocial: isSocial, _srcCy: src.cy,
+      _srcBadge: badge, _isSocial: false, _srcCy: src.cy,
       _srcRssMethod: src.rss_method || null, _srcRssUrl: src.rss || '',
       _media: _mediaJSON,
       _estAgenda: agendaType !== null, _agendaType: agendaType,
@@ -10382,9 +10365,7 @@ function balisesArticle(a) {
   }
 
   // ── Provenance ──
-  if (a._isSocial) {
-    balises.push({ label: 'Réseaux sociaux', icon: 'ti-message-circle-2', famille: 'source' });
-  } else if (a.sc === 'local' || a.sc === 'national') {
+  if (a.sc === 'local' || a.sc === 'national') {
     balises.push({ label: 'Médias locaux', icon: 'ti-news', famille: 'source' });
   }
   // #AgencesOfficielles : heuristique sur le nom de la source (institutions
@@ -12500,7 +12481,7 @@ function parseRSS(xml, src) {
       verified:false, fiable:src.score>=80, // voir parseRSS : verifie = recoupe
       crosses:[src.n],
       recos:[], flagged:false, fromRSS:true,
-      _srcBadge:badge, _isSocial:isSocial, _srcCy:src.cy,
+      _srcBadge:badge, _isSocial:false, _srcCy:src.cy,
       _srcRssMethod: src.rss_method || null, _srcRssUrl: src.rss || '',
       _media,
       _estAgenda: agendaType !== null, _agendaType: agendaType,
@@ -13108,7 +13089,6 @@ async function doCollect() {
   localStorage.setItem('sentinel_lastCollectTs', Date.now().toString());
   if (typeof attachConfidenceScores === 'function') attachConfidenceScores();
   if (typeof syncCYSLevels === 'function') syncCYSLevels();
-  if (typeof logSocialHistory === 'function') logSocialHistory();
   if (typeof saveAlertesState === 'function') saveAlertesState();
 
   document.getElementById('cbarFill').style.width='100%';
@@ -18137,24 +18117,6 @@ async function updSynthese() {
 
   // Actualites a traiter (< 12h), respecte le meme perimetre pays/zone que la synthese
   html += await renderPanelATraiter(fSyCy !== 'all' ? fSyCy : 'all', fSyZone !== 'all' ? fSyZone : 'all');
-
-  // ── Pouls reseaux sociaux du perimetre filtre ────────────────────────────
-  const socialPerimetre = perimetre.filter(a => a._isSocial);
-  if (socialPerimetre.length) {
-    let pos=0, neg=0;
-    socialPerimetre.forEach(a => { const s=computeSentiment(a.title+' '+(a.analysis||'')); if(s.label==='positif')pos++; else if(s.label==='negatif')neg++; });
-    const termes = extractTopTermes(socialPerimetre, 5);
-    const parPays = {};
-    socialPerimetre.forEach(a => { parPays[a.cy] = (parPays[a.cy]||0)+1; });
-    const topPays = Object.entries(parPays).sort((a,b)=>b[1]-a[1]).slice(0,3)
-      .map(([cy,n]) => (PAYS_INFO[cy]?PAYS_INFO[cy].flag+' '+PAYS_INFO[cy].name:cy)+' ('+n+')').join(' · ');
-    html += '<div class="sy-sec"><div class="sy-shd" style="background:#EEF2F7;color:#1E2530;"><i class="ti ti-social"></i>Pouls reseaux sociaux ('+socialPerimetre.length+' publications)</div>'+
-      '<div style="padding:10px 12px;font-size:11px;color:var(--t2);line-height:1.7;">'+
-      'Sentiment : <strong style="color:#15803D">'+pos+' positifs</strong> · <strong style="color:#8B1A1A">'+neg+' negatifs</strong> · <strong>'+(socialPerimetre.length-pos-neg)+' neutres</strong><br>'+
-      (termes.length ? 'Tendances : '+termes.map(t=>t.terme).join(', ')+'<br>' : '')+
-      (topPays ? 'Pays les plus actifs : '+topPays : '')+
-      '</div></div>';
-  }
 
   await preTraduireRapport(cats.flatMap(c => byCat[c.k].slice(0,4).flatMap(a => [a.title, a.analysis])));
 
@@ -24452,60 +24414,11 @@ function renderTraffic() {
 }
 
 
-// ── FILTRAGE PAR PLATEFORME SOCIALE ─────────────────────────────
-const DISABLED_PLATFORMS = new Set(); // Plateformes désactivées par l'user
-
-function toggleSocialPlatform(platform, enabled) {
-  if (enabled) DISABLED_PLATFORMS.delete(platform);
-  else         DISABLED_PLATFORMS.add(platform);
-  renderFeed();
-  updStats();
-}
-
-// Modifier getFiltered pour tenir compte des plateformes désactivées
-const _origGetFiltered = getFiltered;
-getFiltered = function() {
-  let arts = _origGetFiltered();
-  if (DISABLED_PLATFORMS.size > 0) {
-    arts = arts.filter(a => !a.platform || !DISABLED_PLATFORMS.has(a.platform));
-  }
-  return arts;
-};
-
-// Mettre à jour les compteurs de sources sociales après collecte
-function updateSocialCounts() {
-  const recent = actusModules(ALL);
-  ['twitter','telegram','youtube','reddit'].forEach(p => {
-    const el = document.getElementById('cnt-'+p);
-    if (el) {
-      const n = recent.filter(a => a.platform === p).length;
-      el.textContent = n || SRCS.filter(s => s.platform === p).length+' src';
-    }
-  });
-}
-
-
-let fSocial = false;
-function setSocialFilter(el) {
-  fSocial = !fSocial;
-  el.classList.toggle('on', fSocial);
-  renderFeed();
-}
-
-// Étendre getFiltered pour le filtre social
-// Bug corrige : filtrait sur a.platform, un champ qui n'existe sur AUCUN
-// article (jamais renseigne par parseRSS/parseJSON — reserve a un tout
-// autre usage, connexions_log web/mobile) — le filtre "Reseaux sociaux"
-// renvoyait donc systematiquement une liste vide. Le champ reellement
-// pose sur chaque article pour signaler une source Twitter/Telegram/
-// Facebook est _isSocial (voir parseRSS/parseJSON/rehydrateArticles).
-const _gf2 = getFiltered;
-getFiltered = function() {
-  let arts = _gf2();
-  if (fSocial) arts = arts.filter(a => !!a._isSocial);
-  return arts;
-};
-
+// Réseaux sociaux : module retiré le 15/12/2026 (YORO). Meta ne permet pas de
+// lire un fil, X exige une clé payante, les canaux Telegram passaient par une
+// instance RSSHub morte : le filtre « Réseaux sociaux » du Flux ne renvoyait
+// jamais rien. Pastille, filtre, sections et compteurs sont retirés ; le code
+// reste dans l'historique Git. Voir CLAUDE.md.
 
 
 
@@ -25996,8 +25909,6 @@ async function ouvrirVuePays(cy) {
   const zones = (typeof ZONES_RISQUE !== 'undefined' ? ZONES_RISQUE : [])
     .filter(z => z.cy === cy);
 
-  const social = (typeof getSocialSummary === 'function') ? getSocialSummary(cy) : null;
-
   // Traduction ACTIVE de tous les titres avant construction du panneau —
   // meme regle que partout ailleurs dans l'app.
   await preTraduireRapport([
@@ -26005,7 +25916,6 @@ async function ouvrirVuePays(cy) {
     ...regionaux.map(a => a.title),
     ...incidents.map(e => e.title),
     ...evenementsAgenda.map(e => e.title),
-    ...(social ? social.arts.slice(0,5).map(a => a.title) : []),
   ]);
 
   let overlay = document.getElementById('vuePaysOverlay');
@@ -26088,33 +25998,6 @@ async function ouvrirVuePays(cy) {
       <div style="font-size:10px;color:var(--t2);margin-top:2px;">${z.desc}</div>
     </div>`).join('') : '';
 
-  const htmlSocial = (social && social.arts.length) ? `
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-      <div style="flex:1;min-width:140px;padding:8px;background:var(--sf);border-radius:6px;">
-        <div style="font-size:9px;color:var(--lg);font-weight:700;text-transform:uppercase;margin-bottom:3px;">Viralite</div>
-        <span style="font-size:10px;font-weight:700;color:#fff;background:${BUZZ_NIV[social.buzz.niveau].col};padding:2px 8px;border-radius:4px;">${BUZZ_NIV[social.buzz.niveau].label}</span>
-      </div>
-      <div style="flex:1;min-width:140px;padding:8px;background:var(--sf);border-radius:6px;">
-        <div style="font-size:9px;color:var(--lg);font-weight:700;text-transform:uppercase;margin-bottom:3px;">Sentiment dominant</div>
-        <span style="font-size:13px;">${SENT_ICON[social.sentiment.dominant]}</span>
-        <span style="font-size:10px;font-weight:700;color:${SENT_COL[social.sentiment.dominant]};text-transform:uppercase;">${social.sentiment.dominant}</span>
-        <span style="font-size:9px;color:var(--lg);"> (${social.sentiment.pctPos}% pos · ${social.sentiment.pctNeg}% neg)</span>
-      </div>
-    </div>
-    <div id="socEvolBox-${cy}" style="margin-bottom:10px;"></div>
-    ${social.termes.length ? `<div style="margin-bottom:10px;">
-      <div style="font-size:9px;color:var(--lg);font-weight:700;text-transform:uppercase;margin-bottom:5px;">Tendances du moment</div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        ${social.termes.map(t=>`<span style="font-size:10px;font-weight:600;color:var(--b);background:var(--sf);padding:2px 8px;border-radius:10px;border:1px solid var(--bd);">${t.terme} · ${t.occurrences}</span>`).join('')}
-      </div>
-    </div>` : ''}
-    ${social.arts.slice(0,5).map(a => `
-    <div style="padding:6px 0;border-bottom:.5px solid var(--bd);cursor:pointer;" onclick="showDet('${a.id}');document.getElementById('vuePaysOverlay').remove();switchView('flux',document.querySelector('.ntab[onclick*=flux]'));">
-      <div style="font-size:11px;font-weight:600;color:var(--t);line-height:1.4;" id="vps-${a.id}">${escHtml(L(a.title))}</div>
-      <div style="font-size:9px;color:var(--lg);margin-top:2px;">${a._srcBadge?a._srcBadge.label:'Reseau social'} · ${a.time||''}</div>
-    </div>`).join('')}
-  ` : '';
-
   overlay.innerHTML = `
     <div style="background:var(--w);width:100%;height:100%;max-width:none;max-height:none;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4);">
       <div class="vp-entete" style="background:var(--w);color:var(--t);border-bottom:1px solid var(--bd);padding:16px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2;">
@@ -26152,7 +26035,6 @@ async function ouvrirVuePays(cy) {
         ${section('Incidents et alertes sûreté', 'ti-shield-exclamation', incidents.length, htmlIncidents + htmlFacteurs, 'incidents')}
         ${section('Zones à risque cartographiées', 'ti-map-2', zones.length, htmlZones, 'zones')}
         ${section('Veille régionale', 'ti-map-pin', regionaux.length, htmlRegio)}
-        ${section('Réseaux sociaux', 'ti-social', social?social.arts.length:0, htmlSocial)}
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
           <button onclick="document.getElementById('vuePaysOverlay').remove();afficherAlerteCartePleinEcran('${cy}')" style="flex:1;min-width:160px;padding:9px;background:var(--b);border:none;border-radius:6px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">
             <i class="ti ti-shield-exclamation"></i> Detail complet Alertes
@@ -26194,28 +26076,6 @@ async function ouvrirVuePays(cy) {
        const box = document.getElementById('fcdoBox-' + cy);
        if (box) box.innerHTML = '<div style="font-size:11px;color:var(--lg);">Avis officiel FCDO indisponible pour le moment.</div>';
      });
-     
-
-  // ── Evolution 24h/7j/30j — remplissage asynchrone (lecture IndexedDB) ────
-  if (social && social.arts.length && typeof getSocialEvolution === 'function') {
-    getSocialEvolution(cy).then(evol => {
-      const box = document.getElementById('socEvolBox-'+cy);
-      if (!box) return;
-      if (!evol.total) {
-        box.innerHTML = `<div style="padding:8px;background:var(--sf);border-radius:6px;font-size:10px;color:var(--lg);font-style:italic;">Historique en cours de constitution. L'evolution 24h / 7j / 30j apparaitra au fil des prochaines collectes.</div>`;
-        return;
-      }
-      const somme = (liste) => liste.reduce((s,x)=>s+(x.count||0),0);
-      box.innerHTML = `<div style="padding:8px;background:var(--sf);border-radius:6px;">
-        <div style="font-size:9px;color:var(--lg);font-weight:700;text-transform:uppercase;margin-bottom:5px;">Evolution du volume</div>
-        <div style="display:flex;gap:14px;font-size:10px;color:var(--t2);">
-          <span>24h : <strong style="color:var(--t)">${somme(evol.h24)}</strong> publications</span>
-          <span>7j : <strong style="color:var(--t)">${somme(evol.j7)}</strong> publications</span>
-          <span>30j : <strong style="color:var(--t)">${somme(evol.j30)}</strong> publications</span>
-        </div>
-      </div>`;
-    }).catch(()=>{});
-  }
 }
 
 function goToAlerteIncident(cy) {
@@ -26435,7 +26295,7 @@ async function recalcAlertes(opts) {
   const now = new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   const upd = document.getElementById('alerteLastUpdate');
   const nbLive = scores.reduce((s,x) => s + x.events.filter(e=>e.live).length, 0);
-  if (upd) upd.textContent = `Recalcule le ${now} UTC — ${ALERTE_EVENTS.length} incidents verifies` + (nbLive ? ` + ${nbLive} signaux live (agences/reseaux sociaux)` : '') + ` — Mesures de protection actualisees automatiquement selon le niveau`;
+  if (upd) upd.textContent = `Recalcule le ${now} UTC — ${ALERTE_EVENTS.length} incidents verifies` + (nbLive ? ` + ${nbLive} signaux live (agences et presse)` : '') + ` — Mesures de protection actualisees automatiquement selon le niveau`;
 
   // Persistance des niveaux actifs
   if (typeof saveAlertesState === 'function') saveAlertesState();
@@ -27975,7 +27835,7 @@ const RAPPORT_EN_MOTIFS = [
   [/^(\d+) articles collectés · Filtre anti-hallucination actif · Sources : (\d+) flux RSS$/, '$1 articles collected · Anti-hallucination filter active · Sources: $2 RSS feeds'],
   [/^Aucun article disponible pour ce périmètre sur la période\.$/, 'No article available for this scope over the period.'],
   [/^Rapport opérationnel — (.+)$/, 'Operational report — $1'],
-  [/^(\d+) sources \((\d+) médias \+ (\d+) réseaux sociaux\) · filtre anti-hallucination <(.+?) · (\d+) articles analysés$/, '$1 sources ($2 media + $3 social networks) · anti-hallucination filter <$4 · $5 articles analysed'],
+  [/^(\d+) sources · filtre anti-hallucination <(.+?) · (\d+) articles analysés$/, '$1 sources · anti-hallucination filter <$2 · $3 articles analysed'],
   [/^(\d+) pays · (\d+) art\.$/, '$1 countries · $2 art.'],
   [/^(\d+) thèmes? détectés? simultanément dans au moins 2 pays sur la période <(.+?) — une dynamique régionale qu'une lecture pays par pays ne révèle pas isolément\.$/, '$1 theme(s) detected simultaneously in at least 2 countries over the period <$2 — a regional dynamic that a country-by-country reading does not reveal on its own.'],
   [/^(\d+) publications analysées \((.*)\) — (\d+) positives, (\d+) négatives, (\d+) neutres\.$/, '$1 publications analysed ($2) — $3 positive, $4 negative, $5 neutral.'],
@@ -28515,7 +28375,6 @@ function updateDLCounts(){
   }
   const el2=document.getElementById('dlSyntheseDate');
   if(el2) el2.textContent='Données du '+nowStr();
-  updateSocialCounts();
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -29849,8 +29708,8 @@ async function genererModeEmploiPDF() {
 
     b.y = H-280;
     const introTxt = LANG==='en'
-      ? "SentiqS continuously cross-references hundreds of African media and social sources (54 countries) to turn media noise into actionable security decisions — real-time, with a strict anti-hallucination filter (no article older than '+libelleFenetreCourt()+' shown as current news)."
-      : "SentiqS croise en continu des centaines de sources africaines (médias et réseaux sociaux) sur 54 pays pour transformer le bruit médiatique en décisions de sûreté exploitables — en temps réel, avec un filtre anti-hallucination strict (aucune actu de plus de "+libelleFenetreCourt()+" affichée comme actualité du jour).";
+      ? "SentiqS continuously cross-references hundreds of African media and agency sources (54 countries) to turn media noise into actionable security decisions — real-time, with a strict anti-hallucination filter (no article older than '+libelleFenetreCourt()+' shown as current news)."
+      : "SentiqS croise en continu des centaines de sources africaines (presse, agences, institutions) sur 54 pays pour transformer le bruit médiatique en décisions de sûreté exploitables — en temps réel, avec un filtre anti-hallucination strict (aucune actu de plus de "+libelleFenetreCourt()+" affichée comme actualité du jour).";
     b.wrap(introTxt, 10.5, fontReg, W-M*2).forEach(line => { b.page.drawText(line, {x:M,y:b.y,size:10.5,font:fontReg,color:INK}); b.y -= 15.5; });
     b.y -= 14;
 
@@ -29899,7 +29758,7 @@ async function genererModeEmploiPDF() {
       b.page.drawLine({start:{x:x2,y:y2},end:{x:x2-4,y:y2-4},thickness:1,color:BLUE});
     };
     const rowW = W - M*2;
-    drawBox(M, schemaTop, rowW, boxH, LANG==='en' ? 'RSS sources + social networks — 484+ sources, 54 African countries' : 'Sources RSS + réseaux sociaux — 484+ sources, 54 pays africains', NAVY, rgb(1,1,1));
+    drawBox(M, schemaTop, rowW, boxH, LANG==='en' ? 'RSS sources (press, agencies, institutions), 54 African countries' : 'Sources RSS (presse, agences, institutions), 54 pays africains', NAVY, rgb(1,1,1));
     arrow(M+rowW/2, schemaTop-boxH, M+rowW/2, schemaTop-boxH-16);
     drawBox(M, schemaTop-boxH-16-boxH, rowW, boxH, LANG==='en' ? 'Automatic collection <'+libelleFenetreCourt()+' — anti-hallucination filter' : 'Collecte automatique <'+libelleFenetreCourt()+' — filtre anti-hallucination', BLUE, rgb(1,1,1));
     arrow(M+rowW/2, schemaTop-2*boxH-16, M+rowW/2, schemaTop-2*boxH-32);
@@ -30023,8 +29882,6 @@ async function exportPDF(type) {
     const dateStr = fmtDateLongueRapport(new Date());
     const titre = rl('titres_rapport')[type] || (LANG==='en'?'Report':'Rapport');
 
-    const nbSrcsMediaPDF = SRCS.filter(s => !(s.rss_method||'').match(/Twitter|Telegram|Facebook/)).length;
-    const nbSrcsSocialesPDF = SRCS.length - nbSrcsMediaPDF;
     b.footerPerimetre = perimetre;
     b.footerDate = fmtDateCourteRapport(new Date());
     b.emetteur = emetteurRapport(type);
@@ -30356,17 +30213,17 @@ async function exportPDF(type) {
     else if (type === 'sources') {
       const CAP_SOURCES = 60;
       const srcs = getExportSources().slice().sort((x,y)=>(y.score||0)-(x.score||0));
-      const nbMediaS = srcs.filter(s => !(s.rss_method||'').match(/Twitter|Telegram|Facebook/)).length;
-      const nbSocialS = srcs.length - nbMediaS;
+      const nbAlerteS = srcs.filter(s => peutAlerter(s, SEUIL_SOURCE_ALERTE)).length;
+      const nbPaysS = new Set(srcs.map(s => s.cy).filter(c => c && c !== 'INT')).size;
       const avgFiabS = srcs.length ? Math.round(srcs.reduce((s2,x)=>s2+(x.score||0),0)/srcs.length) : 0;
       b.bulletinHeader(titre, dateGenStr, creneauStr,
         (LANG==='en'
-          ? srcs.length+' sources tracked for this scope, media and social networks combined.'
-          : srcs.length+' sources suivies pour ce périmètre, médias et réseaux sociaux confondus.'));
+          ? srcs.length+' sources tracked for this scope.'
+          : srcs.length+' sources suivies pour ce périmètre.'));
       b.statsGrid([
         { value: srcs.length,   label: LANG==='en'?'Sources':'Sources',            color: rgb(0.051,0.106,0.161) },
-        { value: nbMediaS,      label: LANG==='en'?'Media':'Médias',               color: rgb(0.106,0.373,0.659) },
-        { value: nbSocialS,     label: LANG==='en'?'Social networks':'Réseaux sociaux', color: rgb(0.059,0.310,0.165) },
+        { value: nbAlerteS,     label: LANG==='en'?'Can raise an alert':'Capables d\'alerter', color: rgb(0.106,0.373,0.659) },
+        { value: nbPaysS,       label: LANG==='en'?'Countries':'Pays',             color: rgb(0.059,0.310,0.165) },
         { value: avgFiabS+'%',  label: LANG==='en'?'Avg. reliability':'Fiabilité moy.', color: rgb(0.545,0.102,0.102) },
       ]);
       b.bulletinSection(LANG==='en'?'Sources Matrix':'Matrice des Sources');
@@ -30741,8 +30598,6 @@ function _buildRapportSyntheseHTMLBrut(arts) {
   // PowerPoint/_apPageWrap : voir identiteRapportW dans exportWord.
   const _synthEmetteur = emetteurRapport('synthese');
 
-  const nbSrcsMedia = SRCS.filter(s => !(s.rss_method||'').match(/Twitter|Telegram|Facebook/)).length;
-  const nbSrcsSociales = SRCS.length - nbSrcsMedia;
   const nbCritiques = arts.filter(a => a.level==='crit').length;
   const nbPaysCouverts = new Set(arts.filter(a => a.cy && a.cy!=='INT').map(a => a.cy)).size;
   const nbSrcActifs = new Set(arts.map(a => a.primary)).size;
@@ -30792,7 +30647,7 @@ function _buildRapportSyntheseHTMLBrut(arts) {
     + logoMarqueHtml(64)
     + '<h1 style="font-family:\'Source Serif 4\',serif;font-weight:800;font-size:40px;letter-spacing:0.01em;color:#16233A;margin:0 0 8px;">'+_apEsc(_synthEmetteur)+'</h1>'
     + '<div style="font-family:\'IBM Plex Sans\',sans-serif;font-weight:600;font-size:16px;color:#0B1A27;margin-bottom:14px;">Analyse sécuritaire opérationnelle</div>'
-    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;color:#6B7280;">'+SRCS.length+' sources ('+nbSrcsMedia+' médias + '+nbSrcsSociales+' réseaux sociaux) &nbsp;·&nbsp; filtre anti-hallucination &lt;'+libelleFenetreCourt()+' &nbsp;·&nbsp; '+arts.length+' articles analysés</div>'
+    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;color:#6B7280;">'+SRCS.length+' sources &nbsp;·&nbsp; filtre anti-hallucination &lt;'+libelleFenetreCourt()+' &nbsp;·&nbsp; '+arts.length+' articles analysés</div>'
     + '</div>'
 
     + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 30px;border-top:1px solid #D1D9E0;border-bottom:1px solid #D1D9E0;padding:18px 0;">'
@@ -31061,8 +30916,6 @@ async function exportWord(type){
     // Sommaire/TOC) qui ne correspondait plus au gabarit de référence.
     const perimetreW = libellePerimetreRapport();
     const titreRapportW = rl('titres_rapport')[type] || (LANG==='en'?'Report':'Rapport');
-    const nbSrcsMedia = SRCS.filter(s => !(s.rss_method||'').match(/Twitter|Telegram|Facebook/)).length;
-    const nbSrcsSociales = SRCS.length - nbSrcsMedia;
     const nbSrcActifsW = new Set(arts.map(a=>a.primary)).size;
     const nbCritiquesW = arts.filter(a=>a.level==='crit').length;
     const nbPaysCouvertsW = new Set(arts.filter(a=>a.cy && a.cy!=='INT').map(a=>a.cy)).size;
@@ -31111,16 +30964,16 @@ async function exportWord(type){
       ];
     } else if (type==='sources') {
       const srcsMastW = getExportSources();
-      const nbMediaMastW = srcsMastW.filter(s=>!(s.rss_method||'').match(/Twitter|Telegram|Facebook/)).length;
-      const nbSocialMastW = srcsMastW.length - nbMediaMastW;
+      const nbAlerteMastW = srcsMastW.filter(s=>peutAlerter(s, SEUIL_SOURCE_ALERTE)).length;
+      const nbPaysMastW = new Set(srcsMastW.map(s=>s.cy).filter(c=>c && c!=='INT')).size;
       const avgFiabMastW = srcsMastW.length ? Math.round(srcsMastW.reduce((s2,x)=>s2+(x.score||0),0)/srcsMastW.length) : 0;
       syntheseTxtW = LANG==='en'
-        ? srcsMastW.length+' sources tracked for this scope, media and social networks combined.'
-        : srcsMastW.length+' sources suivies pour ce périmètre, médias et réseaux sociaux confondus.';
+        ? srcsMastW.length+' sources tracked for this scope.'
+        : srcsMastW.length+' sources suivies pour ce périmètre.';
       statsItemsW = [
         {val:srcsMastW.length, label:LANG==='en'?'Sources':'Sources', color:'0D1B2A'},
-        {val:nbMediaMastW, label:LANG==='en'?'Media':'Médias', color:'1B5FA8'},
-        {val:nbSocialMastW, label:LANG==='en'?'Social networks':'Réseaux sociaux', color:'0F4F2A'},
+        {val:nbAlerteMastW, label:LANG==='en'?'Can raise an alert':'Capables d\'alerter', color:'1B5FA8'},
+        {val:nbPaysMastW, label:LANG==='en'?'Countries':'Pays', color:'0F4F2A'},
         {val:avgFiabMastW+'%', label:LANG==='en'?'Avg. reliability':'Fiabilité moy.', color:'8B1A1A'},
       ];
     }

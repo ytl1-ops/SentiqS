@@ -42,7 +42,6 @@ const MODULES = [
   ['Tableau de bord', 'async function renderDashboard() {', '\nfunction '],
   ['Synthèse', 'function updSynthese', 'const crit=perimetre'],
   ['Recherche', 'function buildRecherche', "if (inScope('historique')"],
-  ['Réseaux sociaux', 'function updateSocialCounts', '\n}\n'],
   ['Chronologie des alertes', 'function renderAlerteChronologie', '\n}\n'],
   ['Rapports', 'function getExportData(){', '\n}'],
   ['Compteur régional', 'function compteurRegional() {', '\n}'],
