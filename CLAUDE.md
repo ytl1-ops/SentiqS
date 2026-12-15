@@ -5861,3 +5861,37 @@ diplomatie), Nigeria marron → rouge le 10/12 (Plateau, Kogi : enlèvement de
 25 élèves). `scripts/test/actus-niveau-surete.test.js` (6, vus échouer sur
 main). Limite : règle de mots ; un titre qui ne nomme pas l'incident (« La
 tension monte à Uvira ») ne compte pas.
+
+---
+
+## Le thème d'une actu : l'égalité départagée par le corps — 15/12/2026
+
+YORO, capture à l'appui : « L'intelligence stratégique au secours de
+l'économie camerounaise » sortait sous le filtre Humanitaire. « Relie chaque
+actu à son thème », pour toutes les actus. Cause : dans `categorieActu`, un
+mot de titre par thème (« secours », « économie ») et l'**ordre fixe**
+(sécurité, politique, humanitaire, divers, économique) tranchait. Sur les
+9 436 faits d'octobre à décembre, **1 325 titres étaient à égalité**.
+
+- **Égalité : le corps départage**, sauf si la sécurité en fait partie
+  (mesuré : le corps d'un enlèvement d'opposant parle de politique, l'incident
+  doit rester en Sécurité). Un drame de migrants reste humanitaire ; l'éducation
+  ne gagne jamais une égalité (une grève d'enseignants reste sociale). L'ordre
+  fixe ne joue plus qu'en dernier recours.
+- **Figures retirées du thème** (`CAT_SECURITE_COMPOSEE`) : « au secours de »,
+  « Conseil de sécurité » (politique), « insécurité alimentaire »
+  (humanitaire), « sécurité aérienne / maritime » (transport).
+- **Lexique du thème seulement** : « urgence » et « déplacement » ne décident
+  plus (formes humanitaires gardées : situation d'urgence, plan d'urgence et de
+  résilience, personnes déplacées) ; « interpellé » compte, « interpelle le
+  président » non ; FDLR, Wazalendo, Shebab, disparition forcée, « brûlé vif »
+  en sécurité ; cyclones et intempéries en humanitaire ; « cantines » scolaires
+  seulement. `CK_HUM` (qui pèse sur le niveau) n'est pas touché.
+
+Mesure (cumuls, vraie `classify`) : **271 actus changent de thème, aucun
+niveau d'actu ni de pays ne bouge** (`compteDansNiveau` identique sur les
+9 436). Humanitaire 1 345 → 1 287, Économique 724 → 812. Liste relue :
+`/mnt/project-files/themes-15-12/changements-themes.md` (hors dépôt). Les
+cumuls sont reclassés par le job ; le Flux se recalcule après déploiement
+(`signatureCode`). `scripts/test/theme-actus.test.js` (6, 4 vus échouer sur
+`main`, 2 gardes).
