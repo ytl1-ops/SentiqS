@@ -5755,3 +5755,45 @@ ne monte**, tous relus (Barreau de Guinée, Chahana Takiou, « Mali Propre Mon
 Combat »…). Les « combats » au pluriel, « tombés au combat », « avions de
 combat », « poursuivre le combat » gardent leur poids.
 `scripts/test/combat-figure.test.js` (2, vus échouer sur l'ancien code).
+
+---
+
+## La veille du moment et l'importance du Flux — 15/12/2026
+
+YORO : « inspire-toi de ces présentations pour améliorer l'application »,
+avec cinq captures d'une plateforme tierce de supervision sûreté. On en
+reprend l'**ordre de lecture**, jamais un texte, un logo ou une marque.
+
+**Tableau de bord** (`veilleDashboard`, juste après `resumeDashboard`) :
+quatre cartes, toutes lues dans ce qui existe déjà.
+
+- *Dernières actus critiques et élevées* : `actusModules`, six au plus,
+  heure · pays · importance · titre, un clic ouvre l'actu.
+- *Panorama 24 h / 7 j* : lu dans les **cumuls du mois** (`faits-AAAA-MM.json`,
+  mois courant et précédent), pas dans `ALL` ni `HISTORIQUE` : ils sont les
+  mêmes sur tous les appareils, donc l'écart « vs période précédente » ne
+  mesure pas ce que l'appareil a gardé. **Sans couverture complète de la
+  période précédente, aucun écart n'est affiché** (`panoramaVeille`,
+  `nPrec: null`). Importance (critiques et élevées → Flux filtré) et régions
+  de l'UA (`REGIONS_TABLEAU`, un test l'aligne sur `presentation-perimetre.js`),
+  un clic sur une région liste ses pays.
+- *Évolution des niveaux pays* : `serie.json` telle quelle
+  (`evolutionNiveaux`), « Niveau N/5 » avec le glyphe, et la mention qu'une
+  baisse peut tenir à une revue du socle.
+- *Événements à anticiper* : `agendaComplet()`, 30 jours, six au plus.
+
+**Flux** : « Critique » et « Élevé » quittent la rangée des thèmes ; une
+rangée « Importance » (Toutes, Critique, Élevée, Modérée, Stable, `fImp`) se
+combine avec le thème, le pays et la recherche. Une ligne (`#fluxRecap`) dit
+ce qui filtre (« Pays : Mali ET Importance : Élevée ») avec « Réinitialiser
+les filtres ». `filtrerFluxPar('crit'|'high')` pose l'importance ; tout autre
+renvoi la remet à « Toutes », pour ne pas laisser un filtre invisible.
+
+Ne bougent pas : le niveau d'alerte, les exports (aucun générateur ne lit ces
+fonctions ni `fImp`, un test l'exige), l'indice de confiance (absent du bloc).
+Mesuré (Chromium, 415 actus de décembre, horloge figée) : 0 erreur JS, aucun
+débordement à 390 px, accessibilité 0/0/0 en sombre et en clair.
+`scripts/test/veille-moment.test.js` (9, vus échouer sur l'ancien code).
+**Non repris des captures** : la carte avec rayon d'impact (pas de
+géolocalisation fiable des faits) et les niveaux par catégorie d'un pays
+(ce serait un nouveau calcul de niveau, à mesurer d'abord).

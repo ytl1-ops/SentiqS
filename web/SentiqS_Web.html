@@ -3394,6 +3394,68 @@ html.force-mobile .al-score{font-size:26px}
 html.force-mobile .dash-resume{grid-template-columns:1fr;padding:12px;}
 html.force-mobile .dash-resume .dr-n{font-size:28px;}
 
+/* ═══ VEILLE DU MOMENT ET FILTRES DU FLUX — 15/12/2026 (voir CLAUDE.md) ═══
+   Ordre de lecture repris d'une plateforme de supervision (captures de YORO) :
+   faits graves, panorama 24 h / 7 j, évolution des niveaux, à anticiper.
+   Aucune couleur de gravité écrite ici : jetons et classes de niveau existantes. */
+.vm{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;margin-bottom:10px;}
+.vm-carte{background:var(--w);border:1px solid var(--bd);border-radius:9px;padding:12px 14px;min-width:0;}
+.vm-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.vm-hd h3{font-family:var(--font-serif);font-size:15px;font-weight:600;color:var(--t);margin:0;display:flex;align-items:center;gap:7px;}
+.vm-hd h3 .ti{color:var(--sig);font-size:16px;}
+.vm-lien{margin-left:auto;font-size:12px;font-weight:600;color:var(--t);cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:24px;}
+.vm-lien:hover{text-decoration:underline;}
+.vm-ligne{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);align-items:center;gap:4px 10px;padding:7px 4px;border-top:1px solid var(--bd);font-size:12px;color:var(--t);cursor:pointer;min-height:32px;}
+.vm-ligne:hover{background:var(--sf);}
+.vm-date{font-family:var(--font-mono,'Roboto Mono',monospace);font-size:11px;color:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.vm-pays{font-weight:700;white-space:nowrap;}
+.vm-pays em{display:block;font-style:normal;font-weight:400;font-size:11px;color:var(--t2);}
+.vm-imp{font-size:var(--fs-micro,10px);white-space:nowrap;}
+.vm-titre{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vm-evo{grid-template-columns:minmax(0,1fr) auto auto;}
+.vm-ag{grid-template-columns:auto auto minmax(0,1fr);}
+.vm-crans{display:inline-flex;align-items:center;gap:6px;color:var(--t2);}
+.vm-cran{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid;border-radius:4px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;}
+.vm-sens{font-size:11px;font-weight:600;color:var(--t2);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;}
+.vm-pers{margin-left:auto;display:inline-flex;border:1px solid var(--bd);border-radius:6px;overflow:hidden;}
+.vm-per{background:transparent;border:0;padding:4px 11px;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;min-height:26px;}
+.vm-per.on{background:var(--b);color:var(--on-b,#fff);}
+.vm-totaux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.vm-total{border:1px solid var(--bd);border-radius:7px;padding:8px 10px;}
+.vm-total b{font-family:var(--font-serif);font-size:26px;line-height:1;font-weight:600;color:var(--t);font-variant-numeric:tabular-nums;}
+.vm-total span{display:block;font-size:11px;color:var(--t2);margin-top:3px;}
+.vm-total .vm-ecart{font-weight:600;color:var(--t);}
+.vm-tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;}
+.vm-tuile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 9px;border-radius:6px;font-size:11px;font-weight:600;min-height:44px;}
+.vm-tuile[data-filtre]{cursor:pointer;}
+.vm-tuile b{font-size:20px;line-height:1;font-variant-numeric:tabular-nums;}
+.vm-regions,.vm-region-pays{display:flex;flex-wrap:wrap;gap:6px;}
+.vm-region,.vm-region-pays span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--bd);border-radius:999px;font-size:12px;color:var(--t);cursor:pointer;min-height:26px;}
+.vm-region b,.vm-region-pays b{font-variant-numeric:tabular-nums;}
+.vm-region.on{border-color:var(--sig);box-shadow:inset 0 0 0 1px var(--sig);}
+.vm-region-pays{margin-top:6px;padding:8px;background:var(--sf);border-radius:7px;}
+.vm-region-pays em{font-size:12px;color:var(--t2);}
+.vm-leg{font-size:11px;color:var(--t2);margin:6px 0;}
+.vm-vide{font-size:12px;color:var(--t2);margin:6px 0;}
+.imp-filtre{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 14px 0;}
+.imp-lib{font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.06em;margin-right:2px;}
+.imp-p{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border:1px solid var(--bd);border-radius:999px;font-size:12px;font-weight:600;color:var(--t);cursor:pointer;min-height:26px;background:transparent;}
+.imp-p.on{border-color:var(--sig);box-shadow:inset 0 0 0 1px var(--sig);background:var(--sf);}
+.imp-pt{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.flux-recap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 14px;font-size:12px;color:var(--t2);border-bottom:1px solid var(--bd);}
+.flux-recap[hidden]{display:none;}
+.flux-recap b{color:var(--t);font-weight:700;}
+.flux-recap button{margin-left:auto;background:transparent;border:0;color:var(--t);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:24px;}
+.flux-recap button:hover{text-decoration:underline;}
+@media (max-width:980px){html:not(.force-web) .vm{grid-template-columns:1fr;}}
+html.force-mobile .vm{grid-template-columns:1fr;}
+@media (max-width:760px){html:not(.force-web) .vm-ligne{grid-template-columns:auto minmax(0,1fr);}html:not(.force-web) .vm-ligne .vm-titre{grid-column:1/-1;white-space:normal;}html:not(.force-web) .vm-evo{grid-template-columns:minmax(0,1fr) auto;}html:not(.force-web) .vm-evo .vm-sens{grid-column:1/-1;}html:not(.force-web) .imp-filtre{padding:6px 10px 0;}}
+html.force-mobile .vm-ligne{grid-template-columns:auto minmax(0,1fr);}
+html.force-mobile .vm-ligne .vm-titre{grid-column:1/-1;white-space:normal;}
+html.force-mobile .vm-evo{grid-template-columns:minmax(0,1fr) auto;}
+html.force-mobile .vm-evo .vm-sens{grid-column:1/-1;}
+html.force-mobile .imp-filtre{padding:6px 10px 0;}
+
 /* ═══ INDIGO ENCRE ET LUEUR — 10/12/2026 (voir CLAUDE.md) ═══
    Palette sombre indigo + champagne (l'or #E6BA6E tombait a un ecart de 6,7 du
    marron). Effets : tout est transform/opacity (compositeur), aucun JS, rien
@@ -4219,8 +4281,6 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
         <div class="chips">
           <span class="chip on chip-pastille" id="chipPastille" style="display:none" onclick="effacerPastille()" role="button" tabindex="0" title="Retirer ce filtre"><span></span><i class="ti ti-x" aria-hidden="true"></i></span>
           <span class="chip on" onclick="setCat(this,&#39;all&#39;)" data-i18n="chip_tout" role="button" tabindex="0">Tout</span>
-          <span class="chip rc" onclick="setCat(this,&#39;crit&#39;)" role="button" tabindex="0"><i class="ti ti-alert-triangle"></i><span data-i18n="chip_critique">Critique</span></span>
-          <span class="chip" onclick="setCat(this,&#39;high&#39;)" role="button" tabindex="0"><i class="ti ti-alert-circle"></i><span data-i18n="chip_eleve">Eleve</span></span>
           <span class="chip" onclick="setCat(this,&#39;securite&#39;)" data-i18n="chip_securite" role="button" tabindex="0">Securite</span>
           <span class="chip" onclick="setCat(this,&#39;humanitaire&#39;)" role="button" tabindex="0">Humanitaire</span>
           <span class="chip" onclick="setCat(this,&#39;politique&#39;)" role="button" tabindex="0">Politique</span>
@@ -4256,6 +4316,18 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           <i class="ti ti-user-check"></i> <span data-i18n="btn_a_valider">À valider</span> <span id="btnValidationN" class="val-compte">0</span>
         </button>
       </div>
+      <!-- Importance des actus et rappel des filtres (15/12/2026) : l'importance
+           se combine avec le thème, le pays et la recherche ; le rappel dit ce
+           qui filtre le Flux, avec un bouton pour tout retirer. -->
+      <div class="imp-filtre" role="group" aria-label="Importance des actus">
+        <span class="imp-lib" data-i18n="imp_lib">Importance</span>
+        <button type="button" class="imp-p on" data-imp="all" aria-pressed="true" onclick="setImp(&#39;all&#39;)"><span data-i18n="imp_toutes">Toutes</span></button>
+        <button type="button" class="imp-p" data-imp="crit" aria-pressed="false" onclick="setImp(&#39;crit&#39;)"><i class="imp-pt" style="background:var(--r)" aria-hidden="true"></i><span data-i18n="imp_crit">Critique</span></button>
+        <button type="button" class="imp-p" data-imp="high" aria-pressed="false" onclick="setImp(&#39;high&#39;)"><i class="imp-pt" style="background:var(--a)" aria-hidden="true"></i><span data-i18n="imp_high">Élevée</span></button>
+        <button type="button" class="imp-p" data-imp="mod" aria-pressed="false" onclick="setImp(&#39;mod&#39;)"><i class="imp-pt" style="background:var(--b)" aria-hidden="true"></i><span data-i18n="imp_mod">Modérée</span></button>
+        <button type="button" class="imp-p" data-imp="ok" aria-pressed="false" onclick="setImp(&#39;ok&#39;)"><i class="imp-pt" style="background:var(--g)" aria-hidden="true"></i><span data-i18n="imp_ok">Stable</span></button>
+      </div>
+      <div class="flux-recap" id="fluxRecap" role="status" hidden></div>
 
       <!-- Barre DL Flux -->
       <div class="dl-toolbar" id="dlBarFlux">
@@ -6696,6 +6768,7 @@ const I18N = {
     btn_tous_pays:'Tous pays',
     btn_a_valider:'À valider',
     chip_valides:'Validés analyste',
+    imp_lib:'Importance', imp_toutes:'Toutes', imp_crit:'Critique', imp_high:'Élevée', imp_mod:'Modérée', imp_ok:'Stable',
     opt_profil_tous:'Tous profils',
     opt_profil_surete:'Vue Sûreté',
     opt_profil_finance:'Vue Finance',
@@ -6853,6 +6926,7 @@ const I18N = {
     btn_tous_pays:'All countries',
     btn_a_valider:'To validate',
     chip_valides:'Analyst-validated',
+    imp_lib:'Importance', imp_toutes:'All', imp_crit:'Critical', imp_high:'High', imp_mod:'Moderate', imp_ok:'Stable',
     opt_profil_tous:'All profiles',
     opt_profil_surete:'Security view',
     opt_profil_finance:'Finance view',
@@ -8732,6 +8806,8 @@ function recordSrcFail(srcId, reason) {
 let fCat='all', fCy='all', fSc='all', fGeo='all', fAg='all';
 // Filtre pose par une pastille de carte (theme, ville) : voir actionPastille().
 let fPastille = null;
+// Importance des actus (15/12/2026) : se combine avec fCat (thème).
+let fImp = 'all';
 const CATS_FILTRABLES = ['securite', 'humanitaire', 'politique', 'economique', 'divers'];
 
 // ── DETECTION DU MEILLEUR SERVICE DE COLLECTE ───────────────────────────────
@@ -14949,6 +15025,7 @@ function getFiltered() {
   // négatif. Un meeting attaqué est d'abord une attaque.
   const q=document.getElementById('artQ').value.toLowerCase();
   if(q) a=a.filter(x=>x.title.toLowerCase().includes(q)||x.analysis.toLowerCase().includes(q));
+  if(fImp!=='all') a=a.filter(x=>x.level===fImp);
   if(fCat==='crit') a=a.filter(x=>x.level==='crit');
   else if(fCat==='high') a=a.filter(x=>x.level==='high');
   else if(fCat==='valides') a=a.filter(x=>{ const v=typeof validationDe==='function'&&validationDe(x); return !!v&&v.decision==='confirme'; });
@@ -16259,10 +16336,11 @@ document.addEventListener('keydown', ev => {
 
 function fluxSignatureFiltres() {
   const g = id => { const e = document.getElementById(id); return e ? e.value : ''; };
-  return [fCat, fCy, fGeo, fSc, fPastille ? fPastille.k + ':' + fPastille.v : '', g('artQ'), g('sortSel')].join('|');
+  return [fCat, fImp, fCy, fGeo, fSc, fPastille ? fPastille.k + ':' + fPastille.v : '', g('artQ'), g('sortSel')].join('|');
 }
 async function renderFeed() {
   const _monGen = ++_renderFeedGen;
+  if (typeof majRecapFiltres === 'function') majRecapFiltres();
   _visuelOgpDemandes = 0;
   const artsTous = getFiltered();
   // Actus masquées parce que pas encore traduites (19/11/2026) : on le dit,
@@ -17417,6 +17495,199 @@ function panoramaDashboard(scores, artsActifs, couleurNiv) {
       '<div class="pano-carte"><h3>' + (en ? 'Most exposed countries' : 'Pays les plus exposés') + '</h3><p class="pano-leg">' + (en ? 'Risk score 0-100, top 8' : 'Score de risque 0-100, huit premiers') + '</p><div class="pano-barres">' + classement + '</div><p class="pano-src">' + (en ? 'Source: SentiqS alert score.' : 'Source : score d\'alerte SentiqS.') + '</p></div>' +
     '</div></section>';
 }
+// ═══ VEILLE DU MOMENT — 15/12/2026 ═══════════════════════════════════════════
+// Demande de YORO : « inspire-toi de ces présentations pour améliorer
+// l'application », avec les captures d'une plateforme de supervision sûreté.
+// On en reprend l'ORDRE DE LECTURE, jamais un texte, un logo ou une marque :
+// d'abord les derniers faits graves, puis un panorama 24 h / 7 jours avec
+// l'écart à la période précédente, puis les changements de niveau des pays,
+// puis ce qui est à anticiper. Rien n'est recalculé à côté :
+//  - derniers faits : la règle commune des modules (actusModules) ;
+//  - panorama : les cumuls du mois écrits par le job (faits au-dessus du
+//    normal, les 54 pays). Ils sont les mêmes sur tous les appareils, donc
+//    l'écart d'une période à l'autre ne dépend pas de ce que l'appareil a
+//    gardé en mémoire. Sans couverture de la période précédente, pas d'écart ;
+//  - évolution : l'archive quotidienne des niveaux (serie.json), lue telle
+//    quelle. Une baisse peut tenir à une revue du socle : c'est écrit ;
+//  - à anticiper : agendaComplet(), la même liste que le module Agenda.
+// Le niveau d'alerte n'est ni lu autrement ni modifié ici, et aucun document
+// exporté ne passe par ces fonctions.
+const REGIONS_TABLEAU = [
+  { id: 'ouest', fr: 'Afrique de l\'Ouest', en: 'West Africa', pays: ['BJ', 'BF', 'CV', 'CI', 'GM', 'GH', 'GN', 'GW', 'LR', 'ML', 'NE', 'NG', 'SN', 'SL', 'TG'] },
+  { id: 'nord', fr: 'Afrique du Nord', en: 'North Africa', pays: ['DZ', 'EG', 'LY', 'MR', 'MA', 'TN'] },
+  { id: 'est', fr: 'Afrique de l\'Est', en: 'East Africa', pays: ['KM', 'DJ', 'ER', 'ET', 'KE', 'MG', 'MU', 'RW', 'SC', 'SO', 'SS', 'SD', 'TZ', 'UG'] },
+  { id: 'centrale', fr: 'Afrique centrale', en: 'Central Africa', pays: ['BI', 'CM', 'CF', 'TD', 'CG', 'CD', 'GQ', 'GA', 'ST'] },
+  { id: 'australe', fr: 'Afrique australe', en: 'Southern Africa', pays: ['AO', 'BW', 'SZ', 'LS', 'MW', 'MZ', 'NA', 'ZA', 'ZM', 'ZW'] },
+];
+const VEILLE_PERIODES = { '24h': 86400000, '7j': 7 * 86400000 };
+let _veillePeriode = '24h', _veilleFaits = null, _veilleRegion = null;
+function regionDuPays(cy) { const r = REGIONS_TABLEAU.find(x => x.pays.indexOf(cy) >= 0); return r ? r.id : null; }
+// Faits du cumul (au-dessus du normal), une adresse une fois, sport et culture
+// écartés comme dans la Présentation 1.
+function faitsVeilleDepuisCumuls(cumuls) {
+  const vus = new Set(), out = [];
+  (cumuls || []).forEach(c => {
+    if (!c || !c.pays) return;
+    Object.keys(c.pays).forEach(cy => {
+      if (!PAYS_INFO[cy] || cy === 'INT') return;
+      (c.pays[cy] || []).forEach(f => {
+        const ms = Number(f.publieMs) || 0;
+        if (!ms || !(f.niveau === 'crit' || f.niveau === 'high' || f.niveau === 'mod')) return;
+        if (f.cat === 'sport' || f.cat === 'culture') return;
+        const cle = f.url || (cy + '|' + f.titre);
+        if (vus.has(cle)) return; vus.add(cle);
+        out.push({ cy, niveau: f.niveau, ms });
+      });
+    });
+  });
+  return out;
+}
+function panoramaVeille(faits, periode, maintenant) {
+  const d = VEILLE_PERIODES[periode] || VEILLE_PERIODES['24h'];
+  const fin = maintenant, debut = fin - d, debutPrec = debut - d;
+  const dans = faits.filter(f => f.ms > debut && f.ms <= fin);
+  const prec = faits.filter(f => f.ms > debutPrec && f.ms <= debut);
+  // La période précédente n'est comparable que si les cumuls la couvrent en
+  // entier : sinon un écart « +40 » ne mesurerait que le début du relevé.
+  const plusAncien = faits.reduce((m, f) => Math.min(m, f.ms), Infinity);
+  const couvert = plusAncien <= debutPrec + 3600000;
+  const pays = l => new Set(l.map(f => f.cy)).size;
+  const parImp = { crit: 0, high: 0, mod: 0 };
+  dans.forEach(f => { parImp[f.niveau]++; });
+  const parRegion = REGIONS_TABLEAU.map(r => {
+    const l = dans.filter(f => r.pays.indexOf(f.cy) >= 0);
+    const parPays = {};
+    l.forEach(f => { parPays[f.cy] = (parPays[f.cy] || 0) + 1; });
+    return { id: r.id, n: l.length, parPays };
+  });
+  return { n: dans.length, pays: pays(dans), nPrec: couvert ? prec.length : null, paysPrec: couvert ? pays(prec) : null, parImp, parRegion };
+}
+// Changements de niveau lus dans l'archive : un changement par pays et par
+// jour, les plus récents d'abord.
+function evolutionNiveaux(serie, max) {
+  const out = [];
+  if (!serie || !serie.pays) return out;
+  Object.keys(serie.pays).forEach(cy => {
+    const l = (serie.pays[cy] || []).filter(e => e && e[0] && NIV[e[1]]).slice().sort((a, b) => a[0] < b[0] ? -1 : 1);
+    for (let i = 1; i < l.length; i++) {
+      if (l[i][1] !== l[i - 1][1]) out.push({ cy, jour: l[i][0], de: l[i - 1][1], a: l[i][1], hausse: NIV[l[i][1]].f > NIV[l[i - 1][1]].f });
+    }
+  });
+  return out.sort((x, y) => x.jour < y.jour ? 1 : x.jour > y.jour ? -1 : x.cy.localeCompare(y.cy)).slice(0, max || 6);
+}
+function codePaysLibre(cy) {
+  if (!cy) return null;
+  if (PAYS_INFO[cy]) return cy;
+  const n = sansAccentsVeille(cy);
+  return Object.keys(PAYS_INFO).find(k => sansAccentsVeille(PAYS_INFO[k].name) === n) || null;
+}
+function sansAccentsVeille(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+function _veilleDate(ms, avecHeure) {
+  const en = LANG === 'en';
+  try {
+    const d = new Date(ms);
+    const j = d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { day: '2-digit', month: '2-digit' });
+    return avecHeure ? j + ' · ' + d.toLocaleTimeString(en ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) : j;
+  } catch (_) { return ''; }
+}
+function dernieresActusGraves(arts, max) {
+  return (arts || []).filter(a => a && !a.flagged && (a.level === 'crit' || a.level === 'high'))
+    .slice().sort((x, y) => (y.pubDate || 0) - (x.pubDate || 0)).slice(0, max || 6);
+}
+// Le bloc, rendu tout de suite avec ce qui est déjà en mémoire ; le panorama
+// et l'agenda arrivent ensuite (remplirVeilleMoment).
+function veilleDashboard(artsActifs, couleurNiv) {
+  const en = LANG === 'en';
+  const graves = dernieresActusGraves(artsActifs, 6);
+  const lignes = graves.length ? graves.map(a => {
+    const p = infoPays(a.cy), l = lp(a.level);
+    return '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))" title="' + (en ? 'Open this news item' : 'Ouvrir cette actu') + '">'
+      + '<span class="vm-date">' + _veilleDate(a.pubDate || 0, true) + '</span>'
+      + '<span class="vm-pays">' + (p.flag || '') + ' ' + escHtml(p.name) + '</span>'
+      + '<span class="rtag ' + l[0] + ' vm-imp">' + (en ? ({ crit: 'Critical', high: 'High' })[a.level] : ({ crit: 'Critique', high: 'Élevée' })[a.level]) + '</span>'
+      + '<span class="vm-titre">' + escHtml(L(a.title)) + '</span></div>';
+  }).join('') : '<p class="vm-vide">' + (en ? 'No critical or high news in the last ' : 'Aucune actu critique ou élevée sur les dernières ') + libelleFenetre() + '.</p>';
+
+  const evo = evolutionNiveaux(typeof HISTORIQUE_SERIE !== 'undefined' ? HISTORIQUE_SERIE : null, 6);
+  const fmtJ = j => { try { return new Date(j + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (_) { return j; } };
+  const cran = k => '<span class="vm-cran" style="border-color:' + couleurNiv(k) + ';color:' + couleurNiv(k) + '" title="' + escHtml(NIV[k].label) + '">' + glypheNiveau(NIV[k]) + (Math.round(NIV[k].f / 25) + 1) + '/5</span>';
+  const evoHtml = evo.length ? evo.map(e => {
+    const p = infoPays(e.cy);
+    return '<div class="vm-ligne vm-evo" data-filtre="pays:' + e.cy + '" role="button" tabindex="0" title="' + (en ? 'Open the country sheet' : 'Ouvrir la fiche du pays') + '">'
+      + '<span class="vm-pays">' + (p.flag || '') + ' ' + escHtml(p.name) + '<em>' + fmtJ(e.jour) + '</em></span>'
+      + '<span class="vm-crans">' + cran(e.de) + '<i class="ti ti-arrow-right" aria-hidden="true"></i>' + cran(e.a) + '</span>'
+      + '<span class="vm-sens"><i class="ti ti-arrow-' + (e.hausse ? 'up' : 'down') + '" aria-hidden="true"></i>' + (e.hausse ? (en ? 'Deterioration' : 'Dégradation') : (en ? 'Improvement' : 'Amélioration')) + '</span></div>';
+  }).join('') : '<p class="vm-vide">' + (en ? 'The archive shows no change of level yet.' : 'L\'archive ne montre encore aucun changement de niveau.') + '</p>';
+
+  const bouton = (p, lib) => '<button type="button" class="vm-per' + (_veillePeriode === p ? ' on' : '') + '" aria-pressed="' + (_veillePeriode === p) + '" onclick="setVeillePeriode(\'' + p + '\')">' + lib + '</button>';
+  return '<section class="vm" aria-label="' + (en ? 'Current watch' : 'Veille du moment') + '">'
+    + '<div class="vm-carte vm-graves"><div class="vm-hd"><h3><i class="ti ti-alert-triangle" aria-hidden="true"></i>' + (en ? 'Latest critical and high news' : 'Dernières actus critiques et élevées') + '</h3><span class="vm-lien" data-filtre="niveau:crit" role="button" tabindex="0">' + (en ? 'Open the Feed' : 'Ouvrir le Flux') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div>' + lignes + '</div>'
+    + '<div class="vm-carte"><div class="vm-hd"><h3><i class="ti ti-chart-bar" aria-hidden="true"></i>' + (en ? 'Overview of facts' : 'Panorama des faits') + '</h3><span class="vm-pers" role="group" aria-label="' + (en ? 'Period' : 'Période') + '">' + bouton('24h', en ? '24 h' : '24 h') + bouton('7j', en ? '7 days' : '7 j') + '</span></div><div id="veillePano"><p class="vm-vide">' + (en ? 'Loading the monthly record…' : 'Lecture du relevé du mois…') + '</p></div></div>'
+    + '<div class="vm-carte"><div class="vm-hd"><h3><i class="ti ti-trending-up" aria-hidden="true"></i>' + (en ? 'Changes in country levels' : 'Évolution des niveaux pays') + '</h3></div><p class="vm-leg">' + (en ? 'Daily level archive. A fall can come from a review of verified incidents, not only from the ground.' : 'Archive quotidienne des niveaux. Une baisse peut tenir à une revue du socle, pas seulement au terrain.') + '</p>' + evoHtml + '</div>'
+    + '<div class="vm-carte"><div class="vm-hd"><h3><i class="ti ti-calendar-event" aria-hidden="true"></i>' + (en ? 'Events to anticipate' : 'Événements à anticiper') + '</h3><span class="vm-lien" role="button" tabindex="0" onclick="switchView(\'agenda\',document.querySelector(\'.ntab[data-view=agenda]\'))">' + (en ? 'Open the Agenda' : 'Ouvrir l\'agenda') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div><div id="veilleAgenda"><p class="vm-vide">' + (en ? 'Reading the agenda…' : 'Lecture de l\'agenda…') + '</p></div></div>'
+    + '</section>';
+}
+function panoramaVeilleHtml(p) {
+  const en = LANG === 'en';
+  const ecart = (n, prec) => prec === null ? '' : '<span class="vm-ecart">' + (n - prec >= 0 ? '+' : '−') + Math.abs(n - prec) + (en ? ' vs previous ' : ' vs période précédente') + (en ? (_veillePeriode === '7j' ? '7 days' : '24 h') : '') + '</span>';
+  const tuile = (k, lib) => '<span class="vm-tuile rtag ' + lp(k)[0] + '"' + (k === 'mod' ? '' : ' data-filtre="niveau:' + k + '" role="button" tabindex="0" title="' + (en ? 'Open the Feed at this importance (last ' : 'Ouvrir le Flux à cette importance (dernières ') + libelleFenetre() + ')"') + '><b>' + p.parImp[k] + '</b>' + lib + '</span>';
+  const regions = p.parRegion.map(r => {
+    const meta = REGIONS_TABLEAU.find(x => x.id === r.id);
+    return '<span class="vm-region' + (_veilleRegion === r.id ? ' on' : '') + '" role="button" tabindex="0" aria-expanded="' + (_veilleRegion === r.id) + '" onclick="setVeilleRegion(\'' + r.id + '\')">' + escHtml(en ? meta.en : meta.fr) + ' <b>' + r.n + '</b></span>';
+  }).join('');
+  const choisie = _veilleRegion && p.parRegion.find(r => r.id === _veilleRegion);
+  const detail = choisie ? '<div class="vm-region-pays">' + (Object.keys(choisie.parPays).length
+    ? Object.keys(choisie.parPays).sort((a, b) => choisie.parPays[b] - choisie.parPays[a]).map(cy => '<span data-filtre="pays:' + cy + '" role="button" tabindex="0">' + (infoPays(cy).flag || '') + ' ' + escHtml(infoPays(cy).name) + ' <b>' + choisie.parPays[cy] + '</b></span>').join('')
+    : '<em>' + (en ? 'No fact in this region over the period.' : 'Aucun fait dans cette région sur la période.') + '</em>') + '</div>' : '';
+  return '<div class="vm-totaux"><div class="vm-total"><b>' + p.n + '</b><span>' + (en ? 'facts above normal' : 'faits au-dessus du normal') + '</span>' + ecart(p.n, p.nPrec) + '</div>'
+    + '<div class="vm-total"><b>' + p.pays + '</b><span>' + (en ? 'countries / 54' : 'pays / 54') + '</span>' + ecart(p.pays, p.paysPrec) + '</div></div>'
+    + '<div class="vm-tuiles">' + tuile('crit', en ? 'Critical' : 'Critiques') + tuile('high', en ? 'High' : 'Élevées') + tuile('mod', en ? 'Moderate' : 'Modérées') + '</div>'
+    + '<p class="vm-leg">' + (en ? 'By region (click to list its countries)' : 'Par région (un clic liste ses pays)') + '</p><div class="vm-regions">' + regions + '</div>' + detail
+    + '<p class="vm-leg">' + (en ? 'Source: monthly record of facts, all 54 countries.' : 'Source : relevé mensuel des faits, 54 pays.') + (p.nPrec === null ? (en ? ' No comparison: the record does not cover the previous period yet.' : ' Pas de comparaison : le relevé ne couvre pas encore la période précédente.') : '') + '</p>';
+}
+function rendreVeillePanorama() {
+  const hote = document.getElementById('veillePano');
+  if (!hote) return;
+  if (!_veilleFaits || !_veilleFaits.length) { hote.innerHTML = '<p class="vm-vide">' + (LANG === 'en' ? 'The monthly record is not available on this device.' : 'Le relevé du mois n\'est pas disponible sur cet appareil.') + '</p>'; return; }
+  hote.innerHTML = panoramaVeilleHtml(panoramaVeille(_veilleFaits, _veillePeriode, Date.now()));
+}
+function setVeillePeriode(p) {
+  _veillePeriode = VEILLE_PERIODES[p] ? p : '24h';
+  document.querySelectorAll('.vm-per').forEach(b => { const on = (b.getAttribute('onclick') || '').indexOf("'" + _veillePeriode + "'") >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  rendreVeillePanorama();
+}
+function setVeilleRegion(id) { _veilleRegion = _veilleRegion === id ? null : id; rendreVeillePanorama(); }
+function moisVeille(maintenant) {
+  const d = new Date(maintenant), cle = x => x.getUTCFullYear() + '-' + String(x.getUTCMonth() + 1).padStart(2, '0');
+  return [cle(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 15))), cle(d)];
+}
+async function remplirVeilleMoment() {
+  if (typeof estHorsLigne === 'function' && estHorsLigne()) { _veilleFaits = []; rendreVeillePanorama(); }
+  else {
+    try { _veilleFaits = faitsVeilleDepuisCumuls(await Promise.all(moisVeille(Date.now()).map(_asCumulMois))); }
+    catch (_) { _veilleFaits = []; }
+    rendreVeillePanorama();
+  }
+  const hote = document.getElementById('veilleAgenda');
+  if (!hote) return;
+  const en = LANG === 'en';
+  let liste = [];
+  try { liste = await agendaComplet(); } catch (_) { liste = []; }
+  const auj = new Date(); auj.setHours(0, 0, 0, 0);
+  const debut = auj.getTime(), fin = debut + 30 * 86400000;
+  const aVenir = (liste || []).filter(e => e && e.status !== 'acheve')
+    .map(e => ({ e, ts: _agendaTs(e) })).filter(x => x.ts >= debut && x.ts <= fin)
+    .sort((a, b) => a.ts - b.ts).slice(0, 6);
+  const h2 = document.getElementById('veilleAgenda');
+  if (!h2) return;
+  h2.innerHTML = aVenir.length ? aVenir.map(({ e, ts }) => {
+    const code = codePaysLibre(e.cy), p = code ? infoPays(code) : null;
+    return '<div class="vm-ligne vm-ag" role="button" tabindex="0" onclick="switchView(\'agenda\',document.querySelector(\'.ntab[data-view=agenda]\'))" title="' + (en ? 'Open the Agenda' : 'Ouvrir l\'agenda') + '">'
+      + '<span class="vm-date">' + _veilleDate(ts, false) + '</span>'
+      + '<span class="vm-pays">' + (p ? (p.flag || '') + ' ' + escHtml(p.name) : escHtml(e.cy || '')) + '</span>'
+      + '<span class="vm-titre">' + escHtml(e.title || '') + '</span></div>';
+  }).join('') : '<p class="vm-vide">' + (en ? 'Nothing planned in the next 30 days.' : 'Rien d\'annoncé sur les 30 prochains jours.') + '</p>';
+}
 // Dessine la trajectoire dans #panoCourbe : deux traits sur un seul axe (même
 // unité : un nombre de pays), un repère et une bulle au survol.
 function dessinerCourbePano(couleurNiv) {
@@ -17725,6 +17996,8 @@ const cartogramme = () => {
   requestAnimationFrame(() => {
     el.innerHTML = `
       ${resumeDashboard(scores, enTension.slice().sort((a,b)=>b.score-a.score), nbCrit, nbHigh, k => scoreColor({key:k}))}
+      <!-- Veille du moment (15/12/2026) : derniers faits graves, panorama, évolution, à anticiper -->
+      ${veilleDashboard(artsActifs, k => scoreColor({key:k}))}
       <!-- KPI globaux -->
       <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:10px;">
         ${kpiCard(artsActifs.length,'Articles actifs','var(--t)','ti-file-text','articles')}
@@ -17759,6 +18032,7 @@ const cartogramme = () => {
       ${zoneCard('🟢 SITUATION NORMALE — Vert', vert, cv('--g','#0F4F2A'), 'vert')}
     `;
     dessinerCourbePano(k => scoreColor({key:k}));
+    remplirVeilleMoment();
   });
 }
 
@@ -18715,6 +18989,53 @@ function toggleLP(force) {
 }
 function setCat(el,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');fCat=c;if(c==='all')fPastille=null;majChipPastille();renderFeed();}
 
+// ═══ IMPORTANCE ET RAPPEL DES FILTRES DU FLUX — 15/12/2026 ═══
+// Repris des captures de YORO : l'importance a sa propre rangée de pastilles
+// (elle était mêlée aux thèmes, donc « Critique » et « Politique » ne se
+// combinaient pas), et une ligne dit ce qui filtre le Flux (« Pays : … ET
+// Importance : … ») avec « Réinitialiser les filtres ». Un Flux filtré qui
+// paraît calme ne doit pas se lire comme un continent calme.
+const IMP_LIB = { crit: ['Critique', 'Critical'], high: ['Élevée', 'High'], mod: ['Modérée', 'Moderate'], ok: ['Stable', 'Stable'] };
+function majImp(v) {
+  fImp = IMP_LIB[v] ? v : 'all';
+  document.querySelectorAll('.imp-p').forEach(b => { const on = b.getAttribute('data-imp') === fImp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+}
+function setImp(v) { majImp(fImp === v ? 'all' : v); renderFeed(); }
+function filtresFluxActifs() {
+  const en = LANG === 'en', out = [];
+  const cy = (fCy && fCy !== 'all') ? fCy : null;
+  if (cy) out.push([en ? 'Country' : 'Pays', ((typeof PAYS_EN !== 'undefined' && en && PAYS_EN[cy]) || (PAYS_INFO[cy] || {}).name || cy)]);
+  if (fImp !== 'all') out.push([en ? 'Importance' : 'Importance', IMP_LIB[fImp][en ? 1 : 0]]);
+  if (fCat !== 'all') {
+    const chip = [...document.querySelectorAll('#v-flux .chip')].find(c => (c.getAttribute('onclick') || '').includes("'" + fCat + "'"));
+    out.push([en ? 'Theme' : 'Thème', chip ? chip.textContent.trim() : fCat]);
+  }
+  if (fPastille) out.push([en ? 'Tag' : 'Repère', fPastille.lib]);
+  const prof = (document.getElementById('profilSel') || {}).value || 'tous';
+  if (prof !== 'tous') { const o = document.querySelector('#profilSel option[value="' + prof + '"]'); out.push([en ? 'View' : 'Vue', o ? o.textContent.trim() : prof]); }
+  const q = ((document.getElementById('artQ') || {}).value || '').trim();
+  if (q) out.push([en ? 'Search' : 'Recherche', '« ' + q + ' »']);
+  return out;
+}
+function majRecapFiltres() {
+  const el = document.getElementById('fluxRecap');
+  if (!el) return;
+  const f = filtresFluxActifs(), en = LANG === 'en';
+  if (!f.length) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = '<span>' + f.map(x => escHtml(x[0]) + ' : <b>' + escHtml(x[1]) + '</b>').join(en ? ' AND ' : ' ET ') + '</span>'
+    + '<button type="button" onclick="reinitialiserFiltresFlux()"><i class="ti ti-rotate" aria-hidden="true"></i>' + (en ? 'Reset filters' : 'Réinitialiser les filtres') + '</button>';
+}
+function reinitialiserFiltresFlux() {
+  const q = document.getElementById('artQ'); if (q) q.value = '';
+  const prof = document.getElementById('profilSel'); if (prof) prof.value = 'tous';
+  majImp('all');
+  if (fCy !== 'all' && typeof applyGlobalCountryFilter === 'function') applyGlobalCountryFilter('all');
+  fPastille = null;
+  const tout = [...document.querySelectorAll('#v-flux .chip')].find(c => (c.getAttribute('onclick') || '').includes("'all'"));
+  if (tout) setCat(tout, 'all'); else { fCat = 'all'; majChipPastille(); renderFeed(); }
+}
+
 // ═══ PASTILLES CLIQUABLES — 13/11/2026 ═══
 // Demande de YORO : « tous les boutons doivent etre cliquables et renvoyer aux
 // donnees ou actus qui les concernent ». Sur une carte, le niveau, le theme,
@@ -18751,6 +19072,10 @@ function effacerPastille() {
 }
 function filtrerFluxPar(cat, pastille) {
   if (!moduleAffiche('flux')) { const t = document.querySelector('.ntab[data-view="flux"]'); if (t) t.click(); }
+  // « niveau:crit » / « niveau:high » (tableau de bord, pastilles) passent
+  // par l'importance, qui a désormais sa propre rangée ; tout autre renvoi
+  // repart d'une importance libre, pour ne pas garder un filtre invisible.
+  if (cat === 'crit' || cat === 'high') { majImp(cat); cat = 'all'; } else majImp('all');
   fCat = cat; fPastille = pastille || null;
   document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
   if (!fPastille) {

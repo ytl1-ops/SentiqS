@@ -70,15 +70,18 @@ function contextePastilles() {
     document: { getElementById: () => null, querySelectorAll: () => [], addEventListener() {} },
     balisesArticle: (a) => (a.tags || []).map((label) => ({ label })),
   });
-  vm.runInContext("var fCat='all', fPastille=null; const CATS_FILTRABLES=['securite','humanitaire','politique','economique'];", c);
-  vm.runInContext(tranche('// ═══ PASTILLES CLIQUABLES — 13/11/2026 ═══', "document.addEventListener('click', ev =>"), c);
+  vm.runInContext("var fCat='all', fImp='all', fPastille=null; const CATS_FILTRABLES=['securite','humanitaire','politique','economique'];", c);
+  vm.runInContext(tranche('// ═══ IMPORTANCE ET RAPPEL DES FILTRES DU FLUX — 15/12/2026 ═══', "document.addEventListener('click', ev =>"), c);
   return { c, rendus };
 }
 
 test('une pastille de niveau ou de thème filtre le Flux sur ce qu\'elle dit', () => {
   const { c, rendus } = contextePastilles();
+  // Depuis le 15/12/2026, l'importance a sa propre rangée : « niveau:crit »
+  // pose l'importance et laisse le thème libre (ils se combinent).
   c.actionPastille({ getAttribute: () => 'niveau:crit' });
-  assert.strictEqual(vm.runInContext('fCat', c), 'crit');
+  assert.strictEqual(vm.runInContext('fImp', c), 'crit');
+  assert.strictEqual(vm.runInContext('fCat', c), 'all');
   c.actionPastille({ getAttribute: () => 'balise:Terrorisme' });
   assert.deepStrictEqual(JSON.parse(vm.runInContext('JSON.stringify([fCat, fPastille.k, fPastille.v])', c)), ['all', 'balise', 'Terrorisme']);
   assert.strictEqual(c.correspondPastille({ tags: ['Terrorisme', 'Sahel'] }), true);
