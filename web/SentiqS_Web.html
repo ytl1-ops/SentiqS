@@ -3579,6 +3579,7 @@ html.fenetre-ouverte,html.fenetre-ouverte body{overflow:hidden !important}
   html:not(.force-web) .admin-box,html:not(.force-web) .val-boite,html:not(.force-web) #kpiDrillOverlay>div,html:not(.force-web) #diagOverlay>div{margin:0 !important;width:100% !important;max-width:none !important;max-height:92dvh !important;overflow-y:auto;
     border-radius:16px 16px 0 0 !important;border-bottom:0 !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;animation:fenetreMonte .22s ease-out}
   html:not(.force-web) .admin-box{padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px)) !important}
+  html:not(.force-web) #diagOverlay>div{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px)) !important}
   html:not(.force-web) .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:8px;max-height:calc(100dvh - 72px);overflow-y:auto}
 }
 html.force-mobile #toastContainer{top:calc(56px + env(safe-area-inset-top,0px)) !important;left:8px !important;right:8px !important;max-width:none !important}
@@ -3586,6 +3587,7 @@ html.force-mobile .admin-panel,html.force-mobile .val-dlg,html.force-mobile #kpi
 html.force-mobile .admin-box,html.force-mobile .val-boite,html.force-mobile #kpiDrillOverlay>div,html.force-mobile #diagOverlay>div{margin:0 !important;width:100% !important;max-width:none !important;max-height:92dvh !important;overflow-y:auto;
     border-radius:16px 16px 0 0 !important;border-bottom:0 !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;animation:fenetreMonte .22s ease-out}
 html.force-mobile .admin-box{padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px)) !important}
+html.force-mobile #diagOverlay>div{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px)) !important}
 html.force-mobile .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:8px;max-height:calc(100dvh - 72px);overflow-y:auto}
 
 /* ═══ PRÉSENTATIONS DU FLUX — 09/12/2026 ═══
@@ -19706,16 +19708,16 @@ async function runDiagnostic() {
       return h && (Date.now() - h.lastFail) < SRC_COOLDOWN_MS;
     });
     healthSummary = failingSrcs.length
-      ? `<div style="background:#FEF9C3;border:1px solid #A38900;border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:11px;color:#6B5900;">
-          <strong>${inCooldown.length} source${inCooldown.length>1?'s':''} en veille</strong> (${SRC_FAIL_THRESHOLD} echecs consecutifs ou plus) :<br>
+      ? `<div style="background:rgba(202,138,4,.14);border:1px solid var(--j);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:11px;color:var(--t);">
+          <strong>${inCooldown.length} source${inCooldown.length>1?'s':''} en veille</strong> (${SRC_FAIL_THRESHOLD} échecs consécutifs ou plus) :<br>
           ${inCooldown.slice(0,8).map(s=>{
             const h = SRC_HEALTH[s.id] || {};
-            return `<div style="margin:3px 0;"><span style="display:inline-block;background:#FFF;border:1px solid #A38900;border-radius:3px;padding:1px 6px;font-weight:700;">${s.n}</span> <span style="opacity:.8;">— ${h.lastReason||'raison inconnue'}</span></div>`;
+            return `<div style="margin:3px 0;"><span style="display:inline-block;background:var(--w);color:var(--t);border:1px solid var(--j);border-radius:3px;padding:1px 6px;font-weight:700;">${s.n}</span> <span style="opacity:.8;">— ${h.lastReason||'raison inconnue'}</span></div>`;
           }).join('')}
           <br>
           <button onclick="SRC_HEALTH={};localStorage.removeItem('sentinel_src_health');this.textContent='Réinitialisé';" style="padding:4px 10px;background:#A38900;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:10px;font-weight:700;">Réinitialiser la santé des sources</button>
         </div>`
-      : `<div style="background:#DCFCE7;border:1px solid #15803D;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#14532D;">Toutes les sources sont actives — aucune mise en veille.</div>`;
+      : `<div style="background:var(--gl);border:1px solid var(--gb);border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:var(--t);">Toutes les sources sont actives — aucune mise en veille.</div>`;
   }
 
   const proxies = [
@@ -19738,7 +19740,7 @@ async function runDiagnostic() {
     + '<div style="background:var(--w);color:var(--t);border-bottom:1px solid var(--bd);padding:14px 18px;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:space-between;">'
     + '<span style="font-size:14px;font-weight:700;"><i class="ti ti-stethoscope" style="color:var(--b)"></i> Diagnostic des services de collecte</span>'
     + '<button type="button" class="fenetre-fermer" onclick="document.getElementById(\'diagOverlay\').remove()" aria-label="Fermer"><span aria-hidden="true">&times;</span></button></div>'
-    + '<div id="diagBody" style="padding:16px 18px;"><div id="diagHealthPanel"></div><div style="font-size:12px;color:#4A5568;margin-bottom:12px;">Test en cours sur un flux reel (France 24 Afrique)...</div><div id="diagRows"></div></div></div>';
+    + '<div id="diagBody" style="padding:16px 18px;"><div id="diagHealthPanel"></div><div id="diagEtat" role="status" style="font-size:12px;color:var(--t2);margin-bottom:12px;">Test en cours sur un flux réel (France 24 Afrique)…</div><div id="diagRows"></div></div></div>';
   document.body.appendChild(overlay);
   document.getElementById('diagHealthPanel').innerHTML = healthSummary;
 
@@ -19747,8 +19749,9 @@ async function runDiagnostic() {
 
   for (const p of proxies) {
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef1f4;font-size:12px;';
-    row.innerHTML = '<i class="ti ti-loader spin" style="color:#4B5563;font-size:15px;"></i><span style="flex:1;color:#0F1923;font-weight:600;">' + p.nom + '</span><span style="color:#9CA3AF;">test...</span>';
+    row.className = 'diag-ligne';
+    row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px;';
+    row.innerHTML = '<i class="ti ti-loader spin" style="color:var(--t2);font-size:15px;"></i><span style="flex:1;min-width:0;overflow-wrap:anywhere;color:var(--t);font-weight:600;">' + p.nom + '</span><span style="color:var(--t2);text-align:right;">test…</span>';
     rows.appendChild(row);
 
     let ok = false, detail = '';
@@ -19757,34 +19760,44 @@ async function runDiagnostic() {
       if (p.type === 'json') {
         const d = await r.json();
         ok = d && d.status === 'ok' && d.items && d.items.length > 0;
-        detail = ok ? d.items.length + ' articles' : 'reponse vide';
+        detail = ok ? d.items.length + ' articles' : 'réponse vide';
       } else {
         let txt = await r.text();
         if (p.type === 'wrap' && txt.trim().startsWith('{')) {
           try { const w = JSON.parse(txt); if (w.contents) txt = w.contents; } catch (_) {}
         }
         ok = txt && txt.length > 200 && (txt.includes('<item') || txt.includes('<entry') || txt.includes('<rss') || txt.includes('<feed'));
-        detail = ok ? 'flux XML recu' : 'pas de flux valide';
+        detail = ok ? 'flux XML reçu' : 'pas de flux valide';
       }
     } catch (e) {
-      detail = e.name === 'TimeoutError' ? 'delai depasse' : 'bloque ou hors service';
+      detail = e.name === 'TimeoutError' ? 'délai dépassé' : 'bloqué ou hors service';
     }
 
     if (ok) okCount++;
-    row.innerHTML = '<i class="ti ' + (ok ? 'ti-circle-check' : 'ti-circle-x') + '" style="color:' + (ok ? '#15803D' : '#B91C1C') + ';font-size:15px;"></i>'
-      + '<span style="flex:1;color:#0F1923;font-weight:600;">' + p.nom + '</span>'
-      + '<span style="color:' + (ok ? '#15803D' : '#B91C1C') + ';font-weight:600;">' + detail + '</span>';
+    // Couleurs par jetons (--t, --g, --r) : les couleurs en dur d'avant (encre,
+    // vert et rouge pour fond clair) rendaient les noms de service illisibles sur le
+    // thème sombre, le défaut depuis le 20/10/2026 (signalé le 16/12/2026).
+    row.innerHTML = '<i class="ti ' + (ok ? 'ti-circle-check' : 'ti-circle-x') + '" style="color:' + (ok ? 'var(--g)' : 'var(--r)') + ';font-size:15px;flex:none;"></i>'
+      + '<span style="flex:1;min-width:0;overflow-wrap:anywhere;color:var(--t);font-weight:600;">' + p.nom + '</span>'
+      + '<span style="color:' + (ok ? 'var(--g)' : 'var(--r)') + ';font-weight:600;text-align:right;">' + detail + '</span>';
   }
 
   const body = document.getElementById('diagBody');
   const verdict = document.createElement('div');
-  verdict.style.cssText = 'margin-top:14px;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;background:' + (okCount > 0 ? '#F0FDF4' : '#FEF2F2') + ';color:' + (okCount > 0 ? '#15803D' : '#B91C1C') + ';';
+  verdict.className = 'diag-verdict';
+  verdict.setAttribute('role', 'status');
+  verdict.style.cssText = 'margin-top:14px;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;color:var(--t);background:' + (okCount > 0 ? 'var(--gl)' : 'var(--rl)') + ';border:1px solid ' + (okCount > 0 ? 'var(--gb)' : 'var(--rb)') + ';';
   if (okCount > 0) {
-    verdict.innerHTML = '<strong>' + okCount + ' service(s) fonctionnel(s).</strong> La collecte en direct est possible. Cliquez sur Actualiser pour recuperer les flux.';
+    verdict.innerHTML = '<strong style="color:var(--g)">' + (okCount > 1 ? okCount + ' services fonctionnels.' : '1 service fonctionnel.') + '</strong> La collecte en direct est possible. Cliquez sur Actualiser pour récupérer les flux.';
   } else {
-    verdict.innerHTML = '<strong>Aucun service accessible.</strong> Votre reseau bloque probablement ces proxys (pare-feu, VPN, ou reseau d entreprise). Essayez un autre reseau, ou desactivez temporairement le VPN. Les donnees de reference restent affichees en attendant.';
+    verdict.innerHTML = '<strong style="color:var(--r)">Aucun service accessible.</strong> Votre réseau bloque probablement ces proxys (pare-feu, VPN ou réseau d\'entreprise). Essayez un autre réseau, ou désactivez temporairement le VPN. Les données de référence restent affichées en attendant.';
   }
   body.appendChild(verdict);
+  // La ligne « Test en cours… » restait affichée une fois les résultats là.
+  const etat = document.getElementById('diagEtat');
+  if (etat) etat.textContent = 'Test terminé sur un flux réel (France 24 Afrique).';
+  // Le verdict arrive en bas d'une fenêtre qui défile : on l'amène à l'écran.
+  try { verdict.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
 }
 
 // ── NOTIFICATIONS NAVIGATEUR (Web Notifications API) ──────────────────────
