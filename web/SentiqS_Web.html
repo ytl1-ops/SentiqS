@@ -15669,8 +15669,43 @@ function _asFaitDeArticle(a) {
   return {
     id: a.id, titre: a.title, cy: a.cy, niveau: a.level, publieMs: a.pubDate || null,
     source: srcName(a.primary), url: a.url || null, cotation: cot ? cot.cle : 'non_confirme',
-    cat: a.cat || null, texte: a.analysis || '', enDirect: true,
+    cat: a.cat || null, texte: a.analysis || '', ville: a.city || a.ville || null, enDirect: true,
   };
+}
+// Faits d'un cumul mensuel. Le niveau d'un fait a été posé à sa collecte :
+// il est relu par la classification d'aujourd'hui, pour qu'un faux critique
+// corrigé depuis (« fête des morts ») ne revienne pas par là. Chaque fait
+// n'est reclassé qu'une fois par session (mémoire par titre), et seulement
+// s'il tombe dans la période et, pour une recherche par mot ou par lieu,
+// s'il contient l'un des mots : Louis relit le même cumul à chaque question.
+const _asNiveauxCumul = new Map();
+function _asNiveauCumul(x) {
+  const k = x.titre + '\n' + (x.resume || '');
+  if (_asNiveauxCumul.has(k)) return _asNiveauxCumul.get(k);
+  let niveau = x.niveau;
+  try { const c2 = classify(x.titre + ' ' + (x.resume || ''), null, x.titre); niveau = c2 && c2.lvl; } catch (_) {}
+  _asNiveauxCumul.set(k, niveau);
+  return niveau;
+}
+function _asNormTxt(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+async function _asFaitsCumul(cle, scope, depuisMs, filtres) {
+  const c = await _asCumulMois(cle);
+  const out = [];
+  if (!c || !c.pays) return out;
+  scope.forEach(cy => (c.pays[cy] || []).forEach(x => {
+    if (!x || !x.titre) return;
+    if (x.publieMs && x.publieMs < depuisMs) return;
+    if (filtres && filtres.length) {
+      const t = _asNormTxt(x.titre + ' ' + (x.titreFr || '') + ' ' + (x.resume || '') + ' ' + (x.ville || ''));
+      if (!filtres.some(m => t.includes(m))) return;
+    }
+    const niveau = _asNiveauCumul(x);
+    if (!(niveau in _AS_RANG)) return;
+    out.push({ id: null, titre: x.titre, titreFr: x.titreFr || null, cy, niveau, publieMs: x.publieMs || null,
+      source: x.source || null, url: x.url || null, cotation: x.cotation || 'non_confirme', cat: x.cat || null,
+      texte: x.resume || '', ville: x.ville || null, enDirect: false });
+  }));
+  return out;
 }
 async function donneesAssistant(interp) {
   const tous = Object.keys(PAYS_INFO).filter(cy => cy !== 'INT');
@@ -15683,7 +15718,8 @@ async function donneesAssistant(interp) {
   const maintenant = Date.now();
   tous.forEach(cy => {
     const sc = calcAlertScore(cy);
-    classement.push({ cy, nom: _asNomPays(cy), niveau: sc.key, total100: sc.total100 });
+    classement.push({ cy, nom: _asNomPays(cy), niveau: sc.key, total100: sc.total100,
+      serie: (typeof HISTORIQUE_SERIE !== 'undefined' && HISTORIQUE_SERIE && HISTORIQUE_SERIE.pays) ? (HISTORIQUE_SERIE.pays[cy] || []) : [] });
     if (!scope.includes(cy)) return;
     const p = { nom: _asNomPays(cy), niveau: sc.key, total100: sc.total100, tendance: tendancePays(cy),
       angleMort: { muet: dans(am.muets, cy), horsAlerte: dans(am.horsAlerte, cy), sourceUnique: dans(am.sourceUnique, cy), socleAncien: dans(am.socleAncien, cy) } };
@@ -15714,26 +15750,19 @@ async function donneesAssistant(interp) {
     if (f) { f.enDirect = false; ajouter(f); }
   });
   const per = interp.periode || {};
-  if (interp.intention !== 'agenda' && per.depuis && per.depuis < maintenant - FENETRE_ACTUALITE_MS) {
+  // Une question précise (lieu, groupe armé, mot-clé) ou une période plus
+  // longue que la fenêtre lit le cumul publié : Louis peut alors remonter à
+  // 30 jours plutôt que de répondre « rien » sur 36 h.
+  const precise = (interp.motsCles && interp.motsCles.length) || (interp.lieux && interp.lieux.length) || (detail && per.parDefaut && scope.length <= 2);
+  const depuisCumul = Math.min(per.depuis || maintenant, precise ? maintenant - 30 * 86400000 : maintenant);
+  if (interp.intention !== 'agenda' && depuisCumul < maintenant - FENETRE_ACTUALITE_MS) {
     const mois = [];
-    for (let d = new Date(per.depuis); d.getTime() <= maintenant; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    for (let d = new Date(depuisCumul); d.getTime() <= maintenant; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
       mois.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
     }
-    const cumuls = await Promise.all([...new Set(mois)].slice(-3).map(_asCumulMois));
-    cumuls.forEach(c => {
-      if (!c || !c.pays) return;
-      Object.keys(c.pays).forEach(cy => (c.pays[cy] || []).forEach(x => {
-        if (!x || !x.titre) return;
-        // Le niveau d'un fait du cumul a été posé à sa collecte : il est
-        // relu par la classification d'aujourd'hui, pour qu'un faux critique
-        // corrigé depuis (« fête des morts ») ne revienne pas par là.
-        let niveau = x.niveau;
-        try { const c2 = classify(x.titre + ' ' + (x.resume || ''), null, x.titre); niveau = c2 && c2.lvl; } catch (_) {}
-        if (!(niveau in _AS_RANG)) return;
-        ajouter({ id: null, titre: x.titre, titreFr: x.titreFr || null, cy, niveau, publieMs: x.publieMs || null,
-          source: x.source || null, url: x.url || null, cotation: x.cotation || 'non_confirme', cat: x.cat || null, texte: x.resume || '', enDirect: false });
-      }));
-    });
+    const filtres = [...(interp.motsCles || []), ...(interp.lieux || []).map(l => l.nom)].map(m => _asNormTxt(m).replace(/s$/, ''));
+    const lots = await Promise.all([...new Set(mois)].slice(-3).map(m => _asFaitsCumul(m, scope, depuisCumul, filtres)));
+    lots.forEach(l => l.forEach(ajouter));
   }
   const dates = faits.map(f => f.publieMs).filter(Boolean);
   const agenda = (interp.intention === 'agenda') ? (await agendaComplet()).map(e => ({
@@ -16086,7 +16115,7 @@ async function _agentSession() {
 }
 function _agentRendreWeb(e, i) {
   const en = LANG === 'en';
-  if (e.attente || !e.interp || typeof SentiqAgent === 'undefined') return '';
+  if (e.attente || typeof SentiqAgent === 'undefined') return '';
   // Version hors ligne : aucun réseau, la recherche web n'a pas de sens.
   if (typeof estHorsLigne === 'function' && estHorsLigne()) return '';
   const w = e.web || {};
@@ -16094,12 +16123,12 @@ function _agentRendreWeb(e, i) {
   if (!w.etat) {
     return '<div class="as-web"><button type="button" class="' + (vide ? 'fort' : '') + '" data-ag-web="' + i + '"><i class="ti ti-world-search" aria-hidden="true"></i> '
       + (en ? 'Ask Louis to search the web' : 'Demander à Louis de chercher sur le web') + '</button><span class="as-note">'
-      + (en ? 'News engines and the outlets of the registry only; answer within about 40 minutes.' : 'Moteurs d’actualité et médias du registre seulement ; réponse sous 40 minutes environ.') + '</span></div>';
+      + (en ? 'Any question, any subject. Outlets of the registry first, other outlets shown apart as unverified. A question already asked in the last 90 minutes is answered instantly; a new one within about 40 minutes.' : 'Toute question, tout sujet. Médias du registre d’abord, autres médias montrés à part comme non vérifiés. Une question déjà posée depuis 90 minutes reçoit sa réponse tout de suite ; une question neuve, sous 40 minutes environ.') + '</span></div>';
   }
   const MSG = {
     envoi: en ? 'Sending the request…' : 'Envoi de la demande…',
     attente: en ? 'Louis is searching… He goes through the news engines at his next pass (about every 30 minutes); his answer will appear here, even if you close this window.' : 'Louis cherche… Il interroge les moteurs d’actualité à son prochain passage (toutes les 30 minutes environ) ; sa réponse apparaîtra ici, même si vous fermez cette fenêtre.',
-    quota: en ? 'Daily limit reached (5 web searches per account). Try again tomorrow.' : 'Limite du jour atteinte (5 recherches web par compte). Réessayez demain.',
+    quota: en ? 'Safety limit reached (100 new web searches today on this account). Questions already asked in the last 90 minutes are still answered instantly. Try again tomorrow.' : 'Garde-fou atteint (100 recherches web neuves aujourd’hui sur ce compte). Les questions déjà posées depuis 90 minutes restent servies instantanément. Réessayez demain.',
     refus: en ? 'The request was refused: daily limit reached, or your account does not have access.' : 'Demande refusée : limite du jour atteinte, ou compte sans accès.',
     reseau: en ? 'The request could not be sent. Try again in a moment.' : 'La demande n’a pas pu être envoyée. Réessayez dans un moment.',
     question: en ? 'The question is too short to be searched.' : 'La question est trop courte pour être cherchée.',
@@ -16113,7 +16142,7 @@ function _agentRendreResultat(r) {
   const en = LANG === 'en';
   const LIB = SentiqAgent.LIB[en ? 'en' : 'fr'];
   let h = '<h4>' + (en ? 'Louis on the web' : 'Louis sur le web') + '</h4>';
-  if (!r.faits.length) {
+  if (!r.faits.length && !(r.horsRegistre || []).length) {
     h += '<p>' + (en ? 'Not found: no outlet of the registry reported this on the engines queried, for this period.' : 'Introuvable : aucun média du registre n’en a parlé sur les moteurs interrogés, pour cette période.') + '</p>';
   } else {
     h += '<ul class="as-faits">' + r.faits.map(f => {
@@ -16129,6 +16158,16 @@ function _agentRendreResultat(r) {
         + (autres ? '<span>' + (en ? 'Also: ' : 'Aussi : ') + autres + '</span>' : '') + '</div></li>';
     }).join('') + '</ul>';
   }
+  if ((r.horsRegistre || []).length) {
+    h += '<h4>' + (en ? 'Other outlets — unverified' : 'Autres médias — non vérifiés') + '</h4><p class="as-note">'
+      + (en ? 'Not in the registry of SentiqS: no reliability rating, no cross-check, never added to the database nor to an alert level.' : 'Hors du registre de SentiqS : aucune note de fiabilité, aucun recoupement, jamais ajoutés à la base ni à un niveau d’alerte.') + '</p><ul class="as-faits">'
+      + r.horsRegistre.map(x => '<li class="as-fait"><div class="as-fait-t"><a href="' + _asEsc(x.url) + '" target="_blank" rel="noopener noreferrer">' + _asEsc(x.titre) + '</a></div>'
+        + (x.extrait ? '<p class="as-note">« ' + _asEsc(x.extrait) + ' »</p>' : '')
+        + '<div class="as-meta"><span class="as-cot non_confirme">' + (en ? 'Unverified' : 'Non vérifié') + '</span><span>' + _asEsc(x.domaine) + '</span>'
+        + (x.publieMs ? '<span>' + _asEsc(_asDate(x.publieMs)) + '</span>' : '') + '</div></li>').join('') + '</ul>';
+  }
+  const heure = r.le && !isNaN(Date.parse(r.le)) ? new Date(r.le).toLocaleTimeString(en ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
+  if (heure) h += '<p class="as-source">' + (en ? 'Result of ' : 'Résultat de ') + heure + (en ? ' — shared: the same question asked within 90 minutes gets this answer instantly.' : ' — partagé : la même question posée dans les 90 minutes reçoit cette réponse tout de suite.') + '</p>';
   const ec = Object.entries(r.ecartes || {}).filter(x => x[1] > 0).map(x => x[1] + ' ' + (LIB.ecarte[x[0]] || x[0])).join(', ');
   h += '<p class="as-source">' + (en ? 'Engines: ' : 'Moteurs : ') + r.moteurs.map(m => _asEsc(m.nom) + ' (' + _asEsc(LIB.etat[m.etat] || m.etat) + ', ' + m.n + ')').join(' · ')
     + (ec ? '<br>' + (en ? 'Set aside: ' : 'Écartés : ') + _asEsc(ec) : '') + '</p>';
@@ -16141,11 +16180,24 @@ async function chercherSurLeWeb(i) {
   _asRendreTout();
   const s = await _agentSession();
   if (!s) { e.web = { etat: 'session' }; return _asRendreTout(); }
+  // Question déjà posée depuis moins de 90 min (par n'importe quel compte) :
+  // son résultat partagé se lit tout de suite, sans demande ni quota.
+  try {
+    const d0 = SentiqAgent.preparerDemande(e.q, e.interp, s.uid, 0, LANG);
+    const cle = d0 ? await SentiqAgent.cleCache(d0) : null;
+    const vu = cle ? await SentiqAgent.lireCache(s.cfg, s.entetes, cle, fetch.bind(window)) : null;
+    if (vu) { e.web = { etat: 'pret', id: null, resultat: vu, partage: true }; return _asRendreTout(); }
+  } catch (_) { /* repli : une vraie demande */ }
   const attente = _agentAttente();
   const jour = SentiqAgent.jourDe(Date.now());
-  const depart = attente.filter(x => x.jour === jour).reduce((m, x) => Math.max(m, x.n + 1), 0);
+  // Premier numéro libre du jour : les demandes en attente ET le compte tenu
+  // sur cet appareil (sans lui, la centième recherche essaierait cent
+  // numéros déjà pris avant de trouver le sien).
+  let depart = attente.filter(x => x.jour === jour).reduce((m, x) => Math.max(m, x.n + 1), 0);
+  try { const m = JSON.parse(localStorage.getItem('sentiqs_agent_n') || 'null'); if (m && m.jour === jour && m.uid === s.uid) depart = Math.max(depart, m.n); } catch (_) {}
   const r = await SentiqAgent.deposer(s.cfg, s.entetes, e.q, e.interp, s.uid, LANG, fetch.bind(window), estAdmin(getSession()), depart);
   if (r.id) {
+    try { localStorage.setItem('sentiqs_agent_n', JSON.stringify({ jour: r.jour, uid: s.uid, n: r.n + 1 })); } catch (_) {}
     e.web = { etat: 'attente', id: r.id };
     attente.push({ id: r.id, q: e.q, jour: r.jour, n: r.n, le: Date.now() });
     _agentGarderAttente(attente);
