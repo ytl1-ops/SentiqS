@@ -16123,12 +16123,12 @@ function _agentRendreWeb(e, i) {
   if (!w.etat) {
     return '<div class="as-web"><button type="button" class="' + (vide ? 'fort' : '') + '" data-ag-web="' + i + '"><i class="ti ti-world-search" aria-hidden="true"></i> '
       + (en ? 'Ask Louis to search the web' : 'Demander à Louis de chercher sur le web') + '</button><span class="as-note">'
-      + (en ? 'Any question, any subject. Outlets of the registry first, other outlets shown apart as unverified; answer within about 40 minutes.' : 'Toute question, tout sujet. Médias du registre d’abord, autres médias montrés à part comme non vérifiés ; réponse sous 40 minutes environ.') + '</span></div>';
+      + (en ? 'Any question, any subject. Outlets of the registry first, other outlets shown apart as unverified. A question already asked in the last 90 minutes is answered instantly; a new one within about 40 minutes.' : 'Toute question, tout sujet. Médias du registre d’abord, autres médias montrés à part comme non vérifiés. Une question déjà posée depuis 90 minutes reçoit sa réponse tout de suite ; une question neuve, sous 40 minutes environ.') + '</span></div>';
   }
   const MSG = {
     envoi: en ? 'Sending the request…' : 'Envoi de la demande…',
     attente: en ? 'Louis is searching… He goes through the news engines at his next pass (about every 30 minutes); his answer will appear here, even if you close this window.' : 'Louis cherche… Il interroge les moteurs d’actualité à son prochain passage (toutes les 30 minutes environ) ; sa réponse apparaîtra ici, même si vous fermez cette fenêtre.',
-    quota: en ? 'Daily limit reached (5 web searches per account). Try again tomorrow.' : 'Limite du jour atteinte (5 recherches web par compte). Réessayez demain.',
+    quota: en ? 'Safety limit reached (100 new web searches today on this account). Questions already asked in the last 90 minutes are still answered instantly. Try again tomorrow.' : 'Garde-fou atteint (100 recherches web neuves aujourd’hui sur ce compte). Les questions déjà posées depuis 90 minutes restent servies instantanément. Réessayez demain.',
     refus: en ? 'The request was refused: daily limit reached, or your account does not have access.' : 'Demande refusée : limite du jour atteinte, ou compte sans accès.',
     reseau: en ? 'The request could not be sent. Try again in a moment.' : 'La demande n’a pas pu être envoyée. Réessayez dans un moment.',
     question: en ? 'The question is too short to be searched.' : 'La question est trop courte pour être cherchée.',
@@ -16166,6 +16166,8 @@ function _agentRendreResultat(r) {
         + '<div class="as-meta"><span class="as-cot non_confirme">' + (en ? 'Unverified' : 'Non vérifié') + '</span><span>' + _asEsc(x.domaine) + '</span>'
         + (x.publieMs ? '<span>' + _asEsc(_asDate(x.publieMs)) + '</span>' : '') + '</div></li>').join('') + '</ul>';
   }
+  const heure = r.le && !isNaN(Date.parse(r.le)) ? new Date(r.le).toLocaleTimeString(en ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
+  if (heure) h += '<p class="as-source">' + (en ? 'Result of ' : 'Résultat de ') + heure + (en ? ' — shared: the same question asked within 90 minutes gets this answer instantly.' : ' — partagé : la même question posée dans les 90 minutes reçoit cette réponse tout de suite.') + '</p>';
   const ec = Object.entries(r.ecartes || {}).filter(x => x[1] > 0).map(x => x[1] + ' ' + (LIB.ecarte[x[0]] || x[0])).join(', ');
   h += '<p class="as-source">' + (en ? 'Engines: ' : 'Moteurs : ') + r.moteurs.map(m => _asEsc(m.nom) + ' (' + _asEsc(LIB.etat[m.etat] || m.etat) + ', ' + m.n + ')').join(' · ')
     + (ec ? '<br>' + (en ? 'Set aside: ' : 'Écartés : ') + _asEsc(ec) : '') + '</p>';
@@ -16178,11 +16180,24 @@ async function chercherSurLeWeb(i) {
   _asRendreTout();
   const s = await _agentSession();
   if (!s) { e.web = { etat: 'session' }; return _asRendreTout(); }
+  // Question déjà posée depuis moins de 90 min (par n'importe quel compte) :
+  // son résultat partagé se lit tout de suite, sans demande ni quota.
+  try {
+    const d0 = SentiqAgent.preparerDemande(e.q, e.interp, s.uid, 0, LANG);
+    const cle = d0 ? await SentiqAgent.cleCache(d0) : null;
+    const vu = cle ? await SentiqAgent.lireCache(s.cfg, s.entetes, cle, fetch.bind(window)) : null;
+    if (vu) { e.web = { etat: 'pret', id: null, resultat: vu, partage: true }; return _asRendreTout(); }
+  } catch (_) { /* repli : une vraie demande */ }
   const attente = _agentAttente();
   const jour = SentiqAgent.jourDe(Date.now());
-  const depart = attente.filter(x => x.jour === jour).reduce((m, x) => Math.max(m, x.n + 1), 0);
+  // Premier numéro libre du jour : les demandes en attente ET le compte tenu
+  // sur cet appareil (sans lui, la centième recherche essaierait cent
+  // numéros déjà pris avant de trouver le sien).
+  let depart = attente.filter(x => x.jour === jour).reduce((m, x) => Math.max(m, x.n + 1), 0);
+  try { const m = JSON.parse(localStorage.getItem('sentiqs_agent_n') || 'null'); if (m && m.jour === jour && m.uid === s.uid) depart = Math.max(depart, m.n); } catch (_) {}
   const r = await SentiqAgent.deposer(s.cfg, s.entetes, e.q, e.interp, s.uid, LANG, fetch.bind(window), estAdmin(getSession()), depart);
   if (r.id) {
+    try { localStorage.setItem('sentiqs_agent_n', JSON.stringify({ jour: r.jour, uid: s.uid, n: r.n + 1 })); } catch (_) {}
     e.web = { etat: 'attente', id: r.id };
     attente.push({ id: r.id, q: e.q, jour: r.jour, n: r.n, le: Date.now() });
     _agentGarderAttente(attente);

@@ -11,7 +11,7 @@
 //
 //    1. l'assistant de veille répond d'abord avec la base (web/js/assistant.js) ;
 //    2. « Chercher aussi sur le web » dépose une DEMANDE dans Firestore
-//       (agent_demandes/{uid}_{jour}_{n}) — cinq par jour et par compte, compté
+//       (agent_demandes/{uid}_{jour}_{n}) — cent par jour et par compte, compté
 //       par les règles elles-mêmes (le numéro n fait partie de la clé) ;
 //    3. le job GitHub (scripts/agent-recherche.js) interroge les moteurs qui
 //       l'autorisent, ne garde que les résultats publiés par un média du
@@ -43,10 +43,17 @@
     quarantaine: 'actus_agent_quarantaine',
     agenda: 'agenda_agent',
     rapport: 'agent_rapport',
+    cache: 'agent_cache',
   };
   // Mêmes nombres que firebase/firestore.rules (demandeAgentBienFormee).
-  var LIMITE_JOUR = 5;
-  var LIMITE_JOUR_ADMIN = 20;
+  // « Recherche illimitée » (16/12/2026, YORO) : le plafond de cinq n'est plus
+  // celui d'un usage humain mais un garde-fou anti-abus (cent recherches
+  // neuves par jour et par compte, cinq cents pour l'administrateur). Une
+  // question déjà posée depuis moins de CACHE_TTL_MS est lue dans le cache
+  // partagé (agent_cache) : instantanée, sans demande ni quota.
+  var LIMITE_JOUR = 100;
+  var LIMITE_JOUR_ADMIN = 500;
+  var CACHE_TTL_MS = 90 * 60000;
   var Q_MIN = 3;
   var Q_MAX = 160;
   var PAYS_MAX = 3;
@@ -329,8 +336,52 @@
     }, function () { return trouve; });
   }
 
+  // cleCache(d) : empreinte SHA-256 (hex, 64) de la demande ramenée à sa
+  // forme canonique — mots en minuscules sans accent, pays triés, période,
+  // langue. Même clé pour la page et pour le job ; ne contient pas
+  // l'identifiant du compte : le cache est commun, un résultat ne dépend pas
+  // de qui le demande. Rend une promesse (null sans WebCrypto).
+  function formeCanonique(d) {
+    var q = nettoyerRequete(d && d.q).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    if (!q) return '';
+    var pays = ((d && d.pays) || []).filter(function (c) { return /^[A-Z]{2}$/.test(c); }).slice().sort().join(',');
+    return q + '|' + pays + '|' + (Number(d.jours) || JOURS_DEFAUT) + '|' + (d.lang === 'en' ? 'en' : 'fr');
+  }
+  function moteurCrypto() {
+    if (global.crypto && global.crypto.subtle) return global.crypto.subtle;
+    try { return require('crypto').webcrypto.subtle; } catch (_) { return null; }
+  }
+  function cleCache(d) {
+    var f = formeCanonique(d), st = moteurCrypto();
+    if (!f || !st || typeof TextEncoder === 'undefined') return Promise.resolve(null);
+    return st.digest('SHA-256', new TextEncoder().encode('agent\n' + f)).then(function (buf) {
+      var o = new Uint8Array(buf), h = '';
+      for (var i = 0; i < o.length; i++) h += (o[i] < 16 ? '0' : '') + o[i].toString(16);
+      return h;
+    });
+  }
+  // cacheFrais(doc, maintenant) : le résultat d'un document de cache s'il a
+  // moins de CACHE_TTL_MS, relu par resultatValide, sinon null.
+  function cacheFrais(champs, maintenant) {
+    if (!champs || !champs.at || !champs.resultat) return null;
+    var at = Date.parse(champs.at.stringValue || champs.at.timestampValue || champs.at);
+    var t = maintenant === undefined ? Date.now() : maintenant;
+    if (!(at > 0) || t - at > CACHE_TTL_MS || at > t + 600000) return null;
+    var brut = champs.resultat.stringValue !== undefined ? champs.resultat.stringValue : champs.resultat;
+    try { return resultatValide(JSON.parse(brut || 'null')); } catch (_) { return null; }
+  }
+  // lireCache(cfg, entetes, cle, fetchFn) : le résultat partagé d'une question
+  // déjà posée, ou null. Une lecture, aucune écriture, aucun quota.
+  function lireCache(cfg, entetes, cle, fetchFn) {
+    if (!cfg || !cfg.projectId || !entetes || !fetchFn || !cle || !/^[0-9a-f]{64}$/.test(cle)) return Promise.resolve(null);
+    return Promise.resolve(fetchFn(base(cfg) + '/' + COLLECTIONS.cache + '/' + cle, { headers: entetes }))
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.fields ? cacheFrais(j.fields) : null; }, function () { return null; });
+  }
+
   var api = {
-    deposer: deposer, lireReponses: lireReponses, versChamps: versChamps,
+    deposer: deposer, lireReponses: lireReponses, cleCache: cleCache, formeCanonique: formeCanonique,
+    lireCache: lireCache, cacheFrais: cacheFrais, CACHE_TTL_MS: CACHE_TTL_MS, versChamps: versChamps,
     COLLECTIONS: COLLECTIONS, LIMITE_JOUR: LIMITE_JOUR, LIMITE_JOUR_ADMIN: LIMITE_JOUR_ADMIN,
     Q_MIN: Q_MIN, Q_MAX: Q_MAX, PAYS_MAX: PAYS_MAX, JOURS_DEFAUT: JOURS_DEFAUT, JOURS_MAX: JOURS_MAX,
     TITRE_MAX: TITRE_MAX, EXTRAIT_MAX: EXTRAIT_MAX, MOTEURS: MOTEURS, COTATIONS: COTATIONS, STATUTS: STATUTS, LIB: LIB,

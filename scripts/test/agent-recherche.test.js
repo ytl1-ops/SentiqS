@@ -161,7 +161,7 @@ test('la demande déposée par le navigateur est celle que les règles acceptent
   assert.match(appels[2].url, /agent_demandes\?documentId=uidA_\d+_2$/);
   const d = { uid: 'uidA', q: 'situation au Mali', pays: ['ML'], jours: 7, lang: 'fr', jour: Number(f.jour.integerValue), n: 2, at: f.at.timestampValue };
   assert.ok(A.demandeBienFormee(d, r.id, false, Date.now()));
-  // Cinq numéros pris : quota, sans sixième essai.
+  // Cent numéros pris : quota, sans cent unième essai.
   const pris = await A.deposer({ projectId: 'p' }, {}, 'situation au Mali', {}, 'uidA', 'fr', async () => ({ ok: false, status: 409 }), false, 0);
   assert.strictEqual(pris.erreur, 'quota');
 });
@@ -170,10 +170,69 @@ test('les règles Firestore : demandes en création seule, comptées par jour ; 
   const r = fs.readFileSync(path.join(__dirname, '../../firebase/firestore.rules'), 'utf8');
   const bloc = (m) => r.slice(r.indexOf('match /' + m), r.indexOf('\n    }', r.indexOf('match /' + m)));
   assert.match(bloc('agent_demandes/{id}'), /allow get, list, update, delete: if false/);
-  assert.match(r, /d\.n < \(estAdmin\(\) \? 20 : 5\)/);
+  assert.match(r, /d\.n < \(estAdmin\(\) \? 500 : 100\)/);
   assert.match(r, /d\.jour == math\.floor\(request\.time\.toMillis\(\) \/ 86400000\)/);
   ['agent_reponses/{id}', 'actus_agent/{cle}', 'agenda_agent/{cle}', 'agent_rapport/{id}'].forEach((m) => assert.match(bloc(m), /allow write: if false/, m));
   assert.match(bloc('actus_agent_quarantaine/{cle}'), /allow create, delete: if false/);
+  // Cache partagé : lu un document à la fois par un compte actif, jamais écrit.
+  assert.match(bloc('agent_cache/{cle}'), /allow get: if profilActif\(\) && accesEnCours\(\)/);
+  assert.match(bloc('agent_cache/{cle}'), /allow list, write: if false/);
+});
+
+test('recherche illimitée : la clé du cache est canonique, identique page et job, sans identifiant de compte', async () => {
+  const base = { q: 'Attaque à Bouaké', pays: ['CI', 'ML'], jours: 7, lang: 'fr' };
+  const k = await A.cleCache(base);
+  assert.match(k, /^[0-9a-f]{64}$/);
+  // Casse, accents, ponctuation, ordre des pays : même question.
+  assert.strictEqual(await A.cleCache({ q: '  attaque a bouake ! ', pays: ['ML', 'CI'], jours: 7, lang: 'fr' }), k);
+  // Pays, période, langue ou mots différents : autre clé.
+  for (const autre of [{ pays: ['CI'] }, { jours: 14 }, { lang: 'en' }, { q: 'Attaque à Korhogo' }]) {
+    assert.notStrictEqual(await A.cleCache(Object.assign({}, base, autre)), k, JSON.stringify(autre));
+  }
+  // La demande de la page et la demande relue par le job donnent la même clé.
+  const dem = A.preparerDemande('Attaque à Bouaké', { pays: ['ML', 'CI'] }, 'uidA', 3, 'fr');
+  const lue = require('../agent-recherche.js').relireDemande('uidA_' + dem.jour + '_3', dem);
+  assert.strictEqual(await A.cleCache(lue), await A.cleCache(dem));
+  assert.strictEqual(await A.cleCache(Object.assign({}, dem, { uid: 'uidB' })), await A.cleCache(dem));
+  assert.strictEqual(await A.cleCache({ q: 'x', pays: [], jours: 7, lang: 'fr' }), null);
+});
+
+test('recherche illimitée : un résultat du cache a 90 minutes de validité, relu comme une donnée', async () => {
+  const res = JSON.stringify({ q: 'attaque', faits: [], horsRegistre: [], moteurs: [{ nom: 'Bing Actualités', etat: 'ok', n: 3 }], ecartes: {}, le: new Date(MAINTENANT - 600000).toISOString() });
+  const champs = (at) => ({ at: { stringValue: new Date(at).toISOString() }, resultat: { stringValue: res } });
+  assert.ok(A.cacheFrais(champs(MAINTENANT - 60 * 60000), MAINTENANT));
+  assert.strictEqual(A.cacheFrais(champs(MAINTENANT - 100 * 60000), MAINTENANT), null);
+  assert.strictEqual(A.cacheFrais(champs(MAINTENANT + 3600000), MAINTENANT), null);
+  assert.strictEqual(A.cacheFrais({ at: { stringValue: new Date(MAINTENANT).toISOString() }, resultat: { stringValue: '{pas du json' } }, MAINTENANT), null);
+  // lireCache : une lecture, une seule adresse, aucune écriture ; 404 ou réseau → null.
+  const k = 'c'.repeat(64);
+  const appels = [];
+  const f = async (url, o) => { appels.push({ url, o }); return { ok: true, json: async () => ({ fields: champs(Date.now() - 1000) }) }; };
+  const vu = await A.lireCache({ projectId: 'p' }, { Authorization: 'Bearer x' }, k, f);
+  assert.ok(vu && vu.moteurs.length === 1);
+  assert.strictEqual(appels.length, 1);
+  assert.match(appels[0].url, /agent_cache\/c{64}$/);
+  assert.ok(!appels[0].o.method || appels[0].o.method === 'GET');
+  assert.strictEqual(await A.lireCache({ projectId: 'p' }, { Authorization: 'x' }, k, async () => ({ ok: false, status: 404 })), null);
+  assert.strictEqual(await A.lireCache({ projectId: 'p' }, { Authorization: 'x' }, k, async () => { throw new Error('réseau'); }), null);
+  assert.strictEqual(await A.lireCache({ projectId: 'p' }, { Authorization: 'x' }, '../autre', f), null);
+});
+
+test('recherche illimitée : le plafond est un garde-fou (100 / 500), le job reprend le cache et borne les recherches neuves', () => {
+  assert.strictEqual(A.LIMITE_JOUR, 100);
+  assert.strictEqual(A.LIMITE_JOUR_ADMIN, 500);
+  const d = { uid: 'u', q: 'situation au Mali', pays: [], jours: 7, lang: 'fr', jour: A.jourDe(Date.now()), n: 99, at: new Date().toISOString() };
+  assert.ok(A.demandeBienFormee(d, A.idDemande('u', d.jour, 99), false, Date.now()));
+  assert.ok(!A.demandeBienFormee(Object.assign({}, d, { n: 100 }), A.idDemande('u', d.jour, 100), false, Date.now()));
+  assert.ok(A.demandeBienFormee(Object.assign({}, d, { n: 499 }), A.idDemande('u', d.jour, 499), true, Date.now()));
+  const job = fs.readFileSync(path.join(__dirname, '../agent-recherche.js'), 'utf8');
+  assert.match(job, /A\.cleCache\(d\)/);
+  assert.match(job, /C\.cache \+ '\/' \+ cle/);
+  assert.match(job, /DEMANDES_PAR_COMPTE = 10/);
+  // Un résultat où aucun moteur n'a répondu n'est jamais gardé pour les autres.
+  assert.match(job, /r\.resultat\.moteurs\.some\(\(m\) => m\.etat === 'ok'\)/);
+  // La page lit le cache avant de déposer une demande.
+  assert.match(HTML, /SentiqAgent\.lireCache\(s\.cfg, s\.entetes, cle/);
 });
 
 test('un fait trouvé par l’agent ne fait jamais monter un niveau d’alerte', () => {
