@@ -5758,6 +5758,68 @@ combat », « poursuivre le combat » gardent leur poids.
 
 ---
 
+## Partage, traduction et rendu des rapports — 12/12/2026
+
+YORO : « Regarde les options de partage, traduction et le rendu des
+rapports, il y a toujours des bugs ». Banc : la vraie page, faits des
+dernières 36 h du cumul de décembre, horloge figée, bureau et 390 px, FR et
+EN ; messages des canaux capturés, 32 documents générés et lus en texte.
+
+- **25 % des titres sortaient « langue incertaine »** (`detectLangue` →
+  `other` : 1 979 titres sur 7 958 d'octobre à décembre, dont 1 702 anglais),
+  donc affichés tels quels dans l'autre langue. `langueSure` demande un second
+  avis à `langueTitre` (mots-outils FR/EN/PT, un accent vaut un mot, le nom
+  « São Tomé » est ignoré) : 1 702 anglais, 149 français, 25 portugais,
+  103 incertains (sigles, créole). `detectLangue` n'est pas touché : il sert
+  à l'attribution du pays.
+- **Partage** : une actu étrangère pas encore traduite partait avec
+  « Traduction en cours… » comme corps (WhatsApp, Telegram, e-mail, copie :
+  24 fois sur le banc, 0 après) ; `texteCompletActuSync` omet le corps et
+  retire un résumé qui recopie le titre (`resumeSansTitre`) ; le menu lance
+  la traduction à son ouverture. Sujet de l'e-mail dans la langue
+  (« MODÉRÉ » en anglais), légende Telegram avec niveau et pays. Le plan
+  gratuit, qui ne signe rien, ne propose plus « Signer en tant que ».
+- **Rapports** : le bouche-trou de `parseRSS` (« Resume non disponible pour
+  cette actualite. ») est retiré par `sansMentionsDeFlux` ; dans un document,
+  un événement d'agenda illisible dans la langue est écarté
+  (`getExportAgenda`) au lieu d'imprimer 35 fois « French text — not
+  translated ». En français, les actus anglaises non traduites sortent des
+  documents (note de fin), comme le veut la règle du 19/11/2026 : elles y
+  passaient en anglais faute d'être reconnues.
+
+`scripts/test/partage-traduction-12-12.test.js` (5, vus échouer sur `main`).
+
+## Audit complet du 12/12/2026 : faux critiques et faits étrangers
+
+Banc : les 7 942 faits des cumuls d'octobre à décembre rejoués par la vraie
+`classify()` et le vrai `parseRSS`, `main` contre la branche.
+
+- **Plafonds ajoutés** : un verdict (« condamné à 10 ans », « sentenced »,
+  `VERDICT_RE`) rejoint `estSuiteJudiciaire` ; une rétrospective (« 30 ans
+  après », « en 1994 ») rejoint `estNonEvenement` ; chavirement, renversement
+  et électrocution rejoignent `estAccident`. `SENS_ADMINISTRATIFS` retire
+  « cyberattaque », « attaque contre la souveraineté », « morts par an »,
+  « peine de mort », « massacre des karités » ; « menace de mort » vaut une
+  menace, pas un mort. Effet : **115 faits baissent, aucun ne monte**, tous
+  relus ; les niveaux des 54 pays au 12/12 ne changent pas.
+- **Faits étrangers** : les gentilés au pluriel et au féminin (« Palestiniens »,
+  « Israéliens », Cisjordanie, Hamas…) et « Maldives », « Milwaukee » vont à
+  INT. **Gaza est une province du Mozambique** : le mot ne vaut l'étranger que
+  hors d'une source mozambicaine. **Ne pas ajouter de noms américains** :
+  « Florida » est un quartier de Maurice (Baie-du-Tombeau), « Chicago » revenait
+  dans un souvenir togolais de 1992. « Nigéria » (accent) n'était pas reconnu :
+  des faits nigérians partaient au Niger ou au Bénin. 28 faits changent de pays.
+- **Publication du cache** : deux passages sur 30 ont échoué en « fetch
+  failed » sur Firestore ; `fetchAvecReessai` rejoue une erreur réseau, un 429
+  ou un 5xx (pauses de 2 et 6 s), jamais un 4xx.
+- **Restent, vus et non traités** : « frappe fort », « contre-attaque »
+  politique, interviews classées critiques ; le fichier
+  `scripts/__pycache__/traducteur-local.cpython-313.pyc` est suivi par git et
+  change à chaque `npm test` (le restaurer avant de commiter).
+
+`scripts/test/audit-12-12.test.js` (9, 8 vus échouer sur `main`),
+`publication-reessai.test.js` (3).
+
 ## La veille du moment et l'importance du Flux — 15/12/2026
 
 YORO : « inspire-toi de ces présentations pour améliorer l'application »,
@@ -5895,3 +5957,53 @@ niveau d'actu ni de pays ne bouge** (`compteDansNiveau` identique sur les
 cumuls sont reclassés par le job ; le Flux se recalcule après déploiement
 (`signatureCode`). `scripts/test/theme-actus.test.js` (6, 4 vus échouer sur
 `main`, 2 gardes).
+
+## Audit de Louis — 16/12/2026
+
+YORO : « Agent Louis, trop limité ». Banc : la vraie page, horloge figée au
+16/12/2026 14 h UTC, les faits des 40 dernières heures du cumul de décembre
+dans `ALL` (672), 55 questions réelles. Une ville (Bouaké, Kano, Darfour,
+Tigré), un groupe armé (JNIM, Boko Haram, M23), une date écrite (« depuis le
+1er décembre », « en novembre »), une région de l'UA (centrale, Est, australe,
+UEMOA), « Bonjour », « Quels pays se dégradent ? » et « Le Congo » recevaient
+tous le même panorama des 54 pays. « Piraterie golfe de Guinée » ajoutait la
+Guinée. Toujours sans modèle de langue.
+
+- `web/js/assistant.js` : villes et régions par pays (`LIEUX`, noms ambigus
+  exclus ; les capitales ont quitté `ALIAS_PAYS`), mots-clés de la question
+  (`motsClesQuestion`, mots outils retirés), dates écrites
+  (`lireDateExplicite`), régions de l'UA, intentions `salut`, `aide`,
+  `evolution` (archive `serie.json` via `tendanceNiveaux`), `ambigu` (Congo).
+  Une question sur une ville ou un mot-clé remonte à 30 jours si les 36 h sont
+  vides, et le dit ; « rien ne mentionne X » est dit, jamais comblé par autre
+  chose sans le signaler. La tendance du titre se lit contre le niveau affiché.
+- Page (`donneesAssistant`) : le cumul du mois n'est lu que pour une question
+  précise (lieu, mot-clé, un ou deux pays) ou une période longue ; chaque fait
+  n'est reclassé qu'une fois par session et seulement s'il tombe dans la
+  période et contient l'un des mots. Mesuré : 4 à 2 500 ms par question.
+- Recherche web : la question part réduite à ses mots porteurs
+  (`motsRequete`) ; « Que se passe-t-il à Bouaké depuis hier ? » partait telle
+  quelle vers Bing Actualités.
+
+**Non changé, à arbitrer** : les résultats web hors du registre restent
+écartés (la liste blanche est une exigence de sûreté) ; ReliefWeb répond 403
+tant que l'appname n'est pas approuvé ; quota de 5 recherches web par jour.
+Vu au banc : des faits hors sûreté dans le cumul (« Rihanna… » sous le Mali)
+relèvent de la classification. Le niveau d'alerte et les exports ne lisent
+rien de Louis. `scripts/test/louis-audit.test.js` (6, vus échouer sur
+l'ancien code) et un test de `motsRequete` dans `agent-recherche.test.js`.
+
+### Louis, moteur de recherche libre — 16/12/2026 (suite)
+
+YORO : « fait de cet agent un moteur de recherche dans l'appli, ne pas figer les requêtes ». Le bouton « Demander à Louis de chercher sur le web » est proposé pour toute question, même sans pays ni thème reconnu. Une demande sans pays (`libre`) n'est plus bornée à un pays, sport et culture y sont montrés, et les médias **hors du registre** apparaissent à part, « non vérifiés » (`resultat.horsRegistre`, 12 au plus, 2 par domaine, dans la période) : aucune note, aucun recoupement, jamais insérés dans la base ni dans un niveau. Le registre reste la seule porte vers la base. Aucun champ de plus dans Firestore (les règles ne bougent pas). Limites inchangées : réponse au passage du job (30-40 min), 5 recherches par jour et par compte, ReliefWeb 403 tant que l'appname n'est pas approuvé. `agent-recherche.test.js` (+1, vu échouer).
+
+### Louis, recherche « illimitée » — 16/12/2026 (suite)
+
+YORO : « config pour recherche illimitée ». Gratuit, sans secret, sans serveur : le plafond de cinq n'est plus un quota d'usage mais un garde-fou, et l'essentiel du volume ne passe plus par le job.
+
+- **Cache partagé `agent_cache/{SHA-256}`** : la clé est la question canonique (mots sans accent ni casse, pays triés, période, langue ; **aucun identifiant de compte**), calculée pareil par la page et le job (`cleCache`). La page lit ce document (`lireCache`, un `get`, règle `profilActif() && accesEnCours()`, jamais de liste ni d'écriture) AVANT de déposer une demande : une question posée depuis moins de 90 min (`CACHE_TTL_MS`) par n'importe quel compte reçoit sa réponse tout de suite, sans demande, sans quota, sans passage du job. Le résultat est relu par `resultatValide` comme tout ce qui vient du web ; il porte l'heure du résultat.
+- **Le job** (`scripts/agent-recherche.js`) reprend le cache pour les demandes identiques déposées avant que le cache existe (même passage compris) et n'appelle les moteurs qu'une fois par question. **Un résultat où aucun moteur n'a répondu n'est jamais gardé.** Recherches neuves par passage : 10 → 40, par compte 3 → 10 (budget de 9 min, ~10 s par recherche à cause du délai par domaine).
+- **Garde-fou** : 100 recherches neuves par jour et par compte, 500 pour l'administrateur (règles, `d.n < …`). La page garde le numéro libre du jour (`sentiqs_agent_n`) pour ne pas sonder cent numéros pris.
+- **Lectures Firestore du job** : le compteur lisait 300 demandes + 2 000 réponses toutes les 30 min (~110 000 lectures/jour pour 50 000 de quota Spark). Les demandes sont purgées au-delà d'hier (les règles n'acceptent que le jour courant, un numéro ne peut pas être rejoué), les réponses à 3 jours, le cache à 24 h.
+- **Reste limité, et pourquoi** : une question NEUVE attend toujours le passage du job (30-40 min, cadence étranglée de GitHub Actions) ; Bing Actualités et ReliefWeb seulement (robots.txt) ; ReliefWeb 403 tant que l'appname `sentiqs-veille` n'est pas approuvé ; au plus ~40 recherches neuves par passage pour tout le projet ; quota gratuit Firestore (20 000 écritures/jour, ~4 par recherche neuve, ~2 par reprise du cache). Lever ces limites demande un serveur ou une API payante : décision de YORO.
+- Tests : `scripts/test/agent-recherche.test.js` (+3, vus échouer sur l'ancien code) et 6 cas de plus dans `verifier-regles-firestore.js` (non exécutés d'ici : pas d'émulateur dans le bac à sable, la CI les joue).
