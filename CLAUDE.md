@@ -5893,6 +5893,71 @@ de décembre, CI et Mali, 1 360 et 390 px) : 0 erreur JS, aucun débordement.
 
 ---
 
+## Seules les actus de sûreté font le niveau — 15/12/2026
+
+YORO : « prendre en compte dans le niveau d'alerte les actus pouvant réellement
+impacter la sûreté pays ». Mesure sur le cumul de décembre : 2 407 actus
+critiques ou élevées, dont 1 401 seulement classées sécurité. Accidents,
+naufrages, procès, commémorations (« Massacre de Thiaroye »), alertes météo,
+cyberattaques, grèves annoncées et sens figurés (« pâtissiers en embuscade »)
+pouvaient chacun ajouter un point à un pays.
+
+`compteDansNiveau(f)` (`web/js/reperes-surete.js`, lu sur le TITRE ou sa
+traduction française) ne retient que l'attaque armée ou terroriste,
+l'enlèvement, le coup de force, les troubles à l'ordre public (pas une grève
+seule), le braquage et la criminalité violente, les combats et les évasions,
+et l'homicide commis par des hommes armés ou dans une violence collective.
+Mots portugais et espagnols compris. `actuFaitLeNiveau(a)` l'applique dans
+`getLiveAlertEvents` ; module absent : on compte, comme avant. Le reste garde
+son importance à l'écran et dans les documents.
+
+Même passe : les cinq places de `MAX_LIVE_EVENTS_PAR_PAYS` vont d'abord aux
+faits qui pèsent, puis au plus récent. Triées par date seule, des modérés de
+poids nul occupaient les places et effaçaient un critique plus ancien.
+
+Rejeu de la vraie page (main contre la branche, cumul de décembre injecté,
+8 instants du 1er au 15/12, 53 pays) : points de collecte comptés 163 → 42 ;
+niveaux qui bougent : Maurice orange → jaune (accidents, cyclone, grève),
+Liberia orange → jaune (rapports, analyses), Maroc marron → orange (Ceuta,
+diplomatie), Nigeria marron → rouge le 10/12 (Plateau, Kogi : enlèvement de
+25 élèves). `scripts/test/actus-niveau-surete.test.js` (6, vus échouer sur
+main). Limite : règle de mots ; un titre qui ne nomme pas l'incident (« La
+tension monte à Uvira ») ne compte pas.
+
+---
+
+## Le thème d'une actu : l'égalité départagée par le corps — 15/12/2026
+
+YORO, capture à l'appui : « L'intelligence stratégique au secours de
+l'économie camerounaise » sortait sous le filtre Humanitaire. « Relie chaque
+actu à son thème », pour toutes les actus. Cause : dans `categorieActu`, un
+mot de titre par thème (« secours », « économie ») et l'**ordre fixe**
+(sécurité, politique, humanitaire, divers, économique) tranchait. Sur les
+9 436 faits d'octobre à décembre, **1 325 titres étaient à égalité**.
+
+- **Égalité : le corps départage**, sauf si la sécurité en fait partie
+  (mesuré : le corps d'un enlèvement d'opposant parle de politique, l'incident
+  doit rester en Sécurité). Un drame de migrants reste humanitaire ; l'éducation
+  ne gagne jamais une égalité (une grève d'enseignants reste sociale). L'ordre
+  fixe ne joue plus qu'en dernier recours.
+- **Figures retirées du thème** (`CAT_SECURITE_COMPOSEE`) : « au secours de »,
+  « Conseil de sécurité » (politique), « insécurité alimentaire »
+  (humanitaire), « sécurité aérienne / maritime » (transport).
+- **Lexique du thème seulement** : « urgence » et « déplacement » ne décident
+  plus (formes humanitaires gardées : situation d'urgence, plan d'urgence et de
+  résilience, personnes déplacées) ; « interpellé » compte, « interpelle le
+  président » non ; FDLR, Wazalendo, Shebab, disparition forcée, « brûlé vif »
+  en sécurité ; cyclones et intempéries en humanitaire ; « cantines » scolaires
+  seulement. `CK_HUM` (qui pèse sur le niveau) n'est pas touché.
+
+Mesure (cumuls, vraie `classify`) : **271 actus changent de thème, aucun
+niveau d'actu ni de pays ne bouge** (`compteDansNiveau` identique sur les
+9 436). Humanitaire 1 345 → 1 287, Économique 724 → 812. Liste relue :
+`/mnt/project-files/themes-15-12/changements-themes.md` (hors dépôt). Les
+cumuls sont reclassés par le job ; le Flux se recalcule après déploiement
+(`signatureCode`). `scripts/test/theme-actus.test.js` (6, 4 vus échouer sur
+`main`, 2 gardes).
+
 ## Audit de Louis — 16/12/2026
 
 YORO : « Agent Louis, trop limité ». Banc : la vraie page, horloge figée au

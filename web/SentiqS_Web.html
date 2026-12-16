@@ -10800,9 +10800,9 @@ function motsTouches(texte, lexique) {
 // fois. Sans aucun mot, la source ne décide que si elle est spécialisée
 // (économique, humanitaire) ; un média généraliste donne « Faits divers ».
 const CAT_LEX = {
-  securite: /\b(?:agress\w*|groupes? armes?|islamist\w*|civils|securite|armee|armees|fama|forces armees|forces de securite|extremis\w*|africom|meurtr\w*|assassin\w*|egorg\w*|homicide\w*|tentative de viol|viols?|violee?s?|agression\w* sexuel\w*|violences? sexuel\w*|interpell\w*|arrestation\w*|arretes?|arretee?s?|mandats? d'arret|cavale|inculp\w*|garde a vue|detention|detenu\w*|prison\w*|ecroue\w*|braqu\w*|cambriol\w*|vols? a main armee|voleurs?|drogues?|antidrogue|stupefiants?|haschich|cannabis|cocaine|chanvre|trafi\w*|contrebande|police|policier\w*|gendarm\w*|commissariat|enquete\w*|enqueteurs?|machette|poignard\w*|couteau|explosifs?|engins explosifs|saisi\w* d'armes|douane\w* saisi\w*|armee de l'air|forces? de defense|defense nationale|militaires?|soldats?|terroris\w*|djihad\w*|jihad\w*|jnim|eigs|boko haram|bandits?|banditisme|criminalite|criminel\w*|crimes?|insecurite|securitaire|surete|securite (?:nationale|interieure|publique)|murder\w*|arrested|arrest|police|robbery|robbers|kidnap\w*|gunmen|bandits|terror\w*|militar\w*|troops|army|drug\w*|traffick\w*|smuggl\w*|seiz\w*|prison|jail\w*|stabbed|rape\w*|assassinat)\b/g,
+  securite: /\b(?:agress\w*|groupes? armes?|islamist\w*|civils|securite|armee|armees|fama|forces armees|forces de securite|extremis\w*|africom|meurtr\w*|assassin\w*|egorg\w*|homicide\w*|tentative de viol|viols?|violee?s?|agression\w* sexuel\w*|violences? sexuel\w*|interpellations?|interpellee?s?(?! (?:le|la|les|l'|sur)\b)|disparitions? forcees?|brule\w* vi(?:f|ve)s?|fdlr|wazalendo|shebab|al-shabaab|arrestation\w*|arretes?|arretee?s?|mandats? d'arret|cavale|inculp\w*|garde a vue|detention|detenu\w*|prison\w*|ecroue\w*|braqu\w*|cambriol\w*|vols? a main armee|voleurs?|drogues?|antidrogue|stupefiants?|haschich|cannabis|cocaine|chanvre|trafi\w*|contrebande|police|policier\w*|gendarm\w*|commissariat|enquete\w*|enqueteurs?|machette|poignard\w*|couteau|explosifs?|engins explosifs|saisi\w* d'armes|douane\w* saisi\w*|armee de l'air|forces? de defense|defense nationale|militaires?|soldats?|terroris\w*|djihad\w*|jihad\w*|jnim|eigs|boko haram|bandits?|banditisme|criminalite|criminel\w*|crimes?|insecurite|securitaire|surete|securite (?:nationale|interieure|publique)|murder\w*|arrested|arrest|police|robbery|robbers|kidnap\w*|gunmen|bandits|terror\w*|militar\w*|troops|army|drug\w*|traffick\w*|smuggl\w*|seiz\w*|prison|jail\w*|stabbed|rape\w*|assassinat)\b/g,
   politique: /\b(?:presidente?s?|presidentiel\w*|chef de l'etat|premier ministre|ministres?|gouvernement\w*|partis?|opposition|opposants?|militants|meeting|deputes?|assemblee nationale|senat\w*|senateurs?|parlement\w*|decrets?|conseil des ministres|diplomat\w*|ambassad\w*|ambassadeurs?|cooperation|visite officielle|audience|accueilli\w*|recu par|recoit|sommet|nations unies|onu|union africaine|cedeao|ecowas|aes|confederation|elections?|electora\w*|scrutin|vote|referendum|motion de censure|responsabilite du gouvernement|constitution\w*|pouvoir|regime|junte|transition|souverainete|condoleances|commandeur|ordre national|decore\w*|haute autorite|harc|maire|mairie|municipal\w*|prefet|gouverneur|tribune|opinion|politique\w*|president|minister|government|parliament|senate|election\w*|opposition|party|diplomat\w*|ambassador|summit|un meeting|sovereignty|manifestation\w*|marche pacifique)\b/g,
-  humanitaire: /\b(?:sante|sanitaire\w*|hopita\w*|chu|clinique|medec\w*|medic\w*|infirmi\w*|patients?|maladies?|vih|sida|depistage|vaccin\w*|paludisme|cholera|ebola|diphterie|rougeole|meningite|dengue|mpox|polio\w*|epidemi\w*|pandemi\w*|grev\w*|syndica\w*|preavis|migrants?|migrations?|migratoire|emigra\w*|immigra\w*|rapatri\w*|refoul\w*|expulse\w*|refugie\w*|deplace\w*|humanitaire\w*|inondation\w*|secheresse|climat\w*|cop\d*|environnement\w*|pollution|decharge|dechets|hygiene|assainissement|eau potable|malnutrition|alimentaire|faim|famine|cantines?|vbg|violences? basees? sur le genre|violences? faites aux femmes|handicap\w*|pauvrete|health|hospital\w*|disease|outbreak|strike|union\w*|migrants?|refugees?|displaced|flood\w*|drought|climate|humanitarian|hunger|famine)\b/g,
+  humanitaire: /\b(?:sante|sanitaire\w*|hopita\w*|chu|clinique|medec\w*|medic\w*|infirmi\w*|patients?|maladies?|vih|sida|depistage|vaccin\w*|paludisme|cholera|ebola|diphterie|rougeole|meningite|dengue|mpox|polio\w*|epidemi\w*|pandemi\w*|grev\w*|syndica\w*|preavis|migrants?|migrations?|migratoire|emigra\w*|immigra\w*|rapatri\w*|refoul\w*|expulse\w*|refugie\w*|deplacee?s|personnes? deplacee?s?|deplacements? (?:force|massif|de population)\w*|humanitaire\w*|situations? d'urgence|urgence et (?:de )?resilience|urgences? (?:humanitaire|sanitaire|alimentaire)s?|aide d'urgence|inondation\w*|secheresse|cyclone\w*|tempetes? tropicales?|intemperies|fortes houles|climat\w*|cop\d*|environnement\w*|pollution|decharge|dechets|hygiene|assainissement|eau potable|malnutrition|alimentaire|faim|famine|cantines? scolaires?|vbg|violences? basees? sur le genre|violences? faites aux femmes|handicap\w*|pauvrete|health|hospital\w*|disease|outbreak|strike|union\w*|migrants?|refugees?|displaced|flood\w*|drought|climate|humanitarian|hunger|famine)\b/g,
   economique: /\b(?:econom\w*|fmi|banque mondiale|budget\w*|budgetaire|loi de finances|lfr|lfi|finances?|financ\w*|dette\w*|fcfa|f cfa|milliards?|millions de|investiss\w*|banques?|bancaire\w*|mobile money|paiements?|monnaie|billets|bceao|uemoa|croissance|inflation|prix|cherte|commerc\w*|entreprises?|emplois?|chomage|port autonome|exportat\w*|importat\w*|douane\w*|fiscal\w*|impots?|taxes?|agricole\w*|agricult\w*|producteurs?|recolte\w*|riz|cacao|coton|anacarde|semences?|elevage|mines?|minier\w*|petrol\w*|gaz|energie|electricite|marches?|vendeu\w*|bourse|startup|innovation|tarifs?|carburant|penurie|economy|economic|imf|world bank|budget|bank\w*|finance\w*|investment\w*|trade|market\w*|inflation|prices?|mining|oil|gas)\b/g,
   divers: /\b(?:accidents?|collision|circulation|drame routier|carambolage|crash|incendie\w*|flammes|brule\w*|noyade\w*|noye\w*|naufrage\w*|chavir\w*|electrocut\w*|effondrement|eboulement|foudre|fosse septique|retrouvee? morte?|retrouve mort|deces|decede\w*|obseques|funerailles|inhum\w*|piqure\w*|piquee?s?|morsure\w*|scorpions?|serpents?|abeilles|essaim|crocodiles?|hippopotames?|toussaint|noel|tabaski|ramadan|fete\w*|celebration\w*|festival|carnaval|concert|spectacle|defile de mode|semaine de la mode|fashion|podium|miss|baccalaureat|bac|bepc|cepe|examens?|concours|releve de notes|inaugur\w*|ceremonie\w*|anniversaire|memorial|commemorat\w*|mariage|insolite|astuces?|conseils?|voici comment|ce qu'il faut savoir|ce que vous devez savoir|bon a savoir|gestes a adopter|recette|fire|drown\w*|accident\w*|crash|festival|exam\w*|wedding|funeral)\b/g,
 };
@@ -10812,7 +10812,14 @@ const CAT_LEX = {
 const CAT_EDUCATION_RE = /\b(?:etudiants?|eleves|ecoles?|scolaire\w*|universit\w*|enseignement\w*|enseignants?)\b/;
 // Une « sécurité » qui n'est pas la sûreté : chacune renvoie à sa catégorie.
 const CAT_SECURITE_COMPOSEE = [
-  [/\bsecurite alimentaire\b/g, ' alimentaire '],
+  [/\b(?:in)?securite alimentaire\b/g, ' alimentaire '],
+  // Audit du 15/12/2026 : « Conseil de sécurité » est l'ONU, la sécurité
+  // aérienne ou maritime un sujet de transport, pas un fait de sûreté.
+  [/\bconseil de securite\b/g, ' onu '],
+  // « L'intelligence stratégique au secours de l'économie camerounaise » :
+  // « au secours de » est une figure, pas un secours humanitaire.
+  [/\b(?:vol\w* |venir |vient |viennent )?au secours d(?:e|u|es)?\b'?/g, ' '],
+  [/\bsecurite (?:aerienne|maritime|aeroportuaire|des vols)\b/g, ' transport '],
   [/\bsecurite sociale\b/g, ' sante '],
   [/\bsecurite routiere\b/g, ' accident '],
   [/\bsecurite (?:des paiements|numerique|financiere|energetique)\b/g, ' paiements '],
@@ -10856,7 +10863,11 @@ function lexiquesCategorie() {
   return _lexiquesCategorie || (_lexiquesCategorie = {
     securite: CK_SEC,
     politique: CK_POL.filter((k) => k !== 'greve' && k !== 'manifestation'),
-    humanitaire: [...CK_HUM, ...CK_HUM_DOMAINE],
+    // « urgence » et « déplacement » sont trop larges pour décider d'un
+    // thème (« hospitalisé en urgence », « programme solaire d'urgence »,
+    // « déplacement officiel ») : CAT_LEX ne garde que leurs formes
+    // humanitaires. Ils restent dans CK_HUM, qui pèse sur le niveau.
+    humanitaire: [...CK_HUM, ...CK_HUM_DOMAINE].filter((k) => k !== 'urgence' && k !== 'deplacement' && k !== 'deplace'),
     economique: CK_ECO,
     divers: null,
   });
@@ -10872,7 +10883,8 @@ function categorieActu(tTitre, tCorps, srcCat) {
     scores[c] = 3 * tt;
     corps[c] = titreSeul ? Math.min(2, Math.max(0, compterCat(tCorps, CAT_LEX[c], lex) - tt)) : 0;
   }
-  if (CAT_EDUCATION_RE.test(tTitre)) scores.divers += 3;
+  const educTitre = CAT_EDUCATION_RE.test(tTitre);
+  if (educTitre) scores.divers += 3;
   else if (titreSeul && CAT_EDUCATION_RE.test(tCorps)) corps.divers += 1;
   // Le vocabulaire d'incident (CK_CRIT, CK_HIGH) du titre est aussi un mot de
   // sécurité — sauf dans un fait divers, où « morts » est un bilan.
@@ -10885,7 +10897,31 @@ function categorieActu(tTitre, tCorps, srcCat) {
   if (!ORDRE_CATEGORIES.some((c) => scores[c] > 0)) {
     for (const c of ORDRE_CATEGORIES) scores[c] += corps[c];
   }
-  let cat = null, mx = 0;
+  // ÉGALITÉ DANS LE TITRE : le corps départage (audit du 15/12/2026). Sur
+  // 9 436 faits d'octobre à décembre, 1 325 titres portaient autant de mots
+  // de deux thèmes, et l'ordre fixe (sécurité, politique, humanitaire…)
+  // tranchait seul : « au secours de l'économie camerounaise » partait en
+  // Humanitaire. Le corps ne compte que pour les thèmes à égalité, et
+  // l'ordre fixe ne joue plus qu'en dernier recours. Une égalité qui touche
+  // la sécurité reste à la sécurité : mesuré, le corps d'un enlèvement
+  // d'opposant ou d'une tentative d'assassinat d'un candidat parle surtout
+  // de politique, et un outil de sûreté ne doit pas ranger l'incident
+  // ailleurs.
+  let mx = 0;
+  for (const c of ORDRE_CATEGORIES) if (scores[c] > mx) mx = scores[c];
+  let exaequo = ORDRE_CATEGORIES.filter((c) => mx > 0 && scores[c] === mx);
+  // L'éducation ne gagne jamais une égalité : une grève d'enseignants reste
+  // un fait social (voir CAT_EDUCATION_RE).
+  if (educTitre && exaequo.length > 1 && scores.divers === 3 && exaequo.includes('divers')) exaequo = exaequo.filter((c) => c !== 'divers');
+  if (exaequo.length === 1) return exaequo[0];
+  if (exaequo.length > 1 && !exaequo.includes('securite')) {
+    let best = null, bc = -1;
+    // Un naufrage ou un drame de migrants reste un fait humanitaire.
+    if (exaequo.includes('humanitaire') && /\b(?:migrants?|refugie\w*|deplacee?s)\b/.test(tTitre)) return 'humanitaire';
+    for (const c of exaequo) if (corps[c] > bc) { bc = corps[c]; best = c; }
+    return best;
+  }
+  let cat = null; mx = 0;
   for (const c of ORDRE_CATEGORIES) if (scores[c] > mx) { mx = scores[c]; cat = c; }
   if (cat) return cat;
   return (srcCat === 'economique' || srcCat === 'humanitaire') ? srcCat : 'divers';
@@ -25005,6 +25041,22 @@ const WEIGHT_PAR_LEVEL_LIVE = {crit:1, high:1, mod:0};
 // On conserve les poids standards pour les incidents manuels (ALERTE_EVENTS)
 const WEIGHT_PAR_LEVEL      = {crit:3, high:2, mod:1};
 
+// actuFaitLeNiveau(a) — 15/12/2026, demande de YORO : seules les actus qui
+// peuvent réellement toucher la sûreté du pays font monter son niveau
+// (attaque, enlèvement, coup de force, troubles, criminalité organisée,
+// violence armée ou collective). La règle est dans js/reperes-surete.js
+// (compteDansNiveau), lue sur le titre. Un accident, un procès, une
+// commémoration, une alerte météo, une grève annoncée gardent leur importance
+// à l'écran et dans les documents ; ils ne comptent plus dans le niveau.
+// Module absent : on compte, comme avant. Un niveau qui baisse en silence
+// parce qu'un fichier n'a pas chargé serait le faux négatif à éviter.
+function actuFaitLeNiveau(a) {
+  const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+  if (!R || typeof R.compteDansNiveau !== 'function') return true;
+  const fr = a && a.tr && a.tr.fr && a.tr.fr.t;
+  return R.compteDansNiveau({ titre: a.title, titreFr: fr, cat: a.cat });
+}
+
 function getLiveAlertEvents(cy) {
   if (typeof ALL === 'undefined') return [];
   const MAX_AGE = 12*60*60*1000;
@@ -25028,7 +25080,8 @@ function getLiveAlertEvents(cy) {
     a.pubDate && (now - a.pubDate) < MAX_AGE &&
     a.primary &&                      // source identifiée
     (a.score || 0) >= 70 &&           // source de fiabilité suffisante
-    NIV_PAR_LEVEL[a.level]            // niveau de risque reconnu
+    NIV_PAR_LEVEL[a.level] &&         // niveau de risque reconnu
+    actuFaitLeNiveau(a)               // incident de sûreté réel (15/12/2026)
   );
 
   // Un article critique n'est retenu comme signal live que s'il est corroboré
@@ -25066,8 +25119,14 @@ function getLiveAlertEvents(cy) {
     if (estRecoupe(a)) return true;
     return corroboreParCandidat(a);
   });
+  // Les places comptées (MAX_LIVE_EVENTS_PAR_PAYS) vont d'abord aux faits qui
+  // pèsent (critique, élevé), puis au plus récent (15/12/2026). Triés par date
+  // seule, cinq modérés récents, de poids nul, occupaient les cinq places et
+  // effaçaient un critique publié trois heures plus tôt : mesuré sur le cumul
+  // de décembre, le Ghana restait à 0 point de collecte avec cinq manifestations
+  // élevées dans la fenêtre.
   return filtresParCorroboration
-    .sort((a,b) => (b.pubDate||0) - (a.pubDate||0))
+    .sort((a,b) => ((WEIGHT_PAR_LEVEL_LIVE[b.level]||0) - (WEIGHT_PAR_LEVEL_LIVE[a.level]||0)) || ((b.pubDate||0) - (a.pubDate||0)))
     .slice(0, MAX_LIVE_EVENTS_PAR_PAYS)
     .map(a => {
       const d = new Date(a.pubDate);
