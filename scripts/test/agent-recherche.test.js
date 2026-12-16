@@ -232,3 +232,18 @@ test('servirDemande : un fait hors sûreté reste dans la réponse mais n’est 
   assert.ok(r.resultat.faits.every((f) => f.statut === 'hors_theme'));
   assert.ok(A.resultatValide(r.resultat));
 });
+
+// Audit de Louis, 16/12/2026 : la question partait telle quelle vers Bing,
+// qui cherche des titres. Vu échouer sur l'ancien code (motsRequete absent,
+// requête « Que se passe-t-il à Bouaké depuis hier »).
+test('la recherche web part avec les mots porteurs de la question', () => {
+  const R = require('../lib/agent-recherche.js');
+  assert.equal(typeof R.motsRequete, 'function');
+  assert.equal(R.motsRequete('Que se passe-t-il à Bouaké depuis hier ?'), 'Bouaké');
+  assert.equal(R.motsRequete('Dernières actus sur le JNIM au Mali'), 'JNIM Mali');
+  assert.equal(R.motsRequete('What is happening in Kano?'), 'Kano');
+  // Rien de porteur : la question part telle quelle, jamais vide.
+  assert.ok(R.motsRequete('Quoi de neuf ?').length > 0);
+  const url = decodeURIComponent(R.requetes({ q: 'Que se passe-t-il à Bouaké depuis hier ?', pays: ['CI'] }, { CI: { fr: "Côte d'Ivoire", en: 'Ivory Coast' } })[0].url);
+  assert.match(url, /q=Côte d'Ivoire Bouaké&/);
+});

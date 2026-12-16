@@ -78,8 +78,31 @@ function urlReliefweb(q) {
 // requetes(demande, noms) : les appels d'une demande, au plus cinq. `noms` :
 // cy → { fr, en } (lus dans la page). Le nom du pays est ajouté s'il manque
 // à la question ; la variante anglaise remplace le nom français par l'anglais.
+// motsRequete(q) : la question réduite à ses mots porteurs. Bing Actualités
+// cherche des titres, pas des phrases : « Que se passe-t-il à Bouaké depuis
+// hier ? » ne ramenait rien d'utile, « Bouaké » si (audit de Louis, 16/12/2026).
+// On retire les mots interrogatifs, les mots outils et les repères de temps ;
+// si rien ne reste, la question part telle quelle.
+const MOTS_OUTILS_REQUETE = new Set(('que quoi qui quel quelle quels quelles quand comment pourquoi combien ou est ce c ca cela il elle ils elles '
+  + 'on se s y a au aux le la les l un une des du de d en dans sur pour par avec sans et ou ni mais donc or vers chez entre '
+  + 'passe passer passent t-il t il qu je j me m tu te nous vous mon ma mes ton ta tes son sa ses notre votre leur leurs '
+  + 'dernier derniere derniers dernieres derniere actu actus actualite actualites info infos nouvelles quoi neuf '
+  + 'aujourd hui aujourdhui hier demain semaine mois jour jours heures depuis recemment recent recentes maintenant actuellement en ce moment '
+  + 'situation point dis donne moi montre cherche chercher trouve sais savoir y-a-t-il ya '
+  + 'janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre '
+  + 'what whats is are was were the a an of in on at to for from about any there latest news recent today yesterday week month happening going tell me show').split(' '));
+function motsRequete(q) {
+  const brut = A.nettoyerRequete(q);
+  if (!brut) return '';
+  const mots = brut.split(/[\s'’?!.,;:()«»"-]+/).filter(Boolean).filter((m) => {
+    const n = m.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^(?:l|d|qu|c|s|j|m|t|n)['’]/, '');
+    return n.length > 1 && !MOTS_OUTILS_REQUETE.has(n) && !/^-t-/.test(n) && !/^\d{1,2}(er)?$/.test(n);
+  });
+  return mots.length ? mots.slice(0, 8).join(' ') : brut;
+}
+
 function requetes(d, noms) {
-  const q = A.nettoyerRequete(d.q);
+  const q = motsRequete(d.q);
   if (!q) return [];
   const sansAccent = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const pays = (d.pays || []).filter((c) => noms && noms[c]).slice(0, 2);
@@ -576,5 +599,5 @@ function contradictions(articles) {
   return out;
 }
 
-module.exports = { pertinentSurete, REQUETES_AGENDA, REQUETES_AGENDA_EN, PAYS_FRANCOPHONES, couverturePays, tourneeAgenda, paysPauvres, dateAnnoncee, requetesAgenda, collecterAgenda, contradictions, HOTES_RELAIS, listeBlanche, urlBing, urlReliefweb, requetes, decoder, parserRss, parserReliefweb,
+module.exports = { motsRequete, pertinentSurete, REQUETES_AGENDA, REQUETES_AGENDA_EN, PAYS_FRANCOPHONES, couverturePays, tourneeAgenda, paysPauvres, dateAnnoncee, requetesAgenda, collecterAgenda, contradictions, HOTES_RELAIS, listeBlanche, urlBing, urlReliefweb, requetes, decoder, parserRss, parserReliefweb,
   urlReelle, memeFait, grouper, coter, cleFait, estDejaDansBase, servirDemande, qualiteBase, aRecouper, signauxFaibles, NOMS_FAMILLES };

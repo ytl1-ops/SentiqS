@@ -43,46 +43,101 @@ function motRe(m) { return new RegExp("(^|[^a-z0-9])" + echapRe(norm(m)) + "($|[
 // Les noms officiels viennent de la page (PAYS_INFO, PAYS_EN). Ici, les noms
 // d'usage que la presse et les professionnels emploient, et les gentilés.
 const ALIAS_PAYS = {
-  CI: ["cote d'ivoire", 'cote d ivoire', 'cote divoire', 'ivory coast', 'ivoirien', 'ivoirienne', 'ivoiriens', 'abidjan'],
-  CD: ['rdc', 'rd congo', 'congo-kinshasa', 'congo kinshasa', 'drc', 'dr congo', 'kinshasa', 'congolais de rdc'],
-  CG: ['congo-brazzaville', 'congo brazzaville', 'brazzaville'],
-  CF: ['rca', 'centrafrique', 'centrafricain', 'centrafricaine', 'bangui'],
-  BF: ['burkina', 'burkinabe', 'ouagadougou'],
-  ML: ['malien', 'malienne', 'maliens', 'bamako'],
-  NE: ['nigerien', 'nigerienne', 'niamey'],
-  NG: ['nigerian', 'nigeriane', 'nigerians', 'lagos', 'abuja'],
-  GH: ['ghaneen', 'ghaneenne', 'ghanaian', 'accra'],
-  TG: ['togolais', 'togolaise', 'lome'],
-  BJ: ['beninois', 'beninoise', 'cotonou'],
-  SN: ['senegalais', 'senegalaise', 'dakar'],
-  CM: ['camerounais', 'camerounaise', 'cameroun', 'yaounde', 'douala'],
-  GN: ['guineen', 'guineenne', 'conakry', 'guinee-conakry', 'guinee conakry'],
-  GQ: ['guinee equatoriale', 'equatorial guinea', 'malabo'],
-  GW: ['guinee-bissau', 'guinee bissau', 'guinea-bissau', 'bissau'],
-  SS: ['soudan du sud', 'south sudan', 'juba'],
-  SD: ['soudanais', 'khartoum'],
-  TD: ['tchadien', 'tchadienne', "n'djamena", 'ndjamena'],
-  MR: ['mauritanien', 'mauritanienne', 'nouakchott'],
-  ZA: ['afrique du sud', 'south africa', 'sud-africain', 'johannesburg'],
-  ET: ['ethiopien', 'ethiopienne', 'addis-abeba', 'addis abeba'],
-  KE: ['kenyan', 'kenyane', 'nairobi'],
-  SO: ['somalien', 'somalienne', 'mogadiscio', 'mogadishu'],
-  MA: ['marocain', 'marocaine', 'rabat'],
-  DZ: ['algerien', 'algerienne', 'alger'],
-  TN: ['tunisien', 'tunisienne', 'tunis'],
-  LY: ['libyen', 'libyenne', 'tripoli'],
-  EG: ['egyptien', 'egyptienne', 'le caire', 'cairo'],
-  MZ: ['mozambicain', 'cabo delgado', 'maputo'],
-  CV: ['cap-vert', 'cabo verde', 'cape verde'],
+  CI: ["cote d'ivoire", 'cote d ivoire', 'cote divoire', 'ivory coast', 'ivoirien', 'ivoirienne', 'ivoiriens'],
+  CD: ['rdc', 'rd congo', 'congo-kinshasa', 'congo kinshasa', 'drc', 'dr congo', 'congolais de rdc'],
+  CG: ['congo-brazzaville', 'congo brazzaville'],
+  CF: ['rca', 'centrafrique', 'centrafricain', 'centrafricaine'],
+  BF: ['burkina', 'burkinabe'],
+  ML: ['malien', 'malienne', 'maliens'],
+  NE: ['nigerien', 'nigerienne'],
+  NG: ['nigerian', 'nigeriane', 'nigerians'],
+  GH: ['ghaneen', 'ghaneenne', 'ghanaian'],
+  TG: ['togolais', 'togolaise'],
+  BJ: ['beninois', 'beninoise'],
+  SN: ['senegalais', 'senegalaise'],
+  CM: ['camerounais', 'camerounaise', 'cameroun'],
+  GN: ['guineen', 'guineenne', 'guinee-conakry', 'guinee conakry'],
+  GQ: ['guinee equatoriale', 'equatorial guinea'],
+  GW: ['guinee-bissau', 'guinee bissau', 'guinea-bissau'],
+  SS: ['soudan du sud', 'south sudan'],
+  SD: ['soudanais'],
+  TD: ['tchadien', 'tchadienne'],
+  MR: ['mauritanien', 'mauritanienne'],
+  ZA: ['afrique du sud', 'south africa', 'sud-africain'],
+  ET: ['ethiopien', 'ethiopienne'],
+  KE: ['kenyan', 'kenyane'],
+  SO: ['somalien', 'somalienne'],
+  MA: ['marocain', 'marocaine'],
+  DZ: ['algerien', 'algerienne'],
+  TN: ['tunisien', 'tunisienne'],
+  LY: ['libyen', 'libyenne'],
+  EG: ['egyptien', 'egyptienne'],
+  MZ: ['mozambicain'],
+  CV: ['cap-vert', 'cap vert', 'cabo verde', 'cape verde'],
   ST: ['sao tome', 'sao tome-et-principe'],
   SZ: ['eswatini', 'swaziland'],
 };
+// Lieux (16/12/2026, audit « Louis trop limité ») : villes, régions et zones
+// qu'un professionnel nomme plutôt que le pays. Un lieu donne le pays ET
+// filtre les faits sur ce lieu (titre, chapô ou ville notée) ; si la base ne
+// dit rien de ce lieu, la réponse le dit puis montre le reste du pays. Mesuré
+// avant : « Quoi de neuf à Bouaké ? », « Kidnappings in Kano », « Darfour »
+// recevaient le panorama des 54 pays, sans rapport avec la question. Les noms
+// ambigus (Man, Touba, Beni, Kaya…) ne sont pas listés.
+const LIEUX = {
+  CI: ['abidjan', 'bouake', 'yamoussoukro', 'korhogo', 'san-pedro', 'san pedro', 'daloa', 'odienne', 'bondoukou', 'ferkessedougou', 'gagnoa', 'tengrela', 'bouna', 'kafolo', 'zanzan', 'savanes', 'tchologo', 'bagoue', 'boundiali', 'cocody', 'yopougon', 'abobo', 'adjame', 'treichville', 'grand-bassam', 'grand bassam'],
+  ML: ['bamako', 'mopti', 'gao', 'tombouctou', 'timbuktu', 'kidal', 'menaka', 'segou', 'kayes', 'sikasso', 'nioro', 'koulikoro', 'douentza', 'bandiagara', 'tessalit', 'anefis', 'ansongo', 'boni', 'nara', 'diafarabe'],
+  BF: ['ouagadougou', 'bobo-dioulasso', 'bobo dioulasso', 'djibo', 'dori', 'fada n\'gourma', 'fada ngourma', 'ouahigouya', 'koudougou', 'diapaga', 'arbinda', 'gorom-gorom', 'sebba', 'tougouri', 'barsalogho', 'titao', 'solenzo', 'banfora'],
+  NE: ['niamey', 'tillaberi', 'agadez', 'diffa', 'tahoua', 'zinder', 'maradi', 'dosso', 'arlit', 'ouallam', 'tera', 'makalondi', 'bosso', 'torodi'],
+  NG: ['lagos', 'abuja', 'kano', 'kaduna', 'maiduguri', 'borno', 'zamfara', 'katsina', 'sokoto', 'kebbi', 'niger state', 'benue', 'plateau state', 'jos', 'port harcourt', 'ibadan', 'enugu', 'owerri', 'anambra', 'imo state', 'kwara', 'kogi', 'yobe', 'adamawa', 'taraba', 'rivers state', 'delta state', 'bayelsa', 'ondo', 'osun', 'oyo', 'ekiti', 'ogun', 'edo state', 'calabar'],
+  GH: ['accra', 'kumasi', 'tamale', 'bawku', 'bolgatanga', 'takoradi', 'tema', 'wa'],
+  TG: ['lome', 'kara', 'dapaong', 'mango', 'sokode', 'atakpame', 'kpendjal', 'tone'],
+  BJ: ['cotonou', 'porto-novo', 'porto novo', 'parakou', 'natitingou', 'kandi', 'malanville', 'tanguieta', 'karimama', 'djougou', 'abomey'],
+  SN: ['dakar', 'thies', 'ziguinchor', 'casamance', 'saint-louis', 'kaolack', 'tambacounda', 'kedougou', 'mbour', 'rufisque'],
+  GN: ['conakry', 'kankan', 'nzerekore', 'labe', 'kindia', 'boke', 'siguiri', 'mamou'],
+  CM: ['yaounde', 'douala', 'bamenda', 'buea', 'maroua', 'garoua', 'extreme-nord', 'extreme nord', 'far north', 'nord-ouest', 'sud-ouest', 'ambazonia', 'kousseri', 'mokolo', 'bafoussam'],
+  TD: ['n\'djamena', 'ndjamena', 'abeche', 'tibesti', 'lac tchad', 'moundou', 'sarh', 'bol', 'faya'],
+  MR: ['nouakchott', 'nouadhibou', 'zouerate', 'bassikounou', 'mbera'],
+  CF: ['bangui', 'bambari', 'birao', 'bria', 'bouar', 'berberati', 'obo', 'ndele', 'kaga-bandoro'],
+  CD: ['kinshasa', 'goma', 'bukavu', 'bunia', 'butembo', 'uvira', 'kivu', 'nord-kivu', 'sud-kivu', 'north kivu', 'south kivu', 'ituri', 'kasai', 'lubumbashi', 'kisangani', 'kolwezi', 'masisi', 'rutshuru', 'walikale', 'djugu', 'fizi'],
+  CG: ['brazzaville', 'pointe-noire', 'pointe noire', 'pool'],
+  GA: ['libreville', 'port-gentil', 'franceville'],
+  GQ: ['malabo', 'bata'],
+  GW: ['bissau'],
+  LR: ['monrovia'], SL: ['freetown'], GM: ['banjul'], CV: ['praia'],
+  SD: ['khartoum', 'darfour', 'darfur', 'el fasher', 'el-fasher', 'kordofan', 'port-soudan', 'port sudan', 'omdurman', 'nyala', 'el obeid', 'wad madani', 'gezira'],
+  SS: ['juba', 'malakal', 'bor', 'wau', 'jonglei', 'upper nile', 'bentiu'],
+  ET: ['addis-abeba', 'addis abeba', 'addis ababa', 'tigre', 'tigray', 'amhara', 'oromia', 'mekele', 'gondar', 'bahir dar', 'afar', 'dire dawa'],
+  ER: ['asmara'], DJ: ['djibouti-ville'],
+  SO: ['mogadiscio', 'mogadishu', 'puntland', 'somaliland', 'kismayo', 'baidoa', 'jubaland', 'beledweyne', 'galkayo', 'hargeisa', 'bosaso', 'lower shabelle', 'basse-shabelle'],
+  KE: ['nairobi', 'mombasa', 'garissa', 'lamu', 'mandera', 'wajir', 'kisumu', 'nakuru', 'eldoret', 'marsabit'],
+  UG: ['kampala', 'gulu', 'kasese', 'karamoja'], RW: ['kigali'], BI: ['bujumbura', 'gitega'],
+  TZ: ['dar es salaam', 'dodoma', 'zanzibar', 'arusha', 'mtwara'],
+  MZ: ['maputo', 'cabo delgado', 'pemba', 'mocimboa', 'palma', 'nampula', 'niassa', 'beira'],
+  ZA: ['johannesburg', 'pretoria', 'le cap', 'cape town', 'durban', 'kwazulu-natal', 'soweto'],
+  ZW: ['harare', 'bulawayo'], ZM: ['lusaka'], MW: ['lilongwe', 'blantyre'], AO: ['luanda', 'cabinda'],
+  NA: ['windhoek'], BW: ['gaborone'], LS: ['maseru'], SZ: ['mbabane'], MG: ['antananarivo', 'tananarive', 'toamasina'],
+  MA: ['rabat', 'casablanca', 'marrakech', 'tanger', 'fes', 'agadir', 'laayoune', 'sahara occidental', 'western sahara'],
+  DZ: ['alger', 'algiers', 'oran', 'constantine', 'tamanrasset', 'in amenas'],
+  TN: ['tunis', 'sfax', 'sousse', 'kasserine', 'ben guerdane'],
+  LY: ['tripoli', 'benghazi', 'misrata', 'sabha', 'syrte', 'sirte', 'derna', 'fezzan'],
+  EG: ['le caire', 'cairo', 'alexandrie', 'alexandria', 'sinai', 'sinai', 'louxor', 'assouan', 'suez'],
+};
+// Noms qui désignent deux pays : on demande lequel plutôt que de deviner.
+const AMBIGUS = [
+  { re: /(^|[^a-z])congo($|[^a-z-])/, precis: /(rd|rdc|dr|democratique|democratic|kinshasa|brazzaville|brazza)[ -]*congo|congo[ -]*(kinshasa|brazzaville|brazza|rdc|rd|democratique|democratic)/, choix: ['CD', 'CG'] },
+];
 // Régions : un professionnel dit « le Sahel » ou « l'AES », pas une liste.
 const REGIONS = [
   { cle: 'aes', noms: ['aes', 'alliance des etats du sahel', 'confederation des etats du sahel'], pays: ['ML', 'BF', 'NE'], fr: 'pays de l\'AES', en: 'AES countries' },
   { cle: 'sahel', noms: ['sahel', 'sahelien', 'sahelienne'], pays: ['ML', 'BF', 'NE', 'TD', 'MR'], fr: 'Sahel', en: 'the Sahel' },
   { cle: 'golfe', noms: ['golfe de guinee', 'gulf of guinea', 'pays cotiers'], pays: ['CI', 'GH', 'TG', 'BJ', 'NG', 'CM'], fr: 'golfe de Guinée', en: 'the Gulf of Guinea' },
+  { cle: 'uemoa', noms: ['uemoa', 'waemu', 'zone uemoa'], pays: ['BJ', 'BF', 'CI', 'GW', 'ML', 'NE', 'SN', 'TG'], fr: 'UEMOA', en: 'WAEMU' },
   { cle: 'cedeao', noms: ['cedeao', 'ecowas', "afrique de l'ouest", 'west africa', 'sous-region', 'sous region'], pays: ['BJ', 'CV', 'CI', 'GM', 'GH', 'GN', 'GW', 'LR', 'NG', 'SN', 'SL', 'TG', 'ML', 'BF', 'NE'], fr: 'Afrique de l\'Ouest', en: 'West Africa' },
+  { cle: 'centrale', noms: ['afrique centrale', 'central africa', 'ceeac', 'eccas', 'cemac'], pays: ['CM', 'CF', 'TD', 'CG', 'CD', 'GQ', 'GA', 'ST', 'BI'], fr: 'Afrique centrale', en: 'Central Africa' },
+  { cle: 'est', noms: ["afrique de l'est", 'afrique orientale', 'east africa', 'eastern africa'], pays: ['KE', 'UG', 'TZ', 'RW', 'BI', 'ET', 'SO', 'SS', 'SD', 'DJ', 'ER'], fr: 'Afrique de l\'Est', en: 'East Africa' },
+  { cle: 'australe', noms: ['afrique australe', 'southern africa', 'sadc'], pays: ['ZA', 'MZ', 'ZW', 'ZM', 'MW', 'AO', 'NA', 'BW', 'LS', 'SZ'], fr: 'Afrique australe', en: 'Southern Africa' },
+  { cle: 'ocean-indien', noms: ['ocean indien', 'indian ocean'], pays: ['MG', 'MU', 'KM', 'SC'], fr: 'océan Indien', en: 'the Indian Ocean' },
   { cle: 'grands-lacs', noms: ['grands lacs', 'great lakes', 'est de la rdc', 'eastern drc'], pays: ['CD', 'RW', 'BI', 'UG'], fr: 'Grands Lacs', en: 'the Great Lakes' },
   { cle: 'corne', noms: ["corne de l'afrique", 'horn of africa'], pays: ['ET', 'ER', 'DJ', 'SO', 'SD', 'SS', 'KE'], fr: 'Corne de l\'Afrique', en: 'the Horn of Africa' },
   { cle: 'maghreb', noms: ['maghreb', 'afrique du nord', 'north africa'], pays: ['MA', 'DZ', 'TN', 'LY', 'MR', 'EG'], fr: 'Afrique du Nord', en: 'North Africa' },
@@ -100,8 +155,27 @@ function indexPays(pays) {
   return entrees.sort((a, b) => b.n.length - a.n.length);
 }
 
-function trouverPays(q, index) {
-  let reste = ' ' + norm(q) + ' ';
+function indexLieux() {
+  if (indexLieux._i) return indexLieux._i;
+  const e = [];
+  Object.keys(LIEUX).forEach((cy) => LIEUX[cy].forEach((n) => { const k = norm(n); e.push({ cy, n: k, re: motRe(k) }); }));
+  indexLieux._i = e.sort((a, b) => b.n.length - a.n.length);
+  return indexLieux._i;
+}
+// Lieux nommés dans la question, dans l'ordre : [{ cy, nom }]. Le texte du
+// lieu est retiré pour ne pas être relu comme un pays (« Niger State »).
+function trouverLieux(qn) {
+  let reste = qn;
+  const out = [];
+  indexLieux().forEach((e) => {
+    const m = e.re.exec(reste);
+    if (m) { out.push({ cy: e.cy, nom: e.n, pos: m.index }); reste = reste.replace(e.re, '$1 $2'); }
+  });
+  return { lieux: out.sort((a, b) => a.pos - b.pos).map((l) => ({ cy: l.cy, nom: l.nom })), reste };
+}
+
+function trouverPays(q, index, qnPrepare) {
+  let reste = qnPrepare || (' ' + norm(q) + ' ');
   const trouves = [];
   index.forEach((e) => {
     const m = e.re.exec(reste);
@@ -126,9 +200,58 @@ function debutJour(ms) { const d = new Date(ms); d.setHours(0, 0, 0, 0); return 
 const NOMBRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, dix: 10, quinze: 15, trente: 30,
   one: 1, two: 2, three: 3, four: 4, five: 5, seven: 7, ten: 10, fifteen: 15, thirty: 30 };
 
+// Mois nommés (FR/EN, sans accents) → index 0-11.
+const MOIS = { janvier: 0, january: 0, fevrier: 1, february: 1, mars: 2, march: 2, avril: 3, april: 3, mai: 4, may: 4, juin: 5, june: 5,
+  juillet: 6, july: 6, aout: 7, august: 7, septembre: 8, september: 8, octobre: 9, october: 9, novembre: 10, november: 10, decembre: 11, december: 11 };
+const MOIS_RE = '(janvier|january|fevrier|february|mars|march|avril|april|mai|may|juin|june|juillet|july|aout|august|septembre|september|octobre|october|novembre|november|decembre|december)';
+const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// Date explicite écrite dans la question (« depuis le 1er décembre », « le
+// 12 décembre », « since 3 December », « en novembre »). Sans année : la
+// dernière occurrence passée (l'avenir pour l'agenda). Avant cet ajout, la
+// date était ignorée sans un mot et la réponse portait sur 36 heures.
+function lireDateExplicite(qn, maintenant, futur) {
+  const annee = (mois, jour) => {
+    const n = new Date(maintenant);
+    let a = n.getFullYear();
+    const t = new Date(a, mois, jour || 1).getTime();
+    if (!futur && t > maintenant + JOUR) a -= 1;
+    if (futur && new Date(a, mois + (jour ? 0 : 1), jour ? jour + 1 : 1).getTime() < maintenant) a += 1;
+    return a;
+  };
+  const libJour = (j, mo, a) => ({ fr: j + (j === 1 ? 'er' : '') + ' ' + MOIS_FR[mo] + ' ' + a, en: j + ' ' + MOIS_EN[mo] + ' ' + a });
+  let m;
+  if ((m = qn.match(new RegExp('(?:depuis|since|from|a partir du|a compter du)(?: le| the)? (\\d{1,2})(?:er|e|st|nd|rd|th)? ' + MOIS_RE)))) {
+    const j = parseInt(m[1], 10), mo = MOIS[m[2]], a = annee(mo, j);
+    const l = libJour(j, mo, a);
+    return { cle: 'date', depuis: new Date(a, mo, j).getTime(), jusqua: maintenant, fr: 'depuis le ' + l.fr, en: 'since ' + l.en };
+  }
+  if ((m = qn.match(new RegExp('(?:du|from) (\\d{1,2})(?:er)? (?:' + MOIS_RE + ' )?(?:au|to) (\\d{1,2}) ' + MOIS_RE)))) {
+    const mo2 = MOIS[m[4]], mo1 = m[2] ? MOIS[m[2]] : mo2, j1 = parseInt(m[1], 10), j2 = parseInt(m[3], 10), a = annee(mo2, j2);
+    const d = new Date(mo1 > mo2 ? a - 1 : a, mo1, j1).getTime(), f = new Date(a, mo2, j2 + 1).getTime();
+    return { cle: 'date', depuis: d, jusqua: Math.min(f, futur ? f : maintenant), fr: 'du ' + libJour(j1, mo1, a).fr.replace(/ \d{4}$/, '') + ' au ' + libJour(j2, mo2, a).fr, en: 'from ' + libJour(j1, mo1, a).en.replace(/ \d{4}$/, '') + ' to ' + libJour(j2, mo2, a).en };
+  }
+  if ((m = qn.match(new RegExp('(?:^|[^0-9])(\\d{1,2})(?:er|st|nd|rd|th)? ' + MOIS_RE)))) {
+    const j = parseInt(m[1], 10), mo = MOIS[m[2]], a = annee(mo, j);
+    const d = new Date(a, mo, j).getTime();
+    const l = libJour(j, mo, a);
+    return { cle: 'date', depuis: d, jusqua: Math.min(d + JOUR, futur ? d + JOUR : maintenant), fr: 'le ' + l.fr, en: 'on ' + l.en };
+  }
+  if ((m = qn.match(new RegExp('(?:^|[^a-z])(?:en |in |de |du mois de |mois de |month of )?' + MOIS_RE + '(?: (\\d{4}))?(?:$|[^a-z])')))) {
+    // « mai » est aussi un mot anglais (« may ») : seulement en français.
+    if (m[1] === 'may' && !/\bin may\b/.test(qn)) return null;
+    const mo = MOIS[m[1]], a = m[2] ? parseInt(m[2], 10) : annee(mo, 0);
+    const d = new Date(a, mo, 1).getTime(), f = new Date(a, mo + 1, 1).getTime();
+    return { cle: 'date', depuis: futur ? Math.max(d, maintenant) : d, jusqua: futur ? f : Math.min(f, maintenant), fr: 'en ' + MOIS_FR[mo] + ' ' + a, en: 'in ' + MOIS_EN[mo] + ' ' + a };
+  }
+  return null;
+}
+
 function lirePeriode(qn, maintenant, fenetreMs, futur) {
   const nb = (s) => (/^\d+$/.test(s) ? parseInt(s, 10) : NOMBRES[s]);
   let m;
+  const explicite = lireDateExplicite(qn, maintenant, futur);
+  if (explicite) return explicite;
   if (futur) {
     if ((m = qn.match(/(\d+|[a-z]+) (prochains jours|next days|days ahead)/)) && nb(m[1])) {
       return { cle: 'futur', depuis: maintenant, jusqua: maintenant + nb(m[1]) * JOUR, fr: 'les ' + nb(m[1]) + ' prochains jours', en: 'the next ' + nb(m[1]) + ' days' };
@@ -205,6 +328,49 @@ function lireNiveauDemande(qn) {
   return null;
 }
 
+// Mots qui ne disent rien du sujet : formules de question, période, niveau,
+// verbes vides. Ce qui reste après eux, les pays, les lieux, les régions et
+// les mots de thème, est cherché tel quel dans les faits (« JNIM », « Boko
+// Haram », « Wagner », « Tinubu »). Mesuré le 16/12/2026 : ces questions
+// recevaient le panorama des 54 pays, sans rapport avec ce qui était demandé.
+const MOTS_VIDES = new Set(('quel quelle quels quelles est sont etait etaient ce cet cette ces se sa son ses le la les l un une des du de d en au aux a '
+  + 'et ou ni mais donc or car que qu qui quoi dont ou comment pourquoi quand combien y il ils elle elles on nous vous je j tu me te moi toi lui leur leurs '
+  + 'situation situations securitaire securite surete point etat etats actu actus actualite actualites news nouvelle nouvelles info infos information informations '
+  + 'derniere dernieres dernier derniers recent recente recentes recents latest last recently neuf new quoi passe passer passee fait faire fais font '
+  + 'ya t sur dans pour par avec sans chez vers entre depuis since from to of the in on at for about with what whats how is are was were any there '
+  + 'happening happened going happen tell me give donne donner dis dire montre montrer resume resumer summary summarize overview apercu panorama brief briefing '
+  + 'jour journee semaine mois annee hier aujourd hui today yesterday week month year matin soir heure heures hours jours days derniers prochains prochaines next '
+  + 'pays country countries region regions zone zones afrique africa africain africaine monde world nord sud est ouest north south east west centre central '
+  + 'niveau niveaux level levels alerte alertes alert alerts critique critiques critical grave graves eleve eleves elevee elevees high moderate modere '
+  + 'rouge marron orange jaune vert red maroon brown yellow green risque risques risk risks danger dangereux dangerous sur safe safety '
+  + 'savoir connaitre voir regarder suivre veille monitor monitoring svp please merci stp plait peux pouvez peut can could would should '
+  + 'mon ma mes notre nos votre vos tout tous toute toutes all every plus moins tres more most less very bien autre autres other others '
+  + 'cas lieu place lieux aussi also encore still deja already ici here la-bas there actuellement currently maintenant now '
+  + "aujourd'hui er 1er incident incidents evenement evenements event events fait faits fact facts agenda calendrier sujet propos concernant regarding "
+  + 'liste list donnees data base y-a-t-il y-a il-y-a eu ete been has have had will sera seront'
+).split(' '));
+
+// Salutations, remerciements, demande d'aide : une réponse courte, pas le
+// panorama des 54 pays (mesuré : « Bonjour » et « Merci » le recevaient).
+const SALUT_RE = /^(bonjour|bonsoir|salut|coucou|hello|hi|hey|good (morning|evening|afternoon)|merci|merci beaucoup|thanks|thank you|thx|ok|okay|d'accord|super|parfait|top|au revoir|bye|a bientot)( louis)?[ !.]*$/;
+const AIDE_RE = /(^aide$|^help$|que (sais|peux)[- ]tu faire|qu'est-ce que tu (sais|peux) faire|what can you do|how can you help|comment (t'utiliser|te poser|poser une question)|exemples? de questions?)/;
+// Évolution des niveaux : « quels pays se dégradent ? », « ont changé de
+// niveau ? ». Avant, une liste figée des pays exposés, sans rapport.
+const EVOLUTION_RE = /(se degrad|s'aggrav|aggrav|en hausse|qui montent|monte de niveau|ont change|change de niveau|changements? de niveau|evolution|evolue|ameliore|s'ameliore|en baisse|qui baissent|deteriorat|worsen|improv|changed level|level changes?|trend|rising|going up|going down)/;
+
+function motsClesQuestion(qn, theme) {
+  const out = [];
+  qn.split(/[^a-z0-9'-]+/).map((m) => m.replace(/^['-]+|['-]+$/g, '').replace(/^(l|d|qu|j|s|n|c)'/, '').replace(/-(t-)?(il|ils|elle|elles|on|ci|la|vous|nous|tu)$/, '')).forEach((m) => {
+    if (!m || MOTS_VIDES.has(m) || /^\d+$/.test(m)) return;
+    if (m.length < 3 && !/^[a-z]\d+$/.test(m)) return; // « M23 » garde son nom
+    if (THEMES.some((t) => t.q.test(' ' + m + ' '))) return;
+    if (Object.prototype.hasOwnProperty.call(MOIS, m) || NOMBRES[m]) return;
+    if (/^(prochain|dernier|passe|precedent|suivant|actuel)/.test(m)) return;
+    if (out.indexOf(m) === -1) out.push(m);
+  });
+  return out.slice(0, 4);
+}
+
 /**
  * interpreterQuestion(question, ctx) → ce que la question demande.
  * ctx : { maintenant, fenetreMs, pays: [{ cy, noms: [...] }], paysCourant }
@@ -216,27 +382,60 @@ function interpreterQuestion(question, ctx) {
   const fenetreMs = c.fenetreMs || 36 * 3600000;
   const qn = ' ' + norm(question) + ' ';
   const index = c._index || indexPays(c.pays || []);
-  const pays = trouverPays(question, index);
-  const nommes = pays.length;
+  // Régions d'abord, puis lieux, puis pays, chacun retiré du texte avant le
+  // suivant : « golfe de Guinée » ne doit pas faire lire « Guinée », ni
+  // « Niger State » le Niger.
+  let reste = qn;
   const regions = [];
-  REGIONS.forEach((r) => { if (r.noms.some((n) => motRe(n).test(qn))) regions.push(r); });
+  REGIONS.forEach((r) => r.noms.forEach((n) => { const re = motRe(n); if (re.test(reste)) { if (!regions.includes(r)) regions.push(r); reste = reste.replace(re, '$1 $2'); } }));
+  const tl = trouverLieux(reste);
+  reste = tl.reste;
+  // « Le Congo » sans précision : deux pays. On demande lequel.
+  let ambigu = null;
+  AMBIGUS.forEach((a) => { if (!ambigu && a.re.test(reste) && !a.precis.test(reste)) { ambigu = a.choix; reste = reste.replace(a.re, '$1 '); } });
+  const pays = trouverPays(question, index, reste);
+  index.forEach((e) => { reste = reste.replace(e.re, '$1 $2'); });
+  tl.lieux.forEach((l) => { if (!pays.includes(l.cy)) pays.push(l.cy); });
+  const nommes = pays.length;
   regions.forEach((r) => r.pays.forEach((cy) => { if (!pays.includes(cy)) pays.push(cy); }));
-  const intention = lireIntention(qn, nommes + regions.length);
+  let intention = lireIntention(qn, nommes + regions.length);
   const theme = THEMES.find((t) => t.q.test(qn)) || null;
   // « Ici », « ce pays » : le pays déjà choisi dans l'appli, s'il y en a un.
   if (!pays.length && c.paysCourant && /(ici|ce pays|this country|le pays selectionne|mon pays|chez nous)/.test(qn)) pays.push(c.paysCourant);
   // Question sur l'outil : réponse immédiate. Un pays nommé l'emporte (sauf
   // pour le bulletin, qui se demande souvent « pour la Côte d'Ivoire »).
   const faq = trouverFaq(qn);
-  const intentionFinale = (faq && (nommes === 0 && !regions.length || faq.cle === 'bulletin')) ? 'faq' : intention;
-  const periode = lirePeriode(qn, maintenant, fenetreMs, intentionFinale === 'agenda');
+  if (faq && (nommes === 0 && !regions.length || faq.cle === 'bulletin')) intention = 'faq';
+  else if (SALUT_RE.test(norm(question))) intention = 'salut';
+  else if (AIDE_RE.test(norm(question))) intention = 'aide';
+  else if (!nommes && !regions.length && EVOLUTION_RE.test(qn)) intention = 'evolution';
+  if (ambigu && !pays.length && intention !== 'faq') intention = 'ambigu';
+  else ambigu = null;
+  const motsCles = (intention === 'faq' || intention === 'salut' || intention === 'aide' || intention === 'ambigu' || intention === 'evolution') ? [] : motsClesQuestion(reste, theme);
+  const periode = lirePeriode(qn, maintenant, fenetreMs, intention === 'agenda');
   return {
     question: String(question || '').trim(), pays, regions: regions.map((r) => ({ cle: r.cle, fr: r.fr, en: r.en, pays: r.pays })),
-    intention: intentionFinale, faq: intentionFinale === 'faq' ? faq.cle : null, theme: theme ? { cle: theme.cle, fr: theme.fr, en: theme.en } : null,
+    lieux: tl.lieux, motsCles, ambigu, maintenant,
+    intention, faq: intention === 'faq' ? faq.cle : null, theme: theme ? { cle: theme.cle, fr: theme.fr, en: theme.en } : null,
     periode, niveau: lireNiveauDemande(qn), vide: !norm(question),
   };
 }
 
+// Un mot-clé correspond au début d'un mot du fait (« attaqu » trouve
+// « attaques ») ; tous les mots-clés doivent y être. Un lieu correspond à la
+// ville notée par la collecte ou à un mot entier du titre ou du chapô.
+function texteFait(f) { return ' ' + norm((f.titre || '') + ' ' + (f.titreFr || '') + ' ' + (f.texte || '') + ' ' + (f.ville || '')) + ' '; }
+function correspondMots(f, mots) {
+  if (!mots || !mots.length) return true;
+  const t = texteFait(f);
+  return mots.every((m) => new RegExp('(^|[^a-z0-9])' + echapRe(m.replace(/s$/, '')) ).test(t));
+}
+function correspondLieux(f, lieux) {
+  if (!lieux || !lieux.length) return true;
+  const t = texteFait(f);
+  const v = norm(f.ville || '');
+  return lieux.some((l) => v === l || motRe(l).test(t));
+}
 function themeParCle(cle) { return THEMES.find((t) => t.cle === cle) || null; }
 function correspondTheme(fait, themeCle) {
   if (!themeCle) return true;
@@ -364,12 +563,19 @@ function decompteCotations(groupes, lg) {
   return ['valide', 'confirme', 'probable', 'non_confirme', 'infirme'].filter((k) => c[k])
     .map((k) => c[k] + ' ' + (c[k] > 1 ? LIB[lg].cotP[k] : LIB[lg].cot[k]).toLowerCase()).join(', ');
 }
-function phraseTendance(t, lg) {
+// La tendance se lit dans l'archive quotidienne, mais elle est dite par
+// rapport au niveau AFFICHÉ (calculé à l'instant, collecte comprise). Mesuré
+// le 16/12/2026 : « Maurice — Jaune, en hausse, depuis Jaune » (l'archive du
+// jour disait orange, le calcul de l'instant jaune). Le point de départ reste
+// celui de l'archive ; l'arrivée est le niveau affiché.
+function phraseTendance(t, lg, niveauActuel) {
   if (!t || t.points < 2) return '';
   const L = LIB[lg].niv;
-  if (t.crans === 0) return lg === 'en' ? 'unchanged over the last ' + t.points + ' daily readings' : 'inchangé sur les ' + t.points + ' derniers relevés quotidiens';
+  const ordre = ['vert', 'jaune', 'orange', 'marron', 'rouge'];
+  const crans = (niveauActuel && ordre.indexOf(niveauActuel) >= 0 && ordre.indexOf(t.de) >= 0) ? ordre.indexOf(niveauActuel) - ordre.indexOf(t.de) : t.crans;
+  if (crans === 0) return lg === 'en' ? 'same level as ' + t.points + ' daily readings ago' : 'même niveau qu\'il y a ' + t.points + ' relevés quotidiens';
   const de = L[t.de] ? L[t.de].split(' ')[0] : t.de;
-  return t.crans > 0
+  return crans > 0
     ? (lg === 'en' ? 'up from ' + de + ' over the last ' + t.points + ' readings' : 'en hausse, depuis ' + de + ', sur les ' + t.points + ' derniers relevés')
     : (lg === 'en' ? 'down from ' + de + ' over the last ' + t.points + ' readings' : 'en baisse, depuis ' + de + ', sur les ' + t.points + ' derniers relevés');
 }
@@ -405,9 +611,11 @@ function composerReponse(interp, donnees, lang) {
   if (interp.intention === 'faq') {
     return { blocs: reponseFaq(interp.faq, d, lg, interp), suggestions: [], faq: true };
   }
-
-  const groupesDe = (cys, theme) => {
-    const f = (d.faits || []).filter((x) => cys.includes(x.cy) && (x.publieMs || 0) >= per.depuis && (x.publieMs || 0) <= per.jusqua + 3600000 && correspondTheme(x, theme));
+  const groupesDe = (cys, theme, o) => {
+    const op = o || {};
+    const pr = op.per || per;
+    const f = (d.faits || []).filter((x) => cys.includes(x.cy) && (x.publieMs || 0) >= pr.depuis && (x.publieMs || 0) <= pr.jusqua + 3600000 && correspondTheme(x, theme)
+      && correspondMots(x, op.mots) && correspondLieux(x, op.lieux));
     const nomsP = {}; cys.forEach((cy) => { nomsP[cy] = nom(cy); });
     return regrouperFaits(f, nomsP);
   };
@@ -416,6 +624,77 @@ function composerReponse(interp, donnees, lang) {
     blocs.push({ t: 'faits', titre, faits: groupes.slice(0, FAITS_MAX), plus: Math.max(0, groupes.length - FAITS_MAX) });
   };
   const themeLib = interp.theme ? (en ? interp.theme.en : interp.theme.fr) : '';
+  if (interp.intention === 'salut') {
+    const merci = /merci|thank|thx/.test(norm(interp.question));
+    const bye = /revoir|bye|bientot/.test(norm(interp.question));
+    return { blocs: [{ t: 'texte', texte: merci ? (en ? 'You are welcome. Ask me about another country, a town, a period or an armed group whenever you like.' : 'Avec plaisir. Interrogez-moi quand vous voulez sur un autre pays, une ville, une période ou un groupe armé.')
+      : bye ? (en ? 'Goodbye. Your web searches keep running and their answers will be here.' : 'Au revoir. Vos recherches sur le web continuent ; leurs réponses vous attendront ici.')
+        : (en ? 'Hello. Ask me about a country, a town, a region, a period, a theme or an armed group.' : 'Bonjour. Interrogez-moi sur un pays, une ville, une région, une période, un thème ou un groupe armé.') }], suggestions: exemples(lg).slice(0, 4) };
+  }
+  if (interp.intention === 'aide') return { blocs: reponseFaq('aide', d, lg, interp), suggestions: exemples(lg).slice(0, 4), faq: true };
+  if (interp.intention === 'ambigu') {
+    return { blocs: [{ t: 'texte', texte: en ? 'Two countries share this name. Which one do you mean?' : 'Deux pays portent ce nom. Lequel voulez-vous dire ?' }],
+      suggestions: interp.ambigu.map((cy) => (en ? 'Situation in ' : 'Situation ') + (en ? nom(cy) : dansPays(cy, nom(cy), lg))) };
+  }
+  // Période élargie : quand la fenêtre par défaut ne donne rien, ou pour une
+  // recherche par mot-clé ou par lieu, la base remonte à 30 jours (cumul
+  // publié). La réponse dit toujours sur quelle période elle porte.
+  const maintenantR = interp.maintenant || per.jusqua || Date.now();
+  const per30 = { cle: 'jours', depuis: maintenantR - 30 * JOUR, jusqua: maintenantR, fr: 'les 30 derniers jours', en: 'the last 30 days' };
+  const mots = interp.motsCles || [];
+  const lieux = (interp.lieux || []).map((l) => l.nom);
+  const guil = (l) => l.map((m) => '« ' + m + ' »').join(en ? ' and ' : ' et ');
+  const nomLieu = (l) => l.map((m) => m.replace(/(^|[ -])([a-z])/g, (x, a, b) => a + b.toUpperCase())).join(', ');
+
+  if (interp.intention === 'evolution') {
+    const nbJ = per.parDefaut ? 7 : Math.max(2, Math.round((per.jusqua - per.depuis) / JOUR) + 1);
+    const ordre = ['vert', 'jaune', 'orange', 'marron', 'rouge'];
+    const ch = (d.classement || []).map((p) => {
+      const t = noyau.tendanceNiveaux ? noyau.tendanceNiveaux(p.serie || [], nbJ) : null;
+      if (!t || t.points < 2) return null;
+      const c = ordre.indexOf(p.niveau) - ordre.indexOf(t.de);
+      return c ? { p, t, c } : null;
+    }).filter(Boolean);
+    const hausse = ch.filter((x) => x.c > 0).sort((a, b) => b.c - a.c);
+    const baisse = ch.filter((x) => x.c < 0).sort((a, b) => a.c - b.c);
+    const lig = (x) => ({ cy: x.p.cy, texte: x.p.nom + ' — ' + LIB[lg].niv[x.t.de].split(' ')[0] + ' → ' + LIB[lg].niv[x.p.niveau] });
+    const perEv = en ? 'the last ' + nbJ + ' daily readings' : 'les ' + nbJ + ' derniers relevés quotidiens';
+    if (!/(ameliore|baisse|improv|going down)/.test(norm(interp.question)) || !baisse.length) {
+      if (hausse.length) blocs.push({ t: 'liste', titre: (en ? 'Level up — ' : 'Niveau en hausse — ') + perEv, items: hausse.map(lig) });
+      else blocs.push({ t: 'texte', texte: en ? 'No country moved up over ' + perEv + '.' : 'Aucun pays n\'est monté de niveau sur ' + perEv + '.' });
+    }
+    if (baisse.length) blocs.push({ t: 'liste', titre: (en ? 'Level down — ' : 'Niveau en baisse — ') + perEv, items: baisse.map(lig) });
+    blocs.push({ t: 'note', texte: en ? 'Read from the daily archive of levels. A drop can come from a review of the verified base rather than from an improvement on the ground.'
+      : 'Lu dans l\'archive quotidienne des niveaux. Une baisse peut tenir à une revue du socle vérifié plutôt qu\'à une amélioration sur le terrain.' });
+    if (hausse[0]) sugg.push(en ? 'Why is ' + hausse[0].p.nom + ' at this level?' : 'Pourquoi ce niveau ' + dansPays(hausse[0].p.cy, hausse[0].p.nom, lg) + ' ?');
+    return fin(blocs, sugg, d, lg, interp);
+  }
+
+  // Recherche par mot-clé sans pays (« JNIM », « Boko Haram », « Wagner ») :
+  // dans tous les pays, sur 30 jours si aucune période n'est donnée.
+  if (!interp.pays.length && mots.length && interp.intention !== 'classement' && interp.intention !== 'agenda' && interp.intention !== 'inconnu') {
+    const prK = per.parDefaut ? per30 : per;
+    const prLib = en ? prK.en : prK.fr;
+    const tous = [...new Set((d.classement || []).map((p) => p.cy).concat((d.faits || []).map((f) => f.cy)))];
+    const g = groupesDe(tous, interp.theme && interp.theme.cle, { per: prK, mots });
+    if (g.length) {
+      const parPays = {};
+      g.forEach((x) => { parPays[x.cy] = (parPays[x.cy] || 0) + 1; });
+      const liste = Object.keys(parPays).sort((a, b) => parPays[b] - parPays[a]);
+      blocs.push({ t: 'texte', texte: (en ? 'Facts mentioning ' : 'Faits qui mentionnent ') + guil(mots) + (themeLib ? (en ? ' (' + themeLib + ')' : ' (' + themeLib + ')') : '') + ', ' + prLib + ' : '
+        + pluriel(g.length, en ? 'fact' : 'fait', en ? 'facts' : 'faits') + ' — ' + decompteCotations(g, lg) + '.' });
+      blocs.push({ t: 'liste', titre: en ? 'By country' : 'Par pays', items: liste.slice(0, 8).map((cy) => ({ cy, texte: nom(cy) + ' — ' + parPays[cy] })) });
+      blocFaits(g, '');
+      sugg.push('Situation ' + dansPays(liste[0], nom(liste[0]), lg) + (en ? ' this week' : ' cette semaine'));
+    } else {
+      blocs.push({ t: 'texte', texte: en ? 'No fact in the database mentions ' + guil(mots) + ' over ' + prLib + '.'
+        : 'Aucun fait de la base ne mentionne ' + guil(mots) + ' sur ' + prLib + '.' });
+      blocs.push({ t: 'note', texte: en ? 'Check the spelling, or name a country or a town. Louis can also search the web for you (button below).'
+        : 'Vérifiez l\'orthographe, ou précisez un pays ou une ville. Louis peut aussi chercher sur le web (bouton ci-dessous).' });
+    }
+    return fin(blocs, sugg, d, lg, Object.assign({}, interp, { periode: prK }));
+  }
+
 
   if (interp.intention === 'classement' || (!interp.pays.length && interp.intention !== 'agenda' && interp.intention !== 'inconnu')) {
     const cl = (d.classement || []).slice().sort((a, b) => NIVEAUX.indexOf(b.niveau) - NIVEAUX.indexOf(a.niveau) || (b.total100 || 0) - (a.total100 || 0));
@@ -495,8 +774,8 @@ function composerReponse(interp, donnees, lang) {
   if (interp.regions.length && interp.intention !== 'comparer') {
     const items = cys.map((cy) => ({ cy, texte: nom(cy) + ' — ' + (P[cy] ? LIB[lg].niv[P[cy].niveau] : '?') }));
     blocs.push({ t: 'liste', titre: (en ? 'Alert levels — ' : 'Niveaux d\'alerte — ') + interp.regions.map((r) => (en ? r.en : r.fr)).join(', '), items });
-    const g = groupesDe(cys, interp.theme && interp.theme.cle).filter((x) => x.niveau === 'crit' || x.niveau === 'high');
-    if (g.length) blocFaits(g, (en ? 'Main facts' : 'Faits principaux') + (themeLib ? ' — ' + themeLib : '') + ', ' + perLib);
+    const g = groupesDe(cys, interp.theme && interp.theme.cle, { mots }).filter((x) => mots.length || x.niveau === 'crit' || x.niveau === 'high');
+    if (g.length) blocFaits(g, (en ? 'Main facts' : 'Faits principaux') + (mots.length ? ' — ' + guil(mots) : '') + (themeLib ? ' — ' + themeLib : '') + ', ' + perLib);
     else blocs.push({ t: 'texte', texte: en ? 'No critical or high fact in the database for ' + perLib + '.' : 'Aucun fait critique ou élevé dans la base pour ' + perLib + '.' });
     return fin(blocs, sugg, d, lg, interp);
   }
@@ -515,7 +794,7 @@ function composerReponse(interp, donnees, lang) {
   cys.forEach((cy) => {
     const p = P[cy];
     if (!p) { blocs.push({ t: 'texte', texte: en ? 'No data for this country.' : 'Aucune donnée pour ce pays.' }); return; }
-    const tend = phraseTendance(p.tendance, lg);
+    const tend = phraseTendance(p.tendance, lg, p.niveau);
     blocs.push({ t: 'titre', cy, texte: p.nom + ' — ' + LIB[lg].niv[p.niveau] + (tend ? ', ' + tend : '') });
     const g = groupesDe([cy], interp.theme && interp.theme.cle);
     if (interp.intention === 'pourquoi') {
@@ -530,15 +809,41 @@ function composerReponse(interp, donnees, lang) {
         : (en ? 'No critical or high fact collected over ' + perLib + ': the level rests on the verified base.' : 'Aucun fait critique ou élevé collecté sur ' + perLib + ' : le niveau repose sur le socle vérifié.') });
       blocFaits(live, en ? 'Facts collected' : 'Faits collectés');
     } else {
-      if (g.length) {
+      // Lieux et mots-clés de la question qui touchent CE pays : on cherche
+      // d'abord ce qui les nomme, et on dit franchement quand rien ne les nomme.
+      const lieuxCy = (interp.lieux || []).filter((l) => l.cy === cy).map((l) => l.nom);
+      const precis = lieuxCy.length || mots.length;
+      const dire = (gg, prL, quoi) => {
+        const P1 = prL.charAt(0).toUpperCase() + prL.slice(1);
         blocs.push({ t: 'texte', texte: (en
-          ? perLib.charAt(0).toUpperCase() + perLib.slice(1) + ': ' + pluriel(g.length, 'fact', 'facts') + ' above normal' + (themeLib ? ' on ' + themeLib : '') + ' — '
-          : perLib.charAt(0).toUpperCase() + perLib.slice(1) + ' : ' + pluriel(g.length, 'fait', 'faits') + ' au-dessus du normal' + (themeLib ? ' sur ' + themeLib : '') + ' — ') + decompteCotations(g, lg) + '.' });
-        blocFaits(g, '');
-      } else {
-        blocs.push({ t: 'texte', texte: en
-          ? 'No fact above normal' + (themeLib ? ' on ' + themeLib : '') + ' in the database for ' + perLib + '.'
-          : 'Aucun fait au-dessus du normal' + (themeLib ? ' sur ' + themeLib : '') + ' dans la base pour ' + perLib + '.' });
+          ? P1 + ': ' + pluriel(gg.length, 'fact', 'facts') + (quoi ? ' mentioning ' + quoi : ' above normal') + (themeLib ? ' on ' + themeLib : '') + ' — '
+          : P1 + ' : ' + pluriel(gg.length, 'fait', 'faits') + (quoi ? ' qui mentionne' + (gg.length > 1 ? 'nt ' : ' ') + quoi : ' au-dessus du normal') + (themeLib ? ' sur ' + themeLib : '') + ' — ') + decompteCotations(gg, lg) + '.' });
+        blocFaits(gg, '');
+      };
+      let fait = false;
+      if (precis) {
+        const quoi = lieuxCy.length ? nomLieu(lieuxCy) + (mots.length ? ' (' + guil(mots) + ')' : '') : guil(mots);
+        let gp = groupesDe([cy], interp.theme && interp.theme.cle, { mots, lieux: lieuxCy });
+        let prP = per;
+        if (!gp.length && per.parDefaut) { gp = groupesDe([cy], interp.theme && interp.theme.cle, { mots, lieux: lieuxCy, per: per30 }); prP = per30; }
+        const prPL = en ? prP.en : prP.fr;
+        if (gp.length) { dire(gp, prPL, quoi); fait = true; }
+        else blocs.push({ t: 'texte', texte: en ? 'Nothing in the database mentions ' + quoi + ' (period: ' + prPL + '). Elsewhere ' + dansPays(cy, p.nom, lg) + ':'
+          : 'Rien dans la base ne mentionne ' + quoi + ' (période : ' + prPL + '). Ailleurs ' + dansPays(cy, p.nom, lg) + ' :' });
+      }
+      if (!fait) {
+        if (g.length) dire(g, perLib, '');
+        else if (per.parDefaut) {
+          // Rien sur la fenêtre de 36 h : on remonte à 30 jours plutôt que de
+          // répondre « rien » (le silence d'une fenêtre courte n'est pas un calme).
+          const g30 = groupesDe([cy], interp.theme && interp.theme.cle, { per: per30 });
+          blocs.push({ t: 'texte', texte: en ? 'No fact above normal' + (themeLib ? ' on ' + themeLib : '') + ' in the database over ' + perLib + '.' : 'Aucun fait au-dessus du normal' + (themeLib ? ' sur ' + themeLib : '') + ' dans la base sur ' + perLib + '.' });
+          if (g30.length) dire(g30, en ? per30.en : per30.fr, '');
+        } else {
+          blocs.push({ t: 'texte', texte: en
+            ? 'No fact above normal' + (themeLib ? ' on ' + themeLib : '') + ' in the database for ' + perLib + '.'
+            : 'Aucun fait au-dessus du normal' + (themeLib ? ' sur ' + themeLib : '') + ' dans la base pour ' + perLib + '.' });
+        }
       }
     }
     const am = p.angleMort || {};
@@ -576,8 +881,8 @@ function fin(blocs, sugg, d, lg, interp) {
 
 function exemples(lg) {
   return lg === 'en'
-    ? ['What is the situation in Côte d\'Ivoire this week?', 'Which countries are at Red?', 'Upcoming events in Senegal', 'Kidnappings in the Sahel this month', 'What do we not know?', 'How does the rating work?']
-    : ['Quelle est la situation en Côte d\'Ivoire cette semaine ?', 'Quels pays sont au rouge ?', 'Événements à venir au Sénégal', 'Enlèvements au Sahel ce mois-ci', 'Ce que nous ne savons pas', 'Comment fonctionne la cotation ?'];
+    ? ['What is the situation in Côte d\'Ivoire this week?', 'What is new in Bouaké?', 'JNIM over the last 30 days', 'Which countries are getting worse?', 'Kidnappings in the Sahel since 1 December', 'Upcoming events in Senegal', 'What do we not know?', 'What can you do?']
+    : ['Quelle est la situation en Côte d\'Ivoire cette semaine ?', 'Quoi de neuf à Bouaké ?', 'JNIM sur les 30 derniers jours', 'Quels pays se dégradent ?', 'Enlèvements au Sahel depuis le 1er décembre', 'Événements à venir au Sénégal', 'Ce que nous ne savons pas', 'Que sais-tu faire ?'];
 }
 
 
@@ -607,10 +912,28 @@ function reponseFaq(cle, d, lg, interp) {
   const h = (d.couverture && d.couverture.fenetreH) || 36;
   const B = [];
   const t = (fr, enTxt) => B.push({ t: 'texte', texte: en ? enTxt : fr });
-  if (cle === 'assistant') {
+  if (cle === 'aide') {
+    B.push({ t: 'liste', titre: en ? 'What you can ask me' : 'Ce que vous pouvez me demander', items: (en ? [
+      'A country, a town or a region: “Situation in Mali”, “What is new in Bouaké?”, “Darfur”, “Central Africa”.',
+      'A theme: kidnappings, attacks, protests, elections, health, roads, economy.',
+      'A period: today, yesterday, this week, last 3 days, in November, since 1 December.',
+      'A name: an armed group or a person (“JNIM”, “Boko Haram”, “M23”) — I look for it in the facts of the last 30 days.',
+      'Levels: “Which countries are at Red?”, “Which countries are getting worse?”, “Why is Niger at this level?”.',
+      'The agenda: “Upcoming events in Senegal”.',
+    ] : [
+      'Un pays, une ville ou une région : « Situation au Mali », « Quoi de neuf à Bouaké ? », « Darfour », « Afrique centrale ».',
+      'Un thème : enlèvements, attaques, manifestations, élections, santé, routes, économie.',
+      'Une période : aujourd\'hui, hier, cette semaine, 3 derniers jours, en novembre, depuis le 1er décembre.',
+      'Un nom : groupe armé ou personnalité (« JNIM », « Boko Haram », « M23 ») — je le cherche dans les faits des 30 derniers jours.',
+      'Les niveaux : « Quels pays sont au rouge ? », « Quels pays se dégradent ? », « Pourquoi ce niveau au Niger ? ».',
+      'L\'agenda : « Événements à venir au Sénégal ».',
+    ]).map((x) => ({ texte: x })) });
+    t('Je ne réponds qu\'avec la base de SentiqS, et je le dis quand elle ne sait pas. Pour aller plus loin, je peux chercher sur le web chez les médias du registre.',
+      'I only answer from the SentiqS database, and I say so when it does not know. To go further, I can search the web among the registry outlets.');
+  } else if (cle === 'assistant') {
     t('Je suis Louis, l\'agent de veille de SentiqS.', 'I am Louis, the SentiqS monitoring agent.');
-    t('Je comprends votre question (pays, région, période, thème) avec des règles fixes, puis je rassemble ce que la base de SentiqS contient : niveaux calculés, faits collectés et leur cotation, incidents vérifiés, agenda. Je ne rédige rien et je ne cherche rien hors de l\'application : quand la base ne sait pas, je le dis.',
-      'I read your question (country, region, period, theme) with fixed rules, then gather what the SentiqS database holds: computed levels, collected facts and their rating, verified incidents, agenda. I write nothing myself and search nothing outside the application: when the database does not know, I say so.');
+    t('Je comprends votre question (pays, ville, région, période, thème, nom d\'un groupe ou d\'une personnalité) avec des règles fixes, puis je rassemble ce que la base de SentiqS contient : niveaux calculés, faits collectés et leur cotation, incidents vérifiés, agenda. Je ne rédige rien et je ne cherche rien hors de l\'application : quand la base ne sait pas, je le dis.',
+      'I read your question (country, town, region, period, theme, name of a group or a person) with fixed rules, then gather what the SentiqS database holds: computed levels, collected facts and their rating, verified incidents, agenda. I write nothing myself and search nothing outside the application: when the database does not know, I say so.');
     t('Un même fait rapporté par plusieurs médias n\'apparaît qu\'une fois, avec la liste de ses sources.', 'A fact reported by several outlets appears once, with the list of its sources.');
     t('Si vous me le demandez, je cherche aussi sur le web, chez les médias du registre seulement : je passe toutes les 30 minutes environ, et ce que je ne trouve pas, je le dis « introuvable ».',
       'If you ask me, I also search the web, among the outlets of the registry only: I pass about every 30 minutes, and what I cannot find, I report as “not found”.');

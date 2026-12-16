@@ -5828,3 +5828,40 @@ jamais un texte ni une marque. `ouvrirVuePays` :
 Ne bougent pas : le niveau, le score, les exports. Mesuré (Chromium, faits
 de décembre, CI et Mali, 1 360 et 390 px) : 0 erreur JS, aucun débordement.
 `scripts/test/fiche-pays-deux-colonnes.test.js` (6).
+
+---
+
+## Audit de Louis — 16/12/2026
+
+YORO : « Agent Louis, trop limité ». Banc : la vraie page, horloge figée au
+16/12/2026 14 h UTC, les faits des 40 dernières heures du cumul de décembre
+dans `ALL` (672), 55 questions réelles. Une ville (Bouaké, Kano, Darfour,
+Tigré), un groupe armé (JNIM, Boko Haram, M23), une date écrite (« depuis le
+1er décembre », « en novembre »), une région de l'UA (centrale, Est, australe,
+UEMOA), « Bonjour », « Quels pays se dégradent ? » et « Le Congo » recevaient
+tous le même panorama des 54 pays. « Piraterie golfe de Guinée » ajoutait la
+Guinée. Toujours sans modèle de langue.
+
+- `web/js/assistant.js` : villes et régions par pays (`LIEUX`, noms ambigus
+  exclus ; les capitales ont quitté `ALIAS_PAYS`), mots-clés de la question
+  (`motsClesQuestion`, mots outils retirés), dates écrites
+  (`lireDateExplicite`), régions de l'UA, intentions `salut`, `aide`,
+  `evolution` (archive `serie.json` via `tendanceNiveaux`), `ambigu` (Congo).
+  Une question sur une ville ou un mot-clé remonte à 30 jours si les 36 h sont
+  vides, et le dit ; « rien ne mentionne X » est dit, jamais comblé par autre
+  chose sans le signaler. La tendance du titre se lit contre le niveau affiché.
+- Page (`donneesAssistant`) : le cumul du mois n'est lu que pour une question
+  précise (lieu, mot-clé, un ou deux pays) ou une période longue ; chaque fait
+  n'est reclassé qu'une fois par session et seulement s'il tombe dans la
+  période et contient l'un des mots. Mesuré : 4 à 2 500 ms par question.
+- Recherche web : la question part réduite à ses mots porteurs
+  (`motsRequete`) ; « Que se passe-t-il à Bouaké depuis hier ? » partait telle
+  quelle vers Bing Actualités.
+
+**Non changé, à arbitrer** : les résultats web hors du registre restent
+écartés (la liste blanche est une exigence de sûreté) ; ReliefWeb répond 403
+tant que l'appname n'est pas approuvé ; quota de 5 recherches web par jour.
+Vu au banc : des faits hors sûreté dans le cumul (« Rihanna… » sous le Mali)
+relèvent de la classification. Le niveau d'alerte et les exports ne lisent
+rien de Louis. `scripts/test/louis-audit.test.js` (6, vus échouer sur
+l'ancien code) et un test de `motsRequete` dans `agent-recherche.test.js`.
