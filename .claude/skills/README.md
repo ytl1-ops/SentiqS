@@ -29,3 +29,22 @@ travail courant ici.
 Relu avant installation : chaque `SKILL.md`, et les scripts (aucun appel
 réseau ; `office/soffice.py` compile en local une petite cale C pour que
 LibreOffice fonctionne quand les sockets Unix sont bloqués).
+
+## Superpowers (16/12/2026)
+
+Quatre skills de méthode tirés de [obra/superpowers](https://github.com/obra/superpowers),
+version 7.1.0, commit `522986dabe61efd8bee711a6ffe30df679cf6195`, licence MIT. Markdown
+seulement, copiés sans modification (provenance dans `SOURCE.md` de chacun).
+
+| Skill | Pourquoi il est là |
+|---|---|
+| `verification-before-completion` | Rien n'est annoncé « fait » ou « vert » sans la commande relancée et sa sortie lue : la règle « mesurer, pas estimer » de CLAUDE.md. |
+| `test-driven-development` | Un test neuf doit d'abord être vu échouer (piège n° 2 de « Vérifier une modification »). |
+| `systematic-debugging` | Cause racine avant correctif ; utile pour les pannes silencieuses (source muette, date mal lue, tranche vide). |
+| `receiving-code-review` | Vérifier une remarque de revue (CI, @claude) avant de l'appliquer. |
+
+**Pas installé** : le greffon complet. Son hook de démarrage injecte
+`using-superpowers` dans chaque session et impose un skill avant toute réponse ;
+`brainstorming` impose des questions avant d'agir (le propriétaire délègue et
+lit plus tard) ; worktrees et sous-agents en parallèle consomment le quota sans
+gain ici. CLAUDE.md prime toujours.

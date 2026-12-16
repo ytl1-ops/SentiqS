@@ -445,9 +445,11 @@ service cloud.firestore {
     //
     // agent_demandes/{uid}_{jour}_{n} : un compte actif dépose une recherche
     // web. Le jour (jours depuis 1970, temps du serveur) et le numéro n font
-    // partie de la clé et la création est seule permise : cinq recherches par
-    // jour et par compte (vingt pour l'administrateur), comptées ici, sans
-    // compteur à tenir. Le job (compte de service) les sert ; un navigateur ne
+    // partie de la clé et la création est seule permise : cent recherches
+    // neuves par jour et par compte (cinq cents pour l'administrateur),
+    // comptées ici, sans compteur à tenir. Ce plafond est un garde-fou
+    // anti-abus (16/12/2026, « recherche illimitée ») : une question déjà
+    // posée se lit dans agent_cache, sans demande. Le job (compte de service) les sert ; un navigateur ne
     // les relit ni ne les efface.
     function demandeAgentBienFormee(d, id) {
       return d.keys().hasOnly(['uid', 'q', 'pays', 'jours', 'lang', 'jour', 'n', 'at'])
@@ -458,7 +460,7 @@ service cloud.firestore {
         && d.jours is int && d.jours >= 1 && d.jours <= 30
         && d.lang in ['fr', 'en']
         && d.jour is int && d.jour == math.floor(request.time.toMillis() / 86400000)
-        && d.n is int && d.n >= 0 && d.n < (estAdmin() ? 20 : 5)
+        && d.n is int && d.n >= 0 && d.n < (estAdmin() ? 500 : 100)
         && d.at is timestamp
         && d.at > request.time - duration.value(10, 'm')
         && d.at < request.time + duration.value(10, 'm')
@@ -474,6 +476,14 @@ service cloud.firestore {
       allow get: if connecte() && (id.matches(request.auth.uid + '_[0-9]+_[0-9]+') || estAdmin());
       allow list: if estAdmin();
       allow write: if false;
+    }
+    // Résultats partagés des recherches déjà servies (clé = empreinte SHA-256
+    // de la question canonique, voir web/js/agent-recherche.js) : lus un par
+    // un par un compte actif, jamais listés, écrits par le job seul. Ne
+    // contient aucun identifiant de compte.
+    match /agent_cache/{cle} {
+      allow get: if profilActif() && accesEnCours() && cle.matches('[0-9a-f]{64}');
+      allow list, write: if false;
     }
     // Faits vérifiés et insérés par l'agent : la base de l'appli, lue comme
     // le cache d'actus, écrite par le job seul.

@@ -49,13 +49,15 @@ test('l image est signee en tete par l emetteur, avec le logo de l organisation'
   assert.doesNotMatch(corps, /'CRITIQUE', high: 'ÉLEVÉ'/);
 });
 
-test('« Signer en tant que » est toujours propose au partage d une actu', () => {
+// 12/12/2026 : proposé à tout forfait payant, même avec une seule identité ;
+// plus au plan gratuit, qui ne signe rien (le choix était ignoré sans le dire).
+test('« Signer en tant que » est propose a tout forfait payant, des une identite', () => {
   const corps = corpsDe('function toggleShareMenu(ev, id)', 'function _nomIdentiteBouton');
   assert.doesNotMatch(corps, /dispo\.length >= 2/);
   assert.match(corps, /identite1 \|\| nomMarqueActuelle\(\)/);
   const i = corps.indexOf("let identiteRow = '';");
   assert.ok(i > 0);
-  assert.doesNotMatch(corps.slice(i, i + 80), /fonctionnalitePayante/);
+  assert.match(corps.slice(i, i + 400), /if \(fonctionnalitePayante\(\)\)/);
 });
 
 test('une identite seule se lit en entier sur son bouton', () => {
