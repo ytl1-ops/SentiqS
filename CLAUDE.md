@@ -5758,6 +5758,37 @@ combat », « poursuivre le combat » gardent leur poids.
 
 ---
 
+## Partage, traduction et rendu des rapports — 12/12/2026
+
+YORO : « Regarde les options de partage, traduction et le rendu des
+rapports, il y a toujours des bugs ». Banc : la vraie page, faits des
+dernières 36 h du cumul de décembre, horloge figée, bureau et 390 px, FR et
+EN ; messages des canaux capturés, 32 documents générés et lus en texte.
+
+- **25 % des titres sortaient « langue incertaine »** (`detectLangue` →
+  `other` : 1 979 titres sur 7 958 d'octobre à décembre, dont 1 702 anglais),
+  donc affichés tels quels dans l'autre langue. `langueSure` demande un second
+  avis à `langueTitre` (mots-outils FR/EN/PT, un accent vaut un mot, le nom
+  « São Tomé » est ignoré) : 1 702 anglais, 149 français, 25 portugais,
+  103 incertains (sigles, créole). `detectLangue` n'est pas touché : il sert
+  à l'attribution du pays.
+- **Partage** : une actu étrangère pas encore traduite partait avec
+  « Traduction en cours… » comme corps (WhatsApp, Telegram, e-mail, copie :
+  24 fois sur le banc, 0 après) ; `texteCompletActuSync` omet le corps et
+  retire un résumé qui recopie le titre (`resumeSansTitre`) ; le menu lance
+  la traduction à son ouverture. Sujet de l'e-mail dans la langue
+  (« MODÉRÉ » en anglais), légende Telegram avec niveau et pays. Le plan
+  gratuit, qui ne signe rien, ne propose plus « Signer en tant que ».
+- **Rapports** : le bouche-trou de `parseRSS` (« Resume non disponible pour
+  cette actualite. ») est retiré par `sansMentionsDeFlux` ; dans un document,
+  un événement d'agenda illisible dans la langue est écarté
+  (`getExportAgenda`) au lieu d'imprimer 35 fois « French text — not
+  translated ». En français, les actus anglaises non traduites sortent des
+  documents (note de fin), comme le veut la règle du 19/11/2026 : elles y
+  passaient en anglais faute d'être reconnues.
+
+`scripts/test/partage-traduction-12-12.test.js` (5, vus échouer sur `main`).
+
 ## Audit complet du 12/12/2026 : faux critiques et faits étrangers
 
 Banc : les 7 942 faits des cumuls d'octobre à décembre rejoués par la vraie
