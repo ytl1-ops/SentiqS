@@ -6084,3 +6084,22 @@ première, qui n'a donc jamais été appelée. La première est renommée
 comportement**, exprès. La rappeler ferait diverger l'écran de l'archive du
 job d'au plus 0,5 point (le job n'a pas d'IndexedDB). À mesurer avant tout
 branchement. `scripts/test/historique-doublon.test.js` (2, vus échouer).
+
+---
+
+## « Frappe fort » et « contre-attaque » figurés — 16/12/2026
+
+YORO : « corrige » les faux critiques restés de l'audit du 12/12. Mesure
+(`banc-tri.js` sur les 10 000 faits des cumuls d'octobre à décembre, avant /
+après) : 21 faits baissent, **aucun ne monte**, tous relus. 14 étaient
+critiques sur ce seul mot : basket et football (« Mangasport frappe fort »),
+« la justice frappe fort », « Sonelgaz frappe fort », « l'incivisme frappe
+fort » (zoo de Tunis), six « contre-attaque » de responsables politiques
+sénégalais. `FRAPPE_FORT` et `CONTRE_ATTAQUE_FIGUREE` retirent l'expression,
+jamais le fait : « la police frappe fort et démantèle un réseau » reste
+modéré par « démantèle ». Le passé composé (« a frappé fort ») n'est pas
+retiré : il ne pesait que par le corps, à un mot isolé (modéré), et tombe de
+lui-même quand l'expression du titre disparaît. Garde : un sujet armé (armée, FAMa, soldats, terroristes, drone…) dans le
+texte garde le sens propre, comme l'exigeait `classification.test.js`
+(« L'armée malienne frappe fort contre les groupes armés » reste critique).
+`scripts/test/frappe-fort.test.js` (2, le premier vu échouer sur main).
