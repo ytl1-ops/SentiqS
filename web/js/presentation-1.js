@@ -120,6 +120,58 @@ function enjeuxSurete(f) {
   return { cle: 'categorie', texte: ENJEU_PAR_CATEGORIE[f.cat] || ENJEU_PAR_CATEGORIE.economique };
 }
 
+// CE QUI FAIT LE NIVEAU D'ALERTE D'UN PAYS — 15/12/2026.
+// Demande de YORO : « prendre en compte dans le niveau d'alerte les actus
+// pouvant réellement impacter la sûreté pays ». Mesure sur le cumul de
+// décembre (2 407 actus critiques ou élevées, 54 pays) : 1 401 seulement
+// étaient classées sécurité, et parmi elles des accidents de la route, des
+// naufrages, des procès, des commémorations (« Massacre de Thiaroye : … une
+// grande classe »), des alertes météo, des cyberattaques contre des banques
+// ou des faits survenus à l'étranger (« Corps carbonisé… à Marseille »).
+// Toutes pouvaient faire monter un pays d'un point.
+// La règle lit le TITRE seul (le titre décide, comme classify) et ne retient
+// que les familles d'incident qui menacent les personnes et les sites :
+// attaque armée ou terroriste, enlèvement, coup de force, troubles à l'ordre
+// public, criminalité organisée, et un homicide seulement s'il est commis par
+// des hommes armés ou dans une violence collective (raid, affrontements,
+// foule). Le reste garde son importance à l'écran et dans les documents : il
+// ne fait simplement plus monter le niveau.
+const FAMILLES_NIVEAU = ['coup', 'enlevement', 'attaque', 'manifestation', 'criminalite'];
+// Pas un incident sur le terrain : mémoire, enquête d'opinion, étude, exercice,
+// sensibilisation, cyber (hors périmètre depuis le 20/10/2026), procédure.
+const HORS_INCIDENT_RE = /\b(commemor|celebration|anniversaire|hommage|memoire|souvenir|sondage|documentaire|exercice|simulation|sensibilis|cyber|rapport|analyse|dossier|remembrance|anniversary|tribute|survey|poll|study|drill|awareness|juges?\b|jugement|tribunal|proces\b|condamn|verdict|cour d|court\b|sentenc|inculp|parquet|procedure|julgamento|testemunh\w*|juicio|un an apres|ans apres|years? after|il y a \d+ ans|\b1[89]\d\d\b|contre sa personne|prix|il ne s.agissait pas|warns?|previent|met en garde|alerte sur|appelle a|exhorte|urges?)/;
+// Une grève ou un préavis ne trouble pas l'ordre public par lui-même ; une
+// manifestation, une émeute ou une ville morte, si.
+const GREVE_RE = /\b(greve|strike|syndicat|boycott|preavis|go-slow|concertation|revendicat|exige)/;
+const TROUBLE_RE = /\b(manifest|protest|emeute|riot|barricade|soulevement|affrontement|clash|ville morte|paralys|heurts|sit-in|marche|tension)/;
+const VIOLENCE_COLLECTIVE_RE = /\b(hommes armes|assaillants?|gunmen|jihad\w*|djihad\w*|terror\w*|bandits?|militaires?|soldats?|rebelles?|insurg\w*|milices?|militia|troops|policiers?|raids?|combats?|affrontements?|foule|lynch\w*|vindicte|mob|clashes|fighting)\b/;
+// Titres portugais et espagnols (Mozambique, Angola, Guinée-Bissau, Guinée
+// équatoriale) : les familles ci-dessus sont écrites en français et en
+// anglais, « ataque armado » n'y est pas.
+const INCIDENT_PT_ES_RE = /\b(ataqu\w*|atacad\w*|emboscad\w*|sequestr\w*|raptad\w*|rapto|insurgent\w*|terroris\w*|tiroteio|tiroteo|balacera|assassinad\w*|asesinad\w*|manifestac\w*|disturbios?|motim|motin|golpe de estado|confront\w*|enfrentamient\w*)\b/;
+const CRIME_VIOLENT_RE = /\b(braqu\w*|robbery|robbers|vol a main armee|armed robbery|cambriol\w*|coupeurs? de route|gangs? arme|car-?jack\w*|assaut)/;
+// Combats, évasion, vague de violence armée : un incident de sûreté quelle
+// que soit la famille que le titre reçoit par ailleurs (« Combats FRN-FARDC
+// dans la Ruzizi : des milliers de déplacés » tombait dans « frontière »).
+const COMBAT_RE = /\b(combats?(?! (contre|pour|de |du |des |politique|judiciaire|juridique|syndical|quotidien))|affrontements?|clashes|fighting|heurts|evasion|jailbreak|vague de violences?|violences (armees|intercommunautaires|communautaires|post-?electorales)|frappes? (de l.armee|militaires?|aeriennes?)|l.armee (frappe|annonce des frappes)|(mob|gunmen|bandits|terrorists|militants|attackers|insurgents|herders|jihadists) (kill|attack|abduct|storm|burn)\w*)\b/;
+const SPORT_ANIMAL_RE = /\b(match|supporters?|taekwondo|football|championnat|coupe d|tournoi|sacre|elephants?|guepard|lion|buffles?|faune|karites?)\b/;
+function compteDansNiveau(f) {
+  const titre = sansFigure(sansAccents([f.titreFr, f.titre].filter(Boolean).join(' ')));
+  if (!titre.trim()) return false;
+  if (HORS_INCIDENT_RE.test(titre) || SPORT_ANIMAL_RE.test(titre)) return false;
+  if (COMBAT_RE.test(titre)) return true;
+  const e = enjeuxSurete({ titre: String(f.titre || '').replace(/\ben embuscade\b/gi, ' '), titreFr: f.titreFr ? String(f.titreFr).replace(/\ben embuscade\b/gi, ' ') : f.titreFr, cat: f.cat });
+  // Criminalité : le braquage, le vol à main armée, les coupeurs de route
+  // menacent les personnes ; un trafic, une fraude ou une affaire de drogue
+  // relèvent de l'enquête, pas de la sûreté du jour (« Le trafic menace la
+  // survie des lémuriens » faisait monter Madagascar).
+  if (e.cle === 'criminalite') return CRIME_VIOLENT_RE.test(titre);
+  if (INCIDENT_PT_ES_RE.test(titre) && (e.cle === 'categorie' || e.cle === 'politique' || e.cle === 'contexte')) return true;
+  if (e.cle === 'manifestation') return !GREVE_RE.test(titre) || TROUBLE_RE.test(titre);
+  if (e.cle === 'homicide') return VIOLENCE_COLLECTIVE_RE.test(titre);
+  return FAMILLES_NIVEAU.indexOf(e.cle) !== -1;
+}
+
 
 // L'ANALYSE APRÈS CHAQUE ACTU (demande de YORO du 24/11/2026 : « Présentation 1,
 // réalise des analyses après chaque actu publiée »). Comme le reste de ce
@@ -193,7 +245,7 @@ const SURVEILLER_EN = {
   homicide: 'identification and motive of the perpetrators, repetition in the same locality, possible community tensions.',
   categorie: 'follow-up by the authorities and coverage of the subject by other media.',
 };
-  return { IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
+  return { compteDansNiveau, FAMILLES_NIVEAU, IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
 });
 
   });
@@ -239,6 +291,9 @@ const SURVEILLER_EN = {
       .replace(/^\s*Source\s*:[^.]*?(Please refer to the attached file\.?|\.)\s*/i, '')
       .replace(/\s*Please refer to the attached file\.?\s*/gi, ' ')
       .replace(/\s*\[(…|\.\.\.)\]\s*$/, ' …')
+      // Bouche-trou posé par parseRSS quand le flux n'a pas de description
+      // (12/12/2026 : imprimé 4 fois dans le Flux et les Alertes exportés).
+      .replace(/^\s*R[ée]sum[ée] non disponible pour cette actualit[ée]\.?\s*$/i, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
