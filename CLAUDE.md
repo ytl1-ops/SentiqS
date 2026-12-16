@@ -5893,6 +5893,36 @@ de décembre, CI et Mali, 1 360 et 390 px) : 0 erreur JS, aucun débordement.
 
 ---
 
+## Bandes d'outils rétractables, sur tous les modules — 15/12/2026
+
+YORO : « augmentation de la vue des actu, bande horizontale à rendre
+rétractable », puis « fait pareil pour tout module ». Un bouton « Filtres et
+outils », le même en tête de chaque module (`initBandes`, `BANDES_OUTILS`),
+replie d'un coup les bandes de TOUS les modules : recherche, filtres, thèmes,
+importance, export et statistiques du Flux ; filtres de Recherche, Synthèse,
+Agenda, Rapports ; boutons de vue des Alertes ; en-tête du tableau de bord ;
+et, partout, le filtre pays du téléphone, le bandeau « Cliquez sur
+Actualiser » et les notes d'aide de pied de module. **Replié par défaut**, le
+choix est retenu (`sentinel_bandes`). Rien n'est retiré du DOM : un filtre
+replié garde son effet, et le bouton dit combien sont actifs (« 2 actifs »).
+Ne se replient jamais : le rappel des filtres du Flux, le Flash info, la barre
+de collecte (un test l'exige).
+
+Les bandes sont désignées par sélecteur dans `BANDES_OUTILS`, pas dans le
+HTML : le balisage des modules ne change pas. Une seule règle CSS
+(`html.bandes-repliees [data-bande]`). Le bloc JS est placé avant
+`initMobileCollapsibles` : deux tests évaluent en `vm` la tranche « IMPORTANCE
+ET RAPPEL DES FILTRES DU FLUX » jusqu'à l'écouteur de clic, et un appel à
+`document` au niveau du module les faisait tomber. Sur téléphone, le bouton
+« Exporter » (`.mob-toggle`) se replie avec sa barre.
+
+Mesuré (Chromium, 315 actus de décembre, horloge figée) : première actu du
+Flux à **635 → 423 px** sur un téléphone de 844 px, **567 → 415 px** sur
+bureau ; déplié, 33 px de plus qu'avant (la barre du bouton). Aucun
+débordement, 0 erreur JS, accessibilité 0/0/0. Exports (données d'export,
+agenda, aperçu de synthèse) identiques au caractère près.
+`scripts/test/bandes-retractables.test.js` (4).
+
 ## Seules les actus de sûreté font le niveau — 15/12/2026
 
 YORO : « prendre en compte dans le niveau d'alerte les actus pouvant réellement
