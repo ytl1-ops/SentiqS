@@ -39,6 +39,9 @@
       .replace(/^\s*Source\s*:[^.]*?(Please refer to the attached file\.?|\.)\s*/i, '')
       .replace(/\s*Please refer to the attached file\.?\s*/gi, ' ')
       .replace(/\s*\[(…|\.\.\.)\]\s*$/, ' …')
+      // Bouche-trou posé par parseRSS quand le flux n'a pas de description
+      // (12/12/2026 : imprimé 4 fois dans le Flux et les Alertes exportés).
+      .replace(/^\s*R[ée]sum[ée] non disponible pour cette actualit[ée]\.?\s*$/i, '')
       .replace(/\s+/g, ' ')
       .trim();
   }

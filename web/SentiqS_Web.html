@@ -7496,12 +7496,46 @@ const NOMS_LANGUE = {
   en: { ar: 'Arabic', en: 'English', pt: 'Portuguese', fr: 'French' },
 };
 const TR_DEJA_BON = new Set();   // cle de cache : un moteur a rendu le texte inchange (deja dans la langue cible)
+// langueTitre(texte) : second avis, pour les titres que detectLangue laisse
+// en 'other'. Mesure du 12/12/2026 sur les cumuls d'octobre a decembre :
+// 1 979 titres sur 7 958 (25 %) sortaient 'other', dont 1 703 en anglais
+// (« NRC Temporarily Suspends Warri-Itakpe Train Service After Derailment »,
+// titres en capitales a l'anglaise, sans assez de mots-outils pour le seuil
+// de detectLangue) et 146 en francais (« Mali : l'armée reçoit 7 avions et
+// hélicoptères russes »). langueSure les rendait « incertains » : un titre
+// anglais s'affichait TEL QUEL en francais, un titre francais tel quel en
+// anglais — deux langues a l'ecran, contre la consigne du 21/10/2026. Ici un
+// seul mot caracteristique suffit, a condition qu'aucune autre langue n'en
+// ait autant ; un accent propre au francais compte pour un mot. Relu sur les
+// 1 979 : 1 703 anglais et 146 francais justes, 24 portugais, 106 restent
+// incertains (sigles, creole, wolof). detectLangue n'est PAS change : il sert
+// aussi a l'attribution du pays (homonymes nigerians), qui ne doit pas bouger.
+const MOTS_TITRE = {
+  en: new Set(('a an of in on at to by as is it its be or if up out off no his her him they them we us our you your he she was has had do does did can could would should may might must shall since while during against within without about across ahead behind under upon via per despite amid towards toward among between through after before over into from with for and the but not who whom whose which what when where why how all any some each every both few many much most other such only own same so too very just also than then there these those this that here now still yet again ever never once more less new old first last next says said say tells told urges urged warns warned calls called hails slams blasts vows seeks asks plans set gets got makes made takes took gives gave holds held meets met launches launched kills killed dies died dead death deaths kill attacks attack attacked arrest arrests arrested police army troops soldiers gunmen bandits government president minister ministry state governor senate court suspects suspect victims people residents youths workers students women children men man woman family families community communities officials official leaders leader party election elections polls vote voters crash accident fire flood floods road town city village country nation national security insecurity forces killings killing violence protest protesters strike deal talks peace war crisis report reports news week day year years month months update breaking latest').split(' ')),
+  fr: new Set(('le la les un une des de du au aux et en dans sur pour par avec sans sous chez vers entre contre selon depuis pendant après avant plus moins très tout tous toute toutes ce cet cette ces son sa ses leur leurs notre nos votre vos il elle ils elles on nous vous qui que quoi dont où ne pas est sont été être avoir a ont fait font va vont lors face fin début nouveau nouvelle nouveaux nouvelles premier première deux trois aussi encore déjà hier demain semaine mois année ans jour jours morts mort tués blessés attaque attaques gouvernement ministre président pays ville région nord sud est ouest sécurité police armée gendarmerie élection élections victime victimes aurait seraient').split(' ')),
+  pt: new Set(('o a os as um uma de do da dos das em no na nos nas para por com sem sobre entre após contra pelo pela pelos pelas que não mais é são foi foram ser estar tem têm ao aos à às seu sua seus suas governo presidente ministro país cidade polícia ataque mortos morte segurança eleições também ainda já').split(' ')),
+};
+function langueTitre(texte) {
+  // Le nom d'un pays ne dit pas la langue du titre : « São » est aussi un
+  // mot-outil portugais (« são » = sont).
+  const t = String(texte || '').replace(/S[ãa]o\s+Tom[ée](\s+(e|and|et)\s+Pr[íi]ncipe)?/gi, ' ');
+  const mots = t.toLowerCase().replace(/[«»"'’‘“”,.:;!?()\/\-–—|\[\]]/g, ' ').split(/\s+/).filter(Boolean);
+  const n = { en: 0, fr: 0, pt: 0 };
+  mots.forEach(m => { for (const l in MOTS_TITRE) if (MOTS_TITRE[l].has(m)) n[l]++; });
+  if (/[éèêàùâîôûœ]/.test(t)) n.fr++;
+  // Un accent ne vaut qu'un mot : « São Tomé and Príncipe » (nom de pays
+  // anglais) reste incertain au lieu de passer pour du portugais.
+  if (/[ãõ]/.test(t)) n.pt++;
+  const tri = Object.entries(n).sort((x, y) => y[1] - x[1]);
+  return (tri[0][1] >= 1 && tri[0][1] > tri[1][1]) ? tri[0][0] : null;
+}
 function langueSure(texte) {
   if (!texte) return null;
   if (AR_RANGE.test(texte)) return 'ar';
   if (String(texte).trim().split(/\s+/).length < 4) return null;
   const l = detectLangue(texte);
-  return (l === 'fr' || l === 'en' || l === 'pt') ? l : null;
+  if (l === 'fr' || l === 'en' || l === 'pt') return l;
+  return l === 'other' ? langueTitre(texte) : null;
 }
 // Vrai si ce texte ne peut pas s'afficher tel quel dans la langue choisie.
 function texteEtranger(texte) {
@@ -9556,6 +9590,23 @@ const SENS_ADMINISTRATIFS = [
   // « poursuivre le combat » gardent leur poids.
   /\b(?:notre|nos|mon|ma|mes)\s+(?:\w+\s+)?combats?\b/g,
   /\bcombat\s+pour\s+(?:la|le|les|l')\b/g,
+  // Audit du 12/12/2026, 40 h de faits de décembre, critiques relus un par
+  // un. La cybercriminalité n'est pas un thème suivi (décision du
+  // 20/10/2026) : « NIS cyber attack: We fixed data leaks », « DHQ moves to
+  // tackle phishing, impersonation attacks » sortaient CRITIQUES.
+  /\bcyber[- ]?(?:attacks?|attacked|attaques?)\b/g,
+  /\b(?:phishing|impersonation|ransomware|ddos|hacking)\s+attacks?\b/g,
+  // « APC to Atiku: Miami anti-Tinubu campaign an attack on Nigeria's
+  // sovereignty » : une attaque verbale contre une institution.
+  /\battacks?\s+on\s+(?:\w+'s\s+|the\s+)?(?:sovereignty|democracy|press\s+freedom|constitution|judiciary|integrity|credibility)\b/g,
+  // Statistiques et débats, pas des faits : « Tabagisme au Sénégal : 4 500
+  // morts par an », « appelle à rétablir la peine de mort ».
+  /\bmorts?\s+par\s+an\b/g,
+  /\bdeaths?\s+(?:a|per)\s+year\b/g,
+  /\bpeine\s+de\s+mort\b/g,
+  /\bdeath\s+penalty\b/g,
+  // « Massacre de karités protégés et fumées toxiques » : des arbres.
+  /\bmassacres?\s+(?:de|des|du)\s+(?:karites?|arbres?|forets?|baobabs?|mangroves?|eleph\w+)\b/g,
 ];
 
 // neutraliserExpressions(t) : retire les expressions ci-dessus du texte avant
@@ -9569,6 +9620,10 @@ const SENS_ADMINISTRATIFS = [
 // gardait « coup d » et ouvrait « À la une » en CRITIQUE (13/11/2026).
 function neutraliserExpressions(t) {
   let out = neutraliserFrappeFiguree(neutraliserTournuresJudiciaires(t.replace(/[‘’ʼ]/g, "'")));
+  // « Menaces de mort contre une directrice » : une menace, pas un mort.
+  // Le fait reste ÉLEVÉ par « menace » ; il ne passe plus CRITIQUE par
+  // « mort » (audit du 12/12/2026).
+  out = out.replace(/\b(menaces?)\s+de\s+mort\b/g, ' $1 ').replace(/\bdeath\s+threats?\b/g, ' menace ');
   for (const motif of SENS_ADMINISTRATIFS) out = out.replace(motif, ' ');
   for (const expr of EXPRESSIONS_NON_SECURITAIRES) {
     if (out.includes(expr)) out = out.split(expr).join(' ');
@@ -9594,7 +9649,7 @@ const PAYS_DETECT = {
   GW:['guinée-bissau','guinee-bissau','bissau','bissau-guinéen','bissau-guineen','bissau-guinéenne','Guinea-Bissau','Guiné-Bissau','غينيا بيساو'],
   CI:['ivoire','abidjan','ivoirien','yamoussoukro','bouaké','korhogo','san-pedro','Ivory Coast','Costa do Marfim','ساحل العاج'],
   SN:['sénégal','senegal','dakar','sénégalais','senegalais','ziguinchor','casamance','thiès','السنغال'],
-  NG:['nigeria','abuja','nigérian','nigerian','lagos','kano','maiduguri','borno','kaduna','zamfara','نيجيريا'],
+  NG:['nigeria','nigéria','nigérians','nigerians','abuja','nigérian','nigerian','lagos','kano','maiduguri','borno','kaduna','zamfara','نيجيريا'],
   GH:['ghana','accra','ghanéen','ghaneen','kumasi','tamale','bawku','غانا'],
   BJ:['bénin','benin','cotonou','béninois','beninois','porto-novo','parakou','بنين'],
   TG:['togo','lomé','lome','togolais','توغو'],
@@ -9751,6 +9806,21 @@ const PAYS_HORS_AFRIQUE = [
   // « Armed police start patrols in Sydney after Bondi Beach attack »
   // (JoyOnline) comptait pour le Ghana, en CRITIQUE (audit du 15/11/2026).
   'sydney','melbourne','brisbane','bondi',
+  // Audit du 12/12/2026 (40 h de faits de décembre) : « Gaza : trois
+  // Palestiniens tués dans des frappes israéliennes » (Sénégal), « shooting at
+  // Milwaukee mosque » (Nigeria, Somalie, Afrique du Sud), « Maldives : le
+  // cyclone Kaani frappe l'archipel » (Maurice) sortaient CRITIQUES au pays de
+  // la source. matchMot compare des mots entiers : le pluriel et le féminin
+  // de « palestinien », « israélien » n'étaient pas reconnus. « Gaza » seul
+  // n'est pas ici : c'est aussi une province du Mozambique (règle à part dans
+  // _detecterPaysCoeur).
+  'palestiniens','palestinienne','palestiniennes','palestinians','israeliens','israéliens',
+  'israelienne','israélienne','israeliennes','israéliennes','israelis','sioniste','sionistes',
+  'hamas','hezbollah','cisjordanie','west bank','bande de gaza','gaza strip','faixa de gaza',
+  // Les noms d'États et de villes des États-Unis ne sont pas tous ici :
+  // « Florida » est aussi un quartier de Maurice, et le corps d'un article
+  // mauricien sur un délit de fuite à Baie-du-Tombeau le citait (mesuré).
+  'maldives','milwaukee',
   'white house','beijing','moscow','tehran','baghdad','jerusalem','geneva','vienna',
   // — Equivalents portugais et espagnols —
   //
@@ -9895,6 +9965,10 @@ const SPORT_CONTENU_KW = [
   'handball','basketball','basket-ball','volleyball','volley-ball','rugby','athletisme','athletics',
   'tour preliminaire','preliminary round','s\'incline face','battu au','battu par','l\'emporte face',
   'syli national','syli juniors','frappe fort d\'entree',
+  // « Fédération ivoirienne de taekwondo : Malgré les attaques, Jean Marc
+  // Yacé à 24 heures d'un nouveau sacre ? » sortait CRITIQUE (audit du
+  // 12/12/2026).
+  'taekwondo','judo','karate','kickboxing','kick-boxing',
 ];
 
 // TRANSFERT_MONTANT_RE : montant type "30M€"/"15 millions d'euros" — quasi
@@ -10008,6 +10082,13 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
     return false;
   })();
   if (!paysAfricainDansTitre && estHorsPerimetreNational(titreL)) {
+    return { cy: 'INT', confiant: true };
+  }
+  // « Gaza » : la bande de Gaza, sauf pour la presse mozambicaine, où c'est
+  // la province du sud du pays (« Govenador de Gaza admite risco de vida… »,
+  // O País). Audit du 12/12/2026 : « Gaza : quatre morts dans des
+  // effondrements » (Tunisie) sortait CRITIQUE au pays de la source.
+  if (!paysAfricainDansTitre && srcCy !== 'MZ' && matchMot(titreL, 'gaza')) {
     return { cy: 'INT', confiant: true };
   }
 
@@ -10639,7 +10720,13 @@ function estFormatEditorial(tTitre) { return FORMATS_EDITORIAUX_RE.test(tTitre.t
 // le meurtre a eu lieu il y a des mois. Le titre commence par le verdict :
 // on plafonne au niveau MODERE au lieu de laisser « meurtre » ouvrir la file.
 const SUITE_JUDICIAIRE_RE = /^(?:condamnes?|condamnation|proces|verdict|tribunal|cour d appel|acquitte|relaxe|mis en examen|inculpe)\b/;
-function estSuiteJudiciaire(tTitre) { return SUITE_JUDICIAIRE_RE.test(tTitre.trim()); }
+// Le motif d'en-tête ci-dessus ne voyait ni un lieu en tête (« Labé : une
+// femme condamnée à 10 ans de prison pour avoir tué son enfant ») ni le
+// féminin, ni la peine écrite en clair (« Togo : 15 ans de réclusion pour
+// deux femmes après la mort d'une fillette »), ni l'anglais. Les deux
+// sortaient CRITIQUES (audit du 12/12/2026).
+const VERDICT_RE = /\b(?:condamne(?:e|s|es)?\s+a\s+(?:\d+|perpetuite|la\s+perpetuite|mort|vie)|\d+\s+ans\s+de\s+(?:prison|reclusion|detention)|reclusion\s+(?:a\s+perpetuite|criminelle)|sentenced|jailed|\d+-year\s+(?:sentence|jail|prison)|(?:years?|life)\s+(?:in\s+)?(?:prison|jail|imprisonment))\b/;
+function estSuiteJudiciaire(tTitre) { const t = tTitre.trim(); return SUITE_JUDICIAIRE_RE.test(t) || VERDICT_RE.test(t); }
 
 // ACCIDENTS : un carambolage n'est pas une attaque. Le vocabulaire est le
 // meme — « morts », « tues », « killed » — et sans distinction un bilan
@@ -10651,7 +10738,7 @@ function estSuiteJudiciaire(tTitre) { return SUITE_JUDICIAIRE_RE.test(tTitre.tri
 // reste VISIBLE — un autocar a vingt-cinq morts doit se voir, plafond
 // ELEVE — mais ne peut plus atteindre CRITIQUE ; le bilan routier
 // periodique, lui, redescend a MODERE.
-const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic)\b/;
+const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic)\b/;
 const BILAN_ROUTIER_RE = /\b(bilan routier|la route tue|morts sur (?:les|la|nos) routes?|tues sur (?:les|la|nos) routes?|road deaths|road toll|securite routiere)\b/;
 // Une attaque contre un vehicule reste une attaque : le plafond ne
 // s'applique jamais si le titre porte du vocabulaire d'agression. Sans
@@ -10666,7 +10753,11 @@ function estBilanRoutier(tTitre) { return !AGRESSION_RE.test(tTitre) && BILAN_RO
 // commemoration), « Plateau Police warn against illegal drone operations »
 // (un avis). Meme traitement que les suites judiciaires : plafond MODERE,
 // l'information reste consultable sans ouvrir la file d'alerte.
-const NON_EVENEMENT_RE = /\b(to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre)\b/;
+// Rétrospectives (audit du 12/12/2026) : « Génocide de 1972 : l'ONPGH
+// réclame une reconnaissance », « les victimes des massacres de Kabambare
+// réclament justice, plus de vingt ans après », « deux ans après
+// l'enlèvement du journaliste… » parlent d'un fait passé.
+const NON_EVENEMENT_RE = /\b(\w+ ans apres|\w+ years (?:after|on)|(?:de|en|of|in) (?:19\d\d|200\d|201\d)|to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre)\b/;
 function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
 
 // ACTIVITES INSTITUTIONNELLES : une remise de dons, un salon, un anniversaire,
@@ -10721,9 +10812,9 @@ function motsTouches(texte, lexique) {
 // fois. Sans aucun mot, la source ne décide que si elle est spécialisée
 // (économique, humanitaire) ; un média généraliste donne « Faits divers ».
 const CAT_LEX = {
-  securite: /\b(?:agress\w*|groupes? armes?|islamist\w*|civils|securite|armee|armees|fama|forces armees|forces de securite|extremis\w*|africom|meurtr\w*|assassin\w*|egorg\w*|homicide\w*|tentative de viol|viols?|violee?s?|agression\w* sexuel\w*|violences? sexuel\w*|interpell\w*|arrestation\w*|arretes?|arretee?s?|mandats? d'arret|cavale|inculp\w*|garde a vue|detention|detenu\w*|prison\w*|ecroue\w*|braqu\w*|cambriol\w*|vols? a main armee|voleurs?|drogues?|antidrogue|stupefiants?|haschich|cannabis|cocaine|chanvre|trafi\w*|contrebande|police|policier\w*|gendarm\w*|commissariat|enquete\w*|enqueteurs?|machette|poignard\w*|couteau|explosifs?|engins explosifs|saisi\w* d'armes|douane\w* saisi\w*|armee de l'air|forces? de defense|defense nationale|militaires?|soldats?|terroris\w*|djihad\w*|jihad\w*|jnim|eigs|boko haram|bandits?|banditisme|criminalite|criminel\w*|crimes?|insecurite|securitaire|surete|securite (?:nationale|interieure|publique)|murder\w*|arrested|arrest|police|robbery|robbers|kidnap\w*|gunmen|bandits|terror\w*|militar\w*|troops|army|drug\w*|traffick\w*|smuggl\w*|seiz\w*|prison|jail\w*|stabbed|rape\w*|assassinat)\b/g,
+  securite: /\b(?:agress\w*|groupes? armes?|islamist\w*|civils|securite|armee|armees|fama|forces armees|forces de securite|extremis\w*|africom|meurtr\w*|assassin\w*|egorg\w*|homicide\w*|tentative de viol|viols?|violee?s?|agression\w* sexuel\w*|violences? sexuel\w*|interpellations?|interpellee?s?(?! (?:le|la|les|l'|sur)\b)|disparitions? forcees?|brule\w* vi(?:f|ve)s?|fdlr|wazalendo|shebab|al-shabaab|arrestation\w*|arretes?|arretee?s?|mandats? d'arret|cavale|inculp\w*|garde a vue|detention|detenu\w*|prison\w*|ecroue\w*|braqu\w*|cambriol\w*|vols? a main armee|voleurs?|drogues?|antidrogue|stupefiants?|haschich|cannabis|cocaine|chanvre|trafi\w*|contrebande|police|policier\w*|gendarm\w*|commissariat|enquete\w*|enqueteurs?|machette|poignard\w*|couteau|explosifs?|engins explosifs|saisi\w* d'armes|douane\w* saisi\w*|armee de l'air|forces? de defense|defense nationale|militaires?|soldats?|terroris\w*|djihad\w*|jihad\w*|jnim|eigs|boko haram|bandits?|banditisme|criminalite|criminel\w*|crimes?|insecurite|securitaire|surete|securite (?:nationale|interieure|publique)|murder\w*|arrested|arrest|police|robbery|robbers|kidnap\w*|gunmen|bandits|terror\w*|militar\w*|troops|army|drug\w*|traffick\w*|smuggl\w*|seiz\w*|prison|jail\w*|stabbed|rape\w*|assassinat)\b/g,
   politique: /\b(?:presidente?s?|presidentiel\w*|chef de l'etat|premier ministre|ministres?|gouvernement\w*|partis?|opposition|opposants?|militants|meeting|deputes?|assemblee nationale|senat\w*|senateurs?|parlement\w*|decrets?|conseil des ministres|diplomat\w*|ambassad\w*|ambassadeurs?|cooperation|visite officielle|audience|accueilli\w*|recu par|recoit|sommet|nations unies|onu|union africaine|cedeao|ecowas|aes|confederation|elections?|electora\w*|scrutin|vote|referendum|motion de censure|responsabilite du gouvernement|constitution\w*|pouvoir|regime|junte|transition|souverainete|condoleances|commandeur|ordre national|decore\w*|haute autorite|harc|maire|mairie|municipal\w*|prefet|gouverneur|tribune|opinion|politique\w*|president|minister|government|parliament|senate|election\w*|opposition|party|diplomat\w*|ambassador|summit|un meeting|sovereignty|manifestation\w*|marche pacifique)\b/g,
-  humanitaire: /\b(?:sante|sanitaire\w*|hopita\w*|chu|clinique|medec\w*|medic\w*|infirmi\w*|patients?|maladies?|vih|sida|depistage|vaccin\w*|paludisme|cholera|ebola|diphterie|rougeole|meningite|dengue|mpox|polio\w*|epidemi\w*|pandemi\w*|grev\w*|syndica\w*|preavis|migrants?|migrations?|migratoire|emigra\w*|immigra\w*|rapatri\w*|refoul\w*|expulse\w*|refugie\w*|deplace\w*|humanitaire\w*|inondation\w*|secheresse|climat\w*|cop\d*|environnement\w*|pollution|decharge|dechets|hygiene|assainissement|eau potable|malnutrition|alimentaire|faim|famine|cantines?|vbg|violences? basees? sur le genre|violences? faites aux femmes|handicap\w*|pauvrete|health|hospital\w*|disease|outbreak|strike|union\w*|migrants?|refugees?|displaced|flood\w*|drought|climate|humanitarian|hunger|famine)\b/g,
+  humanitaire: /\b(?:sante|sanitaire\w*|hopita\w*|chu|clinique|medec\w*|medic\w*|infirmi\w*|patients?|maladies?|vih|sida|depistage|vaccin\w*|paludisme|cholera|ebola|diphterie|rougeole|meningite|dengue|mpox|polio\w*|epidemi\w*|pandemi\w*|grev\w*|syndica\w*|preavis|migrants?|migrations?|migratoire|emigra\w*|immigra\w*|rapatri\w*|refoul\w*|expulse\w*|refugie\w*|deplacee?s|personnes? deplacee?s?|deplacements? (?:force|massif|de population)\w*|humanitaire\w*|situations? d'urgence|urgence et (?:de )?resilience|urgences? (?:humanitaire|sanitaire|alimentaire)s?|aide d'urgence|inondation\w*|secheresse|cyclone\w*|tempetes? tropicales?|intemperies|fortes houles|climat\w*|cop\d*|environnement\w*|pollution|decharge|dechets|hygiene|assainissement|eau potable|malnutrition|alimentaire|faim|famine|cantines? scolaires?|vbg|violences? basees? sur le genre|violences? faites aux femmes|handicap\w*|pauvrete|health|hospital\w*|disease|outbreak|strike|union\w*|migrants?|refugees?|displaced|flood\w*|drought|climate|humanitarian|hunger|famine)\b/g,
   economique: /\b(?:econom\w*|fmi|banque mondiale|budget\w*|budgetaire|loi de finances|lfr|lfi|finances?|financ\w*|dette\w*|fcfa|f cfa|milliards?|millions de|investiss\w*|banques?|bancaire\w*|mobile money|paiements?|monnaie|billets|bceao|uemoa|croissance|inflation|prix|cherte|commerc\w*|entreprises?|emplois?|chomage|port autonome|exportat\w*|importat\w*|douane\w*|fiscal\w*|impots?|taxes?|agricole\w*|agricult\w*|producteurs?|recolte\w*|riz|cacao|coton|anacarde|semences?|elevage|mines?|minier\w*|petrol\w*|gaz|energie|electricite|marches?|vendeu\w*|bourse|startup|innovation|tarifs?|carburant|penurie|economy|economic|imf|world bank|budget|bank\w*|finance\w*|investment\w*|trade|market\w*|inflation|prices?|mining|oil|gas)\b/g,
   divers: /\b(?:accidents?|collision|circulation|drame routier|carambolage|crash|incendie\w*|flammes|brule\w*|noyade\w*|noye\w*|naufrage\w*|chavir\w*|electrocut\w*|effondrement|eboulement|foudre|fosse septique|retrouvee? morte?|retrouve mort|deces|decede\w*|obseques|funerailles|inhum\w*|piqure\w*|piquee?s?|morsure\w*|scorpions?|serpents?|abeilles|essaim|crocodiles?|hippopotames?|toussaint|noel|tabaski|ramadan|fete\w*|celebration\w*|festival|carnaval|concert|spectacle|defile de mode|semaine de la mode|fashion|podium|miss|baccalaureat|bac|bepc|cepe|examens?|concours|releve de notes|inaugur\w*|ceremonie\w*|anniversaire|memorial|commemorat\w*|mariage|insolite|astuces?|conseils?|voici comment|ce qu'il faut savoir|ce que vous devez savoir|bon a savoir|gestes a adopter|recette|fire|drown\w*|accident\w*|crash|festival|exam\w*|wedding|funeral)\b/g,
 };
@@ -10733,7 +10824,14 @@ const CAT_LEX = {
 const CAT_EDUCATION_RE = /\b(?:etudiants?|eleves|ecoles?|scolaire\w*|universit\w*|enseignement\w*|enseignants?)\b/;
 // Une « sécurité » qui n'est pas la sûreté : chacune renvoie à sa catégorie.
 const CAT_SECURITE_COMPOSEE = [
-  [/\bsecurite alimentaire\b/g, ' alimentaire '],
+  [/\b(?:in)?securite alimentaire\b/g, ' alimentaire '],
+  // Audit du 15/12/2026 : « Conseil de sécurité » est l'ONU, la sécurité
+  // aérienne ou maritime un sujet de transport, pas un fait de sûreté.
+  [/\bconseil de securite\b/g, ' onu '],
+  // « L'intelligence stratégique au secours de l'économie camerounaise » :
+  // « au secours de » est une figure, pas un secours humanitaire.
+  [/\b(?:vol\w* |venir |vient |viennent )?au secours d(?:e|u|es)?\b'?/g, ' '],
+  [/\bsecurite (?:aerienne|maritime|aeroportuaire|des vols)\b/g, ' transport '],
   [/\bsecurite sociale\b/g, ' sante '],
   [/\bsecurite routiere\b/g, ' accident '],
   [/\bsecurite (?:des paiements|numerique|financiere|energetique)\b/g, ' paiements '],
@@ -10777,7 +10875,11 @@ function lexiquesCategorie() {
   return _lexiquesCategorie || (_lexiquesCategorie = {
     securite: CK_SEC,
     politique: CK_POL.filter((k) => k !== 'greve' && k !== 'manifestation'),
-    humanitaire: [...CK_HUM, ...CK_HUM_DOMAINE],
+    // « urgence » et « déplacement » sont trop larges pour décider d'un
+    // thème (« hospitalisé en urgence », « programme solaire d'urgence »,
+    // « déplacement officiel ») : CAT_LEX ne garde que leurs formes
+    // humanitaires. Ils restent dans CK_HUM, qui pèse sur le niveau.
+    humanitaire: [...CK_HUM, ...CK_HUM_DOMAINE].filter((k) => k !== 'urgence' && k !== 'deplacement' && k !== 'deplace'),
     economique: CK_ECO,
     divers: null,
   });
@@ -10793,7 +10895,8 @@ function categorieActu(tTitre, tCorps, srcCat) {
     scores[c] = 3 * tt;
     corps[c] = titreSeul ? Math.min(2, Math.max(0, compterCat(tCorps, CAT_LEX[c], lex) - tt)) : 0;
   }
-  if (CAT_EDUCATION_RE.test(tTitre)) scores.divers += 3;
+  const educTitre = CAT_EDUCATION_RE.test(tTitre);
+  if (educTitre) scores.divers += 3;
   else if (titreSeul && CAT_EDUCATION_RE.test(tCorps)) corps.divers += 1;
   // Le vocabulaire d'incident (CK_CRIT, CK_HIGH) du titre est aussi un mot de
   // sécurité — sauf dans un fait divers, où « morts » est un bilan.
@@ -10806,7 +10909,31 @@ function categorieActu(tTitre, tCorps, srcCat) {
   if (!ORDRE_CATEGORIES.some((c) => scores[c] > 0)) {
     for (const c of ORDRE_CATEGORIES) scores[c] += corps[c];
   }
-  let cat = null, mx = 0;
+  // ÉGALITÉ DANS LE TITRE : le corps départage (audit du 15/12/2026). Sur
+  // 9 436 faits d'octobre à décembre, 1 325 titres portaient autant de mots
+  // de deux thèmes, et l'ordre fixe (sécurité, politique, humanitaire…)
+  // tranchait seul : « au secours de l'économie camerounaise » partait en
+  // Humanitaire. Le corps ne compte que pour les thèmes à égalité, et
+  // l'ordre fixe ne joue plus qu'en dernier recours. Une égalité qui touche
+  // la sécurité reste à la sécurité : mesuré, le corps d'un enlèvement
+  // d'opposant ou d'une tentative d'assassinat d'un candidat parle surtout
+  // de politique, et un outil de sûreté ne doit pas ranger l'incident
+  // ailleurs.
+  let mx = 0;
+  for (const c of ORDRE_CATEGORIES) if (scores[c] > mx) mx = scores[c];
+  let exaequo = ORDRE_CATEGORIES.filter((c) => mx > 0 && scores[c] === mx);
+  // L'éducation ne gagne jamais une égalité : une grève d'enseignants reste
+  // un fait social (voir CAT_EDUCATION_RE).
+  if (educTitre && exaequo.length > 1 && scores.divers === 3 && exaequo.includes('divers')) exaequo = exaequo.filter((c) => c !== 'divers');
+  if (exaequo.length === 1) return exaequo[0];
+  if (exaequo.length > 1 && !exaequo.includes('securite')) {
+    let best = null, bc = -1;
+    // Un naufrage ou un drame de migrants reste un fait humanitaire.
+    if (exaequo.includes('humanitaire') && /\b(?:migrants?|refugie\w*|deplacee?s)\b/.test(tTitre)) return 'humanitaire';
+    for (const c of exaequo) if (corps[c] > bc) { bc = corps[c]; best = c; }
+    return best;
+  }
+  let cat = null; mx = 0;
   for (const c of ORDRE_CATEGORIES) if (scores[c] > mx) { mx = scores[c]; cat = c; }
   if (cat) return cat;
   return (srcCat === 'economique' || srcCat === 'humanitaire') ? srcCat : 'divers';
@@ -13789,9 +13916,23 @@ async function texteCompletActu(a) {
 // de texteCompletActu — utilisee par les fonctions d'ENVOI (construireContenuPartage,
 // genererImageActuBlob) pour ne jamais introduire de delai reseau entre le
 // clic de l'utilisateur et l'ouverture de la fenetre/l'appel navigator.share.
-function texteCompletActuSync(a) {
+// Relecture du 12/12/2026 (YORO : « il y a toujours des bugs » sur le
+// partage), messages réellement produits par chaque canal : en français, le
+// corps d'une actu anglaise partait sous la forme « Traduction en cours… »
+// (WhatsApp, Telegram, e-mail, copie), et le pied WordPress « The post …
+// appeared first on Channels Television » ou l'en-tête « Mali Actu -
+// maliactu.net - … » recopiait le titre sous le titre, image comprise. Le
+// corps partagé suit désormais la règle des rapports : traduit, ou omis —
+// jamais un message d'attente figé dans un envoi — et sans ce qui redit le
+// titre (web/js/resume-propre.js).
+function texteCompletActuSync(a, titreAff) {
   const brut = (a.analysis && !/^voir sur /i.test(a.analysis.trim())) ? a.analysis.trim() : '';
-  return brut ? L(brut) : '';
+  if (!brut) return '';
+  if (texteEtranger(brut) && (TR_CACHE[LANG + ':' + brut] === undefined || _trEchec(brut))) return '';
+  const corps = String(L(brut) || '').trim();
+  return (typeof SentiqResume !== 'undefined')
+    ? SentiqResume.resumeSansTitre(corps, [titreAff || L(a.title), a.title])
+    : corps;
 }
 
 // construireContenuPartage(a, format) : SYNCHRONE (lecture cache uniquement,
@@ -13827,8 +13968,8 @@ function construireContenuPartage(a, format) {
   const niveauLbl = libelleNiveauPartage(a.level);
   const villeTxt = a._ville ? (' — ' + a._ville + (a._villeEstimee ? (LANG === 'en' ? ' (estimated)' : ' (estimé)') : '')) : '';
   const entete = nomMarqueActuelle() + ' — ' + niveauLbl + '\n' + cc.name + villeTxt;
-  const titre = L(a.title);
-  const corpsComplet = texteCompletActuSync(a);
+  const titre = _texteImage(a.title);
+  const corpsComplet = texteCompletActuSync(a, titre);
   const blocTexte = titre + (corpsComplet ? '\n\n' + corpsComplet : '');
   if (format === 'texte_lien') {
     // Requete de secours (URL invalide/absente) : titre source, pas traduit
@@ -13950,8 +14091,7 @@ async function genererImageActuBlob(a, canal) {
   // formats de partage, y compris l'image) — voir texteCompletActuSync. Un
   // corps qui n'a pas pu etre traduit n'est pas dessine : la mention suffit
   // sous le titre, la repeter n'apporte rien.
-  const corpsBrut = (a.analysis && !/^voir sur /i.test(a.analysis.trim())) ? a.analysis.trim() : '';
-  const corpsComplet = (corpsBrut && texteEtranger(corpsBrut) && TR_CACHE[LANG + ':' + corpsBrut] === undefined) ? '' : texteCompletActuSync(a);
+  const corpsComplet = texteCompletActuSync(a, titre);
 
   const pad = Math.round(w * 0.06);
   const titreSize = Math.round(w * 0.042);
@@ -14250,7 +14390,7 @@ async function envoyerActuWhatsapp(id, format, identiteIdx) {
   try {
     if (format === 'image') {
       const blob = await genererImageActuBlob(a, 'whatsapp');
-      const transmiseDirect = await _partagerImageAvecRepli(blob, 'sentinel_' + a.id + '_whatsapp.png', L(a.title));
+      const transmiseDirect = await _partagerImageAvecRepli(blob, 'sentinel_' + a.id + '_whatsapp.png', _texteImage(a.title));
       if (transmiseDirect) { enregistrerPartage(a, 'whatsapp', format); return; }
       _toastRapide(LANG === 'en' ? 'Image downloaded — attach it in WhatsApp before sending.' : 'Image téléchargée — joignez-la dans WhatsApp avant d\'envoyer.', 'ti-photo');
     }
@@ -14330,15 +14470,16 @@ async function envoyerActuTelegram(id, format, identiteIdx) {
   try {
     if (format === 'image') {
       const blob = await genererImageActuBlob(a, 'telegram');
-      const transmiseDirect = await _partagerImageAvecRepli(blob, 'sentinel_' + a.id + '_telegram.png', L(a.title));
+      const transmiseDirect = await _partagerImageAvecRepli(blob, 'sentinel_' + a.id + '_telegram.png', _texteImage(a.title));
       if (transmiseDirect) { enregistrerPartage(a, 'telegram', format); return; }
       _toastRapide(LANG === 'en' ? 'Image downloaded — attach it in Telegram before sending.' : 'Image téléchargée — joignez-la dans Telegram avant d\'envoyer.', 'ti-photo');
     }
     let url;
     if (format === 'texte_lien') {
       const lien = safeUrl(articleLienDirect(a), a.title);
-      const corpsComplet = texteCompletActuSync(a);
-      const caption = nomMarqueActuelle() + ' — ' + L(a.title) + (corpsComplet ? '\n\n' + corpsComplet : '') + signatureEnvoiActuelle();
+      // Même message que les autres canaux (niveau et pays compris) : le
+      // lien part dans le paramètre url de t.me, pas dans le texte.
+      const caption = construireContenuPartage(a, 'texte');
       url = 'https://t.me/share/url?url=' + encodeURIComponent(lien) + '&text=' + encodeURIComponent(caption);
     } else {
       url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(construireContenuPartage(a, format));
@@ -14436,8 +14577,10 @@ async function envoyerActuEmail(id, format, identiteIdx) {
   const a = (typeof ALL !== 'undefined' ? ALL : []).find(x => x.id === id);
   if (!a) return;
   if (_verifierLimitePartage('email')) return;
-  const cc = (typeof CYS !== 'undefined' ? CYS.find(x => x.code === a.cy) : null) || { flag: '🌍', name: a.cy };
-  const niveauLbl = { crit: 'CRITIQUE', high: 'ÉLEVÉ', mod: 'MODÉRÉ', ok: 'STABLE' }[a.level] || 'INFO';
+  // Sujet dans la langue de l'interface (12/12/2026 : en anglais il partait
+  // « MODÉRÉ », avec le nom de pays non accentué de CYS).
+  const cc = paysPartage(a.cy);
+  const niveauLbl = libelleNiveauPartage(a.level);
   const sujet = nomMarqueActuelle() + ' — ' + niveauLbl + ' — ' + cc.name;
   try {
     if (format === 'image') {
@@ -14471,8 +14614,10 @@ async function envoyerActuEmailGroupes(id, format, identiteIdx) {
       : 'Aucun groupe email configuré. Ajoutez-en un dans Paramètres > Groupes Email.');
     return;
   }
-  const cc = (typeof CYS !== 'undefined' ? CYS.find(x => x.code === a.cy) : null) || { flag: '🌍', name: a.cy };
-  const niveauLbl = { crit: 'CRITIQUE', high: 'ÉLEVÉ', mod: 'MODÉRÉ', ok: 'STABLE' }[a.level] || 'INFO';
+  // Sujet dans la langue de l'interface (12/12/2026 : en anglais il partait
+  // « MODÉRÉ », avec le nom de pays non accentué de CYS).
+  const cc = paysPartage(a.cy);
+  const niveauLbl = libelleNiveauPartage(a.level);
   const sujet = nomMarqueActuelle() + ' — ' + niveauLbl + ' — ' + cc.name;
   const destinataires = [...new Set(groupes.flatMap(g => g.emails || []))].join(',');
   try {
@@ -14558,7 +14703,7 @@ async function partagerActuNatif(id, format, identiteIdx) {
       try {
         const file = new File([blob], 'sentinel_' + a.id + '.png', { type: 'image/png' });
         if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ title: nomMarqueActuelle(), text: L(a.title), files: [file] });
+          await navigator.share({ title: nomMarqueActuelle(), text: _texteImage(a.title), files: [file] });
           enregistrerPartage(a, 'natif', format);
           return;
         }
@@ -14640,7 +14785,10 @@ function toggleShareMenu(ev, id) {
   // menu des rapports, meme avec une seule identite (l'utilisateur voit au
   // nom de qui part l'actu). Sans identite renseignee, la marque.
   let identiteRow = '';
-  {
+  // Plan gratuit : aucune identité n'est signée (identiteEnvoiActuelle), le
+  // choix ne doit donc pas être proposé — il affichait les trois identités
+  // institutionnelles par défaut, que le message ignorait ensuite sans le dire.
+  if (fonctionnalitePayante()) {
     const { identite1, identite2, identite3, active } = identitesMarquePerso(getMarquePerso());
     const dispo = [[1, identite1 || nomMarqueActuelle()], [2, identite2], [3, identite3]].filter(([, v]) => v);
     menu.dataset.identite = active;
@@ -14664,6 +14812,13 @@ function toggleShareMenu(ev, id) {
     '<div class="share-mi" onclick="copierActuTexte(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-copy" style="color:var(--gr)"></i>'+(LANG==='en'?'Copy':'Copier')+quotaTag('copier')+'</div>'+
     '<div class="share-mi" onclick="partagerActuNatif(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-share-2" style="color:var(--gr)"></i>'+(LANG==='en'?'Other apps…':'Autres applications…')+quotaTag('natif')+'</div>';
   document.body.appendChild(menu);
+  // La traduction part dès l'ouverture du menu, pas au clic sur un canal : le
+  // canal doit s'ouvrir sans délai (geste de l'utilisateur), et le temps de
+  // choisir format, identité et canal suffit le plus souvent à la recevoir.
+  {
+    const aP = (typeof ALL !== 'undefined' ? ALL : []).find(x => x.id === id);
+    if (aP) _traduireAvantImage([aP.title, aP.analysis], 15000).catch(() => {});
+  }
 
   // Positionnement sous le bouton (position:fixed -> coordonnees viewport,
   // pas besoin d'ajouter le scroll), ajuste pour ne jamais deborder de l'ecran.
@@ -15681,8 +15836,43 @@ function _asFaitDeArticle(a) {
   return {
     id: a.id, titre: a.title, cy: a.cy, niveau: a.level, publieMs: a.pubDate || null,
     source: srcName(a.primary), url: a.url || null, cotation: cot ? cot.cle : 'non_confirme',
-    cat: a.cat || null, texte: a.analysis || '', enDirect: true,
+    cat: a.cat || null, texte: a.analysis || '', ville: a.city || a.ville || null, enDirect: true,
   };
+}
+// Faits d'un cumul mensuel. Le niveau d'un fait a été posé à sa collecte :
+// il est relu par la classification d'aujourd'hui, pour qu'un faux critique
+// corrigé depuis (« fête des morts ») ne revienne pas par là. Chaque fait
+// n'est reclassé qu'une fois par session (mémoire par titre), et seulement
+// s'il tombe dans la période et, pour une recherche par mot ou par lieu,
+// s'il contient l'un des mots : Louis relit le même cumul à chaque question.
+const _asNiveauxCumul = new Map();
+function _asNiveauCumul(x) {
+  const k = x.titre + '\n' + (x.resume || '');
+  if (_asNiveauxCumul.has(k)) return _asNiveauxCumul.get(k);
+  let niveau = x.niveau;
+  try { const c2 = classify(x.titre + ' ' + (x.resume || ''), null, x.titre); niveau = c2 && c2.lvl; } catch (_) {}
+  _asNiveauxCumul.set(k, niveau);
+  return niveau;
+}
+function _asNormTxt(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+async function _asFaitsCumul(cle, scope, depuisMs, filtres) {
+  const c = await _asCumulMois(cle);
+  const out = [];
+  if (!c || !c.pays) return out;
+  scope.forEach(cy => (c.pays[cy] || []).forEach(x => {
+    if (!x || !x.titre) return;
+    if (x.publieMs && x.publieMs < depuisMs) return;
+    if (filtres && filtres.length) {
+      const t = _asNormTxt(x.titre + ' ' + (x.titreFr || '') + ' ' + (x.resume || '') + ' ' + (x.ville || ''));
+      if (!filtres.some(m => t.includes(m))) return;
+    }
+    const niveau = _asNiveauCumul(x);
+    if (!(niveau in _AS_RANG)) return;
+    out.push({ id: null, titre: x.titre, titreFr: x.titreFr || null, cy, niveau, publieMs: x.publieMs || null,
+      source: x.source || null, url: x.url || null, cotation: x.cotation || 'non_confirme', cat: x.cat || null,
+      texte: x.resume || '', ville: x.ville || null, enDirect: false });
+  }));
+  return out;
 }
 async function donneesAssistant(interp) {
   const tous = Object.keys(PAYS_INFO).filter(cy => cy !== 'INT');
@@ -15695,7 +15885,8 @@ async function donneesAssistant(interp) {
   const maintenant = Date.now();
   tous.forEach(cy => {
     const sc = calcAlertScore(cy);
-    classement.push({ cy, nom: _asNomPays(cy), niveau: sc.key, total100: sc.total100 });
+    classement.push({ cy, nom: _asNomPays(cy), niveau: sc.key, total100: sc.total100,
+      serie: (typeof HISTORIQUE_SERIE !== 'undefined' && HISTORIQUE_SERIE && HISTORIQUE_SERIE.pays) ? (HISTORIQUE_SERIE.pays[cy] || []) : [] });
     if (!scope.includes(cy)) return;
     const p = { nom: _asNomPays(cy), niveau: sc.key, total100: sc.total100, tendance: tendancePays(cy),
       angleMort: { muet: dans(am.muets, cy), horsAlerte: dans(am.horsAlerte, cy), sourceUnique: dans(am.sourceUnique, cy), socleAncien: dans(am.socleAncien, cy) } };
@@ -15726,26 +15917,19 @@ async function donneesAssistant(interp) {
     if (f) { f.enDirect = false; ajouter(f); }
   });
   const per = interp.periode || {};
-  if (interp.intention !== 'agenda' && per.depuis && per.depuis < maintenant - FENETRE_ACTUALITE_MS) {
+  // Une question précise (lieu, groupe armé, mot-clé) ou une période plus
+  // longue que la fenêtre lit le cumul publié : Louis peut alors remonter à
+  // 30 jours plutôt que de répondre « rien » sur 36 h.
+  const precise = (interp.motsCles && interp.motsCles.length) || (interp.lieux && interp.lieux.length) || (detail && per.parDefaut && scope.length <= 2);
+  const depuisCumul = Math.min(per.depuis || maintenant, precise ? maintenant - 30 * 86400000 : maintenant);
+  if (interp.intention !== 'agenda' && depuisCumul < maintenant - FENETRE_ACTUALITE_MS) {
     const mois = [];
-    for (let d = new Date(per.depuis); d.getTime() <= maintenant; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    for (let d = new Date(depuisCumul); d.getTime() <= maintenant; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
       mois.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
     }
-    const cumuls = await Promise.all([...new Set(mois)].slice(-3).map(_asCumulMois));
-    cumuls.forEach(c => {
-      if (!c || !c.pays) return;
-      Object.keys(c.pays).forEach(cy => (c.pays[cy] || []).forEach(x => {
-        if (!x || !x.titre) return;
-        // Le niveau d'un fait du cumul a été posé à sa collecte : il est
-        // relu par la classification d'aujourd'hui, pour qu'un faux critique
-        // corrigé depuis (« fête des morts ») ne revienne pas par là.
-        let niveau = x.niveau;
-        try { const c2 = classify(x.titre + ' ' + (x.resume || ''), null, x.titre); niveau = c2 && c2.lvl; } catch (_) {}
-        if (!(niveau in _AS_RANG)) return;
-        ajouter({ id: null, titre: x.titre, titreFr: x.titreFr || null, cy, niveau, publieMs: x.publieMs || null,
-          source: x.source || null, url: x.url || null, cotation: x.cotation || 'non_confirme', cat: x.cat || null, texte: x.resume || '', enDirect: false });
-      }));
-    });
+    const filtres = [...(interp.motsCles || []), ...(interp.lieux || []).map(l => l.nom)].map(m => _asNormTxt(m).replace(/s$/, ''));
+    const lots = await Promise.all([...new Set(mois)].slice(-3).map(m => _asFaitsCumul(m, scope, depuisCumul, filtres)));
+    lots.forEach(l => l.forEach(ajouter));
   }
   const dates = faits.map(f => f.publieMs).filter(Boolean);
   const agenda = (interp.intention === 'agenda') ? (await agendaComplet()).map(e => ({
@@ -16098,7 +16282,7 @@ async function _agentSession() {
 }
 function _agentRendreWeb(e, i) {
   const en = LANG === 'en';
-  if (e.attente || !e.interp || typeof SentiqAgent === 'undefined') return '';
+  if (e.attente || typeof SentiqAgent === 'undefined') return '';
   // Version hors ligne : aucun réseau, la recherche web n'a pas de sens.
   if (typeof estHorsLigne === 'function' && estHorsLigne()) return '';
   const w = e.web || {};
@@ -16106,12 +16290,12 @@ function _agentRendreWeb(e, i) {
   if (!w.etat) {
     return '<div class="as-web"><button type="button" class="' + (vide ? 'fort' : '') + '" data-ag-web="' + i + '"><i class="ti ti-world-search" aria-hidden="true"></i> '
       + (en ? 'Ask Louis to search the web' : 'Demander à Louis de chercher sur le web') + '</button><span class="as-note">'
-      + (en ? 'News engines and the outlets of the registry only; answer within about 40 minutes.' : 'Moteurs d’actualité et médias du registre seulement ; réponse sous 40 minutes environ.') + '</span></div>';
+      + (en ? 'Any question, any subject. Outlets of the registry first, other outlets shown apart as unverified. A question already asked in the last 90 minutes is answered instantly; a new one within about 40 minutes.' : 'Toute question, tout sujet. Médias du registre d’abord, autres médias montrés à part comme non vérifiés. Une question déjà posée depuis 90 minutes reçoit sa réponse tout de suite ; une question neuve, sous 40 minutes environ.') + '</span></div>';
   }
   const MSG = {
     envoi: en ? 'Sending the request…' : 'Envoi de la demande…',
     attente: en ? 'Louis is searching… He goes through the news engines at his next pass (about every 30 minutes); his answer will appear here, even if you close this window.' : 'Louis cherche… Il interroge les moteurs d’actualité à son prochain passage (toutes les 30 minutes environ) ; sa réponse apparaîtra ici, même si vous fermez cette fenêtre.',
-    quota: en ? 'Daily limit reached (5 web searches per account). Try again tomorrow.' : 'Limite du jour atteinte (5 recherches web par compte). Réessayez demain.',
+    quota: en ? 'Safety limit reached (100 new web searches today on this account). Questions already asked in the last 90 minutes are still answered instantly. Try again tomorrow.' : 'Garde-fou atteint (100 recherches web neuves aujourd’hui sur ce compte). Les questions déjà posées depuis 90 minutes restent servies instantanément. Réessayez demain.',
     refus: en ? 'The request was refused: daily limit reached, or your account does not have access.' : 'Demande refusée : limite du jour atteinte, ou compte sans accès.',
     reseau: en ? 'The request could not be sent. Try again in a moment.' : 'La demande n’a pas pu être envoyée. Réessayez dans un moment.',
     question: en ? 'The question is too short to be searched.' : 'La question est trop courte pour être cherchée.',
@@ -16125,7 +16309,7 @@ function _agentRendreResultat(r) {
   const en = LANG === 'en';
   const LIB = SentiqAgent.LIB[en ? 'en' : 'fr'];
   let h = '<h4>' + (en ? 'Louis on the web' : 'Louis sur le web') + '</h4>';
-  if (!r.faits.length) {
+  if (!r.faits.length && !(r.horsRegistre || []).length) {
     h += '<p>' + (en ? 'Not found: no outlet of the registry reported this on the engines queried, for this period.' : 'Introuvable : aucun média du registre n’en a parlé sur les moteurs interrogés, pour cette période.') + '</p>';
   } else {
     h += '<ul class="as-faits">' + r.faits.map(f => {
@@ -16141,6 +16325,16 @@ function _agentRendreResultat(r) {
         + (autres ? '<span>' + (en ? 'Also: ' : 'Aussi : ') + autres + '</span>' : '') + '</div></li>';
     }).join('') + '</ul>';
   }
+  if ((r.horsRegistre || []).length) {
+    h += '<h4>' + (en ? 'Other outlets — unverified' : 'Autres médias — non vérifiés') + '</h4><p class="as-note">'
+      + (en ? 'Not in the registry of SentiqS: no reliability rating, no cross-check, never added to the database nor to an alert level.' : 'Hors du registre de SentiqS : aucune note de fiabilité, aucun recoupement, jamais ajoutés à la base ni à un niveau d’alerte.') + '</p><ul class="as-faits">'
+      + r.horsRegistre.map(x => '<li class="as-fait"><div class="as-fait-t"><a href="' + _asEsc(x.url) + '" target="_blank" rel="noopener noreferrer">' + _asEsc(x.titre) + '</a></div>'
+        + (x.extrait ? '<p class="as-note">« ' + _asEsc(x.extrait) + ' »</p>' : '')
+        + '<div class="as-meta"><span class="as-cot non_confirme">' + (en ? 'Unverified' : 'Non vérifié') + '</span><span>' + _asEsc(x.domaine) + '</span>'
+        + (x.publieMs ? '<span>' + _asEsc(_asDate(x.publieMs)) + '</span>' : '') + '</div></li>').join('') + '</ul>';
+  }
+  const heure = r.le && !isNaN(Date.parse(r.le)) ? new Date(r.le).toLocaleTimeString(en ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
+  if (heure) h += '<p class="as-source">' + (en ? 'Result of ' : 'Résultat de ') + heure + (en ? ' — shared: the same question asked within 90 minutes gets this answer instantly.' : ' — partagé : la même question posée dans les 90 minutes reçoit cette réponse tout de suite.') + '</p>';
   const ec = Object.entries(r.ecartes || {}).filter(x => x[1] > 0).map(x => x[1] + ' ' + (LIB.ecarte[x[0]] || x[0])).join(', ');
   h += '<p class="as-source">' + (en ? 'Engines: ' : 'Moteurs : ') + r.moteurs.map(m => _asEsc(m.nom) + ' (' + _asEsc(LIB.etat[m.etat] || m.etat) + ', ' + m.n + ')').join(' · ')
     + (ec ? '<br>' + (en ? 'Set aside: ' : 'Écartés : ') + _asEsc(ec) : '') + '</p>';
@@ -16153,11 +16347,24 @@ async function chercherSurLeWeb(i) {
   _asRendreTout();
   const s = await _agentSession();
   if (!s) { e.web = { etat: 'session' }; return _asRendreTout(); }
+  // Question déjà posée depuis moins de 90 min (par n'importe quel compte) :
+  // son résultat partagé se lit tout de suite, sans demande ni quota.
+  try {
+    const d0 = SentiqAgent.preparerDemande(e.q, e.interp, s.uid, 0, LANG);
+    const cle = d0 ? await SentiqAgent.cleCache(d0) : null;
+    const vu = cle ? await SentiqAgent.lireCache(s.cfg, s.entetes, cle, fetch.bind(window)) : null;
+    if (vu) { e.web = { etat: 'pret', id: null, resultat: vu, partage: true }; return _asRendreTout(); }
+  } catch (_) { /* repli : une vraie demande */ }
   const attente = _agentAttente();
   const jour = SentiqAgent.jourDe(Date.now());
-  const depart = attente.filter(x => x.jour === jour).reduce((m, x) => Math.max(m, x.n + 1), 0);
+  // Premier numéro libre du jour : les demandes en attente ET le compte tenu
+  // sur cet appareil (sans lui, la centième recherche essaierait cent
+  // numéros déjà pris avant de trouver le sien).
+  let depart = attente.filter(x => x.jour === jour).reduce((m, x) => Math.max(m, x.n + 1), 0);
+  try { const m = JSON.parse(localStorage.getItem('sentiqs_agent_n') || 'null'); if (m && m.jour === jour && m.uid === s.uid) depart = Math.max(depart, m.n); } catch (_) {}
   const r = await SentiqAgent.deposer(s.cfg, s.entetes, e.q, e.interp, s.uid, LANG, fetch.bind(window), estAdmin(getSession()), depart);
   if (r.id) {
+    try { localStorage.setItem('sentiqs_agent_n', JSON.stringify({ jour: r.jour, uid: s.uid, n: r.n + 1 })); } catch (_) {}
     e.web = { etat: 'attente', id: r.id };
     attente.push({ id: r.id, q: e.q, jour: r.jour, n: r.n, le: Date.now() });
     _agentGarderAttente(attente);
@@ -24846,6 +25053,22 @@ const WEIGHT_PAR_LEVEL_LIVE = {crit:1, high:1, mod:0};
 // On conserve les poids standards pour les incidents manuels (ALERTE_EVENTS)
 const WEIGHT_PAR_LEVEL      = {crit:3, high:2, mod:1};
 
+// actuFaitLeNiveau(a) — 15/12/2026, demande de YORO : seules les actus qui
+// peuvent réellement toucher la sûreté du pays font monter son niveau
+// (attaque, enlèvement, coup de force, troubles, criminalité organisée,
+// violence armée ou collective). La règle est dans js/reperes-surete.js
+// (compteDansNiveau), lue sur le titre. Un accident, un procès, une
+// commémoration, une alerte météo, une grève annoncée gardent leur importance
+// à l'écran et dans les documents ; ils ne comptent plus dans le niveau.
+// Module absent : on compte, comme avant. Un niveau qui baisse en silence
+// parce qu'un fichier n'a pas chargé serait le faux négatif à éviter.
+function actuFaitLeNiveau(a) {
+  const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+  if (!R || typeof R.compteDansNiveau !== 'function') return true;
+  const fr = a && a.tr && a.tr.fr && a.tr.fr.t;
+  return R.compteDansNiveau({ titre: a.title, titreFr: fr, cat: a.cat });
+}
+
 function getLiveAlertEvents(cy) {
   if (typeof ALL === 'undefined') return [];
   const MAX_AGE = 12*60*60*1000;
@@ -24869,7 +25092,8 @@ function getLiveAlertEvents(cy) {
     a.pubDate && (now - a.pubDate) < MAX_AGE &&
     a.primary &&                      // source identifiée
     (a.score || 0) >= 70 &&           // source de fiabilité suffisante
-    NIV_PAR_LEVEL[a.level]            // niveau de risque reconnu
+    NIV_PAR_LEVEL[a.level] &&         // niveau de risque reconnu
+    actuFaitLeNiveau(a)               // incident de sûreté réel (15/12/2026)
   );
 
   // Un article critique n'est retenu comme signal live que s'il est corroboré
@@ -24907,8 +25131,14 @@ function getLiveAlertEvents(cy) {
     if (estRecoupe(a)) return true;
     return corroboreParCandidat(a);
   });
+  // Les places comptées (MAX_LIVE_EVENTS_PAR_PAYS) vont d'abord aux faits qui
+  // pèsent (critique, élevé), puis au plus récent (15/12/2026). Triés par date
+  // seule, cinq modérés récents, de poids nul, occupaient les cinq places et
+  // effaçaient un critique publié trois heures plus tôt : mesuré sur le cumul
+  // de décembre, le Ghana restait à 0 point de collecte avec cinq manifestations
+  // élevées dans la fenêtre.
   return filtresParCorroboration
-    .sort((a,b) => (b.pubDate||0) - (a.pubDate||0))
+    .sort((a,b) => ((WEIGHT_PAR_LEVEL_LIVE[b.level]||0) - (WEIGHT_PAR_LEVEL_LIVE[a.level]||0)) || ((b.pubDate||0) - (a.pubDate||0)))
     .slice(0, MAX_LIVE_EVENTS_PAR_PAYS)
     .map(a => {
       const d = new Date(a.pubDate);
@@ -27132,7 +27362,8 @@ function toggleShareMenuRapport(ev, type) {
   // actuel si aucune n'est encore renseignee, pour ne jamais afficher une
   // ligne vide).
   let identiteRow = '';
-  {
+  // Plan gratuit : le rapport sort sous SentiqS, aucune identité n'est signée.
+  if (fonctionnalitePayante()) {
     const m = getMarquePerso();
     const { identite1, identite2, identite3 } = identitesMarquePerso(m);
     const dispo = [[1, identite1 || nomMarqueActuelle()], [2, identite2], [3, identite3]].filter(([, v]) => v);
@@ -27332,6 +27563,11 @@ function getExportAgenda() {
     .filter(a => a._estAgenda && estAgendaRecent(a))
     .map(a => articleVersAgenda(a));
   return [...AGENDA, ...detectesExp].filter(e => {
+    // 12/12/2026 : le Rapport complet en anglais imprimait 35 fois « French
+    // text — not translated, see the source » en guise de titre d'agenda.
+    // Dans un document, un événement dont le titre n'est pas lisible dans la
+    // langue choisie est écarté, comme une actu (filtrerLangueDocument).
+    if (_docEnCours > 0 && e && e.title && !actuLisible({ title: e.title })) return false;
     if (fRapportCy === 'all' && fRapportZone === 'all') return true;
     if (fRapportCy !== 'all') return resolveAgendaCy(e.cy) === fRapportCy;
     return resolveAgendaZone(e.cy) === fRapportZone;
