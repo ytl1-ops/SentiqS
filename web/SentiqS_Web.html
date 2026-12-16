@@ -16115,7 +16115,7 @@ async function _agentSession() {
 }
 function _agentRendreWeb(e, i) {
   const en = LANG === 'en';
-  if (e.attente || !e.interp || typeof SentiqAgent === 'undefined') return '';
+  if (e.attente || typeof SentiqAgent === 'undefined') return '';
   // Version hors ligne : aucun réseau, la recherche web n'a pas de sens.
   if (typeof estHorsLigne === 'function' && estHorsLigne()) return '';
   const w = e.web || {};
@@ -16123,7 +16123,7 @@ function _agentRendreWeb(e, i) {
   if (!w.etat) {
     return '<div class="as-web"><button type="button" class="' + (vide ? 'fort' : '') + '" data-ag-web="' + i + '"><i class="ti ti-world-search" aria-hidden="true"></i> '
       + (en ? 'Ask Louis to search the web' : 'Demander à Louis de chercher sur le web') + '</button><span class="as-note">'
-      + (en ? 'News engines and the outlets of the registry only; answer within about 40 minutes.' : 'Moteurs d’actualité et médias du registre seulement ; réponse sous 40 minutes environ.') + '</span></div>';
+      + (en ? 'Any question, any subject. Outlets of the registry first, other outlets shown apart as unverified; answer within about 40 minutes.' : 'Toute question, tout sujet. Médias du registre d’abord, autres médias montrés à part comme non vérifiés ; réponse sous 40 minutes environ.') + '</span></div>';
   }
   const MSG = {
     envoi: en ? 'Sending the request…' : 'Envoi de la demande…',
@@ -16142,7 +16142,7 @@ function _agentRendreResultat(r) {
   const en = LANG === 'en';
   const LIB = SentiqAgent.LIB[en ? 'en' : 'fr'];
   let h = '<h4>' + (en ? 'Louis on the web' : 'Louis sur le web') + '</h4>';
-  if (!r.faits.length) {
+  if (!r.faits.length && !(r.horsRegistre || []).length) {
     h += '<p>' + (en ? 'Not found: no outlet of the registry reported this on the engines queried, for this period.' : 'Introuvable : aucun média du registre n’en a parlé sur les moteurs interrogés, pour cette période.') + '</p>';
   } else {
     h += '<ul class="as-faits">' + r.faits.map(f => {
@@ -16157,6 +16157,14 @@ function _agentRendreResultat(r) {
         + (f.cy && PAYS_INFO[f.cy] ? '<span>' + _asEsc(_asNomPays(f.cy)) + '</span>' : '')
         + (autres ? '<span>' + (en ? 'Also: ' : 'Aussi : ') + autres + '</span>' : '') + '</div></li>';
     }).join('') + '</ul>';
+  }
+  if ((r.horsRegistre || []).length) {
+    h += '<h4>' + (en ? 'Other outlets — unverified' : 'Autres médias — non vérifiés') + '</h4><p class="as-note">'
+      + (en ? 'Not in the registry of SentiqS: no reliability rating, no cross-check, never added to the database nor to an alert level.' : 'Hors du registre de SentiqS : aucune note de fiabilité, aucun recoupement, jamais ajoutés à la base ni à un niveau d’alerte.') + '</p><ul class="as-faits">'
+      + r.horsRegistre.map(x => '<li class="as-fait"><div class="as-fait-t"><a href="' + _asEsc(x.url) + '" target="_blank" rel="noopener noreferrer">' + _asEsc(x.titre) + '</a></div>'
+        + (x.extrait ? '<p class="as-note">« ' + _asEsc(x.extrait) + ' »</p>' : '')
+        + '<div class="as-meta"><span class="as-cot non_confirme">' + (en ? 'Unverified' : 'Non vérifié') + '</span><span>' + _asEsc(x.domaine) + '</span>'
+        + (x.publieMs ? '<span>' + _asEsc(_asDate(x.publieMs)) + '</span>' : '') + '</div></li>').join('') + '</ul>';
   }
   const ec = Object.entries(r.ecartes || {}).filter(x => x[1] > 0).map(x => x[1] + ' ' + (LIB.ecarte[x[0]] || x[0])).join(', ');
   h += '<p class="as-source">' + (en ? 'Engines: ' : 'Moteurs : ') + r.moteurs.map(m => _asEsc(m.nom) + ' (' + _asEsc(LIB.etat[m.etat] || m.etat) + ', ' + m.n + ')').join(' · ')

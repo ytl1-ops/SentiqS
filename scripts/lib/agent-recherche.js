@@ -257,6 +257,13 @@ async function servirDemande(d, ctx) {
   const etats = new Map();
   const bruts = [];
   const decouvertes = new Map(); // domaine hors registre → occurrences (découverte de sources)
+  // Recherche libre (16/12/2026, YORO : « un moteur de recherche dans l'appli,
+  // ne pas figer les requêtes ») : sans pays désigné, la question n'est plus
+  // bornée à un pays et les médias hors du registre sont montrés à part,
+  // « non vérifiés ». Rien de cela n'entre dans la base ni dans un niveau.
+  const libre = !(d.pays || []).length;
+  const horsRegistre = [];
+  const parDomaine = new Map();
   for (const r of requetes(d, ctx.noms)) {
     const nom = (A.MOTEURS.find((m) => m.id === r.moteur) || {}).nom || r.moteur;
     const e = etats.get(nom) || { nom, etat: 'ok', n: 0 };
@@ -282,7 +289,15 @@ async function servirDemande(d, ctx) {
     const source = ctx.blanche.get(domaine);
     if (!source) {
       ecartes.hors_liste++;
-      if (domaine && !HOTES_RELAIS.has(domaine)) decouvertes.set(domaine, (decouvertes.get(domaine) || 0) + 1);
+      if (domaine && !HOTES_RELAIS.has(domaine)) {
+        decouvertes.set(domaine, (decouvertes.get(domaine) || 0) + 1);
+        const dansPeriode = !c.publieMs || (c.publieMs <= maintenant + 3600000 && c.publieMs >= maintenant - (Number(d.jours) || A.JOURS_DEFAUT) * 86400000);
+        const n = parDomaine.get(domaine) || 0;
+        if (dansPeriode && n < 2 && horsRegistre.length < 12) {
+          parDomaine.set(domaine, n + 1);
+          horsRegistre.push({ titre: c.titre, extrait: c.extrait, url: c.url, domaine, publieMs: c.publieMs || null });
+        }
+      }
       return;
     }
     if (!c.publieMs) { ecartes.sans_date++; return; }
@@ -297,9 +312,9 @@ async function servirDemande(d, ctx) {
   candidats.forEach((c, i) => {
     const an = analyses[i];
     if (!an || !an.article) { ecartes.hors_surete++; return; }
-    if (an.cat === 'sport' || an.cat === 'culture') { ecartes.hors_surete++; return; }
+    if (!libre && (an.cat === 'sport' || an.cat === 'culture')) { ecartes.hors_surete++; return; }
     const voulus = (d.pays || []);
-    if (voulus.length ? voulus.indexOf(an.cy) === -1 : (!an.cy || an.cy === 'INT')) { ecartes.autre_pays++; return; }
+    if (voulus.length && voulus.indexOf(an.cy) === -1) { ecartes.autre_pays++; return; }
     retenus.push(Object.assign(c, { cy: an.cy, niveau: an.level, cat: an.cat, article: an.article }));
   });
 
@@ -313,11 +328,12 @@ async function servirDemande(d, ctx) {
     const cotation = coter(g);
     const deja = g.some((c) => estDejaDansBase(c, ctx.existants));
     const pertinent = pertinentSurete(tete.titre, tete.niveau);
-    const statut = deja ? 'deja' : (!pertinent ? 'hors_theme' : (cotation === 'confirme' ? 'insere' : 'quarantaine'));
+    const sansPays = !tete.cy || tete.cy === 'INT' || tete.cat === 'sport' || tete.cat === 'culture';
+    const statut = deja ? 'deja' : (sansPays && libre ? 'libre' : (!pertinent ? 'hors_theme' : (cotation === 'confirme' ? 'insere' : 'quarantaine')));
     const liens = g.slice(0, 6).map((c) => ({ url: c.url, source: c.source.n, moteur: c.moteur }));
     faits.push({ titre: tete.titre, extrait: tete.extrait, liens, publieMs: Math.max(...g.map((c) => c.publieMs)),
       cy: tete.cy, niveau: tete.niveau, cotation, statut });
-    if (deja || !pertinent) return;
+    if (deja || !pertinent || statut === 'libre') return;
     const srcs = [...new Set(g.map((c) => c.source.id))];
     const article = Object.assign({}, tete.article, {
       srcs, primary: tete.source.id, crosses: [...new Set(g.map((c) => c.source.n))],
@@ -331,7 +347,7 @@ async function servirDemande(d, ctx) {
   return {
     resultat: { q: A.nettoyerRequete(d.q), faits: faits.slice(0, 25), moteurs: [...etats.values()].concat(
       A.MOTEURS.filter((m) => m.etat === 'refuse').map((m) => ({ nom: m.nom, etat: 'robots', n: 0 }))),
-    ecartes, le: new Date(maintenant).toISOString() },
+    ecartes, horsRegistre, le: new Date(maintenant).toISOString() },
     insertions, quarantaines, decouvertes,
   };
 }

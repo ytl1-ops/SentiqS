@@ -247,3 +247,20 @@ test('la recherche web part avec les mots porteurs de la question', () => {
   const url = decodeURIComponent(R.requetes({ q: 'Que se passe-t-il à Bouaké depuis hier ?', pays: ['CI'] }, { CI: { fr: "Côte d'Ivoire", en: 'Ivory Coast' } })[0].url);
   assert.match(url, /q=Côte d'Ivoire Bouaké&/);
 });
+
+test('recherche libre : sans pays, le hors-registre est montré à part, jamais inséré', async () => {
+  const pages = rss([
+    { t: 'Attaque contre un poste de police à Bouaké, deux blessés', u: 'https://www.fratmat.info/a1', p: MAINTENANT - 7200000 },
+    { t: 'Blog inconnu : rumeur sur une attaque à Bouaké', u: 'https://blog-inconnu.example/a4', p: MAINTENANT - 3600000 },
+    { t: 'Vieille histoire du mois dernier à Bouaké', u: 'https://autre-blog.example/a6', p: MAINTENANT - 20 * 86400000 },
+  ]);
+  const ctx = { chercher: async (u) => (/bing/.test(u) ? { ok: true, texte: pages } : { ok: false, status: 500 }),
+    blanche: blanche(), noms: NOMS, analyser, existants: [], maintenant: MAINTENANT };
+  const r = await L.servirDemande({ q: 'Bouaké poste de police', pays: [], jours: 7 }, ctx);
+  assert.strictEqual(r.resultat.horsRegistre.length, 1);
+  assert.strictEqual(r.resultat.horsRegistre[0].domaine, 'blog-inconnu.example');
+  assert.ok(r.insertions.every((i) => i.article.srcs.length && i.cy));
+  assert.ok(!r.insertions.concat(r.quarantaines).some((x) => /blog-inconnu/.test(x.article.url)));
+  const v = A.resultatValide(JSON.parse(JSON.stringify(r.resultat)));
+  assert.strictEqual(v.horsRegistre.length, 1);
+});

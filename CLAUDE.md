@@ -5865,3 +5865,7 @@ Vu au banc : des faits hors sûreté dans le cumul (« Rihanna… » sous le Mal
 relèvent de la classification. Le niveau d'alerte et les exports ne lisent
 rien de Louis. `scripts/test/louis-audit.test.js` (6, vus échouer sur
 l'ancien code) et un test de `motsRequete` dans `agent-recherche.test.js`.
+
+### Louis, moteur de recherche libre — 16/12/2026 (suite)
+
+YORO : « fait de cet agent un moteur de recherche dans l'appli, ne pas figer les requêtes ». Le bouton « Demander à Louis de chercher sur le web » est proposé pour toute question, même sans pays ni thème reconnu. Une demande sans pays (`libre`) n'est plus bornée à un pays, sport et culture y sont montrés, et les médias **hors du registre** apparaissent à part, « non vérifiés » (`resultat.horsRegistre`, 12 au plus, 2 par domaine, dans la période) : aucune note, aucun recoupement, jamais insérés dans la base ni dans un niveau. Le registre reste la seule porte vers la base. Aucun champ de plus dans Firestore (les règles ne bougent pas). Limites inchangées : réponse au passage du job (30-40 min), 5 recherches par jour et par compte, ReliefWeb 403 tant que l'appname n'est pas approuvé. `agent-recherche.test.js` (+1, vu échouer).
