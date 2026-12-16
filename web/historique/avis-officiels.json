@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-15T00:08:28.497Z",
+ "lu": "2026-12-16T00:09:49.909Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -1156,7 +1156,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 54
+   "revuIlYaJ": 55
   },
   {
    "code": "KM",
@@ -1164,7 +1164,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 19
+   "revuIlYaJ": 20
   },
   {
    "code": "MG",
@@ -1172,7 +1172,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 28
+   "revuIlYaJ": 29
   },
   {
    "code": "MU",
@@ -1180,7 +1180,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 18
+   "revuIlYaJ": 19
   },
   {
    "code": "MU",
@@ -1188,7 +1188,15 @@
    "source": "Canada",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 41
+   "revuIlYaJ": 42
+  },
+  {
+   "code": "SN",
+   "niveau": "orange",
+   "source": "FCDO",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 61
   },
   {
    "code": "UG",
@@ -1196,7 +1204,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 38
+   "revuIlYaJ": 39
   }
  ]
 }
