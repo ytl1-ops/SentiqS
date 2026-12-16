@@ -5893,6 +5893,41 @@ de décembre, CI et Mali, 1 360 et 390 px) : 0 erreur JS, aucun débordement.
 
 ---
 
+## Réseaux sociaux retirés de l'appli — 15/12/2026
+
+YORO : « Supprimer réseaux sociaux comme indisponible, décide ». Le filtre
+« Réseaux sociaux » du Flux ne renvoyait jamais rien : Meta ne permet pas de
+lire un fil (module Facebook abandonné le 20/10/2026), X exige une clé payante,
+et les onze canaux Telegram passaient par `rsshub.app`, instance publique morte.
+Suppression pure, sans « bientôt » :
+
+- pastille et filtre du Flux (`setSocialFilter`, `fSocial`), filtres par
+  plateforme (`toggleSocialPlatform`, `updateSocialCounts`), balise de carte,
+  section de la fiche pays et « Pouls réseaux sociaux » de la Synthèse ;
+- **aucun article n'est plus marqué `_isSocial`**, cache ancien compris
+  (`rehydrateArticles` le remet à `false`). Les sections « Réseaux sociaux »
+  des générateurs (Word, PDF, PowerPoint, aperçu) ne s'affichaient que s'il y
+  en avait : elles ne sortent plus, leur code n'est pas touché ;
+- les onze entrées `RSSHub/Telegram` quittent le registre : 624 → 613 sources
+  (accueil mis à jour), capables d'alerter 155 → 152 (trois canaux
+  internationaux, jamais un article). Aucun niveau ne bouge ;
+- textes : sous-titre du logo, méthodologie, accueil, guide PDF. Exports
+  changés, et c'est voulu : la ligne « N sources (X médias + Y réseaux
+  sociaux) » de l'aperçu de Synthèse devient « N sources », et l'export
+  « Sources » (PDF, Word) remplace les tuiles Médias / Réseaux sociaux par
+  « Capables d'alerter » et « Pays ». Données d'export et agenda identiques.
+
+**Ne pas renommer les sources « … sur X/Twitter » ou « (Facebook) »** du
+registre : ce sont des flux RSS ou des requêtes Google News, et leur nom est
+la `primary` des articles ; le changer ferait lire une même source comme deux
+et fabriquerait un recoupement. Le partage vers Telegram (bulletins, menu de
+partage) n'a rien à voir et reste.
+
+**Piège rencontré :** une coupe a retiré l'accolade de fin d'`ouvrirVuePays` ;
+`npm test` passait (les tranches ne lisent pas toute la page), seul
+`verifier-syntaxe-html.js` l'a vue. Le lancer après toute suppression de bloc.
+`scripts/test/sans-reseaux-sociaux.test.js` (5, vus échouer sur `main`).
+
 ## Bandes d'outils rétractables, sur tous les modules — 15/12/2026
 
 YORO : « augmentation de la vue des actu, bande horizontale à rendre

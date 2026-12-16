@@ -113,7 +113,7 @@ test('le bandeau d\'accueil ne nomme plus des proxys, dont un refusé', () => {
 // jusqu'à 12 h de faux positifs à l'écran. Le pays était déjà recalculé à la
 // réhydratation ; le niveau ne l'était pas.
 test('le niveau est recalculé à la réhydratation, comme le pays', () => {
-  const f = tranche('function rehydrateArticles', 'if (a._isSocial !== undefined) return;');
+  const f = tranche('function rehydrateArticles', '    a._isSocial = false;');
   // Le troisieme argument (le titre seul) est arrive avec la regle « le titre
   // decide, le corps nuance » ; l'appel reste le recalcul cherche ici.
   assert.match(f, /classify\(texteClass, src(?:, [^)]*)?\)/,
