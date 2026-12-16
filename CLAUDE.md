@@ -6072,3 +6072,15 @@ YORO : « config pour recherche illimitée ». Gratuit, sans secret, sans serveu
 - **Lectures Firestore du job** : le compteur lisait 300 demandes + 2 000 réponses toutes les 30 min (~110 000 lectures/jour pour 50 000 de quota Spark). Les demandes sont purgées au-delà d'hier (les règles n'acceptent que le jour courant, un numéro ne peut pas être rejoué), les réponses à 3 jours, le cache à 24 h.
 - **Reste limité, et pourquoi** : une question NEUVE attend toujours le passage du job (30-40 min, cadence étranglée de GitHub Actions) ; Bing Actualités et ReliefWeb seulement (robots.txt) ; ReliefWeb 403 tant que l'appname `sentiqs-veille` n'est pas approuvé ; au plus ~40 recherches neuves par passage pour tout le projet ; quota gratuit Firestore (20 000 écritures/jour, ~4 par recherche neuve, ~2 par reprise du cache). Lever ces limites demande un serveur ou une API payante : décision de YORO.
 - Tests : `scripts/test/agent-recherche.test.js` (+3, vus échouer sur l'ancien code) et 6 cas de plus dans `verifier-regles-firestore.js` (non exécutés d'ici : pas d'émulateur dans le bac à sable, la CI les joue).
+
+---
+
+## Le doublon `chargerHistorique` neutralisé — 16/12/2026
+
+Deux fonctions portaient ce nom dans la page : la lecture IndexedDB de
+`HISTORIQUE` et celle de l'archive `serie.json`. La seconde masquait la
+première, qui n'a donc jamais été appelée. La première est renommée
+`chargerHistoriqueLocal` et reste inactive : **aucun changement de
+comportement**, exprès. La rappeler ferait diverger l'écran de l'archive du
+job d'au plus 0,5 point (le job n'a pas d'IndexedDB). À mesurer avant tout
+branchement. `scripts/test/historique-doublon.test.js` (2, vus échouer).
