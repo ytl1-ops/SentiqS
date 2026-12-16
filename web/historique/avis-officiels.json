@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-15T00:08:28.497Z",
+ "lu": "2026-12-16T16:18:17.559Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -1090,8 +1090,8 @@
   },
   "ZA": {
    "statuts": [],
-   "revu": "2026-11-05T11:07:46Z",
-   "maj": "2026-11-05T11:07:46+00:00",
+   "revu": "2026-12-16T11:10:00Z",
+   "maj": "2026-12-16T11:10:00+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/south-africa",
    "temoins": [
     {
@@ -1156,7 +1156,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 54
+   "revuIlYaJ": 56
   },
   {
    "code": "KM",
@@ -1164,7 +1164,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 19
+   "revuIlYaJ": 21
   },
   {
    "code": "MG",
@@ -1172,7 +1172,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 28
+   "revuIlYaJ": 30
   },
   {
    "code": "MU",
@@ -1180,7 +1180,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 18
+   "revuIlYaJ": 19
   },
   {
    "code": "MU",
@@ -1188,7 +1188,15 @@
    "source": "Canada",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 41
+   "revuIlYaJ": 43
+  },
+  {
+   "code": "SN",
+   "niveau": "orange",
+   "source": "FCDO",
+   "avis": "aucun",
+   "libelle": "aucune restriction",
+   "revuIlYaJ": 62
   },
   {
    "code": "UG",
@@ -1196,7 +1204,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 38
+   "revuIlYaJ": 40
   }
  ]
 }

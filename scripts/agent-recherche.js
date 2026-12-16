@@ -5,7 +5,9 @@
 // scripts/lib/agent-recherche.js ; lancé par .github/workflows/agent-recherche.yml.
 //
 // Un passage, dans l'ordre :
-//   1. sert les demandes des utilisateurs (dix au plus, trois par compte) ;
+//   1. sert les demandes des utilisateurs (quarante recherches neuves au plus,
+//      dix par compte ; une question vue depuis moins de 90 min est reprise
+//      du cache partagé, sans appeler les moteurs) ;
 //   2. applique les décisions de l'analyste sur la quarantaine ;
 //   3. une fois par jour : veille proactive des pays muets ou hors alerte
 //      (objectif 1), recoupement des critiques à source unique (objectif 2),
@@ -29,8 +31,13 @@ const A = require('../web/js/agent-recherche.js');
 
 const RACINE = path.join(__dirname, '..', 'web');
 const BUDGET_MS = Number(process.env.AGENT_BUDGET_MS || 9 * 60 * 1000);
-const DEMANDES_PAR_PASSAGE = 10;
-const DEMANDES_PAR_COMPTE = 3;
+// « Recherche illimitée » (16/12/2026) : le passage sert plus de recherches
+// neuves, borné par le budget de temps (un moteur à la fois, trois secondes
+// entre deux appels au même site : ~10 s par recherche neuve) ; les questions
+// déjà vues (agent_cache, 90 min) ne coûtent aucun appel aux moteurs, et un
+// compte ne peut pas affamer les autres (DEMANDES_PAR_COMPTE).
+const DEMANDES_PAR_PASSAGE = 40;
+const DEMANDES_PAR_COMPTE = 10;
 const VEILLE_PAYS_PAR_JOUR = 6;
 const RECOUPEMENTS_PAR_JOUR = 6;
 // Agenda des 54 pays (YORO, 22/11/2026) : à chaque passage horaire, deux
@@ -143,7 +150,7 @@ async function principal() {
   const db = compte ? await ouvrirBase(compte) : null;
 
   if (process.argv.includes('--compter')) {
-    const dem = db ? await db.lister(C.demandes, 300) : [];
+    const dem = db ? await db.lister(C.demandes, 600) : [];
     const rep = new Set(db ? (await db.lister(C.reponses, 2000)).map((x) => x.id) : []);
     const q = db ? await db.lister(C.quarantaine, 500) : [];
     const rapport = db ? await db.lire(C.rapport + '/quotidien').catch(() => null) : null;
@@ -152,7 +159,7 @@ async function principal() {
     const agendaDu = !tour || !(Date.now() - Date.parse(tour.le || 0) < AGENDA_TOURNEE_MIN * 60000);
     const enAttente = dem.filter((x) => !rep.has(x.id)).length;
     const decisions = q.filter((x) => x.data.decision).length;
-    const travail = enAttente + decisions > 0 || !!process.env.AGENT_VALIDER_PAYS || quotidien || agendaDu || dem.some((x) => x.data.jour < A.jourDe(Date.now()) - 2);
+    const travail = enAttente + decisions > 0 || !!process.env.AGENT_VALIDER_PAYS || quotidien || agendaDu || dem.some((x) => x.data.jour < A.jourDe(Date.now()) - 1);
     console.log('Demandes en attente : ' + enAttente + ', décisions de l’analyste : ' + decisions + ', passage quotidien dû : ' + (quotidien ? 'oui' : 'non') + ', tournée d’agenda due : ' + (agendaDu ? 'oui' : 'non') + '.');
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'travail=' + (travail ? 1 : 0) + '\n');
     return;
@@ -216,23 +223,47 @@ async function principal() {
     }
 
     // ── 1. Demandes des utilisateurs ─────────────────────────────────────────
-    const dem = await db.lister(C.demandes, 300);
+    // Les plus anciennes d'abord. Une question identique (même forme
+    // canonique : mots, pays, période, langue) n'interroge les moteurs qu'une
+    // fois : le résultat est rangé dans agent_cache (lu par la page, sans
+    // demande) et resservi aux autres demandes du passage et des 90 minutes
+    // suivantes. Un résultat où aucun moteur n'a répondu n'est pas gardé.
+    const dem = await db.lister(C.demandes, 600);
     const repondues = new Set((await db.lister(C.reponses, 2000)).map((x) => x.id));
     const parCompte = new Map();
-    let servies = 0;
+    const vus = new Map(); // cle → resultat (cache du passage)
+    let servies = 0; let reprises = 0;
     for (const x of dem.sort((a, b) => String(a.data.at).localeCompare(String(b.data.at)))) {
-      if (repondues.has(x.id) || servies >= DEMANDES_PAR_PASSAGE || Date.now() > echeance) continue;
+      if (repondues.has(x.id) || Date.now() > echeance) continue;
       const d = relireDemande(x.id, x.data);
       if (!d) { await db.ecrire(C.reponses + '/' + x.id, { uid: String(x.data.uid || ''), at: new Date().toISOString(), resultat: JSON.stringify({ q: '', faits: [], moteurs: [], ecartes: {}, le: new Date().toISOString() }) }); continue; }
+      const cle = await A.cleCache(d);
+      let resultat = cle ? vus.get(cle) : null;
+      if (!resultat && cle) {
+        const doc = await db.lire(C.cache + '/' + cle).catch(() => null);
+        if (doc && doc.at && doc.resultat) {
+          try { const r0 = JSON.parse(doc.resultat); if (Date.now() - Date.parse(doc.at) < A.CACHE_TTL_MS) resultat = r0; } catch (_) {}
+        }
+      }
+      if (resultat) {
+        await db.ecrire(C.reponses + '/' + x.id, { uid: d.uid, at: new Date().toISOString(), resultat: JSON.stringify(resultat) });
+        reprises++; continue;
+      }
+      // Une recherche neuve : plafonds du passage et du compte.
+      if (servies >= DEMANDES_PAR_PASSAGE) continue;
       const n = parCompte.get(d.uid) || 0;
       if (n >= DEMANDES_PAR_COMPTE) continue;
       parCompte.set(d.uid, n + 1);
       let r;
       try { r = await traiter(d, true); } catch (e) { console.warn('::warning::Demande ' + x.id + ' non servie : ' + e.message); continue; }
       await db.ecrire(C.reponses + '/' + x.id, { uid: d.uid, at: new Date().toISOString(), resultat: JSON.stringify(r.resultat) });
+      if (cle && r.resultat.moteurs.some((m) => m.etat === 'ok')) {
+        vus.set(cle, r.resultat);
+        await db.ecrire(C.cache + '/' + cle, { at: new Date().toISOString(), resultat: JSON.stringify(r.resultat) });
+      }
       servies++;
     }
-    console.log('Demandes servies : ' + servies + '.');
+    console.log('Demandes servies : ' + servies + ' recherche(s) neuve(s), ' + reprises + ' reprise(s) du cache partagé.');
 
     // ── 2. Décisions de l'analyste sur la quarantaine ────────────────────────
     // Lancement manuel (workflow_dispatch) : l'administrateur peut valider en
@@ -378,8 +409,9 @@ async function principal() {
 
     // ── 4. Purge ─────────────────────────────────────────────────────────────
     const jour = A.jourDe(Date.now());
-    for (const x of dem) if (Number(x.data.jour) < jour - 2) await db.effacer(C.demandes, x.id);
-    for (const x of await db.lister(C.reponses, 2000)) if (Date.parse(x.data.at) < Date.now() - 14 * 86400000) await db.effacer(C.reponses, x.id);
+    for (const x of dem) if (Number(x.data.jour) < jour - 1) await db.effacer(C.demandes, x.id);
+    for (const x of await db.lister(C.reponses, 2000)) if (Date.parse(x.data.at) < Date.now() - 3 * 86400000) await db.effacer(C.reponses, x.id);
+    for (const x of await db.lister(C.cache, 1000)) if (Date.parse(x.data.at) < Date.now() - 24 * 3600000) await db.effacer(C.cache, x.id);
     for (const x of actus) if (Date.parse(x.data.trouveLe) < Date.now() - 60 * 86400000) await db.effacer(C.actus, x.id);
     for (const x of await db.lister(C.agenda, 3000)) if (x.data.debut && Date.parse(x.data.debut) < Date.now() - 7 * 86400000) await db.effacer(C.agenda, x.id);
     for (const x of quarantaine) if (!x.data.decision && Date.parse(x.data.trouveLe) < Date.now() - 30 * 86400000) await db.effacer(C.quarantaine, x.id);
