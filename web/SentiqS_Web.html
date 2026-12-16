@@ -9538,8 +9538,21 @@ function neutraliserTournuresJudiciaires(t) {
 // seulement quand son sujet est une panne, une crise ou un fléau : le sujet
 // garde son propre poids, et « une frappe de drone » n'est jamais touchée.
 const FRAPPE_FIGUREE = /\b(pannes?|crises?|secheresses?|inflation|penuries?|canicules?|greves?|cherte|epidemies?|famines?|coupures?|delestages?|intemperies|inondations?)\s+qui\s+frapp\w*/g;
+// « Frappe fort » et « contre-attaque » (16/12/2026) : au sens de réussir,
+// riposter en paroles. Mesuré sur les cumuls d'octobre à décembre : un match
+// de basket, un sacre sportif, « la justice frappe fort », « Sonelgaz frappe
+// fort » et six « contre-attaque » de politiciens sortaient CRITIQUE sur ce
+// seul mot. On retire l'expression, pas le fait : « la police frappe fort et
+// démantèle un réseau » garde « démantèle ».
+const FRAPPE_FORT = /\bfrapp(?:e|ent|ant|era)\s+(?:tres\s+)?(?:fort|dur)\b/g;
+const CONTRE_ATTAQUE_FIGUREE = /\bcontre[- ]?attaqu\w*/g;
+// Garde : un sujet armé garde le sens propre (« l'armée malienne frappe fort
+// contre les groupes armés » reste un signal, test de classification.test.js).
+const CONTEXTE_ARME_RE = /\b(armee|fama|fardc|soldats?|militaires?|forces?|jihadistes?|djihadistes?|terroristes?|rebelles?|groupes?\s+armes?|hommes?\s+armes?|drones?|army|troops|militants?)\b/;
 function neutraliserFrappeFiguree(t) {
-  return t.replace(FRAPPE_FIGUREE, '$1 qui ');
+  let out = t.replace(FRAPPE_FIGUREE, '$1 qui ');
+  if (!CONTEXTE_ARME_RE.test(out)) out = out.replace(FRAPPE_FORT, ' ').replace(CONTRE_ATTAQUE_FIGUREE, ' ');
+  return out;
 }
 
 // SENS_ADMINISTRATIFS : « exécution » d'un budget, d'un arrêt ou d'un
