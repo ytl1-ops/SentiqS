@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-17T00:12:20.919Z",
+ "lu": "2026-12-17T11:54:14.618Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -772,8 +772,8 @@
     "avoid_all_travel_to_parts",
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "revu": "2026-12-10T15:42:23Z",
-   "maj": "2026-12-10T15:42:23+00:00",
+   "revu": "2026-12-17T10:43:21Z",
+   "maj": "2026-12-17T10:43:21+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/nigeria",
    "temoins": [
     {
@@ -1164,7 +1164,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 21
+   "revuIlYaJ": 22
   },
   {
    "code": "MG",
@@ -1172,7 +1172,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 30
+   "revuIlYaJ": 31
   },
   {
    "code": "UG",
@@ -1180,7 +1180,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 40
+   "revuIlYaJ": 41
   }
  ]
 }
