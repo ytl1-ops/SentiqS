@@ -27664,10 +27664,26 @@ function titreLuPourDoublons(a) {
   const t = String(L(a.title) || '');
   return /^(Traduction en cours|Translating)/i.test(t) ? '' : t;
 }
+// Mémoire du repli (18/12/2026) : les compteurs de la vue Rapports le
+// recalculaient à chaque mise à jour de l'écran. Tant que les actus, leur
+// niveau, leurs sources et leur titre lu ne changent pas, le même plan de
+// repli s'applique ; il est rejoué sur les articles du moment (l'âge affiché
+// reste à jour).
+let _dedupExportMemo = null;
 function dedoublonnerExport(arts) {
-  return (typeof dedoublonnerPourDocument === 'function')
-    ? dedoublonnerPourDocument(arts, { titreLu: titreLuPourDoublons })
-    : arts;
+  if (typeof dedoublonnerPourDocument !== 'function') return arts;
+  const liste = (arts || []).filter(Boolean);
+  const cle = liste.map(a => String(a.id ?? a.url ?? a.title) + '\u0001' + (a.level || '') + '\u0001'
+    + ((a.srcs && a.srcs.length) || 0) + '\u0001' + (a.cy || '') + '\u0001' + (a.pubDate || 0) + '\u0001' + titreLuPourDoublons(a)).join('\u0002');
+  if (!_dedupExportMemo || _dedupExportMemo.cle !== cle) {
+    const marques = liste.map((a, i) => Object.assign({}, a, { __iRepli: i }));
+    const plan = dedoublonnerPourDocument(marques, { titreLu: titreLuPourDoublons }).map(o => ({
+      i: o.__iRepli,
+      extra: o._versionsRepliees ? { srcs: o.srcs, _versionsRepliees: o._versionsRepliees, _idsRepliees: o._idsRepliees } : null,
+    }));
+    _dedupExportMemo = { cle, plan };
+  }
+  return _dedupExportMemo.plan.map(p => p.extra ? Object.assign({}, liste[p.i], p.extra) : liste[p.i]);
 }
 function getExportData(){
   const arts = filtrerLangueDocument(ALL.filter(a=>estActuModule(a) && filtreZonePaysActif(a.cy)));
@@ -29165,10 +29181,11 @@ function updateDLCounts(){
   chargerBulletinsPays();
   if (typeof initComposerP1 === 'function') initComposerP1();
   if (typeof initComposerNote === 'function') initComposerNote();
-  const n=getExportData().length;
+  const donnees=getExportData();
+  const n=donnees.length;
   const el=document.getElementById('dlFluxCount');
   if(el){
-    const nSocial=getExportData().filter(a=>a.platform).length;
+    const nSocial=donnees.filter(a=>a.platform).length;
     el.textContent=n+' article'+(n>1?'s':'')+' (<'+libelleFenetreCourt()+')'+(nSocial?' · '+nSocial+' sociaux':'');
   }
   const el2=document.getElementById('dlSyntheseDate');
