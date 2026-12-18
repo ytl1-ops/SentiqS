@@ -219,7 +219,7 @@ function phraseEnBref(d, t) {
   if (!d.faitsNotables) {
     parts.push('Aucun fait notable publié sur les ' + d.fenetreH + ' dernières heures'
       + (d.articlesDuJour ? ' (' + d.articlesDuJour + ' article' + (d.articlesDuJour > 1 ? 's' : '') + ' sans incidence sur la sûreté)' : '')
-      + ' : cela ne veut pas dire qu\'il ne s\'est rien passé, voir « Ce que nous ne savons pas ».');
+      + ' : cela ne veut pas dire qu\'il ne s\'est rien passé, voir « Limites de la veille ».');
   } else {
     parts.push(d.faitsNotables + ' fait' + (d.faitsNotables > 1 ? 's' : '') + ' notable' + (d.faitsNotables > 1 ? 's' : '')
       + ' sur les ' + d.fenetreH + ' dernières heures, '
@@ -329,7 +329,7 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
     + '<h2>3. Ce qui porte le niveau</h2>'
     + (socle ? '<p>Incidents vérifiés les plus récents :</p><ul>' + socle + '</ul>' : '<p>Aucun incident vérifié au socle.</p>')
     + (facteurs ? '<p>Facteurs structurels :</p><ul>' + facteurs + '</ul>' : '')
-    + '<h2>4. Ce que nous ne savons pas</h2><ul>' + lignesAngleMort(am, d).map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>'
+    + '<h2>4. Limites de la veille</h2><ul>' + lignesAngleMort(am, d).map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>'
     + '<h2>5. Conseils officiels aux voyageurs</h2>'
     + (cfg.conseils.length ? '<ul>' + cfg.conseils.map((c) => '<li><a href="' + esc(c.url) + '" rel="noopener">' + esc(c.nom) + '</a></li>').join('') + '</ul>'
       + '<p class="meta">Liens vers les avis en vigueur, à consulter à la source : ils ne sont pas résumés ici pour ne jamais en reproduire une version périmée.</p>' : '')
@@ -423,7 +423,7 @@ function rendreIndex(index) {
     + '<h1>Bulletins sûreté du ' + esc(dateFr(recent)) + '</h1>'
     + '<p class="meta">Un bulletin par pays et par jour, établi à partir de la collecte la plus récente. '
     + 'Le pays pilote d\'abord, puis du niveau le plus grave au plus calme. Une date en couleur signale un bulletin qui n\'a pas été réécrit ce jour-là.</p>'
-    + '<p class="meta">« Aucune actualité » ne veut pas dire « calme » : c\'est un pays sur lequel l\'outil ne voit rien dans la fenêtre. Chaque bulletin le précise dans « Ce que nous ne savons pas ».</p>'
+    + '<p class="meta">« Aucune actualité » ne veut pas dire « calme » : c\'est un pays sur lequel l\'outil ne voit rien dans la fenêtre. Chaque bulletin le précise dans « Limites de la veille ».</p>'
     + '<table><thead><tr><th>Pays</th><th>Niveau</th><th>Faits notables</th><th>Bulletin du</th></tr></thead><tbody>'
     + corps + '</tbody></table>'
     + blocAbonnement()

@@ -68,7 +68,7 @@ function donnees(o) {
 
 test('le bulletin porte ses cinq blocs, échappe les titres ; le bulletin daté ne se fait pas indexer', () => {
   const html = B.rendre(donnees(), { jour: '2026-10-21', genereMs: Date.now() });
-  for (const h of ['1. En bref', '2. Faits des 36 dernières heures', '3. Ce qui porte le niveau', '4. Ce que nous ne savons pas', '5. Conseils officiels aux voyageurs']) {
+  for (const h of ['1. En bref', '2. Faits des 36 dernières heures', '3. Ce qui porte le niveau', '4. Limites de la veille', '5. Conseils officiels aux voyageurs']) {
     assert.ok(html.includes(h), h);
   }
   assert.ok(html.includes('Braquage &lt;b&gt;armé&lt;/b&gt;'));
