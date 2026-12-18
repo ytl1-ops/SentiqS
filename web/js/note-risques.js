@@ -1,0 +1,656 @@
+// NOTE DE RISQUES SÛRETÉ — 18/12/2026.
+// Demande de YORO : « Dans les rapports configure de création de notes de
+// risque sûreté via des sélections pays, sujet ou autres paramètres », sur le
+// modèle de sa note « succession présidentielle en Côte d'Ivoire », puis « en
+// version pdf, word et powerpoint ».
+// Plan repris de ce modèle : résumé, risques classés (probabilité, impact,
+// effets), ce qui est confirmé et ce qui ne l'est pas, signaux faibles,
+// recommandations au responsable sûreté, sources.
+// Rien n'est inventé ni généré par un modèle de langue : chaque ligne vient
+// des faits collectés par SentiqS sur le périmètre choisi et des repères de
+// js/reperes-surete.js (familles d'événements, implications, signaux). La
+// probabilité est une estimation par la fréquence des faits relevés, et la
+// note le dit. Module pur : la page lui passe les faits déjà normalisés, il
+// rend la note et ses trois sorties (page imprimable, Word, PowerPoint) et
+// le message texte. Testé en Node (scripts/test/note-risques.test.js).
+(function (racine, fabrique) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrique(require('./reperes-surete.js'));
+  else racine.SentiqNoteRisques = fabrique(racine.SentiqReperes);
+})(typeof self !== 'undefined' ? self : this, function (Reperes) {
+  'use strict';
+
+  const JOUR = 86400000;
+  const RANG = { crit: 4, high: 3, mod: 2, ok: 1 };
+  const NIVEAU_FAIT = { crit: 'Critique', high: 'Élevé', mod: 'Modéré', ok: 'Faible' };
+  const COTATION = { confirme: 'Confirmé', valide: 'Confirmé (validé par l\'analyste)', probable: 'Probable', non_confirme: 'Non confirmé', infirme: 'Démenti' };
+  const RANG_COT = { infirme: 0, non_confirme: 1, probable: 2, confirme: 3, valide: 3 };
+
+  // Familles d'événements de js/reperes-surete.js, dites comme un risque.
+  const FAMILLES = {
+    attaque: { nom: 'Attaques armées et terrorisme', scenario: 'Nouvelles attaques armées sur les axes et localités de la zone' },
+    enlevement: { nom: 'Enlèvements', scenario: 'Nouveaux enlèvements visant des civils, des personnels ou des visiteurs' },
+    coup: { nom: 'Instabilité institutionnelle', scenario: 'Coup de force, mutinerie ou crise au sommet de l\'État' },
+    manifestation: { nom: 'Manifestations et grèves', scenario: 'Mobilisations, grèves ou troubles à l\'ordre public' },
+    criminalite: { nom: 'Criminalité', scenario: 'Braquages, vols et criminalité visant les personnes et les biens' },
+    homicide: { nom: 'Violences criminelles', scenario: 'Violences meurtrières localisées' },
+    politique: { nom: 'Climat politique', scenario: 'Tensions autour des échéances et décisions politiques' },
+    justice: { nom: 'Cadre juridique et judiciaire', scenario: 'Décisions de justice ou nouvelles règles ayant un effet sur la sûreté' },
+    accident: { nom: 'Accidents et incendies', scenario: 'Accidents graves, incendies ou explosions' },
+    naturel: { nom: 'Risques naturels et sanitaires', scenario: 'Inondations, épidémies ou crise sanitaire' },
+    frontiere: { nom: 'Frontières et déplacements de population', scenario: 'Fermeture de frontières ou afflux de déplacés' },
+    animal: { nom: 'Risques sanitaires de terrain', scenario: 'Morsures, piqûres ou cas sanitaires sur le terrain' },
+    drame: { nom: 'Drames individuels', scenario: 'Drames individuels sans lien établi avec la sûreté' },
+    contexte: { nom: 'Faits de contexte', scenario: 'Décisions, procédures ou déclarations qui éclairent la situation' },
+    categorie: { nom: 'Autres faits', scenario: 'Autres faits relevés par la veille' },
+  };
+  // Une mesure par famille, pour les recommandations : ce que le responsable
+  // sûreté peut faire, pas une redite de l'implication.
+  const MESURES = {
+    attaque: 'Revoir les déplacements terrestres dans la zone : trajets de jour uniquement, convois si nécessaire, itinéraires de repli et points de contact définis à l\'avance.',
+    enlevement: 'Limiter et tracer les déplacements des expatriés et des visiteurs, varier horaires et itinéraires, relire la procédure de crise en cas d\'enlèvement.',
+    coup: 'Vérifier le plan d\'évacuation et de continuité : réserves d\'eau, de carburant et de liquidités, moyens de communication de secours, points de regroupement.',
+    manifestation: 'Éviter les lieux de rassemblement, prévoir horaires décalés ou télétravail les jours d\'appel à manifester, informer les personnels la veille.',
+    criminalite: 'Renforcer la sécurité des sites, des véhicules et des transferts de fonds, et rappeler les consignes sur les arrêts et les trajets de nuit.',
+    homicide: 'Rappeler la vigilance aux personnels de la zone et éviter les déplacements isolés dans les localités touchées.',
+    politique: 'Caler la veille et les déplacements sur le calendrier politique : éviter les déplacements non essentiels les jours sensibles (annonces, scrutins, décisions).',
+    justice: 'Intégrer les nouvelles règles à la sensibilisation des personnels expatriés et locaux.',
+    accident: 'Rappeler les consignes de sécurité routière et incendie, et vérifier l\'exposition des sites et des prestataires.',
+    naturel: 'Préparer les mesures sanitaires et logistiques : stocks, consignes d\'hygiène, état des routes, centres de soins de référence.',
+    frontiere: 'Vérifier avant chaque passage l\'état des points de frontière et des zones d\'accueil sur les itinéraires utilisés.',
+    animal: 'Rappeler les gestes de premiers secours et l\'emplacement des centres de soins disposant de sérums ou de vaccins.',
+  };
+  // Familles qui ne sont pas des risques en soi : rangées après les autres,
+  // jamais citées comme signal ni comme risque principal.
+  const FAIBLES = ['categorie', 'contexte', 'drame'];
+  const FAMILLES_GRAVES = ['coup', 'attaque', 'enlevement', 'manifestation', 'criminalite', 'homicide'];
+  // Niveau d'alerte du pays (rouge … vert) vers le niveau de veille du modèle.
+  const VEILLE = {
+    rouge: { nom: 'Crise', texte: 'cellule de crise activée, déplacements limités au strict nécessaire, point de situation quotidien' },
+    marron: { nom: 'Renforcé', texte: 'déplacements soumis à autorisation, contacts d\'urgence vérifiés, point de situation au moins tous les deux jours' },
+    orange: { nom: 'Renforcé', texte: 'déplacements soumis à autorisation, contacts d\'urgence vérifiés, point de situation au moins tous les deux jours' },
+    jaune: { nom: 'Vigilance', texte: 'veille quotidienne, rappel des consignes aux personnels, déplacements maintenus avec prudence' },
+    vert: { nom: 'Vigilance', texte: 'veille quotidienne, rappel des consignes aux personnels, déplacements maintenus avec prudence' },
+  };
+
+  function sansAccents(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function nettoyer(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function maj1(s) { s = nettoyer(s); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function pluriel(n, mot, motPl) { return n + ' ' + (n > 1 ? (motPl || mot + 's') : mot); }
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  function dateLongue(ms) { const d = new Date(ms); return d.getUTCDate() + (d.getUTCDate() === 1 ? 'er' : '') + ' ' + MOIS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+  function dateCourte(ms) { const d = new Date(ms); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0'); }
+
+  // Le sujet : des termes séparés par des virgules ; un fait est retenu s'il
+  // contient l'un d'eux (titre ou résumé, sans accents ni majuscules). Un
+  // terme de plusieurs mots est cherché tel quel (« succession présidentielle »).
+  function termesSujet(sujet) {
+    return String(sujet || '').split(/[,;\n]+/).map((t) => sansAccents(nettoyer(t))).filter((t) => t.length >= 2);
+  }
+  function correspondSujet(f, termes) {
+    if (!termes.length) return true;
+    const txt = ' ' + sansAccents([f.titre, f.titreLu, f.resume].filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g, ' ') + ' ';
+    return termes.some((t) => {
+      const m = t.replace(/[^a-z0-9]+/g, ' ').trim();
+      return m && txt.indexOf(' ' + m) !== -1;
+    });
+  }
+
+  function familleDe(f) {
+    if (f.famille) return f.famille;
+    if (!Reperes) return 'categorie';
+    return Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, resume: f.resume, cat: f.cat }).cle;
+  }
+  function implicationDe(f) {
+    if (!Reperes) return '';
+    return Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, resume: f.resume, cat: f.cat }).texte;
+  }
+  function estIncident(f) {
+    return !!(Reperes && typeof Reperes.compteDansNiveau === 'function' && Reperes.compteDansNiveau({ titre: f.titre, titreFr: f.titreLu, cat: f.cat }));
+  }
+
+  // Filtre les faits normalisés selon les critères. Un même fait vu deux
+  // fois (flux du jour et cumul du mois) n'est gardé qu'une fois.
+  function filtrer(faits, c) {
+    c = c || {};
+    const cys = c.pays && c.pays.length ? new Set(c.pays) : null;
+    const rubs = c.rubriques && c.rubriques.length ? new Set(c.rubriques) : null;
+    const termes = termesSujet(c.sujet);
+    const fams = c.familles && c.familles.length ? new Set(c.familles) : null;
+    const nivMin = RANG[c.niveauMin] || 0;
+    const cotMin = c.cotationMin ? RANG_COT[c.cotationMin] : -1;
+    const vus = new Set(), garde = [];
+    (faits || []).forEach((f) => {
+      if (!f || !f.titre) return;
+      if (cys && !cys.has(f.cy)) return;
+      if (rubs && !rubs.has(f.cat)) return;
+      if (c.debutMs && f.ts && f.ts < c.debutMs) return;
+      if (c.finMs && f.ts && f.ts > c.finMs) return;
+      if ((RANG[f.niveau] || 0) < nivMin) return;
+      if (f.cotation === 'infirme') return;
+      if (cotMin >= 0 && (RANG_COT[f.cotation] == null ? 1 : RANG_COT[f.cotation]) < cotMin) return;
+      if (!correspondSujet(f, termes)) return;
+      if (fams && !fams.has(familleDe(f))) return;
+      const cle = (f.url || '') + '|' + sansAccents(f.titreLu || f.titre).replace(/[^a-z0-9]+/g, '').slice(0, 80);
+      const cleT = 't|' + sansAccents(f.titreLu || f.titre).replace(/[^a-z0-9]+/g, '').slice(0, 80);
+      const cleU = f.url ? 'u|' + f.url : null;
+      if (vus.has(cleT) || (cleU && vus.has(cleU))) return;
+      vus.add(cleT); if (cleU) vus.add(cleU); vus.add(cle);
+      garde.push(f);
+    });
+    return garde;
+  }
+
+  function ordreGravite(a, b) {
+    return (RANG[b.niveau] || 0) - (RANG[a.niveau] || 0)
+      || (RANG_COT[b.cotation] || 0) - (RANG_COT[a.cotation] || 0)
+      || (b.nSources || 1) - (a.nSources || 1)
+      || (b.ts || 0) - (a.ts || 0);
+  }
+
+  // Probabilité estimée qu'un fait de la même famille se reproduise dans la
+  // période qui vient : par le nombre de faits relevés, rapporté à la durée
+  // observée, et par leur confirmation. Une estimation, dite comme telle.
+  function probabilite(n, nConf, jours) {
+    const parSemaine = n * 7 / Math.max(1, jours);
+    if (parSemaine >= 3 || (nConf >= 2 && parSemaine >= 1.5)) return { cle: 3, nom: 'Élevée' };
+    if (parSemaine >= 1 || nConf >= 1) return { cle: 2, nom: 'Moyenne' };
+    return { cle: 1, nom: 'Faible' };
+  }
+  function impact(fam, rangMax) {
+    let r = rangMax >= 4 ? 3 : rangMax >= 3 ? 2 : 1;
+    if (['drame', 'contexte', 'categorie', 'justice'].includes(fam)) r = Math.min(r, 1);
+    if (['accident', 'politique', 'frontiere', 'animal'].includes(fam)) r = Math.min(r, 2);
+    if (['coup', 'attaque', 'enlevement'].includes(fam) && rangMax >= 3) r = 3;
+    return { cle: r, nom: ['', 'Faible', 'Moyen', 'Fort'][r] };
+  }
+
+  function libelleFait(f) { return nettoyer(f.titreLu || f.titre); }
+  function lieuFait(f) { return [f.ville, f.pays].filter(Boolean).join(', '); }
+
+  // opts : { pays: [{cy, nom, niveau: 'rouge'…, libelle}], sujet, debutMs,
+  //   finMs, maintenantMs, signe, agenda: [{ts, titre, pays}], sourcesVisibles,
+  //   libellePerimetre }
+  function construire(faits, opts) {
+    opts = opts || {};
+    const maintenant = opts.maintenantMs || Date.now();
+    const debut = opts.debutMs || (faits.length ? Math.min.apply(null, faits.map((f) => f.ts || maintenant)) : maintenant);
+    const fin = Math.min(opts.finMs || maintenant, maintenant);
+    const jours = Math.max(1, Math.round((fin - debut) / JOUR));
+    const tries = faits.slice().sort(ordreGravite);
+    const sujet = nettoyer(opts.sujet);
+    const perim = opts.libellePerimetre || (opts.pays || []).map((p) => p.nom).join(', ') || 'Afrique';
+    const titre = 'Note de risques sûreté : ' + (sujet ? sujet + ' — ' + perim : perim);
+
+    const nb = { crit: 0, high: 0, mod: 0, ok: 0 };
+    tries.forEach((f) => { nb[f.niveau] = (nb[f.niveau] || 0) + 1; });
+    const nConf = tries.filter((f) => RANG_COT[f.cotation] >= 3).length;
+    // « Non confirmé » : la cotation de SentiqS (source seule, non recoupée).
+    const nUnique = tries.filter((f) => !f.cotation || f.cotation === 'non_confirme').length;
+
+    // Risques classés, par famille d'événement.
+    const parFam = {};
+    tries.forEach((f) => {
+      const k = familleDe(f);
+      (parFam[k] = parFam[k] || []).push(f);
+    });
+    const risquesTous = Object.keys(parFam).map((k) => {
+      const l = parFam[k];
+      const nc = l.filter((f) => RANG_COT[f.cotation] >= 3).length;
+      const p = probabilite(l.length, nc, jours);
+      const im = impact(k, Math.max.apply(null, l.map((f) => RANG[f.niveau] || 0)));
+      return {
+        cle: k,
+        nom: (FAMILLES[k] || FAMILLES.categorie).nom,
+        scenario: (FAMILLES[k] || FAMILLES.categorie).scenario,
+        probabilite: p.nom, impact: im.nom, score: p.cle * im.cle,
+        effets: implicationDe(l[0]),
+        n: l.length, nConfirmes: nc,
+        exemple: libelleFait(l[0]) + (l[0].ts ? ' (' + dateCourte(l[0].ts) + ')' : ''),
+      };
+    }).sort((a, b) => b.score - a.score || b.n - a.n);
+    // Le tableau garde les vrais risques ; les faits de contexte, drames
+    // individuels et autres faits sont comptés à part (horsRisques).
+    const horsRisques = risquesTous.filter((r) => FAIBLES.includes(r.cle)).reduce((t, r) => t + r.n, 0);
+    const risques = risquesTous.filter((r) => !FAIBLES.includes(r.cle)).slice(0, 8);
+
+    // Niveau du pays et niveau de veille proposé.
+    const paysNiv = (opts.pays || []).filter((p) => p.niveau);
+    const ordreNiv = ['vert', 'jaune', 'orange', 'marron', 'rouge'];
+    const pire = paysNiv.slice().sort((a, b) => ordreNiv.indexOf(b.niveau) - ordreNiv.indexOf(a.niveau))[0] || null;
+    const veille = VEILLE[pire ? pire.niveau : 'vert'];
+
+    // Résumé, comme l'ouverture du modèle : ce qui est rapporté, ce qui ne
+    // l'est pas encore, le risque principal pour les entreprises.
+    // Le risque principal est celui qui vient en tête du tableau ; à score
+    // égal, une famille grave passe devant, pour que le résumé et le tableau
+    // disent la même chose.
+    const tete = risques.length ? risques[0].score : 0;
+    const principal = risques.find((r) => r.score === tete && FAMILLES_GRAVES.includes(r.cle)) || risques[0] || null;
+    const resume = [];
+    if (tries.length) {
+      resume.push('Du ' + dateLongue(debut) + ' au ' + dateLongue(fin) + ', SentiqS a relevé ' + pluriel(tries.length, 'fait')
+        + (sujet ? ' sur « ' + sujet + ' »' : '') + ' (périmètre : ' + perim + ')'
+        + (nb.crit || nb.high ? ', dont ' + [nb.crit ? pluriel(nb.crit, 'critique') : '', nb.high ? pluriel(nb.high, 'élevé') : ''].filter(Boolean).join(' et ') : '') + '.');
+      if (paysNiv.length && paysNiv.length <= 3) resume.push('Niveau d\'alerte SentiqS : ' + paysNiv.map((p) => p.nom + ' ' + p.libelle).join(', ') + '.');
+      else if (paysNiv.length) {
+        // Une région : les pays les plus exposés d'abord, les autres en nombre.
+        const hauts = paysNiv.filter((p) => ordreNiv.indexOf(p.niveau) >= 2).sort((a, b) => ordreNiv.indexOf(b.niveau) - ordreNiv.indexOf(a.niveau));
+        const reste = paysNiv.length - hauts.length;
+        resume.push(hauts.length
+          ? 'Niveaux d\'alerte SentiqS les plus hauts : ' + hauts.map((p) => p.nom + ' ' + p.libelle).join(', ') + (reste ? ' ; ' + pluriel(reste, 'autre pays', 'autres pays') + ' en jaune ou en vert.' : '.')
+          : 'Niveau d\'alerte SentiqS : ' + pluriel(paysNiv.length, 'pays', 'pays') + ' en jaune ou en vert.');
+      }
+      resume.push('Cotation : ' + [nConf ? pluriel(nConf, 'fait confirmé', 'faits confirmés') : '', tries.length - nConf - nUnique ? pluriel(tries.length - nConf - nUnique, 'probable') : '',
+        nUnique ? pluriel(nUnique, 'non confirmé', 'non confirmés') + ' (source seule, à vérifier)' : ''].filter(Boolean).join(', ') + '.');
+      if (principal) resume.push('Risque principal pour les entreprises : ' + principal.nom.toLowerCase() + '. ' + maj1(String(principal.effets).replace(/^[^:]{3,60} : /, '')));
+    } else {
+      resume.push('Aucun fait ne correspond à ces critères du ' + dateLongue(debut) + ' au ' + dateLongue(fin) + '.');
+    }
+
+    // Ce qui est confirmé, ce qui ne l'est pas.
+    const statut = (f) => (RANG_COT[f.cotation] >= 3 ? 'Confirmé' : f.cotation === 'probable' ? 'Probable' : 'Non confirmé');
+    // Les plus graves de chaque statut : 4 confirmés, 3 probables, 3 non
+    // confirmés au plus, pour que la section dise les trois.
+    const parStatut = (st, k) => tries.filter((f) => statut(f) === st).slice(0, k);
+    const etat = parStatut('Confirmé', 4).concat(parStatut('Probable', 3), parStatut('Non confirmé', 3)).map((f) => ({
+      statut: statut(f), fait: libelleFait(f), lieu: lieuFait(f), date: f.ts ? dateCourte(f.ts) : '',
+      sources: f.nSources > 1 ? f.nSources + ' sources' : 'source unique',
+    })).sort((a, b) => ['Confirmé', 'Probable', 'Non confirmé'].indexOf(a.statut) - ['Confirmé', 'Probable', 'Non confirmé'].indexOf(b.statut));
+
+    // Signaux faibles : ce qui ferait évoluer la lecture (repères par
+    // famille) et les faits sérieux encore non recoupés.
+    const signaux = [];
+    risques.slice(0, 4).forEach((r) => {
+      const s = Reperes && Reperes.SURVEILLER[r.cle];
+      if (s) signaux.push(r.nom + ' : ' + s);
+    });
+    tries.filter((f) => (RANG[f.niveau] || 0) >= 3 && RANG_COT[f.cotation] < 3).slice(0, 4)
+      .forEach((f) => signaux.push('À recouper : ' + libelleFait(f) + ' (' + [f.source, f.cotation === 'probable' ? 'probable' : 'non confirmé'].filter(Boolean).join(', ') + ')'));
+
+    // Recommandations pour le responsable sûreté.
+    const reco = [];
+    reco.push('Tenir une veille à trois niveaux (vigilance, renforcé, crise). Niveau proposé aujourd\'hui : ' + veille.nom.toLowerCase()
+      + (pire ? ', d\'après le niveau ' + pire.libelle + ' de ' + pire.nom : '') + ' : ' + veille.texte + '.');
+    const declencheur = risques.filter((r) => ['coup', 'attaque', 'enlevement'].includes(r.cle))[0];
+    reco.push('Passer au niveau supérieur dès qu\'un fait critique est confirmé' + (declencheur ? ' (en particulier : ' + declencheur.nom.toLowerCase() + ')' : '') + ', et non sur une rumeur.');
+    reco.push('Distinguer rumeur et fait confirmé : ne déclencher une mesure lourde que sur un fait confirmé ou recoupé par plusieurs sources' + (nUnique ? ' (' + pluriel(nUnique, 'fait non confirmé', 'faits non confirmés') + ' dans cette note)' : '') + '.');
+    risques.filter((r) => MESURES[r.cle]).slice(0, 4).forEach((r) => reco.push(MESURES[r.cle]));
+    reco.push('Tester la chaîne d\'appel et mettre à jour la liste des contacts d\'urgence des personnels présents' + (perim ? ' (' + perim + ')' : '') + '.');
+    const revue = veille.nom === 'Crise' ? 1 : veille.nom === 'Renforcé' ? 3 : 7;
+    reco.push('Revoir cette note le ' + dateLongue(maintenant + revue * JOUR) + ', ou plus tôt si un fait critique est confirmé.');
+
+    // Faits marquants, avec leur analyse.
+    const marquants = tries.slice(0, opts.maxFaits || 8).map((f) => ({
+      titre: libelleFait(f), lieu: lieuFait(f), date: f.ts ? dateCourte(f.ts) : '',
+      niveau: NIVEAU_FAIT[f.niveau] || 'Info', cotation: COTATION[f.cotation] || 'Non confirmé',
+      sources: f.nSources > 1 ? f.nSources + ' sources' : 'source unique',
+      source: f.source || '', url: opts.sourcesVisibles ? (f.url || '') : '',
+      implication: implicationDe(f),
+      surveiller: Reperes && Reperes.SURVEILLER[familleDe(f)] ? maj1(Reperes.SURVEILLER[familleDe(f)]) : '',
+    }));
+
+    // Agenda à venir sur le périmètre.
+    const agenda = (opts.agenda || []).filter((e) => e && e.ts && e.ts >= maintenant - JOUR).sort((a, b) => a.ts - b.ts).slice(0, 8)
+      .map((e) => ({ date: dateLongue(e.ts), titre: nettoyer(e.titre), pays: e.pays || '' }));
+
+    // Sources : noms des médias et nombre de faits ; les liens seulement si
+    // ce compte voit les sources (même règle que les autres documents).
+    const parSource = {};
+    tries.forEach((f) => { if (f.source) parSource[f.source] = (parSource[f.source] || 0) + 1; });
+    const sources = Object.keys(parSource).sort((a, b) => parSource[b] - parSource[a]).map((s) => s + ' (' + parSource[s] + ')');
+
+    return {
+      titre, sujet, perimetre: perim,
+      // Identité d'envoi : vide par défaut (YORO, 18/12 : « sans afficher mon
+      // nom ») ; la note est alors signée du seul nom de l'outil.
+      date: dateLongue(maintenant), signe: nettoyer(opts.signe), emetteur: nettoyer(opts.signe) || 'SentiqS',
+      titreCourt: sujet ? sujet + ' — ' + perim : perim,
+      chiffres: { faits: tries.length, graves: nb.crit + nb.high, confirmes: nConf, sources: Object.keys(parSource).length },
+      periode: 'Du ' + dateLongue(debut) + ' au ' + dateLongue(fin),
+      total: tries.length, compte: nb, horsRisques, nConfirmes: nConf, nSourceUnique: nUnique,
+      resume, risques, etat, signaux, recommandations: reco, marquants, agenda, sources,
+      veille: veille.nom,
+      noteProbabilite: (horsRisques ? pluriel(horsRisques, 'fait de contexte ou divers', 'faits de contexte ou divers') + ' ne sont pas classés comme risques. ' : '') + 'Probabilité estimée d\'après la fréquence des faits relevés sur la période et leur confirmation ; impact d\'après le fait le plus grave. Estimations non vérifiées, à valider par l\'analyste.',
+      methode: 'Note établie à partir des faits collectés par SentiqS dans les médias, agences et institutions suivis, filtrés selon les critères choisis. Implications, signaux et mesures : repères automatiques par type d\'événement, à valider par l\'analyste. Aucun texte n\'est produit par une intelligence artificielle.',
+    };
+  }
+
+  // ─── Sorties ────────────────────────────────────────────────────────────
+  // Même présentation que les rapports habituels de SentiqS (YORO, 18/12 :
+  // « ameliore comme les rapport habituels ») : couverture bleu nuit à filet
+  // or, surtitre or, nom de l'émetteur en serif, bandeau de chiffres clés,
+  // sections numérotées en chiffres romains, ruban bleu nuit en pied de page.
+  const NAVY = '0D1B2A', NUIT = '071431', OR = 'E6BA6E', CLAIR = 'CBD9EE', BLEU = '1B5FA8', ROUGE = '8B1A1A', VERT = '0F4F2A',
+    ENCRE = '0B1621', GRIS = '6B7280', FILET = 'D1D9E0', FOND = 'F7F9FB';
+  const SANS = 'IBM Plex Sans', SERIF = 'Source Serif 4';
+  const COUL_PROBA = { 'Élevée': 'B91C1C', Moyenne: 'B45309', Faible: '15803D' };
+  const COUL_IMPACT = { Fort: 'B91C1C', Moyen: 'B45309', Faible: '15803D' };
+  const COUL_STATUT = { 'Confirmé': '15803D', Probable: 'B45309', 'Non confirmé': 'B91C1C' };
+  const SURTITRE = 'NOTE DE RISQUES SÛRETÉ';
+  const ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+  // Plan commun aux quatre sorties : une section n'apparaît que si elle a
+  // du contenu, et la numérotation suit les sections présentes.
+  function plan(n) {
+    const s = [{ cle: 'resume', titre: 'L\'essentiel' }];
+    if (n.risques.length) s.push({ cle: 'risques', titre: 'Risques classés' });
+    if (n.etat.length) s.push({ cle: 'etat', titre: 'Ce qui est confirmé au ' + n.date });
+    if (n.signaux.length) s.push({ cle: 'signaux', titre: 'Signaux faibles à surveiller' });
+    s.push({ cle: 'reco', titre: 'Recommandations pour le responsable sûreté' });
+    if (n.marquants.length) s.push({ cle: 'marquants', titre: 'Faits marquants et analyse' });
+    if (n.agenda.length) s.push({ cle: 'agenda', titre: 'À venir' });
+    s.push({ cle: 'sources', titre: 'Sources et méthode' });
+    return s.map((x, i) => Object.assign(x, { num: ROMAINS[i] || String(i + 1) }));
+  }
+  function chiffres(n) {
+    const c = n.chiffres || {};
+    return [
+      { val: c.faits || 0, lib: 'Faits relevés', coul: NAVY },
+      { val: c.graves || 0, lib: 'Critiques ou élevés', coul: ROUGE },
+      { val: c.confirmes || 0, lib: 'Confirmés', coul: VERT },
+      { val: n.risques.length, lib: 'Types de risque', coul: BLEU },
+    ];
+  }
+  function chapeau(n) { return n.periode + '. Niveau de veille proposé : ' + n.veille.toLowerCase() + '.'; }
+  function legendeRisque(r) { return pluriel(r.n, 'fait relevé', 'faits relevés') + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '. Ex. : ' + r.exemple; }
+  function metaFait(m) { return [m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · '); }
+  function listeSources(n, max) { return n.sources.length ? n.sources.slice(0, max).join(' · ') + (n.sources.length > max ? ' · …' : '') : 'Aucune source pour ce périmètre.'; }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+
+  // Message texte (WhatsApp, Telegram, courriel) : l'essentiel, court.
+  function texte(n, max) {
+    const l = [];
+    l.push('🛡️ ' + n.titre.toUpperCase());
+    l.push(n.date + (n.signe ? ' · ' + n.signe : ''));
+    l.push('');
+    l.push(n.resume.join(' '));
+    if (n.risques.length) {
+      l.push(''); l.push('RISQUES CLASSÉS');
+      n.risques.slice(0, 4).forEach((r, i) => l.push((i + 1) + '. ' + r.scenario + ' — probabilité ' + r.probabilite.toLowerCase() + ', impact ' + r.impact.toLowerCase()));
+    }
+    if (n.signaux.length) { l.push(''); l.push('À SURVEILLER'); n.signaux.slice(0, 3).forEach((s) => l.push('• ' + s)); }
+    l.push(''); l.push('RECOMMANDATIONS');
+    n.recommandations.slice(0, 4).forEach((r, i) => l.push((i + 1) + '. ' + r));
+    l.push(''); l.push('(' + n.noteProbabilite + ')');
+    let t = l.join('\n');
+    max = max || 3500;
+    if (t.length > max) t = t.slice(0, max - 2).replace(/\s+\S*$/, '') + ' …';
+    return t;
+  }
+
+  // Page imprimable (aperçu, et PDF par « Enregistrer en PDF » si besoin).
+  // o.logo : data URL du logo de l'identité d'envoi (facultatif).
+  function html(n, o) {
+    o = o || {};
+    const tag = (txt, coul) => '<span class="tag" style="background:#' + coul + '">' + esc(txt) + '</span>';
+    const sections = plan(n);
+    const sect = (cle) => { const x = sections.find((y) => y.cle === cle); return '<h2><span class="num">' + x.num + '</span>' + esc(x.titre) + '</h2>'; };
+    let h = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + esc(n.titre) + '</title><style>'
+      + '@page{size:A4;margin:14mm 14mm 16mm}*{box-sizing:border-box}body{margin:0;background:#9CA3AF;font-family:"IBM Plex Sans",Calibri,Carlito,Arial,sans-serif;color:#' + ENCRE + ';font-size:10.5pt;line-height:1.45}'
+      + '.barre{position:sticky;top:0;z-index:2;background:#1E2530;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:13px}.barre span{margin-right:auto}.barre button{padding:7px 14px;border:0;border-radius:6px;background:#' + BLEU + ';color:#fff;font-weight:700;cursor:pointer}'
+      + '.feuille{max-width:210mm;margin:16px auto;background:#fff;padding:0 0 12mm}'
+      + '.couv{background:#' + NUIT + ';color:#fff;padding:12mm 14mm 9mm;border-bottom:3px solid #' + OR + ';-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '.couv .meta{display:flex;justify-content:space-between;gap:12px;font-size:7.5pt;color:#' + CLAIR + ';border-bottom:1px solid #455A85;padding-bottom:5px;margin-bottom:22px}.couv .meta b{color:#' + OR + '}'
+      + '.couv .bloc{display:flex;gap:18px;align-items:center}.couv .logo{background:#fff;padding:6px;border-radius:2px}.couv .logo img{display:block;max-height:46px;max-width:140px}'
+      + '.sur{font-size:8pt;font-weight:700;letter-spacing:.06em;color:#' + OR + ';margin:0 0 6px}.emet{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:700;font-size:28pt;line-height:1.1;margin:0}'
+      + '.filet{width:34px;height:2px;background:#' + OR + ';margin:10px 0 8px}.tit{font-size:13.5pt;font-weight:700;color:#' + CLAIR + ';margin:0}'
+      + '.corps{padding:0 14mm}.chap{color:#' + GRIS + ';margin:12px 0 10px}'
+      + '.kpi{display:flex;border-top:1px solid #' + FILET + ';border-bottom:1px solid #' + FILET + ';margin:0 0 14px}.kpi div{flex:1;text-align:center;padding:8px 4px}.kpi div+div{border-left:1px solid #' + FILET + '}.kpi b{display:block;font-size:20pt;line-height:1.1}.kpi span{font-size:7pt;color:#' + GRIS + ';text-transform:uppercase;letter-spacing:.04em}'
+      + 'h2{display:flex;align-items:center;gap:10px;font-size:13.5pt;color:#' + NAVY + ';margin:18px 0 10px;padding-bottom:7px;border-bottom:1px solid #' + FILET + ';break-after:avoid}h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 4px;background:#' + NAVY + ';color:#fff;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '.boite{background:#' + FOND + ';border:1px solid #' + FILET + ';padding:8px 12px}.boite p{margin:0 0 5px}.boite p:last-child{margin:0}'
+      + '.risque{border-left:3px solid #' + NAVY + ';padding:4px 0 4px 10px;margin:0 0 10px;break-inside:avoid}.risque .s{font-weight:700}.leg{color:#' + GRIS + ';font-size:9pt}'
+      + '.tag{display:inline-block;color:#fff;border-radius:3px;padding:1px 6px;font-size:8pt;font-weight:700;white-space:nowrap;margin-right:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + 'h3{font-size:10.5pt;margin:10px 0 4px;padding-bottom:2px}ul,ol{margin:0 0 6px;padding-left:20px}li{margin:0 0 4px}ol li::marker{color:#' + BLEU + ';font-weight:700}'
+      + '.fait{border-left:3px solid #' + BLEU + ';padding:4px 0 4px 10px;margin:0 0 10px;break-inside:avoid}.fait b.t{color:#' + NAVY + '}.fait p{margin:3px 0}a{color:#' + BLEU + '}'
+      + '.pied{margin:16px 14mm 0;background:#' + NAVY + ';color:#fff;font-size:8pt;padding:6px 10px;display:flex;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '@media print{body{background:#fff}.barre{display:none}.feuille{margin:0;max-width:none}}'
+      + '</style></head><body><div class="barre"><span>' + esc(n.titre) + '</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div><div class="feuille">';
+    h += '<div class="couv"><div class="meta"><span>Généré le ' + esc(n.date) + '</span><b>USAGE RESTREINT — RESPONSABLES SÛRETÉ</b></div><div class="bloc">'
+      + (o.logo ? '<div class="logo"><img src="' + esc(o.logo) + '" alt=""></div>' : '')
+      + '<div><p class="sur">' + esc(SURTITRE + '  ·  ' + n.perimetre.toUpperCase()) + '</p><p class="emet">' + esc(n.emetteur) + '</p><div class="filet"></div><p class="tit">' + esc(n.titreCourt) + '</p></div></div></div>';
+    h += '<div class="corps"><p class="chap">' + esc(chapeau(n)) + '</p>';
+    h += '<div class="kpi">' + chiffres(n).map((k) => '<div><b style="color:#' + k.coul + '">' + k.val + '</b><span>' + esc(k.lib) + '</span></div>').join('') + '</div>';
+    h += sect('resume') + '<div class="boite">' + n.resume.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+    if (n.risques.length) {
+      h += sect('risques') + n.risques.map((r) => '<div class="risque" style="border-color:#' + COUL_IMPACT[r.impact] + '"><div class="s">' + esc(r.scenario) + '</div>'
+        + '<div>' + tag('Probabilité ' + r.probabilite.toLowerCase(), COUL_PROBA[r.probabilite]) + tag('Impact ' + r.impact.toLowerCase(), COUL_IMPACT[r.impact]) + '</div>'
+        + '<div><b>Effets possibles :</b> ' + esc(r.effets) + '</div><div class="leg">' + esc(legendeRisque(r)) + '</div></div>').join('')
+        + '<p class="leg">' + esc(n.noteProbabilite) + '</p>';
+    }
+    if (n.etat.length) {
+      h += sect('etat');
+      ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
+        const l = n.etat.filter((e) => e.statut === st);
+        if (l.length) h += '<h3 style="color:#' + COUL_STATUT[st] + ';border-bottom:1.5px solid #' + COUL_STATUT[st] + '">' + esc(st) + '</h3><ul>' + l.map((e) => '<li>' + esc(e.fait) + ' <span class="leg">(' + esc([e.lieu, e.date, e.sources].filter(Boolean).join(' · ')) + ')</span></li>').join('') + '</ul>';
+      });
+    }
+    if (n.signaux.length) h += sect('signaux') + '<ul>' + n.signaux.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+    h += sect('reco') + '<ol>' + n.recommandations.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ol>';
+    if (n.marquants.length) {
+      h += sect('marquants') + n.marquants.map((m) => '<div class="fait"><b class="t">' + esc(m.titre) + '</b>'
+        + '<p class="leg">' + esc(metaFait(m)) + '</p>'
+        + (m.implication ? '<p><b>Ce que ça implique :</b> ' + esc(m.implication) + '</p>' : '')
+        + (m.surveiller ? '<p><b>À surveiller :</b> ' + esc(m.surveiller) + '</p>' : '')
+        + (m.url ? '<p class="leg"><a href="' + esc(m.url) + '" rel="noopener">' + esc(m.source || 'Source') + '</a></p>' : (m.source ? '<p class="leg">Source : ' + esc(m.source) + '</p>' : '')) + '</div>').join('');
+    }
+    if (n.agenda.length) h += sect('agenda') + '<ul>' + n.agenda.map((a) => '<li><b>' + esc(a.date) + '</b> — ' + esc(a.titre) + (a.pays ? ' <span class="leg">(' + esc(a.pays) + ')</span>' : '') + '</li>').join('') + '</ul>';
+    h += sect('sources') + '<p>' + esc(listeSources(n, 40)) + '</p><p class="leg">' + esc(n.methode) + '</p></div>';
+    h += '<div class="pied"><b>' + esc(n.emetteur) + '</b><span>' + esc(n.date + '  ·  ' + n.perimetre) + '</span></div>';
+    return h + '</div></body></html>';
+  }
+
+  // Word (bibliothèque docx 8.x, passée par la page).
+  // o.logo : { data: Uint8Array, ratio } (facultatif).
+  function word(D, n, o) {
+    o = o || {};
+    const T = (t, x) => new D.TextRun(Object.assign({ text: String(t == null ? '' : t), font: SANS }, x || {}));
+    const P = (enfants, x) => new D.Paragraph(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], spacing: { after: 100 } }, x || {}));
+    const AUCUN = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+    const SANS_BORD = { top: AUCUN, bottom: AUCUN, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: AUCUN };
+    const cell = (enfants, x) => new D.TableCell(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], margins: { top: 60, bottom: 60, left: 100, right: 100 } }, x || {}));
+    const sections = plan(n);
+    const H = (cle) => {
+      const s = sections.find((y) => y.cle === cle);
+      return new D.Paragraph({ keepNext: true, spacing: { before: 320, after: 140 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET, space: 4 } },
+        children: [T(' ' + s.num + ' ', { bold: true, color: 'FFFFFF', size: 22, shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' } }), T('   ' + s.titre, { bold: true, color: NAVY, size: 28 })] });
+    };
+    const corps = [];
+    // Bandeau méta, puis couverture bleu nuit à filet or (logo à gauche).
+    corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: SANS_BORD, rows: [new D.TableRow({ children: [
+      cell(P(T('Généré le ' + n.date, { size: 15, color: GRIS })), { borders: SANS_BORD }),
+      cell(P(T('USAGE RESTREINT — RESPONSABLES SÛRETÉ', { bold: true, size: 15, color: ROUGE }), { alignment: D.AlignmentType.RIGHT }), { borders: SANS_BORD }),
+    ] })] }));
+    const bordCouv = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 18, color: OR } };
+    const cellules = [];
+    let logoRun = null;
+    if (o.logo && D.ImageRun) {
+      try { const w = Math.round(Math.min(56 * o.logo.ratio, 150)); logoRun = new D.ImageRun({ data: o.logo.data, transformation: { width: w, height: Math.round(w / o.logo.ratio) } }); } catch (e) { logoRun = null; }
+    }
+    if (logoRun) cellules.push(cell(P(logoRun, { alignment: D.AlignmentType.CENTER }), { width: { size: 1800, type: D.WidthType.DXA }, shading: { type: D.ShadingType.CLEAR, fill: 'FFFFFF', color: 'auto' }, verticalAlign: D.VerticalAlign.CENTER, borders: bordCouv }));
+    cellules.push(cell([
+      P(T(SURTITRE + '  ·  ' + n.perimetre.toUpperCase(), { bold: true, size: 16, color: OR }), { spacing: { after: 80 } }),
+      P(T(n.emetteur, { bold: true, size: 52, color: 'FFFFFF', font: SERIF }), { spacing: { after: 60 } }),
+      P(T(n.titreCourt, { bold: true, size: 26, color: CLAIR }), { spacing: { after: 0 } }),
+    ], { width: { size: logoRun ? 7200 : 9000, type: D.WidthType.DXA }, shading: { type: D.ShadingType.CLEAR, fill: NUIT, color: 'auto' }, borders: bordCouv, margins: { top: 260, bottom: 260, left: 300, right: 200 } }));
+    corps.push(new D.Table({ width: { size: 9000, type: D.WidthType.DXA }, columnWidths: logoRun ? [1800, 7200] : [9000], borders: SANS_BORD, rows: [new D.TableRow({ cantSplit: true, children: cellules })] }));
+    corps.push(P(T(chapeau(n), { size: 20, color: GRIS }), { spacing: { before: 160, after: 160 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET, space: 4 } } }));
+    // Bandeau de chiffres clés.
+    const bordKpi = { top: { style: D.BorderStyle.SINGLE, size: 6, color: FILET }, bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET }, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: { style: D.BorderStyle.SINGLE, size: 4, color: FILET } };
+    corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: bordKpi, rows: [new D.TableRow({ children: chiffres(n).map((k) => cell([
+      P(T(String(k.val), { bold: true, size: 40, color: k.coul }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
+      P(T(k.lib.toUpperCase(), { size: 14, color: GRIS }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
+    ], { width: { size: 25, type: D.WidthType.PERCENTAGE } })) })] }));
+    // I. L'essentiel, dans un encadré.
+    corps.push(H('resume'));
+    n.resume.forEach((p) => corps.push(P(T(p, { size: 20 }), { shading: { type: D.ShadingType.CLEAR, fill: FOND, color: 'auto' }, border: { left: { style: D.BorderStyle.SINGLE, size: 18, color: BLEU, space: 8 } }, spacing: { after: 60 } })));
+    if (n.risques.length) {
+      corps.push(H('risques'));
+      const entete = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => cell(P(T(t, { bold: true, color: 'FFFFFF', size: 18 })), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' } }));
+      const lignes = n.risques.map((r) => new D.TableRow({ cantSplit: true, children: [
+        cell([P(T(r.scenario, { bold: true, size: 19 })), P(T(legendeRisque(r), { italics: true, color: GRIS, size: 16 }))]),
+        cell(P(T(r.probabilite, { bold: true, color: COUL_PROBA[r.probabilite], size: 19 }))),
+        cell(P(T(r.impact, { bold: true, color: COUL_IMPACT[r.impact], size: 19 }))),
+        cell(P(T(r.effets, { size: 18 }))),
+      ] }));
+      const bordT = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, insideHorizontal: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, insideVertical: AUCUN };
+      corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, columnWidths: [3000, 1300, 1300, 3800], borders: bordT, rows: [new D.TableRow({ tableHeader: true, children: entete })].concat(lignes) }));
+      corps.push(P(T(n.noteProbabilite, { italics: true, color: GRIS, size: 16 }), { spacing: { before: 80, after: 100 } }));
+    }
+    if (n.etat.length) {
+      corps.push(H('etat'));
+      ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
+        const l = n.etat.filter((e) => e.statut === st);
+        if (!l.length) return;
+        corps.push(P(T(st, { bold: true, size: 22, color: COUL_STATUT[st] }), { keepNext: true, spacing: { before: 120, after: 60 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 8, color: COUL_STATUT[st], space: 2 } } }));
+        l.forEach((e) => corps.push(P([T(e.fait, { size: 20 }), T(' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', { color: GRIS, size: 17 })], { bullet: { level: 0 } })));
+      });
+    }
+    if (n.signaux.length) { corps.push(H('signaux')); n.signaux.forEach((s) => corps.push(P(T(s, { size: 20 }), { bullet: { level: 0 } }))); }
+    corps.push(H('reco'));
+    n.recommandations.forEach((r, i) => corps.push(P([T((i + 1) + '. ', { bold: true, color: BLEU, size: 20 }), T(r, { size: 20 })], { indent: { left: 300, hanging: 300 } })));
+    if (n.marquants.length) {
+      corps.push(H('marquants'));
+      const bordFait = { left: { style: D.BorderStyle.SINGLE, size: 18, color: BLEU, space: 8 } };
+      n.marquants.forEach((m) => {
+        corps.push(P(T(m.titre, { bold: true, color: NAVY, size: 21 }), { keepNext: true, spacing: { before: 140, after: 30 }, border: bordFait }));
+        corps.push(P(T(metaFait(m), { color: GRIS, size: 16 }), { keepNext: true, spacing: { after: 30 }, border: bordFait }));
+        if (m.implication) corps.push(P([T('Ce que ça implique : ', { bold: true, size: 19 }), T(m.implication, { size: 19 })], { spacing: { after: 30 }, border: bordFait }));
+        if (m.surveiller) corps.push(P([T('À surveiller : ', { bold: true, size: 19 }), T(m.surveiller, { size: 19 })], { spacing: { after: 30 }, border: bordFait }));
+        if (m.url && D.ExternalHyperlink) corps.push(P(new D.ExternalHyperlink({ link: m.url, children: [T(m.source || 'Source', { color: BLEU, underline: {}, size: 16 })] }), { border: bordFait }));
+        else if (m.source) corps.push(P(T('Source : ' + m.source, { color: GRIS, size: 16 }), { border: bordFait }));
+      });
+    }
+    if (n.agenda.length) { corps.push(H('agenda')); n.agenda.forEach((a) => corps.push(P([T(a.date + ' — ', { bold: true, size: 20 }), T(a.titre + (a.pays ? ' (' + a.pays + ')' : ''), { size: 20 })], { bullet: { level: 0 } }))); }
+    corps.push(H('sources'));
+    corps.push(P(T(listeSources(n, 40), { size: 18 })));
+    corps.push(P(T(n.methode, { italics: true, color: GRIS, size: 16 })));
+    // Ruban bleu nuit en pied de page : émetteur, date et périmètre, page.
+    const pied = new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: SANS_BORD, rows: [new D.TableRow({ children: [
+      cell(P(T(n.emetteur, { bold: true, size: 16, color: 'FFFFFF' }), { spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 35, type: D.WidthType.PERCENTAGE } }),
+      cell(P(T(n.date + '  ·  ' + n.perimetre, { size: 14, color: CLAIR }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 45, type: D.WidthType.PERCENTAGE } }),
+      cell(P([T('Page ', { bold: true, size: 14, color: 'FFFFFF' }), new D.TextRun({ children: [D.PageNumber.CURRENT], bold: true, size: 14, color: 'FFFFFF', font: SANS })], { alignment: D.AlignmentType.RIGHT, spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 20, type: D.WidthType.PERCENTAGE } }),
+    ] })] });
+    return new D.Document({
+      creator: n.emetteur, title: n.titre,
+      styles: { default: { document: { run: { font: SANS } } } },
+      sections: [{
+        properties: { page: { margin: { top: 900, bottom: 900, left: 1000, right: 1000, footer: 300 } } },
+        footers: { default: new D.Footer({ children: [pied] }) },
+        children: corps,
+      }],
+    });
+  }
+
+  // PowerPoint (pptxgenjs 3.x, passé par la page) : 16:9, une idée par diapo.
+  // o.logo : { data: data URL, ratio } (facultatif).
+  function powerpoint(PptxGenJS, n, o) {
+    o = o || {};
+    const pptx = new PptxGenJS();
+    pptx.layout = 'LAYOUT_WIDE';
+    pptx.title = n.titre; pptx.author = n.emetteur;
+    const W = 13.33, M = 0.6, FORME = (k) => (pptx.ShapeType || pptx.shapes || {})[k] || k;
+    const sections = plan(n);
+    let num = 0;
+    const ruban = (s) => {
+      num++;
+      s.addShape(FORME('rect'), { x: 0, y: 7.15, w: W, h: 0.35, fill: { color: NAVY }, line: { color: NAVY } });
+      s.addText(n.emetteur, { x: 0.35, y: 7.15, w: 4.5, h: 0.35, fontSize: 9, bold: true, color: 'FFFFFF', fontFace: SANS, valign: 'middle' });
+      s.addText(n.date + '  ·  ' + n.perimetre, { x: 4.2, y: 7.15, w: 5, h: 0.35, fontSize: 8.5, color: CLAIR, fontFace: SANS, valign: 'middle', align: 'center' });
+      s.addText('Page ' + num, { x: W - 1.6, y: 7.15, w: 1.25, h: 0.35, fontSize: 8.5, bold: true, color: 'FFFFFF', fontFace: SANS, valign: 'middle', align: 'right' });
+    };
+    const diapo = (cle, suite) => {
+      const x = sections.find((y) => y.cle === cle);
+      const s = pptx.addSlide();
+      s.background = { color: 'FFFFFF' };
+      s.addShape(FORME('rect'), { x: M, y: 0.42, w: 0.5, h: 0.5, fill: { color: NAVY }, line: { color: NAVY } });
+      s.addText(x.num, { x: M, y: 0.42, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fontFace: SANS });
+      s.addText(x.titre + (suite || ''), { x: M + 0.68, y: 0.38, w: W - 2 * M - 0.7, h: 0.6, fontSize: 24, bold: true, color: ENCRE, fontFace: SERIF, fit: 'shrink' });
+      s.addShape(FORME('line'), { x: M, y: 1.08, w: W - 2 * M, h: 0, line: { color: FILET, width: 1 } });
+      ruban(s);
+      return s;
+    };
+    const puces = (s, items, x) => s.addText(items.map((t) => (typeof t === 'string' ? { text: t, options: { bullet: true, breakLine: true } } : t)), Object.assign({ x: M, y: 1.25, w: W - 2 * M, h: 5.7, fontSize: 15, color: ENCRE, valign: 'top', fontFace: SANS, paraSpaceAfter: 6, fit: 'shrink' }, x || {}));
+
+    // Couverture bleu nuit, filet or, logo sur pastille blanche.
+    const c = pptx.addSlide();
+    c.background = { color: NUIT };
+    c.addText('Généré le ' + n.date, { x: M, y: 0.3, w: 6, h: 0.3, fontSize: 9, color: CLAIR, fontFace: SANS });
+    c.addText('USAGE RESTREINT — RESPONSABLES SÛRETÉ', { x: W - M - 6, y: 0.3, w: 6, h: 0.3, fontSize: 9, bold: true, color: OR, align: 'right', fontFace: SANS });
+    c.addShape(FORME('line'), { x: M, y: 0.68, w: W - 2 * M, h: 0, line: { color: '455A85', width: 0.75 } });
+    let tx = M;
+    if (o.logo && o.logo.data) {
+      const lh = 0.9, lw = Math.min(lh * o.logo.ratio, 3);
+      c.addShape(FORME('rect'), { x: M, y: 2.35, w: lw + 0.2, h: lh + 0.2, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' } });
+      c.addImage({ data: o.logo.data, x: M + 0.1, y: 2.45, w: lw, h: lh });
+      tx = M + lw + 0.6;
+    }
+    c.addText(SURTITRE + '  ·  ' + n.perimetre.toUpperCase(), { x: tx, y: 2.0, w: W - tx - M, h: 0.4, fontSize: 12, bold: true, color: OR, fontFace: SANS, charSpacing: 2 });
+    c.addText(n.emetteur, { x: tx, y: 2.45, w: W - tx - M, h: 1.1, fontSize: 44, bold: true, color: 'FFFFFF', fontFace: SERIF, fit: 'shrink' });
+    c.addShape(FORME('rect'), { x: tx, y: 3.7, w: 0.6, h: 0.04, fill: { color: OR }, line: { color: OR } });
+    c.addText(n.titreCourt, { x: tx, y: 3.9, w: W - tx - M, h: 0.7, fontSize: 22, bold: true, color: CLAIR, fontFace: SANS, fit: 'shrink' });
+    c.addText(chapeau(n), { x: tx, y: 4.65, w: W - tx - M, h: 0.5, fontSize: 13, color: CLAIR, fontFace: SANS });
+    // Chiffres clés en bas de couverture.
+    const k = chiffres(n), kw = (W - 2 * M) / k.length;
+    k.forEach((x, i) => {
+      c.addText(String(x.val), { x: M + i * kw, y: 5.55, w: kw, h: 0.6, fontSize: 30, bold: true, color: 'FFFFFF', align: 'center', fontFace: SANS });
+      c.addText(x.lib.toUpperCase(), { x: M + i * kw, y: 6.15, w: kw, h: 0.3, fontSize: 9, color: OR, align: 'center', fontFace: SANS });
+    });
+    c.addShape(FORME('rect'), { x: 0, y: 7.12, w: W, h: 0.06, fill: { color: OR }, line: { color: OR } });
+    num++;
+
+    puces(diapo('resume'), n.resume.map((p) => ({ text: p, options: { breakLine: true, paraSpaceAfter: 10 } })), { fontSize: 17 });
+
+    if (n.risques.length) {
+      const s = diapo('risques');
+      const ent = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: NAVY } } }));
+      const rows = [ent].concat(n.risques.slice(0, 6).map((r) => [
+        { text: r.scenario + '\n(' + pluriel(r.n, 'fait', 'faits') + (r.nConfirmes ? ', ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + ')', options: { bold: true } },
+        { text: r.probabilite, options: { bold: true, color: COUL_PROBA[r.probabilite] } },
+        { text: r.impact, options: { bold: true, color: COUL_IMPACT[r.impact] } },
+        { text: r.effets },
+      ]));
+      s.addTable(rows, { x: M, y: 1.25, w: W - 2 * M, colW: [3.6, 1.5, 1.5, W - 2 * M - 6.6], fontSize: 11, fontFace: SANS, color: ENCRE, border: { type: 'solid', pt: 0.5, color: FILET }, valign: 'top', autoPage: false });
+      s.addText(n.noteProbabilite, { x: M, y: 6.6, w: W - 2 * M, h: 0.45, fontSize: 10, italic: true, color: GRIS, fontFace: SANS });
+    }
+    if (n.etat.length) {
+      puces(diapo('etat'), n.etat.slice(0, 8).reduce((acc, e) => acc.concat([
+        { text: e.statut + ' : ', options: { bold: true, color: COUL_STATUT[e.statut], bullet: true } },
+        { text: e.fait, options: {} },
+        { text: ' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', options: { color: GRIS, fontSize: 12, breakLine: true } },
+      ]), []), { fontSize: 14 });
+    }
+    if (n.signaux.length) puces(diapo('signaux'), n.signaux.slice(0, 8), { fontSize: 15 });
+    puces(diapo('reco'), n.recommandations.map((r) => ({ text: r, options: { bullet: { type: 'number' }, breakLine: true } })), { fontSize: 14 });
+    // Faits marquants : deux par diapo, pour rester lisible.
+    const nbM = Math.min(n.marquants.length, 6);
+    for (let i = 0; i < nbM; i += 2) {
+      const s = diapo('marquants', nbM > 2 ? ' (' + (i / 2 + 1) + '/' + Math.ceil(nbM / 2) + ')' : '');
+      n.marquants.slice(i, i + 2).forEach((m, j) => {
+        const y = 1.25 + j * 2.9;
+        s.addShape(FORME('rect'), { x: M, y, w: 0.05, h: 2.7, fill: { color: BLEU }, line: { color: BLEU } });
+        s.addText([
+          { text: m.titre, options: { bold: true, color: NAVY, fontSize: 15, breakLine: true } },
+          { text: metaFait(m), options: { color: GRIS, fontSize: 11, breakLine: true } },
+          m.implication ? { text: 'Ce que ça implique : ', options: { bold: true, fontSize: 12 } } : null,
+          m.implication ? { text: m.implication, options: { fontSize: 12, breakLine: true } } : null,
+          m.surveiller ? { text: 'À surveiller : ', options: { bold: true, fontSize: 12 } } : null,
+          m.surveiller ? { text: m.surveiller, options: { fontSize: 12, breakLine: true } } : null,
+          m.url ? { text: m.source || 'Source', options: { fontSize: 11, color: BLEU, hyperlink: { url: m.url } } } : (m.source ? { text: 'Source : ' + m.source, options: { fontSize: 11, color: GRIS } } : null),
+        ].filter(Boolean), { x: M + 0.2, y, w: W - 2 * M - 0.2, h: 2.7, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 4 });
+      });
+    }
+    if (n.agenda.length) puces(diapo('agenda'), n.agenda.map((a) => a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : '')), { fontSize: 15 });
+    const s = diapo('sources');
+    s.addText(listeSources(n, 30), { x: M, y: 1.25, w: W - 2 * M, h: 3.8, fontSize: 13, color: ENCRE, valign: 'top', fontFace: SANS, fit: 'shrink' });
+    s.addText(n.methode, { x: M, y: 5.25, w: W - 2 * M, h: 1.4, fontSize: 12, italic: true, color: GRIS, valign: 'top', fontFace: SANS });
+    return pptx;
+  }
+
+  function nomFichier(n, ext) {
+    const s = sansAccents((n.sujet ? n.sujet + '-' : '') + n.perimetre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+    return 'Note-risques-' + (s || 'surete') + '-' + new Date().toISOString().slice(0, 10) + '.' + ext;
+  }
+
+  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, nomFichier, familleDe, probabilite };
+});

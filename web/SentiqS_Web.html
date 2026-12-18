@@ -1061,6 +1061,7 @@ body.plein-ecran-module > .stbar { display:none !important; }
    ni pour une reconnexion automatique du jour (_ouvrirSessionDepuisCompte,
    même raison : aucune des deux ne passe par cette fonction). */
 .intro-video-overlay{position:absolute;inset:0;z-index:10}
+.intro-video-overlay.intro-plein-ecran{position:fixed;z-index:199999}
 /* Révision du 15/11/2026 (capture d'un téléphone : logo et devise coupés,
    image floue). La vidéo 16:9 en « cover » ne montrait que 26 % de sa largeur
    en portrait, agrandie 3,5×. Désormais :
@@ -4708,6 +4709,10 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <div id="rpBulletins" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);font-size:11px;color:var(--t)">Chargement des bulletins pays…</div>
           </div>
 
+          <div class="acard" id="rpNoteCarte" style="padding:14px;margin-bottom:12px" role="region" aria-label="Note de risques sûreté">
+            <div id="rpNote" class="p1-compo" style="margin-top:0;padding-top:0;border-top:0" role="group" aria-label="Composer une note de risques sûreté"></div>
+          </div>
+
           <div class="rp-grille" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div class="acard" style="padding:14px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
@@ -7114,7 +7119,7 @@ function redessinerVuesOuvertes() {
     alertes: () => { if (typeof recalcAlertes === 'function') recalcAlertes({ silencieux: true }); },
     agenda: () => { if (typeof renderAgenda === 'function') renderAgenda(); },
     geopolitique: () => { if (typeof renderGeopolitique === 'function') renderGeopolitique(); },
-    rapports: () => { if (typeof peuplerFiltresRapports === 'function') peuplerFiltresRapports(); if (typeof chargerRapportsAuto === 'function') chargerRapportsAuto(); if (typeof initComposerP1 === 'function') initComposerP1(); },
+    rapports: () => { if (typeof peuplerFiltresRapports === 'function') peuplerFiltresRapports(); if (typeof chargerRapportsAuto === 'function') chargerRapportsAuto(); if (typeof initComposerP1 === 'function') initComposerP1(); if (typeof initComposerNote === 'function') initComposerNote(); },
     recherche: () => { if (typeof renderRecherche === 'function') renderRecherche(); },
     params: () => { if (typeof loadParamsModule === 'function') loadParamsModule(); },
   };
@@ -21376,6 +21381,24 @@ async function _ouvrirSessionDepuisCompte(authUser) {
     }
     row = cree;
   }
+  // Rôle administrateur rattrapé (18/12/2026, signalé par YORO : son adresse
+  // n'était plus reconnue comme admin). Un profil créé avant que l'adresse
+  // soit vérifiée (inscription par mot de passe) naît « user » et le restait
+  // pour toujours. Une adresse vérifiée tente une fois de reprendre le rôle :
+  // seules les règles Firestore décident (adresses des administrateurs,
+  // vérifiées) ; pour tout autre compte le refus est attendu et ignoré, et
+  // n'est plus retenté sur cet appareil. Le code servi ne connaît toujours
+  // aucune adresse d'administrateur.
+  if (row && row.role !== 'admin' && authUser.email_verified) {
+    const cleEssai = 'sentiq_role_verifie_' + authUser.id;
+    if (_ls(() => localStorage.getItem(cleEssai), null) !== '1') {
+      try {
+        const { error: errRole } = await client.from('profiles').update({ role: 'admin', status: 'active' }).eq('id', authUser.id);
+        if (!errRole) row = Object.assign({}, row, { role: 'admin', status: 'active' });
+        else _ls(() => localStorage.setItem(cleEssai, '1'));
+      } catch (_) { _ls(() => localStorage.setItem(cleEssai, '1')); }
+    }
+  }
   const user = _profilVersUtilisateur(row);
   if (user.status !== 'active') {
     await client.auth.signOut();
@@ -21931,9 +21954,22 @@ function closeAdmin() { document.getElementById('adminPanel').classList.add('hid
 // autoplay refuse ou demarrage trop lent — vit dans web/js/intro.js, charge
 // en tete de page. Si ce fichier n'a pas pu se charger, on ouvre la connexion
 // directement : l'animation ne doit jamais empecher de se connecter.
-function afficherIntroVideo() {
+// pleinEcran (18/12/2026, signalé par YORO : « je ne vois plus l'animation ») :
+// une session du jour rouverte d'office ne passait jamais par l'écran de
+// connexion, donc jamais par l'animation. Elle joue désormais aussi dans ce
+// cas, au-dessus du tableau de bord, toujours une seule fois par onglet.
+function afficherIntroVideo(pleinEcran) {
   if (typeof SentiqIntro === 'undefined') return;
   try {
+    const ov = document.getElementById('introVideoOverlay');
+    // Déjà en cours (session rouverte puis refusée) : elle couvre déjà tout
+    // l'écran, la déplacer l'interromprait.
+    if (ov && !ov.classList.contains('hidden')) return;
+    if (ov) {
+      if (pleinEcran && ov.parentNode !== document.body) document.body.appendChild(ov);
+      else if (!pleinEcran) { const auth = document.getElementById('authOverlay'); if (auth && ov.parentNode !== auth) auth.insertBefore(ov, auth.firstChild); }
+      ov.classList.toggle('intro-plein-ecran', !!pleinEcran);
+    }
     SentiqIntro.lancer({
       overlay: document.getElementById('introVideoOverlay'),
       video: document.getElementById('introVideoEl'),
@@ -22027,6 +22063,7 @@ async function checkAuth() {
     (Date.now() - new Date(session.user.last_sign_in_at || 0).getTime()) < 120000)));
   if (_retourLien) { try { history.replaceState(null, '', location.pathname); } catch (_) {} }
   if (session && session.user && (_retourLien || _sessionLocaleDuJour())) {
+    if (!_retourLien) afficherIntroVideo(true);
     const ok = await _ouvrirSessionDepuisCompte(session.user);
     if (ok) return;
   } else if (session && session.user) {
@@ -28616,7 +28653,7 @@ async function initComposerP1() {
     + '<div class="p1-actions">'
     + '<button type="button" class="btn-dl" data-p1-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
     + '<button type="button" class="btn-dl" data-p1-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
-    + '<button type="button" class="btn-dl" data-p1-format="pdf"><i class="ti ti-printer" aria-hidden="true"></i> PDF (impression)</button>'
+    + '<button type="button" class="btn-dl" data-p1-format="pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>'
     + '</div>';
   p1MajZones(Per); p1MajPrincipal(Per); p1MajMode();
   hote.addEventListener('change', (ev) => {
@@ -28724,6 +28761,337 @@ function htmlImpressionP1(S, donnees) {
     + '@media print{body{background:#fff}.barre{display:none}.page{margin:0}}'
     + '</style></head><body><div class="barre"><span>Présentation 1 — ' + e(P.libelle || '') + '</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>' + pages.join('') + '</body></html>';
 }
+// ════════════════════════════════════════════════════════════════════
+//  NOTE DE RISQUES SÛRETÉ À LA DEMANDE (18/12/2026)
+//  YORO : « configure de création de notes de risque sûreté via des
+//  sélections pays, sujet ou autres paramètres », sur le modèle de sa note
+//  « succession présidentielle en Côte d'Ivoire », « en version pdf, word et
+//  powerpoint ». Le texte de la note est écrit par js/note-risques.js, à
+//  partir des faits collectés : les actus du flux (dernières heures) et le
+//  cumul du mois (rapports/mensuel), sans doublon. Rien n'est inventé.
+// ════════════════════════════════════════════════════════════════════
+const NOTE_SUJETS = ['élection, présidentielle, scrutin', 'succession, transition, président', 'attaque, jihadiste, terroriste, embuscade', 'enlèvement, otage', 'grève, manifestation, émeute', 'coup d\'État, junte, mutinerie', 'frontière, réfugiés, déplacés', 'inondation, épidémie, choléra', 'braquage, coupeurs de route'];
+const NOTE_FAMILLES = [['', 'Tous'], ['attaque', 'Attaques armées et terrorisme'], ['enlevement', 'Enlèvements'], ['coup', 'Instabilité institutionnelle'], ['manifestation', 'Manifestations et grèves'], ['politique', 'Climat politique'], ['criminalite', 'Criminalité'], ['homicide', 'Violences criminelles'], ['naturel', 'Risques naturels et sanitaires'], ['frontiere', 'Frontières et déplacés'], ['accident', 'Accidents et incendies']];
+function noteModule() { return chargerScriptLocal('js/note-risques.js', 'SentiqNoteRisques'); }
+const _nv = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+function noteEtat(t, erreur) {
+  const el = document.getElementById('noteEtat');
+  if (el) { el.textContent = t; el.style.color = erreur ? 'var(--r)' : 'var(--lg)'; }
+}
+function noteCriteres(Per) {
+  const mode = (document.querySelector('input[name="noteMode"]:checked') || {}).value || 'pays';
+  const cys = mode === 'region' ? (((Per && Per.region(_nv('noteRegion'))) || {}).pays || []) : mode === 'afrique' ? Object.keys(PAYS_INFO).filter((cy) => /^[A-Z]{2}$/.test(cy)) : [_nv('notePays')];
+  const rubriques = [...document.querySelectorAll('#rpNote input[data-note-rub]:checked')].map((x) => x.getAttribute('data-note-rub'));
+  const auj = new Date().toISOString().slice(0, 10);
+  const per = _nv('notePeriode') || '7';
+  let du, au = auj;
+  if (per === 'plage') { du = _nv('noteDu') || auj; au = _nv('noteAu') || auj; if (au > auj) au = auj; if (du > au) [du, au] = [au, du]; }
+  else du = new Date(Date.parse(auj + 'T00:00:00Z') - (Number(per) - 1) * 86400000).toISOString().slice(0, 10);
+  const libelle = mode === 'region' ? (((Per && Per.region(_nv('noteRegion'))) || {}).nom || 'Région') : mode === 'afrique' ? 'Afrique' : ((PAYS_INFO[cys[0]] || {}).name || cys[0]);
+  return {
+    mode, pays: cys.filter((cy) => PAYS_INFO[cy]), libelle, sujet: _nv('noteSujet').trim(),
+    familles: _nv('noteFamille') ? [_nv('noteFamille')] : [], rubriques: rubriques.length === 5 ? [] : rubriques,
+    niveauMin: _nv('noteNiveau'), cotationMin: _nv('noteCotation'), du, au,
+    debutMs: Date.parse(du + 'T00:00:00Z'), finMs: Math.min(Date.now(), Date.parse(au + 'T23:59:59Z')),
+    maxFaits: Number(_nv('noteMax')) || 8, signe: noteIdentiteChoisie(),
+  };
+}
+// Identité d'envoi de la note. YORO, 18/12/2026 : « sans afficher mon nom
+// yoro, mais laisser la possibilité d'ajouter l'identité d'envoi ». Par défaut
+// aucune : la note ne porte aucun nom de personne, seulement « SentiqS ».
+// Les identités enregistrées (Paramètres > Personnalisation de marque) et un
+// nom libre restent au choix, comme pour les autres rapports (offre payante).
+function noteIdentiteChoisie() {
+  const v = _nv('noteIdentite');
+  if (v === '__autre') return _nv('noteIdentiteLibre').replace(/\s+/g, ' ').trim().slice(0, 80);
+  return v;
+}
+function noteLogo(note) { return note && note.signe && typeof logoMarqueActuelle === 'function' ? logoMarqueActuelle() : null; }
+// Une actu du flux, dans la forme des faits du cumul.
+function noteFaitDepuisActu(a) {
+  const titreLu = String(L(a.title) || '');
+  const cot = typeof cotationActu === 'function' ? cotationActu(a) : null;
+  const pa = typeof lignePaysArticle === 'function' ? lignePaysArticle(a) : {};
+  return {
+    titre: a.title, titreLu: /^(Traduction en cours|Translating)/i.test(titreLu) ? '' : titreLu, resume: a.analysis || '', url: a.url || '',
+    source: srcName(a.primary), nSources: new Set((a.srcs && a.srcs.length ? a.srcs : [a.primary]).filter(Boolean)).size || 1,
+    cy: a.cy, pays: (PAYS_INFO[a.cy] || {}).name || a.cy, ville: pa.ville || '', niveau: a.level, cat: a.cat, ts: a.pubDate || 0,
+    cotation: cot ? cot.cle : 'non_confirme',
+  };
+}
+async function noteFaits(c) {
+  const [Per, S] = await p1Modules();
+  const cys = new Set(c.pays);
+  const faits = [];
+  // Le flux du moment (les dernières heures, avec le recoupement en direct).
+  const arts = (typeof ALL !== 'undefined' ? ALL : []).filter((a) => cys.has(a.cy) && estActuModule(a) && (typeof actuLisible !== 'function' || actuLisible(a)));
+  (typeof dedoublonnerExport === 'function' ? dedoublonnerExport(arts) : arts).forEach((a) => faits.push(noteFaitDepuisActu(a)));
+  // Le cumul des mois de la période, regroupé par fait (plusieurs médias sur
+  // le même fait = recoupement), en français.
+  let nonTraduits = 0;
+  try {
+    const cumul = await p1CumulPeriode(Per, c.du, c.au);
+    c.pays.forEach((cy) => {
+      const nom = PAYS_INFO[cy].name;
+      S.faits.faitsDuMois(cumul, cy, nom).forEach((f) => faits.push({
+        titre: f.titre, titreLu: f.titreFr || f.titre, resume: f.resume || '', url: f.url || ((f.liens || [])[0] || {}).url || '',
+        source: (f.sources || [])[0] || f.source || '', nSources: (f.sources || []).length || 1,
+        cy, pays: nom, ville: f.ville || '', niveau: f.niveau, cat: f.cat, ts: f.publieMs || 0, cotation: f.cotation || 'non_confirme',
+      }));
+      if (typeof S.faits.faitsNonTraduits === 'function') nonTraduits += S.faits.faitsNonTraduits(cumul, cy, nom, c.du, c.au);
+    });
+  } catch (e) { /* aucun cumul sur la période : le flux seul */ }
+  return { faits, nonTraduits };
+}
+function noteAgenda(c) {
+  const cys = new Set(c.pays);
+  return (typeof AGENDA !== 'undefined' ? AGENDA : []).filter((e) => e && !e._detecteAuto && cys.has(resolveAgendaCy(e.cy)))
+    .map((e) => ({ ts: _agendaTs(e), titre: e.title, pays: (PAYS_INFO[resolveAgendaCy(e.cy)] || {}).name || '' }));
+}
+async function noteConstruire() {
+  const [Per] = await p1Modules();
+  const NR = await noteModule();
+  const c = noteCriteres(Per);
+  if (!c.pays.length) throw new Error('choisissez un pays ou une région');
+  const { faits, nonTraduits } = await noteFaits(c);
+  const garde = NR.filtrer(faits, c);
+  const pays = c.pays.map((cy) => {
+    const n = niveauAlertePays(cy);
+    return { cy, nom: PAYS_INFO[cy].name, niveau: Object.keys(NIV).find((k) => NIV[k] === n) || 'vert', libelle: n.label };
+  }).filter((p) => c.mode === 'pays' || p.niveau !== 'vert' || garde.some((f) => f.cy === p.cy));
+  const note = NR.construire(garde, {
+    pays: c.mode === 'afrique' ? [] : pays, sujet: c.sujet, debutMs: c.debutMs, finMs: c.finMs, signe: c.signe,
+    agenda: noteAgenda(c), sourcesVisibles: sourcesVisibles(), libellePerimetre: c.libelle, maxFaits: c.maxFaits,
+  });
+  return { NR, note, c, nonTraduits };
+}
+async function noteMajApercu() {
+  try {
+    const { note, nonTraduits } = await noteConstruire();
+    noteEtat(note.total ? note.total + ' fait' + (note.total > 1 ? 's' : '') + ' dans la note · ' + note.risques.length + ' type' + (note.risques.length > 1 ? 's' : '') + ' de risque · veille proposée : ' + note.veille.toLowerCase()
+      + (nonTraduits ? ' · ' + nonTraduits + ' en langue étrangère non traduits, écartés' : '')
+      : 'Aucun fait ne passe ces critères : élargissez la période, le sujet ou le périmètre.', !note.total);
+  } catch (e) { noteEtat('Aperçu indisponible : ' + ((e && e.message) || e), true); }
+}
+let _noteMinuteur = null;
+function notePlanifier() { clearTimeout(_noteMinuteur); _noteMinuteur = setTimeout(noteMajApercu, 250); }
+function noteMajChamps() {
+  const mode = (document.querySelector('input[name="noteMode"]:checked') || {}).value || 'pays';
+  document.querySelectorAll('#rpNote [data-note-si]').forEach((el) => { el.hidden = el.getAttribute('data-note-si') !== mode; });
+  const per = _nv('notePeriode');
+  document.querySelectorAll('#rpNote [data-note-plage]').forEach((el) => { el.hidden = per !== 'plage'; });
+  document.querySelectorAll('#rpNote [data-note-libre]').forEach((el) => { el.hidden = _nv('noteIdentite') !== '__autre'; });
+}
+async function initComposerNote() {
+  const hote = document.getElementById('rpNote');
+  if (!hote || hote.getAttribute('data-pret')) return;
+  hote.setAttribute('data-pret', '1');
+  let Per;
+  try { [Per] = await p1Modules(); await noteModule(); } catch (e) { hote.textContent = 'Note de risques indisponible : ' + ((e && e.message) || e); return; }
+  const opt = (v, t, sel) => '<option value="' + _apEsc(v) + '"' + (sel ? ' selected' : '') + '>' + _apEsc(t) + '</option>';
+  const champ = (id, libelle, html, attrs) => '<label class="p1-champ" for="' + id + '"' + (attrs || '') + '><span>' + libelle + '</span>' + html + '</label>';
+  const aujJ = new Date().toISOString().slice(0, 10);
+  const septJ = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+  const pays = Object.keys(PAYS_INFO).filter((cy) => /^[A-Z]{2}$/.test(cy) && cy !== 'INT').sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'));
+  const ua = Per.REGIONS.filter((r) => r.type === 'ua'); const ens = Per.REGIONS.filter((r) => r.type !== 'ua');
+  const ids = identitesMarquePerso(getMarquePerso());
+  const identites = fonctionnalitePayante() ? [ids.identite1, ids.identite2, ids.identite3].filter(Boolean) : [];
+  hote.innerHTML = '<div class="p1-tt"><i class="ti ti-shield-exclamation" aria-hidden="true"></i> Note de risques sûreté</div>'
+    + '<div class="p1-aide">Une note courte pour le responsable sûreté : résumé, risques classés (probabilité, impact, effets), ce qui est confirmé ou non, signaux faibles, recommandations, sources. Choisissez le pays ou la région, un sujet si besoin, la période et les filtres. Tout vient des faits collectés par SentiqS ; probabilités et recommandations sont des repères à valider.</div>'
+    + '<div class="p1-grille">'
+    + '<fieldset class="p1-champ p1-mode"><legend>Périmètre</legend>'
+    + '<label><input type="radio" name="noteMode" value="pays" checked> Un pays</label>'
+    + '<label><input type="radio" name="noteMode" value="region"> Une région</label>'
+    + '<label><input type="radio" name="noteMode" value="afrique"> Toute l\'Afrique</label></fieldset>'
+    + champ('notePays', 'Pays', '<select id="notePays">' + pays.map((cy) => opt(cy, PAYS_INFO[cy].name, cy === 'CI')).join('') + '</select>', ' data-note-si="pays"')
+    + champ('noteRegion', 'Région', '<select id="noteRegion"><optgroup label="Régions de l\'Union africaine">' + ua.map((r) => opt(r.id, r.nom, r.id === 'ouest')).join('') + '</optgroup><optgroup label="Ensembles">' + ens.map((r) => opt(r.id, r.nom)).join('') + '</optgroup></select>', ' data-note-si="region"')
+    + champ('noteSujet', 'Sujet (mots séparés par des virgules, facultatif)', '<input type="text" id="noteSujet" list="noteSujets" placeholder="ex. : élection, présidentielle, succession" autocomplete="off" style="min-height:28px;padding:3px 6px;border:1px solid var(--bd);border-radius:4px;background:var(--w);color:var(--t);font-size:12px"><datalist id="noteSujets">' + NOTE_SUJETS.map((s) => '<option value="' + _apEsc(s) + '">').join('') + '</datalist>')
+    + champ('noteFamille', 'Type de risque', '<select id="noteFamille">' + NOTE_FAMILLES.map(([k, t]) => opt(k, t)).join('') + '</select>')
+    + champ('notePeriode', 'Période', '<select id="notePeriode">' + opt('1', 'Dernières 24 heures') + opt('7', '7 derniers jours', true) + opt('14', '14 derniers jours') + opt('30', '30 derniers jours') + opt('plage', 'Plage libre (du … au …)') + '</select>')
+    + champ('noteDu', 'Du', '<input type="date" id="noteDu" max="' + aujJ + '" value="' + septJ + '">', ' data-note-plage hidden')
+    + champ('noteAu', 'Au', '<input type="date" id="noteAu" max="' + aujJ + '" value="' + aujJ + '">', ' data-note-plage hidden')
+    + '<fieldset class="p1-champ p1-rubs"><legend>Rubriques</legend>'
+    + [['securite', 'Sécurité'], ['politique', 'Politique'], ['humanitaire', 'Social'], ['economique', 'Économie'], ['divers', 'Divers']].map(([k, t]) => '<label><input type="checkbox" data-note-rub="' + k + '" checked> ' + t + '</label>').join('') + '</fieldset>'
+    + champ('noteNiveau', 'Importance minimum', '<select id="noteNiveau">' + opt('', 'Toutes') + opt('mod', 'Modéré et plus', true) + opt('high', 'Élevé et plus') + opt('crit', 'Critique seulement') + '</select>')
+    + champ('noteCotation', 'Cotation', '<select id="noteCotation">' + opt('', 'Toutes') + opt('probable', 'Confirmé et Probable') + opt('confirme', 'Confirmé seulement') + '</select>')
+    + champ('noteMax', 'Faits marquants détaillés', '<select id="noteMax">' + opt('5', '5') + opt('8', '8', true) + opt('12', '12') + '</select>')
+    + champ('noteIdentite', 'Identité d\'envoi', '<select id="noteIdentite">' + opt('', 'Aucune (pas de nom)', true) + identites.map((t) => opt(t, t)).join('') + (fonctionnalitePayante() ? opt('__autre', 'Autre nom…') : '') + '</select>'
+      + (fonctionnalitePayante() ? '' : '<small style="color:var(--lg)">Identités d\'envoi : offre payante (Paramètres)</small>'))
+    + champ('noteIdentiteLibre', 'Nom à afficher', '<input type="text" id="noteIdentiteLibre" maxlength="80" placeholder="ex. : Direction sûreté" autocomplete="off" style="min-height:28px;padding:3px 7px">', ' data-note-libre hidden')
+    + '</div>'
+    + '<div id="noteEtat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
+    + '<div class="p1-actions">'
+    + '<button type="button" class="btn-dl" data-note-format="pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>'
+    + '<button type="button" class="btn-dl" data-note-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
+    + '<button type="button" class="btn-dl" data-note-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
+    + '<button type="button" class="btn-dl" data-note-format="texte"><i class="ti ti-share" aria-hidden="true"></i> Message</button>'
+    + '</div>';
+  noteMajChamps();
+  hote.addEventListener('change', (ev) => { if (ev.target.name === 'noteMode' || ev.target.id === 'notePeriode' || ev.target.id === 'noteIdentite') noteMajChamps(); notePlanifier(); });
+  hote.addEventListener('input', (ev) => { if (ev.target.id === 'noteSujet') notePlanifier(); });
+  hote.querySelectorAll('[data-note-format]').forEach((b) => b.addEventListener('click', () => genererNoteRisques(b.getAttribute('data-note-format'), b)));
+  noteMajApercu();
+}
+// PDF de la note, construit comme les rapports habituels (exportPDF) : même
+// moteur _pdfBuilder, même couverture bleu nuit à filet or, même bandeau de
+// chiffres clés, mêmes titres numérotés et même ruban de pied de page.
+// YORO, 18/12/2026 : « ameliore comme les rapport habituels ».
+async function notePdfOctets(NR, note, logo) {
+  await chargerBibliotheque('pdf');
+  if (typeof PDFLib === 'undefined') throw new Error('pdf-lib non chargé — vérifiez la connexion internet');
+  const { PDFDocument, StandardFonts, rgb } = PDFLib;
+  const doc = await PDFDocument.create();
+  doc.setTitle(_pdfSafe(note.titre)); doc.setAuthor(_pdfSafe(note.emetteur)); doc.setCreator('SentiqS');
+  const fontReg = await doc.embedFont(StandardFonts.Helvetica);
+  const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const fontSerif = await doc.embedFont(StandardFonts.TimesRomanBold);
+  const fontItal = await doc.embedFont(StandardFonts.HelveticaOblique);
+  const b = _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb);
+  const W = 595.28, M = 50;
+  const hex = (h) => rgb(parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255);
+  const INK = rgb(0.043, 0.086, 0.129), MUTED = rgb(0.42, 0.46, 0.5), NAVY = rgb(0.051, 0.106, 0.161), BLUE = rgb(0.106, 0.373, 0.659);
+  b.surtitre = NR.SURTITRE + '  ·  ' + note.perimetre.toUpperCase();
+  b.footerPerimetre = note.perimetre;
+  b.footerDate = fmtDateCourteRapport(new Date());
+  b.emetteur = note.emetteur;
+  b.identiteEnvoi = note.signe;
+  if (logo) {
+    try { b.logo = logo.png ? await doc.embedPng(logoMarqueOctets(logo)) : await doc.embedJpg(logoMarqueOctets(logo)); }
+    catch (e) { console.warn('SentiqS — logo illisible pour le PDF de la note'); }
+  }
+  const now = new Date();
+  b.bulletinHeader(note.titreCourt, fmtDateCourteRapport(now) + ' ' + now.toLocaleTimeString(localeRapport(), { hour: '2-digit', minute: '2-digit' }), fmtHeureRapport(now), NR.chapeau(note));
+  b.statsGrid(NR.chiffres(note).map((k) => ({ value: k.val, label: k.lib, color: hex(k.coul) })));
+  // Ligne « étiquette en couleur + texte » qui passe à la ligne.
+  const lignesMixtes = (morceaux, size, largeur) => {
+    // morceaux : [{t, font, color}] ; rend des lignes [[{t, font, color, x}]].
+    const lignes = [[]]; let x = 0;
+    morceaux.forEach((m) => {
+      (_pdfSafe(m.t) + (/\s$/.test(m.t) ? ' ' : '')).split(/(\s+)/).filter((w) => w !== '').forEach((w) => {
+        const lw = m.font.widthOfTextAtSize(w, size);
+        if (x + lw > largeur && x > 0 && /\S/.test(w)) { lignes.push([]); x = 0; }
+        if (x === 0 && !/\S/.test(w)) return;
+        lignes[lignes.length - 1].push({ t: w, font: m.font, color: m.color, x }); x += lw;
+      });
+    });
+    return lignes;
+  };
+  const dessinerMixte = (morceaux, size, x0, largeur) => {
+    lignesMixtes(morceaux, size, largeur).forEach((l) => {
+      b.ensure(size + 5);
+      l.forEach((w) => b.page.drawText(w.t, { x: x0 + w.x, y: b.y, size, font: w.font, color: w.color }));
+      b.y -= size + 4.5;
+    });
+  };
+  const titres = {}; NR.plan(note).forEach((s) => { titres[s.cle] = s.titre; });
+  b.heading(titres.resume);
+  b.box('SYNTHÈSE DE LA PÉRIODE', note.resume);
+  if (note.risques.length) {
+    b.heading(titres.risques);
+    note.risques.forEach((r) => {
+      const larg = W - 2 * M - 14, size = 9.5;
+      const scen = b.wrap(r.scenario, 10.5, fontBold, larg);
+      const effets = lignesMixtes([{ t: 'Effets possibles : ', font: fontBold, color: INK }, { t: r.effets, font: fontReg, color: INK }], size, larg);
+      const leg = b.wrap(NR.legendeRisque(r), 8, fontItal, larg);
+      const h = scen.length * 14 + 18 + effets.length * (size + 4.5) + leg.length * 11 + 6;
+      b.ensure(h + 10);
+      const top = b.y + 9;
+      b.page.drawRectangle({ x: M, y: top - h, width: 3, height: h, color: hex(NR.COUL_IMPACT[r.impact] || '4B5563') });
+      scen.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 10.5, font: fontBold, color: NAVY }); b.y -= 14; });
+      let x = M + 14;
+      [['Probabilité ' + r.probabilite.toLowerCase(), NR.COUL_PROBA[r.probabilite]], ['Impact ' + r.impact.toLowerCase(), NR.COUL_IMPACT[r.impact]]].forEach(([t, c]) => {
+        const tt = _pdfSafe(t), tw = fontBold.widthOfTextAtSize(tt, 7.5) + 10;
+        b.page.drawRectangle({ x, y: b.y - 3, width: tw, height: 12, color: hex(c || '4B5563') });
+        b.page.drawText(tt, { x: x + 5, y: b.y, size: 7.5, font: fontBold, color: rgb(1, 1, 1) });
+        x += tw + 6;
+      });
+      b.y -= 17;
+      effets.forEach((l) => { l.forEach((w) => b.page.drawText(w.t, { x: M + 14 + w.x, y: b.y, size, font: w.font, color: w.color })); b.y -= size + 4.5; });
+      leg.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 8, font: fontItal, color: MUTED }); b.y -= 11; });
+      b.y -= 10;
+    });
+    b.para(note.noteProbabilite, { size: 8, color: MUTED });
+  }
+  if (note.etat.length) {
+    b.heading(titres.etat);
+    ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
+      const l = note.etat.filter((e) => e.statut === st);
+      if (!l.length) return;
+      b.ensure(60);
+      b.catHeading(st, NR.COUL_STATUT[st]);
+      l.forEach((e) => {
+        b.ensure(16);
+        b.page.drawText('–', { x: M, y: b.y, size: 9.5, font: fontReg, color: hex(NR.COUL_STATUT[st]) });
+        dessinerMixte([{ t: e.fait + ' ', font: fontReg, color: INK }, { t: '(' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', font: fontReg, color: MUTED }], 9.5, M + 13, W - 2 * M - 13);
+        b.y -= 2;
+      });
+      b.y -= 6;
+    });
+  }
+  if (note.signaux.length) { b.heading(titres.signaux); note.signaux.forEach((s) => b.bullet(s)); }
+  b.heading(titres.reco);
+  note.recommandations.forEach((r, i) => {
+    b.ensure(16);
+    b.page.drawText(String(i + 1) + '.', { x: M, y: b.y, size: 9.5, font: fontBold, color: BLUE });
+    dessinerMixte([{ t: r, font: fontReg, color: INK }], 9.5, M + 16, W - 2 * M - 16);
+    b.y -= 3;
+  });
+  if (note.marquants.length) {
+    b.heading(titres.marquants);
+    note.marquants.forEach((m) => {
+      const larg = W - 2 * M - 14, size = 9.5;
+      const tit = b.wrap(m.titre, 10.5, fontBold, larg);
+      const meta = b.wrap(NR.metaFait(m), 8, fontReg, larg);
+      const impl = m.implication ? lignesMixtes([{ t: 'Ce que ça implique : ', font: fontBold, color: INK }, { t: m.implication, font: fontReg, color: INK }], size, larg) : [];
+      const surv = m.surveiller ? lignesMixtes([{ t: 'À surveiller : ', font: fontBold, color: INK }, { t: m.surveiller, font: fontReg, color: INK }], size, larg) : [];
+      const src = m.source ? _pdfSafe((m.url ? '' : 'Source : ') + m.source) : '';
+      const h = tit.length * 14 + meta.length * 11 + (impl.length + surv.length) * (size + 4.5) + (src ? 12 : 0) + 6;
+      b.ensure(h + 10);
+      const top = b.y + 9;
+      b.page.drawRectangle({ x: M, y: top - h, width: 3, height: h, color: BLUE });
+      tit.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 10.5, font: fontBold, color: NAVY }); b.y -= 14; });
+      meta.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 8, font: fontReg, color: MUTED }); b.y -= 11; });
+      impl.concat(surv).forEach((l) => { l.forEach((w) => b.page.drawText(w.t, { x: M + 14 + w.x, y: b.y, size, font: w.font, color: w.color })); b.y -= size + 4.5; });
+      if (src) {
+        b.page.drawText(src, { x: M + 14, y: b.y, size: 8, font: fontReg, color: m.url ? BLUE : MUTED });
+        if (m.url) b.addLink(M + 14, b.y - 2, fontReg.widthOfTextAtSize(src, 8), 10, m.url);
+        b.y -= 12;
+      }
+      b.y -= 10;
+    });
+  }
+  if (note.agenda.length) { b.heading(titres.agenda); note.agenda.forEach((a) => b.bullet(a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : ''))); }
+  b.heading(titres.sources);
+  b.para(NR.listeSources(note, 40), { size: 9 });
+  b.para(note.methode, { size: 8, color: MUTED });
+  return doc.save();
+}
+async function genererNoteRisques(format, btn) {
+  if (btn) btn.disabled = true;
+  try {
+    const { NR, note } = await noteConstruire();
+    if (!note.total) throw new Error('aucun fait ne passe ces critères — élargissez la période, le sujet ou le périmètre');
+    const logo = noteLogo(note);
+    if (format === 'pptx') {
+      const PptxGenJS = await chargerBibliotheque('pptx');
+      const blob = await NR.powerpoint(PptxGenJS, note, logo ? { logo: { data: logo.dataUrl, ratio: logo.ratio } } : {}).write({ outputType: 'blob' });
+      dlFile(blob, NR.nomFichier(note, 'pptx'), 'note_risques');
+    } else if (format === 'docx') {
+      const D = await chargerBibliotheque('docx');
+      dlFile(await D.Packer.toBlob(NR.word(D, note, logo ? { logo: { data: logoMarqueOctets(logo), ratio: logo.ratio } } : {})), NR.nomFichier(note, 'docx'), 'note_risques');
+    } else if (format === 'texte') {
+      const t = NR.texte(note, TEXTE_RAPPORT_MAX) + (note.signe ? '\n\n— ' + note.signe : '');
+      if (navigator.share) { try { await navigator.share({ title: note.titre, text: t }); } catch (e) { if (e && e.name === 'AbortError') return; throw e; } }
+      else { await navigator.clipboard.writeText(t); if (typeof _toastRapide === 'function') _toastRapide('Note copiée : collez-la dans WhatsApp, Telegram ou un courriel.', 'ti-copy'); }
+    } else {
+      const octets = await notePdfOctets(NR, note, logo);
+      dlFile(new Blob([octets], { type: 'application/pdf' }), NR.nomFichier(note, 'pdf'), 'note_risques');
+    }
+    noteEtat('Note prête : ' + note.total + ' fait' + (note.total > 1 ? 's' : '') + ', ' + note.risques.length + ' type' + (note.risques.length > 1 ? 's' : '') + ' de risque.');
+  } catch (e) {
+    noteEtat('Note non générée : ' + ((e && e.message) || e), true);
+  } finally { if (btn) btn.disabled = false; }
+}
 // Bulletins quotidiens des 54 pays (web/bulletins/index.json, écrit par le
 // job). Jusqu'au 13/11/2026 seule la Côte d'Ivoire avait le sien ; YORO a
 // demandé que chaque pays ait ses rapports. Les éléments sont créés ici (et
@@ -28781,6 +29149,7 @@ function updateDLCounts(){
   chargerRapportsAuto();
   chargerBulletinsPays();
   if (typeof initComposerP1 === 'function') initComposerP1();
+  if (typeof initComposerNote === 'function') initComposerNote();
   const n=getExportData().length;
   const el=document.getElementById('dlFluxCount');
   if(el){
@@ -29588,6 +29957,9 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
   };
   const b = {
     page: null, y: 0, n: 0, secNum: 0,
+    // surtitre : remplace « RAPPORT OPÉRATIONNEL · périmètre » sur la couverture
+    // (note de risques sûreté).
+    surtitre: '',
     footerPerimetre: '', footerDate: '',
     // identiteEnvoi : l'identite d'envoi qui signe ce document, resolue PAR
     // MODULE par exportPDF (voir identiteEnvoiActuelle(module)) — null tant
@@ -29697,7 +30069,7 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
         b.page.drawImage(b.logo, {x:M+pad, y:ly+pad, width:lw, height:lw * b.logo.height / b.logo.width});
         tx = M + lw + pad*2 + 18;
       }
-      const eyebrow = _pdfSafe(((LANG==='en'?'OPERATIONAL REPORT':'RAPPORT OPÉRATIONNEL')+(b.footerPerimetre?'  ·  '+b.footerPerimetre.toUpperCase():'')));
+      const eyebrow = _pdfSafe(b.surtitre || ((LANG==='en'?'OPERATIONAL REPORT':'RAPPORT OPÉRATIONNEL')+(b.footerPerimetre?'  ·  '+b.footerPerimetre.toUpperCase():'')));
       b.page.drawText(eyebrow, {x:tx, y:H-82, size:8, font:fontBold, color:OR});
       let brandTxt = _pdfSafe(b.emetteur || nomMarqueActuelle());
       let bsize = 30;
