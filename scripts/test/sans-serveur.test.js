@@ -14,7 +14,7 @@ const RACINE = path.join(__dirname, '..', '..');
 
 function scriptsDeLaPage() {
   const s = {};
-  hl.scriptsLocaux(HTML).concat(['js/hors-ligne.js']).forEach((c) => { s[c] = fs.readFileSync(path.join(RACINE, 'web', c), 'utf8'); });
+  hl.scriptsLocaux(HTML).concat(['js/hors-ligne.js', 'js/dico-en.js']).forEach((c) => { s[c] = fs.readFileSync(path.join(RACINE, 'web', c), 'utf8'); });
   return s;
 }
 
@@ -27,6 +27,12 @@ test('le fichier hors ligne recopie chaque script local et pose l\'instantané a
   const iPremier = out.search(/<script(?! data-src="instantane")/);
   assert.ok(iInst > 0 && iInst < out.indexOf('<script data-src="js/noyau.js">'));
   assert.ok(out.indexOf('<script data-src="instantane">') <= iPremier, 'l\'instantané doit précéder tout autre script');
+  // La table anglaise, chargée à la demande sur le site, est embarquée
+  // juste après le moteur de langue (18/12/2026).
+  const iLangue = out.indexOf('<script data-src="js/langue.js">');
+  const iTable = out.indexOf('<script data-src="js/dico-en.js">');
+  assert.ok(iLangue > 0 && iTable > iLangue, 'table anglaise absente du fichier hors ligne ou avant le moteur');
+  assert.ok(iTable < out.indexOf("SentiqLangue.lireChoix() === 'en' && !SentiqLangue.tableEn"), 'la table doit précéder le test qui la demanderait');
   // Un titre ne referme jamais le script de l'instantané.
   assert.ok(!out.slice(iInst, out.indexOf('</script>', iInst)).includes('<'), 'chevron non échappé dans l\'instantané');
   // Le point d'insertion est dans <head>, pas dans une chaîne d'un script recopié.

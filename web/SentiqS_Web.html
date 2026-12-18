@@ -106,7 +106,14 @@ try {
      AVANT l'analyse du <body> : en anglais, le texte statique se traduit au
      fil de l'analyse, sans flash de francais. -->
 <script src="js/langue.js"></script>
-<script src="js/dico-en.js"></script>
+<!-- La table anglaise (js/dico-en.js, 154 Ko) ne se charge d'office que si
+     l'anglais est memorise (18/12/2026) : ecrite ici, elle s'execute avant
+     la ligne suivante, sans flash de francais. Sinon setLang('en') la
+     demande a SentiqLangue.chargerTable. Le fichier hors ligne l'embarque
+     deja (tableEn vrai) : rien n'est alors redemande. -->
+<script>
+(function () { var f = 'js/dico-en.js'; try { if (SentiqLangue.lireChoix() === 'en' && !SentiqLangue.tableEn) document.write('<script src="' + f + '"><\/script>'); } catch (e) {} })();
+</script>
 <script>
 try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttribute('lang', 'en'); SentiqLangue.activer('en'); } } catch (e) {}
 </script>
@@ -7040,6 +7047,9 @@ function setLang(lang) {
   if (typeof SentiqLangue !== 'undefined') {
     SentiqLangue.memoriser(LANG);
     SentiqLangue.activer(LANG, { ignorer: estContenuSource });
+    // Table anglaise absente (visiteur venu en francais) : elle se charge
+    // maintenant et le document se retraduit a son arrivee.
+    if (LANG === 'en' && !SentiqLangue.tableEn && SentiqLangue.chargerTable) SentiqLangue.chargerTable('js/dico-en.js');
   }
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
   document.querySelectorAll('.lang-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG ? 'true' : 'false'));

@@ -1248,4 +1248,6 @@
     [/\((?:estimé|estime)\)/g, '(estimated)'],
     [/\(Aujourd'hui (\d)/g, '(Today $1'],
   ]);
+  // Présence de la table, lue par SentiqLangue.chargerTable et par la page.
+  SentiqLangue.tableEn = true;
 })();

@@ -77,18 +77,27 @@
   // l'ancien lien jsDelivr reste reconnu pour une page plus ancienne.
   var RE_LIEN_ICONES = /<link\s+rel="stylesheet"\s+href="((?:https:\/\/cdn\.jsdelivr\.net\/npm\/@tabler\/icons-webfont@[^"]+|css\/icones)\.css)"\s*\/?>/;
 
+  var TABLE_EN = 'js/dico-en.js';
   function construire(html, scripts, instantane, opts) {
     opts = opts || {};
     if (typeof html !== 'string' || html.indexOf('<head') < 0) throw new Error('page illisible');
     var propre = scripts['js/hors-ligne.js'];
     if (!propre) throw new Error('js/hors-ligne.js manquant');
-    var manquants = scriptsLocaux(html).filter(function (s) { return typeof scripts[s] !== 'string'; });
+    var locaux = scriptsLocaux(html);
+    var avecTableEn = locaux.indexOf(TABLE_EN) < 0;
+    var manquants = locaux.filter(function (s) { return typeof scripts[s] !== 'string'; });
     if (manquants.length) throw new Error('scripts manquants : ' + manquants.join(', '));
     var inline = function (morceau) {
       return morceau.replace(RE_SCRIPT_LOCAL, function (_, src) {
         // hors-ligne.js est déjà en tête : inutile de l'exécuter deux fois.
         if (src === 'js/hors-ligne.js') return '<!-- ' + src + ' : en tête -->';
-        return '<script data-src="' + src + '">' + echapperScript(scripts[src]) + '\n</script>';
+        var bloc = '<script data-src="' + src + '">' + echapperScript(scripts[src]) + '\n</script>';
+        // Table anglaise chargée à la demande par la page (18/12/2026) : le
+        // fichier autonome n'a pas de serveur où la demander, il l'embarque
+        // juste après le moteur de langue.
+        if (src === 'js/langue.js' && typeof scripts[TABLE_EN] === 'string' && avecTableEn)
+          bloc += '\n<script data-src="' + TABLE_EN + '">' + echapperScript(scripts[TABLE_EN]) + '\n</script>';
+        return bloc;
       });
     };
     var tete = '<script data-src="instantane">window.SENTIQ_HORS_LIGNE=' + jsonDansScript(instantane) + ';</script>\n'
@@ -238,6 +247,7 @@
     return lire(page).then(function (html) {
       var aLire = scriptsLocaux(html);
       if (aLire.indexOf('js/hors-ligne.js') < 0) aLire.push('js/hors-ligne.js');
+      if (html.indexOf(TABLE_EN) >= 0 && aLire.indexOf(TABLE_EN) < 0) aLire.push(TABLE_EN);
       var scripts = {};
       var donnees = FICHIERS_DONNEES.map(function (c) {
         return lire(c, true).then(function (j) { instantane.fichiers[c] = j; }, function () { /* absent : la page s'en passe */ });
