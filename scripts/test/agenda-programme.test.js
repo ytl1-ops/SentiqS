@@ -245,3 +245,8 @@ test('le temps se lit près de la date : le marqueur le plus proche l’emporte'
   assert.strictEqual(date('Commune urbaine de Toliara - Une cérémonie d’investiture du PDS',
     'Le PDS de la commune urbaine de Toliara sera investi officiellement samedi prochain.', VEN), '2026-12-19');
 });
+
+test('« le premier salon méditerranéen du livre … ouvre ses portes » entre à l’agenda', () => {
+  const agenda = monterDetection();
+  assert.strictEqual(agenda('Sfax : le premier salon méditerranéen du livre et de l’édition ouvre ses portes [Vidéo]', ''), true);
+});
