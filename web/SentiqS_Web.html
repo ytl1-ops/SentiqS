@@ -29102,7 +29102,7 @@ async function notePdfOctets(NR, note, logo) {
     lignesMixtes(morceaux, size, largeur).forEach((l) => {
       b.ensure(size + 5);
       l.forEach((w) => b.page.drawText(w.t, { x: x0 + w.x, y: b.y, size, font: w.font, color: w.color }));
-      b.y -= size + 4.5;
+      b.y -= size + 3.5;
     });
   };
   const titres = {}; NR.plan(note).forEach((s) => { titres[s.cle] = s.titre; });
@@ -29115,22 +29115,27 @@ async function notePdfOctets(NR, note, logo) {
       const scen = b.wrap(r.scenario, 10.5, fontBold, larg);
       const effets = lignesMixtes([{ t: 'Effets possibles : ', font: fontBold, color: INK }, { t: r.effets, font: fontReg, color: INK }], size, larg);
       const leg = b.wrap(NR.legendeRisque(r), 8, fontItal, larg);
-      const h = scen.length * 14 + 18 + effets.length * (size + 4.5) + leg.length * 11 + 6;
+      const badges = [['Probabilité ' + r.probabilite.toLowerCase(), NR.COUL_PROBA[r.probabilite]], ['Impact ' + r.impact.toLowerCase(), NR.COUL_IMPACT[r.impact]]]
+        .map(([t, c]) => ({ t: _pdfSafe(t), c, w: fontBold.widthOfTextAtSize(_pdfSafe(t), 7.5) + 10 }));
+      const largBadges = badges.reduce((a, x) => a + x.w + 6, 0);
+      // Les étiquettes se placent au bout du titre s'il reste la place : une
+      // ligne de gagnée par risque (YORO, 18/12 : moins de place vide).
+      const surTitre = scen.length === 1 && fontBold.widthOfTextAtSize(scen[0], 10.5) + 12 + largBadges <= larg;
+      const h = scen.length * 14 + (surTitre ? 4 : 17) + effets.length * (size + 3.5) + leg.length * 10 + 4;
       b.ensure(h + 10);
       const top = b.y + 9;
       b.page.drawRectangle({ x: M, y: top - h, width: 3, height: h, color: hex(NR.COUL_IMPACT[r.impact] || '4B5563') });
-      scen.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 10.5, font: fontBold, color: NAVY }); b.y -= 14; });
       let x = M + 14;
-      [['Probabilité ' + r.probabilite.toLowerCase(), NR.COUL_PROBA[r.probabilite]], ['Impact ' + r.impact.toLowerCase(), NR.COUL_IMPACT[r.impact]]].forEach(([t, c]) => {
-        const tt = _pdfSafe(t), tw = fontBold.widthOfTextAtSize(tt, 7.5) + 10;
-        b.page.drawRectangle({ x, y: b.y - 3, width: tw, height: 12, color: hex(c || '4B5563') });
-        b.page.drawText(tt, { x: x + 5, y: b.y, size: 7.5, font: fontBold, color: rgb(1, 1, 1) });
-        x += tw + 6;
+      scen.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 10.5, font: fontBold, color: NAVY }); if (surTitre) x = M + 14 + fontBold.widthOfTextAtSize(l, 10.5) + 12; else b.y -= 14; });
+      badges.forEach((bd) => {
+        b.page.drawRectangle({ x, y: b.y - 2.5, width: bd.w, height: 11.5, color: hex(bd.c || '4B5563') });
+        b.page.drawText(bd.t, { x: x + 5, y: b.y, size: 7.5, font: fontBold, color: rgb(1, 1, 1) });
+        x += bd.w + 6;
       });
-      b.y -= 17;
-      effets.forEach((l) => { l.forEach((w) => b.page.drawText(w.t, { x: M + 14 + w.x, y: b.y, size, font: w.font, color: w.color })); b.y -= size + 4.5; });
-      leg.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 8, font: fontItal, color: MUTED }); b.y -= 11; });
-      b.y -= 10;
+      b.y -= surTitre ? 14 : 16;
+      effets.forEach((l) => { l.forEach((w) => b.page.drawText(w.t, { x: M + 14 + w.x, y: b.y, size, font: w.font, color: w.color })); b.y -= size + 3.5; });
+      leg.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 8, font: fontItal, color: MUTED }); b.y -= 10; });
+      b.y -= 6;
     });
     b.para(note.noteProbabilite, { size: 8, color: MUTED });
   }
@@ -29139,7 +29144,7 @@ async function notePdfOctets(NR, note, logo) {
     ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
       const l = note.etat.filter((e) => e.statut === st);
       if (!l.length) return;
-      b.ensure(60);
+      b.ensure(44);
       b.catHeading(st, NR.COUL_STATUT[st]);
       l.forEach((e) => {
         b.ensure(16);
@@ -29159,6 +29164,7 @@ async function notePdfOctets(NR, note, logo) {
     b.y -= 3;
   });
   if (note.marquants.length) {
+    b.ensure(150);
     b.heading(titres.marquants);
     note.marquants.forEach((m) => {
       const larg = W - 2 * M - 14, size = 9.5;
@@ -29167,19 +29173,19 @@ async function notePdfOctets(NR, note, logo) {
       const impl = m.implication ? lignesMixtes([{ t: 'Ce que ça implique : ', font: fontBold, color: INK }, { t: m.implication, font: fontReg, color: INK }], size, larg) : [];
       const surv = m.surveiller ? lignesMixtes([{ t: 'À surveiller : ', font: fontBold, color: INK }, { t: m.surveiller, font: fontReg, color: INK }], size, larg) : [];
       const src = m.source ? _pdfSafe((m.url ? '' : 'Source : ') + m.source) : '';
-      const h = tit.length * 14 + meta.length * 11 + (impl.length + surv.length) * (size + 4.5) + (src ? 12 : 0) + 6;
+      const h = tit.length * 13.5 + meta.length * 10.5 + (impl.length + surv.length) * (size + 3.5) + (src ? 11 : 0) + 5;
       b.ensure(h + 10);
       const top = b.y + 9;
       b.page.drawRectangle({ x: M, y: top - h, width: 3, height: h, color: BLUE });
-      tit.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 10.5, font: fontBold, color: NAVY }); b.y -= 14; });
-      meta.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 8, font: fontReg, color: MUTED }); b.y -= 11; });
-      impl.concat(surv).forEach((l) => { l.forEach((w) => b.page.drawText(w.t, { x: M + 14 + w.x, y: b.y, size, font: w.font, color: w.color })); b.y -= size + 4.5; });
+      tit.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 10.5, font: fontBold, color: NAVY }); b.y -= 13.5; });
+      meta.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 8, font: fontReg, color: MUTED }); b.y -= 10.5; });
+      impl.concat(surv).forEach((l) => { l.forEach((w) => b.page.drawText(w.t, { x: M + 14 + w.x, y: b.y, size, font: w.font, color: w.color })); b.y -= size + 3.5; });
       if (src) {
         b.page.drawText(src, { x: M + 14, y: b.y, size: 8, font: fontReg, color: m.url ? BLUE : MUTED });
         if (m.url) b.addLink(M + 14, b.y - 2, fontReg.widthOfTextAtSize(src, 8), 10, m.url);
-        b.y -= 12;
+        b.y -= 11;
       }
-      b.y -= 10;
+      b.y -= 6;
     });
   }
   if (note.agenda.length) { b.heading(titres.agenda); note.agenda.forEach((a) => b.bullet(a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : ''))); }
@@ -30113,9 +30119,12 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
         b.page.drawText(mid, {x:(W-mw)/2, y:midY-3, size:7.5, font:fontReg, color:rgb(0.78,0.83,0.9)});
       }
       b.page.drawText('Page '+b.n, {x:W-M-38, y:midY-3, size:7.5, font:fontBold, color:rgb(1,1,1)});
-      b.y = H - M;
+      // Marges resserrées (YORO, 18/12/2026 : « trop de place vide, regroupe
+      // pour réduire le nombre de pages ») : 40 pt en haut, le texte descend
+      // jusqu'à 14 pt au-dessus du ruban de pied (26 pt).
+      b.y = H - 40;
     },
-    ensure(h) { if (b.y - h < M + 30) b.newPage(); },
+    ensure(h) { if (b.y - h < 40) b.newPage(); },
     // Annotation Link cliquable (recette bas-niveau pdf-lib, qui n'expose pas
     // de methode "addLink" de haut niveau) : Rect en coordonnees PDF (origine
     // bas-gauche, comme drawText), action URI. Ajoutee a la page COURANTE —
@@ -30298,7 +30307,9 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
       });
     },
     heading(text) {
-      b.ensure(50);
+      // Le titre de section et au moins deux lignes de son contenu tiennent
+      // ensemble : pas de titre seul en bas de page.
+      b.ensure(64);
       b.secNum++;
       const num = _toRoman(b.secNum), badge = 22;
       b.page.drawRectangle({x:M,y:b.y-badge+7,width:badge,height:badge,color:NAVY});
@@ -30308,8 +30319,8 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
       b.page.drawText(ttxt, {x:titleX,y:b.y-14,size:14,font:fontBold,color:NAVY});
       const tw = fontBold.widthOfTextAtSize(ttxt, 14);
       b.page.drawLine({start:{x:titleX,y:b.y-19},end:{x:titleX+tw,y:b.y-19},thickness:1.2,color:BLUE});
-      b.page.drawLine({start:{x:M,y:b.y-31},end:{x:W-M,y:b.y-31},thickness:0.6,color:LINE});
-      b.y -= 46;
+      b.page.drawLine({start:{x:M,y:b.y-29},end:{x:W-M,y:b.y-29},thickness:0.6,color:LINE});
+      b.y -= 41;
     },
     sub(text, color) {
       // Place pour le titre ET le debut de la carte qui le suit : un titre de pays

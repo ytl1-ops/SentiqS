@@ -445,15 +445,15 @@
   function word(D, n, o) {
     o = o || {};
     const T = (t, x) => new D.TextRun(Object.assign({ text: String(t == null ? '' : t), font: SANS }, x || {}));
-    const P = (enfants, x) => new D.Paragraph(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], spacing: { after: 100 } }, x || {}));
+    const P = (enfants, x) => new D.Paragraph(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], spacing: { after: 60 } }, x || {}));
     const AUCUN = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
     const SANS_BORD = { top: AUCUN, bottom: AUCUN, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: AUCUN };
-    const cell = (enfants, x) => new D.TableCell(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], margins: { top: 60, bottom: 60, left: 100, right: 100 } }, x || {}));
+    const cell = (enfants, x) => new D.TableCell(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], margins: { top: 40, bottom: 40, left: 90, right: 90 } }, x || {}));
     const sections = plan(n);
     const H = (cle) => {
       const s = sections.find((y) => y.cle === cle);
-      return new D.Paragraph({ keepNext: true, spacing: { before: 320, after: 140 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET, space: 4 } },
-        children: [T(' ' + s.num + ' ', { bold: true, color: 'FFFFFF', size: 22, shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' } }), T('   ' + s.titre, { bold: true, color: NAVY, size: 28 })] });
+      return new D.Paragraph({ keepNext: true, spacing: { before: 220, after: 100 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET, space: 4 } },
+        children: [T(' ' + s.num + ' ', { bold: true, color: 'FFFFFF', size: 22, shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' } }), T('   ' + s.titre, { bold: true, color: NAVY, size: 26 })] });
     };
     const corps = [];
     // Bandeau méta, puis couverture bleu nuit à filet or (logo à gauche).
@@ -513,7 +513,7 @@
       corps.push(H('marquants'));
       const bordFait = { left: { style: D.BorderStyle.SINGLE, size: 18, color: BLEU, space: 8 } };
       n.marquants.forEach((m) => {
-        corps.push(P(T(m.titre, { bold: true, color: NAVY, size: 21 }), { keepNext: true, spacing: { before: 140, after: 30 }, border: bordFait }));
+        corps.push(P(T(m.titre, { bold: true, color: NAVY, size: 21 }), { keepNext: true, spacing: { before: 100, after: 20 }, border: bordFait }));
         corps.push(P(T(metaFait(m), { color: GRIS, size: 16 }), { keepNext: true, spacing: { after: 30 }, border: bordFait }));
         if (m.implication) corps.push(P([T('Ce que ça implique : ', { bold: true, size: 19 }), T(m.implication, { size: 19 })], { spacing: { after: 30 }, border: bordFait }));
         if (m.surveiller) corps.push(P([T('À surveiller : ', { bold: true, size: 19 }), T(m.surveiller, { size: 19 })], { spacing: { after: 30 }, border: bordFait }));
@@ -535,7 +535,7 @@
       creator: n.emetteur, title: n.titre,
       styles: { default: { document: { run: { font: SANS } } } },
       sections: [{
-        properties: { page: { margin: { top: 900, bottom: 900, left: 1000, right: 1000, footer: 300 } } },
+        properties: { page: { margin: { top: 720, bottom: 760, left: 850, right: 850, footer: 280 } } },
         footers: { default: new D.Footer({ children: [pied] }) },
         children: corps,
       }],
@@ -599,51 +599,92 @@
     c.addShape(FORME('rect'), { x: 0, y: 7.12, w: W, h: 0.06, fill: { color: OR }, line: { color: OR } });
     num++;
 
-    puces(diapo('resume'), n.resume.map((p) => ({ text: p, options: { breakLine: true, paraSpaceAfter: 10 } })), { fontSize: 17 });
+    // Diapos regroupées (YORO, 18/12/2026 : « trop de place vide, regroupe
+    // pour réduire le nombre de pages ») : deux sections courtes partagent une
+    // diapo, chacune avec son numéro ; quatre faits marquants par diapo.
+    const sousTitre = (s, cle, x, y, w) => {
+      const z = sections.find((v) => v.cle === cle);
+      s.addShape(FORME('rect'), { x, y: y + 0.04, w: 0.46, h: 0.34, fill: { color: NAVY }, line: { color: NAVY } });
+      s.addText(z.num, { x, y: y + 0.04, w: 0.46, h: 0.34, margin: 0, fontSize: 10.5, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fontFace: SANS });
+      s.addText(z.titre, { x: x + 0.56, y, w: w - 0.56, h: 0.42, fontSize: 16, bold: true, color: ENCRE, fontFace: SERIF, fit: 'shrink' });
+    };
+    const L2 = (W - 2 * M - 0.4) / 2;
 
-    if (n.risques.length) {
-      const s = diapo('risques');
-      const ent = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: NAVY } } }));
-      const rows = [ent].concat(n.risques.slice(0, 6).map((r) => [
-        { text: r.scenario + '\n(' + pluriel(r.n, 'fait', 'faits') + (r.nConfirmes ? ', ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + ')', options: { bold: true } },
-        { text: r.probabilite, options: { bold: true, color: COUL_PROBA[r.probabilite] } },
-        { text: r.impact, options: { bold: true, color: COUL_IMPACT[r.impact] } },
-        { text: r.effets },
-      ]));
-      s.addTable(rows, { x: M, y: 1.25, w: W - 2 * M, colW: [3.6, 1.5, 1.5, W - 2 * M - 6.6], fontSize: 11, fontFace: SANS, color: ENCRE, border: { type: 'solid', pt: 0.5, color: FILET }, valign: 'top', autoPage: false });
-      s.addText(n.noteProbabilite, { x: M, y: 6.6, w: W - 2 * M, h: 0.45, fontSize: 10, italic: true, color: GRIS, fontFace: SANS });
+    // II. L'essentiel en tête, puis les risques classés sur la même diapo.
+    {
+      const s = diapo('resume');
+      const hRes = n.risques.length ? 1.7 : 5.7;
+      puces(s, n.resume.map((p) => ({ text: p, options: { breakLine: true, paraSpaceAfter: 4 } })), { h: hRes, fontSize: n.risques.length ? 13 : 17 });
+      if (n.risques.length) {
+        sousTitre(s, 'risques', M, 3.05, W - 2 * M);
+        const ent = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: NAVY } } }));
+        const rows = [ent].concat(n.risques.slice(0, 6).map((r) => [
+          { text: r.scenario + ' (' + pluriel(r.n, 'fait', 'faits') + (r.nConfirmes ? ', ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + ')', options: { bold: true } },
+          { text: r.probabilite, options: { bold: true, color: COUL_PROBA[r.probabilite] } },
+          { text: r.impact, options: { bold: true, color: COUL_IMPACT[r.impact] } },
+          { text: r.effets },
+        ]));
+        s.addTable(rows, { x: M, y: 3.5, w: W - 2 * M, colW: [3.6, 1.2, 1.2, W - 2 * M - 6], fontSize: 9.5, fontFace: SANS, color: ENCRE, border: { type: 'solid', pt: 0.5, color: FILET }, valign: 'top', margin: 0.04, autoPage: false });
+        s.addText(n.noteProbabilite, { x: M, y: 6.72, w: W - 2 * M, h: 0.38, fontSize: 8, italic: true, color: GRIS, fontFace: SANS });
+      }
     }
-    if (n.etat.length) {
-      puces(diapo('etat'), n.etat.slice(0, 8).reduce((acc, e) => acc.concat([
-        { text: e.statut + ' : ', options: { bold: true, color: COUL_STATUT[e.statut], bullet: true } },
-        { text: e.fait, options: {} },
-        { text: ' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', options: { color: GRIS, fontSize: 12, breakLine: true } },
-      ]), []), { fontSize: 14 });
+    // Ce qui est confirmé (à gauche) et signaux faibles (à droite).
+    const lignesEtat = n.etat.slice(0, 8).reduce((acc, e) => acc.concat([
+      { text: e.statut + ' : ', options: { bold: true, color: COUL_STATUT[e.statut], bullet: true } },
+      { text: e.fait, options: {} },
+      { text: ' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', options: { color: GRIS, fontSize: 10, breakLine: true } },
+    ]), []);
+    if (n.etat.length && n.signaux.length) {
+      const s = diapo('etat');
+      puces(s, lignesEtat, { w: L2, fontSize: 12, paraSpaceAfter: 4 });
+      sousTitre(s, 'signaux', M + L2 + 0.4, 1.2, L2);
+      puces(s, n.signaux.slice(0, 8), { x: M + L2 + 0.4, y: 1.7, w: L2, h: 5.25, fontSize: 12, paraSpaceAfter: 4 });
+    } else if (n.etat.length) puces(diapo('etat'), lignesEtat, { fontSize: 14 });
+    else if (n.signaux.length) puces(diapo('signaux'), n.signaux.slice(0, 8), { fontSize: 15 });
+    // Recommandations, avec « À venir » à droite quand l'agenda a des dates.
+    {
+      const s = diapo('reco');
+      const reco = n.recommandations.map((r) => ({ text: r, options: { bullet: { type: 'number' }, breakLine: true } }));
+      if (n.agenda.length) {
+        puces(s, reco, { w: L2 + 1.2, fontSize: 12, paraSpaceAfter: 4 });
+        const xa = M + L2 + 1.6, wa = W - M - xa;
+        sousTitre(s, 'agenda', xa, 1.2, wa);
+        puces(s, n.agenda.map((a) => a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : '')), { x: xa, y: 1.7, w: wa, h: 5.25, fontSize: 11, paraSpaceAfter: 3 });
+      } else puces(s, reco, { fontSize: 15, paraSpaceAfter: 6 });
     }
-    if (n.signaux.length) puces(diapo('signaux'), n.signaux.slice(0, 8), { fontSize: 15 });
-    puces(diapo('reco'), n.recommandations.map((r) => ({ text: r, options: { bullet: { type: 'number' }, breakLine: true } })), { fontSize: 14 });
-    // Faits marquants : deux par diapo, pour rester lisible.
-    const nbM = Math.min(n.marquants.length, 6);
-    for (let i = 0; i < nbM; i += 2) {
-      const s = diapo('marquants', nbM > 2 ? ' (' + (i / 2 + 1) + '/' + Math.ceil(nbM / 2) + ')' : '');
-      n.marquants.slice(i, i + 2).forEach((m, j) => {
-        const y = 1.25 + j * 2.9;
-        s.addShape(FORME('rect'), { x: M, y, w: 0.05, h: 2.7, fill: { color: BLEU }, line: { color: BLEU } });
+    // Faits marquants : quatre par diapo.
+    const nbM = Math.min(n.marquants.length, 6), PAR = 4, HB = 1.36;
+    let derniere = null, placeLibre = 0;
+    for (let i = 0; i < nbM; i += PAR) {
+      const s = diapo('marquants', nbM > PAR ? ' (' + (i / PAR + 1) + '/' + Math.ceil(nbM / PAR) + ')' : '');
+      const lot = n.marquants.slice(i, Math.min(i + PAR, nbM));
+      lot.forEach((m, j) => {
+        const y = 1.22 + j * (HB + 0.08);
+        s.addShape(FORME('rect'), { x: M, y, w: 0.05, h: HB, fill: { color: BLEU }, line: { color: BLEU } });
         s.addText([
-          { text: m.titre, options: { bold: true, color: NAVY, fontSize: 15, breakLine: true } },
-          { text: metaFait(m), options: { color: GRIS, fontSize: 11, breakLine: true } },
-          m.implication ? { text: 'Ce que ça implique : ', options: { bold: true, fontSize: 12 } } : null,
-          m.implication ? { text: m.implication, options: { fontSize: 12, breakLine: true } } : null,
-          m.surveiller ? { text: 'À surveiller : ', options: { bold: true, fontSize: 12 } } : null,
-          m.surveiller ? { text: m.surveiller, options: { fontSize: 12, breakLine: true } } : null,
-          m.url ? { text: m.source || 'Source', options: { fontSize: 11, color: BLEU, hyperlink: { url: m.url } } } : (m.source ? { text: 'Source : ' + m.source, options: { fontSize: 11, color: GRIS } } : null),
-        ].filter(Boolean), { x: M + 0.2, y, w: W - 2 * M - 0.2, h: 2.7, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 4 });
+          { text: m.titre, options: { bold: true, color: NAVY, fontSize: 12.5, breakLine: true } },
+          { text: metaFait(m), options: { color: GRIS, fontSize: 9.5, breakLine: true } },
+          m.implication ? { text: 'Ce que ça implique : ', options: { bold: true, fontSize: 10.5 } } : null,
+          m.implication ? { text: m.implication, options: { fontSize: 10.5, breakLine: true } } : null,
+          m.surveiller ? { text: 'À surveiller : ', options: { bold: true, fontSize: 10.5 } } : null,
+          m.surveiller ? { text: m.surveiller, options: { fontSize: 10.5, breakLine: true } } : null,
+          m.url ? { text: m.source || 'Source', options: { fontSize: 9.5, color: BLEU, hyperlink: { url: m.url } } } : (m.source ? { text: 'Source : ' + m.source, options: { fontSize: 9.5, color: GRIS } } : null),
+        ].filter(Boolean), { x: M + 0.2, y, w: W - 2 * M - 0.2, h: HB, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 3 });
       });
+      derniere = s; placeLibre = PAR - lot.length;
     }
-    if (n.agenda.length) puces(diapo('agenda'), n.agenda.map((a) => a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : '')), { fontSize: 15 });
-    const s = diapo('sources');
-    s.addText(listeSources(n, 30), { x: M, y: 1.25, w: W - 2 * M, h: 3.8, fontSize: 13, color: ENCRE, valign: 'top', fontFace: SANS, fit: 'shrink' });
-    s.addText(n.methode, { x: M, y: 5.25, w: W - 2 * M, h: 1.4, fontSize: 12, italic: true, color: GRIS, valign: 'top', fontFace: SANS });
+    // Sources et méthode : sous le dernier fait marquant s'il reste une place,
+    // sinon sur une diapo à part.
+    if (derniere && placeLibre >= 1) {
+      const y0 = 1.22 + (PAR - placeLibre) * (HB + 0.08) + 0.1;
+      sousTitre(derniere, 'sources', M, y0, W - 2 * M);
+      derniere.addText(listeSources(n, 30), { x: M, y: y0 + 0.5, w: W - 2 * M, h: 6.95 - y0 - 1.15, fontSize: 10, color: ENCRE, valign: 'top', fontFace: SANS, fit: 'shrink' });
+      derniere.addText(n.methode, { x: M, y: 6.4, w: W - 2 * M, h: 0.6, fontSize: 9, italic: true, color: GRIS, valign: 'top', fontFace: SANS, fit: 'shrink' });
+    } else {
+      const s = diapo('sources');
+      s.addText(listeSources(n, 30), { x: M, y: 1.25, w: W - 2 * M, h: 3.8, fontSize: 13, color: ENCRE, valign: 'top', fontFace: SANS, fit: 'shrink' });
+      s.addText(n.methode, { x: M, y: 5.25, w: W - 2 * M, h: 1.4, fontSize: 12, italic: true, color: GRIS, valign: 'top', fontFace: SANS });
+    }
     return pptx;
   }
 
