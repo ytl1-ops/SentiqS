@@ -53,7 +53,13 @@ const FIGER = () => {
 (async () => {
   // Le cache vit sur Firestore seul depuis le 15/11/2026 (Supabase retiré).
   let ligne = null;
-  try {
+  // APERCU_CACHE_FICHIER : un cache déjà lu (JSON { articles, meta.updated_at }),
+  // pour refaire les captures du Store hors d'Actions, sans compte de service.
+  if (process.env.APERCU_CACHE_FICHIER) {
+    const c = JSON.parse(fs.readFileSync(process.env.APERCU_CACHE_FICHIER, 'utf8'));
+    if (c && Array.isArray(c.articles) && c.articles.length) ligne = { articles: c.articles, updated_at: (c.meta && c.meta.updated_at) || c.date || null };
+  }
+  if (!ligne) try {
     const cfgSrc = fs.readFileSync(path.join(RACINE, 'js', 'firebase-config.js'), 'utf8');
     const cfg = { projectId: (cfgSrc.match(/projectId:\s*'([^']+)'/) || [])[1], apiKey: (cfgSrc.match(/apiKey:\s*'([^']+)'/) || [])[1] };
     // Lecture réservée aux comptes depuis le 13/11/2026 : avec le compte de
@@ -162,7 +168,10 @@ const FIGER = () => {
     const dossier = path.join(OUT, 'play-store');
     fs.mkdirSync(dossier, { recursive: true });
     let i = 0;
-    for (const vue of ['flux', 'dashboard', 'alertes', 'analyse']) {
+    // Le Flux n'est plus pris (18/12/2026) : ses premières actus nomment des
+    // victimes réelles, qu'une fiche commerciale n'a pas à montrer. La note de
+    // risques (vue Rapports) prend sa place.
+    for (const vue of ['dashboard', 'alertes', 'analyse', 'rapports']) {
       await page.evaluate(({ v, arts }) => {
         // Le Store montre l'appli en français : seulement les actus déjà en
         // français, la capture ne traduisant pas.
@@ -172,6 +181,14 @@ const FIGER = () => {
         window.scrollTo(0, 0);
       }, { v: vue, arts: articles });
       await page.waitForTimeout(6000);
+      if (vue === 'rapports') {
+        await page.evaluate(async () => {
+          try { if (typeof initComposerNote === 'function') await initComposerNote(); } catch (_) {}
+          const n = document.getElementById('rpNote');
+          if (n) window.scrollTo(0, n.getBoundingClientRect().top + window.scrollY - 70);
+        });
+        await page.waitForTimeout(1500);
+      }
       await page.screenshot({ path: path.join(dossier, (++i) + '-' + vue + '.png') });
     }
     await ctx.close();
