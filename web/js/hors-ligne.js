@@ -73,7 +73,9 @@
   // Police d'icônes (Tabler, chargée depuis jsDelivr) : sans elle, hors
   // réseau, les boutons d'icône du téléphone sont des cases vides. Le
   // générateur la recopie en data URL ; la CSP du fichier l'autorise.
-  var RE_LIEN_ICONES = /<link\s+rel="stylesheet"\s+href="(https:\/\/cdn\.jsdelivr\.net\/npm\/@tabler\/icons-webfont@[^"]+\.css)"\s*\/?>/;
+  // Depuis le 18/12/2026, la feuille est servie avec la page (css/icones.css) ;
+  // l'ancien lien jsDelivr reste reconnu pour une page plus ancienne.
+  var RE_LIEN_ICONES = /<link\s+rel="stylesheet"\s+href="((?:https:\/\/cdn\.jsdelivr\.net\/npm\/@tabler\/icons-webfont@[^"]+|css\/icones)\.css)"\s*\/?>/;
 
   function construire(html, scripts, instantane, opts) {
     opts = opts || {};
@@ -255,8 +257,9 @@
   function iconesEnLigne(win, html) {
     var m = RE_LIEN_ICONES.exec(html);
     if (!m) return Promise.reject(new Error('pas de police d\'icônes'));
-    var base = m[1].replace(/[^/]+$/, '');
-    return win.fetch(m[1]).then(function (r) { if (!r.ok) throw new Error('css ' + r.status); return r.text(); }).then(function (css) {
+    var href = new URL(m[1], (win.location && win.location.href) || 'https://sentiqs.invalid/').href;
+    var base = href.replace(/[^/]+$/, '');
+    return win.fetch(href).then(function (r) { if (!r.ok) throw new Error('css ' + r.status); return r.text(); }).then(function (css) {
       var w = /url\(["']?([^"')]+\.woff2)(\?[^"')]*)?["']?\)/.exec(css);
       if (!w) throw new Error('woff2 introuvable');
       return win.fetch(new URL(w[1], base).href).then(function (r) { if (!r.ok) throw new Error('woff2 ' + r.status); return r.arrayBuffer(); }).then(function (buf) {

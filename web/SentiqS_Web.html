@@ -136,7 +136,11 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
 <link rel="preconnect" href="https://cdn.jsdelivr.net/">
 <link rel="preconnect" href="https://api.rss2json.com/">
 <link rel="preconnect" href="https://api.allorigins.win/">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/dist/tabler-icons.min.css">
+<!-- Icônes (18/12/2026) : sous-ensemble des icônes Tabler réellement utilisées,
+     servi avec la page (7 Ko de CSS et 33 Ko de police au lieu de 220 Ko et
+     816 Ko depuis jsDelivr) : plus léger sur mobile, et plus de case vide
+     quand le CDN ne répond pas. -->
+<link rel="stylesheet" href="css/icones.css">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
 <!-- Polices chargées sans bloquer le premier affichage (09/12/2026) : la
@@ -3119,7 +3123,7 @@ html.force-mobile .kpi-tile .kpi-s{display:none}
 html.force-mobile .une-tit{font-size:14px}
 /* Résumé court sous le titre (18/12/2026) */
 .une-sum{margin:0;font-size:13.5px;line-height:1.45;color:var(--t2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.vm-sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex-basis:100%;font-size:13px;line-height:1.4;color:var(--t2);margin-top:2px}
+.vm-sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex-basis:100%;grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--t2);margin-top:2px}
 /* Téléphone (18/12/2026, retour de YORO : « la barre en dessous prend trop de
    place ») : le pied de chaque carte du Flux tient sur une ligne. La jauge
    double le pourcentage, « Source unique » double la cotation, « RSS » ne dit

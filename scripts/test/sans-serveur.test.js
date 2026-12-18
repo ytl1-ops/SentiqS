@@ -36,11 +36,11 @@ test('le fichier hors ligne recopie chaque script local et pose l\'instantané a
 test('sans la police d\'icônes, rien ne change dans la CSP ; avec, la police est en ligne et autorisée', () => {
   const inst = hl.instantaneDepuis([], {});
   const sans = hl.construire(HTML, scriptsDeLaPage(), inst);
-  assert.ok(sans.includes('icons-webfont@'));
+  assert.ok(sans.includes('href="css/icones.css"'), 'sans la police, le lien local reste');
   const avec = hl.construire(HTML, scriptsDeLaPage(), inst, { cssIcones: '.ti{font-family:tabler-icons}' });
   assert.ok(avec.includes('<style data-src="icones">'));
   assert.ok(/font-src data: 'self'/.test(avec));
-  assert.ok(!/<link\s+rel="stylesheet"\s+href="https:\/\/cdn\.jsdelivr\.net\/npm\/@tabler/.test(avec));
+  assert.ok(!/<link\s+rel="stylesheet"\s+href="css\/icones\.css"/.test(avec), 'le lien est remplacé par la feuille en ligne');
 });
 
 test('l\'horloge est ramenée à l\'instantané, une date explicite reste elle-même', () => {
