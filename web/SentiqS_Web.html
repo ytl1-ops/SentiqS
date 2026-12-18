@@ -55,6 +55,7 @@
 <script src="js/noyau.js"></script>
 <script src="js/reperes-surete.js"></script>
 <script src="js/resume-propre.js"></script>
+<script src="js/veille-active-savoir.js"></script>
 <script src="js/assistant.js"></script>
 <script src="js/calendrier-foules.js"></script>
 <script src="js/bulletin-message.js"></script>
@@ -3909,10 +3910,10 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 </div>
 
 <!-- Louis, l'agent de veille (22/11/2026) : bulle de chat qui ouvre l'assistant -->
-<button type="button" class="louis-bulle" id="louisBulle" onclick="ouvrirAssistant()" aria-haspopup="dialog" aria-label="Discuter avec Louis, l'agent de veille" title="Discuter avec Louis, l'agent de veille">
-  <span class="louis-avatar" aria-hidden="true">L</span>
+<button type="button" class="louis-bulle" id="louisBulle" onclick="ouvrirAssistant()" aria-haspopup="dialog" aria-label="Discuter avec Veille active, l'agent de SentiqS" title="Discuter avec Veille active, l'agent de SentiqS">
+  <span class="louis-avatar" aria-hidden="true"><i class="ti ti-radar-2"></i></span>
   <span class="louis-pastille" id="louisPastille" hidden></span>
-  <span class="louis-bulle-txt"><span data-i18n="louis_bulle">Louis</span><span class="louis-bulle-etat" id="louisEtat" role="status"></span></span>
+  <span class="louis-bulle-txt"><span data-i18n="louis_bulle">Veille active</span><span class="louis-bulle-etat" id="louisEtat" role="status"></span></span>
 </button>
 
 <!-- ═══ AUTH OVERLAY ═══════════════════════════════════════════════ -->
@@ -4230,7 +4231,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
     </div>
     <div id="globalCyBadge" onclick="clearGlobalCountryFilter()" title="Filtre pays actif sur toute la plateforme — cliquer pour reinitialiser" style="display:none;align-items:center;gap:5px;padding:5px 10px;background:rgba(138,93,26,.25);border:1px solid rgba(138,93,26,.5);border-radius:6px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;"></div>
     <div class="cy-slot-tb" id="cySlotTb"></div>
-    <button type="button" class="assistant-btn" id="assistantBtn" onclick="ouvrirAssistant()" aria-haspopup="dialog" aria-label="Discuter avec Louis, l'agent de veille" title="Discuter avec Louis, l'agent de veille">
+    <button type="button" class="assistant-btn" id="assistantBtn" onclick="ouvrirAssistant()" aria-haspopup="dialog" aria-label="Discuter avec Veille active, l'agent de SentiqS" title="Discuter avec Veille active, l'agent de SentiqS">
       <i class="ti ti-message-chatbot" aria-hidden="true"></i><span class="as-lib" data-i18n="btn_assistant">Assistant</span>
     </button>
     <button type="button" class="acces-rapide-btn" id="accesRapideBtn" onclick="ouvrirAccesRapide()" aria-label="Aller à un pays ou un module" aria-haspopup="dialog" aria-keyshortcuts="Control+K /" title="Aller à un pays ou un module (Ctrl+K ou /)">
@@ -4258,7 +4259,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
         <i class="ti ti-search"></i> <span data-i18n="btn_aller_pays">Aller à un pays</span>
       </button>
       <button class="actu-btn" onclick="document.getElementById('tbMore').open=false;ouvrirAssistant()" id="assistantMenu" style="background:var(--sf)">
-        <i class="ti ti-message-chatbot"></i> <span data-i18n="btn_assistant_q">Demander à Louis</span>
+        <i class="ti ti-message-chatbot"></i> <span data-i18n="btn_assistant_q">Demander à Veille active</span>
       </button>
       <button class="actu-btn" onclick="document.getElementById('tbMore').open=false;installerApplication()" id="installerAppBtn" hidden style="background:var(--sf)">
         <i class="ti ti-download"></i> <span data-i18n="btn_installer_app">Installer l'application</span>
@@ -6727,7 +6728,7 @@ const I18N = {
     empty_filtres:"Essayez d'élargir les filtres actifs.",
     empty_actualiser:'Cliquez sur Actualiser pour lancer la collecte des flux.',
     logo_sub:"Veille multi-sources · Médias et agences · 54 pays d'Afrique",
-    live_pret:'Collecte...', version_nouvelle:'Une nouvelle version de SentiqS est en ligne', version_recharger:'Recharger', version_plus_tard:'Plus tard', donnees_maj:'Actus de {q}', donnees_maj_titre:'Actus mises à jour à {q} (il y a {a})', btn_actualiser:'Actualiser', btn_diagnostic:'Diagnostic', btn_aller_a:'Aller à…', btn_assistant:'Louis', btn_assistant_q:'Demander à Louis', louis_bulle:'Louis', btn_installer_app:'Installer l\'application', btn_hors_ligne:'Version hors ligne', hl_pas_de_collecte:'Version hors ligne : aucune collecte. Ouvrez l\'appli en ligne pour la veille en direct.', hl_reserve:'La version hors ligne est réservée aux forfaits payants.', hl_generation:'Préparation de la version hors ligne…', hl_pret:'Version hors ligne téléchargée. Ne la publiez pas : elle contient vos actus.', hl_echec:'Version hors ligne impossible pour le moment (réseau). Réessayez.', hl_depuis_fichier:'Ce fichier est déjà une version hors ligne.', btn_aller_pays:'Aller à un pays', btn_theme_sombre:'Sombre',
+    live_pret:'Collecte...', version_nouvelle:'Une nouvelle version de SentiqS est en ligne', version_recharger:'Recharger', version_plus_tard:'Plus tard', donnees_maj:'Actus de {q}', donnees_maj_titre:'Actus mises à jour à {q} (il y a {a})', btn_actualiser:'Actualiser', btn_diagnostic:'Diagnostic', btn_aller_a:'Aller à…', btn_assistant:'Veille active', btn_assistant_q:'Demander à Veille active', louis_bulle:'Veille active', btn_installer_app:'Installer l\'application', btn_hors_ligne:'Version hors ligne', hl_pas_de_collecte:'Version hors ligne : aucune collecte. Ouvrez l\'appli en ligne pour la veille en direct.', hl_reserve:'La version hors ligne est réservée aux forfaits payants.', hl_generation:'Préparation de la version hors ligne…', hl_pret:'Version hors ligne téléchargée. Ne la publiez pas : elle contient vos actus.', hl_echec:'Version hors ligne impossible pour le moment (réseau). Réessayez.', hl_depuis_fichier:'Ce fichier est déjà une version hors ligne.', btn_aller_pays:'Aller à un pays', btn_theme_sombre:'Sombre',
     menu_params:'Paramètres & Administration', menu_access:'Gestion des accès', menu_logout:'Se déconnecter',
     menu_reclam:'Nous contacter', menu_paiement:'Déclarer un paiement',
     menu_mode_emploi:"Mode d'emploi (PDF)",
@@ -6885,7 +6886,7 @@ const I18N = {
     empty_filtres:'Try widening the active filters.',
     empty_actualiser:'Click Refresh to start collecting feeds.',
     logo_sub:'Multi-source monitoring · Media and agencies · 54 African countries',
-    live_pret:'Collecting...', version_nouvelle:'A new version of SentiqS is online', version_recharger:'Reload', version_plus_tard:'Later', donnees_maj:'News as of {q}', donnees_maj_titre:'News updated at {q} ({a} ago)', btn_actualiser:'Refresh', btn_diagnostic:'Diagnostic', btn_aller_a:'Go to…', btn_assistant:'Louis', btn_assistant_q:'Ask Louis', louis_bulle:'Louis', btn_installer_app:'Install the app', btn_hors_ligne:'Offline version', hl_pas_de_collecte:'Offline version: no collection. Open the online app for live monitoring.', hl_reserve:'The offline version is reserved for paid plans.', hl_generation:'Preparing the offline version…', hl_pret:'Offline version downloaded. Do not publish it: it contains your news.', hl_echec:'Offline version unavailable right now (network). Try again.', hl_depuis_fichier:'This file is already an offline version.', btn_aller_pays:'Go to a country', btn_theme_sombre:'Dark',
+    live_pret:'Collecting...', version_nouvelle:'A new version of SentiqS is online', version_recharger:'Reload', version_plus_tard:'Later', donnees_maj:'News as of {q}', donnees_maj_titre:'News updated at {q} ({a} ago)', btn_actualiser:'Refresh', btn_diagnostic:'Diagnostic', btn_aller_a:'Go to…', btn_assistant:'Veille active', btn_assistant_q:'Ask Veille active', louis_bulle:'Veille active', btn_installer_app:'Install the app', btn_hors_ligne:'Offline version', hl_pas_de_collecte:'Offline version: no collection. Open the online app for live monitoring.', hl_reserve:'The offline version is reserved for paid plans.', hl_generation:'Preparing the offline version…', hl_pret:'Offline version downloaded. Do not publish it: it contains your news.', hl_echec:'Offline version unavailable right now (network). Try again.', hl_depuis_fichier:'This file is already an offline version.', btn_aller_pays:'Go to a country', btn_theme_sombre:'Dark',
     menu_params:'Settings & Administration', menu_access:'Access management', menu_logout:'Log out',
     menu_reclam:'Contact us', menu_paiement:'Declare a payment',
     menu_mode_emploi:'User guide (PDF)',
@@ -15635,7 +15636,7 @@ function elementsAccesRapide(q) {
   if (n.length >= 2) out.push({ type: 'recherche', q: String(q).trim(), lib: (en ? 'Search the news for “' : 'Chercher « ') + String(q).trim() + (en ? '”' : ' » dans les actus') });
   // Une phrase (trois mots, ou un point d'interrogation) est une question :
   // l'assistant passe en tête (14/11/2026).
-  if (/\?/.test(q) || n.split(/\s+/).filter(Boolean).length >= 3) out.unshift({ type: 'assistant', q: String(q).trim(), lib: (en ? 'Ask Louis: “' : 'Demander à Louis : « ') + String(q).trim() + (en ? '”' : ' »') });
+  if (/\?/.test(q) || n.split(/\s+/).filter(Boolean).length >= 3) out.unshift({ type: 'assistant', q: String(q).trim(), lib: (en ? 'Ask Veille active: “' : 'Demander à Veille active : « ') + String(q).trim() + (en ? '”' : ' »') });
   return out.slice(0, 60);
 }
 let _arSel = 0, _arElems = [], _arRetour = null;
@@ -15882,6 +15883,9 @@ function _asRendreBloc(b) {
   if (b.t === 'note') return '<p class="as-note">' + _asEsc(b.texte) + '</p>';
   if (b.t === 'lien') return '<p><a href="' + _asEsc(b.url) + '" target="_blank" rel="noopener"><i class="ti ti-file-text" aria-hidden="true"></i> ' + _asEsc(b.texte) + '</a></p>';
   if (b.t === 'source') return '<p class="as-source">' + _asEsc(b.texte) + '</p>';
+  // Fiche « Nous contacter » de Veille active : un bouton ouvre le formulaire
+  // (le site ne publie ni e-mail ni téléphone).
+  if (b.t === 'contact') return '<p><button type="button" class="as-lien" onclick="fermerAssistant&&fermerAssistant();ouvrirContact()"><i class="ti ti-mail" aria-hidden="true"></i> ' + _asEsc(b.texte) + '</button></p>';
   if (b.t === 'liste') {
     return (b.titre ? '<h4>' + _asEsc(b.titre) + '</h4>' : '') + '<ul>' + b.items.map(i =>
       '<li>' + (i.cy ? '<button type="button" class="as-lien" onclick="_asAllerPays(\'' + i.cy + '\')">' + _asEsc(i.texte) + '</button>' : _asEsc(i.texte)) + '</li>').join('') + '</ul>';
@@ -15917,18 +15921,19 @@ function _asRendreTout() {
   if (!fil) return;
   const en = LANG === 'en';
   if (!_asFil.length) {
-    fil.innerHTML = '<div class="as-r as-louis"><span class="louis-avatar petit" aria-hidden="true">L</span><div class="as-louis-txt"><p><strong>' + (en ? 'Hello, I am Louis, the SentiqS monitoring agent.' : 'Bonjour, je suis Louis, l’agent de veille de SentiqS.') + '</strong></p><p>' + (en
-      ? 'Ask in plain words about a country, a region, a period or a theme — or about the tool itself (rating, plans, bulletin). Answers come only from SentiqS data, with each fact\'s rating and a link to its source; a fact reported by several outlets appears once.'
-      : 'Posez votre question en langage courant : un pays, une région, une période, un thème — ou l\'outil lui-même (cotation, forfaits, bulletin). Les réponses viennent uniquement des données de SentiqS, avec la cotation de chaque fait et le lien vers sa source ; un fait repris par plusieurs médias n\'apparaît qu\'une fois.')
+    fil.innerHTML = '<div class="as-r as-louis"><span class="louis-avatar petit" aria-hidden="true"><i class="ti ti-radar-2"></i></span><div class="as-louis-txt"><p><strong>' + (en ? 'Hello, I am Veille active, the SentiqS agent.' : 'Bonjour, je suis Veille active, l’agent de SentiqS.') + '</strong></p><p>' + (en
+      ? 'Ask in plain words about a country, a region, a period or a theme — or about the service itself (contact, timeframes, hours, zones covered, method, plans). Answers come only from SentiqS data, with each fact\'s rating and a link to its source; a fact reported by several outlets appears once.'
+      : 'Posez votre question en langage courant : un pays, une région, une période, un thème — ou le service lui-même (contact, délais, horaires, zones couvertes, méthode, forfaits). Les réponses viennent uniquement des données de SentiqS, avec la cotation de chaque fait et le lien vers sa source ; un fait repris par plusieurs médias n\'apparaît qu\'une fois.')
       + '</p><div class="as-sugg">' + SentiqAssistant.exemplesAssistant(en ? 'en' : 'fr').map(q => '<button type="button" data-as-q="' + _asEsc(q) + '">' + _asEsc(q) + '</button>').join('')
-      + (typeof SentiqAgent !== 'undefined' && estAdmin(getSession()) ? '<button type="button" data-ag-revue><i class="ti ti-shield-check" aria-hidden="true"></i> ' + (en ? 'Louis review' : 'Revue de Louis') + '</button>' : '')
+      + (typeof SentiqAgent !== 'undefined' && estAdmin(getSession()) ? '<button type="button" data-ag-revue><i class="ti ti-shield-check" aria-hidden="true"></i> ' + (en ? 'Veille active review' : 'Revue de Veille active') + '</button>' : '')
       + '</div></div></div>';
     return;
   }
   fil.innerHTML = _asFil.map((e, i) => '<div class="as-q" role="note">' + _asEsc(e.q) + '</div>'
-    + '<div class="as-r">' + (e.attente ? '<p class="as-note louis-cherche" role="status"><span class="louis-points" aria-hidden="true"><i></i><i></i><i></i></span> ' + (en ? 'Louis is searching the database…' : 'Louis cherche dans la base…') + '</p>'
+    + '<div class="as-r">' + (e.attente ? '<p class="as-note louis-cherche" role="status"><span class="louis-points" aria-hidden="true"><i></i><i></i><i></i></span> ' + (en ? 'Veille active is searching the database…' : 'Veille active cherche dans la base…') + '</p>'
       : (e.html || '') + e.r.blocs.map(_asRendreBloc).join('') + (e.r.suggestions.length ? '<div class="as-sugg">' + e.r.suggestions.map(q => '<button type="button" data-as-q="' + _asEsc(q) + '">' + _asEsc(q) + '</button>').join('') + '</div>' : '')
-        + (typeof _agentRendreWeb === 'function' ? _agentRendreWeb(e, i) : ''))
+        // Une réponse sur le service lui-même (fiche du site) n'appelle pas de recherche web.
+        + (typeof _agentRendreWeb === 'function' && !(e.interp && /^site:/.test(e.interp.faq || '')) ? _agentRendreWeb(e, i) : ''))
     + '</div>').join('');
   fil.scrollTop = fil.scrollHeight;
 }
@@ -15967,10 +15972,10 @@ function majBulleLouis() {
   if (_louisAttentePrec !== null && n < _louisAttentePrec && !ouvert) _louisNouvelles += _louisAttentePrec - n;
   if (ouvert) _louisNouvelles = 0;
   _louisAttentePrec = n;
-  const lib = en ? 'Chat with Louis, the monitoring agent' : 'Discuter avec Louis, l’agent de veille';
+  const lib = en ? 'Chat with Veille active, the SentiqS agent' : 'Discuter avec Veille active, l’agent de SentiqS';
   let etat = '';
-  if (_louisNouvelles) etat = en ? (_louisNouvelles > 1 ? _louisNouvelles + ' answers' : 'Louis answered') : (_louisNouvelles > 1 ? _louisNouvelles + ' réponses' : 'Louis a répondu');
-  else if (n) etat = en ? 'Louis is searching…' : 'Louis cherche…';
+  if (_louisNouvelles) etat = en ? (_louisNouvelles > 1 ? _louisNouvelles + ' answers' : 'Veille active answered') : (_louisNouvelles > 1 ? _louisNouvelles + ' réponses' : 'Veille active a répondu');
+  else if (n) etat = en ? 'Veille active is searching…' : 'Veille active cherche…';
   b.classList.toggle('cherche', !!n && !_louisNouvelles);
   b.setAttribute('aria-label', lib + (etat ? ' — ' + etat : ''));
   b.title = lib;
@@ -15990,11 +15995,11 @@ function _asLibelles() {
   const d = document.getElementById('assistant');
   if (!d) return;
   const en = LANG === 'en';
-  d.querySelector('#asTitre').textContent = 'Louis';
+  d.querySelector('#asTitre').textContent = 'Veille active';
   d.querySelector('#asSous').textContent = en ? 'SentiqS monitoring agent — sourced answers only, nothing is made up.' : 'Agent de veille SentiqS — réponses sourcées uniquement, rien n’est inventé.';
   const inp = d.querySelector('#asSaisie');
-  inp.placeholder = en ? 'Write to Louis — e.g. Situation in Mali this week' : 'Écrire à Louis — ex. : situation au Mali cette semaine';
-  inp.setAttribute('aria-label', en ? 'Your message to Louis' : 'Votre message à Louis');
+  inp.placeholder = en ? 'Write to Veille active — e.g. Situation in Mali this week, or How do I contact you?' : 'Écrire à Veille active — ex. : situation au Mali cette semaine, ou comment vous contacter ?';
+  inp.setAttribute('aria-label', en ? 'Your message to Veille active' : 'Votre message à Veille active');
   d.querySelector('#asEnvoyer').textContent = en ? 'Send' : 'Envoyer';
   d.querySelector('.as-fermer').setAttribute('aria-label', en ? 'Close' : 'Fermer');
 }
@@ -16007,7 +16012,7 @@ function ouvrirAssistant(q) {
     d.className = 'assistant';
     d.innerHTML = '<div class="as-voile" data-as-fermer></div>'
       + '<div class="as-boite" role="dialog" aria-modal="true" aria-labelledby="asTitre">'
-      + '<div class="as-tete"><span class="louis-avatar" aria-hidden="true">L</span>'
+      + '<div class="as-tete"><span class="louis-avatar" aria-hidden="true"><i class="ti ti-radar-2"></i></span>'
       + '<h2><span id="asTitre"></span><p id="asSous"></p></h2>'
       + '<button type="button" class="as-fermer" data-as-fermer aria-label="Fermer"><span aria-hidden="true">×</span></button></div>'
       + '<div class="as-fil" id="asFil" aria-live="polite"></div>'
@@ -16213,12 +16218,12 @@ function _agentRendreWeb(e, i) {
   const vide = !e.r || !e.r.blocs || !e.r.blocs.some(b => b.t === 'faits' && b.faits && b.faits.length);
   if (!w.etat) {
     return '<div class="as-web"><button type="button" class="' + (vide ? 'fort' : '') + '" data-ag-web="' + i + '"><i class="ti ti-world-search" aria-hidden="true"></i> '
-      + (en ? 'Ask Louis to search the web' : 'Demander à Louis de chercher sur le web') + '</button><span class="as-note">'
+      + (en ? 'Ask Veille active to search the web' : 'Demander à Veille active de chercher sur le web') + '</button><span class="as-note">'
       + (en ? 'Any question, any subject. Outlets of the registry first, other outlets shown apart as unverified. A question already asked in the last 90 minutes is answered instantly; a new one within about 40 minutes.' : 'Toute question, tout sujet. Médias du registre d’abord, autres médias montrés à part comme non vérifiés. Une question déjà posée depuis 90 minutes reçoit sa réponse tout de suite ; une question neuve, sous 40 minutes environ.') + '</span></div>';
   }
   const MSG = {
     envoi: en ? 'Sending the request…' : 'Envoi de la demande…',
-    attente: en ? 'Louis is searching… He goes through the news engines at his next pass (about every 30 minutes); his answer will appear here, even if you close this window.' : 'Louis cherche… Il interroge les moteurs d’actualité à son prochain passage (toutes les 30 minutes environ) ; sa réponse apparaîtra ici, même si vous fermez cette fenêtre.',
+    attente: en ? 'Veille active is searching… It goes through the news engines at its next pass (about every 30 minutes); the answer will appear here, even if you close this window.' : 'Veille active cherche… Elle interroge les moteurs d’actualité à son prochain passage (toutes les 30 minutes environ) ; sa réponse apparaîtra ici, même si vous fermez cette fenêtre.',
     quota: en ? 'Safety limit reached (100 new web searches today on this account). Questions already asked in the last 90 minutes are still answered instantly. Try again tomorrow.' : 'Garde-fou atteint (100 recherches web neuves aujourd’hui sur ce compte). Les questions déjà posées depuis 90 minutes restent servies instantanément. Réessayez demain.',
     refus: en ? 'The request was refused: daily limit reached, or your account does not have access.' : 'Demande refusée : limite du jour atteinte, ou compte sans accès.',
     reseau: en ? 'The request could not be sent. Try again in a moment.' : 'La demande n’a pas pu être envoyée. Réessayez dans un moment.',
@@ -16232,7 +16237,7 @@ function _agentRendreWeb(e, i) {
 function _agentRendreResultat(r) {
   const en = LANG === 'en';
   const LIB = SentiqAgent.LIB[en ? 'en' : 'fr'];
-  let h = '<h4>' + (en ? 'Louis on the web' : 'Louis sur le web') + '</h4>';
+  let h = '<h4>' + (en ? 'Veille active on the web' : 'Veille active sur le web') + '</h4>';
   if (!r.faits.length && !(r.horsRegistre || []).length) {
     h += '<p>' + (en ? 'Not found: no outlet of the registry reported this on the engines queried, for this period.' : 'Introuvable : aucun média du registre n’en a parlé sur les moteurs interrogés, pour cette période.') + '</p>';
   } else {
@@ -28655,8 +28660,6 @@ async function initComposerP1() {
   const premierJour = (mois.length ? mois[mois.length - 1] : aujJ.slice(0, 7)) + '-01';
   const pays = Object.keys(PAYS_INFO).filter((cy) => /^[A-Z]{2}$/.test(cy) && cy !== 'INT').sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'));
   const ua = Per.REGIONS.filter((r) => r.type === 'ua'); const ens = Per.REGIONS.filter((r) => r.type !== 'ua');
-  const ids = identitesMarquePerso(getMarquePerso());
-  const identites = fonctionnalitePayante() ? [ids.identite1, ids.identite2, ids.identite3].filter(Boolean) : [];
   const champ = (id, libelle, html, attrs) => '<label class="p1-champ" for="' + id + '"' + (attrs || '') + '><span>' + libelle + '</span>' + html + '</label>';
   hote.innerHTML = '<div class="p1-tt"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Composer une Présentation 1 sur mesure</div>'
     + '<div class="p1-aide">Même mise en page que le rapport du mois, sur le périmètre de votre choix : une période (un jour, une semaine, un mois ou une plage libre), un pays ou une zone d\'un pays, une région d\'Afrique, des rubriques, une cotation. Les faits viennent de la collecte, rien n\'est produit sans votre demande.</div>'
@@ -28677,7 +28680,7 @@ async function initComposerP1() {
     + [['politique', 'Politique'], ['humanitaire', 'Social'], ['securite', 'Sécurité'], ['divers', 'Divers']].map(([k, t]) => '<label><input type="checkbox" data-p1-rub="' + k + '" checked> ' + t + '</label>').join('') + '</fieldset>'
     + champ('p1Cotation', 'Cotation', '<select id="p1Cotation">' + opt('', 'Toutes') + opt('probable', 'Confirmé et Probable') + opt('confirme', 'Confirmé seulement') + '</select>')
     + champ('p1Max', 'Actus au plus', '<select id="p1Max">' + opt('5', '5 par rubrique ou pays') + opt('', '10 par rubrique ou pays', true) + opt('20', '20 par rubrique ou pays') + '</select>')
-    + champ('p1Identite', 'Signé par', '<select id="p1Identite">' + opt('', 'SentiqS') + identites.map((t) => opt(t, t)).join('') + '</select>')
+    + champ('p1Identite', 'Signé par', '<select id="p1Identite">' + opt('', 'SentiqS') + noteIdentitesDisponibles().map((t) => opt(t, t)).join('') + '</select>')
     + '<label class="p1-champ p1-case" for="p1Images"><input type="checkbox" id="p1Images"' + (imagesDocumentsActives() ? ' checked' : ' disabled') + '> <span>Photos des sources' + (imagesDocumentsActives() ? '' : ' (à autoriser dans Paramètres › Affichage)') + '</span></label>'
     + '</div>'
     + '<div id="p1Etat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
@@ -28809,6 +28812,42 @@ function noteEtat(t, erreur) {
   const el = document.getElementById('noteEtat');
   if (el) { el.textContent = t; el.style.color = erreur ? 'var(--r)' : 'var(--lg)'; }
 }
+// Sujets de la note : liste prête (NOTE_SUJETS) + sujets ajoutés par
+// l'utilisateur, gardés sur cet appareil. Valeur spéciale '__autre' = champ libre.
+const NOTE_SUJETS_PERSO_CLE = 'sentiqs_note_sujets_perso';
+function noteSujetsPerso() {
+  try { const l = JSON.parse(localStorage.getItem(NOTE_SUJETS_PERSO_CLE) || '[]'); return Array.isArray(l) ? l.filter((x) => typeof x === 'string' && x.trim()).slice(0, 40) : []; } catch (e) { return []; }
+}
+function noteSujetsPersoEnregistrer(l) { try { localStorage.setItem(NOTE_SUJETS_PERSO_CLE, JSON.stringify(l.slice(0, 40))); } catch (e) { /* stockage plein ou interdit */ } }
+function noteRemplirSujets(choix) {
+  const sel = document.getElementById('noteSujetListe');
+  if (!sel) return;
+  const avant = choix !== undefined ? choix : sel.value;
+  const o = (v, t) => '<option value="' + _apEsc(v) + '">' + _apEsc(t) + '</option>';
+  const perso = noteSujetsPerso();
+  sel.innerHTML = o('', 'Tous les sujets')
+    + '<optgroup label="Sujets prêts">' + NOTE_SUJETS.map((x) => o(x, x.split(',')[0].trim().replace(/^./, (c) => c.toUpperCase()) + ' (' + x + ')')).join('') + '</optgroup>'
+    + (perso.length ? '<optgroup label="Mes sujets">' + perso.map((x) => o(x, x)).join('') + '</optgroup>' : '')
+    + o('__autre', 'Autre sujet (à saisir)…');
+  sel.value = [...sel.options].some((x) => x.value === avant) ? avant : '';
+  noteMajSujet();
+}
+function noteMajSujet() {
+  const v = _nv('noteSujetListe');
+  const libre = document.querySelector('#rpNote [data-note-sujet-libre]');
+  if (libre) libre.hidden = v !== '__autre';
+  const hote = document.getElementById('noteSujetListe');
+  const champ = hote && hote.parentNode;
+  let r = document.getElementById('noteSujetRetrait');
+  const estPerso = noteSujetsPerso().includes(v);
+  if (estPerso && !r && champ) {
+    champ.insertAdjacentHTML('beforeend', '<button type="button" id="noteSujetRetrait" style="margin-top:4px;font-size:10.5px;padding:2px 8px;border:1px solid var(--bd);border-radius:4px;background:transparent;color:var(--lg);cursor:pointer;align-self:flex-start">Retirer de mes sujets</button>');
+  } else if (!estPerso && r) r.remove();
+}
+function noteSujetChoisi() {
+  const v = _nv('noteSujetListe');
+  return (v === '__autre' ? _nv('noteSujet') : v).trim();
+}
 function noteCriteres(Per) {
   const mode = (document.querySelector('input[name="noteMode"]:checked') || {}).value || 'pays';
   const cys = mode === 'region' ? (((Per && Per.region(_nv('noteRegion'))) || {}).pays || []) : mode === 'afrique' ? Object.keys(PAYS_INFO).filter((cy) => /^[A-Z]{2}$/.test(cy)) : [_nv('notePays')];
@@ -28820,7 +28859,7 @@ function noteCriteres(Per) {
   else du = new Date(Date.parse(auj + 'T00:00:00Z') - (Number(per) - 1) * 86400000).toISOString().slice(0, 10);
   const libelle = mode === 'region' ? (((Per && Per.region(_nv('noteRegion'))) || {}).nom || 'Région') : mode === 'afrique' ? 'Afrique' : ((PAYS_INFO[cys[0]] || {}).name || cys[0]);
   return {
-    mode, pays: cys.filter((cy) => PAYS_INFO[cy]), libelle, sujet: _nv('noteSujet').trim(),
+    mode, pays: cys.filter((cy) => PAYS_INFO[cy]), libelle, sujet: noteSujetChoisi(),
     familles: _nv('noteFamille') ? [_nv('noteFamille')] : [], rubriques: rubriques.length === 5 ? [] : rubriques,
     niveauMin: _nv('noteNiveau'), cotationMin: _nv('noteCotation'), du, au,
     debutMs: Date.parse(du + 'T00:00:00Z'), finMs: Math.min(Date.now(), Date.parse(au + 'T23:59:59Z')),
@@ -28832,9 +28871,38 @@ function noteCriteres(Per) {
 // aucune : la note ne porte aucun nom de personne, seulement « SentiqS ».
 // Les identités enregistrées (Paramètres > Personnalisation de marque) et un
 // nom libre restent au choix, comme pour les autres rapports (offre payante).
+// YORO, 18/12/2026 (11:42) : « Aucune identité d'envoi n'est disponible ».
+// La liste n'offrait que « Aucune » hors offre payante, et elle était remplie
+// une seule fois, parfois avant que le rôle administrateur soit connu. Le
+// NOM d'envoi de la note est désormais ouvert à tous (identités enregistrées
+// dans Paramètres + nom libre, gardé sur l'appareil) et la liste est remise à
+// jour à chaque ouverture des Rapports. Le LOGO reste réservé aux forfaits
+// payants (logoMarqueActuelle).
+const NOTE_IDENTITE_CLE = 'sentiqs_note_identite_libre';
+function noteIdentitesDisponibles() {
+  let ids = {};
+  try { ids = identitesMarquePerso(getMarquePerso()) || {}; } catch (e) { ids = {}; }
+  return [...new Set([ids.identite1, ids.identite2, ids.identite3].map((t) => String(t || '').replace(/\s+/g, ' ').trim()).filter(Boolean))];
+}
+function noteRemplirIdentites() {
+  const sel = document.getElementById('noteIdentite');
+  if (!sel) return;
+  const avant = sel.value;
+  const ids = noteIdentitesDisponibles();
+  const opt = (v, t) => '<option value="' + _apEsc(v) + '">' + _apEsc(t) + '</option>';
+  sel.innerHTML = opt('', 'Aucune (pas de nom)') + ids.map((t) => opt(t, t)).join('') + opt('__autre', 'Autre nom (à saisir)…');
+  sel.value = [...sel.options].some((o) => o.value === avant) ? avant : '';
+  const libre = document.getElementById('noteIdentiteLibre');
+  if (libre && !libre.value) { try { libre.value = localStorage.getItem(NOTE_IDENTITE_CLE) || ''; } catch (e) {} }
+  noteMajChamps();
+}
 function noteIdentiteChoisie() {
   const v = _nv('noteIdentite');
-  if (v === '__autre') return _nv('noteIdentiteLibre').replace(/\s+/g, ' ').trim().slice(0, 80);
+  if (v === '__autre') {
+    const nom = _nv('noteIdentiteLibre').replace(/\s+/g, ' ').trim().slice(0, 80);
+    try { if (nom) localStorage.setItem(NOTE_IDENTITE_CLE, nom); } catch (e) {}
+    return nom;
+  }
   return v;
 }
 function noteLogo(note) { return note && note.signe && typeof logoMarqueActuelle === 'function' ? logoMarqueActuelle() : null; }
@@ -28915,7 +28983,8 @@ function noteMajChamps() {
 }
 async function initComposerNote() {
   const hote = document.getElementById('rpNote');
-  if (!hote || hote.getAttribute('data-pret')) return;
+  if (hote && hote.getAttribute('data-pret')) { noteRemplirIdentites(); return; }
+  if (!hote) return;
   hote.setAttribute('data-pret', '1');
   let Per;
   try { [Per] = await p1Modules(); await noteModule(); } catch (e) { hote.textContent = 'Note de risques indisponible : ' + ((e && e.message) || e); return; }
@@ -28925,8 +28994,6 @@ async function initComposerNote() {
   const septJ = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
   const pays = Object.keys(PAYS_INFO).filter((cy) => /^[A-Z]{2}$/.test(cy) && cy !== 'INT').sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'));
   const ua = Per.REGIONS.filter((r) => r.type === 'ua'); const ens = Per.REGIONS.filter((r) => r.type !== 'ua');
-  const ids = identitesMarquePerso(getMarquePerso());
-  const identites = fonctionnalitePayante() ? [ids.identite1, ids.identite2, ids.identite3].filter(Boolean) : [];
   hote.innerHTML = '<div class="p1-tt"><i class="ti ti-shield-exclamation" aria-hidden="true"></i> Note de risques sûreté</div>'
     + '<div class="p1-aide">Une note courte pour le responsable sûreté : résumé, risques classés (probabilité, impact, effets), ce qui est confirmé ou non, signaux faibles, recommandations, sources. Choisissez le pays ou la région, un sujet si besoin, la période et les filtres. Tout vient des faits collectés par SentiqS ; probabilités et recommandations sont des repères à valider.</div>'
     + '<div class="p1-grille">'
@@ -28936,7 +29003,13 @@ async function initComposerNote() {
     + '<label><input type="radio" name="noteMode" value="afrique"> Toute l\'Afrique</label></fieldset>'
     + champ('notePays', 'Pays', '<select id="notePays">' + pays.map((cy) => opt(cy, PAYS_INFO[cy].name, cy === 'CI')).join('') + '</select>', ' data-note-si="pays"')
     + champ('noteRegion', 'Région', '<select id="noteRegion"><optgroup label="Régions de l\'Union africaine">' + ua.map((r) => opt(r.id, r.nom, r.id === 'ouest')).join('') + '</optgroup><optgroup label="Ensembles">' + ens.map((r) => opt(r.id, r.nom)).join('') + '</optgroup></select>', ' data-note-si="region"')
-    + champ('noteSujet', 'Sujet (mots séparés par des virgules, facultatif)', '<input type="text" id="noteSujet" list="noteSujets" placeholder="ex. : élection, présidentielle, succession" autocomplete="off" style="min-height:28px;padding:3px 6px;border:1px solid var(--bd);border-radius:4px;background:var(--w);color:var(--t);font-size:12px"><datalist id="noteSujets">' + NOTE_SUJETS.map((s) => '<option value="' + _apEsc(s) + '">').join('') + '</datalist>')
+    // Sujets (YORO, 18/12 : « maintient les sujets en déroulant et offre la
+    // possibilité d'en insérer ») : la liste déroulante reste, avec ses
+    // sujets prêts et ceux que l'utilisateur a ajoutés (gardés sur l'appareil).
+    // « Autre sujet » ouvre un champ libre, qu'on peut ajouter à la liste.
+    + champ('noteSujetListe', 'Sujet', '<select id="noteSujetListe"></select>')
+    + champ('noteSujet', 'Votre sujet (mots ou expressions, séparés par des virgules)', '<span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input type="text" id="noteSujet" maxlength="120" placeholder="ex. : port d\'Abidjan, coupeurs de route" autocomplete="off" style="flex:1 1 160px;min-height:28px;padding:3px 6px;border:1px solid var(--bd);border-radius:4px;background:var(--w);color:var(--t);font-size:12px">'
+      + '<button type="button" id="noteSujetAjout" style="font-size:11px;padding:4px 9px;border:1px solid var(--bd);border-radius:4px;background:transparent;color:var(--t);cursor:pointer"><i class="ti ti-plus" aria-hidden="true"></i> Ajouter à la liste</button></span>', ' data-note-sujet-libre hidden')
     + champ('noteFamille', 'Type de risque', '<select id="noteFamille">' + NOTE_FAMILLES.map(([k, t]) => opt(k, t)).join('') + '</select>')
     + champ('notePeriode', 'Période', '<select id="notePeriode">' + opt('1', 'Dernières 24 heures') + opt('7', '7 derniers jours', true) + opt('14', '14 derniers jours') + opt('30', '30 derniers jours') + opt('plage', 'Plage libre (du … au …)') + '</select>')
     + champ('noteDu', 'Du', '<input type="date" id="noteDu" max="' + aujJ + '" value="' + septJ + '">', ' data-note-plage hidden')
@@ -28946,8 +29019,8 @@ async function initComposerNote() {
     + champ('noteNiveau', 'Importance minimum', '<select id="noteNiveau">' + opt('', 'Toutes') + opt('mod', 'Modéré et plus', true) + opt('high', 'Élevé et plus') + opt('crit', 'Critique seulement') + '</select>')
     + champ('noteCotation', 'Cotation', '<select id="noteCotation">' + opt('', 'Toutes') + opt('probable', 'Confirmé et Probable') + opt('confirme', 'Confirmé seulement') + '</select>')
     + champ('noteMax', 'Faits marquants détaillés', '<select id="noteMax">' + opt('5', '5') + opt('8', '8', true) + opt('12', '12') + '</select>')
-    + champ('noteIdentite', 'Identité d\'envoi', '<select id="noteIdentite">' + opt('', 'Aucune (pas de nom)', true) + identites.map((t) => opt(t, t)).join('') + (fonctionnalitePayante() ? opt('__autre', 'Autre nom…') : '') + '</select>'
-      + (fonctionnalitePayante() ? '' : '<small style="color:var(--lg)">Identités d\'envoi : offre payante (Paramètres)</small>'))
+    + champ('noteIdentite', 'Identité d\'envoi', '<select id="noteIdentite">' + opt('', 'Aucune (pas de nom)', true) + '</select>'
+      + '<small style="color:var(--lg)">Choisissez une identité enregistrée ou « Autre nom » pour en saisir une.</small>')
     + champ('noteIdentiteLibre', 'Nom à afficher', '<input type="text" id="noteIdentiteLibre" maxlength="80" placeholder="ex. : Direction sûreté" autocomplete="off" style="min-height:28px;padding:3px 7px">', ' data-note-libre hidden')
     + '</div>'
     + '<div id="noteEtat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
@@ -28957,9 +29030,27 @@ async function initComposerNote() {
     + '<button type="button" class="btn-dl" data-note-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
     + '<button type="button" class="btn-dl" data-note-format="texte"><i class="ti ti-share" aria-hidden="true"></i> Message</button>'
     + '</div>';
-  noteMajChamps();
-  hote.addEventListener('change', (ev) => { if (ev.target.name === 'noteMode' || ev.target.id === 'notePeriode' || ev.target.id === 'noteIdentite') noteMajChamps(); notePlanifier(); });
-  hote.addEventListener('input', (ev) => { if (ev.target.id === 'noteSujet') notePlanifier(); });
+  noteRemplirIdentites();
+  noteRemplirSujets();
+  hote.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('#noteSujetAjout, #noteSujetRetrait');
+    if (!b) return;
+    if (b.id === 'noteSujetAjout') {
+      const v = (_nv('noteSujet') || '').trim().replace(/\s+/g, ' ').replace(/,\s*$/, '');
+      if (!v) { noteEtat('Saisissez d\'abord le sujet à ajouter.', true); return; }
+      const perso = noteSujetsPerso().filter((x) => x.toLowerCase() !== v.toLowerCase());
+      perso.unshift(v);
+      noteSujetsPersoEnregistrer(perso);
+      noteRemplirSujets(v);
+    } else {
+      const v = _nv('noteSujetListe');
+      noteSujetsPersoEnregistrer(noteSujetsPerso().filter((x) => x !== v));
+      noteRemplirSujets('');
+    }
+    notePlanifier();
+  });
+  hote.addEventListener('change', (ev) => { if (ev.target.id === 'noteSujetListe') noteMajSujet(); if (ev.target.name === 'noteMode' || ev.target.id === 'notePeriode' || ev.target.id === 'noteIdentite') noteMajChamps(); notePlanifier(); });
+  hote.addEventListener('input', (ev) => { if (ev.target.id === 'noteSujet' || ev.target.id === 'noteIdentiteLibre') notePlanifier(); });
   hote.querySelectorAll('[data-note-format]').forEach((b) => b.addEventListener('click', () => genererNoteRisques(b.getAttribute('data-note-format'), b)));
   noteMajApercu();
 }
