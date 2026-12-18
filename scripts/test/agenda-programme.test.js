@@ -150,3 +150,75 @@ test('banc des 54 pays : les rendez-vous datés que la détection ignorait', () 
   assert.strictEqual(T('Data shows inflation rising'), null);
   assert.strictEqual(T('Stocks rally as oil rises'), null);
 });
+
+// Vérification minutieuse du 18/12/2026 : relecture des 106 lignes retenues
+// par le banc des 54 pays. Titres et extraits réels.
+const VEN = Date.UTC(2026, 11, 18, 9), JEU = Date.UTC(2026, 11, 17, 9);
+const date = (t, e, p, ty) => { const d = C.annonceAgenda(t, e, p, ty); return d ? jour(d.debutMs) : null; };
+
+test('un compte rendu du jour même, au passé, n’est pas un rendez-vous', () => {
+  assert.strictEqual(date('Conference in connection with National Law Week',
+    'Asmara, 18 December 2026 – A conference organized by the Ministry of Justice was held today, 18 December, at', VEN), null);
+  assert.strictEqual(date('Journée nationale Femme et Sport : les femmes veulent passer de la pratique aux postes de décision',
+    'Conakry – La 16e édition de la Journée nationale Femme et Sport a été célébrée ce vendredi 18 décembre', VEN), null);
+  assert.strictEqual(date('TOURNOI INTER-SERVICES DE LA PRÉSIDENCE DU FASO : l’Équipe n°7 remporte le trophée pour la 2e fois',
+    '(Ouagadougou, 18 décembre 2026). La finale de la 2e édition du tournoi', VEN), null);
+  assert.strictEqual(date('Communiqué du conseil des ministres du vendredi 18 décembre 2026',
+    'Le Conseil des Ministres s’est réuni en session ordinaire, le vendredi 18 décembre 2026', VEN), null);
+  assert.strictEqual(date('Finale du tournoi TBO à Diawala : les cadres restent mobilisés malgré le report du match',
+    'Initialement prévue le vendredi 18 décembre 2026 au stade municipal de Diawala, la grande finale', VEN), null);
+  // Annoncé la veille, au présent ou au futur : reste.
+  assert.strictEqual(date('Le Niger célèbre, le vendredi 18 décembre, le 68ème anniversaire de la proclamation de la République',
+    'Niamey, 17 déc (ANP) – Le Niger célèbre ce 18 décembre', JEU), '2026-12-18');
+  assert.strictEqual(date('Thiès : La marche pacifique des aviculteurs, ce 18 décembre, finalement autorisée',
+    'La marche pacifique, prévue ce vendredi', JEU), '2026-12-18');
+});
+
+test('« a annoncé ce jeudi » est le jeudi passé, pas le jeudi suivant', () => {
+  assert.strictEqual(date('CAN 2025 : le TAS rejette le recours du Maroc contre un arbitre',
+    'Le Tribunal arbitral du sport (TAS) a annoncé ce jeudi le rejet du recours déposé', VEN), null);
+  assert.strictEqual(date('AFCON 2025: ICAS dismisses Morocco’s challenge against CAS arbitrator',
+    'The ICAS Challenge Commission dismissed on Thursday the Royal Moroccan Football Federation', VEN), null);
+  assert.strictEqual(date('Gabon/Assemblée nationale : les députés adoptent cinq projets de loi',
+    'LIBREVILLE, 17 décembre 2026 (AGP) – Les députés ont adopté, ce jeudi, cinq projets de loi', VEN), null);
+  assert.strictEqual(date('O Governo da Guiné-Bissau aprovou esta terça-feira (15/12) em Conselho de Ministros o Projeto', '', VEN), null);
+  assert.strictEqual(date('Échecs - Championnat du pays - bronze historique',
+    'Le championnat de Madagascar a rendu son verdict ce week-end', Date.UTC(2026, 11, 15, 9)), null);
+  // « ce vendredi » écrit un vendredi : le jour même, pas la semaine suivante.
+  assert.strictEqual(date('Compensation salariale 2027 : à quoi les salariés peuvent-ils s’attendre ?',
+    'Le Conseil des ministres mauricien examinera ce vendredi la compensation salariale', VEN), '2026-12-18');
+  // Au futur, le jour annoncé reste à venir.
+  assert.strictEqual(date('Star to be laid to rest Thursday', 'He will be laid to rest on Thursday at BCA in Blantyre.', VEN), '2026-12-24');
+  assert.strictEqual(date('Concert de X', 'Les organisateurs ont annoncé que le concert aura lieu ce samedi au stade', JEU), '2026-12-19');
+});
+
+test('l’ouverture racontée au passé d’un salon ou festival en cours le garde en cours', () => {
+  assert.strictEqual(date('Gabon/Culture : ouverture de la 11e édition du Festival gabonais de la bande dessinée',
+    'LIBREVILLE, 17 décembre 2026 (AGP) – La 11e édition du Festival s’est ouverte, ce jeudi', VEN), '2026-12-18');
+  assert.strictEqual(date('Luanda accueille un Salon de l’innovation et de l’entrepreneuriat',
+    '[ANGOP] Luanda -- Un Salon a ouvert ses portes ce jeudi à Luanda', VEN), '2026-12-18');
+});
+
+test('une ligne sans pays ou tenue dans un autre pays africain sort de l’agenda du pays', () => {
+  assert.strictEqual(C.lieuAutrePays('Match Espérance – Petro Atlético : restrictions de circulation à Radès', 'AO'), true);
+  assert.strictEqual(C.lieuAutrePays('Le Mali participe au Forum de la diaspora guinéenne à Conakry', 'ML'), true);
+  assert.strictEqual(C.lieuAutrePays('Concert de Himra à Ebimpé', 'CI'), false);
+  assert.strictEqual(C.lieuAutrePays('Après une date à Dakar, Himra en concert à Abidjan', 'CI'), false);
+  const ctx = bac(
+    tranche('const MOIS_IDX = {', 'function _agendaSortKey('),
+    tranche('const AGENDA_INCIDENT_RE', '// Familles lues aussi dans le CORPS'),
+    tranche('function agendaAJour(', 'function fermerAccesRapide('),
+    'this.agendaAJour = agendaAJour;'
+  );
+  ctx.normaliserAccents = require('../../web/js/noyau.js').normaliserAccents;
+  ctx.SentiqCalendrier = C;
+  ctx.resolveAgendaCy = (cy) => (cy === 'INT' ? null : cy);
+  const ligne = (id, cy, title, desc) => ({ id, _detecteAuto: true, _ts: VEN, day: '18', month: 'Dec', year: '2026',
+    hour: '10:00', status: 'planifie', cy, title, desc });
+  const lignes = ctx.agendaAJour([
+    ligne('pl', 'INT', 'Premier League Matchday 15 Preview', 'Matches on Sunday, December 20, 2026'),
+    ligne('rades', 'AO', 'Match Espérance – Petro Atlético : restrictions de circulation à Radès', 'Le match se joue le vendredi 18 décembre 2026'),
+    ligne('himra', 'CI', 'Concert de Himra à Ebimpé', 'le samedi 26 décembre 2026, au stade'),
+  ], VEN);
+  assert.deepStrictEqual(lignes.map((e) => e.id), ['himra']);
+});

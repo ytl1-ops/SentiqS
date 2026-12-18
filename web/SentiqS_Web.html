@@ -16309,9 +16309,16 @@ function agendaAJour(liste, maintenant) {
   if (typeof SentiqCalendrier === 'undefined' || !SentiqCalendrier.statutParDate) return liste;
   const C = SentiqCalendrier, J = 86400000, now = maintenant || Date.now();
   const MOIS_ABBR = ['Jan','Fev','Mar','Avr','Mai','Jun','Jul','Aou','Sep','Oct','Nov','Dec'];
+  // 18/12/2026 (banc des 54 pays) : une ligne sans pays (« INT » : Premier
+  // League, promo de paris, tournée aux États-Unis, atelier en Inde) ou
+  // située dans une ville d'un autre pays africain (match à Radès rangé en
+  // Angola) ne dit rien de la foule dans le pays.
+  const autrePays = e => String(e.cy || '').trim().toUpperCase() === 'INT'
+    || !!(C.lieuAutrePays && C.lieuAutrePays((e.title || '') + ' ' + (e.desc || ''), resolveAgendaCy(e.cy) || e.cy));
   const out = (liste || []).filter(Boolean).map(e0 => {
     if (e0._calendrier) return e0;
     const e = Object.assign({}, e0);
+    if ((e._agent || e._detecteAuto) && autrePays(e)) { e._horsAgenda = true; return e; }
     if (e._agent) {
       // Un rendez-vous tenu à l'étranger ne fait pas de foule dans le pays.
       if (C.lieuEtranger && C.lieuEtranger((e.title || '') + ' ' + (e.desc || ''))) { e._horsAgenda = true; return e; }

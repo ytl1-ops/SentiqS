@@ -51,6 +51,8 @@ function apres(x) {
   const recent = MAINTENANT - x.pub < 7 * J;
   if (!recent && !C.encoreAVenir(x.title, x.texte, x.pub, MAINTENANT, type)) return { ok: false, raison: 'annonce ancienne ou passée' };
   if (C.lieuEtranger(x.title + ' ' + x.texte)) return { ok: false, raison: 'à l’étranger' };
+  if (x.cy === 'INT') return { ok: false, raison: 'sans pays (INT)' };
+  if (C.lieuAutrePays(x.title + ' ' + x.texte, x.cy)) return { ok: false, raison: 'dans un autre pays africain' };
   const d = C.prochainJour(C.annonceAgenda(x.title, x.texte, x.pub, type), MAINTENANT);
   if (!d) {
     const brut = C.dateAnnoncee(x.title, x.pub) || C.dateAnnoncee(x.texte, x.pub);
