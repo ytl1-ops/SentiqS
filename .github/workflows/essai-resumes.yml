@@ -1,0 +1,39 @@
+name: Essai des résumés rédigés (branche)
+
+# Rédige une douzaine de résumés avec la clé GEMINI_API_KEY de YORO et les
+# dépose dans scripts/config/essai-resumes.json pour relecture. Le cache
+# partagé n'est pas modifié. Relancé quand essai-resumes.txt change.
+on:
+  push:
+    branches: [claude/sources-ouvertes]
+    paths: [scripts/config/essai-resumes.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Rédiger quelques résumés sans toucher au cache
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RESUMES_ESSAI: '1'
+          RESUMES_ESSAI_SORTIE: scripts/config/essai-resumes.json
+        run: node scripts/resumer-cache.js
+      - name: Déposer le résultat sur la branche
+        run: |
+          if [ -f scripts/config/essai-resumes.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add scripts/config/essai-resumes.json
+            git commit -m "Essai des résumés rédigés" && git pull --rebase && git push
+          else
+            echo "Pas de résultat (clé absente ou aucun résumé gardé)."
+          fi

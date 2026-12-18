@@ -9,7 +9,10 @@
 const cacheFirestore = require('./lib/cache-firestore-ecriture');
 const { resumerLot, aResumeAJour, LOT, MODELE_DEFAUT } = require('./lib/resume-ia');
 
-const MAX_ARTICLES = Number(process.env.RESUMES_MAX || 400);
+// Essai (RESUMES_ESSAI=1) : quelques articles, résultat écrit dans un fichier
+// à relire, et le cache partagé n'est pas touché.
+const ESSAI = process.env.RESUMES_ESSAI === '1';
+const MAX_ARTICLES = ESSAI ? 12 : Number(process.env.RESUMES_MAX || 400);
 const PAUSE_MS = Number(process.env.RESUMES_PAUSE_MS || 5000);
 const RANG = { crit: 0, high: 1, mod: 2 };
 
@@ -52,6 +55,14 @@ async function principal() {
   }
   console.log('Résumés rédigés : ' + resumes.size + ' gardé(s), ' + rejets + ' rejeté(s) par les garde-fous, sur ' + liste.length + ' article(s) (' + modele + ').');
   [...resumes.entries()].slice(0, 5).forEach(([id, r]) => console.log('  ' + id + ' → ' + (r.fr || r.en)));
+  if (ESSAI) {
+    const parId = new Map(liste.map((a) => [a.id, a]));
+    const sortie = { date: new Date().toISOString(), modele, demandes: liste.length, gardes: resumes.size, rejets,
+      exemples: [...resumes.entries()].map(([id, r]) => ({ titre: (parId.get(id) || {}).title || '', source: String((parId.get(id) || {}).analysis || '').slice(0, 400), fr: r.fr, en: r.en })) };
+    require('fs').writeFileSync(process.env.RESUMES_ESSAI_SORTIE || 'essai-resumes.json', JSON.stringify(sortie, null, 1));
+    console.log('Essai : cache partagé laissé tel quel.');
+    return;
+  }
   if (!resumes.size) return;
   const frais = await cacheFirestore.lireCache(compte, fetch);
   const cible = frais && frais.articles.length ? frais : lu;
