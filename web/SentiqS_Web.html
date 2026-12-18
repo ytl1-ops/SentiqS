@@ -10953,6 +10953,34 @@ function classify(txt, src, titre) {
   return plafond ? {lvl, cat, plafond} : {lvl, cat};
 }
 
+// Rejeu des règles du jour sur un fait déjà versé (cumul mensuel, note de
+// risques, fiche pays). classify() coûte quelques millisecondes : la passer
+// sur des milliers de faits gelait la page (Veille active figée 20 s sur PC
+// le 18/12/2026, bien plus sur téléphone). Seules quatre règles peuvent
+// abaisser un niveau déjà versé (le plafond de classify) ; un test rapide
+// sur le titre dit si l'une d'elles peut jouer, et classify() n'est passée
+// que sur ces quelques faits. Le niveau ne fait que baisser.
+const _RANG_REJEU = { crit: 4, high: 3, mod: 2, ok: 1 };
+const _niveauxRejoues = new Map();
+function niveauRejoue(titre, resume, niveau, cy, cat) {
+  if (niveau !== 'crit' && niveau !== 'high') return niveau;
+  const k = niveau + '\n' + (cy || '') + '\n' + titre + '\n' + (resume || '');
+  if (_niveauxRejoues.has(k)) return _niveauxRejoues.get(k);
+  let out = niveau;
+  try {
+    const nt = normaliserAccents(String(titre || '').toLowerCase());
+    const possible = estFormatEditorial(nt) || estAttaqueAnimale(nt) || estVieePratique(nt)
+      || (typeof aSensMarchand === 'function' && aSensMarchand(normaliserAccents((String(titre || '') + ' ' + String(resume || '')).toLowerCase())));
+    if (possible) {
+      const r = classify(String(titre || '') + ' ' + String(resume || ''), { cy: cy || null, cat: cat || 'securite' }, String(titre || ''));
+      if (r && r.plafond && (_RANG_REJEU[r.lvl] || 0) < (_RANG_REJEU[niveau] || 0)) out = r.lvl;
+    }
+  } catch (_) { /* le fait garde son niveau */ }
+  if (_niveauxRejoues.size > 20000) _niveauxRejoues.clear();
+  _niveauxRejoues.set(k, out);
+  return out;
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 //  FIABILITÉ & ANTI-HALLUCINATION
 //  Score de confiance composite (0-100) calculé à la collecte sur chaque
@@ -15799,14 +15827,8 @@ function _asFaitDeArticle(a) {
 // n'est reclassé qu'une fois par session (mémoire par titre), et seulement
 // s'il tombe dans la période et, pour une recherche par mot ou par lieu,
 // s'il contient l'un des mots : Louis relit le même cumul à chaque question.
-const _asNiveauxCumul = new Map();
-function _asNiveauCumul(x) {
-  const k = x.titre + '\n' + (x.resume || '');
-  if (_asNiveauxCumul.has(k)) return _asNiveauxCumul.get(k);
-  let niveau = x.niveau;
-  try { const c2 = classify(x.titre + ' ' + (x.resume || ''), null, x.titre); niveau = c2 && c2.lvl; } catch (_) {}
-  _asNiveauxCumul.set(k, niveau);
-  return niveau;
+function _asNiveauCumul(x, cy) {
+  return niveauRejoue(x.titre, x.resume, x.niveau, cy, x.cat);
 }
 function _asNormTxt(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 async function _asFaitsCumul(cle, scope, depuisMs, filtres) {
@@ -15820,7 +15842,7 @@ async function _asFaitsCumul(cle, scope, depuisMs, filtres) {
       const t = _asNormTxt(x.titre + ' ' + (x.titreFr || '') + ' ' + (x.resume || '') + ' ' + (x.ville || ''));
       if (!filtres.some(m => t.includes(m))) return;
     }
-    const niveau = _asNiveauCumul(x);
+    const niveau = _asNiveauCumul(x, cy);
     if (!(niveau in _AS_RANG)) return;
     out.push({ id: null, titre: x.titre, titreFr: x.titreFr || null, cy, niveau, publieMs: x.publieMs || null,
       source: x.source || null, url: x.url || null, cotation: x.cotation || 'non_confirme', cat: x.cat || null,
@@ -15974,6 +15996,8 @@ async function poserQuestionAssistant(q) {
   _asFil.push(entree);
   if (_asFil.length > 12) _asFil = _asFil.slice(-12);
   _asRendreTout();
+  // Laisse la page afficher « cherche… » avant le calcul.
+  await new Promise(r => setTimeout(r, 0));
   try {
     const d = await donneesAssistant(interp);
     entree.donnees = d;
@@ -18551,11 +18575,20 @@ async function renderRecherche() {
       '</p></div>';
     return;
   }
-  // Traduction ACTIVE avant affichage — meme regle que le Flux/popup/ruban :
-  // jamais de placeholder "traduction disponible sur demande" ici.
-  await preTraduireRapport(results.flatMap(r => [r.title, r.snippet].filter(Boolean)));
+  // Les résultats s'affichent tout de suite (traductions déjà connues), puis
+  // la traduction active complète et réaffiche. Avant (18/12/2026), la liste
+  // attendait la fin de toutes les traductions réseau : sur le site, la
+  // recherche semblait ne rien donner.
+  const afficher = () => { cont.innerHTML = _seResultatsHtml(results, tokens); };
+  afficher();
+  try {
+    await preTraduireRapport(results.flatMap(r => [r.title, r.snippet].filter(Boolean)));
+  } catch (_) { return; }
   if (_monGenSe !== _renderRechercheGen) return; // un rendu plus recent a deja demarre — abandon
-  cont.innerHTML = results.map(r => {
+  afficher();
+}
+function _seResultatsHtml(results, tokens) {
+  return results.map(r => {
     const m = SE_TYPE_META[r.type];
     const pys = PAYS_INFO[r.cy];
     const lvl = r.level ? levelMeta(r.level) : null;
@@ -26082,8 +26115,7 @@ async function faitsPays30Jours(cy, maintenantMs) {
   const cumuls = await Promise.all(mois.map(_asCumulMois));
   cumuls.forEach(c => ((c && c.pays && c.pays[cy]) || []).forEach(x => {
     if (!x || !x.titre) return;
-    let niveau = x.niveau;
-    try { const c2 = classify(x.titre + ' ' + (x.resume || ''), null, x.titre); niveau = c2 && c2.lvl; } catch (_) {}
+    const niveau = niveauRejoue(x.titre, x.resume, x.niveau, cy, x.cat);
     faits.push({ titre: x.titre, titreFr: x.titreFr || null, cy, niveau, publieMs: x.publieMs || null,
       source: x.source || null, url: x.url || null, cotation: x.cotation || 'non_confirme', enDirect: false });
   }));
@@ -28978,8 +29010,8 @@ async function noteFaits(c) {
     try {
       const ou = _detecterPaysCoeur(f.titre || '', '', f.cy);
       if (ou && ou.confiant && ou.cy && ou.cy !== f.cy) f.ecarte = 'pays';
-      const r = classify(String(f.titre || '') + ' ' + String(f.resume || ''), { cy: f.cy, cat: f.cat || 'securite' }, String(f.titre || ''));
-      if (r && r.plafond && (RANGN[r.lvl] || 0) < (RANGN[f.niveau] || 0)) { f.niveau = r.lvl; f.niveauRevu = true; }
+      const nv = niveauRejoue(f.titre, f.resume, f.niveau, f.cy, f.cat);
+      if ((RANGN[nv] || 0) < (RANGN[f.niveau] || 0)) { f.niveau = nv; f.niveauRevu = true; }
     } catch (e) { /* le fait reste tel quel */ }
   });
   return { faits, nonTraduits };

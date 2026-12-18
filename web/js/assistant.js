@@ -512,11 +512,19 @@ function regrouperFaits(faits, nomsPays) {
   const tries = (faits || []).filter((f) => f && f.titre).map((f) => Object.assign({}, f, { _r: racines(f.titreFr || f.titre, motsPays), _n: nombres(f.titre), _t: themesEvenement(f.titre + ' ' + (f.titreFr || '')) }))
     .sort((x, y) => ((RANG_NIVEAU[x.niveau] ?? 4) - (RANG_NIVEAU[y.niveau] ?? 4)) || ((y.publieMs || 0) - (x.publieMs || 0)));
   const groupes = [];
+  // Un groupe ne réunit que des faits d'un même pays (memeFait l'exige) :
+  // l'index par pays évite de comparer chaque fait à tout le continent
+  // (près d'une seconde pour 1 400 faits, le 18/12/2026).
+  const parPays = new Map();
   tries.forEach((f) => {
-    const g = groupes.find((x) => x.membres.some((m) => memeFait(m, f)));
+    const duPays = parPays.get(f.cy) || [];
+    const g = duPays.find((x) => x.membres.some((m) => memeFait(m, f)));
     if (!g) {
-      groupes.push({ membres: [f], fait: { id: f.id, titre: f.titre, titreFr: f.titreFr || null, cy: f.cy, niveau: f.niveau, publieMs: f.publieMs || null,
-        url: f.url || null, cotation: f.cotation || 'non_confirme', sources: f.source ? [f.source] : [], liens: f.url ? [{ source: f.source || null, url: f.url }] : [], cat: f.cat || null } });
+      const nouveau = { membres: [f], fait: { id: f.id, titre: f.titre, titreFr: f.titreFr || null, cy: f.cy, niveau: f.niveau, publieMs: f.publieMs || null,
+        url: f.url || null, cotation: f.cotation || 'non_confirme', sources: f.source ? [f.source] : [], liens: f.url ? [{ source: f.source || null, url: f.url }] : [], cat: f.cat || null } };
+      groupes.push(nouveau);
+      duPays.push(nouveau);
+      parPays.set(f.cy, duPays);
       return;
     }
     g.membres.push(f);
