@@ -301,7 +301,11 @@
 
     return {
       titre, sujet, perimetre: perim,
-      date: dateLongue(maintenant), signe: opts.signe || 'SentiqS',
+      // Identité d'envoi : vide par défaut (YORO, 18/12 : « sans afficher mon
+      // nom ») ; la note est alors signée du seul nom de l'outil.
+      date: dateLongue(maintenant), signe: nettoyer(opts.signe), emetteur: nettoyer(opts.signe) || 'SentiqS',
+      titreCourt: sujet ? sujet + ' — ' + perim : perim,
+      chiffres: { faits: tries.length, graves: nb.crit + nb.high, confirmes: nConf, sources: Object.keys(parSource).length },
       periode: 'Du ' + dateLongue(debut) + ' au ' + dateLongue(fin),
       total: tries.length, compte: nb, horsRisques, nConfirmes: nConf, nSourceUnique: nUnique,
       resume, risques, etat, signaux, recommandations: reco, marquants, agenda, sources,
@@ -312,10 +316,45 @@
   }
 
   // ─── Sorties ────────────────────────────────────────────────────────────
-  const VERT = '0F4F2A', NUIT = '0B1E3F', GRIS = '6B7280', OR = 'B7791F';
+  // Même présentation que les rapports habituels de SentiqS (YORO, 18/12 :
+  // « ameliore comme les rapport habituels ») : couverture bleu nuit à filet
+  // or, surtitre or, nom de l'émetteur en serif, bandeau de chiffres clés,
+  // sections numérotées en chiffres romains, ruban bleu nuit en pied de page.
+  const NAVY = '0D1B2A', NUIT = '071431', OR = 'E6BA6E', CLAIR = 'CBD9EE', BLEU = '1B5FA8', ROUGE = '8B1A1A', VERT = '0F4F2A',
+    ENCRE = '0B1621', GRIS = '6B7280', FILET = 'D1D9E0', FOND = 'F7F9FB';
+  const SANS = 'IBM Plex Sans', SERIF = 'Source Serif 4';
   const COUL_PROBA = { 'Élevée': 'B91C1C', Moyenne: 'B45309', Faible: '15803D' };
   const COUL_IMPACT = { Fort: 'B91C1C', Moyen: 'B45309', Faible: '15803D' };
   const COUL_STATUT = { 'Confirmé': '15803D', Probable: 'B45309', 'Non confirmé': 'B91C1C' };
+  const SURTITRE = 'NOTE DE RISQUES SÛRETÉ';
+  const ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+  // Plan commun aux quatre sorties : une section n'apparaît que si elle a
+  // du contenu, et la numérotation suit les sections présentes.
+  function plan(n) {
+    const s = [{ cle: 'resume', titre: 'L\'essentiel' }];
+    if (n.risques.length) s.push({ cle: 'risques', titre: 'Risques classés' });
+    if (n.etat.length) s.push({ cle: 'etat', titre: 'Ce qui est confirmé au ' + n.date });
+    if (n.signaux.length) s.push({ cle: 'signaux', titre: 'Signaux faibles à surveiller' });
+    s.push({ cle: 'reco', titre: 'Recommandations pour le responsable sûreté' });
+    if (n.marquants.length) s.push({ cle: 'marquants', titre: 'Faits marquants et analyse' });
+    if (n.agenda.length) s.push({ cle: 'agenda', titre: 'À venir' });
+    s.push({ cle: 'sources', titre: 'Sources et méthode' });
+    return s.map((x, i) => Object.assign(x, { num: ROMAINS[i] || String(i + 1) }));
+  }
+  function chiffres(n) {
+    const c = n.chiffres || {};
+    return [
+      { val: c.faits || 0, lib: 'Faits relevés', coul: NAVY },
+      { val: c.graves || 0, lib: 'Critiques ou élevés', coul: ROUGE },
+      { val: c.confirmes || 0, lib: 'Confirmés', coul: VERT },
+      { val: n.risques.length, lib: 'Types de risque', coul: BLEU },
+    ];
+  }
+  function chapeau(n) { return n.periode + '. Niveau de veille proposé : ' + n.veille.toLowerCase() + '.'; }
+  function legendeRisque(r) { return pluriel(r.n, 'fait relevé', 'faits relevés') + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '. Ex. : ' + r.exemple; }
+  function metaFait(m) { return [m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · '); }
+  function listeSources(n, max) { return n.sources.length ? n.sources.slice(0, max).join(' · ') + (n.sources.length > max ? ' · …' : '') : 'Aucune source pour ce périmètre.'; }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 
@@ -323,7 +362,7 @@
   function texte(n, max) {
     const l = [];
     l.push('🛡️ ' + n.titre.toUpperCase());
-    l.push(n.date + ' · ' + n.signe);
+    l.push(n.date + (n.signe ? ' · ' + n.signe : ''));
     l.push('');
     l.push(n.resume.join(' '));
     if (n.risques.length) {
@@ -340,168 +379,271 @@
     return t;
   }
 
-  // Page imprimable (PDF par « Enregistrer en PDF »), au format A4.
-  function html(n) {
+  // Page imprimable (aperçu, et PDF par « Enregistrer en PDF » si besoin).
+  // o.logo : data URL du logo de l'identité d'envoi (facultatif).
+  function html(n, o) {
+    o = o || {};
     const tag = (txt, coul) => '<span class="tag" style="background:#' + coul + '">' + esc(txt) + '</span>';
-    const sect = (t) => '<h2>' + esc(t) + '</h2>';
+    const sections = plan(n);
+    const sect = (cle) => { const x = sections.find((y) => y.cle === cle); return '<h2><span class="num">' + x.num + '</span>' + esc(x.titre) + '</h2>'; };
     let h = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + esc(n.titre) + '</title><style>'
-      + '@page{size:A4;margin:16mm 15mm}*{box-sizing:border-box}body{margin:0;background:#9CA3AF;font-family:Calibri,Carlito,Arial,sans-serif;color:#1F2937;font-size:11.5pt;line-height:1.4}'
-      + '.barre{position:sticky;top:0;background:#1E2530;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:13px}.barre span{margin-right:auto}.barre button{padding:7px 14px;border:0;border-radius:6px;background:#0F4F2A;color:#fff;font-weight:700;cursor:pointer}'
-      + '.feuille{max-width:210mm;margin:16px auto;background:#fff;padding:16mm 15mm}'
-      + 'h1{font-size:20pt;color:#0B1E3F;margin:0 0 4px}.meta{color:#6B7280;margin:0 0 14px}.bandeau{border-left:4px solid #0F4F2A;background:#F0FDF4;padding:8px 12px;margin:0 0 12px}'
-      + 'h2{font-size:13.5pt;color:#0F4F2A;border-bottom:1.5px solid #0F4F2A;padding-bottom:3px;margin:18px 0 8px;break-after:avoid}'
-      + 'table{width:100%;border-collapse:collapse;font-size:10pt}th{background:#0B1E3F;color:#fff;text-align:left;padding:5px 6px}td{border-bottom:1px solid #E5E7EB;padding:5px 6px;vertical-align:top}tr{break-inside:avoid}'
-      + '.tag{display:inline-block;color:#fff;border-radius:4px;padding:1px 6px;font-size:9pt;font-weight:700;white-space:nowrap}.leg{color:#6B7280;font-size:9.5pt;font-style:italic}'
-      + 'ul,ol{margin:0 0 6px;padding-left:20px}li{margin:0 0 4px}.fait{border:1px solid #E5E7EB;border-left:4px solid #0B1E3F;padding:6px 10px;margin:0 0 8px;break-inside:avoid}.fait b.t{color:#0B1E3F}.fait p{margin:3px 0}a{color:#0F4F2A}'
-      + '@media print{body{background:#fff}.barre{display:none}.feuille{margin:0;padding:0;max-width:none}}'
+      + '@page{size:A4;margin:14mm 14mm 16mm}*{box-sizing:border-box}body{margin:0;background:#9CA3AF;font-family:"IBM Plex Sans",Calibri,Carlito,Arial,sans-serif;color:#' + ENCRE + ';font-size:10.5pt;line-height:1.45}'
+      + '.barre{position:sticky;top:0;z-index:2;background:#1E2530;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:13px}.barre span{margin-right:auto}.barre button{padding:7px 14px;border:0;border-radius:6px;background:#' + BLEU + ';color:#fff;font-weight:700;cursor:pointer}'
+      + '.feuille{max-width:210mm;margin:16px auto;background:#fff;padding:0 0 12mm}'
+      + '.couv{background:#' + NUIT + ';color:#fff;padding:12mm 14mm 9mm;border-bottom:3px solid #' + OR + ';-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '.couv .meta{display:flex;justify-content:space-between;gap:12px;font-size:7.5pt;color:#' + CLAIR + ';border-bottom:1px solid #455A85;padding-bottom:5px;margin-bottom:22px}.couv .meta b{color:#' + OR + '}'
+      + '.couv .bloc{display:flex;gap:18px;align-items:center}.couv .logo{background:#fff;padding:6px;border-radius:2px}.couv .logo img{display:block;max-height:46px;max-width:140px}'
+      + '.sur{font-size:8pt;font-weight:700;letter-spacing:.06em;color:#' + OR + ';margin:0 0 6px}.emet{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:700;font-size:28pt;line-height:1.1;margin:0}'
+      + '.filet{width:34px;height:2px;background:#' + OR + ';margin:10px 0 8px}.tit{font-size:13.5pt;font-weight:700;color:#' + CLAIR + ';margin:0}'
+      + '.corps{padding:0 14mm}.chap{color:#' + GRIS + ';margin:12px 0 10px}'
+      + '.kpi{display:flex;border-top:1px solid #' + FILET + ';border-bottom:1px solid #' + FILET + ';margin:0 0 14px}.kpi div{flex:1;text-align:center;padding:8px 4px}.kpi div+div{border-left:1px solid #' + FILET + '}.kpi b{display:block;font-size:20pt;line-height:1.1}.kpi span{font-size:7pt;color:#' + GRIS + ';text-transform:uppercase;letter-spacing:.04em}'
+      + 'h2{display:flex;align-items:center;gap:10px;font-size:13.5pt;color:#' + NAVY + ';margin:18px 0 10px;padding-bottom:7px;border-bottom:1px solid #' + FILET + ';break-after:avoid}h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 4px;background:#' + NAVY + ';color:#fff;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '.boite{background:#' + FOND + ';border:1px solid #' + FILET + ';padding:8px 12px}.boite p{margin:0 0 5px}.boite p:last-child{margin:0}'
+      + '.risque{border-left:3px solid #' + NAVY + ';padding:4px 0 4px 10px;margin:0 0 10px;break-inside:avoid}.risque .s{font-weight:700}.leg{color:#' + GRIS + ';font-size:9pt}'
+      + '.tag{display:inline-block;color:#fff;border-radius:3px;padding:1px 6px;font-size:8pt;font-weight:700;white-space:nowrap;margin-right:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + 'h3{font-size:10.5pt;margin:10px 0 4px;padding-bottom:2px}ul,ol{margin:0 0 6px;padding-left:20px}li{margin:0 0 4px}ol li::marker{color:#' + BLEU + ';font-weight:700}'
+      + '.fait{border-left:3px solid #' + BLEU + ';padding:4px 0 4px 10px;margin:0 0 10px;break-inside:avoid}.fait b.t{color:#' + NAVY + '}.fait p{margin:3px 0}a{color:#' + BLEU + '}'
+      + '.pied{margin:16px 14mm 0;background:#' + NAVY + ';color:#fff;font-size:8pt;padding:6px 10px;display:flex;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '@media print{body{background:#fff}.barre{display:none}.feuille{margin:0;max-width:none}}'
       + '</style></head><body><div class="barre"><span>' + esc(n.titre) + '</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div><div class="feuille">';
-    h += '<h1>' + esc(n.titre) + '</h1><p class="meta">' + esc(n.date) + ' · ' + esc(n.signe) + ' · ' + esc(n.periode) + '</p>';
-    h += '<div class="bandeau">' + n.resume.map((p) => '<p style="margin:0 0 4px">' + esc(p) + '</p>').join('') + '</div>';
+    h += '<div class="couv"><div class="meta"><span>Généré le ' + esc(n.date) + '</span><b>USAGE RESTREINT — RESPONSABLES SÛRETÉ</b></div><div class="bloc">'
+      + (o.logo ? '<div class="logo"><img src="' + esc(o.logo) + '" alt=""></div>' : '')
+      + '<div><p class="sur">' + esc(SURTITRE + '  ·  ' + n.perimetre.toUpperCase()) + '</p><p class="emet">' + esc(n.emetteur) + '</p><div class="filet"></div><p class="tit">' + esc(n.titreCourt) + '</p></div></div></div>';
+    h += '<div class="corps"><p class="chap">' + esc(chapeau(n)) + '</p>';
+    h += '<div class="kpi">' + chiffres(n).map((k) => '<div><b style="color:#' + k.coul + '">' + k.val + '</b><span>' + esc(k.lib) + '</span></div>').join('') + '</div>';
+    h += sect('resume') + '<div class="boite">' + n.resume.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
     if (n.risques.length) {
-      h += sect('Risques classés') + '<table><tr><th>Risque</th><th>Probabilité</th><th>Impact sûreté</th><th>Effets possibles sur les opérations</th></tr>'
-        + n.risques.map((r) => '<tr><td><b>' + esc(r.scenario) + '</b><br><span class="leg">' + esc(pluriel(r.n, 'fait relevé', 'faits relevés')) + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '. Ex. : ' + esc(r.exemple) + '</span></td><td>' + tag(r.probabilite, COUL_PROBA[r.probabilite]) + '</td><td>' + tag(r.impact, COUL_IMPACT[r.impact]) + '</td><td>' + esc(r.effets) + '</td></tr>').join('')
-        + '</table><p class="leg">' + esc(n.noteProbabilite) + '</p>';
+      h += sect('risques') + n.risques.map((r) => '<div class="risque" style="border-color:#' + COUL_IMPACT[r.impact] + '"><div class="s">' + esc(r.scenario) + '</div>'
+        + '<div>' + tag('Probabilité ' + r.probabilite.toLowerCase(), COUL_PROBA[r.probabilite]) + tag('Impact ' + r.impact.toLowerCase(), COUL_IMPACT[r.impact]) + '</div>'
+        + '<div><b>Effets possibles :</b> ' + esc(r.effets) + '</div><div class="leg">' + esc(legendeRisque(r)) + '</div></div>').join('')
+        + '<p class="leg">' + esc(n.noteProbabilite) + '</p>';
     }
     if (n.etat.length) {
-      h += sect('Ce qui est confirmé au ' + n.date) + '<ul>' + n.etat.map((e) => '<li>' + tag(e.statut, COUL_STATUT[e.statut]) + ' ' + esc(e.fait) + ' <span class="leg">(' + esc([e.lieu, e.date, e.sources].filter(Boolean).join(' · ')) + ')</span></li>').join('') + '</ul>';
+      h += sect('etat');
+      ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
+        const l = n.etat.filter((e) => e.statut === st);
+        if (l.length) h += '<h3 style="color:#' + COUL_STATUT[st] + ';border-bottom:1.5px solid #' + COUL_STATUT[st] + '">' + esc(st) + '</h3><ul>' + l.map((e) => '<li>' + esc(e.fait) + ' <span class="leg">(' + esc([e.lieu, e.date, e.sources].filter(Boolean).join(' · ')) + ')</span></li>').join('') + '</ul>';
+      });
     }
-    if (n.signaux.length) h += sect('Signaux faibles à surveiller') + '<ul>' + n.signaux.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
-    h += sect('Recommandations pour le responsable sûreté') + '<ol>' + n.recommandations.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ol>';
+    if (n.signaux.length) h += sect('signaux') + '<ul>' + n.signaux.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+    h += sect('reco') + '<ol>' + n.recommandations.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ol>';
     if (n.marquants.length) {
-      h += sect('Faits marquants et analyse') + n.marquants.map((m) => '<div class="fait"><b class="t">' + esc(m.titre) + '</b>'
-        + '<p class="leg">' + esc([m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · ')) + '</p>'
+      h += sect('marquants') + n.marquants.map((m) => '<div class="fait"><b class="t">' + esc(m.titre) + '</b>'
+        + '<p class="leg">' + esc(metaFait(m)) + '</p>'
         + (m.implication ? '<p><b>Ce que ça implique :</b> ' + esc(m.implication) + '</p>' : '')
         + (m.surveiller ? '<p><b>À surveiller :</b> ' + esc(m.surveiller) + '</p>' : '')
         + (m.url ? '<p class="leg"><a href="' + esc(m.url) + '" rel="noopener">' + esc(m.source || 'Source') + '</a></p>' : (m.source ? '<p class="leg">Source : ' + esc(m.source) + '</p>' : '')) + '</div>').join('');
     }
-    if (n.agenda.length) h += sect('À venir') + '<ul>' + n.agenda.map((a) => '<li><b>' + esc(a.date) + '</b> — ' + esc(a.titre) + (a.pays ? ' <span class="leg">(' + esc(a.pays) + ')</span>' : '') + '</li>').join('') + '</ul>';
-    h += sect('Sources') + '<p>' + (n.sources.length ? esc(n.sources.slice(0, 40).join(' · ')) + (n.sources.length > 40 ? ' · …' : '') : 'Aucune source pour ce périmètre.') + '</p><p class="leg">' + esc(n.methode) + '</p>';
+    if (n.agenda.length) h += sect('agenda') + '<ul>' + n.agenda.map((a) => '<li><b>' + esc(a.date) + '</b> — ' + esc(a.titre) + (a.pays ? ' <span class="leg">(' + esc(a.pays) + ')</span>' : '') + '</li>').join('') + '</ul>';
+    h += sect('sources') + '<p>' + esc(listeSources(n, 40)) + '</p><p class="leg">' + esc(n.methode) + '</p></div>';
+    h += '<div class="pied"><b>' + esc(n.emetteur) + '</b><span>' + esc(n.date + '  ·  ' + n.perimetre) + '</span></div>';
     return h + '</div></body></html>';
   }
 
   // Word (bibliothèque docx 8.x, passée par la page).
-  function word(D, n) {
-    const T = (t, o) => new D.TextRun(Object.assign({ text: String(t == null ? '' : t), font: 'Calibri' }, o || {}));
-    const P = (enfants, o) => new D.Paragraph(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], spacing: { after: 100 } }, o || {}));
-    const H = (t) => new D.Paragraph({ children: [T(t, { bold: true, size: 28, color: VERT })], spacing: { before: 280, after: 120 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 8, color: VERT, space: 2 } }, keepNext: true });
-    const cell = (enfants, o) => new D.TableCell(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], margins: { top: 60, bottom: 60, left: 80, right: 80 } }, o || {}));
+  // o.logo : { data: Uint8Array, ratio } (facultatif).
+  function word(D, n, o) {
+    o = o || {};
+    const T = (t, x) => new D.TextRun(Object.assign({ text: String(t == null ? '' : t), font: SANS }, x || {}));
+    const P = (enfants, x) => new D.Paragraph(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], spacing: { after: 100 } }, x || {}));
+    const AUCUN = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+    const SANS_BORD = { top: AUCUN, bottom: AUCUN, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: AUCUN };
+    const cell = (enfants, x) => new D.TableCell(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], margins: { top: 60, bottom: 60, left: 100, right: 100 } }, x || {}));
+    const sections = plan(n);
+    const H = (cle) => {
+      const s = sections.find((y) => y.cle === cle);
+      return new D.Paragraph({ keepNext: true, spacing: { before: 320, after: 140 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET, space: 4 } },
+        children: [T(' ' + s.num + ' ', { bold: true, color: 'FFFFFF', size: 22, shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' } }), T('   ' + s.titre, { bold: true, color: NAVY, size: 28 })] });
+    };
     const corps = [];
-    corps.push(P(T(n.titre, { bold: true, size: 36, color: NUIT })));
-    corps.push(P(T(n.date + ' · ' + n.signe + ' · ' + n.periode, { color: GRIS, size: 20 }), { spacing: { after: 200 } }));
-    n.resume.forEach((p) => corps.push(P(T(p, { size: 22 }), { shading: { type: D.ShadingType.CLEAR, fill: 'F0FDF4', color: 'auto' }, border: { left: { style: D.BorderStyle.SINGLE, size: 24, color: VERT, space: 6 } } })));
+    // Bandeau méta, puis couverture bleu nuit à filet or (logo à gauche).
+    corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: SANS_BORD, rows: [new D.TableRow({ children: [
+      cell(P(T('Généré le ' + n.date, { size: 15, color: GRIS })), { borders: SANS_BORD }),
+      cell(P(T('USAGE RESTREINT — RESPONSABLES SÛRETÉ', { bold: true, size: 15, color: ROUGE }), { alignment: D.AlignmentType.RIGHT }), { borders: SANS_BORD }),
+    ] })] }));
+    const bordCouv = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 18, color: OR } };
+    const cellules = [];
+    let logoRun = null;
+    if (o.logo && D.ImageRun) {
+      try { const w = Math.round(Math.min(56 * o.logo.ratio, 150)); logoRun = new D.ImageRun({ data: o.logo.data, transformation: { width: w, height: Math.round(w / o.logo.ratio) } }); } catch (e) { logoRun = null; }
+    }
+    if (logoRun) cellules.push(cell(P(logoRun, { alignment: D.AlignmentType.CENTER }), { width: { size: 1800, type: D.WidthType.DXA }, shading: { type: D.ShadingType.CLEAR, fill: 'FFFFFF', color: 'auto' }, verticalAlign: D.VerticalAlign.CENTER, borders: bordCouv }));
+    cellules.push(cell([
+      P(T(SURTITRE + '  ·  ' + n.perimetre.toUpperCase(), { bold: true, size: 16, color: OR }), { spacing: { after: 80 } }),
+      P(T(n.emetteur, { bold: true, size: 52, color: 'FFFFFF', font: SERIF }), { spacing: { after: 60 } }),
+      P(T(n.titreCourt, { bold: true, size: 26, color: CLAIR }), { spacing: { after: 0 } }),
+    ], { width: { size: logoRun ? 7200 : 9000, type: D.WidthType.DXA }, shading: { type: D.ShadingType.CLEAR, fill: NUIT, color: 'auto' }, borders: bordCouv, margins: { top: 260, bottom: 260, left: 300, right: 200 } }));
+    corps.push(new D.Table({ width: { size: 9000, type: D.WidthType.DXA }, columnWidths: logoRun ? [1800, 7200] : [9000], borders: SANS_BORD, rows: [new D.TableRow({ cantSplit: true, children: cellules })] }));
+    corps.push(P(T(chapeau(n), { size: 20, color: GRIS }), { spacing: { before: 160, after: 160 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET, space: 4 } } }));
+    // Bandeau de chiffres clés.
+    const bordKpi = { top: { style: D.BorderStyle.SINGLE, size: 6, color: FILET }, bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET }, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: { style: D.BorderStyle.SINGLE, size: 4, color: FILET } };
+    corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: bordKpi, rows: [new D.TableRow({ children: chiffres(n).map((k) => cell([
+      P(T(String(k.val), { bold: true, size: 40, color: k.coul }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
+      P(T(k.lib.toUpperCase(), { size: 14, color: GRIS }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
+    ], { width: { size: 25, type: D.WidthType.PERCENTAGE } })) })] }));
+    // I. L'essentiel, dans un encadré.
+    corps.push(H('resume'));
+    n.resume.forEach((p) => corps.push(P(T(p, { size: 20 }), { shading: { type: D.ShadingType.CLEAR, fill: FOND, color: 'auto' }, border: { left: { style: D.BorderStyle.SINGLE, size: 18, color: BLEU, space: 8 } }, spacing: { after: 60 } })));
     if (n.risques.length) {
-      corps.push(H('Risques classés'));
-      const entete = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => cell(P(T(t, { bold: true, color: 'FFFFFF', size: 19 })), { shading: { type: D.ShadingType.CLEAR, fill: NUIT, color: 'auto' } }));
+      corps.push(H('risques'));
+      const entete = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => cell(P(T(t, { bold: true, color: 'FFFFFF', size: 18 })), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' } }));
       const lignes = n.risques.map((r) => new D.TableRow({ cantSplit: true, children: [
-        cell([P(T(r.scenario, { bold: true, size: 19 })), P(T(pluriel(r.n, 'fait relevé', 'faits relevés') + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '. Ex. : ' + r.exemple, { italics: true, color: GRIS, size: 16 }))]),
+        cell([P(T(r.scenario, { bold: true, size: 19 })), P(T(legendeRisque(r), { italics: true, color: GRIS, size: 16 }))]),
         cell(P(T(r.probabilite, { bold: true, color: COUL_PROBA[r.probabilite], size: 19 }))),
         cell(P(T(r.impact, { bold: true, color: COUL_IMPACT[r.impact], size: 19 }))),
         cell(P(T(r.effets, { size: 18 }))),
       ] }));
-      corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, columnWidths: [3000, 1300, 1300, 3800], rows: [new D.TableRow({ tableHeader: true, children: entete })].concat(lignes) }));
-      corps.push(P(T(n.noteProbabilite, { italics: true, color: GRIS, size: 17 }), { spacing: { before: 80, after: 100 } }));
+      const bordT = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, insideHorizontal: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, insideVertical: AUCUN };
+      corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, columnWidths: [3000, 1300, 1300, 3800], borders: bordT, rows: [new D.TableRow({ tableHeader: true, children: entete })].concat(lignes) }));
+      corps.push(P(T(n.noteProbabilite, { italics: true, color: GRIS, size: 16 }), { spacing: { before: 80, after: 100 } }));
     }
     if (n.etat.length) {
-      corps.push(H('Ce qui est confirmé au ' + n.date));
-      n.etat.forEach((e) => corps.push(P([T(e.statut + ' : ', { bold: true, color: COUL_STATUT[e.statut], size: 20 }), T(e.fait, { size: 20 }), T(' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', { color: GRIS, size: 17 })], { bullet: { level: 0 } })));
-    }
-    if (n.signaux.length) { corps.push(H('Signaux faibles à surveiller')); n.signaux.forEach((s) => corps.push(P(T(s, { size: 20 }), { bullet: { level: 0 } }))); }
-    corps.push(H('Recommandations pour le responsable sûreté'));
-    n.recommandations.forEach((r, i) => corps.push(P([T((i + 1) + '. ', { bold: true, color: VERT, size: 20 }), T(r, { size: 20 })], { indent: { left: 300, hanging: 300 } })));
-    if (n.marquants.length) {
-      corps.push(H('Faits marquants et analyse'));
-      n.marquants.forEach((m) => {
-        corps.push(P(T(m.titre, { bold: true, color: NUIT, size: 21 }), { keepNext: true, spacing: { before: 120, after: 40 } }));
-        corps.push(P(T([m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · '), { color: GRIS, size: 17 }), { keepNext: true, spacing: { after: 40 } }));
-        if (m.implication) corps.push(P([T('Ce que ça implique : ', { bold: true, size: 19 }), T(m.implication, { size: 19 })], { spacing: { after: 40 } }));
-        if (m.surveiller) corps.push(P([T('À surveiller : ', { bold: true, size: 19 }), T(m.surveiller, { size: 19 })], { spacing: { after: 40 } }));
-        if (m.url && D.ExternalHyperlink) corps.push(P(new D.ExternalHyperlink({ link: m.url, children: [T(m.source || 'Source', { color: VERT, underline: {}, size: 17 })] })));
-        else if (m.source) corps.push(P(T('Source : ' + m.source, { color: GRIS, size: 17 })));
+      corps.push(H('etat'));
+      ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
+        const l = n.etat.filter((e) => e.statut === st);
+        if (!l.length) return;
+        corps.push(P(T(st, { bold: true, size: 22, color: COUL_STATUT[st] }), { keepNext: true, spacing: { before: 120, after: 60 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 8, color: COUL_STATUT[st], space: 2 } } }));
+        l.forEach((e) => corps.push(P([T(e.fait, { size: 20 }), T(' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', { color: GRIS, size: 17 })], { bullet: { level: 0 } })));
       });
     }
-    if (n.agenda.length) { corps.push(H('À venir')); n.agenda.forEach((a) => corps.push(P([T(a.date + ' — ', { bold: true, size: 20 }), T(a.titre + (a.pays ? ' (' + a.pays + ')' : ''), { size: 20 })], { bullet: { level: 0 } }))); }
-    corps.push(H('Sources'));
-    corps.push(P(T(n.sources.length ? n.sources.slice(0, 40).join(' · ') + (n.sources.length > 40 ? ' · …' : '') : 'Aucune source pour ce périmètre.', { size: 18 })));
-    corps.push(P(T(n.methode, { italics: true, color: GRIS, size: 17 })));
+    if (n.signaux.length) { corps.push(H('signaux')); n.signaux.forEach((s) => corps.push(P(T(s, { size: 20 }), { bullet: { level: 0 } }))); }
+    corps.push(H('reco'));
+    n.recommandations.forEach((r, i) => corps.push(P([T((i + 1) + '. ', { bold: true, color: BLEU, size: 20 }), T(r, { size: 20 })], { indent: { left: 300, hanging: 300 } })));
+    if (n.marquants.length) {
+      corps.push(H('marquants'));
+      const bordFait = { left: { style: D.BorderStyle.SINGLE, size: 18, color: BLEU, space: 8 } };
+      n.marquants.forEach((m) => {
+        corps.push(P(T(m.titre, { bold: true, color: NAVY, size: 21 }), { keepNext: true, spacing: { before: 140, after: 30 }, border: bordFait }));
+        corps.push(P(T(metaFait(m), { color: GRIS, size: 16 }), { keepNext: true, spacing: { after: 30 }, border: bordFait }));
+        if (m.implication) corps.push(P([T('Ce que ça implique : ', { bold: true, size: 19 }), T(m.implication, { size: 19 })], { spacing: { after: 30 }, border: bordFait }));
+        if (m.surveiller) corps.push(P([T('À surveiller : ', { bold: true, size: 19 }), T(m.surveiller, { size: 19 })], { spacing: { after: 30 }, border: bordFait }));
+        if (m.url && D.ExternalHyperlink) corps.push(P(new D.ExternalHyperlink({ link: m.url, children: [T(m.source || 'Source', { color: BLEU, underline: {}, size: 16 })] }), { border: bordFait }));
+        else if (m.source) corps.push(P(T('Source : ' + m.source, { color: GRIS, size: 16 }), { border: bordFait }));
+      });
+    }
+    if (n.agenda.length) { corps.push(H('agenda')); n.agenda.forEach((a) => corps.push(P([T(a.date + ' — ', { bold: true, size: 20 }), T(a.titre + (a.pays ? ' (' + a.pays + ')' : ''), { size: 20 })], { bullet: { level: 0 } }))); }
+    corps.push(H('sources'));
+    corps.push(P(T(listeSources(n, 40), { size: 18 })));
+    corps.push(P(T(n.methode, { italics: true, color: GRIS, size: 16 })));
+    // Ruban bleu nuit en pied de page : émetteur, date et périmètre, page.
+    const pied = new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: SANS_BORD, rows: [new D.TableRow({ children: [
+      cell(P(T(n.emetteur, { bold: true, size: 16, color: 'FFFFFF' }), { spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 35, type: D.WidthType.PERCENTAGE } }),
+      cell(P(T(n.date + '  ·  ' + n.perimetre, { size: 14, color: CLAIR }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 45, type: D.WidthType.PERCENTAGE } }),
+      cell(P([T('Page ', { bold: true, size: 14, color: 'FFFFFF' }), new D.TextRun({ children: [D.PageNumber.CURRENT], bold: true, size: 14, color: 'FFFFFF', font: SANS })], { alignment: D.AlignmentType.RIGHT, spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 20, type: D.WidthType.PERCENTAGE } }),
+    ] })] });
     return new D.Document({
-      creator: n.signe, title: n.titre,
+      creator: n.emetteur, title: n.titre,
+      styles: { default: { document: { run: { font: SANS } } } },
       sections: [{
-        properties: { page: { margin: { top: 1000, bottom: 1000, left: 1000, right: 1000 } } },
-        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [T(n.signe + ' · ' + n.titre + ' · page ', { size: 16, color: GRIS }), new D.TextRun({ children: [D.PageNumber.CURRENT], size: 16, color: GRIS, font: 'Calibri' })] })] }) },
+        properties: { page: { margin: { top: 900, bottom: 900, left: 1000, right: 1000, footer: 300 } } },
+        footers: { default: new D.Footer({ children: [pied] }) },
         children: corps,
       }],
     });
   }
 
   // PowerPoint (pptxgenjs 3.x, passé par la page) : 16:9, une idée par diapo.
-  function powerpoint(PptxGenJS, n) {
+  // o.logo : { data: data URL, ratio } (facultatif).
+  function powerpoint(PptxGenJS, n, o) {
+    o = o || {};
     const pptx = new PptxGenJS();
     pptx.layout = 'LAYOUT_WIDE';
-    pptx.title = n.titre; pptx.author = n.signe;
-    const W = 13.33, M = 0.5;
+    pptx.title = n.titre; pptx.author = n.emetteur;
+    const W = 13.33, M = 0.6, FORME = (k) => (pptx.ShapeType || pptx.shapes || {})[k] || k;
+    const sections = plan(n);
     let num = 0;
-    const pied = (s) => { num++; s.addText(n.signe + ' · ' + n.date, { x: M, y: 7.05, w: 9, h: 0.3, fontSize: 10, color: GRIS, fontFace: 'Calibri' }); s.addText(String(num), { x: W - M - 1, y: 7.05, w: 1, h: 0.3, fontSize: 10, color: GRIS, align: 'right', fontFace: 'Calibri' }); };
-    const diapo = (titre) => {
+    const ruban = (s) => {
+      num++;
+      s.addShape(FORME('rect'), { x: 0, y: 7.15, w: W, h: 0.35, fill: { color: NAVY }, line: { color: NAVY } });
+      s.addText(n.emetteur, { x: 0.35, y: 7.15, w: 4.5, h: 0.35, fontSize: 9, bold: true, color: 'FFFFFF', fontFace: SANS, valign: 'middle' });
+      s.addText(n.date + '  ·  ' + n.perimetre, { x: 4.2, y: 7.15, w: 5, h: 0.35, fontSize: 8.5, color: CLAIR, fontFace: SANS, valign: 'middle', align: 'center' });
+      s.addText('Page ' + num, { x: W - 1.6, y: 7.15, w: 1.25, h: 0.35, fontSize: 8.5, bold: true, color: 'FFFFFF', fontFace: SANS, valign: 'middle', align: 'right' });
+    };
+    const diapo = (cle, suite) => {
+      const x = sections.find((y) => y.cle === cle);
       const s = pptx.addSlide();
-      s.addText(titre, { x: M, y: 0.3, w: W - 2 * M, h: 0.6, fontSize: 24, bold: true, color: VERT, fontFace: 'Calibri' });
-      s.addShape(pptx.ShapeType ? pptx.ShapeType.line : 'line', { x: M, y: 0.95, w: W - 2 * M, h: 0, line: { color: VERT, width: 1.5 } });
-      pied(s);
+      s.background = { color: 'FFFFFF' };
+      s.addShape(FORME('rect'), { x: M, y: 0.42, w: 0.5, h: 0.5, fill: { color: NAVY }, line: { color: NAVY } });
+      s.addText(x.num, { x: M, y: 0.42, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fontFace: SANS });
+      s.addText(x.titre + (suite || ''), { x: M + 0.68, y: 0.38, w: W - 2 * M - 0.7, h: 0.6, fontSize: 24, bold: true, color: ENCRE, fontFace: SERIF, fit: 'shrink' });
+      s.addShape(FORME('line'), { x: M, y: 1.08, w: W - 2 * M, h: 0, line: { color: FILET, width: 1 } });
+      ruban(s);
       return s;
     };
-    const puces = (s, items, o) => s.addText(items.map((t) => (typeof t === 'string' ? { text: t, options: { bullet: true, breakLine: true } } : t)), Object.assign({ x: M, y: 1.15, w: W - 2 * M, h: 5.7, fontSize: 15, color: '1F2937', valign: 'top', fontFace: 'Calibri', paraSpaceAfter: 6, fit: 'shrink' }, o || {}));
+    const puces = (s, items, x) => s.addText(items.map((t) => (typeof t === 'string' ? { text: t, options: { bullet: true, breakLine: true } } : t)), Object.assign({ x: M, y: 1.25, w: W - 2 * M, h: 5.7, fontSize: 15, color: ENCRE, valign: 'top', fontFace: SANS, paraSpaceAfter: 6, fit: 'shrink' }, x || {}));
 
-    // Couverture.
+    // Couverture bleu nuit, filet or, logo sur pastille blanche.
     const c = pptx.addSlide();
     c.background = { color: NUIT };
-    c.addText('NOTE DE RISQUES SÛRETÉ', { x: M, y: 1.6, w: W - 2 * M, h: 0.6, fontSize: 20, bold: true, color: 'E6BA6E', align: 'center', fontFace: 'Calibri' });
-    c.addText(n.sujet ? n.sujet : n.perimetre, { x: M, y: 2.3, w: W - 2 * M, h: 1.4, fontSize: 36, bold: true, color: 'FFFFFF', align: 'center', fontFace: 'Calibri', fit: 'shrink' });
-    if (n.sujet) c.addText(n.perimetre, { x: M, y: 3.7, w: W - 2 * M, h: 0.6, fontSize: 22, color: 'FFFFFF', align: 'center', fontFace: 'Calibri' });
-    c.addText(n.date + ' · ' + n.signe + '\n' + n.periode, { x: M, y: 5.3, w: W - 2 * M, h: 0.9, fontSize: 16, color: 'D1D5DB', align: 'center', fontFace: 'Calibri' });
+    c.addText('Généré le ' + n.date, { x: M, y: 0.3, w: 6, h: 0.3, fontSize: 9, color: CLAIR, fontFace: SANS });
+    c.addText('USAGE RESTREINT — RESPONSABLES SÛRETÉ', { x: W - M - 6, y: 0.3, w: 6, h: 0.3, fontSize: 9, bold: true, color: OR, align: 'right', fontFace: SANS });
+    c.addShape(FORME('line'), { x: M, y: 0.68, w: W - 2 * M, h: 0, line: { color: '455A85', width: 0.75 } });
+    let tx = M;
+    if (o.logo && o.logo.data) {
+      const lh = 0.9, lw = Math.min(lh * o.logo.ratio, 3);
+      c.addShape(FORME('rect'), { x: M, y: 2.35, w: lw + 0.2, h: lh + 0.2, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' } });
+      c.addImage({ data: o.logo.data, x: M + 0.1, y: 2.45, w: lw, h: lh });
+      tx = M + lw + 0.6;
+    }
+    c.addText(SURTITRE + '  ·  ' + n.perimetre.toUpperCase(), { x: tx, y: 2.0, w: W - tx - M, h: 0.4, fontSize: 12, bold: true, color: OR, fontFace: SANS, charSpacing: 2 });
+    c.addText(n.emetteur, { x: tx, y: 2.45, w: W - tx - M, h: 1.1, fontSize: 44, bold: true, color: 'FFFFFF', fontFace: SERIF, fit: 'shrink' });
+    c.addShape(FORME('rect'), { x: tx, y: 3.7, w: 0.6, h: 0.04, fill: { color: OR }, line: { color: OR } });
+    c.addText(n.titreCourt, { x: tx, y: 3.9, w: W - tx - M, h: 0.7, fontSize: 22, bold: true, color: CLAIR, fontFace: SANS, fit: 'shrink' });
+    c.addText(chapeau(n), { x: tx, y: 4.65, w: W - tx - M, h: 0.5, fontSize: 13, color: CLAIR, fontFace: SANS });
+    // Chiffres clés en bas de couverture.
+    const k = chiffres(n), kw = (W - 2 * M) / k.length;
+    k.forEach((x, i) => {
+      c.addText(String(x.val), { x: M + i * kw, y: 5.55, w: kw, h: 0.6, fontSize: 30, bold: true, color: 'FFFFFF', align: 'center', fontFace: SANS });
+      c.addText(x.lib.toUpperCase(), { x: M + i * kw, y: 6.15, w: kw, h: 0.3, fontSize: 9, color: OR, align: 'center', fontFace: SANS });
+    });
+    c.addShape(FORME('rect'), { x: 0, y: 7.12, w: W, h: 0.06, fill: { color: OR }, line: { color: OR } });
     num++;
 
-    puces(diapo('En résumé'), n.resume.map((p) => ({ text: p, options: { breakLine: true, paraSpaceAfter: 10 } })), { fontSize: 17 });
+    puces(diapo('resume'), n.resume.map((p) => ({ text: p, options: { breakLine: true, paraSpaceAfter: 10 } })), { fontSize: 17 });
 
     if (n.risques.length) {
-      const s = diapo('Risques classés');
-      const ent = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: NUIT } } }));
+      const s = diapo('risques');
+      const ent = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: NAVY } } }));
       const rows = [ent].concat(n.risques.slice(0, 6).map((r) => [
         { text: r.scenario + '\n(' + pluriel(r.n, 'fait', 'faits') + (r.nConfirmes ? ', ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + ')', options: { bold: true } },
         { text: r.probabilite, options: { bold: true, color: COUL_PROBA[r.probabilite] } },
         { text: r.impact, options: { bold: true, color: COUL_IMPACT[r.impact] } },
         { text: r.effets },
       ]));
-      s.addTable(rows, { x: M, y: 1.15, w: W - 2 * M, colW: [3.6, 1.5, 1.5, W - 2 * M - 6.6], fontSize: 11, fontFace: 'Calibri', color: '1F2937', border: { type: 'solid', pt: 0.5, color: 'D1D5DB' }, valign: 'top', autoPage: false });
-      s.addText(n.noteProbabilite, { x: M, y: 6.55, w: W - 2 * M, h: 0.45, fontSize: 10, italic: true, color: GRIS, fontFace: 'Calibri' });
+      s.addTable(rows, { x: M, y: 1.25, w: W - 2 * M, colW: [3.6, 1.5, 1.5, W - 2 * M - 6.6], fontSize: 11, fontFace: SANS, color: ENCRE, border: { type: 'solid', pt: 0.5, color: FILET }, valign: 'top', autoPage: false });
+      s.addText(n.noteProbabilite, { x: M, y: 6.6, w: W - 2 * M, h: 0.45, fontSize: 10, italic: true, color: GRIS, fontFace: SANS });
     }
     if (n.etat.length) {
-      puces(diapo('Ce qui est confirmé au ' + n.date), n.etat.slice(0, 8).map((e) => ({ text: '', options: {} })).length ? n.etat.slice(0, 8).reduce((acc, e) => acc.concat([
+      puces(diapo('etat'), n.etat.slice(0, 8).reduce((acc, e) => acc.concat([
         { text: e.statut + ' : ', options: { bold: true, color: COUL_STATUT[e.statut], bullet: true } },
         { text: e.fait, options: {} },
         { text: ' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', options: { color: GRIS, fontSize: 12, breakLine: true } },
-      ]), []) : [], { fontSize: 14 });
+      ]), []), { fontSize: 14 });
     }
-    if (n.signaux.length) puces(diapo('Signaux faibles à surveiller'), n.signaux.slice(0, 8), { fontSize: 15 });
-    puces(diapo('Recommandations pour le responsable sûreté'), n.recommandations.map((r) => ({ text: r, options: { bullet: { type: 'number' }, breakLine: true } })), { fontSize: 14 });
+    if (n.signaux.length) puces(diapo('signaux'), n.signaux.slice(0, 8), { fontSize: 15 });
+    puces(diapo('reco'), n.recommandations.map((r) => ({ text: r, options: { bullet: { type: 'number' }, breakLine: true } })), { fontSize: 14 });
     // Faits marquants : deux par diapo, pour rester lisible.
-    for (let i = 0; i < Math.min(n.marquants.length, 6); i += 2) {
-      const s = diapo('Faits marquants et analyse' + (n.marquants.length > 2 ? ' (' + (i / 2 + 1) + '/' + Math.ceil(Math.min(n.marquants.length, 6) / 2) + ')' : ''));
+    const nbM = Math.min(n.marquants.length, 6);
+    for (let i = 0; i < nbM; i += 2) {
+      const s = diapo('marquants', nbM > 2 ? ' (' + (i / 2 + 1) + '/' + Math.ceil(nbM / 2) + ')' : '');
       n.marquants.slice(i, i + 2).forEach((m, j) => {
-        const y = 1.15 + j * 2.9;
+        const y = 1.25 + j * 2.9;
+        s.addShape(FORME('rect'), { x: M, y, w: 0.05, h: 2.7, fill: { color: BLEU }, line: { color: BLEU } });
         s.addText([
-          { text: m.titre, options: { bold: true, color: NUIT, fontSize: 15, breakLine: true } },
-          { text: [m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · '), options: { color: GRIS, fontSize: 11, breakLine: true } },
+          { text: m.titre, options: { bold: true, color: NAVY, fontSize: 15, breakLine: true } },
+          { text: metaFait(m), options: { color: GRIS, fontSize: 11, breakLine: true } },
           m.implication ? { text: 'Ce que ça implique : ', options: { bold: true, fontSize: 12 } } : null,
           m.implication ? { text: m.implication, options: { fontSize: 12, breakLine: true } } : null,
           m.surveiller ? { text: 'À surveiller : ', options: { bold: true, fontSize: 12 } } : null,
           m.surveiller ? { text: m.surveiller, options: { fontSize: 12, breakLine: true } } : null,
-          m.url ? { text: m.source || 'Source', options: { fontSize: 11, color: VERT, hyperlink: { url: m.url } } } : (m.source ? { text: 'Source : ' + m.source, options: { fontSize: 11, color: GRIS } } : null),
-        ].filter(Boolean), { x: M, y, w: W - 2 * M, h: 2.75, valign: 'top', fontFace: 'Calibri', color: '1F2937', fit: 'shrink', line: { color: 'E5E7EB', width: 0.75 }, margin: 6 });
+          m.url ? { text: m.source || 'Source', options: { fontSize: 11, color: BLEU, hyperlink: { url: m.url } } } : (m.source ? { text: 'Source : ' + m.source, options: { fontSize: 11, color: GRIS } } : null),
+        ].filter(Boolean), { x: M + 0.2, y, w: W - 2 * M - 0.2, h: 2.7, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 4 });
       });
     }
-    if (n.agenda.length) puces(diapo('À venir'), n.agenda.map((a) => a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : '')), { fontSize: 15 });
-    const s = diapo('Sources et méthode');
-    s.addText(n.sources.length ? n.sources.slice(0, 30).join(' · ') + (n.sources.length > 30 ? ' · …' : '') : 'Aucune source pour ce périmètre.', { x: M, y: 1.15, w: W - 2 * M, h: 3.8, fontSize: 13, color: '1F2937', valign: 'top', fontFace: 'Calibri', fit: 'shrink' });
-    s.addText(n.methode, { x: M, y: 5.2, w: W - 2 * M, h: 1.4, fontSize: 12, italic: true, color: GRIS, valign: 'top', fontFace: 'Calibri' });
+    if (n.agenda.length) puces(diapo('agenda'), n.agenda.map((a) => a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : '')), { fontSize: 15 });
+    const s = diapo('sources');
+    s.addText(listeSources(n, 30), { x: M, y: 1.25, w: W - 2 * M, h: 3.8, fontSize: 13, color: ENCRE, valign: 'top', fontFace: SANS, fit: 'shrink' });
+    s.addText(n.methode, { x: M, y: 5.25, w: W - 2 * M, h: 1.4, fontSize: 12, italic: true, color: GRIS, valign: 'top', fontFace: SANS });
     return pptx;
   }
 
@@ -510,5 +652,5 @@
     return 'Note-risques-' + (s || 'surete') + '-' + new Date().toISOString().slice(0, 10) + '.' + ext;
   }
 
-  return { FAMILLES, MESURES, VEILLE, termesSujet, correspondSujet, filtrer, construire, texte, html, word, powerpoint, nomFichier, familleDe, probabilite };
+  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, nomFichier, familleDe, probabilite };
 });

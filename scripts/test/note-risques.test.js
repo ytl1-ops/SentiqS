@@ -112,3 +112,50 @@ test('le risque principal du résumé est celui en tête du tableau', () => {
   assert.ok(ligne, 'résumé sans risque principal');
   assert.ok(ligne.toLowerCase().includes(n.risques[0].nom.toLowerCase()), ligne + ' / tête : ' + n.risques[0].nom);
 });
+
+// YORO, 18/12/2026 : « ameliorer le rendu de la note de risque sans afficher
+// mon nom yoro, mais laisser la possibilité d'ajouter l'identité d'envoi »,
+// puis « ameliore comme les rapport habituels ».
+test('par défaut la note ne porte aucun nom de personne', () => {
+  const note = NR.construire(NR.filtrer(FAITS, CRIT), { pays: [{ cy: 'CI', nom: "Côte d'Ivoire", niveau: 'jaune', libelle: 'JAUNE' }], maintenantMs: NOW, debutMs: CRIT.debutMs, finMs: NOW });
+  assert.strictEqual(note.signe, '');
+  assert.strictEqual(note.emetteur, 'SentiqS');
+  const t = NR.texte(note);
+  assert.ok(!/·\s*$/m.test(t.split('\n')[1]), 'ligne de date sans signature vide : ' + t.split('\n')[1]);
+  assert.ok(!/YORO/i.test(t + NR.html(note)));
+});
+
+test('une identité d\'envoi choisie signe la couverture et le pied de page', () => {
+  const note = NR.construire(NR.filtrer(FAITS, CRIT), { maintenantMs: NOW, debutMs: CRIT.debutMs, finMs: NOW, signe: '  Direction sûreté  ' });
+  assert.strictEqual(note.signe, 'Direction sûreté');
+  assert.strictEqual(note.emetteur, 'Direction sûreté');
+  const h = NR.html(note);
+  assert.ok(/class="emet">Direction sûreté</.test(h));
+  assert.ok(/class="pied"><b>Direction sûreté</.test(h));
+  assert.ok(NR.texte(note).split('\n')[1].endsWith('· Direction sûreté'));
+});
+
+test('la note a la présentation des rapports habituels', () => {
+  const note = NR.construire(NR.filtrer(FAITS, CRIT), { maintenantMs: NOW, debutMs: CRIT.debutMs, finMs: NOW });
+  const h = NR.html(note);
+  // Couverture bleu nuit à filet or, surtitre, chiffres clés, sections numérotées.
+  assert.ok(/\.couv\{background:#071431[^}]*border-bottom:3px solid #E6BA6E/.test(h));
+  assert.ok(h.includes('NOTE DE RISQUES SÛRETÉ'));
+  assert.strictEqual((h.match(/<div><b style=/g) || []).length, 4);
+  const p = NR.plan(note);
+  assert.deepStrictEqual(p.slice(0, 2).map((s) => s.num + ' ' + s.cle), ['I resume', 'II risques']);
+  assert.strictEqual(p[p.length - 1].cle, 'sources');
+  assert.strictEqual((h.match(/<span class="num">/g) || []).length, p.length);
+  assert.deepStrictEqual(NR.chiffres(note).map((k) => k.val), [note.total, note.compte.crit + note.compte.high, note.nConfirmes, note.risques.length]);
+});
+
+test('la page propose « Aucune » identité par défaut et construit le PDF comme exportPDF', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  assert.ok(!html.includes("champ('noteIdentite', 'Signé par'"));
+  assert.ok(/opt\('', 'Aucune \(pas de nom\)', true\)/.test(html));
+  const pdf = html.slice(html.indexOf('async function notePdfOctets'), html.indexOf('async function genererNoteRisques'));
+  ['_pdfBuilder(', 'b.bulletinHeader(', 'b.statsGrid(', 'b.heading(', 'b.surtitre'].forEach((k) => assert.ok(pdf.includes(k), k));
+  // Le logo de l'organisation n'apparaît qu'avec une identité choisie.
+  assert.ok(/function noteLogo\(note\) \{ return note && note\.signe &&/.test(html));
+  assert.ok(!/signatureEnvoiActuelle\('rapports'\)[^\n]*note/.test(html.slice(html.indexOf('async function genererNoteRisques'), html.indexOf('// Bulletins quotidiens'))));
+});

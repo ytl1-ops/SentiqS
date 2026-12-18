@@ -28653,7 +28653,7 @@ async function initComposerP1() {
     + '<div class="p1-actions">'
     + '<button type="button" class="btn-dl" data-p1-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
     + '<button type="button" class="btn-dl" data-p1-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
-    + '<button type="button" class="btn-dl" data-p1-format="pdf"><i class="ti ti-printer" aria-hidden="true"></i> PDF (impression)</button>'
+    + '<button type="button" class="btn-dl" data-p1-format="pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>'
     + '</div>';
   p1MajZones(Per); p1MajPrincipal(Per); p1MajMode();
   hote.addEventListener('change', (ev) => {
@@ -28793,9 +28793,20 @@ function noteCriteres(Per) {
     familles: _nv('noteFamille') ? [_nv('noteFamille')] : [], rubriques: rubriques.length === 5 ? [] : rubriques,
     niveauMin: _nv('noteNiveau'), cotationMin: _nv('noteCotation'), du, au,
     debutMs: Date.parse(du + 'T00:00:00Z'), finMs: Math.min(Date.now(), Date.parse(au + 'T23:59:59Z')),
-    maxFaits: Number(_nv('noteMax')) || 8, signe: _nv('noteIdentite') || 'SentiqS',
+    maxFaits: Number(_nv('noteMax')) || 8, signe: noteIdentiteChoisie(),
   };
 }
+// Identité d'envoi de la note. YORO, 18/12/2026 : « sans afficher mon nom
+// yoro, mais laisser la possibilité d'ajouter l'identité d'envoi ». Par défaut
+// aucune : la note ne porte aucun nom de personne, seulement « SentiqS ».
+// Les identités enregistrées (Paramètres > Personnalisation de marque) et un
+// nom libre restent au choix, comme pour les autres rapports (offre payante).
+function noteIdentiteChoisie() {
+  const v = _nv('noteIdentite');
+  if (v === '__autre') return _nv('noteIdentiteLibre').replace(/\s+/g, ' ').trim().slice(0, 80);
+  return v;
+}
+function noteLogo(note) { return note && note.signe && typeof logoMarqueActuelle === 'function' ? logoMarqueActuelle() : null; }
 // Une actu du flux, dans la forme des faits du cumul.
 function noteFaitDepuisActu(a) {
   const titreLu = String(L(a.title) || '');
@@ -28869,6 +28880,7 @@ function noteMajChamps() {
   document.querySelectorAll('#rpNote [data-note-si]').forEach((el) => { el.hidden = el.getAttribute('data-note-si') !== mode; });
   const per = _nv('notePeriode');
   document.querySelectorAll('#rpNote [data-note-plage]').forEach((el) => { el.hidden = per !== 'plage'; });
+  document.querySelectorAll('#rpNote [data-note-libre]').forEach((el) => { el.hidden = _nv('noteIdentite') !== '__autre'; });
 }
 async function initComposerNote() {
   const hote = document.getElementById('rpNote');
@@ -28903,47 +28915,180 @@ async function initComposerNote() {
     + champ('noteNiveau', 'Importance minimum', '<select id="noteNiveau">' + opt('', 'Toutes') + opt('mod', 'Modéré et plus', true) + opt('high', 'Élevé et plus') + opt('crit', 'Critique seulement') + '</select>')
     + champ('noteCotation', 'Cotation', '<select id="noteCotation">' + opt('', 'Toutes') + opt('probable', 'Confirmé et Probable') + opt('confirme', 'Confirmé seulement') + '</select>')
     + champ('noteMax', 'Faits marquants détaillés', '<select id="noteMax">' + opt('5', '5') + opt('8', '8', true) + opt('12', '12') + '</select>')
-    + champ('noteIdentite', 'Signé par', '<select id="noteIdentite">' + opt('', 'SentiqS') + identites.map((t) => opt(t, t)).join('') + '</select>')
+    + champ('noteIdentite', 'Identité d\'envoi', '<select id="noteIdentite">' + opt('', 'Aucune (pas de nom)', true) + identites.map((t) => opt(t, t)).join('') + (fonctionnalitePayante() ? opt('__autre', 'Autre nom…') : '') + '</select>'
+      + (fonctionnalitePayante() ? '' : '<small style="color:var(--lg)">Identités d\'envoi : offre payante (Paramètres)</small>'))
+    + champ('noteIdentiteLibre', 'Nom à afficher', '<input type="text" id="noteIdentiteLibre" maxlength="80" placeholder="ex. : Direction sûreté" autocomplete="off" style="min-height:28px;padding:3px 7px">', ' data-note-libre hidden')
     + '</div>'
     + '<div id="noteEtat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
     + '<div class="p1-actions">'
-    + '<button type="button" class="btn-dl" data-note-format="pdf"><i class="ti ti-printer" aria-hidden="true"></i> PDF (impression)</button>'
+    + '<button type="button" class="btn-dl" data-note-format="pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>'
     + '<button type="button" class="btn-dl" data-note-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
     + '<button type="button" class="btn-dl" data-note-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
     + '<button type="button" class="btn-dl" data-note-format="texte"><i class="ti ti-share" aria-hidden="true"></i> Message</button>'
     + '</div>';
   noteMajChamps();
-  hote.addEventListener('change', (ev) => { if (ev.target.name === 'noteMode' || ev.target.id === 'notePeriode') noteMajChamps(); notePlanifier(); });
+  hote.addEventListener('change', (ev) => { if (ev.target.name === 'noteMode' || ev.target.id === 'notePeriode' || ev.target.id === 'noteIdentite') noteMajChamps(); notePlanifier(); });
   hote.addEventListener('input', (ev) => { if (ev.target.id === 'noteSujet') notePlanifier(); });
   hote.querySelectorAll('[data-note-format]').forEach((b) => b.addEventListener('click', () => genererNoteRisques(b.getAttribute('data-note-format'), b)));
   noteMajApercu();
 }
+// PDF de la note, construit comme les rapports habituels (exportPDF) : même
+// moteur _pdfBuilder, même couverture bleu nuit à filet or, même bandeau de
+// chiffres clés, mêmes titres numérotés et même ruban de pied de page.
+// YORO, 18/12/2026 : « ameliore comme les rapport habituels ».
+async function notePdfOctets(NR, note, logo) {
+  await chargerBibliotheque('pdf');
+  if (typeof PDFLib === 'undefined') throw new Error('pdf-lib non chargé — vérifiez la connexion internet');
+  const { PDFDocument, StandardFonts, rgb } = PDFLib;
+  const doc = await PDFDocument.create();
+  doc.setTitle(_pdfSafe(note.titre)); doc.setAuthor(_pdfSafe(note.emetteur)); doc.setCreator('SentiqS');
+  const fontReg = await doc.embedFont(StandardFonts.Helvetica);
+  const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const fontSerif = await doc.embedFont(StandardFonts.TimesRomanBold);
+  const fontItal = await doc.embedFont(StandardFonts.HelveticaOblique);
+  const b = _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb);
+  const W = 595.28, M = 50;
+  const hex = (h) => rgb(parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255);
+  const INK = rgb(0.043, 0.086, 0.129), MUTED = rgb(0.42, 0.46, 0.5), NAVY = rgb(0.051, 0.106, 0.161), BLUE = rgb(0.106, 0.373, 0.659);
+  b.surtitre = NR.SURTITRE + '  ·  ' + note.perimetre.toUpperCase();
+  b.footerPerimetre = note.perimetre;
+  b.footerDate = fmtDateCourteRapport(new Date());
+  b.emetteur = note.emetteur;
+  b.identiteEnvoi = note.signe;
+  if (logo) {
+    try { b.logo = logo.png ? await doc.embedPng(logoMarqueOctets(logo)) : await doc.embedJpg(logoMarqueOctets(logo)); }
+    catch (e) { console.warn('SentiqS — logo illisible pour le PDF de la note'); }
+  }
+  const now = new Date();
+  b.bulletinHeader(note.titreCourt, fmtDateCourteRapport(now) + ' ' + now.toLocaleTimeString(localeRapport(), { hour: '2-digit', minute: '2-digit' }), fmtHeureRapport(now), NR.chapeau(note));
+  b.statsGrid(NR.chiffres(note).map((k) => ({ value: k.val, label: k.lib, color: hex(k.coul) })));
+  // Ligne « étiquette en couleur + texte » qui passe à la ligne.
+  const lignesMixtes = (morceaux, size, largeur) => {
+    // morceaux : [{t, font, color}] ; rend des lignes [[{t, font, color, x}]].
+    const lignes = [[]]; let x = 0;
+    morceaux.forEach((m) => {
+      (_pdfSafe(m.t) + (/\s$/.test(m.t) ? ' ' : '')).split(/(\s+)/).filter((w) => w !== '').forEach((w) => {
+        const lw = m.font.widthOfTextAtSize(w, size);
+        if (x + lw > largeur && x > 0 && /\S/.test(w)) { lignes.push([]); x = 0; }
+        if (x === 0 && !/\S/.test(w)) return;
+        lignes[lignes.length - 1].push({ t: w, font: m.font, color: m.color, x }); x += lw;
+      });
+    });
+    return lignes;
+  };
+  const dessinerMixte = (morceaux, size, x0, largeur) => {
+    lignesMixtes(morceaux, size, largeur).forEach((l) => {
+      b.ensure(size + 5);
+      l.forEach((w) => b.page.drawText(w.t, { x: x0 + w.x, y: b.y, size, font: w.font, color: w.color }));
+      b.y -= size + 4.5;
+    });
+  };
+  const titres = {}; NR.plan(note).forEach((s) => { titres[s.cle] = s.titre; });
+  b.heading(titres.resume);
+  b.box('SYNTHÈSE DE LA PÉRIODE', note.resume);
+  if (note.risques.length) {
+    b.heading(titres.risques);
+    note.risques.forEach((r) => {
+      const larg = W - 2 * M - 14, size = 9.5;
+      const scen = b.wrap(r.scenario, 10.5, fontBold, larg);
+      const effets = lignesMixtes([{ t: 'Effets possibles : ', font: fontBold, color: INK }, { t: r.effets, font: fontReg, color: INK }], size, larg);
+      const leg = b.wrap(NR.legendeRisque(r), 8, fontItal, larg);
+      const h = scen.length * 14 + 18 + effets.length * (size + 4.5) + leg.length * 11 + 6;
+      b.ensure(h + 10);
+      const top = b.y + 9;
+      b.page.drawRectangle({ x: M, y: top - h, width: 3, height: h, color: hex(NR.COUL_IMPACT[r.impact] || '4B5563') });
+      scen.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 10.5, font: fontBold, color: NAVY }); b.y -= 14; });
+      let x = M + 14;
+      [['Probabilité ' + r.probabilite.toLowerCase(), NR.COUL_PROBA[r.probabilite]], ['Impact ' + r.impact.toLowerCase(), NR.COUL_IMPACT[r.impact]]].forEach(([t, c]) => {
+        const tt = _pdfSafe(t), tw = fontBold.widthOfTextAtSize(tt, 7.5) + 10;
+        b.page.drawRectangle({ x, y: b.y - 3, width: tw, height: 12, color: hex(c || '4B5563') });
+        b.page.drawText(tt, { x: x + 5, y: b.y, size: 7.5, font: fontBold, color: rgb(1, 1, 1) });
+        x += tw + 6;
+      });
+      b.y -= 17;
+      effets.forEach((l) => { l.forEach((w) => b.page.drawText(w.t, { x: M + 14 + w.x, y: b.y, size, font: w.font, color: w.color })); b.y -= size + 4.5; });
+      leg.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 8, font: fontItal, color: MUTED }); b.y -= 11; });
+      b.y -= 10;
+    });
+    b.para(note.noteProbabilite, { size: 8, color: MUTED });
+  }
+  if (note.etat.length) {
+    b.heading(titres.etat);
+    ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
+      const l = note.etat.filter((e) => e.statut === st);
+      if (!l.length) return;
+      b.ensure(60);
+      b.catHeading(st, NR.COUL_STATUT[st]);
+      l.forEach((e) => {
+        b.ensure(16);
+        b.page.drawText('–', { x: M, y: b.y, size: 9.5, font: fontReg, color: hex(NR.COUL_STATUT[st]) });
+        dessinerMixte([{ t: e.fait + ' ', font: fontReg, color: INK }, { t: '(' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', font: fontReg, color: MUTED }], 9.5, M + 13, W - 2 * M - 13);
+        b.y -= 2;
+      });
+      b.y -= 6;
+    });
+  }
+  if (note.signaux.length) { b.heading(titres.signaux); note.signaux.forEach((s) => b.bullet(s)); }
+  b.heading(titres.reco);
+  note.recommandations.forEach((r, i) => {
+    b.ensure(16);
+    b.page.drawText(String(i + 1) + '.', { x: M, y: b.y, size: 9.5, font: fontBold, color: BLUE });
+    dessinerMixte([{ t: r, font: fontReg, color: INK }], 9.5, M + 16, W - 2 * M - 16);
+    b.y -= 3;
+  });
+  if (note.marquants.length) {
+    b.heading(titres.marquants);
+    note.marquants.forEach((m) => {
+      const larg = W - 2 * M - 14, size = 9.5;
+      const tit = b.wrap(m.titre, 10.5, fontBold, larg);
+      const meta = b.wrap(NR.metaFait(m), 8, fontReg, larg);
+      const impl = m.implication ? lignesMixtes([{ t: 'Ce que ça implique : ', font: fontBold, color: INK }, { t: m.implication, font: fontReg, color: INK }], size, larg) : [];
+      const surv = m.surveiller ? lignesMixtes([{ t: 'À surveiller : ', font: fontBold, color: INK }, { t: m.surveiller, font: fontReg, color: INK }], size, larg) : [];
+      const src = m.source ? _pdfSafe((m.url ? '' : 'Source : ') + m.source) : '';
+      const h = tit.length * 14 + meta.length * 11 + (impl.length + surv.length) * (size + 4.5) + (src ? 12 : 0) + 6;
+      b.ensure(h + 10);
+      const top = b.y + 9;
+      b.page.drawRectangle({ x: M, y: top - h, width: 3, height: h, color: BLUE });
+      tit.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 10.5, font: fontBold, color: NAVY }); b.y -= 14; });
+      meta.forEach((l) => { b.page.drawText(l, { x: M + 14, y: b.y, size: 8, font: fontReg, color: MUTED }); b.y -= 11; });
+      impl.concat(surv).forEach((l) => { l.forEach((w) => b.page.drawText(w.t, { x: M + 14 + w.x, y: b.y, size, font: w.font, color: w.color })); b.y -= size + 4.5; });
+      if (src) {
+        b.page.drawText(src, { x: M + 14, y: b.y, size: 8, font: fontReg, color: m.url ? BLUE : MUTED });
+        if (m.url) b.addLink(M + 14, b.y - 2, fontReg.widthOfTextAtSize(src, 8), 10, m.url);
+        b.y -= 12;
+      }
+      b.y -= 10;
+    });
+  }
+  if (note.agenda.length) { b.heading(titres.agenda); note.agenda.forEach((a) => b.bullet(a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : ''))); }
+  b.heading(titres.sources);
+  b.para(NR.listeSources(note, 40), { size: 9 });
+  b.para(note.methode, { size: 8, color: MUTED });
+  return doc.save();
+}
 async function genererNoteRisques(format, btn) {
-  // Fenêtre d'impression ouverte au clic, comme la Présentation 1.
-  const fen = format === 'pdf' ? window.open('', '_blank') : null;
-  if (format === 'pdf' && !fen) { noteEtat('Fenêtre bloquée par le navigateur : autorisez les fenêtres de SentiqS puis réessayez.', true); return; }
-  if (fen) fen.document.write('<p style="font-family:sans-serif;padding:24px">Préparation de la note de risques…</p>');
   if (btn) btn.disabled = true;
   try {
     const { NR, note } = await noteConstruire();
     if (!note.total) throw new Error('aucun fait ne passe ces critères — élargissez la période, le sujet ou le périmètre');
+    const logo = noteLogo(note);
     if (format === 'pptx') {
       const PptxGenJS = await chargerBibliotheque('pptx');
-      const blob = await NR.powerpoint(PptxGenJS, note).write({ outputType: 'blob' });
+      const blob = await NR.powerpoint(PptxGenJS, note, logo ? { logo: { data: logo.dataUrl, ratio: logo.ratio } } : {}).write({ outputType: 'blob' });
       dlFile(blob, NR.nomFichier(note, 'pptx'), 'note_risques');
     } else if (format === 'docx') {
       const D = await chargerBibliotheque('docx');
-      dlFile(await D.Packer.toBlob(NR.word(D, note)), NR.nomFichier(note, 'docx'), 'note_risques');
+      dlFile(await D.Packer.toBlob(NR.word(D, note, logo ? { logo: { data: logoMarqueOctets(logo), ratio: logo.ratio } } : {})), NR.nomFichier(note, 'docx'), 'note_risques');
     } else if (format === 'texte') {
-      const t = NR.texte(note, TEXTE_RAPPORT_MAX) + (typeof signatureEnvoiActuelle === 'function' ? (signatureEnvoiActuelle('rapports') || '') : '');
+      const t = NR.texte(note, TEXTE_RAPPORT_MAX) + (note.signe ? '\n\n— ' + note.signe : '');
       if (navigator.share) { try { await navigator.share({ title: note.titre, text: t }); } catch (e) { if (e && e.name === 'AbortError') return; throw e; } }
       else { await navigator.clipboard.writeText(t); if (typeof _toastRapide === 'function') _toastRapide('Note copiée : collez-la dans WhatsApp, Telegram ou un courriel.', 'ti-copy'); }
     } else {
-      fen.document.open(); fen.document.write(NR.html(note)); fen.document.close();
+      const octets = await notePdfOctets(NR, note, logo);
+      dlFile(new Blob([octets], { type: 'application/pdf' }), NR.nomFichier(note, 'pdf'), 'note_risques');
     }
     noteEtat('Note prête : ' + note.total + ' fait' + (note.total > 1 ? 's' : '') + ', ' + note.risques.length + ' type' + (note.risques.length > 1 ? 's' : '') + ' de risque.');
   } catch (e) {
-    if (fen) fen.close();
     noteEtat('Note non générée : ' + ((e && e.message) || e), true);
   } finally { if (btn) btn.disabled = false; }
 }
@@ -29812,6 +29957,9 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
   };
   const b = {
     page: null, y: 0, n: 0, secNum: 0,
+    // surtitre : remplace « RAPPORT OPÉRATIONNEL · périmètre » sur la couverture
+    // (note de risques sûreté).
+    surtitre: '',
     footerPerimetre: '', footerDate: '',
     // identiteEnvoi : l'identite d'envoi qui signe ce document, resolue PAR
     // MODULE par exportPDF (voir identiteEnvoiActuelle(module)) — null tant
@@ -29921,7 +30069,7 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
         b.page.drawImage(b.logo, {x:M+pad, y:ly+pad, width:lw, height:lw * b.logo.height / b.logo.width});
         tx = M + lw + pad*2 + 18;
       }
-      const eyebrow = _pdfSafe(((LANG==='en'?'OPERATIONAL REPORT':'RAPPORT OPÉRATIONNEL')+(b.footerPerimetre?'  ·  '+b.footerPerimetre.toUpperCase():'')));
+      const eyebrow = _pdfSafe(b.surtitre || ((LANG==='en'?'OPERATIONAL REPORT':'RAPPORT OPÉRATIONNEL')+(b.footerPerimetre?'  ·  '+b.footerPerimetre.toUpperCase():'')));
       b.page.drawText(eyebrow, {x:tx, y:H-82, size:8, font:fontBold, color:OR});
       let brandTxt = _pdfSafe(b.emetteur || nomMarqueActuelle());
       let bsize = 30;
