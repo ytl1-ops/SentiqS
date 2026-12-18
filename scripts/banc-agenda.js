@@ -61,7 +61,7 @@ function apres(x) {
 }
 
 const parPays = {};
-const entrees = [], sorties = [], oublis = [];
+const entrees = [], sorties = [], oublis = [], retenus = [];
 // Titres qui ressemblent à un rendez-vous sans être reconnus : un mot de
 // rassemblement large ET une date écrite à venir.
 const LARGE = /\b(concert|spectacle|show|festival|fete|soiree|bal|gala|match|tournoi|coupe|finale|marathon|course|election|scrutin|vote|referendum|greve|marche|sit-in|rassemblement|meeting|sommet|forum|conference|congres|salon|foire|expo|exposition|ceremonie|celebration|investiture|inauguration|pelerinage|messe|veillee|carnaval|defile|concours|miss|awards|nuit|journee|semaine|session|visite|tournee|rally|fair|summit|tournament|launch)\w*/;
@@ -70,6 +70,7 @@ for (const x of tous) {
   const a = avant(x), b = apres(x);
   if (a) p.avant++;
   if (b.ok) p.apres++;
+  if (b.ok) retenus.push(b.date + ' · ' + x.cy + ' · ' + b.type + ' · ' + x.src + ' · ' + x.title + ' ¦ ' + String(x.texte).replace(/\s+/g, ' ').slice(0, 160));
   if (b.ok && !a) entrees.push(x.cy + ' · ' + b.date + ' · ' + b.type + ' · ' + x.title);
   if (a && !b.ok) sorties.push(x.cy + ' · ' + b.raison + ' · ' + x.title);
   if (!b.ok && b.raison === 'pas un événement') {
@@ -85,3 +86,4 @@ Object.entries(parPays).filter(([, v]) => v.avant || v.apres).sort((a, b) => a[0
 console.log('\nEntrent (' + entrees.length + ') :'); entrees.sort().forEach((l) => console.log('  + ' + l));
 console.log('\nSortent (' + sorties.length + ') :'); sorties.sort().forEach((l) => console.log('  - ' + l));
 console.log('\nOublis possibles : titre de rendez-vous daté non reconnu (' + oublis.length + ') :'); oublis.sort().forEach((l) => console.log('  ? ' + l));
+console.log('\nRetenus, à relire (' + retenus.length + ') :'); retenus.sort().forEach((l) => console.log('  = ' + l));
