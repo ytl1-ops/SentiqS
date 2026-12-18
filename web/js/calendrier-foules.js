@@ -485,7 +485,10 @@ function annonceAgenda(titre, extrait, publieMs, type) {
   if (rel) return rel;
   const tt = sansAccents(titre);
   if (EN_COURS_RE.test(tt) && !PASSE_RE.test(tt)) return { debutMs: jourDe(pub), finMs: jourDe(pub) + JOUR, enCoursALaParution: true };
-  if (type === 'travaux') return { debutMs: jourDe(pub), finMs: jourDe(pub) + 2 * JOUR, enCoursALaParution: true };
+  // Travaux sans date : seulement une coupure de circulation (fermeture,
+  // déviation, route barrée), pas une réception ou une visite de chantier.
+  if (type === 'travaux' && /\b(ferm\w*|closures?|closed|barree?s?|deviations?|diversions?|coupures?|perturb\w*|interdiction|restrictions?|impraticables?|bloque\w*)\b/.test(tt))
+    return { debutMs: jourDe(pub), finMs: jourDe(pub) + 2 * JOUR, enCoursALaParution: true };
   return null;
 }
 // prochainJour(d, maintenant) : pour « les 12 et 19 décembre », la prochaine
