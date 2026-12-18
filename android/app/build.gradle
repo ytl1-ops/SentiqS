@@ -4,7 +4,9 @@ plugins { id 'com.android.application' }
 // /.well-known/assetlinks.json avec l'empreinte de la clé de signature
 // (scripts/assetlinks.js), sinon Chrome affiche une barre d'adresse.
 def hote = 'sentiqs-235ce.web.app'
-def adresse = "https://${hote}/SentiqS_Web.html"
+// ?appli=android : le site cache alors l'achat d'abonnement (règle de
+// paiement de Google Play) ; on s'y connecte seulement.
+def adresse = "https://${hote}/SentiqS_Web.html?appli=android"
 
 // Signature : clé d'envoi lue dans l'environnement (secrets du workflow).
 // Sans elle, l'AAB de publication reste non signé ; l'APK de débogage sert

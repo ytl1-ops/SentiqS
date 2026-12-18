@@ -1,5 +1,24 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<script>
+/* Appli Android (Play Store, 18/12/2026). L'appli Android ouvre ce site avec
+   ?appli=android. Google Play interdit d'y vendre un abonnement numerique
+   hors de sa facturation, et d'orienter vers un autre moyen de paiement :
+   dans l'appli, on se connecte seulement, l'achat reste sur le site.
+   sessionStorage et non localStorage : Chrome partage le stockage du site
+   avec l'appli, le navigateur ordinaire ne doit pas etre touche. */
+(function () {
+  var a = false;
+  try {
+    a = /(?:^|[?&])appli=android(?:&|$)/.test(location.search)
+      || String(document.referrer).indexOf('android-app://com.sentiqs.veille') === 0
+      || sessionStorage.getItem('sentiqs_appli') === 'android';
+    if (a) sessionStorage.setItem('sentiqs_appli', 'android');
+  } catch (_) {}
+  window.APPLI_ANDROID = a;
+  if (a) document.documentElement.classList.add('appli-android');
+})();
+</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Application installable (13/11/2026) : manifeste lu par Chrome et par
@@ -1413,6 +1432,7 @@ html.force-mobile .bp-grille2{grid-template-columns:1fr}
 .dl-rc-access i{font-size:11px;color:#4ade80}
 .dl-rc-access.no i{color:#ff8080}
 /* Tarification & abonnements */
+html.appli-android .achat-externe{display:none!important}
 .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .pricing-card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:16px;
   display:flex;flex-direction:column;gap:8px}
@@ -4223,7 +4243,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
         <div class="user-menu-item" onclick="toggleUserMenu();genererModeEmploiPDF()">
           <i class="ti ti-book-2"></i> <span data-i18n="menu_mode_emploi">Mode d'emploi (PDF)</span>
         </div>
-        <div class="user-menu-item" onclick="toggleUserMenu();openPaiementDeclare()">
+        <div class="user-menu-item achat-externe" onclick="toggleUserMenu();openPaiementDeclare()">
           <i class="ti ti-receipt"></i> <span data-i18n="menu_paiement">Déclarer un paiement</span>
         </div>
         <div class="user-menu-item" onclick="toggleUserMenu();ouvrirContact()">
@@ -4953,7 +4973,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
               <div id="marqueUpsell" style="display:none;background:var(--al);border:1px solid #FDE68A;border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:11px;color:#7C4A00;display:flex;align-items:center;gap:8px;">
                 <i class="ti ti-lock" style="font-size:14px;flex-shrink:0"></i>
                 <span>Fonctionnalité réservée aux plans payants (Standard, Professionnel, Entreprise).
-                <a href="javascript:void(0)" onclick="document.getElementById('pricingGrid')?.scrollIntoView({behavior:'smooth'})" style="color:#7C4A00;font-weight:700;text-decoration:underline">Voir les tarifs</a></span>
+                <a href="javascript:void(0)" class="achat-externe" onclick="document.getElementById('pricingGrid')?.scrollIntoView({behavior:'smooth'})" style="color:#7C4A00;font-weight:700;text-decoration:underline">Voir les tarifs</a></span>
               </div>
               <div style="margin-bottom:12px">
                 <label style="font-size:10px;color:var(--lg);display:block;margin-bottom:3px" for="marqueNom">Nom de la marque / société</label>
@@ -5398,7 +5418,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           </div>
 
           <!-- Tarification & abonnements -->
-          <div class="pm-section">
+          <div class="pm-section achat-externe">
             <div class="pm-sec-hd">
               <div class="pm-sec-hd-l"><i class="ti ti-tag"></i>
                 <div><div class="pm-sec-title">Tarification &amp; abonnements</div>
@@ -13779,8 +13799,8 @@ function limiteDePartageAtteinte(canal) { return partagesRestants(canal) <= 0; }
 function _verifierLimitePartage(canal) {
   if (!limiteDePartageAtteinte(canal)) return false;
   const msg = LANG === 'en'
-    ? 'Free plan: limit of ' + PARTAGE_LIMITE_GRATUIT + ' shares reached for this mode. Upgrade to continue sharing.'
-    : 'Version gratuite : limite de ' + PARTAGE_LIMITE_GRATUIT + ' partages atteinte pour ce mode. Passez a un plan payant pour continuer.';
+    ? 'Free plan: limit of ' + PARTAGE_LIMITE_GRATUIT + ' shares reached for this mode.' + ((typeof APPLI_ANDROID !== 'undefined' && APPLI_ANDROID) ? '' : ' Upgrade to continue sharing.')
+    : 'Version gratuite : limite de ' + PARTAGE_LIMITE_GRATUIT + ' partages atteinte pour ce mode.' + ((typeof APPLI_ANDROID !== 'undefined' && APPLI_ANDROID) ? '' : ' Passez a un plan payant pour continuer.');
   _toastRapide(msg, 'ti-lock');
   return true;
 }
@@ -13866,8 +13886,8 @@ function limiteDeTelechargementAtteinte() { return telechargementsRestants() <= 
 // local historique.
 async function _verifierLimiteTelechargement(format, nom) {
   const msg = LANG === 'en'
-    ? 'Download limit reached for your plan. Upgrade to continue.'
-    : 'Limite de téléchargements atteinte pour votre abonnement. Passez à un plan supérieur pour continuer.';
+    ? 'Download limit reached for your plan.' + ((typeof APPLI_ANDROID !== 'undefined' && APPLI_ANDROID) ? '' : ' Upgrade to continue.')
+    : 'Limite de téléchargements atteinte pour votre abonnement.' + ((typeof APPLI_ANDROID !== 'undefined' && APPLI_ANDROID) ? '' : ' Passez à un plan supérieur pour continuer.');
 
   if (!limiteDeTelechargementAtteinte()) return false;
   if (typeof _toastRapide === 'function') _toastRapide(msg, 'ti-lock');
@@ -22870,7 +22890,7 @@ function renderBulletinsProgrammes() {
   if (_BP.erreur === 'connexion') { box.innerHTML = h + '<div class="bp-alerte">Connexion requise : reconnectez-vous pour programmer des bulletins.</div>'; return; }
   if (!limite) {
     box.innerHTML = h + '<div class="bp-alerte"><i class="ti ti-lock" aria-hidden="true"></i> Réservé aux forfaits Particulier (1 programmation), Professionnel Sûreté (5) et Institution / International (20). '
-      + '<button type="button" class="bp-lien" onclick="document.getElementById(\'pricingGrid\')?.scrollIntoView({behavior:\'smooth\'})">Voir les tarifs</button></div>';
+      + '<button type="button" class="bp-lien achat-externe" onclick="document.getElementById(\'pricingGrid\')?.scrollIntoView({behavior:\'smooth\'})">Voir les tarifs</button></div>';
     return;
   }
   h += bpEtatCanaux();
@@ -24167,6 +24187,10 @@ function majMoyensPaiementClient() {
   if (btn) btn.disabled = !moyens.length;
 }
 async function openPaiementDeclare() {
+  if (typeof APPLI_ANDROID !== 'undefined' && APPLI_ANDROID) {
+    _toastRapide(LANG === 'en' ? 'Not available in the Android app.' : 'Non disponible dans l\'application Android.', 'ti-info-circle');
+    return;
+  }
   const sel = document.getElementById('pdForfait');
   const plans = getPricing().filter(p => p.prix);
   sel.innerHTML = plans.map(p => '<option value="'+escHtml(p.key)+'">'+escHtml(p.nom)+' — '+p.prix.toLocaleString('fr-FR')+' FCFA'+escHtml(p.periode||'')+'</option>').join('');
