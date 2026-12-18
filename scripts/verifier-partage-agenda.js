@@ -62,8 +62,11 @@ const sousDelai = (p, ms, quoi) => Promise.race([p, new Promise((_, ko) => setTi
   }), 20000, 'ouverture de l\'Agenda');
   await page.waitForTimeout(4000);
   etape('rendu de l\'Agenda');
-  await sousDelai(page.evaluate(() => { if (typeof renderAgenda === 'function') renderAgenda(); return true; }), 20000, 'renderAgenda');
-  await page.waitForTimeout(5000);
+  // Hors réseau, la traduction automatique attendrait des services coupés.
+  await sousDelai(page.evaluate(() => { window.preTraduireRapport = async () => {}; if (typeof renderAgenda === 'function') renderAgenda(); return true; }), 20000, 'renderAgenda');
+  await page.waitForSelector('#agTl .ev', { timeout: 60000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+  verifie(await page.isVisible('#agPartagerBtn'), 'le bouton Partager est visible sans rien déplier');
   const nb = await page.evaluate(() => (window._agendaAffiche && _agendaAffiche.liste.length) || 0);
   verifie(nb > 0, 'l\'Agenda affiche ' + nb + ' événement(s) et le partage les connaît');
   await page.screenshot({ path: path.join(SORTIE, '1-agenda.png') });
