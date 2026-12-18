@@ -233,3 +233,15 @@ test('une date d’effet, une échéance ou un report ne datent pas un rendez-vo
   // « Report: » en tête d'un titre anglais n'est pas un report.
   assert.strictEqual(date('Report: Burna Boy concert set for Lagos on December 26', '', VEN), '2026-12-26');
 });
+
+test('le temps se lit près de la date : le marqueur le plus proche l’emporte', () => {
+  assert.strictEqual(date('Sport adapté - Mehmet Kiskaç dirigera la sélection lors du Championnat d’Afrique 2027',
+    'Kiskaç restera à la tête de l’équipe pour le Championnat d’Afrique de la discipline, prévu en 2027, a annoncé ce mercredi à Luanda le Comité paralympique', VEN), null);
+  assert.strictEqual(date('Algeria withdraws from hosting 2028 AFCON tournaments',
+    'President Tebboune made the announcement during an interview with Algerian television on Wednesday.', VEN), null);
+  assert.strictEqual(date('Kindia : le PEV renforce les capacités des formateurs sur les bonnes pratiques de vaccination',
+    'La Coordination nationale du PEV a clôturé ce vendredi, 18 décembre 2026, un atelier de formation qui sera suivi d’autres', VEN), null);
+  assert.strictEqual(date('A preparação do 13.º Congresso da Frelimo', 'O balanço positivo da visita à província de Sofala, apresentado no domingo,…', VEN), null);
+  assert.strictEqual(date('Commune urbaine de Toliara - Une cérémonie d’investiture du PDS',
+    'Le PDS de la commune urbaine de Toliara sera investi officiellement samedi prochain.', VEN), '2026-12-19');
+});

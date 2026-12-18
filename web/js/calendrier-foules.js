@@ -497,7 +497,7 @@ function jourDe(ms) { return Math.floor(ms / JOUR) * JOUR + JOUR / 2; }
 // « l'équipe n°7 remporte le trophée » restaient au jour de parution. Le passé
 // composé se lit sur le texte accentué : « a célébré », pas « à Lomé ».
 const PASSE_COMPOSE_RE = /(?:^|[\s,(«"])(?:a|ont|avait|avaient)\s+(?:(?:ete|été|déjà|deja|bien|aussi|notamment|officiellement|finalement)\s+)?(?!lieu\b)[a-zà-ÿ'-]{2,}(?:é|ée|és|ées|i|is|it|u|us)(?=[\s,.;:!?)»"]|$)/;
-const PASSE_MOTS_RE = /\b(s'est|se sont|s'etait|s'etaient|a eu lieu|ont eu lieu|a pris fin|ont pris fin|a ouvert|ont ouvert|a rendu|a clos|a clot|a conquis|a remis|a reuni|a abrite|a accueilli|ont accueilli|a vu|ont vu|a fait|ont fait|remporte|remportent|a l'issue (de|du|des)|au terme (de|du|des)|a la sortie (de|du|des)|initialement prevue?s?|was held|were held|has been held|held today|(?<!(?:will|to|be|been|being) )held (on|at|in)|took place|has taken place|concluded|came to an end|ended|was won|won the|dismissed|rejected|announced on|approved|adopted|ruled out|was laid to rest|were laid to rest|eulogi[sz]ed|was celebrated|were celebrated|aprovou|aprovaram|procedeu|realizou|decorreu|encerrou|terminou|venceu|foi realizad[oa]|foram realizad[oa]s)\b/;
+const PASSE_MOTS_RE = /\b(s'est|se sont|s'etait|s'etaient|a eu lieu|ont eu lieu|a pris fin|ont pris fin|a ouvert|ont ouvert|a rendu|a clos|a clot|a conquis|a remis|a reuni|a abrite|a accueilli|ont accueilli|a vu|ont vu|a fait|ont fait|remporte|remportent|a l'issue (de|du|des)|au terme (de|du|des)|a la sortie (de|du|des)|initialement prevue?s?|was held|were held|has been held|held today|(?<!(?:will|to|be|been|being) )held (on|at|in)|took place|has taken place|concluded|came to an end|ended|was won|won the|dismissed|rejected|announced|approved|adopted|ruled out|was laid to rest|were laid to rest|eulogi[sz]ed|was celebrated|were celebrated|aprovou|aprovaram|procedeu|realizou|decorreu|encerrou|terminou|venceu|foi realizad[oa]|foram realizad[oa]s|apresentad[oa]s?|anunciad[oa]s?|inaugurad[oa]s?|made the announcement|said|told|declared|confirmed|revealed|stated|met with|visited|beat|defeated|drew with|was played|were played)\b/;
 function auPasse(brut) {
   const r = String(brut || '').toLowerCase().replace(/[’‘]/g, "'");
   return PASSE_COMPOSE_RE.test(r) || PASSE_MOTS_RE.test(sansAccents(r));
@@ -515,24 +515,55 @@ function plat(t) { return String(t || '').toLowerCase().replace(/[’‘]/g, "'"
 // compris ; « ce jeudi », « on Thursday » (à venir) le prochain, jour de
 // parution compris ; « jeudi prochain », « next Thursday » la semaine suivante.
 function autourDe(brut, i, n) { return String(brut || '').toLowerCase().replace(/[’‘]/g, "'").slice(Math.max(0, i - 80), i + n + 30); }
+// Le temps de la phrase qui porte une date : le marqueur (passé ou futur) le
+// plus proche AVANT elle l'emporte ; « prévu en 2027, a annoncé ce mercredi »
+// est passé, « ont annoncé que le concert aura lieu ce samedi » à venir.
+// Sans marqueur avant, le premier qui suit (« jeudi, la cérémonie s'est… »).
+function derniere(re, t) { let m, pos = -1; const g = new RegExp(re.source, 'g'); while ((m = g.exec(t))) { pos = m.index + m[0].length; if (m[0].length === 0) g.lastIndex++; } return pos; }
+function premiere(re, t) { const m = re.exec(t); return m ? m.index : -1; }
+function tempsPres(brut, i, n) {
+  const r = String(brut || '').toLowerCase().replace(/[’‘]/g, "'");
+  const p = plat(brut).replace(/initialement prevue?s?/g, (x) => ' '.repeat(x.length));
+  const debut = Math.max(0, i - 80);
+  const avR = r.slice(debut, i), avP = p.slice(debut, i);
+  const pa = Math.max(derniere(PASSE_COMPOSE_RE, avR), derniere(PASSE_MOTS_RE, avP));
+  const fu = derniere(FUTUR_RE, avP);
+  if (pa >= 0 || fu >= 0) return pa > fu ? 'passe' : 'futur';
+  const apR = r.slice(i + n, i + n + 40), apP = p.slice(i + n, i + n + 40);
+  const pa2 = [premiere(PASSE_COMPOSE_RE, apR), premiere(PASSE_MOTS_RE, apP)].filter((x) => x >= 0);
+  const fu2 = premiere(FUTUR_RE, apP);
+  const paMin = pa2.length ? Math.min(...pa2) : -1;
+  if (paMin >= 0 && (fu2 < 0 || paMin < fu2)) return 'passe';
+  return fu2 >= 0 ? 'futur' : null;
+}
+// Où est écrite la date (« 18 décembre », « December 18 ») : pour lire le
+// temps de sa phrase.
+const DATE_ECRITE_RE = /\b(\d{1,2}(er)?\s+(janv|fevr|mars|avr|mai|juin|juil|aout|sept|oct|nov|dec|jan|feb|mar|apr|may|jun|jul|aug|sep)[a-z]*|(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2})\b/;
+function tempsDeLaDate(titre, extrait) {
+  for (const t of [titre, extrait]) {
+    const m = DATE_ECRITE_RE.exec(plat(t));
+    if (m) return tempsPres(t, m.index, m[0].length);
+  }
+  return null;
+}
 function dateRelative(texte, pub) {
   const t = plat(texte);
   if (PASSE_RE.test(t)) return null;
   const p0 = jourDe(pub);
   const md = DEMAIN_RE.exec(t);
-  if (md && !racontePasse(autourDe(texte, md.index, md[0].length))) return { debutMs: p0 + JOUR, finMs: p0 + JOUR, relative: true };
+  if (md && tempsPres(texte, md.index, md[0].length) !== 'passe') return { debutMs: p0 + JOUR, finMs: p0 + JOUR, relative: true };
   const m = JOUR_ANNONCE_RE.exec(t);
   if (m) {
     const cible = JOURS_SEMAINE[m[1] || m[2]];
     const jp = new Date(p0).getUTCDay();
     const suivant = !!m[2] || /^(next|prochain|this coming)\b/.test(m[0]);
-    const passe = !suivant && racontePasse(autourDe(texte, m.index, m[0].length));
+    const passe = !suivant && tempsPres(texte, m.index, m[0].length) === 'passe';
     const ecart = passe ? -(((jp - cible) + 7) % 7) : (((cible - jp) + 7) % 7 || (suivant ? 7 : 0));
     return { debutMs: p0 + ecart * JOUR, finMs: p0 + ecart * JOUR, relative: true, passe };
   }
   const mw = WEEKEND_RE.exec(t);
   if (mw) {
-    if (racontePasse(autourDe(texte, mw.index, mw[0].length))) {
+    if (tempsPres(texte, mw.index, mw[0].length) === 'passe') {
       const recul = new Date(p0).getUTCDay() || 7;
       return { debutMs: p0 - (recul + 1) * JOUR, finMs: p0 - recul * JOUR, relative: true, passe: true };
     }
@@ -559,7 +590,8 @@ function annonceAgenda(titre, extrait, publieMs, type) {
   const enCours = EN_COURS_RE.test(tt) && !PASSE_RE.test(tt);
   const enCoursParution = { debutMs: jourDe(pub), finMs: jourDe(pub) + JOUR, enCoursALaParution: true };
   if (REPORT_RE.test(tt)) return null;
-  const passe = racontePasse(String(titre || '') + ' . ' + String(extrait || ''));
+  const tps = tempsDeLaDate(titre, sansDateline(extrait));
+  const passe = tps ? tps === 'passe' : racontePasse(String(titre || '') + ' . ' + String(extrait || ''));
   const d = dateAnnoncee(sansEcheances(titre), pub) || dateAnnoncee(sansEcheances(sansDateline(extrait)), pub);
   if (d) {
     if (d.finMs < auj) return null;
