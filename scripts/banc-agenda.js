@@ -62,6 +62,15 @@ function apres(x) {
   return { ok: true, type, date: new Date(d.debutMs).toISOString().slice(0, 10) };
 }
 
+// Le passage d'où vient la date, pour la vérifier à la relecture.
+const DATE_INDICE = /\b(\d{1,2}(er)?\s+(janv|fevr|mars|avr|mai|juin|juil|aout|sept|oct|nov|dec|jan|feb|mar|apr|may|jun|jul|aug|sep)\w*|(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|monday|tuesday|wednesday|thursday|friday|saturday|sunday|segunda|terca|quarta|quinta|sexta|sabado|domingo)\b|demain|tomorrow|amanha|week-?end|fim de semana)/;
+function origineDate(t) {
+  const p = String(t).replace(/\s+/g, ' ');
+  const n = p.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const m = DATE_INDICE.exec(n);
+  if (!m) return '(aucune date écrite : en cours à la parution)';
+  return p.slice(Math.max(0, m.index - 70), m.index + 50);
+}
 const parPays = {};
 const entrees = [], sorties = [], oublis = [], retenus = [];
 // Titres qui ressemblent à un rendez-vous sans être reconnus : un mot de
@@ -72,7 +81,7 @@ for (const x of tous) {
   const a = avant(x), b = apres(x);
   if (a) p.avant++;
   if (b.ok) p.apres++;
-  if (b.ok) retenus.push(b.date + ' · ' + x.cy + ' · ' + b.type + ' · ' + x.src + ' · ' + x.title + ' ¦ ' + String(x.texte).replace(/\s+/g, ' ').slice(0, 160));
+  if (b.ok) retenus.push(b.date + ' · ' + x.cy + ' · ' + b.type + ' · ' + x.src + ' · ' + x.title + ' ¦ ' + String(x.texte).replace(/\s+/g, ' ').slice(0, 160) + '\n      date lue : « ' + origineDate(x.title + ' ¦ ' + x.texte) + ' »');
   if (b.ok && !a) entrees.push(x.cy + ' · ' + b.date + ' · ' + b.type + ' · ' + x.title);
   if (a && !b.ok) sorties.push(x.cy + ' · ' + b.raison + ' · ' + x.title);
   if (!b.ok && b.raison === 'pas un événement') {

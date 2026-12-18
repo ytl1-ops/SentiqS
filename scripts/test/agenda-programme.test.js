@@ -222,3 +222,14 @@ test('une ligne sans pays ou tenue dans un autre pays africain sort de l’agend
   ], VEN);
   assert.deepStrictEqual(lignes.map((e) => e.id), ['himra']);
 });
+
+test('une date d’effet, une échéance ou un report ne datent pas un rendez-vous', () => {
+  assert.strictEqual(date('Compensation salariale 2027 : un soulagement, selon Suttyhudeo Tengur',
+    'Le Conseil des ministres mauricien a approuvé une compensation salariale de 1 000 roupies entrant en vigueur le 1er janvier 2027', VEN), null);
+  assert.strictEqual(date('Finale du tournoi TBO à Diawala : les cadres restent mobilisés malgré le report du match',
+    'Initialement prévue le vendredi 18 décembre 2026 au stade municipal de Diawala, la finale se jouera à une date ultérieure', VEN), null);
+  assert.strictEqual(date('Tchad - Festival Dary : derniers préparatifs et sécurité renforcée avant l’ouverture de la 8e édition',
+    'À 48 heures de l’ouverture de la 8e édition du Festival Dary, les autorités ont validé les derniers dispositifs', JEU), null);
+  // « Report: » en tête d'un titre anglais n'est pas un report.
+  assert.strictEqual(date('Report: Burna Boy concert set for Lagos on December 26', '', VEN), '2026-12-26');
+});

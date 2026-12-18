@@ -486,7 +486,7 @@ const JOUR_ANNONCE_RE = new RegExp('\\b(?:ce|cette|this|this coming|on|to|till|u
 const DEMAIN_RE = /\b(demain|tomorrow|amanha)\b/;
 const WEEKEND_RE = /\b(ce week-?end|this week-?end|weekend (concert|show|match|fixtures?|festival|games?)|ahead of (the |this )?week-?end|neste fim de semana)\b/;
 const PASSE_RE = /\b(dernier|derniere|last|passe|passee|a eu lieu|s'est tenue?|ont eu lieu|took place|was held|were held|held on)\b/;
-const EN_COURS_RE = /\b(ouverture (officielle )?(de la |du |des )?(\d+(e|eme|ème) )?(edition|festival|salon|foire|journees|semaine|congres|biennale)|accueille|accueillent|s'ouvre|s'ouvrent|ouvre ses portes|ouvrent leurs portes|bat son plein|battent leur plein|se tient|se tiennent|se deroule|se deroulent|demarre|demarrent|debute|debutent|inaugure la|inaugure le|lance la|lance le|donne le coup d'envoi|kicks? off|gets? underway|is underway|opens|open today|begins today|starts today|is on|arranca|decorre|abre)\b/;
+const EN_COURS_RE = /\b((?<!(?:avant|veille de|approche de|prelude a|preparatifs de|heures de|jours de) l')ouverture (officielle )?(de la |du |des )?(\d+(e|eme|ème) )?(edition|festival|salon|foire|journees|semaine|congres|biennale)|accueille|accueillent|s'ouvre|s'ouvrent|ouvre ses portes|ouvrent leurs portes|bat son plein|battent leur plein|se tient|se tiennent|se deroule|se deroulent|demarre|demarrent|debute|debutent|inaugure la|inaugure le|lance la|lance le|donne le coup d'envoi|kicks? off|gets? underway|is underway|opens|open today|begins today|starts today|is on|arranca|decorre|abre)\b/;
 function sansAccents(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'"); }
 function jourDe(ms) { return Math.floor(ms / JOUR) * JOUR + JOUR / 2; }
 // Compte rendu : un verbe au passé dans l'article (« a célébré », « s'est
@@ -541,6 +541,13 @@ function dateRelative(texte, pub) {
   }
   return null;
 }
+// Une date d'effet ou une échéance n'est pas un rendez-vous : « compensation
+// salariale entrant en vigueur le 1er janvier 2027 » (Maurice), « date
+// limite le 31 décembre ». Un titre qui annonce un report ou une annulation
+// (« malgré le report du match ») ne date pas non plus l'événement.
+const ECHEANCE_RE = /(?:en vigueur|effective(?: from| on)?|date limite|deadline|délai|delai|au plus tard|d'ici (?:au|le)|applicable (?:dès|des|à compter du|a compter du))\s+(?:le |du |au |à compter du |a compter du |on |from |by )?\d{1,2}(?:er)?\s+[\p{L}]+\.?(?:\s+\d{4})?/giu;
+function sansEcheances(t) { return String(t || '').replace(/[’‘]/g, "'").replace(ECHEANCE_RE, ' '); }
+const REPORT_RE = /\b(reportee?s?|report (du|de la|des|de l')|postponed?|annulee?s?|annulation|cancel+ed|called off)\b/;
 function annonceAgenda(titre, extrait, publieMs, type) {
   const pub = publieMs || Date.now();
   if (lieuEtranger(String(titre || '') + ' ' + String(extrait || ''))) return null;
@@ -551,8 +558,9 @@ function annonceAgenda(titre, extrait, publieMs, type) {
   // raconte la cérémonie d'ouverture au passé.
   const enCours = EN_COURS_RE.test(tt) && !PASSE_RE.test(tt);
   const enCoursParution = { debutMs: jourDe(pub), finMs: jourDe(pub) + JOUR, enCoursALaParution: true };
+  if (REPORT_RE.test(tt)) return null;
   const passe = racontePasse(String(titre || '') + ' . ' + String(extrait || ''));
-  const d = dateAnnoncee(titre, pub) || dateAnnoncee(sansDateline(extrait), pub);
+  const d = dateAnnoncee(sansEcheances(titre), pub) || dateAnnoncee(sansEcheances(sansDateline(extrait)), pub);
   if (d) {
     if (d.finMs < auj) return null;
     // Fini le jour même et raconté au passé : un compte rendu.
