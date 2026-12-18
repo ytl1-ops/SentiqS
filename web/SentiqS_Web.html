@@ -4554,7 +4554,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           <div class="sy-wrap">
             <div class="sy-cv">
               <div class="sy-tg">Rapport analytique operationnel — Usage restreint — Responsables surete</div>
-              <div class="sy-tt" id="syTitreZone">Synthese securitaire — Toutes zones</div>
+              <div class="sy-tt" id="syTitreZone">Synthèse sécuritaire — Toutes zones</div>
               <div class="sy-sb" id="syDate">Actualisez pour generer la synthese automatique depuis les flux RSS</div>
               <div class="sy-bg">
                 <span class="sbg sbg-r" id="syCrit" data-filtre="niveau:crit" role="button" tabindex="0" title="Voir les actus critiques">— critiques</span>
@@ -6943,6 +6943,18 @@ const I18N = {
     auth_sync_min:'{n} min ago', auth_sync_hour:'{n} h ago', auth_sync_day:'{n} days ago', auth_sync_last:'Last sync: ',
   },
 };
+// Appli Android (Play Store) : aucun texte n'invite à acheter un abonnement
+// hors de Google Play (règles de paiement du Store). Le site garde ses textes.
+if (typeof window !== 'undefined' && window.APPLI_ANDROID) {
+  Object.assign(I18N.fr, {
+    register_trial_post: "à compter de l'activation. Passé ce délai, vous pourrez redemander un nouveau code gratuit avec la même adresse.",
+    err_trial_expired: 'Compte gratuit expiré (validité 72h).',
+  });
+  Object.assign(I18N.en, {
+    register_trial_post: 'from activation. After that, you can request a new free code with the same address.',
+    err_trial_expired: 'Free account expired (72h validity).',
+  });
+}
 function t(cle) { return (I18N[LANG] && I18N[LANG][cle]) || I18N.fr[cle] || cle; }
 
 // ═══ SUIVI TRADUCTION FR/EN (mis a jour a chaque etape, pas de % automatise
@@ -18239,14 +18251,17 @@ async function updSynthese() {
     libelleZone = zoneInfo ? zoneInfo.nom : 'Toutes zones';
   }
   const titreEl = document.getElementById('syTitreZone');
-  if (titreEl) titreEl.textContent = 'Synthese securitaire — ' + libelleZone;
+  if (titreEl) titreEl.textContent = 'Synthèse sécuritaire — ' + libelleZone;
 
   const crit=perimetre.filter(a=>a.level==='crit').length;
   const high=perimetre.filter(a=>a.level==='high').length;
-  const okSrc=Object.values(SRC_ST).filter(s=>s?.ok).length;
+  // Sources qui ont publié sur le périmètre. SRC_ST ne compte que les flux lus
+  // par CET appareil : un client qui lit le cache partagé voyait « 0 sources
+  // actives » (18/12/2026), comme le libellé du tableau de bord.
+  const okSrc=new Set(perimetre.map(a=>a.primary).filter(Boolean)).size;
   document.getElementById('syCrit').innerHTML='<i class="ti ti-alert-triangle" style="font-size:9px;vertical-align:-1px"></i> '+crit+' critique'+(crit>1?'s':'');
-  document.getElementById('syHigh').innerHTML='<i class="ti ti-alert-circle" style="font-size:9px;vertical-align:-1px"></i> '+high+' eleve'+(high>1?'s':'');
-  document.getElementById('sySrc').innerHTML='<i class="ti ti-database" style="font-size:9px;vertical-align:-1px"></i> '+okSrc+' sources actives';
+  document.getElementById('syHigh').innerHTML='<i class="ti ti-alert-circle" style="font-size:9px;vertical-align:-1px"></i> '+high+' élevé'+(high>1?'s':'');
+  document.getElementById('sySrc').innerHTML='<i class="ti ti-database" style="font-size:9px;vertical-align:-1px"></i> '+okSrc+' source'+(okSrc>1?'s':'')+' ayant publié';
 
   const byCat={securite:[],humanitaire:[],politique:[],economique:[],divers:[]};
   actusAffichables(perimetre).sort((a,b)=>(b.pubDate||0)-(a.pubDate||0)).slice(0,60)
