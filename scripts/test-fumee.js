@@ -144,6 +144,9 @@ const serveur = http.createServer((req, res) => {
           setLang('en');
           const apres = document.createElement('p'); apres.textContent = 'Paramètres';
           document.body.append(apres);
+          // La table anglaise se charge à la demande (18/12/2026) :
+          // on attend qu'elle soit arrivée avant de lire le texte.
+          if (typeof SentiqLangue.chargerTable === 'function') await SentiqLangue.chargerTable();
           await new Promise((r) => setTimeout(r, 50));
           const en = [avant.textContent, apres.textContent, actu.textContent, localStorage.getItem('sentinel_lang')].join('|');
           setLang('fr');

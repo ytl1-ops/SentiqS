@@ -4708,6 +4708,10 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <div id="rpBulletins" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);font-size:11px;color:var(--t)">Chargement des bulletins pays…</div>
           </div>
 
+          <div class="acard" id="rpNoteCarte" style="padding:14px;margin-bottom:12px" role="region" aria-label="Note de risques sûreté">
+            <div id="rpNote" class="p1-compo" style="margin-top:0;padding-top:0;border-top:0" role="group" aria-label="Composer une note de risques sûreté"></div>
+          </div>
+
           <div class="rp-grille" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div class="acard" style="padding:14px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
@@ -7114,7 +7118,7 @@ function redessinerVuesOuvertes() {
     alertes: () => { if (typeof recalcAlertes === 'function') recalcAlertes({ silencieux: true }); },
     agenda: () => { if (typeof renderAgenda === 'function') renderAgenda(); },
     geopolitique: () => { if (typeof renderGeopolitique === 'function') renderGeopolitique(); },
-    rapports: () => { if (typeof peuplerFiltresRapports === 'function') peuplerFiltresRapports(); if (typeof chargerRapportsAuto === 'function') chargerRapportsAuto(); if (typeof initComposerP1 === 'function') initComposerP1(); },
+    rapports: () => { if (typeof peuplerFiltresRapports === 'function') peuplerFiltresRapports(); if (typeof chargerRapportsAuto === 'function') chargerRapportsAuto(); if (typeof initComposerP1 === 'function') initComposerP1(); if (typeof initComposerNote === 'function') initComposerNote(); },
     recherche: () => { if (typeof renderRecherche === 'function') renderRecherche(); },
     params: () => { if (typeof loadParamsModule === 'function') loadParamsModule(); },
   };
@@ -28724,6 +28728,192 @@ function htmlImpressionP1(S, donnees) {
     + '@media print{body{background:#fff}.barre{display:none}.page{margin:0}}'
     + '</style></head><body><div class="barre"><span>Présentation 1 — ' + e(P.libelle || '') + '</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>' + pages.join('') + '</body></html>';
 }
+// ════════════════════════════════════════════════════════════════════
+//  NOTE DE RISQUES SÛRETÉ À LA DEMANDE (18/12/2026)
+//  YORO : « configure de création de notes de risque sûreté via des
+//  sélections pays, sujet ou autres paramètres », sur le modèle de sa note
+//  « succession présidentielle en Côte d'Ivoire », « en version pdf, word et
+//  powerpoint ». Le texte de la note est écrit par js/note-risques.js, à
+//  partir des faits collectés : les actus du flux (dernières heures) et le
+//  cumul du mois (rapports/mensuel), sans doublon. Rien n'est inventé.
+// ════════════════════════════════════════════════════════════════════
+const NOTE_SUJETS = ['élection, présidentielle, scrutin', 'succession, transition, président', 'attaque, jihadiste, terroriste, embuscade', 'enlèvement, otage', 'grève, manifestation, émeute', 'coup d\'État, junte, mutinerie', 'frontière, réfugiés, déplacés', 'inondation, épidémie, choléra', 'braquage, coupeurs de route'];
+const NOTE_FAMILLES = [['', 'Tous'], ['attaque', 'Attaques armées et terrorisme'], ['enlevement', 'Enlèvements'], ['coup', 'Instabilité institutionnelle'], ['manifestation', 'Manifestations et grèves'], ['politique', 'Climat politique'], ['criminalite', 'Criminalité'], ['homicide', 'Violences criminelles'], ['naturel', 'Risques naturels et sanitaires'], ['frontiere', 'Frontières et déplacés'], ['accident', 'Accidents et incendies']];
+function noteModule() { return chargerScriptLocal('js/note-risques.js', 'SentiqNoteRisques'); }
+const _nv = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+function noteEtat(t, erreur) {
+  const el = document.getElementById('noteEtat');
+  if (el) { el.textContent = t; el.style.color = erreur ? 'var(--r)' : 'var(--lg)'; }
+}
+function noteCriteres(Per) {
+  const mode = (document.querySelector('input[name="noteMode"]:checked') || {}).value || 'pays';
+  const cys = mode === 'region' ? (((Per && Per.region(_nv('noteRegion'))) || {}).pays || []) : mode === 'afrique' ? Object.keys(PAYS_INFO).filter((cy) => /^[A-Z]{2}$/.test(cy)) : [_nv('notePays')];
+  const rubriques = [...document.querySelectorAll('#rpNote input[data-note-rub]:checked')].map((x) => x.getAttribute('data-note-rub'));
+  const auj = new Date().toISOString().slice(0, 10);
+  const per = _nv('notePeriode') || '7';
+  let du, au = auj;
+  if (per === 'plage') { du = _nv('noteDu') || auj; au = _nv('noteAu') || auj; if (au > auj) au = auj; if (du > au) [du, au] = [au, du]; }
+  else du = new Date(Date.parse(auj + 'T00:00:00Z') - (Number(per) - 1) * 86400000).toISOString().slice(0, 10);
+  const libelle = mode === 'region' ? (((Per && Per.region(_nv('noteRegion'))) || {}).nom || 'Région') : mode === 'afrique' ? 'Afrique' : ((PAYS_INFO[cys[0]] || {}).name || cys[0]);
+  return {
+    mode, pays: cys.filter((cy) => PAYS_INFO[cy]), libelle, sujet: _nv('noteSujet').trim(),
+    familles: _nv('noteFamille') ? [_nv('noteFamille')] : [], rubriques: rubriques.length === 5 ? [] : rubriques,
+    niveauMin: _nv('noteNiveau'), cotationMin: _nv('noteCotation'), du, au,
+    debutMs: Date.parse(du + 'T00:00:00Z'), finMs: Math.min(Date.now(), Date.parse(au + 'T23:59:59Z')),
+    maxFaits: Number(_nv('noteMax')) || 8, signe: _nv('noteIdentite') || 'SentiqS',
+  };
+}
+// Une actu du flux, dans la forme des faits du cumul.
+function noteFaitDepuisActu(a) {
+  const titreLu = String(L(a.title) || '');
+  const cot = typeof cotationActu === 'function' ? cotationActu(a) : null;
+  const pa = typeof lignePaysArticle === 'function' ? lignePaysArticle(a) : {};
+  return {
+    titre: a.title, titreLu: /^(Traduction en cours|Translating)/i.test(titreLu) ? '' : titreLu, resume: a.analysis || '', url: a.url || '',
+    source: srcName(a.primary), nSources: new Set((a.srcs && a.srcs.length ? a.srcs : [a.primary]).filter(Boolean)).size || 1,
+    cy: a.cy, pays: (PAYS_INFO[a.cy] || {}).name || a.cy, ville: pa.ville || '', niveau: a.level, cat: a.cat, ts: a.pubDate || 0,
+    cotation: cot ? cot.cle : 'non_confirme',
+  };
+}
+async function noteFaits(c) {
+  const [Per, S] = await p1Modules();
+  const cys = new Set(c.pays);
+  const faits = [];
+  // Le flux du moment (les dernières heures, avec le recoupement en direct).
+  const arts = (typeof ALL !== 'undefined' ? ALL : []).filter((a) => cys.has(a.cy) && estActuModule(a) && (typeof actuLisible !== 'function' || actuLisible(a)));
+  (typeof dedoublonnerExport === 'function' ? dedoublonnerExport(arts) : arts).forEach((a) => faits.push(noteFaitDepuisActu(a)));
+  // Le cumul des mois de la période, regroupé par fait (plusieurs médias sur
+  // le même fait = recoupement), en français.
+  let nonTraduits = 0;
+  try {
+    const cumul = await p1CumulPeriode(Per, c.du, c.au);
+    c.pays.forEach((cy) => {
+      const nom = PAYS_INFO[cy].name;
+      S.faits.faitsDuMois(cumul, cy, nom).forEach((f) => faits.push({
+        titre: f.titre, titreLu: f.titreFr || f.titre, resume: f.resume || '', url: f.url || ((f.liens || [])[0] || {}).url || '',
+        source: (f.sources || [])[0] || f.source || '', nSources: (f.sources || []).length || 1,
+        cy, pays: nom, ville: f.ville || '', niveau: f.niveau, cat: f.cat, ts: f.publieMs || 0, cotation: f.cotation || 'non_confirme',
+      }));
+      if (typeof S.faits.faitsNonTraduits === 'function') nonTraduits += S.faits.faitsNonTraduits(cumul, cy, nom, c.du, c.au);
+    });
+  } catch (e) { /* aucun cumul sur la période : le flux seul */ }
+  return { faits, nonTraduits };
+}
+function noteAgenda(c) {
+  const cys = new Set(c.pays);
+  return (typeof AGENDA !== 'undefined' ? AGENDA : []).filter((e) => e && !e._detecteAuto && cys.has(resolveAgendaCy(e.cy)))
+    .map((e) => ({ ts: _agendaTs(e), titre: e.title, pays: (PAYS_INFO[resolveAgendaCy(e.cy)] || {}).name || '' }));
+}
+async function noteConstruire() {
+  const [Per] = await p1Modules();
+  const NR = await noteModule();
+  const c = noteCriteres(Per);
+  if (!c.pays.length) throw new Error('choisissez un pays ou une région');
+  const { faits, nonTraduits } = await noteFaits(c);
+  const garde = NR.filtrer(faits, c);
+  const pays = c.pays.map((cy) => {
+    const n = niveauAlertePays(cy);
+    return { cy, nom: PAYS_INFO[cy].name, niveau: Object.keys(NIV).find((k) => NIV[k] === n) || 'vert', libelle: n.label };
+  }).filter((p) => c.mode === 'pays' || p.niveau !== 'vert' || garde.some((f) => f.cy === p.cy));
+  const note = NR.construire(garde, {
+    pays: c.mode === 'afrique' ? [] : pays, sujet: c.sujet, debutMs: c.debutMs, finMs: c.finMs, signe: c.signe,
+    agenda: noteAgenda(c), sourcesVisibles: sourcesVisibles(), libellePerimetre: c.libelle, maxFaits: c.maxFaits,
+  });
+  return { NR, note, c, nonTraduits };
+}
+async function noteMajApercu() {
+  try {
+    const { note, nonTraduits } = await noteConstruire();
+    noteEtat(note.total ? note.total + ' fait' + (note.total > 1 ? 's' : '') + ' dans la note · ' + note.risques.length + ' type' + (note.risques.length > 1 ? 's' : '') + ' de risque · veille proposée : ' + note.veille.toLowerCase()
+      + (nonTraduits ? ' · ' + nonTraduits + ' en langue étrangère non traduits, écartés' : '')
+      : 'Aucun fait ne passe ces critères : élargissez la période, le sujet ou le périmètre.', !note.total);
+  } catch (e) { noteEtat('Aperçu indisponible : ' + ((e && e.message) || e), true); }
+}
+let _noteMinuteur = null;
+function notePlanifier() { clearTimeout(_noteMinuteur); _noteMinuteur = setTimeout(noteMajApercu, 250); }
+function noteMajChamps() {
+  const mode = (document.querySelector('input[name="noteMode"]:checked') || {}).value || 'pays';
+  document.querySelectorAll('#rpNote [data-note-si]').forEach((el) => { el.hidden = el.getAttribute('data-note-si') !== mode; });
+  const per = _nv('notePeriode');
+  document.querySelectorAll('#rpNote [data-note-plage]').forEach((el) => { el.hidden = per !== 'plage'; });
+}
+async function initComposerNote() {
+  const hote = document.getElementById('rpNote');
+  if (!hote || hote.getAttribute('data-pret')) return;
+  hote.setAttribute('data-pret', '1');
+  let Per;
+  try { [Per] = await p1Modules(); await noteModule(); } catch (e) { hote.textContent = 'Note de risques indisponible : ' + ((e && e.message) || e); return; }
+  const opt = (v, t, sel) => '<option value="' + _apEsc(v) + '"' + (sel ? ' selected' : '') + '>' + _apEsc(t) + '</option>';
+  const champ = (id, libelle, html, attrs) => '<label class="p1-champ" for="' + id + '"' + (attrs || '') + '><span>' + libelle + '</span>' + html + '</label>';
+  const aujJ = new Date().toISOString().slice(0, 10);
+  const septJ = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+  const pays = Object.keys(PAYS_INFO).filter((cy) => /^[A-Z]{2}$/.test(cy) && cy !== 'INT').sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'));
+  const ua = Per.REGIONS.filter((r) => r.type === 'ua'); const ens = Per.REGIONS.filter((r) => r.type !== 'ua');
+  const ids = identitesMarquePerso(getMarquePerso());
+  const identites = fonctionnalitePayante() ? [ids.identite1, ids.identite2, ids.identite3].filter(Boolean) : [];
+  hote.innerHTML = '<div class="p1-tt"><i class="ti ti-shield-exclamation" aria-hidden="true"></i> Note de risques sûreté</div>'
+    + '<div class="p1-aide">Une note courte pour le responsable sûreté : résumé, risques classés (probabilité, impact, effets), ce qui est confirmé ou non, signaux faibles, recommandations, sources. Choisissez le pays ou la région, un sujet si besoin, la période et les filtres. Tout vient des faits collectés par SentiqS ; probabilités et recommandations sont des repères à valider.</div>'
+    + '<div class="p1-grille">'
+    + '<fieldset class="p1-champ p1-mode"><legend>Périmètre</legend>'
+    + '<label><input type="radio" name="noteMode" value="pays" checked> Un pays</label>'
+    + '<label><input type="radio" name="noteMode" value="region"> Une région</label>'
+    + '<label><input type="radio" name="noteMode" value="afrique"> Toute l\'Afrique</label></fieldset>'
+    + champ('notePays', 'Pays', '<select id="notePays">' + pays.map((cy) => opt(cy, PAYS_INFO[cy].name, cy === 'CI')).join('') + '</select>', ' data-note-si="pays"')
+    + champ('noteRegion', 'Région', '<select id="noteRegion"><optgroup label="Régions de l\'Union africaine">' + ua.map((r) => opt(r.id, r.nom, r.id === 'ouest')).join('') + '</optgroup><optgroup label="Ensembles">' + ens.map((r) => opt(r.id, r.nom)).join('') + '</optgroup></select>', ' data-note-si="region"')
+    + champ('noteSujet', 'Sujet (mots séparés par des virgules, facultatif)', '<input type="text" id="noteSujet" list="noteSujets" placeholder="ex. : élection, présidentielle, succession" autocomplete="off" style="min-height:28px;padding:3px 6px;border:1px solid var(--bd);border-radius:4px;background:var(--w);color:var(--t);font-size:12px"><datalist id="noteSujets">' + NOTE_SUJETS.map((s) => '<option value="' + _apEsc(s) + '">').join('') + '</datalist>')
+    + champ('noteFamille', 'Type de risque', '<select id="noteFamille">' + NOTE_FAMILLES.map(([k, t]) => opt(k, t)).join('') + '</select>')
+    + champ('notePeriode', 'Période', '<select id="notePeriode">' + opt('1', 'Dernières 24 heures') + opt('7', '7 derniers jours', true) + opt('14', '14 derniers jours') + opt('30', '30 derniers jours') + opt('plage', 'Plage libre (du … au …)') + '</select>')
+    + champ('noteDu', 'Du', '<input type="date" id="noteDu" max="' + aujJ + '" value="' + septJ + '">', ' data-note-plage hidden')
+    + champ('noteAu', 'Au', '<input type="date" id="noteAu" max="' + aujJ + '" value="' + aujJ + '">', ' data-note-plage hidden')
+    + '<fieldset class="p1-champ p1-rubs"><legend>Rubriques</legend>'
+    + [['securite', 'Sécurité'], ['politique', 'Politique'], ['humanitaire', 'Social'], ['economique', 'Économie'], ['divers', 'Divers']].map(([k, t]) => '<label><input type="checkbox" data-note-rub="' + k + '" checked> ' + t + '</label>').join('') + '</fieldset>'
+    + champ('noteNiveau', 'Importance minimum', '<select id="noteNiveau">' + opt('', 'Toutes') + opt('mod', 'Modéré et plus', true) + opt('high', 'Élevé et plus') + opt('crit', 'Critique seulement') + '</select>')
+    + champ('noteCotation', 'Cotation', '<select id="noteCotation">' + opt('', 'Toutes') + opt('probable', 'Confirmé et Probable') + opt('confirme', 'Confirmé seulement') + '</select>')
+    + champ('noteMax', 'Faits marquants détaillés', '<select id="noteMax">' + opt('5', '5') + opt('8', '8', true) + opt('12', '12') + '</select>')
+    + champ('noteIdentite', 'Signé par', '<select id="noteIdentite">' + opt('', 'SentiqS') + identites.map((t) => opt(t, t)).join('') + '</select>')
+    + '</div>'
+    + '<div id="noteEtat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
+    + '<div class="p1-actions">'
+    + '<button type="button" class="btn-dl" data-note-format="pdf"><i class="ti ti-printer" aria-hidden="true"></i> PDF (impression)</button>'
+    + '<button type="button" class="btn-dl" data-note-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
+    + '<button type="button" class="btn-dl" data-note-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
+    + '<button type="button" class="btn-dl" data-note-format="texte"><i class="ti ti-share" aria-hidden="true"></i> Message</button>'
+    + '</div>';
+  noteMajChamps();
+  hote.addEventListener('change', (ev) => { if (ev.target.name === 'noteMode' || ev.target.id === 'notePeriode') noteMajChamps(); notePlanifier(); });
+  hote.addEventListener('input', (ev) => { if (ev.target.id === 'noteSujet') notePlanifier(); });
+  hote.querySelectorAll('[data-note-format]').forEach((b) => b.addEventListener('click', () => genererNoteRisques(b.getAttribute('data-note-format'), b)));
+  noteMajApercu();
+}
+async function genererNoteRisques(format, btn) {
+  // Fenêtre d'impression ouverte au clic, comme la Présentation 1.
+  const fen = format === 'pdf' ? window.open('', '_blank') : null;
+  if (format === 'pdf' && !fen) { noteEtat('Fenêtre bloquée par le navigateur : autorisez les fenêtres de SentiqS puis réessayez.', true); return; }
+  if (fen) fen.document.write('<p style="font-family:sans-serif;padding:24px">Préparation de la note de risques…</p>');
+  if (btn) btn.disabled = true;
+  try {
+    const { NR, note } = await noteConstruire();
+    if (!note.total) throw new Error('aucun fait ne passe ces critères — élargissez la période, le sujet ou le périmètre');
+    if (format === 'pptx') {
+      const PptxGenJS = await chargerBibliotheque('pptx');
+      const blob = await NR.powerpoint(PptxGenJS, note).write({ outputType: 'blob' });
+      dlFile(blob, NR.nomFichier(note, 'pptx'), 'note_risques');
+    } else if (format === 'docx') {
+      const D = await chargerBibliotheque('docx');
+      dlFile(await D.Packer.toBlob(NR.word(D, note)), NR.nomFichier(note, 'docx'), 'note_risques');
+    } else if (format === 'texte') {
+      const t = NR.texte(note, TEXTE_RAPPORT_MAX) + (typeof signatureEnvoiActuelle === 'function' ? (signatureEnvoiActuelle('rapports') || '') : '');
+      if (navigator.share) { try { await navigator.share({ title: note.titre, text: t }); } catch (e) { if (e && e.name === 'AbortError') return; throw e; } }
+      else { await navigator.clipboard.writeText(t); if (typeof _toastRapide === 'function') _toastRapide('Note copiée : collez-la dans WhatsApp, Telegram ou un courriel.', 'ti-copy'); }
+    } else {
+      fen.document.open(); fen.document.write(NR.html(note)); fen.document.close();
+    }
+    noteEtat('Note prête : ' + note.total + ' fait' + (note.total > 1 ? 's' : '') + ', ' + note.risques.length + ' type' + (note.risques.length > 1 ? 's' : '') + ' de risque.');
+  } catch (e) {
+    if (fen) fen.close();
+    noteEtat('Note non générée : ' + ((e && e.message) || e), true);
+  } finally { if (btn) btn.disabled = false; }
+}
 // Bulletins quotidiens des 54 pays (web/bulletins/index.json, écrit par le
 // job). Jusqu'au 13/11/2026 seule la Côte d'Ivoire avait le sien ; YORO a
 // demandé que chaque pays ait ses rapports. Les éléments sont créés ici (et
@@ -28781,6 +28971,7 @@ function updateDLCounts(){
   chargerRapportsAuto();
   chargerBulletinsPays();
   if (typeof initComposerP1 === 'function') initComposerP1();
+  if (typeof initComposerNote === 'function') initComposerNote();
   const n=getExportData().length;
   const el=document.getElementById('dlFluxCount');
   if(el){
