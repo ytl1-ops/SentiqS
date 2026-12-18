@@ -42,7 +42,9 @@ function nomsPropres(t) {
   const out = [];
   String(t || '').split(/(?<=[.!?])\s+/).forEach((phrase) => {
     phrase.split(/\s+/).slice(1).forEach((m) => {
-      const w = m.replace(/^[«"“'(]+|[»"”'),.;:!?]+$/g, '');
+      // Possessif anglais ôté (18/12/2026) : « Somalia's » rejetait un résumé
+      // dont la source écrivait « Somalia’s ».
+      const w = m.replace(/^[«"“'(]+|[»"”'),.;:!?]+$/g, '').replace(/['’]s$/, '');
       if (/^\p{Lu}[\p{L}'’-]{2,}$/u.test(w)) out.push(w);
     });
   });
@@ -57,6 +59,13 @@ const EQUIVALENTS = {
   ethiopia: 'ethiopie', somalia: 'somalie', sudan: 'soudan', kenya: 'kenya', congo: 'congo', africa: 'afrique',
   african: 'africain', france: 'france', french: 'francais', united: 'unies', nations: 'nations', european: 'europeenne',
   union: 'union', president: 'president', army: 'armee', police: 'police', government: 'gouvernement',
+  // Ajoutés le 18/12/2026 après l'essai réel : « Inde » rejetait le résumé
+  // français d'un article anglais sur l'Inde.
+  india: 'inde', saudi: 'saoudite', arabia: 'arabie', china: 'chine', russia: 'russie', libya: 'libye',
+  uganda: 'ouganda', tanzania: 'tanzanie', zambia: 'zambie', namibia: 'namibie', mauritania: 'mauritanie',
+  eritrea: 'erythree', comoros: 'comores', gambia: 'gambie', mozambique: 'mozambique', rwanda: 'rwanda',
+  south: 'sud', sudanese: 'soudanais', nigerian: 'nigerian', somali: 'somalien', yemen: 'yemen', israel: 'israel',
+  states: 'etats', state: 'etat', republic: 'republique', democratic: 'democratique', central: 'centrafrique',
 };
 
 function validerResume(resume, a) {

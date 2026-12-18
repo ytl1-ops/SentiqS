@@ -45,3 +45,12 @@ test('un résumé n\'est repris que pour le même chapô', () => {
   const cible = [{ id: 'x1', analysis: a.analysis }];
   assert.strictEqual(reporter(cible, new Map([['x1', { fr: 'r', s: a.analysis }]])), 1);
 });
+
+test('essai réel du 18/12/2026 : un pays traduit et un possessif anglais ne font plus rejeter un résumé juste', () => {
+  const r = require('../lib/resume-ia.js');
+  const a = { title: 'India coal mine blast kills 42', analysis: 'The death toll from an explosion in eastern India rose to 42 on Friday.' };
+  assert.ok(r.validerResume('Une explosion dans une mine en Inde a fait 42 morts vendredi.', a));
+  assert.strictEqual(r.validerResume('Une explosion en Chine a fait 42 morts vendredi selon les secours.', a), '', 'un pays absent de la source reste rejeté');
+  const b = { title: 'Six killed in central Somalia airstrikes', analysis: 'Six militants were killed in Somalia’s central Hiiraan region on Thursday.' };
+  assert.ok(r.validerResume("Six militants were killed on Thursday in Somalia's Hiiraan region.", b));
+});
