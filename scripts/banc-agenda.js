@@ -51,6 +51,8 @@ function apres(x) {
   const recent = MAINTENANT - x.pub < 7 * J;
   if (!recent && !C.encoreAVenir(x.title, x.texte, x.pub, MAINTENANT, type)) return { ok: false, raison: 'annonce ancienne ou passée' };
   if (C.lieuEtranger(x.title + ' ' + x.texte)) return { ok: false, raison: 'à l’étranger' };
+  if (x.cy === 'INT') return { ok: false, raison: 'sans pays (INT)' };
+  if (C.lieuAutrePays(x.title + ' ' + x.texte, x.cy)) return { ok: false, raison: 'dans un autre pays africain' };
   const d = C.prochainJour(C.annonceAgenda(x.title, x.texte, x.pub, type), MAINTENANT);
   if (!d) {
     const brut = C.dateAnnoncee(x.title, x.pub) || C.dateAnnoncee(x.texte, x.pub);
@@ -60,8 +62,17 @@ function apres(x) {
   return { ok: true, type, date: new Date(d.debutMs).toISOString().slice(0, 10) };
 }
 
+// Le passage d'où vient la date, pour la vérifier à la relecture.
+const DATE_INDICE = /\b(\d{1,2}(er)?\s+(janv|fevr|mars|avr|mai|juin|juil|aout|sept|oct|nov|dec|jan|feb|mar|apr|may|jun|jul|aug|sep)\w*|(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|monday|tuesday|wednesday|thursday|friday|saturday|sunday|segunda|terca|quarta|quinta|sexta|sabado|domingo)\b|demain|tomorrow|amanha|week-?end|fim de semana)/;
+function origineDate(t) {
+  const p = String(t).replace(/\s+/g, ' ');
+  const n = p.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const m = DATE_INDICE.exec(n);
+  if (!m) return '(aucune date écrite : en cours à la parution)';
+  return p.slice(Math.max(0, m.index - 70), m.index + 50);
+}
 const parPays = {};
-const entrees = [], sorties = [], oublis = [];
+const entrees = [], sorties = [], oublis = [], retenus = [];
 // Titres qui ressemblent à un rendez-vous sans être reconnus : un mot de
 // rassemblement large ET une date écrite à venir.
 const LARGE = /\b(concert|spectacle|show|festival|fete|soiree|bal|gala|match|tournoi|coupe|finale|marathon|course|election|scrutin|vote|referendum|greve|marche|sit-in|rassemblement|meeting|sommet|forum|conference|congres|salon|foire|expo|exposition|ceremonie|celebration|investiture|inauguration|pelerinage|messe|veillee|carnaval|defile|concours|miss|awards|nuit|journee|semaine|session|visite|tournee|rally|fair|summit|tournament|launch)\w*/;
@@ -70,6 +81,7 @@ for (const x of tous) {
   const a = avant(x), b = apres(x);
   if (a) p.avant++;
   if (b.ok) p.apres++;
+  if (b.ok) retenus.push(b.date + ' · ' + x.cy + ' · ' + b.type + ' · ' + x.src + ' · ' + x.title + ' ¦ ' + String(x.texte).replace(/\s+/g, ' ').slice(0, 160) + '\n      date lue : « ' + origineDate(x.title + ' ¦ ' + x.texte) + ' »');
   if (b.ok && !a) entrees.push(x.cy + ' · ' + b.date + ' · ' + b.type + ' · ' + x.title);
   if (a && !b.ok) sorties.push(x.cy + ' · ' + b.raison + ' · ' + x.title);
   if (!b.ok && b.raison === 'pas un événement') {
@@ -85,3 +97,4 @@ Object.entries(parPays).filter(([, v]) => v.avant || v.apres).sort((a, b) => a[0
 console.log('\nEntrent (' + entrees.length + ') :'); entrees.sort().forEach((l) => console.log('  + ' + l));
 console.log('\nSortent (' + sorties.length + ') :'); sorties.sort().forEach((l) => console.log('  - ' + l));
 console.log('\nOublis possibles : titre de rendez-vous daté non reconnu (' + oublis.length + ') :'); oublis.sort().forEach((l) => console.log('  ? ' + l));
+console.log('\nRetenus, à relire (' + retenus.length + ') :'); retenus.sort().forEach((l) => console.log('  = ' + l));

@@ -408,9 +408,9 @@ const MOIS_COURTS = 'janv|fevr?|mars|avr|mai|juin|juil|aout|sept?|oct|nov|dec|ja
 // la dépêche, pas celle d'un événement.
 const DATELINE_RE = new RegExp('^\\s*(?:\\[[^\\]]{1,60}\\]\\s*)?[a-z\'’ .-]{2,40},?\\s+(?:le\\s+)?(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\s+)?\\d{1,2}(?:er)?\\s+(?:' + Object.keys(MOIS_TEXTE).join('|') + '|' + MOIS_COURTS + ')\\.?(?:\\s+20\\d\\d)?\\s*(?:\\([^)]{1,30}\\)\\s*)?(?:[-–—:/]|\\()');
 function sansDateline(texte) {
-  const t = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const m = DATELINE_RE.exec(t);
-  return m ? t.slice(m[0].length) : t;
+  const brut = String(texte || '');
+  const m = DATELINE_RE.exec(plat(brut));
+  return m ? brut.slice(m[0].length) : brut;
 }
 // Pas de « Porto » (Porto-Novo), « Canton » (chef de canton), « Nice » (a nice
 // day) : homonymes africains ou mots courants.
@@ -431,6 +431,36 @@ const LIEU_ETRANGER_RE = new RegExp('(?:^|[^a-z])(?:(?:a|in|at|em|na|no)\\s+(?:'
 function lieuEtranger(texte) {
   const t = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'");
   return LIEU_ETRANGER_RE.test(t);
+}
+// lieuAutrePays(texte, cy) : l'article situe l'événement dans une ville d'un
+// AUTRE pays africain, et dans aucune ville du pays de la ligne. Banc du
+// 18/12/2026 : « Match Espérance – Petro Atlético : restrictions de
+// circulation à Radès » (Tunisie) figurait dans l'agenda de l'Angola, le club
+// de Luanda étant cité ; « le Mali au Forum de la diaspora guinéenne » (à
+// Conakry) dans celui du Mali. Villes d'accueil courantes seulement : les
+// homonymes (Victoria, Praia comme mot) n'y sont pas.
+const VILLES_PAYS = {
+  CI: 'abidjan|yamoussoukro|bouake|ebimpe|treichville|yopougon|cocody|san-pedro|korhogo', SN: 'dakar|thies|ziguinchor|saint-louis|diamniadio|touba',
+  TN: 'tunis|rades|sfax|sousse|bizerte|gammarth|le kram|hammamet|monastir', AO: 'luanda|benguela|lubango', DZ: 'alger|algiers|oran|constantine|annaba|tizi ouzou',
+  MA: 'rabat|casablanca|marrakech|tanger|tangier|fes|agadir', EG: 'le caire|cairo|alexandrie|alexandria|charm el-cheikh|sharm el-sheikh',
+  NG: 'lagos|abuja|kano|ibadan|port harcourt', GH: 'accra|kumasi|tamale', KE: 'nairobi|mombasa|kisumu', ZA: 'johannesburg|pretoria|cape town|le cap|durban',
+  CM: 'yaounde|douala|garoua', GA: 'libreville|port-gentil|franceville|oyem', ML: 'bamako|sikasso|mopti', BF: 'ouagadougou|bobo-dioulasso',
+  NE: 'niamey|maradi|zinder|agadez', TG: 'lome|kara', BJ: 'cotonou|porto-novo|parakou|ouidah', GN: 'conakry|kindia|kankan', CD: 'kinshasa|lubumbashi|goma',
+  CG: 'brazzaville|pointe-noire', TD: "n'djamena|ndjamena|abeche|ati", ET: 'addis abeba|addis ababa|hawassa', RW: 'kigali', TZ: 'dar es salaam|dodoma|zanzibar|arusha',
+  UG: 'kampala|entebbe', SD: 'khartoum|port-soudan|port sudan', LY: 'tripoli|benghazi', MG: 'antananarivo|tananarive|toliara|toamasina', MZ: 'maputo|beira|pemba',
+  ZW: 'harare|bulawayo', ZM: 'lusaka|ndola', MW: 'lilongwe|blantyre', MU: 'port-louis|rodrigues', MR: 'nouakchott', GM: 'banjul', SL: 'freetown', LR: 'monrovia',
+  GW: 'bissau', BI: 'bujumbura|gitega', SS: 'juba', SO: 'mogadiscio|mogadishu', ER: 'asmara', NA: 'windhoek', BW: 'gaborone', LS: 'maseru', SZ: 'mbabane|manzini|malkerns',
+  GQ: 'malabo|bata', CF: 'bangui', KM: 'moroni', CV: 'mindelo',
+};
+const VILLE_PAYS_RE = {};
+for (const cy in VILLES_PAYS) VILLE_PAYS_RE[cy] = new RegExp("(?:^|[^a-z])(?:a|in|at|em|na|no|au stade de|stade de)\\s+(?:" + VILLES_PAYS[cy] + ")(?![a-z])");
+function lieuAutrePays(texte, cy) {
+  const pays = String(cy || '').trim().toUpperCase();
+  if (!VILLE_PAYS_RE[pays]) return false;
+  const t = plat(texte);
+  if (VILLE_PAYS_RE[pays].test(t)) return false;
+  for (const autre in VILLE_PAYS_RE) if (autre !== pays && VILLE_PAYS_RE[autre].test(t)) return true;
+  return false;
 }
 // annonceAgenda(titre, extrait, publieMs) : { debutMs, finMs } si l'article
 // annonce un événement programmé dans le pays, sinon null.
@@ -456,35 +486,125 @@ const JOUR_ANNONCE_RE = new RegExp('\\b(?:ce|cette|this|this coming|on|to|till|u
 const DEMAIN_RE = /\b(demain|tomorrow|amanha)\b/;
 const WEEKEND_RE = /\b(ce week-?end|this week-?end|weekend (concert|show|match|fixtures?|festival|games?)|ahead of (the |this )?week-?end|neste fim de semana)\b/;
 const PASSE_RE = /\b(dernier|derniere|last|passe|passee|a eu lieu|s'est tenue?|ont eu lieu|took place|was held|were held|held on)\b/;
-const EN_COURS_RE = /\b(accueille|accueillent|s'ouvre|s'ouvrent|ouvre ses portes|ouvrent leurs portes|bat son plein|battent leur plein|se tient|se tiennent|se deroule|se deroulent|demarre|demarrent|debute|debutent|inaugure la|inaugure le|lance la|lance le|donne le coup d'envoi|kicks? off|gets? underway|is underway|opens|open today|begins today|starts today|is on|arranca|decorre|abre)\b/;
+const EN_COURS_RE = /\b((?<!(?:avant|veille de|approche de|prelude a|preparatifs de|heures de|jours de) l')ouverture (officielle )?(de la |du |des )?(\d+(e|eme|ème) )?(edition|festival|salon|foire|journees|semaine|congres|biennale)|accueille|accueillent|s'ouvre|s'ouvrent|ouvre ses portes|ouvrent leurs portes|bat son plein|battent leur plein|se tient|se tiennent|se deroule|se deroulent|demarre|demarrent|debute|debutent|inaugure la|inaugure le|lance la|lance le|donne le coup d'envoi|kicks? off|gets? underway|is underway|opens|open today|begins today|starts today|is on|arranca|decorre|abre)\b/;
 function sansAccents(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'"); }
 function jourDe(ms) { return Math.floor(ms / JOUR) * JOUR + JOUR / 2; }
+// Compte rendu : un verbe au passé dans l'article (« a célébré », « s'est
+// achevé », « was held today », « ICAS dismissed on Thursday », « aprovou »).
+// Banc du 18/12/2026 : « Le TAS a annoncé ce jeudi le rejet » était daté du
+// jeudi SUIVANT, « les députés ont adopté » et « 34 lois adoptées à l'issue
+// de la session » du 24 et du 25 décembre ; « a célébré ce vendredi 18 » ou
+// « l'équipe n°7 remporte le trophée » restaient au jour de parution. Le passé
+// composé se lit sur le texte accentué : « a célébré », pas « à Lomé ».
+const PASSE_COMPOSE_RE = /(?:^|[\s,(«"])(?:a|ont|avait|avaient)\s+(?:(?:ete|été|déjà|deja|bien|aussi|notamment|officiellement|finalement)\s+)?(?!lieu\b)[a-zà-ÿ'-]{2,}(?:é|ée|és|ées|i|is|it|u|us)(?=[\s,.;:!?)»"]|$)/;
+const PASSE_MOTS_RE = /\b(s'est|se sont|s'etait|s'etaient|a eu lieu|ont eu lieu|a pris fin|ont pris fin|a ouvert|ont ouvert|a rendu|a clos|a clot|a conquis|a remis|a reuni|a abrite|a accueilli|ont accueilli|a vu|ont vu|a fait|ont fait|remporte|remportent|a l'issue (de|du|des)|au terme (de|du|des)|a la sortie (de|du|des)|initialement prevue?s?|was held|were held|has been held|held today|(?<!(?:will|to|be|been|being) )held (on|at|in)|took place|has taken place|concluded|came to an end|ended|was won|won the|dismissed|rejected|announced|approved|adopted|ruled out|was laid to rest|were laid to rest|eulogi[sz]ed|was celebrated|were celebrated|aprovou|aprovaram|procedeu|realizou|decorreu|encerrou|terminou|venceu|foi realizad[oa]|foram realizad[oa]s|apresentad[oa]s?|anunciad[oa]s?|inaugurad[oa]s?|made the announcement|said|told|declared|confirmed|revealed|stated|met with|visited|beat|defeated|drew with|was played|were played)\b/;
+function auPasse(brut) {
+  const r = String(brut || '').toLowerCase().replace(/[’‘]/g, "'");
+  return PASSE_COMPOSE_RE.test(r) || PASSE_MOTS_RE.test(sansAccents(r));
+}
+// Un verbe au futur ou une annonce l'emporte : « ont annoncé que le concert
+// aura lieu ce samedi » reste à venir.
+const FUTUR_RE = /\b(aura lieu|auront lieu|se tiendra|se tiendront|se deroulera|se derouleront|prevue?s?|programmee?s?|sera|seront|aura|auront|va|vont|devra|devront|attendue?s?|annoncee?s? pour|will|is set|are set|to be held|scheduled|expected|upcoming|ahead of|vai|vao|decorrera|tera lugar)\b/;
+function auFutur(brut) { return FUTUR_RE.test(sansAccents(brut).replace(/initialement prevue?s?/g, '')); }
+function racontePasse(brut) { return auPasse(brut) && !auFutur(brut); }
+// Minuscules sans accents, même longueur que le texte d'origine : les
+// positions trouvées sur l'un valent pour l'autre.
+function plat(t) { return String(t || '').toLowerCase().replace(/[’‘]/g, "'").split('').map((c) => c.normalize('NFD')[0]).join(''); }
+// Un jour de la semaine se lit selon le temps de la phrase qui le porte :
+// « a annoncé ce jeudi » (passé) est le dernier jeudi, jour de parution
+// compris ; « ce jeudi », « on Thursday » (à venir) le prochain, jour de
+// parution compris ; « jeudi prochain », « next Thursday » la semaine suivante.
+function autourDe(brut, i, n) { return String(brut || '').toLowerCase().replace(/[’‘]/g, "'").slice(Math.max(0, i - 80), i + n + 30); }
+// Le temps de la phrase qui porte une date : le marqueur (passé ou futur) le
+// plus proche AVANT elle l'emporte ; « prévu en 2027, a annoncé ce mercredi »
+// est passé, « ont annoncé que le concert aura lieu ce samedi » à venir.
+// Sans marqueur avant, le premier qui suit (« jeudi, la cérémonie s'est… »).
+function derniere(re, t) { let m, pos = -1; const g = new RegExp(re.source, 'g'); while ((m = g.exec(t))) { pos = m.index + m[0].length; if (m[0].length === 0) g.lastIndex++; } return pos; }
+function premiere(re, t) { const m = re.exec(t); return m ? m.index : -1; }
+function tempsPres(brut, i, n) {
+  const r = String(brut || '').toLowerCase().replace(/[’‘]/g, "'");
+  const p = plat(brut).replace(/initialement prevue?s?/g, (x) => ' '.repeat(x.length));
+  const debut = Math.max(0, i - 80);
+  const avR = r.slice(debut, i), avP = p.slice(debut, i);
+  const pa = Math.max(derniere(PASSE_COMPOSE_RE, avR), derniere(PASSE_MOTS_RE, avP));
+  const fu = derniere(FUTUR_RE, avP);
+  if (pa >= 0 || fu >= 0) return pa > fu ? 'passe' : 'futur';
+  const apR = r.slice(i + n, i + n + 40), apP = p.slice(i + n, i + n + 40);
+  const pa2 = [premiere(PASSE_COMPOSE_RE, apR), premiere(PASSE_MOTS_RE, apP)].filter((x) => x >= 0);
+  const fu2 = premiere(FUTUR_RE, apP);
+  const paMin = pa2.length ? Math.min(...pa2) : -1;
+  if (paMin >= 0 && (fu2 < 0 || paMin < fu2)) return 'passe';
+  return fu2 >= 0 ? 'futur' : null;
+}
+// Où est écrite la date (« 18 décembre », « December 18 ») : pour lire le
+// temps de sa phrase.
+const DATE_ECRITE_RE = /\b(\d{1,2}(er)?\s+(janv|fevr|mars|avr|mai|juin|juil|aout|sept|oct|nov|dec|jan|feb|mar|apr|may|jun|jul|aug|sep)[a-z]*|(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2})\b/;
+function tempsDeLaDate(titre, extrait) {
+  for (const t of [titre, extrait]) {
+    const m = DATE_ECRITE_RE.exec(plat(t));
+    if (m) return tempsPres(t, m.index, m[0].length);
+  }
+  return null;
+}
 function dateRelative(texte, pub) {
-  const t = sansAccents(texte);
+  const t = plat(texte);
   if (PASSE_RE.test(t)) return null;
   const p0 = jourDe(pub);
-  if (DEMAIN_RE.test(t)) return { debutMs: p0 + JOUR, finMs: p0 + JOUR, relative: true };
+  const md = DEMAIN_RE.exec(t);
+  if (md && tempsPres(texte, md.index, md[0].length) !== 'passe') return { debutMs: p0 + JOUR, finMs: p0 + JOUR, relative: true };
   const m = JOUR_ANNONCE_RE.exec(t);
   if (m) {
     const cible = JOURS_SEMAINE[m[1] || m[2]];
-    const ecart = ((cible - new Date(p0).getUTCDay()) + 7) % 7 || 7;
-    return { debutMs: p0 + ecart * JOUR, finMs: p0 + ecart * JOUR, relative: true };
+    const jp = new Date(p0).getUTCDay();
+    const suivant = !!m[2] || /^(next|prochain|this coming)\b/.test(m[0]);
+    const passe = !suivant && tempsPres(texte, m.index, m[0].length) === 'passe';
+    const ecart = passe ? -(((jp - cible) + 7) % 7) : (((cible - jp) + 7) % 7 || (suivant ? 7 : 0));
+    return { debutMs: p0 + ecart * JOUR, finMs: p0 + ecart * JOUR, relative: true, passe };
   }
-  if (WEEKEND_RE.test(t)) {
+  const mw = WEEKEND_RE.exec(t);
+  if (mw) {
+    if (tempsPres(texte, mw.index, mw[0].length) === 'passe') {
+      const recul = new Date(p0).getUTCDay() || 7;
+      return { debutMs: p0 - (recul + 1) * JOUR, finMs: p0 - recul * JOUR, relative: true, passe: true };
+    }
     const ecart = ((6 - new Date(p0).getUTCDay()) + 7) % 7;
     return { debutMs: p0 + ecart * JOUR, finMs: p0 + (ecart + 1) * JOUR, relative: true };
   }
   return null;
 }
+// Une date d'effet ou une échéance n'est pas un rendez-vous : « compensation
+// salariale entrant en vigueur le 1er janvier 2027 » (Maurice), « date
+// limite le 31 décembre ». Un titre qui annonce un report ou une annulation
+// (« malgré le report du match ») ne date pas non plus l'événement.
+const ECHEANCE_RE = /(?:en vigueur|effective(?: from| on)?|date limite|deadline|délai|delai|au plus tard|d'ici (?:au|le)|applicable (?:dès|des|à compter du|a compter du))\s+(?:le |du |au |à compter du |a compter du |on |from |by )?\d{1,2}(?:er)?\s+[\p{L}]+\.?(?:\s+\d{4})?/giu;
+function sansEcheances(t) { return String(t || '').replace(/[’‘]/g, "'").replace(ECHEANCE_RE, ' '); }
+const REPORT_RE = /\b(reportee?s?|report (du|de la|des|de l')|postponed?|annulee?s?|annulation|cancel+ed|called off)\b/;
 function annonceAgenda(titre, extrait, publieMs, type) {
   const pub = publieMs || Date.now();
   if (lieuEtranger(String(titre || '') + ' ' + String(extrait || ''))) return null;
-  const d = dateAnnoncee(titre, pub) || dateAnnoncee(sansDateline(extrait), pub);
-  if (d) return d.finMs < Math.floor(pub / JOUR) * JOUR ? null : d;
-  const rel = dateRelative(titre, pub) || dateRelative(sansDateline(extrait), pub);
-  if (rel) return rel;
   const tt = sansAccents(titre);
-  if (EN_COURS_RE.test(tt) && !PASSE_RE.test(tt)) return { debutMs: jourDe(pub), finMs: jourDe(pub) + JOUR, enCoursALaParution: true };
+  const auj = Math.floor(pub / JOUR) * JOUR;
+  // Le titre dit que l'événement s'ouvre ou se tient (« Tebboune inaugure la
+  // Foire », « Luanda accueille un Salon ») : en cours, même si l'article
+  // raconte la cérémonie d'ouverture au passé.
+  const enCours = EN_COURS_RE.test(tt) && !PASSE_RE.test(tt);
+  const enCoursParution = { debutMs: jourDe(pub), finMs: jourDe(pub) + JOUR, enCoursALaParution: true };
+  if (REPORT_RE.test(tt)) return null;
+  const tps = tempsDeLaDate(titre, sansDateline(extrait));
+  const passe = tps ? tps === 'passe' : racontePasse(String(titre || '') + ' . ' + String(extrait || ''));
+  const d = dateAnnoncee(sansEcheances(titre), pub) || dateAnnoncee(sansEcheances(sansDateline(extrait)), pub);
+  if (d) {
+    if (d.finMs < auj) return null;
+    // Fini le jour même et raconté au passé : un compte rendu.
+    if (d.finMs < auj + JOUR && passe && !enCours) return null;
+    return d;
+  }
+  const rel = dateRelative(titre, pub) || dateRelative(sansDateline(extrait), pub);
+  if (rel) {
+    if (rel.finMs < auj + JOUR && (rel.passe || passe)) return enCours ? enCoursParution : null;
+    return rel;
+  }
+  if (enCours) return enCoursParution;
   // Travaux sans date : seulement une coupure de circulation (fermeture,
   // déviation, route barrée), pas une réception ou une visite de chantier.
   if (type === 'travaux' && /\b(ferm\w*|closures?|closed|barree?s?|deviations?|diversions?|coupures?|perturb\w*|interdiction|restrictions?|impraticables?|bloque\w*)\b/.test(tt))
@@ -529,7 +649,7 @@ function statutParDate(debutMs, finMs, maintenant, statut) {
   return (statut === 'acheve' || statut === 'en-cours' || !statut) ? 'planifie' : statut;
 }
 
-const API = { evenementsCalendrier, feriesVersAgenda, fusionnerCalendrier, titreFerie, familleFerie, dateAnnoncee, annonceAgenda, prochainJour, encoreAVenir, lieuEtranger, sansDateline, statutParDate, paques, hegire, PAYS_FETES_MUSULMANES };
+const API = { evenementsCalendrier, feriesVersAgenda, fusionnerCalendrier, titreFerie, familleFerie, dateAnnoncee, annonceAgenda, prochainJour, encoreAVenir, lieuEtranger, lieuAutrePays, sansDateline, statutParDate, paques, hegire, PAYS_FETES_MUSULMANES };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else global.SentiqCalendrier = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
