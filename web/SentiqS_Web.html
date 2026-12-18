@@ -4699,6 +4699,19 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           </div>
           <div id="rpLibellePerimetre" style="font-size:10px;color:var(--lg);margin-bottom:16px">Périmètre : toutes zones, tous pays</div>
 
+          <div class="acard" id="rpPresentation" style="padding:14px;margin-bottom:12px" role="region" aria-label="Présentation des documents">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+              <i class="ti ti-id-badge-2" style="font-size:16px;color:var(--b)" aria-hidden="true"></i>
+              <span style="font-size:12px;font-weight:700;color:var(--t)">Présentation des documents</span>
+            </div>
+            <div style="font-size:10px;color:var(--lg);margin-bottom:10px">Vaut pour les rapports, la Présentation 1 et la note de risques. Les documents ne parlent au nom de personne : seuls le nom, le logo et la mention choisis y figurent. Sans choix, ils portent le nom SentiqS.</div>
+            <div class="p1-grille">
+              <label class="p1-champ" for="rpMention"><span>Mention de diffusion</span><select id="rpMention" onchange="changerMentionDiffusion()"></select></label>
+              <label class="p1-champ" for="rpMentionLibre" data-rp-mention-libre hidden><span>Mention à afficher</span><input type="text" id="rpMentionLibre" maxlength="60" data-i18n-ph="ph_ex_mention_diffusion" placeholder="ex. : Diffusion limitée au comité de sûreté" autocomplete="off" style="min-height:28px;padding:3px 7px" oninput="changerMentionDiffusion()"></label>
+            </div>
+            <div id="rpIdentiteResume" style="font-size:11px;color:var(--t);margin-top:8px"></div>
+          </div>
+
           <div class="acard" id="rpAuto" style="padding:14px;margin-bottom:12px" role="region" aria-label="Présentation 1 et bulletins pays">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
               <i class="ti ti-calendar-event" style="font-size:16px;color:var(--b)"></i>
@@ -6709,6 +6722,7 @@ const I18N = {
     disp_tablette:'TABLETTE',
     lbl_aucun_logo:'Aucun logo', lbl_logo_organisation:'Logo de l\'organisation (PNG ou JPEG, imprimé en tête des rapports)', btn_retirer_le_logo:'Retirer le logo',
     ph_ex_cellule_surete_abc:'Ex. Cellule Sûreté ABC',
+    ph_ex_mention_diffusion:'ex. : Diffusion limitée au comité de sûreté',
     ph_ex_cellule_surete_nord:'Ex. Cellule Sûreté Nord',
     ph_ex_cellule_surete_sud:'Ex. Cellule Sûreté Sud',
     ph_ex_directeur_surete:'Ex. Directeur Sûreté',
@@ -6867,6 +6881,7 @@ const I18N = {
     disp_tablette:'TABLET',
     lbl_aucun_logo:'No logo', lbl_logo_organisation:'Organisation logo (PNG or JPEG, printed at the top of reports)', btn_retirer_le_logo:'Remove logo',
     ph_ex_cellule_surete_abc:'e.g. ABC Security Unit',
+    ph_ex_mention_diffusion:'e.g. Limited to the security committee',
     ph_ex_cellule_surete_nord:'e.g. North Security Unit',
     ph_ex_cellule_surete_sud:'e.g. South Security Unit',
     ph_ex_directeur_surete:'e.g. Head of Security',
@@ -13540,24 +13555,16 @@ function saveEmailGroupes(list) {
 //  toujours "SentiqS" par defaut, sans configuration possible.
 // ═══════════════════════════════════════════════════════════════════════════
 const MARQUE_PERSO_KEY = 'sentinel_marque_perso';
-// _marquePersoDefautInstitutions() : 3 identites d'envoi pre-remplies pour
-// un compte jamais encore personnalise (demande explicite — "insere 3
-// identites d'envoi pour les institutions") — des libelles institutionnels
-// neutres, applicables a n'importe quelle structure gouvernementale,
-// librement modifiables et enregistrables depuis Parametres >
-// Personnalisation de marque. Des qu'un enregistrement reel existe (meme
-// partiel), getMarquePerso() renvoie ce qui a ete effectivement enregistre
-// — ce repli ne s'applique jamais par-dessus une configuration existante,
-// meme incomplete (voir getMarquePerso ci-dessous).
-function _marquePersoDefautInstitutions() {
-  return LANG === 'en'
-    ? { identite1: 'Security Directorate', identite2: 'Security Monitoring Cell', identite3: 'Intelligence Service', identiteActive: 1 }
-    : { identite1: 'Direction de la Sûreté', identite2: 'Cellule de Veille Sécuritaire', identite3: 'Service de Renseignement', identiteActive: 1 };
-}
+// 18/12/2026 (rapports impersonnels) : plus d'identités pré-remplies. Un
+// compte jamais personnalisé voyait ses rapports signés « Direction de la
+// Sûreté » (trois noms d'institutions posés par défaut), qui n'était pas
+// forcément la sienne. Les champs de Paramètres gardent leurs exemples
+// grisés ; sans enregistrement, les documents portent la marque, comme en
+// offre gratuite.
 function getMarquePerso() {
   try {
     const brut = localStorage.getItem(MARQUE_PERSO_KEY);
-    if (brut === null) return _marquePersoDefautInstitutions();
+    if (brut === null) return {};
     return JSON.parse(brut) || {};
   } catch (e) { return {}; }
 }
@@ -13638,6 +13645,27 @@ function preparerLogoMarque(fichier) {
   });
 }
 // Bloc HTML du logo pour les documents (apercus imprimables), vide sans logo.
+// ── Mention de diffusion des documents (18/12/2026) ─────────────────────
+// YORO : « audite les rapports pour rendre impersonnel et offrir la
+// possibilité de préciser les identités d'envoi, logo… ». La mention du
+// bandeau de couverture était figée (« Usage restreint — responsables
+// sûreté ») : l'abonné la choisit maintenant dans Rapports > Présentation des
+// documents. Sans choix, la mention historique reste : un compte qui ne
+// touche à rien garde des documents identiques. '' = aucune mention.
+// Réglage de présentation, pas de marque : ouvert à toutes les formules,
+// gardé dans le navigateur.
+const MENTION_DIFFUSION_CLE = 'sentiqs_mention_diffusion';
+const MENTION_DIFFUSION_DEFAUT = 'Usage restreint — responsables sûreté';
+const MENTIONS_DIFFUSION = ['Usage restreint — responsables sûreté', 'Diffusion restreinte', 'Usage interne', 'Confidentiel', 'Non classifié'];
+function mentionDiffusionActuelle() {
+  let v = null;
+  try { v = localStorage.getItem(MENTION_DIFFUSION_CLE); } catch (e) { v = null; }
+  if (v === null) return MENTION_DIFFUSION_DEFAUT;
+  return String(v).replace(/\s+/g, ' ').trim().slice(0, 60);
+}
+function definirMentionDiffusion(v) {
+  try { localStorage.setItem(MENTION_DIFFUSION_CLE, String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 60)); } catch (e) {}
+}
 function logoMarqueHtml(hauteurPx) {
   const l = logoMarqueActuelle();
   return l ? '<img src="' + l.dataUrl + '" alt="' + _apEsc(nomMarqueActuelle()) + '" style="height:' + hauteurPx + 'px;width:auto;max-width:' + Math.round(hauteurPx * 4) + 'px;object-fit:contain;display:block;margin:0 auto 10px">' : '';
@@ -28467,6 +28495,10 @@ function groupesRubriquePays(arts, opts) {
 const RAPPORT_EN_FIXE = {
   'Usage restreint — responsables sûreté': 'Restricted use — security officers',
   'USAGE RESTREINT — RESPONSABLES SÛRETÉ': 'RESTRICTED USE — SECURITY OFFICERS',
+  'Diffusion restreinte': 'Limited distribution', 'DIFFUSION RESTREINTE': 'LIMITED DISTRIBUTION',
+  'Usage interne': 'Internal use', 'USAGE INTERNE': 'INTERNAL USE',
+  'Confidentiel': 'Confidential', 'CONFIDENTIEL': 'CONFIDENTIAL',
+  'Non classifié': 'Unclassified', 'NON CLASSIFIÉ': 'UNCLASSIFIED',
   'Rapport opérationnel': 'Operational report', 'RAPPORT OPÉRATIONNEL': 'OPERATIONAL REPORT',
   'Analyse sécuritaire opérationnelle': 'Operational security analysis',
   'ARTICLES': 'ARTICLES', 'CRITIQUES': 'CRITICAL', 'PAYS': 'COUNTRIES', 'SOURCES': 'SOURCES',
@@ -28774,10 +28806,16 @@ async function p1Perimetre() {
   return { P, jour, S, Per, c };
 }
 function p1Emetteur() {
-  const choix = _p1v('p1Identite');
-  const identite = (choix && fonctionnalitePayante()) ? choix : 'SentiqS';
+  let choix = _p1v('p1Identite');
+  if (choix === '__autre') {
+    choix = String(_p1v('p1IdentiteLibre') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    try { if (choix) localStorage.setItem(NOTE_IDENTITE_CLE, choix); } catch (e) {}
+  }
+  const identite = choix || 'SentiqS';
   const em = { identite, signature: null, logo: null, logoRatio: 1 };
-  const l = fonctionnalitePayante() ? logoMarqueActuelle() : null;
+  // Logo : seulement sous un nom choisi (sans nom, rien que SentiqS), et
+  // seulement en forfait payant (logoMarqueActuelle le vérifie).
+  const l = choix ? logoMarqueActuelle() : null;
   if (l) Object.assign(em, { logo: 'logo', logoData: logoMarqueOctets(l), logoType: l.png ? 'png' : 'jpeg', logoRatio: l.ratio });
   return em;
 }
@@ -28840,6 +28878,7 @@ function p1MajMode() {
   document.querySelectorAll('#rpP1 [data-p1-si]').forEach((el) => { el.hidden = el.getAttribute('data-p1-si') !== mode; });
   const per = _p1v('p1Periode') || 'mois';
   document.querySelectorAll('#rpP1 [data-p1-per]').forEach((el) => { el.hidden = !el.getAttribute('data-p1-per').split(' ').includes(per); });
+  document.querySelectorAll('#rpP1 [data-p1-libre]').forEach((el) => { el.hidden = _p1v('p1Identite') !== '__autre'; });
 }
 async function initComposerP1() {
   const hote = document.getElementById('rpP1');
@@ -28884,7 +28923,11 @@ async function initComposerP1() {
     + [['politique', 'Politique'], ['humanitaire', 'Social'], ['securite', 'Sécurité'], ['divers', 'Divers']].map(([k, t]) => '<label><input type="checkbox" data-p1-rub="' + k + '" checked> ' + t + '</label>').join('') + '</fieldset>'
     + champ('p1Cotation', 'Cotation', '<select id="p1Cotation">' + opt('', 'Toutes') + opt('probable', 'Confirmé et Probable') + opt('confirme', 'Confirmé seulement') + '</select>')
     + champ('p1Max', 'Actus au plus', '<select id="p1Max">' + opt('5', '5 par rubrique ou pays') + opt('', '10 par rubrique ou pays', true) + opt('20', '20 par rubrique ou pays') + '</select>')
-    + champ('p1Identite', 'Signé par', '<select id="p1Identite">' + opt('', 'SentiqS') + noteIdentitesDisponibles().map((t) => opt(t, t)).join('') + '</select>')
+    // Même choix que la note de risques (18/12/2026, rapports impersonnels) :
+    // aucun nom (SentiqS), une identité enregistrée ou un autre nom, ouvert à
+    // toutes les formules ; le logo reste réservé aux forfaits payants.
+    + champ('p1Identite', 'Signé par', '<select id="p1Identite">' + opt('', 'Aucun nom (SentiqS)') + noteIdentitesDisponibles().map((t) => opt(t, t)).join('') + opt('__autre', 'Autre nom (à saisir)…') + '</select>')
+    + champ('p1IdentiteLibre', 'Nom à afficher', '<input type="text" id="p1IdentiteLibre" maxlength="80" placeholder="ex. : Direction sûreté" autocomplete="off" style="min-height:28px;padding:3px 7px">', ' data-p1-libre hidden')
     // Case « Photos des sources » retirée le 18/12/2026 (règle presse).
     + ''
     + '</div>'
@@ -28899,7 +28942,11 @@ async function initComposerP1() {
     const id = ev.target.id;
     if (id === 'p1Pays') p1MajZones(Per);
     if (id === 'p1Region') p1MajPrincipal(Per);
-    if (ev.target.name === 'p1Mode' || id === 'p1Periode') p1MajMode();
+    if (ev.target.name === 'p1Mode' || id === 'p1Periode' || id === 'p1Identite') p1MajMode();
+    if (id === 'p1Identite' && ev.target.value === '__autre') {
+      const libre = document.getElementById('p1IdentiteLibre');
+      if (libre && !libre.value) { try { libre.value = localStorage.getItem(NOTE_IDENTITE_CLE) || ''; } catch (e) {} }
+    }
     p1Planifier();
   });
   hote.querySelectorAll('[data-p1-format]').forEach((b) => b.addEventListener('click', () => genererPresentation1(b.getAttribute('data-p1-format'), b)));
@@ -29177,7 +29224,7 @@ async function noteConstruire() {
     return { cy, nom: PAYS_INFO[cy].name, niveau: Object.keys(NIV).find((k) => NIV[k] === n) || 'vert', libelle: n.label };
   }).filter((p) => c.mode === 'pays' || p.niveau !== 'vert' || garde.some((f) => f.cy === p.cy));
   const note = NR.construire(garde, {
-    pays: c.mode === 'afrique' ? [] : pays, sujet: c.sujet, debutMs: c.debutMs, finMs: c.finMs, signe: c.signe,
+    pays: c.mode === 'afrique' ? [] : pays, sujet: c.sujet, debutMs: c.debutMs, finMs: c.finMs, signe: c.signe, mention: mentionDiffusionActuelle(),
     agenda: noteAgenda(c), sourcesVisibles: sourcesVisibles(), libellePerimetre: c.libelle, maxFaits: c.maxFaits,
   });
   return { NR, note, c, nonTraduits };
@@ -29281,7 +29328,7 @@ async function notePdfOctets(NR, note, logo) {
   if (typeof PDFLib === 'undefined') throw new Error('pdf-lib non chargé — vérifiez la connexion internet');
   const { PDFDocument, StandardFonts, rgb } = PDFLib;
   const doc = await PDFDocument.create();
-  doc.setTitle(_pdfSafe(note.titre)); doc.setAuthor(_pdfSafe(note.emetteur)); doc.setCreator('SentiqS');
+  doc.setTitle(_pdfSafe(note.titre)); doc.setAuthor(_pdfSafe(note.emetteur)); doc.setCreator(_pdfSafe(note.emetteur));
   const fontReg = await doc.embedFont(StandardFonts.Helvetica);
   const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
   const fontSerif = await doc.embedFont(StandardFonts.TimesRomanBold);
@@ -29294,6 +29341,7 @@ async function notePdfOctets(NR, note, logo) {
   b.footerPerimetre = note.perimetre;
   b.footerDate = fmtDateCourteRapport(new Date());
   b.emetteur = note.emetteur;
+  b.mention = note.mention;
   b.identiteEnvoi = note.signe;
   if (logo) {
     try { b.logo = logo.png ? await doc.embedPng(logoMarqueOctets(logo)) : await doc.embedJpg(logoMarqueOctets(logo)); }
@@ -29461,7 +29509,7 @@ function chargerBulletinsPays(){
       el.appendChild(titre);
       var note = document.createElement('div');
       note.style.cssText = 'font-size:10px;color:var(--lg);margin-bottom:8px';
-      note.textContent = 'Un bulletin par pays et par jour : niveau, faits cotés, ce qui porte le niveau, ce que nous ne savons pas, conseils officiels aux voyageurs. Page imprimable en PDF depuis le navigateur.';
+      note.textContent = 'Un bulletin par pays et par jour : niveau, faits cotés, ce qui porte le niveau, limites de la veille, conseils officiels aux voyageurs. Page imprimable en PDF depuis le navigateur.';
       el.appendChild(note);
       var ligne = document.createElement('div');
       ligne.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px';
@@ -29491,9 +29539,58 @@ function chargerBulletinsPays(){
     })
     .catch(function(e){ el.textContent = 'Liste des bulletins pays indisponible (' + ((e && e.message) || e) + ').'; });
 }
+// ── Présentation des documents (carte en tête du module Rapports) ────────
+// 18/12/2026, YORO : « audite les rapports pour rendre impersonnel et offrir
+// la possibilité de préciser les identités d'envoi, logo… ». La mention de
+// diffusion se règle ici ; le nom de l'organisation, son logo et les
+// identités d'envoi restent dans Paramètres > Personnalisation de marque (un
+// seul endroit où les enregistrer), résumés ici avec un lien direct.
+function renderPresentationDocuments() {
+  const sel = document.getElementById('rpMention');
+  if (!sel) return;
+  const actuelle = mentionDiffusionActuelle();
+  const opt = (v, t) => '<option value="' + _apEsc(v) + '">' + _apEsc(t) + '</option>';
+  sel.innerHTML = MENTIONS_DIFFUSION.map((m, i) => opt(m, m + (i ? '' : ' (par défaut)'))).join('') + opt('__aucune', 'Aucune mention') + opt('__autre', 'Autre mention (à saisir)…');
+  const libre = document.getElementById('rpMentionLibre');
+  if (!actuelle) sel.value = '__aucune';
+  else if (MENTIONS_DIFFUSION.includes(actuelle)) sel.value = actuelle;
+  else { sel.value = '__autre'; if (libre && document.activeElement !== libre) libre.value = actuelle; }
+  document.querySelectorAll('[data-rp-mention-libre]').forEach((el) => { el.hidden = sel.value !== '__autre'; });
+  const res = document.getElementById('rpIdentiteResume');
+  if (!res) return;
+  const payant = fonctionnalitePayante();
+  const m = getMarquePerso();
+  const ids = noteIdentitesDisponibles();
+  const marque = payant ? ((m.nomMarque || '').trim() || 'SentiqS') : 'SentiqS';
+  const logo = !!logoMarqueActuelle();
+  res.innerHTML = '<b>Nom des documents :</b> ' + _apEsc(marque)
+    + ' · <b>Logo :</b> ' + (logo ? 'oui' : (payant ? 'aucun' : 'offre payante'))
+    + ' · <b>Identités d\'envoi :</b> ' + (ids.length ? _apEsc(ids.join(', ')) : 'aucune')
+    + ' <button type="button" class="btn-action" style="margin-left:6px" onclick="ouvrirPersonnalisationMarque()"><i class="ti ti-pencil" aria-hidden="true"></i> Modifier</button>'
+    + '<div style="font-size:10px;color:var(--lg);margin-top:4px">' + (payant
+      ? 'Le nom, le logo et les identités se modifient dans Paramètres. Chaque rapport choisit ensuite qui le signe (« Signé par »).'
+      : 'La note de risques et la Présentation 1 peuvent être signées d\'un nom de votre choix. Le nom et le logo sur tous les rapports sont compris dans les offres payantes.') + '</div>';
+}
+function changerMentionDiffusion() {
+  const sel = document.getElementById('rpMention');
+  if (!sel) return;
+  if (sel.value === '__aucune') definirMentionDiffusion('');
+  else if (sel.value === '__autre') {
+    const libre = document.getElementById('rpMentionLibre');
+    const v = libre ? libre.value.replace(/\s+/g, ' ').trim() : '';
+    if (v) definirMentionDiffusion(v);
+    else { document.querySelectorAll('[data-rp-mention-libre]').forEach((el) => { el.hidden = false; }); if (libre) libre.focus(); return; }
+  } else definirMentionDiffusion(sel.value);
+  renderPresentationDocuments();
+}
+function ouvrirPersonnalisationMarque() {
+  switchView('params', document.getElementById('tabParams'));
+  setTimeout(() => { const s = document.getElementById('pmMarque'); if (s) s.scrollIntoView({ block: 'start' }); }, 400);
+}
 function updateDLCounts(){
   chargerRapportsAuto();
   chargerBulletinsPays();
+  renderPresentationDocuments();
   if (typeof initComposerP1 === 'function') initComposerP1();
   if (typeof initComposerNote === 'function') initComposerNote();
   const donnees=getExportData();
@@ -29825,8 +29922,9 @@ async function exportPPTX(type) {
     s.addText((LANG==='en'?'Generated on ':'Généré le ')+fmtDateCourteRapport(nowPPTX)+' '+(LANG==='en'?'at ':'à ')+fmtHeureRapport(nowPPTX)+'   ·   '+(LANG==='en'?'Slot ':'Créneau ')+fmtHeureRapport(nowPPTX),
       {x:0.6,y:4.35,w:7.2,h:0.4,fontSize:13,color:CLAIR_P,fontFace:'IBM Plex Sans'});
     s.addText(fmtD(dateDebut)+'  →  '+fmtD(dateFin), {x:0.6,y:4.72,w:7.2,h:0.35,fontSize:11.5,italic:true,color:CLAIR_P,fontFace:'IBM Plex Sans'});
-    s.addShape(pres.shapes.RECTANGLE, {x:0.6,y:5.35,w:4.4,h:0.42,fill:{type:'none'},line:{color:OR_P,width:1}});
-    s.addText((LANG==='en'?'Restricted use — security officers':'Usage restreint — responsables sûreté'),
+    const mentionP = mentionDiffusionActuelle();
+    if (mentionP) s.addShape(pres.shapes.RECTANGLE, {x:0.6,y:5.35,w:4.4,h:0.42,fill:{type:'none'},line:{color:OR_P,width:1}});
+    if (mentionP) s.addText(mentionP,
       {x:0.6,y:5.35,w:4.4,h:0.42,fontSize:11,bold:true,color:OR_P,fontFace:'IBM Plex Sans',charSpacing:1,align:'center',valign:'middle'});
 
     // Panneau droit (motif radar decoratif)
@@ -30198,8 +30296,8 @@ async function exportPPTX(type) {
     s.addText('Méthodologie', {x:0.7,y:2.0,w:9,h:0.6,fontSize:24,bold:true,color:'FFFFFF',fontFace:'Source Serif 4'});
     s.addText(
       LANG==='en'
-        ? 'Data from the SentiqS RSS watch — '+nbSrcs+' active sources over the period, anti-hallucination filter (time-stamped, sourced articles only). Alert levels are computed automatically from verified incidents and feed signals, with a cap on uncorroborated signals.'
-        : 'Données issues de la veille RSS SentiqS — '+nbSrcs+' sources actives sur la période, '+
+        ? 'Data from a watch of '+nbSrcs+' open sources active over the period, anti-hallucination filter (time-stamped, sourced articles only). Alert levels are computed automatically from verified incidents and feed signals, with a cap on uncorroborated signals.'
+        : 'Données issues d\'une veille de '+nbSrcs+' sources ouvertes actives sur la période, '+
       'filtre anti-hallucination (articles horodatés et sourcés uniquement). Niveaux d\'alerte calculés '+
       'automatiquement à partir des incidents vérifiés et des signaux de flux, avec plafonnement des '+
       'signaux non corroborés.',
@@ -30404,7 +30502,7 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
       // (b.emetteur) : le suffixe « Partage par » de ce bandeau la redisait.
       const metaL = (LANG==='en'?'Generated on: ':'Généré le : ')+dateGenStr+'   |   '+(LANG==='en'?'Slot: ':'Créneau : ')+creneauStr;
       b.page.drawText(_pdfSafe(metaL), {x:M, y:H-26, size:7.5, font:fontReg, color:CLAIR});
-      const metaR = _pdfSafe(LANG==='en'?'RESTRICTED USE — SECURITY OFFICERS':'USAGE RESTREINT — RESPONSABLES SÛRETÉ');
+      const metaR = _pdfSafe(String(typeof b.mention === 'string' ? b.mention : mentionDiffusionActuelle()).toUpperCase());
       const metaRw = fontBold.widthOfTextAtSize(metaR, 7.5);
       b.page.drawText(metaR, {x:W-M-metaRw, y:H-26, size:7.5, font:fontBold, color:OR});
 
@@ -31615,7 +31713,7 @@ function _apPageWrapBrut(titreSection, sousTitre, statsHTML, bodyHTML, type) {
     + '<div style="margin:-0.55in -0.55in 26px;padding:22px 0.55in 28px;background:linear-gradient(135deg,#071431,#0F2450);border-bottom:3px solid #E6BA6E;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;">'
     + '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(203,217,238,.28);padding-bottom:10px;margin-bottom:22px;">'
     + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.06em;color:#CBD9EE;text-transform:uppercase;">'+(LANG==='en'?'Generated on ':'Généré le ')+_apEsc(dateGenLong)+'</div>'
-    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.06em;color:#E6BA6E;font-weight:600;text-transform:uppercase;">Usage restreint — responsables sûreté</div>'
+    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.06em;color:#E6BA6E;font-weight:600;text-transform:uppercase;">'+_apEsc(mentionDiffusionActuelle())+'</div>'
     + '</div>'
     + '<div style="display:flex;align-items:center;gap:22px;">'
     + (logoMarqueHtml(64) ? '<div style="background:#fff;padding:8px 12px;display:flex;align-items:center;flex:none;">'+logoMarqueHtml(64)+'</div>' : '')
@@ -31811,7 +31909,7 @@ function _buildRapportSyntheseHTMLBrut(arts) {
 
     + '<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #16233A;padding-bottom:10px;margin-bottom:18px;">'
     + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.06em;color:#6B7280;text-transform:uppercase;">'+(LANG==='en'?'Generated on ':'Généré le ')+_apEsc(dateGenLong)+' &nbsp;·&nbsp; '+(LANG==='en'?'Slot ':'Créneau ')+_apEsc(creneau)+'</div>'
-    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.06em;color:#8B1A1A;font-weight:600;text-transform:uppercase;">Usage restreint — responsables sûreté</div>'
+    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.06em;color:#8B1A1A;font-weight:600;text-transform:uppercase;">'+_apEsc(mentionDiffusionActuelle())+'</div>'
     + '</div>'
 
     + '<div style="text-align:center;margin-bottom:6px;">'
@@ -32165,7 +32263,7 @@ async function exportWord(type){
           new Paragraph({children:[new TextRun({text:(LANG==='en'?'Generated on: ':'Généré le : ')+dateStr+'   |   '+(LANG==='en'?'Slot: ':'Créneau : ')+fmtHeureRapport(now),size:16,color:'6B7280',font:FONT_MONO})]}),
         ]}),
         new TableCell({width:{size:40,type:WidthType.PERCENTAGE},borders:{top:{style:BorderStyle.NONE},bottom:{style:BorderStyle.NONE},left:{style:BorderStyle.NONE},right:{style:BorderStyle.NONE}},children:[
-          new Paragraph({alignment:AlignmentType.RIGHT,children:[new TextRun({text:LANG==='en'?'RESTRICTED USE — SECURITY OFFICERS':'USAGE RESTREINT — RESPONSABLES SÛRETÉ',bold:true,size:16,color:'8B1A1A',font:FONT_MONO})]}),
+          new Paragraph({alignment:AlignmentType.RIGHT,children:[new TextRun({text:mentionDiffusionActuelle().toUpperCase(),bold:true,size:16,color:'8B1A1A',font:FONT_MONO})]}),
         ]}),
       ]})],
     });

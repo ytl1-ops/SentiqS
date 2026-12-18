@@ -187,7 +187,7 @@
     "Aucune Présentation 1 n'a encore été générée. Elle le sera au prochain passage de la collecte, puis mise à jour chaque jour.": "No Presentation 1 has been generated yet. It will be on the next collection run, then updated every day.",
     "Chargement des bulletins pays…": "Loading country bulletins…",
     "Bulletins quotidiens par pays (54)": "Daily bulletins by country (#)",
-    "Un bulletin par pays et par jour : niveau, faits cotés, ce qui porte le niveau, ce que nous ne savons pas, conseils officiels aux voyageurs. Page imprimable en PDF depuis le navigateur.": "One bulletin per country per day: level, graded facts, what drives the level, what we do not know, official travel advice. Printable to PDF from the browser.",
+    "Un bulletin par pays et par jour : niveau, faits cotés, ce qui porte le niveau, limites de la veille, conseils officiels aux voyageurs. Page imprimable en PDF depuis le navigateur.": "One bulletin per country per day: level, graded facts, what drives the level, limits of the watch, official travel advice. Printable to PDF from the browser.",
     "Ouvrir le bulletin": "Open bulletin",
     "Tableau des 54 pays": "Table of all # countries",
     "Aucun bulletin pays n'a encore été publié. Ils le seront au prochain passage de la collecte après 6 h GMT.": "No country bulletin has been published yet. They will be on the next collection run after # a.m. GMT.",

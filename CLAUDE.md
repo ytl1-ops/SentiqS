@@ -1715,6 +1715,48 @@ c'était tout l'intérêt de l'avoir isolée.
 
 ---
 
+## Des rapports qui ne parlent au nom de personne — 18/12/2026
+
+Demande de YORO : « Audite les rapports pour rendre impersonnel et offrir la
+possibilité de préciser les identités d'envoi, logo… ». Ce que l'audit a
+trouvé et corrigé :
+
+- **Le récit de la note de risques** disait « SentiqS a relevé N faits »,
+  « Niveau d'alerte SentiqS », « faits collectés par SentiqS », et renvoyait
+  deux fois « à valider par l'analyste ». Il dit maintenant « N faits
+  relevés », « Niveau d'alerte », « à valider avant diffusion ». Même
+  correction dans la Présentation 1 et le rapport mensuel
+  (`redaction-grsci.js`), et dans la diapositive Méthodologie du PowerPoint
+  (« veille RSS SentiqS » → « veille de N sources ouvertes »).
+- **Trois identités d'institutions pré-remplies** (Direction de la Sûreté…)
+  signaient les rapports d'un compte payant jamais personnalisé. Supprimées :
+  sans enregistrement, `getMarquePerso()` rend `{}` et les documents portent
+  la marque (SentiqS).
+- **La mention de diffusion** (« Usage restreint — responsables sûreté »)
+  était figée dans neuf endroits. Elle se choisit dans la carte
+  « Présentation des documents » en tête du module Rapports
+  (`mentionDiffusionActuelle()`, clé `sentiqs_mention_diffusion`) : liste,
+  aucune, ou saisie libre (60 caractères). Sans choix, la mention historique
+  reste : un compte qui ne touche à rien a les mêmes documents qu'avant.
+  Ouverte à toutes les formules (réglage de présentation, pas de marque).
+- **La Présentation 1** se signe comme la note : aucun nom (SentiqS), une
+  identité enregistrée ou « Autre nom », pour toutes les formules ; le logo
+  seulement sous un nom choisi et en offre payante.
+- **Le rapport mensuel** n'impose plus la devise « veille de sûreté sur
+  l'Afrique » en pied (`signature` vide par défaut).
+- **Les bulletins pays** : « Ce que nous ne savons pas » devient « Limites de
+  la veille ». L'assistant Veille active, qui est une conversation et pas un
+  document, garde sa formule.
+
+Non changé, volontairement : le nom, le logo et les identités d'envoi
+s'enregistrent toujours dans Paramètres > Personnalisation de marque (offre
+payante), la carte des Rapports les résume avec un lien ; la page MERCI du
+modèle de la Présentation 1 (choix de YORO de garder le modèle) ; les noms
+de fichiers téléchargés (`SentiqS_…`, `Note-risques-…`).
+Tests : `scripts/test/rapports-neutres.test.js`, vus échouer sur l'ancien code.
+
+---
+
 ## L'identité d'envoi se désigne désormais PAR MODULE de rapport
 
 Demande explicite du 15/10/2026 : pouvoir désigner « avec précision, sur chaque

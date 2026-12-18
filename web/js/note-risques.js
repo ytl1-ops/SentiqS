@@ -22,6 +22,7 @@
   const JOUR = 86400000;
   const RANG = { crit: 4, high: 3, mod: 2, ok: 1 };
   const NIVEAU_FAIT = { crit: 'Critique', high: 'Élevé', mod: 'Modéré', ok: 'Faible' };
+  const MENTION_DEFAUT = 'USAGE RESTREINT — RESPONSABLES SÛRETÉ';
   const COTATION = { confirme: 'Confirmé', valide: 'Confirmé (validé par l\'analyste)', probable: 'Probable', non_confirme: 'Non confirmé', infirme: 'Démenti' };
   const RANG_COT = { infirme: 0, non_confirme: 1, probable: 2, confirme: 3, valide: 3 };
 
@@ -275,17 +276,17 @@
     const principal = risques.find((r) => r.score === tete && FAMILLES_GRAVES.includes(r.cle) && r.soutenu) || risques[0] || null;
     const resume = [];
     if (tries.length) {
-      resume.push('Du ' + dateLongue(debut) + ' au ' + dateLongue(fin) + ', SentiqS a relevé ' + pluriel(tries.length, 'fait')
+      resume.push('Du ' + dateLongue(debut) + ' au ' + dateLongue(fin) + ', ' + pluriel(tries.length, 'fait relevé', 'faits relevés')
         + (sujet ? ' sur « ' + sujet + ' »' : '') + ' (périmètre : ' + perim + ')'
         + (nb.crit || nb.high ? ', dont ' + [nb.crit ? pluriel(nb.crit, 'critique') : '', nb.high ? pluriel(nb.high, 'élevé') : ''].filter(Boolean).join(' et ') : '') + '.');
-      if (paysNiv.length && paysNiv.length <= 3) resume.push('Niveau d\'alerte SentiqS : ' + paysNiv.map((p) => p.nom + ' ' + p.libelle).join(', ') + '.');
+      if (paysNiv.length && paysNiv.length <= 3) resume.push('Niveau d\'alerte : ' + paysNiv.map((p) => p.nom + ' ' + p.libelle).join(', ') + '.');
       else if (paysNiv.length) {
         // Une région : les pays les plus exposés d'abord, les autres en nombre.
         const hauts = paysNiv.filter((p) => ordreNiv.indexOf(p.niveau) >= 2).sort((a, b) => ordreNiv.indexOf(b.niveau) - ordreNiv.indexOf(a.niveau));
         const reste = paysNiv.length - hauts.length;
         resume.push(hauts.length
-          ? 'Niveaux d\'alerte SentiqS les plus hauts : ' + hauts.map((p) => p.nom + ' ' + p.libelle).join(', ') + (reste ? ' ; ' + pluriel(reste, 'autre pays', 'autres pays') + ' en jaune ou en vert.' : '.')
-          : 'Niveau d\'alerte SentiqS : ' + pluriel(paysNiv.length, 'pays', 'pays') + ' en jaune ou en vert.');
+          ? 'Niveaux d\'alerte les plus hauts : ' + hauts.map((p) => p.nom + ' ' + p.libelle).join(', ') + (reste ? ' ; ' + pluriel(reste, 'autre pays', 'autres pays') + ' en jaune ou en vert.' : '.')
+          : 'Niveau d\'alerte : ' + pluriel(paysNiv.length, 'pays', 'pays') + ' en jaune ou en vert.');
       }
       resume.push('Cotation : ' + [nConf ? pluriel(nConf, 'fait confirmé', 'faits confirmés') : '', tries.length - nConf - nUnique ? pluriel(tries.length - nConf - nUnique, 'probable') : '',
         nUnique ? pluriel(nUnique, 'non confirmé', 'non confirmés') + ' (source seule, à vérifier)' : ''].filter(Boolean).join(', ') + '.');
@@ -351,18 +352,21 @@
       // Identité d'envoi : vide par défaut (YORO, 18/12 : « sans afficher mon
       // nom ») ; la note est alors signée du seul nom de l'outil.
       date: dateLongue(maintenant), signe: nettoyer(opts.signe), emetteur: nettoyer(opts.signe) || 'SentiqS',
+      // Mention de diffusion au choix de l'abonné (18/12 : rapports impersonnels) ;
+      // chaîne vide = aucune mention ; non précisée = la mention historique.
+      mention: typeof opts.mention === 'string' ? nettoyer(opts.mention).slice(0, 60) : MENTION_DEFAUT,
       titreCourt: sujet ? sujet + ' — ' + perim : perim,
       chiffres: { faits: tries.length, graves: nb.crit + nb.high, confirmes: nConf, sources: Object.keys(parSource).length },
       periode: 'Du ' + dateLongue(debut) + ' au ' + dateLongue(fin),
       total: tries.length, compte: nb, horsRisques, nConfirmes: nConf, nSourceUnique: nUnique,
       resume, risques, etat, signaux, recommandations: reco, marquants, agenda, sources,
       veille: veille.nom,
-      noteProbabilite: (horsRisques ? pluriel(horsRisques, 'fait de contexte ou divers', 'faits de contexte ou divers') + ' ne sont pas classés comme risques. ' : '') + 'Probabilité estimée d\'après la fréquence des faits relevés sur la période et leur confirmation ; impact d\'après le fait le plus grave. Estimations non vérifiées, à valider par l\'analyste.',
+      noteProbabilite: (horsRisques ? pluriel(horsRisques, 'fait de contexte ou divers', 'faits de contexte ou divers') + ' ne sont pas classés comme risques. ' : '') + 'Probabilité estimée d\'après la fréquence des faits relevés sur la période et leur confirmation ; impact d\'après le fait le plus grave. Estimations non vérifiées, à valider avant diffusion.',
       controle: { ecartes: ctl.ecartes, revus: ctl.revus },
-      methode: 'Note établie à partir des faits collectés par SentiqS dans les médias, agences et institutions suivis, filtrés selon les critères choisis. Contrôle automatique avant édition : un risque grave n\'est retenu que si le titre d\'un fait le décrit'
+      methode: 'Note établie à partir des faits relevés dans les médias, agences et institutions suivis, filtrés selon les critères choisis. Contrôle automatique avant édition : un risque grave n\'est retenu que si le titre d\'un fait le décrit'
         + (ctl.ecartes ? ' ; ' + pluriel(ctl.ecartes, 'fait écarté', 'faits écartés') + ' (autre pays, revue de presse ou tribune)' : '')
         + (ctl.revus ? ' ; ' + pluriel(ctl.revus, 'niveau ramené', 'niveaux ramenés') + ' à modéré faute d\'événement décrit' : '')
-        + '. Implications, signaux et mesures : repères automatiques par type d\'événement, à valider par l\'analyste. Aucun texte n\'est produit par une intelligence artificielle.',
+        + '. Implications, signaux et mesures : repères automatiques par type d\'événement, à valider avant diffusion. Aucun texte n\'est produit par une intelligence artificielle.',
     };
   }
 
@@ -457,7 +461,7 @@
       + '.pied{margin:16px 14mm 0;background:#' + NAVY + ';color:#fff;font-size:8pt;padding:6px 10px;display:flex;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
       + '@media print{body{background:#fff}.barre{display:none}.feuille{margin:0;max-width:none}}'
       + '</style></head><body><div class="barre"><span>' + esc(n.titre) + '</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div><div class="feuille">';
-    h += '<div class="couv"><div class="meta"><span>Généré le ' + esc(n.date) + '</span><b>USAGE RESTREINT — RESPONSABLES SÛRETÉ</b></div><div class="bloc">'
+    h += '<div class="couv"><div class="meta"><span>Généré le ' + esc(n.date) + '</span><b>' + esc(String(n.mention || '').toUpperCase()) + '</b></div><div class="bloc">'
       + (o.logo ? '<div class="logo"><img src="' + esc(o.logo) + '" alt=""></div>' : '')
       + '<div><p class="sur">' + esc(SURTITRE + '  ·  ' + n.perimetre.toUpperCase()) + '</p><p class="emet">' + esc(n.emetteur) + '</p><div class="filet"></div><p class="tit">' + esc(n.titreCourt) + '</p></div></div></div>';
     h += '<div class="corps"><p class="chap">' + esc(chapeau(n)) + '</p>';
@@ -510,7 +514,7 @@
     // Bandeau méta, puis couverture bleu nuit à filet or (logo à gauche).
     corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: SANS_BORD, rows: [new D.TableRow({ children: [
       cell(P(T('Généré le ' + n.date, { size: 15, color: GRIS })), { borders: SANS_BORD }),
-      cell(P(T('USAGE RESTREINT — RESPONSABLES SÛRETÉ', { bold: true, size: 15, color: ROUGE }), { alignment: D.AlignmentType.RIGHT }), { borders: SANS_BORD }),
+      cell(P(T(String(n.mention || '').toUpperCase(), { bold: true, size: 15, color: ROUGE }), { alignment: D.AlignmentType.RIGHT }), { borders: SANS_BORD }),
     ] })] }));
     const bordCouv = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 18, color: OR } };
     const cellules = [];
@@ -627,7 +631,7 @@
     const c = pptx.addSlide();
     c.background = { color: NUIT };
     c.addText('Généré le ' + n.date, { x: M, y: 0.3, w: 6, h: 0.3, fontSize: 9, color: CLAIR, fontFace: SANS });
-    c.addText('USAGE RESTREINT — RESPONSABLES SÛRETÉ', { x: W - M - 6, y: 0.3, w: 6, h: 0.3, fontSize: 9, bold: true, color: OR, align: 'right', fontFace: SANS });
+    if (n.mention) c.addText(String(n.mention).toUpperCase(), { x: W - M - 6, y: 0.3, w: 6, h: 0.3, fontSize: 9, bold: true, color: OR, align: 'right', fontFace: SANS });
     c.addShape(FORME('line'), { x: M, y: 0.68, w: W - 2 * M, h: 0, line: { color: '455A85', width: 0.75 } });
     let tx = M;
     if (o.logo && o.logo.data) {

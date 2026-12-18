@@ -246,7 +246,7 @@ function rediger(f, nomPays) {
 // analyse ») ; ce qu'il est, et d'où il vient, reste dit ici une fois.
 const NOTE_REDACTION = 'Faits marquants : textes établis à partir des médias cités, dont les extraits sont reproduits entre guillemets, en courte citation, avec le lien vers l\'article. '
   + 'Le paragraphe qui suit chaque citation situe le fait parmi ceux de même nature relevés dans le pays sur la période ; '
-  + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter par l\'analyste.';
+  + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter avant diffusion.';
 
 module.exports = {
   sansMentionsDeFlux, LANGUES_ETRANGERES, phraseDe, choisirMarquants, rediger, enjeuxSurete, analyserFait, SURVEILLER, MARQUANTS_CI, MARQUANTS_PAYS, NOTE_REDACTION, dateRedigee };

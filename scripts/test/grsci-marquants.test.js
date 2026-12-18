@@ -139,7 +139,7 @@ test('PowerPoint : une page rédigée par fait marquant, la photo seulement si e
   assert.ok(pa.textes.some((x) => x.includes('Photo : © koaci.example')), 'crédit');
   const ps = page('Braquage sur un axe');
   assert.ok(!ps.images.some((i) => i.data), 'pas de photo : aucune image de remplacement');
-  assert.ok(p.slides.some((s) => s.textes.some((x) => x.includes('à valider et compléter par l\'analyste'))), 'la méthode est dite');
+  assert.ok(p.slides.some((s) => s.textes.some((x) => x.includes('à valider et compléter avant diffusion'))), 'la méthode est dite');
 });
 
 test('Word : même texte rédigé, photo avec crédit, rien sans photo', () => {

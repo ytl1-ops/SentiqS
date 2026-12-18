@@ -63,7 +63,9 @@ function imageLogo(em) {
 // fichier à côté. Sans fichier, ou avec un logo illisible, le rapport est
 // signé SentiqS sans logo : jamais un rapport bloqué faute de logo.
 const CONFIG_EMETTEUR = path.join(__dirname, '..', 'config', 'rapport-mensuel.json');
-const EMETTEUR_DEFAUT = { identite: 'SentiqS', signature: 'veille de sûreté sur l\'Afrique', logo: null, logoRatio: null };
+// Sans émetteur précisé, le pied ne porte que le nom (18/12/2026, rapports
+// impersonnels) : plus de devise « veille de sûreté sur l'Afrique » imposée.
+const EMETTEUR_DEFAUT = { identite: 'SentiqS', signature: '', logo: null, logoRatio: null };
 
 // Largeur / hauteur d'un PNG ou d'un JPEG, lue dans l'en-tête : le logo est
 // posé sans être déformé, quelle que soit sa forme.

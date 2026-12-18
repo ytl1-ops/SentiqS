@@ -1269,7 +1269,7 @@ function rediger(f, nomPays) {
 // analyse ») ; ce qu'il est, et d'où il vient, reste dit ici une fois.
 const NOTE_REDACTION = 'Faits marquants : textes établis à partir des médias cités, dont les extraits sont reproduits entre guillemets, en courte citation, avec le lien vers l\'article. '
   + 'Le paragraphe qui suit chaque citation situe le fait parmi ceux de même nature relevés dans le pays sur la période ; '
-  + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter par l\'analyste.';
+  + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter avant diffusion.';
 
 module.exports = {
   sansMentionsDeFlux, LANGUES_ETRANGERES, phraseDe, choisirMarquants, rediger, enjeuxSurete, analyserFait, SURVEILLER, MARQUANTS_CI, MARQUANTS_PAYS, NOTE_REDACTION, dateRedigee };
@@ -1341,7 +1341,9 @@ function imageLogo(em) {
 // fichier à côté. Sans fichier, ou avec un logo illisible, le rapport est
 // signé SentiqS sans logo : jamais un rapport bloqué faute de logo.
 const CONFIG_EMETTEUR = path.join(__dirname, '..', 'config', 'rapport-mensuel.json');
-const EMETTEUR_DEFAUT = { identite: 'SentiqS', signature: 'veille de sûreté sur l\'Afrique', logo: null, logoRatio: null };
+// Sans émetteur précisé, le pied ne porte que le nom (18/12/2026, rapports
+// impersonnels) : plus de devise « veille de sûreté sur l'Afrique » imposée.
+const EMETTEUR_DEFAUT = { identite: 'SentiqS', signature: '', logo: null, logoRatio: null };
 
 // Largeur / hauteur d'un PNG ou d'un JPEG, lue dans l'en-tête : le logo est
 // posé sans être déformé, quelle que soit sa forme.
