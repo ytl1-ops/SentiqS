@@ -20,6 +20,7 @@ const CONSIGNE = [
   'Pour chaque article, écris au plus deux phrases courtes en français (champ "fr") et leur équivalent en anglais (champ "en").',
   'Dis seulement qui, quoi, où et quand, d\'après le titre et le texte fournis, et rien d\'autre.',
   'N\'ajoute aucun fait, chiffre, nom, date, lieu, cause ou conséquence absent du texte. Pas d\'opinion, pas de conseil.',
+  'Garde le sens exact des mots ambigus : « enlèvement des stocks », « rapt de bétail », « saisie de marchandises » ou « prendre en otage les usagers » parlent de biens ou d\'une image, pas de personnes enlevées. N\'écris « enlèvement » ou « otage » que si le texte dit qu\'une personne a été enlevée.',
   'Si le texte ne suffit pas pour un résumé fidèle, rends des chaînes vides.',
   'Réponds uniquement par un tableau JSON d\'objets {"id","fr","en"}, dans l\'ordre reçu.',
 ].join(' ');
