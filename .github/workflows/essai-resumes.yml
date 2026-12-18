@@ -28,7 +28,15 @@ jobs:
           RESUMES_ESSAI_SORTIE: scripts/config/essai-resumes.json
         run: node scripts/resumer-cache.js
       - name: Déposer le résultat sur la branche
+        env:
+          # Seule la PRÉSENCE de la clé est testée ; sa valeur n'est jamais
+          # écrite ni affichée.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          if [ ! -f scripts/config/essai-resumes.json ]; then
+            if [ -n "$GEMINI_API_KEY" ]; then CLE=true; else CLE=false; fi
+            echo "{\"date\": \"$(date -u +%FT%TZ)\", \"clePresente\": $CLE, \"gardes\": 0, \"note\": \"aucun résumé produit\"}" > scripts/config/essai-resumes.json
+          fi
           if [ -f scripts/config/essai-resumes.json ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
