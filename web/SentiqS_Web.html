@@ -3117,6 +3117,32 @@ html.force-mobile .kpi-tile{padding:6px 10px !important}
 html.force-mobile .kpi-tile .kpi-v{font-size:19px !important}
 html.force-mobile .kpi-tile .kpi-s{display:none}
 html.force-mobile .une-tit{font-size:14px}
+/* Résumé court sous le titre (18/12/2026) */
+.une-sum{margin:0;font-size:13.5px;line-height:1.45;color:var(--t2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vm-sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex-basis:100%;font-size:13px;line-height:1.4;color:var(--t2);margin-top:2px}
+/* Téléphone (18/12/2026, retour de YORO : « la barre en dessous prend trop de
+   place ») : le pied de chaque carte du Flux tient sur une ligne. La jauge
+   double le pourcentage, « Source unique » double la cotation, « RSS » ne dit
+   rien au lecteur, « Partager » garde son icône. */
+@media (max-width:760px){
+  html:not(.force-web) #v-flux .art .aftr{flex-wrap:wrap;gap:6px;row-gap:4px;margin-top:8px!important;padding-top:6px!important}
+  html:not(.force-web) #v-flux .art .aftr .score-bar,
+  html:not(.force-web) #v-flux .art .aftr .utg,
+  html:not(.force-web) #v-flux .art .aftr .social-badge.sb-rss{display:none!important}
+  html:not(.force-web) #v-flux .art .aftr .share-trigger{font-size:0!important;padding:4px 8px!important;min-width:34px}
+  html:not(.force-web) #v-flux .art .aftr .share-trigger i{font-size:15px!important}
+  html:not(.force-web) #v-flux .art .aftr > *{font-size:12px}
+  html:not(.force-web):not(.force-tablette) .louis-bulle .louis-avatar{width:38px;height:38px;font-size:19px}
+  html:not(.force-web):not(.force-tablette) .louis-bulle{padding:4px;box-shadow:0 6px 16px rgba(4,10,26,.4)}
+  html:not(.force-web) .une-grille{grid-auto-columns:minmax(260px,82%)}
+}
+html.force-mobile #v-flux .art .aftr{flex-wrap:wrap;gap:6px;row-gap:4px;margin-top:8px!important;padding-top:6px!important}
+html.force-mobile #v-flux .art .aftr .score-bar,
+html.force-mobile #v-flux .art .aftr .utg,
+html.force-mobile #v-flux .art .aftr .social-badge.sb-rss{display:none!important}
+html.force-mobile #v-flux .art .aftr .share-trigger{font-size:0!important;padding:4px 8px!important;min-width:34px}
+html.force-mobile #v-flux .art .aftr .share-trigger i{font-size:15px!important}
+html.force-mobile .louis-bulle .louis-avatar{width:38px;height:38px;font-size:19px}
 
 /* ═══ PANORAMA DU TABLEAU DE BORD — 13/11/2026 ═══
    Inspiré des principes (pas du code) de deux outils du marché : un
@@ -8001,6 +8027,28 @@ function blocAngleMortHTML(am) {
 // cote de la page, comme pour l'archive des niveaux. Decision du 20/10/2026 :
 // profil responsable surete, Cote d'Ivoire en pays pilote n° 1.
 const BULLETIN_FAITS_MAX = 12;
+// resumeCourtActu(a, max) : 18/12/2026, demande de YORO (« pas que des
+// titres, quelque chose de succinct qui permet de comprendre l'actualité »).
+// Les premières phrases du chapô de la source, sans le titre recopié, coupées
+// à la fin d'une phrase sous `max` caractères. Rien n'est réécrit ni inventé :
+// ce sont les mots du média, en extrait court (règle des sources : 200
+// caractères au plus, avec le nom du média et le lien). Vide si la source
+// n'a pas donné de texte utile.
+const RESUME_COURT_MAX = 200;
+function resumeCourtActu(a, max) {
+  max = max || RESUME_COURT_MAX;
+  let t = String((typeof L === 'function' ? L(a && a.analysis) : (a && a.analysis)) || '').replace(/\s+/g, ' ').trim();
+  if (!t || /^(R[ée]sum[ée] non disponible|Traduction en cours|Summary not available|Translation in progress)/i.test(t)) return '';
+  if (typeof SentiqResume !== 'undefined' && SentiqResume.resumeSansTitre) {
+    t = String(SentiqResume.resumeSansTitre(t, [typeof L === 'function' ? L(a.title) : a.title, a.title]) || '').trim();
+  }
+  if (t.length < 40) return '';
+  if (t.length <= max) return t;
+  const coupe = t.slice(0, max + 1);
+  const finPhrase = Math.max(coupe.lastIndexOf('. '), coupe.lastIndexOf('! '), coupe.lastIndexOf('? '));
+  if (finPhrase >= 80) return coupe.slice(0, finPhrase + 1);
+  return coupe.slice(0, coupe.lastIndexOf(' ') > 80 ? coupe.lastIndexOf(' ') : max).replace(/[\s,;:–-]+$/, '') + '…';
+}
 function donneesBulletinPays(cy) {
   const sc = calcAlertScore(cy);
   const maintenant = Date.now();
@@ -8012,6 +8060,7 @@ function donneesBulletinPays(cy) {
     const src = SRCS.find(x => x.id === a.primary);
     return {
       titre: a.title, url: a.url || null, source: srcName(a.primary), niveau: a.level, cat: a.cat || null,
+      resume: resumeCourtActu(a) || null,
       publieMs: a.pubDate || null, cotation: cotationArticle(a, src, SEUIL_SOURCE_ALERTE),
     };
   });
@@ -12327,6 +12376,7 @@ function carteUneHtml(a) {
     '<div class="une-corps">' +
       '<div class="une-kick"><span class="rpill ' + pl[0] + '"' + attrFiltreNiveau(a) + '>' + pl[1] + '</span><span' + (a.cy && a.cy !== 'INT' ? attrFiltre('pays:' + a.cy, (LANG === 'en' ? 'Open the country view' : 'Ouvrir la fiche du pays')) : '') + '>' + cc.flag + ' ' + escHtml(cc.name) + '</span></div>' +
       '<div class="une-tit" role="button" tabindex="0">' + escHtml(L(a.title)) + '</div>' +
+      ((r => r ? '<p class="une-sum">' + escHtml(r) + '</p>' : '')(resumeCourtActu(a))) +
       '<div class="une-meta"><span>' + fmtAge(a.pubDate) + '</span>' + (cot ? '<span class="une-cot une-cot-' + cot.cle + '">' + cot.libelle + '</span>' : '') + '</div>' +
     '</div>' +
   '</article>';
@@ -17887,7 +17937,8 @@ function veilleDashboard(artsActifs, couleurNiv) {
       + '<span class="vm-date">' + _veilleDate(a.pubDate || 0, true) + '</span>'
       + '<span class="vm-pays">' + (p.flag || '') + ' ' + escHtml(p.name) + '</span>'
       + '<span class="rtag ' + l[0] + ' vm-imp">' + (en ? ({ crit: 'Critical', high: 'High' })[a.level] : ({ crit: 'Critique', high: 'Élevée' })[a.level]) + '</span>'
-      + '<span class="vm-titre">' + escHtml(L(a.title)) + '</span></div>';
+      + '<span class="vm-titre">' + escHtml(L(a.title)) + '</span>'
+      + ((r => r ? '<span class="vm-sum">' + escHtml(r) + '</span>' : '')(resumeCourtActu(a))) + '</div>';
   }).join('') : '<p class="vm-vide">' + (en ? 'No critical or high news in the last ' : 'Aucune actu critique ou élevée sur les dernières ') + libelleFenetre() + '.</p>';
 
   const evo = evolutionNiveaux(typeof HISTORIQUE_SERIE !== 'undefined' ? HISTORIQUE_SERIE : null, 6);

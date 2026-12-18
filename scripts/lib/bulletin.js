@@ -284,6 +284,9 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
   const faits = d.faits.length
     ? '<ol class="faits">' + d.faits.map((f) => '<li><span class="cot cot-' + esc(f.cotation.cle) + '">' + esc(f.cotation.libelle) + '</span> '
       + (f.url ? '<a href="' + esc(f.url) + '" rel="noopener">' + esc(f.titre) + '</a>' : esc(f.titre))
+      // Résumé court (18/12/2026) : un extrait du chapô de la source, entre
+      // guillemets, pour comprendre le fait sans ouvrir l'article.
+      + (f.resume ? '<p class="resume">« ' + esc(f.resume) + ' »</p>' : '')
       + '<div class="meta">' + esc(f.source) + ' · ' + esc(heureUTC(f.publieMs)) + ' GMT · gravité estimée ' + esc(NIVEAU_ARTICLE[f.niveau] || f.niveau) + '</div></li>').join('') + '</ol>'
       + (d.faitsNotables > d.faits.length ? '<p class="meta">' + (d.faitsNotables - d.faits.length) + ' autre(s) fait(s) notable(s) dans l\'application.</p>' : '')
     : '<p>Aucun fait notable publié sur la fenêtre.</p>';
@@ -306,7 +309,7 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
     + '.tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4B5563}.meta{font-size:13px;color:#4B5563}'
     + '.niv{display:inline-block;padding:3px 10px;border-radius:4px;color:' + (TEXTE_SUR_NIVEAU[d.niveau] || '#fff') + ';font-weight:700;background:' + col + '}'
     + '.bref{font-size:16px;border-left:4px solid ' + col + ';padding:8px 12px;background:#FAF8F5}'
-    + 'ol,ul{padding-left:20px}li{margin:0 0 10px}a{color:#7A4A12}a:focus-visible{outline:2px solid #7A4A12;outline-offset:2px}'
+    + '.resume{margin:4px 0 3px;font-size:15px;line-height:1.5;color:#374151}ol,ul{padding-left:20px}li{margin:0 0 14px}a{color:#7A4A12}a:focus-visible{outline:2px solid #7A4A12;outline-offset:2px}'
     + '.cot{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;border:1px solid}'
     + '.cot-confirme{color:#065F46;border-color:#065F46}.cot-probable{color:#854D0E;border-color:#854D0E}.cot-non_confirme{color:#4B5563;border-color:#4B5563}'
     + '@media print{body{background:#fff}main{padding:0}a{color:#1F2937}h2{break-after:avoid}li,.bref{break-inside:avoid}}'
