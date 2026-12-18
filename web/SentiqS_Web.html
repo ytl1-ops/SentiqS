@@ -15831,36 +15831,120 @@ function _asNiveauCumul(x, cy) {
   return niveauRejoue(x.titre, x.resume, x.niveau, cy, x.cat);
 }
 function _asNormTxt(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+// Veille active légère (18/12/2026, YORO : « Chat bloqué, allège-le pour le
+// rendre interactif et rapide »). Tout ce qui demande de parcourir des
+// milliers de faits est préparé UNE fois, par tranches de quelques
+// millisecondes qui laissent la page répondre (saisie, défilement, boutons),
+// puis réutilisé : niveaux des pays, faits du Flux et de l'historique, et
+// cumuls mensuels déjà normalisés pour la recherche par mot. La préparation
+// démarre dès l'ouverture de la fenêtre, avant la première question.
+async function _asParTranches(liste, fn) {
+  let t = performance.now();
+  for (let i = 0; i < liste.length; i++) {
+    fn(liste[i], i);
+    if (performance.now() - t > 10) { await new Promise(r => setTimeout(r, 0)); t = performance.now(); }
+  }
+}
+const _asCumulsPrets = new Map();
+function _asCumulPret(cle) {
+  if (_asCumulsPrets.has(cle)) return _asCumulsPrets.get(cle);
+  const p = _asCumulMois(cle).then(async c => {
+    const out = [];
+    if (!c || !c.pays) return out;
+    const paires = [];
+    Object.keys(c.pays).forEach(cy => (c.pays[cy] || []).forEach(x => { if (x && x.titre) paires.push([cy, x]); }));
+    await _asParTranches(paires, ([cy, x]) => {
+      const niveau = _asNiveauCumul(x, cy);
+      if (!(niveau in _AS_RANG)) return;
+      out.push({ cy, publieMs: x.publieMs || null,
+        txt: _asNormTxt(x.titre + ' ' + (x.titreFr || '') + ' ' + (x.resume || '') + ' ' + (x.ville || '')),
+        fait: { id: null, titre: x.titre, titreFr: x.titreFr || null, cy, niveau, publieMs: x.publieMs || null,
+          source: x.source || null, url: x.url || null, cotation: x.cotation || 'non_confirme', cat: x.cat || null,
+          texte: x.resume || '', ville: x.ville || null, enDirect: false } });
+    });
+    return out;
+  }).catch(() => []);
+  _asCumulsPrets.set(cle, p);
+  return p;
+}
 async function _asFaitsCumul(cle, scope, depuisMs, filtres) {
-  const c = await _asCumulMois(cle);
+  const prets = await _asCumulPret(cle);
+  const dans = new Set(scope);
   const out = [];
-  if (!c || !c.pays) return out;
-  scope.forEach(cy => (c.pays[cy] || []).forEach(x => {
-    if (!x || !x.titre) return;
-    if (x.publieMs && x.publieMs < depuisMs) return;
-    if (filtres && filtres.length) {
-      const t = _asNormTxt(x.titre + ' ' + (x.titreFr || '') + ' ' + (x.resume || '') + ' ' + (x.ville || ''));
-      if (!filtres.some(m => t.includes(m))) return;
-    }
-    const niveau = _asNiveauCumul(x, cy);
-    if (!(niveau in _AS_RANG)) return;
-    out.push({ id: null, titre: x.titre, titreFr: x.titreFr || null, cy, niveau, publieMs: x.publieMs || null,
-      source: x.source || null, url: x.url || null, cotation: x.cotation || 'non_confirme', cat: x.cat || null,
-      texte: x.resume || '', ville: x.ville || null, enDirect: false });
-  }));
+  prets.forEach(e => {
+    if (!dans.has(e.cy)) return;
+    if (e.publieMs && e.publieMs < depuisMs) return;
+    if (filtres && filtres.length && !filtres.some(m => e.txt.includes(m))) return;
+    out.push(Object.assign({}, e.fait));
+  });
   return out;
+}
+// Base commune à toutes les questions : refaite au plus toutes les deux
+// minutes, ou dès que le Flux a changé.
+const AS_BASE_DUREE_MS = 2 * 60 * 1000;
+let _asBase = null, _asBaseEnCours = null;
+function _asBaseAJour() {
+  const all = typeof ALL !== 'undefined' ? ALL : [];
+  const hist = typeof HISTORIQUE !== 'undefined' ? HISTORIQUE : [];
+  return _asBase && _asBase.all === all && _asBase.nAll === all.length && _asBase.hist === hist && _asBase.nHist === hist.length
+    && Date.now() - _asBase.le < AS_BASE_DUREE_MS;
+}
+function _asPreparerBase() {
+  if (_asBaseAJour()) return Promise.resolve(_asBase);
+  if (_asBaseEnCours) return _asBaseEnCours;
+  _asBaseEnCours = (async () => {
+    const all = typeof ALL !== 'undefined' ? ALL : [];
+    const hist = typeof HISTORIQUE !== 'undefined' ? HISTORIQUE : [];
+    const nAll = all.length, nHist = hist.length;
+    const tous = Object.keys(PAYS_INFO).filter(cy => cy !== 'INT');
+    const scores = {}, entreesAm = [];
+    await _asParTranches(tous, cy => {
+      const sc = calcAlertScore(cy);
+      scores[cy] = sc;
+      entreesAm.push({ cy, nom: (PAYS_INFO[cy] || {}).name || cy, muet: paysMuet(cy), aveugle: paysAveugleAlerte(cy),
+        sourcesAlerte: SRCS.filter(src => src.cy === cy && peutAlerter(src, SEUIL_SOURCE_ALERTE)).length,
+        ageSocleJ: sc.confiance ? sc.confiance.ageSocleJ : null });
+    });
+    const am = angleMort(entreesAm);
+    const direct = [], ancien = [];
+    await _asParTranches(all.slice(), a => { const f = _asFaitDeArticle(a); if (f) direct.push(f); });
+    await _asParTranches(hist.slice(), a => {
+      if (!a || a._dateNonFiable) return;
+      const f = _asFaitDeArticle(a);
+      if (f) { f.enDirect = false; ancien.push(f); }
+    });
+    _asBase = { all, nAll, hist, nHist, le: Date.now(), scores, am, direct, ancien };
+    return _asBase;
+  })();
+  const p = _asBaseEnCours;
+  p.then(() => { _asBaseEnCours = null; }, () => { _asBaseEnCours = null; });
+  return p;
+}
+// Préparation à l'ouverture de la fenêtre, sans attendre de question.
+function _asPrechauffer() {
+  setTimeout(() => {
+    _asPreparerBase().catch(() => {});
+    const d = new Date();
+    const cle = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0');
+    _asCumulPret(cle(d));
+    _asCumulPret(cle(new Date(d.getFullYear(), d.getMonth() - 1, 1)));
+  }, 50);
 }
 async function donneesAssistant(interp) {
   const tous = Object.keys(PAYS_INFO).filter(cy => cy !== 'INT');
   const scope = interp.pays.length ? interp.pays.filter(cy => PAYS_INFO[cy]) : tous;
   const detail = interp.pays.length > 0;
-  const am = angleMortPerimetre(scope);
+  const base = await _asPreparerBase();
+  const am = base.am;
   const dans = (l, cy) => l.some(p => p.cy === cy);
   const P = {};
   const classement = [];
   const maintenant = Date.now();
+  // Questions sur le service (contact, horaires, méthode…), salut, aide :
+  // la fiche du site suffit, aucun fait n'est parcouru.
+  const sansFaits = ['faq', 'salut', 'aide', 'ambigu'].includes(interp.intention) || interp.vide;
   tous.forEach(cy => {
-    const sc = calcAlertScore(cy);
+    const sc = base.scores[cy] || calcAlertScore(cy);
     classement.push({ cy, nom: _asNomPays(cy), niveau: sc.key, total100: sc.total100,
       serie: (typeof HISTORIQUE_SERIE !== 'undefined' && HISTORIQUE_SERIE && HISTORIQUE_SERIE.pays) ? (HISTORIQUE_SERIE.pays[cy] || []) : [] });
     if (!scope.includes(cy)) return;
@@ -15879,26 +15963,25 @@ async function donneesAssistant(interp) {
   // adresse ou un même identifiant ne compte qu'une fois.
   const vus = new Set();
   const faits = [];
+  const dansScope = new Set(scope);
   const ajouter = (f) => {
-    if (!f || !scope.includes(f.cy)) return;
+    if (!f || !dansScope.has(f.cy)) return;
     const k = f.url || f.id;
     if (k && vus.has(k)) return;
     if (k) vus.add(k);
     faits.push(f);
   };
-  (typeof ALL !== 'undefined' ? ALL : []).forEach(a => ajouter(_asFaitDeArticle(a)));
-  (typeof HISTORIQUE !== 'undefined' ? HISTORIQUE : []).forEach(a => {
-    if (a && a._dateNonFiable) return;
-    const f = _asFaitDeArticle(a);
-    if (f) { f.enDirect = false; ajouter(f); }
-  });
+  if (!sansFaits) {
+    base.direct.forEach(f => { if (dansScope.has(f.cy)) ajouter(Object.assign({}, f)); });
+    base.ancien.forEach(f => { if (dansScope.has(f.cy)) ajouter(Object.assign({}, f)); });
+  }
   const per = interp.periode || {};
   // Une question précise (lieu, groupe armé, mot-clé) ou une période plus
   // longue que la fenêtre lit le cumul publié : Louis peut alors remonter à
   // 30 jours plutôt que de répondre « rien » sur 36 h.
   const precise = (interp.motsCles && interp.motsCles.length) || (interp.lieux && interp.lieux.length) || (detail && per.parDefaut && scope.length <= 2);
   const depuisCumul = Math.min(per.depuis || maintenant, precise ? maintenant - 30 * 86400000 : maintenant);
-  if (interp.intention !== 'agenda' && depuisCumul < maintenant - FENETRE_ACTUALITE_MS) {
+  if (!sansFaits && interp.intention !== 'agenda' && depuisCumul < maintenant - FENETRE_ACTUALITE_MS) {
     const mois = [];
     for (let d = new Date(depuisCumul); d.getTime() <= maintenant; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
       mois.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
@@ -15914,7 +15997,7 @@ async function donneesAssistant(interp) {
   })).filter(e => e.statut !== 'acheve' || e.dateMs >= maintenant - 86400000) : [];
   return { pays: P, faits, agenda, classement, bulletinsBase: 'bulletins/', nbSources: SRCS.length,
     forfaits: (typeof getPricing === 'function' ? getPricing() : []).map(f => ({ nom: f.nom, prix: f.prix, periode: f.periode })),
-    couverture: { fenetreH: Math.round(FENETRE_ACTUALITE_MS / 3600000), depuisMs: dates.length ? Math.min(...dates) : null } };
+    couverture: { fenetreH: Math.round(FENETRE_ACTUALITE_MS / 3600000), depuisMs: dates.length ? dates.reduce((m, x) => (x < m ? x : m), dates[0]) : null } };
 }
 
 let _asFil = [];
@@ -15955,7 +16038,7 @@ function _asRendreBloc(b) {
         + (autres ? '<span>' + (en ? 'Also: ' : 'Aussi : ') + autres + '</span>' : '')
         + (enApp ? '<button type="button" class="as-lien" onclick="_asOuvrirActu(\'' + _asEsc(f.id) + '\')">' + (en ? 'Open in the app' : 'Ouvrir dans l’appli') + '</button>' : '')
         + '</div></li>';
-    }).join('') + '</ul>' + (b.plus ? '<p class="as-note">' + (en ? 'And ' + b.plus + ' more fact' + (b.plus > 1 ? 's' : '') + ', less serious or older.' : 'Et ' + b.plus + ' autre' + (b.plus > 1 ? 's' : '') + ' fait' + (b.plus > 1 ? 's' : '') + ', moins grave' + (b.plus > 1 ? 's' : '') + ' ou plus ancien' + (b.plus > 1 ? 's' : '') + '.') + '</p>' : '');
+    }).join('') + '</ul>' + (b.plus ? '<p class="as-note">' + (en ? 'And ' + (b.environ ? 'about ' : '') + b.plus + ' more fact' + (b.plus > 1 ? 's' : '') + ', less serious or older.' : 'Et ' + (b.environ ? 'environ ' : '') + b.plus + ' autre' + (b.plus > 1 ? 's' : '') + ' fait' + (b.plus > 1 ? 's' : '') + ', moins grave' + (b.plus > 1 ? 's' : '') + ' ou plus ancien' + (b.plus > 1 ? 's' : '') + '.') + '</p>' : '');
   }
   if (b.t === 'agenda') {
     return '<h4>' + _asEsc(b.titre) + '</h4><ul class="as-faits">' + b.evenements.map(e => {
@@ -15999,7 +16082,9 @@ async function poserQuestionAssistant(q) {
   // Laisse la page afficher « cherche… » avant le calcul.
   await new Promise(r => setTimeout(r, 0));
   try {
-    const d = await donneesAssistant(interp);
+    // Jamais d'attente sans fin : au-delà de 25 s, une réponse le dit.
+    const d = await Promise.race([donneesAssistant(interp),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('delai')), 25000))]);
     entree.donnees = d;
     entree.r = SentiqAssistant.composerReponse(interp, d, LANG);
   } catch (e) {
@@ -16107,6 +16192,7 @@ function ouvrirAssistant(q) {
     });
   }
   _asLibelles();
+  _asPrechauffer();
   if (!d.classList.contains('on')) _asRetour = document.activeElement;
   d.classList.add('on');
   document.documentElement.classList.add('as-ouvert');

@@ -595,6 +595,7 @@ function phraseTendance(t, lg, niveauActuel) {
 }
 
 const FAITS_MAX = 8;
+const GROUPER_MAX = 150;
 
 /**
  * composerReponse(interp, donnees, lang) → { blocs, suggestions }
@@ -631,11 +632,20 @@ function composerReponse(interp, donnees, lang) {
     const f = (d.faits || []).filter((x) => cys.includes(x.cy) && (x.publieMs || 0) >= pr.depuis && (x.publieMs || 0) <= pr.jusqua + 3600000 && correspondTheme(x, theme)
       && correspondMots(x, op.mots) && correspondLieux(x, op.lieux));
     const nomsP = {}; cys.forEach((cy) => { nomsP[cy] = nom(cy); });
-    return regrouperFaits(f, nomsP);
+    // Le regroupement compare les faits deux à deux : au-delà de
+    // GROUPER_MAX faits (les plus graves puis les plus récents), le reste
+    // n'est que compté. Sans cette borne, « attaques ces 30 derniers jours »
+    // gelait un téléphone plusieurs secondes (18/12/2026).
+    if (f.length <= GROUPER_MAX) return regrouperFaits(f, nomsP);
+    const tries = f.slice().sort((x, y) => ((RANG_NIVEAU[x.niveau] ?? 4) - (RANG_NIVEAU[y.niveau] ?? 4)) || ((y.publieMs || 0) - (x.publieMs || 0)));
+    const g = regrouperFaits(tries.slice(0, GROUPER_MAX), nomsP);
+    g.reste = f.length - GROUPER_MAX;
+    return g;
   };
   const blocFaits = (groupes, titre) => {
     if (!groupes.length) return;
-    blocs.push({ t: 'faits', titre, faits: groupes.slice(0, FAITS_MAX), plus: Math.max(0, groupes.length - FAITS_MAX) });
+    const reste = groupes.reste || 0;
+    blocs.push({ t: 'faits', titre, faits: groupes.slice(0, FAITS_MAX), plus: Math.max(0, groupes.length - FAITS_MAX) + reste, environ: reste > 0 });
   };
   const themeLib = interp.theme ? (en ? interp.theme.en : interp.theme.fr) : '';
   if (interp.intention === 'salut') {
