@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-18T08:11:02.106Z",
+ "modele": "gemini-3.1-flash-lite",
+ "demandes": 12,
+ "gardes": 10,
+ "rejets": 2,
+ "exemples": [
+  {
+   "titre": "India coal mine blast kills 42, few hopes left for trapped workers",
+   "source": "The death toll from an explosion at an underground coal mine in eastern India rose to 42 on Friday as rescue teams battled toxic gases and a possible fire, with hopes fading of finding any trapped workers alive on the sixth day after the blast.",
+   "fr": "",
+   "en": "A coal mine explosion in India has killed 42 people. Rescue teams have been searching for trapped workers for six days."
+  },
+  {
+   "titre": "Enquête accablante : La vérité éclate sur l’«immeuble de la mort » à Grand-Yoff",
+   "source": "Aly Guèye (66 ans), menuisier métallique, Makhtar Sarr (69 ans), retraité, et Harona Diallo (42 ans), agent immobilier, ont été déférés hier au parquet de Dakar pour homicide involontaire, blessures involontaires, mise en danger de la vie d’autrui et exécution de travaux sans autorisation préalable de construction.",
+   "fr": "Trois hommes ont été déférés au parquet de Dakar pour leur responsabilité dans l'effondrement d'un immeuble à Grand-Yoff.",
+   "en": "Three men were referred to the Dakar prosecutor's office for their responsibility in the collapse of a building in Grand-Yoff."
+  },
+  {
+   "titre": "Saudi mining conference postponed after Houthi attacks",
+   "source": "Organisers of a mining conference in Saudi Arabia announced on Thursday the postponement of the forum set to be held in early 2027, marking the latest high-profile event to be rescheduled as fighting with the Houthis continues. The Future Minerals Forum is a major conference bringing together industrial leaders in the mining industry and mineral […]",
+   "fr": "",
+   "en": "A mining conference scheduled in Saudi Arabia for 2027 has been postponed due to Houthi attacks."
+  },
+  {
+   "titre": "«Immeuble de la mort»: les graves révélations de l’enquête sur le drame de Grand-Yoff",
+   "source": "L’enquête ouverte par le commissariat de Grand-Yoff, à la suite de l’effondrement d’un immeuble ayant fait sept morts et plusieurs blessés, révèle de graves manquements...",
+   "fr": "L'enquête sur l'effondrement d'un immeuble à Grand-Yoff, ayant causé sept morts, révèle de graves manquements.",
+   "en": "The investigation into the collapse of a building in Grand-Yoff, which caused seven deaths, reveals serious failures."
+  },
+  {
+   "titre": "2027: 23 killed in 241 political violence incidents in four months",
+   "source": "The National Peace Committee has raised the alarm over growing political violence ahead of the 2027 general elections, revealing that 241 election-related incidents were recorded across the country in less than four months, leaving 23 people dead. The post 2027: 23 killed in 241 political violence incidents in four months appeared first on The Sun Nigeria.",
+   "fr": "",
+   "en": "The National Peace Committee reports 23 deaths in 241 political violence incidents in Nigeria over four months."
+  },
+  {
+   "titre": "Senior al-Shabab logistics commander among six killed in central Somalia airstrikes",
+   "source": "Mogadishu (HOL) — At least six al-Shabab militants, including a senior commander responsible for the group’s logistics, were killed in two separate intelligence-led operations in Somalia’s central Hiiraan region, the National Intelligence and Security Agency (NISA) said on Thursday.",
+   "fr": "Six membres des al-Shabab, dont un commandant logistique, ont été tués jeudi lors de frappes aériennes dans la région de Hiiraan en Somalie.",
+   "en": ""
+  },
+  {
+   "titre": "Chronicle of a Massacre Foretold",
+   "source": "On 3 December 2026, two South African miners were murdered by insurgents at a Pakistani operation co-owned by a Canadian mining multinational. Many had warned that something terrible was going to happen. This is why no one listened. This article is an Analysis. It goes…",
+   "fr": "Deux mineurs sud-africains ont été assassinés par des insurgés le 3 décembre 2026 dans une mine au Pakistan.",
+   "en": "Two South African miners were murdered by insurgents on 3 December 2026 at a mine in Pakistan."
+  },
+  {
+   "titre": "‘His death is still in my mind’ – survivors recount horror of Nigeria communal attacks",
+   "source": "Loretta Gaius had recently moved from Abuja to her home community of Gashishi in Nigeria’s Plateau State to be closer to family as she prepared to give birth. But months after her baby was born, gunfire erupted in her village. She had heard that a…",
+   "fr": "Des survivants témoignent d'attaques armées ayant frappé le village de Gashishi, dans l'État du Plateau au Nigeria.",
+   "en": ""
+  },
+  {
+   "titre": "Ex-NSCDC boss killed by wife over text messages",
+   "source": "A retired Assistant Commandant-General of the Nigeria Security and Civil Defence Corps (NSCDC), Reverend Iliya Sarki Dongs, has died after his wife allegedly struck him with a pestle during a domestic disagreement in Gombe State. Dongs, 65, a Professor and cleric with the Evangelical Church Winning All (ECWA), was allegedly hit on the forehead by […]",
+   "fr": "Un ancien responsable du NSCDC a été tué par son épouse lors d'une dispute domestique dans l'État de Gombe.",
+   "en": "A former NSCDC official was killed by his wife during a domestic dispute in Gombe State."
+  },
+  {
+   "titre": "Niger gov admits 500 worshippers abducted after 119 days",
+   "source": "Niger State governor, Mohammed Umaru Bago, has acknowledged the abduction of over 500 worshippers from Dekara, Gbezhin, Sabon-Gida and Kpenya communities in Borgu Local Government Area of the state after the victims spent 119 days in captivity. Bago said he later realised that the initial report presented to him was a “lie”. The governor made […]",
+   "fr": "Le gouverneur de l'État du Niger a confirmé l'enlèvement de plus de 500 fidèles dans la zone de Borgu, retenus pendant 119 jours.",
+   "en": "The governor of Niger State confirmed the abduction of over 500 worshippers in the Borgu area, who were held for 119 days."
+  }
+ ]
+}
