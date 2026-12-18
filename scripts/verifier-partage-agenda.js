@@ -35,6 +35,7 @@ const sousDelai = (p, ms, quoi) => Promise.race([p, new Promise((_, ko) => setTi
   await new Promise(r => serveur.listen(PORT, r));
   const base = 'http://localhost:' + PORT;
   const nav = await chromium.launch({ args: ['--no-sandbox'] });
+  global.__nav = nav;
   const ctx = await nav.newContext({ acceptDownloads: true, viewport: { width: 1400, height: 900 }, locale: 'fr-FR', timezoneId: 'Africa/Abidjan' });
   const page = await ctx.newPage();
   const erreurs = [];
@@ -110,6 +111,9 @@ const sousDelai = (p, ms, quoi) => Promise.race([p, new Promise((_, ko) => setTi
   verifie(/📅 /.test(msg.texte), 'message : événements datés');
 
   // WhatsApp sans contact : WhatsApp s'ouvre avec le message prêt.
+  etape('WhatsApp');
+  await page.keyboard.press('Escape');
+  await page.screenshot({ path: path.join(SORTIE, '2b-avant-whatsapp.png') });
   await page.click('#agPartagerBtn'); await page.waitForTimeout(300);
   await page.click('#shareMenuGlobal .share-fmt:has-text("Message")');
   await page.click('#shareMenuGlobal .share-mi:has-text("WhatsApp")');
@@ -137,4 +141,9 @@ const sousDelai = (p, ms, quoi) => Promise.race([p, new Promise((_, ko) => setTi
   fs.writeFileSync(path.join(SORTIE, 'resultat.txt'), (echecs.length ? 'ÉCHECS :\n' + echecs.join('\n') : 'Tout est passé.') + '\n');
   await nav.close(); serveur.close();
   process.exit(echecs.length ? 1 : 0);
-})().catch(e => { console.error(e); try { serveur.close(); } catch (_) {} process.exit(2); });
+})().catch(async e => {
+  console.error(e);
+  try { const ps = (await Promise.resolve(global.__nav && global.__nav.contexts()[0].pages())) || []; if (ps[0]) await ps[0].screenshot({ path: path.join(SORTIE, 'echec.png') }); } catch (_) {}
+  try { fs.writeFileSync(path.join(SORTIE, 'resultat.txt'), 'ARRÊT : ' + (e && e.message || e) + '\n' + echecs.join('\n') + '\n'); } catch (_) {}
+  try { serveur.close(); } catch (_) {} process.exit(2);
+});

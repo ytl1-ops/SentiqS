@@ -135,3 +135,14 @@ test('la page charge le module et branche le partage sur ce que l\'Agenda affich
   // Les sources restent soumises au même droit que partout ailleurs.
   assert.ok(/sources: sourcesVisibles\(\)/.test(html));
 });
+
+test('les icônes du partage de l\'agenda existent dans le sous-ensemble servi', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../../web/css/icones.css'), 'utf8');
+  const debut = html.indexOf('PARTAGE DE L\'AGENDA DEPUIS LE MODULE AGENDA');
+  const fin = html.indexOf('// ── Vue Calendrier de l\'Agenda', debut);
+  assert.ok(debut > 0 && fin > debut);
+  const icones = new Set((html.slice(debut, fin).match(/ti-[a-z0-9-]+/g) || []));
+  icones.add('ti-share-2');
+  for (const i of icones) assert.ok(css.includes('.' + i + ':'), 'icône absente du sous-ensemble : ' + i);
+});

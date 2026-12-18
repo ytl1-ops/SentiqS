@@ -18945,7 +18945,7 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
       // sans bouton Partager. Un événement tiré d'une actu se partage comme
       // l'actu (menu complet) ; les autres en message texte.
       '<div style="margin-top:6px;"><button class="share-trigger" onclick="' + (artAg ? 'toggleShareMenu(event,\'' + e.id + '\')' : 'partagerEvenementAgenda(\'' + _enregistrerEvenementPartage(e, evId) + '\')') + '" title="' + (LANG === 'en' ? 'Share' : 'Partager') + '"><i class="ti ti-share-2"></i>' + (LANG === 'en' ? 'Share' : 'Partager') + '</button>' +
-        ' <button class="share-trigger" onclick="toggleMenuAjoutAgenda(event,\'' + _enregistrerEvenementPartage(e, evId) + '\')" title="' + (LANG === 'en' ? 'Add to my calendar' : 'Ajouter à mon agenda') + '"><i class="ti ti-calendar-plus"></i>' + (LANG === 'en' ? 'Add to calendar' : 'Ajouter à mon agenda') + '</button></div>' +
+        ' <button class="share-trigger" onclick="toggleMenuAjoutAgenda(event,\'' + _enregistrerEvenementPartage(e, evId) + '\')" title="' + (LANG === 'en' ? 'Add to my calendar' : 'Ajouter à mon agenda') + '"><i class="ti ti-calendar-event"></i>' + (LANG === 'en' ? 'Add to calendar' : 'Ajouter à mon agenda') + '</button></div>' +
     '</div>' +
   '</div>';
 }
@@ -19182,7 +19182,7 @@ function toggleMenuAjoutAgenda(ev, cle) {
   menu.innerHTML =
     '<div class="share-id-lbl">' + (en ? 'Add to my calendar' : 'Ajouter à mon agenda') + '</div>' +
     '<div class="share-mi" onclick="ajouterEvenementAgendaPerso(\'' + cle + '\',\'google\');closeShareMenu()"><i class="ti ti-brand-google" style="color:var(--b)"></i>Google Agenda</div>' +
-    '<div class="share-mi" onclick="ajouterEvenementAgendaPerso(\'' + cle + '\',\'ics\');closeShareMenu()"><i class="ti ti-calendar-down" style="color:var(--b)"></i>' + (en ? 'Outlook, iPhone (.ics file)' : 'Outlook, iPhone (fichier .ics)') + '</div>';
+    '<div class="share-mi" onclick="ajouterEvenementAgendaPerso(\'' + cle + '\',\'ics\');closeShareMenu()"><i class="ti ti-download" style="color:var(--b)"></i>' + (en ? 'Outlook, iPhone (.ics file)' : 'Outlook, iPhone (fichier .ics)') + '</div>';
   document.body.appendChild(menu);
   placerMenuPartage(menu, btn);
   btn.classList.add('on');
@@ -19204,7 +19204,7 @@ function ajouterEvenementAgendaPerso(cle, mode) {
   const nom = 'SentiqS_' + String(e.title || 'evenement').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) + '.ics';
   _suppressAfficherPartage = true;
   try { dlFile(new Blob([P.ics([e], o)], { type: 'text/calendar;charset=utf-8' }), nom, 'agenda'); } finally { _suppressAfficherPartage = false; }
-  _toastRapide(LANG === 'en' ? 'Calendar file downloaded: open it to add the event' : 'Fichier calendrier téléchargé : ouvrez-le pour ajouter l\'événement', 'ti-calendar-plus');
+  _toastRapide(LANG === 'en' ? 'Calendar file downloaded: open it to add the event' : 'Fichier calendrier téléchargé : ouvrez-le pour ajouter l\'événement', 'ti-calendar-event');
 }
 
 // ── Vue Calendrier de l'Agenda ────────────────────────────────────────────
