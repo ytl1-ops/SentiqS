@@ -61,12 +61,24 @@ function listeBlanche(srcs) {
 }
 
 // ── Moteurs ─────────────────────────────────────────────────────────────────
-function urlBing(q, marche) {
-  // Tri par date : la sonde du 22/11/2026 a montré que l'ordre par défaut
-  // (pertinence) renvoyait surtout des articles de plus d'un mois — 36 sur 85
-  // écartés « hors période » pour l'agenda ivoirien.
-  return 'https://www.bing.com/news/search?q=' + encodeURIComponent(q) + '&format=rss&mkt=' + encodeURIComponent(marche || 'fr-FR')
-    + '&qft=' + encodeURIComponent('sortbydate="1"');
+// Bing Actualités retiré le 18/12/2026 (règle presse, web/js/regle-presse.js) :
+// ses flux RSS sont réservés à un usage personnel et non commercial, comme
+// ceux de Google Actualités retirés avant. Remplacé par l'API DOC de GDELT,
+// données ouvertes dont l'usage commercial est permis, avec citation de GDELT.
+// Elle rend titre, lien, média et date ; l'extrait reste celui du média.
+const GDELT_API = 'https://api.gdeltproject.org/api/v2/doc/doc';
+function _termesGdelt(q) {
+  // GDELT refuse les mots trop courts ; une expression de plusieurs mots
+  // reste entre guillemets seulement si elle est donnée telle quelle.
+  // L'élision (« d'Ivoire », « l'Est ») est ôtée : l'apostrophe casse la requête.
+  return String(q || '').replace(/["()]/g, ' ').replace(/\b[dlDLjJnNsScCmMtT]['’]/g, '')
+    .split(/\s+/).filter((m) => m.length >= 3).slice(0, 8).join(' ');
+}
+function urlGdelt(q, langue, jours) {
+  const termes = _termesGdelt(q);
+  const p = new URLSearchParams({ query: termes + ' sourcelang:' + (langue || 'french'), mode: 'artlist', format: 'rss',
+    maxrecords: '40', timespan: (jours || 7) + 'd', sort: 'datedesc' });
+  return GDELT_API + '?' + p.toString();
 }
 function urlReliefweb(q) {
   const p = ['appname=sentiqs-veille', 'query[value]=' + encodeURIComponent(q), 'sort[]=date:desc', 'limit=15',
@@ -116,8 +128,8 @@ function requetes(d, noms) {
   }) : [{ fr: q, en: q }];
   const out = [];
   variantes.forEach((v) => {
-    out.push({ moteur: 'bing', url: urlBing(v.fr, 'fr-FR') });
-    if (v.en !== v.fr || !pays.length) out.push({ moteur: 'bing', url: urlBing(v.en, 'en-GB') });
+    out.push({ moteur: 'gdelt', url: urlGdelt(v.fr, 'french') });
+    if (v.en !== v.fr || !pays.length) out.push({ moteur: 'gdelt', url: urlGdelt(v.en, 'english') });
   });
   out.push({ moteur: 'reliefweb', url: urlReliefweb(variantes[0].fr) });
   return out.slice(0, 5);
@@ -479,8 +491,8 @@ const { dateAnnoncee } = require('../../web/js/calendrier-foules.js');
 function requetesAgenda(cy, noms) {
   const n = noms && noms[cy];
   if (!n) return [];
-  if (PAYS_FRANCOPHONES.has(cy)) return REQUETES_AGENDA.map((q) => ({ moteur: 'bing', url: urlBing(n.fr + ' ' + q, 'fr-FR'), q }));
-  return REQUETES_AGENDA_EN.map((q) => ({ moteur: 'bing', url: urlBing((n.en || n.fr) + ' ' + q, 'en-GB'), q }));
+  if (PAYS_FRANCOPHONES.has(cy)) return REQUETES_AGENDA.map((q) => ({ moteur: 'gdelt', url: urlGdelt(n.fr + ' ' + q, 'french', 30), q }));
+  return REQUETES_AGENDA_EN.map((q) => ({ moteur: 'gdelt', url: urlGdelt((n.en || n.fr) + ' ' + q, 'english', 30), q }));
 }
 
 // ── Couverture des 54 pays ──────────────────────────────────────────────────
@@ -555,7 +567,7 @@ async function collecterAgenda(cy, ctx) {
     let rep;
     try { rep = await ctx.chercher(r.url); } catch (_) { rep = null; }
     if (!rep || !rep.ok) continue;
-    parserRss(rep.texte, 'bing').forEach((c) => {
+    parserRss(rep.texte, 'gdelt').forEach((c) => {
       if (vus.has(c.url)) return;
       vus.add(c.url);
       const domaine = A.domaineRacine(new URL(c.url).hostname);
@@ -615,5 +627,5 @@ function contradictions(articles) {
   return out;
 }
 
-module.exports = { motsRequete, pertinentSurete, REQUETES_AGENDA, REQUETES_AGENDA_EN, PAYS_FRANCOPHONES, couverturePays, tourneeAgenda, paysPauvres, dateAnnoncee, requetesAgenda, collecterAgenda, contradictions, HOTES_RELAIS, listeBlanche, urlBing, urlReliefweb, requetes, decoder, parserRss, parserReliefweb,
+module.exports = { motsRequete, pertinentSurete, REQUETES_AGENDA, REQUETES_AGENDA_EN, PAYS_FRANCOPHONES, couverturePays, tourneeAgenda, paysPauvres, dateAnnoncee, requetesAgenda, collecterAgenda, contradictions, HOTES_RELAIS, listeBlanche, urlGdelt, urlReliefweb, requetes, decoder, parserRss, parserReliefweb,
   urlReelle, memeFait, grouper, coter, cleFait, estDejaDansBase, servirDemande, qualiteBase, aRecouper, signauxFaibles, NOMS_FAMILLES };

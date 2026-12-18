@@ -43,8 +43,9 @@ const RECOUPEMENTS_PAR_JOUR = 6;
 // Agenda des 54 pays (YORO, 22/11/2026) : à chaque passage horaire, deux
 // pays — la Côte d'Ivoire toutes les quatre heures (pays pilote n° 1), puis
 // le pays cherché il y a le plus longtemps, le moins couvert à égalité. Douze
-// requêtes Bing par pays, trois secondes entre deux : ~40 s par pays, et les
-// 54 pays reviennent en un jour et quart environ.
+// requêtes GDELT par pays (Bing jusqu'au 18/12/2026, voir règle presse),
+// 5,5 secondes entre deux : ~70 s par pays, et les 54 pays reviennent en un
+// jour et quart environ.
 const AGENDA_PAYS_PAR_PASSAGE = 2;
 const AGENDA_TOURNEE_MIN = 55;
 const C = A.COLLECTIONS;

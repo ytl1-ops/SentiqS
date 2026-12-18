@@ -166,7 +166,11 @@ const EXTRAITS_MAX = 2;
 // lire (`long`, texte-article.js), sinon du chapô du flux. Il reste une COURTE
 // citation : entre guillemets, attribuée au média, avec le lien vers
 // l'article et « © site » sur la photo — jamais l'article entier.
-const EXTRAIT_MAX_CAR = 650;
+// Règle presse du 18/12/2026 (web/js/regle-presse.js) : un très court extrait
+// du chapô publié dans le flux ; le début d'article (`long`) n'est plus lu ni
+// cité, même s'il traîne dans un ancien cumul.
+const reglePresse = require('../../web/js/regle-presse.js');
+const EXTRAIT_MAX_CAR = reglePresse.EXTRAIT_PRESSE_MAX;
 // Ce que les flux ajoutent au texte de l'article et qui n'en est pas : la
 // mention WordPress « The post … appeared first on … » (vue le 27/11/2026 dans
 // les extraits de Présentation 1, en anglais au milieu d'un document en
@@ -178,7 +182,7 @@ const EXTRAIT_MAX_CAR = 650;
 const { sansMentionsDeFlux, resumeSansTitre } = require('../../web/js/resume-propre');
 function couper(t, max) {
   const s = nettoyerTitre(sansMentionsDeFlux(t));
-  return s.length > max ? s.slice(0, max).replace(/\s+\S*$/, '') + ' …' : s;
+  return reglePresse.extraitPresse(s, max);
 }
 
 /**
@@ -201,7 +205,7 @@ function rediger(f, nomPays) {
   const vus = new Set();
   const extraits = [];
   const candidats = (f.extraits && f.extraits.length ? f.extraits
-    : ((f.resume || f.texte) ? [{ source: f.source, resume: f.resumeFr || f.resume, url: f.url, langue: f.langue || null, fr: !!f.resumeFr,
+    : (f.resume ? [{ source: f.source, resume: f.resumeFr || f.resume, url: f.url, langue: f.langue || null, fr: !!f.resumeFr,
       long: f.texteFr || f.texte || null, longFr: !!f.texteFr }] : []));
   for (const e of candidats) {
     if (!e || !(e.resume || e.long) || extraits.length >= EXTRAITS_MAX) continue;
@@ -211,7 +215,7 @@ function rediger(f, nomPays) {
     // un extrait anglais noté « other » se citait tel quel.
     const etranger = (x) => { const l = langueTexte(x, e.langue); return LANGUES_ETRANGERES.has(l) || l === 'es'; };
     const chapo = e.resume && (e.fr || !etranger(e.resume)) ? e.resume : null;
-    const long = e.long && (e.longFr || !etranger(e.long)) ? e.long : null;
+    const long = null; // règle presse : jamais le début de l'article
     // Le début de l'article, quand il dit plus que le chapô (25/11/2026).
     const choisi = long && long.length > (chapo || '').length + 40 ? long : chapo;
     // Un extrait qui recopie le titre le faisait lire deux fois dans la fiche :

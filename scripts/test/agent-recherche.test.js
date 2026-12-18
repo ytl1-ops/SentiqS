@@ -62,9 +62,9 @@ test('la liste blanche vient du registre et exclut les relais', () => {
 
 test('Google News, DuckDuckGo et Yahoo ne sont pas interrogés (robots.txt)', () => {
   const refuses = A.MOTEURS.filter((m) => m.etat === 'refuse').map((m) => m.id).sort();
-  assert.deepStrictEqual(refuses, ['duckduckgo', 'google_news', 'yahoo']);
+  assert.deepStrictEqual(refuses, ['bing', 'duckduckgo', 'google_news', 'yahoo']);
   const urls = L.requetes({ q: 'attaque', pays: ['CI'] }, NOMS).map((r) => r.url);
-  urls.forEach((u) => assert.match(u, /^https:\/\/(www\.bing\.com\/news\/search\?|api\.reliefweb\.int\/v2\/reports\?)/));
+  urls.forEach((u) => assert.match(u, /^https:\/\/(api\.gdeltproject\.org\/api\/v2\/doc\/doc\?|api\.reliefweb\.int\/v2\/reports\?)/));
 });
 
 test('confirmé exige deux médias distincts ; une source seule reste probable ou non confirmée', () => {
@@ -84,7 +84,7 @@ test('servirDemande : un fait recoupé absent est inséré, un fait seul va en q
       { t: 'Une vieille affaire de la semaine dernière', u: 'https://www.fratmat.info/a5', p: MAINTENANT - 20 * 86400000 },
     ]),
   };
-  const ctx = { chercher: async (u) => (/bing/.test(u) ? { ok: true, texte: pages.bing } : { ok: false, status: 500 }),
+  const ctx = { chercher: async (u) => (/gdeltproject/.test(u) ? { ok: true, texte: pages.bing } : { ok: false, status: 500 }),
     blanche: blanche(), noms: NOMS, analyser, existants: [], maintenant: MAINTENANT };
   const r = await L.servirDemande({ q: 'attaque Bouaké', pays: ['CI'], jours: 7 }, ctx);
   assert.strictEqual(r.insertions.length, 1);
@@ -120,8 +120,8 @@ test('la date d’un événement est celle écrite dans le texte, jamais deviné
 });
 
 test('l’agenda : francophone en français, les autres en anglais ; seuls les événements datés du bon pays entrent', async () => {
-  assert.ok(L.requetesAgenda('CI', NOMS).every((r) => /mkt=fr-FR/.test(r.url)));
-  assert.ok(L.requetesAgenda('AO', NOMS).every((r) => /mkt=en-GB/.test(r.url) && /Angola/.test(decodeURIComponent(r.url))));
+  assert.ok(L.requetesAgenda('CI', NOMS).every((r) => /sourcelang:french/.test(decodeURIComponent(r.url))));
+  assert.ok(L.requetesAgenda('AO', NOMS).every((r) => /sourcelang:english/.test(decodeURIComponent(r.url)) && /Angola/.test(decodeURIComponent(r.url))));
   const xml = rss([
     { t: "Colloque sur la sûreté portuaire du 25 au 27 novembre à Abidjan", u: 'https://www.fratmat.info/c1', p: MAINTENANT - 86400000 },
     { t: 'Fermeture de la voie express le 28 novembre à Abidjan', u: 'https://www.petitjournal.ci/c2', p: MAINTENANT - 86400000 },
@@ -284,7 +284,7 @@ test('servirDemande : un fait hors sûreté reste dans la réponse mais n’est 
   const normal = async (cands) => (await analyser(cands)).map((x) => Object.assign(x, { level: 'normal',
     article: Object.assign(x.article, { level: 'normal' }) }));
   const r = await L.servirDemande({ q: 'LEC', pays: ['CI'], jours: 7 },
-    { chercher: async (u) => (/bing/.test(u) ? { ok: true, texte: pages } : { ok: false, status: 500 }),
+    { chercher: async (u) => (/gdeltproject/.test(u) ? { ok: true, texte: pages } : { ok: false, status: 500 }),
       blanche: blanche(), noms: NOMS, analyser: normal, existants: [], maintenant: MAINTENANT });
   assert.strictEqual(r.insertions.length + r.quarantaines.length, 0);
   assert.ok(r.resultat.faits.length >= 1);
@@ -304,7 +304,9 @@ test('la recherche web part avec les mots porteurs de la question', () => {
   // Rien de porteur : la question part telle quelle, jamais vide.
   assert.ok(R.motsRequete('Quoi de neuf ?').length > 0);
   const url = decodeURIComponent(R.requetes({ q: 'Que se passe-t-il à Bouaké depuis hier ?', pays: ['CI'] }, { CI: { fr: "Côte d'Ivoire", en: 'Ivory Coast' } })[0].url);
-  assert.match(url, /q=Côte d'Ivoire Bouaké&/);
+  // GDELT depuis le 18/12/2026 (Bing retiré, règle presse) : mots porteurs,
+  // élision ôtée, langue des sources.
+  assert.match(url.replace(/\+/g, ' '), /query=Côte Ivoire Bouaké sourcelang:french&/);
 });
 
 test('recherche libre : sans pays, le hors-registre est montré à part, jamais inséré', async () => {
@@ -313,7 +315,7 @@ test('recherche libre : sans pays, le hors-registre est montré à part, jamais 
     { t: 'Blog inconnu : rumeur sur une attaque à Bouaké', u: 'https://blog-inconnu.example/a4', p: MAINTENANT - 3600000 },
     { t: 'Vieille histoire du mois dernier à Bouaké', u: 'https://autre-blog.example/a6', p: MAINTENANT - 20 * 86400000 },
   ]);
-  const ctx = { chercher: async (u) => (/bing/.test(u) ? { ok: true, texte: pages } : { ok: false, status: 500 }),
+  const ctx = { chercher: async (u) => (/gdeltproject/.test(u) ? { ok: true, texte: pages } : { ok: false, status: 500 }),
     blanche: blanche(), noms: NOMS, analyser, existants: [], maintenant: MAINTENANT };
   const r = await L.servirDemande({ q: 'Bouaké poste de police', pays: [], jours: 7 }, ctx);
   assert.strictEqual(r.resultat.horsRegistre.length, 1);

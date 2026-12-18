@@ -163,20 +163,20 @@ test('Word : même texte rédigé, photo avec crédit, rien sans photo', () => {
   assert.strictEqual(photos[0].transformation.width / photos[0].transformation.height, 800 / 600);
 });
 
-test('le job fournit chapô, ville et image, et les reporte dans le cumul', () => {
+test('le job fournit chapô et ville au cumul, jamais la photo du média (règle presse)', () => {
   const fn = tranche('function faitsMoisPays(cy, depuisMs) {', '// TR_CONCURRENCE_MAX');
   assert.match(fn, /resume: resumeFaitMois\(a\)/);
   assert.match(fn, /!g\.estime \? g\.ville : null/, 'jamais la capitale par défaut');
-  assert.match(fn, /img: mediaActu\(a\)\.img/);
   const job = fs.readFileSync(path.join(__dirname, '..', 'collecte-planifiee.js'), 'utf8');
-  assert.match(job, /photosGrsci\.illustrer\(illustres\b/);
+  assert.match(job, /!reglePresse\.PHOTOS_DANS_DOCUMENTS/);
+  assert.match(job, /!reglePresse\.LECTURE_PAGE_ARTICLE/);
   assert.match(job, /entree\.resumeFr = e\.resume/);
   const f = require('../lib/faits-grsci.js');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'grsci-marq-'));
   f.cumuler(dir, '2026-10', { CI: [F('Fait', 'high')] });
   const c = f.cumuler(dir, '2026-10', { CI: [F('Fait', 'high', { resume: 'Chapô arrivé plus tard', img: 'https://x.ci/a.jpg', ville: 'Bouaké' })] });
   assert.strictEqual(c.pays.CI[0].resume, 'Chapô arrivé plus tard');
-  assert.strictEqual(c.pays.CI[0].img, 'https://x.ci/a.jpg');
+  assert.strictEqual(c.pays.CI[0].img, undefined);
   assert.strictEqual(c.pays.CI[0].ville, 'Bouaké');
 });
 

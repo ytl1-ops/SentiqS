@@ -1,5 +1,5 @@
 // FICHIER CONSTRUIT — ne pas modifier : node scripts/construire-presentation-web.js
-// Sources : le générateur de la Présentation 1 du job (scripts/lib), 7 modules.
+// Sources : le générateur de la Présentation 1 du job (scripts/lib), 8 modules.
 (function (racine) {
   'use strict';
   const defs = {}; const faits = {};
@@ -392,6 +392,77 @@ const SURVEILLER_EN = {
 });
 
   });
+  definir("./regle-presse", function (module, exports, require, __dirname) {
+// Règle presse de SentiqS (18/12/2026).
+//
+// YORO : « Conforme la collecte au cadre juridique pour éviter toutes plaintes
+// d'organe de presse. »
+//
+// Ce que SentiqS reprend d'un article, partout (écran, cache partagé, cumul
+// mensuel, rapports Word, PDF et PowerPoint, Présentation 1, Veille active) :
+//   · le titre, le nom du média, la date et le lien vers l'article ;
+//   · au plus EXTRAIT_PRESSE_MAX caractères du chapô que le média publie
+//     lui-même dans son flux, entre guillemets, attribué : un très court
+//     extrait, ce que le droit voisin des éditeurs de presse laisse libre
+//     (France, CPI art. L. 211-3-1 et L. 218-2 ; directive UE 2019/790,
+//     art. 15) et ce que permet la courte citation (Berne, art. 10) ;
+//   · rien d'autre : la page de l'article n'est jamais lue pour en tirer du
+//     texte ou une image, aucune photo d'un média n'est copiée dans un
+//     document, et une image n'est montrée à l'écran que si le média la
+//     publie dans son propre flux, depuis son adresse, avec son lien.
+// Un média qui demande son retrait est retiré sous trois jours ouvrés
+// (node scripts/regle-presse.js --retirer DOMAINE, mentions légales
+// « Éditeurs de presse » et « Signalement »).
+//
+// Pur, sans dépendance : chargé par la page et par le job (double export).
+
+(function (racine) {
+  'use strict';
+
+  const EXTRAIT_PRESSE_MAX = 200;
+  // Seule une phrase d'au moins ce nombre de caractères sert de point de
+  // coupe : un point plus tôt est souvent une abréviation (« M. », « E.U. »).
+  const PHRASE_MIN = 40;
+
+  function extraitPresse(texte, max) {
+    const limite = Math.min(Number(max) || EXTRAIT_PRESSE_MAX, EXTRAIT_PRESSE_MAX);
+    if (!texte) return '';
+    const t = String(texte).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (t.length <= limite) return t;
+    const zone = t.slice(0, limite);
+    const fins = [...zone.matchAll(/[.!?](?=["'»)]?(?:\s|$))/g)];
+    if (fins.length) {
+      const fin = fins[fins.length - 1].index + 1;
+      if (fin >= PHRASE_MIN) return t.slice(0, fin).trim();
+    }
+    const espace = zone.lastIndexOf(' ', limite - 1);
+    return (espace > PHRASE_MIN ? zone.slice(0, espace) : zone.slice(0, limite - 1)).trim() + '…';
+  }
+
+  // Champs d'un fait qui ne passent jamais dans un fichier public ni un
+  // document : le début d'article lu sur la page (texte, texteFr) et l'image.
+  const CHAMPS_RETIRES = ['texte', 'texteFr', 'img', 'image', 'photo'];
+
+  /** Un fait du cumul ramené à la règle (nouvel objet). */
+  function faitConforme(f) {
+    if (!f || typeof f !== 'object') return f;
+    const o = Object.assign({}, f);
+    CHAMPS_RETIRES.forEach((k) => { delete o[k]; });
+    ['resume', 'resumeFr'].forEach((k) => { if (o[k]) o[k] = extraitPresse(o[k]); });
+    return o;
+  }
+
+  const api = { EXTRAIT_PRESSE_MAX, extraitPresse, faitConforme, CHAMPS_RETIRES,
+    // Aucune photo d'un média n'est copiée dans un document exporté.
+    PHOTOS_DANS_DOCUMENTS: false,
+    // Aucune page d'article n'est lue (ni texte ni image).
+    LECTURE_PAGE_ARTICLE: false,
+    DELAI_RETRAIT_JOURS_OUVRES: 3 };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else racine.SentiqSRegle = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  });
   definir("./hors-surete", function (module, exports, require, __dirname) {
 // Faits « hors sûreté » écartés du rapport mensuel (Présentation 1).
 //
@@ -607,6 +678,7 @@ module.exports = { themeHorsSurete, estHorsSurete, estSport, estSportSansImpact,
 const fs = require('node:fs');
 const path = require('node:path');
 const horsSurete = require('./hors-surete');
+const reglePresse = require('../../web/js/regle-presse.js');
 
 const RANG = { crit: 0, high: 1, mod: 2 };
 
@@ -655,13 +727,13 @@ function cumuler(racine, mois, parPays) {
         titre: nettoyerTitre(f.titre), url: f.url || null, source: f.source || null,
         niveau: f.niveau || null, cat: f.cat || null, publieMs: f.publieMs, langue: f.langue || null,
         cotation: f.cotation || null,
-        resume: f.resume ? nettoyerTitre(f.resume) : null, ville: f.ville || null,
-        img: f.img || null, video: f.video || null,
+        resume: f.resume ? reglePresse.extraitPresse(nettoyerTitre(f.resume)) : null, ville: f.ville || null,
+        video: f.video || null,
         // Traductions déjà faites par le job de traduction du cache (a.tr,
         // 19/11/2026) : versées avec le fait, elles rendent lisibles en
         // français les faits des 54 pays sans nouvel appel (25/11/2026).
         titreFr: f.titreFr ? nettoyerTitre(f.titreFr) : null,
-        resumeFr: f.resumeFr ? nettoyerTitre(f.resumeFr) : null,
+        resumeFr: f.resumeFr ? reglePresse.extraitPresse(nettoyerTitre(f.resumeFr)) : null,
       };
       if (!propre.titreFr) delete propre.titreFr;
       if (!propre.resumeFr) delete propre.resumeFr;
@@ -674,7 +746,7 @@ function cumuler(racine, mois, parPays) {
         ancien.cotation = meilleureCotation(ancien.cotation, propre.cotation);
         // Un chapô, une ville ou une image arrivés plus tard (aperçu de la
         // source chargé après coup) complètent l'entrée ; jamais ne l'effacent.
-        for (const k of ['resume', 'ville', 'img', 'video', 'langue', 'titreFr', 'resumeFr']) if (!ancien[k] && propre[k]) ancien[k] = propre[k];
+        for (const k of ['resume', 'ville', 'video', 'langue', 'titreFr', 'resumeFr']) if (!ancien[k] && propre[k]) ancien[k] = propre[k];
       } else {
         index.set(k, liste.length);
         liste.push(propre);
@@ -764,6 +836,10 @@ function retirerDoublonsEntrePays(c, prioritaire) {
 
 function ecrireCumul(racine, c) {
   fs.mkdirSync(racine, { recursive: true });
+  // Règle presse (18/12/2026, web/js/regle-presse.js) : le cumul est un
+  // fichier public ; il ne garde que titre, lien, média, date et un très
+  // court extrait, jamais une image ni un début d'article.
+  for (const cy of Object.keys(c.pays || {})) c.pays[cy] = (c.pays[cy] || []).map(reglePresse.faitConforme);
   fs.writeFileSync(cheminCumul(racine, c.mois), JSON.stringify(c) + '\n');
   return c;
 }
@@ -1113,7 +1189,11 @@ const EXTRAITS_MAX = 2;
 // lire (`long`, texte-article.js), sinon du chapô du flux. Il reste une COURTE
 // citation : entre guillemets, attribuée au média, avec le lien vers
 // l'article et « © site » sur la photo — jamais l'article entier.
-const EXTRAIT_MAX_CAR = 650;
+// Règle presse du 18/12/2026 (web/js/regle-presse.js) : un très court extrait
+// du chapô publié dans le flux ; le début d'article (`long`) n'est plus lu ni
+// cité, même s'il traîne dans un ancien cumul.
+const reglePresse = require('../../web/js/regle-presse.js');
+const EXTRAIT_MAX_CAR = reglePresse.EXTRAIT_PRESSE_MAX;
 // Ce que les flux ajoutent au texte de l'article et qui n'en est pas : la
 // mention WordPress « The post … appeared first on … » (vue le 27/11/2026 dans
 // les extraits de Présentation 1, en anglais au milieu d'un document en
@@ -1125,7 +1205,7 @@ const EXTRAIT_MAX_CAR = 650;
 const { sansMentionsDeFlux, resumeSansTitre } = require('../../web/js/resume-propre');
 function couper(t, max) {
   const s = nettoyerTitre(sansMentionsDeFlux(t));
-  return s.length > max ? s.slice(0, max).replace(/\s+\S*$/, '') + ' …' : s;
+  return reglePresse.extraitPresse(s, max);
 }
 
 /**
@@ -1148,7 +1228,7 @@ function rediger(f, nomPays) {
   const vus = new Set();
   const extraits = [];
   const candidats = (f.extraits && f.extraits.length ? f.extraits
-    : ((f.resume || f.texte) ? [{ source: f.source, resume: f.resumeFr || f.resume, url: f.url, langue: f.langue || null, fr: !!f.resumeFr,
+    : (f.resume ? [{ source: f.source, resume: f.resumeFr || f.resume, url: f.url, langue: f.langue || null, fr: !!f.resumeFr,
       long: f.texteFr || f.texte || null, longFr: !!f.texteFr }] : []));
   for (const e of candidats) {
     if (!e || !(e.resume || e.long) || extraits.length >= EXTRAITS_MAX) continue;
@@ -1158,7 +1238,7 @@ function rediger(f, nomPays) {
     // un extrait anglais noté « other » se citait tel quel.
     const etranger = (x) => { const l = langueTexte(x, e.langue); return LANGUES_ETRANGERES.has(l) || l === 'es'; };
     const chapo = e.resume && (e.fr || !etranger(e.resume)) ? e.resume : null;
-    const long = e.long && (e.longFr || !etranger(e.long)) ? e.long : null;
+    const long = null; // règle presse : jamais le début de l'article
     // Le début de l'article, quand il dit plus que le chapô (25/11/2026).
     const choisi = long && long.length > (chapo || '').length + 40 ? long : chapo;
     // Un extrait qui recopie le titre le faisait lire deux fois dans la fiche :
@@ -1222,6 +1302,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { nettoyerTitre } = require('./faits-p1');
 const redaction = require('./redaction-p1');
+const reglePresse = require('../../web/js/regle-presse.js');
 
 const ASSETS = path.join(__dirname, '..', 'assets', 'presentation-1');
 
@@ -1605,9 +1686,11 @@ function faitTexte(f) {
 // 650 depuis le 25/11/2026 (YORO : « donner plus de texte dans l'actu ») :
 // le début de l'article quand le job l'a lu, sinon le chapô du flux. Une fiche
 // trop longue pour une demi-page en prend une entière (paginerFiches).
-const FICHE_EXTRAIT_MAX = 650;
-// Second média d'un fait recoupé : ce qu'il ajoute, plus court.
-const FICHE_EXTRAIT2_MAX = 280;
+// Ramené à la règle presse le 18/12/2026 (web/js/regle-presse.js) : un très
+// court extrait du chapô publié dans le flux, jamais le début de l'article.
+const FICHE_EXTRAIT_MAX = reglePresse.EXTRAIT_PRESSE_MAX;
+// Second média d'un fait recoupé : même plafond.
+const FICHE_EXTRAIT2_MAX = reglePresse.EXTRAIT_PRESSE_MAX;
 function ficheTexte(f, faitsPays) {
   const r = redaction.rediger(f, '');
   const t = faitTexte(f);
@@ -1618,7 +1701,7 @@ function ficheTexte(f, faitsPays) {
   // Depuis le 19/11/2026, rediger() ne cite que des chapôs en français : plus
   // de marque de langue sur l'extrait.
   const marqueExtrait = '';
-  const coupe = (t, max) => (t.length > max ? t.slice(0, max).replace(/\s+\S*$/, '') + ' …' : t);
+  const coupe = (t, max) => reglePresse.extraitPresse(t, max);
   const extrait = e ? { source: e.source, langue: marqueExtrait, texte: coupe(e.texte, FICHE_EXTRAIT_MAX) } : null;
   const e2 = r.extraits[1] || null;
   return {

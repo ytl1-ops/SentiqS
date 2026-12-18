@@ -36,6 +36,7 @@ const rapportGrsci = require('./lib/rapport-grsci');
 const rapportGrsciWord = require('./lib/rapport-grsci-word');
 const faitsGrsci = require('./lib/faits-grsci');
 const photosGrsci = require('./lib/photos-grsci');
+const reglePresse = require('../web/js/regle-presse.js');
 const { traduire: traduireJob, ressembleAnglais } = require('./lib/traduction-job');
 const cacheFirestore = require('./lib/cache-firestore-ecriture');
 const commun = require('../web/js/cache-firestore.js');
@@ -814,7 +815,10 @@ function ecrireResumeActions(md) {
               // og:image est posée sur le fait au passage, illustrer() ne relit
               // donc pas la même page. Un texte dans une autre langue est
               // traduit ; non traduit, il n'est pas cité (rediger()).
-              const lues = await photosGrsci.lireDebuts(illustres, {
+              // Règle presse du 18/12/2026 (web/js/regle-presse.js) : la page de
+              // l'article n'est plus lue (ni texte ni image). Le code reste pour
+              // l'historique ; reglePresse.LECTURE_PAGE_ARTICLE le coupe.
+              const lues = !reglePresse.LECTURE_PAGE_ARTICLE ? 0 : await photosGrsci.lireDebuts(illustres, {
                 limiteMs: limiteGrsci,
                 connu: (u) => { const x = parUrl.get(u); return x && x.texte ? { texte: x.texteFr || x.texte, fr: !!x.texteFr } : null; },
                 garder: (u, t) => { const x = parUrl.get(u); if (x) x.texte = t; },
@@ -852,7 +856,8 @@ function ecrireResumeActions(md) {
                 }, [buf.toString('base64'), largeur]);
                 return { data: Buffer.from(b64, 'base64') };
               };
-              const avecPhoto = await photosGrsci.illustrer(illustres, undefined, limiteGrsci, reduirePhoto);
+              // Aucune photo d'un média n'est copiée dans un document (règle presse).
+              const avecPhoto = !reglePresse.PHOTOS_DANS_DOCUMENTS ? 0 : await photosGrsci.illustrer(illustres, undefined, limiteGrsci, reduirePhoto);
               illustres.forEach((f) => (f.liens || []).forEach((l) => { const x = parUrl.get(l.url); if (x && f.img && !x.img) x.img = f.img; }));
               faitsGrsci.ecrireCumul(RACINE_GRSCI, cumulR);
               console.log('  Présentation 1 : ' + illustres.length + ' actus (' + marquants.length + ' rédigées), ' + avecPhoto + ' avec photo, ' + chapos + ' chapôs traduits.');
