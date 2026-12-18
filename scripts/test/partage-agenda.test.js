@@ -146,3 +146,17 @@ test('les icônes du partage de l\'agenda existent dans le sous-ensemble servi',
   icones.add('ti-share-2');
   for (const i of icones) assert.ok(css.includes('.' + i + ':'), 'icône absente du sous-ensemble : ' + i);
 });
+
+test('Excel et CSV partagent les mêmes colonnes et les mêmes lignes', () => {
+  const liste = [ev({ title: 'A', day: '19', month: 'Dec', year: '2026', hour: '20h30' }), ev({ title: 'B', day: '24', month: 'Dec', year: '2026', _finMs: Date.UTC(2026, 11, 26) })];
+  const t = P.lignesTableau(liste, { lang: 'fr' });
+  assert.deepStrictEqual(t.tete.slice(0, 4), ['Début', 'Fin', 'Heure', 'Pays']);
+  assert.deepStrictEqual(t.lignes.map(l => l.slice(0, 3)), [['2026-12-19', '2026-12-19', '20:30'], ['2026-12-24', '2026-12-26', '']]);
+  assert.strictEqual(P.csv(liste, { lang: 'fr' }).trim().split('\r\n').length, 1 + t.lignes.length);
+});
+
+test('le menu de partage de l\'Agenda propose Message, Excel, Google Agenda / Outlook et CSV', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  for (const f of ["['xlsx', 'Excel'", "'Google Agenda / Outlook'", "['csv', 'CSV'", "['texte', 'Message'"]) assert.ok(html.includes(f), f);
+  assert.ok(/chargerBibliotheque\('xlsx'\)[\s\S]{0,400}P\.lignesTableau\(liste, o\)/.test(html), 'le classeur Excel part des mêmes lignes que le CSV');
+});

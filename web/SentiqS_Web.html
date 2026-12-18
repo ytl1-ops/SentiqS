@@ -18987,9 +18987,9 @@ function partagerEvenementAgenda(cle) {
 //  (zone, pays, type, statut), sur la période choisie (7 jours, 30 jours,
 //  3 mois, tout), en trois formats :
 //    · Message : texte groupé par date, lisible dans WhatsApp ou un mail ;
-//    · Calendrier (.ics) : les échéances s'ajoutent à Google Agenda,
-//      Outlook ou l'iPhone du destinataire ;
-//    · Tableau (.csv) : s'ouvre dans Excel, à trier et filtrer.
+//    · Excel (.xlsx) : un classeur à trier et filtrer (et CSV, même tableau) ;
+//    · Google Agenda / Outlook (.ics) : les échéances s'ajoutent à l'agenda
+//      du destinataire (Google Agenda, Outlook, iPhone).
 //  Chaque événement a aussi « Ajouter à mon agenda » (Google Agenda ou
 //  fichier .ics). La mise en forme est dans web/js/partage-agenda.js (testée) ;
 //  Word, Excel, PDF et PowerPoint restent ceux des Rapports, inchangés.
@@ -19064,8 +19064,11 @@ function toggleShareMenuAgenda(ev) {
   menu.dataset.actid = 'agenda-vue';
   menu.dataset.format = 'texte';
   const periodes = SentiqPartageAgenda.PERIODES.map(p => '<button type="button" class="share-fmt share-per-btn' + (p.k === _partageAgendaPeriode ? ' on' : '') + '" onclick="_choisirPeriodePartageAgenda(this,\'' + p.k + '\')">' + (en ? p.en : p.fr) + '</button>').join('');
-  const formats = [['texte', en ? 'Message' : 'Message'], ['ics', en ? 'Calendar (.ics)' : 'Calendrier (.ics)'], ['csv', en ? 'Table (.csv)' : 'Tableau (.csv)']]
-    .map(([f, l], i) => '<button type="button" class="share-fmt' + (i === 0 ? ' on' : '') + '" onclick="_choisirFormatPartage(this,\'' + f + '\')">' + l + '</button>').join('');
+  // YORO, 18/12/2026 : « Google agenda, Excel et autres ».
+  const formats = [['texte', 'Message', ''], ['xlsx', 'Excel', en ? 'Excel workbook (.xlsx)' : 'Classeur Excel (.xlsx)'],
+    ['ics', en ? 'Google Calendar / Outlook' : 'Google Agenda / Outlook', en ? 'Calendar file (.ics): Google Calendar, Outlook, iPhone' : 'Fichier calendrier (.ics) : Google Agenda, Outlook, iPhone'],
+    ['csv', 'CSV', en ? 'Plain table (.csv)' : 'Tableau simple (.csv)']]
+    .map(([f, l, t], i) => '<button type="button" class="share-fmt' + (i === 0 ? ' on' : '') + '"' + (t ? ' title="' + t + '"' : '') + ' onclick="_choisirFormatPartage(this,\'' + f + '\')">' + l + '</button>').join('');
   const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
   const mi = (canal, icone, coul, lib) => '<div class="share-mi" onclick="envoyerAgendaCanal(\'' + canal + '\');closeShareMenu()"><i class="ti ' + icone + '" style="color:' + coul + '"></i>' + lib + '</div>';
   menu.innerHTML =
@@ -19088,9 +19091,31 @@ function toggleShareMenuAgenda(ev) {
     document.addEventListener('keydown', _closeShareMenuOnEscape);
   }, 0);
 }
-// Fichier de l'agenda partagé (.ics ou .csv), construit sur la liste du moment.
-function _fichierPartageAgenda(format) {
+// Fichier de l'agenda partagé (.xlsx, .ics ou .csv), construit sur la liste du moment.
+async function _fichierPartageAgenda(format) {
   const P = SentiqPartageAgenda, liste = _agendaAPartager(), o = _optsPartageAgenda();
+  if (format === 'xlsx') {
+    try { await chargerBibliotheque('xlsx'); } catch (_) {}
+    if (typeof XLSX === 'undefined') throw new Error(LANG === 'en' ? 'Excel library not loaded, check the connection' : 'Bibliothèque Excel non chargée, vérifiez la connexion');
+    const t = P.lignesTableau(liste, o), en = LANG === 'en';
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet([t.tete, ...t.lignes]);
+    ws['!cols'] = [{ wch: 11 }, { wch: 11 }, { wch: 7 }, { wch: 16 }, { wch: 18 }, { wch: 12 }, { wch: 9 }, { wch: 50 }, { wch: 60 }, { wch: 55 }]
+      .concat(o.sources ? [{ wch: 18 }, { wch: 40 }] : []);
+    if (t.lignes.length) ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: t.lignes.length, c: t.tete.length - 1 } }) };
+    XLSX.utils.book_append_sheet(wb, ws, en ? 'Security agenda' : 'Agenda sûreté');
+    const identite = (typeof identiteEnvoiActuelle === 'function') ? identiteEnvoiActuelle('agenda') : '';
+    const info = XLSX.utils.aoa_to_sheet([
+      [o.marque + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté')], [''],
+      [en ? 'Scope' : 'Périmètre', P.libellePerimetre({ lang: LANG, zone: o.zone, periode: o.periode, nombre: t.lignes.length })],
+      [en ? 'Generated on' : 'Généré le', nowStr()],
+      ...(identite ? [[en ? 'Shared by' : 'Partagé par', identite]] : []),
+    ]);
+    info['!cols'] = [{ wch: 14 }, { wch: 70 }];
+    XLSX.utils.book_append_sheet(wb, info, en ? 'Information' : 'Informations');
+    const octets = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    return { blob: new Blob([octets], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name: P.nomFichier(o, 'xlsx'), n: t.lignes.length };
+  }
   if (format === 'csv') return { blob: new Blob([P.csv(liste, o)], { type: 'text/csv;charset=utf-8' }), name: P.nomFichier(o, 'csv'), n: liste.length };
   return { blob: new Blob([P.ics(liste, o)], { type: 'text/calendar;charset=utf-8' }), name: P.nomFichier(o, 'ics'), n: liste.length };
 }
@@ -19104,7 +19129,7 @@ function envoyerAgendaCanal(canal) {
   const en = LANG === 'en';
   const format = shareFormatCourant();
   const titre = nomMarqueActuelle() + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté');
-  if (format !== 'ics' && format !== 'csv') {
+  if (format !== 'ics' && format !== 'csv' && format !== 'xlsx') {
     if (canal === 'telecharger') {
       const o = _optsPartageAgenda();
       _suppressAfficherPartage = true;
@@ -19141,7 +19166,9 @@ function envoyerAgendaCanal(canal) {
 }
 async function _envoyerFichierAgenda(format, canal, titre) {
   const en = LANG === 'en';
-  const f = _fichierPartageAgenda(format);
+  let f;
+  try { f = await _fichierPartageAgenda(format); }
+  catch (e) { _toastRapide(String(e && e.message || e), 'ti-lock'); return; }
   if (!f.n) { _toastRapide(en ? 'No upcoming event on this scope and period' : 'Aucun événement à venir sur ce périmètre et cette période', 'ti-calendar-off'); return; }
   if (canal === 'natif' && navigator.share && navigator.canShare) {
     try {

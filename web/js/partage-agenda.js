@@ -8,7 +8,7 @@
 //
 //  - un fichier calendrier (.ics, norme RFC 5545) que Google Agenda, Outlook
 //    et l'iPhone importent : les échéances arrivent dans SON agenda ;
-//  - un tableau (.csv) qui s'ouvre dans Excel en français (point-virgule) ;
+//  - un classeur Excel (.xlsx) et un tableau CSV, mêmes colonnes ;
 //  - un message texte groupé par date, pour WhatsApp, Telegram ou un mail ;
 //  - un lien « Ajouter à Google Agenda » pour un seul événement ;
 //  - le choix de la période (7 jours, 30 jours, 3 mois, tout) sur ce que
@@ -248,29 +248,35 @@ function ics(liste, o) {
   return L.map(plierIcs).join('\r\n') + '\r\n';
 }
 
-// ── Tableau (.csv) ───────────────────────────────────────────────────────
-// Point-virgule en français : c'est le séparateur qu'Excel attend sur un
-// poste réglé en français ; la virgule en anglais.
-function csv(liste, o) {
+// ── Tableau : mêmes colonnes en Excel (.xlsx, construit par la page) et en
+// CSV. Point-virgule pour le CSV en français : c'est le séparateur qu'Excel
+// attend sur un poste réglé en français ; la virgule en anglais.
+function lignesTableau(liste, o) {
   o = o || {};
-  var en = o.lang === 'en', sep = en ? ',' : ';';
-  var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  var en = o.lang === 'en';
   var tete = en
     ? ['Start', 'End', 'Time', 'Country', 'Type', 'Status', 'Impact', 'Event', 'Description', 'Recommendation']
     : ['Début', 'Fin', 'Heure', 'Pays', 'Type', 'Statut', 'Impact', 'Événement', 'Description', 'Recommandation'];
   if (o.sources) tete = tete.concat(en ? ['Source', 'Link'] : ['Source', 'Lien']);
-  var lignes = [tete.map(q).join(sep)];
+  var lignes = [];
   (liste || []).forEach(function (e) {
     var d = debutJour(e);
     if (d == null) return;
     var h = heure(e);
     var c = [isoJour(d), isoJour(finJour(e)), h ? h.slice(0, 2) + ':' + h.slice(2) : '', e.pays || '', e.typeLibelle || '',
       e.statutLibelle || '', e.impact ? String(e.impact).toUpperCase() : '', String(e.title || '').trim(),
-      lisible(e.desc) ? e.desc : '', lisible(e.reco) ? e.reco : ''];
+      lisible(e.desc) ? String(e.desc) : '', lisible(e.reco) ? String(e.reco) : ''];
     if (o.sources) c = c.concat([e.src || '', e.lien || '']);
-    lignes.push(c.map(q).join(sep));
+    lignes.push(c);
   });
-  return '\uFEFF' + lignes.join('\r\n') + '\r\n';
+  return { tete: tete, lignes: lignes };
+}
+function csv(liste, o) {
+  o = o || {};
+  var sep = o.lang === 'en' ? ',' : ';';
+  var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  var t = lignesTableau(liste, o);
+  return '\uFEFF' + [t.tete].concat(t.lignes).map(function (c) { return c.map(q).join(sep); }).join('\r\n') + '\r\n';
 }
 
 // ── Un seul événement : lien Google Agenda ───────────────────────────────
@@ -304,7 +310,7 @@ var API = {
   PERIODES: PERIODES, PERIODE_DEFAUT: PERIODE_DEFAUT, TEXTE_MAX: TEXTE_MAX,
   periode: periode, debutJour: debutJour, finJour: finJour, heure: heure,
   filtrerPeriode: filtrerPeriode, libelleDate: libelleDate, libellePeriode: libellePeriode, libellePerimetre: libellePerimetre,
-  message: message, ics: ics, csv: csv, lienGoogleAgenda: lienGoogleAgenda, nomFichier: nomFichier,
+  message: message, ics: ics, csv: csv, lignesTableau: lignesTableau, lienGoogleAgenda: lienGoogleAgenda, nomFichier: nomFichier,
   echapperIcs: echapperIcs, plierIcs: plierIcs, uid: uid,
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

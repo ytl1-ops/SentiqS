@@ -45,7 +45,7 @@ const sousDelai = (p, ms, quoi) => Promise.race([p, new Promise((_, ko) => setTi
   // Polices et icônes autorisées (rendu lisible des captures), rien d'autre.
   await page.route('**', r => {
     const u = r.request().url();
-    if (u.startsWith(base) || /fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net\/npm\/@tabler/.test(u)) return r.continue();
+    if (u.startsWith(base) || /fonts\.(googleapis|gstatic)\.com|cdn\.sheetjs\.com|cdn\.jsdelivr\.net\/npm\/@tabler/.test(u)) return r.continue();
     return r.abort();
   });
   await page.addInitScript(() => {
@@ -92,7 +92,7 @@ const sousDelai = (p, ms, quoi) => Promise.race([p, new Promise((_, ko) => setTi
     return { nom: dl.suggestedFilename(), texte: fs.readFileSync(p, 'utf8') };
   };
 
-  const ics = await telecharger('Calendrier (.ics)', 'agenda.ics');
+  const ics = await telecharger('Google Agenda / Outlook', 'agenda.ics');
   const nbEv = (ics.texte.match(/BEGIN:VEVENT/g) || []).length;
   verifie(/^SentiqS_Agenda_.*_90j_\d{4}-\d{2}-\d{2}\.ics$/.test(ics.nom), 'nom du fichier calendrier : ' + ics.nom);
   verifie(ics.texte.startsWith('BEGIN:VCALENDAR\r\n') && ics.texte.trim().endsWith('END:VCALENDAR'), 'fichier calendrier bien formé');
@@ -101,7 +101,16 @@ const sousDelai = (p, ms, quoi) => Promise.race([p, new Promise((_, ko) => setTi
   verifie(!/[^\r]\n/.test(ics.texte), 'fins de ligne CRLF partout');
   verifie(!/Traduction en cours/.test(ics.texte), 'aucun texte « Traduction en cours » dans le calendrier');
 
-  const csv = await telecharger('Tableau (.csv)', 'agenda.csv');
+  const xl = await (async () => {
+    if (!(await page.$('#shareMenuGlobal'))) { await page.click('#agPartagerBtn'); await page.waitForTimeout(300); }
+    await page.click('#shareMenuGlobal .share-fmt:has-text("Excel")');
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.click('#shareMenuGlobal .share-mi:has-text("Télécharger le fichier")')]);
+    const p = path.join(SORTIE, 'agenda.xlsx'); await dl.saveAs(p);
+    return { nom: dl.suggestedFilename(), octets: fs.readFileSync(p) };
+  })();
+  verifie(/^SentiqS_Agenda_.*\.xlsx$/.test(xl.nom) && xl.octets.slice(0, 2).toString() === 'PK' && xl.octets.length > 2000, 'classeur Excel : ' + xl.nom + ' (' + xl.octets.length + ' octets)');
+
+  const csv = await telecharger('CSV', 'agenda.csv');
   const lignes = csv.texte.replace(/^\uFEFF/, '').trim().split('\r\n');
   verifie(lignes[0].startsWith('"Début";"Fin";"Heure";"Pays"'), 'en-tête du tableau : ' + lignes[0].slice(0, 60));
   verifie(lignes.length - 1 === nbEv, 'le tableau a autant de lignes que le calendrier (' + (lignes.length - 1) + ')');
