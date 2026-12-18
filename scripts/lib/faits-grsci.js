@@ -17,6 +17,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const horsSurete = require('./hors-surete');
+const reglePresse = require('../../web/js/regle-presse.js');
 
 const RANG = { crit: 0, high: 1, mod: 2 };
 
@@ -65,13 +66,13 @@ function cumuler(racine, mois, parPays) {
         titre: nettoyerTitre(f.titre), url: f.url || null, source: f.source || null,
         niveau: f.niveau || null, cat: f.cat || null, publieMs: f.publieMs, langue: f.langue || null,
         cotation: f.cotation || null,
-        resume: f.resume ? nettoyerTitre(f.resume) : null, ville: f.ville || null,
-        img: f.img || null, video: f.video || null,
+        resume: f.resume ? reglePresse.extraitPresse(nettoyerTitre(f.resume)) : null, ville: f.ville || null,
+        video: f.video || null,
         // Traductions déjà faites par le job de traduction du cache (a.tr,
         // 19/11/2026) : versées avec le fait, elles rendent lisibles en
         // français les faits des 54 pays sans nouvel appel (25/11/2026).
         titreFr: f.titreFr ? nettoyerTitre(f.titreFr) : null,
-        resumeFr: f.resumeFr ? nettoyerTitre(f.resumeFr) : null,
+        resumeFr: f.resumeFr ? reglePresse.extraitPresse(nettoyerTitre(f.resumeFr)) : null,
       };
       if (!propre.titreFr) delete propre.titreFr;
       if (!propre.resumeFr) delete propre.resumeFr;
@@ -84,7 +85,7 @@ function cumuler(racine, mois, parPays) {
         ancien.cotation = meilleureCotation(ancien.cotation, propre.cotation);
         // Un chapô, une ville ou une image arrivés plus tard (aperçu de la
         // source chargé après coup) complètent l'entrée ; jamais ne l'effacent.
-        for (const k of ['resume', 'ville', 'img', 'video', 'langue', 'titreFr', 'resumeFr']) if (!ancien[k] && propre[k]) ancien[k] = propre[k];
+        for (const k of ['resume', 'ville', 'video', 'langue', 'titreFr', 'resumeFr']) if (!ancien[k] && propre[k]) ancien[k] = propre[k];
       } else {
         index.set(k, liste.length);
         liste.push(propre);
@@ -174,6 +175,10 @@ function retirerDoublonsEntrePays(c, prioritaire) {
 
 function ecrireCumul(racine, c) {
   fs.mkdirSync(racine, { recursive: true });
+  // Règle presse (18/12/2026, web/js/regle-presse.js) : le cumul est un
+  // fichier public ; il ne garde que titre, lien, média, date et un très
+  // court extrait, jamais une image ni un début d'article.
+  for (const cy of Object.keys(c.pays || {})) c.pays[cy] = (c.pays[cy] || []).map(reglePresse.faitConforme);
   fs.writeFileSync(cheminCumul(racine, c.mois), JSON.stringify(c) + '\n');
   return c;
 }

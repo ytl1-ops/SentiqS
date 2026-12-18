@@ -24,6 +24,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { nettoyerTitre } = require('./faits-grsci');
 const redaction = require('./redaction-grsci');
+const reglePresse = require('../../web/js/regle-presse.js');
 
 const ASSETS = path.join(__dirname, '..', 'assets', 'presentation-1');
 
@@ -407,9 +408,11 @@ function faitTexte(f) {
 // 650 depuis le 25/11/2026 (YORO : « donner plus de texte dans l'actu ») :
 // le début de l'article quand le job l'a lu, sinon le chapô du flux. Une fiche
 // trop longue pour une demi-page en prend une entière (paginerFiches).
-const FICHE_EXTRAIT_MAX = 650;
-// Second média d'un fait recoupé : ce qu'il ajoute, plus court.
-const FICHE_EXTRAIT2_MAX = 280;
+// Ramené à la règle presse le 18/12/2026 (web/js/regle-presse.js) : un très
+// court extrait du chapô publié dans le flux, jamais le début de l'article.
+const FICHE_EXTRAIT_MAX = reglePresse.EXTRAIT_PRESSE_MAX;
+// Second média d'un fait recoupé : même plafond.
+const FICHE_EXTRAIT2_MAX = reglePresse.EXTRAIT_PRESSE_MAX;
 function ficheTexte(f, faitsPays) {
   const r = redaction.rediger(f, '');
   const t = faitTexte(f);
@@ -420,7 +423,7 @@ function ficheTexte(f, faitsPays) {
   // Depuis le 19/11/2026, rediger() ne cite que des chapôs en français : plus
   // de marque de langue sur l'extrait.
   const marqueExtrait = '';
-  const coupe = (t, max) => (t.length > max ? t.slice(0, max).replace(/\s+\S*$/, '') + ' …' : t);
+  const coupe = (t, max) => reglePresse.extraitPresse(t, max);
   const extrait = e ? { source: e.source, langue: marqueExtrait, texte: coupe(e.texte, FICHE_EXTRAIT_MAX) } : null;
   const e2 = r.extraits[1] || null;
   return {

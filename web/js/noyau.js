@@ -67,19 +67,37 @@ function masquerTermesComposes(texte, terme) {
   for (const m of masques) t = t.split(m).join(' '.repeat(m.length));
   return t;
 }
-// Une expression par terme, compilée une fois (18/12/2026) : la recherche
-// des pays dans 1 400 titres en recompilait des centaines de milliers.
-const _reMatchMot = new Map();
+// Mot entier, sans expression régulière par terme (18/12/2026). Une
+// expression Unicode (\p{L}) coûte environ 2 ms à compiler, et classify()
+// touche plus d'un millier de termes : la première lecture d'un texte un peu
+// long figeait la page plusieurs secondes sur téléphone (Veille active
+// « bloquée »). On cherche le terme, puis on regarde les deux caractères qui
+// l'entourent avec UNE expression compilée une seule fois. Même règle
+// qu'avant : la casse est ignorée, et une lettre ou un chiffre collé au
+// terme l'empêche de compter.
+const _LETTRE_OU_CHIFFRE = /^[\p{L}\p{N}]$/u;
+function _carAvant(s, i) {
+  if (i <= 0) return '';
+  const c = s.charCodeAt(i - 1);
+  if (c >= 0xDC00 && c <= 0xDFFF && i >= 2) return s.slice(i - 2, i);
+  return s[i - 1];
+}
+function _carApres(s, i) {
+  if (i >= s.length) return '';
+  const cp = s.codePointAt(i);
+  return String.fromCodePoint(cp);
+}
 function matchMot(texte, terme) {
-  let re = _reMatchMot.get(terme);
-  if (re === undefined) {
-    const echappe = terme.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    try { re = new RegExp('(?:^|[^\\p{L}\\p{N}])' + echappe + '(?:$|[^\\p{L}\\p{N}])', 'iu'); } catch (_) { re = null; }
-    if (_reMatchMot.size > 20000) _reMatchMot.clear();
-    _reMatchMot.set(terme, re);
+  const t = String(masquerTermesComposes(String(texte == null ? '' : texte), terme)).toLowerCase();
+  const m = String(terme == null ? '' : terme).toLowerCase();
+  if (!m) return true;
+  let i = t.indexOf(m);
+  while (i !== -1) {
+    const av = _carAvant(t, i), ap = _carApres(t, i + m.length);
+    if ((!av || !_LETTRE_OU_CHIFFRE.test(av)) && (!ap || !_LETTRE_OU_CHIFFRE.test(ap))) return true;
+    i = t.indexOf(m, i + 1);
   }
-  if (!re) return texte.includes(terme); // repli si le terme contient un caractere problematique pour la regex
-  return re.test(masquerTermesComposes(texte, terme));
+  return false;
 }
 
 // Mémoire des calculs par titre (18/12/2026). Le repli des doublons d'un

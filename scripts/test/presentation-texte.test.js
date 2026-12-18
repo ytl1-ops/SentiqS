@@ -55,13 +55,18 @@ test('le job lit la page une fois, garde le texte et pose son og:image', async (
   assert.strictEqual(appels, 1); assert.strictEqual(g.extraits[0].long, 'Texte gardé.');
 });
 
-test('la fiche cite le début de l’article plutôt que le chapô, et le texte du cumul le porte', () => {
+test('règle presse : la fiche cite le chapô du flux (200 car. max), jamais le début de l’article', () => {
   const debut = ta.extraitArticle(PAGE, '');
-  const cumul = { mois: '2026-11', pays: { CI: [{ titre: 'Attaque d’un poste de gendarmerie à Kong', url: 'https://exemple.ci/a', source: 'Média', niveau: 'crit', cat: 'securite', publieMs: Date.parse('2026-11-03T10:00:00Z'), langue: 'fr', resume: 'Chapô court du flux, deux lignes à peine.', texte: debut }] } };
+  const chapo = 'Des hommes armés ont attaqué un poste de gendarmerie dans la nuit, selon des sources locales. Deux gendarmes ont été blessés et évacués vers le centre hospitalier régional de la ville voisine.';
+  const cumul = { mois: '2026-11', pays: { CI: [{ titre: 'Attaque d’un poste de gendarmerie à Kong', url: 'https://exemple.ci/a', source: 'Média', niveau: 'crit', cat: 'securite', publieMs: Date.parse('2026-11-03T10:00:00Z'), langue: 'fr', resume: chapo, texte: debut }] } };
   const f = faits.faitsDuMois(cumul, 'CI', "Côte d'Ivoire")[0];
   const r = redaction.rediger(f, '');
-  assert.ok(r.extraits[0].texte.startsWith('Des hommes armés'), r.extraits[0].texte);
-  assert.ok(r.extraits[0].texte.length > 300);
+  assert.ok(r.extraits.length >= 1, 'le chapô doit être cité');
+  assert.ok(r.extraits[0].texte.startsWith('Des hommes armés ont attaqué un poste'), r.extraits[0].texte);
+  for (const e of r.extraits) {
+    assert.ok(e.texte.length <= 200, e.texte.length + ' : ' + e.texte);
+    assert.ok(!e.texte.includes('gouverneur'), 'le début de l’article ne doit pas être cité');
+  }
 });
 
 test('un début d’article en anglais non traduit n’est pas cité', () => {

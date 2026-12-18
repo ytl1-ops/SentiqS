@@ -60,7 +60,7 @@
   var JOURS_DEFAUT = 7;
   var JOURS_MAX = 30;
   var TITRE_MAX = 300;
-  var EXTRAIT_MAX = 400;
+  var EXTRAIT_MAX = 200; // règle presse du 18/12/2026 (js/regle-presse.js)
   var URL_MAX = 800;
   var JOUR_MS = 86400000;
 
@@ -68,7 +68,8 @@
   // le 22/11/2026). Un moteur qui interdit l'accès n'est pas contourné : le
   // contourner par un relais est un arbitrage du propriétaire, pas du code.
   var MOTEURS = [
-    { id: 'bing', nom: 'Bing Actualités', etat: 'actif', note: '/news/search autorisé par robots.txt' },
+    { id: 'gdelt', nom: 'GDELT (données ouvertes)', etat: 'actif', note: 'usage commercial permis, avec citation' },
+    { id: 'bing', nom: 'Bing Actualités', etat: 'refuse', note: 'flux réservés à un usage personnel (retiré le 18/12/2026)' },
     { id: 'reliefweb', nom: 'ReliefWeb (OCHA)', etat: 'actif', note: 'API publique de l’ONU' },
     { id: 'google_news', nom: 'Google Actualités', etat: 'refuse', note: 'robots.txt : Disallow /rss/' },
     { id: 'duckduckgo', nom: 'DuckDuckGo', etat: 'refuse', note: 'robots.txt : Disallow /html et /lite' },

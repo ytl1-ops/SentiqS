@@ -35,51 +35,85 @@ const MAX_TENTATIVES = 2;
 const DELAI_RETRY_BASE_MS = 3000;
 const TIMEOUT_ROBOTS_MS = 5000;
 
-const robotsCache = new Map();      // domaine -> string[] de chemins Disallow (regles "User-agent: *")
+const robotsCache = new Map();      // domaine -> regles { permis, chemin } du groupe qui nous concerne
 const domaineDernierAppel = new Map(); // domaine -> timestamp du dernier fetch (throttle)
 
 function domaineDe(url) {
   try { return new URL(url).hostname; } catch (_) { return null; }
 }
 
-// robotsAutorise(url) : true si aucune regle "Disallow" (bloc User-agent: *)
-// de robots.txt ne couvre le chemin demande. Best-effort : un robots.txt
-// absent, injoignable ou illisible est traite comme "aucune restriction" —
-// conforme a la pratique standard (l'absence de robots.txt n'est jamais une
-// interdiction implicite).
+// robotsAutorise(url) : lecture de robots.txt selon la norme (RFC 9309).
+// Règle presse du 18/12/2026 (web/js/regle-presse.js) : robots.txt est la
+// façon lisible par machine dont un éditeur refuse la fouille de ses contenus
+// (directive UE 2019/790, art. 4). Il est donc suivi en entier :
+//   - le groupe qui nomme notre robot (« SentiqSBot ») s'il existe, sinon le
+//     groupe « * » ;
+//   - « Disallow: / » interdit tout le site (il était ignoré avant cette date) ;
+//   - « Allow » l'emporte quand sa règle est la plus longue, comme le prévoit
+//     la norme.
+// Un robots.txt absent, injoignable ou illisible reste traité comme « aucune
+// restriction » : l'absence de robots.txt n'est jamais une interdiction.
+const NOM_ROBOT = 'sentiqsbot';
+function reglesRobots(texte) {
+  const groupes = [];
+  let courant = null;
+  let dernierEtaitAgent = false;
+  String(texte || '').split(/\r?\n/).forEach((brute) => {
+    const ligne = brute.replace(/#.*$/, '').trim();
+    const m = /^([A-Za-z-]+)\s*:\s*(.*)$/.exec(ligne);
+    if (!m) return;
+    const cle = m[1].toLowerCase();
+    const val = m[2].trim();
+    if (cle === 'user-agent') {
+      if (!courant || !dernierEtaitAgent) { courant = { agents: [], regles: [] }; groupes.push(courant); }
+      courant.agents.push(val.toLowerCase());
+      dernierEtaitAgent = true;
+      return;
+    }
+    dernierEtaitAgent = false;
+    if (!courant) return;
+    if (cle === 'disallow' || cle === 'allow') courant.regles.push({ permis: cle === 'allow', chemin: val });
+  });
+  const pour = (nom) => groupes.filter((g) => g.agents.some((a) => a === nom || (nom !== '*' && a !== '*' && nom.includes(a))));
+  const dedies = pour(NOM_ROBOT);
+  const choisis = dedies.length ? dedies : groupes.filter((g) => g.agents.includes('*'));
+  return choisis.reduce((t, g) => t.concat(g.regles), []).filter((r) => r.chemin !== '');
+}
+function cheminPermis(regles, chemin) {
+  let meilleur = null;
+  for (const r of regles) {
+    const motif = r.chemin;
+    const ancre = motif.endsWith('$');
+    const corps = ancre ? motif.slice(0, -1) : motif;
+    const re = new RegExp('^' + corps.split('*').map((x) => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + (ancre ? '$' : ''));
+    if (!re.test(chemin)) continue;
+    if (!meilleur || motif.length > meilleur.chemin.length || (motif.length === meilleur.chemin.length && r.permis)) meilleur = r;
+  }
+  return !meilleur || meilleur.permis;
+}
 async function robotsAutorise(url) {
   const domaine = domaineDe(url);
   if (!domaine) return true;
   const cleCache = domaine + ':' + (new URL(url).port || '');
   if (!robotsCache.has(cleCache)) {
-    let disallow = [];
+    let regles = [];
     try {
       // Meme origine (protocole + hote + port) que l URL ciblee, jamais une
-      // origine differente devinee — indispensable en local/tests (http),
-      // et plus correct en general que de forcer https en dur.
+      // origine differente devinee — indispensable en local/tests (http).
       const origine = new URL(url).origin;
       const r = await fetch(origine + '/robots.txt', {
         headers: { 'User-Agent': USER_AGENT },
         signal: AbortSignal.timeout(TIMEOUT_ROBOTS_MS),
       });
-      if (r.ok) {
-        const texte = await r.text();
-        const blocs = texte.split(/\n(?=\s*User-agent\s*:)/i);
-        for (const bloc of blocs) {
-          if (/^\s*User-agent\s*:\s*\*/im.test(bloc)) {
-            const lignes = bloc.match(/^\s*Disallow\s*:\s*(.+)$/gim) || [];
-            disallow.push(...lignes.map(l => l.replace(/^\s*Disallow\s*:\s*/i, '').trim()).filter(Boolean));
-          }
-        }
-      }
+      if (r.ok) regles = reglesRobots(await r.text());
     } catch (_) { /* robots.txt absent/injoignable -> pas de restriction connue */ }
-    robotsCache.set(cleCache, disallow);
+    robotsCache.set(cleCache, regles);
   }
   const regles = robotsCache.get(cleCache);
   if (!regles.length) return true;
   let chemin;
-  try { chemin = new URL(url).pathname; } catch (_) { return true; }
-  return !regles.some(regle => regle === '/' ? false : chemin.startsWith(regle));
+  try { const u = new URL(url); chemin = u.pathname + u.search; } catch (_) { return true; }
+  return cheminPermis(regles, chemin);
 }
 
 // attendreQuota(url) : impose un ecart minimal entre deux requetes vers le
@@ -158,4 +192,4 @@ async function fetchRespectueux(url) {
   return { ok: false, raison: derniereErreur, tentatives: MAX_TENTATIVES };
 }
 
-module.exports = { fetchRespectueux, USER_AGENT, DELAI_MIN_PAR_DOMAINE_MS, DELAIS_PAR_DOMAINE_MS, TIMEOUT_MS, MAX_TENTATIVES, attendreQuota };
+module.exports = { fetchRespectueux, USER_AGENT, DELAI_MIN_PAR_DOMAINE_MS, DELAIS_PAR_DOMAINE_MS, TIMEOUT_MS, MAX_TENTATIVES, attendreQuota, robotsAutorise, reglesRobots, cheminPermis };

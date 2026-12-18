@@ -6103,3 +6103,34 @@ lui-même quand l'expression du titre disparaît. Garde : un sujet armé (armée
 texte garde le sens propre, comme l'exigeait `classification.test.js`
 (« L'armée malienne frappe fort contre les groupes armés » reste critique).
 `scripts/test/frappe-fort.test.js` (2, le premier vu échouer sur main).
+
+## Règle presse — 18/12/2026
+
+YORO : « Conforme la collecte au cadre juridique pour éviter toutes plaintes
+d'organe de presse. » Source unique : `web/js/regle-presse.js` (page et job).
+
+- **Ce qu'on reprend d'un article** : titre, média, date, lien, et au plus
+  **200 caractères** du chapô que le média publie dans son propre flux
+  (`extraitPresse`). Partout : écran (`EXTRAIT_MAX_CARACTERES`,
+  `RESUME_RAPPORT_MAX`), cache partagé, cumuls `faits-*.json`, Présentation 1,
+  rapports, Veille active. Base : droit voisin des éditeurs de presse
+  (directive 2019/790 art. 15, CPI L.211-3-1 et L.218-2), courte citation.
+- **Jamais** : lire la page d'un article (`LECTURE_PAGE_ARTICLE = false`, côté
+  job `lireDebuts` et côté page `resolveOGP` coupés), copier une photo d'un
+  média dans un document (`imagesDocumentsActives()` renvoie toujours false,
+  `photosGrsci.illustrer` coupé, `img` retiré du cumul par `faitConforme`).
+- L'écran garde l'image que le média publie **dans son flux**, chargée depuis
+  son adresse, avec crédit et lien.
+- **robots.txt** suivi en entier (RFC 9309, `fetch-respectueux.js`) :
+  « Disallow: / » compte, groupe SentiqSBot prioritaire sur « * ».
+- **Agent de recherche** : Bing News (usage non commercial) remplacé par
+  **GDELT** (données ouvertes, usage commercial permis avec citation).
+- **Retrait d'un média** : sous trois jours ouvrés, par
+  `node scripts/regle-presse.js --retirer DOMAINE` (retire ses faits des
+  cumuls et liste ses lignes SRCS). `node scripts/regle-presse.js` seul remet
+  les cumuls à la règle. Mentions légales : « Éditeurs de presse » et
+  « Signalement » ; CGU section 5.
+- Rapport d'octobre (Word, PDF, PowerPoint avec photos) retiré du dépôt,
+  `index.json` vide. Le rapport de novembre reste dans la release GitHub
+  `rapport-2026-11` tant que YORO n'a pas dit oui à sa suppression.
+- Tests : `scripts/test/regle-presse.test.js`.

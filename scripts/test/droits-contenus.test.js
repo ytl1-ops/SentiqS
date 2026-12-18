@@ -22,18 +22,11 @@ function bacReglages(stock = {}) {
   return ctx;
 }
 
-test('les images des sources ne vont pas dans un document par defaut', () => {
+test('les images des sources ne vont jamais dans un document (regle presse du 18/12/2026)', () => {
   const ctx = bacReglages();
-  assert.ok(ctx.REGLAGES_AFFICHAGE.documents, 'reglage « documents » absent');
-  assert.strictEqual(ctx.REGLAGES_AFFICHAGE.documents.defaut, 'non');
   assert.strictEqual(ctx.imagesDocumentsActives(), false);
-});
-
-test('choisir « oui » les autorise, « economiser les donnees » les coupe quand meme', () => {
-  assert.strictEqual(bacReglages({ sentinel_aff_documents: 'oui' }).imagesDocumentsActives(), true);
-  const ctx = bacReglages({ sentinel_aff_documents: 'oui', sentinel_aff_images: 'non' });
-  ctx.appliquerReglageAffichage('images', 'non');
-  assert.strictEqual(ctx.imagesDocumentsActives(), false);
+  // Meme un ancien choix « oui » garde dans le navigateur ne les rallume pas.
+  assert.strictEqual(bacReglages({ sentinel_aff_documents: 'oui' }).imagesDocumentsActives(), false);
 });
 
 test('chargerImagesRapport ne demande rien sans le choix explicite', () => {
@@ -41,16 +34,14 @@ test('chargerImagesRapport ne demande rien sans le choix explicite', () => {
   assert.match(src, /imagesDocumentsActives\(\)/);
 });
 
-test('le reglage est dans Parametres > Affichage, en francais et en anglais', () => {
+test('Parametres > Affichage ne propose plus d inclure les photos des sources', () => {
   const page = require('fs').readFileSync(require('path').join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
-  assert.match(page, /data-aff-documents="oui"/);
-  assert.match(page, /data-aff-documents="non"/);
-  assert.strictEqual((page.match(/aff_documents:'/g) || []).length, 2);
+  assert.doesNotMatch(page, /data-aff-documents="oui"/);
 });
 
 test('l extrait d un rapport est court et attribue', () => {
   const src = tranche('const RESUME_RAPPORT_MAX = ', ';');
-  assert.ok(Number(src.replace(/\D/g, '')) <= 400, 'extrait trop long : ' + src);
+  assert.ok(Number(src.replace(/\D/g, '')) <= 200, 'extrait trop long : ' + src);
   const det = tranche('function detailRapportActu(a) {', '// Images des sources dans les rapports');
   assert.match(det, /extrait cité|quoted excerpt/);
 });
