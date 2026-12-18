@@ -1,4 +1,5 @@
-// Louis, l'agent de veille (22/11/2026) — demande de YORO : « Insère une bulle
+// Louis, l'agent de veille (22/11/2026), renommé « Veille active » le 18/12/2026
+// à la demande de YORO (« veille active en remplacement de louis ») — demande de YORO : « Insère une bulle
 // chat pour l'IA, le nom de l'agent IA est Louis ». La bulle ouvre l'assistant
 // existant : réponses sourcées ou « introuvable », rien n'est généré.
 const test = require('node:test');
@@ -12,9 +13,9 @@ test('une bulle flottante ouvre l\'assistant, nommée Louis, traduisible et masq
   assert.ok(b, 'bulle absente du HTML');
   assert.match(b[0], /onclick="ouvrirAssistant\(\)"/);
   assert.match(b[0], /aria-haspopup="dialog"/);
-  assert.match(b[0], /aria-label="Discuter avec Louis/);
+  assert.match(b[0], /aria-label="Discuter avec Veille active/);
   assert.match(b[0], /data-i18n="louis_bulle"/);
-  assert.match(HTML, /louis_bulle:'Louis'[\s\S]*louis_bulle:'Louis'/, 'clé louis_bulle en FR et en EN');
+  assert.match(HTML, /louis_bulle:'Veille active'[\s\S]*louis_bulle:'Veille active'/, 'clé louis_bulle en FR et en EN');
   // Jamais sur l'écran de connexion, ni par-dessus une fenêtre, ni imprimée.
   assert.match(HTML, /body:has\(#authOverlay:not\(\.hidden\)\) \.louis-bulle,html\.as-ouvert \.louis-bulle,html\.fenetre-ouverte \.louis-bulle\{display:none\}/);
   assert.match(HTML, /@media print\{\.louis-bulle\{display:none !important\}\}/);
@@ -33,9 +34,9 @@ test('la règle mobile de la bulle est écrite pour l\'écran étroit ET le mode
 });
 
 test('la fenêtre s\'appelle Louis et dit « Louis cherche… » pendant une recherche', () => {
-  assert.match(HTML, /#asTitre'\)\.textContent = 'Louis';/);
-  assert.match(HTML, /Louis cherche dans la base…/);
-  assert.match(HTML, /attente: en \? 'Louis is searching…[^']*' : 'Louis cherche…/);
+  assert.match(HTML, /#asTitre'\)\.textContent = 'Veille active';/);
+  assert.match(HTML, /Veille active cherche dans la base…/);
+  assert.match(HTML, /attente: en \? 'Veille active is searching…[^']*' : 'Veille active cherche…/);
   assert.doesNotMatch(HTML, /'Assistant de veille'|'Monitoring assistant'/);
   // Version hors ligne : pas de recherche web proposée.
   const f = tranche('function _agentRendreWeb(e, i) {', 'function _agentRendreResultat(r) {');
@@ -67,28 +68,28 @@ test('la bulle compte les recherches en attente, puis annonce la réponse arriv�
   assert.strictEqual(els.louisEtat.textContent, '');
   attente.liste = [{ id: 'a' }, { id: 'b' }];
   ctx.majBulleLouis();
-  assert.strictEqual(els.louisEtat.textContent, 'Louis cherche…');
+  assert.strictEqual(els.louisEtat.textContent, 'Veille active cherche…');
   assert.strictEqual(els.louisPastille.textContent, '2');
   assert.ok(els.louisBulle.cls.has('cherche'));
   attente.liste = [{ id: 'b' }];
   ctx.majBulleLouis();
-  assert.strictEqual(els.louisEtat.textContent, 'Louis a répondu');
+  assert.strictEqual(els.louisEtat.textContent, 'Veille active a répondu');
   assert.strictEqual(els.louisPastille.textContent, '1');
-  assert.match(els.louisBulle.attrs['aria-label'], /Louis a répondu/);
+  assert.match(els.louisBulle.attrs['aria-label'], /Veille active a répondu/);
   // À l'ouverture, l'annonce est lue : elle s'efface.
   racine.add('as-ouvert');
   ctx.majBulleLouis();
-  assert.strictEqual(els.louisEtat.textContent, 'Louis cherche…');
+  assert.strictEqual(els.louisEtat.textContent, 'Veille active cherche…');
   ctx.LANG = 'en';
   attente.liste = [];
   ctx.majBulleLouis();
   assert.strictEqual(els.louisEtat.textContent, '');
-  assert.match(els.louisBulle.attrs['aria-label'], /^Chat with Louis/);
+  assert.match(els.louisBulle.attrs['aria-label'], /^Chat with Veille active/);
 });
 
 test('« Qui est Louis ? » reçoit la présentation de l\'agent, dans les deux langues', () => {
   const ctx = { maintenant: Date.parse('2026-11-22T12:00:00Z'), pays: [], fenetreMs: 36 * 3600000 };
-  for (const [question, lg, attendu] of [['Qui est Louis ?', 'fr', /Je suis Louis/], ['Who is Louis?', 'en', /I am Louis/]]) {
+  for (const [question, lg, attendu] of [['Qui est Louis ?', 'fr', /Je suis Veille active/], ['Who is Louis?', 'en', /I am Veille active/]]) {
     const i = A.interpreterQuestion(question, ctx);
     assert.strictEqual(i.faq, 'assistant', question);
     const r = A.composerReponse(i, {}, lg);

@@ -67,14 +67,45 @@ function masquerTermesComposes(texte, terme) {
   for (const m of masques) t = t.split(m).join(' '.repeat(m.length));
   return t;
 }
+// Une expression par terme, compilée une fois (18/12/2026) : la recherche
+// des pays dans 1 400 titres en recompilait des centaines de milliers.
+const _reMatchMot = new Map();
 function matchMot(texte, terme) {
-  const echappe = terme.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  try {
-    return new RegExp('(?:^|[^\\p{L}\\p{N}])' + echappe + '(?:$|[^\\p{L}\\p{N}])', 'iu').test(masquerTermesComposes(texte, terme));
-  } catch (_) {
-    return texte.includes(terme); // repli si le terme contient un caractere problematique pour la regex
+  let re = _reMatchMot.get(terme);
+  if (re === undefined) {
+    const echappe = terme.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try { re = new RegExp('(?:^|[^\\p{L}\\p{N}])' + echappe + '(?:$|[^\\p{L}\\p{N}])', 'iu'); } catch (_) { re = null; }
+    if (_reMatchMot.size > 20000) _reMatchMot.clear();
+    _reMatchMot.set(terme, re);
   }
+  if (!re) return texte.includes(terme); // repli si le terme contient un caractere problematique pour la regex
+  return re.test(masquerTermesComposes(texte, terme));
 }
+
+// Mémoire des calculs par titre (18/12/2026). Le repli des doublons d'un
+// document compare les titres deux à deux : 1 400 actus récentes, et chaque
+// paire refaisait le découpage des deux titres (minuscules, accents, mots,
+// racines, nombres). Mesure sur le cache du jour : 27 s de page figée à
+// chaque mise à jour des compteurs — les « plantages » vus par YORO. Les
+// résultats ne dépendent que du titre : on les garde, sans jamais les
+// modifier (les appelants ne font que les lire).
+const MEMO_TITRE_MAX = 50000;
+function _memoTitre(cache, titre, calcul) {
+  const k = titre == null ? '' : String(titre);
+  let v = cache.get(k);
+  if (v === undefined) {
+    if (cache.size >= MEMO_TITRE_MAX) cache.clear();
+    v = calcul(k);
+    cache.set(k, v);
+  }
+  return v;
+}
+const _cache_motsSignificatifs = new Map();
+const _cache_titreNormalise = new Map();
+const _cache_nombresDuTitre = new Map();
+const _cache_famillesEvenement = new Map();
+const _cache_racinesSignificatives = new Map();
+const _cache_expressionsCitees = new Map();
 
 // ── Mots significatifs et doublons ──────────────────────────────
 const MOTS_VIDES_DEDUP = new Set([
@@ -92,7 +123,8 @@ const MOTS_VIDES_DEDUP = new Set([
 // motsSignificatifs(titre) : tokens porteurs de sens d'un titre — accents
 // neutralises, mots vides retires, longueur > 4. Isolee et exportee pour
 // etre testable hors navigateur (voir scripts/test/dedup.test.js).
-function motsSignificatifs(titre) {
+function motsSignificatifs(titre) { return _memoTitre(_cache_motsSignificatifs, titre, _motsSignificatifs); }
+function _motsSignificatifs(titre) {
   return (titre || '')
     .toLowerCase()
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -109,7 +141,8 @@ function motsSignificatifs(titre) {
 const DEDUP_MIN_COMMUNS = 4;
 const DEDUP_MIN_RATIO   = 0.4;
 
-function titreNormalise(titre) {
+function titreNormalise(titre) { return _memoTitre(_cache_titreNormalise, titre, _titreNormalise); }
+function _titreNormalise(titre) {
   return (titre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').trim();
 }
@@ -152,7 +185,8 @@ const ANNEE_MAX = 2100;
 // Les nombres d'un titre, hors annees : « 25 morts », « 18 blesses ». Les
 // annees sont ecartees parce qu'elles ne designent pas un bilan, et « 2021 »
 // rapprocherait n'importe quel anniversaire de n'importe quel autre.
-function nombresDuTitre(titre) {
+function nombresDuTitre(titre) { return _memoTitre(_cache_nombresDuTitre, titre, _nombresDuTitre); }
+function _nombresDuTitre(titre) {
   const out = new Set();
   for (const m of String(titre || '').match(/\d+/g) || []) {
     const n = Number(m);
@@ -161,7 +195,8 @@ function nombresDuTitre(titre) {
   return out;
 }
 
-function famillesEvenement(titre) {
+function famillesEvenement(titre) { return _memoTitre(_cache_famillesEvenement, titre, _famillesEvenement); }
+function _famillesEvenement(titre) {
   const mots = new Set(titreNormalise(titre).split(' '));
   const out = new Set();
   FAMILLES_EVENEMENT.forEach((famille, i) => { if (famille.some(m => mots.has(m))) out.add(i); });
@@ -216,7 +251,8 @@ const DEDUP_RACINE_MIN = 4;
 const DEDUP_RACINE_RATIO = 2 / 3;
 const DEDUP_RACINE_COURT_MIN = 3;
 
-function racinesSignificatives(titre) {
+function racinesSignificatives(titre) { return _memoTitre(_cache_racinesSignificatives, titre, _racinesSignificatives); }
+function _racinesSignificatives(titre) {
   return new Set(motsSignificatifs(titre).map(m => m.slice(0, DEDUP_RACINE_LONGUEUR)));
 }
 
@@ -254,7 +290,8 @@ function memeFaitParRacines(a, b) {
 // même dépêche reprise par deux médias de deux pays.
 const DOC_DOUBLON_FENETRE_MS = 72 * 3600 * 1000;
 const RANG_GRAVITE_DOC = { crit: 0, high: 1, mod: 2, ok: 3 };
-function expressionsCitees(titre) {
+function expressionsCitees(titre) { return _memoTitre(_cache_expressionsCitees, titre, _expressionsCitees); }
+function _expressionsCitees(titre) {
   const out = new Set();
   const re = /[«“"]\s*([^«»“”"]{6,80}?)\s*[»”"]/g;
   let m;
@@ -1167,8 +1204,60 @@ function correspondProfil(article, profil) {
 // Navigateur : les noms deviennent globaux, exactement comme lorsqu'ils
 // etaient declares dans le script inline. Node : export CommonJS pour les
 // tests. Aucun appelant n'a eu a changer.
+// ── Sens marchands des mots d'atteinte (18/12/2026) ─────────────────────────
+// YORO, 18/12 : « Grave erreur dans les notes, pour enlèvement de cacao, l'IA a
+// conclu à risque d'enlèvements de personnes en mission. » Dans la filière
+// cacao, l'« enlèvement » des stocks est leur chargement chez le producteur
+// (« opération d'enlèvement des stocks résiduels », CNMA-CI, Lidopa, déc. 2026,
+// classé CRITIQUE et lu comme un rapt). Même chose pour les marchandises au
+// port, les ordures, le bétail volé (« rapt de bétail »), et « prendre en
+// otage » des usagers lors d'une grève.
+// Entrée : texte en minuscules SANS accents. Sortie : le même texte où ces
+// sens sont retirés. Un enlèvement de personnes (« enlèvement de quatre
+// enseignants », « planteur enlevé ») n'est jamais touché : quand le texte
+// nomme une personne, un agresseur ou une rançon, seules les locutions
+// marchandes explicites sont retirées.
+const _MARCHANDISES = '(?:stocks?|cacao|cafe|cafe-cacao|feves?|recoltes?|produits?(?:\\s+agricoles)?|marchandises?|cargaisons?|conteneurs?|containers?|colis|lots?|sacs?|tonnes?|tonnages?|noix(?:\\s+de\\s+cajou)?|cajou|anacarde|coton|hevea|caoutchouc|cereales?|riz|mais|sucre|engrais|intrants|carburants?|hydrocarbures?|minerais?|bois|grumes|sable|ordures(?:\\s+menageres)?|dechets|epaves?|vehicules?|engins|bagages?|vivres|dons|kits|quotas?|cotons?|graines|karite)';
+const _QUALIF = '(?:(?:un|une|les?|la)\\s+)?(?:(?:stocks?|residuels?|restants?|invendus?|derniers?|dernieres?|lots?|sacs?|tonnes?|kilos?|\\d[\\d\\s.,]*)\\s+(?:de\\s+|d\'|des\\s+)?){0,3}';
+// Locutions toujours marchandes, même à côté d'un nom de personne.
+const SENS_MARCHAND_RE = [
+  // « enlèvement des stocks (résiduels) de cacao », « enlèvement du café »
+  new RegExp('\\benlevements?\\s+(?:des|de\\s+la|du|de|d\')\\s*' + _QUALIF + _MARCHANDISES + '\\b', 'g'),
+  // « opération d'enlèvement », « bon d'enlèvement », « taux d'enlèvement »
+  /\b(?:operations?|campagnes?|taux|rythme|delais?|bons?|bordereaux?|frais|autorisations?|ordres?|programmes?|calendriers?|cheques?|paiements?|primes?|couts?|zones?|aires?|centres?)\s+d'enlevements?\b/g,
+  // « rapt / enlèvement de bétail » : un vol de bétail, pas un rapt
+  /\b(?:rapts?|enlevements?)\s+(?:de|du|des|d')\s*(?:betail|boeufs?|bovins?|vaches?|troupeaux?|animaux|moutons?|chevres?|chameaux?)\b/g,
+  // « prendre en otage les usagers / l'économie » (grève, blocage)
+  /\b(?:pri(?:s|se|ses)|prend(?:re|s|ent)?|prenant)\s+en\s+otages?\s+(?:les?\s+|la\s+|l'|des\s+|nos\s+)?(?:usagers?|consommateurs?|populations?|eleves?|etudiants?|parents?|patients?|malades?|clients?|voyageurs?|economie|filiere|secteur|pays|debat|institutions?|ecole|annee\s+scolaire)\b/g,
+];
+// « stocks enlevés », « 16 000 tonnes de riz enlevées » : seulement quand le
+// texte ne nomme ni personne ni agresseur (« un planteur de cacao enlevé »).
+const SENS_MARCHAND_PARTICIPE_RE = new RegExp('\\b' + _MARCHANDISES + '\\s+(?:[a-z-]+\\s+){0,3}?(?:deja\\s+|non\\s+|pas\\s+)?enleve(?:e|es|s)?\\b', 'g');
+const _VICTIME_OU_AUTEUR_RE = /\benlev\w*\s+(?:d'un|d'une|de\s+(?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|nombreux|\d+))\b|\b(?:personnes?|exportateurs?|operateurs?|directeurs?|responsables?|agents?|gerants?|proprietaires?|hommes?\s+d'affaires|dockers?|inconnus|individus\s+armes|individus?|enfants?|femmes?|hommes?|filles?|fillettes?|garcons?|eleves?|etudiants?|enseignants?|instituteurs?|pretres?|religieu\w*|pasteurs?|imams?|chefs?|notables?|maires?|elus?|deputes?|travailleurs?|ouvriers?|employes?|expatries?|ressortissants?|etrangers?|touristes?|humanitaires?|otages?|civils?|villageois|passagers?|voyageurs?|commercants?|transporteurs?|chauffeurs?|camionneurs?|planteurs?|producteurs?|paysans?|eleveurs?|bergers?|pecheurs?|militaires?|soldats?|policiers?|gendarmes?|journalistes?|medecins?|infirmi\w*|bebes?|nourrissons?|jeunes?|adolescent\w*|victimes?|rancons?|sequestr\w*|kidnapp\w*|abduct\w*|ravisseurs?|hommes\s+armes|bandits?|assaillants?|jihad\w*|djihad\w*|terror\w*|gunmen|rebelles?|milices?|libere\w*|disparu\w*|porte\w*\s+disparu\w*)\b/;
+const _MOT_ENLEVEMENT_RE = /\benlev\w*|\brapts?\b/g;
+const _CONTEXTE_MARCHAND_RE = new RegExp('\\b' + _MARCHANDISES + '\\b|\\bfiliere\\b|\\bcooperatives?\\b|\\bexportateurs?\\b|\\bconseil\\s+(?:du\\s+)?cafe|\\bccc\\b|\\bport(?:uaire)?\\b|\\bdouanes?\\b|\\bmagasins?\\b|\\bentrepots?\\b|\\bcampagne\\s+de\\s+commercialisation\\b');
+function neutraliserSensMarchand(t) {
+  let out = String(t || '').replace(/[\u2018\u2019\u02bc]/g, "'");
+  const avant = out;
+  for (const re of SENS_MARCHAND_RE) out = out.replace(re, ' ');
+  const personne = _VICTIME_OU_AUTEUR_RE.test(out);
+  if (!personne) out = out.replace(SENS_MARCHAND_PARTICIPE_RE, ' ');
+  // Reste un « enlèvement » sans personne ni agresseur nommé, dans un texte
+  // de filière ou de logistique : c'est la même opération, dite autrement
+  // (« Filière cacao / la Lidopa exige … l'opération … »).
+  _MOT_ENLEVEMENT_RE.lastIndex = 0;
+  if (!personne && _MOT_ENLEVEMENT_RE.test(out) && _CONTEXTE_MARCHAND_RE.test(avant)) {
+    out = out.replace(_MOT_ENLEVEMENT_RE, ' ');
+  }
+  _MOT_ENLEVEMENT_RE.lastIndex = 0;
+  return out;
+}
+// Vrai quand le texte (minuscules, sans accents) portait un sens marchand :
+// sert au rejeu du classement sur un cumul déjà versé (plafond).
+function aSensMarchand(t) { const s = String(t || '').replace(/[\u2018\u2019\u02bc]/g, "'"); return neutraliserSensMarchand(s) !== s; }
+
 const API = {
-  normaliserAccents, TERMES_AMBIGUS_MASQUES, masquerTermesComposes, matchMot,
+  normaliserAccents, neutraliserSensMarchand, aSensMarchand, SENS_MARCHAND_RE, TERMES_AMBIGUS_MASQUES, masquerTermesComposes, matchMot,
   MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons, memeFaitParRacines,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,

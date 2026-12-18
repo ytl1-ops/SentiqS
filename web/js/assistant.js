@@ -31,6 +31,9 @@
 'use strict';
 
 const noyau = (typeof module !== 'undefined' && module.exports) ? require('./noyau.js') : global;
+// Fiches « ce que le site dit de lui-même » (contacts, délais, horaires,
+// zones, méthode…) : web/js/veille-active-savoir.js, 18/12/2026.
+const savoir = (typeof module !== 'undefined' && module.exports) ? require('./veille-active-savoir.js') : global;
 
 function norm(t) {
   return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -352,7 +355,7 @@ const MOTS_VIDES = new Set(('quel quelle quels quelles est sont etait etaient ce
 
 // Salutations, remerciements, demande d'aide : une réponse courte, pas le
 // panorama des 54 pays (mesuré : « Bonjour » et « Merci » le recevaient).
-const SALUT_RE = /^(bonjour|bonsoir|salut|coucou|hello|hi|hey|good (morning|evening|afternoon)|merci|merci beaucoup|thanks|thank you|thx|ok|okay|d'accord|super|parfait|top|au revoir|bye|a bientot)( louis)?[ !.]*$/;
+const SALUT_RE = /^(bonjour|bonsoir|salut|coucou|hello|hi|hey|good (morning|evening|afternoon)|merci|merci beaucoup|thanks|thank you|thx|ok|okay|d'accord|super|parfait|top|au revoir|bye|a bientot)( louis| veille active)?[ !.]*$/;
 const AIDE_RE = /(^aide$|^help$|que (sais|peux)[- ]tu faire|qu'est-ce que tu (sais|peux) faire|what can you do|how can you help|comment (t'utiliser|te poser|poser une question)|exemples? de questions?)/;
 // Évolution des niveaux : « quels pays se dégradent ? », « ont changé de
 // niveau ? ». Avant, une liste figée des pays exposés, sans rapport.
@@ -404,7 +407,10 @@ function interpreterQuestion(question, ctx) {
   if (!pays.length && c.paysCourant && /(ici|ce pays|this country|le pays selectionne|mon pays|chez nous)/.test(qn)) pays.push(c.paysCourant);
   // Question sur l'outil : réponse immédiate. Un pays nommé l'emporte (sauf
   // pour le bulletin, qui se demande souvent « pour la Côte d'Ivoire »).
-  const faq = trouverFaq(qn);
+  // Une question sur le site (contact, délais, horaires, zones…) passe
+  // avant les autres réponses rapides : la fiche dit ce que le site affirme.
+  const fiche = (nommes === 0 && !regions.length && savoir.trouverFicheSite) ? savoir.trouverFicheSite(question) : null;
+  const faq = fiche ? { cle: 'site:' + fiche.cle } : trouverFaq(qn);
   if (faq && (nommes === 0 && !regions.length || faq.cle === 'bulletin')) intention = 'faq';
   else if (SALUT_RE.test(norm(question))) intention = 'salut';
   else if (AIDE_RE.test(norm(question))) intention = 'aide';
@@ -689,8 +695,8 @@ function composerReponse(interp, donnees, lang) {
     } else {
       blocs.push({ t: 'texte', texte: en ? 'No fact in the database mentions ' + guil(mots) + ' over ' + prLib + '.'
         : 'Aucun fait de la base ne mentionne ' + guil(mots) + ' sur ' + prLib + '.' });
-      blocs.push({ t: 'note', texte: en ? 'Check the spelling, or name a country or a town. Louis can also search the web for you (button below).'
-        : 'Vérifiez l\'orthographe, ou précisez un pays ou une ville. Louis peut aussi chercher sur le web (bouton ci-dessous).' });
+      blocs.push({ t: 'note', texte: en ? 'Check the spelling, or name a country or a town. Veille active can also search the web for you (button below).'
+        : 'Vérifiez l\'orthographe, ou précisez un pays ou une ville. Veille active peut aussi chercher sur le web (bouton ci-dessous).' });
     }
     return fin(blocs, sugg, d, lg, Object.assign({}, interp, { periode: prK }));
   }
@@ -893,7 +899,7 @@ function exemples(lg) {
 // code (voir CLAUDE.md) ; les chiffres (sources, fenêtre, forfaits) viennent
 // de la page, jamais d'ici.
 const FAQ = [
-  { cle: 'assistant', q: /(comment tu (fonctionnes?|marches?|reponds)|comment fonctionnes?[- ]tu|comment (marche|fonctionne) l'assistant|qui es[- ]tu|qui est louis|c'est qui louis|tu es qui|who is louis|who are you|d'ou viennent (tes|les) reponses|tu (inventes|hallucine)|hallucin|how do you work|what are you|where do your answers come)/ },
+  { cle: 'assistant', q: /(comment tu (fonctionnes?|marches?|reponds)|comment fonctionnes?[- ]tu|comment (marche|fonctionne) l'assistant|qui es[- ]tu|qui est louis|c'est qui louis|qui est veille active|c'est quoi veille active|tu es qui|who is louis|who are you|d'ou viennent (tes|les) reponses|tu (inventes|hallucine)|hallucin|how do you work|what are you|where do your answers come)/ },
   { cle: 'cotation', q: /(cotation|que veut dire (confirme|probable|non confirme)|c'est quoi (confirme|probable)|difference entre confirme|what does (confirmed|probable|unconfirmed) mean|\brating\b)/ },
   { cle: 'validation', q: /(validation analyste|valide analyste|qui valide|analyste|analyst)/ },
   { cle: 'niveau', q: /(comment (est )?(calcule|se calcule|fonctionne) (le|un) niveau|calcul du niveau|que (veut dire|signifie)nt? les (couleurs|niveaux)|les cinq niveaux|5 niveaux|how (is|are) (the )?(alert )?levels? (calculated|computed)|what do the colou?rs mean)/ },
@@ -912,6 +918,14 @@ function reponseFaq(cle, d, lg, interp) {
   const h = (d.couverture && d.couverture.fenetreH) || 36;
   const B = [];
   const t = (fr, enTxt) => B.push({ t: 'texte', texte: en ? enTxt : fr });
+  if (/^site:/.test(cle)) {
+    const f = (savoir.FICHES_SITE || []).find((x) => 'site:' + x.cle === cle);
+    if (!f) return B;
+    (en ? f.en : f.fr).forEach((x) => B.push({ t: 'texte', texte: x }));
+    if (f.lien === 'contact') B.push({ t: 'contact', texte: en ? 'Open the “Contact us” form' : 'Ouvrir le formulaire « Nous contacter »' });
+    else if (f.lien) B.push({ t: 'lien', texte: en ? 'Read the page on the site' : 'Lire la page du site', url: f.lien });
+    return B;
+  }
   if (cle === 'aide') {
     B.push({ t: 'liste', titre: en ? 'What you can ask me' : 'Ce que vous pouvez me demander', items: (en ? [
       'A country, a town or a region: “Situation in Mali”, “What is new in Bouaké?”, “Darfur”, “Central Africa”.',
@@ -931,7 +945,7 @@ function reponseFaq(cle, d, lg, interp) {
     t('Je ne réponds qu\'avec la base de SentiqS, et je le dis quand elle ne sait pas. Pour aller plus loin, je peux chercher sur le web chez les médias du registre.',
       'I only answer from the SentiqS database, and I say so when it does not know. To go further, I can search the web among the registry outlets.');
   } else if (cle === 'assistant') {
-    t('Je suis Louis, l\'agent de veille de SentiqS.', 'I am Louis, the SentiqS monitoring agent.');
+    t('Je suis Veille active, l\'agent de SentiqS : je réponds sur la situation des pays et sur le service lui-même (contacts, délais, horaires, zones, méthode, tarifs).', 'I am Veille active, the SentiqS agent: I answer about the situation in each country and about the service itself (contact, timeframes, hours, zones, method, prices).');
     t('Je comprends votre question (pays, ville, région, période, thème, nom d\'un groupe ou d\'une personnalité) avec des règles fixes, puis je rassemble ce que la base de SentiqS contient : niveaux calculés, faits collectés et leur cotation, incidents vérifiés, agenda. Je ne rédige rien et je ne cherche rien hors de l\'application : quand la base ne sait pas, je le dis.',
       'I read your question (country, town, region, period, theme, name of a group or a person) with fixed rules, then gather what the SentiqS database holds: computed levels, collected facts and their rating, verified incidents, agenda. I write nothing myself and search nothing outside the application: when the database does not know, I say so.');
     t('Un même fait rapporté par plusieurs médias n\'apparaît qu\'une fois, avec la liste de ses sources.', 'A fact reported by several outlets appears once, with the list of its sources.');
@@ -976,8 +990,8 @@ function reponseFaq(cle, d, lg, interp) {
     t('Un article compte comme actualité pendant ' + h + ' heures. Un pays sans actualité dans cette fenêtre est signalé « muet » : ce silence ne veut pas dire calme, c\'est un pays sur lequel l\'outil ne voit rien.',
       'An article counts as news for ' + h + ' hours. A country with no news in that window is flagged “silent”: silence does not mean calm, it is a country the tool cannot see.');
   } else if (cle === 'donnees') {
-    t('Votre compte sert à vous connecter et à appliquer votre forfait. Vous pouvez le supprimer vous-même depuis Paramètres, à tout moment et sans frais. Vos questions à Louis restent sur votre appareil, sauf une recherche sur le web que vous demandez : la question est alors transmise au serveur de SentiqS pour être cherchée.',
-      'Your account is used to sign in and apply your plan. You can delete it yourself from Settings, at any time and free of charge. Your questions to Louis stay on your device, except a web search you ask for: the question is then sent to the SentiqS server to be searched.');
+    t('Votre compte sert à vous connecter et à appliquer votre forfait. Vous pouvez le supprimer vous-même depuis Paramètres, à tout moment et sans frais. Vos questions à Veille active restent sur votre appareil, sauf une recherche sur le web que vous demandez : la question est alors transmise au serveur de SentiqS pour être cherchée.',
+      'Your account is used to sign in and apply your plan. You can delete it yourself from Settings, at any time and free of charge. Your questions to Veille active stay on your device, except a web search you ask for: the question is then sent to the SentiqS server to be searched.');
   } else if (cle === 'mobile') {
     t('Oui : l\'application s\'ouvre dans le navigateur d\'un ordinateur, d\'une tablette ou d\'un téléphone, avec une présentation adaptée à chaque écran.',
       'Yes: the application opens in the browser of a computer, tablet or phone, with a layout suited to each screen.');

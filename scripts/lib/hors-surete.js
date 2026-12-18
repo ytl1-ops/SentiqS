@@ -39,6 +39,20 @@ const LOCUTIONS_NEUTRES = [
   // « manifest » est dans la garde (manifestation de rue) : l'appel d'offres non.
   /manifestation d'interet/g,
 ];
+// « Opération d'enlèvement des stocks de cacao », « rapt de bétail » : la
+// règle du noyau, partagée avec classify() et les repères (18/12/2026).
+const _sensMarchand = (function () {
+  if (typeof neutraliserSensMarchand === 'function') return neutraliserSensMarchand;
+  try { return require('../../web/js/noyau.js').neutraliserSensMarchand; } catch (e) { return null; }
+})();
+
+// Compilations et avis signés : un florilège (« … : 5 infos à ne pas
+// manquer », souvent coupé en « 5 inf »), une revue de presse, même après un
+// préfixe (« Afrique: Revue de presse… »), une tribune « (Par Untel) ». Ils
+// ne relatent pas un fait : retirés même quand un de leurs titres dit
+// « mort » ou « condamné » (quatre florilèges Seneweb classés CRITIQUE dans
+// le cumul de décembre, audit du 18/12/2026).
+const COMPILATION_RE = /(?:^|[:\-–|]\s*)(?:revue de (?:la )?presse|la une des journaux|a la une de la presse)\b|\b\d+\s+inf(?:os?)?(?:\s+a\s+ne\s+pas(?:\s+\w+)?)?\s*(?:\.{3}|…)?\s*$|\b\d+\s+infos?\s+a\s+ne\s+pas\s+(?:manquer|rater)\b|\(\s*par\s+[^)]{3,60}\)\s*$/;
 
 // Vocabulaire d'atteinte : sa présence garde le fait, quel que soit le thème.
 const GARDE_RE = new RegExp([
@@ -82,11 +96,20 @@ const THEMES = {
 // rattaché par erreur (« Congo – Délits fauniques » dans la Côte d'Ivoire,
 // « patrouilles à Sydney après l'attaque de Bondi Beach » dans le Ghana).
 // Un Ghanéen tué dans le Bronx, lui, concerne le Ghana et reste.
-const AILLEURS_RE = /\b(sydney|australie|bondi|barcelone|madrid|espagne|italie|europeen(ne)?s?|etats-unis|bronx|new york|washington|ukraine|liban|israel|gaza|congo|rdc|kinshasa)\b/;
-const PEOPLE_ETRANGER_RE = /\b(kardashian|tupac|hollywood|premier league|nba|nfl|beyonce|taylor swift)\b/;
+const AILLEURS_RE = /\b(sydney|australie|bondi|barcelone|madrid|espagne|italie|europeen(ne)?s?|etats-unis|bronx|new york|washington|ukraine|liban|israel|gaza|congo|rdc|kinshasa|golan|cisjordanie|west bank|hamas|hezbollah|iran(ien(ne)?s?|ians?)?|teheran|tehran|nepal(ais|ese)?|syrie|yemen|irak|afghanistan|pakistan|marseille|londres)\b|^(world|monde|global)\s*:/;
+const PEOPLE_ETRANGER_RE = /\b(kardashian|tupac|hollywood|premier league|nba|nfl|beyonce|taylor swift|rihanna|drake|kanye|jay-z|diddy|chris brown|cardi b)\b/;
 const NATIONAL = {
   CI: /ivoir|abidjan/, BF: /burkin|faso|ouaga/, ML: /\bmali|bamako/, NE: /niger|niamey/, GH: /ghan|accra/,
   TG: /togo|lome/, BJ: /benin|cotonou/, GN: /guine|conakry/, LR: /liberi|monrovia/, SN: /senegal|dakar/,
+  // Ajoutés le 18/12/2026 (Golan rattaché au Soudan du Sud) : les pays dont
+  // les sources régionales ou onusiennes relaient le plus de dépêches d'ailleurs.
+  SS: /soudan du sud|south sudan|juba/, SD: /soudan|sudan|khartoum/, CD: /congo|rdc|kinshasa|goma|kivu/,
+  CF: /centrafri|bangui|central african/, NG: /niger|abuja|lagos/, CM: /camer|yaound|douala/,
+  TD: /tchad|chad|ndjamena|n'djamena/, SO: /somali|mogadis/, ET: /ethiop|addis/, KE: /kenya|nairobi/,
+  MZ: /mozambi|maputo|cabo delgado/, LY: /libye|libya|tripoli|benghazi/,
+  MA: /maroc|morocc|rabat|casablanca/, DZ: /alger|algeri/, TN: /tunisi/, EG: /egypt|caire|cairo/,
+  BI: /burundi|bujumbura|gitega/, RW: /rwand|kigali/, UG: /ougand|uganda|kampala/, MG: /madagas|antananarivo/,
+  GW: /bissau/, SL: /sierra leone|freetown/, GM: /gambi|banjul/, MR: /mauritani|nouakchott/,
 };
 
 
@@ -102,8 +125,10 @@ function themeHorsSurete(f, cy) {
   if (!titre) return null;
   const nat = NATIONAL[cy];
   if (nat && AILLEURS_RE.test(titre) && !nat.test(titre)) return 'autre_pays';
+  if (COMPILATION_RE.test(titre)) return 'presse_opinion';
   let t = titre;
   for (const re of LOCUTIONS_NEUTRES) t = t.replace(re, ' ');
+  if (_sensMarchand) t = _sensMarchand(t);
   // Vedettes étrangères et ligues hors d'Afrique : rien ne les rattache à la
   // sûreté du pays, même quand le titre dit « mort » (« L'avocat qui
   // défendait le meurtrier de Tupac Shakur retrouvé mort », rattaché au
