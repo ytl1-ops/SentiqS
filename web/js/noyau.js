@@ -722,6 +722,41 @@ function estRequeteGoogleNews(source) {
   return hote === 'news.google.com' && /^\/rss\/search/.test(chemin);
 }
 
+// ── Catégorie de fiabilité d'une source (18/12/2026) ──────────────────────
+// Demande de YORO : « faire comme les grands, à petite échelle », sans tout
+// vérifier lui-même. Chaque source reçoit une catégorie lisible :
+//   officielle : État, ONU, organisation régionale (adresse .gov/.gouv,
+//                un.org, reliefweb, ecowas, au.int… ou champ type explicite) ;
+//   agence     : agence de presse nationale ;
+//   media      : média reconnu (note 80 ou plus) ;
+//   autre      : le reste.
+// Une source officielle capable d'alerter confirme seule un fait ; sinon il
+// faut deux sources distinctes capables d'alerter (recoupeParSourcesAlerte).
+const CATEGORIES_SOURCE = { officielle: 'Source officielle', agence: 'Agence de presse nationale', media: 'Média reconnu', autre: 'Autre source' };
+const OFFICIELLE_RE = /(^|[./])(gov|gouv|gob|govt)\.|\.(gov|gouv)(\.[a-z]{2})?(\/|$)|(^|\.)(un\.org|reliefweb\.int|unocha\.org|who\.int|unhcr\.org|ecowas\.int|au\.int|sadc\.int|igad\.int|eeas\.europa\.eu|travel\.state\.gov|diplomatie\.gouv\.fr|gov\.uk)(\/|$)/i;
+const AGENCE_RE = /\b(agence\s+(ivoirienne|info|malienne|nig[ée]rienne|togolaise|s[ée]n[ée]galaise|mauritanienne|djiboutienne|burundaise|capverdienne|tchadienne|gabonaise|guin[ée]enne|congolaise|centrafricaine|b[ée]ninoise|de presse|d.information)|news agency|press agency|ag[eê]ncia de not[ií]cias|inforpress|stp-press|angop|lusa)\b/i;
+function hoteDe(u) {
+  const m = /^https?:\/\/([^/?#]+)/i.exec(String(u || ''));
+  return m ? m[1].toLowerCase().replace(/^www\./, '') : '';
+}
+function categorieSource(source) {
+  const s = source || {};
+  if (s.type && CATEGORIES_SOURCE[s.type]) return s.type;
+  const hotes = [hoteDe(s.url), hoteDe(s.rss)].filter(Boolean);
+  if (hotes.some(h => OFFICIELLE_RE.test(h + '/'))) return 'officielle';
+  if (AGENCE_RE.test(String(s.n || ''))) return 'agence';
+  if ((Number(s.score) || 0) >= 80) return 'media';
+  return 'autre';
+}
+// Confirmé sans analyste : deux sources distinctes capables d'alerter, ou une
+// source officielle capable d'alerter.
+function confirmeAutomatiquement(a, sourceDe, seuil) {
+  if (!a || typeof sourceDe !== 'function') return false;
+  if (recoupeParSourcesAlerte(a, sourceDe, seuil)) return true;
+  const src = sourceDe(a.primary);
+  return categorieSource(src) === 'officielle' && peutAlerter(src, seuil);
+}
+
 function peutAlerter(source, seuil) {
   if (!source) return false;
   if ((Number(source.score) || 0) < seuil) return false;
@@ -893,7 +928,9 @@ function cotationArticle(article, source, seuil, validation) {
     return { cle: cleV, libelle: COTATION_LIBELLES[cleV], grille: v.source + v.info };
   }
   const recoupe = estRecoupe(a);
-  const cle = recoupe ? 'confirme' : (peutAlerter(source, seuil) ? 'probable' : 'non_confirme');
+  // Une source officielle capable d'alerter confirme seule (18/12/2026).
+  const officielle = categorieSource(source) === 'officielle' && peutAlerter(source, seuil);
+  const cle = (recoupe || officielle) ? 'confirme' : (peutAlerter(source, seuil) ? 'probable' : 'non_confirme');
   return { cle, libelle: COTATION_LIBELLES[cle] };
 }
 
@@ -924,13 +961,21 @@ function trierPourValidation(arts, o) {
   const rangPays = (a) => (suivis.indexOf(a.cy) === 0 ? 0 : 1);
   const ordre = (x, y) => rangPays(x) - rangPays(y)
     || NIVEAUX_A_VALIDER[x.level] - NIVEAUX_A_VALIDER[y.level] || (y.pubDate || 0) - (x.pubDate || 0);
-  const r = { jugement: [], lot: [], ecartes: [] };
+  // 18/12/2026 — YORO ne peut pas tout vérifier : la file ne garde que le
+  // doute. Un fait confirmé par deux sources distinctes capables d'alerter,
+  // ou par une source officielle, passe seul (groupe auto). Un fait élevé à
+  // source unique reste affiché « non confirmé », sans demander d'analyste.
+  // Seul le critique douteux (une source, sources faibles) va au jugement.
+  const r = { jugement: [], lot: [], ecartes: [], auto: [] };
+  const sourceDeId = (id) => sourceDe({ primary: id });
   (arts || []).forEach((a) => {
     if (!a || a.flagged || !(a.level in NIVEAUX_A_VALIDER) || suivis.indexOf(a.cy) < 0) return;
     if (dejaValide(a) || !recent(a)) return;
     const recoupe = estRecoupe(a);
     const fiable = peutAlerter(sourceDe(a), seuil);
-    if (a.level === 'crit' || (a.level === 'high' && !recoupe)) r.jugement.push(a);
+    if ((a.level === 'crit' || a.level === 'high') && confirmeAutomatiquement(a, sourceDeId, seuil)) r.auto.push(a);
+    else if (a.level === 'crit') r.jugement.push(a);
+    else if (a.level === 'high' && !recoupe) r.ecartes.push({ article: a, motif: 'Élevé, une seule source : affiché « non confirmé »' });
     else if (recoupe && fiable) r.lot.push(a);
     else if (recoupe) r.jugement.push(a);
     else r.ecartes.push({ article: a, motif: 'Modéré, une seule source : cotation automatique conservée' });
@@ -984,7 +1029,7 @@ const API = {
   tendanceNiveaux,
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
-  angleMort, estRequeteGoogleNews, peutAlerter, typeSourcePays, couvertureMediatique,
+  angleMort, estRequeteGoogleNews, peutAlerter, CATEGORIES_SOURCE, categorieSource, confirmeAutomatiquement, typeSourcePays, couvertureMediatique,
   COTATION_LIBELLES, cotationArticle, estRecoupe, sourcesAlertantesDuFait, recoupeParSourcesAlerte,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,
   NIVEAUX_A_VALIDER, trierPourValidation, MOTS_FINANCE_RE, PROFILS_USAGE, correspondProfil,
