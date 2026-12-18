@@ -3017,6 +3017,8 @@ html.sans-images .art > .vact-vignette:not(.vact-video){display:none}
 .dl-toggle:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
 .dl-toolbar>.dl-toggle+.dl-toolbar-label{display:none}
 .dl-toolbar.dl-replie>*:not(.dl-toggle){display:none !important}
+/* Partage de l'agenda (18/12/2026) : reste visible quand la barre d'export est repliée. */
+.dl-toolbar.dl-replie>.dl-partage{display:inline-flex !important}
 .dl-toolbar.dl-replie{padding:2px 12px;border-bottom:0}
 .dl-toolbar.dl-replie .dl-toggle{min-height:24px}
 .proxy-bar{align-items:center;padding:6px 14px}
@@ -4580,7 +4582,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
         <button class="btn-dl btn-dl-word" onclick="exportWord(&#39;agenda&#39;)"><i class="ti ti-file-text"></i>Word</button>
         <button class="btn-dl btn-dl-excel" onclick="exportExcel(&#39;agenda&#39;)"><i class="ti ti-table"></i>Excel</button>
         <button class="btn-dl btn-dl-pdf" onclick="exportPDF(&#39;agenda&#39;)"><i class="ti ti-file-type-pdf"></i>PDF</button>
-        <button class="share-trigger" id="agPartagerBtn" onclick="toggleShareMenuAgenda(event)" title="Partager l'agenda affiché : message, fichier calendrier, tableau"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
+        <button class="share-trigger dl-partage" id="agPartagerBtn" onclick="toggleShareMenuAgenda(event)" title="Partager l'agenda affiché : message, fichier calendrier, tableau"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
         <div class="dl-sep"></div>
         <label class="idmod-inline" data-id-module-wrap="agenda"><span class="dl-toolbar-label"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="agenda" onchange="changerIdentiteModule(this)"></select></label>
         <div class="dl-sep"></div>

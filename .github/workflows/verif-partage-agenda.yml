@@ -9,7 +9,7 @@ on:
     paths: ['web/**', 'scripts/verifier-partage-agenda.js', '.github/workflows/verif-partage-agenda.yml']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verif:
@@ -25,9 +25,16 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Vérifie le partage
         run: node scripts/verifier-partage-agenda.js verif-partage-agenda
-      - uses: actions/upload-artifact@v4
+      - name: Pousse captures et fichiers sur une branche d'aperçu
         if: always()
-        with:
-          name: verif-partage-agenda
-          path: verif-partage-agenda/
-          retention-days: 7
+        run: |
+          set -e
+          [ -d verif-partage-agenda ] || exit 0
+          cd verif-partage-agenda
+          git init -q
+          git config user.name "verif-partage-agenda"
+          git config user.email "actions@github.com"
+          git checkout -q -b apercus
+          git add -A
+          git commit -qm "Vérification du partage de l'agenda (${{ github.sha }})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apercus:refs/heads/apercus/partage-agenda
