@@ -1204,8 +1204,60 @@ function correspondProfil(article, profil) {
 // Navigateur : les noms deviennent globaux, exactement comme lorsqu'ils
 // etaient declares dans le script inline. Node : export CommonJS pour les
 // tests. Aucun appelant n'a eu a changer.
+// ── Sens marchands des mots d'atteinte (18/12/2026) ─────────────────────────
+// YORO, 18/12 : « Grave erreur dans les notes, pour enlèvement de cacao, l'IA a
+// conclu à risque d'enlèvements de personnes en mission. » Dans la filière
+// cacao, l'« enlèvement » des stocks est leur chargement chez le producteur
+// (« opération d'enlèvement des stocks résiduels », CNMA-CI, Lidopa, déc. 2026,
+// classé CRITIQUE et lu comme un rapt). Même chose pour les marchandises au
+// port, les ordures, le bétail volé (« rapt de bétail »), et « prendre en
+// otage » des usagers lors d'une grève.
+// Entrée : texte en minuscules SANS accents. Sortie : le même texte où ces
+// sens sont retirés. Un enlèvement de personnes (« enlèvement de quatre
+// enseignants », « planteur enlevé ») n'est jamais touché : quand le texte
+// nomme une personne, un agresseur ou une rançon, seules les locutions
+// marchandes explicites sont retirées.
+const _MARCHANDISES = '(?:stocks?|cacao|cafe|cafe-cacao|feves?|recoltes?|produits?(?:\\s+agricoles)?|marchandises?|cargaisons?|conteneurs?|containers?|colis|lots?|sacs?|tonnes?|tonnages?|noix(?:\\s+de\\s+cajou)?|cajou|anacarde|coton|hevea|caoutchouc|cereales?|riz|mais|sucre|engrais|intrants|carburants?|hydrocarbures?|minerais?|bois|grumes|sable|ordures(?:\\s+menageres)?|dechets|epaves?|vehicules?|engins|bagages?|vivres|dons|kits|quotas?|cotons?|graines|karite)';
+const _QUALIF = '(?:(?:un|une|les?|la)\\s+)?(?:(?:stocks?|residuels?|restants?|invendus?|derniers?|dernieres?|lots?|sacs?|tonnes?|kilos?|\\d[\\d\\s.,]*)\\s+(?:de\\s+|d\'|des\\s+)?){0,3}';
+// Locutions toujours marchandes, même à côté d'un nom de personne.
+const SENS_MARCHAND_RE = [
+  // « enlèvement des stocks (résiduels) de cacao », « enlèvement du café »
+  new RegExp('\\benlevements?\\s+(?:des|de\\s+la|du|de|d\')\\s*' + _QUALIF + _MARCHANDISES + '\\b', 'g'),
+  // « opération d'enlèvement », « bon d'enlèvement », « taux d'enlèvement »
+  /\b(?:operations?|campagnes?|taux|rythme|delais?|bons?|bordereaux?|frais|autorisations?|ordres?|programmes?|calendriers?|cheques?|paiements?|primes?|couts?|zones?|aires?|centres?)\s+d'enlevements?\b/g,
+  // « rapt / enlèvement de bétail » : un vol de bétail, pas un rapt
+  /\b(?:rapts?|enlevements?)\s+(?:de|du|des|d')\s*(?:betail|boeufs?|bovins?|vaches?|troupeaux?|animaux|moutons?|chevres?|chameaux?)\b/g,
+  // « prendre en otage les usagers / l'économie » (grève, blocage)
+  /\b(?:pri(?:s|se|ses)|prend(?:re|s|ent)?|prenant)\s+en\s+otages?\s+(?:les?\s+|la\s+|l'|des\s+|nos\s+)?(?:usagers?|consommateurs?|populations?|eleves?|etudiants?|parents?|patients?|malades?|clients?|voyageurs?|economie|filiere|secteur|pays|debat|institutions?|ecole|annee\s+scolaire)\b/g,
+];
+// « stocks enlevés », « 16 000 tonnes de riz enlevées » : seulement quand le
+// texte ne nomme ni personne ni agresseur (« un planteur de cacao enlevé »).
+const SENS_MARCHAND_PARTICIPE_RE = new RegExp('\\b' + _MARCHANDISES + '\\s+(?:[a-z-]+\\s+){0,3}?(?:deja\\s+|non\\s+|pas\\s+)?enleve(?:e|es|s)?\\b', 'g');
+const _VICTIME_OU_AUTEUR_RE = /\benlev\w*\s+(?:d'un|d'une|de\s+(?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|nombreux|\d+))\b|\b(?:personnes?|exportateurs?|operateurs?|directeurs?|responsables?|agents?|gerants?|proprietaires?|hommes?\s+d'affaires|dockers?|inconnus|individus\s+armes|individus?|enfants?|femmes?|hommes?|filles?|fillettes?|garcons?|eleves?|etudiants?|enseignants?|instituteurs?|pretres?|religieu\w*|pasteurs?|imams?|chefs?|notables?|maires?|elus?|deputes?|travailleurs?|ouvriers?|employes?|expatries?|ressortissants?|etrangers?|touristes?|humanitaires?|otages?|civils?|villageois|passagers?|voyageurs?|commercants?|transporteurs?|chauffeurs?|camionneurs?|planteurs?|producteurs?|paysans?|eleveurs?|bergers?|pecheurs?|militaires?|soldats?|policiers?|gendarmes?|journalistes?|medecins?|infirmi\w*|bebes?|nourrissons?|jeunes?|adolescent\w*|victimes?|rancons?|sequestr\w*|kidnapp\w*|abduct\w*|ravisseurs?|hommes\s+armes|bandits?|assaillants?|jihad\w*|djihad\w*|terror\w*|gunmen|rebelles?|milices?|libere\w*|disparu\w*|porte\w*\s+disparu\w*)\b/;
+const _MOT_ENLEVEMENT_RE = /\benlev\w*|\brapts?\b/g;
+const _CONTEXTE_MARCHAND_RE = new RegExp('\\b' + _MARCHANDISES + '\\b|\\bfiliere\\b|\\bcooperatives?\\b|\\bexportateurs?\\b|\\bconseil\\s+(?:du\\s+)?cafe|\\bccc\\b|\\bport(?:uaire)?\\b|\\bdouanes?\\b|\\bmagasins?\\b|\\bentrepots?\\b|\\bcampagne\\s+de\\s+commercialisation\\b');
+function neutraliserSensMarchand(t) {
+  let out = String(t || '').replace(/[\u2018\u2019\u02bc]/g, "'");
+  const avant = out;
+  for (const re of SENS_MARCHAND_RE) out = out.replace(re, ' ');
+  const personne = _VICTIME_OU_AUTEUR_RE.test(out);
+  if (!personne) out = out.replace(SENS_MARCHAND_PARTICIPE_RE, ' ');
+  // Reste un « enlèvement » sans personne ni agresseur nommé, dans un texte
+  // de filière ou de logistique : c'est la même opération, dite autrement
+  // (« Filière cacao / la Lidopa exige … l'opération … »).
+  _MOT_ENLEVEMENT_RE.lastIndex = 0;
+  if (!personne && _MOT_ENLEVEMENT_RE.test(out) && _CONTEXTE_MARCHAND_RE.test(avant)) {
+    out = out.replace(_MOT_ENLEVEMENT_RE, ' ');
+  }
+  _MOT_ENLEVEMENT_RE.lastIndex = 0;
+  return out;
+}
+// Vrai quand le texte (minuscules, sans accents) portait un sens marchand :
+// sert au rejeu du classement sur un cumul déjà versé (plafond).
+function aSensMarchand(t) { const s = String(t || '').replace(/[\u2018\u2019\u02bc]/g, "'"); return neutraliserSensMarchand(s) !== s; }
+
 const API = {
-  normaliserAccents, TERMES_AMBIGUS_MASQUES, masquerTermesComposes, matchMot,
+  normaliserAccents, neutraliserSensMarchand, aSensMarchand, SENS_MARCHAND_RE, TERMES_AMBIGUS_MASQUES, masquerTermesComposes, matchMot,
   MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons, memeFaitParRacines,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,

@@ -9281,6 +9281,9 @@ const CK_CRIT = ['attaque','attentat','enlev',"enlevement",'massacre','explosion
   // Écartés après mesure sur le cumul d'octobre-novembre : « enlevées »
   // (« 16 000 tonnes de riz enlevées »), « mortes » (« 110 chèvres mortes »).
   'attaques','attaquee','attaquees','attaquent','attentats','enleves',
+  // Conjugaisons manquantes (« des hommes armés enlèvent un planteur ») : sûres
+  // depuis que neutraliserSensMarchand retire le sens marchand (18/12/2026).
+  'enlevent','enlevee','enlevees','enlevements','kidnappe','kidnappes','kidnapping',
   'massacres','massacree','massacrees','massacrent','meurtres','assassine','assassines',
   'assassinee','assassinees','assassinat','assassinats','embuscades','bombardements','otages',
   'fusillade','fusillades','decapite','decapites','egorge','egorges','egorgee','kamikaze',
@@ -9496,6 +9499,10 @@ function neutraliserExpressions(t) {
   // « mort » (audit du 12/12/2026).
   out = out.replace(/\b(menaces?)\s+de\s+mort\b/g, ' $1 ').replace(/\bdeath\s+threats?\b/g, ' menace ');
   for (const motif of SENS_ADMINISTRATIFS) out = out.replace(motif, ' ');
+  // « Enlèvement des stocks de cacao », « rapt de bétail », « prendre en
+  // otage les usagers » : un mot de rapt au sens marchand ou figuré n'est pas
+  // une personne enlevée (erreur signalée le 18/12/2026, voir noyau.js).
+  if (typeof neutraliserSensMarchand === 'function') out = neutraliserSensMarchand(out);
   for (const expr of EXPRESSIONS_NON_SECURITAIRES) {
     if (out.includes(expr)) out = out.split(expr).join(' ');
   }
@@ -9688,6 +9695,12 @@ const PAYS_HORS_AFRIQUE = [
   'palestiniens','palestinienne','palestiniennes','palestinians','israeliens','israéliens',
   'israelienne','israélienne','israeliennes','israéliennes','israelis','sioniste','sionistes',
   'hamas','hezbollah','cisjordanie','west bank','bande de gaza','gaza strip','faixa de gaza',
+  // Audit du 18/12/2026 : « World: … condolences for Nepalese peacekeepers
+  // killed in the Golan » (ReliefWeb) était rattaché au Soudan du Sud par le
+  // chapô, qui citait la mission de l'ONU à Juba. Gentilés anglais et lieux
+  // du Proche-Orient qui manquaient.
+  'golan','plateau du golan','golan heights','hauteurs du golan','nepalese','népalais','nepalais',
+  'iraniens','iranienne','iraniennes','iranians','teheran','tehran','syrians','lebanese','yemeni','houthis','houthi',
   // Les noms d'États et de villes des États-Unis ne sont pas tous ici :
   // « Florida » est aussi un quartier de Maurice, et le corps d'un article
   // mauricien sur un délit de fuite à Baie-du-Tombeau le citait (mesuré).
@@ -9960,6 +9973,12 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
   // O País). Audit du 12/12/2026 : « Gaza : quatre morts dans des
   // effondrements » (Tunisie) sortait CRITIQUE au pays de la source.
   if (!paysAfricainDansTitre && srcCy !== 'MZ' && matchMot(titreL, 'gaza')) {
+    return { cy: 'INT', confiant: true };
+  }
+  // « World: … », « Monde : … » : le préfixe des dépêches générales de
+  // ReliefWeb et d'AllAfrica. Sans pays africain dans le titre, le fait n'est
+  // pas celui du pays que cite le chapô (audit du 18/12/2026).
+  if (!paysAfricainDansTitre && /^\s*(world|monde|global|international)\s*:/.test(titreL)) {
     return { cy: 'INT', confiant: true };
   }
 
@@ -10583,7 +10602,13 @@ function trierAgenda(liste) {
 // Le motif s'applique au DEBUT du titre : « Chronique d'une attaque » au
 // milieu d'un titre n'est pas un format, c'est une figure de style.
 const FORMATS_EDITORIAUX_RE = /^(?:les?\s+|la\s+|l\s+|une?\s+)?(?:chroniques?|editorial|edito|tribune|billet|revue de presse|journal televise|journal de \d|jt\b|communique du conseil des ministres|conseil des ministres|compte[- ]rendu du conseil|meteo|horoscope|programme tv|sommaire)\b/;
-function estFormatEditorial(tTitre) { return FORMATS_EDITORIAUX_RE.test(tTitre.trim()); }
+// Les mêmes formats placés après un préfixe (« Afrique: Revue de presse… »),
+// les florilèges (« …: 5 infos à ne pas manquer », souvent coupés en « 5 inf »)
+// et les tribunes signées « (Par Untel) » : une compilation ou un avis, pas un
+// incident. Audit du 18/12/2026 : quatre florilèges Seneweb classés CRITIQUE
+// parce qu'un de leurs cinq titres parlait d'une affaire judiciaire.
+const FORMATS_COMPILATION_RE = /(?:^|[:\-–|]\s*)(?:revue de (?:la )?presse|la une des journaux|a la une de la presse)\b|\b\d+\s+inf(?:os?)?(?:\s+a\s+ne\s+pas(?:\s+\w+)?)?\s*(?:\.{3}|…)?\s*$|\b\d+\s+infos?\s+a\s+ne\s+pas\s+(?:manquer|rater)\b|\(\s*par\s+[^)]{3,60}\)\s*$/;
+function estFormatEditorial(tTitre) { const t = tTitre.trim(); return FORMATS_EDITORIAUX_RE.test(t) || FORMATS_COMPILATION_RE.test(t); }
 
 // SUITES JUDICIAIRES : une condamnation pour meurtre parle d'un meurtre, mais
 // le meurtre a eu lieu il y a des mois. Le titre commence par le verdict :
@@ -10887,7 +10912,7 @@ function classify(txt, src, titre) {
     ? neutraliserExpressions(normaliserAccents(titre.toLowerCase()))
     : tScan;
   const cat = categorieActu(tTitre, tScan, src.cat);
-  if (estFormatEditorial(tTitre)) return {lvl: 'ok', cat};
+  if (estFormatEditorial(tTitre)) return {lvl: 'ok', cat, plafond: 'format'};
 
   const critTitre = motsTouches(tTitre, CK_CRIT);
   const critCorps = motsTouches(tScan, CK_CRIT);
@@ -10918,6 +10943,10 @@ function classify(txt, src, titre) {
   // déjà versé (scripts/reclasser-cumul.js) n'applique au niveau que ces
   // règles-là, jamais l'écart dû à un chapô plus court que l'article.
   let plafond = null;
+  // Un mot de rapt lu au sens marchand (« opération d'enlèvement des stocks de
+  // cacao ») ne fait plus le niveau : il ne reste que ce que disent les autres
+  // mots. Le rejeu applique ce niveau au cumul versé.
+  if (typeof aSensMarchand === 'function' && aSensMarchand(normaliserAccents(((typeof titre === 'string' ? titre : '') + ' ' + t).toLowerCase()))) plafond = 'sens_marchand';
   if ((lvl === 'crit' || lvl === 'high') && estAttaqueAnimale(tTitre)) { lvl = 'mod'; plafond = 'animal'; }
   if (lvl !== 'ok' && estVieePratique(tTitre)) { lvl = 'ok'; plafond = 'vie_pratique'; }
 
@@ -28940,6 +28969,19 @@ async function noteFaits(c) {
       if (typeof S.faits.faitsNonTraduits === 'function') nonTraduits += S.faits.faitsNonTraduits(cumul, cy, nom, c.du, c.au);
     });
   } catch (e) { /* aucun cumul sur la période : le flux seul */ }
+  // Contrôle avant la note (18/12/2026) : le pays relu sur le titre (« World:
+  // … peacekeepers killed in the Golan » n'est pas un fait du Soudan du Sud),
+  // et les règles de classement du jour rejouées sur les faits versés avant
+  // elles (sens marchand d'« enlèvement », revues de presse, tribunes).
+  const RANGN = { crit: 4, high: 3, mod: 2, ok: 1 };
+  faits.forEach((f) => {
+    try {
+      const ou = _detecterPaysCoeur(f.titre || '', '', f.cy);
+      if (ou && ou.confiant && ou.cy && ou.cy !== f.cy) f.ecarte = 'pays';
+      const r = classify(String(f.titre || '') + ' ' + String(f.resume || ''), { cy: f.cy, cat: f.cat || 'securite' }, String(f.titre || ''));
+      if (r && r.plafond && (RANGN[r.lvl] || 0) < (RANGN[f.niveau] || 0)) { f.niveau = r.lvl; f.niveauRevu = true; }
+    } catch (e) { /* le fait reste tel quel */ }
+  });
   return { faits, nonTraduits };
 }
 function noteAgenda(c) {

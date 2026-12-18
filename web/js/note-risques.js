@@ -95,14 +95,55 @@
     });
   }
 
+  // CONTRÔLE AVANT AFFICHAGE (18/12/2026). Erreur relevée par YORO : une
+  // note sur la Côte d'Ivoire concluait au « risque d'enlèvement des
+  // personnels en mission » à partir d'une affaire de chèques de la filière
+  // cacao, parce que son chapô parlait de « l'enlèvement des stocks ». Une
+  // famille grave (attaque, enlèvement, coup de force, violences) n'est donc
+  // retenue que si le TITRE la porte : lue dans le seul chapô, elle ne peut
+  // pas faire une conclusion. Le chapô reste utile pour les familles sans
+  // gravité (naturel, frontière…).
+  function _enjeu(f) {
+    if (!Reperes) return { cle: 'categorie', texte: '' };
+    const complet = Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, resume: f.resume, cat: f.cat });
+    if (FAMILLES_GRAVES.indexOf(complet.cle) === -1) return complet;
+    const titreSeul = Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, cat: f.cat });
+    return titreSeul.cle === complet.cle ? complet : titreSeul;
+  }
   function familleDe(f) {
     if (f.famille) return f.famille;
-    if (!Reperes) return 'categorie';
-    return Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, resume: f.resume, cat: f.cat }).cle;
+    return _enjeu(f).cle;
   }
   function implicationDe(f) {
-    if (!Reperes) return '';
-    return Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, resume: f.resume, cat: f.cat }).texte;
+    if (f.famille === 'contexte' && Reperes && Reperes.CONTEXTE) return Reperes.CONTEXTE.texte;
+    return _enjeu(f).texte;
+  }
+
+  // Formats qui ne relatent pas un fait : revue de presse (même après un
+  // préfixe « Afrique: »), florilège « 5 infos à ne pas manquer » (souvent
+  // coupé en « 5 inf »), tribune signée « (Par Untel) », éditorial.
+  const FORMAT_RE = /^(?:revue de (?:la )?presse|editorial|edito|chronique|billet|tribune|lu pour vous)\b|(?:^|[:\-–|]\s*)revue de (?:la )?presse\b|\b\d+\s+inf(?:os?)?(?:\s+a\s+ne\s+pas(?:\s+\w+)?)?\s*(?:\.{3}|…)?\s*$|\(\s*par\s+[^)]{3,60}\)\s*$/;
+  // controler(faits) : ce que la note peut affirmer. Écarte les faits
+  // rattachés à un autre pays (f.ecarte, posé par la page) et les formats de
+  // presse ; ramène à « modéré » un fait critique ou élevé dont le titre ne
+  // décrit aucun événement (famille de contexte ou « autres faits ») ;
+  // range en contexte un fait d'attaque, d'enlèvement ou de coup de force
+  // qui n'est pas un incident sur le terrain (procès, mise en garde,
+  // commémoration). Rend des copies : le fait de la page n'est pas modifié.
+  function controler(faits) {
+    const garde = []; let ecartes = 0, revus = 0;
+    (faits || []).forEach((f) => {
+      if (!f) return;
+      const titre = sansAccents(f.titreLu || f.titre).replace(/[’‘`]/g, "'").trim();
+      if (f.ecarte || FORMAT_RE.test(titre) || FORMAT_RE.test(sansAccents(f.titre).trim())) { ecartes++; return; }
+      const g = Object.assign({}, f);
+      const fam = familleDe(g);
+      if (['coup', 'attaque', 'enlevement'].indexOf(fam) !== -1 && !estIncident(g)) { g.famille = 'contexte'; }
+      const famFin = g.famille || fam;
+      if ((RANG[g.niveau] || 0) >= 3 && (famFin === 'contexte' || famFin === 'categorie')) { g.niveau = 'mod'; g.niveauRevu = true; revus++; }
+      garde.push(g);
+    });
+    return { faits: garde, ecartes, revus };
   }
   function estIncident(f) {
     return !!(Reperes && typeof Reperes.compteDansNiveau === 'function' && Reperes.compteDansNiveau({ titre: f.titre, titreFr: f.titreLu, cat: f.cat }));
@@ -172,6 +213,8 @@
   //   libellePerimetre }
   function construire(faits, opts) {
     opts = opts || {};
+    const ctl = controler(faits);
+    faits = ctl.faits;
     const maintenant = opts.maintenantMs || Date.now();
     const debut = opts.debutMs || (faits.length ? Math.min.apply(null, faits.map((f) => f.ts || maintenant)) : maintenant);
     const fin = Math.min(opts.finMs || maintenant, maintenant);
@@ -197,14 +240,18 @@
       const l = parFam[k];
       const nc = l.filter((f) => RANG_COT[f.cotation] >= 3).length;
       const p = probabilite(l.length, nc, jours);
-      const im = impact(k, Math.max.apply(null, l.map((f) => RANG[f.niveau] || 0)));
+      let im = impact(k, Math.max.apply(null, l.map((f) => RANG[f.niveau] || 0)));
+      // Une famille grave sans aucun incident sur le terrain (grève sans
+      // trouble, trafic sans violence) ne peut pas porter un impact fort.
+      const soutenu = l.some(estIncident);
+      if (!soutenu && im.cle > 2) im = { cle: 2, nom: 'Moyen' };
       return {
         cle: k,
         nom: (FAMILLES[k] || FAMILLES.categorie).nom,
         scenario: (FAMILLES[k] || FAMILLES.categorie).scenario,
         probabilite: p.nom, impact: im.nom, score: p.cle * im.cle,
         effets: implicationDe(l[0]),
-        n: l.length, nConfirmes: nc,
+        n: l.length, nConfirmes: nc, soutenu,
         exemple: libelleFait(l[0]) + (l[0].ts ? ' (' + dateCourte(l[0].ts) + ')' : ''),
       };
     }).sort((a, b) => b.score - a.score || b.n - a.n);
@@ -225,7 +272,7 @@
     // égal, une famille grave passe devant, pour que le résumé et le tableau
     // disent la même chose.
     const tete = risques.length ? risques[0].score : 0;
-    const principal = risques.find((r) => r.score === tete && FAMILLES_GRAVES.includes(r.cle)) || risques[0] || null;
+    const principal = risques.find((r) => r.score === tete && FAMILLES_GRAVES.includes(r.cle) && r.soutenu) || risques[0] || null;
     const resume = [];
     if (tries.length) {
       resume.push('Du ' + dateLongue(debut) + ' au ' + dateLongue(fin) + ', SentiqS a relevé ' + pluriel(tries.length, 'fait')
@@ -271,7 +318,7 @@
     const reco = [];
     reco.push('Tenir une veille à trois niveaux (vigilance, renforcé, crise). Niveau proposé aujourd\'hui : ' + veille.nom.toLowerCase()
       + (pire ? ', d\'après le niveau ' + pire.libelle + ' de ' + pire.nom : '') + ' : ' + veille.texte + '.');
-    const declencheur = risques.filter((r) => ['coup', 'attaque', 'enlevement'].includes(r.cle))[0];
+    const declencheur = risques.filter((r) => ['coup', 'attaque', 'enlevement'].includes(r.cle) && r.soutenu)[0];
     reco.push('Passer au niveau supérieur dès qu\'un fait critique est confirmé' + (declencheur ? ' (en particulier : ' + declencheur.nom.toLowerCase() + ')' : '') + ', et non sur une rumeur.');
     reco.push('Distinguer rumeur et fait confirmé : ne déclencher une mesure lourde que sur un fait confirmé ou recoupé par plusieurs sources' + (nUnique ? ' (' + pluriel(nUnique, 'fait non confirmé', 'faits non confirmés') + ' dans cette note)' : '') + '.');
     risques.filter((r) => MESURES[r.cle]).slice(0, 4).forEach((r) => reco.push(MESURES[r.cle]));
@@ -311,7 +358,11 @@
       resume, risques, etat, signaux, recommandations: reco, marquants, agenda, sources,
       veille: veille.nom,
       noteProbabilite: (horsRisques ? pluriel(horsRisques, 'fait de contexte ou divers', 'faits de contexte ou divers') + ' ne sont pas classés comme risques. ' : '') + 'Probabilité estimée d\'après la fréquence des faits relevés sur la période et leur confirmation ; impact d\'après le fait le plus grave. Estimations non vérifiées, à valider par l\'analyste.',
-      methode: 'Note établie à partir des faits collectés par SentiqS dans les médias, agences et institutions suivis, filtrés selon les critères choisis. Implications, signaux et mesures : repères automatiques par type d\'événement, à valider par l\'analyste. Aucun texte n\'est produit par une intelligence artificielle.',
+      controle: { ecartes: ctl.ecartes, revus: ctl.revus },
+      methode: 'Note établie à partir des faits collectés par SentiqS dans les médias, agences et institutions suivis, filtrés selon les critères choisis. Contrôle automatique avant édition : un risque grave n\'est retenu que si le titre d\'un fait le décrit'
+        + (ctl.ecartes ? ' ; ' + pluriel(ctl.ecartes, 'fait écarté', 'faits écartés') + ' (autre pays, revue de presse ou tribune)' : '')
+        + (ctl.revus ? ' ; ' + pluriel(ctl.revus, 'niveau ramené', 'niveaux ramenés') + ' à modéré faute d\'événement décrit' : '')
+        + '. Implications, signaux et mesures : repères automatiques par type d\'événement, à valider par l\'analyste. Aucun texte n\'est produit par une intelligence artificielle.',
     };
   }
 
@@ -693,5 +744,5 @@
     return 'Note-risques-' + (s || 'surete') + '-' + new Date().toISOString().slice(0, 10) + '.' + ext;
   }
 
-  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, nomFichier, familleDe, probabilite };
+  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, nomFichier, familleDe, probabilite, controler };
 });

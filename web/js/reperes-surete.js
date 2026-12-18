@@ -66,7 +66,17 @@ const ENJEU_PAR_CATEGORIE = {
 // « s'attaque aux violences », « s'attaque au chômage » : le verbe au sens
 // figuré n'est pas une attaque armée (dépistage du VIH classé « violence
 // armée », relu le 24/11/2026).
+// « Opération d'enlèvement des stocks de cacao », « rapt de bétail » : le sens
+// marchand d'un mot de rapt n'est pas une personne enlevée (erreur relevée par
+// YORO le 18/12/2026 : une note concluait au « risque d'enlèvement des
+// personnels en mission » sur une affaire de chèques de la filière cacao).
+// La règle vit dans le noyau, partagée avec classify() et hors-surete.js.
+const _sensMarchand = (function () {
+  if (typeof neutraliserSensMarchand === 'function') return neutraliserSensMarchand;
+  try { return require('./noyau.js').neutraliserSensMarchand; } catch (e) { return null; }
+})();
 function sansFigure(t) {
+  if (_sensMarchand) t = _sensMarchand(t);
   // « loi de finances » est un budget, pas une évolution du cadre pénal.
   return t.replace(/\bloi de finances\w*( rectificative)?/g, ' budget ').replace(/\bs.attaqu\w*\s+(a|au|aux|a la|a l.)\s*(la |le |les |l.)?(violence|pauvrete|chomage|defi|probleme|corruption|maladie|vih|sida|paludisme|inegalite|cherte|vie chere|fleau|racine|question|dossier|contrainte)\w*/g, ' ');
 }
