@@ -133,3 +133,20 @@ test('les 54 pays : jour annoncé, « demain », week-end, ouverture du jour et 
   assert.strictEqual(d('Le concert a eu lieu samedi dernier à Lomé'), null);
   assert.strictEqual(d('Hoziana Choir to host end-of-year concert'), null, 'à venir sans date : on ne devine pas');
 });
+
+test('banc des 54 pays : les rendez-vous datés que la détection ignorait', () => {
+  const ctx = bac(
+    "function normaliserAccents(s){return String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}",
+    tranche('const EVENT_PLANIFIE_KW', '// ═══'),
+    tranche('const _MOTS_AGENDA_RE', '// ═══'),
+    'this.T = typeEvenementDetecte;'
+  );
+  const T = (x) => ctx.T(x, x);
+  assert.strictEqual(T('2027: Opposition Parties to Hold Joint Rally in Kano'), 'meeting');
+  assert.strictEqual(T('HoR session to be held next Monday and Tuesday (21-22 December) in Benghazi'), 'gouvernemental');
+  assert.strictEqual(T('Rodrigues : les élections régionales fixées au 7 février 2027'), 'election');
+  assert.strictEqual(T('American Rapper Rick Ross Set to Storm Freetown for First-Ever Sierra Leone Show'), 'concert');
+  assert.strictEqual(T('Cotonou accueillera les Journées africaines de l’intelligence économique'), 'colloque');
+  assert.strictEqual(T('Data shows inflation rising'), null);
+  assert.strictEqual(T('Stocks rally as oil rises'), null);
+});
