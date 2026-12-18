@@ -26,6 +26,11 @@ const serveur = http.createServer((req, res) => {
 const echecs = [];
 const verifie = (ok, msg) => { console.log((ok ? '✓ ' : '✗ ') + msg); if (!ok) echecs.push(msg); };
 
+// Garde-fou : une étape bloquée ne fait pas tourner le job sans fin.
+setTimeout(() => { console.error('✗ délai dépassé (4 min)'); process.exit(3); }, 240000).unref();
+const etape = m => console.log('· ' + m);
+const sousDelai = (p, ms, quoi) => Promise.race([p, new Promise((_, ko) => setTimeout(() => ko(new Error('délai dépassé : ' + quoi)), ms))]);
+
 (async () => {
   await new Promise(r => serveur.listen(PORT, r));
   const base = 'http://localhost:' + PORT;
@@ -34,6 +39,8 @@ const verifie = (ok, msg) => { console.log((ok ? '✓ ' : '✗ ') + msg); if (!o
   const page = await ctx.newPage();
   const erreurs = [];
   page.on('pageerror', e => erreurs.push(String(e && e.message || e)));
+  page.on('dialog', d => { console.log('· boîte de dialogue : ' + d.message().slice(0, 80)); d.dismiss().catch(() => {}); });
+  page.setDefaultTimeout(15000);
   // Polices et icônes autorisées (rendu lisible des captures), rien d'autre.
   await page.route('**', r => {
     const u = r.request().url();
@@ -44,20 +51,24 @@ const verifie = (ok, msg) => { console.log((ok ? '✓ ' : '✗ ') + msg); if (!o
     window.__ouverts = [];
     window.open = (u) => { window.__ouverts.push(String(u)); return null; };
   });
+  etape('chargement de la page');
   await page.goto(base + '/SentiqS_Web.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(3000);
-  await page.evaluate(() => {
+  etape('ouverture de l\'Agenda');
+  await sousDelai(page.evaluate(() => {
     document.querySelectorAll('#authOverlay, .intro-ov, [id^="intro"]').forEach(el => el.remove());
     const t = document.querySelector('.ntab[data-view=agenda]');
     if (typeof switchView === 'function') switchView('agenda', t);
-  });
+  }), 20000, 'ouverture de l\'Agenda');
   await page.waitForTimeout(4000);
-  await page.evaluate(() => typeof renderAgenda === 'function' && renderAgenda());
-  await page.waitForTimeout(2500);
+  etape('rendu de l\'Agenda');
+  await sousDelai(page.evaluate(() => { if (typeof renderAgenda === 'function') renderAgenda(); return true; }), 20000, 'renderAgenda');
+  await page.waitForTimeout(5000);
   const nb = await page.evaluate(() => (window._agendaAffiche && _agendaAffiche.liste.length) || 0);
   verifie(nb > 0, 'l\'Agenda affiche ' + nb + ' événement(s) et le partage les connaît');
   await page.screenshot({ path: path.join(SORTIE, '1-agenda.png') });
 
+  etape('menu Partager');
   // Menu Partager de la barre.
   await page.click('#agPartagerBtn');
   await page.waitForTimeout(400);
