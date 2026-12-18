@@ -41,7 +41,7 @@ test('une entrée saisie dont la date est passée est achevée, pas « urgente �
 test('un événement détecté prend la date écrite dans l’article, pas celle de sa parution', () => {
   const { agendaAJour } = monter();
   const pub = MAINTENANT - 6 * 3600000;
-  const [rabat, sansDate, passe] = agendaAJour([
+  const liste = agendaAJour([
     { id: 'a1', _detecteAuto: true, _ts: pub - 30 * 3600000, day: '26', month: 'Nov', year: '2026', hour: '09:00', status: 'acheve', cy: 'MA',
       title: 'Infirmiers et techniciens de santé : un rassemblement national prévu le 5 décembre à Rabat', desc: '' },
     { id: 'a2', _detecteAuto: true, _ts: pub, day: '27', month: 'Nov', year: '2026', hour: '07:00', status: 'planifie', cy: 'SN',
@@ -49,13 +49,15 @@ test('un événement détecté prend la date écrite dans l’article, pas celle
     { id: 'a3', _detecteAuto: true, _ts: pub, day: '27', month: 'Nov', year: '2026', hour: '07:00', status: 'urgent', cy: 'NE',
       title: 'Le Chef de l’Etat reçoit des délégations', desc: 'Le Général a accordé, mercredi 25 novembre 2026, une audience.' },
   ], MAINTENANT);
+  // 18/12/2026 (YORO : « des actus non programmées ») : sans date écrite, ou
+  // pour un fait fini avant la parution, l'article n'est pas un rendez-vous ;
+  // il reste au Flux et sort de l'agenda au lieu d'être daté de sa parution.
+  assert.deepStrictEqual(liste.map((e) => e.id), ['a1']);
+  const [rabat] = liste;
   assert.strictEqual(jour(rabat._ts), '2026-12-05');
   assert.strictEqual(rabat.day + rabat.month, '05Dec');
   assert.strictEqual(rabat.status, 'planifie', 'un événement à venir n’est jamais « achevé »');
   assert.strictEqual(rabat.hour, '', 'l’heure de parution n’est pas l’heure de l’événement');
-  assert.strictEqual(sansDate._ts, pub, 'sans date écrite, rien n’est deviné');
-  assert.strictEqual(passe.status, 'acheve');
-  assert.strictEqual(jour(passe._ts), '2026-11-25');
 });
 
 test('« urgent » ne vaut pas pour un événement dans plus de trois jours', () => {

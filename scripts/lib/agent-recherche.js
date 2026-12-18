@@ -487,7 +487,7 @@ const PAYS_FRANCOPHONES = new Set(['BJ', 'BF', 'BI', 'CM', 'CF', 'KM', 'CG', 'CD
 // toutes lettres, ou null. Partagée avec la page depuis le 27/11/2026
 // (web/js/calendrier-foules.js) : l'agenda détecté dans le Flux et celui de
 // l'agent lisent une date de la même façon.
-const { dateAnnoncee } = require('../../web/js/calendrier-foules.js');
+const { dateAnnoncee, annonceAgenda } = require('../../web/js/calendrier-foules.js');
 function requetesAgenda(cy, noms) {
   const n = noms && noms[cy];
   if (!n) return [];
@@ -574,7 +574,9 @@ async function collecterAgenda(cy, ctx) {
       const source = ctx.blanche.get(domaine);
       if (!source) { ecartes.hors_liste++; return; }
       if (!c.publieMs || c.publieMs < maintenant - 30 * 86400000) { ecartes.hors_periode++; return; }
-      const date = dateAnnoncee(c.titre + ' ' + c.extrait, c.publieMs);
+      // Même règle que la page (18/12/2026) : une date écrite, hors ligne de
+      // date de dépêche, pas un compte rendu, pas un rendez-vous à l'étranger.
+      const date = annonceAgenda(c.titre, c.extrait, c.publieMs);
       if (!date) { ecartes.sans_date++; return; }
       if (date.finMs < maintenant - 86400000 || date.debutMs > maintenant + 120 * 86400000) { ecartes.hors_periode++; return; }
       candidats.push(Object.assign({}, c, { domaine, source }, date));

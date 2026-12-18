@@ -386,6 +386,59 @@ function dateAnnoncee(texte, publieMs) {
   return null;
 }
 
+// ── Un événement d'agenda est PROGRAMMÉ, et il a lieu DANS le pays ─────────
+// Audit du 18/12/2026 (YORO : « l'agenda relate des actus non programmées qui
+// n'ont pas leur place dans l'agenda »). Sur le tableau de bord du soir, cinq
+// lignes d'agenda sur six étaient des articles : « Bizerte ouvre les portes de
+// son festival », « Diaspora Insurance Headlines … Awards », deux fois la
+// marque malgache Edenia « à la Foire de Noël » … de Paris. Un mot d'agenda
+// (festival, foire, awards) dans un titre ne fait pas un rendez-vous : sans
+// date écrite, l'article était daté du jour de sa PARUTION et passait pour un
+// événement du jour. Trois règles, communes à la page et à l'agent :
+//  1. une date écrite (titre, puis extrait, sans la ligne de date de dépêche) ;
+//  2. pas un compte rendu : un événement fini avant la parution est une actu ;
+//  3. pas à l'étranger : l'agenda dit où la foule se forme dans le pays.
+// Ce qui échoue reste au Flux, comme toute actu : rien ne se perd.
+const MOIS_COURTS = 'janv|fevr?|mars|avr|mai|juin|juil|aout|sept?|oct|nov|dec|jan|feb|mar|apr|may|jun|jul|aug|sep';
+// « Lomé, 18 déc. (ATOP) - », « Dakar, le 18 décembre 2026 — » : la date de
+// la dépêche, pas celle d'un événement.
+const DATELINE_RE = new RegExp('^\\s*(?:\\[[^\\]]{1,60}\\]\\s*)?[a-z\'’ .-]{2,40},?\\s+(?:le\\s+)?(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\s+)?\\d{1,2}(?:er)?\\s+(?:' + Object.keys(MOIS_TEXTE).join('|') + '|' + MOIS_COURTS + ')\\.?(?:\\s+20\\d\\d)?\\s*(?:\\([^)]{1,30}\\)\\s*)?(?:[-–—:/]|\\()');
+function sansDateline(texte) {
+  const t = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const m = DATELINE_RE.exec(t);
+  return m ? t.slice(m[0].length) : t;
+}
+// Pas de « Porto » (Porto-Novo), « Canton » (chef de canton), « Nice » (a nice
+// day) : homonymes africains ou mots courants.
+const VILLES_ETRANGERES = ['paris', 'lyon', 'marseille', 'bordeaux', 'toulouse', 'lille', 'strasbourg', 'nantes',
+  'bruxelles', 'brussels', 'liege', 'geneve', 'geneva', 'lausanne', 'zurich', 'londres', 'london', 'manchester', 'birmingham',
+  'madrid', 'barcelone', 'barcelona', 'lisbonne', 'lisboa', 'lisbon', 'rome', 'milan', 'turin', 'berlin',
+  'francfort', 'frankfurt', 'munich', 'amsterdam', 'la haye', 'the hague', 'vienne', 'vienna', 'moscou', 'moscow',
+  'saint-petersbourg', 'istanbul', 'ankara', 'dubai', 'dubaï', 'abou dhabi', 'abu dhabi', 'doha', 'riyad', 'riyadh',
+  'djeddah', 'jeddah', 'pekin', 'beijing', 'shanghai', 'guangzhou', 'hong kong', 'tokyo', 'seoul', 'new delhi',
+  'mumbai', 'new york', 'washington', 'montreal', 'ottawa', 'toronto', 'quebec', 'atlanta', 'houston', 'chicago',
+  'los angeles', 'miami', 'brasilia', 'sao paulo', 'rio de janeiro', 'sydney', 'melbourne'];
+const PAYS_ETRANGERS = ['france', 'belgique', 'suisse', 'espagne', 'portugal', 'italie', 'allemagne', 'royaume-uni',
+  'angleterre', 'canada', 'chine', 'russie', 'turquie', 'japon', 'inde', 'qatar', 'bresil', 'etats-unis', 'europe',
+  'the uk', 'the united kingdom', 'the united states', 'the us', 'the usa', 'china', 'russia', 'turkey',
+  'japan', 'india', 'brazil', 'germany', 'spain', 'italy', 'belgium', 'switzerland'];
+const LIEU_ETRANGER_RE = new RegExp('(?:^|[^a-z])(?:(?:a|in|at|em|na|no)\\s+(?:' + VILLES_ETRANGERES.join('|')
+  + ')|(?:en|au|aux|in|em|na|no)\\s+(?:' + PAYS_ETRANGERS.join('|') + '))(?![a-z])');
+function lieuEtranger(texte) {
+  const t = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'");
+  return LIEU_ETRANGER_RE.test(t);
+}
+// annonceAgenda(titre, extrait, publieMs) : { debutMs, finMs } si l'article
+// annonce un événement programmé dans le pays, sinon null.
+function annonceAgenda(titre, extrait, publieMs) {
+  const pub = publieMs || Date.now();
+  if (lieuEtranger(String(titre || '') + ' ' + String(extrait || ''))) return null;
+  const d = dateAnnoncee(titre, pub) || dateAnnoncee(sansDateline(extrait), pub);
+  if (!d) return null;
+  if (d.finMs < Math.floor(pub / JOUR) * JOUR) return null;
+  return d;
+}
+
 /**
  * statutParDate(debutMs, finMs, maintenant, statut) : le statut d'un
  * événement daté suit sa date. Audit du 27/11/2026 : le sommet de la CEDEAO
@@ -403,7 +456,7 @@ function statutParDate(debutMs, finMs, maintenant, statut) {
   return (statut === 'acheve' || statut === 'en-cours' || !statut) ? 'planifie' : statut;
 }
 
-const API = { evenementsCalendrier, feriesVersAgenda, fusionnerCalendrier, titreFerie, familleFerie, dateAnnoncee, statutParDate, paques, hegire, PAYS_FETES_MUSULMANES };
+const API = { evenementsCalendrier, feriesVersAgenda, fusionnerCalendrier, titreFerie, familleFerie, dateAnnoncee, annonceAgenda, lieuEtranger, sansDateline, statutParDate, paques, hegire, PAYS_FETES_MUSULMANES };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else global.SentiqCalendrier = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

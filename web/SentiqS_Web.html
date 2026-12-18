@@ -9077,7 +9077,7 @@ function rehydrateArticles(arts, opts) {
         // s'appliquerait qu'aux articles collectés après lui.
         if (typeof typeEvenementDetecte === 'function') {
           const typeAg = typeEvenementDetecte(texteClass, a.title || '');
-          a._estAgenda = typeAg !== null; a._agendaType = typeAg;
+          a._estAgenda = typeAg !== null && estAnnonceAgenda(a.title, a.analysis, a.pubDate); a._agendaType = typeAg;
         }
         if (_sig) a._rv = _sig;
       }
@@ -9257,7 +9257,7 @@ function parseJSON(d, src) {
       _srcBadge: badge, _isSocial: false, _srcCy: src.cy,
       _srcRssMethod: src.rss_method || null, _srcRssUrl: src.rss || '',
       _media: _mediaJSON,
-      _estAgenda: agendaType !== null, _agendaType: agendaType,
+      _estAgenda: agendaType !== null && estAnnonceAgenda(title, desc, pubTs), _agendaType: agendaType,
       _cyConfiance: cyConfiant ? 'detecte' : 'repli_source',
       _rv: signatureCode(),
     };
@@ -10451,6 +10451,15 @@ function typeEvenementDetecte(texte, titre) {
 }
 function estEvenementPlanifie(texte) {
   return typeEvenementDetecte(texte) !== null;
+}
+// estAnnonceAgenda(titre, texte, pubMs) : l'article ANNONCE-t-il un rendez-vous
+// daté, dans le pays ? (18/12/2026, YORO : « l'agenda relate des actus non
+// programmées ».) Un mot d'agenda ne suffit plus : sans date écrite, pour un
+// événement déjà fini à la parution ou tenu à l'étranger, l'article reste une
+// actu du Flux. Règle partagée avec l'agent : SentiqCalendrier.annonceAgenda.
+function estAnnonceAgenda(titre, texte, pubMs) {
+  if (typeof SentiqCalendrier === 'undefined' || !SentiqCalendrier.annonceAgenda) return true;
+  return !!SentiqCalendrier.annonceAgenda(titre || '', texte || '', pubMs || Date.now());
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -12633,7 +12642,7 @@ function parseRSS(xml, src) {
       _srcBadge:badge, _isSocial:false, _srcCy:src.cy,
       _srcRssMethod: src.rss_method || null, _srcRssUrl: src.rss || '',
       _media,
-      _estAgenda: agendaType !== null, _agendaType: agendaType,
+      _estAgenda: agendaType !== null && estAnnonceAgenda(title, desc, pubTs), _agendaType: agendaType,
       _cyConfiance: cyConfiant ? 'detecte' : 'repli_source',
       _rv: signatureCode(),
     });
@@ -16288,13 +16297,20 @@ function agendaAJour(liste, maintenant) {
     if (e0._calendrier) return e0;
     const e = Object.assign({}, e0);
     if (e._agent) {
+      // Un rendez-vous tenu à l'étranger ne fait pas de foule dans le pays.
+      if (C.lieuEtranger && C.lieuEtranger((e.title || '') + ' ' + (e.desc || ''))) { e._horsAgenda = true; return e; }
       e.status = C.statutParDate(e._ts, e._finMs || e._ts, now, 'planifie');
       return e;
     }
     if (e._detecteAuto) {
       const pub = _agendaTs(e);
-      const d = C.dateAnnoncee(e.title, pub) || C.dateAnnoncee(e.desc, pub);
-      if (!d) return e;
+      // 18/12/2026 : une entrée détectée sans rendez-vous daté dans le pays
+      // (même règle que la détection, voir estAnnonceAgenda) sort de
+      // l'agenda. Elle était datée du jour de parution et passait pour un
+      // événement du jour ; les lignes déjà partagées sont relues ici.
+      const d = C.annonceAgenda ? C.annonceAgenda(e.title, e.desc, pub)
+        : (C.dateAnnoncee(e.title, pub) || C.dateAnnoncee(e.desc, pub));
+      if (!d) { e._horsAgenda = !!C.annonceAgenda; return e; }
       const dd = new Date(d.debutMs);
       Object.assign(e, {
         _publieMs: pub, _ts: d.debutMs, _finMs: d.finMs, _dateAnnoncee: true, hour: '',
@@ -16324,6 +16340,7 @@ function agendaAJour(liste, maintenant) {
   const vus = new Set();
   return out.filter(e => {
     if (e._calendrier || e._ferie) return true;
+    if (e._horsAgenda) return false;
     if (estIncidentAgenda(e.title)) return false;
     if (!e._detecteAuto) return true;
     const cles = [e.surl ? 'u|' + e.surl : null, 't|' + resolveAgendaCy(e.cy) + '|' + titreNormalise(e.title || '')].filter(Boolean);
