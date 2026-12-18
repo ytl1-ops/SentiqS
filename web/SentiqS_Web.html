@@ -10213,7 +10213,7 @@ const EVENT_RASSEMBLEMENT_RE = {
   religieux: /\b(magal|gamou|maouloud|mawlid|ziarra|ziara|pelerinage|(fete|veille) de (la )?(tabaski|korite|noel|paques)|aid el[- ](kebir|fitr|adha)|toussaint|croisade|veillee de priere|messe|camp biblique|retraite spirituelle|pilgrimage|crusade|prayer (rally|meeting|vigil)|missa|romaria)\b/,
   ceremonie: /\b(ceremonie|commemoration|celebration|celebree?s?|fete (nationale|de l'independance|de la|du|des)|anniversaire de l'independance|defile|parade|carnaval|funerailles|obseques|inhumation|journee nationale|semaine nationale|ceremonie d'investiture|investiture du president|inauguration|ceremony|state funeral|funeral|independence day|cerimonia|desfile)\b/,
   meeting:   /\b((un|le|du|au|grand|son) meeting|meeting (de|du|des|politique|geant)|rassemblement|caravane|tournee (politique|de mobilisation)|(political|campaign|presidential|mega) rally|campaign event|comicio|(launch(es)?|kicks? off|to launch|lance|lancement de) ((sa |his |its |their )(\d{4} )?(re-?election |presidential |electoral )?campa(ign|gne)|(\d{4} |re-?election |presidential |electoral )campaign|la campagne (electorale|presidentielle)))\b/,
-  concert:   /\b((le|un|grand|son) bal|bal (populaire|masque|poussiere|de fin d'annee)|spectacle|gala|one man show|jazz|live band|theatre(?! des operations)|showcase|soiree (culturelle|artistique|de gala)|nuit (du|de la|des) (rire|humour|musique|slam|jazz)|live show|espetaculo|fete de la musique|en concert|tournee (de concerts|musicale)|music festival|concert tour)\b/,
+  concert:   /\b((le|un|grand|son) bal|bal (populaire|masque|poussiere|de fin d'annee)|spectacle|gala|one man show|jazz|live band|theatre(?! des operations?)|showcase|soiree (culturelle|artistique|de gala)|nuit (du|de la|des) (rire|humour|musique|slam|jazz)|live show|espetaculo|fete de la musique|en concert|tournee (de concerts|musicale)|music festival|concert tour)\b/,
   // Élargissement du 14/11/2026 (YORO : « collecte le max d'actu à insérer
   // dans l'agenda, pas celles en lien avec les événements sûreté ») : salons,
   // expositions, concours, conférences et visites officielles, qui déplacent
@@ -10446,8 +10446,11 @@ function typeEvenementDetecte(texte, titre) {
   for (const [type, mots] of Object.entries(EVENT_PLANIFIE_KW)) {
     if (mots.some(m => _motEntierAgenda(m).test(tn))) return type;
   }
+  // Pluriels (18/12/2026) : « Jamhuri celebrations », « concerts », « galas »
+  // n'entraient pas, chaque motif finissant au mot exact.
+  const tnSing = tn.replace(/([a-z]{4,})s\b/g, '$1');
   for (const [type, re] of Object.entries(EVENT_RASSEMBLEMENT_RE)) {
-    if (re.test(tn)) return type;
+    if (re.test(tn) || re.test(tnSing)) return type;
   }
   for (const type of EVENT_CORPS_TYPES) {
     if ((EVENT_PLANIFIE_KW[type] || []).some(m => m.includes(' ') && !EVENT_CORPS_EXCLUS.has(m) && t.includes(normaliserAccents(m)))) return type;
