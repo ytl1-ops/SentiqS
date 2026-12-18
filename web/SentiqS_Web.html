@@ -1061,6 +1061,7 @@ body.plein-ecran-module > .stbar { display:none !important; }
    ni pour une reconnexion automatique du jour (_ouvrirSessionDepuisCompte,
    même raison : aucune des deux ne passe par cette fonction). */
 .intro-video-overlay{position:absolute;inset:0;z-index:10}
+.intro-video-overlay.intro-plein-ecran{position:fixed;z-index:199999}
 /* Révision du 15/11/2026 (capture d'un téléphone : logo et devise coupés,
    image floue). La vidéo 16:9 en « cover » ne montrait que 26 % de sa largeur
    en portrait, agrandie 3,5×. Désormais :
@@ -21380,6 +21381,24 @@ async function _ouvrirSessionDepuisCompte(authUser) {
     }
     row = cree;
   }
+  // Rôle administrateur rattrapé (18/12/2026, signalé par YORO : son adresse
+  // n'était plus reconnue comme admin). Un profil créé avant que l'adresse
+  // soit vérifiée (inscription par mot de passe) naît « user » et le restait
+  // pour toujours. Une adresse vérifiée tente une fois de reprendre le rôle :
+  // seules les règles Firestore décident (adresses des administrateurs,
+  // vérifiées) ; pour tout autre compte le refus est attendu et ignoré, et
+  // n'est plus retenté sur cet appareil. Le code servi ne connaît toujours
+  // aucune adresse d'administrateur.
+  if (row && row.role !== 'admin' && authUser.email_verified) {
+    const cleEssai = 'sentiq_role_verifie_' + authUser.id;
+    if (_ls(() => localStorage.getItem(cleEssai), null) !== '1') {
+      try {
+        const { error: errRole } = await client.from('profiles').update({ role: 'admin', status: 'active' }).eq('id', authUser.id);
+        if (!errRole) row = Object.assign({}, row, { role: 'admin', status: 'active' });
+        else _ls(() => localStorage.setItem(cleEssai, '1'));
+      } catch (_) { _ls(() => localStorage.setItem(cleEssai, '1')); }
+    }
+  }
   const user = _profilVersUtilisateur(row);
   if (user.status !== 'active') {
     await client.auth.signOut();
@@ -21935,9 +21954,22 @@ function closeAdmin() { document.getElementById('adminPanel').classList.add('hid
 // autoplay refuse ou demarrage trop lent — vit dans web/js/intro.js, charge
 // en tete de page. Si ce fichier n'a pas pu se charger, on ouvre la connexion
 // directement : l'animation ne doit jamais empecher de se connecter.
-function afficherIntroVideo() {
+// pleinEcran (18/12/2026, signalé par YORO : « je ne vois plus l'animation ») :
+// une session du jour rouverte d'office ne passait jamais par l'écran de
+// connexion, donc jamais par l'animation. Elle joue désormais aussi dans ce
+// cas, au-dessus du tableau de bord, toujours une seule fois par onglet.
+function afficherIntroVideo(pleinEcran) {
   if (typeof SentiqIntro === 'undefined') return;
   try {
+    const ov = document.getElementById('introVideoOverlay');
+    // Déjà en cours (session rouverte puis refusée) : elle couvre déjà tout
+    // l'écran, la déplacer l'interromprait.
+    if (ov && !ov.classList.contains('hidden')) return;
+    if (ov) {
+      if (pleinEcran && ov.parentNode !== document.body) document.body.appendChild(ov);
+      else if (!pleinEcran) { const auth = document.getElementById('authOverlay'); if (auth && ov.parentNode !== auth) auth.insertBefore(ov, auth.firstChild); }
+      ov.classList.toggle('intro-plein-ecran', !!pleinEcran);
+    }
     SentiqIntro.lancer({
       overlay: document.getElementById('introVideoOverlay'),
       video: document.getElementById('introVideoEl'),
@@ -22031,6 +22063,7 @@ async function checkAuth() {
     (Date.now() - new Date(session.user.last_sign_in_at || 0).getTime()) < 120000)));
   if (_retourLien) { try { history.replaceState(null, '', location.pathname); } catch (_) {} }
   if (session && session.user && (_retourLien || _sessionLocaleDuJour())) {
+    if (!_retourLien) afficherIntroVideo(true);
     const ok = await _ouvrirSessionDepuisCompte(session.user);
     if (ok) return;
   } else if (session && session.user) {
