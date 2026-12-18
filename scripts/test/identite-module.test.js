@@ -209,9 +209,11 @@ test('chaque export passe son module a dlFile (le message de partage du document
   const sansDefinition = appels.filter(l => !l.startsWith('dlFile(blob, name'));
   // + 2 depuis le 25/11/2026 : la Présentation 1 composée (PowerPoint, Word).
   // + 3 depuis le 18/12/2026 : la note de risques (PowerPoint, Word, PDF).
-  assert.strictEqual(sansDefinition.length, 10, 'Word, PDF, PowerPoint, Excel, CSV, Présentation 1 ×2, note de risques ×3 : ' + sansDefinition.join(' | '));
+  // + 3 depuis le 18/12/2026 : le partage de l'Agenda (message, fichier
+  // calendrier ou tableau, un événement en .ics).
+  assert.strictEqual(sansDefinition.length, 13, 'Word, PDF, PowerPoint, Excel, CSV, Présentation 1 ×2, note de risques ×3, agenda ×3 : ' + sansDefinition.join(' | '));
   for (const l of sansDefinition) {
-    assert.ok(/,\s*(type|'flux'|'presentation1'|'note_risques')\);$/.test(l), 'dlFile sans module : ' + l);
+    assert.ok(/,\s*(type|'flux'|'presentation1'|'note_risques'|'agenda')\);$/.test(l), 'dlFile sans module : ' + l);
   }
 });
 
