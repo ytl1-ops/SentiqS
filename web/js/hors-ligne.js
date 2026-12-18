@@ -73,20 +73,31 @@
   // Police d'icônes (Tabler, chargée depuis jsDelivr) : sans elle, hors
   // réseau, les boutons d'icône du téléphone sont des cases vides. Le
   // générateur la recopie en data URL ; la CSP du fichier l'autorise.
-  var RE_LIEN_ICONES = /<link\s+rel="stylesheet"\s+href="(https:\/\/cdn\.jsdelivr\.net\/npm\/@tabler\/icons-webfont@[^"]+\.css)"\s*\/?>/;
+  // Depuis le 18/12/2026, la feuille est servie avec la page (css/icones.css) ;
+  // l'ancien lien jsDelivr reste reconnu pour une page plus ancienne.
+  var RE_LIEN_ICONES = /<link\s+rel="stylesheet"\s+href="((?:https:\/\/cdn\.jsdelivr\.net\/npm\/@tabler\/icons-webfont@[^"]+|css\/icones)\.css)"\s*\/?>/;
 
+  var TABLE_EN = 'js/dico-en.js';
   function construire(html, scripts, instantane, opts) {
     opts = opts || {};
     if (typeof html !== 'string' || html.indexOf('<head') < 0) throw new Error('page illisible');
     var propre = scripts['js/hors-ligne.js'];
     if (!propre) throw new Error('js/hors-ligne.js manquant');
-    var manquants = scriptsLocaux(html).filter(function (s) { return typeof scripts[s] !== 'string'; });
+    var locaux = scriptsLocaux(html);
+    var avecTableEn = locaux.indexOf(TABLE_EN) < 0;
+    var manquants = locaux.filter(function (s) { return typeof scripts[s] !== 'string'; });
     if (manquants.length) throw new Error('scripts manquants : ' + manquants.join(', '));
     var inline = function (morceau) {
       return morceau.replace(RE_SCRIPT_LOCAL, function (_, src) {
         // hors-ligne.js est déjà en tête : inutile de l'exécuter deux fois.
         if (src === 'js/hors-ligne.js') return '<!-- ' + src + ' : en tête -->';
-        return '<script data-src="' + src + '">' + echapperScript(scripts[src]) + '\n</script>';
+        var bloc = '<script data-src="' + src + '">' + echapperScript(scripts[src]) + '\n</script>';
+        // Table anglaise chargée à la demande par la page (18/12/2026) : le
+        // fichier autonome n'a pas de serveur où la demander, il l'embarque
+        // juste après le moteur de langue.
+        if (src === 'js/langue.js' && typeof scripts[TABLE_EN] === 'string' && avecTableEn)
+          bloc += '\n<script data-src="' + TABLE_EN + '">' + echapperScript(scripts[TABLE_EN]) + '\n</script>';
+        return bloc;
       });
     };
     var tete = '<script data-src="instantane">window.SENTIQ_HORS_LIGNE=' + jsonDansScript(instantane) + ';</script>\n'
@@ -236,6 +247,7 @@
     return lire(page).then(function (html) {
       var aLire = scriptsLocaux(html);
       if (aLire.indexOf('js/hors-ligne.js') < 0) aLire.push('js/hors-ligne.js');
+      if (html.indexOf(TABLE_EN) >= 0 && aLire.indexOf(TABLE_EN) < 0) aLire.push(TABLE_EN);
       var scripts = {};
       var donnees = FICHIERS_DONNEES.map(function (c) {
         return lire(c, true).then(function (j) { instantane.fichiers[c] = j; }, function () { /* absent : la page s'en passe */ });
@@ -255,8 +267,9 @@
   function iconesEnLigne(win, html) {
     var m = RE_LIEN_ICONES.exec(html);
     if (!m) return Promise.reject(new Error('pas de police d\'icônes'));
-    var base = m[1].replace(/[^/]+$/, '');
-    return win.fetch(m[1]).then(function (r) { if (!r.ok) throw new Error('css ' + r.status); return r.text(); }).then(function (css) {
+    var href = new URL(m[1], (win.location && win.location.href) || 'https://sentiqs.invalid/').href;
+    var base = href.replace(/[^/]+$/, '');
+    return win.fetch(href).then(function (r) { if (!r.ok) throw new Error('css ' + r.status); return r.text(); }).then(function (css) {
       var w = /url\(["']?([^"')]+\.woff2)(\?[^"')]*)?["']?\)/.exec(css);
       if (!w) throw new Error('woff2 introuvable');
       return win.fetch(new URL(w[1], base).href).then(function (r) { if (!r.ok) throw new Error('woff2 ' + r.status); return r.arrayBuffer(); }).then(function (buf) {

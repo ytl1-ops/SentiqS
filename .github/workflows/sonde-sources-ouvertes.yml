@@ -1,0 +1,44 @@
+name: Sonde des sources ouvertes (branche)
+
+# 18/12/2026 — remplacement de Google News et ACLED. Sonde depuis GitHub les
+# médias candidats et les agences nationales (scripts/lib/candidats-medias.js)
+# et range le résultat dans la branche, pour relecture. Ne tourne que sur la
+# branche de travail : rien n'est déployé, rien n'entre au registre.
+on:
+  push:
+    branches: [claude/sources-ouvertes]
+    paths:
+      - 'scripts/lib/candidats-medias.js'
+      - '.github/workflows/sonde-sources-ouvertes.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sonde-sources-ouvertes
+  cancel-in-progress: true
+
+jobs:
+  sonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Sonde les médias candidats
+        run: node scripts/sonde-decouverte.js scripts/config/sonde-sources-ouvertes.json
+        env:
+          PARTIES: candidats
+          SONDE_BUDGET_MIN: '35'
+        continue-on-error: true
+      - name: Range le résultat dans la branche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/config/sonde-sources-ouvertes.json || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Résultat de la sonde des sources ouvertes"
+          git pull --rebase -q origin claude/sources-ouvertes
+          git push -q origin HEAD:claude/sources-ouvertes

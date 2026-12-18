@@ -45,7 +45,9 @@ test('la page branche la regle et transmet ce qu\'elle exige', () => {
   // sans les deux champs, tout signal live paraitrait seul (getLiveAlertEvents
   // marquait tout `verified: false` pour l'affichage).
   const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
-  const i = html.indexOf('function calcAlertScore(');
+  // calcAlertScore enveloppe calcAlertScoreBrut depuis le 18/12/2026 (socle
+  // contredit par un avis officiel) : la regle vit dans le calcul brut.
+  const i = html.indexOf('function calcAlertScoreBrut(');
   const j = html.indexOf('\nfunction ', i + 10);
   assert.match(html.slice(i, j), /borneRougeRecoupe\(/, 'calcAlertScore doit appliquer la regle');
   const g = html.indexOf('function getLiveAlertEvents(');

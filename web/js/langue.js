@@ -302,9 +302,30 @@
   // noms de pays déclarés par la page une fois ses données chargées).
   function rafraichir() { if (langueActive === 'en' && global.document) parcourir(global.document.documentElement); }
 
+  // Table anglaise chargée à la demande (18/12/2026). js/dico-en.js pèse
+  // 154 Ko : un visiteur francophone ne s'en sert jamais. La page ne la
+  // charge d'office que si l'anglais est mémorisé ; sinon setLang('en') la
+  // demande ici, et le document est retraduit dès qu'elle arrive. La table
+  // signale sa présence en posant api.tableEn = true.
+  var chargement = null;
+  function chargerTable(src) {
+    if (api.tableEn) return Promise.resolve(true);
+    if (chargement) return chargement;
+    var doc = global.document;
+    if (!doc || typeof Promise !== 'function') return Promise.resolve(false);
+    chargement = new Promise(function (ok) {
+      var s = doc.createElement('script');
+      s.src = src || 'js/dico-en.js';
+      s.onload = function () { rafraichir(); ok(true); };
+      s.onerror = function () { chargement = null; ok(false); };
+      (doc.head || doc.documentElement).appendChild(s);
+    });
+    return chargement;
+  }
+
   var api = {
     ajouter: ajouter, ajouterMotifs: ajouterMotifs, ajouterEnLigne: ajouterEnLigne, traduire: traduire, connu: connu, cle: cle,
-    activer: activer, rafraichir: rafraichir, langue: function () { return langueActive; },
+    activer: activer, rafraichir: rafraichir, chargerTable: chargerTable, tableEn: false, langue: function () { return langueActive; },
     lireChoix: lireChoix, memoriser: memoriser, CLE_STOCKAGE: CLE_STOCKAGE,
     _dico: DICO,
   };

@@ -114,3 +114,13 @@ test('la note du Flux dit dans les deux langues que les actus sont traduites', (
   assert.match(HTML, /note_flux:'Feed:.{0,300}translated automatically into English/);
   assert.match(HTML, /note_flux:'Flux opérationnel.{0,300}traduits automatiquement en français/);
 });
+
+test('la table anglaise ne se charge d\'office que si l\'anglais est mémorisé (18/12/2026)', () => {
+  const tete = HTML.slice(0, HTML.indexOf('</head>'));
+  // Plus de balise fixe : un francophone ne télécharge pas les 154 Ko.
+  assert.ok(!tete.includes('<script src="js/dico-en.js"></script>'));
+  assert.match(tete, /lireChoix\(\) === 'en' && !SentiqLangue\.tableEn\) document\.write/);
+  // Passage à l'anglais en cours de visite : la page la demande.
+  assert.match(HTML, /LANG === 'en' && !SentiqLangue\.tableEn && SentiqLangue\.chargerTable\) SentiqLangue\.chargerTable\('js\/dico-en\.js'\)/);
+  assert.strictEqual(global.SentiqLangue.tableEn, true, 'la table signale sa présence');
+});

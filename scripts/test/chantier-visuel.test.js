@@ -66,7 +66,7 @@ test("accueil : le nombre de sources et la fenetre d'actualite sont ceux de l'ou
   let d = 0, j = i + 11;
   for (; j < HTML.length; j++) { if (HTML[j] === '[') d++; else if (HTML[j] === ']') { d--; if (!d) break; } }
   const nb = (HTML.slice(i + 11, j + 1).match(/\bid:\s*'/g) || []).length;
-  assert.ok(nb > 400, 'registre SRCS introuvable ou mal decoupe : ' + nb);
+  assert.ok(nb > 250, 'registre SRCS introuvable ou mal decoupe : ' + nb);
   const annonces = [...ACC.matchAll(/<b>(\d+)<\/b><span>Sources [^<]*<\/span>/g)].map(m => +m[1]);
   assert.ok(annonces.length >= 1, 'aucun chiffre de sources sur l\'accueil');
   for (const n of annonces) assert.strictEqual(n, nb, 'sources annoncees ' + n + ' / registre ' + nb);

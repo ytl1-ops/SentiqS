@@ -52,14 +52,12 @@ test('les médias lus via une requête « site: » comptent comme déjà lus', (
   assert.ok(connus.has('slena.gov.sl'), 'le domaine cité dans une requête site: doit être connu');
 });
 
-test('le registre réel déclare bien ses médias lus par requête « site: »', () => {
-  // Cas réel : abidjan.net n'apparaît dans le registre QUE derrière une
-  // requête « site:abidjan.net » — aucun champ url ne le cite. Sans la
-  // lecture de ces requêtes, la mesure le présenterait comme un média à
-  // évaluer alors que la veille le lit déjà tous les jours.
-  const connus = hotesDuRegistre(SRCS);
-  assert.ok(connus.has('abidjan.net'), 'abidjan.net doit être reconnu comme déjà lu');
-  assert.ok(connus.size > 150, 'le registre lit plus de 150 domaines, vu : ' + connus.size);
+test('le registre réel ne lit plus aucun média par Google News', () => {
+  // 18/12/2026 : usage commercial. Les conditions de Google News réservent
+  // ses flux à un usage personnel ; chaque média est lu par son flux natif.
+  const gn = SRCS.filter((s) => /news\.google\./.test(String(s.rss || '') + String(s.url || '')));
+  assert.strictEqual(gn.length, 0, 'via Google News : ' + gn.map((s) => s.id).join(', '));
+  assert.ok(hotesDuRegistre(SRCS).size > 150, 'le registre lit plus de 150 domaines');
 });
 
 test('seules les requêtes thématiques servent à découvrir', () => {
@@ -74,15 +72,12 @@ test('seules les requêtes thématiques servent à découvrir', () => {
   assert.deepStrictEqual(r, ['https://news.google.com/rss/search?q=Sierra+Leone+security+news&hl=en']);
 });
 
-test('chaque pays a au moins une requête thématique : sinon la mesure est muette pour lui', () => {
-  // Cliquet. Un pays sans requête thématique ne produirait aucun candidat —
-  // et le rapport le montrerait « bien couvert » exactement comme un pays
-  // dont tous les médias sont déjà lus. C'est l'ambiguïté que paysMuet()
-  // combat côté interface ; elle ne doit pas revenir par la mesure.
+test('chaque pays garde au moins une source directe', () => {
+  // Cliquet du 18/12/2026 : sans Google News, aucun pays ne doit rester muet.
   const pays = [...new Set(SRCS.map((s) => s.cy))].filter((cy) => cy && cy !== 'INT');
   assert.strictEqual(pays.length, 54, 'la veille couvre 54 pays, vu : ' + pays.length);
-  const muets = pays.filter((cy) => requetesGoogleNews(SRCS, cy).length === 0);
-  assert.deepStrictEqual(muets, [], 'pays sans requête thématique : ' + muets.join(', '));
+  const muets = pays.filter((cy) => !SRCS.some((s) => s.cy === cy && s.rss));
+  assert.strictEqual(muets.length, 0, 'pays sans source directe : ' + muets.join(', '));
 });
 
 test('un média déjà lu, ou vu une seule fois, n\'est pas un candidat', () => {
@@ -162,16 +157,6 @@ test('une requête n\'interroge jamais une édition étrangère avec le nom fran
     for (const e of exonymes) if (q.includes(e)) fautes.push(s.id + ' (' + langue + ') : « ' + q + ' »');
   }
   assert.deepStrictEqual(fautes, [], fautes.length + ' requête(s) au nom français sur une édition étrangère :\n' + fautes.join('\n'));
-});
-
-test('le libellé affiché reste en français, seule la requête change', () => {
-  // La correction ne devait toucher que le paramètre q= : l'interface est en
-  // français, et renommer les sources aurait changé ce que voit l'utilisateur
-  // sans rien améliorer à la collecte.
-  const ss = SRCS.find((s) => s.id === 'ss_gn_secu');
-  assert.ok(ss, 'ss_gn_secu doit exister');
-  assert.match(ss.n, /Soudan du Sud/, 'le libellé reste en français');
-  assert.match(ss.rss, /q=South\+Sudan/, 'la requête interroge en anglais');
 });
 
 // Exonymes de VILLES mesurés coûteux le 06/09/2026, sur trente jours :

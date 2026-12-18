@@ -40,7 +40,7 @@ test('la regle des scripts dit la meme chose que sourceDateNonFiable dans la pag
     tranche('const SRCS=[', '\n];') + '\n];',
     tranche('function sourceDateNonFiable(article) {', '// FENETRE_ACTUALITE_MS'),
   ), 'SRCS');
-  assert.ok(ctx.SRCS.length > 500, 'le registre doit etre lu en entier');
+  assert.ok(ctx.SRCS.length > 250, 'le registre doit etre lu en entier');
   const articleDe = (s) => ({ analysis: 'Un compte rendu substantiel, pas un filler.', _srcRssMethod: s.rss_method, _srcRssUrl: s.rss });
   let requetes = 0;
   for (const s of ctx.SRCS) {
@@ -49,7 +49,7 @@ test('la regle des scripts dit la meme chose que sourceDateNonFiable dans la pag
       s.id + ' : le script dit ' + estRequeteGoogleNews(s) + ', la page dit ' + page);
     if (page) requetes++;
   }
-  assert.ok(requetes >= 300, 'la page doit bien ecarter les requetes de recherche (' + requetes + ' vues)');
+  assert.strictEqual(requetes, 0, 'aucune source ne doit passer par Google News (18/12/2026), vues : ' + requetes);
 });
 
 test('le plafond declare de pays a source unique est la dette reelle, Google News exclu', () => {

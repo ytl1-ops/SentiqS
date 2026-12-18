@@ -83,7 +83,7 @@ test('la file du matin : Côte d\'Ivoire d\'abord, puis gravité ; sans les fait
   ];
   const c = page(arts);
   c.VALIDATIONS.set(noyau.cleValidation(arts[5]), V_OK);
-  assert.deepStrictEqual(c.fileValidation(arts).map((a) => a.id), ['ci2', 'ml'], 'le modéré à source unique est écarté par règle');
+  assert.deepStrictEqual(c.fileValidation(arts).map((a) => a.id), ['ml'], 'le modéré et l\'élevé à source unique sont écartés par règle (18/12/2026)');
 });
 
 // Demande de YORO du 13/11/2026 : « alléger le travail ». Le pré-tri ne lui
@@ -101,10 +101,40 @@ test('pré-tri : critique toujours au jugement, recoupé fiable en lot, modéré
     { id: 'k1', cy: 'KE', level: 'crit', primary: 'f' },                   // pays non suivi : hors file
   ];
   const t = noyau.trierPourValidation(arts, { paysSuivis: ['CI', 'ML'], seuil: 70, sourceDe: (a) => S[a.primary] });
-  assert.deepStrictEqual(t.jugement.map((a) => a.id), ['c1', 'h1', 'm2']);
+  assert.deepStrictEqual(t.jugement.map((a) => a.id), ['c1', 'm2']);
   assert.deepStrictEqual(t.lot.map((a) => a.id), ['h2', 'm1']);
-  assert.deepStrictEqual(t.ecartes.map((e) => e.article.id), ['m3']);
-  assert.match(t.ecartes[0].motif, /une seule source/);
+  assert.deepStrictEqual(t.ecartes.map((e) => e.article.id), ['h1', 'm3']);
+  assert.match(t.ecartes[0].motif, /non confirmé/);
+  assert.match(t.ecartes[1].motif, /une seule source/);
+});
+
+// Demande de YORO du 18/12/2026 : la file ne garde que le doute.
+test('pré-tri : deux sources capables d\'alerter ou une source officielle confirment seules', () => {
+  const S = { f: { score: 80 }, g: { score: 75 }, faible: { score: 60 },
+    gouv: { score: 90, url: 'https://www.gouv.ci/actualite' }, ocha: { score: 85, rss: 'https://reliefweb.int/updates/rss.xml' } };
+  const arts = [
+    { id: 'c2', cy: 'CI', level: 'crit', primary: 'f', _fusionnes: [{ primary: 'g' }] },       // deux sources ≥ 70 : auto
+    { id: 'c3', cy: 'CI', level: 'crit', primary: 'gouv' },                                    // officielle : auto
+    { id: 'c4', cy: 'CI', level: 'crit', primary: 'f', _fusionnes: [{ primary: 'faible' }] },  // seconde source faible : jugement
+    { id: 'c5', cy: 'CI', level: 'crit', primary: 'faible' },                                  // une source faible : jugement
+    { id: 'h3', cy: 'CI', level: 'high', primary: 'ocha' },                                    // officielle : auto
+  ];
+  const t = noyau.trierPourValidation(arts, { paysSuivis: ['CI'], seuil: 70, sourceDe: (a) => S[a.primary] });
+  assert.deepStrictEqual(t.auto.map((a) => a.id).sort(), ['c2', 'c3', 'h3']);
+  assert.deepStrictEqual(t.jugement.map((a) => a.id).sort(), ['c4', 'c5']);
+});
+
+test('catégorie de fiabilité des sources', () => {
+  const c = noyau.categorieSource;
+  assert.strictEqual(c({ url: 'https://www.gouv.ci/' }), 'officielle');
+  assert.strictEqual(c({ rss: 'https://reliefweb.int/updates/rss.xml' }), 'officielle');
+  assert.strictEqual(c({ n: 'AIP — Agence Ivoirienne Presse', score: 85 }), 'agence');
+  assert.strictEqual(c({ n: 'GNA — Ghana News Agency' }), 'agence');
+  assert.strictEqual(c({ n: 'Jeune Afrique', score: 90 }), 'media');
+  assert.strictEqual(c({ n: 'Blog', score: 62 }), 'autre');
+  assert.strictEqual(c({ type: 'officielle', n: 'X' }), 'officielle');
+  assert.strictEqual(c({ url: 'https://govtech.example.com/' }), 'autre');
+  assert.strictEqual(noyau.cotationArticle({}, { url: 'https://www.gouv.ci/', score: 90 }, 70).cle, 'confirme');
 });
 
 test('profils d\'usage : la vue Finance voit une grève classée sécurité, pas un portrait ni le mot anglais « or »', () => {

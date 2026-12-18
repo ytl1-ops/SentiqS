@@ -234,6 +234,111 @@ function memeFaitParRacines(a, b) {
   return true;
 }
 
+// ── Un fait, une fois, dans un document ou un partage (18/12/2026) ──
+// YORO : « répétitions d'actu » dans les rapports. Mesure sur le cache
+// partagé du 18/12/2026 (3 676 actus exportables) : le repli de la collecte
+// compare les titres D'ORIGINE, si bien qu'un même fait écrit en anglais par
+// un média et en français par un autre, ou repris avec d'autres mots,
+// restait en double une fois traduit. La synthèse ouvrait sur trois fois le
+// même drame de Grand-Yoff (« Enquête accablante… », « «Immeuble de la
+// mort»: les graves révélations… », « 5 infos à ne pas manquer… »).
+// Ce repli ne touche QUE ce qui part dans un document ou un message : il ne
+// modifie aucun article, aucune cotation, aucun niveau. On garde la version
+// la plus grave, puis la plus recoupée, et l'on y joint les sources des
+// versions écartées (le « +n sources » du rapport le dit).
+// Deux titres désignent le même fait s'ils sont doublons au sens de la
+// collecte (articlesSontDoublons, sur le titre d'origine OU le titre lu),
+// ou s'ils citent la même expression entre guillemets (deux mots au moins),
+// dans le même pays et à moins de DOC_DOUBLON_FENETRE_MS d'écart. Un titre
+// identique une fois normalisé est un doublon quel que soit le pays : la
+// même dépêche reprise par deux médias de deux pays.
+const DOC_DOUBLON_FENETRE_MS = 72 * 3600 * 1000;
+const RANG_GRAVITE_DOC = { crit: 0, high: 1, mod: 2, ok: 3 };
+function expressionsCitees(titre) {
+  const out = new Set();
+  const re = /[«“"]\s*([^«»“”"]{6,80}?)\s*[»”"]/g;
+  let m;
+  while ((m = re.exec(String(titre || '')))) {
+    const n = titreNormalise(m[1]);
+    if (n.split(' ').length >= 2 && n.length >= 8) out.add(n);
+  }
+  return out;
+}
+function memeFaitDocument(titresA, titresB) {
+  for (const ta of titresA) for (const tb of titresB) {
+    if (!ta || !tb) continue;
+    if (articlesSontDoublons({ title: ta }, { title: tb })) return true;
+    const ea = expressionsCitees(ta);
+    if (ea.size) { const eb = expressionsCitees(tb); for (const e of ea) if (eb.has(e)) return true; }
+  }
+  return false;
+}
+function dedoublonnerPourDocument(arts, opts) {
+  const titreLu = (opts && opts.titreLu) || (() => '');
+  const fenetre = (opts && opts.fenetreMs) || DOC_DOUBLON_FENETRE_MS;
+  const liste = (arts || []).filter(Boolean);
+  const meilleur = (x, y) => {
+    const g = (RANG_GRAVITE_DOC[x.level] ?? 4) - (RANG_GRAVITE_DOC[y.level] ?? 4);
+    if (g) return g < 0;
+    const s = ((x.srcs || []).length) - ((y.srcs || []).length);
+    if (s) return s > 0;
+    return (x.score || 0) >= (y.score || 0);
+  };
+  const titres = liste.map(a => {
+    const lu = titreLu(a);
+    return [...new Set([a.title, lu].filter(t => t && String(t).trim()))];
+  });
+  const cles = titres.map(ts => ts.map(titreNormalise));
+  const ecarte = new Array(liste.length).fill(false);
+  const absorbe = liste.map(() => []);
+  const fusionner = (i, j) => {
+    // i garde, j part
+    ecarte[j] = true;
+    absorbe[i].push(j, ...absorbe[j]);
+    absorbe[j] = [];
+  };
+  // 1. Titre identique, tous pays confondus.
+  const parCle = new Map();
+  liste.forEach((a, i) => cles[i].forEach(k => {
+    if (!k || k.split(' ').length < 3) return;
+    if (!parCle.has(k)) parCle.set(k, []);
+    parCle.get(k).push(i);
+  }));
+  parCle.forEach(idx => {
+    const vivants = [...new Set(idx)].filter(i => !ecarte[i]);
+    if (vivants.length < 2) return;
+    let g = vivants[0];
+    vivants.slice(1).forEach(i => { if (meilleur(liste[i], liste[g])) { fusionner(i, g); g = i; } else fusionner(g, i); });
+  });
+  // 2. Même fait, même pays, fenêtre de temps.
+  const parPays = {};
+  liste.forEach((a, i) => { if (!ecarte[i]) (parPays[a.cy || 'INT'] = parPays[a.cy || 'INT'] || []).push(i); });
+  Object.values(parPays).forEach(idx => {
+    for (let x = 0; x < idx.length; x++) {
+      const i = idx[x];
+      if (ecarte[i]) continue;
+      for (let y = x + 1; y < idx.length; y++) {
+        const j = idx[y];
+        if (ecarte[j] || ecarte[i]) continue;
+        const ti = liste[i].pubDate || 0, tj = liste[j].pubDate || 0;
+        if (ti && tj && Math.abs(ti - tj) > fenetre) continue;
+        if (!memeFaitDocument(titres[i], titres[j])) continue;
+        if (meilleur(liste[j], liste[i])) { fusionner(j, i); break; }
+        fusionner(i, j);
+      }
+    }
+  });
+  const out = [];
+  liste.forEach((a, i) => {
+    if (ecarte[i]) return;
+    if (!absorbe[i].length) { out.push(a); return; }
+    const srcs = new Set(a.srcs && a.srcs.length ? a.srcs : [a.primary]);
+    absorbe[i].forEach(j => { const b = liste[j]; (b.srcs && b.srcs.length ? b.srcs : [b.primary]).forEach(s => s && srcs.add(s)); });
+    out.push(Object.assign({}, a, { srcs: [...srcs].filter(Boolean), _versionsRepliees: absorbe[i].length, _idsRepliees: absorbe[i].map(j => liste[j].id).filter(x => x != null) }));
+  });
+  return out;
+}
+
 // ── Seuils de niveau d'alerte ───────────────────────────────────
 function getNivKey(total) {
   if (total >= 14) return 'rouge';
@@ -633,7 +738,8 @@ function lectureAvisOfficiel(avis, cleNiveau, maintenant) {
 // comptent. Le socle ancien est corroboré quand les avis compatibles sont
 // STRICTEMENT plus nombreux que les divergents. À égalité (un pour, un
 // contre), deux administrations se contredisent : la confiance reste faible et
-// le socle est à relire. Rien de tout cela ne touche au niveau.
+// le socle est à relire. Le niveau n'en dépend que par la règle du socle
+// contredit (socleContreditParAvis, 18/12/2026).
 function lectureTemoinsOfficiels(avis, cleNiveau, maintenant) {
   const out = [];
   const fcdo = lectureAvisOfficiel(avis, cleNiveau, maintenant);
@@ -648,6 +754,52 @@ function lectureTemoinsOfficiels(avis, cleNiveau, maintenant) {
       compatible: AVIS_COMPATIBLE[t.degre].includes(cleNiveau) });
   });
   return out;
+}
+
+// ── Socle ancien contredit par un avis officiel (18/12/2026) ─────────────────
+//
+// Règle validée par YORO le 18/12/2026 : un incident saisi à la main il y a
+// plus de SOCLE_CONTREDIT_AGE_J jours ne compte plus quand un avis officiel
+// récent (moins de CONFIANCE_SOCLE_ANCIEN_J jours, voir
+// lectureTemoinsOfficiels) dit le pays PLUS CALME que son niveau. Mesure du
+// 18/12/2026 : Madagascar restait marron sur le coup d'État d'octobre 2025,
+// l'Ouganda sur deux incidents de juin 2025, les Comores orange sur l'attaque
+// de septembre 2024, alors que le FCDO ne déconseillait aucun voyage.
+//
+// Bornes, toutes voulues :
+//  - seul un avis plus calme écarte ; un avis plus sévère (Canada sur
+//    l'Érythrée) ne retire rien, il fait seulement baisser la confiance ;
+//  - seuls les incidents DATÉS et anciens sont écartés : un incident sans
+//    date, ou de moins d'un an, garde son poids plein ;
+//  - les facteurs structurels et la collecte du jour ne sont jamais touchés ;
+//  - l'écart est dit à l'écran (motif), jamais silencieux.
+const SOCLE_CONTREDIT_AGE_J = 365;
+
+// Premier témoin lu qui situe le pays strictement SOUS cleNiveau : aucun des
+// niveaux compatibles avec son degré n'atteint cleNiveau. null sinon.
+function avisPlusCalme(temoinsLus, cleNiveau) {
+  const rang = NIVEAUX_ORDRE.indexOf(cleNiveau);
+  if (rang < 0) return null;
+  for (const t of (Array.isArray(temoinsLus) ? temoinsLus : [])) {
+    const compat = AVIS_COMPATIBLE[t && t.degre];
+    if (!compat || t.compatible) continue;
+    if (compat.every((k) => NIVEAUX_ORDRE.indexOf(k) < rang)) return t;
+  }
+  return null;
+}
+
+// Incidents du socle à écarter pour ce pays : datés (au mois près au moins)
+// et plus anciens que SOCLE_CONTREDIT_AGE_J, seulement si un avis officiel
+// récent est plus calme que le niveau. Renvoie { temoin, incidents } ou null.
+function socleContreditParAvis(eventsVerifies, temoinsLus, cleNiveau, maintenant) {
+  const temoin = avisPlusCalme(temoinsLus, cleNiveau);
+  if (!temoin) return null;
+  const now = (maintenant === undefined) ? Date.now() : maintenant;
+  const incidents = (eventsVerifies || []).filter((e) => {
+    const d = dateEvenementMs(e && e.date);
+    return d.ms !== null && d.precision !== 'annee' && (now - d.ms) > SOCLE_CONTREDIT_AGE_J * 86400000;
+  });
+  return incidents.length ? { temoin, incidents } : null;
 }
 
 function indiceConfiance(o) {
@@ -720,6 +872,41 @@ function estRequeteGoogleNews(source) {
   try { const u = new URL(String((source && source.rss) || '')); hote = u.hostname; chemin = u.pathname; }
   catch (_) { return false; }
   return hote === 'news.google.com' && /^\/rss\/search/.test(chemin);
+}
+
+// ── Catégorie de fiabilité d'une source (18/12/2026) ──────────────────────
+// Demande de YORO : « faire comme les grands, à petite échelle », sans tout
+// vérifier lui-même. Chaque source reçoit une catégorie lisible :
+//   officielle : État, ONU, organisation régionale (adresse .gov/.gouv,
+//                un.org, reliefweb, ecowas, au.int… ou champ type explicite) ;
+//   agence     : agence de presse nationale ;
+//   media      : média reconnu (note 80 ou plus) ;
+//   autre      : le reste.
+// Une source officielle capable d'alerter confirme seule un fait ; sinon il
+// faut deux sources distinctes capables d'alerter (recoupeParSourcesAlerte).
+const CATEGORIES_SOURCE = { officielle: 'Source officielle', agence: 'Agence de presse nationale', media: 'Média reconnu', autre: 'Autre source' };
+const OFFICIELLE_RE = /(^|[./])(gov|gouv|gob|govt)\.|\.(gov|gouv)(\.[a-z]{2})?(\/|$)|(^|\.)(un\.org|reliefweb\.int|unocha\.org|who\.int|unhcr\.org|ecowas\.int|au\.int|sadc\.int|igad\.int|eeas\.europa\.eu|travel\.state\.gov|diplomatie\.gouv\.fr|gov\.uk)(\/|$)/i;
+const AGENCE_RE = /\b(agence\s+(ivoirienne|info|malienne|nig[ée]rienne|togolaise|s[ée]n[ée]galaise|mauritanienne|djiboutienne|burundaise|capverdienne|tchadienne|gabonaise|guin[ée]enne|congolaise|centrafricaine|b[ée]ninoise|de presse|d.information)|news agency|press agency|ag[eê]ncia de not[ií]cias|inforpress|stp-press|angop|lusa)\b/i;
+function hoteDe(u) {
+  const m = /^https?:\/\/([^/?#]+)/i.exec(String(u || ''));
+  return m ? m[1].toLowerCase().replace(/^www\./, '') : '';
+}
+function categorieSource(source) {
+  const s = source || {};
+  if (s.type && CATEGORIES_SOURCE[s.type]) return s.type;
+  const hotes = [hoteDe(s.url), hoteDe(s.rss)].filter(Boolean);
+  if (hotes.some(h => OFFICIELLE_RE.test(h + '/'))) return 'officielle';
+  if (AGENCE_RE.test(String(s.n || ''))) return 'agence';
+  if ((Number(s.score) || 0) >= 80) return 'media';
+  return 'autre';
+}
+// Confirmé sans analyste : deux sources distinctes capables d'alerter, ou une
+// source officielle capable d'alerter.
+function confirmeAutomatiquement(a, sourceDe, seuil) {
+  if (!a || typeof sourceDe !== 'function') return false;
+  if (recoupeParSourcesAlerte(a, sourceDe, seuil)) return true;
+  const src = sourceDe(a.primary);
+  return categorieSource(src) === 'officielle' && peutAlerter(src, seuil);
 }
 
 function peutAlerter(source, seuil) {
@@ -893,7 +1080,9 @@ function cotationArticle(article, source, seuil, validation) {
     return { cle: cleV, libelle: COTATION_LIBELLES[cleV], grille: v.source + v.info };
   }
   const recoupe = estRecoupe(a);
-  const cle = recoupe ? 'confirme' : (peutAlerter(source, seuil) ? 'probable' : 'non_confirme');
+  // Une source officielle capable d'alerter confirme seule (18/12/2026).
+  const officielle = categorieSource(source) === 'officielle' && peutAlerter(source, seuil);
+  const cle = (recoupe || officielle) ? 'confirme' : (peutAlerter(source, seuil) ? 'probable' : 'non_confirme');
   return { cle, libelle: COTATION_LIBELLES[cle] };
 }
 
@@ -924,13 +1113,21 @@ function trierPourValidation(arts, o) {
   const rangPays = (a) => (suivis.indexOf(a.cy) === 0 ? 0 : 1);
   const ordre = (x, y) => rangPays(x) - rangPays(y)
     || NIVEAUX_A_VALIDER[x.level] - NIVEAUX_A_VALIDER[y.level] || (y.pubDate || 0) - (x.pubDate || 0);
-  const r = { jugement: [], lot: [], ecartes: [] };
+  // 18/12/2026 — YORO ne peut pas tout vérifier : la file ne garde que le
+  // doute. Un fait confirmé par deux sources distinctes capables d'alerter,
+  // ou par une source officielle, passe seul (groupe auto). Un fait élevé à
+  // source unique reste affiché « non confirmé », sans demander d'analyste.
+  // Seul le critique douteux (une source, sources faibles) va au jugement.
+  const r = { jugement: [], lot: [], ecartes: [], auto: [] };
+  const sourceDeId = (id) => sourceDe({ primary: id });
   (arts || []).forEach((a) => {
     if (!a || a.flagged || !(a.level in NIVEAUX_A_VALIDER) || suivis.indexOf(a.cy) < 0) return;
     if (dejaValide(a) || !recent(a)) return;
     const recoupe = estRecoupe(a);
     const fiable = peutAlerter(sourceDe(a), seuil);
-    if (a.level === 'crit' || (a.level === 'high' && !recoupe)) r.jugement.push(a);
+    if ((a.level === 'crit' || a.level === 'high') && confirmeAutomatiquement(a, sourceDeId, seuil)) r.auto.push(a);
+    else if (a.level === 'crit') r.jugement.push(a);
+    else if (a.level === 'high' && !recoupe) r.ecartes.push({ article: a, motif: 'Élevé, une seule source : affiché « non confirmé »' });
     else if (recoupe && fiable) r.lot.push(a);
     else if (recoupe) r.jugement.push(a);
     else r.ecartes.push({ article: a, motif: 'Modéré, une seule source : cotation automatique conservée' });
@@ -975,6 +1172,7 @@ const API = {
   MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons, memeFaitParRacines,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,
+  DOC_DOUBLON_FENETRE_MS, expressionsCitees, memeFaitDocument, dedoublonnerPourDocument,
   getNivKey,
   MOIS_FR_IDX, dateEvenementMs, facteurFraicheur, poidsVerifie,
   DECROISSANCE_PLEIN_J, DECROISSANCE_NULLE_J, POIDS_CONTEXTE_NON_DATE,
@@ -984,7 +1182,8 @@ const API = {
   tendanceNiveaux,
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
-  angleMort, estRequeteGoogleNews, peutAlerter, typeSourcePays, couvertureMediatique,
+  SOCLE_CONTREDIT_AGE_J, avisPlusCalme, socleContreditParAvis,
+  angleMort, estRequeteGoogleNews, peutAlerter, CATEGORIES_SOURCE, categorieSource, confirmeAutomatiquement, typeSourcePays, couvertureMediatique,
   COTATION_LIBELLES, cotationArticle, estRecoupe, sourcesAlertantesDuFait, recoupeParSourcesAlerte,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,
   NIVEAUX_A_VALIDER, trierPourValidation, MOTS_FINANCE_RE, PROFILS_USAGE, correspondProfil,
