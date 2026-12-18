@@ -370,11 +370,15 @@ function dateAnnoncee(texte, publieMs) {
     return { debutMs: debut, finMs: fin };
   }
   // « du 25 au 27 novembre [2026] », « 25-27 novembre », « 25 et 26 novembre »
-  m = new RegExp('\\b(\\d{1,2})(?:er)?\\s*(?:-|au|et|to|a|–)\\s*(\\d{1,2})\\s+(' + noms + ')\\b(?:\\s+(20\\d\\d))?').exec(t);
-  if (m && ok(m[1]) && ok(m[2])) {
-    const fin = an(m[2], MOIS_TEXTE[m[3]], m[4]);
-    let debut = Date.UTC(new Date(fin).getUTCFullYear(), MOIS_TEXTE[m[3]], Number(m[1]), 12);
+  m = new RegExp('\\b(\\d{1,2})(?:er)?\\s*(-|au|et|&|and|to|a|–)\\s*(\\d{1,2})\\s+(' + noms + ')\\b(?:\\s+(20\\d\\d))?').exec(t);
+  if (m && ok(m[1]) && ok(m[3])) {
+    const fin = an(m[3], MOIS_TEXTE[m[4]], m[5]);
+    let debut = Date.UTC(new Date(fin).getUTCFullYear(), MOIS_TEXTE[m[4]], Number(m[1]), 12);
     if (debut > fin) debut = fin;
+    // « les 12 et 19 décembre » (18/12/2026, concerts de Meiway) : deux
+    // dates, pas une semaine entière. Deux jours qui se suivent restent une
+    // durée (« 25 et 26 novembre »).
+    if (/^(et|&|and)$/.test(m[2]) && fin - debut > JOUR) return { debutMs: debut, finMs: fin, jours: [debut, fin] };
     return { debutMs: debut, finMs: fin };
   }
   // « 25 novembre [2026] », « le 1er décembre », « 3 de diciembre »
@@ -438,6 +442,26 @@ function annonceAgenda(titre, extrait, publieMs) {
   if (d.finMs < Math.floor(pub / JOUR) * JOUR) return null;
   return d;
 }
+// prochainJour(d, maintenant) : pour « les 12 et 19 décembre », la prochaine
+// des deux dates (ou la dernière, une fois toutes passées) ; sinon d tel quel.
+function prochainJour(d, maintenant) {
+  if (!d || !Array.isArray(d.jours) || !d.jours.length) return d;
+  const auj = Math.floor((maintenant || Date.now()) / JOUR) * JOUR;
+  const j = d.jours.find((x) => x >= auj) || d.jours[d.jours.length - 1];
+  return { debutMs: j, finMs: j, jours: d.jours };
+}
+// encoreAVenir(titre, extrait, publieMs, maintenant) : l'annonce vaut-elle
+// encore ? Un concert annoncé un mois à l'avance (Meiway, annoncé le 17/11
+// pour le 19/12) sortait de l'agenda sept jours après l'article, avant la
+// date. Il reste désormais jusqu'au lendemain du dernier jour, 120 jours au
+// plus après la parution.
+const ANNONCE_MAX_J = 120;
+function encoreAVenir(titre, extrait, publieMs, maintenant) {
+  const now = maintenant || Date.now();
+  if (!(publieMs > 0) || now - publieMs > ANNONCE_MAX_J * JOUR) return false;
+  const d = annonceAgenda(titre, extrait, publieMs);
+  return !!d && d.finMs >= Math.floor(now / JOUR) * JOUR - JOUR;
+}
 
 /**
  * statutParDate(debutMs, finMs, maintenant, statut) : le statut d'un
@@ -456,7 +480,7 @@ function statutParDate(debutMs, finMs, maintenant, statut) {
   return (statut === 'acheve' || statut === 'en-cours' || !statut) ? 'planifie' : statut;
 }
 
-const API = { evenementsCalendrier, feriesVersAgenda, fusionnerCalendrier, titreFerie, familleFerie, dateAnnoncee, annonceAgenda, lieuEtranger, sansDateline, statutParDate, paques, hegire, PAYS_FETES_MUSULMANES };
+const API = { evenementsCalendrier, feriesVersAgenda, fusionnerCalendrier, titreFerie, familleFerie, dateAnnoncee, annonceAgenda, prochainJour, encoreAVenir, lieuEtranger, sansDateline, statutParDate, paques, hegire, PAYS_FETES_MUSULMANES };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else global.SentiqCalendrier = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

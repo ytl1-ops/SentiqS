@@ -81,3 +81,41 @@ test('les lignes déjà partagées sans rendez-vous daté sortent aussi de l’a
   assert.deepStrictEqual(liste.map((e) => e.id), ['mode', 'saisie']);
   assert.strictEqual(liste[0].day + liste[0].month, '19Dec');
 });
+
+// 18/12/2026, 22 h (YORO : « je ne vois pas le concert de Meiway qui a lieu
+// demain à Abidjan »). Article de Linfodrome du 17/11/2026, 08:55.
+const MEIWAY = 'Concerts : Meiwey annonce «Le bal impérial» qui va faire vibrer Abidjan les 12 et 19 décembre';
+const PUB_MEIWAY = Date.UTC(2026, 10, 17, 8, 55);
+const SOIR = Date.UTC(2026, 11, 18, 22);
+
+test('« Concerts » au pluriel et « le bal » font un événement', () => {
+  const ctx = bac(
+    "function normaliserAccents(s){return String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}",
+    tranche('const EVENT_PLANIFIE_KW', '// ═══'),
+    tranche('const _MOTS_AGENDA_RE', '// ═══'),
+    'this.T = typeEvenementDetecte;'
+  );
+  assert.strictEqual(ctx.T(MEIWAY, MEIWAY), 'concert');
+  assert.strictEqual(ctx.T('Le grand bal de la Saint-Sylvestre au Plateau', 'Le grand bal de la Saint-Sylvestre au Plateau'), 'concert');
+  assert.strictEqual(ctx.T('Le gouvernement ouvre une concertation', 'Le gouvernement ouvre une concertation'), null);
+});
+
+test('« les 12 et 19 décembre » : deux soirs, et la veille du second c’est le 19', () => {
+  const d = C.annonceAgenda(MEIWAY, '', PUB_MEIWAY);
+  assert.deepStrictEqual(d.jours.map(jour), ['2026-12-12', '2026-12-19']);
+  assert.strictEqual(jour(C.prochainJour(d, SOIR).debutMs), '2026-12-19');
+  assert.strictEqual(jour(C.prochainJour(d, Date.UTC(2026, 11, 1)).debutMs), '2026-12-12');
+  const suite = C.dateAnnoncee('Forum les 25 et 26 novembre', PUB_MEIWAY);
+  assert.ok(!suite.jours, 'deux jours qui se suivent restent une durée');
+});
+
+test('une annonce faite un mois avant reste à l’agenda jusqu’à la date', () => {
+  assert.strictEqual(C.encoreAVenir(MEIWAY, '', PUB_MEIWAY, SOIR), true);
+  assert.strictEqual(C.encoreAVenir(MEIWAY, '', PUB_MEIWAY, Date.UTC(2026, 11, 21)), false, 'passé le 19, elle sort');
+  const { fusionnerAgenda } = require('../lib/agenda-firestore.js');
+  const lignes = [
+    { id: 'meiway', title: MEIWAY, texte: '', pub_date: new Date(PUB_MEIWAY).toISOString(), updated_at: new Date(PUB_MEIWAY).toISOString() },
+    { id: 'vieux', title: 'Festival de mode le 20 novembre', texte: '', pub_date: new Date(PUB_MEIWAY).toISOString(), updated_at: new Date(PUB_MEIWAY).toISOString() },
+  ];
+  assert.deepStrictEqual(fusionnerAgenda(lignes, [], SOIR, 7 * 86400000).map((l) => l.id), ['meiway']);
+});
