@@ -1,0 +1,30 @@
+name: Résumés rédigés des actus
+
+# Deux phrases fidèles par article (scripts/resumer-cache.js), demande de YORO
+# du 18/12/2026. Ne fait rien tant que le secret GEMINI_API_KEY n'existe pas.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resumes-actus
+  cancel-in-progress: false
+
+jobs:
+  resumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Rédiger les résumés du cache partagé
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/resumer-cache.js

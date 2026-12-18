@@ -8037,6 +8037,13 @@ const BULLETIN_FAITS_MAX = 12;
 const RESUME_COURT_MAX = 200;
 function resumeCourtActu(a, max) {
   max = max || RESUME_COURT_MAX;
+  // Résumé rédigé (scripts/resumer-cache.js) s'il a été écrit pour ce chapô,
+  // sinon l'extrait de la source, coupé court.
+  if (a && a.ria && a.ria.s === a.analysis) {
+    const langue = (typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'fr';
+    const r = String(a.ria[langue] || '').trim();
+    if (r) return r;
+  }
   let t = String((typeof L === 'function' ? L(a && a.analysis) : (a && a.analysis)) || '').replace(/\s+/g, ' ').trim();
   if (!t || /^(R[ée]sum[ée] non disponible|Traduction en cours|Summary not available|Translation in progress)/i.test(t)) return '';
   if (typeof SentiqResume !== 'undefined' && SentiqResume.resumeSansTitre) {
@@ -20772,7 +20779,12 @@ function fusionnerCachePartage(existants, articles) {
   const existantsRecents = (Array.isArray(existants) ? existants : [])
     .filter(a => a && a.pubDate && (Date.now() - a.pubDate) < FENETRE_ACTUALITE_MS);
   existantsRecents.forEach(a => parId.set(a.id, a));
-  articles.forEach(a => parId.set(a.id, a));
+  articles.forEach(a => {
+    // Garde le résumé rédigé d'un article recollecté, s'il porte le même chapô.
+    const ancien = parId.get(a.id);
+    if (ancien && ancien.ria && !a.ria && ancien.ria.s === a.analysis) a.ria = ancien.ria;
+    parId.set(a.id, a);
+  });
   let fusionnes = [...parId.values()];
   // Les articles herites du cache precedent portent le verdict de la
   // version de classify() qui les a collectes, et n'ont jamais ete
