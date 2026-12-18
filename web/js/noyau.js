@@ -633,7 +633,8 @@ function lectureAvisOfficiel(avis, cleNiveau, maintenant) {
 // comptent. Le socle ancien est corroboré quand les avis compatibles sont
 // STRICTEMENT plus nombreux que les divergents. À égalité (un pour, un
 // contre), deux administrations se contredisent : la confiance reste faible et
-// le socle est à relire. Rien de tout cela ne touche au niveau.
+// le socle est à relire. Le niveau n'en dépend que par la règle du socle
+// contredit (socleContreditParAvis, 18/12/2026).
 function lectureTemoinsOfficiels(avis, cleNiveau, maintenant) {
   const out = [];
   const fcdo = lectureAvisOfficiel(avis, cleNiveau, maintenant);
@@ -648,6 +649,52 @@ function lectureTemoinsOfficiels(avis, cleNiveau, maintenant) {
       compatible: AVIS_COMPATIBLE[t.degre].includes(cleNiveau) });
   });
   return out;
+}
+
+// ── Socle ancien contredit par un avis officiel (18/12/2026) ─────────────────
+//
+// Règle validée par YORO le 18/12/2026 : un incident saisi à la main il y a
+// plus de SOCLE_CONTREDIT_AGE_J jours ne compte plus quand un avis officiel
+// récent (moins de CONFIANCE_SOCLE_ANCIEN_J jours, voir
+// lectureTemoinsOfficiels) dit le pays PLUS CALME que son niveau. Mesure du
+// 18/12/2026 : Madagascar restait marron sur le coup d'État d'octobre 2025,
+// l'Ouganda sur deux incidents de juin 2025, les Comores orange sur l'attaque
+// de septembre 2024, alors que le FCDO ne déconseillait aucun voyage.
+//
+// Bornes, toutes voulues :
+//  - seul un avis plus calme écarte ; un avis plus sévère (Canada sur
+//    l'Érythrée) ne retire rien, il fait seulement baisser la confiance ;
+//  - seuls les incidents DATÉS et anciens sont écartés : un incident sans
+//    date, ou de moins d'un an, garde son poids plein ;
+//  - les facteurs structurels et la collecte du jour ne sont jamais touchés ;
+//  - l'écart est dit à l'écran (motif), jamais silencieux.
+const SOCLE_CONTREDIT_AGE_J = 365;
+
+// Premier témoin lu qui situe le pays strictement SOUS cleNiveau : aucun des
+// niveaux compatibles avec son degré n'atteint cleNiveau. null sinon.
+function avisPlusCalme(temoinsLus, cleNiveau) {
+  const rang = NIVEAUX_ORDRE.indexOf(cleNiveau);
+  if (rang < 0) return null;
+  for (const t of (Array.isArray(temoinsLus) ? temoinsLus : [])) {
+    const compat = AVIS_COMPATIBLE[t && t.degre];
+    if (!compat || t.compatible) continue;
+    if (compat.every((k) => NIVEAUX_ORDRE.indexOf(k) < rang)) return t;
+  }
+  return null;
+}
+
+// Incidents du socle à écarter pour ce pays : datés (au mois près au moins)
+// et plus anciens que SOCLE_CONTREDIT_AGE_J, seulement si un avis officiel
+// récent est plus calme que le niveau. Renvoie { temoin, incidents } ou null.
+function socleContreditParAvis(eventsVerifies, temoinsLus, cleNiveau, maintenant) {
+  const temoin = avisPlusCalme(temoinsLus, cleNiveau);
+  if (!temoin) return null;
+  const now = (maintenant === undefined) ? Date.now() : maintenant;
+  const incidents = (eventsVerifies || []).filter((e) => {
+    const d = dateEvenementMs(e && e.date);
+    return d.ms !== null && d.precision !== 'annee' && (now - d.ms) > SOCLE_CONTREDIT_AGE_J * 86400000;
+  });
+  return incidents.length ? { temoin, incidents } : null;
 }
 
 function indiceConfiance(o) {
@@ -1029,6 +1076,7 @@ const API = {
   tendanceNiveaux,
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
+  SOCLE_CONTREDIT_AGE_J, avisPlusCalme, socleContreditParAvis,
   angleMort, estRequeteGoogleNews, peutAlerter, CATEGORIES_SOURCE, categorieSource, confirmeAutomatiquement, typeSourcePays, couvertureMediatique,
   COTATION_LIBELLES, cotationArticle, estRecoupe, sourcesAlertantesDuFait, recoupeParSourcesAlerte,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,

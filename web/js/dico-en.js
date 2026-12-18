@@ -449,6 +449,14 @@
     "niveau cohérent avec l'avis du FCDO revu il y a 20 jours (aucune restriction)": "level consistent with the FCDO advice reviewed # days ago (no restrictions)",
     "niveau cohérent avec l'avis du FCDO revu il y a 1 jour (aucune restriction)": "level consistent with the FCDO advice reviewed # day ago (no restrictions)",
     "avis du FCDO divergent (aucune restriction) : socle à relire": "FCDO advice differs (no restrictions): baseline to review",
+    // Libellés seuls des degrés d'avis (18/12/2026, motif du socle contredit).
+    "aucune restriction": "no restrictions",
+    "grande prudence": "high degree of caution",
+    "grande prudence, voyages déconseillés dans une partie du pays": "high degree of caution, travel advised against in part of the country",
+    "voyages non essentiels déconseillés dans une partie du pays": "all but essential travel advised against in part of the country",
+    "voyages déconseillés dans une partie du pays": "travel advised against in part of the country",
+    "voyages non essentiels déconseillés dans tout le pays": "all but essential travel advised against in the whole country",
+    "voyages déconseillés dans tout le pays": "travel advised against in the whole country",
     "niveau cohérent avec l'avis du FCDO revu il y a 20 jours (voyages non essentiels déconseillés dans une partie du pays)": "level consistent with the FCDO advice reviewed # days ago (all but essential travel advised against in part of the country)",
     "niveau cohérent avec l'avis du FCDO revu il y a 1 jour (voyages non essentiels déconseillés dans une partie du pays)": "level consistent with the FCDO advice reviewed # day ago (all but essential travel advised against in part of the country)",
     "avis du FCDO divergent (voyages non essentiels déconseillés dans une partie du pays) : socle à relire": "FCDO advice differs (all but essential travel advised against in part of the country): baseline to review",
@@ -1218,6 +1226,9 @@
   // nom). Le fragment variable repasse par la table.
   var T = SentiqLangue.traduire;
   SentiqLangue.ajouterMotifs([
+    // Socle ancien contredit par un avis officiel (18/12/2026).
+    [/^niveau ramené de (\S+) à (\S+) : (?:(\d+) incidents saisis il y a plus d'un an ne comptent plus|1 incident saisi il y a plus d'un an ne compte plus), l'avis (.+) revu il y a (\d+) j indique « (.+) »$/,
+      function (t, de, vers, nb, src, j, lib) { return 'level lowered from ' + T(de) + ' to ' + T(vers) + ': ' + (nb ? nb + ' incidents' : '1 incident') + ' entered over a year ago no longer count' + (nb ? '' : 's') + ', the ' + src + ' advice reviewed ' + j + ' days ago says “' + T(lib) + '”'; }],
     [/^Publi[ée] le (.+)$/, function (t, reste) { return 'Published on ' + T(reste); }],
     [/^Mis à jour le (.+)$/, function (t, reste) { return 'Updated on ' + T(reste); }],
     [/^Généré le (.+)$/, function (t, reste) { return 'Generated on ' + T(reste); }],

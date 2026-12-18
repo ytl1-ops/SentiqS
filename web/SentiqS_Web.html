@@ -7860,7 +7860,7 @@ function donneesBulletinPays(cy) {
   return {
     cy, nom: (PAYS_INFO[cy] || {}).name || cy,
     niveau: sc.key, libelle: NIV[sc.key].label, sous: NIV[sc.key].sous, total100: sc.total100,
-    confiance: sc.confiance, motifPlafond: sc.motifPlafond,
+    confiance: sc.confiance, motifPlafond: sc.motifPlafond, socleEcarte: sc.socleEcarte || null,
     faits, faitsNotables: notables.length, articlesDuJour: duJour.length,
     socle, facteurs: (FACTEURS_SPECIAUX[cy] || []).map(f => ({ label: f.label, bonus: f.bonus, revu: f.revu || null })),
     angleMort: { muet: dans(am.muets), horsAlerte: dans(am.horsAlerte), sourceUnique: dans(am.sourceUnique), socleAncien: dans(am.socleAncien),
@@ -17316,8 +17316,9 @@ function chargerHistorique() {
 // Second témoin de la confiance quand la collecte se tait (audit du
 // 15/11/2026, voir lectureAvisOfficiel dans le noyau). Le fichier est écrit
 // chaque jour par scripts/avis-officiels.js, depuis GitHub (le bac à sable
-// n'atteint pas gov.uk), et servi à côté de la page. Il ne touche jamais au
-// niveau : sans lui, la confiance est simplement celle d'avant.
+// n'atteint pas gov.uk), et servi à côté de la page. Depuis le 18/12/2026 il
+// touche au niveau par une seule regle (calcAlertScore : socle ancien
+// contredit). Sans lui, niveau et confiance sont simplement ceux d'avant.
 let AVIS_OFFICIELS = null;
 let avisOfficielsDemande = null;
 function chargerAvisOfficiels() {
@@ -25190,8 +25191,36 @@ const MESURES_EN = {
 // getNivKey) a une progression visuelle lisible (~15/34/49/69 sur 100)
 // tout en laissant de la marge au-dela de rouge pour les cas extremes.
 const ASYMPTOTE_K = 12;
+// Socle ancien contredit par un avis officiel (18/12/2026, regle validee par
+// YORO, voir socleContreditParAvis dans le noyau). Le niveau est d'abord
+// calcule avec tout le socle ; si un avis officiel recent dit le pays plus
+// calme, les incidents dates de plus d'un an sont ecartes et le niveau
+// recalcule une fois. L'ecart est rendu (socleEcarte) et affiche.
 function calcAlertScore(cy) {
-  const eventsVerifies = ALERTE_EVENTS.filter(e => e.cy === cy);
+  const plein = calcAlertScoreBrut(cy, null);
+  if (typeof socleContreditParAvis !== 'function' || typeof avisOfficielPays !== 'function') return plein;
+  const avis = avisOfficielPays(cy);
+  if (!avis) return plein;
+  const maintenant = Date.now();
+  const verifies = ALERTE_EVENTS.filter(e => e.cy === cy);
+  const contre = socleContreditParAvis(verifies, lectureTemoinsOfficiels(avis, plein.key, maintenant), plein.key, maintenant);
+  if (!contre) return plein;
+  const r = calcAlertScoreBrut(cy, new Set(contre.incidents));
+  if (r.key === plein.key) return plein;
+  const t = contre.temoin;
+  r.socleEcarte = {
+    source: t.source, degre: t.degre, revuIlYaJ: t.ageJ, niveauAvant: plein.key,
+    incidents: contre.incidents.map(e => ({ titre: e.title, date: e.date, poids: e.weight || 0 })),
+    motif: 'niveau ramené de ' + NIV[plein.key].label + ' à ' + NIV[r.key].label + ' : '
+      + (contre.incidents.length > 1 ? contre.incidents.length + ' incidents saisis il y a plus d\'un an ne comptent plus'
+                                     : '1 incident saisi il y a plus d\'un an ne compte plus')
+      + ', l\'avis ' + t.source + ' revu il y a ' + t.ageJ + ' j indique « ' + (AVIS_LIBELLES[t.degre] || t.degre) + ' »',
+  };
+  return r;
+}
+
+function calcAlertScoreBrut(cy, exclus) {
+  const eventsVerifies = ALERTE_EVENTS.filter(e => e.cy === cy && !(exclus && exclus.has(e)));
   const eventsLive     = getLiveAlertEvents(cy);
   const events         = [...eventsVerifies, ...eventsLive];
   const specials       = FACTEURS_SPECIAUX[cy] || [];
@@ -25447,7 +25476,7 @@ async function renderAlertCard(score) {
       lignes.push('<div style="font-size:9px;color:' + (perime ? n.col : 'var(--lg)') + ';">'
         + '<i class="ti ti-user-check" style="font-size:10px;margin-right:4px;"></i>'
         + 'Dernier incident verifie par un humain : <strong>' + quand + '</strong>'
-        + (perime ? ' — le niveau ne baisse pas pour autant : voir la confiance' : '')
+        + (perime && !score.socleEcarte ? ' — le niveau ne baisse pas pour autant : voir la confiance' : '')
         + '</div>');
     } else {
       lignes.push('<div style="font-size:9px;color:var(--lg);">'
@@ -25459,6 +25488,11 @@ async function renderAlertCard(score) {
       lignes.push('<div style="font-size:9px;color:' + n.col + ';margin-top:3px;">'
         + '<i class="ti ti-shield-lock" style="font-size:10px;margin-right:4px;"></i>'
         + escHtml(score.motifPlafond) + '</div>');
+    }
+    if (score.socleEcarte) {
+      lignes.push('<div style="font-size:9px;color:var(--lg);margin-top:3px;">'
+        + '<i class="ti ti-world" style="font-size:10px;margin-right:4px;"></i>'
+        + escHtml(score.socleEcarte.motif) + '</div>');
     }
     return '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);">' + lignes.join('') + '</div>';
   })();
