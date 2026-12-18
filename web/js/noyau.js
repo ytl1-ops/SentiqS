@@ -234,6 +234,111 @@ function memeFaitParRacines(a, b) {
   return true;
 }
 
+// ── Un fait, une fois, dans un document ou un partage (18/12/2026) ──
+// YORO : « répétitions d'actu » dans les rapports. Mesure sur le cache
+// partagé du 18/12/2026 (3 676 actus exportables) : le repli de la collecte
+// compare les titres D'ORIGINE, si bien qu'un même fait écrit en anglais par
+// un média et en français par un autre, ou repris avec d'autres mots,
+// restait en double une fois traduit. La synthèse ouvrait sur trois fois le
+// même drame de Grand-Yoff (« Enquête accablante… », « «Immeuble de la
+// mort»: les graves révélations… », « 5 infos à ne pas manquer… »).
+// Ce repli ne touche QUE ce qui part dans un document ou un message : il ne
+// modifie aucun article, aucune cotation, aucun niveau. On garde la version
+// la plus grave, puis la plus recoupée, et l'on y joint les sources des
+// versions écartées (le « +n sources » du rapport le dit).
+// Deux titres désignent le même fait s'ils sont doublons au sens de la
+// collecte (articlesSontDoublons, sur le titre d'origine OU le titre lu),
+// ou s'ils citent la même expression entre guillemets (deux mots au moins),
+// dans le même pays et à moins de DOC_DOUBLON_FENETRE_MS d'écart. Un titre
+// identique une fois normalisé est un doublon quel que soit le pays : la
+// même dépêche reprise par deux médias de deux pays.
+const DOC_DOUBLON_FENETRE_MS = 72 * 3600 * 1000;
+const RANG_GRAVITE_DOC = { crit: 0, high: 1, mod: 2, ok: 3 };
+function expressionsCitees(titre) {
+  const out = new Set();
+  const re = /[«“"]\s*([^«»“”"]{6,80}?)\s*[»”"]/g;
+  let m;
+  while ((m = re.exec(String(titre || '')))) {
+    const n = titreNormalise(m[1]);
+    if (n.split(' ').length >= 2 && n.length >= 8) out.add(n);
+  }
+  return out;
+}
+function memeFaitDocument(titresA, titresB) {
+  for (const ta of titresA) for (const tb of titresB) {
+    if (!ta || !tb) continue;
+    if (articlesSontDoublons({ title: ta }, { title: tb })) return true;
+    const ea = expressionsCitees(ta);
+    if (ea.size) { const eb = expressionsCitees(tb); for (const e of ea) if (eb.has(e)) return true; }
+  }
+  return false;
+}
+function dedoublonnerPourDocument(arts, opts) {
+  const titreLu = (opts && opts.titreLu) || (() => '');
+  const fenetre = (opts && opts.fenetreMs) || DOC_DOUBLON_FENETRE_MS;
+  const liste = (arts || []).filter(Boolean);
+  const meilleur = (x, y) => {
+    const g = (RANG_GRAVITE_DOC[x.level] ?? 4) - (RANG_GRAVITE_DOC[y.level] ?? 4);
+    if (g) return g < 0;
+    const s = ((x.srcs || []).length) - ((y.srcs || []).length);
+    if (s) return s > 0;
+    return (x.score || 0) >= (y.score || 0);
+  };
+  const titres = liste.map(a => {
+    const lu = titreLu(a);
+    return [...new Set([a.title, lu].filter(t => t && String(t).trim()))];
+  });
+  const cles = titres.map(ts => ts.map(titreNormalise));
+  const ecarte = new Array(liste.length).fill(false);
+  const absorbe = liste.map(() => []);
+  const fusionner = (i, j) => {
+    // i garde, j part
+    ecarte[j] = true;
+    absorbe[i].push(j, ...absorbe[j]);
+    absorbe[j] = [];
+  };
+  // 1. Titre identique, tous pays confondus.
+  const parCle = new Map();
+  liste.forEach((a, i) => cles[i].forEach(k => {
+    if (!k || k.split(' ').length < 3) return;
+    if (!parCle.has(k)) parCle.set(k, []);
+    parCle.get(k).push(i);
+  }));
+  parCle.forEach(idx => {
+    const vivants = [...new Set(idx)].filter(i => !ecarte[i]);
+    if (vivants.length < 2) return;
+    let g = vivants[0];
+    vivants.slice(1).forEach(i => { if (meilleur(liste[i], liste[g])) { fusionner(i, g); g = i; } else fusionner(g, i); });
+  });
+  // 2. Même fait, même pays, fenêtre de temps.
+  const parPays = {};
+  liste.forEach((a, i) => { if (!ecarte[i]) (parPays[a.cy || 'INT'] = parPays[a.cy || 'INT'] || []).push(i); });
+  Object.values(parPays).forEach(idx => {
+    for (let x = 0; x < idx.length; x++) {
+      const i = idx[x];
+      if (ecarte[i]) continue;
+      for (let y = x + 1; y < idx.length; y++) {
+        const j = idx[y];
+        if (ecarte[j] || ecarte[i]) continue;
+        const ti = liste[i].pubDate || 0, tj = liste[j].pubDate || 0;
+        if (ti && tj && Math.abs(ti - tj) > fenetre) continue;
+        if (!memeFaitDocument(titres[i], titres[j])) continue;
+        if (meilleur(liste[j], liste[i])) { fusionner(j, i); break; }
+        fusionner(i, j);
+      }
+    }
+  });
+  const out = [];
+  liste.forEach((a, i) => {
+    if (ecarte[i]) return;
+    if (!absorbe[i].length) { out.push(a); return; }
+    const srcs = new Set(a.srcs && a.srcs.length ? a.srcs : [a.primary]);
+    absorbe[i].forEach(j => { const b = liste[j]; (b.srcs && b.srcs.length ? b.srcs : [b.primary]).forEach(s => s && srcs.add(s)); });
+    out.push(Object.assign({}, a, { srcs: [...srcs].filter(Boolean), _versionsRepliees: absorbe[i].length, _idsRepliees: absorbe[i].map(j => liste[j].id).filter(x => x != null) }));
+  });
+  return out;
+}
+
 // ── Seuils de niveau d'alerte ───────────────────────────────────
 function getNivKey(total) {
   if (total >= 14) return 'rouge';
@@ -1067,6 +1172,7 @@ const API = {
   MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons, memeFaitParRacines,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,
+  DOC_DOUBLON_FENETRE_MS, expressionsCitees, memeFaitDocument, dedoublonnerPourDocument,
   getNivKey,
   MOIS_FR_IDX, dateEvenementMs, facteurFraicheur, poidsVerifie,
   DECROISSANCE_PLEIN_J, DECROISSANCE_NULLE_J, POIDS_CONTEXTE_NON_DATE,

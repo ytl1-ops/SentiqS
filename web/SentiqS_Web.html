@@ -12207,9 +12207,64 @@ function resumeCourt(texte, max) {
 // repères d'impact viennent de js/reperes-surete.js, le même texte que
 // l'analyse de la Présentation 1. Lecture seule : ni le niveau d'alerte ni les
 // documents exportés ne la lisent.
-function ficheSynthese(a) {
+// ANALYSE SÛRETÉ APRÈS CHAQUE ACTU (18/12/2026). YORO : « absence d'analyse à
+// la suite des actu » dans les rapports et les partages. La fiche de synthèse
+// du détail l'avait déjà ; les documents et les messages ne la reprenaient
+// pas. Trois lignes, les mêmes partout (détail, aperçu, PDF, Word,
+// PowerPoint, message partagé) :
+//   Ce que ça implique : le repère de js/reperes-surete.js pour la famille
+//     d'événement reconnue dans le titre ;
+//   Niveau de risque : gravité du fait, niveau du pays, cotation et nombre de
+//     sources, et si le fait compte dans le niveau du pays (actuFaitLeNiveau) ;
+//   À surveiller : les signaux de la même famille.
+// Rien n'est généré ni inventé : aucune donnée qui ne soit déjà dans l'appli,
+// aucun modèle de langue. La note « repères automatiques » le dit au lecteur.
+function analyseSureteActu(a) {
   const en = LANG === 'en';
   const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+  if (!a) return null;
+  const trFr = a.tr && a.tr.fr;
+  let implique = '', surveiller = '', cle = '';
+  if (R) {
+    const rep = R.enjeuxSurete({ titre: a.title, titreFr: trFr && trFr.t, resume: a.analysis, resumeFr: trFr && trFr.s, cat: a.cat });
+    cle = rep.cle;
+    implique = en
+      ? (rep.cle === 'categorie' ? (R.IMPLICATIONS_CATEGORIE_EN[a.cat] || R.IMPLICATIONS_CATEGORIE_EN.economique) : R.IMPLICATIONS_EN[rep.cle])
+      : rep.texte;
+    surveiller = (en ? R.SURVEILLER_EN : R.SURVEILLER)[rep.cle] || '';
+    surveiller = surveiller.charAt(0).toUpperCase() + surveiller.slice(1);
+  }
+  const npy = (a.cy && a.cy !== 'INT' && typeof niveauAlertePays === 'function') ? niveauAlertePays(a.cy) : null;
+  const cleNiv = npy ? (Object.keys(NIV).find(k => NIV[k] === npy) || 'vert') : null;
+  const nivPays = npy ? (en ? rl('niv')[cleNiv] : npy.label) : '';
+  const cot = typeof cotationActu === 'function' ? cotationActu(a) : null;
+  const nSrc = new Set((a.srcs && a.srcs.length ? a.srcs : [a.primary]).filter(Boolean)).size;
+  const pays = (a.cy && a.cy !== 'INT') ? ((typeof paysR === 'function' && paysR(a.cy) && paysR(a.cy).name) || a.cy) : '';
+  const nivFait = (typeof libelleNiveauPartage === 'function') ? libelleNiveauPartage(a.level)
+    : ((en ? { crit: 'CRITICAL', high: 'HIGH', mod: 'MODERATE', ok: 'STABLE' } : { crit: 'CRITIQUE', high: 'ÉLEVÉ', mod: 'MODÉRÉ', ok: 'STABLE' })[a.level] || 'INFO');
+  const morceaux = [];
+  morceaux.push((en ? 'Item ' : 'Fait ') + nivFait);
+  if (pays && nivPays) morceaux.push(en ? pays + ' at ' + nivPays + ' level' : pays + ' au niveau ' + nivPays);
+  if (cot && typeof libelleCotationR === 'function') morceaux.push(libelleCotationR(cot) + ' (' + (nSrc > 1 ? (en ? nSrc + ' sources' : nSrc + ' sources') : (en ? 'single source' : 'source unique')) + ')');
+  if (pays && typeof actuFaitLeNiveau === 'function' && ['crit', 'high', 'mod'].includes(a.level)) {
+    morceaux.push(actuFaitLeNiveau(a)
+      ? (en ? 'counts in the country level' : 'compte dans le niveau du pays')
+      : (en ? 'does not raise the country level' : 'ne fait pas monter le niveau du pays'));
+  }
+  const risque = morceaux.join(' · ');
+  const lignes = [];
+  if (implique) lignes.push([en ? 'What it implies' : 'Ce que ça implique', implique]);
+  lignes.push([en ? 'Risk level' : 'Niveau de risque', risque]);
+  if (surveiller) lignes.push([en ? 'To watch' : 'À surveiller', surveiller]);
+  const titre = en ? 'Security analysis' : 'Analyse sûreté';
+  const note = en
+    ? 'Automatic markers by type of event, to be validated by the analyst.'
+    : 'Repères automatiques par type d\'événement, à valider par l\'analyste.';
+  const texte = titre + '\n' + lignes.map(l => '• ' + l[0] + ' : ' + l[1]).join('\n');
+  return { cle, implique, risque, surveiller, lignes, titre, note, texte };
+}
+function ficheSynthese(a) {
+  const en = LANG === 'en';
   const pa = lignePaysArticle(a);
   const npy = (a.cy && a.cy !== 'INT' && typeof niveauAlertePays === 'function') ? niveauAlertePays(a.cy) : null;
   const cleNiv = npy ? (Object.keys(NIV).find(k => NIV[k] === npy) || 'vert') : null;
@@ -12218,16 +12273,9 @@ function ficheSynthese(a) {
   const cot = cotationActu(a);
   const nSrc = new Set((a.srcs && a.srcs.length ? a.srcs : [a.primary]).filter(Boolean)).size;
   const voir = sourcesVisibles();
-  const trFr = a.tr && a.tr.fr;
-  let impact = '', surveiller = '';
-  if (R) {
-    const rep = R.enjeuxSurete({ titre: a.title, titreFr: trFr && trFr.t, resume: a.analysis, resumeFr: trFr && trFr.s, cat: a.cat });
-    impact = en
-      ? (rep.cle === 'categorie' ? (R.IMPLICATIONS_CATEGORIE_EN[a.cat] || R.IMPLICATIONS_CATEGORIE_EN.economique) : R.IMPLICATIONS_EN[rep.cle])
-      : rep.texte;
-    surveiller = (en ? R.SURVEILLER_EN : R.SURVEILLER)[rep.cle] || '';
-    surveiller = surveiller.charAt(0).toUpperCase() + surveiller.slice(1);
-  }
+  // Mêmes repères que l'analyse sûreté des rapports et des partages.
+  const an = analyseSureteActu(a);
+  const impact = an ? an.implique : '', surveiller = an ? an.surveiller : '';
   const fiabilite = libelleCotationR(cot) + ' · '
     + (nSrc > 1 ? (en ? 'cross-checked by ' + nSrc + ' sources' : 'recoupé par ' + nSrc + ' sources') : (en ? 'single source' : 'source unique'))
     + (voir && a.primary ? ' — ' + srcName(a.primary) : '');
@@ -12307,6 +12355,7 @@ function detailRapportActu(a) {
   const media = mediaActu(a);
   return {
     resume, infos,
+    analyse: (typeof analyseSureteActu === 'function') ? analyseSureteActu(a) : null,
     lienArticle: voir ? safeUrl(articleLienDirect(a), srcName(a.primary)) : null,
     lienVideo: media.video ? safeUrl(lienVideoActu(a)) : null,
     libelleArticle: en ? 'Read the article' : 'Lire l\'article',
@@ -13824,7 +13873,11 @@ function construireContenuPartage(a, format) {
   const entete = nomMarqueActuelle() + ' — ' + niveauLbl + '\n' + cc.name + villeTxt;
   const titre = _texteImage(a.title);
   const corpsComplet = texteCompletActuSync(a, titre);
-  const blocTexte = titre + (corpsComplet ? '\n\n' + corpsComplet : '');
+  // Analyse sûreté après l'actu (18/12/2026, voir analyseSureteActu) : le
+  // message partagé dit aussi ce que ça implique, le niveau de risque et quoi
+  // surveiller, comme le rapport.
+  const an = (typeof analyseSureteActu === 'function') ? analyseSureteActu(a) : null;
+  const blocTexte = titre + (corpsComplet ? '\n\n' + corpsComplet : '') + (an && an.lignes.length ? '\n\n' + an.texte : '');
   if (format === 'texte_lien') {
     // Requete de secours (URL invalide/absente) : titre source, pas traduit
     // — de meilleurs resultats de recherche dans la langue d'origine.
@@ -18617,8 +18670,42 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
           : '') +
       '</div>' +
       (e.reco ? '<div class="ev-rc"><i class="ti ti-chevron-right" style="color:var(--b);font-size:10px;vertical-align:-1px"></i> <span id="' + rcId + '">' + escHtml(L(e.reco)) + '</span></div>' : '') +
+      // Partage d'un événement (18/12/2026) : l'agenda était le seul endroit
+      // sans bouton Partager. Un événement tiré d'une actu se partage comme
+      // l'actu (menu complet) ; les autres en message texte.
+      '<div style="margin-top:6px;"><button class="share-trigger" onclick="' + (artAg ? 'toggleShareMenu(event,\'' + e.id + '\')' : 'partagerEvenementAgenda(\'' + _enregistrerEvenementPartage(e, evId) + '\')') + '" title="' + (LANG === 'en' ? 'Share' : 'Partager') + '"><i class="ti ti-share-2"></i>' + (LANG === 'en' ? 'Share' : 'Partager') + '</button></div>' +
     '</div>' +
   '</div>';
+}
+// Événements d'agenda partageables (hors actus) : retenus au rendu, par clé.
+const _EVENEMENTS_PARTAGE = new Map();
+function _enregistrerEvenementPartage(e, cle) {
+  const k = String(cle).replace(/[^\w-]/g, '_');
+  _EVENEMENTS_PARTAGE.set(k, e);
+  return k;
+}
+function texteEvenementAgenda(e) {
+  const en = LANG === 'en';
+  const lignes = [nomMarqueActuelle() + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté'),
+    '📅 ' + e.day + ' ' + e.month + (e.year ? ' ' + e.year : '') + (e.hour && e.hour !== '00:00' ? ' · ' + e.hour : '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : ''),
+    '', _texteImage(e.title)];
+  const desc = e._calendrier ? e.desc : L(e.desc);
+  if (desc && !/^(Traduction en cours|Translating)/i.test(desc)) lignes.push('', desc);
+  if (e.impact) lignes.push('', (en ? 'Impact: ' : 'Impact : ') + String(e.impact).toUpperCase());
+  const reco = e.reco ? L(e.reco) : '';
+  if (reco && !/^(Traduction en cours|Translating)/i.test(reco)) lignes.push((en ? 'Recommendation: ' : 'Recommandation : ') + reco);
+  return lignes.join('\n') + signatureEnvoiActuelle('agenda');
+}
+function partagerEvenementAgenda(cle) {
+  const e = _EVENEMENTS_PARTAGE.get(cle);
+  if (!e) return;
+  const texte = texteEvenementAgenda(e);
+  const copier = () => {
+    try { navigator.clipboard.writeText(texte).then(() => _toastRapide(LANG === 'en' ? 'Copied to clipboard' : 'Copié dans le presse-papiers', 'ti-check')).catch(() => {}); } catch (_) {}
+  };
+  if (navigator.share) {
+    navigator.share({ title: nomMarqueActuelle(), text: texte }).catch(err => { if (!(err && err.name === 'AbortError')) copier(); });
+  } else copier();
 }
 
 // ── Vue Calendrier de l'Agenda ────────────────────────────────────────────
@@ -26961,15 +27048,19 @@ function toggleShareMenuDocument(ev) {
 //  contact, juste une prevvisualisation locale — hors de propos dans un
 //  menu de PARTAGE).
 // ═══════════════════════════════════════════════════════════════════════════
+// « Message » (18/12/2026) : le rapport envoyé comme un texte lisible
+// directement dans WhatsApp, Telegram ou un mail, sans fichier à joindre.
+// En tête de liste : c'est le seul format que ces canaux transportent
+// vraiment (les fichiers y arrivaient comme « téléchargez puis joignez »).
 const RAPPORT_TYPES = {
-  rapport_complet: { formats: ['word','pdf','pptx','image'] },
-  flux:            { formats: ['word','pdf','pptx','excel','csv','image'] },
-  synthese:        { formats: ['word','pdf','pptx','image'] },
-  agenda:          { formats: ['word','excel','pdf','pptx','image'] },
+  rapport_complet: { formats: ['texte','word','pdf','pptx','image'] },
+  flux:            { formats: ['texte','word','pdf','pptx','excel','csv','image'] },
+  synthese:        { formats: ['texte','word','pdf','pptx','image'] },
+  agenda:          { formats: ['texte','word','excel','pdf','pptx','image'] },
   sources:         { formats: ['word','pdf','pptx','excel','image'] },
-  alertes:         { formats: ['word','pdf','pptx','image'] },
+  alertes:         { formats: ['texte','word','pdf','pptx','image'] },
 };
-const RAPPORT_FORMAT_LABELS = { word:'Word', pdf:'PDF', pptx:'PowerPoint', excel:'Excel', csv:'CSV', image:(LANG==='en'?'Image':'Image') };
+const RAPPORT_FORMAT_LABELS = { texte:(LANG==='en'?'Message':'Message'), word:'Word', pdf:'PDF', pptx:'PowerPoint', excel:'Excel', csv:'CSV', image:(LANG==='en'?'Image':'Image') };
 const RAPPORT_TITRES = {
   rapport_complet: LANG==='en' ? 'Full report' : 'Rapport complet',
   flux:            LANG==='en' ? 'Operational feed' : 'Flux opérationnel',
@@ -26978,6 +27069,130 @@ const RAPPORT_TITRES = {
   sources:         LANG==='en' ? 'Source matrix' : 'Matrice des sources',
   alertes:         LANG==='en' ? 'Country alerts' : 'Alertes pays',
 };
+
+// texteRapportPartage(type) : le rapport en message texte, SYNCHRONE (le
+// navigateur n'ouvre WhatsApp/Telegram que dans le geste de l'utilisateur).
+// Les faits les plus graves d'abord, chacun suivi de sa courte analyse
+// sûreté (ce que ça implique, à surveiller) ; jamais de fait inventé.
+const TEXTE_RAPPORT_MAX = 3500;
+const EMOJI_NIVEAU_PARTAGE = { crit: '🔴', high: '🟠', mod: '🟡', ok: '🟢' };
+const EMOJI_NIV_PAYS = { rouge: '🔴', marron: '🟤', orange: '🟠', jaune: '🟡', vert: '🟢' };
+function _dateRapportTexte() {
+  try { return new Date().toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }); }
+  catch (_) { return new Date().toISOString().slice(0, 10); }
+}
+function _ligneActuRapportTexte(a, numero) {
+  const en = LANG === 'en';
+  const cc = paysPartage(a.cy);
+  const lieu = (a.cy && a.cy !== 'INT' ? cc.name : (en ? 'International' : 'International')) + (a._ville ? ' — ' + a._ville : '');
+  const titre = _texteImage(a.title);
+  let t = numero + '. ' + (EMOJI_NIVEAU_PARTAGE[a.level] || '⚪') + ' ' + libelleNiveauPartage(a.level) + ' · ' + lieu + '\n' + titre;
+  const an = (typeof analyseSureteActu === 'function') ? analyseSureteActu(a) : null;
+  if (an) {
+    if (an.implique) t += '\n→ ' + an.implique;
+    if (an.surveiller) t += '\n' + (en ? 'To watch: ' : 'À surveiller : ') + an.surveiller;
+  }
+  return t;
+}
+// Un événement détecté porte le code pays (« BF ») : on écrit le nom.
+function _cyEvenementTexte(cy) {
+  return (typeof PAYS_INFO !== 'undefined' && PAYS_INFO[cy]) ? paysPartage(cy).name : cy;
+}
+function texteRapportPartage(type) {
+  const en = LANG === 'en';
+  const titreRapport = RAPPORT_TITRES[type] || type;
+  const entete = nomMarqueActuelle() + ' — ' + titreRapport + '\n' + _dateRapportTexte();
+  const blocs = [];
+  let pied = '';
+  if (type === 'alertes') {
+    const cys = fRapportCy !== 'all' ? [fRapportCy]
+      : Object.keys(PAYS_INFO).filter(cy => fRapportZone === 'all' || CY_TO_ZONE[cy] === fRapportZone);
+    const scores = cys.map(cy => { try { const sc = calcAlertScore(cy); return { cy, key: sc.key, total: sc.total100 }; } catch (_) { return null; } })
+      .filter(x => x && x.key && x.key !== 'vert')
+      .sort((a, b) => (NIV[b.key].f - NIV[a.key].f) || ((b.total || 0) - (a.total || 0)));
+    const lignes = scores.slice(0, 15).map(x => (EMOJI_NIV_PAYS[x.key] || '⚪') + ' ' + paysPartage(x.cy).name + ' : ' + (en ? (rl('niv')[x.key] || NIV[x.key].label) : NIV[x.key].label));
+    blocs.push(lignes.length ? lignes.join('\n') : (en ? 'No country above green on this scope.' : 'Aucun pays au-dessus du vert sur ce périmètre.'));
+    pied = scores.length > 15 ? (en ? '+ ' + (scores.length - 15) + ' more countries in the full report.' : '+ ' + (scores.length - 15) + ' autres pays dans le rapport complet.') : '';
+  } else if (type === 'agenda') {
+    // Échéances passées écartées (un événement « planifié » de février restait
+    // en tête), puis même ordre que le module Agenda.
+    const hier = Date.now() - 24 * 3600 * 1000;
+    const agBrut = getExportAgenda().filter(e => e && e.status !== 'acheve' && actuLisible({ title: e.title })
+      && (e._detecteAuto || typeof _agendaTs !== 'function' || _agendaTs(e) >= hier));
+    const ag = (typeof trierAgenda === 'function') ? trierAgenda(agBrut) : agBrut;
+    const SL = en ? { 'en-cours': 'ONGOING', urgent: 'URGENT', planifie: 'PLANNED', surveillance: 'WATCH' } : { 'en-cours': 'EN COURS', urgent: 'URGENT', planifie: 'PLANIFIÉ', surveillance: 'SURVEILLANCE' };
+    const lignes = ag.slice(0, 10).map(e => '📅 ' + e.day + ' ' + e.month + ' · ' + (SL[e.status] || '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : '') + '\n' + _texteImage(e.title));
+    blocs.push(lignes.length ? lignes.join('\n\n') : (en ? 'No upcoming event on this scope.' : 'Aucun événement à venir sur ce périmètre.'));
+    pied = ag.length > 10 ? (en ? ag.length + ' events in total, see the attached report.' : ag.length + ' événements au total, voir le rapport en pièce jointe.') : '';
+  } else {
+    const arts = getExportData().filter(a => actuLisible(a));
+    const rang = { crit: 0, high: 1, mod: 2, ok: 3 };
+    const tries = arts.slice().sort((a, b) => ((rang[a.level] ?? 4) - (rang[b.level] ?? 4)) || ((b.score || 0) - (a.score || 0)) || ((b.pubDate || 0) - (a.pubDate || 0)));
+    let choisis = tries.filter(a => a.level === 'crit' || a.level === 'high');
+    if (choisis.length < 3) choisis = tries.filter(a => a.level !== 'ok').slice(0, 3);
+    choisis = choisis.slice(0, 8);
+    const nbCrit = arts.filter(a => a.level === 'crit').length, nbHigh = arts.filter(a => a.level === 'high').length;
+    const nbPays = new Set(arts.filter(a => a.cy && a.cy !== 'INT').map(a => a.cy)).size;
+    blocs.push(en
+      ? arts.length + ' items · ' + nbCrit + ' critical · ' + nbHigh + ' high · ' + nbPays + ' countries'
+      : arts.length + ' actus · ' + nbCrit + ' critique' + (nbCrit > 1 ? 's' : '') + ' · ' + nbHigh + ' élevée' + (nbHigh > 1 ? 's' : '') + ' · ' + nbPays + ' pays');
+    let taille = entete.length + blocs[0].length;
+    let n = 0;
+    for (const a of choisis) {
+      const l = _ligneActuRapportTexte(a, n + 1);
+      if (taille + l.length > TEXTE_RAPPORT_MAX && n > 0) break;
+      blocs.push(l); taille += l.length + 2; n++;
+    }
+    if (!n) blocs.push(en ? 'No significant item on this scope.' : 'Aucun fait marquant sur ce périmètre.');
+    const reste = arts.length - n;
+    if (reste > 0) pied = en ? reste + ' other items in the full report.' : reste + ' autres actus dans le rapport complet.';
+    pied += (pied ? '\n' : '') + (en ? 'Analysis: automatic markers, to be validated by the analyst.' : 'Analyse : repères automatiques, à valider par l\'analyste.');
+  }
+  return entete + '\n\n' + blocs.join('\n\n') + (pied ? '\n\n' + pied : '') + signatureEnvoiActuelle(type);
+}
+// _envoyerRapportTexte : achemine le message texte du rapport vers le canal.
+// Tout ce qui ouvre une fenêtre reste synchrone (geste de l'utilisateur).
+function _envoyerRapportTexte(type, canal) {
+  if (_verifierLimitePartage(canal === 'whatsapp_groupe' ? 'whatsapp' : canal)) return;
+  const texte = texteRapportPartage(type);
+  const en = LANG === 'en';
+  const copier = (msgOk) => {
+    try {
+      navigator.clipboard.writeText(texte).then(() => _toastRapide(msgOk, 'ti-check')).catch(() => {});
+    } catch (_) {}
+  };
+  if (canal === 'whatsapp') {
+    const contacts = getWhatsappContacts().filter(c => c.type !== 'groupe');
+    if (!contacts.length) {
+      alert(en ? 'No WhatsApp contact configured yet. Add one in Settings > WhatsApp Contacts.'
+               : 'Aucun contact WhatsApp configuré. Ajoutez-en un dans Paramètres > Contacts WhatsApp.');
+      return;
+    }
+    if (contacts.length > SEUIL_CONFIRMATION_MULTI_CONTACTS && !confirm(en
+      ? `Open WhatsApp for ${contacts.length} contacts at once?`
+      : `Ouvrir WhatsApp pour ${contacts.length} contacts à la fois ?`)) return;
+    const msg = encodeURIComponent(texte);
+    contacts.forEach(c => { const n = (c.tel || '').replace(/[^\d]/g, ''); if (n) window.open('https://wa.me/' + n + '?text=' + msg, '_blank', 'noopener'); });
+    return;
+  }
+  if (canal === 'whatsapp_groupe') {
+    copier(en ? 'Message copied: paste it in the group' : 'Message copié : collez-le dans le groupe');
+    _docWhatsappGroupes();
+    return;
+  }
+  if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+  if (canal === 'email') {
+    window.location.href = 'mailto:?subject=' + encodeURIComponent(nomMarqueActuelle() + ' — ' + (RAPPORT_TITRES[type] || type)) + '&body=' + encodeURIComponent(texte);
+    return;
+  }
+  if (canal === 'natif' && navigator.share) {
+    navigator.share({ title: nomMarqueActuelle() + ' — ' + (RAPPORT_TITRES[type] || type), text: texte }).catch(e => {
+      if (!(e && e.name === 'AbortError')) copier(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers');
+    });
+    return;
+  }
+  copier(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers');
+}
 
 // calculerStatsRapportImage(type) : 2-4 chiffres cles pour la carte-image de
 // synthese d'un rapport, calcules a partir des memes donnees que l'export
@@ -27139,7 +27354,7 @@ function toggleShareMenuRapport(ev, type) {
   menu.dataset.actid = 'rapport-'+type;
   menu.dataset.format = cfg.formats[0];
 
-  const formatRow = '<div class="share-id-lbl">'+(LANG==='en'?'File type':'Type de fichier')+'</div><div class="share-fmt-row">'+
+  const formatRow = '<div class="share-id-lbl">'+(LANG==='en'?'Send as':'Envoyer en')+'</div><div class="share-fmt-row">'+
     cfg.formats.map((f,i) => '<button type="button" class="share-fmt'+(i===0?' on':'')+'" onclick="_choisirFormatPartage(this,\''+f+'\')">'+RAPPORT_FORMAT_LABELS[f]+'</button>').join('') +
   '</div>';
 
@@ -27214,6 +27429,7 @@ async function _envoyerRapportCanalInterne(type, canal, format, identiteIdx) {
   const cfg = RAPPORT_TYPES[type];
   if (!cfg) return;
   format = cfg.formats.includes(format) ? format : cfg.formats[0];
+  if (format === 'texte') { _envoyerRapportTexte(type, canal); return; }
 
   // Format "image" : carte-image de synthese (voir genererImageRapportBlob),
   // pas un fichier bureautique — traite a part car aucun exportXxx() ne s'y
@@ -27343,6 +27559,14 @@ function filtreZonePaysActif(cy) {
   return true;
 }
 
+// Rapport complet (18/12/2026) : un evenement detecte dans les flux est
+// aussi une actu, deja montree en section I ou II. On ne le repete pas en
+// section III (104 titres en double mesures sur le cache reel).
+function agendaSansDoublonFlux(agenda, arts) {
+  const ids = new Set();
+  (arts || []).forEach(a => { if (a.id != null) ids.add(a.id); (a._idsRepliees || []).forEach(x => ids.add(x)); });
+  return (agenda || []).filter(e => !(e && e._detecteAuto && ids.has(e.id)));
+}
 function getExportAgenda() {
   // Fusionne l'agenda cure manuellement avec les evenements detectes
   // automatiquement dans les flux (colloque, seminaire, travaux...) — sans
@@ -27381,8 +27605,21 @@ function suffixePerimetre() {
   return '';
 }
 
+// Un fait, une fois (18/12/2026) : voir dedoublonnerPourDocument dans
+// js/noyau.js. Le titre lu (traduit) compte autant que le titre d'origine :
+// c'est lui que le lecteur voit répété.
+function titreLuPourDoublons(a) {
+  const t = String(L(a.title) || '');
+  return /^(Traduction en cours|Translating)/i.test(t) ? '' : t;
+}
+function dedoublonnerExport(arts) {
+  return (typeof dedoublonnerPourDocument === 'function')
+    ? dedoublonnerPourDocument(arts, { titreLu: titreLuPourDoublons })
+    : arts;
+}
 function getExportData(){
-  return filtrerLangueDocument(ALL.filter(a=>estActuModule(a) && filtreZonePaysActif(a.cy)));
+  const arts = filtrerLangueDocument(ALL.filter(a=>estActuModule(a) && filtreZonePaysActif(a.cy)));
+  return (typeof dedoublonnerExport === 'function') ? dedoublonnerExport(arts) : arts;
 }
 function lvlFr(l){
   const dict = LANG==='en'
@@ -28687,10 +28924,10 @@ async function exportCSV(type){
 // (contrairement à getExportData() qui est figé sur une fenêtre de 12h).
 function getExportDataPeriode(jours) {
   const MAX = jours*24*60*60*1000;
-  return filtrerLangueDocument((ALL||[]).filter(a => {
+  return (typeof dedoublonnerExport === "function" ? dedoublonnerExport : (x => x))(filtrerLangueDocument((ALL||[]).filter(a => {
     if (!a.pubDate || (Date.now()-a.pubDate) >= MAX) return false;
     return filtreZonePaysActif(a.cy);
-  }));
+  })));
 }
 
 async function exportPPTX(type) {
@@ -28758,6 +28995,16 @@ async function exportPPTX(type) {
     const detailPptx = (slide, a, x, y, w, maxResume, sansImage) => {
       const d = detailRapportActu(a);
       let h = 0;
+      // Analyse sûreté (voir analyseSureteActu) : la diapositive n'a pas la
+      // place de trois lignes de plus sous chaque actu ; elles vont dans les
+      // notes de la diapositive, lues par l'orateur et imprimables.
+      if (d.analyse && d.analyse.lignes.length && typeof slide.addNotes === 'function') {
+        // pptxgenjs 3.12 ajoute chaque appel aux notes existantes : un appel
+        // par actu, la note de méthode une seule fois par diapositive.
+        const premiere = !slide._notesSentiq;
+        slide._notesSentiq = true;
+        try { slide.addNotes((premiere ? '(' + d.analyse.note + ')\n\n' : '') + String(L(a.title) || '') + '\n' + d.analyse.texte + '\n\n'); } catch (_) {}
+      }
       // Image a droite : le texte se retrecit d'autant, jamais l'inverse.
       const im = sansImage ? null : imagesPptx.get(a.id);
       const ih = 0.62, iw = Math.min(1.5, ih * (im ? im.ratio : 1));
@@ -28891,7 +29138,8 @@ async function exportPPTX(type) {
       .sort((a,b)=>(b.pubDate||0)-(a.pubDate||0)).slice(0,6);
     const socialArtsP = arts.filter(a=>a._isSocial);
     const postsPPTX = getPostsPrioritaires(socialArtsP, 5);
-    const agenda = (typeof getExportAgenda === 'function' ? getExportAgenda() : []).slice(0,8);
+    const agendaBrut = (typeof getExportAgenda === 'function' ? getExportAgenda() : []);
+    const agenda = (type==='rapport_complet' ? agendaSansDoublonFlux(agendaBrut, arts) : agendaBrut).slice(0,8);
     // Corrélations entre pays — memes signaux que le module Correlations de
     // l'interface (_corrBuildSignaux), pour aligner PPTX sur PDF/Word.
     const signauxPPTX = (typeof _corrBuildSignaux === 'function') ? _corrBuildSignaux(arts) : [];
@@ -29667,9 +29915,13 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
       const resume = det && det.resume ? b.wrap(_pdfSafe(det.resume), 9, fontReg, textW) : [];
       const infosTxt = det ? det.infos.filter(t => !/^(Source|Source :)/.test(t)).join('   ·   ') : '';
       const infos = infosTxt ? b.wrap(_pdfSafe(infosTxt), 8, fontReg, textW) : [];
+      // Analyse sûreté (voir analyseSureteActu) : trois lignes sous l'actu.
+      const ana = det && det.analyse && det.analyse.lignes.length ? det.analyse : null;
+      const anaLignes = ana ? ana.lignes.flatMap(l => b.wrap(_pdfSafe(l[0] + ' : ' + l[1]), 8, fontReg, textW - 8)) : [];
+      const hAna = ana ? 6 + 11 + anaLignes.length * 10.5 + 3 : 0;
       // Hauteur de la carte, calculee AVANT de dessiner : elle ne se coupe pas.
       const hTexte = 4 + 13 + lines.length*(size+4) + (voirSrcPdf ? 14 : 4) + resume.length*12.5 + (infos.length ? 3 + infos.length*11 : 0)
-                   + (det && det.lienVideo ? 12 : 0);
+                   + (det && det.lienVideo ? 12 : 0) + hAna;
       const h = Math.max(hTexte, imgH + 6) + 6;
       b.ensure(h + 12);
       const topY = b.y;
@@ -29712,6 +29964,14 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
         const vTxt = _pdfSafe('> '+det.libelleVideo);
         b.page.drawText(vTxt, {x:textX, y:y-6, size:8.5, font:fontBold, color:BLUE});
         b.addLink(textX, y-8, fontBold.widthOfTextAtSize(vTxt, 8.5), 11, det.lienVideo);
+        y -= 12;
+      }
+      if (ana) {
+        y -= 6;
+        b.page.drawRectangle({x:textX, y:y-hAna+6, width:2, height:hAna-6, color:BLUE});
+        b.page.drawText(_pdfSafe(ana.titre.toUpperCase()), {x:textX+7, y:y-7, size:7.5, font:fontBold, color:BLUE});
+        y -= 11;
+        anaLignes.forEach(line => { b.page.drawText(line, {x:textX+7, y:y-6, size:8, font:fontReg, color:INK}); y -= 10.5; });
       }
       if (im) {
         const ix = W - M - imgW, iy = topY - 4 - imgH;
@@ -30316,7 +30576,7 @@ async function exportPDF(type) {
       // agenda, sur le même gabarit masthead/bandeau de stats/pastilles que
       // les autres types, pour une lecture identique à un rapport unique.
       const arts = getExportData();
-      const agendaC = (typeof getExportAgenda === 'function') ? getExportAgenda() : [];
+      const agendaC = agendaSansDoublonFlux((typeof getExportAgenda === 'function') ? getExportAgenda() : [], arts);
       // Inclut les noms des pays de regroupement (groupeArticlesParPays,
       // section II Flux) — sinon les en-tetes de section pays restent en
       // francais dans un rapport genere en anglais.
@@ -30493,7 +30753,17 @@ function _apDetailActu(a) {
   const liens = [d.lienVideo ? '▶ '+lien(d.lienVideo, d.libelleVideo) : '', d.lienArticle ? lien(d.lienArticle, d.libelleArticle) : ''].filter(Boolean);
   return (d.resume ? '<div style="font-size:13.5px;color:#1F2937;line-height:1.55;margin-top:6px;">'+_apEsc(d.resume)+'</div>' : '')
     + (d.infos.length ? '<div style="font-size:11.5px;color:#4B5563;margin-top:5px;">'+d.infos.map(_apEsc).join(' &nbsp;·&nbsp; ')+'</div>' : '')
-    + (liens.length ? '<div style="font-size:12px;margin-top:4px;">'+liens.join(' &nbsp;·&nbsp; ')+'</div>' : '');
+    + (liens.length ? '<div style="font-size:12px;margin-top:4px;">'+liens.join(' &nbsp;·&nbsp; ')+'</div>' : '')
+    + _apAnalyseActu(d.analyse);
+}
+// Analyse sûreté sous chaque actu (voir analyseSureteActu) : encadré discret,
+// trois lignes, imprimé avec l'actu (break-inside du bloc parent).
+function _apAnalyseActu(an) {
+  if (!an || !an.lignes || !an.lignes.length) return '';
+  return '<div style="margin-top:7px;padding:7px 10px;border-left:3px solid #1B5FA8;background:#F3F6FA;border-radius:0 4px 4px 0;font-size:12px;color:#1F2937;line-height:1.5;">'
+    + '<div style="font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#1B5FA8;margin-bottom:3px;">'+_apEsc(an.titre)+'</div>'
+    + an.lignes.map(l => '<div><b>'+_apEsc(l[0])+' :</b> '+_apEsc(l[1])+'</div>').join('')
+    + '</div>';
 }
 
 function _apCorrelationCard(s) {
@@ -30722,6 +30992,7 @@ async function _buildRapportCompletHTML(arts, agenda) {
   // PDF/Word).
   body += _apRubriques(groupesRubriquePays(arts.filter(a => !dejaMontres.has(_articleKey(a)))), false);
 
+  agenda = agendaSansDoublonFlux(agenda, arts);
   if (agenda.length) {
     body += _apSectionBand('III. AGENDA SÛRETÉ');
     body += agenda.map(_apAgendaItem).join('');
@@ -30913,6 +31184,13 @@ async function exportWord(type){
       const infos=d.infos.filter(t=>!/^Source/.test(t));
       if(infos.length) txt.push(new Paragraph({children:[new TextRun({text:infos.join('   ·   '),size:16,color:'4B5563',font:'IBM Plex Mono'})],spacing:{after:d.lienVideo?20:80}}));
       if(d.lienVideo) txt.push(new Paragraph({children:[new ExternalHyperlink({link:d.lienVideo,children:[new TextRun({text:'▶ '+d.libelleVideo,size:17,bold:true,color:'1B5FA8',underline:{},font:'IBM Plex Sans'})]})],spacing:{after:80}}));
+      // Analyse sûreté (voir analyseSureteActu) : titre puis trois lignes.
+      if(d.analyse && d.analyse.lignes.length){
+        txt.push(new Paragraph({keepNext:true,spacing:{before:20,after:10},children:[new TextRun({text:d.analyse.titre.toUpperCase(),bold:true,size:15,color:'1B5FA8',font:'IBM Plex Sans'})]}));
+        d.analyse.lignes.forEach((l,i)=>txt.push(new Paragraph({spacing:{after:i===d.analyse.lignes.length-1?80:10},indent:{left:120},children:[
+          new TextRun({text:l[0]+' : ',bold:true,size:17,color:'1F2937',font:'IBM Plex Sans'}),
+          new TextRun({text:l[1],size:17,color:'1F2937',font:'IBM Plex Sans'})]})));
+      }
       // Avec image : le texte a gauche, l'image de la source a droite (sous le
       // texte elle se lisait comme l'illustration de l'actu suivante).
       if(im && ImageRun && txt.length){
@@ -31339,7 +31617,7 @@ async function exportWord(type){
     if(type==='agenda'||type==='rapport_complet'){
       children.push(divider());
       children.push(topBar('III. AGENDA SÛRETÉ — Événements & échéances'));
-      const agendaW=getExportAgenda();
+      const agendaW=type==='rapport_complet' ? agendaSansDoublonFlux(getExportAgenda(), arts) : getExportAgenda();
       const SL={'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
       for(const e of agendaW){
         children.push(new Paragraph({
