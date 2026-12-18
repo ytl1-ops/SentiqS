@@ -49,9 +49,9 @@ function apres(x) {
   const type = apresType(x.title, x.texte);
   if (type === null) return { ok: false, raison: 'pas un événement' };
   const recent = MAINTENANT - x.pub < 7 * J;
-  if (!recent && !C.encoreAVenir(x.title, x.texte, x.pub, MAINTENANT)) return { ok: false, raison: 'annonce ancienne ou passée' };
+  if (!recent && !C.encoreAVenir(x.title, x.texte, x.pub, MAINTENANT, type)) return { ok: false, raison: 'annonce ancienne ou passée' };
   if (C.lieuEtranger(x.title + ' ' + x.texte)) return { ok: false, raison: 'à l’étranger' };
-  const d = C.prochainJour(C.annonceAgenda(x.title, x.texte, x.pub), MAINTENANT);
+  const d = C.prochainJour(C.annonceAgenda(x.title, x.texte, x.pub, type), MAINTENANT);
   if (!d) {
     const brut = C.dateAnnoncee(x.title, x.pub) || C.dateAnnoncee(x.texte, x.pub);
     return { ok: false, raison: brut ? 'compte rendu (date passée à la parution)' : 'sans date écrite' };

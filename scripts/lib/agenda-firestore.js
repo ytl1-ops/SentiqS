@@ -30,7 +30,7 @@ function fusionnerAgenda(existants, nouvelles, maintenantMs, maxAgeMs) {
     // pas passé (18/12/2026 : le concert de Meiway, annoncé le 17/11 pour le
     // 19/12, avait quitté l'agenda le 24/11).
     const pub = tempsDe(l, 'pub_date');
-    if (pub <= seuil && !encoreAVenir(l.title, l.texte || '', pub, maintenantMs)) continue;
+    if (pub <= seuil && !encoreAVenir(l.title, l.texte || '', pub, maintenantMs, l.agenda_type)) continue;
     const deja = parId.get(l.id);
     if (!deja || tempsDe(l, 'updated_at') >= tempsDe(deja, 'updated_at')) parId.set(l.id, l);
   }

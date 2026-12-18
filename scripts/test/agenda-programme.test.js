@@ -119,3 +119,17 @@ test('une annonce faite un mois avant reste à l’agenda jusqu’à la date', (
   ];
   assert.deepStrictEqual(fusionnerAgenda(lignes, [], SOIR, 7 * 86400000).map((l) => l.id), ['meiway']);
 });
+
+test('les 54 pays : jour annoncé, « demain », week-end, ouverture du jour et routes fermées', () => {
+  const vendredi = Date.UTC(2026, 11, 18, 9);
+  const d = (t, e, type) => { const r = C.annonceAgenda(t, e || '', vendredi, type); return r && jour(r.debutMs); };
+  assert.strictEqual(d('Tinubu’s campaign rally in Kano shifted to Saturday'), '2026-12-19');
+  assert.strictEqual(d('Zanzibar girls’ football tournament kicks off on Saturday'), '2026-12-19');
+  assert.strictEqual(d('Grand meeting de l’opposition demain à Conakry'), '2026-12-19');
+  assert.strictEqual(d('Dancehall artist Ce’cile in Nairobi ahead of weekend concert'), '2026-12-19');
+  assert.strictEqual(d('Tebboune inaugure la 34e édition de la Foire de la production algérienne'), '2026-12-18');
+  assert.strictEqual(d('KURA Announces Closure of Three Nairobi Roads', '', 'travaux'), '2026-12-18');
+  assert.strictEqual(d('KURA Announces Closure of Three Nairobi Roads'), null, 'hors travaux, pas de date devinée');
+  assert.strictEqual(d('Le concert a eu lieu samedi dernier à Lomé'), null);
+  assert.strictEqual(d('Hoziana Choir to host end-of-year concert'), null, 'à venir sans date : on ne devine pas');
+});

@@ -9079,7 +9079,7 @@ function rehydrateArticles(arts, opts) {
         // s'appliquerait qu'aux articles collectés après lui.
         if (typeof typeEvenementDetecte === 'function') {
           const typeAg = typeEvenementDetecte(texteClass, a.title || '');
-          a._estAgenda = typeAg !== null && estAnnonceAgenda(a.title, a.analysis, a.pubDate); a._agendaType = typeAg;
+          a._estAgenda = typeAg !== null && estAnnonceAgenda(a.title, a.analysis, a.pubDate, typeAg); a._agendaType = typeAg;
         }
         if (_sig) a._rv = _sig;
       }
@@ -9259,7 +9259,7 @@ function parseJSON(d, src) {
       _srcBadge: badge, _isSocial: false, _srcCy: src.cy,
       _srcRssMethod: src.rss_method || null, _srcRssUrl: src.rss || '',
       _media: _mediaJSON,
-      _estAgenda: agendaType !== null && estAnnonceAgenda(title, desc, pubTs), _agendaType: agendaType,
+      _estAgenda: agendaType !== null && estAnnonceAgenda(title, desc, pubTs, agendaType), _agendaType: agendaType,
       _cyConfiance: cyConfiant ? 'detecte' : 'repli_source',
       _rv: signatureCode(),
     };
@@ -10465,9 +10465,9 @@ function estEvenementPlanifie(texte) {
 // programmées ».) Un mot d'agenda ne suffit plus : sans date écrite, pour un
 // événement déjà fini à la parution ou tenu à l'étranger, l'article reste une
 // actu du Flux. Règle partagée avec l'agent : SentiqCalendrier.annonceAgenda.
-function estAnnonceAgenda(titre, texte, pubMs) {
+function estAnnonceAgenda(titre, texte, pubMs, type) {
   if (typeof SentiqCalendrier === 'undefined' || !SentiqCalendrier.annonceAgenda) return true;
-  return !!SentiqCalendrier.annonceAgenda(titre || '', texte || '', pubMs || Date.now());
+  return !!SentiqCalendrier.annonceAgenda(titre || '', texte || '', pubMs || Date.now(), type);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -10503,7 +10503,7 @@ function estAgendaRecent(a) {
   // Annonce faite plus tôt pour une date qui n'est pas passée (18/12/2026,
   // concert de Meiway annoncé un mois avant) : elle reste jusqu'à l'événement.
   return typeof SentiqCalendrier !== 'undefined' && !!SentiqCalendrier.encoreAVenir
-    && SentiqCalendrier.encoreAVenir(a.title || '', a.analysis || '', a.pubDate);
+    && SentiqCalendrier.encoreAVenir(a.title || '', a.analysis || '', a.pubDate, Date.now(), a._agendaType);
 }
 
 // detecterStatutAgenda(texte, niveau, pubDate) : statut reel d'un evenement
@@ -12655,7 +12655,7 @@ function parseRSS(xml, src) {
       _srcBadge:badge, _isSocial:false, _srcCy:src.cy,
       _srcRssMethod: src.rss_method || null, _srcRssUrl: src.rss || '',
       _media,
-      _estAgenda: agendaType !== null && estAnnonceAgenda(title, desc, pubTs), _agendaType: agendaType,
+      _estAgenda: agendaType !== null && estAnnonceAgenda(title, desc, pubTs, agendaType), _agendaType: agendaType,
       _cyConfiance: cyConfiant ? 'detecte' : 'repli_source',
       _rv: signatureCode(),
     });
@@ -16321,7 +16321,7 @@ function agendaAJour(liste, maintenant) {
       // (même règle que la détection, voir estAnnonceAgenda) sort de
       // l'agenda. Elle était datée du jour de parution et passait pour un
       // événement du jour ; les lignes déjà partagées sont relues ici.
-      const d0 = C.annonceAgenda ? C.annonceAgenda(e.title, e.desc, pub)
+      const d0 = C.annonceAgenda ? C.annonceAgenda(e.title, e.desc, pub, e.type)
         : (C.dateAnnoncee(e.title, pub) || C.dateAnnoncee(e.desc, pub));
       const d = C.prochainJour ? C.prochainJour(d0, now) : d0;
       if (!d) { e._horsAgenda = !!C.annonceAgenda; return e; }
@@ -21017,7 +21017,7 @@ async function lireAgendaPartagee() {
         Object.assign({}, window.SENTIQ_FIREBASE_CONFIG, { cle: 'agenda' }), { stockage, entetes }) : null;
       if (r && Array.isArray(r.articles)) {
         return r.articles
-          .filter(l => l && l.id && l.pub_date && estAgendaRecent({ title: l.title, analysis: l.texte, pubDate: new Date(l.pub_date).getTime() }) && !ligneAgendaEstIncident(l))
+          .filter(l => l && l.id && l.pub_date && estAgendaRecent({ title: l.title, analysis: l.texte, pubDate: new Date(l.pub_date).getTime(), _agendaType: l.agenda_type }) && !ligneAgendaEstIncident(l))
           .map(ligneAgendaPartageeVersEntree);
       }
     } catch (e) { console.warn('SentiqS — lecture de l\'agenda Firestore a echoue :', e && e.message ? e.message : e); }

@@ -434,13 +434,59 @@ function lieuEtranger(texte) {
 }
 // annonceAgenda(titre, extrait, publieMs) : { debutMs, finMs } si l'article
 // annonce un événement programmé dans le pays, sinon null.
-function annonceAgenda(titre, extrait, publieMs) {
+// Mesure sur les 54 pays (banc de l'agenda, 18/12/2026, 6 493 titres) : la
+// seule date écrite en chiffres laissait dehors « campaign rally in Kano
+// shifted to Saturday », « tournament kicks off on Saturday », « ahead of
+// weekend concert », « Luanda accueille un Salon », « Tebboune inaugure la
+// Foire de la production » et les fermetures de routes sans date. Trois
+// lectures de plus, toujours sans deviner une date absente :
+//  - un jour de la semaine annoncé (« ce samedi », « on Saturday », « to
+//    Saturday », « samedi prochain »), « demain », « ce week-end » : le
+//    prochain jour qui porte ce nom après la parution ;
+//  - un événement qui s'ouvre ou se tient au moment de l'article (« accueille »,
+//    « s'ouvre », « bat son plein », « kicks off », « gets underway ») : en
+//    cours le jour de parution et le lendemain ;
+//  - une fermeture de route ou un chantier (type travaux) : en cours trois
+//    jours à partir de la parution, le temps que la perturbation se lise.
+const JOURS_SEMAINE = { dimanche: 0, lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5, samedi: 6,
+  sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6,
+  domingo: 0, 'segunda-feira': 1, 'terca-feira': 2, 'quarta-feira': 3, 'quinta-feira': 4, 'sexta-feira': 5, sabado: 6 };
+const NOMS_JOURS = Object.keys(JOURS_SEMAINE).join('|');
+const JOUR_ANNONCE_RE = new RegExp('\\b(?:ce|cette|this|this coming|on|to|till|until|des|a partir de|next|prochain|na|no|neste|nesta|esta|este)\\s+(' + NOMS_JOURS + ')\\b|\\b(' + NOMS_JOURS + ')\\s+(?:prochain|next|que vem)\\b');
+const DEMAIN_RE = /\b(demain|tomorrow|amanha)\b/;
+const WEEKEND_RE = /\b(ce week-?end|this week-?end|weekend (concert|show|match|fixtures?|festival|games?)|ahead of (the |this )?week-?end|neste fim de semana)\b/;
+const PASSE_RE = /\b(dernier|derniere|last|passe|passee|a eu lieu|s'est tenue?|ont eu lieu|took place|was held|were held|held on)\b/;
+const EN_COURS_RE = /\b(accueille|accueillent|s'ouvre|s'ouvrent|ouvre ses portes|ouvrent leurs portes|bat son plein|battent leur plein|se tient|se tiennent|se deroule|se deroulent|demarre|demarrent|debute|debutent|inaugure la|inaugure le|lance la|lance le|donne le coup d'envoi|kicks? off|gets? underway|is underway|opens|open today|begins today|starts today|is on|arranca|decorre|abre)\b/;
+function sansAccents(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'"); }
+function jourDe(ms) { return Math.floor(ms / JOUR) * JOUR + JOUR / 2; }
+function dateRelative(texte, pub) {
+  const t = sansAccents(texte);
+  if (PASSE_RE.test(t)) return null;
+  const p0 = jourDe(pub);
+  if (DEMAIN_RE.test(t)) return { debutMs: p0 + JOUR, finMs: p0 + JOUR, relative: true };
+  const m = JOUR_ANNONCE_RE.exec(t);
+  if (m) {
+    const cible = JOURS_SEMAINE[m[1] || m[2]];
+    const ecart = ((cible - new Date(p0).getUTCDay()) + 7) % 7 || 7;
+    return { debutMs: p0 + ecart * JOUR, finMs: p0 + ecart * JOUR, relative: true };
+  }
+  if (WEEKEND_RE.test(t)) {
+    const ecart = ((6 - new Date(p0).getUTCDay()) + 7) % 7;
+    return { debutMs: p0 + ecart * JOUR, finMs: p0 + (ecart + 1) * JOUR, relative: true };
+  }
+  return null;
+}
+function annonceAgenda(titre, extrait, publieMs, type) {
   const pub = publieMs || Date.now();
   if (lieuEtranger(String(titre || '') + ' ' + String(extrait || ''))) return null;
   const d = dateAnnoncee(titre, pub) || dateAnnoncee(sansDateline(extrait), pub);
-  if (!d) return null;
-  if (d.finMs < Math.floor(pub / JOUR) * JOUR) return null;
-  return d;
+  if (d) return d.finMs < Math.floor(pub / JOUR) * JOUR ? null : d;
+  const rel = dateRelative(titre, pub) || dateRelative(sansDateline(extrait), pub);
+  if (rel) return rel;
+  const tt = sansAccents(titre);
+  if (EN_COURS_RE.test(tt) && !PASSE_RE.test(tt)) return { debutMs: jourDe(pub), finMs: jourDe(pub) + JOUR, enCoursALaParution: true };
+  if (type === 'travaux') return { debutMs: jourDe(pub), finMs: jourDe(pub) + 2 * JOUR, enCoursALaParution: true };
+  return null;
 }
 // prochainJour(d, maintenant) : pour « les 12 et 19 décembre », la prochaine
 // des deux dates (ou la dernière, une fois toutes passées) ; sinon d tel quel.
@@ -456,10 +502,10 @@ function prochainJour(d, maintenant) {
 // date. Il reste désormais jusqu'au lendemain du dernier jour, 120 jours au
 // plus après la parution.
 const ANNONCE_MAX_J = 120;
-function encoreAVenir(titre, extrait, publieMs, maintenant) {
+function encoreAVenir(titre, extrait, publieMs, maintenant, type) {
   const now = maintenant || Date.now();
   if (!(publieMs > 0) || now - publieMs > ANNONCE_MAX_J * JOUR) return false;
-  const d = annonceAgenda(titre, extrait, publieMs);
+  const d = annonceAgenda(titre, extrait, publieMs, type);
   return !!d && d.finMs >= Math.floor(now / JOUR) * JOUR - JOUR;
 }
 
