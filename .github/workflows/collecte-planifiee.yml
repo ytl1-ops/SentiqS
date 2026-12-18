@@ -452,6 +452,21 @@ jobs:
           [ "$attente" -gt 1680 ] && attente=1680
           echo "Passage commencé à $debut, il y a $ecoule s ; relance dans $attente s."
           sleep "$attente"
+          # Un passage déjà en attente (lancement manuel, par exemple la
+          # Présentation 1 d'un mois demandée le 18/12/2026) n'est pas remplacé :
+          # la concurrence annule le passage en attente le plus ancien, et la
+          # relance effaçait ainsi chaque demande manuelle. Ce passage-là fera
+          # lui-même la relance suivante.
+          attente_n=0
+          for st in pending queued waiting requested; do
+            k=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/collecte-planifiee.yml/runs?status=$st&per_page=5" \
+                  --jq '[.workflow_runs[] | select(.id != '"$GITHUB_RUN_ID"')] | length' 2>/dev/null || echo 0)
+            attente_n=$(( attente_n + ${k:-0} ))
+          done
+          if [ "$attente_n" -gt 0 ]; then
+            echo "Un passage est déjà en attente : pas de relance, il prendra la suite."
+            exit 0
+          fi
           gh workflow run collecte-planifiee.yml -R "$GITHUB_REPOSITORY" --ref main \
             && echo "Passage suivant demandé." \
             || echo "::warning::Relance non demandée — le cron prendra le relais."
