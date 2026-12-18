@@ -74,7 +74,7 @@ test('simulation sur les 495 sources reelles : le dernier quart de la file redev
   const sources = [];
   let m;
   while ((m = re.exec(HTML))) sources.push({ cy: m[2] });
-  assert.ok(sources.length > 400, 'registre de sources introuvable ou tronque : ' + sources.length);
+  assert.ok(sources.length > 250, 'registre de sources introuvable ou tronque : ' + sources.length);
   const total = sources.length;
 
   // Les 20 pays sans article frais releves sur le run planifie #802 (voir

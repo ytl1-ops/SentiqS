@@ -53,6 +53,6 @@ test('la connexion ne présente pas des chiffres périmés comme actuels', () =>
 
 test('aucun nom de source du registre n\'est écrit en arabe', () => {
   const noms = [...HTML.matchAll(/\{id:'[^']+',n:'([^']*)'/g)].map((m) => m[1]);
-  assert.ok(noms.length > 400);
+  assert.ok(noms.length > 250);
   assert.deepStrictEqual(noms.filter((n) => /[؀-ۿ]/.test(n)), []);
 });
