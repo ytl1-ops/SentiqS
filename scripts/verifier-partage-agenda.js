@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// Vérifie le partage de l'agenda dans la VRAIE page (18/12/2026) : bouton
+// Partager de l'Agenda, fichier calendrier, tableau, message, et « Ajouter à
+// mon agenda » sur un événement. Hors réseau : l'agenda vient des saisies de
+// la page et des dates calculées (fêtes, jours fériés), pas de la collecte.
+// Sortie : captures et fichiers téléchargés dans le dossier passé en argument.
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const RACINE = path.join(__dirname, '..', 'web');
+const SORTIE = path.resolve(process.argv[2] || 'verif-partage-agenda');
+const PORT = 8742;
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.css': 'text/css' };
+fs.mkdirSync(SORTIE, { recursive: true });
+
+const serveur = http.createServer((req, res) => {
+  const rel = decodeURIComponent(String(req.url).split('?')[0]);
+  const f = path.join(RACINE, rel);
+  if (!f.startsWith(RACINE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+});
+
+const echecs = [];
+const verifie = (ok, msg) => { console.log((ok ? '✓ ' : '✗ ') + msg); if (!ok) echecs.push(msg); };
+
+(async () => {
+  await new Promise(r => serveur.listen(PORT, r));
+  const base = 'http://localhost:' + PORT;
+  const nav = await chromium.launch({ args: ['--no-sandbox'] });
+  const ctx = await nav.newContext({ acceptDownloads: true, viewport: { width: 1400, height: 900 }, locale: 'fr-FR', timezoneId: 'Africa/Abidjan' });
+  const page = await ctx.newPage();
+  const erreurs = [];
+  page.on('pageerror', e => erreurs.push(String(e && e.message || e)));
+  // Polices et icônes autorisées (rendu lisible des captures), rien d'autre.
+  await page.route('**', r => {
+    const u = r.request().url();
+    if (u.startsWith(base) || /fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net\/npm\/@tabler/.test(u)) return r.continue();
+    return r.abort();
+  });
+  await page.addInitScript(() => {
+    window.__ouverts = [];
+    window.open = (u) => { window.__ouverts.push(String(u)); return null; };
+  });
+  await page.goto(base + '/SentiqS_Web.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForTimeout(3000);
+  await page.evaluate(() => {
+    document.querySelectorAll('#authOverlay, .intro-ov, [id^="intro"]').forEach(el => el.remove());
+    const t = document.querySelector('.ntab[data-view=agenda]');
+    if (typeof switchView === 'function') switchView('agenda', t);
+  });
+  await page.waitForTimeout(4000);
+  await page.evaluate(() => typeof renderAgenda === 'function' && renderAgenda());
+  await page.waitForTimeout(2500);
+  const nb = await page.evaluate(() => (window._agendaAffiche && _agendaAffiche.liste.length) || 0);
+  verifie(nb > 0, 'l\'Agenda affiche ' + nb + ' événement(s) et le partage les connaît');
+  await page.screenshot({ path: path.join(SORTIE, '1-agenda.png') });
+
+  // Menu Partager de la barre.
+  await page.click('#agPartagerBtn');
+  await page.waitForTimeout(400);
+  const perim30 = await page.textContent('#agPartagePerimetre');
+  verifie(/30 jours à venir · \d+ événement/.test(perim30 || ''), 'périmètre affiché : « ' + perim30 + ' »');
+  await page.screenshot({ path: path.join(SORTIE, '2-menu-partager.png') });
+  await page.click('#shareMenuGlobal .share-per-btn:has-text("3 mois")');
+  const perim90 = await page.textContent('#agPartagePerimetre');
+  verifie(perim90 !== perim30 || /3 mois/.test(perim90), 'la période change le périmètre : « ' + perim90 + ' »');
+
+  const telecharger = async (formatTexte, nomFichier) => {
+    if (!(await page.$('#shareMenuGlobal'))) { await page.click('#agPartagerBtn'); await page.waitForTimeout(300); }
+    if (formatTexte) await page.click('#shareMenuGlobal .share-fmt:has-text("' + formatTexte + '")');
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.click('#shareMenuGlobal .share-mi:has-text("Télécharger le fichier")')]);
+    const p = path.join(SORTIE, nomFichier || dl.suggestedFilename());
+    await dl.saveAs(p);
+    return { nom: dl.suggestedFilename(), texte: fs.readFileSync(p, 'utf8') };
+  };
+
+  const ics = await telecharger('Calendrier (.ics)', 'agenda.ics');
+  const nbEv = (ics.texte.match(/BEGIN:VEVENT/g) || []).length;
+  verifie(/^SentiqS_Agenda_.*_90j_\d{4}-\d{2}-\d{2}\.ics$/.test(ics.nom), 'nom du fichier calendrier : ' + ics.nom);
+  verifie(ics.texte.startsWith('BEGIN:VCALENDAR\r\n') && ics.texte.trim().endsWith('END:VCALENDAR'), 'fichier calendrier bien formé');
+  verifie(nbEv > 0 && nbEv === (ics.texte.match(/END:VEVENT/g) || []).length, nbEv + ' événement(s) dans le fichier calendrier');
+  verifie(ics.texte.split('\r\n').every(l => Buffer.byteLength(l, 'utf8') <= 75), 'toutes les lignes du calendrier font 75 octets au plus');
+  verifie(!/[^\r]\n/.test(ics.texte), 'fins de ligne CRLF partout');
+  verifie(!/Traduction en cours/.test(ics.texte), 'aucun texte « Traduction en cours » dans le calendrier');
+
+  const csv = await telecharger('Tableau (.csv)', 'agenda.csv');
+  const lignes = csv.texte.replace(/^\uFEFF/, '').trim().split('\r\n');
+  verifie(lignes[0].startsWith('"Début";"Fin";"Heure";"Pays"'), 'en-tête du tableau : ' + lignes[0].slice(0, 60));
+  verifie(lignes.length - 1 === nbEv, 'le tableau a autant de lignes que le calendrier (' + (lignes.length - 1) + ')');
+
+  const msg = await telecharger('Message', 'agenda-message.txt');
+  verifie(msg.texte.startsWith('SentiqS — Agenda sûreté\n') || /— Agenda sûreté\n/.test(msg.texte), 'message : en-tête');
+  verifie(/📅 /.test(msg.texte), 'message : événements datés');
+
+  // WhatsApp sans contact : WhatsApp s'ouvre avec le message prêt.
+  await page.click('#agPartagerBtn'); await page.waitForTimeout(300);
+  await page.click('#shareMenuGlobal .share-fmt:has-text("Message")');
+  await page.click('#shareMenuGlobal .share-mi:has-text("WhatsApp")');
+  const ouverts = await page.evaluate(() => window.__ouverts.slice());
+  verifie(ouverts.some(u => u.startsWith('https://wa.me/?text=SentiqS')), 'WhatsApp s\'ouvre avec le message de l\'agenda');
+
+  // Sur un événement : « Ajouter à mon agenda ».
+  await page.evaluate(() => { const v = document.getElementById('v-agenda'); if (v) v.scrollTop = 0; });
+  const btnAjout = await page.$('#agTl button[title="Ajouter à mon agenda"]');
+  verifie(!!btnAjout, 'chaque événement porte « Ajouter à mon agenda »');
+  if (btnAjout) {
+    await btnAjout.scrollIntoViewIfNeeded();
+    await btnAjout.click(); await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(SORTIE, '3-ajouter-a-mon-agenda.png') });
+    await page.click('#shareMenuGlobal .share-mi:has-text("Google Agenda")');
+    const g = await page.evaluate(() => window.__ouverts.slice(-1)[0]);
+    verifie(/^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE&text=.+&dates=\d{8}(T\d{6})?\/\d{8}(T\d{6})?/.test(g || ''), 'lien Google Agenda : ' + String(g).slice(0, 110));
+    await btnAjout.click(); await page.waitForTimeout(300);
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.click('#shareMenuGlobal .share-mi:has-text("fichier .ics")')]);
+    const p = path.join(SORTIE, 'un-evenement.ics'); await dl.saveAs(p);
+    const t1 = fs.readFileSync(p, 'utf8');
+    verifie((t1.match(/BEGIN:VEVENT/g) || []).length === 1, 'un seul événement dans son fichier .ics (' + dl.suggestedFilename() + ')');
+  }
+  verifie(!erreurs.length, 'aucune erreur JavaScript' + (erreurs.length ? ' : ' + erreurs.slice(0, 3).join(' | ') : ''));
+  fs.writeFileSync(path.join(SORTIE, 'resultat.txt'), (echecs.length ? 'ÉCHECS :\n' + echecs.join('\n') : 'Tout est passé.') + '\n');
+  await nav.close(); serveur.close();
+  process.exit(echecs.length ? 1 : 0);
+})().catch(e => { console.error(e); try { serveur.close(); } catch (_) {} process.exit(2); });

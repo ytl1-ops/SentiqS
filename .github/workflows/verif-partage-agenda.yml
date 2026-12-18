@@ -1,0 +1,33 @@
+name: Vérification du partage de l'agenda
+
+# Version de travail seulement : charge la page dans Chromium et vérifie le
+# partage de l'agenda (scripts/verifier-partage-agenda.js). Captures et
+# fichiers produits en artefact.
+on:
+  push:
+    branches: [claude/partage-agenda]
+    paths: ['web/**', 'scripts/verifier-partage-agenda.js', '.github/workflows/verif-partage-agenda.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Installe Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Vérifie le partage
+        run: node scripts/verifier-partage-agenda.js verif-partage-agenda
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verif-partage-agenda
+          path: verif-partage-agenda/
+          retention-days: 7
