@@ -1,0 +1,33 @@
+name: Échantillon du cache (branche)
+
+# Dépose une copie du cache partagé sur la branche de travail pour relire les
+# rapports avec de vraies actus. Lecture seule ; le cache n'est pas modifié.
+on:
+  push:
+    branches: [claude/sources-ouvertes]
+    paths: [scripts/config/echantillon-cache.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  echantillon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Lire le cache
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/echantillon-cache.js
+      - name: Déposer sur la branche
+        run: |
+          if [ -f scripts/config/echantillon-cache.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add scripts/config/echantillon-cache.json
+            git commit -m "Échantillon du cache pour relecture" && git pull --rebase && git push
+          fi
