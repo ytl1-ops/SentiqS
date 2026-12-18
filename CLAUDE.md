@@ -6134,3 +6134,16 @@ d'organe de presse. » Source unique : `web/js/regle-presse.js` (page et job).
   `index.json` vide. Le rapport de novembre reste dans la release GitHub
   `rapport-2026-11` tant que YORO n'a pas dit oui à sa suppression.
 - Tests : `scripts/test/regle-presse.test.js`.
+
+## Présentation 1 d'un mois clos, à la demande — 18/12/2026
+
+- La relance de fin de passage s'abstient si un passage attend déjà
+  (sinon la concurrence annulait chaque lancement manuel).
+- Un passage lancé à la main part du commit du moment de la demande, pas de
+  celui de son départ. Lancer `rapport_mensuel` juste APRÈS que le job
+  « collecte » du passage en cours a poussé son archive, sinon le push bute
+  sur faits-2026-12.json (échec du 18/12 à 17 h 23). Correctif possible, non
+  mis en ligne : `ref: ${{ github.ref_name }}` sur actions/checkout.
+- Novembre 2026 refait conforme le 18/12 (0 photo de média, 153 citations de
+  200 caractères au plus), commité dans web/rapports/mensuel. L'ancienne
+  release `rapport-2026-11` (photos) reste à supprimer par YORO.

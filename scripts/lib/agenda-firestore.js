@@ -14,6 +14,7 @@
 'use strict';
 
 const MAX = 500;
+const { encoreAVenir } = require('../../web/js/calendrier-foules.js');
 
 function tempsDe(l, champ) {
   const t = l && l[champ] ? new Date(l[champ]).getTime() : NaN;
@@ -25,7 +26,11 @@ function fusionnerAgenda(existants, nouvelles, maintenantMs, maxAgeMs) {
   const parId = new Map();
   for (const l of [].concat(existants || [], nouvelles || [])) {
     if (!l || !l.id || !l.title) continue;
-    if (tempsDe(l, 'pub_date') <= seuil) continue;
+    // Une annonce plus ancienne que la fenêtre reste si son événement n'est
+    // pas passé (18/12/2026 : le concert de Meiway, annoncé le 17/11 pour le
+    // 19/12, avait quitté l'agenda le 24/11).
+    const pub = tempsDe(l, 'pub_date');
+    if (pub <= seuil && !encoreAVenir(l.title, l.texte || '', pub, maintenantMs, l.agenda_type)) continue;
     const deja = parId.get(l.id);
     if (!deja || tempsDe(l, 'updated_at') >= tempsDe(deja, 'updated_at')) parId.set(l.id, l);
   }

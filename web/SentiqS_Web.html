@@ -6521,6 +6521,8 @@ const AGENDA=[
  {day:'14',month:'Fev',hour:'09:00',year:'2026',title:"39e Sommet UA — Addis-Abeba",desc:"39e session ordinaire de l'Assemblée de l'Union africaine. Thème : eau et assainissement (Agenda 2063). 39 décisions adoptées dont une stratégie de stabilisation pour le Sahel et l'est de la RDC. Présidence tournante confiée au Burundi (Ndayishimiye).",type:'gouvernemental',status:'planifie',cy:'Ethiopie / Continental',impact:'haut',reco:"Integrer les 39 decisions du sommet dans les evaluations de contexte operationnel.",src:'PNUD · APAnews · ISS Africa',surl:'https://au.int/fr/summits'},
  {day:'28',month:'Avr',hour:'09:00',year:'2026',title:"FEMUA 18 — Festival des Musiques Urbaines d'Anoumabo (Abidjan et Dimbokro)",desc:"18e edition du FEMUA. Theme : Intelligence artificielle, opportunite ou menace pour l'Afrique ? Concerts gratuits, seminaires jeunesse, panels economiques. Pays invite : Gabon. Environ 40 000 spectateurs attendus.",type:'festival',status:'planifie',cy:"Côte d'Ivoire",impact:'faible',reco:"Affluence importante a Anoumabo (Abidjan) et a Dimbokro. Prevoir des delais de deplacement.",src:'FEMUA / Magic System',surl:'https://www.facebook.com/femua/'},
  // ── AGENDA COURANT ET A VENIR ────────────────────────────────────────────
+ // 18/12/2026 (YORO) : vérifié sur le site officiel de l'artiste et Linfodrome (17/11/2026).
+ {day:'19',month:'Dec',hour:'',year:'2026',title:"Meiway & le Zo Gang — « Le bal impérial » (Palais de la Culture, Treichville)",desc:"Concert de fin d'année de Meiway, salle Anoumabo du Palais de la Culture de Treichville, à Abidjan. Second des deux concerts annoncés ; le premier a eu lieu le 12 décembre au Sofitel Abidjan Hôtel Ivoire.",type:'concert',status:'planifie',cy:"Côte d'Ivoire",impact:'faible',reco:"Affluence attendue — anticiper la saturation des abords du Palais de la Culture et des axes de Treichville en soirée.",src:'Linfodrome · site officiel de Meiway',surl:'https://www.meiwayofficiel.com/event/meiway-le-zo-gang-le-bal-imperial/'},
  {day:'30',month:'Jun',hour:'14:00',title:'Publication donnees BCEAO — Fin trimestre UEMOA',desc:"Publication trimestrielle des donnees economiques et monetaires de la zone UEMOA. Indicateurs Q2 2026.",type:'economique',status:'planifie',cy:'Zone UEMOA',impact:'faible',reco:"Donnees a integrer dans les evaluations de risque economique.",src:'BCEAO',surl:'https://www.bceao.int/fr/publications'},
  {day:'2',month:'Jul',hour:'09:00',title:'Sommet extraordinaire CEDEAO — Abuja — URGENT',desc:"Session extraordinaire des chefs d Etat de la CEDEAO sur la securite au Sahel. Decisions potentiellement contraignantes pour les pays AES.",type:'gouvernemental',status:'urgent',cy:'Nigeria / Regional',impact:'haut',reco:"CRITIQUE : surveiller les decisions en temps reel. Alerter immediatement les equipes BF ML NE si decision contraignante.",src:'RFI · AFP · ecowas.int',surl:'https://www.ecowas.int/category/press-releases/'},
  {day:'6',month:'Jul',hour:'09:00',year:'2026',title:"Colloque inter-parlementaire CEDEAO — Session ordinaire de l'Assemblee parlementaire",desc:"Session ordinaire de l'Assemblee des parlementaires de la CEDEAO. Examen des textes legislatifs communautaires et des rapports sur la gouvernance democratique dans la sous-region.",type:'gouvernemental',status:'planifie',cy:'Afrique de l Ouest',impact:'moyen',reco:"Suivre les resolutions adoptees, notamment sur la libre circulation et la gouvernance democratique.",src:'Assemblee parlementaire de la CEDEAO',surl:'https://parl.ecowas.int/'},
@@ -9077,7 +9079,7 @@ function rehydrateArticles(arts, opts) {
         // s'appliquerait qu'aux articles collectés après lui.
         if (typeof typeEvenementDetecte === 'function') {
           const typeAg = typeEvenementDetecte(texteClass, a.title || '');
-          a._estAgenda = typeAg !== null; a._agendaType = typeAg;
+          a._estAgenda = typeAg !== null && estAnnonceAgenda(a.title, a.analysis, a.pubDate, typeAg); a._agendaType = typeAg;
         }
         if (_sig) a._rv = _sig;
       }
@@ -9257,7 +9259,7 @@ function parseJSON(d, src) {
       _srcBadge: badge, _isSocial: false, _srcCy: src.cy,
       _srcRssMethod: src.rss_method || null, _srcRssUrl: src.rss || '',
       _media: _mediaJSON,
-      _estAgenda: agendaType !== null, _agendaType: agendaType,
+      _estAgenda: agendaType !== null && estAnnonceAgenda(title, desc, pubTs, agendaType), _agendaType: agendaType,
       _cyConfiance: cyConfiant ? 'detecte' : 'repli_source',
       _rv: signatureCode(),
     };
@@ -10207,19 +10209,22 @@ const EVENT_PLANIFIE_KW = {
 // sinon « promesse » devenait une messe. Lus dans le titre seul parce qu'un
 // corps qui cite « le match d'hier » ne fait pas d'un article un événement.
 const EVENT_RASSEMBLEMENT_RE = {
-  sportif:   /\b(match|matchs|matchday|derby|finale|demi-finale|tournoi|championnat|stade|arene|marathon|semi-marathon|combat (de lutte|royal)|grand combat|eliminatoires|qualifications can|journee des eliminatoires|coupe du monde|joj|jeux de la jeunesse|tournament|stadium|fixtures?|kick-off|jogo|estadio|campeonato|afcon|can 20\d\d|fight series|gala de boxe|tour (du|de la) (faso|senegal|cote d'ivoire|cameroun|rwanda)|tropicale amissa bongo)\b/,
+  sportif:   /\b(showdown|match|matchs|matchday|derby|finale|demi-finale|tournoi|championnat|stade|arene|marathon|semi-marathon|combat (de lutte|royal)|grand combat|eliminatoires|qualifications can|journee des eliminatoires|coupe du monde|joj|jeux de la jeunesse|tournament|stadium|fixtures?|kick-off|jogo|estadio|campeonato|afcon|can 20\d\d|fight series|gala de boxe|tour (du|de la) (faso|senegal|cote d'ivoire|cameroun|rwanda)|tropicale amissa bongo)\b/,
   religieux: /\b(magal|gamou|maouloud|mawlid|ziarra|ziara|pelerinage|(fete|veille) de (la )?(tabaski|korite|noel|paques)|aid el[- ](kebir|fitr|adha)|toussaint|croisade|veillee de priere|messe|camp biblique|retraite spirituelle|pilgrimage|crusade|prayer (rally|meeting|vigil)|missa|romaria)\b/,
-  ceremonie: /\b(ceremonie|commemoration|celebration|celebree?s?|fete (nationale|de l'independance|de la|du|des)|anniversaire de l'independance|defile|parade|carnaval|funerailles|obseques|inhumation|journee nationale|semaine nationale|ceremonie d'investiture|investiture du president|inauguration|ceremony|state funeral|funeral|independence day|cerimonia|desfile)\b/,
-  meeting:   /\b((un|le|du|au|grand|son) meeting|meeting (de|du|des|politique|geant)|rassemblement|caravane|tournee (politique|de mobilisation)|(political|campaign|presidential|mega) rally|campaign event|comicio|(launch(es)?|kicks? off|to launch|lance|lancement de) ((sa |his |its |their )(\d{4} )?(re-?election |presidential |electoral )?campa(ign|gne)|(\d{4} |re-?election |presidential |electoral )campaign|la campagne (electorale|presidentielle)))\b/,
-  concert:   /\b(spectacle|gala|one man show|jazz|live band|theatre(?! des operations)|showcase|soiree (culturelle|artistique|de gala)|nuit (du|de la|des) (rire|humour|musique|slam|jazz)|live show|espetaculo|fete de la musique|en concert|tournee (de concerts|musicale)|music festival|concert tour)\b/,
+  ceremonie: /\b(ceremonie|commemoration|celebration|celebree?s?|fete (nationale|de l'independance|de la|du|des)|anniversaire de l'independance|defile|parade|carnaval|funerailles|obseques|inhumation|journee nationale|semaine nationale|ceremonie d'investiture|investiture du president|inauguration|ceremony|state funeral|funeral|laid to rest|independence day|cerimonia|desfile)\b/,
+  meeting:   /\b((un|le|du|au|grand|son) meeting|meeting (de|du|des|politique|geant)|rassemblement|caravane|tournee (politique|de mobilisation)|(political|campaign|presidential|mega|joint|mass|grand) rally|rally (in|at)|campaign event|comicio|(launch(es)?|kicks? off|to launch|lance|lancement de) ((sa |his |its |their )(\d{4} )?(re-?election |presidential |electoral )?campa(ign|gne)|(\d{4} |re-?election |presidential |electoral )campaign|la campagne (electorale|presidentielle)))\b/,
+  concert:   /\b((first-ever|live|big|grand|mega|sold-out|comeback|farewell|homecoming) ([a-z'-]+ ){0,3}show|(le|un|grand|son) bal|bal (populaire|masque|poussiere|de fin d'annee)|spectacle|gala|one man show|jazz|live band|theatre(?! des operations?)|showcase|soiree (culturelle|artistique|de gala)|nuit (du|de la|des) (rire|humour|musique|slam|jazz)|live show|espetaculo|fete de la musique|en concert|tournee (de concerts|musicale)|music festival|concert tour)\b/,
   // Élargissement du 14/11/2026 (YORO : « collecte le max d'actu à insérer
   // dans l'agenda, pas celles en lien avec les événements sûreté ») : salons,
   // expositions, concours, conférences et visites officielles, qui déplacent
   // du monde ou bouclent un quartier sans être des incidents.
   festival:  /\b(fespaco|masa|femua|fima|sabar|semaine culturelle|journees culturelles|fashion week|miss (cote d'ivoire|senegal|mali|cameroun|togo|benin|burkina|guinee|niger|ghana|nigeria|afrique)|election (de )?miss|concours de beaute|vernissage|salon du livre|awards|remise des prix|nuit des (awards|trophees|stars)|trophees)\b/,
   foire:     /\b(exposition|salon (de l'|du|des|international|national|regional)|trade fair|exhibition|expo|expo 20\d\d|(sme|trade|career|job|book|food) fair|farmers market|feira|kermesse|marche de noel|journees? portes ouvertes|braderie)\b/,
-  colloque:  /\b(conference internationale|conference-debat|conference publique|journees scientifiques|rencontre internationale|convention|summit|conference on|international conference|(energy|statistics|innovation|tech|business|investment|fashion|mining) week|semaine (internationale|nationale|africaine) d|hackathon|masterclass|bootcamp)\b/,
-  gouvernemental: /\b(visite (officielle|d'etat|de travail|presidentielle)|state visit|official visit|tournee (presidentielle|economique|du president))\b/,
+  colloque:  /\b(journees (africaines|nationales|internationales|scientifiques|culturelles)|congresso|conference internationale|conference-debat|conference publique|journees scientifiques|rencontre internationale|convention|summit|conference on|international conference|(energy|statistics|innovation|tech|business|investment|fashion|mining) week|semaine (internationale|nationale|africaine) d|hackathon|masterclass|bootcamp)\b/,
+  // 18/12/2026 (banc des 54 pays) : « les élections régionales fixées au 7
+  // février » n'entrait pas, la liste ne connaissant que le singulier.
+  election: /\b(elections? (presidentielles?|legislatives?|locales?|municipales?|regionales?|generales?|senatoriales?|partielles?|communales?)|writs? of elections?)\b/,
+  gouvernemental: /\b((hor|house of representatives|house of assembly|senate|national assembly|parliament) (session|sitting|plenary)|visite (officielle|d'etat|de travail|presidentielle)|state visit|official visit|tournee (presidentielle|economique|du president))\b/,
 };
 // Locutions qui contiennent un mot d'agenda sans désigner un événement :
 // « JSK au sommet », « hisser le CERFER au sommet », une conférence de presse
@@ -10420,7 +10425,10 @@ function _motEntierAgenda(m) {
   let re = _MOTS_AGENDA_RE.get(m);
   if (!re) {
     const n = normaliserAccents(m.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    re = new RegExp('(^|[^a-z0-9])' + n + '($|[^a-z0-9])');
+    // Pluriel admis (18/12/2026) : « Concerts : Meiway annonce le bal
+    // impérial … les 12 et 19 décembre » n'entrait pas, « concert » exigeant
+    // le mot exact. Un s ou un x final, rien d'autre (« concertation » reste dehors).
+    re = new RegExp('(^|[^a-z0-9])' + n + '[sx]?($|[^a-z0-9])');
     _MOTS_AGENDA_RE.set(m, re);
   }
   return re;
@@ -10441,8 +10449,11 @@ function typeEvenementDetecte(texte, titre) {
   for (const [type, mots] of Object.entries(EVENT_PLANIFIE_KW)) {
     if (mots.some(m => _motEntierAgenda(m).test(tn))) return type;
   }
+  // Pluriels (18/12/2026) : « Jamhuri celebrations », « concerts », « galas »
+  // n'entraient pas, chaque motif finissant au mot exact.
+  const tnSing = tn.replace(/([a-z]{4,})s\b/g, '$1');
   for (const [type, re] of Object.entries(EVENT_RASSEMBLEMENT_RE)) {
-    if (re.test(tn)) return type;
+    if (re.test(tn) || re.test(tnSing)) return type;
   }
   for (const type of EVENT_CORPS_TYPES) {
     if ((EVENT_PLANIFIE_KW[type] || []).some(m => m.includes(' ') && !EVENT_CORPS_EXCLUS.has(m) && t.includes(normaliserAccents(m)))) return type;
@@ -10451,6 +10462,15 @@ function typeEvenementDetecte(texte, titre) {
 }
 function estEvenementPlanifie(texte) {
   return typeEvenementDetecte(texte) !== null;
+}
+// estAnnonceAgenda(titre, texte, pubMs) : l'article ANNONCE-t-il un rendez-vous
+// daté, dans le pays ? (18/12/2026, YORO : « l'agenda relate des actus non
+// programmées ».) Un mot d'agenda ne suffit plus : sans date écrite, pour un
+// événement déjà fini à la parution ou tenu à l'étranger, l'article reste une
+// actu du Flux. Règle partagée avec l'agent : SentiqCalendrier.annonceAgenda.
+function estAnnonceAgenda(titre, texte, pubMs, type) {
+  if (typeof SentiqCalendrier === 'undefined' || !SentiqCalendrier.annonceAgenda) return true;
+  return !!SentiqCalendrier.annonceAgenda(titre || '', texte || '', pubMs || Date.now(), type);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -10481,7 +10501,12 @@ const STATUT_A_VENIR_KW = ['prevu', 'prevue', 'prevus', 'prevues', 'aura lieu', 
 // s'accumuler et donnait une impression de module vide. Cf. estAgendaRecent().
 const AGENDA_MAX_AGE = 7*24*60*60*1000;
 function estAgendaRecent(a) {
-  return !!a.pubDate && (Date.now() - a.pubDate) < AGENDA_MAX_AGE;
+  if (!a.pubDate) return false;
+  if ((Date.now() - a.pubDate) < AGENDA_MAX_AGE) return true;
+  // Annonce faite plus tôt pour une date qui n'est pas passée (18/12/2026,
+  // concert de Meiway annoncé un mois avant) : elle reste jusqu'à l'événement.
+  return typeof SentiqCalendrier !== 'undefined' && !!SentiqCalendrier.encoreAVenir
+    && SentiqCalendrier.encoreAVenir(a.title || '', a.analysis || '', a.pubDate, Date.now(), a._agendaType);
 }
 
 // detecterStatutAgenda(texte, niveau, pubDate) : statut reel d'un evenement
@@ -12633,7 +12658,7 @@ function parseRSS(xml, src) {
       _srcBadge:badge, _isSocial:false, _srcCy:src.cy,
       _srcRssMethod: src.rss_method || null, _srcRssUrl: src.rss || '',
       _media,
-      _estAgenda: agendaType !== null, _agendaType: agendaType,
+      _estAgenda: agendaType !== null && estAnnonceAgenda(title, desc, pubTs, agendaType), _agendaType: agendaType,
       _cyConfiance: cyConfiant ? 'detecte' : 'repli_source',
       _rv: signatureCode(),
     });
@@ -16288,13 +16313,21 @@ function agendaAJour(liste, maintenant) {
     if (e0._calendrier) return e0;
     const e = Object.assign({}, e0);
     if (e._agent) {
+      // Un rendez-vous tenu à l'étranger ne fait pas de foule dans le pays.
+      if (C.lieuEtranger && C.lieuEtranger((e.title || '') + ' ' + (e.desc || ''))) { e._horsAgenda = true; return e; }
       e.status = C.statutParDate(e._ts, e._finMs || e._ts, now, 'planifie');
       return e;
     }
     if (e._detecteAuto) {
       const pub = _agendaTs(e);
-      const d = C.dateAnnoncee(e.title, pub) || C.dateAnnoncee(e.desc, pub);
-      if (!d) return e;
+      // 18/12/2026 : une entrée détectée sans rendez-vous daté dans le pays
+      // (même règle que la détection, voir estAnnonceAgenda) sort de
+      // l'agenda. Elle était datée du jour de parution et passait pour un
+      // événement du jour ; les lignes déjà partagées sont relues ici.
+      const d0 = C.annonceAgenda ? C.annonceAgenda(e.title, e.desc, pub, e.type)
+        : (C.dateAnnoncee(e.title, pub) || C.dateAnnoncee(e.desc, pub));
+      const d = C.prochainJour ? C.prochainJour(d0, now) : d0;
+      if (!d) { e._horsAgenda = !!C.annonceAgenda; return e; }
       const dd = new Date(d.debutMs);
       Object.assign(e, {
         _publieMs: pub, _ts: d.debutMs, _finMs: d.finMs, _dateAnnoncee: true, hour: '',
@@ -16324,6 +16357,7 @@ function agendaAJour(liste, maintenant) {
   const vus = new Set();
   return out.filter(e => {
     if (e._calendrier || e._ferie) return true;
+    if (e._horsAgenda) return false;
     if (estIncidentAgenda(e.title)) return false;
     if (!e._detecteAuto) return true;
     const cles = [e.surl ? 'u|' + e.surl : null, 't|' + resolveAgendaCy(e.cy) + '|' + titreNormalise(e.title || '')].filter(Boolean);
@@ -18024,9 +18058,15 @@ async function remplirVeilleMoment() {
   try { liste = await agendaComplet(); } catch (_) { liste = []; }
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
   const debut = auj.getTime(), fin = debut + 30 * 86400000;
+  // Ce qui commence aujourd'hui ou après passe d'abord ; un événement déjà en
+  // cours (commencé avant aujourd'hui, pas fini) ne prend que les places
+  // restantes, à la date du jour (18/12/2026 : quatre festivals en cours
+  // cachaient le concert de Meiway du lendemain).
   const aVenir = (liste || []).filter(e => e && e.status !== 'acheve')
-    .map(e => ({ e, ts: _agendaTs(e) })).filter(x => x.ts >= debut && x.ts <= fin)
-    .sort((a, b) => a.ts - b.ts).slice(0, 6);
+    .map(e => { const t0 = _agendaTs(e), t1 = Math.max(t0, Number(e._finMs) || t0); return { e, ts: Math.max(t0, debut), fin: t1, enCours: t0 < debut }; })
+    .filter(x => x.fin >= debut && x.ts <= fin)
+    .sort((a, b) => (a.enCours - b.enCours) || (a.ts - b.ts)).slice(0, 6)
+    .sort((a, b) => a.ts - b.ts);
   const h2 = document.getElementById('veilleAgenda');
   if (!h2) return;
   h2.innerHTML = aVenir.length ? aVenir.map(({ e, ts }) => {
@@ -20979,9 +21019,8 @@ async function lireAgendaPartagee() {
       const r = entetes ? await window.SentiqCacheFirestore.lire(
         Object.assign({}, window.SENTIQ_FIREBASE_CONFIG, { cle: 'agenda' }), { stockage, entetes }) : null;
       if (r && Array.isArray(r.articles)) {
-        const seuilMs = Date.now() - AGENDA_MAX_AGE;
         return r.articles
-          .filter(l => l && l.id && l.pub_date && new Date(l.pub_date).getTime() > seuilMs && !ligneAgendaEstIncident(l))
+          .filter(l => l && l.id && l.pub_date && estAgendaRecent({ title: l.title, analysis: l.texte, pubDate: new Date(l.pub_date).getTime(), _agendaType: l.agenda_type }) && !ligneAgendaEstIncident(l))
           .map(ligneAgendaPartageeVersEntree);
       }
     } catch (e) { console.warn('SentiqS — lecture de l\'agenda Firestore a echoue :', e && e.message ? e.message : e); }

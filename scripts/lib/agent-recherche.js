@@ -466,8 +466,12 @@ function signauxFaibles(faits, maintenant, o) {
 // événement n'entre que s'il porte une DATE ÉCRITE dans son titre ou son
 // extrait (« du 25 au 27 novembre », « le 3 décembre ») : sans date annoncée,
 // rien n'est deviné.
+// 18/12/2026 (concert de Meiway annoncé le 17/11 pour le 19/12, introuvable) :
+// les grands spectacles s'annoncent un à deux mois avant. La recherche remonte
+// 60 jours (30 avant), et cherche aussi « spectacle » et « gala ».
+const AGENDA_RECUL_J = 60;
 const REQUETES_AGENDA = [
-  'colloque', 'séminaire', 'concert', 'foire', 'salon', 'festival',
+  'colloque', 'séminaire', 'concert', 'spectacle', 'gala', 'foire', 'salon', 'festival',
   'ouverture de la session Assemblée nationale', 'fermeture de voie', 'circulation perturbée travaux',
   'inauguration', 'mise en service échangeur', 'mise en service route',
 ];
@@ -477,7 +481,7 @@ const REQUETES_AGENDA = [
 // reconnaît les types d'événement qu'en français et en anglais — une requête
 // portugaise ou arabe ramènerait des titres qu'elle ne sait pas classer.
 const REQUETES_AGENDA_EN = [
-  'conference', 'seminar', 'concert', 'trade fair', 'exhibition', 'festival',
+  'conference', 'seminar', 'concert', 'live show', 'trade fair', 'exhibition', 'festival',
   'parliament session opening', 'road closure', 'traffic diversion roadworks',
   'inauguration', 'interchange commissioned', 'road commissioned',
 ];
@@ -487,12 +491,12 @@ const PAYS_FRANCOPHONES = new Set(['BJ', 'BF', 'BI', 'CM', 'CF', 'KM', 'CG', 'CD
 // toutes lettres, ou null. Partagée avec la page depuis le 27/11/2026
 // (web/js/calendrier-foules.js) : l'agenda détecté dans le Flux et celui de
 // l'agent lisent une date de la même façon.
-const { dateAnnoncee } = require('../../web/js/calendrier-foules.js');
+const { dateAnnoncee, annonceAgenda, prochainJour } = require('../../web/js/calendrier-foules.js');
 function requetesAgenda(cy, noms) {
   const n = noms && noms[cy];
   if (!n) return [];
-  if (PAYS_FRANCOPHONES.has(cy)) return REQUETES_AGENDA.map((q) => ({ moteur: 'gdelt', url: urlGdelt(n.fr + ' ' + q, 'french', 30), q }));
-  return REQUETES_AGENDA_EN.map((q) => ({ moteur: 'gdelt', url: urlGdelt((n.en || n.fr) + ' ' + q, 'english', 30), q }));
+  if (PAYS_FRANCOPHONES.has(cy)) return REQUETES_AGENDA.map((q) => ({ moteur: 'gdelt', url: urlGdelt(n.fr + ' ' + q, 'french', AGENDA_RECUL_J), q }));
+  return REQUETES_AGENDA_EN.map((q) => ({ moteur: 'gdelt', url: urlGdelt((n.en || n.fr) + ' ' + q, 'english', AGENDA_RECUL_J), q }));
 }
 
 // ── Couverture des 54 pays ──────────────────────────────────────────────────
@@ -573,8 +577,11 @@ async function collecterAgenda(cy, ctx) {
       const domaine = A.domaineRacine(new URL(c.url).hostname);
       const source = ctx.blanche.get(domaine);
       if (!source) { ecartes.hors_liste++; return; }
-      if (!c.publieMs || c.publieMs < maintenant - 30 * 86400000) { ecartes.hors_periode++; return; }
-      const date = dateAnnoncee(c.titre + ' ' + c.extrait, c.publieMs);
+      if (!c.publieMs || c.publieMs < maintenant - AGENDA_RECUL_J * 86400000) { ecartes.hors_periode++; return; }
+      // Même règle que la page (18/12/2026) : une date écrite, hors ligne de
+      // date de dépêche, pas un compte rendu, pas un rendez-vous à l'étranger.
+      // « les 12 et 19 décembre » : la prochaine des deux dates.
+      const date = prochainJour(annonceAgenda(c.titre, c.extrait, c.publieMs), maintenant);
       if (!date) { ecartes.sans_date++; return; }
       if (date.finMs < maintenant - 86400000 || date.debutMs > maintenant + 120 * 86400000) { ecartes.hors_periode++; return; }
       candidats.push(Object.assign({}, c, { domaine, source }, date));

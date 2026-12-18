@@ -370,11 +370,15 @@ function dateAnnoncee(texte, publieMs) {
     return { debutMs: debut, finMs: fin };
   }
   // « du 25 au 27 novembre [2026] », « 25-27 novembre », « 25 et 26 novembre »
-  m = new RegExp('\\b(\\d{1,2})(?:er)?\\s*(?:-|au|et|to|a|–)\\s*(\\d{1,2})\\s+(' + noms + ')\\b(?:\\s+(20\\d\\d))?').exec(t);
-  if (m && ok(m[1]) && ok(m[2])) {
-    const fin = an(m[2], MOIS_TEXTE[m[3]], m[4]);
-    let debut = Date.UTC(new Date(fin).getUTCFullYear(), MOIS_TEXTE[m[3]], Number(m[1]), 12);
+  m = new RegExp('\\b(\\d{1,2})(?:er)?\\s*(-|au|et|&|and|to|a|–)\\s*(\\d{1,2})\\s+(' + noms + ')\\b(?:\\s+(20\\d\\d))?').exec(t);
+  if (m && ok(m[1]) && ok(m[3])) {
+    const fin = an(m[3], MOIS_TEXTE[m[4]], m[5]);
+    let debut = Date.UTC(new Date(fin).getUTCFullYear(), MOIS_TEXTE[m[4]], Number(m[1]), 12);
     if (debut > fin) debut = fin;
+    // « les 12 et 19 décembre » (18/12/2026, concerts de Meiway) : deux
+    // dates, pas une semaine entière. Deux jours qui se suivent restent une
+    // durée (« 25 et 26 novembre »).
+    if (/^(et|&|and)$/.test(m[2]) && fin - debut > JOUR) return { debutMs: debut, finMs: fin, jours: [debut, fin] };
     return { debutMs: debut, finMs: fin };
   }
   // « 25 novembre [2026] », « le 1er décembre », « 3 de diciembre »
@@ -384,6 +388,128 @@ function dateAnnoncee(texte, publieMs) {
   m = new RegExp('\\b(' + noms + ')\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s+(20\\d\\d))?').exec(t);
   if (m && ok(m[2])) { const d = an(m[2], MOIS_TEXTE[m[1]], m[3]); return { debutMs: d, finMs: d }; }
   return null;
+}
+
+// ── Un événement d'agenda est PROGRAMMÉ, et il a lieu DANS le pays ─────────
+// Audit du 18/12/2026 (YORO : « l'agenda relate des actus non programmées qui
+// n'ont pas leur place dans l'agenda »). Sur le tableau de bord du soir, cinq
+// lignes d'agenda sur six étaient des articles : « Bizerte ouvre les portes de
+// son festival », « Diaspora Insurance Headlines … Awards », deux fois la
+// marque malgache Edenia « à la Foire de Noël » … de Paris. Un mot d'agenda
+// (festival, foire, awards) dans un titre ne fait pas un rendez-vous : sans
+// date écrite, l'article était daté du jour de sa PARUTION et passait pour un
+// événement du jour. Trois règles, communes à la page et à l'agent :
+//  1. une date écrite (titre, puis extrait, sans la ligne de date de dépêche) ;
+//  2. pas un compte rendu : un événement fini avant la parution est une actu ;
+//  3. pas à l'étranger : l'agenda dit où la foule se forme dans le pays.
+// Ce qui échoue reste au Flux, comme toute actu : rien ne se perd.
+const MOIS_COURTS = 'janv|fevr?|mars|avr|mai|juin|juil|aout|sept?|oct|nov|dec|jan|feb|mar|apr|may|jun|jul|aug|sep';
+// « Lomé, 18 déc. (ATOP) - », « Dakar, le 18 décembre 2026 — » : la date de
+// la dépêche, pas celle d'un événement.
+const DATELINE_RE = new RegExp('^\\s*(?:\\[[^\\]]{1,60}\\]\\s*)?[a-z\'’ .-]{2,40},?\\s+(?:le\\s+)?(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\s+)?\\d{1,2}(?:er)?\\s+(?:' + Object.keys(MOIS_TEXTE).join('|') + '|' + MOIS_COURTS + ')\\.?(?:\\s+20\\d\\d)?\\s*(?:\\([^)]{1,30}\\)\\s*)?(?:[-–—:/]|\\()');
+function sansDateline(texte) {
+  const t = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const m = DATELINE_RE.exec(t);
+  return m ? t.slice(m[0].length) : t;
+}
+// Pas de « Porto » (Porto-Novo), « Canton » (chef de canton), « Nice » (a nice
+// day) : homonymes africains ou mots courants.
+const VILLES_ETRANGERES = ['paris', 'lyon', 'marseille', 'bordeaux', 'toulouse', 'lille', 'strasbourg', 'nantes',
+  'bruxelles', 'brussels', 'liege', 'geneve', 'geneva', 'lausanne', 'zurich', 'londres', 'london', 'manchester', 'birmingham',
+  'madrid', 'barcelone', 'barcelona', 'lisbonne', 'lisboa', 'lisbon', 'rome', 'milan', 'turin', 'berlin',
+  'francfort', 'frankfurt', 'munich', 'amsterdam', 'la haye', 'the hague', 'vienne', 'vienna', 'moscou', 'moscow',
+  'saint-petersbourg', 'istanbul', 'ankara', 'dubai', 'dubaï', 'abou dhabi', 'abu dhabi', 'doha', 'riyad', 'riyadh',
+  'djeddah', 'jeddah', 'pekin', 'beijing', 'shanghai', 'guangzhou', 'hong kong', 'tokyo', 'seoul', 'new delhi',
+  'mumbai', 'new york', 'washington', 'montreal', 'ottawa', 'toronto', 'quebec', 'atlanta', 'houston', 'chicago',
+  'los angeles', 'miami', 'brasilia', 'sao paulo', 'rio de janeiro', 'sydney', 'melbourne'];
+const PAYS_ETRANGERS = ['france', 'belgique', 'suisse', 'espagne', 'portugal', 'italie', 'allemagne', 'royaume-uni',
+  'angleterre', 'canada', 'chine', 'russie', 'turquie', 'japon', 'inde', 'qatar', 'bresil', 'etats-unis', 'europe',
+  'the uk', 'the united kingdom', 'the united states', 'the us', 'the usa', 'china', 'russia', 'turkey',
+  'japan', 'india', 'brazil', 'germany', 'spain', 'italy', 'belgium', 'switzerland'];
+const LIEU_ETRANGER_RE = new RegExp('(?:^|[^a-z])(?:(?:a|in|at|em|na|no)\\s+(?:' + VILLES_ETRANGERES.join('|')
+  + ')|(?:en|au|aux|in|em|na|no)\\s+(?:' + PAYS_ETRANGERS.join('|') + '))(?![a-z])');
+function lieuEtranger(texte) {
+  const t = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'");
+  return LIEU_ETRANGER_RE.test(t);
+}
+// annonceAgenda(titre, extrait, publieMs) : { debutMs, finMs } si l'article
+// annonce un événement programmé dans le pays, sinon null.
+// Mesure sur les 54 pays (banc de l'agenda, 18/12/2026, 6 493 titres) : la
+// seule date écrite en chiffres laissait dehors « campaign rally in Kano
+// shifted to Saturday », « tournament kicks off on Saturday », « ahead of
+// weekend concert », « Luanda accueille un Salon », « Tebboune inaugure la
+// Foire de la production » et les fermetures de routes sans date. Trois
+// lectures de plus, toujours sans deviner une date absente :
+//  - un jour de la semaine annoncé (« ce samedi », « on Saturday », « to
+//    Saturday », « samedi prochain »), « demain », « ce week-end » : le
+//    prochain jour qui porte ce nom après la parution ;
+//  - un événement qui s'ouvre ou se tient au moment de l'article (« accueille »,
+//    « s'ouvre », « bat son plein », « kicks off », « gets underway ») : en
+//    cours le jour de parution et le lendemain ;
+//  - une fermeture de route ou un chantier (type travaux) : en cours trois
+//    jours à partir de la parution, le temps que la perturbation se lise.
+const JOURS_SEMAINE = { dimanche: 0, lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5, samedi: 6,
+  sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6,
+  domingo: 0, 'segunda-feira': 1, 'terca-feira': 2, 'quarta-feira': 3, 'quinta-feira': 4, 'sexta-feira': 5, sabado: 6 };
+const NOMS_JOURS = Object.keys(JOURS_SEMAINE).join('|');
+const JOUR_ANNONCE_RE = new RegExp('\\b(?:ce|cette|this|this coming|on|to|till|until|des|a partir de|next|prochain|na|no|neste|nesta|esta|este)\\s+(' + NOMS_JOURS + ')\\b|\\b(' + NOMS_JOURS + ')\\s+(?:prochain|next|que vem)\\b');
+const DEMAIN_RE = /\b(demain|tomorrow|amanha)\b/;
+const WEEKEND_RE = /\b(ce week-?end|this week-?end|weekend (concert|show|match|fixtures?|festival|games?)|ahead of (the |this )?week-?end|neste fim de semana)\b/;
+const PASSE_RE = /\b(dernier|derniere|last|passe|passee|a eu lieu|s'est tenue?|ont eu lieu|took place|was held|were held|held on)\b/;
+const EN_COURS_RE = /\b(accueille|accueillent|s'ouvre|s'ouvrent|ouvre ses portes|ouvrent leurs portes|bat son plein|battent leur plein|se tient|se tiennent|se deroule|se deroulent|demarre|demarrent|debute|debutent|inaugure la|inaugure le|lance la|lance le|donne le coup d'envoi|kicks? off|gets? underway|is underway|opens|open today|begins today|starts today|is on|arranca|decorre|abre)\b/;
+function sansAccents(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'"); }
+function jourDe(ms) { return Math.floor(ms / JOUR) * JOUR + JOUR / 2; }
+function dateRelative(texte, pub) {
+  const t = sansAccents(texte);
+  if (PASSE_RE.test(t)) return null;
+  const p0 = jourDe(pub);
+  if (DEMAIN_RE.test(t)) return { debutMs: p0 + JOUR, finMs: p0 + JOUR, relative: true };
+  const m = JOUR_ANNONCE_RE.exec(t);
+  if (m) {
+    const cible = JOURS_SEMAINE[m[1] || m[2]];
+    const ecart = ((cible - new Date(p0).getUTCDay()) + 7) % 7 || 7;
+    return { debutMs: p0 + ecart * JOUR, finMs: p0 + ecart * JOUR, relative: true };
+  }
+  if (WEEKEND_RE.test(t)) {
+    const ecart = ((6 - new Date(p0).getUTCDay()) + 7) % 7;
+    return { debutMs: p0 + ecart * JOUR, finMs: p0 + (ecart + 1) * JOUR, relative: true };
+  }
+  return null;
+}
+function annonceAgenda(titre, extrait, publieMs, type) {
+  const pub = publieMs || Date.now();
+  if (lieuEtranger(String(titre || '') + ' ' + String(extrait || ''))) return null;
+  const d = dateAnnoncee(titre, pub) || dateAnnoncee(sansDateline(extrait), pub);
+  if (d) return d.finMs < Math.floor(pub / JOUR) * JOUR ? null : d;
+  const rel = dateRelative(titre, pub) || dateRelative(sansDateline(extrait), pub);
+  if (rel) return rel;
+  const tt = sansAccents(titre);
+  if (EN_COURS_RE.test(tt) && !PASSE_RE.test(tt)) return { debutMs: jourDe(pub), finMs: jourDe(pub) + JOUR, enCoursALaParution: true };
+  // Travaux sans date : seulement une coupure de circulation (fermeture,
+  // déviation, route barrée), pas une réception ou une visite de chantier.
+  if (type === 'travaux' && /\b(ferm\w*|closures?|closed|barree?s?|deviations?|diversions?|coupures?|perturb\w*|interdiction|restrictions?|impraticables?|bloque\w*)\b/.test(tt))
+    return { debutMs: jourDe(pub), finMs: jourDe(pub) + 2 * JOUR, enCoursALaParution: true };
+  return null;
+}
+// prochainJour(d, maintenant) : pour « les 12 et 19 décembre », la prochaine
+// des deux dates (ou la dernière, une fois toutes passées) ; sinon d tel quel.
+function prochainJour(d, maintenant) {
+  if (!d || !Array.isArray(d.jours) || !d.jours.length) return d;
+  const auj = Math.floor((maintenant || Date.now()) / JOUR) * JOUR;
+  const j = d.jours.find((x) => x >= auj) || d.jours[d.jours.length - 1];
+  return { debutMs: j, finMs: j, jours: d.jours };
+}
+// encoreAVenir(titre, extrait, publieMs, maintenant) : l'annonce vaut-elle
+// encore ? Un concert annoncé un mois à l'avance (Meiway, annoncé le 17/11
+// pour le 19/12) sortait de l'agenda sept jours après l'article, avant la
+// date. Il reste désormais jusqu'au lendemain du dernier jour, 120 jours au
+// plus après la parution.
+const ANNONCE_MAX_J = 120;
+function encoreAVenir(titre, extrait, publieMs, maintenant, type) {
+  const now = maintenant || Date.now();
+  if (!(publieMs > 0) || now - publieMs > ANNONCE_MAX_J * JOUR) return false;
+  const d = annonceAgenda(titre, extrait, publieMs, type);
+  return !!d && d.finMs >= Math.floor(now / JOUR) * JOUR - JOUR;
 }
 
 /**
@@ -403,7 +529,7 @@ function statutParDate(debutMs, finMs, maintenant, statut) {
   return (statut === 'acheve' || statut === 'en-cours' || !statut) ? 'planifie' : statut;
 }
 
-const API = { evenementsCalendrier, feriesVersAgenda, fusionnerCalendrier, titreFerie, familleFerie, dateAnnoncee, statutParDate, paques, hegire, PAYS_FETES_MUSULMANES };
+const API = { evenementsCalendrier, feriesVersAgenda, fusionnerCalendrier, titreFerie, familleFerie, dateAnnoncee, annonceAgenda, prochainJour, encoreAVenir, lieuEtranger, sansDateline, statutParDate, paques, hegire, PAYS_FETES_MUSULMANES };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else global.SentiqCalendrier = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

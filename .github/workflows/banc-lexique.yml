@@ -45,3 +45,11 @@ jobs:
           SENTINEL_HTML_PATH="$RUNNER_TEMP/main.html" node "$GITHUB_WORKSPACE/scripts/banc-tri.js" cache.json > /dev/null
           mv banc-tri.json avant.json
           node "$GITHUB_WORKSPACE/scripts/banc-tri.js" cache.json --diff avant.json | sed -n '1,2p;/^Par rapport/,$p'
+      - name: Agenda (main puis version de travail)
+        continue-on-error: true
+        run: |
+          node -e "const c=require('./scripts/lib/cache-firestore-ecriture');(async()=>{const k=c.lireCompte(process.env.FIREBASE_SERVICE_ACCOUNT||'');const l=k&&await c.lireCache(k,fetch,{cle:'agenda'});require('fs').writeFileSync(process.argv[1],JSON.stringify({articles:l?l.articles:[]}));console.log('agenda partagé : '+(l?l.articles.length:0)+' lignes');})()" "$RUNNER_TEMP/agenda.json"
+          git show origin/main:web/SentiqS_Web.html > "$RUNNER_TEMP/main.html"
+          node scripts/banc-agenda.js "$RUNNER_TEMP/cache.json" "$RUNNER_TEMP/agenda.json" "$RUNNER_TEMP/main.html"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
