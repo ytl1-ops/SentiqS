@@ -18052,12 +18052,15 @@ async function remplirVeilleMoment() {
   try { liste = await agendaComplet(); } catch (_) { liste = []; }
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
   const debut = auj.getTime(), fin = debut + 30 * 86400000;
-  // Un événement en cours (commencé avant aujourd'hui, pas fini) compte aussi :
-  // il s'affiche à la date du jour (18/12/2026, festival de Bizerte du 18 au 23).
+  // Ce qui commence aujourd'hui ou après passe d'abord ; un événement déjà en
+  // cours (commencé avant aujourd'hui, pas fini) ne prend que les places
+  // restantes, à la date du jour (18/12/2026 : quatre festivals en cours
+  // cachaient le concert de Meiway du lendemain).
   const aVenir = (liste || []).filter(e => e && e.status !== 'acheve')
-    .map(e => { const t0 = _agendaTs(e), t1 = Math.max(t0, Number(e._finMs) || t0); return { e, ts: t1 >= debut && t0 < debut ? debut : t0, fin: t1 }; })
+    .map(e => { const t0 = _agendaTs(e), t1 = Math.max(t0, Number(e._finMs) || t0); return { e, ts: Math.max(t0, debut), fin: t1, enCours: t0 < debut }; })
     .filter(x => x.fin >= debut && x.ts <= fin)
-    .sort((a, b) => a.ts - b.ts).slice(0, 6);
+    .sort((a, b) => (a.enCours - b.enCours) || (a.ts - b.ts)).slice(0, 6)
+    .sort((a, b) => a.ts - b.ts);
   const h2 = document.getElementById('veilleAgenda');
   if (!h2) return;
   h2.innerHTML = aVenir.length ? aVenir.map(({ e, ts }) => {
