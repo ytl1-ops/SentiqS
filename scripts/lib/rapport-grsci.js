@@ -361,7 +361,7 @@ function periode(jour) {
 // (une seule langue par document) ; à défaut, la langue d'origine est dite.
 const LANGUE_ORIGINE = { en: 'EN', pt: 'PT', ar: 'AR' };
 function titreDeFait(f) {
-  const titre = nettoyerTitre(f.titreFr || f.titre).toUpperCase();
+  const titre = redaction.sansMarqueMedia(nettoyerTitre(f.titreFr || f.titre)).toUpperCase();
   const marque = !f.titreFr && LANGUE_ORIGINE[f.langue] ? '(' + LANGUE_ORIGINE[f.langue] + ') ' : '';
   return marque + titre;
 }
@@ -391,9 +391,13 @@ function faitTexte(f) {
   // Un fait repris par plusieurs médias est un seul fait, recoupé : ses
   // sources sont listées sur la même ligne (faits-grsci.js, regrouper).
   const sources = (f.sources && f.sources.length ? f.sources : [f.source]).filter(Boolean);
+  const quand = dateFait(f.publieMs);
+  // Option « sans source » : la ligne du fait garde la date et la cotation.
+  if (redaction.rendu().sansSource) {
+    return { titre: titreDeFait(f), source: quand || '', etiquette: 'Publié : ', quand: '', url: null, cotation: COTATION[f.cotation] || null };
+  }
   const source = sources.length ? sources.join(' · ') : 'Source non précisée';
   const etiquette = sources.length > 1 ? 'Sources : ' : 'Source : ';
-  const quand = dateFait(f.publieMs);
   return { titre: titreDeFait(f), source, etiquette, quand, url: lienSur(f), cotation: COTATION[f.cotation] || null };
 }
 
@@ -432,7 +436,7 @@ function ficheTexte(f, faitsPays) {
     titre: marque + r.titre,
     extrait,
     extrait2: e2 ? { source: e2.source, texte: coupe(e2.texte, FICHE_EXTRAIT2_MAX) } : null,
-    sansExtrait: extrait ? null : 'La source n\'en publie que le titre dans son flux : le détail est dans l\'article.',
+    sansExtrait: extrait ? null : (redaction.rendu().sansSource ? r.contexte : 'La source n\'en publie que le titre dans son flux : le détail est dans l\'article.'),
     liens: r.liens.slice(0, 4),
     sources: r.sources,
     t,
@@ -443,7 +447,7 @@ function ficheTexte(f, faitsPays) {
 // L'analyse d'une fiche tient en un paragraphe : la lecture, les implications,
 // les points à surveiller.
 function texteAnalyse(a) {
-  return a.lecture + ' ' + a.implications + ' ' + a.surveiller;
+  return [a.lecture, a.implications, a.surveiller].filter(Boolean).join(' ');
 }
 
 // Taille de corps qui fait tenir une fiche dans sa hauteur (pouces).
@@ -608,7 +612,7 @@ function pageMarquant(pptx, ctx, titreNum, titre, f, pays, nomPays, confiance, f
       { text: e.source + ' : ', options: { bold: true, paraSpaceBefore: 6 } },
       { text: '« ' + e.texte + ' »', options: { italic: true, breakLine: true } }));
   } else corps.push({ text: r.sansExtrait, options: { italic: true, color: LEGERE, breakLine: true, paraSpaceBefore: 6 } });
-  corps.push({ text: a.lecture + ' ' + r.enjeux, options: { breakLine: true, paraSpaceBefore: 8 } },
+  corps.push({ text: [a.lecture, r.enjeux].filter(Boolean).join(' '), options: { breakLine: true, paraSpaceBefore: 8 } },
     { text: a.surveiller, options: { breakLine: true, paraSpaceBefore: 4 } });
   corps.push({ text: t.etiquette, options: { bold: true, paraSpaceBefore: 8 } });
   if (r.liens.length) {
@@ -742,6 +746,8 @@ function perimetreDe(donnees) {
 // n'apparaissent PAS : le modèle du groupe n'en a pas, et le rapport doit
 // respecter sa présentation (demande du 21/10/2026).
 function construire(PptxGenJS, donnees) {
+  // Avant toute page : le sommaire écrit déjà les titres.
+  redaction.reglerRendu({ sansSource: donnees.sansSource });
   const { jour, emetteur } = donnees;
   const P = perimetreDe(donnees);
   const em = emetteur || lireEmetteur();
@@ -755,7 +761,7 @@ function construire(PptxGenJS, donnees) {
   pageCouverture(pptx, ctx);
   pageSommaire(pptx, ctx, P);
   const plan = planPerimetre(P);
-  let note = redaction.NOTE_REDACTION;
+  let note = redaction.noteRedaction();
   if (P.principal) {
     const d = P.principal.d;
     intercalaire(pptx, ctx, P.principal.titre, P.principal.image, note);

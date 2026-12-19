@@ -22,6 +22,8 @@ const MARGE = 700;
 const UTILE = LARGEUR - 2 * MARGE;
 
 function construireWord(D, donnees) {
+  // Avant toute page : le sommaire écrit déjà les titres.
+  redaction.reglerRendu({ sansSource: donnees.sansSource });
   const { jour, emetteur } = donnees;
   const P = g.perimetreDe(donnees);
   const em = emetteur || g.lireEmetteur();
@@ -137,7 +139,7 @@ function construireWord(D, donnees) {
       ...(r.extraits.length
         ? r.extraits.map((e) => par([run(e.source + ' : ', { bold: true, size: 26 }), run('« ' + e.texte + ' »', { italics: true, size: 26 })], { spacing: { after: 60 } }))
         : [par(run(r.sansExtrait, { italics: true, color: g.LEGERE, size: 26 }))]),
-      par(run(a.lecture + ' ' + r.enjeux, { size: 26 }), { spacing: { before: 120, after: 60 } }),
+      par(run([a.lecture, r.enjeux].filter(Boolean).join(' '), { size: 26 }), { spacing: { before: 120, after: 60 } }),
       par(run(a.surveiller, { size: 26 })),
     ];
     const liens = r.liens.slice(0, 4);
@@ -239,7 +241,7 @@ function construireWord(D, donnees) {
     }));
   };
   const plan = g.planPerimetre(P);
-  let note = redaction.NOTE_REDACTION;
+  let note = redaction.noteRedaction();
   // — Pays principal (la Côte d'Ivoire dans le modèle) : rubriques, faits
   // rédigés d'abord, puis les fiches.
   if (P.principal) {

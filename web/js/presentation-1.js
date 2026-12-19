@@ -1097,18 +1097,32 @@ function dateBreve(ms) {
  * est la liste de tous les faits du pays sur la période (le fait compris) :
  * c'est elle qui situe le fait parmi ceux de même nature.
  */
+// Option « sans source » (YORO, 19/12/2026 : « présente l'actu clairement et
+// fait une analyse sans préciser la source (option) ») : ni nom de média, ni
+// extrait cité, ni lien. Une citation devant nommer sa source, l'extrait du
+// média disparaît avec elle : l'actu est présentée par son titre, sa date,
+// son lieu et sa rubrique, puis analysée. Réglée par construire() et
+// construireWord() à partir de donnees.sansSource.
+const RENDU = { sansSource: false };
+function reglerRendu(o) { RENDU.sansSource = !!(o && o.sansSource); return RENDU; }
+function rendu() { return RENDU; }
+// Sans source, le sigle d'agence en tête de titre (« AIP/ », « AIP-Fact-checking/ »)
+// nommerait encore le média : il est retiré.
+function sansMarqueMedia(t) {
+  return RENDU.sansSource ? String(t || '').replace(/^\s*[A-Z][A-Za-z0-9.]{1,15}(?:-[A-Za-z-]{2,25})?\s*\/\s+/, '') : String(t || '');
+}
+
 const FAMILLES_INCIDENT = new Set(['coup', 'enlevement', 'attaque', 'manifestation', 'criminalite', 'accident', 'homicide', 'naturel', 'frontiere']);
 function analyserFait(f, faitsPays) {
   const famille = enjeuxSurete(f);
   const sources = (f.sources && f.sources.length ? f.sources : [f.source]).filter(Boolean);
   const morceaux = [];
-  const recoupe = sources.length > 1
-    ? 'recoupé par ' + sources.length + ' médias distincts'
-    : 'rapporté par une seule source, à confirmer';
+  // « Fait rapporté par une seule source, à confirmer » n'est plus écrit
+  // (YORO, 19/12/2026) : la cotation, sur la ligne du fait, le dit déjà.
   // Pas de mot de gravité : le niveau qu'attribue la veille à un article
   // (« crit » pour « 2 morts par jour sur les routes ») n'est pas une gravité
   // de terrain, et l'écrire ici l'aurait fait passer pour une.
-  morceaux.push('Fait ' + recoupe + '.');
+  if (sources.length > 1) morceaux.push('Fait recoupé par ' + sources.length + ' médias distincts.');
   // La récurrence n'est lue que pour les incidents : « fait politique relevé
   // pour le 13e jour » ne dit rien qu'un lecteur ne sache, la politique fait
   // l'actualité tous les jours.
@@ -1178,7 +1192,7 @@ function casseDePhrase(t, f) {
 }
 const MOTS_COURTS = new Set(['le', 'la', 'les', 'de', 'des', 'du', 'un', 'une', 'et', 'en', 'au', 'aux', 'par', 'pour', 'sur', 'dans', 'son', 'sa', 'ses', 'est', 'ont', 'qui', 'que', 'plus', 'mort', 'tue', 'tués', 'deux', 'onze', 'neuf', 'huit', 'sept', 'six', 'cinq', 'dix', 'the', 'and', 'of', 'in', 'to', 'for', 'on', 'at', 'by', 'with', 'from', 'two', 'dead', 'kill', 'lui', 'eux', 'nos', 'vos', 'leur', 'avec', 'sans', 'sous', 'vers', 'chez', 'face', 'mais', 'ou', 'où', 'ni', 'car', 'il', 'ils', 'elle', 'elles', 'on', 'se', 'ce', 'ces', 'cet', 'à', 'fin', 'an', 'ans', 'jour', 'mois', 'nord', 'sud', 'est', 'zone', 'camp', 'vie', 'loi', 'chef', 'roi', 'état', 'etat', 'pays', 'ville', 'bus', 'feu', 'armé', 'arme', 'bilan', 'aide', 'fête', 'fete', 'rue', 'port', 'or', 'riz', 'eau', 'pain', 'gaz', 'prix', 'taux', 'dette', 'vote', 'élu', 'elu', 'élus', 'elus', 'peur', 'deuil', 'drame', 'choc', 'raid', 'coup', 'tir', 'tirs', 'cas', 'mine', 'mines', 'crue', 'pont', 'voie', 'axe', 'poste', 'case', 'salon', 'match', 'club']);
 function phraseDe(f) {
-  let t = nettoyerTitre(f.titreFr || f.titre).replace(/\s*[.!?…]+\s*$/, '');
+  let t = sansMarqueMedia(nettoyerTitre(f.titreFr || f.titre)).replace(/\s*[.!?…]+\s*$/, '');
   if (enCapitales(t)) t = casseDePhrase(t, f);
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
@@ -1217,13 +1231,13 @@ function rediger(f, nomPays) {
   const quand = dateRedigee(f.publieMs);
   // Pas de « concernant Côte d'Ivoire » : les noms de pays prennent un
   // article variable ; le lieu est donc donné tel quel, après « Lieu : ».
-  const lieu = f.ville ? f.ville + ', ' + nomPays : nomPays;
+  const lieu = [f.ville, nomPays].filter(Boolean).join(', ');
   const rub = RUBRIQUE[f.cat] || 'diverse';
   const contexte = (quand ? 'Fait rapporté le ' + quand + '. ' : '')
-    + 'Lieu : ' + lieu + '. Actualité ' + rub + '. '
+    + (lieu ? 'Lieu : ' + lieu + '. ' : '') + 'Actualité ' + rub + '. '
     + (sources.length > 1
-      ? 'Repris par ' + sources.length + ' médias distincts (' + sources.join(', ') + ') : le fait est recoupé.'
-      : 'Une seule source à ce stade' + (sources[0] ? ' (' + sources[0] + ')' : '') + ' : à confirmer par un second média.');
+      ? 'Repris par ' + sources.length + ' médias distincts' + (RENDU.sansSource ? '' : ' (' + sources.join(', ') + ')') + ' : le fait est recoupé.'
+      : '');
   // Un chapô par média, au plus deux, en français quand la traduction existe.
   const vus = new Set();
   const extraits = [];
@@ -1252,9 +1266,12 @@ function rediger(f, nomPays) {
   }
   const liens = (f.liens && f.liens.length ? f.liens : (f.url ? [{ source: f.source, url: f.url }] : []))
     .filter((l) => l && typeof l.url === 'string' && /^https?:\/\//.test(l.url));
+  if (RENDU.sansSource) {
+    return { titre: phraseDe(f), contexte: contexte.trim(), extraits: [], sansExtrait: '', enjeux: enjeuxSurete(f).texte, sources: [], liens: [], video: null };
+  }
   return {
     titre: phraseDe(f),
-    contexte,
+    contexte: contexte.trim(),
     extraits,
     sansExtrait: extraits.length ? null : 'Les médias n\'en publient que le titre dans leur flux : le détail est à lire dans l\'article (lien ci-dessous).',
     enjeux: enjeuxSurete(f).texte,
@@ -1270,8 +1287,15 @@ function rediger(f, nomPays) {
 const NOTE_REDACTION = 'Faits marquants : textes établis à partir des médias cités, dont les extraits sont reproduits entre guillemets, en courte citation, avec le lien vers l\'article. '
   + 'Le paragraphe qui suit chaque citation situe le fait parmi ceux de même nature relevés dans le pays sur la période ; '
   + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter avant diffusion.';
+// Note de l'option « sans source » : les faits ne citent ni ne nomment les
+// médias, la note ne peut donc pas annoncer d'extraits entre guillemets.
+const NOTE_REDACTION_SANS_SOURCE = 'Faits marquants : faits relevés dans la presse et présentés par la veille, sans citation ni nom de média. '
+  + 'Le paragraphe qui suit chaque fait le situe parmi ceux de même nature relevés dans le pays sur la période ; '
+  + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter avant diffusion.';
+function noteRedaction() { return RENDU.sansSource ? NOTE_REDACTION_SANS_SOURCE : NOTE_REDACTION; }
 
 module.exports = {
+  reglerRendu, rendu, noteRedaction, NOTE_REDACTION_SANS_SOURCE, sansMarqueMedia,
   sansMentionsDeFlux, LANGUES_ETRANGERES, phraseDe, choisirMarquants, rediger, enjeuxSurete, analyserFait, SURVEILLER, MARQUANTS_CI, MARQUANTS_PAYS, NOTE_REDACTION, dateRedigee };
 
   });
@@ -1639,7 +1663,7 @@ function periode(jour) {
 // (une seule langue par document) ; à défaut, la langue d'origine est dite.
 const LANGUE_ORIGINE = { en: 'EN', pt: 'PT', ar: 'AR' };
 function titreDeFait(f) {
-  const titre = nettoyerTitre(f.titreFr || f.titre).toUpperCase();
+  const titre = redaction.sansMarqueMedia(nettoyerTitre(f.titreFr || f.titre)).toUpperCase();
   const marque = !f.titreFr && LANGUE_ORIGINE[f.langue] ? '(' + LANGUE_ORIGINE[f.langue] + ') ' : '';
   return marque + titre;
 }
@@ -1669,9 +1693,13 @@ function faitTexte(f) {
   // Un fait repris par plusieurs médias est un seul fait, recoupé : ses
   // sources sont listées sur la même ligne (faits-p1.js, regrouper).
   const sources = (f.sources && f.sources.length ? f.sources : [f.source]).filter(Boolean);
+  const quand = dateFait(f.publieMs);
+  // Option « sans source » : la ligne du fait garde la date et la cotation.
+  if (redaction.rendu().sansSource) {
+    return { titre: titreDeFait(f), source: quand || '', etiquette: 'Publié : ', quand: '', url: null, cotation: COTATION[f.cotation] || null };
+  }
   const source = sources.length ? sources.join(' · ') : 'Source non précisée';
   const etiquette = sources.length > 1 ? 'Sources : ' : 'Source : ';
-  const quand = dateFait(f.publieMs);
   return { titre: titreDeFait(f), source, etiquette, quand, url: lienSur(f), cotation: COTATION[f.cotation] || null };
 }
 
@@ -1710,7 +1738,7 @@ function ficheTexte(f, faitsPays) {
     titre: marque + r.titre,
     extrait,
     extrait2: e2 ? { source: e2.source, texte: coupe(e2.texte, FICHE_EXTRAIT2_MAX) } : null,
-    sansExtrait: extrait ? null : 'La source n\'en publie que le titre dans son flux : le détail est dans l\'article.',
+    sansExtrait: extrait ? null : (redaction.rendu().sansSource ? r.contexte : 'La source n\'en publie que le titre dans son flux : le détail est dans l\'article.'),
     liens: r.liens.slice(0, 4),
     sources: r.sources,
     t,
@@ -1721,7 +1749,7 @@ function ficheTexte(f, faitsPays) {
 // L'analyse d'une fiche tient en un paragraphe : la lecture, les implications,
 // les points à surveiller.
 function texteAnalyse(a) {
-  return a.lecture + ' ' + a.implications + ' ' + a.surveiller;
+  return [a.lecture, a.implications, a.surveiller].filter(Boolean).join(' ');
 }
 
 // Taille de corps qui fait tenir une fiche dans sa hauteur (pouces).
@@ -1886,7 +1914,7 @@ function pageMarquant(pptx, ctx, titreNum, titre, f, pays, nomPays, confiance, f
       { text: e.source + ' : ', options: { bold: true, paraSpaceBefore: 6 } },
       { text: '« ' + e.texte + ' »', options: { italic: true, breakLine: true } }));
   } else corps.push({ text: r.sansExtrait, options: { italic: true, color: LEGERE, breakLine: true, paraSpaceBefore: 6 } });
-  corps.push({ text: a.lecture + ' ' + r.enjeux, options: { breakLine: true, paraSpaceBefore: 8 } },
+  corps.push({ text: [a.lecture, r.enjeux].filter(Boolean).join(' '), options: { breakLine: true, paraSpaceBefore: 8 } },
     { text: a.surveiller, options: { breakLine: true, paraSpaceBefore: 4 } });
   corps.push({ text: t.etiquette, options: { bold: true, paraSpaceBefore: 8 } });
   if (r.liens.length) {
@@ -2020,6 +2048,8 @@ function perimetreDe(donnees) {
 // n'apparaissent PAS : le modèle du groupe n'en a pas, et le rapport doit
 // respecter sa présentation (demande du 21/10/2026).
 function construire(PptxGenJS, donnees) {
+  // Avant toute page : le sommaire écrit déjà les titres.
+  redaction.reglerRendu({ sansSource: donnees.sansSource });
   const { jour, emetteur } = donnees;
   const P = perimetreDe(donnees);
   const em = emetteur || lireEmetteur();
@@ -2033,7 +2063,7 @@ function construire(PptxGenJS, donnees) {
   pageCouverture(pptx, ctx);
   pageSommaire(pptx, ctx, P);
   const plan = planPerimetre(P);
-  let note = redaction.NOTE_REDACTION;
+  let note = redaction.noteRedaction();
   if (P.principal) {
     const d = P.principal.d;
     intercalaire(pptx, ctx, P.principal.titre, P.principal.image, note);
@@ -2284,6 +2314,8 @@ const MARGE = 700;
 const UTILE = LARGEUR - 2 * MARGE;
 
 function construireWord(D, donnees) {
+  // Avant toute page : le sommaire écrit déjà les titres.
+  redaction.reglerRendu({ sansSource: donnees.sansSource });
   const { jour, emetteur } = donnees;
   const P = g.perimetreDe(donnees);
   const em = emetteur || g.lireEmetteur();
@@ -2399,7 +2431,7 @@ function construireWord(D, donnees) {
       ...(r.extraits.length
         ? r.extraits.map((e) => par([run(e.source + ' : ', { bold: true, size: 26 }), run('« ' + e.texte + ' »', { italics: true, size: 26 })], { spacing: { after: 60 } }))
         : [par(run(r.sansExtrait, { italics: true, color: g.LEGERE, size: 26 }))]),
-      par(run(a.lecture + ' ' + r.enjeux, { size: 26 }), { spacing: { before: 120, after: 60 } }),
+      par(run([a.lecture, r.enjeux].filter(Boolean).join(' '), { size: 26 }), { spacing: { before: 120, after: 60 } }),
       par(run(a.surveiller, { size: 26 })),
     ];
     const liens = r.liens.slice(0, 4);
@@ -2501,7 +2533,7 @@ function construireWord(D, donnees) {
     }));
   };
   const plan = g.planPerimetre(P);
-  let note = redaction.NOTE_REDACTION;
+  let note = redaction.noteRedaction();
   // — Pays principal (la Côte d'Ivoire dans le modèle) : rubriques, faits
   // rédigés d'abord, puis les fiches.
   if (P.principal) {

@@ -30296,7 +30296,9 @@ async function initComposerP1() {
     + champ('p1Identite', 'Signé par', '<select id="p1Identite">' + opt('', 'Aucun nom (SentiqS)') + noteIdentitesDisponibles().map((t) => opt(t, t)).join('') + opt('__autre', 'Autre nom (à saisir)…') + '</select>')
     + champ('p1IdentiteLibre', 'Nom à afficher', '<input type="text" id="p1IdentiteLibre" maxlength="80" placeholder="ex. : Direction sûreté" autocomplete="off" style="min-height:28px;padding:3px 7px">', ' data-p1-libre hidden')
     // Case « Photos des sources » retirée le 18/12/2026 (règle presse).
-    + ''
+    // Option « sans source » (YORO, 19/12/2026) : ni nom de média, ni extrait
+    // cité, ni lien ; l'actu est présentée puis analysée.
+    + champ('p1SansSource', 'Sources', '<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="p1SansSource"> Ne pas nommer les sources</label>')
     + '</div>'
     + '<div id="p1Etat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
     + '<div class="p1-actions">'
@@ -30332,7 +30334,9 @@ async function genererPresentation1(format, btn) {
     p1Etat('Préparation du document…');
     await p1Ressources(S);
     const photos = await p1Photos(S, P);
-    const donnees = { jour, emetteur: p1Emetteur(), perimetre: P };
+    const sansSourceP1 = !!(document.getElementById('p1SansSource') || {}).checked;
+    const donnees = { jour, emetteur: p1Emetteur(), perimetre: P, sansSource: sansSourceP1 };
+    if (S.redaction && typeof S.redaction.reglerRendu === 'function') S.redaction.reglerRendu({ sansSource: sansSourceP1 });
     if (format === 'pptx') {
       const PptxGenJS = await chargerBibliotheque('pptx');
       const pptx = S.rapport.construire(PptxGenJS, donnees);
@@ -30349,7 +30353,10 @@ async function genererPresentation1(format, btn) {
   } catch (e) {
     if (fen) fen.close();
     p1Etat('Document non généré : ' + ((e && e.message) || e), true);
-  } finally { if (btn) btn.disabled = false; }
+  } finally {
+    if (btn) btn.disabled = false;
+    try { const S0 = window.SentiqPresentation1; if (S0 && S0.redaction && S0.redaction.reglerRendu) S0.redaction.reglerRendu({ sansSource: false }); } catch (_) {}
+  }
 }
 // La version imprimable : les pages du PowerPoint en HTML, au format 16:9,
 // lues dans le même plan (planPerimetre) et rédigées par les mêmes fonctions.
@@ -30372,7 +30379,7 @@ function htmlImpressionP1(S, donnees) {
     const r = Red.rediger(f, nom); const a = Red.analyserFait(f, faitsPays); const t = R.faitTexte(f);
     return '<div class="fiche seule">' + photo(f) + '<h2 class="fait">' + e(r.titre) + '</h2><p class="leg">' + e(r.contexte) + '</p>'
       + (r.extraits.length ? r.extraits.map((x) => '<p><b>' + e(x.source) + ' :</b> <i>« ' + e(x.texte) + ' »</i></p>').join('') : '<p class="leg"><i>' + e(r.sansExtrait) + '</i></p>')
-      + '<p>' + e(a.lecture + ' ' + r.enjeux) + '</p><p>' + e(a.surveiller) + '</p>' + ligneSources(t, r.liens, r.sources, r.video) + '</div>';
+      + '<p>' + e([a.lecture, r.enjeux].filter(Boolean).join(' ')) + '</p><p>' + e(a.surveiller) + '</p>' + ligneSources(t, r.liens, r.sources, r.video) + '</div>';
   };
   let n = 0;
   const page = (titre, corps, cls) => '<section class="page ' + (cls || '') + '">' + (titre ? '<header>' + titre + '</header>' : '') + '<div class="corps">' + corps + '</div><footer><span>' + e(R.piedTexte(em)) + '</span><span class="num">' + (++n) + '</span></footer></section>';
@@ -30382,7 +30389,7 @@ function htmlImpressionP1(S, donnees) {
   const cadres = R.cadresSommaire(P);
   pages.push(page(titrePage('0', '- TABLE DES MATIÈRES'), '<div class="cadres">' + cadres.map((c) => '<div class="cadre"><h4>' + e(c.titre) + '</h4><ul>' + c.lignes.map((l) => (l.titre ? '<li class="t">' : l.puce ? '<li class="p">' : '<li>') + e(l.t) + '</li>').join('') + '</ul></div>').join('') + '</div>'));
   const plan = R.planPerimetre(P);
-  let note = Red.NOTE_REDACTION;
+  let note = (typeof Red.noteRedaction === "function") ? Red.noteRedaction() : Red.NOTE_REDACTION;
   const inter = (t, extra) => pages.push(page('', '<h2 class="inter">' + e(t) + '</h2>' + ([note, extra].filter(Boolean).length ? '<p class="note">' + e([note, extra].filter(Boolean).join(' ')) + '</p>' : ''), 'inter'));
   if (P.principal) {
     const d = P.principal.d;
