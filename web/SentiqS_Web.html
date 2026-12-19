@@ -3376,7 +3376,7 @@ html.force-mobile .as-boite{margin:0;width:100%;height:100%;border-radius:0;bord
    « introuvable »). Bleu nuit et or, comme la barre du haut ; aucune
    couleur de gravité : Louis n'alerte jamais. */
 .louis-avatar{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(145deg,#161E4D,#0A0E27);color:#EBD9A8;border:1.5px solid #EBD9A8;
+  background:#0A0E27;color:#EBD9A8;border:1px solid #EBD9A8;
   font-family:var(--font-serif,serif);font-weight:700;font-size:17px;line-height:1}
 .louis-avatar.petit{width:28px;height:28px;font-size:14px}
 .as-louis{flex-direction:row !important;align-items:flex-start;gap:10px !important}
@@ -3387,22 +3387,20 @@ html.force-mobile .as-boite{margin:0;width:100%;height:100%;border-radius:0;bord
 .louis-points i:nth-child(2){animation-delay:.2s}.louis-points i:nth-child(3){animation-delay:.4s}
 @keyframes louisPoint{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .louis-bulle{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:9500;
-  display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;cursor:pointer;
-  background:linear-gradient(145deg,#1D2866,#0A0E27);color:#F4F1EA;border:1px solid rgba(235,217,168,.55);
-  box-shadow:0 10px 28px rgba(4,10,26,.45),0 0 0 4px rgba(235,217,168,.08);font:inherit;font-weight:700;font-size:15px;
-  transition:transform .15s ease,box-shadow .15s ease}
-.louis-bulle:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(4,10,26,.5),0 0 0 5px rgba(235,217,168,.14)}
+  display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:5px 16px 5px 5px;border-radius:8px;cursor:pointer;
+  background:#161E4D;color:#F4F1EA;border:1px solid rgba(235,217,168,.45);
+  box-shadow:0 6px 18px rgba(4,10,26,.4);font:inherit;font-weight:700;font-size:15px;
+  transition:border-color .15s ease}
+.louis-bulle:hover{border-color:#EBD9A8}
 .louis-bulle:focus-visible{outline:3px solid #EBD9A8;outline-offset:3px}
-.louis-bulle .louis-avatar{width:44px;height:44px;font-size:22px}
+.louis-bulle .louis-avatar{width:42px;height:42px;font-size:21px;border-radius:6px}
 .louis-bulle-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
 .louis-bulle-etat{font-size:var(--fs-micro,11px);font-weight:600;color:#EBD9A8}
 .louis-bulle-etat:empty{display:none}
 .louis-pastille{position:absolute;top:2px;left:38px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#EBD9A8;color:#0A0E27;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #0A0E27}
 .louis-pastille[hidden]{display:none}
-.louis-bulle.cherche .louis-avatar{animation:louisHalo 2s infinite ease-in-out}
-@keyframes louisHalo{0%,100%{box-shadow:0 0 0 0 rgba(235,217,168,.5)}50%{box-shadow:0 0 0 6px rgba(235,217,168,0)}}
 body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,html.fenetre-ouverte .louis-bulle{display:none}
-@media (prefers-reduced-motion:reduce){.louis-points i,.louis-bulle.cherche .louis-avatar{animation:none}.louis-bulle{transition:none}}
+@media (prefers-reduced-motion:reduce){.louis-points i{animation:none}.louis-bulle{transition:none}}
 @media print{.louis-bulle{display:none !important}}
 @media (max-width:760px){
   html:not(.force-web):not(.force-tablette) .louis-bulle{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));padding:6px;min-height:0}
@@ -3569,34 +3567,37 @@ html.bandes-repliees [data-bande]{display:none !important}
 .bande-n{padding:1px 8px;border-radius:999px;background:var(--sig);color:var(--on-b);font-size:var(--fs-micro,10px);font-weight:800;letter-spacing:0}
 @media print{.bande-barre{display:none !important}}
 
-/* ═══ INDIGO ENCRE ET LUEUR — 10/12/2026 (voir CLAUDE.md) ═══
-   Palette sombre indigo + champagne (l'or #E6BA6E tombait a un ecart de 6,7 du
-   marron). Effets : tout est transform/opacity (compositeur), aucun JS, rien
-   avant 1,2 s (le chargement passe d'abord), coupe sous mouvement reduit, et
-   la lueur de fond ne tourne que sur ecran a souris (pas sur telephone).
-   Aucune couleur de gravite touchee. */
+/* ═══ INDIGO ENCRE ET LUEUR — 10/12/2026, lueur retirée le 19/12/2026 (voir CLAUDE.md) ═══
+   Palette sombre indigo + champagne inchangée. Le 19/12/2026, YORO a jugé
+   le rendu « générique IA » : halos colorés qui dérivent, reflet sur la barre
+   du haut, lueurs au survol, dégradés décoratifs, angles très arrondis. Tout
+   est retiré au profit d'aplats, de filets d'un pixel et d'angles courts.
+   Aucune couleur de gravité touchée ; la bordure gauche d'une carte (gravité)
+   n'est jamais recolorée au survol. */
+html[data-theme="dark"]{--r-sm:4px;--r-md:6px;--r-lg:8px;--card-radius:6px}
+html[data-theme="dark"] body{background-image:none !important;background-color:var(--page-bg)}
+html[data-theme="dark"] .tb{background:#0A0E27 !important;border-bottom:1px solid rgba(235,217,168,.35) !important;box-shadow:none !important}
+html[data-theme="dark"] .tb .actu-btn,html[data-theme="dark"] .tb .disp-switch{border-radius:6px}
+html[data-theme="dark"] .nav-wrap,html[data-theme="dark"] .nav-wrap .nav{background:#0C1233 !important}
+html[data-theme="dark"] .nav-wrap .ntab{border-radius:0 !important}
+html[data-theme="dark"] .nav-wrap .ntab.on{background:rgba(235,217,168,.10) !important}
+html[data-theme="dark"] .art{border-radius:6px}
+html[data-theme="dark"] .art:hover{background:var(--w)}
+html[data-theme="dark"] .art.new-art{background:var(--w)}
+.bande-btn{border-radius:6px}
+/* Cartes fantômes : vague neutre, sans teinte. */
+html[data-theme="dark"] .squelette i{background:linear-gradient(90deg,var(--sf) 0%,#1B2457 50%,var(--sf) 100%);background-size:200% 100%}
+/* Réponse au geste : le filet s'éclaircit, sans lueur ni déplacement. */
 @media (hover:hover) and (pointer:fine){
-  html[data-theme="dark"] body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
-    background:radial-gradient(40% 35% at 25% 30%,rgba(235,217,168,.07),transparent 70%),radial-gradient(45% 40% at 78% 70%,rgba(110,120,255,.10),transparent 70%);
-    opacity:0;animation:lueurEntre 2.4s ease 1.2s forwards,lueurDerive 48s ease-in-out 1.2s infinite alternate;will-change:transform,opacity}
-}
-@keyframes lueurEntre{to{opacity:1}}
-@keyframes lueurDerive{from{transform:translate3d(-2%,-1%,0) rotate(0deg)}to{transform:translate3d(2%,1.5%,0) rotate(6deg)}}
-/* Un seul moment orchestre : un reflet champagne traverse la barre du haut a l'ouverture. */
-html[data-theme="dark"] .tb{position:relative}
-html[data-theme="dark"] .tb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(235,217,168,.95),transparent) no-repeat;background-size:35% 100%;background-position:-40% 0;animation:reflet 1.6s cubic-bezier(.2,.7,.2,1) .6s 1 both}
-@keyframes reflet{to{background-position:140% 0}}
-/* Cartes fantomes : la vague prend la teinte champagne. */
-html[data-theme="dark"] .squelette i{background:linear-gradient(90deg,var(--sf) 0%,rgba(235,217,168,.16) 50%,var(--sf) 100%);background-size:200% 100%}
-/* Reponse au geste seulement : lueur au survol des tuiles et cartes. */
-@media (hover:hover){
-  html[data-theme="dark"] .kpi-tile,html[data-theme="dark"] .art{transition:box-shadow .2s ease,transform .2s ease}
-  html[data-theme="dark"] .kpi-tile:hover,html[data-theme="dark"] .art:hover{box-shadow:0 0 0 1px rgba(235,217,168,.35),0 12px 30px -14px rgba(235,217,168,.18)}
+  html[data-theme="dark"] .kpi-tile,html[data-theme="dark"] .art{transition:border-top-color .15s ease,border-right-color .15s ease,border-bottom-color .15s ease}
+  html[data-theme="dark"] .kpi-tile:hover,html[data-theme="dark"] .art:hover{box-shadow:none;border-top-color:rgba(235,217,168,.35);border-right-color:rgba(235,217,168,.35);border-bottom-color:rgba(235,217,168,.35)}
 }
 @media (prefers-reduced-motion:reduce){
-  html[data-theme="dark"] body::before,html[data-theme="dark"] .tb::after{animation:none !important;opacity:0}
+  html[data-theme="dark"] .kpi-tile,html[data-theme="dark"] .art{transition:none !important}
 }
+/* Écran de connexion : les étiquettes décoratives des quatre coins
+   (« Réseau de surveillance · temps réel »…) ne disaient rien d'utile. */
+.ops-label{display:none !important}
 
 /* ═══ FENÊTRES ET NOTIFICATIONS — 15/11/2026 (voir CLAUDE.md) ═══
    Capture de YORO sur téléphone : le popup d'une actu fraîche laissait lire
@@ -3927,11 +3928,11 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 
 <!-- Badge analyse IA en cours -->
 <div id="ia-badge" style="display:none;position:fixed;bottom:14px;left:14px;z-index:9998;
-  background:linear-gradient(135deg,#4B5563,#3A4658);color:#fff;font-size:10px;font-weight:700;
-  padding:7px 13px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);
+  background:#1F2937;color:#fff;font-size:11px;font-weight:600;
+  padding:7px 13px;border-radius:6px;border:1px solid #374151;
   align-items:center;gap:6px;pointer-events:none;">
-  <i class="ti ti-brain" style="font-size:13px;"></i>
-  <span id="ia-badge-txt">🤖 Analyse IA en cours...</span>
+  <i class="ti ti-loader-2" style="font-size:13px;"></i>
+  <span id="ia-badge-txt">Analyse automatique en cours…</span>
 </div>
 
 <!-- Louis, l'agent de veille (22/11/2026) : bulle de chat qui ouvre l'assistant -->
@@ -27501,7 +27502,7 @@ async function processIAQueue() {
     await Promise.all(batch.map(a => enrichArticleIA(a)));
     processed += batch.length;
 
-    if (ia_badge) ia_badge.textContent = '🤖 IA : ' + processed + ' articles analysés';
+    if (ia_badge) ia_badge.textContent = 'Analyse automatique : ' + processed + ' articles analysés';
 
     // Re-rendre le flux avec les données enrichies
     renderFeed();
@@ -27509,7 +27510,7 @@ async function processIAQueue() {
   }
 
   if (ia_badge) {
-    ia_badge.textContent = '✓ IA : ' + processed + ' articles enrichis';
+    ia_badge.textContent = 'Analyse automatique : ' + processed + ' articles enrichis';
     setTimeout(() => { ia_badge.style.display = 'none'; }, 4000);
   }
 
