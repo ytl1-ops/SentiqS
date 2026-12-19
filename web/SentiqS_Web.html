@@ -520,14 +520,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .flashinfo-sep{color:var(--lg);flex-shrink:0}
 @keyframes flashinfoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .flashinfo-piste:hover .flashinfo-list,.flashinfo-piste:focus-within .flashinfo-list,.flashinfo-piste.fi-arret .flashinfo-list{animation-play-state:paused}
-/* Couleur (19/12/2026, choix délégué par YORO) : bandeau de marque, bleu nuit
-   et or, sans rouge permanent. Le rouge reste porté par la pastille de chaque
-   titre critique (tt-niv) : il n'apparaît que lorsqu'un fait l'est. Le point
-   ne clignote plus : il signalait une urgence même sans fait grave. */
-.flashinfo{border-bottom:1px solid var(--sig) !important}
-.flashinfo-label{background:var(--sig) !important;color:#fff}
-.flashinfo-label .fi-dot{animation:none !important}
-html[data-theme="dark"] .flashinfo{background:#0A0E27 !important;border-bottom-color:rgba(235,217,168,.35) !important}
+/* Rouge gardé (YORO, 19/12/2026) : seuls la vitesse et l'arrêt changent. */
 /* Replie : ne garde qu'une fine bande coloree + le libelle, cliquable pour
    redeplier. Fusionne visuellement avec la barre d'onglets plutot que
    d'occuper en permanence 30px de hauteur utile, surtout sensible sur mobile. */

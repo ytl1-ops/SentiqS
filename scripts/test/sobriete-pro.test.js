@@ -26,10 +26,10 @@ test('le survol ne recolore jamais la bordure gauche (gravité) d\'une carte', (
   assert.doesNotMatch(bloc, /\.art:hover\{[^}]*border-(left-)?color/);
 });
 
-test('FLASH INFO : lent, s\'arrête au pointeur, au clavier et au doigt, sans rouge permanent', () => {
+test('FLASH INFO : lent, s\'arrête au pointeur, au clavier et au doigt, rouge gardé', () => {
   assert.match(html, /const vitessePxParSeconde = 28;/);
   assert.match(html, /\.flashinfo-piste:hover \.flashinfo-list,\.flashinfo-piste:focus-within \.flashinfo-list,\.flashinfo-piste\.fi-arret \.flashinfo-list\{animation-play-state:paused\}/);
   assert.match(html, /initFlashInfoArret/);
-  assert.match(html, /\.flashinfo-label\{background:var\(--sig\) !important/);
-  assert.match(html, /\.flashinfo-label \.fi-dot\{animation:none !important\}/);
+  assert.match(html, /\.flashinfo-label\{background:var\(--r\);/);
+  assert.doesNotMatch(html, /\.flashinfo-label\{background:var\(--sig\)/);
 });
