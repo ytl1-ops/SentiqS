@@ -6553,7 +6553,8 @@ mail de connexion selon les usages de sécurité. »
   restent revérifiés à chaque ouverture (`_ouvrirSessionDepuisCompte`).
 - **Ouverture par une alerte** (`?actu=` / `?vue=`, `_ouvertureDepuisAlerte`) :
   ni animation d'ouverture (lanceur précoce, session rouverte, écran de
-  connexion), ni détour ; actu introuvable au bout de 20 s → Flux et un mot.
+  connexion), ni détour ; actu introuvable au bout de 30 s → Flux et un mot (délai lancé dès
+  l'ouverture de session, `finaliserConnexion`).
   Sans session valide, `?actu=` reste dans l'adresse et l'actu s'ouvre une
   fois connecté (sauf retour de lien e-mail, qui nettoie l'adresse).
 - **Adresse retenue** (`sentiq_adresse_connexion`) : l'adresse seule, jamais

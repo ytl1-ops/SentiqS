@@ -88,11 +88,11 @@ test('notification touchée, appli fermée : l\'actu s\'ouvre dès qu\'elle est 
   assert.deepStrictEqual(b.appels.filter((a) => a[0] === 'actu'), [['actu', 'x1']]);
 });
 
-test('actu qui n\'arrive jamais : le Flux s\'ouvre au bout de 20 s, avec un mot', () => {
+test('actu qui n\'arrive jamais : le Flux s\'ouvre au bout de 30 s, avec un mot', () => {
   const b = bacLien('?actu=disparue', [{ id: 'autre' }]);
   b._ouvrirLienNotification();
   assert.strictEqual(b.minuteurs.length, 1);
-  assert.strictEqual(b.minuteurs[0][1], 20000);
+  assert.strictEqual(b.minuteurs[0][1], 30000);
   b.minuteurs[0][0]();
   assert.deepStrictEqual(b.appels.filter((a) => a[0] === 'vue'), [['vue', 'flux']]);
   assert.strictEqual(b.appels.filter((a) => a[0] === 'actu').length, 0);
@@ -138,6 +138,9 @@ test('l\'adresse de connexion est retenue, jamais un mot de passe, et s\'oublie 
 
 test('connexion réussie, déconnexion et suppression du compte gèrent l\'adresse retenue', () => {
   assert.match(tranche('function finaliserConnexion(user)', 'saveSession('), /memoriserAdresseConnexion\(user\.email\)/);
+  // Le lien d'alerte est tenté dès l'ouverture de session, pas seulement au
+  // premier chargement d'actus (sinon le repli ne partait jamais).
+  assert.match(tranche('function finaliserConnexion(user)', '// Rappel discret'), /_ouvrirLienNotification\(\)/);
   assert.match(tranche('async function doLogout()', 'showLoginForm();\n}'), /loginEmail'\)\.value=adresseConnexionMemorisee\(\)/);
   assert.match(tranche('function showLoginForm(){', '}\n'), /majAdresseMemorisee\(\)/);
   assert.match(tranche("['sentinel_marque_perso', STORE_KEY", '\n'), /ADRESSE_CONNEXION_KEY/);

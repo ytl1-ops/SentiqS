@@ -15988,8 +15988,8 @@ function _ouvrirLienNotification(abandon) {
   if (!trouvee && !abandon) {
     // Pas encore chargée : au passage suivant. Si elle n'arrive jamais (sortie
     // de la fenêtre d'actualité, masquée faute de traduction), le Flux s'ouvre
-    // au bout de 20 s au lieu d'attendre sans rien dire.
-    if (!_lienNotifAbandon) _lienNotifAbandon = setTimeout(() => _ouvrirLienNotification(true), 20000);
+    // au bout de 30 s au lieu d'attendre sans rien dire.
+    if (!_lienNotifAbandon) _lienNotifAbandon = setTimeout(() => _ouvrirLienNotification(true), 30000);
     return;
   }
   _lienNotifTraite = true;
@@ -23166,6 +23166,10 @@ function finaliserConnexion(user) {
   // l'utilisateur authentifie — verrou partage avec checkAuth() pour ne
   // jamais initialiser deux fois (session restauree + connexion manuelle).
   if (!window._appInitialized) { window._appInitialized = true; init(); }
+  // Venu d'une alerte : on tente l'actu dès l'ouverture de session (le délai
+  // de repli part d'ici, même si aucune actu n'arrive), puis à chaque
+  // chargement d'actus (annoncerAlertes).
+  if (typeof _ouvrirLienNotification === 'function') setTimeout(() => _ouvrirLienNotification(), 0);
   // Rappel discret de la validite du plan gratuit (72h a compter de la creation
   // du compte) — n'affecte jamais les plans payants ni l'administrateur.
   if (!estAdmin(user) && (user.plan || 'gratuit') === 'gratuit' && user.createdAt && typeof _toastRapide === 'function') {

@@ -18,7 +18,7 @@ function serveur(racine, port) {
   });
 }
 const JOUR = 864e5;
-async function scenario(navig, base, nom, { url = '/SentiqS_Web.html', loginAgeJ = 0.6, authAgeJ = 3, session = true, memo = null, largeur = 390, attendre = 6000, apres } = {}) {
+async function scenario(navig, base, nom, { url = '/SentiqS_Web.html', loginAgeJ = 1.2, authAgeJ = 3, session = true, memo = null, largeur = 390, attendre = 6000, apres } = {}) {
   const ctx = await navig.newContext({ viewport: { width: largeur, height: largeur < 600 ? 844 : 900 }, isMobile: largeur < 600, hasTouch: largeur < 600 });
   const page = await ctx.newPage();
   const erreurs = [];
@@ -65,7 +65,7 @@ async function scenario(navig, base, nom, { url = '/SentiqS_Web.html', loginAgeJ
   const tag = noms[0] || 'version';
   out.push(await scenario(navig, base, tag + '-1-session-hier'));
   out.push(await scenario(navig, base, tag + '-2-alerte-actu-absente', { url: '/SentiqS_Web.html?actu=inconnue123', attendre: 4000,
-    apres: async (page, etat) => { await page.waitForTimeout(22000); return etat(); } }));
+    apres: async (page, etat) => { await page.waitForTimeout(32000); return etat(); } }));
   out.push(await scenario(navig, base, tag + '-3-session-31j', { loginAgeJ: 31, memo: 'yoro@exemple.ci' }));
   out.push(await scenario(navig, base, tag + '-4-deconnexion', { largeur: 1440,
     apres: async (page, etat) => { await page.evaluate(() => doLogout()); await page.waitForTimeout(800); return etat(); } }));
