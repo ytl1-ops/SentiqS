@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-18T10:37:14.366Z",
+ "genere": "2026-12-19T00:00:40.520Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -65,17 +65,6 @@
   }
  },
  "evenements": [
-  {
-   "id": "ferie-TN-2026-12-17",
-   "date": "2026-12-17",
-   "cy": "TN",
-   "titre": "عيد الثورة (Revolution Day)",
-   "titreEn": "Revolution Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/TN/2026"
-  },
   {
    "id": "ferie-NE-2026-12-18",
    "date": "2026-12-18",
@@ -2902,6 +2891,17 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/TN/2027"
+  },
+  {
+   "id": "ferie-GA-2027-04-17",
+   "date": "2027-04-17",
+   "cy": "GA",
+   "titre": "Women's Day",
+   "titreEn": "Women's Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GA/2027"
   }
  ]
 }
