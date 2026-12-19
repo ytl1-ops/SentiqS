@@ -392,3 +392,30 @@ test('signature de l\'animation : « Security Analysis Point » nomme la fenêtr
     assert.ok(!/Expertise en sûreté et renseignement stratégique en Afrique/.test(html), f + ' : ancienne devise');
   }
 });
+
+// Raccourci de l'écran d'accueil du téléphone (19/12/2026) : chaque ouverture
+// est un nouvel onglet, donc un sessionStorage vide, et l'animation de 7 s
+// rejouait à chaque lancement. Elle joue désormais une fois par jour et par
+// appareil (localStorage), en plus de la règle « une fois par onglet ».
+test('raccourci du téléphone : l\'animation joue une fois par jour et par appareil', () => {
+  const appareil = stockage();
+  const premier = decor();
+  Intro.lancer(premier.els, { env: env({ appareil, jour: '2026-12-19' }) });
+  premier.skip.emettre('click');
+  assert.equal(appareil.m.get(Intro.CLE_JOUR), '2026-12-19', 'le jour est retenu sur l\'appareil');
+  // Nouveau lancement le même jour : onglet neuf (session vide), pas d'animation.
+  const second = decor(), fins = [];
+  assert.equal(Intro.lancer(second.els, { env: env({ appareil, jour: '2026-12-19' }), onFin: (m) => fins.push(m) }), false);
+  assert.deepEqual(fins, ['deja-vue-aujourdhui']);
+  assert.equal(second.video.joue, 0);
+  // Le lendemain, elle rejoue une fois.
+  assert.equal(Intro.raisonDeSaut(env({ appareil, jour: '2026-12-20' })), null);
+  // Stockage de l'appareil refusé : on garde la règle par onglet, rien ne bloque.
+  const refuse = { getItem() { throw new Error('refusé'); }, setItem() { throw new Error('refusé'); } };
+  assert.equal(Intro.raisonDeSaut(env({ appareil: refuse, jour: '2026-12-19' })), null);
+  // L'environnement réel lit localStorage et la date locale.
+  const base = { matchMedia: () => ({ matches: false }), location: { hash: '', origin: '' }, document: { referrer: '' } };
+  const reel = Intro.envNavigateur(Object.assign({}, base, { sessionStorage: stockage(), localStorage: appareil }));
+  assert.equal(reel.appareil, appareil);
+  assert.match(reel.jour, /^\d{4}-\d{2}-\d{2}$/);
+});

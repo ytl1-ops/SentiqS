@@ -1,0 +1,36 @@
+name: Banc du chargement mobile
+
+# Outil de chantier (19/12/2026), retiré à la mise en ligne : mesure le
+# chargement sur téléphone, avant (main) et après (branche de travail).
+on:
+  push:
+    branches: [claude/chargement-mobile]
+    paths: ['web/**', 'scripts/banc-chargement.js', '.github/workflows/banc-chargement.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Version de main (avant)
+        run: git worktree add /tmp/avant origin/main
+      - name: Mesurer (trois passages chacun)
+        run: |
+          for i in 1 2 3; do
+            node scripts/banc-chargement.js /tmp/avant/web banc/avant-$i.json 8821
+            node scripts/banc-chargement.js web banc/apres-$i.json 8822
+          done

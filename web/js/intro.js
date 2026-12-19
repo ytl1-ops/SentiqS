@@ -10,6 +10,12 @@
 //  partagé (même origine), donc l'enchaînement accueil → connexion ne rejoue
 //  jamais l'animation. Le bouton « Passer » (ou Échap) l'arrête à tout moment.
 //
+//  Et UNE FOIS PAR JOUR ET PAR APPAREIL (localStorage, 19/12/2026) : le
+//  raccourci de l'écran d'accueil du téléphone ouvre un onglet neuf à chaque
+//  lancement, donc une session vide, et les 7 s d'animation passaient avant
+//  chaque consultation. Stockage de l'appareil refusé : seule la règle par
+//  onglet s'applique, rien ne bloque.
+//
 //  Elle s'efface au lieu de gêner dès que quelque chose cloche :
 //    · stockage de session refusé (navigation privée stricte) ;
 //    · préférence « réduire les animations » ;
@@ -32,6 +38,15 @@
   'use strict';
 
   var CLE = 'sentinel_intro_vue';
+  var CLE_JOUR = 'sentinel_intro_jour';
+
+  // Date locale de l'appareil (AAAA-MM-JJ) : « une fois par jour » se compte
+  // sur le jour que voit l'utilisateur, pas en UTC.
+  function jourLocal(d) {
+    d = d || new Date();
+    var deux = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate());
+  }
   var DELAI_DEMARRAGE_MS = 6000;
 
   // Lit l'environnement réel. Chaque accès est protégé : sessionStorage lève
@@ -40,6 +55,8 @@
     w = w || global;
     var stockage = null;
     try { stockage = w.sessionStorage; } catch (_) { stockage = null; }
+    var appareil = null;
+    try { appareil = w.localStorage || null; } catch (_) { appareil = null; }
     var mouvementReduit = false;
     try {
       mouvementReduit = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -58,7 +75,7 @@
     try { hash = w.location.hash || ''; } catch (_) {}
     try { referrer = w.document.referrer || ''; } catch (_) {}
     try { origine = w.location.origin || ''; } catch (_) {}
-    return { stockage: stockage, mouvementReduit: mouvementReduit, connexionLente: connexionLente,
+    return { stockage: stockage, appareil: appareil, jour: jourLocal(), mouvementReduit: mouvementReduit, connexionLente: connexionLente,
              hash: hash, referrer: referrer, origine: origine, media: media };
   }
 
@@ -70,6 +87,9 @@
     try {
       if (env.stockage.getItem(CLE) === '1') return 'deja-vue';
     } catch (_) { return 'stockage'; }
+    if (env.appareil && env.jour) {
+      try { if (env.appareil.getItem(CLE_JOUR) === env.jour) return 'deja-vue-aujourdhui'; } catch (_) {}
+    }
     if (env.mouvementReduit) return 'mouvement-reduit';
     if (env.connexionLente) return 'connexion-lente';
     if (options && options.ignorerNavigationInterne) {
@@ -106,8 +126,9 @@
     return retirees;
   }
 
-  function marquerVue(stockage) {
-    try { stockage.setItem(CLE, '1'); } catch (_) {}
+  function marquerVue(env) {
+    try { env.stockage.setItem(CLE, '1'); } catch (_) {}
+    if (env.appareil && env.jour) { try { env.appareil.setItem(CLE_JOUR, env.jour); } catch (_) {} }
   }
 
   // els : { overlay, video, skip }. options : { env, delaiMs, ignorerNavigationInterne,
@@ -177,7 +198,7 @@
       inertes = [];
       try { video.pause(); } catch (_) {}
       if (skip && doc.activeElement === skip) { try { skip.blur(); } catch (_) {} }
-      marquerVue(env.stockage);
+      marquerVue(env);
       onFin(motif);
     }
 
@@ -216,7 +237,7 @@
     return !fini;
   }
 
-  var api = { CLE: CLE, DELAI_DEMARRAGE_MS: DELAI_DEMARRAGE_MS,
+  var api = { CLE: CLE, CLE_JOUR: CLE_JOUR, DELAI_DEMARRAGE_MS: DELAI_DEMARRAGE_MS,
               envNavigateur: envNavigateur, raisonDeSaut: raisonDeSaut,
               choisirSources: choisirSources, lancer: lancer };
   global.SentiqIntro = api;
