@@ -46,6 +46,8 @@ const FIGER = () => {
   const journal = [];
   const page = await ctx.newPage();
   page.on('pageerror', (e) => journal.push('erreur JS : ' + e.message.split('\n')[0]));
+  page.on('console', (m) => { if (m.type() === 'error' || /SentiqS/.test(m.text())) journal.push('console ' + m.type() + ' : ' + m.text().slice(0, 200)); });
+  const ecrire = () => fs.writeFileSync(path.join(OUT, 'journal.txt'), journal.join('\n') + '\n');
   ctx.on('page', (p) => p.on('dialog', (d) => { journal.push('boîte : ' + d.message().slice(0, 120)); d.dismiss().catch(() => {}); }));
   page.on('dialog', (d) => { journal.push('boîte : ' + d.message().slice(0, 120)); d.dismiss().catch(() => {}); });
   await ctx.route('**', (r) => {
@@ -60,12 +62,14 @@ const FIGER = () => {
   await page.evaluate((arts) => { figerCache(arts); try { renderFeed(); updStats(); if (typeof recalcAlertes === 'function') recalcAlertes(); } catch (e) {} }, ARTS);
   await page.evaluate(() => switchView('rapports', document.querySelector('.ntab[data-view="rapports"]')));
   await page.waitForTimeout(3000);
+  journal.push('ALL=' + await page.evaluate(() => (typeof ALL !== 'undefined' ? ALL.length : -1)) + ' ; export=' + await page.evaluate(() => (typeof getExportData === 'function' ? getExportData().length : -1)) + ' ; ARTS=' + ARTS.length); ecrire();
   const telecharger = async (nom, fn) => {
     try {
-      const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), page.evaluate(fn)]);
+      const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 25000 }), page.evaluate(fn)]);
       const cible = path.join(OUT, nom + path.extname(dl.suggestedFilename()));
       await dl.saveAs(cible); journal.push('ok ' + nom + ' ← ' + dl.suggestedFilename());
     } catch (e) { journal.push('ÉCHEC ' + nom + ' : ' + e.message.split('\n')[0]); }
+    ecrire();
   };
   for (const t of ['flux', 'synthese', 'alertes', 'agenda', 'rapport_complet']) {
     await telecharger(t + '-word', `exportWord('${t}')`);
@@ -87,8 +91,8 @@ const FIGER = () => {
   await page.evaluate(() => { const s = document.getElementById('p1Pays'); if (s) s.value = 'CI'; });
   for (const f of ['pptx', 'docx']) await telecharger('presentation1-' + f, `genererPresentation1('${f}')`);
   try {
-    const [pop] = await Promise.all([page.waitForEvent('popup', { timeout: 60000 }), page.evaluate(() => { genererPresentation1('pdf'); })]);
-    await pop.waitForFunction(() => !/Préparation de la Présentation 1/.test(document.body.innerText), null, { timeout: 90000 });
+    const [pop] = await Promise.all([page.waitForEvent('popup', { timeout: 20000 }), page.evaluate(() => { genererPresentation1('pdf'); })]);
+    await pop.waitForFunction(() => !/Préparation de la Présentation 1/.test(document.body.innerText), null, { timeout: 40000 });
     await pop.waitForTimeout(2500);
     await pop.pdf({ path: path.join(OUT, 'presentation1-pdf.pdf'), printBackground: true, preferCSSPageSize: true });
     journal.push('ok presentation1-pdf (impression)');
