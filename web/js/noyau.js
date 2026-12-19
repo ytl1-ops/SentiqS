@@ -1218,6 +1218,35 @@ function correspondProfil(article, profil) {
   return false;
 }
 
+// ── Profil du compte, choisi à l'ouverture (19/12/2026) ─────────────────────
+//
+// YORO, 19/12 : « Fait la distinction entre les utilisateurs (sûreté,
+// financier...), à préciser selon le choix d'abonnement à l'ouverture de
+// l'appli », puis « Ajoute une vue "autres" qui doit être généraliste ».
+// Audit des avis d'outils comparables (Dataminr, Seerist, International SOS) :
+// le premier reproche est le bruit, des alertes sans rapport avec le métier.
+// Le profil ne change ni les faits, ni les niveaux, ni les cotations : il
+// choisit la vue du Flux à l'ouverture et les fenêtres qui s'ouvrent seules.
+//   surete  : Flux « Vue Sûreté », toutes les fenêtres FLASH et ALERTE ;
+//   finance : Flux « Vue Finance », tous les FLASH, une ALERTE seulement si
+//             le fait touche la lecture Finance (le reste va à la carte INFOS
+//             et reste dans le Flux) ;
+//   autres  : vue généraliste, Flux complet, toutes les fenêtres.
+const PROFILS_COMPTE = ['surete', 'finance', 'autres'];
+function profilCompte(u) {
+  const p = u && u.profilUsage;
+  return PROFILS_COMPTE.indexOf(p) >= 0 ? p : null;
+}
+function vueFluxDuProfil(profil) {
+  return profil === 'surete' || profil === 'finance' ? profil : 'tous';
+}
+function alerteOuvrePourProfil(article, profil) {
+  const a = article || {};
+  if (a.level === 'crit') return true;
+  if (profil === 'finance') return correspondProfil(a, 'finance');
+  return true;
+}
+
 // ── Exposition ─────────────────────────────────────────────────────────────
 // Navigateur : les noms deviennent globaux, exactement comme lorsqu'ils
 // etaient declares dans le script inline. Node : export CommonJS pour les
@@ -1294,6 +1323,7 @@ const API = {
   COTATION_LIBELLES, cotationArticle, estRecoupe, sourcesAlertantesDuFait, recoupeParSourcesAlerte,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,
   NIVEAUX_A_VALIDER, trierPourValidation, MOTS_FINANCE_RE, PROFILS_USAGE, correspondProfil,
+  PROFILS_COMPTE, profilCompte, vueFluxDuProfil, alerteOuvrePourProfil,
   MAX_LIVE_EVENTS_PAR_PAYS,
 };
 

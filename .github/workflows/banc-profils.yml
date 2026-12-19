@@ -1,0 +1,34 @@
+name: Banc du choix de profil
+
+# Outil de chantier (19/12/2026), retiré à la mise en ligne.
+on:
+  push:
+    branches: [claude/profils-abonnement]
+    paths: ['web/**', 'scripts/banc-profils.js', '.github/workflows/banc-profils.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Mesurer
+        run: node scripts/banc-profils.js web banc/apres 8842
+      - name: Déposer les captures
+        run: |
+          cd banc
+          git init -q -b captures
+          git config user.name "banc-profils"; git config user.email "banc@sentiqs.invalid"
+          git add -A && git commit -q -m "Captures du banc profils ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" captures:claude/profils-captures

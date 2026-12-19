@@ -42,7 +42,7 @@
   /**
    * Répartit les actus pas encore annoncées.
    * @param {object[]} articles
-   * @param {{ estRecent:(a)=>boolean, faitNiveau:(a)=>boolean, dejaVu:(id)=>boolean }} o
+   * @param {{ estRecent:(a)=>boolean, faitNiveau:(a)=>boolean, dejaVu:(id)=>boolean, pourProfil?:(a)=>boolean }} o
    * @returns {{ flash:object[], alerte:object[], infos:object[] }}
    */
   function trier(articles, o) {
@@ -54,8 +54,12 @@
       if (!t || titres.has(t)) return;
       titres.add(t);
       const surete = (a.level === 'crit' || a.level === 'high') && o.faitNiveau(a);
+      // Profil du compte (19/12/2026) : un FLASH s'ouvre toujours ; une
+      // ALERTE hors du métier choisi rejoint la carte INFOS (voir
+      // alerteOuvrePourProfil, noyau). Le fait reste dans le Flux.
+      const pourProfil = typeof o.pourProfil !== 'function' || o.pourProfil(a);
       if (surete && a.level === 'crit') r.flash.push(a);
-      else if (surete) r.alerte.push(a);
+      else if (surete && pourProfil) r.alerte.push(a);
       else r.infos.push(a);
     });
     const recent = (x, y) => (y.pubDate || 0) - (x.pubDate || 0);

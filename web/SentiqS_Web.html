@@ -3620,6 +3620,23 @@ html[data-theme="dark"] body .auth-overlay,html[data-theme="dark"] body .skyline
      44 px, défilement interne, page derrière immobile, Échap ; sur
      téléphone, feuille qui monte du bas (encoche et barre système comprises). */
 #toastContainer{z-index:150000 !important}
+#profilUsageOverlay{position:fixed;inset:0;z-index:140000;background:rgba(5,10,25,.62);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#profilUsageOverlay .pu-boite{background:var(--w);color:var(--t);border:1px solid var(--bd);border-radius:6px;max-width:880px;width:100%;padding:22px 22px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-family:var(--font-body)}
+#profilUsageOverlay .pu-titre{font-size:var(--fs-lg);font-weight:700;margin:0 0 6px}
+#profilUsageOverlay .pu-intro{font-size:var(--fs-sm);color:var(--t2);margin:0 0 16px;line-height:1.5}
+#profilUsageOverlay .pu-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#profilUsageOverlay .pu-carte{border:1px solid var(--bd);border-radius:6px;padding:14px;display:flex;flex-direction:column;background:var(--sf)}
+#profilUsageOverlay .pu-carte.pu-on{border-color:var(--b)}
+#profilUsageOverlay .pu-tete{display:flex;align-items:center;gap:8px;font-size:var(--fs-md);font-weight:700}
+#profilUsageOverlay .pu-tete .ti{font-size:20px;color:var(--b)}
+#profilUsageOverlay .pu-actuel{margin-left:auto;font-size:var(--fs-micro);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--lg)}
+#profilUsageOverlay .pu-pour{font-size:var(--fs-sm);color:var(--t2);margin:8px 0;line-height:1.45}
+#profilUsageOverlay .pu-voit{margin:0 0 12px;padding-left:16px;font-size:var(--fs-xs);color:var(--t2);line-height:1.5;flex:1}
+#profilUsageOverlay .pu-btn{min-height:44px;border-radius:5px;border:1px solid var(--b);background:var(--b);color:var(--on-b,#fff);font-weight:700;font-size:var(--fs-sm);cursor:pointer}
+#profilUsageOverlay .pu-pied{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:var(--fs-xs);color:var(--lg);flex-wrap:wrap}
+#profilUsageOverlay .pu-tard{min-height:44px;padding:0 16px;border-radius:5px;border:1px solid var(--bd);background:transparent;color:var(--t);font-size:var(--fs-sm);cursor:pointer}
+.pu-changer{min-height:36px;padding:0 14px;border-radius:5px;border:1px solid var(--bd);background:var(--sf);color:var(--t);font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+@media (max-width:760px){#profilUsageOverlay{align-items:flex-start}#profilUsageOverlay .pu-grille{grid-template-columns:1fr}#profilUsageOverlay .pu-boite{padding:16px}}
 #toastContainer>*{background:var(--w) !important;color:var(--t);border-top:1px solid var(--bd);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);
   border-radius:12px !important;box-shadow:var(--fenetre-ombre) !important}
 .notif-fermer,.fenetre-fermer{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:44px;min-height:44px;margin:-10px -10px -10px auto;
@@ -4516,7 +4533,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           </div>
         </div>
         <select class="ssel" id="profilSel" aria-label="Profil de lecture" onchange="renderFeed()">
-          <option value="tous" data-i18n="opt_profil_tous">Tous profils</option>
+          <option value="tous" data-i18n="opt_profil_tous">Autres (vue généraliste)</option>
           <option value="surete" data-i18n="opt_profil_surete">Vue Sûreté</option>
           <option value="finance" data-i18n="opt_profil_finance">Vue Finance</option>
         </select>
@@ -6763,7 +6780,7 @@ const I18N = {
     btn_a_valider:'À valider',
     chip_valides:'Validés analyste',
     imp_lib:'Importance', imp_toutes:'Toutes', imp_crit:'Critique', imp_high:'Élevée', imp_mod:'Modérée', imp_ok:'Stable',
-    opt_profil_tous:'Tous profils',
+    opt_profil_tous:'Autres (vue généraliste)',
     opt_profil_surete:'Vue Sûreté',
     opt_profil_finance:'Vue Finance',
     ph_votre_mot_de_passe:'Votre mot de passe',
@@ -6923,7 +6940,7 @@ const I18N = {
     btn_a_valider:'To validate',
     chip_valides:'Analyst-validated',
     imp_lib:'Importance', imp_toutes:'All', imp_crit:'Critical', imp_high:'High', imp_mod:'Moderate', imp_ok:'Stable',
-    opt_profil_tous:'All profiles',
+    opt_profil_tous:'Other (general view)',
     opt_profil_surete:'Security view',
     opt_profil_finance:'Finance view',
     ph_votre_mot_de_passe:'Your password',
@@ -13679,6 +13696,155 @@ function planUtilisateurActuel() {
 function fonctionnalitePayante() {
   return planUtilisateurActuel() !== 'gratuit';
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  PROFIL DU COMPTE, CHOISI A L'OUVERTURE (19/12/2026)
+//  YORO : « Fait la distinction entre les utilisateurs (sûreté, financier...),
+//  à préciser selon le choix d'abonnement à l'ouverture de l'appli », puis
+//  « Ajoute une vue "autres" qui doit être généraliste ». Trois profils
+//  (PROFILS_COMPTE, noyau) : même base de faits, mêmes niveaux, mêmes
+//  cotations ; le profil choisit la vue du Flux à l'ouverture et les fenêtres
+//  d'alerte qui s'ouvrent seules (alerteOuvrePourProfil). Le choix suit le
+//  compte (profiles.data.profilUsage, champ non commercial, que l'utilisateur
+//  peut écrire) et se change dans Paramètres › Mon abonnement.
+// ═══════════════════════════════════════════════════════════════════════════
+const PROFIL_USAGE_KEY = 'sentiq_profil_usage';
+let _profilUsagePropose = false;
+function _compteConnecte() {
+  const s = (typeof getSession === 'function') ? getSession() : {};
+  if (!s || !s.email) return null;
+  return (typeof getUsers === 'function' ? getUsers() : []).find(x => x.email === s.email) || null;
+}
+function profilUsageActuel() {
+  const s = (typeof getSession === 'function') ? getSession() : {};
+  const p = profilCompte(_compteConnecte());
+  if (p) return p;
+  if (!s || !s.email) return null;
+  const local = _ls(() => localStorage.getItem(PROFIL_USAGE_KEY + ':' + String(s.email).toLowerCase()), null);
+  return PROFILS_COMPTE.indexOf(local) >= 0 ? local : null;
+}
+function _textesProfils() {
+  const en = LANG === 'en';
+  return {
+    titre: en ? 'How do you use SentiqS?' : 'Comment utilisez-vous SentiqS ?',
+    intro: en
+      ? 'SentiqS opens on what matters to your work. Facts, alert levels and ratings are the same for everyone. You can change your profile at any time in Settings › My subscription.'
+      : 'SentiqS s\'ouvre sur ce qui compte pour votre métier. Les faits, les niveaux d\'alerte et les cotations sont les mêmes pour tous. Vous pourrez changer de profil à tout moment dans Paramètres › Mon abonnement.',
+    offre: en ? 'Your plan' : 'Votre offre',
+    choisir: en ? 'Choose' : 'Choisir',
+    actuel: en ? 'Current profile' : 'Profil actuel',
+    plusTard: en ? 'Later' : 'Plus tard',
+    choisi: en ? 'Profile saved: ' : 'Profil enregistré : ',
+    profils: {
+      surete: {
+        nom: en ? 'Security' : 'Sûreté', icone: 'ti-shield-check',
+        pour: en ? 'Security managers, site and staff protection, travel security.' : 'Responsables sûreté, protection des sites et des personnes, sécurité des déplacements.',
+        voit: en ? ['Feed: incidents, threats, humanitarian', 'Pop-ups: every FLASH and ALERT that counts in a country\'s level']
+          : ['Flux : incidents, menaces, humanitaire', 'Fenêtres : tous les FLASH et ALERTES qui comptent dans le niveau d\'un pays'],
+      },
+      finance: {
+        nom: 'Finance', icone: 'ti-chart-line',
+        pour: en ? 'Banks, insurers, investors, traders, country risk.' : 'Banques, assurances, investisseurs, négoce, risque pays.',
+        voit: en ? ['Feed: economy, politics, strikes, ports, currency, debt, sanctions', 'Pop-ups: every FLASH; an ALERT only if it touches business (the rest stays in the Feed)']
+          : ['Flux : économie, politique, grèves, ports, devises, dette, sanctions', 'Fenêtres : tous les FLASH ; une ALERTE seulement si elle touche l\'activité économique (le reste reste dans le Flux)'],
+      },
+      autres: {
+        nom: en ? 'Other (general view)' : 'Autres (vue généraliste)', icone: 'ti-world',
+        pour: en ? 'Management, NGOs, press, researchers, individuals.' : 'Direction générale, ONG, presse, chercheurs, particuliers.',
+        voit: en ? ['Feed: every category', 'Pop-ups: every FLASH and ALERT that counts in a country\'s level']
+          : ['Flux : toutes les catégories', 'Fenêtres : tous les FLASH et ALERTES qui comptent dans le niveau d\'un pays'],
+      },
+    },
+  };
+}
+function nomProfilUsage(p) { const T = _textesProfils(); return (T.profils[p] || T.profils.autres).nom; }
+function _nomOffreActuelle() {
+  const plan = (typeof planUtilisateurActuel === 'function') ? planUtilisateurActuel() : 'gratuit';
+  const info = (typeof getPricing === 'function' ? getPricing() : []).find(p => p.key === plan);
+  return info ? info.nom : plan;
+}
+function fermerChoixProfil() {
+  const ov = document.getElementById('profilUsageOverlay');
+  if (ov) ov.remove();
+  document.removeEventListener('keydown', _profilUsageEchap);
+}
+function _profilUsageEchap(e) { if (e.key === 'Escape') fermerChoixProfil(); }
+function ouvrirChoixProfil() {
+  fermerChoixProfil();
+  const T = _textesProfils();
+  const actuel = profilUsageActuel();
+  const cartes = PROFILS_COMPTE.map(k => {
+    const p = T.profils[k];
+    const on = k === actuel;
+    return '<div class="pu-carte' + (on ? ' pu-on' : '') + '">'
+      + '<div class="pu-tete"><i class="ti ' + p.icone + '" aria-hidden="true"></i><span class="pu-nom">' + escHtml(p.nom) + '</span>'
+      + (on ? '<span class="pu-actuel">' + escHtml(T.actuel) + '</span>' : '') + '</div>'
+      + '<p class="pu-pour">' + escHtml(p.pour) + '</p>'
+      + '<ul class="pu-voit">' + p.voit.map(v => '<li>' + escHtml(v) + '</li>').join('') + '</ul>'
+      + '<button type="button" class="pu-btn" data-profil="' + k + '" onclick="choisirProfilUsage(\'' + k + '\')">' + escHtml(T.choisir) + '</button>'
+      + '</div>';
+  }).join('');
+  const ov = document.createElement('div');
+  ov.id = 'profilUsageOverlay';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('aria-labelledby', 'puTitre');
+  ov.innerHTML = '<div class="pu-boite">'
+    + '<h2 id="puTitre" class="pu-titre">' + escHtml(T.titre) + '</h2>'
+    + '<p class="pu-intro">' + escHtml(T.intro) + '</p>'
+    + '<div class="pu-grille">' + cartes + '</div>'
+    + '<div class="pu-pied"><span class="pu-offre">' + escHtml(T.offre) + ' : <strong>' + escHtml(_nomOffreActuelle()) + '</strong></span>'
+    + '<button type="button" class="pu-tard" onclick="fermerChoixProfil()">' + escHtml(T.plusTard) + '</button></div>'
+    + '</div>';
+  ov.addEventListener('click', e => { if (e.target === ov) fermerChoixProfil(); });
+  document.body.appendChild(ov);
+  document.addEventListener('keydown', _profilUsageEchap);
+  const premier = ov.querySelector('.pu-btn');
+  if (premier) premier.focus();
+}
+// Applique le profil à l'écran : la vue du Flux (le menu reste libre ensuite).
+function appliquerProfilUsage(p) {
+  const sel = document.getElementById('profilSel');
+  if (sel) sel.value = vueFluxDuProfil(p);
+  if (typeof renderFeed === 'function') { try { renderFeed(); } catch (_) {} }
+}
+function choisirProfilUsage(p) {
+  if (PROFILS_COMPTE.indexOf(p) < 0) return;
+  const s = getSession();
+  if (s && s.email) _ls(() => localStorage.setItem(PROFIL_USAGE_KEY + ':' + String(s.email).toLowerCase(), p));
+  const users = getUsers();
+  const u = users.find(x => x.email === s.email);
+  if (u) {
+    u.profilUsage = p;
+    _ls(() => localStorage.setItem(USERS_KEY, JSON.stringify(users)));
+    if (typeof _majUnProfil === 'function') _majUnProfil(u);
+  }
+  fermerChoixProfil();
+  appliquerProfilUsage(p);
+  if (typeof renderMonAbonnement === 'function') renderMonAbonnement();
+  _toastRapide(escHtml(_textesProfils().choisi + nomProfilUsage(p)), 'ti-user-check');
+}
+// À l'ouverture : applique le profil connu, ou le demande une fois par
+// session s'il n'est pas encore choisi (jamais en version hors ligne).
+function proposerProfilUsage() {
+  if (_profilUsagePropose) return;
+  if (typeof estHorsLigne === 'function' && estHorsLigne()) return;
+  const s = getSession();
+  if (!s || !s.email) return;
+  _profilUsagePropose = true;
+  const p = profilUsageActuel();
+  if (p) { appliquerProfilUsage(p); return; }
+  ouvrirChoixProfil();
+}
+function _blocProfilAbonnement() {
+  const p = profilUsageActuel();
+  const en = LANG === 'en';
+  return '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);display:flex;align-items:center;gap:14px;flex-wrap:wrap">'
+    + '<div><div style="font-size:var(--fs-micro);color:var(--lg);text-transform:uppercase;letter-spacing:.05em">' + (en ? 'Profile' : 'Profil') + '</div>'
+    + '<div style="font-size:var(--fs-md);font-weight:800;color:var(--t);margin-top:2px">' + escHtml(p ? nomProfilUsage(p) : (en ? 'Not chosen' : 'Non choisi')) + '</div>'
+    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:2px">' + (en ? 'Sets the Feed view and the pop-ups at opening' : 'Règle la vue du Flux et les fenêtres d\'alerte à l\'ouverture') + '</div></div>'
+    + '<button type="button" class="pu-changer" onclick="ouvrirChoixProfil()">' + (en ? 'Change' : 'Changer') + '</button></div>';
+}
 // nomMarqueActuelle() : nom affiche en en-tete/pied de page et dans les
 // partages — le nom personnalise si le plan l'autorise et qu'il est
 // configure, sinon toujours "SentiqS" (comportement gratuit inchange).
@@ -15555,6 +15721,7 @@ function annoncerAlertes(articles) {
     estRecent: (a) => estRecentReel(a),
     faitNiveau: (a) => actuFaitLeNiveau(a),
     dejaVu: (id) => _vues().has(id),
+    pourProfil: (a) => alerteOuvrePourProfil(a, profilUsageActuel()),
   });
   const premiere = _alertesPremiere;
   _alertesPremiere = false;
@@ -20741,7 +20908,8 @@ function notifierAlertesCritiquesWeb() {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   const seen = getWebNotifSeenIds();
   const pertinentes = (ALL || []).filter(a => (a.level === 'crit' || a.level === 'high') && estRecentReel(a) && !seen.has(a.id)
-    && (typeof actuFaitLeNiveau !== 'function' || actuFaitLeNiveau(a)));
+    && (typeof actuFaitLeNiveau !== 'function' || actuFaitLeNiveau(a))
+    && alerteOuvrePourProfil(a, profilUsageActuel()));
   if (!pertinentes.length) return;
 
   notifierParSeveriteWeb(pertinentes.filter(a => a.level === 'crit'), 'crit');
@@ -21051,6 +21219,8 @@ async function init() {
   // Bulle de Louis : état des recherches web, et relecture des réponses
   // attendues même fenêtre fermée (le sondeur ne tourne qu'à l'ouverture).
   majBulleLouis();
+  // Profil du compte (19/12/2026) : appliqué, ou demandé une fois, à l'ouverture.
+  setTimeout(proposerProfilUsage, 2500);
   setInterval(() => {
     if (typeof sonderReponsesAgent === 'function' && _agentAttente().length && !(typeof estHorsLigne === 'function' && estHorsLigne())) sonderReponsesAgent().catch(() => {});
     majBulleLouis();
@@ -24048,7 +24218,7 @@ function renderMonAbonnement() {
   if (!el) return;
   const session = getSession();
   if (estAdmin(session)) {
-    el.innerHTML = '<div style="font-size:var(--fs-sm);color:var(--t2)">Compte administrateur — accès illimité, aucune expiration.</div>';
+    el.innerHTML = '<div style="font-size:var(--fs-sm);color:var(--t2)">Compte administrateur — accès illimité, aucune expiration.</div>' + _blocProfilAbonnement();
     return;
   }
   const u = getUsers().find(x => x.email === session.email) || {};
@@ -24073,7 +24243,7 @@ function renderMonAbonnement() {
       '<div><div style="font-size:var(--fs-micro);color:var(--lg);text-transform:uppercase;letter-spacing:.05em">Forfait</div><div style="font-size:var(--fs-md);font-weight:800;color:var(--t);margin-top:2px">' + _apEsc(planNom) + '</div></div>' +
       '<div><div style="font-size:var(--fs-micro);color:var(--lg);text-transform:uppercase;letter-spacing:.05em">Statut paiement</div><div style="font-size:var(--fs-md);font-weight:800;color:var(--t);margin-top:2px">' + paiementLbl + '</div></div>' +
       '<div><div style="font-size:var(--fs-micro);color:var(--lg);text-transform:uppercase;letter-spacing:.05em">Accès valide jusqu\'au</div><div style="font-size:var(--fs-md);font-weight:800;color:var(--t);margin-top:2px">' + expirationLbl + '</div><div style="font-size:var(--fs-micro);color:var(--lg);margin-top:2px">' + expirationSous + '</div></div>' +
-    '</div>';
+    '</div>' + _blocProfilAbonnement();
 }
 
 // renderMesTelechargements() : quota de telechargements du compte connecte
