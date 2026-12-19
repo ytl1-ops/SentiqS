@@ -1,0 +1,403 @@
+{
+ "mobile-visiteur": {
+  "tLoad": 524,
+  "perf": {
+   "dcl": 428,
+   "load": 520,
+   "paint": [
+    "first-paint:288",
+    "first-contentful-paint:288"
+   ],
+   "res": 32,
+   "lourds": [],
+   "bytes": 887955
+  },
+  "err": []
+ },
+ "mobile": {
+  "vues": {
+   "dashboard": {
+    "ms": 1823,
+    "nTxt": 677,
+    "polices": {
+     "Arial": 677
+    },
+    "tailles": {
+     "13px": 13,
+     "24px": 1,
+     "0px": 1,
+     "10px": 376,
+     "11px": 132,
+     "26px": 5,
+     "15px": 9,
+     "12px": 76,
+     "19px": 64
+    },
+    "deb": 43,
+    "hautPage": 8292,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "flux": {
+    "ms": 776,
+    "nTxt": 569,
+    "polices": {
+     "Arial": 569
+    },
+    "tailles": {
+     "13px": 46,
+     "24px": 1,
+     "0px": 41,
+     "10px": 218,
+     "11px": 150,
+     "26px": 1,
+     "15px": 18,
+     "19px": 54,
+     "12px": 40
+    },
+    "deb": 39,
+    "hautPage": 11693,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "alertes": {
+    "ms": 911,
+    "nTxt": 3219,
+    "polices": {
+     "Arial": 3219
+    },
+    "tailles": {
+     "13px": 56,
+     "24px": 1,
+     "0px": 1,
+     "10px": 2942,
+     "11px": 110,
+     "15px": 1,
+     "26px": 108
+    },
+    "deb": 296,
+    "hautPage": 53465,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "analyse": {
+    "ms": 834,
+    "nTxt": 239,
+    "polices": {
+     "Arial": 239
+    },
+    "tailles": {
+     "13px": 25,
+     "24px": 1,
+     "0px": 1,
+     "10px": 165,
+     "11px": 18,
+     "19px": 1,
+     "12px": 23,
+     "26px": 1,
+     "15px": 4
+    },
+    "deb": 36,
+    "hautPage": 5439,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "agenda": {
+    "ms": 916,
+    "nTxt": 1814,
+    "polices": {
+     "Arial": 1814
+    },
+    "tailles": {
+     "13px": 1,
+     "24px": 1,
+     "0px": 1,
+     "10px": 1272,
+     "11px": 226,
+     "15px": 1,
+     "19px": 156,
+     "12px": 156
+    },
+    "deb": 5,
+    "hautPage": 31007,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "rapports": {
+    "ms": 597,
+    "nTxt": 113,
+    "polices": {
+     "Arial": 113
+    },
+    "tailles": {
+     "13px": 1,
+     "24px": 1,
+     "0px": 1,
+     "10px": 31,
+     "11px": 49,
+     "15px": 6,
+     "12px": 23,
+     "9px": 1
+    },
+    "deb": 3,
+    "hautPage": 2783,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "geopolitique": {
+    "ms": 1395,
+    "nTxt": 150,
+    "polices": {
+     "Arial": 150
+    },
+    "tailles": {
+     "13px": 21,
+     "24px": 1,
+     "0px": 1,
+     "10px": 119,
+     "15px": 1,
+     "11px": 7
+    },
+    "deb": 0,
+    "hautPage": 2737,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "recherche": {
+    "ms": 904,
+    "nTxt": 927,
+    "polices": {
+     "Arial": 927
+    },
+    "tailles": {
+     "13px": 1,
+     "24px": 1,
+     "0px": 1,
+     "10px": 623,
+     "11px": 151,
+     "12px": 150
+    },
+    "deb": 0,
+    "hautPage": 19439,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   }
+  },
+  "err": []
+ },
+ "bureau-visiteur": {
+  "tLoad": 422,
+  "perf": {
+   "dcl": 367,
+   "load": 417,
+   "paint": [
+    "first-paint:256",
+    "first-contentful-paint:256"
+   ],
+   "res": 30,
+   "lourds": [],
+   "bytes": 887955
+  },
+  "err": []
+ },
+ "bureau": {
+  "vues": {
+   "dashboard": {
+    "ms": 426,
+    "nTxt": 691,
+    "polices": {
+     "Arial": 691
+    },
+    "tailles": {
+     "13px": 13,
+     "26px": 5,
+     "15px": 10,
+     "19px": 58,
+     "10px": 387,
+     "12px": 78,
+     "11px": 132,
+     "34px": 1,
+     "22px": 7
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "flux": {
+    "ms": 167,
+    "nTxt": 653,
+    "polices": {
+     "Arial": 653
+    },
+    "tailles": {
+     "13px": 46,
+     "26px": 2,
+     "15px": 19,
+     "19px": 55,
+     "10px": 339,
+     "12px": 2,
+     "11px": 190
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "alertes": {
+    "ms": 203,
+    "nTxt": 3229,
+    "polices": {
+     "Arial": 3229
+    },
+    "tailles": {
+     "13px": 56,
+     "26px": 109,
+     "15px": 2,
+     "19px": 1,
+     "10px": 2949,
+     "12px": 2,
+     "11px": 110
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "analyse": {
+    "ms": 182,
+    "nTxt": 249,
+    "polices": {
+     "Arial": 249
+    },
+    "tailles": {
+     "13px": 25,
+     "26px": 2,
+     "15px": 5,
+     "19px": 2,
+     "10px": 172,
+     "12px": 25,
+     "11px": 18
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "agenda": {
+    "ms": 203,
+    "nTxt": 1824,
+    "polices": {
+     "Arial": 1824
+    },
+    "tailles": {
+     "13px": 1,
+     "26px": 1,
+     "15px": 2,
+     "19px": 157,
+     "10px": 1279,
+     "12px": 158,
+     "11px": 226
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "rapports": {
+    "ms": 124,
+    "nTxt": 123,
+    "polices": {
+     "Arial": 123
+    },
+    "tailles": {
+     "13px": 1,
+     "26px": 1,
+     "15px": 7,
+     "19px": 1,
+     "10px": 38,
+     "12px": 25,
+     "11px": 49,
+     "9px": 1
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "geopolitique": {
+    "ms": 315,
+    "nTxt": 160,
+    "polices": {
+     "Arial": 160
+    },
+    "tailles": {
+     "13px": 21,
+     "26px": 1,
+     "15px": 2,
+     "19px": 1,
+     "10px": 126,
+     "12px": 2,
+     "11px": 7
+    },
+    "deb": 5,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "recherche": {
+    "ms": 191,
+    "nTxt": 937,
+    "polices": {
+     "Arial": 937
+    },
+    "tailles": {
+     "13px": 1,
+     "26px": 1,
+     "15px": 1,
+     "19px": 1,
+     "10px": 630,
+     "12px": 152,
+     "11px": 151
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   }
+  },
+  "err": []
+ }
+}

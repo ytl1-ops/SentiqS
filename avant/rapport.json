@@ -1,0 +1,458 @@
+{
+ "mobile-visiteur": {
+  "tLoad": 738,
+  "perf": {
+   "dcl": 632,
+   "load": 734,
+   "paint": [
+    "first-paint:300",
+    "first-contentful-paint:300"
+   ],
+   "res": 33,
+   "lourds": [],
+   "bytes": 889468
+  },
+  "err": []
+ },
+ "mobile": {
+  "vues": {
+   "dashboard": {
+    "ms": 2085,
+    "nTxt": 677,
+    "polices": {
+     "IBM Plex Sans": 487,
+     "Source Serif 4": 15,
+     "IBM Plex Mono": 175
+    },
+    "tailles": {
+     "13px": 8,
+     "24px": 1,
+     "0px": 1,
+     "10px": 376,
+     "11px": 132,
+     "28px": 1,
+     "15px": 5,
+     "12px": 50,
+     "26px": 2,
+     "20px": 3,
+     "19px": 7,
+     "22px": 2,
+     "14px": 58,
+     "13.5px": 5,
+     "11.5px": 26
+    },
+    "deb": 42,
+    "hautPage": 9175,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "flux": {
+    "ms": 861,
+    "nTxt": 569,
+    "polices": {
+     "IBM Plex Sans": 464,
+     "Source Serif 4": 59,
+     "IBM Plex Mono": 46
+    },
+    "tailles": {
+     "13px": 42,
+     "24px": 1,
+     "0px": 41,
+     "10px": 218,
+     "11px": 150,
+     "22px": 1,
+     "14px": 4,
+     "13.5px": 4,
+     "19px": 54,
+     "15px": 14,
+     "12px": 40
+    },
+    "deb": 39,
+    "hautPage": 11965,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "alertes": {
+    "ms": 1016,
+    "nTxt": 3219,
+    "polices": {
+     "IBM Plex Sans": 3109,
+     "Source Serif 4": 110
+    },
+    "tailles": {
+     "13px": 55,
+     "24px": 1,
+     "0px": 1,
+     "10px": 2942,
+     "11px": 110,
+     "15px": 1,
+     "18px": 54,
+     "26px": 54,
+     "13.5px": 1
+    },
+    "deb": 296,
+    "hautPage": 53730,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "analyse": {
+    "ms": 870,
+    "nTxt": 239,
+    "polices": {
+     "IBM Plex Sans": 233,
+     "Source Serif 4": 6
+    },
+    "tailles": {
+     "13px": 21,
+     "24px": 1,
+     "0px": 1,
+     "10px": 165,
+     "11px": 18,
+     "19px": 1,
+     "12px": 23,
+     "22px": 1,
+     "14px": 4,
+     "13.5px": 4
+    },
+    "deb": 36,
+    "hautPage": 5514,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "agenda": {
+    "ms": 1071,
+    "nTxt": 1814,
+    "polices": {
+     "IBM Plex Sans": 1813,
+     "Source Serif 4": 1
+    },
+    "tailles": {
+     "13px": 1,
+     "24px": 1,
+     "0px": 1,
+     "10px": 1272,
+     "11px": 226,
+     "14px": 1,
+     "17px": 156,
+     "12px": 156
+    },
+    "deb": 5,
+    "hautPage": 31253,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "rapports": {
+    "ms": 585,
+    "nTxt": 113,
+    "polices": {
+     "IBM Plex Sans": 107,
+     "Source Serif 4": 6
+    },
+    "tailles": {
+     "13px": 1,
+     "24px": 1,
+     "0px": 1,
+     "10px": 31,
+     "11px": 49,
+     "16px": 1,
+     "12px": 23,
+     "9px": 1,
+     "15px": 5
+    },
+    "deb": 3,
+    "hautPage": 2944,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "geopolitique": {
+    "ms": 1459,
+    "nTxt": 150,
+    "polices": {
+     "IBM Plex Sans": 149,
+     "Source Serif 4": 1
+    },
+    "tailles": {
+     "13px": 21,
+     "24px": 1,
+     "0px": 1,
+     "10px": 119,
+     "14px": 1,
+     "11px": 7
+    },
+    "deb": 0,
+    "hautPage": 2848,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "recherche": {
+    "ms": 1001,
+    "nTxt": 927,
+    "polices": {
+     "IBM Plex Sans": 927
+    },
+    "tailles": {
+     "13px": 1,
+     "24px": 1,
+     "0px": 1,
+     "10px": 623,
+     "11px": 1,
+     "12px": 150,
+     "10.5px": 150
+    },
+    "deb": 0,
+    "hautPage": 19444,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   }
+  },
+  "err": []
+ },
+ "bureau-visiteur": {
+  "tLoad": 495,
+  "perf": {
+   "dcl": 434,
+   "load": 492,
+   "paint": [
+    "first-paint:244",
+    "first-contentful-paint:244"
+   ],
+   "res": 31,
+   "lourds": [],
+   "bytes": 889468
+  },
+  "err": []
+ },
+ "bureau": {
+  "vues": {
+   "dashboard": {
+    "ms": 414,
+    "nTxt": 691,
+    "polices": {
+     "IBM Plex Sans": 498,
+     "Source Serif 4": 16,
+     "IBM Plex Mono": 177
+    },
+    "tailles": {
+     "13px": 8,
+     "26px": 3,
+     "15px": 10,
+     "19px": 1,
+     "10px": 387,
+     "12px": 52,
+     "11px": 132,
+     "34px": 1,
+     "20px": 3,
+     "22px": 9,
+     "13.5px": 5,
+     "11.5px": 26,
+     "17px": 54
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "flux": {
+    "ms": 176,
+    "nTxt": 653,
+    "polices": {
+     "IBM Plex Sans": 545,
+     "Source Serif 4": 60,
+     "IBM Plex Mono": 48
+    },
+    "tailles": {
+     "13px": 42,
+     "26px": 1,
+     "15px": 19,
+     "19px": 15,
+     "10px": 339,
+     "12px": 2,
+     "11px": 190,
+     "22px": 1,
+     "13.5px": 4,
+     "21px": 40
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "alertes": {
+    "ms": 217,
+    "nTxt": 3229,
+    "polices": {
+     "IBM Plex Sans": 3116,
+     "Source Serif 4": 111,
+     "IBM Plex Mono": 2
+    },
+    "tailles": {
+     "13px": 55,
+     "26px": 1,
+     "15px": 2,
+     "19px": 1,
+     "10px": 2949,
+     "12px": 2,
+     "11px": 110,
+     "24px": 54,
+     "30px": 54,
+     "13.5px": 1
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "analyse": {
+    "ms": 180,
+    "nTxt": 249,
+    "polices": {
+     "IBM Plex Sans": 240,
+     "Source Serif 4": 7,
+     "IBM Plex Mono": 2
+    },
+    "tailles": {
+     "13px": 21,
+     "26px": 1,
+     "15px": 5,
+     "19px": 2,
+     "10px": 172,
+     "12px": 25,
+     "11px": 18,
+     "22px": 1,
+     "13.5px": 4
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "agenda": {
+    "ms": 213,
+    "nTxt": 1824,
+    "polices": {
+     "IBM Plex Sans": 1820,
+     "Source Serif 4": 2,
+     "IBM Plex Mono": 2
+    },
+    "tailles": {
+     "13px": 1,
+     "26px": 1,
+     "15px": 1,
+     "19px": 1,
+     "10px": 1279,
+     "12px": 158,
+     "11px": 226,
+     "14px": 1,
+     "17px": 156
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "rapports": {
+    "ms": 125,
+    "nTxt": 123,
+    "polices": {
+     "IBM Plex Sans": 114,
+     "Source Serif 4": 7,
+     "IBM Plex Mono": 2
+    },
+    "tailles": {
+     "13px": 1,
+     "26px": 1,
+     "15px": 6,
+     "19px": 1,
+     "10px": 38,
+     "12px": 25,
+     "11px": 49,
+     "16px": 1,
+     "9px": 1
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "geopolitique": {
+    "ms": 303,
+    "nTxt": 160,
+    "polices": {
+     "IBM Plex Sans": 156,
+     "Source Serif 4": 2,
+     "IBM Plex Mono": 2
+    },
+    "tailles": {
+     "13px": 21,
+     "26px": 1,
+     "15px": 1,
+     "19px": 1,
+     "10px": 126,
+     "12px": 2,
+     "14px": 1,
+     "11px": 7
+    },
+    "deb": 5,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "recherche": {
+    "ms": 201,
+    "nTxt": 937,
+    "polices": {
+     "IBM Plex Sans": 934,
+     "Source Serif 4": 1,
+     "IBM Plex Mono": 2
+    },
+    "tailles": {
+     "13px": 1,
+     "26px": 1,
+     "15px": 1,
+     "19px": 1,
+     "10px": 630,
+     "12px": 152,
+     "11px": 1,
+     "10.5px": 150
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   }
+  },
+  "err": []
+ }
+}
