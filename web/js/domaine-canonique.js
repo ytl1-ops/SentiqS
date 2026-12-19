@@ -44,6 +44,11 @@
   function cleTransferable(k) {
     k = String(k || '');
     if (!/^(sentinel_|sentiq_|sentiqs_)/.test(k)) return false;
+    // notif_offre (19/12/2026) : l'autorisation des notifications vaut pour
+    // une seule adresse. Reprise telle quelle, « Activer » touché sur l'ancienne
+    // adresse cachait sept jours l'offre sur la nouvelle, où l'autorisation
+    // repart de zéro : plus aucune notification d'écran verrouillé.
+    if (/notif_offre/i.test(k)) return false;
     return !/(auth|session|cache|snapshot|health|lastcollect|traffic|users_v1|pending|paiements|src_health|proxy)/i.test(k);
   }
   function paquetReglages(stockage) {

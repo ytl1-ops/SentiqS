@@ -1213,6 +1213,10 @@ html.force-mobile .ops-label{display:none}
 .auth-link{text-align:center;margin-top:16px;font-size:var(--fs-xs);color:var(--lg)}
 .auth-link span{color:var(--b);cursor:pointer}
 .auth-link span:hover{text-decoration:underline}
+/* « Utiliser une autre adresse » sous l'adresse retenue (19/12/2026) : bouton
+   texte, cible de 44 px de haut pour le doigt. */
+.auth-lien-discret{display:inline-block;min-height:44px;margin-top:2px;padding:0;background:none;border:0;color:var(--b);font:inherit;font-size:var(--fs-xs);cursor:pointer;text-align:left}
+.auth-lien-discret:hover,.auth-lien-discret:focus-visible{text-decoration:underline}
 /* Liens sous la carte de connexion (13/11/2026) : côte à côte, « Nouveau ?
    Votre e-mail suffit. » se coupait mot à mot sur un téléphone à texte
    agrandi, à côté de « Mot de passe oublié ? ». Empilés et centrés ; la phrase
@@ -4069,6 +4073,9 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 (function () {
   try {
     if (location.hash || window.SENTIQ_HORS_LIGNE || typeof SentiqIntro === 'undefined') return;
+    // Toucher une alerte (notification système, ?actu=ID ou ?vue=alertes) :
+    // on va droit à l'actu, sans animation devant (19/12/2026).
+    if (/[?&](actu|vue)=/.test(location.search || '')) return;
     var ov = document.getElementById('introVideoOverlay');
     if (!ov || !document.body) return;
     document.body.appendChild(ov);
@@ -4132,7 +4139,8 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
       <div class="auth-sub" data-i18n="login_sub">Votre adresse e-mail suffit : nous vous envoyons un code, sans mot de passe.</div>
       <div class="auth-field">
         <label data-i18n="login_email_label" for="loginEmail">Adresse e-mail</label>
-        <input type="email" id="loginEmail" data-i18n-ph="ph_votre_email_com" placeholder="votre@email.com" autocomplete="email" inputmode="email" onkeydown="if(event.key==='Enter')validerConnexion()">
+        <input type="email" id="loginEmail" data-i18n-ph="ph_votre_email_com" placeholder="votre@email.com" autocomplete="username email" inputmode="email" onkeydown="if(event.key==='Enter')validerConnexion()">
+        <button type="button" id="loginOublierAdresse" class="auth-lien-discret" style="display:none" onclick="oublierAdresseConnexion()" data-i18n="login_autre_adresse">Utiliser une autre adresse</button>
       </div>
       <div class="auth-field" id="loginPassBloc" style="display:none">
         <label data-i18n="login_code_label" for="loginPass">Mot de passe</label>
@@ -6945,7 +6953,7 @@ const I18N = {
     otp_help:'Le code est valable quelques minutes et peut mettre jusqu\'à deux minutes à arriver. Vérifiez vos courriers indésirables : le même e-mail contient aussi un lien de connexion.', otp_resend:'Renvoyer le code', otp_resend_in:'Renvoyer le code dans {s} s', otp_change:"Changer d'adresse",
     otp_err_code:'Code incorrect ou expiré. Vérifiez-le ou demandez-en un nouveau.', otp_err_rate:'Trop de demandes pour cette adresse. Patientez une minute puis réessayez.', otp_err_send:"L'envoi du code a échoué. Réessayez dans un instant.", otp_err_signup:"Les inscriptions par e-mail ne sont pas ouvertes pour le moment.", otp_err_smtp:"Le service d'envoi d'e-mails du serveur ne répond pas : le code ne peut pas partir pour l'instant (administrateur : voir réglages SMTP).", otp_err_net:"Connexion au serveur impossible. Vérifiez votre réseau.", otp_err_fallback:"Connectez-vous avec votre mot de passe ci-dessous.", otp_no_code:"Pas de code ? Me connecter avec un mot de passe",
     login_google:'Continuer avec Google', login_google_err:"La connexion Google a échoué. Réessayez, ou utilisez le lien par e-mail.", login_sub_lien:'Votre adresse e-mail suffit : nous vous envoyons un lien de connexion, sans mot de passe.', otp_send_lien:'Recevoir mon lien par e-mail', otp_use_lien:'Recevoir un lien par e-mail à la place', otp_title_lien:'Ouvrez le lien reçu', otp_sent_to_lien:'Un lien de connexion vient d\'être envoyé à', otp_help_lien:"Ouvrez cet e-mail sur cet appareil et cliquez le lien : vous serez connecté directement. Il peut mettre une à deux minutes à arriver ; vérifiez vos courriers indésirables.", otp_no_lien:'Pas de lien ? Me connecter avec Google ou un mot de passe', otp_resend_lien:'Renvoyer le lien', otp_resend_lien_in:'Renvoyer le lien dans {s} s', otp_err_quota:"Limite quotidienne d'e-mails de connexion atteinte. Utilisez « Continuer avec Google » ou un mot de passe.", otp_err_lien:'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.', otp_lien_confirmer:"Lien de connexion reçu : saisissez l'adresse e-mail à laquelle il a été envoyé, puis validez.",
-    login_email_label:'Adresse e-mail', login_code_label:"Mot de passe", login_btn:'Se connecter',
+    login_email_label:'Adresse e-mail', login_autre_adresse:'Utiliser une autre adresse', login_code_label:"Mot de passe", login_btn:'Se connecter',
     login_first_time:'Nouveau ? Votre e-mail suffit.', login_request_access:'Créer un compte avec mot de passe', login_reset:"Mot de passe oublié ?",
     ph_login_code:"Votre mot de passe",
     login_zone_prio_label:'Zone prioritaire (optionnel)',
@@ -7107,7 +7115,7 @@ const I18N = {
     otp_help:'The code is valid for a few minutes and can take up to two minutes to arrive. Check your spam folder: the same e-mail also contains a sign-in link.', otp_resend:'Resend the code', otp_resend_in:'Resend the code in {s} s', otp_change:'Use another address',
     otp_err_code:'Wrong or expired code. Check it or request a new one.', otp_err_rate:'Too many requests for this address. Wait a minute and try again.', otp_err_send:'The code could not be sent. Please try again shortly.', otp_err_signup:'Email sign-ups are not open at the moment.', otp_err_smtp:"The server's e-mail service is not responding: the code cannot be sent right now (administrator: check SMTP settings).", otp_err_net:'Cannot reach the server. Check your network.', otp_err_fallback:'Sign in with your password below.', otp_no_code:'No code? Sign in with a password',
     login_google:'Continue with Google', login_google_err:'Google sign-in failed. Try again, or use the e-mail link.', login_sub_lien:'Your e-mail address is enough: we send you a sign-in link, no password.', otp_send_lien:'Email me a sign-in link', otp_use_lien:'Email me a link instead', otp_title_lien:'Open the link we sent', otp_sent_to_lien:'A sign-in link has been sent to', otp_help_lien:'Open this e-mail on this device and click the link: you will be signed in directly. It may take a minute or two; check your spam folder.', otp_no_lien:'No link? Sign in with Google or a password', otp_resend_lien:'Resend the link', otp_resend_lien_in:'Resend the link in {s} s', otp_err_quota:'Daily sign-in e-mail limit reached. Use “Continue with Google” or a password.', otp_err_lien:'This link has expired or was already used. Request a new one.', otp_lien_confirmer:'Sign-in link received: enter the e-mail address it was sent to, then confirm.',
-    login_email_label:'Email address', login_code_label:'Password', login_btn:'Log in',
+    login_email_label:'Email address', login_autre_adresse:'Use another address', login_code_label:'Password', login_btn:'Log in',
     login_first_time:'New here? Your email is enough.', login_request_access:'Create an account with a password', login_reset:'Forgot password?',
     ph_login_code:'Your password',
     login_zone_prio_label:'Priority zone (optional)',
@@ -15964,16 +15972,34 @@ let _alertesPremiere = true;
 // worker ouvre la page avec ?actu=ID ou ?vue=alertes ; on y va dès que les
 // actus sont là, une fois, puis l'adresse est nettoyée.
 let _lienNotifTraite = false;
-function _ouvrirLienNotification() {
+let _lienNotifAbandon = null;
+// Vrai si la page a été ouverte par le toucher d'une alerte (adresse portant
+// ?actu= ou ?vue=) : ni animation d'ouverture, ni détour.
+function _ouvertureDepuisAlerte() {
+  try { const q = new URLSearchParams(location.search); return !!(q.get('actu') || q.get('vue')); } catch (_) { return false; }
+}
+function _ouvrirLienNotification(abandon) {
   if (_lienNotifTraite) return;
   let q;
   try { q = new URLSearchParams(location.search); } catch (_) { _lienNotifTraite = true; return; }
   const id = q.get('actu'), vue = q.get('vue');
   if (!id && !vue) { _lienNotifTraite = true; return; }
-  if (id && !(ALL || []).some((a) => a.id === id)) return; // pas encore chargée : au passage suivant
+  const trouvee = !id || (ALL || []).some((a) => a.id === id);
+  if (!trouvee && !abandon) {
+    // Pas encore chargée : au passage suivant. Si elle n'arrive jamais (sortie
+    // de la fenêtre d'actualité, masquée faute de traduction), le Flux s'ouvre
+    // au bout de 20 s au lieu d'attendre sans rien dire.
+    if (!_lienNotifAbandon) _lienNotifAbandon = setTimeout(() => _ouvrirLienNotification(true), 20000);
+    return;
+  }
   _lienNotifTraite = true;
+  if (_lienNotifAbandon) { clearTimeout(_lienNotifAbandon); _lienNotifAbandon = null; }
   try { q.delete('actu'); q.delete('vue'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (_) {}
-  if (id) { switchView('flux', document.querySelector('.ntab')); showDet(id); }
+  if (id && trouvee) { switchView('flux', document.querySelector('.ntab')); showDet(id); }
+  else if (id) {
+    switchView('flux', document.querySelector('.ntab'));
+    if (typeof _toastRapide === 'function') _toastRapide(LANG === 'en' ? 'This story is no longer in the Feed.' : 'Cette actu n\u2019est plus dans le Flux.', 'ti-info-circle');
+  }
   else if (vue === 'alertes') switchView('alertes', document.querySelector('.ntab[onclick*=alertes]'));
 }
 
@@ -22722,17 +22748,69 @@ function compteGratuitExpire(user) {
   return (Date.now() - new Date(user.createdAt).getTime()) > COMPTE_GRATUIT_VALIDITE_MS;
 }
 
-// _sessionLocaleDuJour() : verifie que la trace locale de connexion
-// (sauvegardee par saveSession(), STORE_KEY) date bien d'aujourd'hui —
-// reconnexion quotidienne obligatoire (demande explicite) : une session
-// Supabase Auth peut techniquement rester valide bien plus longtemps
-// (rafraichissement automatique du jeton), mais l'application force ici une
-// nouvelle saisie du mot de passe a chaque premiere ouverture de la journee,
-// sur cet appareil.
-function _sessionLocaleDuJour() {
+// Adresse de connexion retenue sur l'appareil (19/12/2026, YORO : « Mémorise
+// mon mail de connexion selon les usages de sécurité »). Seule l'adresse est
+// gardée, jamais un mot de passe ni un jeton (ceux-là restent à Firebase et au
+// gestionnaire de mots de passe du navigateur). Elle pré-remplit le champ de
+// la connexion, survit à « Se déconnecter » (comme chez Google ou Microsoft),
+// et s'efface par « Utiliser une autre adresse » ou la suppression du compte.
+const ADRESSE_CONNEXION_KEY = 'sentiq_adresse_connexion';
+function adresseConnexionMemorisee() {
+  const v = String(_ls(() => localStorage.getItem(ADRESSE_CONNEXION_KEY), '') || '').trim().toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? v : '';
+}
+function memoriserAdresseConnexion(email) {
+  const v = String(email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /@sentinel\.interne$/.test(v)) return;
+  _ls(() => localStorage.setItem(ADRESSE_CONNEXION_KEY, v));
+}
+function oublierAdresseConnexion() {
+  _ls(() => localStorage.removeItem(ADRESSE_CONNEXION_KEY));
+  const e = document.getElementById('loginEmail');
+  if (e) { e.value = ''; e.focus(); }
+  majAdresseMemorisee();
+}
+// Remplit le champ (s'il est vide) et montre « Utiliser une autre adresse »
+// seulement quand une adresse est retenue.
+function majAdresseMemorisee() {
+  const memo = adresseConnexionMemorisee();
+  const e = document.getElementById('loginEmail');
+  if (e && memo && !e.value) e.value = memo;
+  const lien = document.getElementById('loginOublierAdresse');
+  if (lien) lien.style.display = memo ? '' : 'none';
+}
+
+// _sessionLocaleValide(derniereAuth, maintenant) : la session ouverte sur cet
+// appareil est-elle encore bonne ? (19/12/2026)
+//
+// Jusqu'ici la reconnexion etait QUOTIDIENNE : la premiere ouverture de chaque
+// jour renvoyait a la page de connexion. Consequence signalee par YORO : une
+// alerte touchee le matin (fenetre de l'appli ou notification de l'ecran de
+// verrouillage) ouvrait la connexion au lieu de l'actu. Sa demande : « renvoyer
+// directement sur l'actu sans renvoyer a chaque fois a la page de connexion »,
+// « selon les usages de securite ». Regle retenue, celle des services en ligne
+// courants : la session reste ouverte tant qu'on s'en sert, avec deux limites.
+//  - 30 jours sans ouvrir l'appli sur cet appareil (trace locale loginAt,
+//    reecrite a chaque ouverture par finaliserConnexion) : session fermee.
+//  - 90 jours depuis la derniere vraie connexion (lien e-mail, Google, mot de
+//    passe : last_sign_in_at, lu sur le serveur d'identite, que le simple
+//    rafraichissement du jeton ne change pas) : nouvelle connexion demandee.
+// Le jeton reste celui de Firebase (revocable cote serveur), le statut du
+// compte et la fin d'essai sont toujours reverifies par
+// _ouvrirSessionDepuisCompte, et « Se deconnecter » ferme tout.
+const SESSION_INACTIVITE_MAX_MS = 30 * 24 * 3600 * 1000;
+const SESSION_AUTH_MAX_MS = 90 * 24 * 3600 * 1000;
+function _sessionLocaleValide(derniereAuth, maintenant) {
+  const t0 = typeof maintenant === 'number' ? maintenant : Date.now();
   const saved = _ls(()=>JSON.parse(localStorage.getItem(STORE_KEY)||'null'), null);
   if (!saved || !saved.loginAt) return false;
-  return new Date(saved.loginAt).toDateString() === new Date().toDateString();
+  const vu = new Date(saved.loginAt).getTime();
+  if (!(vu > 0) || t0 - vu > SESSION_INACTIVITE_MAX_MS || vu - t0 > 60000) return false;
+  if (derniereAuth) {
+    const auth = new Date(derniereAuth).getTime();
+    if (auth > 0 && t0 - auth > SESSION_AUTH_MAX_MS) return false;
+  }
+  return true;
 }
 
 // applyRoleMenus(role) : affiche/masque les entrees reservees aux administrateurs
@@ -23067,6 +23145,7 @@ function profilInscriptionEnAttente(email) {
 
 function finaliserConnexion(user) {
   user.lastLogin=new Date().toISOString();
+  memoriserAdresseConnexion(user.email);
   // Zone prioritaire choisie a l'ecran de connexion (voir doCollect) — suit le
   // compte, et memorisee aussi comme defaut de l'appareil pour pre-remplir le
   // select au prochain login.
@@ -23194,7 +23273,7 @@ async function supprimerMonCompte() {
         : (en ? 'Deletion failed: ' : 'La suppression a échoué : ') + (error.message || error.code);
     pmMsg(msg, 'err', 'supprMsg'); return;
   }
-  try { ['sentinel_marque_perso', STORE_KEY].forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  try { ['sentinel_marque_perso', STORE_KEY, ADRESSE_CONNEXION_KEY].forEach(k => localStorage.removeItem(k)); } catch (_) {}
   if (champ) champ.value = '';
   await doLogout();
 }
@@ -23209,7 +23288,7 @@ async function doLogout() {
   document.getElementById('tabParams').style.display='none';
   document.getElementById('adminMenuItem').style.display='none';
   document.getElementById('accessMenuItem').style.display='none';
-  document.getElementById('loginEmail').value='';
+  document.getElementById('loginEmail').value=adresseConnexionMemorisee();
   document.getElementById('loginPass').value='';
   document.getElementById('loginErr').classList.remove('show');
   // Retour au flux si on etait dans params
@@ -23229,7 +23308,7 @@ function toggleUserMenu(e){if(e)e.stopPropagation();document.getElementById('use
 document.addEventListener('click',()=>{const m=document.getElementById('userMenu');if(m)m.classList.remove('open');});
 
 function showRegisterForm(){document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block';document.getElementById('setPasswordForm').style.display='none';document.getElementById('forgotPasswordForm').style.display='none';document.getElementById('otpForm').style.display='none';}
-function showLoginForm(){document.getElementById('loginForm').style.display='block';document.getElementById('registerForm').style.display='none';document.getElementById('setPasswordForm').style.display='none';document.getElementById('forgotPasswordForm').style.display='none';document.getElementById('otpForm').style.display='none';if(typeof remplirSelectZonePrioritaireLogin==='function')remplirSelectZonePrioritaireLogin();}
+function showLoginForm(){majAdresseMemorisee();document.getElementById('loginForm').style.display='block';document.getElementById('registerForm').style.display='none';document.getElementById('setPasswordForm').style.display='none';document.getElementById('forgotPasswordForm').style.display='none';document.getElementById('otpForm').style.display='none';if(typeof remplirSelectZonePrioritaireLogin==='function')remplirSelectZonePrioritaireLogin();}
 
 
 // ═══ CONNEXION PAR CODE E-MAIL (sans mot de passe) — 21/10/2026 ═══
@@ -23673,11 +23752,9 @@ async function checkAuth() {
 
   if (client.auth.resultatRedirection) await client.auth.resultatRedirection();
   const { data: { session }, error: erreurSession } = await client.auth.getSession();
-  // Reconnexion quotidienne obligatoire (voir _sessionLocaleDuJour) : une
-  // session Supabase techniquement valide plus longtemps (rafraichissement
-  // automatique du jeton) est neanmoins ignoree si la trace locale de
-  // connexion ne date pas d'aujourd'hui — force une nouvelle saisie du mot
-  // de passe a la premiere ouverture de chaque jour, sur cet appareil.
+  // Session gardee tant qu'on s'en sert (voir _sessionLocaleValide : 30 jours
+  // sans ouverture, 90 jours depuis la derniere vraie connexion) ; au-dela,
+  // la session du serveur est fermee et la connexion redemandee.
   // Retour du lien e-mail (si le modele envoie un lien plutot qu'un code) :
   // une connexion TOUTE FRAICHE, confirmee par le serveur (last_sign_in_at),
   // compte comme la saisie du jour. Un simple « #access_token= » ajoute a la
@@ -23687,8 +23764,10 @@ async function checkAuth() {
   const _retourLien = !!(session && session.user && (session.user.connexion_fraiche || (/[#&?](access_token|code)=|#connexion-fraiche/.test(_hashAvantSdk) &&
     (Date.now() - new Date(session.user.last_sign_in_at || 0).getTime()) < 120000)));
   if (_retourLien) { try { history.replaceState(null, '', location.pathname); } catch (_) {} }
-  if (session && session.user && (_retourLien || _sessionLocaleDuJour())) {
-    if (!_retourLien) afficherIntroVideo(true);
+  if (session && session.user && (_retourLien || _sessionLocaleValide(session.user.last_sign_in_at))) {
+    // Ouverture depuis une alerte (?actu= / ?vue=) : droit a l'actu, sans
+    // animation d'ouverture devant.
+    if (!_retourLien && !_ouvertureDepuisAlerte()) afficherIntroVideo(true);
     const ok = await _ouvrirSessionDepuisCompte(session.user);
     if (ok) return;
   } else if (session && session.user) {
