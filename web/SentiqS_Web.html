@@ -3595,6 +3595,13 @@ html[data-theme="dark"] .squelette i{background:linear-gradient(90deg,var(--sf) 
 @media (prefers-reduced-motion:reduce){
   html[data-theme="dark"] .kpi-tile,html[data-theme="dark"] .art{transition:none !important}
 }
+/* Angles courts aussi pour les présentations du Flux et « À la une » (le
+   sélecteur porte body pour passer devant le bloc PRÉSENTATIONS, plus bas). */
+html.actus-editorial body #v-flux .art,html.actus-grille body #v-flux .art{border-radius:6px!important}
+html body .une-carte{border-radius:6px}
+html body .une-carte .vact-une{border-radius:6px 6px 0 0}
+/* Fond de l'écran de connexion : aplat, sans halo. */
+html[data-theme="dark"] body .auth-overlay,html[data-theme="dark"] body .skyline-scene{background:#0A0E27 !important}
 /* Écran de connexion : les étiquettes décoratives des quatre coins
    (« Réseau de surveillance · temps réel »…) ne disaient rien d'utile. */
 .ops-label{display:none !important}
