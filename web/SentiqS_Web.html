@@ -30187,6 +30187,14 @@ async function p1Perimetre() {
     ? cys.filter((cy) => PAYS_INFO[cy]).reduce((n, cy) => n + S.faits.faitsNonTraduits(cumul, cy, PAYS_INFO[cy].name, debut, jour), 0) : 0;
   return { P, jour, S, Per, c };
 }
+function p1IdentiteParametres() {
+  let m = null; try { m = getMarquePerso(); } catch (_) { return ''; }
+  const ids = identitesMarquePerso(m) || {};
+  const parNum = { 1: ids.identite1, 2: ids.identite2, 3: ids.identite3 };
+  let designee = 0;
+  try { designee = (identitesModulesMarquePerso(m) || {}).rapport_complet || 0; } catch (_) {}
+  return String(parNum[designee] || parNum[ids.active] || '').replace(/\s+/g, ' ').trim();
+}
 function p1Emetteur() {
   let choix = _p1v('p1Identite');
   if (choix === '__autre') {
@@ -30321,6 +30329,13 @@ async function initComposerP1() {
     + '<button type="button" class="btn-dl" data-p1-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
     + '<button type="button" class="btn-dl" data-p1-format="pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>'
     + '</div>';
+  // « Signé par » part de l'identité d'envoi choisie dans Paramètres (YORO,
+  // 19/12/2026) : celle désignée pour les rapports, sinon l'identité active.
+  try {
+    const sel = document.getElementById('p1Identite');
+    const id = p1IdentiteParametres();
+    if (sel && id && [...sel.options].some((o) => o.value === id)) sel.value = id;
+  } catch (_) {}
   p1MajZones(Per); p1MajPrincipal(Per); p1MajMode();
   hote.addEventListener('change', (ev) => {
     const id = ev.target.id;
@@ -30381,7 +30396,7 @@ function htmlImpressionP1(S, donnees) {
   const R = S.rapport, Red = S.redaction, P = donnees.perimetre, em = donnees.emetteur;
   const e = _apEsc;
   const lien = (u, t) => (/^https?:\/\//.test(String(u || '')) ? '<a href="' + e(u) + '" rel="noopener">' + e(t) + '</a>' : e(t));
-  const photo = (f) => (f.photo ? '<figure><img src="data:image/jpeg;base64,' + R.enBase64(f.photo.data) + '" alt="Photo : ' + e(f.photo.credit) + '"><figcaption>Photo : ' + lien(f.photo.lien, '© ' + f.photo.credit) + '</figcaption></figure>' : '');
+  const photo = (f) => (f.photo && f.photo.data && !donnees.sansSource ? '<figure><img src="data:image/jpeg;base64,' + R.enBase64(f.photo.data) + '" alt="Photo : ' + e(f.photo.credit) + '"><figcaption>Photo : ' + lien(f.photo.lien, '© ' + f.photo.credit) + '</figcaption></figure>' : '');
   const ligneSources = (t, liens, sources, video) => '<p class="src"><b>' + e(t.etiquette) + '</b>' + (liens.length ? liens.slice(0, 4).map((l) => lien(l.url, l.source || 'article')).join(' · ') : e(t.source)) + (t.quand ? ' — ' + e(t.quand) : '') + (t.cotation ? ' · <b>Cotation : ' + e(t.cotation) + '</b>' : '') + (video ? ' · ' + lien(video, 'Voir la vidéo de la source') : '') + '</p>';
   const fiche = (f, faitsPays) => {
     const c = R.ficheTexte(f, faitsPays);
@@ -30400,37 +30415,37 @@ function htmlImpressionP1(S, donnees) {
   const page = (titre, corps, cls) => '<section class="page ' + (cls || '') + '">' + (titre ? '<header>' + titre + '</header>' : '') + '<div class="corps">' + corps + '</div><footer><span>' + e(R.piedTexte(em)) + '</span><span class="num">' + (++n) + '</span></footer></section>';
   const titrePage = (num, t) => '<span class="num-r">' + e(num) + '</span> ' + e(t);
   const pages = [];
-  pages.push(page('', '<h1>' + e(R.TITRE_COUVERTURE.join(' ')) + '</h1><p class="emet">' + e(em.identite) + '</p>' + (P.libelle ? '<p class="lib">' + e(P.libelle) + '</p>' : '') + '<p class="date">' + e(R.dateLongue(donnees.jour)) + '<br>' + e(R.libellePeriode(donnees.jour, P.debut)) + '</p>', 'couv'));
+  pages.push(page('', '<p class="emet">' + e(em.identite) + '</p><h1>' + e(R.TITRE_COUVERTURE.join(' ')) + '</h1>' + (P.libelle ? '<p class="lib">' + e(P.libelle) + '</p>' : '') + '<p class="date">' + e(R.dateLongue(donnees.jour)) + '<br>' + e(R.libellePeriode(donnees.jour, P.debut)) + '</p>', 'couv'));
   const cadres = R.cadresSommaire(P);
-  pages.push(page(titrePage('0', '- TABLE DES MATIÈRES'), '<div class="cadres">' + cadres.map((c) => '<div class="cadre"><h4>' + e(c.titre) + '</h4><ul>' + c.lignes.map((l) => (l.titre ? '<li class="t">' : l.puce ? '<li class="p">' : '<li>') + e(l.t) + '</li>').join('') + '</ul></div>').join('') + '</div>'));
+  // 19/12/2026 (YORO : fond blanc, pages réduites au plus juste) : plus de
+  // pages intercalaires grises ni de page MERCI ; la note de rédaction et les
+  // pays sans fait passent sous la table des matières, comme le PowerPoint.
+  const noteSom = [(typeof Red.noteRedaction === "function") ? Red.noteRedaction() : Red.NOTE_REDACTION,
+    P.groupe && P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null].filter(Boolean).join(' ');
+  pages.push(page(titrePage('0', '- TABLE DES MATIÈRES'), '<div class="cadres">' + cadres.map((c) => '<div class="cadre"><h4>' + e(c.titre) + '</h4><ul>' + c.lignes.map((l) => (l.titre ? '<li class="t">' : l.puce ? '<li class="p">' : '<li>') + e(l.t) + '</li>').join('') + '</ul></div>').join('') + '</div>' + (noteSom ? '<p class="note">' + e(noteSom) + '</p>' : '')));
   const plan = R.planPerimetre(P);
-  let note = (typeof Red.noteRedaction === "function") ? Red.noteRedaction() : Red.NOTE_REDACTION;
-  const inter = (t, extra) => pages.push(page('', '<h2 class="inter">' + e(t) + '</h2>' + ([note, extra].filter(Boolean).length ? '<p class="note">' + e([note, extra].filter(Boolean).join(' ')) + '</p>' : ''), 'inter'));
   if (P.principal) {
     const d = P.principal.d;
-    inter(P.principal.titre); note = null;
     plan.principal.forEach(({ rub, marquants, liste }) => {
       marquants.forEach((f) => pages.push(page(titrePage(rub.num, '- ' + rub.titre), redige(f, d.nom, d.faits))));
       R.paginerFiches(liste, d.faits).forEach((p) => pages.push(page(titrePage(rub.num, '- ' + rub.titre), p.map((f) => fiche(f, d.faits)).join('<hr>'))));
     });
   }
   if (P.groupe && (P.groupe.pays.length || !P.principal)) {
-    inter(P.groupe.titre, P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null);
     plan.groupe.forEach(({ d, marquants, liste }, i) => {
       marquants.forEach((f) => pages.push(page(titrePage(R.romain(i + 1), d.nom), redige(f, d.nom, d.faits))));
       R.paginerFiches(liste, d.faits).forEach((p) => pages.push(page(titrePage(R.romain(i + 1), d.nom), p.map((f) => fiche(f, d.faits)).join('<hr>'))));
     });
   }
-  pages.push(page('', '<h2 class="inter">MERCI</h2>', 'inter'));
   return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + e('Présentation 1 — ' + (P.libelle || '')) + '</title><style>'
     + '@page{size:13.33in 7.5in;margin:0}*{box-sizing:border-box}body{margin:0;background:#9CA3AF;font-family:Calibri,Carlito,Arial,sans-serif;color:#1F2937}'
     + '.barre{position:sticky;top:0;background:#1E2530;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:var(--fs-base)}.barre span{margin-right:auto}.barre button{padding:7px 14px;border:0;border-radius:6px;background:#0F4F2A;color:#fff;font-weight:700;cursor:pointer}'
     + '.page{width:13.33in;height:7.5in;margin:16px auto;background:#fff;position:relative;overflow:hidden;page-break-after:always;break-after:page;padding:.35in .55in .7in}'
     + 'header{font-size:var(--fs-xl);color:#0F4F2A;border-bottom:2px solid #0F4F2A;padding-bottom:6px;margin-bottom:12px}.num-r{display:inline-block;background:#0F4F2A;color:#fff;border-radius:50%;min-width:34px;text-align:center;padding:2px 6px;margin-right:6px}'
     + 'footer{position:absolute;left:.55in;right:.55in;bottom:.22in;display:flex;justify-content:center;font-size:var(--fs-sm);border-top:1px solid #0F4F2A;padding-top:4px}footer .num{position:absolute;right:0}'
-    + '.couv{background:#0B1E3F;color:#fff;text-align:center;padding-top:1.4in}.couv h1{font-size:46px;margin:0 0 18px}.couv .emet{font-size:var(--fs-xl)}.couv .lib{font-size:var(--fs-xl);font-weight:700;color:#E6BA6E}.couv .date{font-size:var(--fs-lg);margin-top:1.2in}'
-    + '.inter{background:#CDCDCD}.inter h2{text-align:center;font-size:40px;margin-top:2.3in}.inter .note{text-align:center;font-style:italic;max-width:10in;margin:16px auto;font-size:var(--fs-md)}'
-    + '.cadres{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cadre{border:1px solid #1F2937;padding:8px 14px;height:5.1in;overflow:hidden}.cadre h4{color:#0F4F2A;text-align:center;margin:4px 0 8px}.cadre ul{list-style:none;padding:0;margin:0;font-size:var(--fs-sm)}.cadre li.t{color:#0F4F2A;font-weight:700;margin-top:6px}.cadre li.p::before{content:"❑ "}'
+    + '.couv .corps{padding-top:1.1in}.couv h1{font-size:44px;color:#1F6B5E;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid #1F6B5E}.couv .emet{font-size:var(--fs-xl);font-weight:700;color:#6B7280;margin:0 0 6px}.couv .lib{font-size:var(--fs-xl);font-weight:700;margin:0 0 6px}.couv .date{font-size:var(--fs-lg);color:#6B7280}'
+    + '.note{font-style:italic;color:#6B7280;font-size:var(--fs-sm);margin:10px 0 0}'
+    + '.cadres{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cadre{border:1px solid #1F2937;padding:8px 14px;height:4.5in;overflow:hidden}.cadre h4{color:#0F4F2A;text-align:center;margin:4px 0 8px}.cadre ul{list-style:none;padding:0;margin:0;font-size:var(--fs-sm)}.cadre li.t{color:#0F4F2A;font-weight:700;margin-top:6px}.cadre li.p::before{content:"❑ "}'
     + '.fiche{font-size:var(--fs-md);line-height:1.35;overflow:hidden}.fiche h3{color:#0F4F2A;margin:0 0 6px;font-size:var(--fs-lg)}.fiche h2.fait{color:#0F4F2A;font-size:var(--fs-xl);margin:0 0 8px}.fiche p{margin:0 0 6px}.leg{color:#6B7280}.src{font-size:var(--fs-base)}'
     + 'figure{float:right;width:3.6in;margin:0 0 8px 16px}figure img{width:100%;max-height:3.4in;object-fit:contain}figcaption{text-align:right;font-size:var(--fs-micro);color:#6B7280}hr{border:0;border-top:1px solid #D1D5DB;margin:10px 0;clear:both}a{color:#0F4F2A}'
     + '@media print{body{background:#fff}.barre{display:none}.page{margin:0}}'
@@ -30532,6 +30547,15 @@ function noteRemplirIdentites() {
   const ids = noteIdentitesDisponibles();
   const opt = (v, t) => '<option value="' + _apEsc(v) + '">' + _apEsc(t) + '</option>';
   sel.innerHTML = opt('', 'Aucune (pas de nom)') + ids.map((t) => opt(t, t)).join('') + opt('__autre', 'Autre nom (à saisir)…');
+  // YORO, 19/12/2026 : « indique l'identité d'envoi précisée dans les
+  // paramètres ». Au premier remplissage, la liste part de l'identité
+  // désignée pour les rapports (sinon l'identité active) ; un choix fait
+  // ensuite dans la liste est gardé.
+  if (!sel.dataset.init) {
+    sel.dataset.init = '1';
+    const id = typeof p1IdentiteParametres === 'function' ? p1IdentiteParametres() : '';
+    if (!avant && id && ids.includes(id)) { sel.value = id; noteMajChamps(); return; }
+  }
   sel.value = [...sel.options].some((o) => o.value === avant) ? avant : '';
   const libre = document.getElementById('noteIdentiteLibre');
   if (libre && !libre.value) { try { libre.value = localStorage.getItem(NOTE_IDENTITE_CLE) || ''; } catch (e) {} }
@@ -30615,6 +30639,7 @@ async function noteConstruire() {
   const note = NR.construire(garde, {
     pays: c.mode === 'afrique' ? [] : pays, sujet: c.sujet, debutMs: c.debutMs, finMs: c.finMs, signe: c.signe, mention: mentionDiffusionActuelle(),
     agenda: noteAgenda(c), sourcesVisibles: sourcesVisibles(), libellePerimetre: c.libelle, maxFaits: c.maxFaits,
+    sansSource: !!(document.getElementById('noteSansSource') || {}).checked,
   });
   return { NR, note, c, nonTraduits };
 }
@@ -30676,6 +30701,7 @@ async function initComposerNote() {
     + champ('noteIdentite', 'Identité d\'envoi', '<select id="noteIdentite">' + opt('', 'Aucune (pas de nom)', true) + '</select>'
       + '<small style="color:var(--lg)">Choisissez une identité enregistrée ou « Autre nom » pour en saisir une.</small>')
     + champ('noteIdentiteLibre', 'Nom à afficher', '<input type="text" id="noteIdentiteLibre" maxlength="80" placeholder="ex. : Direction sûreté" autocomplete="off" style="min-height:28px;padding:3px 7px">', ' data-note-libre hidden')
+    + champ('noteSansSource', 'Sources', '<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="noteSansSource"> Ne pas nommer les sources</label>')
     + '</div>'
     + '<div id="noteEtat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
     + '<div class="p1-actions">'
@@ -30703,7 +30729,7 @@ async function initComposerNote() {
     }
     notePlanifier();
   });
-  hote.addEventListener('change', (ev) => { if (ev.target.id === 'noteSujetListe') noteMajSujet(); if (ev.target.name === 'noteMode' || ev.target.id === 'notePeriode' || ev.target.id === 'noteIdentite') noteMajChamps(); notePlanifier(); });
+  hote.addEventListener('change', (ev) => { if (ev.target.id === 'noteSujetListe') noteMajSujet(); if (ev.target.name === 'noteMode' || ev.target.id === 'notePeriode' || ev.target.id === 'noteSansSource' || ev.target.id === 'noteIdentite') noteMajChamps(); notePlanifier(); });
   hote.addEventListener('input', (ev) => { if (ev.target.id === 'noteSujet' || ev.target.id === 'noteIdentiteLibre') notePlanifier(); });
   hote.querySelectorAll('[data-note-format]').forEach((b) => b.addEventListener('click', () => genererNoteRisques(b.getAttribute('data-note-format'), b)));
   noteMajApercu();
@@ -31295,12 +31321,13 @@ async function exportPPTX(type) {
     const EEF = 'EEF1F5', SLATE = '5B7290', DARK2 = '3D4C5E';
     // Couverture « bleu nuit » : fond plein, filet or, logo de l'organisation
     // sur une pastille blanche. Les couleurs de texte sont inversees.
-    const NUIT_P = '071431', NUIT2_P = '0F2450', OR_P = 'E6BA6E', CLAIR_P = 'CBD9EE';
-    let s = newSlide(NUIT_P);
+    // YORO, 19/12/2026 : couverture sur fond blanc, texte modifiable.
+    const NUIT_P = '071431', NUIT2_P = '0F2450', OR_P = 'E6BA6E', CLAIR_P = '5B6573', BRONZE_P = '9D732E';
+    let s = newSlide('FFFFFF');
     // 19/12/2026 : l'émetteur en petite ligne, le titre du document en
     // grand ; plus de panneau décoratif à anneaux.
     s.addText(String(emetteurP).toUpperCase(),
-      {x:0.6,y:2.0,w:11,h:0.4,fontSize:12,bold:true,color:OR_P,fontFace:'Arial',charSpacing:1});
+      {x:0.6,y:2.0,w:11,h:0.4,fontSize:12,bold:true,color:BRONZE_P,fontFace:'Arial',charSpacing:1});
     // nomMarqueActuelle() plutot que 'SentiqS' en dur : seul endroit du
     // fichier ou la couverture PPTX ignorait une marque personnalisee alors
     // que Word/PDF/l'apercu HTML l'affichent tous correctement — un compte
@@ -31309,13 +31336,12 @@ async function exportPPTX(type) {
     const logoP = (typeof logoMarqueActuelle === 'function') ? logoMarqueActuelle() : null;
     if (logoP) {
       const lh = 0.9, lw = Math.min(lh * logoP.ratio, 3);
-      s.addShape(pres.shapes.RECTANGLE, {x:0.6, y:0.55, w:lw + 0.3, h:lh + 0.3, fill:{color:'FFFFFF'}, line:{type:'none'}});
       s.addImage({data: logoP.dataUrl.replace(/^data:/, ''), x:0.75, y:0.7, w:lw, h:lw / logoP.ratio});
     }
     // Taille du nom ajustee a sa longueur : a 52 pt un nom de 19 caracteres
     // passait sur deux lignes et chevauchait le sous-titre.
     const nomCouv = titrePPTX.charAt(0)+titrePPTX.slice(1).toLowerCase();
-    s.addText(nomCouv, {x:0.6,y:2.45,w:11,h:1.1,fontSize:40,bold:true,color:'FFFFFF',fontFace:'Arial',valign:'middle',fit:'shrink'});
+    s.addText(nomCouv, {x:0.6,y:2.45,w:11,h:1.1,fontSize:40,bold:true,color:'0D1B2A',fontFace:'Arial',valign:'middle',fit:'shrink'});
     s.addShape(pres.shapes.RECTANGLE, {x:0.6,y:3.62,w:0.9,h:0.04,fill:{color:OR_P},line:{type:'none'}});
     s.addText(perimetre+'  ·  '+periode.label.toLowerCase(),
       {x:0.6,y:3.78,w:11,h:0.55,fontSize:19,color:CLAIR_P,fontFace:'Arial'});
@@ -31326,7 +31352,7 @@ async function exportPPTX(type) {
     const mentionP = mentionDiffusionActuelle();
     if (mentionP) s.addShape(pres.shapes.RECTANGLE, {x:0.6,y:5.35,w:4.4,h:0.42,fill:{type:'none'},line:{color:OR_P,width:1}});
     if (mentionP) s.addText(mentionP,
-      {x:0.6,y:5.35,w:4.4,h:0.42,fontSize:11,bold:true,color:OR_P,fontFace:'Arial',charSpacing:1,align:'center',valign:'middle'});
+      {x:0.6,y:5.35,w:4.4,h:0.42,fontSize:11,bold:true,color:'8B1A1A',fontFace:'Arial',charSpacing:1,align:'center',valign:'middle'});
 
     // Filet or en pied de couverture, comme le PDF et le Word.
     s.addShape(pres.shapes.RECTANGLE, {x:0,y:6.6,w:13.33,h:0.05,fill:{color:OR_P},line:{type:'none'}});
@@ -31470,7 +31496,7 @@ async function exportPPTX(type) {
 
     // ── Slide — Niveau d'alerte (pays du perimetre ou zone) ────────────
     if (incAlerte) {
-      s = newSlide(PAPER);
+      s = newSlide('FFFFFF');
       sectionHead(s, 'Niveau d\'alerte', scopeCy ? scoresSlide[0].pays.name : (perimetre+' — classement par score composite'));
 
       if (scopeCy) {
@@ -31629,7 +31655,7 @@ async function exportPPTX(type) {
 
     // ── Slide — Agenda / echeances du perimetre ─────────────────────────
     if (incAgenda) {
-      s = newSlide(PAPER);
+      s = newSlide('FFFFFF');
       sectionHead(s, 'Agenda & échéances', perimetre);
       agenda.forEach((e,i)=>{
         const col = i % 2 === 0 ? BLUE : NAVY2;
@@ -31691,9 +31717,9 @@ async function exportPPTX(type) {
       }
     }
 
-    // ── Slide finale — methodologie (fond sombre, sandwich) ────────────
-    s = newSlide(NAVY);
-    s.addText('Méthodologie', {x:0.7,y:2.0,w:9,h:0.6,fontSize:24,bold:true,color:'FFFFFF',fontFace:'Arial'});
+    // ── Slide finale — methodologie (fond blanc, YORO 19/12/2026) ───────
+    s = newSlide('FFFFFF');
+    s.addText('Méthodologie', {x:0.7,y:2.0,w:9,h:0.6,fontSize:24,bold:true,color:INK,fontFace:'Arial'});
     s.addText(
       LANG==='en'
         ? 'Data from a watch of '+nbSrcs+' open sources active over the period; only time-stamped, sourced articles are kept. Alert levels are computed automatically from verified incidents and feed signals, with a cap on uncorroborated signals.'
@@ -31701,7 +31727,7 @@ async function exportPPTX(type) {
       'seuls les articles horodatés et sourcés sont retenus. Niveaux d\'alerte calculés '+
       'automatiquement à partir des incidents vérifiés et des signaux de flux, avec plafonnement des '+
       'signaux non corroborés.',
-      {x:0.7,y:2.7,w:11,h:1.6,fontSize:13,color:'C7D3DF',fontFace:'Arial'}
+      {x:0.7,y:2.7,w:11,h:1.6,fontSize:13,color:MUTED,fontFace:'Arial'}
     );
 
     // pres.write('blob') (plutot que pres.writeFile, qui declenche le
@@ -31901,21 +31927,20 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
     bulletinHeader(titre, dateGenStr, creneauStr, syntheseTxt) {
       b.newPage();
       const cx = W/2;
-      const headH = 150;
-      // Couverture bleu nuit pleine largeur, filet or en pied : le document
-      // s'ouvre sur la meme identite que l'ecran, pas sur un bandeau gris.
-      b.page.drawRectangle({x:0, y:H-headH, width:W, height:headH, color:NUIT});
-      b.page.drawRectangle({x:0, y:H-headH-2.5, width:W, height:2.5, color:OR});
+      const headH = 128;
+      // YORO, 19/12/2026 : « rapport sur un fond blanc ». En-tête sur fond
+      // blanc pour tous les rapports et notes PDF, filet or sous le titre.
+      b.page.drawRectangle({x:M, y:H-headH-2, width:W-M*2, height:2, color:OR});
 
       // Bandeau meta superieur
-      b.page.drawLine({start:{x:M,y:H-34},end:{x:W-M,y:H-34},thickness:0.6,color:rgb(0.27,0.35,0.52)});
+      b.page.drawLine({start:{x:M,y:H-34},end:{x:W-M,y:H-34},thickness:0.6,color:LINE});
       // L'identite d'envoi signe desormais le titre et le pied de chaque page
       // (b.emetteur) : le suffixe « Partage par » de ce bandeau la redisait.
       const metaL = (LANG==='en'?'Generated on: ':'Généré le : ')+dateGenStr+'   |   '+(LANG==='en'?'Slot: ':'Créneau : ')+creneauStr;
-      b.page.drawText(_pdfSafe(metaL), {x:M, y:H-26, size:7.5, font:fontReg, color:CLAIR});
+      b.page.drawText(_pdfSafe(metaL), {x:M, y:H-26, size:7.5, font:fontReg, color:MUTED});
       const metaR = _pdfSafe(String(typeof b.mention === 'string' ? b.mention : mentionDiffusionActuelle()).toUpperCase());
       const metaRw = fontBold.widthOfTextAtSize(metaR, 7.5);
-      b.page.drawText(metaR, {x:W-M-metaRw, y:H-26, size:7.5, font:fontBold, color:OR});
+      b.page.drawText(metaR, {x:W-M-metaRw, y:H-26, size:7.5, font:fontBold, color:RED});
 
       // Bloc titre aligne a gauche : logo de l'organisation sur une pastille
       // blanche (un logo fonce reste lisible sur le bleu nuit), puis
@@ -31924,7 +31949,6 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
       if (b.logo) {
         const lh = 44, lw = Math.min(lh * b.logo.width / b.logo.height, 140), pad = 6;
         const ly = H-headH+(headH-34-(lh+pad*2))/2+0;
-        b.page.drawRectangle({x:M, y:ly, width:lw+pad*2, height:lh+pad*2, color:rgb(1,1,1)});
         b.page.drawImage(b.logo, {x:M+pad, y:ly+pad, width:lw, height:lw * b.logo.height / b.logo.width});
         tx = M + lw + pad*2 + 18;
       }
@@ -31932,17 +31956,17 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
       // l'émetteur passe en petite ligne au-dessus. Le nom de marque en
       // grand, en serif, faisait gabarit plutôt que document.
       const emet = _pdfSafe((b.emetteur || nomMarqueActuelle()).toUpperCase());
-      b.page.drawText(emet, {x:tx, y:H-72, size:8, font:fontBold, color:OR});
+      b.page.drawText(emet, {x:tx, y:H-58, size:8, font:fontBold, color:BRONZE});
       const titreDoc = _pdfSafe(b.titreDocument || titre);
       b.titreCourant = b.titreCourant || (titreDoc + (b.sousTitre || b.footerPerimetre ? '  ·  ' + _pdfSafe(b.sousTitre || b.footerPerimetre) : ''));
       let tsize = 22, tl = b.wrap(titreDoc, tsize, fontBold, W-M-tx);
       while (tl.length > 2 && tsize > 16) { tsize -= 1; tl = b.wrap(titreDoc, tsize, fontBold, W-M-tx); }
-      let ty = H-98;
-      tl.slice(0, 2).forEach((l) => { b.page.drawText(l, {x:tx, y:ty, size:tsize, font:fontBold, color:rgb(1,1,1)}); ty -= tsize + 5; });
+      let ty = H-82;
+      tl.slice(0, 2).forEach((l) => { b.page.drawText(l, {x:tx, y:ty, size:tsize, font:fontBold, color:NAVY}); ty -= tsize + 5; });
       const sousT = _pdfSafe(b.titreDocument ? titre : (b.sousTitre || b.footerPerimetre || ''));
-      if (sousT) b.page.drawText(sousT, {x:tx, y:ty - 6, size:11, font:fontReg, color:CLAIR});
+      if (sousT) b.page.drawText(sousT, {x:tx, y:ty - 6, size:11, font:fontReg, color:MUTED});
 
-      b.y = H-headH-22;
+      b.y = H-headH-20;
       if (syntheseTxt) {
         b.wrap(syntheseTxt, 10, fontReg, W-M*2).forEach(line => {
           b.page.drawText(line, {x:M, y:b.y, size:10, font:fontReg, color:MUTED});
@@ -32089,7 +32113,8 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
       const h = 22 + wrapped.length*(size+4) + pad;
       b.ensure(h+14);
       const topY = b.y;
-      b.page.drawRectangle({x:M,y:topY-h,width:W-M*2,height:h,color:BOXBG});
+      // Fond blanc (19/12/2026) : un filet or à gauche isole l'encadré.
+      b.page.drawRectangle({x:M,y:topY-h,width:2.5,height:h,color:OR});
       // Libellé en casse de phrase (« SYNTHÈSE DE LA PÉRIODE » → « Synthèse
       // de la période ») : les capitales bleues faisaient gabarit.
       const tt = String(titleText || ''), lib = tt === tt.toUpperCase() ? tt.charAt(0) + tt.slice(1).toLowerCase() : tt;
@@ -33707,8 +33732,9 @@ async function exportWord(type){
     // l'organisation est dans une cellule blanche a gauche (un logo fonce
     // reste lisible), le surtitre, le nom et le libelle du rapport a droite.
     const logoW = (typeof logoMarqueActuelle === 'function') ? logoMarqueActuelle() : null;
-    const NUIT_W='071431', OR_W='E6BA6E', CLAIR_W='CBD9EE';
-    const nbW={style:BorderStyle.NONE,size:0,color:NUIT_W};
+    // YORO, 19/12/2026 : en-tête sur fond blanc, texte modifiable.
+    const NUIT_W='071431', OR_W='E6BA6E', CLAIR_W='5B6573';
+    const nbW={style:BorderStyle.NONE,size:0,color:'FFFFFF'};
     let logoRun=null;
     if (logoW && ImageRun) {
       try { logoRun=new ImageRun({data:logoMarqueOctets(logoW), transformation:{width:Math.round(Math.min(56*logoW.ratio, 150)), height:Math.round(Math.min(56*logoW.ratio, 150)/logoW.ratio)}}); }
@@ -33716,14 +33742,13 @@ async function exportWord(type){
     }
     const celluleTitre=new TableCell({
       width:{size:logoRun?7200:9000,type:WidthType.DXA},
-      shading:{type:ShadingType.CLEAR,fill:NUIT_W},
       borders:{top:nbW,left:nbW,right:nbW,bottom:{style:BorderStyle.SINGLE,size:18,color:OR_W}},
-      margins:{top:260,bottom:260,left:300,right:200},
+      margins:{top:120,bottom:160,left:120,right:120},
       children:[
         // 19/12/2026 : le titre du document en grand, l'émetteur en petite
         // ligne au-dessus, le périmètre dessous (comme le PDF).
-        new Paragraph({spacing:{after:100},children:[new TextRun({text:String(emetteurW).toUpperCase(),bold:true,size:16,color:OR_W,font:FONT_SANS})]}),
-        new Paragraph({spacing:{after:60},children:[new TextRun({text:titreRapportW,bold:true,size:44,color:'FFFFFF',font:FONT_SANS})]}),
+        new Paragraph({spacing:{after:100},children:[new TextRun({text:String(emetteurW).toUpperCase(),bold:true,size:16,color:'9D732E',font:FONT_SANS})]}),
+        new Paragraph({spacing:{after:60},children:[new TextRun({text:titreRapportW,bold:true,size:40,color:'0D1B2A',font:FONT_SANS})]}),
         new Paragraph({children:[new TextRun({text:perimetreW,size:22,color:CLAIR_W,font:FONT_SANS})]}),
       ],
     });

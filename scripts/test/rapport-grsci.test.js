@@ -31,7 +31,11 @@ const pays = (cy, nom, faits) => ({
 });
 const tout = (p) => p.slides.map((s) => s.textes.join(' | ')).join('\n');
 
-test('le rapport suit le plan du modèle : couverture, sommaire, CI, régional, merci', () => {
+// 19/12/2026 (YORO : « fond blanc modifiable », « réduire au max le nombre
+// de pages », pour tous les rapports) : plus de photo de couverture, plus de
+// pages intercalaires grises ni de page MERCI ; la note de rédaction passe
+// sous la table des matières.
+test('le rapport suit le plan du modèle : couverture blanche, sommaire, CI, régional, sans intercalaire ni merci', () => {
   const ci = pays('CI', "Côte d'Ivoire", [fait('Attaque sur un axe', 'securite'), fait('Réforme électorale', 'politique'), fait('Grève', 'humanitaire')]);
   const reg = g.PAYS_REGIONAUX.map((c) => pays(c, 'Pays ' + c, [fait('Fait ' + c, 'securite')]));
   const p = g.construire(FauxPptx, { jour: '2026-10-25', ci, regionaux: reg });
@@ -39,11 +43,12 @@ test('le rapport suit le plan du modèle : couverture, sommaire, CI, régional, 
   assert.ok(t.includes('RAPPORT MENSUEL') && t.includes('DE SÛRETÉ'));
   assert.ok(t.includes('TABLE DES MATIÈRES'));
   assert.ok(t.includes("FAITS MARQUANTS EN CÔTE D'IVOIRE"));
-  assert.ok(t.includes('DYNAMIQUES RÉGIONALES'));
   assert.ok(t.includes('- POLITIQUE') && t.includes('- SÉCURITÉ') && t.includes('- SOCIAL'));
-  assert.ok(t.includes('MERCI'));
+  assert.ok(!t.includes('MERCI'));
+  assert.ok(!t.includes('DYNAMIQUES RÉGIONALES'), 'plus de page intercalaire');
+  assert.ok(p.slides[1].textes.some((x) => x.startsWith('Faits marquants :')), 'la note de rédaction est sous le sommaire');
   assert.strictEqual(p.slides.filter((s) => s.textes.some((x) => x.includes('situation Fin octobre'))).length, 1);
-  assert.ok(p.slides[0].images.some((i) => i.endsWith('couverture-abidjan.jpg')));
+  assert.ok(!p.slides[0].images.some((i) => String(i).endsWith('couverture-abidjan.jpg')));
   for (const s of p.slides) assert.ok(s.textes.includes(g.piedTexte(g.EMETTEUR_DEFAUT)), 'signature absente du pied');
 });
 
@@ -52,9 +57,9 @@ test('une rubrique sans fait ne produit pas de page, et beaucoup de faits se pag
   const p = g.construire(FauxPptx, { jour: '2026-10-25', ci, regionaux: [] });
   const t = tout(p);
   assert.ok(!t.includes('- POLITIQUE'));
-  // Quatre faits rédigés (une page chacun), les trois autres en fiches, deux
-  // par page depuis le 14/11/2026 : deux pages.
-  assert.strictEqual(p.slides.filter((s) => s.textes.some((x) => x.includes('- SÉCURITÉ'))).length, 4 + 2);
+  // Quatre faits rédigés (une page chacun), les trois autres en fiches, trois
+  // par page quand elles restent lisibles (19/12/2026) : une page.
+  assert.strictEqual(p.slides.filter((s) => s.textes.some((x) => x.includes('- SÉCURITÉ'))).length, 4 + 1);
 });
 
 // Garde de la demande du 21/10/2026 : le rapport suit le modèle du groupe, pas
@@ -193,9 +198,10 @@ test('la version Word reprend les pages du PowerPoint avec de vrais textes', asy
   const chemin = await w.ecrireWord(dir, docx, { jour: '2026-10-25', ci, regionaux: [pays('ML', 'Mali', [])] });
   assert.ok(chemin.endsWith('2026-10.docx') && fs.existsSync(chemin) && !fs.existsSync(path.join(dir, 'dernier.docx')));
   const tout = textes.join('\n');
-  for (const attendu of ['RAPPORT MENSUEL', 'DE SÛRETÉ', g.piedTexte(g.EMETTEUR_DEFAUT), 'TABLE DES MATIÈRES', '- POLITIQUE', '- SOCIAL', 'DYNAMIQUES RÉGIONALES', 'MERCI', 'Manifestation anti 4e mandat']) {
+  for (const attendu of ['RAPPORT MENSUEL', 'DE SÛRETÉ', g.piedTexte(g.EMETTEUR_DEFAUT), 'TABLE DES MATIÈRES', '- POLITIQUE', '- SOCIAL', 'Manifestation anti 4e mandat']) {
     assert.ok(tout.includes(attendu), attendu);
   }
+  assert.ok(!tout.includes('MERCI'), 'plus de page MERCI (19/12/2026)');
   assert.ok(fs.existsSync(path.join(dir, 'index.json')) && JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')).rapports[0].formats.includes('docx'));
 });
 
