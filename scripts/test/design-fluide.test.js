@@ -89,3 +89,12 @@ test("l'animation part avant la page de connexion, jamais pour le collecteur ni 
   // Le module se charge avant (en tête de page).
   assert.ok(html.indexOf('<script src="js/intro.js"></script>') < ov);
 });
+
+test('modules : glyphes du résumé à la couleur du niveau, pas de « undefined% » sans score', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  const a = html.indexOf('function resumeDashboard(');
+  const f = html.slice(a, html.indexOf('\n}\n', a));
+  assert.strictEqual((f.match(/glypheCouleur\(/g) || []).length, 2);
+  assert.match(html, /function glypheCouleur\(n, col\) \{\n  return glypheNiveau\(n\)\.replace/);
+  assert.match(html, /\(typeof a\.score === 'number' \? '<span class="score-bar"/);
+});

@@ -17,7 +17,7 @@ test('le résumé dit le niveau du pays en « Niveau N/5 » et garde les mots d\
   const a = HTML.indexOf('function resumeDashboard(');
   const f = HTML.slice(a, HTML.indexOf('\n}\n', a));
   assert.match(f, /rangAlertePays\(s\.niv\)/);
-  assert.match(f, /glypheNiveau\(/);
+  assert.match(f, /glyphe(Niveau|Couleur)\(/);
   assert.match(f, /data-filtre="niveau:crit"/);
   assert.doesNotMatch(f, /calcAlertScore/, 'le résumé ne calcule aucun niveau');
 });
