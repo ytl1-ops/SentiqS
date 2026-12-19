@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SentiqS//Agenda surete//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SentiqS — Agenda sûreté — Togo
+BEGIN:VEVENT
+UID:sentiqs-yynrlv-20261219@sentiqs.com
+DTSTAMP:20261219T001451Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Togo: Festival de mode en décembre (Togo)
+LOCATION:Togo
+DESCRIPTION:La première édition de Neema se tiendra le 19 décembre à Lo
+ mé. Créateurs\, mannequins et maisons de couture s'y retrouveront pour f
+ aire de la mode africaine un vrai secteur économique.\n\nType : Festival 
+ · Impact : FAIBLE · Statut : En cours\n\nRecommandation : Affluence atte
+ ndue — anticiper la saturation des abords du lieu et les délais sur les
+  axes voisins.\n\nSentiqS — Agenda sûreté
+CATEGORIES:Festival
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
