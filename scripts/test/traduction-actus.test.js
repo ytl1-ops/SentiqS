@@ -2,6 +2,9 @@
 // encore traduites — demande de YORO du 19/11/2026 : « des traductions
 // automatiques générales selon les langues choisies (FR / ENG). Masquer les
 // actus non traduites. »
+// Ces tests exercent le repli en ligne, coupé par défaut depuis le 19/12/2026
+// (voir enLigneAutorise, scripts/lib/traduction-job.js) : on le rallume ici.
+process.env.TRADUCTION_EN_LIGNE = '1';
 const test = require('node:test');
 const assert = require('node:assert');
 const vm = require('node:vm');

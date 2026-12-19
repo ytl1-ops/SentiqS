@@ -27,7 +27,7 @@
 // textes coûtent une requête ; le budget de temps épuisé, le reste attend le
 // passage suivant.
 
-const { traduire: traduireUn } = require('./traduction-job');
+const { traduire: traduireUn, enLigneAutorise } = require('./traduction-job');
 
 const CIBLES = ['fr', 'en'];
 const PAQUET_MAX_CARACTERES = 1400; // texte brut ; ~4 000 une fois encodé dans l'adresse
@@ -223,6 +223,12 @@ async function traduireActus(articles, opts) {
     return res;
   };
   const enLigne = async (lot) => {
+    // Services en ligne coupés par défaut (19/12/2026) : une ligne que le
+    // traducteur local ne rend pas reste non traduite, donc masquée.
+    if (!enLigneAutorise(o)) {
+      lot.forEach((u) => { if (u.source === 'auto') stats.sansModele = (stats.sansModele || 0) + 1; else stats.echecs++; });
+      return;
+    }
     // Repli en ligne : on redécoupe aux bornes de l'adresse Google.
     for (const sous of paquets(lot)) {
       if (Date.now() >= echeance) { stats.reportes += sous.length; continue; }

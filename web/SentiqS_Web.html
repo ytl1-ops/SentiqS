@@ -49,7 +49,7 @@
      X-Frame-Options:DENY en en-tete HTTP reel) retire — seul GitHub Pages
      sert desormais le site, et GitHub Pages ne permet pas de personnaliser
      les en-tetes de reponse : X-Frame-Options n'est plus applique. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.sheetjs.com https://apis.google.com https://pay.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://pay.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://pay.google.com https://*.googleapis.com https://translate.googleapis.com https://api.mymemory.translated.net https://lingva.ml https://translate.plausibility.cloud https://lingva.garudalinux.org https://api.rss2json.com https://api.allorigins.win https://api.codetabs.com https://proxy.cors.sh https://test.cors.workers.dev https://corsproxy.org https://thingproxy.freeboard.io https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.sheetjs.com https://apis.google.com https://pay.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://pay.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://pay.google.com https://*.googleapis.com https://api.rss2json.com https://api.allorigins.win https://api.codetabs.com https://proxy.cors.sh https://test.cors.workers.dev https://corsproxy.org https://thingproxy.freeboard.io https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self';">
 <!-- Anti-clickjacking en JS : GitHub Pages (seul hebergeur desormais, voir
      plus haut) ne permet pas de fixer l'en-tete HTTP X-Frame-Options —
      cette protection compense en sortant la page de tout iframe cross-
@@ -7809,58 +7809,10 @@ function _trReponseInvalide(d, out) {
   return /MYMEMORY WARNING|USAGE ?LIMITS|INVALID (SOURCE|TARGET) LANGUAGE|SELECT TWO DISTINCT LANGUAGES/i.test(out);
 }
 
-// Moteur 1/3 — MyMemory (quota le plus genereux avec &de=email, essaye en
-// premier).
-async function _trViaMyMemory(texte, srcLang, tgtLang) {
-  // Sans paramètre &de= depuis le 22/11/2026 : il portait l'adresse e-mail
-  // personnelle de l'éditeur, lisible dans le code servi. Sans lui, chaque
-  // visiteur a son propre quota par adresse IP (5 000 caractères par jour),
-  // au lieu d'un quota de 50 000 partagé par tous ; la traduction de fond est
-  // faite par le job horaire, qui a son propre secret MYMEMORY_EMAIL.
-  const srcMM = (srcLang === 'other') ? 'autodetect' : srcLang;
-  const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(texte) + '&langpair=' + srcMM + '|' + tgtLang, { signal: AbortSignal.timeout(9000) });
-  const d = await r.json();
-  const out = (d && d.responseData && d.responseData.translatedText) ? d.responseData.translatedText : null;
-  if (_trReponseInvalide(d, out)) throw new Error('mymemory: quota depasse ou reponse invalide');
-  return out;
-}
-
-// Moteur 2/3 — Lingva (frontal public pour Google Translate, sans cle).
-// Plusieurs miroirs testes l'un apres l'autre : les instances publiques
-// tombent regulierement, un seul miroir fixe reviendrait au meme probleme
-// qu'un moteur unique.
-const LINGVA_MIRRORS = [
-  'https://lingva.ml',
-  'https://translate.plausibility.cloud',
-  'https://lingva.garudalinux.org',
-];
-async function _trViaLingva(texte, srcLang, tgtLang) {
-  const srcLV = (srcLang === 'other') ? 'auto' : srcLang;
-  for (const mirror of LINGVA_MIRRORS) {
-    try {
-      const url = mirror + '/api/v1/' + srcLV + '/' + tgtLang + '/' + encodeURIComponent(texte);
-      // 4 s et non 9 : un miroir qui n'a pas repondu en quatre secondes ne
-      // sauvera pas la traduction d'un titre, et trois miroirs a 9 s faisaient
-      // attendre 27 s avant meme d'atteindre le moteur suivant.
-      const r = await fetch(url, { signal: AbortSignal.timeout(4000) });
-      const d = await r.json();
-      if (d && typeof d.translation === 'string' && d.translation.trim()) return d.translation;
-    } catch (e) { /* miroir suivant */ }
-  }
-  throw new Error('lingva: tous les miroirs ont echoue');
-}
-
-// Moteur 3/3 — endpoint public de Google Translate (sans cle, utilise par de
-// nombreux outils open-source). Dernier recours de l'agent.
-async function _trViaGoogle(texte, srcLang, tgtLang) {
-  const srcGT = (srcLang === 'other') ? 'auto' : srcLang;
-  const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + srcGT + '&tl=' + tgtLang + '&dt=t&q=' + encodeURIComponent(texte);
-  const r = await fetch(url, { signal: AbortSignal.timeout(9000) });
-  const d = await r.json();
-  const out = (Array.isArray(d) && Array.isArray(d[0])) ? d[0].map(seg => seg[0]).join('') : null;
-  if (!out || !out.trim()) throw new Error('google: reponse vide');
-  return out;
-}
+// Moteurs en ligne retirés le 19/12/2026 (revue juridique) : MyMemory
+// (conditions contre l'usage automatisé), Lingva et l'accès « gtx » de Google
+// Traduction (non officiel). Reste le traducteur intégré au navigateur ;
+// le gros du travail est fait côté serveur par le traducteur local (Argos).
 
 // Moteur 0 — le traducteur integre du navigateur (API Translator de Chrome,
 // version 138 et suivantes) : sur l'appareil, gratuit, sans quota ni reseau
@@ -7891,26 +7843,10 @@ async function _trViaNavigateur(texte, srcLang, tgtLang, force) {
   catch (e) { delete _TR_NAVIGATEUR[paire]; throw e; }
 }
 
-// Chaque moteur porte son disjoncteur (voir creerDisjoncteur dans
-// web/js/noyau.js). Mesure du 02/09/2026 : les trois miroirs de Lingva
-// repondent 500, 502 et 403 — ils sont morts, pas lents. Sans disjoncteur,
-// l'application les rappelait pour CHAQUE titre a traduire, et payait
-// l'attente a chaque fois. Deux echecs consecutifs suffisent maintenant a
-// court-circuiter un moteur pour le reste de la session ; un seul succes le
-// referme, parce qu'un miroir qui revient doit pouvoir resservir.
-// Ordre revu le 21/10/2026 : le navigateur d'abord (aucun quota), puis
-// Google (le plus rapide, detecte toute langue source), puis MyMemory, dont
-// le quota journalier est partage par tous les utilisateurs. Le moteur du
-// navigateur n'a pas de disjoncteur : il ne coute aucun appel reseau, et
-// une paire de langues absente ne dit rien des autres paires.
-const TR_AGENT_PROVIDERS = (typeof avecDisjoncteur === 'function')
-  ? [
-      _trViaNavigateur,
-      avecDisjoncteur(_trViaGoogle,   creerDisjoncteur({ nom: 'google' })),
-      avecDisjoncteur(_trViaMyMemory, creerDisjoncteur({ nom: 'mymemory' })),
-      avecDisjoncteur(_trViaLingva,   creerDisjoncteur({ nom: 'lingva' })),
-    ]
-  : [_trViaNavigateur, _trViaGoogle, _trViaMyMemory, _trViaLingva];
+// Chaque moteur porte son disjoncteur : sans objet depuis le 19/12/2026, il
+// ne reste que le traducteur du navigateur, qui ne coûte aucun appel réseau.
+// Les services en ligne gratuits ont été retirés (revue juridique).
+const TR_AGENT_PROVIDERS = [_trViaNavigateur];
 
 // _trDecodeEntities(str) : MyMemory (et parfois d'autres API de traduction
 // publiques) renvoie occasionnellement le texte traduit avec des caracteres
@@ -7963,7 +7899,7 @@ async function trFetch(texte, srcLang, tgtLang, force) {
   // 'other' (langue locale non couverte par detectLangue — chichewa, swahili,
   // haoussa...) n'est pas un code de langue valide pour les moteurs de
   // traduction : chaque moteur mappe ce cas vers son propre mot-cle de
-  // detection automatique (voir _trViaMyMemory/_trViaLingva/_trViaGoogle),
+  // detection automatique (le navigateur detecte la langue lui-meme),
   // srcLang lui-meme reste inchange (utilise plus haut pour le cache et la
   // comparaison avec tgtLang).
   for (const moteur of TR_AGENT_PROVIDERS) {

@@ -83,9 +83,9 @@ test('la note du Flux annonce la traduction, plus « restent dans la langue de l
   assert.match(HTML, /note_flux:'Feed:.{0,300}translated automatically into English/);
 });
 
-test('le traducteur du navigateur passe en premier, puis Google ; un échec du bouton Traduire montre la mention', () => {
+test('le traducteur du navigateur est le seul moteur de la page ; un échec du bouton Traduire montre la mention', () => {
   const ordre = tranche('const TR_AGENT_PROVIDERS', '// _trDecodeEntities');
-  assert.match(ordre, /\[\s*_trViaNavigateur,\s*avecDisjoncteur\(_trViaGoogle/);
+  assert.match(ordre, /\[_trViaNavigateur\]/);
   const bouton = tranche('async function retraduireActu(id)', '// ═══');
   assert.match(bouton, /_trEchec\(a\.title\) \? texteNonTraduit\(a\.title\)/);
   assert.match(tranche('async function traduireAvantPartage', 'function L(texte)'), /texteNonTraduit\(texteAff\)/);

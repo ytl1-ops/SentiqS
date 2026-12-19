@@ -73,8 +73,18 @@ const decoder = (s) => s.replace(/&#39;|&#039;/g, '\'').replace(/&quot;/g, '"').
  * Rend la traduction, ou null si aucun moteur n'a répondu, ou si le moteur a
  * rendu le texte inchangé (il le jugeait déjà en français).
  */
+// Services en ligne gratuits (Google « gtx », non officiel ; MyMemory, dont
+// les conditions visent l'usage automatisé) coupés par défaut depuis le
+// 19/12/2026, revue juridique. Le traducteur local (Argos) fait le travail ;
+// TRADUCTION_EN_LIGNE=1 les rallume pour un essai, jamais en production.
+function enLigneAutorise(o) {
+  if (o && typeof o.enLigne === 'boolean') return o.enLigne;
+  return process.env.TRADUCTION_EN_LIGNE === '1';
+}
+
 async function traduire(texte, source, opts) {
   const o = opts || {};
+  if (!enLigneAutorise(o)) return null;
   const fetchFn = o.fetchFn || (typeof fetch === 'function' ? fetch : null);
   if (!fetchFn) return null;
   const t = borne(texte);
@@ -104,4 +114,4 @@ function ressembleAnglais(titre) {
   return en >= 1 && fr === 0;
 }
 
-module.exports = { traduire, borne, MAX_CARACTERES, ressembleAnglais };
+module.exports = { traduire, borne, MAX_CARACTERES, ressembleAnglais, enLigneAutorise };

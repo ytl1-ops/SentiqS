@@ -9,6 +9,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { tranche, bac, exposer } = require('./_bac.js');
 const noyau = require('../../web/js/noyau.js');
+const HTML = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
 
 test('un disjoncteur neuf est ferme', () => {
   const d = noyau.creerDisjoncteur({ nom: 'x' });
@@ -73,31 +74,22 @@ test('l erreur du court-circuit dit quel service et combien d echecs', async () 
 });
 
 // ── Cablage sur la chaine de traduction ────────────────────────────────────
-test('les trois moteurs de traduction portent chacun un disjoncteur', () => {
+test('la page ne traduit plus que par le navigateur : aucun service en ligne gratuit (revue juridique du 19/12/2026)', () => {
   const t = tranche('// Chaque moteur porte son disjoncteur', '// _trDecodeEntities');
-  assert.match(t, /avecDisjoncteur\(_trViaMyMemory/);
-  assert.match(t, /avecDisjoncteur\(_trViaLingva/);
-  assert.match(t, /avecDisjoncteur\(_trViaGoogle/);
-  assert.match(t, /\? \[/, 'un repli doit exister si le noyau n\'est pas charge');
+  assert.match(t, /const TR_AGENT_PROVIDERS = \[_trViaNavigateur\];/);
+  assert.ok(!/_trViaMyMemory|_trViaLingva|_trViaGoogle/.test(t));
+  assert.ok(!/api\.mymemory\.translated\.net|lingva|translate\.googleapis\.com/.test(HTML), 'plus aucune adresse de ces services dans la page');
 });
 
 test('la chaine reste utilisable si le noyau n est pas charge', () => {
   // Le noyau est charge par <script src> : s il manquait, la traduction doit
-  // continuer de fonctionner sans disjoncteur plutot que de casser la page.
+  // continuer de fonctionner plutot que de casser la page.
   const ctx = bac(
-    'function _trViaNavigateur(){}; function _trViaMyMemory(){}; function _trViaLingva(){}; function _trViaGoogle(){};',
+    'function _trViaNavigateur(){};',
     'var avecDisjoncteur = undefined; var creerDisjoncteur = undefined;',
     tranche('// Chaque moteur porte son disjoncteur', '// _trDecodeEntities'),
   );
   exposer(ctx, 'TR_AGENT_PROVIDERS');
-  // Trois moteurs en ligne + le traducteur du navigateur (21/10/2026).
-  assert.strictEqual(ctx.TR_AGENT_PROVIDERS.length, 4);
-});
-
-test('le delai des miroirs Lingva est descendu a 4 secondes', () => {
-  // Trois miroirs morts a 9 s faisaient attendre 27 s avant le moteur
-  // suivant. C est ce qu on lit dans les journaux du run #800.
-  const t = tranche('async function _trViaLingva', 'async function _trViaGoogle');
-  assert.match(t, /AbortSignal\.timeout\(4000\)/);
-  assert.doesNotMatch(t, /AbortSignal\.timeout\(9000\)/);
+  // Le traducteur du navigateur seul depuis le 19/12/2026.
+  assert.strictEqual(ctx.TR_AGENT_PROVIDERS.length, 1);
 });

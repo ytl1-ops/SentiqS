@@ -1,6 +1,9 @@
 // Traducteur hors ligne du job de traduction (22/11/2026). Le passage du
 // 22/11/2026 à 8 h UTC a envoyé 766 requêtes en ligne pour 0 traduction :
 // Google « gtx » et MyMemory ne répondent plus depuis les runners GitHub.
+// Ces tests exercent le repli en ligne, coupé par défaut depuis le 19/12/2026
+// (voir enLigneAutorise, scripts/lib/traduction-job.js) : on le rallume ici.
+process.env.TRADUCTION_EN_LIGNE = '1';
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');

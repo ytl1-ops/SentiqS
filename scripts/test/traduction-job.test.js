@@ -1,5 +1,8 @@
 // Traduction des titres et chapôs du rapport mensuel, faite par Node.
 // Passage n° 1142 (27/10/2026) : 15 titres soumis à la page, 0 traduit.
+// Ces tests exercent le repli en ligne, coupé par défaut depuis le 19/12/2026
+// (voir enLigneAutorise, scripts/lib/traduction-job.js) : on le rallume ici.
+process.env.TRADUCTION_EN_LIGNE = '1';
 const test = require('node:test');
 const assert = require('node:assert');
 const { traduire, borne, MAX_CARACTERES } = require('../lib/traduction-job');
