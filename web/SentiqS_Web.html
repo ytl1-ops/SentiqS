@@ -11291,6 +11291,7 @@ function computeConfidence(a, allArts) {
 // rapport — et l'un des deux disparaissait alors du flux.
 
 function dedupliquerArticles(arts) {
+  const RANG_GRAVITE_DEDUP = { crit: 0, high: 1, mod: 2, ok: 3 };
   // doublonParTrace(a, b) : quand un article a déjà replié une republication
   // de sa propre source, le titre replié compte encore pour reconnaître le même
   // fait chez un autre média. Sans cela, l'ordre des replis décidait du
@@ -11339,10 +11340,17 @@ function dedupliquerArticles(arts) {
         if (memeSource) {
           const tA = titreNormalise(a.title || '');
           if (!((a.url && a.url === b.url) || (tA && tA === titreNormalise(b.title || '')))) continue;
-        } else if (!articlesSontDoublons(a, b) && !doublonParTrace(a, b)) continue;
-        // Fusion : on garde la version de la source la mieux notee, on unit
-        // les listes de sources/corroboration des deux versions.
-        const garde = (a.score >= b.score) ? a : b;
+        } else if (!articlesSontDoublonsLus(a, b) && !doublonParTrace(a, b)) continue;
+        // Fusion : on garde la version la plus GRAVE, puis celle de la source
+        // la mieux notée, et l'on unit les listes de sources/corroboration des
+        // deux versions. La gravité passe d'abord depuis le 19/12/2026 : sur le
+        // cache du jour, « Les inondations font cinq morts à Dar es-Salaam »
+        // (critique) se repliait sous la version anglaise, classée normale,
+        // d'une source mieux notée — le fait critique disparaissait du Flux et
+        // du niveau du pays. Même ordre que le repli des documents
+        // (dedoublonnerPourDocument).
+        const rangA = RANG_GRAVITE_DEDUP[a.level] ?? 4, rangB = RANG_GRAVITE_DEDUP[b.level] ?? 4;
+        const garde = rangA !== rangB ? (rangA < rangB ? a : b) : ((a.score >= b.score) ? a : b);
         const fusionne = (garde === a) ? b : a;
         garde.srcs = [...new Set([...(garde.srcs||[garde.primary]), ...(fusionne.srcs||[fusionne.primary])])];
         garde.crosses = [...new Set([...(garde.crosses||[]), ...(fusionne.crosses||[fusionne.n||fusionne.primary])])];

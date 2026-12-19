@@ -7,7 +7,7 @@ name: Mesure des doublons entre sources
 on:
   push:
     branches: [essai/doublons-mesure]
-    paths: ['.github/workflows/mesure-doublons.yml', 'scripts/mesure-doublons-export.js']
+    paths: ['.github/workflows/mesure-doublons.yml', 'scripts/mesure-doublons-export.js', 'scripts/mesure-doublons-niveaux.js', 'web/**']
 
 permissions:
   contents: write
@@ -42,11 +42,19 @@ jobs:
       - name: Rejoue la page (avant et après dédoublonnage)
         run: node scripts/mesure-doublons-export.js "$RUNNER_TEMP/moisson" web/SentiqS_Web.html "$RUNNER_TEMP/frais.json"
         continue-on-error: true
+      - name: Niveaux et cartes, page de main puis page de la branche, sur le cache réel
+        run: |
+          instant=$(date -u +%FT%TZ)
+          git fetch -q --depth=1 origin main
+          git worktree add -q "$RUNNER_TEMP/main" FETCH_HEAD
+          node scripts/mesure-doublons-niveaux.js "$RUNNER_TEMP/cache.json" "$RUNNER_TEMP/main/web/SentiqS_Web.html" "$instant" "$RUNNER_TEMP/niveaux-main.json"
+          node scripts/mesure-doublons-niveaux.js "$RUNNER_TEMP/cache.json" web/SentiqS_Web.html "$instant" "$RUNNER_TEMP/niveaux-branche.json"
+        continue-on-error: true
       - name: Range les données sur essai/doublons-donnees
         run: |
           set -e
           d="$RUNNER_TEMP/donnees"; mkdir -p "$d"
-          for f in cache.json frais.json; do [ -s "$RUNNER_TEMP/$f" ] && gzip -c "$RUNNER_TEMP/$f" > "$d/$f.gz" || true; done
+          for f in cache.json frais.json niveaux-main.json niveaux-branche.json; do [ -s "$RUNNER_TEMP/$f" ] && gzip -c "$RUNNER_TEMP/$f" > "$d/$f.gz" || true; done
           [ -s "$RUNNER_TEMP/moisson/sante.json" ] && gzip -c "$RUNNER_TEMP/moisson/sante.json" > "$d/sante.json.gz" || true
           date -u +%FT%TZ > "$d/le.txt"
           cd "$d"
