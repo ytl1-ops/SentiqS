@@ -57,6 +57,11 @@ const srv=http.createServer((req,res)=>{const f=path.join(RACINE,decodeURICompon
     const sel=document.getElementById('profilSel');if(sel)sel.value='tous';await renderFeed();
     return {carte:!!document.querySelector('.art[data-id="banc1"]'),boutonPasPertinent:!!document.querySelector('.art[data-id="banc1"] .pas-pertinent'),fraicheur:(document.getElementById('majDonneesFlux')||{}).textContent||null};}catch(e){return {erreur:String(e)};}});
   await page.waitForTimeout(400);await page.screenshot({path:path.join(OUT,nom+'-6-flux.png')});
+  r.vueSurete=await page.evaluate(async()=>{try{const b=Object.assign({},ALL.find(x=>x.id==='banc1'),{id:'banc3',cat:'economique',level:'mod',title:'Grève des transporteurs : la circulation perturbée à Abidjan',analysis:'Actu économique d\'essai du banc.'});
+    ALL.unshift(b);const sel=document.getElementById('profilSel');sel.value='surete';await renderFeed();
+    const c=document.querySelector('.art[data-id="banc3"]');return {carte:!!c,badge:c?((c.querySelector('.impact-surete')||{}).textContent||null):null};}catch(e){return {erreur:String(e)};}});
+  await page.waitForTimeout(400);await page.screenshot({path:path.join(OUT,nom+'-6b-vue-surete.png')});
+  await page.evaluate(async()=>{const sel=document.getElementById('profilSel');sel.value='tous';const i=ALL.findIndex(x=>x.id==='banc3');if(i>=0)ALL.splice(i,1);await renderFeed();});
   r.masquer=await page.evaluate(async()=>{masquerFaitPourMoi('banc1');await new Promise(r=>setTimeout(r,300));return {retire:!document.querySelector('.art[data-id="banc1"]'),note:(document.querySelector('.note-masques-compte')||{}).textContent||null};});
   await page.waitForTimeout(300);await page.screenshot({path:path.join(OUT,nom+'-7-masque.png')});
   await page.evaluate(()=>{document.querySelectorAll('#toastContainer > *').forEach(e=>e.remove());toastShowing=false;toastQueue.length=0;

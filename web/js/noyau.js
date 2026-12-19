@@ -1213,6 +1213,9 @@ function correspondProfil(article, profil) {
   if (!p) return true;
   const a = article || {};
   if (p.cats.indexOf(a.cat) >= 0) return true;
+  // Agent d'impact sûreté (19/12/2026) : une actu économique ou politique qui
+  // pèse sur la sûreté du pays entre aussi dans la Vue Sûreté.
+  if (profil === 'surete') return !!impactSurete(a);
   if (profil === 'finance') return MOTS_FINANCE_RE.test(normaliserAccents(String(a.title || '')).toLowerCase())
     || MOTS_FINANCE_RE.test(String(a.title || ''));
   return false;
@@ -1245,6 +1248,49 @@ function alerteOuvrePourProfil(article, profil) {
   if (a.level === 'crit') return true;
   if (profil === 'finance') return correspondProfil(a, 'finance');
   return true;
+}
+
+// ── Agent d'impact sûreté (19/12/2026) ──────────────────────────────────────
+// YORO, 19/12 : « En ce qui concerne la finance, met en place un agent ia
+// sûreté en charge d'analyser particulièrement toute actu pour vérifier si
+// cette actu a un impact sur la sûreté pays pour les insérer dans la partie
+// destinée aux responsables sûreté. » Chaque actu économique ou politique est
+// relue ; si elle décrit un fait qui pèse sur la sûreté (grève, manifestation,
+// blocage d'axe, pénurie de carburant, coup d'État, couvre-feu, coupure
+// d'internet, violences...), elle entre aussi dans la Vue Sûreté avec son
+// motif écrit. Analyse par règles, gratuite et vérifiable (CLAUDE.md : coût
+// nul, aucune API payante) : le motif dit toujours pourquoi. Le niveau, la
+// cotation et la catégorie de l'actu ne changent pas.
+const IMPACT_SURETE_REGLES = [
+  { motif: 'coup d\'État ou mutinerie', en: 'coup or mutiny', re: /\b(coup d.?etat|putsch|putschistes?|mutineri\w*|mutins?|tentative de destabilisation|coup attempt|mutiny|junta seizes?)\b/ },
+  { motif: 'couvre-feu ou état d\'urgence', en: 'curfew or state of emergency', re: /\b(couvre.?feu|etat d.?urgence|etat de siege|curfew|state of emergency|martial law|loi martiale)\b/ },
+  { motif: 'violences', en: 'violence', re: /\b(attaques? (?:arm\w+|contre|d.?une?|de la|du|des)|attentats?|explosions?|fusillades?|affrontements?|heurts|violences? (?:politiques?|electorales?|post.?electorales?|intercommunautaires?|communautaires?)|clashes|killings?|gunmen|bombings?|shooting)\b/ },
+  { motif: 'enlèvement', en: 'kidnapping', re: /\b(enlevements? d|enleve[es]? par|kidnapp\w*|rapts? d|abducted|abduction)\b/ },
+  { motif: 'manifestation ou émeute', en: 'protest or riot', re: /\b(manifestations?|manifestants?|marches? de protestation|emeutes?|emeutiers|soulevement|protests?|protesters?|riots?|unrest|demonstrations?|demonstrators?)\b/ },
+  { motif: 'pillages', en: 'looting', re: /\b(pillages?|pilles?|saccag\w*|looting|looted)\b/ },
+  { motif: 'grève', en: 'strike', re: /\b(greves?|grevistes?|preavis de greve|strikes?|walkout)\b/ },
+  { motif: 'blocage d\'axe ou de site', en: 'road or site blockade', re: /\b(blocus|barrages? routiers?|routes? coupees?|axes? bloques?|bloquent|bloque l.?acces|blockades?|roadblocks?|blocked roads?|sit.?in)\b/ },
+  { motif: 'pénurie', en: 'shortage or power cuts', re: /\b(penuries? (?:de|d.?|du)\s*(?:carburant|essence|gasoil|gaz|electricite|eau|pain|farine|riz|vivres)|fuel shortages?|fuel crisis|delestages?|load.?shedding)\b/ },
+  { motif: 'fermeture de frontière', en: 'border closure', re: /\b(fermeture des? frontieres?|frontieres? fermees?|border clos\w*|closes? (?:its |the )?borders?)\b/ },
+  { motif: 'coupure d\'internet', en: 'internet shutdown', re: /\b(coupure d.?internet|internet coupe|restriction des reseaux sociaux|internet shutdown|internet blackout|social media ban)\b/ },
+  { motif: 'arrestations politiques', en: 'political arrests', re: /\b(arrestations? d.?opposants?|opposants? arretes?|arrestation du chef de l.?opposition|crackdown|opposition leaders? arrested)\b/ },
+  { motif: 'tension électorale', en: 'electoral tension', re: /\b(crise post.?electorale|resultats? contestes?|contestation electorale|fraude electorale|post.?election violence|disputed (?:election|vote|results?))\b/ },
+];
+// Ce qui ressemble à un fait de sûreté sans en être un : fin ou suspension du
+// mouvement, sens figuré, appel d'offres, commémoration.
+const IMPACT_SURETE_EXCLUS = /\b(etat d.?urgence leve|fin de la greve|greves? (?:levees?|suspendues?|terminees?)|suspend\w* (?:la |leur |sa )?(?:greve|manifestation)|leve l.?etat d.?urgence|levee de l.?etat d.?urgence|lifts? (?:the )?curfew|manifestations? d.?interet|coup d.?etat (?:constitutionnel|institutionnel|electoral)|constitutional coup|anniversaire|commemor\w*|il y a \d+ ans|years? ago|retro\w*)\b/;
+const CATS_A_RELIRE = ['economique', 'politique'];
+// Seul le TITRE est lu : mesuré le 19/12/2026 sur 2 737 actus économiques et
+// politiques d'octobre à décembre, le résumé ajoutait surtout du bruit (bilans
+// cités en passant, sens figurés).
+function impactSurete(article) {
+  const a = article || {};
+  if (CATS_A_RELIRE.indexOf(a.cat) < 0) return null;
+  const brut = String(a.title || '').replace(/[\u2018\u2019\u02bc]/g, "'");
+  const t = neutraliserSensMarchand(normaliserAccents(brut).toLowerCase());
+  if (IMPACT_SURETE_EXCLUS.test(t)) return null;
+  for (const r of IMPACT_SURETE_REGLES) if (r.re.test(t)) return { motif: r.motif, en: r.en };
+  return null;
 }
 
 // ── Réglages d'alerte du compte (19/12/2026, audit des avis) ──────────────
@@ -1358,6 +1404,7 @@ const API = {
   NIVEAUX_A_VALIDER, trierPourValidation, MOTS_FINANCE_RE, PROFILS_USAGE, correspondProfil,
   PROFILS_COMPTE, profilCompte, vueFluxDuProfil, alerteOuvrePourProfil,
   paysAlerteOk, estMasquePourCompte, RYTHMES_ALERTE, rythmeAlertes,
+  IMPACT_SURETE_REGLES, impactSurete,
   MAX_LIVE_EVENTS_PAR_PAYS,
 };
 
