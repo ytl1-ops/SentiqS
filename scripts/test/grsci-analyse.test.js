@@ -71,7 +71,8 @@ test('recoupement dit tel quel, sans mot de gravité ni niveau', () => {
   assert.match(r.analyserFait(recoupe, [recoupe]).lecture, /recoupé par 2 médias distincts/);
   const seul = fait('Attaque à Djibo', 0);
   const l = r.analyserFait(seul, [seul]).lecture;
-  assert.match(l, /une seule source, à confirmer/);
+  // YORO, 19/12/2026 : plus de « rapporté par une seule source, à confirmer ».
+  assert.doesNotMatch(l, /seule source|à confirmer/);
   assert.doesNotMatch(l, /gravit|critique|niveau|score/i);
 });
 

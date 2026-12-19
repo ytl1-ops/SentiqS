@@ -18,16 +18,21 @@ const { tranche, bac, exposer } = require('./_bac');
 const pdfEntete = () => tranche('    bulletinHeader(titre, dateGenStr, creneauStr, syntheseTxt) {', '    // Bandeau de statistiques cle');
 const pdfCarte = () => tranche('    articleItem(a) {', '    // Grille 2 colonnes');
 
-test('PDF : la couverture est bleu nuit avec un filet or, plus un bandeau gris', () => {
+// 19/12/2026 (YORO : « réaliser le rapport sur un fond blanc modifiable »,
+// « à appliquer dans tous rapports et notes ») : la couverture bleu nuit du
+// 20/10 laisse place à un en-tête sur fond blanc, titre à l'encre, filet or.
+test('PDF : en-tête sur fond blanc avec un filet or, ni bleu nuit ni bandeau gris', () => {
   const t = pdfEntete();
-  assert.match(t, /drawRectangle\(\{x:0, y:H-headH, width:W, height:headH, color:NUIT\}\)/);
+  assert.doesNotMatch(t, /color:NUIT\}/);
   assert.match(t, /color:OR\}\)/);
   assert.doesNotMatch(t, /color:PAPER/);
+  assert.match(t, /color:NAVY\}\); ty -= tsize/);
 });
 
-test('PDF : le logo de l organisation est pose sur une pastille blanche', () => {
+test('PDF : le logo de l organisation est posé directement sur le blanc', () => {
   const t = pdfEntete();
-  assert.match(t, /if \(b\.logo\)[\s\S]*color:rgb\(1,1,1\)\}\)[\s\S]*drawImage\(b\.logo/);
+  assert.match(t, /if \(b\.logo\)[\s\S]*drawImage\(b\.logo/);
+  assert.doesNotMatch(t, /color:rgb\(1,1,1\)\}\)/);
 });
 
 test('PDF : la carte d actu mesure sa hauteur avant de dessiner, image A DROITE du texte', () => {
@@ -46,9 +51,9 @@ test('Word : les titres portent leur couleur dans le texte, pas dans le style pa
   assert.match(top, /children:\[new TextRun\(\{text,bold:true,size:26/);
 });
 
-test('Word : couverture bleu nuit en cellules a largeur fixe (les % ne tiennent pas dans LibreOffice)', () => {
+test('Word : couverture sur fond blanc en cellules a largeur fixe (les % ne tiennent pas dans LibreOffice)', () => {
   const t = tranche("    const NUIT_W='071431'", "    if (syntheseTxtW) {");
-  assert.match(t, /fill:NUIT_W/);
+  assert.doesNotMatch(t, /fill:NUIT_W/);
   assert.match(t, /columnWidths:logoRun\?\[1800,7200\]:\[9000\]/);
   assert.doesNotMatch(t, /PERCENTAGE/);
 });
@@ -59,9 +64,10 @@ test('Word : avec une image, le texte est a gauche et l image a droite, dans une
   assert.match(t, /alignment:AlignmentType\.RIGHT,children:\[new ImageRun/);
 });
 
-test('PowerPoint : couverture bleu nuit, nom ajuste a sa longueur, plus de nom en double', () => {
+test('PowerPoint : couverture sur fond blanc, nom ajuste a sa longueur, plus de nom en double', () => {
   const t = tranche("    const NUIT_P = '071431'", '    // ── Calculs préalables');
-  assert.match(t, /newSlide\(NUIT_P\)/);
+  assert.match(t, /newSlide\('FFFFFF'\)/);
+  assert.doesNotMatch(t, /newSlide\(NUIT_P\)/);
   // 19/12/2026 : le titre du document en grand, réduit à sa boîte s'il est long.
   assert.match(t, /s\.addText\(nomCouv, \{[^}]*fit:'shrink'/);
   assert.doesNotMatch(t, /drawRadarPPTX\(s/);

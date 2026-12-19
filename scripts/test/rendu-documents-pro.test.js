@@ -44,7 +44,7 @@ test('Word et PowerPoint : Arial, pas de police a chasse fixe, pas de drapeau em
 test('aucun document ne parle de « filtre anti-hallucination »', () => {
   const w = entre('async function exportWord(type){', 'exportWord = enDocument(exportWord);');
   assert.doesNotMatch(w, /children\.push\(para\([^)]*anti-hallucination/);
-  assert.doesNotMatch(entre("    s = newSlide(NAVY);\n    s.addText('Méthodologie'", '    // ', ), /anti-hallucination/);
+  assert.doesNotMatch(entre("    s = newSlide('FFFFFF');\n    s.addText('Méthodologie'", '    // ', ), /anti-hallucination/);
 });
 
 test('note de risques : Arial, numéros de section sans pastille, probabilité et impact sans pastille pleine', () => {

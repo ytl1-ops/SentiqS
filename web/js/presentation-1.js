@@ -1097,18 +1097,32 @@ function dateBreve(ms) {
  * est la liste de tous les faits du pays sur la période (le fait compris) :
  * c'est elle qui situe le fait parmi ceux de même nature.
  */
+// Option « sans source » (YORO, 19/12/2026 : « présente l'actu clairement et
+// fait une analyse sans préciser la source (option) ») : ni nom de média, ni
+// extrait cité, ni lien. Une citation devant nommer sa source, l'extrait du
+// média disparaît avec elle : l'actu est présentée par son titre, sa date,
+// son lieu et sa rubrique, puis analysée. Réglée par construire() et
+// construireWord() à partir de donnees.sansSource.
+const RENDU = { sansSource: false };
+function reglerRendu(o) { RENDU.sansSource = !!(o && o.sansSource); return RENDU; }
+function rendu() { return RENDU; }
+// Sans source, le sigle d'agence en tête de titre (« AIP/ », « AIP-Fact-checking/ »)
+// nommerait encore le média : il est retiré.
+function sansMarqueMedia(t) {
+  return RENDU.sansSource ? String(t || '').replace(/^\s*[A-Z][A-Za-z0-9.]{1,15}(?:-[A-Za-z-]{2,25})?\s*\/\s+/, '') : String(t || '');
+}
+
 const FAMILLES_INCIDENT = new Set(['coup', 'enlevement', 'attaque', 'manifestation', 'criminalite', 'accident', 'homicide', 'naturel', 'frontiere']);
 function analyserFait(f, faitsPays) {
   const famille = enjeuxSurete(f);
   const sources = (f.sources && f.sources.length ? f.sources : [f.source]).filter(Boolean);
   const morceaux = [];
-  const recoupe = sources.length > 1
-    ? 'recoupé par ' + sources.length + ' médias distincts'
-    : 'rapporté par une seule source, à confirmer';
+  // « Fait rapporté par une seule source, à confirmer » n'est plus écrit
+  // (YORO, 19/12/2026) : la cotation, sur la ligne du fait, le dit déjà.
   // Pas de mot de gravité : le niveau qu'attribue la veille à un article
   // (« crit » pour « 2 morts par jour sur les routes ») n'est pas une gravité
   // de terrain, et l'écrire ici l'aurait fait passer pour une.
-  morceaux.push('Fait ' + recoupe + '.');
+  if (sources.length > 1) morceaux.push('Fait recoupé par ' + sources.length + ' médias distincts.');
   // La récurrence n'est lue que pour les incidents : « fait politique relevé
   // pour le 13e jour » ne dit rien qu'un lecteur ne sache, la politique fait
   // l'actualité tous les jours.
@@ -1178,7 +1192,7 @@ function casseDePhrase(t, f) {
 }
 const MOTS_COURTS = new Set(['le', 'la', 'les', 'de', 'des', 'du', 'un', 'une', 'et', 'en', 'au', 'aux', 'par', 'pour', 'sur', 'dans', 'son', 'sa', 'ses', 'est', 'ont', 'qui', 'que', 'plus', 'mort', 'tue', 'tués', 'deux', 'onze', 'neuf', 'huit', 'sept', 'six', 'cinq', 'dix', 'the', 'and', 'of', 'in', 'to', 'for', 'on', 'at', 'by', 'with', 'from', 'two', 'dead', 'kill', 'lui', 'eux', 'nos', 'vos', 'leur', 'avec', 'sans', 'sous', 'vers', 'chez', 'face', 'mais', 'ou', 'où', 'ni', 'car', 'il', 'ils', 'elle', 'elles', 'on', 'se', 'ce', 'ces', 'cet', 'à', 'fin', 'an', 'ans', 'jour', 'mois', 'nord', 'sud', 'est', 'zone', 'camp', 'vie', 'loi', 'chef', 'roi', 'état', 'etat', 'pays', 'ville', 'bus', 'feu', 'armé', 'arme', 'bilan', 'aide', 'fête', 'fete', 'rue', 'port', 'or', 'riz', 'eau', 'pain', 'gaz', 'prix', 'taux', 'dette', 'vote', 'élu', 'elu', 'élus', 'elus', 'peur', 'deuil', 'drame', 'choc', 'raid', 'coup', 'tir', 'tirs', 'cas', 'mine', 'mines', 'crue', 'pont', 'voie', 'axe', 'poste', 'case', 'salon', 'match', 'club']);
 function phraseDe(f) {
-  let t = nettoyerTitre(f.titreFr || f.titre).replace(/\s*[.!?…]+\s*$/, '');
+  let t = sansMarqueMedia(nettoyerTitre(f.titreFr || f.titre)).replace(/\s*[.!?…]+\s*$/, '');
   if (enCapitales(t)) t = casseDePhrase(t, f);
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
@@ -1217,13 +1231,13 @@ function rediger(f, nomPays) {
   const quand = dateRedigee(f.publieMs);
   // Pas de « concernant Côte d'Ivoire » : les noms de pays prennent un
   // article variable ; le lieu est donc donné tel quel, après « Lieu : ».
-  const lieu = f.ville ? f.ville + ', ' + nomPays : nomPays;
+  const lieu = [f.ville, nomPays].filter(Boolean).join(', ');
   const rub = RUBRIQUE[f.cat] || 'diverse';
   const contexte = (quand ? 'Fait rapporté le ' + quand + '. ' : '')
-    + 'Lieu : ' + lieu + '. Actualité ' + rub + '. '
+    + (lieu ? 'Lieu : ' + lieu + '. ' : '') + 'Actualité ' + rub + '. '
     + (sources.length > 1
-      ? 'Repris par ' + sources.length + ' médias distincts (' + sources.join(', ') + ') : le fait est recoupé.'
-      : 'Une seule source à ce stade' + (sources[0] ? ' (' + sources[0] + ')' : '') + ' : à confirmer par un second média.');
+      ? 'Repris par ' + sources.length + ' médias distincts' + (RENDU.sansSource ? '' : ' (' + sources.join(', ') + ')') + ' : le fait est recoupé.'
+      : '');
   // Un chapô par média, au plus deux, en français quand la traduction existe.
   const vus = new Set();
   const extraits = [];
@@ -1252,9 +1266,12 @@ function rediger(f, nomPays) {
   }
   const liens = (f.liens && f.liens.length ? f.liens : (f.url ? [{ source: f.source, url: f.url }] : []))
     .filter((l) => l && typeof l.url === 'string' && /^https?:\/\//.test(l.url));
+  if (RENDU.sansSource) {
+    return { titre: phraseDe(f), contexte: contexte.trim(), extraits: [], sansExtrait: '', enjeux: enjeuxSurete(f).texte, sources: [], liens: [], video: null };
+  }
   return {
     titre: phraseDe(f),
-    contexte,
+    contexte: contexte.trim(),
     extraits,
     sansExtrait: extraits.length ? null : 'Les médias n\'en publient que le titre dans leur flux : le détail est à lire dans l\'article (lien ci-dessous).',
     enjeux: enjeuxSurete(f).texte,
@@ -1270,8 +1287,15 @@ function rediger(f, nomPays) {
 const NOTE_REDACTION = 'Faits marquants : textes établis à partir des médias cités, dont les extraits sont reproduits entre guillemets, en courte citation, avec le lien vers l\'article. '
   + 'Le paragraphe qui suit chaque citation situe le fait parmi ceux de même nature relevés dans le pays sur la période ; '
   + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter avant diffusion.';
+// Note de l'option « sans source » : les faits ne citent ni ne nomment les
+// médias, la note ne peut donc pas annoncer d'extraits entre guillemets.
+const NOTE_REDACTION_SANS_SOURCE = 'Faits marquants : faits relevés dans la presse et présentés par la veille, sans citation ni nom de média. '
+  + 'Le paragraphe qui suit chaque fait le situe parmi ceux de même nature relevés dans le pays sur la période ; '
+  + 'implications et points à surveiller sont des repères par type d\'événement, à valider et compléter avant diffusion.';
+function noteRedaction() { return RENDU.sansSource ? NOTE_REDACTION_SANS_SOURCE : NOTE_REDACTION; }
 
 module.exports = {
+  reglerRendu, rendu, noteRedaction, NOTE_REDACTION_SANS_SOURCE, sansMarqueMedia,
   sansMentionsDeFlux, LANGUES_ETRANGERES, phraseDe, choisirMarquants, rediger, enjeuxSurete, analyserFait, SURVEILLER, MARQUANTS_CI, MARQUANTS_PAYS, NOTE_REDACTION, dateRedigee };
 
   });
@@ -1280,7 +1304,7 @@ module.exports = {
 // responsables sûreté ivoiriens, dont il garde la présentation) :
 // « Faits marquants en Côte d'Ivoire » puis « Dynamiques régionales », dans la
 // présentation du modèle d'octobre 2024 (couverture, table des matières,
-// intercalaires, pages thématiques, pays numérotés avec drapeau, MERCI, bandeau
+// pages thématiques, pays numérotés avec drapeau, bandeau
 // de pied).
 //
 // IL NE PORTE PLUS LE NOM NI LE LOGO DU GROUPE. Décision de YORO du 27/10/2026 :
@@ -1569,35 +1593,23 @@ function titrePage(s, num, titre, pays) {
 }
 
 
-function intercalaire(pptx, ctx, titre, image, note) {
-  const s = pptx.addSlide();
-  s.background = { color: 'CDCDCD' };
-  if (image) s.addImage(Object.assign(imageModele(image), { altText: titre, x: 5.2, y: 0.7, w: 3.2, h: 3.2 }));
-  s.addText(titre, { x: 0.5, y: 4.4, w: 12.3, h: 0.9, fontFace: POLICE_TITRE, fontSize: 44, color: '111111', align: 'center', ...(titre.length > 34 ? { fontSize: 32, fit: 'shrink' } : {}) });
-  s.addShape('line', { x: 4.6, y: 5.3, w: 4.1, h: 0, line: { color: '000000', width: 4 } });
-  if (note) s.addText(note, { x: 1.5, y: 5.55, w: 10.3, h: 0.7, fontFace: POLICE, fontSize: 11, italic: true, color: '333333', align: 'center' });
-  pied(s, ctx, ctx.numero());
-}
-
+// Couverture sur fond blanc (YORO, 19/12/2026 : « réaliser le rapport sur un
+// fond blanc modifiable ») : plus de photo pleine page ni de texte ombré,
+// seulement des zones de texte que l'abonné peut retoucher.
 function pageCouverture(pptx, ctx) {
   const s = pptx.addSlide();
-  s.addImage(Object.assign(imageModele('couverture-abidjan.jpg'), { altText: 'Abidjan', x: 0.2, y: 0.1, w: 12.9, h: 6.4 }));
-  s.addText([
-    { text: TITRE_COUVERTURE[0], options: { breakLine: true } }, { text: TITRE_COUVERTURE[1] },
-  ], { x: 2.5, y: 0.25, w: 8.3, h: 1.4, fontFace: POLICE_TITRE, fontSize: 44, color: 'FFFFFF', align: 'center', shadow: { type: 'outer', color: '000000', blur: 6, offset: 2, angle: 45, opacity: 0.6 } });
-  s.addShape('line', { x: 3.5, y: 1.75, w: 6.3, h: 0, line: { color: '000000', width: 3 } });
-  s.addText(ctx.emetteur.identite, { x: 2.5, y: 1.85, w: 8.3, h: 0.55, fontFace: POLICE_TITRE, fontSize: 24, color: 'FFFFFF', align: 'center', shadow: { type: 'outer', color: '000000', blur: 6, offset: 2, angle: 45, opacity: 0.6 } });
+  s.background = { color: 'FFFFFF' };
+  let x = 0.8;
   if (ctx.emetteur.logo) {
-    // Sur une pastille blanche : un logo foncé reste lisible sur la photo.
     const { w, h } = cadreLogo(ctx.emetteur.logoRatio, 1.8, 1.1);
-    s.addShape('rect', { x: 0.45, y: 5.15, w: w + 0.3, h: h + 0.3, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 } });
-    s.addImage(Object.assign(imageLogo(ctx.emetteur), { altText: 'Logo', x: 0.6, y: 5.3, w, h }));
+    s.addImage(Object.assign(imageLogo(ctx.emetteur), { altText: 'Logo', x: 0.8, y: 1.6 + (1.1 - h) / 2, w, h }));
+    x = 0.8 + w + 0.4;
   }
-  s.addText(dateLongue(ctx.jour).toUpperCase(), { x: 8.3, y: 5.55, w: 4.7, h: 0.4, fontFace: POLICE, fontSize: 20, bold: true, color: 'FFFFFF', align: 'right' });
-  s.addText(libellePeriode(ctx.jour, ctx.debut), { x: 6.3, y: 6.0, w: 6.7, h: 0.35, fontFace: POLICE, fontSize: 14, color: 'FFFFFF', align: 'right', shadow: { type: 'outer', color: '000000', blur: 4, offset: 1, angle: 45, opacity: 0.7 } });
-  // Rapport composé dans l'appli : son périmètre sous l'émetteur.
-  if (ctx.libelle) s.addText(ctx.libelle, { x: 2.0, y: 2.45, w: 9.3, h: 0.5, fontFace: POLICE, fontSize: 18, fit: 'shrink', bold: true, color: 'FFFFFF', align: 'center', shadow: { type: 'outer', color: '000000', blur: 6, offset: 2, angle: 45, opacity: 0.7 } });
-  s.addImage(Object.assign(imageModele('afrique.png'), { altText: 'Afrique', x: 10.1, y: 6.75, w: 0.6, h: 0.6 }));
+  s.addText(ctx.emetteur.identite, { x, y: 1.55, w: 12.5 - x, h: 0.45, fontFace: POLICE, fontSize: 16, bold: true, color: LEGERE });
+  s.addText(TITRE_COUVERTURE.join(' '), { x, y: 2.0, w: 12.5 - x, h: 1.0, fontFace: POLICE_TITRE, fontSize: 44, color: VERT, fit: 'shrink' });
+  s.addShape('line', { x, y: 3.1, w: 12.5 - x, h: 0, line: { color: VERT, width: 2 } });
+  if (ctx.libelle) s.addText(ctx.libelle, { x, y: 3.25, w: 12.5 - x, h: 0.5, fontFace: POLICE, fontSize: 20, bold: true, color: TEXTE, fit: 'shrink' });
+  s.addText(libellePeriode(ctx.jour, ctx.debut) + '  ·  ' + dateLongue(ctx.jour), { x, y: ctx.libelle ? 3.8 : 3.3, w: 12.5 - x, h: 0.4, fontFace: POLICE, fontSize: 14, color: LEGERE });
   pied(s, ctx, ctx.numero());
 }
 
@@ -1639,7 +1651,7 @@ function periode(jour) {
 // (une seule langue par document) ; à défaut, la langue d'origine est dite.
 const LANGUE_ORIGINE = { en: 'EN', pt: 'PT', ar: 'AR' };
 function titreDeFait(f) {
-  const titre = nettoyerTitre(f.titreFr || f.titre).toUpperCase();
+  const titre = redaction.sansMarqueMedia(nettoyerTitre(f.titreFr || f.titre)).toUpperCase();
   const marque = !f.titreFr && LANGUE_ORIGINE[f.langue] ? '(' + LANGUE_ORIGINE[f.langue] + ') ' : '';
   return marque + titre;
 }
@@ -1669,9 +1681,13 @@ function faitTexte(f) {
   // Un fait repris par plusieurs médias est un seul fait, recoupé : ses
   // sources sont listées sur la même ligne (faits-p1.js, regrouper).
   const sources = (f.sources && f.sources.length ? f.sources : [f.source]).filter(Boolean);
+  const quand = dateFait(f.publieMs);
+  // Option « sans source » : la ligne du fait garde la date et la cotation.
+  if (redaction.rendu().sansSource) {
+    return { titre: titreDeFait(f), source: quand || '', etiquette: 'Publié : ', quand: '', url: null, cotation: COTATION[f.cotation] || null };
+  }
   const source = sources.length ? sources.join(' · ') : 'Source non précisée';
   const etiquette = sources.length > 1 ? 'Sources : ' : 'Source : ';
-  const quand = dateFait(f.publieMs);
   return { titre: titreDeFait(f), source, etiquette, quand, url: lienSur(f), cotation: COTATION[f.cotation] || null };
 }
 
@@ -1710,7 +1726,7 @@ function ficheTexte(f, faitsPays) {
     titre: marque + r.titre,
     extrait,
     extrait2: e2 ? { source: e2.source, texte: coupe(e2.texte, FICHE_EXTRAIT2_MAX) } : null,
-    sansExtrait: extrait ? null : 'La source n\'en publie que le titre dans son flux : le détail est dans l\'article.',
+    sansExtrait: extrait ? null : (redaction.rendu().sansSource ? r.contexte : 'La source n\'en publie que le titre dans son flux : le détail est dans l\'article.'),
     liens: r.liens.slice(0, 4),
     sources: r.sources,
     t,
@@ -1721,7 +1737,7 @@ function ficheTexte(f, faitsPays) {
 // L'analyse d'une fiche tient en un paragraphe : la lecture, les implications,
 // les points à surveiller.
 function texteAnalyse(a) {
-  return a.lecture + ' ' + a.implications + ' ' + a.surveiller;
+  return [a.lecture, a.implications, a.surveiller].filter(Boolean).join(' ');
 }
 
 // Taille de corps qui fait tenir une fiche dans sa hauteur (pouces).
@@ -1740,8 +1756,12 @@ function tailleFiche(blocs, largeur, hauteur) {
 // le dessin (ficheSlide) et la mise en page (paginerFiches), pour que la
 // taille calculée soit celle qui sera dessinée.
 const LARGE_PHOTO_FICHE = 3.85;
+// Option « sans source » : pas de photo, son crédit nommerait le média.
+function photoDe(f) {
+  return f && f.photo && f.photo.data && !redaction.rendu().sansSource ? f.photo : null;
+}
 function largeurFiche(f) {
-  return f.photo && f.photo.data ? 12.15 - LARGE_PHOTO_FICHE - 0.25 : 12.15;
+  return photoDe(f) ? 12.15 - LARGE_PHOTO_FICHE - 0.25 : 12.15;
 }
 function blocsFiche(c) {
   const ligneSources = c.t.etiquette + c.sources.join(' · ') + (c.t.quand ? ' — ' + c.t.quand : '') + (c.t.cotation ? ' · Cotation : ' + c.t.cotation : '');
@@ -1758,6 +1778,10 @@ const hauteurFiche = (n) => (6.5 - FICHES_Y0 - FICHES_ECART * (n - 1)) / n;
 // Plus petit corps accepté pour mettre deux fiches sur une page : en dessous,
 // une fiche prend la page entière plutôt que d'être illisible projetée.
 const CORPS_MIN_DEUX_FICHES = 11;
+const FICHES_MAX_PAGE = 3;
+// Trois fiches : 10,5 pt au moins (YORO, 19/12/2026, pages réduites au plus
+// juste). Le seuil de deux fiches reste à 11 pt.
+const CORPS_MIN_TROIS_FICHES = 10.5;
 /**
  * Les fiches d'une rubrique ou d'un pays, rangées par page : deux par page
  * quand chacune tient en demi-page à CORPS_MIN_DEUX_FICHES pt au moins, sinon
@@ -1765,12 +1789,16 @@ const CORPS_MIN_DEUX_FICHES = 11;
  * demandé par YORO serait descendu à 9 pt.
  */
 function paginerFiches(liste, faitsPays) {
-  const tient = (f) => tailleFiche(blocsFiche(ficheTexte(f, faitsPays)), largeurFiche(f), hauteurFiche(FAITS_PAR_PAGE)) >= CORPS_MIN_DEUX_FICHES;
+  const tient = (f, n) => tailleFiche(blocsFiche(ficheTexte(f, faitsPays)), largeurFiche(f), hauteurFiche(n)) >= (n >= 3 ? CORPS_MIN_TROIS_FICHES : CORPS_MIN_DEUX_FICHES);
   const pages = [];
   let i = 0;
+  // YORO, 19/12/2026 : « réduire au max le nombre de pages ». Trois fiches
+  // par page quand les trois restent lisibles au même corps minimal, sinon
+  // deux, sinon une.
   while (i < liste.length) {
-    if (i + 1 < liste.length && tient(liste[i]) && tient(liste[i + 1])) { pages.push([liste[i], liste[i + 1]]); i += 2; }
-    else { pages.push([liste[i]]); i += 1; }
+    const n = [FICHES_MAX_PAGE, FAITS_PAR_PAGE].find((k) => i + k <= liste.length && liste.slice(i, i + k).every((f) => tient(f, k))) || 1;
+    pages.push(liste.slice(i, i + n));
+    i += n;
   }
   return pages;
 }
@@ -1782,7 +1810,7 @@ function paginerFiches(liste, faitsPays) {
 // qu'est ce paragraphe.
 function ficheSlide(s, f, x0, y, hauteur, faitsPays) {
   const c = ficheTexte(f, faitsPays);
-  const photo = f.photo && f.photo.data ? f.photo : null;
+  const photo = photoDe(f);
   const LARGE_PHOTO = LARGE_PHOTO_FICHE;
   const largeur = largeurFiche(f);
   const taille = tailleFiche(blocsFiche(c), largeur, hauteur);
@@ -1853,7 +1881,7 @@ function pageMarquant(pptx, ctx, titreNum, titre, f, pays, nomPays, confiance, f
   if (confiance) { s.addText(confiance, { x: 0.7, y, w: 12.0, h: 0.3, fontFace: POLICE, fontSize: 11, italic: true, color: LEGERE }); y += 0.3; }
   const r = redaction.rediger(f, nomPays);
   const a = redaction.analyserFait(f, faitsPays);
-  const photo = f.photo && f.photo.data ? f.photo : null;
+  const photo = photoDe(f);
   const largeurTexte = photo ? 7.45 : 12.0;
   // Un titre de trois lignes chevauchait « Contexte » dans une boîte de 0,75 po
   // (rapport de novembre, Liberia, p. 65) : la boîte suit le nombre de lignes,
@@ -1886,7 +1914,7 @@ function pageMarquant(pptx, ctx, titreNum, titre, f, pays, nomPays, confiance, f
       { text: e.source + ' : ', options: { bold: true, paraSpaceBefore: 6 } },
       { text: '« ' + e.texte + ' »', options: { italic: true, breakLine: true } }));
   } else corps.push({ text: r.sansExtrait, options: { italic: true, color: LEGERE, breakLine: true, paraSpaceBefore: 6 } });
-  corps.push({ text: a.lecture + ' ' + r.enjeux, options: { breakLine: true, paraSpaceBefore: 8 } },
+  corps.push({ text: [a.lecture, r.enjeux].filter(Boolean).join(' '), options: { breakLine: true, paraSpaceBefore: 8 } },
     { text: a.surveiller, options: { breakLine: true, paraSpaceBefore: 4 } });
   corps.push({ text: t.etiquette, options: { bold: true, paraSpaceBefore: 8 } });
   if (r.liens.length) {
@@ -1963,9 +1991,10 @@ function pageSommaire(pptx, ctx, P) {
   const s = pptx.addSlide();
   titrePage(s, '0', '- TABLE DES MATIÈRES');
   const bloc = (x, titre, lignes) => {
-    s.addShape('rect', { x, y: 1.25, w: 6.05, h: 5.2, fill: { color: 'FFFFFF' }, line: { color: TEXTE, width: 0.75 } });
+    const h = ctx.noteSommaire ? 4.3 : 5.2;
+    s.addShape('rect', { x, y: 1.25, w: 6.05, h, fill: { color: 'FFFFFF' }, line: { color: TEXTE, width: 0.75 } });
     s.addText(titre, { x, y: 1.3, w: 6.05, h: 0.4, fontFace: POLICE_TITRE, fontSize: 15, color: VERT, align: 'center' });
-    s.addText(lignes, { x: x + 0.2, y: 1.8, w: 5.65, h: 4.55, fontFace: POLICE, fontSize: 10, color: TEXTE, valign: 'top', paraSpaceAfter: 2, fit: 'shrink' });
+    s.addText(lignes, { x: x + 0.2, y: 1.8, w: 5.65, h: h - 0.65, fontFace: POLICE, fontSize: 10, color: TEXTE, valign: 'top', paraSpaceAfter: 2, fit: 'shrink' });
   };
   const runs = (lignes) => lignes.map((l) => (l.titre ? { text: l.t, options: { bold: true, color: VERT, breakLine: true, paraSpaceBefore: 6 } }
     : l.puce ? { text: l.t, options: { bullet: { code: '2751' }, breakLine: true } }
@@ -1973,15 +2002,10 @@ function pageSommaire(pptx, ctx, P) {
   const [g, d] = cadresSommaire(P);
   bloc(0.5, g.titre, runs(g.lignes));
   bloc(6.8, d.titre, runs(d.lignes));
+  if (ctx.noteSommaire) s.addText(ctx.noteSommaire, { x: 0.5, y: 5.65, w: 12.35, h: 0.85, fontFace: POLICE, fontSize: 10, italic: true, color: LEGERE, valign: 'top', fit: 'shrink' });
   pied(s, ctx, ctx.numero());
 }
 
-function pageMerci(pptx, ctx) {
-  const s = pptx.addSlide();
-  s.background = { color: 'CDCDCD' };
-  s.addText('MERCI', { x: 0.5, y: 2.6, w: 12.3, h: 1.2, fontFace: POLICE_TITRE, fontSize: 60, color: '111111', align: 'center' });
-  pied(s, ctx, ctx.numero());
-}
 
 // Numéros romains des pays : le modèle s'arrête à X, un rapport filtré sur
 // une région d'Afrique en compte plus (Afrique de l'Ouest : seize pays).
@@ -2020,6 +2044,8 @@ function perimetreDe(donnees) {
 // n'apparaissent PAS : le modèle du groupe n'en a pas, et le rapport doit
 // respecter sa présentation (demande du 21/10/2026).
 function construire(PptxGenJS, donnees) {
+  // Avant toute page : le sommaire écrit déjà les titres.
+  redaction.reglerRendu({ sansSource: donnees.sansSource });
   const { jour, emetteur } = donnees;
   const P = perimetreDe(donnees);
   const em = emetteur || lireEmetteur();
@@ -2030,14 +2056,16 @@ function construire(PptxGenJS, donnees) {
   let n = 0;
   const ctx = { jour, emetteur: em, numero: () => ++n, libelle: P.libelle, debut: P.debut || null };
 
+  // Pages d'intercalaire et page MERCI retirées (YORO, 19/12/2026 : « réduire
+  // au max le nombre de pages ») : la note de rédaction et la liste des pays
+  // sans fait passent en bas de la table des matières.
+  const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
+  ctx.noteSommaire = [redaction.noteRedaction(), absents].filter(Boolean).join('\n');
   pageCouverture(pptx, ctx);
   pageSommaire(pptx, ctx, P);
   const plan = planPerimetre(P);
-  let note = redaction.NOTE_REDACTION;
   if (P.principal) {
     const d = P.principal.d;
-    intercalaire(pptx, ctx, P.principal.titre, P.principal.image, note);
-    note = null;
     for (const { rub, marquants, liste } of plan.principal) {
       marquants.forEach((f) => pageMarquant(pptx, ctx, rub.num, '- ' + rub.titre, f, d.cy, d.nom || 'Côte d\'Ivoire', null, d.faits));
       paginerFiches(liste, d.faits).forEach((p) => pageFaits(pptx, ctx, rub.num, '- ' + rub.titre, p, d.cy, null, null, d.faits));
@@ -2046,8 +2074,6 @@ function construire(PptxGenJS, donnees) {
   // Le modèle garde toujours son intercalaire régional ; un rapport composé
   // sur un seul pays n'en a pas.
   if (P.groupe && (P.groupe.pays.length || !P.principal || !P.libelle)) {
-    const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
-    intercalaire(pptx, ctx, P.groupe.titre, P.groupe.image, [note, absents].filter(Boolean).join('\n') || null);
     plan.groupe.forEach(({ d, marquants, liste }, i) => {
       const titre0 = i === 0 ? d.nom + ' : situation ' + periode(jour) : d.nom;
       let k = 0;
@@ -2057,7 +2083,6 @@ function construire(PptxGenJS, donnees) {
       pages.forEach((p) => { pageFaits(pptx, ctx, romain(i + 1), k ? d.nom : titre0, p, d.cy, null, null, d.faits); k++; });
     });
   }
-  pageMerci(pptx, ctx);
   return pptx;
 }
 
@@ -2284,6 +2309,8 @@ const MARGE = 700;
 const UTILE = LARGEUR - 2 * MARGE;
 
 function construireWord(D, donnees) {
+  // Avant toute page : le sommaire écrit déjà les titres.
+  redaction.reglerRendu({ sansSource: donnees.sansSource });
   const { jour, emetteur } = donnees;
   const P = g.perimetreDe(donnees);
   const em = emetteur || g.lireEmetteur();
@@ -2310,8 +2337,8 @@ function construireWord(D, donnees) {
   // Drapeau : un petit tableau de bandes, modifiable comme le reste.
   function drapeau(code) {
     const f = g.DRAPEAUX[code];
-    if (!f) return par(run(''));
-    const cel = (c, o) => new TableCell(Object.assign({ shading: { type: ShadingType.CLEAR, fill: c, color: 'auto' }, borders: CADRE, children: [par(run('', { size: 2 }))] }, o || {}));
+    if (!f) return par(run(''), { keepNext: true });
+    const cel = (c, o) => new TableCell(Object.assign({ shading: { type: ShadingType.CLEAR, fill: c, color: 'auto' }, borders: CADRE, children: [par(run('', { size: 2 }), { keepNext: true })] }, o || {}));
     let lignes;
     if (f.dir === 'bj') {
       lignes = [new TableRow({ height: { value: 300, rule: HeightRule.EXACT }, children: [cel(f.c[0], { rowSpan: 2, width: { size: 480, type: WidthType.DXA } }), cel(f.c[1], { width: { size: 720, type: WidthType.DXA } })] }),
@@ -2331,12 +2358,14 @@ function construireWord(D, donnees) {
     const tableau = new Table({
       width: { size: UTILE, type: WidthType.DXA }, columnWidths: [1000, UTILE - 1000 - 1500, 1500],
       rows: [new TableRow({ children: [
-        cell([par(run(num, { font: g.POLICE_TITRE, size: g.taillePastille(num) * 2 - 4, color: 'FFFFFF' }), { alignment: AlignmentType.CENTER })], 1000, { shading: { type: ShadingType.CLEAR, fill: g.VERT, color: 'auto' } }),
-        cell([par(run(titre, Object.assign({ font: g.POLICE_TITRE, size: 56, color: g.VERT }, /^- /.test(titre) ? { underline: {} } : {})), { indent: { left: 200 } })], UTILE - 1000 - 1500),
+        cell([par(run(num, { font: g.POLICE_TITRE, size: g.taillePastille(num) * 2 - 4, color: 'FFFFFF' }), { alignment: AlignmentType.CENTER, keepNext: true })], 1000, { shading: { type: ShadingType.CLEAR, fill: g.VERT, color: 'auto' } }),
+        cell([par(run(titre, Object.assign({ font: g.POLICE_TITRE, size: 40, color: g.VERT }, /^- /.test(titre) ? { underline: {} } : {})), { indent: { left: 200 }, keepNext: true })], UTILE - 1000 - 1500),
         cell([drapeau(pays)], 1500),
       ] })],
     });
-    return [new Paragraph({ children: [], pageBreakBefore: debutPage(), spacing: { after: 0, before: 0 }, run: { size: 2 } }), tableau, par(run('', { size: 12 }), { border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'A3A3A3', space: 1 } } })];
+    // Document continu sur fond blanc (YORO, 19/12/2026 : « réduire au max le
+    // nombre de pages ») : plus de saut de page avant chaque en-tête.
+    return [new Paragraph({ children: [], keepNext: true, spacing: { after: 0, before: 160 }, run: { size: 2 } }), tableau, par(run('', { size: 12 }), { keepNext: true, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'A3A3A3', space: 1 } } })];
   }
 
   // Une fiche par actu (demande de YORO du 14/11/2026), même contenu que le
@@ -2344,28 +2373,28 @@ function construireWord(D, donnees) {
   // source à droite avec son crédit ; sans photo, le texte prend la largeur.
   function ficheWord(f, derniere, faitsPays) {
     const c = g.ficheTexte(f, faitsPays);
-    const texte = [par(run(c.titre, { bold: true, color: g.VERT, size: 32 }), { spacing: { before: 120, after: 60 } })];
+    const texte = [par(run(c.titre, { bold: true, color: g.VERT, size: 24 }), { spacing: { before: 80, after: 40 } })];
     texte.push(c.extrait
-      ? par([run(c.extrait.source + ' : ' + c.extrait.langue, { bold: true, size: 27 }), run('« ' + c.extrait.texte + ' »', { italics: true, size: 27 })], { spacing: { after: 60 } })
-      : par(run(c.sansExtrait, { italics: true, color: g.LEGERE, size: 27 }), { spacing: { after: 60 } }));
-    if (c.extrait2) texte.push(par([run(c.extrait2.source + ' : ', { bold: true, size: 25 }), run('« ' + c.extrait2.texte + ' »', { italics: true, size: 25 })], { spacing: { after: 60 } }));
+      ? par([run(c.extrait.source + ' : ' + c.extrait.langue, { bold: true, size: 21 }), run('« ' + c.extrait.texte + ' »', { italics: true, size: 21 })], { spacing: { after: 40 } })
+      : par(run(c.sansExtrait, { italics: true, color: g.LEGERE, size: 21 }), { spacing: { after: 40 } }));
+    if (c.extrait2) texte.push(par([run(c.extrait2.source + ' : ', { bold: true, size: 21 }), run('« ' + c.extrait2.texte + ' »', { italics: true, size: 21 })], { spacing: { after: 40 } }));
     // L'analyse après chaque actu (24/11/2026), même texte que le PowerPoint,
     // sans libellé depuis le 25/11/2026 (YORO : « sans indiquer analyse »).
-    texte.push(par(run(g.texteAnalyse(c.analyse), { size: 25 }), { spacing: { before: 80, after: 60 } }));
+    texte.push(par(run(g.texteAnalyse(c.analyse), { size: 21 }), { spacing: { before: 40, after: 40 } }));
     const restants = c.sources.filter((x) => !c.liens.some((l) => l.source === x));
     texte.push(par([
-      run(c.t.etiquette, { bold: true, size: 24 }),
-      ...c.liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 24 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 24, underline: {} })] })]),
-      ...(c.liens.length ? [] : [run(c.t.source, { size: 24 })]),
-      run((restants.length && c.liens.length ? ' · ' + restants.join(' · ') : '') + (c.t.quand ? ' \u2014 ' + c.t.quand : ''), { size: 24 }),
-      ...(c.t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + c.t.cotation, { size: 24, bold: true })] : []),
+      run(c.t.etiquette, { bold: true, size: 19 }),
+      ...c.liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 19 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 19, underline: {} })] })]),
+      ...(c.liens.length ? [] : [run(c.t.source, { size: 19 })]),
+      run((restants.length && c.liens.length ? ' · ' + restants.join(' · ') : '') + (c.t.quand ? ' \u2014 ' + c.t.quand : ''), { size: 19 }),
+      ...(c.t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + c.t.cotation, { size: 19, bold: true })] : []),
     ]));
-    if (c.video) texte.push(par(new ExternalHyperlink({ link: c.video, children: [run('Voir la vidéo de la source', { color: g.VERT, size: 24, underline: {} })] })));
-    const photo = f.photo && f.photo.data ? f.photo : null;
+    if (c.video) texte.push(par(new ExternalHyperlink({ link: c.video, children: [run('Voir la vidéo de la source', { color: g.VERT, size: 19, underline: {} })] })));
+    const photo = f.photo && f.photo.data && !redaction.rendu().sansSource ? f.photo : null;
     const bas = derniere ? AUCUNE : { style: BorderStyle.SINGLE, size: 4, color: 'D1D5DB' };
     const bordures = { top: AUCUNE, left: AUCUNE, right: AUCUNE, bottom: bas };
     const LARGE_PHOTO = 5200;
-    const cellules = [new TableCell({ borders: bordures, width: { size: photo ? UTILE - LARGE_PHOTO : UTILE, type: WidthType.DXA }, margins: { right: 200, bottom: 120 }, children: texte })];
+    const cellules = [new TableCell({ borders: bordures, width: { size: photo ? UTILE - LARGE_PHOTO : UTILE, type: WidthType.DXA }, margins: { right: 200, bottom: 80 }, children: texte })];
     if (photo) {
       // Pixels à 96 ppp : 330 px de large au plus, 190 de haut.
       let w = 330, h = Math.round(330 * photo.h / photo.w);
@@ -2394,25 +2423,25 @@ function construireWord(D, donnees) {
     // Le texte coule sous le titre, sans intertitre (25/11/2026), comme le
     // PowerPoint : contexte, citations, puis ce qui les commente.
     const texte = [
-      par(run(r.titre, { bold: true, color: g.VERT, size: 40, font: g.POLICE_TITRE }), { spacing: { before: 120, after: 60 } }),
-      par(run(r.contexte, { size: 26, color: g.LEGERE }), { spacing: { after: 80 } }),
+      par(run(r.titre, { bold: true, color: g.VERT, size: 28, font: g.POLICE_TITRE }), { spacing: { before: 100, after: 40 } }),
+      par(run(r.contexte, { size: 21, color: g.LEGERE }), { spacing: { after: 40 } }),
       ...(r.extraits.length
-        ? r.extraits.map((e) => par([run(e.source + ' : ', { bold: true, size: 26 }), run('« ' + e.texte + ' »', { italics: true, size: 26 })], { spacing: { after: 60 } }))
-        : [par(run(r.sansExtrait, { italics: true, color: g.LEGERE, size: 26 }))]),
-      par(run(a.lecture + ' ' + r.enjeux, { size: 26 }), { spacing: { before: 120, after: 60 } }),
-      par(run(a.surveiller, { size: 26 })),
+        ? r.extraits.map((e) => par([run(e.source + ' : ', { bold: true, size: 21 }), run('« ' + e.texte + ' »', { italics: true, size: 21 })], { spacing: { after: 40 } }))
+        : [par(run(r.sansExtrait, { italics: true, color: g.LEGERE, size: 21 }))]),
+      par(run([a.lecture, r.enjeux].filter(Boolean).join(' '), { size: 21 }), { spacing: { before: 60, after: 40 } }),
+      par(run(a.surveiller, { size: 21 })),
     ];
     const liens = r.liens.slice(0, 4);
     const restants = r.sources.filter((x) => !liens.some((l) => l.source === x));
     texte.push(par([
-      run(t.etiquette, { bold: true, size: 26 }),
-      ...liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 26 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 26, underline: {} })] })]),
-      ...(liens.length ? [] : [run(t.source, { size: 26 })]),
-      run((restants.length && liens.length ? ' · ' + restants.join(' · ') : '') + (t.quand ? ' \u2014 ' + t.quand : ''), { size: 26 }),
-      ...(t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + t.cotation, { size: 26, bold: true })] : []),
-    ], { spacing: { before: 120 } }));
-    if (r.video) texte.push(par(new ExternalHyperlink({ link: r.video, children: [run('Voir la vidéo de la source', { color: g.VERT, size: 26, underline: {} })] })));
-    const photo = f.photo && f.photo.data ? f.photo : null;
+      run(t.etiquette, { bold: true, size: 21 }),
+      ...liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 21 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 21, underline: {} })] })]),
+      ...(liens.length ? [] : [run(t.source, { size: 21 })]),
+      run((restants.length && liens.length ? ' · ' + restants.join(' · ') : '') + (t.quand ? ' \u2014 ' + t.quand : ''), { size: 21 }),
+      ...(t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + t.cotation, { size: 21, bold: true })] : []),
+    ], { spacing: { before: 60 } }));
+    if (r.video) texte.push(par(new ExternalHyperlink({ link: r.video, children: [run('Voir la vidéo de la source', { color: g.VERT, size: 21, underline: {} })] })));
+    const photo = f.photo && f.photo.data && !redaction.rendu().sansSource ? f.photo : null;
     if (!photo) return texte;
     // Pixels à 96 ppp : 400 px de large au plus, 300 de haut.
     let w = 400, h = Math.round(400 * photo.h / photo.w);
@@ -2435,36 +2464,16 @@ function construireWord(D, donnees) {
 
   const corps = [];
 
-  // — Couverture : photo en fond de page, titre en blanc par-dessus.
-  corps.push(new Paragraph({
-    pageBreakBefore: debutPage(),
-    children: [new ImageRun({
-      data: img('couverture-abidjan.jpg'), transformation: { width: 1272, height: 640 },
-      floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 }, verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 }, behindDocument: true, wrap: { type: TextWrappingType.NONE } },
-    })],
-  }));
-  corps.push(par(run(g.TITRE_COUVERTURE[0], { font: g.POLICE_TITRE, size: 96, color: 'FFFFFF' }), { alignment: AlignmentType.CENTER, spacing: { before: 200 } }));
-  corps.push(par(run(g.TITRE_COUVERTURE[1], { font: g.POLICE_TITRE, size: 96, color: 'FFFFFF' }), { alignment: AlignmentType.CENTER, border: { bottom: { style: BorderStyle.SINGLE, size: 18, color: '000000', space: 6 } } }));
-  corps.push(par(run(em.identite, { font: g.POLICE_TITRE, size: 48, color: 'FFFFFF' }), { alignment: AlignmentType.CENTER, spacing: { before: 120 } }));
-  // Logo de l'émetteur sur une pastille blanche, comme le PowerPoint : un logo
-  // foncé reste lisible sur la photo.
+  // — Couverture sur fond blanc (YORO, 19/12/2026 : « fond blanc modifiable ») :
+  // titre, émetteur, date et période en texte modifiable, sans photo de fond ;
+  // la table des matières suit sur la même page.
+  premiere = false;
+  corps.push(par(run(g.TITRE_COUVERTURE[0] + ' ' + g.TITRE_COUVERTURE[1], { font: g.POLICE_TITRE, size: 56, color: g.VERT }), { alignment: AlignmentType.LEFT, spacing: { before: 0 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: g.VERT, space: 4 } } }));
   const logoPx = (wMax, hMax) => { const w = Math.round(Math.min(wMax, hMax * em.logoRatio)); return { width: w, height: Math.round(w / em.logoRatio) }; };
-  if (em.logo) {
-    const t = logoPx(170, 100);
-    for (let i = 0; i < 6; i++) corps.push(par(run('', { size: 40 })));
-    corps.push(new Table({
-      width: { size: t.width * 15 + 300, type: WidthType.DXA }, columnWidths: [t.width * 15 + 300],
-      rows: [new TableRow({ children: [new TableCell({ borders: SANS_BORDURE, width: { size: t.width * 15 + 300, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: 'FFFFFF', color: 'auto' }, margins: { top: 100, bottom: 100, left: 150, right: 150 },
-        children: [par(new ImageRun({ data: logo(), transformation: t }))] })] })],
-    }));
-    for (let i = 0; i < 1; i++) corps.push(par(run('', { size: 40 })));
-  } else {
-    for (let i = 0; i < 10; i++) corps.push(par(run('', { size: 40 })));
-  }
-  corps.push(par(run(g.dateLongue(jour).toUpperCase(), { bold: true, size: 40, color: 'FFFFFF' }), { alignment: AlignmentType.RIGHT }));
-  corps.push(par(run(g.libellePeriode(jour, P.debut), { size: 28, color: 'FFFFFF' }), { alignment: AlignmentType.RIGHT }));
-  // Rapport composé dans l'appli : son périmètre, sur la couverture aussi.
-  if (P.libelle) corps.push(par(run(P.libelle, { bold: true, size: 30, color: 'FFFFFF' }), { alignment: AlignmentType.RIGHT, spacing: { before: 80 } }));
+  const ligneCouv = [run(em.identite, { font: g.POLICE_TITRE, size: 30, color: g.TEXTE, bold: true }), run('   \u00B7   ' + g.dateLongue(jour), { size: 24, color: g.TEXTE }), run('   \u00B7   ' + g.libellePeriode(jour, P.debut), { size: 22, color: g.LEGERE })];
+  if (em.logo) corps.push(par(new ImageRun({ data: logo(), transformation: logoPx(120, 50) }), { spacing: { before: 120 } }));
+  corps.push(par(ligneCouv, { spacing: { before: 80 } }));
+  if (P.libelle) corps.push(par(run(P.libelle, { bold: true, size: 22, color: g.VERT }), { spacing: { before: 40 } }));
 
   // — Table des matières : deux cadres, comme le modèle.
   corps.push(...entete('0', '- TABLE DES MATIÈRES'));
@@ -2485,38 +2494,21 @@ function construireWord(D, donnees) {
     }));
   }
 
-  // — Intercalaire : bloc gris, carte au centre, titre en police étroite.
-  const intercalaire = (titre, image, note) => {
-    corps.push(new Paragraph({ children: [], pageBreakBefore: debutPage(), spacing: { after: 0 }, run: { size: 2 } }));
-    corps.push(new Table({
-      width: { size: UTILE, type: WidthType.DXA }, columnWidths: [UTILE],
-      rows: [new TableRow({ height: { value: 8200, rule: HeightRule.EXACT }, children: [new TableCell({
-        borders: SANS_BORDURE, width: { size: UTILE, type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER, shading: { type: ShadingType.CLEAR, fill: 'CDCDCD', color: 'auto' },
-        children: [
-          par(new ImageRun({ data: img(image), transformation: { width: 300, height: 300 } }), { alignment: AlignmentType.CENTER }),
-          par(run(titre, { font: g.POLICE_TITRE, size: titre.length > 34 ? 64 : 88, color: '111111' }), { alignment: AlignmentType.CENTER, border: { bottom: { style: BorderStyle.SINGLE, size: 24, color: '000000', space: 8 } } }),
-          ...(note ? note.split('\n').map((x, i) => par(run(x, { italics: true, size: 22, color: '333333' }), { alignment: AlignmentType.CENTER, spacing: { before: i ? 120 : 240 } })) : []),
-        ],
-      })] })],
-    }));
-  };
+  // Plus de page ni d'intertitre intercalaire (19/12/2026, pages réduites) :
+  // la note de rédaction et les pays sans fait suivent la table des matières,
+  // comme dans le PowerPoint.
   const plan = g.planPerimetre(P);
-  let note = redaction.NOTE_REDACTION;
+  const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
+  [redaction.noteRedaction(), absents].filter(Boolean).forEach((x) => corps.push(par(run(x, { italics: true, size: 18, color: g.LEGERE }), { spacing: { before: 60, after: 40 } })));
   // — Pays principal (la Côte d'Ivoire dans le modèle) : rubriques, faits
   // rédigés d'abord, puis les fiches.
   if (P.principal) {
     const d = P.principal.d;
-    intercalaire(P.principal.titre, P.principal.image, note);
-    note = null;
     for (const { rub, marquants, liste } of plan.principal) {
-      marquants.forEach((f) => {
-        corps.push(...entete(rub.num, '- ' + rub.titre, d.cy));
-        corps.push(...faitMarquant(f, d.nom || 'Côte d\'Ivoire', d.faits));
-      });
-      g.paginerFiches(liste, d.faits).forEach((p) => {
-        corps.push(...entete(rub.num, '- ' + rub.titre, d.cy));
-        corps.push(...lignesFaits(p, d.faits));
-      });
+      if (!marquants.length && !liste.length) continue;
+      corps.push(...entete(rub.num, '- ' + rub.titre, d.cy));
+      marquants.forEach((f) => corps.push(...faitMarquant(f, d.nom || 'Côte d\'Ivoire', d.faits)));
+      if (liste.length) corps.push(...lignesFaits(liste, d.faits));
     }
   }
 
@@ -2525,36 +2517,16 @@ function construireWord(D, donnees) {
   // Le modèle garde toujours son intercalaire régional ; un rapport composé
   // sur un seul pays n'en a pas.
   if (P.groupe && (P.groupe.pays.length || !P.principal || !P.libelle)) {
-    const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
-    intercalaire(P.groupe.titre, P.groupe.image, [note, absents].filter(Boolean).join('\n') || null);
     plan.groupe.forEach(({ d, marquants, liste }, i) => {
       const titre0 = i === 0 ? d.nom + ' : situation ' + g.periode(jour) : d.nom;
-      let k = 0;
-      marquants.forEach((f) => {
-        corps.push(...entete(g.romain(i + 1), k ? d.nom : titre0, d.cy));
-        k++;
-        corps.push(...faitMarquant(f, d.nom, d.faits));
-      });
-      const pages = g.paginerFiches(liste, d.faits);
-      if (!pages.length && !k) pages.push([]);
-      pages.forEach((p) => {
-        corps.push(...entete(g.romain(i + 1), k ? d.nom : titre0, d.cy));
-        k++;
-        if (p.length) corps.push(...lignesFaits(p, d.faits));
-        else corps.push(par(run('Aucun fait marquant relevé sur la période.', { italics: true, color: g.LEGERE }), { spacing: { before: 160 } }));
-      });
+      corps.push(...entete(g.romain(i + 1), titre0, d.cy));
+      marquants.forEach((f) => corps.push(...faitMarquant(f, d.nom, d.faits)));
+      if (liste.length) corps.push(...lignesFaits(liste, d.faits));
+      else if (!marquants.length) corps.push(par(run('Aucun fait marquant relevé sur la période.', { italics: true, color: g.LEGERE, size: 20 }), { spacing: { before: 80 } }));
     });
   }
 
-  // — Dernière page, comme le modèle.
-  corps.push(new Paragraph({ children: [], pageBreakBefore: debutPage(), spacing: { after: 0 }, run: { size: 2 } }));
-  corps.push(new Table({
-    width: { size: UTILE, type: WidthType.DXA }, columnWidths: [UTILE],
-    rows: [new TableRow({ height: { value: 8200, rule: HeightRule.EXACT }, children: [new TableCell({
-      borders: SANS_BORDURE, width: { size: UTILE, type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER, shading: { type: ShadingType.CLEAR, fill: 'CDCDCD', color: 'auto' },
-      children: [par(run('MERCI', { font: g.POLICE_TITRE, size: 120, color: '111111' }), { alignment: AlignmentType.CENTER })],
-    })] })],
-  }));
+  // Plus de page « MERCI » (19/12/2026) : une page de moins.
 
   // Pied de page : logo et identité de l'émetteur encadrée, date et numéro —
   // comme le modèle, sans le nom ni le logo du groupe (27/10/2026).

@@ -138,9 +138,11 @@ test('une identité d\'envoi choisie signe la couverture et le pied de page', ()
 test('la note a la présentation des rapports habituels', () => {
   const note = NR.construire(NR.filtrer(FAITS, CRIT), { maintenantMs: NOW, debutMs: CRIT.debutMs, finMs: NOW });
   const h = NR.html(note);
-  // Couverture bleu nuit à filet or, titre du document, chiffres clés à
-  // l'encre (19/12/2026 : plus une couleur par chiffre), sections numérotées.
-  assert.ok(/\.couv\{background:#071431[^}]*border-bottom:3px solid #E6BA6E/.test(h));
+  // Couverture sur fond blanc à filet or (YORO, 19/12/2026 : « fond blanc
+  // modifiable », pour tous les rapports et notes), titre du document,
+  // chiffres clés à l'encre, sections numérotées.
+  assert.ok(/\.couv\{background:#fff[^}]*border-bottom:3px solid #E6BA6E/.test(h));
+  assert.ok(!/background:#071431/.test(h));
   assert.ok(h.includes('<p class="titdoc">Note de risques sûreté</p>'));
   assert.strictEqual((h.match(/<div class="kpi">(<div><b>\d+<\/b><span>[^<]+<\/span><\/div>){4}<\/div>/g) || []).length, 1);
   assert.ok(!/<b style="color:#[0-9A-F]{6}">\d+<\/b>/.test(h));

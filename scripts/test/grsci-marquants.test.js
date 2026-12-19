@@ -71,7 +71,7 @@ test('le texte rédigé : contexte, chapôs cités et attribués, enjeux, source
   assert.deepStrictEqual(t.extraits.map((e) => e.source), ['Koaci', 'RFI']);
   assert.match(t.enjeux, /Menace armée/);
   const seul = r.rediger(F('Braquage sur l’axe Abidjan-Yamoussoukro'), "Côte d'Ivoire");
-  assert.match(seul.contexte, /Une seule source à ce stade \(Koaci\)/);
+  assert.doesNotMatch(seul.contexte, /seule source|à confirmer/, 'YORO, 19/12/2026');
   assert.ok(seul.sansExtrait && !seul.extraits.length, 'sans chapô, le texte le dit');
   assert.match(seul.enjeux, /Criminalité/);
 });
@@ -190,4 +190,24 @@ test('un logo de site n’est jamais pris pour la photo du fait', () => {
   assert.ok(!ressembleLogo('https://exemple.com/uploads/2026/10/IMG_1234.jpg', { type: 'jpg', w: 1200, h: 800 }));
   assert.ok(!ressembleLogo('https://exemple.com/uploads/2026/10/scene.png', { type: 'png', w: 1200, h: 675 }));
   assert.ok(!ressembleLogo('https://exemple.com/uploads/catalogue-2026.jpg'), '« logo » au milieu d’un mot ne compte pas');
+});
+
+test('option sans source : ni nom de média, ni extrait cité, ni lien ; l\'actu reste présentée et analysée', () => {
+  const R = require('../lib/rapport-grsci');
+  const f = F('Attaque contre un poste de gendarmerie près de Tougbo', 'crit', {
+    ville: 'Tougbo', sources: ['Koaci', 'AIP'], url: 'https://koaci.com/x',
+    extraits: [{ source: 'Koaci', resume: 'Des hommes armés ont ouvert le feu sur un poste avancé.' }],
+  });
+  r.reglerRendu({ sansSource: true });
+  try {
+    const t = r.rediger(f, "Côte d'Ivoire");
+    assert.match(t.contexte, /Lieu : Tougbo, Côte d'Ivoire/);
+    assert.match(t.contexte, /recoupé/);
+    assert.doesNotMatch(t.contexte, /Koaci|AIP/);
+    assert.deepStrictEqual([t.extraits.length, t.liens.length, t.sources.length, t.video], [0, 0, 0, null]);
+    const ft = R.faitTexte(f);
+    assert.doesNotMatch(ft.source + ft.etiquette, /Koaci|AIP|Source/);
+    assert.match(r.noteRedaction(), /sans citation ni nom de média/);
+  } finally { r.reglerRendu({ sansSource: false }); }
+  assert.match(r.rediger(f, "Côte d'Ivoire").contexte, /Koaci/, 'retour au rendu avec sources');
 });
