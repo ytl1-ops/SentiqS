@@ -3668,7 +3668,7 @@ html.force-mobile .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-in
    ni photo, ni drapeau emoji, ni clignotement ; une barre fine pour le temps
    qui reste, arrêtée tant qu'on lit. */
 #toastContainer{width:min(380px,calc(100vw - 28px))}
-.alerte-pop{position:relative;overflow:hidden;pointer-events:auto;cursor:pointer;width:100%;box-sizing:border-box;
+.alerte-pop{position:relative;overflow:hidden;pointer-events:auto;cursor:pointer;width:100%;box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;
   background:var(--w);color:var(--t);border:1px solid var(--bd);border-left:4px solid var(--ap-col,var(--gr)) !important;
   border-radius:10px;box-shadow:var(--fenetre-ombre);padding:10px 12px 12px;font-family:var(--font-body);
   opacity:0;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease}
@@ -15690,6 +15690,78 @@ function dismissToastManual(id) {
   try { localStorage.setItem('sentinel_toast_suppress_until', Date.now() + 30*60*1000); } catch(_) {}
   dismissToast(id);
 }
+
+// ── FERMER UNE ALERTE D'UN GLISSEMENT — 19/12/2026 ──────────────────────────
+// YORO : « Ferme les alertes en glissant vers la gauche ou vers le haut. »
+// Vaut pour toutes les cartes du conteneur (FLASH, ALERTE, carte groupée,
+// offre de notifications, confirmations brèves). Ne ferme que la carte
+// glissée : la croix garde sa règle (file vidée, pause de 30 min). Un
+// glissement court, vers la droite ou vers le bas ne ferme rien, et le clic
+// qui suit un glissement n'ouvre pas l'alerte.
+function sensGlissementAlerte(dx, dy, largeur) {
+  const seuilX = Math.min(80, Math.max(60, (largeur || 320) * 0.22));
+  if (-dy >= 40 && -dy >= Math.abs(dx)) return 'haut';
+  if (-dx >= seuilX && -dx > Math.abs(dy)) return 'gauche';
+  return null;
+}
+function initGlisserAlertes() {
+  const zone = document.getElementById('toastContainer');
+  if (!zone) { document.addEventListener('DOMContentLoaded', initGlisserAlertes, { once: true }); return; }
+  if (zone.dataset.glisser) return;
+  zone.dataset.glisser = '1';
+  const reduit = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } };
+  let carte = null, x0 = 0, y0 = 0, id = null, axe = null;
+  const remettre = (c) => { c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; };
+  function fermer(c, sens) {
+    const fin = () => {
+      if (/^toast_/.test(c.id)) { remettre(c); c.style.visibility = 'hidden'; dismissToast(c.id); return; }
+      const plusTard = c.id === 'notifOffre' && c.querySelector('.ap-btn:not(.ap-btn-oui)');
+      if (plusTard) { plusTard.click(); return; }
+      c.remove();
+    };
+    if (reduit()) { fin(); return; }
+    c.style.transition = 'transform .18s ease, opacity .18s ease';
+    c.style.transform = sens === 'haut' ? 'translateY(-120%)' : 'translateX(-120%)';
+    c.style.opacity = '0';
+    setTimeout(fin, 180);
+  }
+  zone.addEventListener('pointerdown', (ev) => {
+    const c = ev.target.closest && ev.target.closest('.alerte-pop');
+    if (!c || ev.button > 0 || ev.target.closest('button, a, input')) return;
+    carte = c; x0 = ev.clientX; y0 = ev.clientY; id = ev.pointerId; axe = null;
+  });
+  zone.addEventListener('pointermove', (ev) => {
+    if (!carte || ev.pointerId !== id) return;
+    const dx = ev.clientX - x0, dy = ev.clientY - y0;
+    if (!axe) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      axe = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      try { carte.setPointerCapture(id); } catch (_) {}
+    }
+    carte.style.transition = 'none';
+    // La carte suit le doigt dans les deux sens qui ferment, résiste dans les autres.
+    const v = axe === 'x' ? (dx < 0 ? dx : dx / 6) : (dy < 0 ? dy : dy / 6);
+    carte.style.transform = axe === 'x' ? 'translateX(' + v + 'px)' : 'translateY(' + v + 'px)';
+    carte.style.opacity = String(Math.max(0.35, 1 - Math.abs(Math.min(0, v)) / 240));
+  });
+  const relacher = (ev) => {
+    if (!carte || ev.pointerId !== id) return;
+    const c = carte; carte = null;
+    if (!axe) return;
+    c.dataset.glisse = '1';
+    setTimeout(() => { delete c.dataset.glisse; }, 400);
+    const sens = ev.type === 'pointerup' ? sensGlissementAlerte(ev.clientX - x0, ev.clientY - y0, c.offsetWidth) : null;
+    if (sens) fermer(c, sens);
+    else { c.style.transition = 'transform .18s ease, opacity .18s ease'; c.style.transform = ''; c.style.opacity = ''; setTimeout(() => { if (c.isConnected) c.style.transition = ''; }, 200); }
+  };
+  zone.addEventListener('pointerup', relacher);
+  zone.addEventListener('pointercancel', relacher);
+  zone.addEventListener('click', (ev) => {
+    const c = ev.target.closest && ev.target.closest('.alerte-pop');
+    if (c && c.dataset.glisse) { ev.stopPropagation(); ev.preventDefault(); }
+  }, true);
+}
+initGlisserAlertes();
 
 // ── FENÊTRES : un seul comportement pour toutes — 15/11/2026 ─────────────────
 // Voir CLAUDE.md, « Fenêtres et notifications ». L'assistant et l'accès rapide
