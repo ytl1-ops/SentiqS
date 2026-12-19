@@ -49,7 +49,22 @@ const SITE_CANONIQUE = 'https://sentiqs-235ce.web.app/';
  * (« sécurité Mali aujourd'hui »). Les bulletins datés restent hors index —
  * des milliers de pages quasi identiques, périmées le lendemain.
  */
-function teteSeo({ titre, description, chemin, indexable }) {
+// Données structurées d'une page indexable (19/12/2026) : la page et son fil
+// d'Ariane (Accueil › Bulletins › pays), pour que Google affiche le chemin
+// plutôt que l'adresse brute. Rien d'autre : pas de date ni d'auteur inventés.
+function donneesStructurees({ titre, description, chemin, pays }) {
+  const fil = [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_CANONIQUE },
+    { '@type': 'ListItem', position: 2, name: 'Bulletins', item: SITE_CANONIQUE + 'bulletins/index.html' }];
+  if (pays) fil.push({ '@type': 'ListItem', position: 3, name: pays, item: SITE_CANONIQUE + chemin });
+  const page = { '@type': 'WebPage', name: titre, description, url: SITE_CANONIQUE + chemin, inLanguage: 'fr',
+    isPartOf: { '@type': 'WebSite', name: 'SentiqS', url: SITE_CANONIQUE } };
+  if (pays) page.about = { '@type': 'Country', name: pays };
+  const graphe = { '@context': 'https://schema.org', '@graph': [page, { '@type': 'BreadcrumbList', itemListElement: fil }] };
+  // Un « </script> » dans un nom de pays fermerait le bloc.
+  return '<script type="application/ld+json">' + JSON.stringify(graphe).replace(/</g, '\\u003c') + '</script>';
+}
+
+function teteSeo({ titre, description, chemin, indexable, pays }) {
   return '<meta name="robots" content="' + (indexable ? 'index, follow, max-snippet:-1' : 'noindex, follow') + '">'
     + '<meta name="description" content="' + esc(description) + '">'
     + (indexable ? '<link rel="canonical" href="' + SITE_CANONIQUE + chemin + '">'
@@ -57,7 +72,8 @@ function teteSeo({ titre, description, chemin, indexable }) {
       + '<meta property="og:title" content="' + esc(titre) + '"><meta property="og:description" content="' + esc(description) + '">'
       + '<meta property="og:url" content="' + SITE_CANONIQUE + chemin + '">'
       + '<meta property="og:image" content="' + SITE_CANONIQUE + 'assets/partage-fr.png"><meta property="og:locale" content="fr_FR">'
-      + '<meta name="twitter:card" content="summary_large_image">' : '')
+      + '<meta name="twitter:card" content="summary_large_image">'
+      + donneesStructurees({ titre, description, chemin, pays }) : '')
     + '<script src="' + '../'.repeat(chemin.split('/').length - 1) + 'js/domaine-canonique.js"></script>';
 }
 const HEURE_BULLETIN_UTC = 6;
@@ -299,9 +315,10 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
   return '<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1">'
     + teteSeo({ titre: d.nom + ' — bulletin sécurité et sûreté du ' + dateFr(jour) + ' | SentiqS',
-      description: 'Situation sécuritaire : ' + d.nom + ' au ' + dateFr(jour) + '. Niveau d\'alerte ' + d.libelle + ', '
-        + (d.faitsNotables || 0) + ' fait(s) notable(s) sur 36 heures, cotés et sourcés. Bulletin quotidien de veille sûreté SentiqS.',
-      chemin: 'bulletins/' + d.cy + '/' + (dernier ? 'dernier' : jour) + '.html', indexable: dernier })
+      // Moins de 160 caractères (19/12/2026) : Google coupe au-delà.
+      description: d.nom + ' au ' + dateFr(jour) + ' : niveau d\'alerte ' + d.libelle + ', '
+        + (d.faitsNotables || 0) + ' fait(s) notable(s) sur 36 h, cotés et sourcés. Bulletin quotidien SentiqS.',
+      chemin: 'bulletins/' + d.cy + '/' + (dernier ? 'dernier' : jour) + '.html', indexable: dernier, pays: d.nom })
     + '<title>' + esc(d.nom) + ' — bulletin sécurité et sûreté du ' + esc(dateFr(jour)) + ' | SentiqS</title><style>'
     + ':root{color-scheme:light}body{margin:0;background:#F7F5F2;color:#1F2937;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}'
     + 'main{max-width:760px;margin:0 auto;padding:24px 16px 40px;background:#fff}'
@@ -405,7 +422,7 @@ function rendreIndex(index) {
   return '<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1">'
     + teteSeo({ titre: 'Bulletins sécurité et sûreté des 54 pays d\'Afrique | SentiqS',
-      description: 'Le bulletin quotidien de veille sûreté de chacun des 54 pays d\'Afrique : niveau d\'alerte, faits des 36 dernières heures cotés et sourcés, liens vers les conseils officiels aux voyageurs.',
+      description: 'Le bulletin quotidien de veille sûreté des 54 pays d\'Afrique : niveau d\'alerte, faits des 36 dernières heures cotés et sourcés, conseils aux voyageurs.',
       chemin: 'bulletins/index.html', indexable: true })
     + '<title>Bulletins sécurité et sûreté — 54 pays d\'Afrique</title><style>'
     + ':root{color-scheme:light}body{margin:0;background:#F7F5F2;color:#1F2937;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}'

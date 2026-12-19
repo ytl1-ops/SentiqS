@@ -5,8 +5,8 @@ name: Aperçu de la version de travail
 # (https://<projet>.web.app) n'est PAS touché : seul un push sur main le publie.
 on:
   push:
-    branches: [claude/sources-ouvertes, claude/rapports-neutres]
-    paths: ['web/**', '.github/workflows/apercu-branche.yml']
+    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie]
+    paths: ['web/**', 'firebase.json', '.github/workflows/apercu-branche.yml']
 
 permissions:
   contents: read
@@ -40,8 +40,17 @@ jobs:
           # Un canal par branche : deux chantiers en parallèle ne s'écrasent pas.
           canal=apercu
           if [ "$GITHUB_REF_NAME" = "claude/rapports-neutres" ]; then canal=rapports; fi
+          if [ "$GITHUB_REF_NAME" = "claude/seo-securite-anticopie" ]; then canal=securite; fi
           npx -y firebase-tools@15.34.0 hosting:channel:deploy "$canal" \
             --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json"
           url=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const x=r.result||{};const v=Object.values(x)[0]||{};console.log(v.url||'')" "$RUNNER_TEMP/apercu.json")
           echo "Aperçu : $url"
           echo "### Aperçu de la version de travail : $url/SentiqS_Web.html" >> "$GITHUB_STEP_SUMMARY"
+          # En-têtes de sécurité réellement servis (19/12/2026) : l'appli, l'accueil,
+          # et la page interne de connexion Firebase, qui doit rester sans
+          # interdiction de cadre.
+          for chemin in /SentiqS_Web.html / /robots.txt /__/auth/handler; do
+            echo "--- $chemin"
+            curl -sSI "$url$chemin" | grep -iE '^(HTTP|x-content-type|referrer-policy|x-frame|content-security|permissions-policy|x-robots|strict-transport)' || true
+          done | tee "$RUNNER_TEMP/entetes.txt"
+          { echo '```'; cat "$RUNNER_TEMP/entetes.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -59,14 +59,16 @@ function nombreSources(html) {
 const TEXTES = (n) => ({
   fr: {
     titre: 'SentiqS — Veille sûreté et risque pays sur les 54 pays d\'Afrique',
-    description: 'Veille sûreté en temps réel sur les 54 pays d\'Afrique : niveau d\'alerte par pays, faits cotés et recoupés, bulletin quotidien et rapports Word, PDF, PowerPoint. ' + n + ' sources suivies, essai gratuit 72 h.',
+    // Titres sous 70 caractères et descriptions sous 160 (19/12/2026) : Google
+    // coupe au-delà, et la fin coupée était justement l'essai gratuit.
+    description: 'Veille sûreté en temps réel sur les 54 pays d\'Afrique : niveau d\'alerte par pays, faits cotés et recoupés, bulletin quotidien. ' + n + ' sources, essai gratuit 72 h.',
     partage: 'Niveaux d\'alerte, faits cotés et recoupés, bulletin quotidien : la veille sûreté des responsables qui opèrent en Afrique.',
     alt: 'SentiqS — veille sûreté sur les 54 pays d\'Afrique',
     locale: 'fr_FR', autre: 'en_GB', adresse: SITE + '/', image: SITE + '/assets/partage-fr.png',
   },
   en: {
-    titre: 'SentiqS — Security and country-risk monitoring for all 54 African countries',
-    description: 'Real-time security monitoring across all 54 African countries: alert level per country, rated and cross-checked facts, a daily bulletin and Word, PDF, PowerPoint reports. ' + n + ' sources, 72-hour free trial.',
+    titre: 'SentiqS — Security and country-risk monitoring across Africa',
+    description: 'Real-time security monitoring for all 54 African countries: alert level per country, rated and cross-checked facts, daily bulletin. ' + n + ' sources, 72-hour free trial.',
     partage: 'Alert levels, rated and cross-checked facts, a daily bulletin: security monitoring for managers operating in Africa.',
     alt: 'SentiqS — security monitoring across all 54 African countries',
     locale: 'en_GB', autre: 'fr_FR', adresse: SITE + '/en.html', image: SITE + '/assets/partage-en.png',

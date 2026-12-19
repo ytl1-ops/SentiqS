@@ -2,7 +2,9 @@
 
 Veille de sûreté sur les **54 pays d'Afrique**, à destination de
 professionnels de la sûreté. Le produit est une page web unique, servie par
-Production (Firebase Hosting) : <https://sentiqs-235ce.web.app/SentiqS_Web.html> (le dépôt est privé : GitHub Pages ne sert plus rien)
+Production (Firebase Hosting) : <https://sentiqs-235ce.web.app/SentiqS_Web.html>, avec une copie de secours sur GitHub Pages.
+
+**Licence : propriétaire, tous droits réservés** (voir [`LICENSE`](LICENSE)). Ce dépôt est visible, mais il n'est pas open source : toute copie ou réutilisation du code est interdite sans accord écrit.
 
 ## Ce qu'il fait
 
