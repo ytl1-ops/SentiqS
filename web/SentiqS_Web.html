@@ -23690,7 +23690,9 @@ function afficherIntroVideo(pleinEcran) {
 function afficherEcranConnexion() {
   document.getElementById('authOverlay').classList.remove('hidden');
   document.getElementById('userWrap').style.display='none';
-  afficherIntroVideo();
+  // Venu d'une alerte sans session valide : la connexion tout de suite, sans
+  // animation devant ; l'actu s'ouvre une fois connecté (?actu= est gardé).
+  if (!_ouvertureDepuisAlerte()) afficherIntroVideo();
   showLoginForm();
 }
 

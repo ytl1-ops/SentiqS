@@ -53,6 +53,8 @@ test('checkAuth garde la session selon cette règle, et sans animation quand on 
   // Le lanceur précoce de l'animation s'écarte aussi devant ?actu= / ?vue=.
   const precoce = tranche('if (location.hash || window.SENTIQ_HORS_LIGNE', 'SentiqIntro.lancer({ overlay: ov');
   assert.match(precoce, /\(actu\|vue\)=/);
+  // Sans session valide non plus : la connexion directement.
+  assert.match(tranche('function afficherEcranConnexion()', 'showLoginForm();'), /if \(!_ouvertureDepuisAlerte\(\)\) afficherIntroVideo\(\)/);
 });
 
 function bacLien(search, ALL) {
