@@ -1,0 +1,120 @@
+[33m[1m⚠  emulators:[22m[39m You are not currently authenticated so some features may not work correctly. Please run [1mfirebase login[22m to authenticate the CLI.
+[36m[1mi  emulators:[22m[39m Starting emulators: firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-sentiqs", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.19.8.jar...
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode scripts/verifier-regles-firestore.js[22m
+ok   essai en cours lit le cache
+ok   essai échu (6 j) ne lit pas
+ok   essai de 3 j (dans la marge du jour) lit
+ok   forfait payant lit
+ok   accès prolongé par l admin lit
+ok   accès coupé par l admin ne lit pas
+ok   profil ancien sans date ni essai ne lit pas
+ok   profil ancien sans date, essai en cours, lit
+ok   suspendu ne lit pas
+ok   admin lit
+ok   sans compte ne lit pas
+ok   suspendu ne supprime pas son profil
+ok   actif supprime son profil
+ok   config lue par un compte
+ok   config non écrite par un client
+ok   config écrite par l admin
+ok   client ne se passe pas au forfait pro
+ok   traduction du job lue par un compte
+ok   traduction non lue sans accès en cours
+ok   traduction jamais écrite par un navigateur
+ok   traduction du job jamais réécrite par un navigateur
+ok   demande déposée par un compte actif
+ok   demande non relue par un navigateur
+ok   demande non réécrite
+ok   demande refusée à un suspendu
+ok   demande refusée sous la clé d un autre texte
+ok   demande refusée au nom d un autre
+ok   demande refusée avec une traduction jointe
+ok   profil sans date de création refusé
+ok   profil sans essai refusé
+ok   essai daté de 2099 refusé
+ok   essai au nom d une autre adresse refusé
+ok   essai du jour créé
+ok   profil daté de 2099 refusé
+ok   profil à la date de son essai créé
+ok   nouveau profil lit le cache
+ok   essai non réécrit
+ok   essai non effacé par son titulaire
+ok   profil supprimé puis recréé à neuf refusé
+ok   profil recréé à la date de l essai accepté
+ok   … et son essai reste échu
+ok   profil ancien ne se date pas de 2099
+ok   connexion normale journalisée
+ok   connexion de 900 Ko refusée
+ok   connexion avec champ en trop refusée
+ok   agent : demande d un compte actif
+ok   agent : demande non relue ni réécrite
+ok   agent : sixième demande du jour acceptée (plafond relevé)
+ok   agent : centième demande du jour acceptée
+ok   agent : cent unième demande du jour refusée
+ok   agent : cache lu par un compte actif
+ok   agent : cache refusé sans accès en cours
+ok   agent : cache jamais écrit par un navigateur
+ok   agent : demande d un autre jour refusée
+ok   agent : demande au nom d un autre refusée
+ok   agent : demande avec champ en trop refusée
+ok   agent : demande refusée sans accès en cours
+ok   agent : réponse lue par son auteur
+ok   agent : réponse d un autre non lue
+ok   agent : actu insérée jamais écrite par un navigateur
+ok   agent : agenda jamais écrit par un navigateur
+ok   agent : quarantaine non lue par un client
+ok   agent : client ne tranche pas la quarantaine
+ok   agent : admin ne modifie pas le contenu trouvé
+ok   agent : admin tranche en son nom
+ok   agent : rapport lu par l admin seul
+ok   contact : message sans compte accepté
+ok   contact : emplacement déjà pris refusé
+ok   contact : 41e message sans compte refusé
+ok   contact : clé qui ne suit pas le contenu refusée
+ok   contact : message d un compte accepté
+ok   contact : quatrième message d un compte refusé
+ok   contact : message au nom d un autre compte refusé
+ok   contact : statut déjà traité refusé
+ok   contact : champ en trop refusé
+ok   contact : adresse invalide refusée
+ok   contact : objet hors liste refusé
+ok   contact : message relu par son auteur refusé
+ok   contact : message lu sans compte refusé
+ok   contact : admin lit
+ok   contact : client ne change pas le statut
+ok   contact : admin ne réécrit pas le message
+ok   contact : admin traite en son nom
+ok   contact : client ne supprime pas
+ok   main courante : admin inscrit
+ok   main courante : admin lit
+ok   main courante : client n inscrit pas
+ok   main courante : client ne lit pas
+ok   main courante : inscription au nom d un autre refusée
+ok   main courante : note trop courte refusée
+ok   main courante : pays mal formé refusé
+ok   main courante : champ en trop refusé
+ok   main courante : admin ne réécrit pas
+ok   main courante : admin n efface pas
+ok   agenda : forfait payant active la synchronisation
+ok   agenda : titulaire relit son abonnement
+ok   agenda : un autre compte ne lit pas le lien
+ok   agenda : essai gratuit n active pas
+ok   agenda : essai gratuit enregistre une case décochée
+ok   agenda : suspendu n active pas
+ok   agenda : abonnement au nom d un autre refusé
+ok   agenda : jeton trop court refusé
+ok   agenda : champ en trop refusé
+ok   agenda : liste de pays démesurée refusée
+ok   agenda : état lu par son titulaire
+ok   agenda : état d un autre non lu
+ok   agenda : état jamais écrit par un navigateur
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
