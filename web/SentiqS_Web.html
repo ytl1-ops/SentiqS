@@ -20106,7 +20106,11 @@ function switchView(name,el){
   if(name==='alertes' && typeof recalcAlertes === 'function') { try { recalcAlertes({ silencieux:true }); } catch(_) {} }
   if(name==='analyse' && typeof updSynthese === 'function'){ _rendreOuSignaler('updSynthese', updSynthese); }
   if(name==='params') loadParamsModule();
-  if(name==='rapports') peuplerFiltresRapports();
+  if(name==='rapports') {
+    peuplerFiltresRapports();
+    if (typeof initComposerP1 === 'function') initComposerP1();
+    if (typeof initComposerNote === 'function') initComposerNote();
+  }
   // Listes « identite d'envoi par module » des modules qui produisent des
   // rapports (cartes Rapports + barres d'export Flux/Synthese/Agenda) :
   // relues a chaque ouverture, la personnalisation de marque ayant pu changer
@@ -29928,8 +29932,14 @@ function updateDLCounts(){
   chargerRapportsAuto();
   chargerBulletinsPays();
   renderPresentationDocuments();
-  if (typeof initComposerP1 === 'function') initComposerP1();
-  if (typeof initComposerNote === 'function') initComposerNote();
+  // Design fluide (19/12/2026) : les deux composeurs (Présentation 1, note de
+  // risques) ne se montent qu'avec la vue Rapports ouverte. Montés au
+  // chargement, ils téléchargeaient le cumul du mois (1,1 Mo) et calculaient
+  // un aperçu pour un visiteur encore sur l'écran de connexion.
+  if (moduleAffiche('rapports')) {
+    if (typeof initComposerP1 === 'function') initComposerP1();
+    if (typeof initComposerNote === 'function') initComposerNote();
+  }
   const donnees=getExportData();
   const n=donnees.length;
   const el=document.getElementById('dlFluxCount');

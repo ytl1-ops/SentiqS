@@ -68,3 +68,12 @@ test('la connexion porte l\'or de la marque et ne montre plus de tirets à un pr
   assert.match(f, /atouts\.hidden = !!snap/);
   for (const k of ['auth_promesse', 'auth_atout_1', 'auth_atout_2', 'auth_atout_3']) assert.strictEqual(HTML.split(k + ':').length - 1, 2, k + ' en français et en anglais');
 });
+
+test('les composeurs de la vue Rapports ne se montent pas avant son ouverture', () => {
+  const html = require('fs').readFileSync(require('path').join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  const i = html.indexOf('function updateDLCounts(){');
+  const corps = html.slice(i, html.indexOf('const donnees=getExportData();', i));
+  assert.match(corps, /if \(moduleAffiche\('rapports'\)\) \{[\s\S]*initComposerP1\(\)[\s\S]*initComposerNote\(\)/);
+  assert.doesNotMatch(corps.replace(/if \(moduleAffiche\('rapports'\)\) \{[\s\S]*?\n  \}/, ''), /initComposer/);
+  assert.match(html, /if\(name==='rapports'\) \{\n    peuplerFiltresRapports\(\);\n    if \(typeof initComposerP1 === 'function'\) initComposerP1\(\);/);
+});
