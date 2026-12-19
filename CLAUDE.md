@@ -6608,3 +6608,12 @@ ou en espagnol (que `classify()` ne lit pas) ou sans flux vivant (voir
 « Source unique : de 21 à 6 pays », 19/11/2026). AllAfrica publie lui-même
 ses flux sous conditions écrites (titres avec crédit et lien). Décision
 laissée à YORO.
+### Nom et lien du média visibles pour tous — 19/12/2026
+
+YORO : « Nom de média, décide à ma place ». `sourcesVisibles()` rend `true`
+pour tout compte : une courte citation doit nommer sa source, AllAfrica exige
+crédit et lien, et les mentions légales le promettent. Le droit `f_sources`
+quitte le tableau des droits ; le bloc « Masquage des sources » l'explique.
+Effet voulu sur les rapports : nom du média et lien y figurent pour les
+clients (ils n'y figuraient que pour l'administrateur). Test :
+`sources-visibles.test.js`.
