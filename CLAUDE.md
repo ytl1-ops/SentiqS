@@ -6387,3 +6387,42 @@ notifications glissée vaut « Plus tard ». `.alerte-pop` porte
 `touch-action:none`. Banc tactile (CDP, 390 px) : gauche et haut ferment,
 les trois autres gestes non, toucher ouvre toujours, 0 erreur.
 `scripts/test/glisser-alertes.test.js` (2, vus échouer sur l'ancien code).
+
+---
+
+## Profils, réglages d'alerte et impact sûreté — 19/12/2026
+
+YORO : « Fait la distinction entre les utilisateurs (sûreté, financier...)
+selon le choix d'abonnement à l'ouverture », « une vue "autres"
+généraliste », puis « Met en œuvre les recommandations de l'audit » et
+« un agent sûreté qui vérifie si une actu (finance) a un impact sur la
+sûreté pays ». Aucun de ces ajouts ne touche aux faits, aux niveaux ni aux
+cotations : ils décident de ce qui s'ouvre en fenêtre et de ce que le Flux
+d'un compte affiche.
+
+- **Profil du compte** (`PROFILS_COMPTE` : surete, finance, autres ;
+  `profiles.data.profilUsage`) : demandé à l'ouverture (`proposerProfilUsage`,
+  init + 2,5 s), règle la vue du Flux (`vueFluxDuProfil`) et les fenêtres
+  (`alerteOuvrePourProfil` : FLASH pour tous ; ALERTE pour Finance seulement
+  si `correspondProfil(a,'finance')`). Modifiable dans Mon abonnement.
+- **Audit des avis** (`replica/reviews.csv` 119 avis, `replica/fixes.md`) :
+  pays d'alerte (`paysAlerte`, `paysAlerteOk` : hors de mes pays, FLASH
+  compris, la carte va dans INFOS), « Pas pertinent » et « Masquer la
+  source » (`faitsMasques`, `sourcesMasquees`, `estMasquePourCompte`, Flux
+  du compte seulement ; source seulement si `sourcesVisibles()`), suite
+  d'un fait (`suitesCotation`, carte MISE À JOUR, mémoire
+  `sentiq_cotations_vues` sur l'appareil), offres lisibles dans Mon
+  abonnement (« Professionnel Sûreté » → « Professionnel », prix
+  inchangés), résumé des ALERTES à 8 h et 18 h (`rythmeAlertes`, défaut
+  résumé pour Finance et Autres, `creneauResume`), fraîcheur
+  `#majDonneesFlux`.
+- **Impact sûreté** (`impactSurete`, noyau) : relit le TITRE des actus
+  économiques et politiques par règles (coût nul, motif écrit sur la carte),
+  avec exclusions (fin de grève, démenti, texte de loi, étranger, sport,
+  histoire, sens figuré, sens marchand). `correspondProfil(a,'surete')`
+  l'inclut. Mesure du 19/12 : décembre 88 relevées sur 1 705, 77 pertinentes
+  à la relecture ; les erreurs restantes viennent surtout du pays attribué
+  par la collecte.
+- Réglages de compte = champs non commerciaux de `profiles.data` (les
+  règles Firestore les laissent écrire), copie par adresse en localStorage.
+- Tests : `profils-compte`, `recommandations-audit`, `impact-surete`.
