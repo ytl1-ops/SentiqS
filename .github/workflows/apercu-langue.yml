@@ -1,0 +1,55 @@
+# Temporaire (19/12/2026) : aperçu de la branche claude/une-seule-langue, à retirer avant la mise en ligne.
+name: Aperçu une seule langue (temporaire)
+
+# Publie web/ de la branche de travail sur un canal d'aperçu Firebase
+# (adresse séparée, expire au bout de 7 jours). Le site en ligne
+# (https://<projet>.web.app) n'est PAS touché : seul un push sur main le publie.
+on:
+  push:
+    branches: [claude/une-seule-langue]
+    paths: ['web/**', '.github/workflows/apercu-langue.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: firebase-hosting
+      cancel-in-progress: false
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Version de la page
+        run: node scripts/ecrire-version.js
+      - name: Publier sur le canal d'aperçu
+        run: |
+          set -euo pipefail
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "::error::FIREBASE_SERVICE_ACCOUNT absent"; exit 1; fi
+          umask 077
+          cle="$RUNNER_TEMP/compte-firebase.json"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$cle"
+          node -e "const fs=require('fs');const t=fs.readFileSync(process.argv[1],'utf8').trim();try{JSON.parse(t)}catch(_){fs.writeFileSync(process.argv[1],Buffer.from(t,'base64').toString('utf8'))}" "$cle"
+          trap 'rm -f "$cle"' EXIT
+          export GOOGLE_APPLICATION_CREDENTIALS="$cle"
+          projet=$(node -e "const s=require('fs').readFileSync('web/js/firebase-config.js','utf8');console.log((s.match(/projectId:\s*'([^']+)'/)||[])[1]||'')")
+          # Un canal par branche : deux chantiers en parallèle ne s'écrasent pas.
+          canal=langue
+          npx -y firebase-tools@15.34.0 hosting:channel:deploy "$canal" \
+            --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json"
+          url=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const x=r.result||{};const v=Object.values(x)[0]||{};console.log(v.url||'')" "$RUNNER_TEMP/apercu.json")
+          echo "Aperçu : $url"
+          echo "### Aperçu de la version de travail : $url/SentiqS_Web.html" >> "$GITHUB_STEP_SUMMARY"
+          # En-têtes de sécurité réellement servis (19/12/2026) : l'appli, l'accueil,
+          # et la page interne de connexion Firebase, qui doit rester sans
+          # interdiction de cadre.
+          for chemin in /SentiqS_Web.html / /robots.txt /__/auth/handler; do
+            echo "--- $chemin"
+            curl -sSI "$url$chemin" | grep -iE '^(HTTP|x-content-type|referrer-policy|x-frame|content-security|permissions-policy|x-robots|strict-transport)' || true
+          done | tee "$RUNNER_TEMP/entetes.txt"
+          { echo '```'; cat "$RUNNER_TEMP/entetes.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

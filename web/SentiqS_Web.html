@@ -7514,8 +7514,8 @@ function _trTexteTraduisible(texte, max) {
 // moins de quatre mots : noms de pays, villes, sigles) garde son texte :
 // l'effacer sur une detection hasardeuse ferait disparaitre du francais.
 const NOMS_LANGUE = {
-  fr: { ar: 'arabe', en: 'anglais', pt: 'portugais', fr: 'français' },
-  en: { ar: 'Arabic', en: 'English', pt: 'Portuguese', fr: 'French' },
+  fr: { ar: 'arabe', en: 'anglais', pt: 'portugais', es: 'espagnol', fr: 'français' },
+  en: { ar: 'Arabic', en: 'English', pt: 'Portuguese', es: 'Spanish', fr: 'French' },
 };
 const TR_DEJA_BON = new Set();   // cle de cache : un moteur a rendu le texte inchange (deja dans la langue cible)
 // langueTitre(texte) : second avis, pour les titres que detectLangue laisse
@@ -7551,10 +7551,61 @@ function langueTitre(texte) {
   const tri = Object.entries(n).sort((x, y) => y[1] - x[1]);
   return (tri[0][1] >= 1 && tri[0][1] > tri[1][1]) ? tri[0][0] : null;
 }
+// langueParVote(texte) : troisième avis, qui tranche quand une langue a
+// nettement plus de mots caractéristiques que toutes les autres. Consigne de
+// YORO du 19/12/2026 : « Ne pas afficher les actu dans une langue autre que
+// celle choisie pour exploiter l'appli. Si traduction bloquée ou impossible,
+// ne pas afficher. » Mesure du cache du 19/12/2026 à 18 h 17 (5 966 actus) :
+// 57 titres d'une autre langue s'affichaient tels quels en français, et 9 en
+// anglais. detectLangue ne connaît pas l'espagnol (Guinée équatoriale : « Un
+// accidente de microbús en Niefang deja un fallecido… » sortait « fr » par
+// « la », « en », « de »), prenait des titres portugais pour du français
+// (« O Acordo Ortográfico e a ortografia em Angola ») et des titres anglais
+// courts pour du français (« Hawks on the hunt for a man accused of… »).
+// Ici l'espagnol a sa liste ; un mot commun à plusieurs langues (« de »,
+// « la », « en », « à ») compte pour chacune, et ce sont les mots propres à
+// une langue qui tranchent ; les terminaisons -ão, -ões et les tildes
+// comptent pour le portugais, l'élision (l', d', qu') et les accents propres
+// au français (è, ù, û, œ, ë ; é ou î sans accent portugais ou espagnol à
+// côté) pour le français. Relu sur le cache : 57 →
+// 4 titres étrangers bruts en français, 9 → 0 en anglais, aucun titre
+// français ou anglais de plus masqué. Contre-épreuve sur les cumuls
+// d'octobre et novembre (3 828 faits, listes non réglées dessus) : 21 → 9 en
+// français, 6 → 0 en anglais, aucun titre juste écarté.
+const MOTS_VOTE = {
+  es: new Set(('a de en la un o el los las del al y una unos unas por para con sin sobre entre tras contra según desde durante hasta más muy es son fue fueron será ser está están estaba ha han hay había se su sus que no lo le les como pero también ya aún gobierno presidente ministro ministra país ciudad policía ataque muertos muerto muerte seguridad elecciones nuevo nueva nuevos años año día días dos tres primer primera mujer hombre niños personas pide recibe deja ante bajo cuando donde quien cual este esta estos estas ese esa eso herido heridos fallecido precios agua población promete ciudadanos libertad mundo todo análisis resumen situación semanal diciembre noviembre accidente gran vida mejor proyecto cooperación delegación').split(' ')),
+  pt: new Set(('e é está estão vai vão pode podem tem levar fazer novo nova novos novas ano anos dia dias três dois duas primeiro primeira contra até ontem hoje sua seu seus suas nosso nossa mil milhões cerca mês ainda desde quer passa passam lança lançam recebe promove considera devido junto níveis acesso preço campanha centenas conselho administração dívida pública juventude moradores voltam feira subida preços combate corrupção gabinete').split(' ')),
+};
+function langueParVote(texte) {
+  // Noms propres qui ne disent pas la langue du titre : « São Tomé », « El
+  // Niño » (« El Niño toujours puissant : la chaleur persiste au Sénégal »).
+  const t = String(texte || '').replace(/S[ãa]o\s+Tom[ée](\s+(e|and|et)\s+Pr[íi]ncipe)?/gi, ' ').replace(/\b(El\s+Ni[ñn]o|La\s+Ni[ñn]a)\b/gi, ' ');
+  const mots = t.toLowerCase().replace(/[«»"'’‘“”,.:;!?¿¡()\/\-–—|\[\]…]/g, ' ').split(/\s+/).filter(Boolean);
+  if (mots.length < 4) return null;
+  const n = { fr: 0, en: 0, pt: 0, es: 0 };
+  mots.forEach(m => {
+    if (MOTS_TITRE.fr.has(m) || m === 'à') n.fr++;
+    if (MOTS_TITRE.en.has(m)) n.en++;
+    if (MOTS_TITRE.pt.has(m) || MOTS_VOTE.pt.has(m)) n.pt++;
+    if (MOTS_VOTE.es.has(m)) n.es++;
+  });
+  // L'élision (l', d', qu', n', j', c') ; pas « s' », qui fait « S’Africa ».
+  if (/\b(l|d|qu|n|j|c)[’'][a-zàâéèêîôûœh]/i.test(t)) n.fr++;
+  if (/[èùûœë]/.test(t) || (/[éî]/.test(t) && !/[ãõáíóúâñ]/.test(t))) n.fr++;
+  if (/[ãõ]/.test(t)) n.pt++;
+  if (/ão\b|ões\b/i.test(t)) n.pt++;
+  if (/[ñ¿¡]/.test(t)) n.es++;
+  if (/[a-z][’']s\b/i.test(t) && !/\b(l|d|qu|n|j|c|s)[’']s/i.test(t)) n.en++;
+  const tri = Object.entries(n).sort((x, y) => y[1] - x[1]);
+  return (tri[0][1] >= 1 && tri[0][1] > tri[1][1]) ? tri[0][0] : null;
+}
 function langueSure(texte) {
   if (!texte) return null;
   if (AR_RANGE.test(texte)) return 'ar';
   if (String(texte).trim().split(/\s+/).length < 4) return null;
+  // Le vote passe devant quand il tranche (19/12/2026, voir langueParVote).
+  const v = langueParVote(texte);
+  if (v) return v;
   const l = detectLangue(texte);
   if (l === 'fr' || l === 'en' || l === 'pt') return l;
   return l === 'other' ? langueTitre(texte) : null;
@@ -8035,7 +8086,7 @@ function resumeCourtActu(a, max) {
     const r = String(a.ria[langue] || '').trim();
     if (r) return r;
   }
-  let t = String((typeof L === 'function' ? L(a && a.analysis) : (a && a.analysis)) || '').replace(/\s+/g, ' ').trim();
+  let t = String((typeof L === 'function' ? L(a && a.analysis, true) : (a && a.analysis)) || '').replace(/\s+/g, ' ').trim();
   if (!t || /^(R[ée]sum[ée] non disponible|Traduction en cours|Summary not available|Translation in progress)/i.test(t)) return '';
   if (typeof SentiqResume !== 'undefined' && SentiqResume.resumeSansTitre) {
     t = String(SentiqResume.resumeSansTitre(t, [typeof L === 'function' ? L(a.title) : a.title, a.title]) || '').trim();
@@ -8315,7 +8366,9 @@ function L(texte) {
   if (parTable !== null) return parTable;
   const texteAff = _trTexteAffichable(texte);
   const srcLang = detectLangue(texteAff);
-  if (srcLang === LANG) return texteAff;
+  // detectLangue seul ne suffit pas (19/12/2026) : il prenait des titres
+  // espagnols, portugais ou anglais pour du français ; langueSure tranche.
+  if (srcLang === LANG && !texteEtranger(texte)) return texteAff;
   const cacheKey = LANG + ':' + texte;
   const cached = TR_CACHE[cacheKey];
   // Une seule langue a l'ecran (consigne du 21/10/2026, voir texteEtranger) :
@@ -8326,8 +8379,11 @@ function L(texte) {
     if (cached !== undefined && cached !== texte) return _trTexteAffichable(cached);
     if (cached === texte && TR_DEJA_BON.has(cacheKey)) return texteAff;
     if (_docEnCours > 0) return secondaire ? '' : texteDocumentNonTraduit(texteAff);
-    if (cached === undefined) { _trPlanifier(texte); return texteNonTraduit(texte, true); }
-    return texteNonTraduit(texte);
+    // À l'écran aussi (19/12/2026) : un chapô pas encore traduit n'affiche
+    // rien, plutôt qu'une mention « traduction indisponible » sous un titre
+    // lisible — consigne de YORO, « ne pas afficher ».
+    if (cached === undefined) { _trPlanifier(texte); return secondaire ? '' : texteNonTraduit(texte, true); }
+    return secondaire ? '' : texteNonTraduit(texte);
   }
   // Un document exporte est un instantane statique (jamais mis a jour apres
   // generation) : un texte-relais "traduction en cours"/"indisponible" y
@@ -17564,7 +17620,7 @@ async function renderFeed() {
   });
 
   function resumeEcran(a) {
-    const brut = L(a.analysis);
+    const brut = L(a.analysis, true);
     if (typeof SentiqResume === 'undefined' || !SentiqResume.resumeSansTitre) return brut;
     const propre = SentiqResume.resumeSansTitre(brut, [L(a.title), a.title]);
     // Rien d'autre que le titre : pas de résumé plutôt que le titre deux fois.
@@ -17999,7 +18055,7 @@ async function showDet(id) {
     // Sans lien de source (utilisateur non-admin), l'analyse complete est
     // affichee (au lieu d'un extrait de 280 caracteres renvoyant vers le
     // site d'origine) : l'actu doit se suffire a elle-meme.
-    '<div class="dan" id="detan-'+a.id+'">'+escHtml(extraitLoyal(L(a.analysis), EXTRAIT_MAX_CARACTERES))+'</div>'+
+    '<div class="dan" id="detan-'+a.id+'">'+escHtml(extraitLoyal(L(a.analysis, true), EXTRAIT_MAX_CARACTERES))+'</div>'+
     (sourcesVisibles()
       ? '<div style="font-size:var(--fs-micro);color:var(--lg);padding:6px 0 0;font-style:italic;border-top:.5px solid var(--bd);margin-top:8px;">Extrait à fin de veille (usage loyal). Contenu et droits appartenant à la source citée. Consulter l\'article complet sur le site d\'origine.</div>'
       : '')+
@@ -18764,7 +18820,9 @@ function dernieresActusGraves(arts, max) {
 // et l'agenda arrivent ensuite (remplirVeilleMoment).
 function veilleDashboard(artsActifs, couleurNiv) {
   const en = LANG === 'en';
-  const graves = dernieresActusGraves(artsActifs, 6);
+  // Liste montrée : une actu pas encore dans la langue choisie n'y figure pas
+  // (19/12/2026, comme au Flux) ; les compteurs, eux, gardent toutes les actus.
+  const graves = dernieresActusGraves(actusAffichables(artsActifs), 6);
   const lignes = graves.length ? graves.map(a => {
     const p = infoPays(a.cy), l = lp(a.level);
     return '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))" title="' + (en ? 'Open this news item' : 'Ouvrir cette actu') + '">'
@@ -19305,7 +19363,7 @@ async function updSynthese() {
       // sans son « ; ») en plus de couper la phrase en plein mot avec des
       // points de suspension litteraux non homogenes avec le reste de
       // l'interface (extraitLoyal utilise « … », pas « ... »).
-      const analyseTronquee=escHtml(extraitLoyal(L(a.analysis), 280));
+      const analyseTronquee=escHtml(extraitLoyal(L(a.analysis, true), 280));
       html+='<div class="sy-ar">'+
         '<div class="sy-lvl '+lc+'"><i class="ti '+lic(a.level)+'"></i>'+lt+' — '+cc.flag+' '+cc.name+villeTxt+' — '+catFr(a.cat)+'</div>'+
         '<div class="sy-tt2" id="sytt-'+a.id+'" onclick="showDet(\''+a.id+'\')" role="button" tabindex="0">'+escHtml(L(a.title))+'</div>'+
@@ -27725,7 +27783,7 @@ function themesPaysHtml(cy, arts) {
 function actuPaysHtml(a) {
   const en = LANG === 'en';
   const l = a.flagged ? lp('u') : lp(a.level);
-  let resume = L(a.analysis || '');
+  let resume = L(a.analysis || '', true);
   if (typeof SentiqResume !== 'undefined' && SentiqResume.resumeSansTitre) resume = SentiqResume.resumeSansTitre(resume, [L(a.title), a.title]);
   const s = fmtSurvenance(a);
   const surv = s.inconnue ? (en ? 'Occurred: ' : 'Survenance : ') + s.texte + (en ? ' (to be checked)' : ' (à vérifier)')
@@ -27758,8 +27816,10 @@ async function ouvrirVuePays(cy) {
 
   // Même règle d'actus que les autres modules (fenêtre, date fiable,
   // survenance) : la fiche relisait tout ALL, actus périmées comprises.
-  const actusPays = (typeof ALL !== 'undefined' ? actusModules(ALL) : [])
-    .filter(a => a.cy === cy)
+  // Une actu pas encore dans la langue choisie n'est pas listée (19/12/2026) ;
+  // les thèmes du pays se calculent toujours sur toutes ses actus.
+  const actusPaysTous = (typeof ALL !== 'undefined' ? actusModules(ALL) : []).filter(a => a.cy === cy);
+  const actusPays = actusAffichables(actusPaysTous)
     .sort((a, b) => (b.pubDate || 0) - (a.pubDate || 0));
   const actus = actusPays.slice(0, 12);
 
@@ -27902,7 +27962,7 @@ async function ouvrirVuePays(cy) {
       ${score ? (() => { const ligne = pastilleCouvertureFaible(derniereActuTsPays(cy), dateDernierIncident(score.events)); return ligne ? `<div style="padding:8px 20px 0 20px;">${ligne}</div>` : ''; })() : ''}
       <div class="vp-bande">
         <div class="vp-bande-lib">${LANG === 'en' ? 'Active themes · last ' : 'Thèmes actifs · dernières '}${libelleFenetre()}</div>
-        <div class="vp-themes">${themesPaysHtml(cy, actusPays)}</div>
+        <div class="vp-themes">${themesPaysHtml(cy, actusPaysTous)}</div>
         <nav class="vp-sommaire" aria-label="${LANG === 'en' ? 'Sections of the sheet' : 'Sections de la fiche'}">
           <a href="#" onclick="return allerSectionPays('vp-briefing-${cy}')">${LANG === 'en' ? 'Briefing' : 'Briefing'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
