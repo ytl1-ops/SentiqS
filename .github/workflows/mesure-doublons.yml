@@ -1,0 +1,57 @@
+name: Mesure des doublons entre sources
+
+# Mesure temporaire (19/12/2026) : exporte le cache partagé (ce que voient les
+# utilisateurs) et rejoue une moisson de flux dans la vraie page, puis range
+# les deux fichiers sur la branche essai/doublons-donnees pour les analyser.
+# N'écrit rien sur main, ne publie rien.
+on:
+  push:
+    branches: [essai/doublons-mesure]
+    paths: ['.github/workflows/mesure-doublons.yml', 'scripts/mesure-doublons-export.js']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mesure-doublons
+  cancel-in-progress: true
+
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Exporte le cache partagé
+        run: node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        continue-on-error: true
+      - name: Installe Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Moisson des flux natifs
+        run: |
+          node scripts/couverture-pays.js --registre web/SentiqS_Web.html "$RUNNER_TEMP/registre.json"
+          node scripts/moisson-couverture.js "$RUNNER_TEMP/moisson" "$RUNNER_TEMP/registre.json"
+        continue-on-error: true
+      - name: Rejoue la page (avant et après dédoublonnage)
+        run: node scripts/mesure-doublons-export.js "$RUNNER_TEMP/moisson" web/SentiqS_Web.html "$RUNNER_TEMP/frais.json"
+        continue-on-error: true
+      - name: Range les données sur essai/doublons-donnees
+        run: |
+          set -e
+          d="$RUNNER_TEMP/donnees"; mkdir -p "$d"
+          for f in cache.json frais.json; do [ -s "$RUNNER_TEMP/$f" ] && gzip -c "$RUNNER_TEMP/$f" > "$d/$f.gz" || true; done
+          [ -s "$RUNNER_TEMP/moisson/sante.json" ] && gzip -c "$RUNNER_TEMP/moisson/sante.json" > "$d/sante.json.gz" || true
+          date -u +%FT%TZ > "$d/le.txt"
+          cd "$d"
+          git init -q -b essai/doublons-donnees
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Données de mesure des doublons ($(cat le.txt))"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:essai/doublons-donnees
