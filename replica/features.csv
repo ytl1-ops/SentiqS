@@ -19,3 +19,10 @@ Mode léger / économie de données,rendu,should,Opera News Lite,yes,"« Économ
 Notations de biais et de factualité,rendu,skip,Ground News,skip,"Sous licence de trois organismes tiers"
 Réseau de dizaines de milliers de sources,sources,skip,Google Actualités; Ground News,skip,"Échelle et accords éditeurs"
 Personnalisation par apprentissage,rendu,skip,Opera News,skip,"Exige des millions de lecteurs ; SentiqS n'utilise pas de modèle de langue"
+"Profil du compte à l'ouverture (Sûreté, Finance, Autres)",alertes,must,Seerist (vues par rôle),yes,Version d'essai 19/12/2026 ; fixes.md n°1
+Pays qui déclenchent les fenêtres et notifications,alertes,must,International SOS; Citizen,no,fixes.md n°2
+Retour « pas pertinent » et masquage d'une source,flux,should,Ground News (demandé par ses utilisateurs),no,fixes.md n°3
+"Suite d'un fait (confirmé, démenti)",flux,should,Dataminr (reproche « sans suite »),no,fixes.md n°4
+Offres lisibles dans l'appli,abonnement,should,Feedly; Ground News (reproches),partial,Tarifs dans l'administration seulement ; fixes.md n°5
+Résumé groupé à heure fixe,alertes,could,Dataminr (surcharge),partial,Bulletins programmés existent pour l'envoi ; fixes.md n°6
+Fraîcheur visible,flux,could,Feedly (anciens articles),partial,fixes.md n°7
