@@ -56,3 +56,4 @@ const { lireRegistreFichier } = require('./lib/registre-page');
   }
 })().catch((e) => { console.error('✗ ' + (e && e.stack || e)); process.exit(1); });
 // Relance du 19/12 après mise en ligne.
+// Relance du 19/12, 18 h.
