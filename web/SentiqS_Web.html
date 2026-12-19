@@ -54,6 +54,7 @@
 <script src="js/hors-ligne.js"></script>
 <script src="js/noyau.js"></script>
 <script src="js/reperes-surete.js"></script>
+<script src="js/alertes-popup.js"></script>
 <script src="js/resume-propre.js"></script>
 <script src="js/veille-active-savoir.js"></script>
 <script src="js/assistant.js"></script>
@@ -189,6 +190,7 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
   --gr:#43506E;--lg:#53607C;--bd:#DAE1EE;
   --sf:#F4F6FB;--w:#FFFFFF;--t:#0A1733;--t2:#34405C;
   --voile:rgba(10,18,32,.55);--fenetre-ombre:0 24px 64px rgba(10,18,32,.28);
+  --ap-col:var(--gr); /* couleur de la fenêtre d'alerte, posée par carte */
   --sig:#8A5E14;--sigl:#FBF3E7;--sigb:#E9CDA0;
   /* Nouvelles variables de design */
   --nav-bg:#0B1C3F;--nav-border:#274680;--nav-active:#E6BA6E;
@@ -3658,6 +3660,48 @@ html.force-mobile .admin-box,html.force-mobile .val-boite,html.force-mobile #kpi
 html.force-mobile .admin-box{padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px)) !important}
 html.force-mobile #diagOverlay>div{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px)) !important}
 html.force-mobile .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:8px;max-height:calc(100dvh - 72px);overflow-y:auto}
+
+/* ═══ FENÊTRES D'ALERTE — 19/12/2026 (js/alertes-popup.js, voir CLAUDE.md) ═══
+   « Vue pro » demandée par YORO : la carte d'une console de veille, pas celle
+   d'un journal grand public. Type en capitales (FLASH, ALERTE, INFOS,
+   NIVEAU), pays, heure, titre sur deux lignes au plus, source et cotation ;
+   ni photo, ni drapeau emoji, ni clignotement ; une barre fine pour le temps
+   qui reste, arrêtée tant qu'on lit. */
+#toastContainer{width:min(380px,calc(100vw - 28px))}
+.alerte-pop{position:relative;overflow:hidden;pointer-events:auto;cursor:pointer;width:100%;box-sizing:border-box;
+  background:var(--w);color:var(--t);border:1px solid var(--bd);border-left:4px solid var(--ap-col,var(--gr)) !important;
+  border-radius:10px;box-shadow:var(--fenetre-ombre);padding:10px 12px 12px;font-family:var(--font-body);
+  opacity:0;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease}
+.alerte-pop.ap-on{opacity:1;transform:none}
+.alerte-pop.ap-off{opacity:0;transform:translateX(24px)}
+.alerte-pop:focus-within,.alerte-pop:hover{box-shadow:var(--fenetre-ombre),0 0 0 1px var(--bb)}
+.ap-tete{display:flex;align-items:center;gap:8px;min-height:24px;margin-bottom:5px}
+.ap-type{flex-shrink:0;font-size:var(--fs-micro);font-weight:800;letter-spacing:.08em;line-height:1.5;color:#fff;background:var(--ap-col,var(--gr));padding:1px 7px;border-radius:3px}
+html[data-theme="dark"] .ap-type{color:var(--on-b)}
+.ap-pays{min-width:0;font-size:var(--fs-xs);font-weight:700;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-heure{flex-shrink:0;margin-left:auto;font-size:var(--fs-micro);font-weight:700;color:var(--t2);font-variant-numeric:tabular-nums}
+.alerte-pop .ap-fermer{margin:-10px -10px -10px 0}
+.ap-titre{font-size:var(--fs-sm);font-weight:700;line-height:1.35;color:var(--t);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ap-pied{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:var(--fs-micro);color:var(--t2)}
+.ap-ligne{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-cot{flex-shrink:0;padding:0 6px;border:1px solid var(--bd);border-radius:3px;font-weight:700;line-height:1.6}
+.ap-cot-confirme,.ap-cot-valide{color:var(--g);border-color:var(--gb)}
+.ap-voir{flex-shrink:0;margin-left:auto;font-weight:700;color:var(--b)}
+.ap-temps{position:absolute;left:0;right:0;bottom:0;height:2px}
+.ap-temps span{display:block;height:100%;background:var(--ap-col,var(--gr));opacity:.6;transform-origin:left;animation:apTemps linear forwards}
+.ap-pause .ap-temps span{animation-play-state:paused}
+@keyframes apTemps{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.alerte-pop.ap-court{display:flex;align-items:center;gap:8px;cursor:default;padding:9px 12px;font-size:var(--fs-xs);font-weight:700;border-left-color:var(--g) !important}
+.alerte-pop.ap-court i{color:var(--g);font-size:var(--fs-base)}
+.alerte-pop.ap-offre{cursor:default}
+.ap-actions{display:flex;gap:8px;margin-top:9px}
+.ap-btn{min-height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:6px;background:var(--w);color:var(--t);font:inherit;font-size:var(--fs-xs);font-weight:700;cursor:pointer}
+.ap-btn-oui{background:var(--b);border-color:var(--b);color:var(--on-b)}
+@media (prefers-reduced-motion:reduce){.alerte-pop{transition:none}.ap-temps span{animation:none}}
+@media (max-width:760px){
+  html:not(.force-web) #toastContainer{width:auto !important}
+}
+html.force-mobile #toastContainer{width:auto !important}
 
 /* ═══ PRÉSENTATIONS DU FLUX — 09/12/2026 ═══
    Trois mises en forme au choix (Paramètres > Affichage) : éditorial (défaut),
@@ -13151,11 +13195,8 @@ async function doCollect() {
           newInThisSrc.push(a);
         }
       });
-      // Plafond releve (2 -> 4 par source) : popups plus frequents, pour
-      // davantage d'actus fraiches (pas seulement critiques/elevees) —
-      // demande explicite d'un rendu plus visible/accrocheur, façon
-      // notifications d'actualite grand public.
-      newInThisSrc.filter(a => estRecentReel(a)).slice(0,4).forEach(a => pushToast(a));
+      // Les fenêtres d'alerte partent en fin de collecte (annoncerAlertes),
+      // triées et regroupées : plus une carte par actu et par source.
       SRC_ST[src.id] = {ok:true, cnt:arts.length};
       recordSrcOk(src.id);
       ok++;
@@ -13365,25 +13406,10 @@ async function doCollect() {
     const b=document.getElementById('nbadge');
     b.style.display='inline';
     b.textContent=nw>99?'99+':nw;
-    // Si trop de toasts en file (premiere collecte massive), on plafonne et resume
-    // (seuil releve : popups plus frequents desormais, voir collectOne)
-    if (toastQueue.length > 14) {
-      const overflow = toastQueue.length - 8;
-      toastQueue = toastQueue.slice(0, 8);
-      const summaryEl = document.createElement('div');
-      const sid = 'toast_summary_' + Date.now();
-      summaryEl.id = sid;
-      summaryEl.style.cssText = 'pointer-events:auto;background:var(--nav-bg);color:#fff;border-radius:8px;'+
-        'box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px 14px;cursor:pointer;font-size:var(--fs-xs);font-weight:600;'+
-        'display:flex;align-items:center;gap:8px;';
-      summaryEl.onclick = () => { switchView('flux', document.querySelector('.ntab')); summaryEl.remove(); };
-      summaryEl.innerHTML = '<i class="ti ti-bell-ringing" style="color:#9CA3AF"></i> + '+overflow+' autres nouveaux articles — voir le Flux';
-      setTimeout(()=>{
-        document.getElementById('toastContainer')?.appendChild(summaryEl);
-        setTimeout(()=>summaryEl.remove(), 8000);
-      }, 4000);
-    }
   }
+  // Fenêtres d'alerte : FLASH et ALERTE une à une, le reste regroupé.
+  if (typeof annoncerAlertes === 'function') annoncerAlertes(ALL);
+
 
   // Coordination de la mise a jour de TOUS les modules (couverture 54
   // pays) — voir synchroniserTousLesModules(), meme mecanisme reutilise
@@ -14444,17 +14470,18 @@ function _toastRapide(texte, icone) {
   const container = document.getElementById('toastContainer');
   if (!container) return;
   const el = document.createElement('div');
-  el.style.cssText = 'pointer-events:none;background:#0F4F2A;color:#fff;border-radius:8px;'+
-    'box-shadow:0 8px 24px rgba(0,0,0,.18);padding:9px 14px;font-size:var(--fs-xs);font-weight:700;'+
-    'display:flex;align-items:center;gap:7px;transform:translateX(360px);opacity:0;'+
-    'transition:transform .3s ease,opacity .3s ease;max-width:300px;';
-  el.innerHTML = '<i class="ti ' + (icone || 'ti-check') + '"></i>' + texte;
+  el.className = 'alerte-pop ap-ok ap-court';
+  el.setAttribute('role', 'status');
+  const i = document.createElement('i');
+  i.className = 'ti ' + (icone || 'ti-check');
+  el.appendChild(i);
+  el.insertAdjacentHTML('beforeend', '<span>' + texte + '</span>');
   container.appendChild(el);
-  requestAnimationFrame(() => { el.style.transform = 'translateX(0)'; el.style.opacity = '1'; });
+  requestAnimationFrame(() => el.classList.add('ap-on'));
   setTimeout(() => {
-    el.style.transform = 'translateX(360px)'; el.style.opacity = '0';
-    setTimeout(() => el.remove(), 350);
-  }, 2200);
+    el.classList.remove('ap-on'); el.classList.add('ap-off');
+    setTimeout(() => el.remove(), 300);
+  }, 2600);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -15440,7 +15467,11 @@ function detectGeo(cy, text) {
   return { ville: null, commune: null, estime: false };
 }
 
-// ── Notifications popup pour nouvelles publications ───────────────────────
+// ── Fenêtres d'alerte : FLASH, ALERTE, INFOS, NIVEAU — 19/12/2026 ─────────
+// Voir js/alertes-popup.js et CLAUDE.md « Fenêtres d'alerte ». Une seule
+// file, une seule forme de carte : type, pays, heure, titre, source et
+// cotation. Seuls les faits de sûreté (critiques ou élevés qui comptent dans
+// le niveau du pays) s'annoncent un par un ; le reste est regroupé.
 const TOAST_SOUND_ENABLED = true;
 let toastQueue = [];
 let toastShowing = false;
@@ -15454,99 +15485,200 @@ function levelMeta(level) {
   }[level] || { col:'#4A5568', bg:'var(--sf)', label:'INFO', icon:'ti-bell' };
 }
 
-function pushToast(article) {
+function _alertesSuspendues() {
   try {
     const until = Number(localStorage.getItem('sentinel_toast_suppress_until') || 0);
-    if (until && Date.now() < until) return; // notifications suspendues (fermeture manuelle recente)
-  } catch(_) {}
-  toastQueue.push(article);
+    return !!(until && Date.now() < until);
+  } catch (_) { return false; }
+}
+
+// pushToast(carte) : met une carte en file. Une carte = description lue par
+// renderToast (voir js/alertes-popup.js, planifier()).
+function pushToast(carte) {
+  if (!carte || _alertesSuspendues()) return;
+  toastQueue.push(carte);
   processToastQueue();
 }
 
 function processToastQueue() {
   if (toastShowing || toastQueue.length === 0) return;
   toastShowing = true;
-  const a = toastQueue.shift();
-  renderToast(a);
+  renderToast(toastQueue.shift());
 }
 
-// renderToast(a) : carte popup façon "notification d'actualite grand public"
-// (vignette + titre en gras + source), plus grande, plus longtemps affichee
-// et plus frequente que la version precedente (voir collectOne/pushToast) —
-// demande explicite d'un rendu plus visible/accrocheur pour davantage
-// d'actus fraiches, pas seulement critiques/elevees.
-async function renderToast(a) {
+// Ids déjà annoncés : gardés d'une visite à l'autre, pour qu'un fait ne
+// s'annonce qu'une fois et que l'ouverture ne rejoue pas la veille.
+const ALERTES_VUES_KEY = 'sentinel_alertes_vues_v1';
+const ALERTES_VUES_MAX = 3000;
+let _alertesVues = null;
+let _alertesPremiereVisite = false;
+function _vues() {
+  if (!_alertesVues) {
+    _alertesPremiereVisite = _ls(() => localStorage.getItem(ALERTES_VUES_KEY) === null, false);
+    _alertesVues = new Set(_ls(() => JSON.parse(localStorage.getItem(ALERTES_VUES_KEY) || '[]'), []) || []);
+  }
+  return _alertesVues;
+}
+function _marquerVues(ids) {
+  const v = _vues();
+  ids.forEach((id) => v.add(id));
+  const liste = Array.from(v).slice(-ALERTES_VUES_MAX);
+  _alertesVues = new Set(liste);
+  _ls(() => localStorage.setItem(ALERTES_VUES_KEY, JSON.stringify(liste)));
+}
+let _alertesPremiere = true;
+
+// annoncerAlertes(articles) : appelée après chaque mise à jour des actus
+// (collecte de l'appareil ou cache partagé). Rien ne s'affiche deux fois.
+// Ouverture depuis une notification système, appli fermée : le service
+// worker ouvre la page avec ?actu=ID ou ?vue=alertes ; on y va dès que les
+// actus sont là, une fois, puis l'adresse est nettoyée.
+let _lienNotifTraite = false;
+function _ouvrirLienNotification() {
+  if (_lienNotifTraite) return;
+  let q;
+  try { q = new URLSearchParams(location.search); } catch (_) { _lienNotifTraite = true; return; }
+  const id = q.get('actu'), vue = q.get('vue');
+  if (!id && !vue) { _lienNotifTraite = true; return; }
+  if (id && !(ALL || []).some((a) => a.id === id)) return; // pas encore chargée : au passage suivant
+  _lienNotifTraite = true;
+  try { q.delete('actu'); q.delete('vue'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (_) {}
+  if (id) { switchView('flux', document.querySelector('.ntab')); showDet(id); }
+  else if (vue === 'alertes') switchView('alertes', document.querySelector('.ntab[onclick*=alertes]'));
+}
+
+function annoncerAlertes(articles) {
+  _ouvrirLienNotification();
+  const P = (typeof SentiqAlertesPopup !== 'undefined') ? SentiqAlertesPopup : null;
+  if (!P) return;
+  const groupes = P.trier(articles || ALL || [], {
+    estRecent: (a) => estRecentReel(a),
+    faitNiveau: (a) => actuFaitLeNiveau(a),
+    dejaVu: (id) => _vues().has(id),
+  });
+  const premiere = _alertesPremiere;
+  _alertesPremiere = false;
+  const ids = groupes.flash.concat(groupes.alerte, groupes.infos).map((a) => a.id);
+  if (!ids.length) return;
+  _marquerVues(ids);
+  P.planifier(groupes, { premiere }).forEach((c) => pushToast(c));
+}
+
+function _nomPaysAlerte(cy) {
+  if (LANG === 'en' && typeof PAYS_EN !== 'undefined' && PAYS_EN[cy]) return PAYS_EN[cy];
+  const p = (typeof PAYS_INFO !== 'undefined') && PAYS_INFO[cy];
+  if (p && p.name) return p.name;
+  const c = (typeof CYS !== 'undefined') ? CYS.find((x) => x.code === cy) : null;
+  return c ? c.name : (cy === 'INT' ? 'International' : (cy || ''));
+}
+function _heureAlerte(ts) {
+  if (!ts) return '';
+  try { return new Date(ts).toLocaleTimeString(localeRapport(), { hour: '2-digit', minute: '2-digit' }); } catch (_) { return ''; }
+}
+
+// Contenu d'une carte, selon son type.
+function _contenuCarte(c) {
+  const P = SentiqAlertesPopup;
+  const en = LANG === 'en';
+  const nb = (n, fr1, frN, en1, enN) => n + ' ' + (en ? (n > 1 ? enN : en1) : (n > 1 ? frN : fr1));
+  if (c.type === 'flash' || c.type === 'alerte') {
+    const a = c.article;
+    const ps = (typeof gs === 'function') ? gs(a.primary) : null;
+    const cot = (typeof cotationActu === 'function') ? cotationActu(a, ps) : null;
+    return {
+      pays: _nomPaysAlerte(a.cy), heure: _heureAlerte(a.pubDate), titre: L(a.title),
+      ligne: (ps && sourcesVisibles()) ? ps.n : '', cotation: cot,
+      lien: en ? 'View' : 'Voir',
+      ouvrir: () => { switchView('flux', document.querySelector('.ntab')); showDet(a.id); },
+    };
+  }
+  if (c.type === 'infos') {
+    const n = c.infos.length;
+    return {
+      titre: nb(n, 'nouvelle actu dans le Flux', 'nouvelles actus dans le Flux', 'new story in the Feed', 'new stories in the Feed'),
+      ligne: P.nomsPays(c.infos, _nomPaysAlerte, 4),
+      lien: en ? 'Open the Feed' : 'Ouvrir le Flux',
+      ouvrir: () => switchView('flux', document.querySelector('.ntab')),
+    };
+  }
+  if (c.type === 'synthese') {
+    const morceaux = [];
+    if (c.flash.length) morceaux.push(nb(c.flash.length, 'flash', 'flash', 'flash', 'flashes'));
+    if (c.alerte.length) morceaux.push(nb(c.alerte.length, 'alerte', 'alertes', 'alert', 'alerts'));
+    const tete = c.suite ? (en ? 'Also: ' : 'Aussi : ')
+      : _alertesPremiereVisite ? (en ? 'Last 36 hours: ' : 'Ces 36 dernières heures : ')
+      : (en ? 'Since your last visit: ' : 'Depuis votre dernière visite : ');
+    return {
+      titre: tete + morceaux.join(en ? ' and ' : ' et '),
+      ligne: P.nomsPays(c.flash.concat(c.alerte), _nomPaysAlerte, 4),
+      lien: en ? 'See alert levels' : 'Voir les niveaux',
+      ouvrir: () => switchView('alertes', document.querySelector('.ntab[onclick*=alertes]')),
+    };
+  }
+  if (c.type === 'niveau') {
+    return {
+      etiquette: (en ? 'LEVEL ' : 'NIVEAU ') + (c.aggrave ? '↑' : '↓'),
+      pays: c.pays, titre: c.titre, ligne: c.ligne,
+      lien: en ? 'View' : 'Voir',
+      ouvrir: () => switchView('alertes', document.querySelector('.ntab[onclick*=alertes]')),
+    };
+  }
+  return { titre: c.texte || '' };
+}
+
+// renderToast(c) : affiche une carte (voir js/alertes-popup.js). Fond opaque
+// (fenetres.test.js), croix de 44 px, aucune image de média, la carte reste
+// ouverte tant que le pointeur ou le doigt est dessus.
+async function renderToast(c) {
   const container = document.getElementById('toastContainer');
-  if (!container) { toastShowing = false; processToastQueue(); return; }
-
-  // Traduction ACTIVE avant affichage — meme regle que le popup et le
-  // ruban : jamais de placeholder "traduction disponible sur demande" ici.
-  await preTraduireRapport([a.title]);
-
-  const m = levelMeta(a.level);
-  const cc = CYS.find(x=>x.code===a.cy) || {flag:'🌍', name:a.cy};
-  const ps = (typeof gs === 'function') ? gs(a.primary) : null;
-  const id = 'toast_' + a.id + '_' + Date.now();
-  const imgToast = urlImageSure(a._media && a._media.img);
-  const vignette = imgToast
-    ? '<div style="width:58px;height:58px;flex-shrink:0;border-radius:8px;overflow:hidden;background:var(--sf);">'+
-        '<img src="'+escHtml(imgToast)+'" alt="" loading="lazy" onerror="this.parentElement.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block;">'+
-      '</div>'
-    : '';
-
+  const P = (typeof SentiqAlertesPopup !== 'undefined') ? SentiqAlertesPopup : null;
+  if (!container || !P || !c) { toastShowing = false; processToastQueue(); return; }
+  // Traduction ACTIVE avant affichage : jamais de titre en attente de traduction.
+  if (c.article) await preTraduireRapport([c.article.title]);
+  const T = P.TYPES[c.type] || P.TYPES.infos;
+  const d = _contenuCarte(c);
+  const duree = T.duree;
+  const id = 'toast_' + (c.article ? c.article.id : c.type) + '_' + Date.now();
   const el = document.createElement('div');
   el.id = id;
-  el.className = 'notif';
-  // Fond OPAQUE (15/11/2026) : m.bg vaut une teinte translucide en sombre
-  // (--gl = rgba(15,79,42,.24)) ; la page se lisait au travers du popup.
-  el.style.cssText = 'pointer-events:auto;background:var(--w);border-left:5px solid '+m.col+
-    ';border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.24);padding:13px 15px;cursor:pointer;'+
-    'transform:translateX(400px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .35s ease;';
-  el.onclick = () => { switchView('flux', document.querySelector('.ntab')); showDet(a.id); dismissToast(id); };
-
-  el.innerHTML =
-    '<div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;">'+
-      '<span style="width:6px;height:6px;border-radius:50%;background:'+m.col+';animation:blink 1.4s infinite;flex-shrink:0;"></span>'+
-      '<span style="background:'+m.col+';color:#fff;font-size:var(--fs-micro);font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.04em;">'+
-        '<i class="ti '+m.icon+'" style="font-size:var(--fs-micro);vertical-align:-1px"></i> '+m.label+
-      '</span>'+
-      '<span style="font-size:var(--fs-xs);color:var(--t2);font-weight:600;">'+cc.flag+' '+cc.name+'</span>'+
-      '<button type="button" class="notif-fermer" aria-label="'+(LANG==='en'?'Close':'Fermer')+'" onclick="event.stopPropagation();dismissToastManual(\''+id+'\')"><span aria-hidden="true">✕</span></button>'+
-    '</div>'+
-    '<div style="display:flex;gap:10px;">'+
-      vignette+
-      '<div style="flex:1;min-width:0;">'+
-        '<div style="font-size:var(--fs-base);font-weight:800;color:var(--t);line-height:1.32;margin-bottom:5px;" id="'+id+'-tt">'+escHtml(L(a.title))+'</div>'+
-        '<div style="font-size:var(--fs-micro);color:var(--lg);display:flex;align-items:center;gap:4px;flex-wrap:wrap;">'+
-          (ps && sourcesVisibles() ? '<span style="font-weight:700;color:'+ps.col+';">'+ps.n+'</span><span>·</span>' : '')+
-          '<i class="ti ti-clock" style="font-size:var(--fs-micro)"></i> '+(LANG==='en'?'Just published':'Vient d\'être publié')+' · '+(fmtAge(a.pubDate)||(LANG==='en'?'just now':'à l\'instant'))+
-        '</div>'+
-      '</div>'+
-    '</div>';
-
-  container.appendChild(el);
-  requestAnimationFrame(() => {
-    el.style.transform = 'translateX(0) scale(1)';
-    el.style.opacity = '1';
+  el.className = 'notif alerte-pop ap-' + c.type;
+  el.style.setProperty('--ap-col', T.couleur);
+  if (c.type === 'flash') el.setAttribute('role', 'alert');
+  el.innerHTML = P.carteHtml(Object.assign({ type: c.type, lang: LANG, duree }, d));
+  el.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-ap-fermer]')) { ev.stopPropagation(); dismissToastManual(id); return; }
+    if (d.ouvrir) d.ouvrir();
+    dismissToast(id);
   });
-
-  // Duree d'affichage allongee (popup plus visible, on lui laisse le temps
-  // d'etre remarque et lu avant de disparaitre) : 18s critique, 13s eleve,
-  // 9s pour le reste (contre 9s/6s auparavant).
-  const lifespan = (a.level === 'crit') ? 18000 : (a.level === 'high') ? 13000 : 9000;
-  setTimeout(() => dismissToast(id), lifespan);
+  // Le temps qui reste s'arrête tant qu'on lit la carte.
+  let reste = duree, depart = Date.now(), minuteur = null;
+  const lancer = () => { depart = Date.now(); minuteur = setTimeout(() => dismissToast(id), reste); };
+  const suspendre = () => { if (minuteur) { clearTimeout(minuteur); minuteur = null; reste = Math.max(1500, reste - (Date.now() - depart)); } el.classList.add('ap-pause'); };
+  const reprendre = () => { el.classList.remove('ap-pause'); if (!minuteur && el.isConnected) lancer(); };
+  el.addEventListener('mouseenter', suspendre);
+  el.addEventListener('mouseleave', reprendre);
+  el.addEventListener('focusin', suspendre);
+  el.addEventListener('focusout', reprendre);
+  el.addEventListener('touchstart', suspendre, { passive: true });
+  el.addEventListener('touchend', () => setTimeout(reprendre, 1500), { passive: true });
+  container.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('ap-on'));
+  lancer();
+  // Une carte à la fois ne bloque pas les suivantes : la suivante s'empile
+  // dessous (trois au plus à l'écran).
+  setTimeout(() => { toastShowing = false; if (container.querySelectorAll('.alerte-pop').length < 3) processToastQueue(); }, 600);
 }
 
 function dismissToast(id) {
   const el = document.getElementById(id);
   if (!el) { toastShowing = false; processToastQueue(); return; }
-  el.style.transform = 'translateX(360px)';
-  el.style.opacity = '0';
+  el.classList.remove('ap-on');
+  el.classList.add('ap-off');
   setTimeout(() => {
     el.remove();
     toastShowing = false;
     processToastQueue();
-  }, 350);
+  }, 280);
 }
 
 // dismissToastManual(id) : fermeture volontaire (clic sur ×), distincte de la
@@ -20421,68 +20553,123 @@ function markWebNotifSeen(ids) {
   _ls(() => localStorage.setItem(WEB_NOTIF_SEEN_KEY, JSON.stringify(trimmed)));
 }
 
+// Service worker des notifications (19/12/2026, sw-notifications.js) :
+// sur Android, Chrome refuse `new Notification()` dans une page ; seule
+// registration.showNotification affiche une notification système, donc un
+// aperçu sur l'écran de verrouillage. Il ne fait que cela (aucun cache).
+let _swNotif = null;
+function swNotifications() {
+  if (_swNotif) return _swNotif;
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return (_swNotif = Promise.resolve(null));
+  _swNotif = navigator.serviceWorker.register('sw-notifications.js').then(() => navigator.serviceWorker.ready).catch(() => null);
+  return _swNotif;
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', (ev) => {
+    const d = ev.data || {};
+    if (d.type !== 'sentiqs-notif') return;
+    if (d.id) { switchView('flux', document.querySelector('.ntab')); if (typeof showDet === 'function') showDet(d.id); }
+    else if (d.vue) switchView(d.vue, document.querySelector('.ntab[onclick*=' + d.vue + ']'));
+  });
+}
+
+// notifierSysteme(titre, options) : notification système (barre d'état,
+// écran de verrouillage). Le service worker d'abord, la page en repli
+// (ordinateur sans service worker).
+async function notifierSysteme(titre, o) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+  const opts = Object.assign({ icon: 'icons/icone-192.png', badge: 'icons/icone-192.png', lang: LANG === 'en' ? 'en' : 'fr' }, o || {});
+  try {
+    const reg = await swNotifications();
+    if (reg && reg.showNotification) { await reg.showNotification(titre, opts); return true; }
+  } catch (_) { /* repli ci-dessous */ }
+  try { new Notification(titre, opts); return true; } catch (_) { return false; }
+}
+
 async function demanderPermissionNotifWeb() {
   if (!('Notification' in window)) return false; // API absente (certains navigateurs mobiles, ex. Safari iOS < 16.4 hors PWA installee)
+  swNotifications();
   if (Notification.permission === 'granted') return true;
   if (Notification.permission === 'denied') return false;
   try { return (await Notification.requestPermission()) === 'granted'; }
   catch (_) { return false; }
 }
 
-// notifierAlertesCritiquesWeb() : a appeler apres chaque cycle de collecte
-// (voir doCollect). Regroupe plusieurs nouvelles alertes simultanees en une
-// seule notification resume, comme cote mobile.
-// Meta par niveau de severite — 'crit'/'high' sont les valeurs produites par
-// classify() (voir CK_CRIT/CK_HIGH). 'vibrate' n'a d'effet que sur les
-// navigateurs qui l'honorent pour Notification (Chrome/Android notamment) ;
-// ignore silencieusement ailleurs (Safari, desktop sans vibreur...).
-// Libelles bilingues directement ici (plutot que via I18N/t()) : l'ordre des
-// mots differe entre francais et anglais pour une alerte groupee (adjectif
-// avant/apres le nom), un simple remplacement de mot ne suffit pas.
+// Sur téléphone, le navigateur ne demande l'autorisation qu'après un toucher :
+// une carte propose de recevoir FLASH et ALERTES sur l'écran de verrouillage,
+// une fois. « Plus tard » la fait revenir dans sept jours.
+const NOTIF_OFFRE_KEY = 'sentinel_notif_offre_ts';
+function proposerNotificationsSysteme() {
+  if (!('Notification' in window) || Notification.permission !== 'default') return;
+  const ts = Number(_ls(() => localStorage.getItem(NOTIF_OFFRE_KEY), 0) || 0);
+  if (ts && Date.now() - ts < 7 * 24 * 3600e3) return;
+  const zone = document.getElementById('toastContainer');
+  if (!zone || document.getElementById('notifOffre')) return;
+  const en = LANG === 'en';
+  const el = document.createElement('div');
+  el.id = 'notifOffre';
+  el.className = 'alerte-pop ap-offre ap-on';
+  el.innerHTML = '<div class="ap-tete"><span class="ap-type">' + (en ? 'ALERTS' : 'ALERTES') + '</span>'
+    + '<span class="ap-pays">' + (en ? 'On your lock screen' : 'Sur l\u2019écran de verrouillage') + '</span></div>'
+    + '<div class="ap-titre">' + (en ? 'Get FLASH and ALERT notifications, even with the phone locked.' : 'Recevoir les FLASH et ALERTES en notification, même téléphone verrouillé.') + '</div>'
+    + '<div class="ap-actions"><button type="button" class="ap-btn ap-btn-oui">' + (en ? 'Turn on' : 'Activer') + '</button>'
+    + '<button type="button" class="ap-btn">' + (en ? 'Later' : 'Plus tard') + '</button></div>';
+  const fermer = () => { _ls(() => localStorage.setItem(NOTIF_OFFRE_KEY, String(Date.now()))); el.remove(); };
+  el.querySelector('.ap-btn-oui').addEventListener('click', async (ev) => {
+    ev.stopPropagation();
+    const ok = await demanderPermissionNotifWeb();
+    fermer();
+    if (ok) notifierSysteme(en ? 'SentiqS alerts are on' : 'Alertes SentiqS activées', {
+      body: en ? 'FLASH and ALERT notifications will show here, lock screen included.' : 'Les FLASH et ALERTES s\u2019afficheront ici, écran de verrouillage compris.',
+      tag: 'sentiqs-activation',
+    });
+  });
+  el.querySelectorAll('.ap-btn')[1].addEventListener('click', (ev) => { ev.stopPropagation(); fermer(); });
+  zone.appendChild(el);
+}
+
+// notifierAlertesCritiquesWeb() : notifications système des faits de sûreté
+// critiques (FLASH) et élevés (ALERTE) — mêmes règles que les fenêtres
+// d'alerte (actuFaitLeNiveau). Un fait : « FLASH · Pays », le titre et la
+// source. Plusieurs : une notification groupée par type, avec les pays.
+// Visibilité publique : l'aperçu s'affiche sur l'écran de verrouillage si le
+// téléphone autorise le contenu des notifications à cet endroit.
 const SEVERITE_META_WEB = {
-  crit: {
-    emoji: '🔴', vibrate: [200, 100, 200, 100, 200],
-    fr: { single: 'Alerte critique SentiqS', group: n => `${n} nouvelles alertes critiques SentiqS` },
-    en: { single: 'SentiqS critical alert', group: n => `${n} new critical alerts — SentiqS` },
-  },
-  high: {
-    emoji: '🟠', vibrate: [150, 80, 150],
-    fr: { single: 'Alerte élevée SentiqS', group: n => `${n} nouvelles alertes élevées SentiqS` },
-    en: { single: 'SentiqS high-level alert', group: n => `${n} new high-level alerts — SentiqS` },
-  },
+  crit: { vibrate: [200, 100, 200, 100, 200], fr: 'FLASH', en: 'FLASH', frN: 'FLASH', enN: 'FLASHES' },
+  high: { vibrate: [150, 80, 150], fr: 'ALERTE', en: 'ALERT', frN: 'ALERTES', enN: 'ALERTS' },
 };
 
 function notifierParSeveriteWeb(nouvelles, sev) {
   if (!nouvelles.length) return;
   const meta = SEVERITE_META_WEB[sev];
-  const langKey = (typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'fr';
-  const txt = meta[langKey];
-  const etAutres = langKey === 'en' ? (n => `and ${n} more`) : (n => `et ${n} autre${n > 1 ? 's' : ''}`);
-  try {
-    if (nouvelles.length === 1) {
-      const a = nouvelles[0];
-      new Notification(`${meta.emoji} ${txt.single}`, { body: a.title, tag: 'sentinel-' + a.id, vibrate: meta.vibrate });
-    } else {
-      const apercu = nouvelles.slice(0, 2).map(a => a.title).join(' · ');
-      const reste = nouvelles.length - 2;
-      new Notification(`${meta.emoji} ${txt.group(nouvelles.length)}`, {
-        body: reste > 0 ? `${apercu} ${etAutres(reste)}` : apercu,
-        tag: 'sentinel-groupe-' + sev + '-' + Date.now(),
-        vibrate: meta.vibrate,
-      });
-    }
-  } catch (_) { /* API indisponible dans ce contexte (ex. iframe) — silencieux */ }
+  const en = (typeof LANG !== 'undefined' && LANG === 'en');
+  const nomPays = (cy) => (typeof _nomPaysAlerte === 'function' ? _nomPaysAlerte(cy) : cy);
+  const base = { vibrate: meta.vibrate, renotify: true, requireInteraction: sev === 'crit', silent: false };
+  if (nouvelles.length === 1) {
+    const a = nouvelles[0];
+    const ps = (typeof gs === 'function') ? gs(a.primary) : null;
+    const cot = (typeof cotationActu === 'function') ? cotationActu(a, ps) : null;
+    const pied = [ps && sourcesVisibles() ? ps.n : '', cot && cot.libelle].filter(Boolean).join(' · ');
+    notifierSysteme((en ? meta.en : meta.fr) + ' · ' + nomPays(a.cy), Object.assign({}, base, {
+      body: L(a.title) + (pied ? '\n' + pied : ''),
+      tag: 'sentiqs-' + a.id, timestamp: a.pubDate || Date.now(), data: { id: a.id },
+    }));
+    return;
+  }
+  const P = (typeof SentiqAlertesPopup !== 'undefined') ? SentiqAlertesPopup : null;
+  const pays = P ? P.nomsPays(nouvelles, nomPays, 4) : '';
+  const apercu = nouvelles.slice(0, 2).map(a => L(a.title)).join('\n');
+  notifierSysteme(nouvelles.length + ' ' + (en ? meta.enN : meta.frN) + (pays ? ' · ' + pays : ''), Object.assign({}, base, {
+    body: apercu + (nouvelles.length > 2 ? '\n' + (en ? '+' + (nouvelles.length - 2) + ' more' : '+' + (nouvelles.length - 2) + ' autre' + (nouvelles.length > 3 ? 's' : '')) : ''),
+    tag: 'sentiqs-groupe-' + sev, data: { vue: 'alertes' },
+  }));
 }
 
-// notifierAlertesCritiquesWeb() : notifie desormais aussi les alertes de
-// niveau 'high' (elevees), pas seulement 'crit' (demande explicite —
-// auparavant critique seule). Chaque severite est regroupee separement
-// (couleur/vibration/libelle differents), avec vibration (buzz) sur les
-// navigateurs qui la supportent.
 function notifierAlertesCritiquesWeb() {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   const seen = getWebNotifSeenIds();
-  const pertinentes = (ALL || []).filter(a => (a.level === 'crit' || a.level === 'high') && estRecentReel(a) && !seen.has(a.id));
+  const pertinentes = (ALL || []).filter(a => (a.level === 'crit' || a.level === 'high') && estRecentReel(a) && !seen.has(a.id)
+    && (typeof actuFaitLeNiveau !== 'function' || actuFaitLeNiveau(a)));
   if (!pertinentes.length) return;
 
   notifierParSeveriteWeb(pertinentes.filter(a => a.level === 'crit'), 'crit');
@@ -20550,15 +20737,10 @@ function verifierRappelsWhatsappProgrammes() {
 }
 
 function afficherRappelWhatsappProgramme(hhmm, numero) {
-  if ('Notification' in window && Notification.permission === 'granted') {
-    try {
-      const notif = new Notification('⏰ Rappel ' + hhmm + ' — Rapport d\'analyse SentiqS', {
-        body: 'Tap pour générer et envoyer le rapport via WhatsApp.',
-        tag: 'sentinel-rappel-wa-' + hhmm,
-      });
-      notif.onclick = () => { try { window.focus(); } catch (_) {} };
-    } catch (_) { /* API indisponible dans ce contexte — silencieux */ }
-  }
+  notifierSysteme('Rappel ' + hhmm + ' — Rapport d\'analyse SentiqS', {
+    body: 'Touchez pour générer et envoyer le rapport par WhatsApp.',
+    tag: 'sentinel-rappel-wa-' + hhmm,
+  });
   const container = document.getElementById('toastContainer');
   if (!container) return;
   const id = 'rappelwa_' + Date.now();
@@ -20803,6 +20985,7 @@ async function init() {
   }, 5 * 60 * 1000);
   setInterval(() => { chargerActusAgent().catch(() => {}); }, 30 * 60 * 1000);
   demanderPermissionNotifWeb();
+  setTimeout(proposerNotificationsSysteme, 20000);
   // Regle : si l'utilisateur a ferme la banniere de diagnostic recemment
   // (moins de 30 min), ne pas la reafficher — evite l'effet pop-up repetitif.
   try {
@@ -21531,6 +21714,7 @@ function synchroniserTousLesModules() {
   if (typeof recalcAlertes === 'function') recalcAlertes({ silencieux: true });
   if (typeof majFlashInfo === 'function') majFlashInfo();
   if (typeof notifierAlertesCritiquesWeb === 'function') notifierAlertesCritiquesWeb();
+  if (typeof annoncerAlertes === 'function') annoncerAlertes(ALL);
 }
 
 // _appliquerArticlesPartages(articles) : applique un jeu d'articles deja
@@ -27409,29 +27593,14 @@ async function copierBulletinTexte() {
 // Les mesures de protection (expatries/locaux/installations/vehicules) sont
 // recalculees automatiquement : ce toast informe juste l'utilisateur du changement
 function pushAlerteChangementToast(c, aggrave) {
-  const container = document.getElementById('toastContainer');
-  if (!container) return;
-  const id = 'toast_niv_' + c.cy + '_' + Date.now();
-  const el = document.createElement('div');
-  el.id = id;
-  el.className = 'notif';
-  el.style.cssText = 'pointer-events:auto;background:var(--w);border-left:4px solid '+c.niv.col+
-    ';border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px 14px;cursor:pointer;'+
-    'transform:translateX(360px);opacity:0;transition:transform .35s ease,opacity .35s ease;';
-  el.onclick = () => { switchView('alertes', document.querySelector('.ntab[onclick*=alertes]')); el.remove(); };
-  el.innerHTML =
-    '<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">'+
-      '<i class="ti '+(aggrave?'ti-trending-up':'ti-trending-down')+'" style="color:'+c.niv.col+';font-size:var(--fs-md)"></i>'+
-      '<span style="font-size:var(--fs-micro);font-weight:700;color:'+c.niv.col+';text-transform:uppercase;letter-spacing:.04em;">Changement de niveau</span>'+
-    '</div>'+
-    '<div style="font-size:var(--fs-sm);font-weight:700;color:var(--t);margin-bottom:3px;">'+c.pays.flag+' '+c.pays.name+' passe a '+c.niv.label+'</div>'+
-    '<div style="font-size:var(--fs-micro);color:var(--lg);">Mesures de protection (expatriés, locaux, installations, véhicules) actualisées automatiquement</div>';
-  container.appendChild(el);
-  requestAnimationFrame(() => { el.style.transform='translateX(0)'; el.style.opacity='1'; });
-  setTimeout(() => {
-    el.style.transform='translateX(360px)'; el.style.opacity='0';
-    setTimeout(()=>el.remove(), 350);
-  }, 8000);
+  const en = LANG === 'en';
+  const nomEn = (typeof PAYS_EN !== 'undefined' && PAYS_EN[c.cy]) || c.pays.name;
+  pushToast({
+    type: 'niveau', aggrave: !!aggrave,
+    pays: en ? nomEn : c.pays.name,
+    titre: (en ? 'Now at level ' : 'Passe au niveau ') + c.niv.label,
+    ligne: en ? 'Protection measures updated' : 'Mesures de protection mises à jour',
+  });
 }
 
 const __origSV2 = switchView;

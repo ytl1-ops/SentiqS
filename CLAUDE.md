@@ -6337,3 +6337,35 @@ l'appareil refusé : seule la règle par onglet s'applique. Banc (Chromium,
 jusqu'au champ de connexion, 1,34 → 0,86 Mo. Les ~5 s restantes sont la page
 elle-même (2,3 Mo, 666 Ko gzip) : la découper est un chantier à part.
 Test dans `scripts/test/intro.test.js`, vu échouer sur l'ancien code.
+
+## Fenêtres d'alerte et écran de verrouillage — 19/12/2026
+
+YORO : « Révise et donne une vue pro des pop-up d'alerte info ou de flash
+info », puis « Les pop-up doivent laisser un aperçu sur l'écran de
+verrouillage également ».
+
+- `web/js/alertes-popup.js` (pur, testé) : `trier` (FLASH = critique qui
+  compte dans le niveau, ALERTE = élevé qui compte, INFOS = le reste),
+  `planifier` (première annonce de la session = une carte de synthèse ;
+  ensuite 3 cartes au plus, le reste en synthèse, les infos en une carte),
+  `carteHtml` (type, pays, heure, titre 2 lignes, source et cotation ; aucune
+  image ni drapeau ; texte échappé).
+- Page : `annoncerAlertes(ALL)` après la collecte de l'appareil ET après le
+  cache partagé (avant, les popups ne partaient que de la collecte de
+  l'appareil, une carte par actu et par source, toutes gravités).
+  Ids annoncés gardés dans `sentinel_alertes_vues_v1`. Carte en pause au
+  survol ou au toucher ; × = file vidée et 30 min de silence (règle conservée).
+- Notifications système : `web/sw-notifications.js`, service worker SANS
+  gestionnaire fetch (aucun cache). `notifierSysteme()` passe par
+  `registration.showNotification` (seule voie sur Android, donc l'écran de
+  verrouillage), repli `new Notification` sur ordinateur. FLASH et ALERTE
+  seulement (actuFaitLeNiveau), « FLASH · Pays » + titre + source et
+  cotation ; plusieurs = une notification groupée par type. Un toucher
+  ramène l'appli et ouvre l'actu (`?actu=ID` si elle était fermée).
+- Autorisation : sur téléphone elle exige un toucher → carte « Activer »
+  proposée 20 s après l'ouverture, revient 7 jours après « Plus tard ».
+- Limite : appli ou onglet fermés, rien n'arrive. Il faudrait un envoi
+  « push » depuis le serveur (clé VAPID ou Firebase Cloud Messaging), pas
+  fait.
+- Tests : `scripts/test/alertes-popup.test.js`. Headless Chromium refuse
+  les notifications : le rendu système se vérifie sur un vrai téléphone.

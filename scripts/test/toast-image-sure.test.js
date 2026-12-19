@@ -1,18 +1,20 @@
 // Contre-audit du 10/12/2026 : la notification d'actu (renderToast) ecrivait
-// l'adresse d'image du flux telle quelle dans un attribut src. Une miniature
-// « https://x/a.jpg" onerror="..." » sortait de l'attribut ; la CSP autorise
-// les scripts en ligne. Le visuel des cartes passait deja par urlImageSure.
+// l'adresse d'image du flux telle quelle dans un attribut src. Depuis le
+// 19/12/2026 (fenêtres d'alerte « vue pro », règle presse), la carte ne montre
+// plus aucune image : plus d'attribut src du tout.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/../../web/SentiqS_Web.html', 'utf8');
-const debut = html.indexOf('async function renderToast(a)');
-const tranche = html.slice(debut, html.indexOf('</div>', html.indexOf('const vignette', debut)) + 200);
+const debut = html.indexOf('async function renderToast(c)');
+const corps = html.slice(debut, html.indexOf('\n}\n', debut));
 
-test('la tranche vise bien la vignette de la notification', () => {
-  assert.ok(debut > 0 && /const vignette/.test(tranche) && /<img src=/.test(tranche));
+test('la fenêtre d’alerte est bien trouvée', () => {
+  assert.ok(debut > 0);
 });
-test("la vignette de la notification n'ecrit que une adresse validee", () => {
-  assert.match(tranche, /urlImageSure\(/);
-  assert.doesNotMatch(tranche, /'<img src="'\s*\+\s*a\._media\.img/);
+test('la fenêtre d’alerte n’écrit aucune image de média', () => {
+  assert.doesNotMatch(corps, /<img/);
+  assert.doesNotMatch(corps, /_media/);
+  const mod = fs.readFileSync(__dirname + '/../../web/js/alertes-popup.js', 'utf8');
+  assert.doesNotMatch(mod, /<img/);
 });
