@@ -5523,13 +5523,12 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <div class="pm-sec-hd">
               <div class="pm-sec-hd-l"><i class="ti ti-eye-off" style="color:var(--b)"></i>
                 <div><div class="pm-sec-title">Masquage des sources</div>
-                <div class="pm-sec-sub">Le nom et le lien de chaque source sont masqués par défaut pour tous les comptes non-administrateurs, dans tous les modules</div></div>
+                <div class="pm-sec-sub">Le nom et le lien du média restent visibles pour tous les comptes, dans tous les modules</div></div>
               </div>
             </div>
             <div class="pm-sec-body" style="padding:14px 16px">
               <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:12px;line-height:1.6">
-                Vous (Admin) voyez toujours les sources. Activez ci-dessous, rôle par rôle, si un autre type de compte doit lui aussi les voir — sinon elles restent invisibles partout (Flux, Alertes, Agenda, Recherche, Synthèse, Rapports, exports, notifications, Tableau de bord).
-              </div>
+                Une courte citation n'est licite que si elle nomme sa source : SentiqS affiche toujours le nom du média, la date et le lien vers l'article, pour tous les comptes. Ce réglage n'est plus modifiable (19/12/2026).</div>
               <div id="masquageSourcesBody" style="display:flex;flex-direction:column;gap:10px"></div>
             </div>
           </div>
@@ -22664,15 +22663,12 @@ function clearSession(){ _MEM_SESSION=null; _ls(()=>localStorage.removeItem(STOR
 // d'acces par fonctionnalite" (Parametres & Administration), au lieu d'un
 // simple test de role fige — l'admin peut y reactiver la visibilite pour
 // user/reader au cas par cas, sans toucher chaque module individuellement.
+// Nom et lien du média visibles pour TOUS les comptes depuis le 19/12/2026
+// (décision de YORO, revue juridique) : une courte citation n'est licite que
+// si elle nomme sa source, et AllAfrica exige crédit et lien. Le réglage
+// d'administration « Masquage des sources » ne masque donc plus rien.
 function sourcesVisibles() {
-  try {
-    const session = getSession();
-    if (!session) return false;
-    if (session.role === 'admin') return true; // l'admin garde toujours acces
-    const rights = (typeof getFTRights === 'function') ? getFTRights() : null;
-    const allowed = (rights && rights['f_sources']) || ['admin'];
-    return allowed.includes(session.role);
-  } catch(_) { return false; }
+  return true;
 }
 
 // ── Zone prioritaire (choisie a l'ecran de connexion) ─────────────────────
@@ -23759,7 +23755,6 @@ const FEATURES = [
   // Tableau de bord — voir sourcesVisibles()). Masque par defaut chez tout
   // role autre qu'admin (roles:['admin']) — l'admin peut le reactiver au
   // cas par cas via les memes cases a cocher que les autres fonctionnalites.
-  { id:'f_sources',    name:'Sources visibles',         sub:'Afficher le nom et le lien de la source dans tous les modules', roles:['admin'] },
 ];
 
 const KEY_DL = 'sentinel_dl_rights_v1';
@@ -23912,17 +23907,7 @@ function toggleFTRole(featId, role, checked) {
 function renderMasquageSources() {
   const el = document.getElementById('masquageSourcesBody');
   if (!el) return;
-  const allowed = ((typeof getFTRights === 'function' ? getFTRights() : null) || {})['f_sources'] || ['admin'];
-  const ligne = (role, label) => {
-    const checked = allowed.includes(role);
-    return '<label class="tgl" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:8px;cursor:pointer">' +
-      '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleFTRole(\'f_sources\',\'' + role + '\',this.checked)">' +
-      '<div class="tgl-sw"></div>' +
-      '<span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">' + label + '</span>' +
-      '<span style="font-size:var(--fs-micro);color:' + (checked ? 'var(--g)' : 'var(--lg)') + ';font-weight:700;margin-left:auto">' + (checked ? 'Sources visibles' : 'Sources masquées') + '</span>' +
-    '</label>';
-  };
-  el.innerHTML = ligne('user', 'Comptes Utilisateur') + ligne('reader', 'Comptes Lecteur');
+  el.innerHTML = '<span style="font-size:var(--fs-sm);font-weight:700;color:var(--g)">Sources visibles pour tous les comptes</span>';
 }
 
 // ── TABLEAU UTILISATEURS (module params) ─────────────────────────────

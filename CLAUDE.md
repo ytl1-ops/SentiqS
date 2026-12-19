@@ -6532,3 +6532,13 @@ déclaration ARTCI (loi 2013-450), suppression de la release
 Tests : `referencement`, `images-medias-defaut`, `disjoncteur`,
 `une-langue`, `traduction-hors-ligne-defaut`, `relais-publics`,
 `validations-adresse`. Aperçu : canal Firebase `juridique`.
+
+### Nom et lien du média visibles pour tous — 19/12/2026
+
+YORO : « Nom de média, décide à ma place ». `sourcesVisibles()` rend `true`
+pour tout compte : une courte citation doit nommer sa source, AllAfrica exige
+crédit et lien, et les mentions légales le promettent. Le droit `f_sources`
+quitte le tableau des droits ; le bloc « Masquage des sources » l'explique.
+Effet voulu sur les rapports : nom du média et lien y figurent pour les
+clients (ils n'y figuraient que pour l'administrateur). Test :
+`sources-visibles.test.js`.
