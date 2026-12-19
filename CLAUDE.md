@@ -6223,8 +6223,8 @@ chiffre, niveau, export ni fonction ne change.
   nom accentué du pays dans les en-têtes du Flux (`PAYS_INFO`, pas `CYS`,
   que lisent les exports) ; sur téléphone, la bulle de Louis ne cache plus la
   fin de la page.
-- Outils : `scripts/banc-design.js` et `.github/workflows/banc-design.yml`
+- Outils (retirés à la mise en ligne) : `scripts/banc-design.js` et `.github/workflows/banc-design.yml`
   (avant/après depuis GitHub, captures poussées sur une branche à part),
-  aperçu Firebase sur le canal `design`. À retirer avant la mise en ligne.
+  aperçu Firebase sur le canal `design`.
 
 `scripts/test/design-fluide.test.js` (7, vus échouer sur l'ancien code).
