@@ -117,6 +117,23 @@
             "value": "noindex"
           }
         ]
+      },
+      {
+        "source": "/agenda/flux/**",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/calendar; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "private, no-cache"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
       }
     ]
   }

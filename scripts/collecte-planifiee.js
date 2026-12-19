@@ -337,6 +337,21 @@ function ecrireResumeActions(md) {
         } catch (e) {
           console.warn('::warning::Agenda Firestore non publié : ' + ((e && e.message) || e));
         }
+        // Rendu de l'Agenda (collecte_partagee, clé « agenda_rendu », 19/12/2026) :
+        // ce que le module Agenda affiche, pour les abonnements « Synchroniser
+        // avec Google Agenda » (scripts/flux-agenda.js). Best-effort.
+        try {
+          const rendu = await page.evaluate(async () =>
+            (typeof agendaRenduPourAbonnements === 'function') ? await agendaRenduPourAbonnements() : []);
+          if (Array.isArray(rendu) && rendu.length) {
+            const pubRendu = await cacheFirestore.ecrireCache(compteFirebase, rendu, fetch, { cle: 'agenda_rendu' });
+            console.log('Rendu de l\'Agenda publié pour les abonnements : ' + pubRendu.nbArticles + ' entrée(s).');
+          } else {
+            console.warn('::warning::Rendu de l\'Agenda vide : abonnements non mis à jour ce passage.');
+          }
+        } catch (e) {
+          console.warn('::warning::Rendu de l\'Agenda non publié : ' + ((e && e.message) || e));
+        }
       } catch (e) {
         publicationExterne = { ok: false, raison: 'publication Firestore a echoue : ' + (e && e.message || e) };
       }

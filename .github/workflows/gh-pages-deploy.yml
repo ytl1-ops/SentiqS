@@ -8,6 +8,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Liens d'abonnement à l'Agenda (19/12/2026) : republier toutes les trois
+  # heures garde à jour les fichiers .ics des abonnés même sans push.
+  schedule:
+    - cron: '17 */3 * * *'
 
 permissions:
   contents: read
@@ -35,6 +39,13 @@ jobs:
       # sienne et propose de recharger (scripts/ecrire-version.js).
       - name: Version de la page
         run: node scripts/ecrire-version.js
+      # Fichiers d'abonnement à l'Agenda (agenda/flux/<jeton>.ics), écrits dans
+      # le site publié seulement, jamais dans le dépôt. Sans compte de service,
+      # ou en cas d'échec, le script n'écrit rien et ne bloque rien.
+      - name: Liens d'abonnement à l'Agenda
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/flux-agenda.js web
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
@@ -106,6 +117,9 @@ jobs:
         if: steps.secret.outputs.present == 'true'
         continue-on-error: true
         run: node scripts/borner-versions-hosting.js
+      - name: Liens d'abonnement à l'Agenda
+        if: steps.secret.outputs.present == 'true'
+        run: node scripts/flux-agenda.js web
       - name: Déployer Hosting et règles Firestore
         if: steps.secret.outputs.present == 'true'
         run: |
@@ -141,11 +155,11 @@ jobs:
         # Le compte de service prouve la propriété du site publié, ajoute les
         # administrateurs de firebase/firestore.rules comme propriétaires et
         # déclare le sitemap. Informatif : jamais bloquant.
-        if: steps.secret.outputs.present == 'true'
+        if: steps.secret.outputs.present == 'true' && github.event_name != 'schedule'
         continue-on-error: true
         run: node scripts/search-console.js verifier
       - name: Prévenir les moteurs (IndexNow)
         # Bing, Yandex, Seznam, Naver… Informatif : jamais bloquant.
-        if: steps.secret.outputs.present == 'true'
+        if: steps.secret.outputs.present == 'true' && github.event_name != 'schedule'
         continue-on-error: true
         run: node scripts/indexnow.js

@@ -6,5 +6,6 @@
 User-agent: *
 Allow: /
 Disallow: /__/
+Disallow: /agenda/flux/
 
 Sitemap: https://sentiqs-235ce.web.app/sitemap.xml

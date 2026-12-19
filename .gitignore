@@ -36,3 +36,6 @@ sauvegardes/
 *.json.enc
 SentiqS-hors-ligne-*.html
 web/version.json
+# Liens d'abonnement à l'Agenda (19/12/2026) : écrits au déploiement dans le
+# site publié, jamais commités (chaque nom de fichier est un lien privé).
+web/agenda/flux/

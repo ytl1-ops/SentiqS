@@ -170,6 +170,25 @@ const { doc, getDoc, setDoc, deleteDoc } = require('firebase/firestore');
   await t('main courante : champ en trop refusé', false, setDoc(doc(ctx('admin'), 'main_courante', 'mc6'), mc('admin', { niveau: 'rouge' })));
   await t('main courante : admin ne réécrit pas', false, updateDoc(doc(ctx('admin'), 'main_courante', 'mc1'), { message: 'réécrit après coup' }));
   await t('main courante : admin n efface pas', false, deleteDoc(doc(ctx('admin'), 'main_courante', 'mc1')));
+  // Abonnement à l'agenda (19/12/2026) : lien privé réservé aux forfaits
+  // payants, activable par son seul titulaire, état écrit par le job seul.
+  const ab = (uid, x) => Object.assign({ id: uid, uid, actif: true, pays: ['CI', 'ML'], jeton: 'a1'.repeat(16), maj: maintenant }, x || {});
+  await env.withSecurityRulesDisabled(async (c) => {
+    await setDoc(doc(c.firestore(), 'agenda_abonnements_etat', 'paye'), { pret: true, nombre: 3 });
+  });
+  await t('agenda : forfait payant active la synchronisation', true, setDoc(doc(ctx('paye'), 'agenda_abonnements', 'paye'), ab('paye')));
+  await t('agenda : titulaire relit son abonnement', true, getDoc(doc(ctx('paye'), 'agenda_abonnements', 'paye')));
+  await t('agenda : un autre compte ne lit pas le lien', false, getDoc(doc(ctx('essai'), 'agenda_abonnements', 'paye')));
+  await t('agenda : essai gratuit n active pas', false, setDoc(doc(ctx('essai'), 'agenda_abonnements', 'essai'), ab('essai')));
+  await t('agenda : essai gratuit enregistre une case décochée', true, setDoc(doc(ctx('essai'), 'agenda_abonnements', 'essai'), ab('essai', { actif: false })));
+  await t('agenda : suspendu n active pas', false, setDoc(doc(ctx('suspendu'), 'agenda_abonnements', 'suspendu'), ab('suspendu')));
+  await t('agenda : abonnement au nom d un autre refusé', false, setDoc(doc(ctx('paye'), 'agenda_abonnements', 'essai'), ab('essai')));
+  await t('agenda : jeton trop court refusé', false, setDoc(doc(ctx('paye'), 'agenda_abonnements', 'paye'), ab('paye', { jeton: 'abc' })));
+  await t('agenda : champ en trop refusé', false, setDoc(doc(ctx('paye'), 'agenda_abonnements', 'paye'), ab('paye', { plan: 'entreprise' })));
+  await t('agenda : liste de pays démesurée refusée', false, setDoc(doc(ctx('paye'), 'agenda_abonnements', 'paye'), ab('paye', { pays: Array(60).fill('CI') })));
+  await t('agenda : état lu par son titulaire', true, getDoc(doc(ctx('paye'), 'agenda_abonnements_etat', 'paye')));
+  await t('agenda : état d un autre non lu', false, getDoc(doc(ctx('essai'), 'agenda_abonnements_etat', 'paye')));
+  await t('agenda : état jamais écrit par un navigateur', false, setDoc(doc(ctx('paye'), 'agenda_abonnements_etat', 'paye'), { pret: true, nombre: 999 }));
   console.log(res.join('\n'));
   await env.cleanup();
   process.exit(res.some((r) => r.startsWith('FAIL')) ? 1 : 0);
