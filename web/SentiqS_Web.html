@@ -3655,7 +3655,7 @@ html[data-theme="dark"] body .auth-overlay,html[data-theme="dark"] body .skyline
 .offre-actuelle{margin-left:auto;font-size:var(--fs-micro);font-weight:700;text-transform:uppercase;color:var(--lg)}
 .offre-prix{font-weight:700;color:var(--t);margin:4px 0}
 .offre ul{margin:0;padding-left:16px;line-height:1.5}
-.impact-surete{color:var(--a);font-weight:700}
+.impact-surete{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-micro);font-weight:700;color:var(--a);border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap}
 .cot-suite{font-size:var(--fs-micro);font-weight:700;color:var(--g);white-space:nowrap}
 .maj-flux{padding:5px 14px;font-size:var(--fs-micro);color:var(--lg);border-bottom:1px solid var(--bd)}
 .maj-flux.vieux{color:var(--a)}
@@ -17624,10 +17624,7 @@ async function renderFeed() {
           '<span class="stag">'+(scl[a.sc]||'Régional')+'</span>'+
           (a._ville ? '<span class="stag" style="display:inline-flex;align-items:center;gap:3px;"'+(a.cy && a.cy!=='INT' ? attrFiltre('ville:'+a.cy+':'+a._ville, (LANG==='en'?'Show the news from ':'Voir les actus de ')+a._ville) : '')+'><i class="ti ti-map-pin" style="font-size:var(--fs-micro)"></i>'+a._ville+(a._villeEstimee?' <b style="font-weight:800;">(estimé)</b>':'')+'</span>' : '')+
           (catDoublon ? '' : '<span class="stag"'+(CATS_FILTRABLES.includes(a.cat) ? attrFiltre('cat:'+a.cat, (LANG==='en'?'Show the news in this category':'Voir les actus de cette catégorie')) : '')+'>'+catFr(a.cat)+'</span>')+
-          // Agent d'impact sûreté (19/12/2026) : une actu économique ou politique
-          // qui pèse sur la sûreté du pays le dit, avec son motif.
-          (()=>{ const im = (typeof impactSurete==='function') ? impactSurete(a) : null;
-            return im ? '<span class="stag impact-surete" title="'+(LANG==='en'?'Also shown in the Security view: this item weighs on the country\'s security':'Aussi dans la Vue Sûreté : cette actu pèse sur la sûreté du pays')+'"><i class="ti ti-shield-half" style="font-size:var(--fs-micro)"></i> '+(LANG==='en'?'Security impact: '+im.en:'Impact sûreté : '+im.motif)+'</span>' : ''; })()+
+
           (()=>{
             if (!a.fromRSS) return '';
             const b = a._srcBadge;
@@ -17668,6 +17665,10 @@ async function renderFeed() {
           // ailleurs, la ligne ci-dessus portait déjà « Recoupé / Source unique »).
           (()=>{ const ct = (typeof cotationArticle==='function') ? cotationActu(a, ps) : null;
             return ct ? '<span class="var-cot une-cot une-cot-'+ct.cle+'" title="'+(LANG==='en'?'Rating':'Cotation')+'">'+ct.libelle+'</span>' : ''; })()+
+          // Agent d'impact sûreté (19/12/2026) : une actu économique ou politique
+          // qui pèse sur la sûreté du pays le dit, avec son motif.
+          (()=>{ const im = (typeof impactSurete==='function') ? impactSurete(a) : null;
+            return im ? '<span class="impact-surete" title="'+(LANG==='en'?'Also shown in the Security view: this item weighs on the country\'s security':'Aussi dans la Vue Sûreté : cette actu pèse sur la sûreté du pays')+'"><i class="ti ti-shield-half" style="font-size:var(--fs-micro)"></i> '+(LANG==='en'?'Security impact: '+im.en:'Impact sûreté : '+im.motif)+'</span>' : ''; })()+
           // Suite d'un fait (19/12/2026) : la cotation a changé depuis la première lecture.
           (()=>{ const m = (typeof _memoCotations === 'function') ? _memoCotations()[a.id] : null;
             if (!m || !m.a || !m.t) return '';
