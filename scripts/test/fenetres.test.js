@@ -25,8 +25,10 @@ function corps(nom) {
 test('la notification d\'actu a un fond opaque, jamais la teinte du niveau', () => {
   const r = corps('renderToast');
   assert.doesNotMatch(r, /background:'\+m\.bg/, 'le fond de la notification redevient la teinte translucide du niveau');
-  assert.match(r, /background:var\(--w\)/);
-  assert.match(r, /class="notif-fermer"/);
+  // Depuis le 19/12/2026 la carte est stylée par la classe .alerte-pop.
+  assert.match(r, /alerte-pop/);
+  assert.match(HTML, /\.alerte-pop\{[^}]*background:var\(--w\)/);
+  assert.match(require('fs').readFileSync(require('path').join(__dirname, '../../web/js/alertes-popup.js'), 'utf8'), /class="notif-fermer/);
 });
 
 test('toute notification du conteneur est opaque', () => {
