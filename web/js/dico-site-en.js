@@ -177,6 +177,7 @@
     "Choisir ce forfait": "Choose this plan",
     "Recommandé": "Recommended",
     "Professionnel Sûreté": "Security Professional",
+    "Professionnel": "Professional",
     "Le plus choisi par les professionnels de la sûreté.": "The most popular choice among security professionals.",
     "Exports Word/PDF/PowerPoint illimités": "Unlimited Word/PDF/PowerPoint exports",
     "Alertes multi-pays": "Multi-country alerts",

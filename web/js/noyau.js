@@ -1247,6 +1247,39 @@ function alerteOuvrePourProfil(article, profil) {
   return true;
 }
 
+// ── Réglages d'alerte du compte (19/12/2026, audit des avis) ──────────────
+// YORO, 19/12 : « Met en œuvre les recommandations de l'audit ». Les avis
+// d'outils comparables reprochent les alertes « hors de ma zone »
+// (International SOS, Citizen) et l'absence de filtre « pas pour moi »
+// (Ground News). Ces réglages ne touchent ni aux faits, ni aux niveaux, ni
+// aux cotations : ils décident seulement de ce qui s'ouvre en fenêtre et de
+// ce que le Flux de CE compte affiche.
+//   paysAlerte : liste de codes pays ; vide = tous les pays. Un fait d'un
+//                autre pays ne s'ouvre pas en fenêtre (il reste dans le Flux
+//                et compte dans la carte INFOS).
+//   masques    : { faits:[id...], sources:[id...] } choisis par le compte.
+function paysAlerteOk(article, pays) {
+  if (!Array.isArray(pays) || !pays.length) return true;
+  const cy = (article || {}).cy;
+  return pays.indexOf(cy) >= 0;
+}
+function estMasquePourCompte(article, masques) {
+  const a = article || {}, m = masques || {};
+  if (Array.isArray(m.faits) && m.faits.indexOf(a.id) >= 0) return true;
+  if (Array.isArray(m.sources) && a.primary && m.sources.indexOf(a.primary) >= 0) return true;
+  return false;
+}
+// Rythme des ALERTES (élevées) : une à une, ou en résumé matin et soir. Les
+// FLASH (critiques) s'ouvrent toujours tout de suite. Par défaut : une à une
+// pour Sûreté, résumé pour Finance et Autres (audit : la surcharge est le
+// premier reproche, 11 avis sur 119).
+const RYTHMES_ALERTE = ['direct', 'resume'];
+function rythmeAlertes(u, profil) {
+  const r = u && u.rythmeAlertes;
+  if (RYTHMES_ALERTE.indexOf(r) >= 0) return r;
+  return profil === 'finance' || profil === 'autres' ? 'resume' : 'direct';
+}
+
 // ── Exposition ─────────────────────────────────────────────────────────────
 // Navigateur : les noms deviennent globaux, exactement comme lorsqu'ils
 // etaient declares dans le script inline. Node : export CommonJS pour les
@@ -1324,6 +1357,7 @@ const API = {
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,
   NIVEAUX_A_VALIDER, trierPourValidation, MOTS_FINANCE_RE, PROFILS_USAGE, correspondProfil,
   PROFILS_COMPTE, profilCompte, vueFluxDuProfil, alerteOuvrePourProfil,
+  paysAlerteOk, estMasquePourCompte, RYTHMES_ALERTE, rythmeAlertes,
   MAX_LIVE_EVENTS_PAR_PAYS,
 };
 

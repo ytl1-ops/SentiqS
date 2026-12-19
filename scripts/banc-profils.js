@@ -39,6 +39,33 @@ const srv=http.createServer((req,res)=>{const f=path.join(RACINE,decodeURICompon
   // Mon abonnement : la ligne Profil et son bouton.
   await page.evaluate(()=>{let el=document.getElementById('monAbonnementBody');if(el)renderMonAbonnement();});
   r.monAbonnement=await page.evaluate(()=>{const el=document.getElementById('monAbonnementBody');return el?el.innerText.replace(/\s+/g,' ').slice(0,300):null;});
+  // Recommandations de l'audit : réglages, pays d'alerte, Flux, fenêtres MISE À JOUR et RÉSUMÉ.
+  await page.evaluate(()=>{const h=document.createElement('div');h.id='bancAbo';h.style.cssText='position:fixed;inset:0;z-index:139000;overflow:auto;background:var(--w);padding:16px';
+   const b=document.createElement('div');b.id='monAbonnementBody';h.appendChild(b);const vieux=document.getElementById('monAbonnementBody');if(vieux)vieux.id='monAbonnementBodyOrig';document.body.appendChild(h);
+   _MEM_USERS[0].paysAlerte=['CI','BF','ML'];_MEM_USERS[0].faitsMasques=['x1'];renderMonAbonnement();});
+  await page.waitForTimeout(300);await page.screenshot({path:path.join(OUT,nom+'-4-reglages.png')});
+  r.reglages=await page.evaluate(()=>document.getElementById('monAbonnementBody').innerText.replace(/\s+/g,' ').slice(0,600));
+  await page.evaluate(()=>{document.getElementById('bancAbo').remove();ouvrirPaysAlerte();});await page.waitForTimeout(300);
+  await page.screenshot({path:path.join(OUT,nom+'-5-pays.png')});
+  r.paysCoches=await page.$$eval('#paysAlerteOverlay input:checked',x=>x.map(i=>i.value));
+  await page.evaluate(()=>fermerPaysAlerte());
+  // Un fait d'essai dans le Flux.
+  r.flux=await page.evaluate(async()=>{try{const s0=(typeof SRCS!=='undefined'&&SRCS[0])?SRCS[0].id:undefined;
+    const a={id:'banc1',title:'Essai : barrage routier signalé sur l\'axe Abidjan-Yamoussoukro',analysis:'Fait d\'essai du banc, pour montrer la carte.',level:'high',cy:'CI',cat:'securite',sc:'national',pubDate:Date.now()-20*60000,primary:s0,srcs:s0?[s0]:[],score:72,fromRSS:true};
+    ALL.unshift(a);majHeureDonnees(Date.now()-12*60000);_MEM_USERS[0].faitsMasques=[];
+    switchView('flux',document.querySelector('.ntab[data-view=flux]')||document.querySelector('.ntab'));
+    const sel=document.getElementById('profilSel');if(sel)sel.value='tous';await renderFeed();
+    return {carte:!!document.querySelector('.art[data-id="banc1"]'),boutonPasPertinent:!!document.querySelector('.art[data-id="banc1"] .pas-pertinent'),fraicheur:(document.getElementById('majDonneesFlux')||{}).textContent||null};}catch(e){return {erreur:String(e)};}});
+  await page.waitForTimeout(400);await page.screenshot({path:path.join(OUT,nom+'-6-flux.png')});
+  r.masquer=await page.evaluate(async()=>{masquerFaitPourMoi('banc1');await new Promise(r=>setTimeout(r,300));return {retire:!document.querySelector('.art[data-id="banc1"]'),note:(document.querySelector('.note-masques-compte')||{}).textContent||null};});
+  await page.waitForTimeout(300);await page.screenshot({path:path.join(OUT,nom+'-7-masque.png')});
+  await page.evaluate(()=>{document.querySelectorAll('#toastContainer > *').forEach(e=>e.remove());toastShowing=false;toastQueue.length=0;
+    const a=ALL.find(x=>x.id==='banc1');renderToast({type:'maj',article:a,avant:'non_confirme',apres:'confirme'});});
+  await page.waitForTimeout(900);await page.screenshot({path:path.join(OUT,nom+'-8-mise-a-jour.png')});
+  await page.evaluate(()=>{document.querySelectorAll('#toastContainer > *').forEach(e=>e.remove());toastShowing=false;toastQueue.length=0;
+    const a=ALL.find(x=>x.id==='banc1');const b=Object.assign({},a,{id:'banc2',cy:'BF'});renderToast({type:'resume',flash:[],alerte:[a,b],infos:0,creneau:new Date().setHours(18,0,0,0)});});
+  await page.waitForTimeout(900);await page.screenshot({path:path.join(OUT,nom+'-9-resume.png')});
+  r.toasts=await page.$$eval('#toastContainer .alerte-pop',x=>x.map(e=>e.innerText.replace(/\s+/g,' ').slice(0,200)));
   r.erreurs=err.slice(0,5);res[nom]=r;await ctx.close();}
  fs.writeFileSync(path.join(OUT,'resultats.json'),JSON.stringify(res,null,1));console.log(RACINE,JSON.stringify(res));
  await nav.close();srv.close();})();

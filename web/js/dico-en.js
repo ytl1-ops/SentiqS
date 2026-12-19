@@ -1144,7 +1144,7 @@
     "Limite de votre forfait atteinte (#).": "Your plan's limit has been reached (#).",
     "Forfaits payants": "Paid plans",
     "Connexion requise : reconnectez-vous pour programmer des bulletins.": "Login required: sign in again to schedule bulletins.",
-    "Réservé aux forfaits Particulier (# programmation), Professionnel Sûreté (#) et Institution / International (#).": "Reserved for the Individual (# schedule), Security Professional (#) and Institution / International (#) plans.",
+    "Réservé aux forfaits Particulier (# programmation), Professionnel (#) et Institution / International (#).": "Reserved for the Individual (# schedule), Professional (#) and Institution / International (#) plans.",
     "Voir les tarifs": "See pricing",
     "Programmations illisibles pour le moment (réseau). Réessayez dans un instant.": "Schedules unreadable right now (network). Try again in a moment.",
     "Pays (cinq au plus)": "Countries (up to five)",

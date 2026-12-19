@@ -60,7 +60,7 @@ test('le prompt système joint est à jour et respecte les règles', () => {
   const p = fs.readFileSync(path.join(racine, 'docs/veille-active/prompt-systeme.md'), 'utf8');
   assert.match(p, /Tu es Veille active/);
   assert.match(p, /Le site ne le précise pas/);
-  assert.match(p, /Professionnel Sûreté : 39 000 FCFA/);
+  assert.match(p, /Professionnel : 39 000 FCFA/);
   assert.doesNotMatch(p, /[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
   assert.doesNotMatch(p, /AIza|sk-[A-Za-z0-9]{10}|gsk_/, 'aucune clé');
 });

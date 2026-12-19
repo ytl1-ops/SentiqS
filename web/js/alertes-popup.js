@@ -30,6 +30,8 @@
     infos: { fr: 'INFOS', en: 'NEWS', couleur: 'var(--gr)', duree: 8000 },
     niveau: { fr: 'NIVEAU', en: 'LEVEL', couleur: 'var(--gr)', duree: 10000 },
     synthese: { fr: 'SYNTHÈSE', en: 'SUMMARY', couleur: 'var(--gr)', duree: 12000 },
+    maj: { fr: 'MISE À JOUR', en: 'UPDATE', couleur: 'var(--g)', duree: 11000 },
+    resume: { fr: 'RÉSUMÉ', en: 'DIGEST', couleur: 'var(--gr)', duree: 14000 },
     ok: { fr: '', en: '', couleur: 'var(--g)', duree: 2600 },
   };
   // Cartes visibles en même temps ; au-delà, une carte de synthèse.
@@ -50,6 +52,8 @@
     const titres = new Set();
     (articles || []).forEach((a) => {
       if (!a || !a.id || o.dejaVu(a.id) || !o.estRecent(a)) return;
+      // Fait masqué par le compte (« Pas pertinent pour moi ») : aucune carte.
+      if (typeof o.masque === 'function' && o.masque(a)) return;
       const t = String(a.title || '').toLowerCase().replace(/\s+/g, ' ').trim();
       if (!t || titres.has(t)) return;
       titres.add(t);
@@ -58,7 +62,11 @@
       // ALERTE hors du métier choisi rejoint la carte INFOS (voir
       // alerteOuvrePourProfil, noyau). Le fait reste dans le Flux.
       const pourProfil = typeof o.pourProfil !== 'function' || o.pourProfil(a);
-      if (surete && a.level === 'crit') r.flash.push(a);
+      // Pays d'alerte du compte (19/12/2026) : un fait d'un autre pays,
+      // FLASH compris, rejoint la carte INFOS ; il reste dans le Flux.
+      const mesPays = typeof o.dansMesPays !== 'function' || o.dansMesPays(a);
+      if (!mesPays) r.infos.push(a);
+      else if (surete && a.level === 'crit') r.flash.push(a);
       else if (surete && pourProfil) r.alerte.push(a);
       else r.infos.push(a);
     });
@@ -87,6 +95,62 @@
     if (reste.length) cartes.push({ type: 'synthese', flash: reste.filter((a) => a.level === 'crit'), alerte: reste.filter((a) => a.level !== 'crit'), infos: 0, suite: true });
     if (infos.length) cartes.push({ type: 'infos', infos });
     return cartes;
+  }
+
+  // ── Suite d'un fait (19/12/2026, audit : « des alertes qui semblent
+  // critiques, sans suite », Dataminr) ──────────────────────────────────────
+  // memoire : { id: { c: cle de cotation, a: cle d'avant ou null, t: heure du
+  // changement } }. Seule une MONTÉE (non confirmé → probable → confirmé →
+  // validé) ou un démenti de l'analyste (infirmé) fait une mise à jour ; la
+  // première fois qu'un fait est vu, on le note sans rien annoncer.
+  const RANG_COTATION = { non_confirme: 0, probable: 1, confirme: 2, valide: 3 };
+  function suitesCotation(articles, memoire, o) {
+    const avant = memoire || {};
+    const apres = {};
+    const majs = [];
+    const maintenant = (o && o.maintenant) || Date.now();
+    (articles || []).forEach((a) => {
+      if (!a || !a.id || !o.compte(a)) return;
+      const cot = o.cotation(a);
+      if (!cot || !cot.cle) return;
+      const m = avant[a.id];
+      if (m && m.c && m.c !== cot.cle) {
+        const monte = (RANG_COTATION[cot.cle] || 0) > (RANG_COTATION[m.c] || 0);
+        if (monte || cot.cle === 'infirme') {
+          majs.push({ article: a, avant: m.c, apres: cot.cle });
+          apres[a.id] = { c: cot.cle, a: m.c, t: maintenant };
+          return;
+        }
+      }
+      apres[a.id] = m && m.c === cot.cle ? m : { c: cot.cle, a: (m && m.a) || null, t: (m && m.t) || 0 };
+    });
+    // On garde aussi les faits vus récemment qui ne sont plus dans la liste,
+    // dans la limite de MEMOIRE_MAX (les plus récents d'abord).
+    Object.keys(avant).forEach((id) => { if (!apres[id]) apres[id] = avant[id]; });
+    const ids = Object.keys(apres);
+    if (ids.length > MEMOIRE_MAX) {
+      ids.sort((x, y) => (apres[y].t || 0) - (apres[x].t || 0)).slice(MEMOIRE_MAX).forEach((id) => { delete apres[id]; });
+    }
+    return { majs, memoire: apres };
+  }
+  const MEMOIRE_MAX = 800;
+
+  // ── Résumé matin et soir (19/12/2026) ────────────────────────────────────
+  // Rend l'heure du créneau de résumé (8 h ou 18 h, heure de l'appareil) passé
+  // depuis le dernier résumé, ou 0 s'il n'y en a pas. Au tout premier appel
+  // (dernier = 0), aucun résumé : on part de maintenant.
+  const HEURES_RESUME = [8, 18];
+  function creneauResume(maintenant, dernier) {
+    if (!dernier) return 0;
+    const d = new Date(maintenant);
+    const candidats = [];
+    for (let j = 0; j <= 1; j++) {
+      HEURES_RESUME.forEach((h) => {
+        const c = new Date(d.getFullYear(), d.getMonth(), d.getDate() - j, h, 0, 0, 0).getTime();
+        if (c <= maintenant && c > dernier) candidats.push(c);
+      });
+    }
+    return candidats.length ? Math.max.apply(null, candidats) : 0;
   }
 
   function nomsPays(liste, nomDe, max) {
@@ -121,7 +185,7 @@
       + '<div class="ap-temps" aria-hidden="true"><span style="animation-duration:' + (c.duree || T.duree) + 'ms"></span></div>';
   }
 
-  const api = { TYPES, CARTES_MAX, trier, planifier, nomsPays, carteHtml, esc };
+  const api = { TYPES, CARTES_MAX, trier, planifier, nomsPays, carteHtml, esc, suitesCotation, creneauResume, RANG_COTATION, HEURES_RESUME };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else racine.SentiqAlertesPopup = api;
 })(typeof window !== 'undefined' ? window : globalThis);

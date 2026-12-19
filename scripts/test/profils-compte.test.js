@@ -52,7 +52,7 @@ test('les fenêtres : l\'ALERTE écartée rejoint la carte INFOS, rien ne dispar
 
 test('la page demande le profil à l\'ouverture et le branche sur les fenêtres et le Flux', () => {
   assert.match(HTML, /setTimeout\(proposerProfilUsage, 2500\)/);
-  assert.match(HTML, /pourProfil: \(a\) => alerteOuvrePourProfil\(a, profilUsageActuel\(\)\)/);
+  assert.match(HTML, /pourProfil: \(a\) => alerteOuvrePourProfil\(a, profil\)/);
   assert.match(HTML, /actuFaitLeNiveau\(a\)\)\n\s*&& alerteOuvrePourProfil\(a, profilUsageActuel\(\)\)/, 'notifications système filtrées pareil');
   assert.match(HTML, /opt_profil_tous:'Autres \(vue généraliste\)'/);
   assert.match(HTML, /function choisirProfilUsage\(p\)[\s\S]{0,600}_majUnProfil\(u\)/, 'le choix suit le compte');

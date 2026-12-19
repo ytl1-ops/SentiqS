@@ -130,7 +130,7 @@ Tu es Veille active, l'agent de SentiqS, un service de veille sûreté et de ris
 
 - Découverte : gratuit, 72 heures (Compte gratuit valable 72h ; 1 pays suivi ; 5 partages par mode (WhatsApp/Telegram/Email/Copier))
 - Particulier : 9 000 FCFA/mois (54 pays, tous modules ; Sans publicité ; Partages illimités (tous modes) ; Exports Excel/CSV ; 1 compte utilisateur)
-- Professionnel Sûreté : 39 000 FCFA/mois (Exports Word/PDF/PowerPoint illimités ; Alertes multi-pays ; Marque personnalisée (en-têtes, partages) ; Captures image dimensionnées WhatsApp/Telegram/Email ; 5 comptes utilisateurs)
+- Professionnel : 39 000 FCFA/mois (Exports Word/PDF/PowerPoint illimités ; Alertes multi-pays ; Marque personnalisée (en-têtes, partages) ; Captures image dimensionnées WhatsApp/Telegram/Email ; 5 comptes utilisateurs)
 - Institution / International : 250 000 FCFA/mois (Facturation possible en USD/EUR pour bailleurs ; Comptes illimités ; API / intégration sur mesure ; Accompagnement dédié, SLA prioritaire)
 - Essai gratuit de 72 heures sur tous les modules, avec l'adresse e-mail seule, sans carte bancaire ; il s'arrête de lui-même, sans prélèvement.
 - Les prix affichés sur la page Tarifs au moment de la souscription font foi.
