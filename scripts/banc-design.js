@@ -60,7 +60,7 @@ const MODULES=(process.env.VUES||'dashboard,flux,alertes,analyse,agenda,rapports
    await page.waitForTimeout(1200);
    const mes=await page.evaluate(()=>{const W=document.documentElement.clientWidth;let deb=0;document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>W+1&&getComputedStyle(e).position!=='fixed')deb++;});
      const hd=[...document.querySelectorAll('header,.topbar,#topbar,.flash,.ntabs,.nav-tabs')].map(e=>e.className+':'+Math.round(e.getBoundingClientRect().height));
-     const main=document.querySelector('.view.active,.vw.active,[data-vue].active');return {deb,hautPage:document.documentElement.scrollHeight,hd};});
+     const main=document.querySelector('.view.active,.vw.active,[data-vue].active');const rayon=sel=>{const e=document.querySelector(sel);return e?getComputedStyle(e).borderTopRightRadius+' '+getComputedStyle(e).backgroundImage.slice(0,30):null;};return {deb,hautPage:document.documentElement.scrollHeight,hd,rayonArt:rayon('#v-flux .art'),rayonUne:rayon('.une-carte'),fondBody:getComputedStyle(document.body).backgroundImage.slice(0,30)};});
    vues[v]={ms:t,...mes};
    await page.screenshot({path:path.join(OUT,vp.n+'-'+v+'.jpg'),type:'jpeg',quality:80});
    // Page entière bornée à 6 000 px : le JPEG ne dépasse pas 65 535 px et
