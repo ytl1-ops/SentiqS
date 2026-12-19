@@ -54,7 +54,8 @@ test('la date de survenance est mémorisée et recalculée quand le texte change
 });
 
 test('les polices ne bloquent plus le premier affichage', () => {
-  const l = HTML.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0];
-  assert.match(l, /media="print"/);
-  assert.match(l, /onload="this\.media='all'"/);
+  // 19/12/2026 : plus aucune police Google ; Arial, police du système, sur
+  // l'écran comme dans les documents.
+  assert.doesNotMatch(HTML, /<link[^>]+fonts\.googleapis\.com/);
+  assert.match(HTML, /--font-body:Arial,/);
 });

@@ -62,17 +62,17 @@ test('Word : avec une image, le texte est a gauche et l image a droite, dans une
 test('PowerPoint : couverture bleu nuit, nom ajuste a sa longueur, plus de nom en double', () => {
   const t = tranche("    const NUIT_P = '071431'", '    // ── Calculs préalables');
   assert.match(t, /newSlide\(NUIT_P\)/);
-  assert.match(t, /taillNom/);
+  // 19/12/2026 : le titre du document en grand, réduit à sa boîte s'il est long.
+  assert.match(t, /s\.addText\(nomCouv, \{[^}]*fit:'shrink'/);
+  assert.doesNotMatch(t, /drawRadarPPTX\(s/);
   // L'ancien code repetait le nom de marque dans le panneau de droite.
   assert.doesNotMatch(t, /const mots = nomMarqueActuelle\(\)\.split/);
 });
 
-test('PowerPoint : la taille du nom suit sa longueur (a 52 pt un nom de 19 caracteres passait sur deux lignes)', () => {
-  const t = tranche("    const taillNom = ", '    s.addText(nomCouv');
-  const taille = (n) => { const Math_ = Math; return Math_.max(26, Math_.min(52, Math_.floor(7.2 * 72 / (Math_.max(n, 1) * 0.56)))); };
-  assert.match(t, /7\.2 \* 72/);
-  assert.ok(taille('Groupe Alpha Sûreté'.length) < 52, 'un nom de 19 caracteres doit etre reduit');
-  assert.strictEqual(taille('SentiqS'.length), 52, 'un nom court garde la grande taille');
+test('PowerPoint : le titre de couverture tient sur sa ligne (plus de nom de 52 pt qui chevauchait le sous-titre)', () => {
+  const t = tranche("    const nomCouv = ", '    s.addShape(pres.shapes.RECTANGLE, {x:0.6,y:3.62');
+  assert.match(t, /w:11,h:1\.1,fontSize:40/);
+  assert.match(t, /fit:'shrink'/);
 });
 
 test('PowerPoint : les actus du Flux sont des cartes, image a droite, texte retreci d autant', () => {
@@ -82,12 +82,16 @@ test('PowerPoint : les actus du Flux sont des cartes, image a droite, texte retr
 });
 
 test('PowerPoint : le mot « Page » ne recouvre plus le numero', () => {
-  assert.match(tranche('    const newSlide = (bg) => {', '    // Titre de section numéroté'), /x:12\.1, y:ribbonY, w:0\.78/);
+  // « Page » finit (11,55 + 0,78 = 12,33) là où le numéro commence.
+  const t = tranche('    const newSlide = (bg) => {', '    // Titre de section numéroté');
+  assert.match(t, /sl\.addText\('Page ', \{x:11\.55, y:ribbonY\+0\.02, w:0\.78/);
+  assert.match(t, /sl\.slideNumber = \{x:12\.33/);
 });
 
 test('apercu HTML : meme couverture bleu nuit que les autres formats', () => {
   const t = tranche('function _apPageWrap(', 'function _apStatsGrid(');
-  assert.match(t, /linear-gradient\(135deg,#071431,#0F2450\)/);
+  // Bleu nuit en aplat depuis le 19/12/2026 (le dégradé faisait gabarit).
+  assert.match(t, /background:#071431;border-bottom:3px solid #E6BA6E/);
   assert.match(t, /border-bottom:3px solid #E6BA6E/);
   // Imprime, un fond sans cette consigne sort blanc : texte blanc sur blanc.
   assert.match(t, /print-color-adjust:exact/);
