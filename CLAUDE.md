@@ -6321,3 +6321,19 @@ Mesure sur 8 modules, mobile et bureau : 3 polices → 1, 20 tailles → 10,
 débordements inchangés. Non touchés : Présentation 1, bulletins pays,
 pages pays publiques, page d'accueil. Ne pas réintroduire de police web ni
 de taille en px hors échelle sans demande explicite.
+
+---
+
+## L'animation d'ouverture : une fois par jour et par appareil — 19/12/2026
+
+YORO : « raccourci charge sur téléphone ». Le raccourci de l'écran d'accueil
+ouvre un onglet neuf à chaque lancement : la règle « une fois par onglet »
+(`sessionStorage`) rejouait les 7 s d'animation avant chaque consultation.
+`web/js/intro.js` retient aussi le jour local dans `localStorage`
+(`sentinel_intro_jour`, motif de saut `deja-vue-aujourdhui`) ; stockage de
+l'appareil refusé : seule la règle par onglet s'applique. Banc (Chromium,
+390 px, CPU ×4, 150 ms / 1,6 Mbit/s, réseau extérieur coupé, trois passages) :
+1re ouverture 13,7 s inchangée, ouvertures suivantes du jour **13,6 → 5,2 s**
+jusqu'au champ de connexion, 1,34 → 0,86 Mo. Les ~5 s restantes sont la page
+elle-même (2,3 Mo, 666 Ko gzip) : la découper est un chantier à part.
+Test dans `scripts/test/intro.test.js`, vu échouer sur l'ancien code.
