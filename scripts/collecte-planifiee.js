@@ -264,7 +264,7 @@ function ecrireResumeActions(md) {
       try {
         if (!compteFirebase) throw new Error('FIREBASE_SERVICE_ACCOUNT illisible ou d\'un autre projet que la page');
         const existant = await cacheFirestore.lireCache(compteFirebase, fetch);
-        const fusionnes = await page.evaluate((existants) => {
+        let fusionnes = await page.evaluate((existants) => {
           if (!Array.isArray(ALL) || !ALL.length) return null;
           return fusionnerCachePartage(existants, ALL);
         }, existant ? existant.articles : []);
@@ -307,6 +307,22 @@ function ecrireResumeActions(md) {
           }
         } catch (e) {
           console.warn('::warning::Traduction des actus non faite : ' + ((e && e.message) || e));
+        }
+        // Second repli des doublons, sur les titres TRADUITS (19/12/2026) : le
+        // repli de fusionnerCachePartage passe avant la traduction, si bien
+        // qu'un même fait arrivé ce passage en deux langues restait en double
+        // jusqu'au passage suivant (42 paires dans le cache publié à 17 h 05,
+        // contre 115 avant la mise en ligne). Best-effort : en cas d'échec, le
+        // cache est publié tel quel, comme avant.
+        try {
+          const avantRepli = fusionnes.length;
+          const replies = await page.evaluate((arts) => (typeof dedupliquerArticles === 'function' ? dedupliquerArticles(arts) : null), fusionnes);
+          if (Array.isArray(replies) && replies.length && replies.length <= avantRepli) {
+            fusionnes = replies;
+            console.log('Doublons repliés après traduction : ' + (avantRepli - replies.length) + '.');
+          }
+        } catch (e) {
+          console.warn('::warning::Second repli des doublons non fait : ' + ((e && e.message) || e));
         }
         const pubFs = await cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch);
         console.log('Cache Firestore publié : ' + pubFs.nbArticles + ' articles, ' + pubFs.parts

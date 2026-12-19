@@ -49,3 +49,14 @@ test('le repli garde la version la plus grave, puis la source la mieux notée', 
   assert.strictEqual(r2.length, 1);
   assert.strictEqual(r2[0].id, 'y');
 });
+
+test('le job replie aussi les doublons APRÈS la traduction, avant de publier', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const job = fs.readFileSync(path.join(__dirname, '..', 'collecte-planifiee.js'), 'utf8');
+  const iTrad = job.indexOf('await traduireActus(fusionnes');
+  const iRepli = job.indexOf('dedupliquerArticles(arts)', iTrad);
+  const iPub = job.indexOf('ecrireCache(compteFirebase, fusionnes, fetch)');
+  assert.ok(iTrad > 0 && iPub > 0, 'repères du job introuvables');
+  assert.ok(iRepli > iTrad && iRepli < iPub, 'le second repli doit venir entre la traduction et la publication');
+});
