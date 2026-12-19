@@ -7365,7 +7365,11 @@ function setDisplayMode(mode) {
 const REGLAGES_AFFICHAGE = {
   texte:        { cle: 'sentinel_aff_texte',        valeurs: ['normal', 'grand', 'tres-grand'], defaut: 'normal',   classe: v => v === 'normal' ? '' : 'texte-' + v },
   presentation: { cle: 'sentinel_aff_presentation', valeurs: ['editorial', 'veille', 'grille', 'compacte', 'magazine'], defaut: 'editorial', classe: v => ({ editorial: 'actus-editorial', veille: 'actus-veille', grille: 'actus-grille', magazine: 'actus-magazine' })[v] || '' },
-  images:       { cle: 'sentinel_aff_images',       valeurs: ['oui', 'non'],                    defaut: 'oui',      classe: v => v === 'non' ? 'sans-images' : '' },
+  // Images et vidéos des médias à l'écran (19/12/2026) : coupées par défaut.
+  // Une photo de presse est une œuvre protégée ; l'afficher dans un service
+  // payant, même chargée depuis le site du média, reste un risque. Le client
+  // peut les rallumer dans Paramètres > Affichage.
+  images:       { cle: 'sentinel_aff_images',       valeurs: ['oui', 'non'],                    defaut: 'non',      classe: v => v === 'non' ? 'sans-images' : '' },
   // Images des sources DANS LES DOCUMENTS exportes (13/11/2026). Un rapport
   // vendu et transmis qui recopie la photo d'un journal sort du droit de
   // courte citation : desactive par defaut, au choix de l'utilisateur. Sans
