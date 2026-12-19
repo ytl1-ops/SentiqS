@@ -1,0 +1,25 @@
+ALL=743 ; export=529 ; ARTS=743
+ok flux-word ← SentiqS_Flux_2026-12-19.docx
+ok flux-pdf ← SentiqS_Flux_opérationnel_2026-12-19.pdf
+ok flux-pptx ← SentiqS_FLUX_OPÉRATIONNEL_Mensuel_2026-12-19.pptx
+ok synthese-word ← SentiqS_Synthese_2026-12-19.docx
+ok synthese-pdf ← SentiqS_Synthèse_analytique_2026-12-19.pdf
+ok synthese-pptx ← SentiqS_SYNTHÈSE_ANALYTIQUE_Mensuel_2026-12-19.pptx
+ok alertes-word ← SentiqS_Alertes_Pays_2026-12-19.docx
+ok alertes-pdf ← SentiqS_Alertes_pays_2026-12-19.pdf
+ok alertes-pptx ← SentiqS_ALERTES_PAYS_Mensuel_2026-12-19.pptx
+ok agenda-word ← SentiqS_Agenda_2026-12-19.docx
+ok agenda-pdf ← SentiqS_Agenda_sûreté_2026-12-19.pdf
+ok agenda-pptx ← SentiqS_AGENDA_SÛRETÉ_Mensuel_2026-12-19.pptx
+ok rapport_complet-word ← SentiqS_Rapport_Complet_2026-12-19.docx
+ok rapport_complet-pdf ← SentiqS_Rapport_complet_2026-12-19.pdf
+ok rapport_complet-pptx ← SentiqS_RAPPORT_COMPLET_Mensuel_2026-12-19.pptx
+ok note-pdf ← Note-risques-cote-d-ivoire-2026-12-19.pdf
+ok note-docx ← Note-risques-cote-d-ivoire-2026-12-19.docx
+ok note-pptx ← Note-risques-cote-d-ivoire-2026-12-19.pptx
+ok presentation1-pptx ← Presentation-1-2026-12-Cote-d-Ivoire.pptx
+ok presentation1-docx ← Presentation-1-2026-12-Cote-d-Ivoire.docx
+ok presentation1-pdf (impression)
+ok apercu-rapport_complet
+ok apercu-synthese
+ok bulletin-CI
