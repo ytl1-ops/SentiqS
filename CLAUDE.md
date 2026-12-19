@@ -6228,3 +6228,42 @@ chiffre, niveau, export ni fonction ne change.
   aperçu Firebase sur le canal `design`.
 
 `scripts/test/design-fluide.test.js` (7, vus échouer sur l'ancien code).
+
+---
+
+## Les huit modules, puis un rendu sobre — 19/12/2026
+
+Suite de « Design fluide ». Deux demandes de YORO : « les input design sur
+tous les modules », puis « moins générique IA et plus professionnel ».
+Écran seulement : niveaux, chiffres, couleurs de gravité et exports
+inchangés.
+
+**Modules** : `glypheCouleur(n, col)` colore le glyphe de niveau du résumé
+du tableau de bord (il était blanc) ; une carte du Flux sans score n'affiche
+plus « undefined% » ; titre des Alertes « Niveaux d'alerte — 54 pays » ;
+accents de l'Agenda et de la Synthèse ; pastille d'importance non étirée sur
+téléphone (`.vm-imp`) ; champ de recherche « Pays, événement, thème,
+source… », avec `aria-label`.
+
+**Sobriété** (bloc « INDIGO ENCRE ET LUEUR », thème sombre) : plus de halos
+radiaux ni de halo qui dérive sur le fond, plus de reflet animé sur la barre
+du haut, plus de lueur au survol, plus de dégradés sur la barre, le rail,
+l'onglet actif et les cartes du Flux ; angles 10-14 px → 6 px
+(`--r-md`, `--card-radius`, cartes du Flux et « À la une ») ; bulle Veille
+active en aplat, sans anneau ni halo ; badge d'analyse « Analyse
+automatique » au lieu de « 🤖 Analyse IA » ; étiquettes décoratives des
+coins de la connexion masquées (`.ops-label`) ; fond de connexion en aplat.
+**Au survol, seuls les filets haut, droit et bas s'éclaircissent** : la
+bordure gauche d'une carte porte la gravité, un test interdit de la
+recolorer.
+
+Mesuré par le banc (Chromium depuis GitHub, outillage retiré à la mise en
+ligne) : arrondi d'une carte du Flux 14 → 6 px, « À la une » 12 → 6 px, fond
+du body dégradé → aucun, 0 erreur JS, débordements identiques avant/après.
+
+**Restent, signalés à YORO** : le petit losange en bas à droite de
+l'animation d'ouverture est la marque visible du générateur d'IA ; ne pas
+l'effacer soi-même, refaire un export propre ou changer de clip. Le bandeau
+« FLASH INFO » rouge permanent : proposition (or ou bleu) en attente.
+
+`scripts/test/sobriete-pro.test.js` (4, dont 3 vus échouer sur l'ancien code).
