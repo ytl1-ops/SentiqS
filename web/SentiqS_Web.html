@@ -7573,8 +7573,8 @@ function langueTitre(texte) {
 // d'octobre et novembre (3 828 faits, listes non réglées dessus) : 21 → 9 en
 // français, 6 → 0 en anglais, aucun titre juste écarté.
 const MOTS_VOTE = {
-  es: new Set(('a de en la un o el los las del al y una unos unas por para con sin sobre entre tras contra según desde durante hasta más muy es son fue fueron será ser está están estaba ha han hay había se su sus que no lo le les como pero también ya aún gobierno presidente ministro ministra país ciudad policía ataque muertos muerto muerte seguridad elecciones nuevo nueva nuevos años año día días dos tres primer primera mujer hombre niños personas pide recibe deja ante bajo cuando donde quien cual este esta estos estas ese esa eso herido heridos fallecido precios agua población promete ciudadanos libertad mundo todo análisis resumen situación semanal diciembre noviembre accidente gran vida mejor proyecto cooperación delegación').split(' ')),
-  pt: new Set(('e é está estão vai vão pode podem tem levar fazer novo nova novos novas ano anos dia dias três dois duas primeiro primeira contra até ontem hoje sua seu seus suas nosso nossa mil milhões cerca mês ainda desde quer passa passam lança lançam recebe promove considera devido junto níveis acesso preço campanha centenas conselho administração dívida pública juventude moradores voltam feira subida preços combate corrupção gabinete').split(' ')),
+  es: new Set(('a de en la un el los las del al y una unos unas por para con sin sobre entre tras contra según desde durante hasta más muy es son fue fueron será ser está están estaba ha han hay había se su sus que no como pero también aún gobierno presidente ministro ministra país ciudad policía ataque muertos muerto muerte seguridad elecciones nuevo nueva nuevos años año día días dos tres primer primera mujer hombre niños personas pide recibe deja ante bajo cuando donde quien cual este esta estos estas ese esa eso herido heridos fallecido precios agua población promete ciudadanos libertad mundo todo análisis resumen situación semanal diciembre noviembre accidente gran vida mejor proyecto cooperación delegación').split(' ')),
+  pt: new Set(('e é está estão vai vão pode podem tem levar fazer durante como se novo nova novos novas ano anos dia dias três dois duas primeiro primeira contra até ontem hoje sua seu seus suas nosso nossa mil milhões cerca mês ainda desde quer passa passam lança lançam recebe promove considera devido junto níveis acesso preço campanha centenas conselho administração dívida pública juventude moradores voltam feira subida preços combate corrupção gabinete').split(' ')),
 };
 function langueParVote(texte) {
   // Noms propres qui ne disent pas la langue du titre : « São Tomé », « El
@@ -7597,6 +7597,10 @@ function langueParVote(texte) {
   if (/[ñ¿¡]/.test(t)) n.es++;
   if (/[a-z][’']s\b/i.test(t) && !/\b(l|d|qu|n|j|c|s)[’']s/i.test(t)) n.en++;
   const tri = Object.entries(n).sort((x, y) => y[1] - x[1]);
+  // L'espagnol demande deux indices : une langue bantoue (« ya ») ou une
+  // élision coupée (« Eto’o ») n'en donnent qu'un (relu le 19/12/2026 au
+  // soir, cinq titres pris à tort pour de l'espagnol).
+  if (tri[0][0] === 'es' && tri[0][1] < 2) return null;
   return (tri[0][1] >= 1 && tri[0][1] > tri[1][1]) ? tri[0][0] : null;
 }
 function langueSure(texte) {

@@ -83,3 +83,14 @@ test('un chapô pas encore traduit n\'affiche rien sous un titre lisible', () =>
   assert.strictEqual(fr.L(chapo, true), '');
   assert.match(fr.L(chapo), /^Traduction en cours/, 'un texte principal garde sa mention');
 });
+
+test('un titre bantou, portugais ou français n\'est pas pris pour de l\'espagnol', () => {
+  const fr = monte('fr');
+  for (const t of [
+    'Mitengo ya chimanga ikukwera: Kodi DPP inatidyetsa chimanga chamawa?',
+    'Ya Shiindi a ningwa mwene womukunda',
+    'Hospitais centrais suspendem cirurgias electivas durante a quadra festiva',
+    'Quelimane quer afirmar-se como referência turística',
+    'James Eto’o veut quitter le CSKA Sofia',
+  ]) assert.notStrictEqual(fr.langueSure(t), 'es', t);
+});
