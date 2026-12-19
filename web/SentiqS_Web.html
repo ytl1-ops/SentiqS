@@ -4541,7 +4541,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
       <div style="padding:14px;flex-shrink:0;border-bottom:1px solid var(--bd);background:var(--w);">
         <div style="position:relative;margin-bottom:10px;">
           <i class="ti ti-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--lg);font-size:15px;"></i>
-          <input type="text" id="searchQ" data-i18n-ph="ph_rechercher_un_pays_un_evenement_un_theme" placeholder="Rechercher un pays, un evenement, un theme, une source..." oninput="renderRechercheDebounced()" style="width:100%;padding:10px 12px 10px 34px;border:1px solid var(--bd);border-radius:8px;font-size:13px;outline:none;">
+          <input type="text" id="searchQ" aria-label="Rechercher dans les actus" data-i18n-ph="ph_rechercher_un_pays_un_evenement_un_theme" placeholder="Pays, événement, thème, source…" oninput="renderRechercheDebounced()" style="width:100%;padding:10px 12px 10px 34px;border:1px solid var(--bd);border-radius:8px;font-size:13px;outline:none;">
         </div>
         <div class="tlbr" style="flex-wrap:wrap;">
           <select id="seScope" aria-label="Perimetre de recherche" onchange="setSeScope(this.value)" style="padding:4px 8px;border:1px solid var(--bd);border-radius:5px;font-size:11px;font-weight:600;color:var(--t);background:var(--w);">
@@ -6766,7 +6766,7 @@ const I18N = {
     ph_decrivez_le_probleme_rencontre:'Décrivez le problème rencontré...',
     ph_reference_de_transaction_sms_de_confirma:'Référence de transaction (SMS de confirmation)',
     ph_note_complementaire_optionnel:'Note complémentaire (optionnel)',
-    ph_rechercher_un_pays_un_evenement_un_theme:'Rechercher un pays, un evenement, un theme, une source...',
+    ph_rechercher_un_pays_un_evenement_un_theme:'Pays, événement, thème, source…',
     ph_ex_groupe_surete_sarl:'Ex. Groupe Sûreté SARL',
     aff_titre:'Affichage', aff_sous:'Format d\'écran, taille du texte et présentation des actus, enregistrés sur cet appareil',
     aff_format:'Format d\'écran', aff_auto:'Automatique', aff_ordinateur:'Ordinateur', aff_tablette:'Tablette', aff_mobile:'Mobile',
@@ -6926,7 +6926,7 @@ const I18N = {
     ph_decrivez_le_probleme_rencontre:'Describe the problem...',
     ph_reference_de_transaction_sms_de_confirma:'Transaction reference (confirmation SMS)',
     ph_note_complementaire_optionnel:'Additional note (optional)',
-    ph_rechercher_un_pays_un_evenement_un_theme:'Search a country, an event, a topic, a source...',
+    ph_rechercher_un_pays_un_evenement_un_theme:'Country, event, topic, source…',
     ph_ex_groupe_surete_sarl:'e.g. Security Group Ltd',
     aff_titre:'Display', aff_sous:'Screen format, text size and news layout, saved on this device',
     aff_format:'Screen format', aff_auto:'Automatic', aff_ordinateur:'Computer', aff_tablette:'Tablet', aff_mobile:'Mobile',
