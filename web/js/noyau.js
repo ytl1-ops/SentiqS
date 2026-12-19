@@ -251,6 +251,52 @@ function articlesSontDoublons(a, b) {
   return memeEvenementEntreLangues(a, b);
 }
 
+// ── Le même fait, lu dans la langue de l'écran (19/12/2026) ─────
+// YORO : « éviter les doublons, répétitions d'actu sous plusieurs sources ».
+// Mesure sur le cache partagé du 19/12/2026 à 15 h 20 (5 888 actus, 36 h) :
+// la règle ci-dessus ne laissait AUCUNE paire en double sur les titres
+// d'origine, mais l'utilisateur lit les titres TRADUITS (a.tr, écrits par le
+// job). « EPL: Arsenal look to pile misery on Man Utd » et « Arsenal look to
+// pile misery on Manchester United », l'EFCC et Omokore trois fois, les
+// inondations de Dar es Salaam en anglais et en français : une fois traduits,
+// ce sont les mêmes titres, et la règle n'était jamais appliquée à ces
+// versions. On applique la MÊME règle (articlesSontDoublons) aux titres
+// traduits, langue par langue — aucun seuil n'est assoupli.
+// Une traduction ratée ne doit rien rapprocher : le cache contenait « N »
+// comme traduction anglaise de « N'Djaména : des conseils… » ; deux titres
+// réduits à « N » seraient « identiques ». Une version traduite ne compte que
+// si elle garde au moins deux mots porteurs de sens et vingt caractères.
+const TITRE_LU_MIN_CARACTERES = 20;
+const TITRE_LU_MIN_MOTS = 2;
+function titreLuUtilisable(t) {
+  if (typeof t !== 'string' || !t) return false;
+  if (/^(Traduction en cours|Translating)/i.test(t)) return false;
+  return titreNormalise(t).length >= TITRE_LU_MIN_CARACTERES && motsSignificatifs(t).length >= TITRE_LU_MIN_MOTS;
+}
+// titresParLangue(a) : { fr, en } — le titre tel qu'il se lit dans chaque
+// langue de l'écran : la traduction du job si elle existe et tient debout,
+// sinon le titre d'origine.
+function titresParLangue(a) {
+  const tr = a && a.tr && typeof a.tr === 'object' ? a.tr : null;
+  const out = {};
+  for (const l of ['fr', 'en']) {
+    const t = tr && tr[l] && tr[l].t;
+    out[l] = titreLuUtilisable(t) ? t : (a && a.title) || '';
+  }
+  return out;
+}
+function articlesSontDoublonsLus(a, b) {
+  if (articlesSontDoublons(a, b)) return true;
+  const trA = a && a.tr, trB = b && b.tr;
+  if (!trA && !trB) return false;
+  const lA = titresParLangue(a), lB = titresParLangue(b);
+  for (const l of ['fr', 'en']) {
+    if (lA[l] === a.title && lB[l] === b.title) continue; // déjà comparé
+    if (articlesSontDoublons({ title: lA[l] }, { title: lB[l] })) return true;
+  }
+  return false;
+}
+
 // memeFaitParRacines(a, b) : deux médias qui écrivent le même fait avec des
 // mots accordés ou conjugués autrement. Audit des rendus du 09/12/2026 :
 // « JNIM attaque l'armée… Ségou » / « des jihadistes du JNIM attaquent
@@ -1387,6 +1433,7 @@ function aSensMarchand(t) { const s = String(t || '').replace(/[\u2018\u2019\u02
 const API = {
   normaliserAccents, neutraliserSensMarchand, aSensMarchand, SENS_MARCHAND_RE, TERMES_AMBIGUS_MASQUES, masquerTermesComposes, matchMot,
   MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons, memeFaitParRacines,
+  TITRE_LU_MIN_CARACTERES, TITRE_LU_MIN_MOTS, titreLuUtilisable, titresParLangue, articlesSontDoublonsLus,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,
   DOC_DOUBLON_FENETRE_MS, expressionsCitees, memeFaitDocument, dedoublonnerPourDocument,

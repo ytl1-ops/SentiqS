@@ -1298,6 +1298,42 @@ chercher le mot manquant, pas une nouvelle règle.
 
 ---
 
+
+## Le même fait, lu dans la langue de l'écran — 19/12/2026
+
+Demande de YORO : « éviter les doublons, répétitions d'actu sous plusieurs
+sources ». Mesure sur le cache partagé réel du 19/12 (5 888 actus, exporté par
+un workflow temporaire, le bac à sable n'atteignant pas Firestore) : **aucune**
+paire en double sur les titres d'origine, mais l'utilisateur lit les titres
+**traduits** (`a.tr`, écrits par le job). Une fois traduits, une centaine de
+cartes répétaient un fait déjà affiché (Arsenal × 3, l'EFCC et Omokore × 3,
+les inondations de Dar es Salaam en anglais et en français).
+
+- `articlesSontDoublonsLus` (noyau) applique la **même** règle
+  (`articlesSontDoublons`) aux titres traduits, langue par langue. Aucun seuil
+  n'est assoupli. Une traduction ratée ne compte pas (`titreLuUtilisable` :
+  20 caractères et deux mots porteurs de sens — le cache contenait « N »
+  comme traduction de « N'Djaména : … »).
+- Au repli, `dedupliquerArticles` garde la version **la plus grave**, puis la
+  source la mieux notée (avant : la source seule). Sans cela, « Les
+  inondations font cinq morts à Dar es-Salaam » (critique) disparaissait sous
+  la version anglaise classée normale.
+- Rejeu de la vraie page sur le cache du 19/12 à 15 h 34
+  (`scripts/mesure-doublons-niveaux.js`, main puis branche, même horloge) :
+  5 701 → 5 606 cartes, « Confirmé » 407 → 461, **aucun niveau ni score pays
+  ne change**. 617 → 1 362 ms pour tout le cache (job seulement : la page ne
+  redédoublonne pas le cache à la lecture). Relecture des 103 replis du cache
+  brut : 4 à 6 discutables (Koweït / Gambie « réaffirme son soutien », avant-
+  match / résultat), le reste juste.
+- **Écarté** : rapprocher des titres seulement voisins (similarité pondérée,
+  résumés) — 90 % de justes au mieux sur 107 paires relues, trop pour un
+  produit de sûreté. Écarté aussi le regroupement « en chaîne » (A≈B≈C) :
+  il mêlait l'annonce d'un match et son annulation. Les doublons **entre
+  pays** (Lampedusa sous TN, MA, TD, LY…) ne sont pas repliés : le fait
+  disparaîtrait de la vue d'un pays ; règle stricte mesurée à ~85-93 % de
+  justes sur 84 paires.
+- `scripts/test/doublons-traductions.test.js` (4, vus échouer sur `main`).
+
 ## Par où commencer la revue du socle
 
 `revue-socle.js` transforme « relire les 172 incidents » en liste ordonnée,
