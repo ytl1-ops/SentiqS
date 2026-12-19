@@ -6497,3 +6497,38 @@ nom et lien du média chez tout compte non admin (écran et documents). Le
 client lit alors titre et extrait sans attribution, ce qui affaiblit la
 courte citation et contredit le crédit qu'AllAfrica demande. Le changer
 modifie le contenu des rapports : pas sans son accord.
+
+### Revue juridique, corrections du 19/12/2026 (soir)
+
+YORO : « Vérifier si y a blocage juridique encore à part ces sources », puis
+« Prépare-les ». Restent à sa charge : immatriculation (RCCM, adresse),
+déclaration ARTCI (loi 2013-450), suppression de la release
+`rapport-2026-11`, marque à l'OAPI, nom du média caché aux non-admins
+(`sourcesVisibles()`, à trancher : change les rapports).
+
+- **Hébergement** : les règles de GitHub Pages interdisent un service vendu
+  (docs.github.com, « GitHub Pages limits »). `SentiqS_Web.html` et
+  `abonnement.html` chargent `js/domaine-canonique.js` en premier script :
+  ytl1-ops.github.io renvoie vers sentiqs-235ce.web.app. Les réglages locaux
+  suivent par `window.name` (clés `sentinel_`/`sentiq_` hors session et
+  caches, reprises seulement si le referrer est ytl1-ops.github.io, sans
+  écraser). Pages reste déployé : renvoi et fichiers publics (.ics).
+- **Photos des médias** : `sentinel_aff_images` vaut `non` par défaut.
+- **Traduction** : page = traducteur du navigateur seul (MyMemory, Lingva et
+  Google « gtx » retirés, CSP aussi) ; jobs = Argos local, services en ligne
+  coupés sauf `TRADUCTION_EN_LIGNE=1` (essais). Une ligne non traduite reste
+  masquée (règle d'une seule langue).
+- **Relais web gratuits** (rss2json, allorigins, codetabs, cors.sh…) :
+  `relaisPublicsPermis()` = navigateur piloté (`navigator.webdriver`). Chez un
+  client, `doCollect()` lit la collecte partagée
+  (`actualiserDepuisCollectePartagee`) et `detectProxy()` ne teste rien. Le job
+  ne change pas (il intercepte ces adresses, `interception-proxy-directe.js`).
+  La CSP garde ces domaines pour lui.
+- **Validations** : `validations/{cle}` lu par l'administrateur seul (champ
+  `par` = adresse) ; les clients lisent `agent/validations.json`.
+- **Politique de confidentialité** : GitHub (renvoi, collecte), polices et
+  bibliothèques tierces, traduction locale, pas de relais.
+
+Tests : `referencement`, `images-medias-defaut`, `disjoncteur`,
+`une-langue`, `traduction-hors-ligne-defaut`, `relais-publics`,
+`validations-adresse`. Aperçu : canal Firebase `juridique`.

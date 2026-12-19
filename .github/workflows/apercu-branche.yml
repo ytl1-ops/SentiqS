@@ -5,7 +5,7 @@ name: Aperçu de la version de travail
 # (https://<projet>.web.app) n'est PAS touché : seul un push sur main le publie.
 on:
   push:
-    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie]
+    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres]
     paths: ['web/**', 'firebase.json', '.github/workflows/apercu-branche.yml']
 
 permissions:
@@ -41,6 +41,7 @@ jobs:
           canal=apercu
           if [ "$GITHUB_REF_NAME" = "claude/rapports-neutres" ]; then canal=rapports; fi
           if [ "$GITHUB_REF_NAME" = "claude/seo-securite-anticopie" ]; then canal=securite; fi
+          if [ "$GITHUB_REF_NAME" = "claude/sources-libres" ]; then canal=juridique; fi
           npx -y firebase-tools@15.34.0 hosting:channel:deploy "$canal" \
             --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json"
           url=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const x=r.result||{};const v=Object.values(x)[0]||{};console.log(v.url||'')" "$RUNNER_TEMP/apercu.json")
