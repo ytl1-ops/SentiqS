@@ -58,6 +58,7 @@
 <script src="js/veille-active-savoir.js"></script>
 <script src="js/assistant.js"></script>
 <script src="js/calendrier-foules.js"></script>
+<script src="js/partage-agenda.js"></script>
 <script src="js/bulletin-message.js"></script>
 <script src="js/identifiants-envoi.js"></script>
 <script src="js/google-pay.js"></script>
@@ -4591,6 +4592,8 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
               <div class="ag-tt" id="agTitreZone" style="font-family:var(--font-serif);font-weight:600;">Agenda — Toutes zones</div>
               <div class="ag-sb">Evenements en cours · A venir · Echeances · Colloques · Concerts · Festivals</div>
             </div>
+            <!-- Partage de l'agenda (18/12/2026) : dans l'en-tête, toujours visible (la barre d'export se replie avec « Filtres et outils »). -->
+            <button class="share-trigger" id="agPartagerBtn" onclick="toggleShareMenuAgenda(event)" title="Partager l'agenda affiché : message, fichier calendrier, tableau"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
             <div class="ag-flt">
               <button class="af on" onclick="setAgFilt(this,&#39;all&#39;)"><span data-i18n="btn_tout">Tout</span></button>
               <button class="af" onclick="setAgFilt(this,&#39;en-cours&#39;)"><span data-i18n="btn_en_cours">En cours</span></button>
@@ -18862,6 +18865,8 @@ async function renderAgenda() {
   }
 
   if (fAgType !== 'all') filt = filt.filter(e => (e.type||'securite') === fAgType);
+  // Partage de l'agenda (18/12/2026) : on partage ce que l'écran montre.
+  _agendaAffiche = { liste: filt, zone: libelleZone };
 
   const titreEl = document.getElementById('agTitreZone');
   if (titreEl) titreEl.textContent = 'Agenda surete — ' + libelleZone;
@@ -18939,7 +18944,8 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
       // Partage d'un événement (18/12/2026) : l'agenda était le seul endroit
       // sans bouton Partager. Un événement tiré d'une actu se partage comme
       // l'actu (menu complet) ; les autres en message texte.
-      '<div style="margin-top:6px;"><button class="share-trigger" onclick="' + (artAg ? 'toggleShareMenu(event,\'' + e.id + '\')' : 'partagerEvenementAgenda(\'' + _enregistrerEvenementPartage(e, evId) + '\')') + '" title="' + (LANG === 'en' ? 'Share' : 'Partager') + '"><i class="ti ti-share-2"></i>' + (LANG === 'en' ? 'Share' : 'Partager') + '</button></div>' +
+      '<div style="margin-top:6px;"><button class="share-trigger" onclick="' + (artAg ? 'toggleShareMenu(event,\'' + e.id + '\')' : 'partagerEvenementAgenda(\'' + _enregistrerEvenementPartage(e, evId) + '\')') + '" title="' + (LANG === 'en' ? 'Share' : 'Partager') + '"><i class="ti ti-share-2"></i>' + (LANG === 'en' ? 'Share' : 'Partager') + '</button>' +
+        ' <button class="share-trigger" onclick="toggleMenuAjoutAgenda(event,\'' + _enregistrerEvenementPartage(e, evId) + '\')" title="' + (LANG === 'en' ? 'Add to my calendar' : 'Ajouter à mon agenda') + '"><i class="ti ti-calendar-event"></i>' + (LANG === 'en' ? 'Add to calendar' : 'Ajouter à mon agenda') + '</button></div>' +
     '</div>' +
   '</div>';
 }
@@ -18972,6 +18978,270 @@ function partagerEvenementAgenda(cle) {
   if (navigator.share) {
     navigator.share({ title: nomMarqueActuelle(), text: texte }).catch(err => { if (!(err && err.name === 'AbortError')) copier(); });
   } else copier();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  PARTAGE DE L'AGENDA DEPUIS LE MODULE AGENDA (18/12/2026)
+//  Demande de YORO : « Insère des modalités et formats de partage d'agenda ».
+//  Le bouton Partager de la barre de l'Agenda envoie ce que l'écran montre
+//  (zone, pays, type, statut), sur la période choisie (7 jours, 30 jours,
+//  3 mois, tout), en trois formats :
+//    · Message : texte groupé par date, lisible dans WhatsApp ou un mail ;
+//    · Excel (.xlsx) : un classeur à trier et filtrer (et CSV, même tableau) ;
+//    · Google Agenda / Outlook (.ics) : les échéances s'ajoutent à l'agenda
+//      du destinataire (Google Agenda, Outlook, iPhone).
+//  Chaque événement a aussi « Ajouter à mon agenda » (Google Agenda ou
+//  fichier .ics). La mise en forme est dans web/js/partage-agenda.js (testée) ;
+//  Word, Excel, PDF et PowerPoint restent ceux des Rapports, inchangés.
+// ═══════════════════════════════════════════════════════════════════════════
+var _agendaAffiche = { liste: [], zone: '' };
+var _partageAgendaPeriode = '30';
+const TYPES_AGENDA_LIBELLES = {
+  fr: { gouvernemental: 'Gouvernemental', seminaire: 'Séminaire', colloque: 'Colloque', sportif: 'Sportif', concert: 'Concert / Spectacle',
+    festival: 'Festival', foire: 'Foire / Salon', securite: 'Sécurité', humanitaire: 'Humanitaire', politique: 'Politique', election: 'Élection',
+    economique: 'Économique', sanitaire: 'Sanitaire', travaux: 'Travaux', manifestation: 'Manifestation', religieux: 'Rassemblement religieux',
+    ceremonie: 'Cérémonie', meeting: 'Meeting politique' },
+  en: { gouvernemental: 'Government', seminaire: 'Seminar', colloque: 'Conference', sportif: 'Sports', concert: 'Concert / Show',
+    festival: 'Festival', foire: 'Fair / Trade show', securite: 'Security', humanitaire: 'Humanitarian', politique: 'Politics', election: 'Election',
+    economique: 'Economic', sanitaire: 'Health', travaux: 'Roadworks', manifestation: 'Demonstration', religieux: 'Religious gathering',
+    ceremonie: 'Ceremony', meeting: 'Political rally' },
+};
+const STATUTS_AGENDA_LIBELLES = {
+  fr: { 'en-cours': 'En cours', urgent: 'Urgent', planifie: 'Planifié', surveillance: 'Surveillance', acheve: 'Achevé' },
+  en: { 'en-cours': 'Ongoing', urgent: 'Urgent', planifie: 'Planned', surveillance: 'Watch', acheve: 'Completed' },
+};
+// Une entrée de l'agenda, telle que le destinataire doit la lire : titre et
+// textes dans la langue de l'interface, nom du pays plutôt que son code.
+function _entreePartageAgenda(e) {
+  const lg = LANG === 'en' ? 'en' : 'fr';
+  const cy = resolveAgendaCy(e.cy);
+  const pp = cy ? paysPartage(cy) : null;
+  const txt = v => (e._calendrier ? (v || '') : (v ? L(v) : ''));
+  return Object.assign({}, e, {
+    title: _texteImage(e._calendrier ? e.title : L(e.title)),
+    desc: txt(e.desc), reco: txt(e.reco),
+    pays: pp ? pp.name : (e.cy && e.cy !== 'INT' ? String(e.cy) : ''),
+    drapeau: pp ? pp.flag : '',
+    typeLibelle: TYPES_AGENDA_LIBELLES[lg][e.type || 'securite'] || '',
+    statutLibelle: STATUTS_AGENDA_LIBELLES[lg][e.status] || '',
+    lien: e.surl || '',
+  });
+}
+function _agendaAPartager() {
+  if (typeof SentiqPartageAgenda === 'undefined') return [];
+  const P = SentiqPartageAgenda;
+  const liste = (_agendaAffiche.liste || []).map(_entreePartageAgenda).filter(e => e.title && actuLisible({ title: e.title }));
+  return P.filtrerPeriode(liste, P.periode(_partageAgendaPeriode).jours, Date.now());
+}
+function _optsPartageAgenda() {
+  return { lang: LANG, marque: nomMarqueActuelle(), zone: _agendaAffiche.zone, periode: _partageAgendaPeriode,
+    maintenant: Date.now(), sources: sourcesVisibles(), signature: signatureEnvoiActuelle('agenda') };
+}
+function _majPerimetrePartageAgenda() {
+  const el = document.getElementById('agPartagePerimetre');
+  if (!el || typeof SentiqPartageAgenda === 'undefined') return;
+  el.textContent = SentiqPartageAgenda.libellePerimetre({ lang: LANG, zone: _agendaAffiche.zone, periode: _partageAgendaPeriode, nombre: _agendaAPartager().length });
+}
+function _choisirPeriodePartageAgenda(btn, k) {
+  _partageAgendaPeriode = String(k);
+  const menu = document.getElementById('shareMenuGlobal');
+  if (menu) menu.querySelectorAll('.share-per-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  _majPerimetrePartageAgenda();
+}
+function toggleShareMenuAgenda(ev) {
+  ev.stopPropagation();
+  if (typeof SentiqPartageAgenda === 'undefined') return;
+  const menuExistant = document.getElementById('shareMenuGlobal');
+  const dejaOuvert = menuExistant && menuExistant.dataset.actid === 'agenda-vue';
+  closeShareMenu();
+  if (dejaOuvert) return;
+  const en = LANG === 'en';
+  const btn = ev.currentTarget;
+  const menu = document.createElement('div');
+  menu.id = 'shareMenuGlobal';
+  menu.className = 'share-menu';
+  menu.dataset.actid = 'agenda-vue';
+  menu.dataset.format = 'texte';
+  const periodes = SentiqPartageAgenda.PERIODES.map(p => '<button type="button" class="share-fmt share-per-btn' + (p.k === _partageAgendaPeriode ? ' on' : '') + '" onclick="_choisirPeriodePartageAgenda(this,\'' + p.k + '\')">' + (en ? p.en : p.fr) + '</button>').join('');
+  // YORO, 18/12/2026 : « Google agenda, Excel et autres ».
+  const formats = [['texte', 'Message', ''], ['xlsx', 'Excel', en ? 'Excel workbook (.xlsx)' : 'Classeur Excel (.xlsx)'],
+    ['ics', en ? 'Google Calendar / Outlook' : 'Google Agenda / Outlook', en ? 'Calendar file (.ics): Google Calendar, Outlook, iPhone' : 'Fichier calendrier (.ics) : Google Agenda, Outlook, iPhone'],
+    ['csv', 'CSV', en ? 'Plain table (.csv)' : 'Tableau simple (.csv)']]
+    .map(([f, l, t], i) => '<button type="button" class="share-fmt' + (i === 0 ? ' on' : '') + '"' + (t ? ' title="' + t + '"' : '') + ' onclick="_choisirFormatPartage(this,\'' + f + '\')">' + l + '</button>').join('');
+  const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
+  const mi = (canal, icone, coul, lib) => '<div class="share-mi" onclick="envoyerAgendaCanal(\'' + canal + '\');closeShareMenu()"><i class="ti ' + icone + '" style="color:' + coul + '"></i>' + lib + '</div>';
+  menu.innerHTML =
+    '<div class="share-id-lbl">' + (en ? 'Period' : 'Période') + '</div><div class="share-fmt-row">' + periodes + '</div>' +
+    '<div class="share-id-lbl">' + (en ? 'Send as' : 'Envoyer en') + '</div><div class="share-fmt-row">' + formats + '</div>' +
+    '<div id="agPartagePerimetre" style="font-size:10px;color:var(--lg);padding:0 4px 6px;max-width:260px;"></div>' +
+    mi('whatsapp', 'ti-brand-whatsapp', '#0F4F2A', 'WhatsApp') +
+    (hasWaGroupes ? mi('whatsapp_groupe', 'ti-users', '#0F4F2A', en ? 'WhatsApp group' : 'Groupe WhatsApp') : '') +
+    mi('telegram', 'ti-brand-telegram', 'var(--b)', 'Telegram') +
+    mi('email', 'ti-mail', 'var(--b)', 'Email') +
+    mi('copier', 'ti-copy', 'var(--gr)', en ? 'Copy message' : 'Copier le message') +
+    mi('natif', 'ti-share-2', 'var(--gr)', en ? 'Other apps…' : 'Autres applications…') +
+    mi('telecharger', 'ti-download', 'var(--gr)', en ? 'Download the file' : 'Télécharger le fichier');
+  document.body.appendChild(menu);
+  _majPerimetrePartageAgenda();
+  placerMenuPartage(menu, btn);
+  btn.classList.add('on');
+  setTimeout(() => {
+    document.addEventListener('click', _closeShareMenuOnOutsideClick);
+    document.addEventListener('keydown', _closeShareMenuOnEscape);
+  }, 0);
+}
+// Fichier de l'agenda partagé (.xlsx, .ics ou .csv), construit sur la liste du moment.
+async function _fichierPartageAgenda(format) {
+  const P = SentiqPartageAgenda, liste = _agendaAPartager(), o = _optsPartageAgenda();
+  if (format === 'xlsx') {
+    try { await chargerBibliotheque('xlsx'); } catch (_) {}
+    if (typeof XLSX === 'undefined') throw new Error(LANG === 'en' ? 'Excel library not loaded, check the connection' : 'Bibliothèque Excel non chargée, vérifiez la connexion');
+    const t = P.lignesTableau(liste, o), en = LANG === 'en';
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet([t.tete, ...t.lignes]);
+    ws['!cols'] = [{ wch: 11 }, { wch: 11 }, { wch: 7 }, { wch: 16 }, { wch: 18 }, { wch: 12 }, { wch: 9 }, { wch: 50 }, { wch: 60 }, { wch: 55 }]
+      .concat(o.sources ? [{ wch: 18 }, { wch: 40 }] : []);
+    if (t.lignes.length) ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: t.lignes.length, c: t.tete.length - 1 } }) };
+    XLSX.utils.book_append_sheet(wb, ws, en ? 'Security agenda' : 'Agenda sûreté');
+    const identite = (typeof identiteEnvoiActuelle === 'function') ? identiteEnvoiActuelle('agenda') : '';
+    const info = XLSX.utils.aoa_to_sheet([
+      [o.marque + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté')], [''],
+      [en ? 'Scope' : 'Périmètre', P.libellePerimetre({ lang: LANG, zone: o.zone, periode: o.periode, nombre: t.lignes.length })],
+      [en ? 'Generated on' : 'Généré le', nowStr()],
+      ...(identite ? [[en ? 'Shared by' : 'Partagé par', identite]] : []),
+    ]);
+    info['!cols'] = [{ wch: 14 }, { wch: 70 }];
+    XLSX.utils.book_append_sheet(wb, info, en ? 'Information' : 'Informations');
+    const octets = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    return { blob: new Blob([octets], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name: P.nomFichier(o, 'xlsx'), n: t.lignes.length };
+  }
+  if (format === 'csv') return { blob: new Blob([P.csv(liste, o)], { type: 'text/csv;charset=utf-8' }), name: P.nomFichier(o, 'csv'), n: liste.length };
+  return { blob: new Blob([P.ics(liste, o)], { type: 'text/calendar;charset=utf-8' }), name: P.nomFichier(o, 'ics'), n: liste.length };
+}
+// envoyerAgendaCanal(canal) : le format choisi dans le menu, vers le canal.
+// Le message reste synchrone (WhatsApp et Telegram ne s'ouvrent que dans le
+// geste de l'utilisateur) ; un fichier suit le même chemin qu'un document
+// des Rapports : partage natif s'il sait joindre un fichier, sinon le
+// fichier est téléchargé et le canal s'ouvre avec un message prêt.
+function envoyerAgendaCanal(canal) {
+  if (typeof SentiqPartageAgenda === 'undefined') return;
+  const en = LANG === 'en';
+  const format = shareFormatCourant();
+  const titre = nomMarqueActuelle() + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté');
+  if (format !== 'ics' && format !== 'csv' && format !== 'xlsx') {
+    if (canal === 'telecharger') {
+      _envoyerMessageAgendaFichier();
+      return;
+    }
+    if (_verifierLimitePartage(canal === 'whatsapp_groupe' ? 'whatsapp' : canal)) return;
+    const texte = SentiqPartageAgenda.message(_agendaAPartager(), _optsPartageAgenda());
+    const copier = msgOk => { try { navigator.clipboard.writeText(texte).then(() => _toastRapide(msgOk, 'ti-check')).catch(() => {}); } catch (_) {} };
+    if (canal === 'whatsapp') {
+      const contacts = getWhatsappContacts().filter(c => c.type !== 'groupe');
+      if (!contacts.length) {
+        // Sans contact enregistré, WhatsApp s'ouvre et laisse choisir le destinataire.
+        window.open('https://wa.me/?text=' + encodeURIComponent(texte), '_blank', 'noopener');
+        return;
+      }
+      if (contacts.length > SEUIL_CONFIRMATION_MULTI_CONTACTS && !confirm(en
+        ? `Open WhatsApp for ${contacts.length} contacts at once?` : `Ouvrir WhatsApp pour ${contacts.length} contacts à la fois ?`)) return;
+      contacts.forEach(c => { const n = (c.tel || '').replace(/[^\d]/g, ''); if (n) window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(texte), '_blank', 'noopener'); });
+      return;
+    }
+    if (canal === 'whatsapp_groupe') { copier(en ? 'Message copied: paste it in the group' : 'Message copié : collez-le dans le groupe'); _docWhatsappGroupes(); return; }
+    if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+    if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent(texte); return; }
+    if (canal === 'natif' && navigator.share) {
+      navigator.share({ title: titre, text: texte }).catch(e => { if (!(e && e.name === 'AbortError')) copier(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers'); });
+      return;
+    }
+    copier(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers');
+    return;
+  }
+  _envoyerFichierAgenda(format, canal, titre);
+}
+// Le message téléchargé compte comme un téléchargement (limites du forfait).
+async function _envoyerMessageAgendaFichier() {
+  if (await _verifierLimiteTelechargement('txt')) return;
+  const o = _optsPartageAgenda();
+  _suppressAfficherPartage = true;
+  try { dlFile(new Blob([SentiqPartageAgenda.message(_agendaAPartager(), o)], { type: 'text/plain;charset=utf-8' }), SentiqPartageAgenda.nomFichier(o, 'txt'), 'agenda'); }
+  finally { _suppressAfficherPartage = false; }
+}
+async function _envoyerFichierAgenda(format, canal, titre) {
+  const en = LANG === 'en';
+  let f;
+  try { f = await _fichierPartageAgenda(format); }
+  catch (e) { _toastRapide(_apEsc(String(e && e.message || e)), 'ti-lock'); return; }
+  if (!f.n) { _toastRapide(en ? 'No upcoming event on this scope and period' : 'Aucun événement à venir sur ce périmètre et cette période', 'ti-calendar-off'); return; }
+  if (canal === 'natif' && navigator.share && navigator.canShare) {
+    try {
+      const file = new File([f.blob], f.name, { type: f.blob.type });
+      if (navigator.canShare({ files: [file] })) {
+        if (await _verifierLimiteTelechargement(format)) return;
+        await navigator.share({ title: titre, text: f.name, files: [file] });
+        _dernierDocGenere = { blob: f.blob, name: f.name, module: 'agenda' };
+        if (typeof enregistrerTelechargement === 'function') enregistrerTelechargement(f.name);
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  if (await _verifierLimiteTelechargement(format)) return;
+  // Pas de vignette « Partager ce document » : le partage vient d'être choisi
+  // dans ce menu, et la vignette recouvrait le bouton Partager de l'en-tête.
+  _suppressAfficherPartage = true;
+  try { dlFile(f.blob, f.name, 'agenda'); } finally { _suppressAfficherPartage = false; }
+  if (canal === 'telecharger') _toastRapide((LANG === 'en' ? 'Downloaded: ' : 'Téléchargé : ') + _apEsc(f.name), 'ti-download');
+  if (canal === 'telecharger') return;
+  if (canal === 'whatsapp') _docWhatsappContacts();
+  else if (canal === 'whatsapp_groupe') _docWhatsappGroupes();
+  else if (canal === 'telegram') _docTelegram();
+  else if (canal === 'email') _docEmail();
+  else _docCopier();
+}
+// « Ajouter à mon agenda » sur un événement : Google Agenda (lien) ou
+// fichier .ics (Outlook, iPhone, Google sur ordinateur).
+function toggleMenuAjoutAgenda(ev, cle) {
+  ev.stopPropagation();
+  const e = _EVENEMENTS_PARTAGE.get(cle);
+  if (!e || typeof SentiqPartageAgenda === 'undefined') return;
+  const menuExistant = document.getElementById('shareMenuGlobal');
+  const dejaOuvert = menuExistant && menuExistant.dataset.actid === 'ajout-' + cle;
+  closeShareMenu();
+  if (dejaOuvert) return;
+  const en = LANG === 'en';
+  const btn = ev.currentTarget;
+  const menu = document.createElement('div');
+  menu.id = 'shareMenuGlobal';
+  menu.className = 'share-menu';
+  menu.dataset.actid = 'ajout-' + cle;
+  menu.innerHTML =
+    '<div class="share-id-lbl">' + (en ? 'Add to my calendar' : 'Ajouter à mon agenda') + '</div>' +
+    '<div class="share-mi" onclick="ajouterEvenementAgendaPerso(\'' + cle + '\',\'google\');closeShareMenu()"><i class="ti ti-brand-google" style="color:var(--b)"></i>Google Agenda</div>' +
+    '<div class="share-mi" onclick="ajouterEvenementAgendaPerso(\'' + cle + '\',\'ics\');closeShareMenu()"><i class="ti ti-download" style="color:var(--b)"></i>' + (en ? 'Outlook, iPhone (.ics file)' : 'Outlook, iPhone (fichier .ics)') + '</div>';
+  document.body.appendChild(menu);
+  placerMenuPartage(menu, btn);
+  btn.classList.add('on');
+  setTimeout(() => {
+    document.addEventListener('click', _closeShareMenuOnOutsideClick);
+    document.addEventListener('keydown', _closeShareMenuOnEscape);
+  }, 0);
+}
+function ajouterEvenementAgendaPerso(cle, mode) {
+  const e0 = _EVENEMENTS_PARTAGE.get(cle);
+  if (!e0 || typeof SentiqPartageAgenda === 'undefined') return;
+  const P = SentiqPartageAgenda, e = _entreePartageAgenda(e0);
+  const o = Object.assign(_optsPartageAgenda(), { zone: e.pays || '' });
+  if (mode === 'google') {
+    const url = P.lienGoogleAgenda(e, o);
+    if (url) window.open(url, '_blank', 'noopener');
+    return;
+  }
+  const nom = 'SentiqS_' + String(e.title || 'evenement').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) + '.ics';
+  _suppressAfficherPartage = true;
+  try { dlFile(new Blob([P.ics([e], o)], { type: 'text/calendar;charset=utf-8' }), nom, 'agenda'); } finally { _suppressAfficherPartage = false; }
+  _toastRapide(LANG === 'en' ? 'Calendar file downloaded: open it to add the event' : 'Fichier calendrier téléchargé : ouvrez-le pour ajouter l\'événement', 'ti-calendar-event');
 }
 
 // ── Vue Calendrier de l'Agenda ────────────────────────────────────────────
