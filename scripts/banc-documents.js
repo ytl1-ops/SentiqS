@@ -46,7 +46,7 @@ const FIGER = () => {
   const journal = [];
   const page = await ctx.newPage();
   page.on('pageerror', (e) => journal.push('erreur JS : ' + e.message.split('\n')[0]));
-  page.on('console', (m) => { if (m.type() === 'error' || /SentiqS/.test(m.text())) journal.push('console ' + m.type() + ' : ' + m.text().slice(0, 200)); });
+  page.on('console', (m) => { if (/SentiqS|Erreur|Error/.test(m.text()) && !/Failed to load resource/.test(m.text())) journal.push('console ' + m.type() + ' : ' + m.text().slice(0, 200)); });
   const ecrire = () => fs.writeFileSync(path.join(OUT, 'journal.txt'), journal.join('\n') + '\n');
   ctx.on('page', (p) => p.on('dialog', (d) => { journal.push('boîte : ' + d.message().slice(0, 120)); d.dismiss().catch(() => {}); }));
   page.on('dialog', (d) => { journal.push('boîte : ' + d.message().slice(0, 120)); d.dismiss().catch(() => {}); });
@@ -59,6 +59,8 @@ const FIGER = () => {
   await page.addInitScript(FIGER);
   await page.goto(base + '/SentiqS_Web.html#collecteur-' + TOKEN, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(4000);
+  // Banc : la limite de téléchargements du forfait d'essai (5) ne joue pas.
+  await page.evaluate(() => { try { limiteDeTelechargementAtteinte = () => false; } catch (_) {} });
   await page.evaluate((arts) => { figerCache(arts); try { renderFeed(); updStats(); if (typeof recalcAlertes === 'function') recalcAlertes(); } catch (e) {} }, ARTS);
   await page.evaluate(() => switchView('rapports', document.querySelector('.ntab[data-view="rapports"]')));
   await page.waitForTimeout(3000);

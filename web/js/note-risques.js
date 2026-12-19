@@ -377,7 +377,10 @@
   // sections numérotées en chiffres romains, ruban bleu nuit en pied de page.
   const NAVY = '0D1B2A', NUIT = '071431', OR = 'E6BA6E', CLAIR = 'CBD9EE', BLEU = '1B5FA8', ROUGE = '8B1A1A', VERT = '0F4F2A',
     ENCRE = '0B1621', GRIS = '6B7280', FILET = 'D1D9E0', FOND = 'F7F9FB';
-  const SANS = 'IBM Plex Sans', SERIF = 'Source Serif 4';
+  // 19/12/2026 (« moins générique, plus professionnel ») : Arial partout,
+  // installée chez tous les lecteurs ; le bronze (or de la marque, foncé)
+  // numérote les sections.
+  const SANS = 'Arial', SERIF = 'Arial', BRONZE = '9D732E';
   const COUL_PROBA = { 'Élevée': 'B91C1C', Moyenne: 'B45309', Faible: '15803D' };
   const COUL_IMPACT = { Fort: 'B91C1C', Moyen: 'B45309', Faible: '15803D' };
   const COUL_STATUT = { 'Confirmé': '15803D', Probable: 'B45309', 'Non confirmé': 'B91C1C' };
@@ -438,38 +441,38 @@
   // o.logo : data URL du logo de l'identité d'envoi (facultatif).
   function html(n, o) {
     o = o || {};
-    const tag = (txt, coul) => '<span class="tag" style="background:#' + coul + '">' + esc(txt) + '</span>';
+    const tag = (lib, val, coul) => '<span class="tag">' + esc(lib) + ' <b style="color:#' + coul + '">' + esc(val) + '</b></span>';
     const sections = plan(n);
     const sect = (cle) => { const x = sections.find((y) => y.cle === cle); return '<h2><span class="num">' + x.num + '</span>' + esc(x.titre) + '</h2>'; };
     let h = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + esc(n.titre) + '</title><style>'
-      + '@page{size:A4;margin:14mm 14mm 16mm}*{box-sizing:border-box}body{margin:0;background:#9CA3AF;font-family:"IBM Plex Sans",Calibri,Carlito,Arial,sans-serif;color:#' + ENCRE + ';font-size:10.5pt;line-height:1.45}'
+      + '@page{size:A4;margin:14mm 14mm 16mm}*{box-sizing:border-box}body{margin:0;background:#9CA3AF;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#' + ENCRE + ';font-size:10.5pt;line-height:1.45}'
       + '.barre{position:sticky;top:0;z-index:2;background:#1E2530;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:13px}.barre span{margin-right:auto}.barre button{padding:7px 14px;border:0;border-radius:6px;background:#' + BLEU + ';color:#fff;font-weight:700;cursor:pointer}'
       + '.feuille{max-width:210mm;margin:16px auto;background:#fff;padding:0 0 12mm}'
       + '.couv{background:#' + NUIT + ';color:#fff;padding:12mm 14mm 9mm;border-bottom:3px solid #' + OR + ';-webkit-print-color-adjust:exact;print-color-adjust:exact}'
       + '.couv .meta{display:flex;justify-content:space-between;gap:12px;font-size:7.5pt;color:#' + CLAIR + ';border-bottom:1px solid #455A85;padding-bottom:5px;margin-bottom:22px}.couv .meta b{color:#' + OR + '}'
       + '.couv .bloc{display:flex;gap:18px;align-items:center}.couv .logo{background:#fff;padding:6px;border-radius:2px}.couv .logo img{display:block;max-height:46px;max-width:140px}'
-      + '.sur{font-size:8pt;font-weight:700;letter-spacing:.06em;color:#' + OR + ';margin:0 0 6px}.emet{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:700;font-size:28pt;line-height:1.1;margin:0}'
-      + '.filet{width:34px;height:2px;background:#' + OR + ';margin:10px 0 8px}.tit{font-size:13.5pt;font-weight:700;color:#' + CLAIR + ';margin:0}'
+      + '.emet{font-size:8pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#' + OR + ';margin:0 0 8px}.titdoc{font-weight:700;font-size:22pt;line-height:1.15;margin:0}'
+      + '.tit{font-size:11pt;color:#' + CLAIR + ';margin:6px 0 0}'
       + '.corps{padding:0 14mm}.chap{color:#' + GRIS + ';margin:12px 0 10px}'
-      + '.kpi{display:flex;border-top:1px solid #' + FILET + ';border-bottom:1px solid #' + FILET + ';margin:0 0 14px}.kpi div{flex:1;text-align:center;padding:8px 4px}.kpi div+div{border-left:1px solid #' + FILET + '}.kpi b{display:block;font-size:20pt;line-height:1.1}.kpi span{font-size:7pt;color:#' + GRIS + ';text-transform:uppercase;letter-spacing:.04em}'
-      + 'h2{display:flex;align-items:center;gap:10px;font-size:13.5pt;color:#' + NAVY + ';margin:18px 0 10px;padding-bottom:7px;border-bottom:1px solid #' + FILET + ';break-after:avoid}h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 4px;background:#' + NAVY + ';color:#fff;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
-      + '.boite{background:#' + FOND + ';border:1px solid #' + FILET + ';padding:8px 12px}.boite p{margin:0 0 5px}.boite p:last-child{margin:0}'
-      + '.risque{border-left:3px solid #' + NAVY + ';padding:4px 0 4px 10px;margin:0 0 10px;break-inside:avoid}.risque .s{font-weight:700}.leg{color:#' + GRIS + ';font-size:9pt}'
-      + '.tag{display:inline-block;color:#fff;border-radius:3px;padding:1px 6px;font-size:8pt;font-weight:700;white-space:nowrap;margin-right:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
-      + 'h3{font-size:10.5pt;margin:10px 0 4px;padding-bottom:2px}ul,ol{margin:0 0 6px;padding-left:20px}li{margin:0 0 4px}ol li::marker{color:#' + BLEU + ';font-weight:700}'
-      + '.fait{border-left:3px solid #' + BLEU + ';padding:4px 0 4px 10px;margin:0 0 10px;break-inside:avoid}.fait b.t{color:#' + NAVY + '}.fait p{margin:3px 0}a{color:#' + BLEU + '}'
-      + '.pied{margin:16px 14mm 0;background:#' + NAVY + ';color:#fff;font-size:8pt;padding:6px 10px;display:flex;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '.kpi{display:flex;border-top:1px solid #' + FILET + ';border-bottom:1px solid #' + FILET + ';margin:0 0 14px}.kpi div{flex:1;text-align:center;padding:8px 4px}.kpi div+div{border-left:1px solid #' + FILET + '}.kpi b{display:block;font-size:18pt;line-height:1.1;color:#' + NAVY + '}.kpi span{font-size:7.5pt;color:#' + GRIS + '}'
+      + 'h2{display:flex;align-items:center;gap:10px;font-size:13.5pt;color:#' + NAVY + ';margin:18px 0 10px;padding-bottom:7px;border-bottom:1px solid #' + FILET + ';break-after:avoid}h2 .num{min-width:24px;color:#' + BRONZE + '}'
+      + '.boite{background:#' + FOND + ';padding:8px 12px}.boite p{margin:0 0 5px}.boite p:last-child{margin:0}'
+      + '.risque{padding:4px 0 6px;margin:0 0 8px;border-bottom:1px solid #' + FILET + ';break-inside:avoid}.risque .s{font-weight:700;color:#' + NAVY + '}.leg{color:#' + GRIS + ';font-size:9pt}'
+      + '.tag{display:inline-block;font-size:8.5pt;color:#' + GRIS + ';white-space:nowrap;margin-right:12px}.tag b{font-weight:700}'
+      + 'h3{font-size:10.5pt;margin:10px 0 4px;padding-bottom:2px}ul,ol{margin:0 0 6px;padding-left:20px}li{margin:0 0 4px}ol li::marker{color:#' + NAVY + ';font-weight:700}'
+      + '.fait{padding:4px 0 6px;margin:0 0 8px;border-bottom:1px solid #' + FILET + ';break-inside:avoid}.fait b.t{color:#' + NAVY + '}.fait p{margin:3px 0}a{color:#' + BLEU + '}'
+      + '.pied{margin:16px 14mm 0;border-top:1px solid #' + FILET + ';color:#' + GRIS + ';font-size:8pt;padding:6px 0;display:flex;justify-content:space-between}.pied b{color:#' + NAVY + '}'
       + '@media print{body{background:#fff}.barre{display:none}.feuille{margin:0;max-width:none}}'
       + '</style></head><body><div class="barre"><span>' + esc(n.titre) + '</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div><div class="feuille">';
     h += '<div class="couv"><div class="meta"><span>Généré le ' + esc(n.date) + '</span><b>' + esc(String(n.mention || '').toUpperCase()) + '</b></div><div class="bloc">'
       + (o.logo ? '<div class="logo"><img src="' + esc(o.logo) + '" alt=""></div>' : '')
-      + '<div><p class="sur">' + esc(SURTITRE + '  ·  ' + n.perimetre.toUpperCase()) + '</p><p class="emet">' + esc(n.emetteur) + '</p><div class="filet"></div><p class="tit">' + esc(n.titreCourt) + '</p></div></div></div>';
+      + '<div><p class="emet">' + esc(n.emetteur) + '</p><p class="titdoc">' + esc(SURTITRE.charAt(0) + SURTITRE.slice(1).toLowerCase()) + '</p><p class="tit">' + esc(n.titreCourt) + '</p></div></div></div>';
     h += '<div class="corps"><p class="chap">' + esc(chapeau(n)) + '</p>';
-    h += '<div class="kpi">' + chiffres(n).map((k) => '<div><b style="color:#' + k.coul + '">' + k.val + '</b><span>' + esc(k.lib) + '</span></div>').join('') + '</div>';
+    h += '<div class="kpi">' + chiffres(n).map((k) => '<div><b>' + k.val + '</b><span>' + esc(k.lib.charAt(0).toUpperCase() + k.lib.slice(1).toLowerCase()) + '</span></div>').join('') + '</div>';
     h += sect('resume') + '<div class="boite">' + n.resume.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
     if (n.risques.length) {
-      h += sect('risques') + n.risques.map((r) => '<div class="risque" style="border-color:#' + COUL_IMPACT[r.impact] + '"><div class="s">' + esc(r.scenario) + '</div>'
-        + '<div>' + tag('Probabilité ' + r.probabilite.toLowerCase(), COUL_PROBA[r.probabilite]) + tag('Impact ' + r.impact.toLowerCase(), COUL_IMPACT[r.impact]) + '</div>'
+      h += sect('risques') + n.risques.map((r) => '<div class="risque"><div class="s">' + esc(r.scenario) + '</div>'
+        + '<div>' + tag('Probabilité', r.probabilite.toLowerCase(), COUL_PROBA[r.probabilite]) + tag('Impact', r.impact.toLowerCase(), COUL_IMPACT[r.impact]) + '</div>'
         + '<div><b>Effets possibles :</b> ' + esc(r.effets) + '</div><div class="leg">' + esc(legendeRisque(r)) + '</div></div>').join('')
         + '<p class="leg">' + esc(n.noteProbabilite) + '</p>';
     }
@@ -477,7 +480,7 @@
       h += sect('etat');
       ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
         const l = n.etat.filter((e) => e.statut === st);
-        if (l.length) h += '<h3 style="color:#' + COUL_STATUT[st] + ';border-bottom:1.5px solid #' + COUL_STATUT[st] + '">' + esc(st) + '</h3><ul>' + l.map((e) => '<li>' + esc(e.fait) + ' <span class="leg">(' + esc([e.lieu, e.date, e.sources].filter(Boolean).join(' · ')) + ')</span></li>').join('') + '</ul>';
+        if (l.length) h += '<h3 style="color:#' + NAVY + ';border-bottom:1px solid #' + FILET + '"><span style="display:inline-block;width:8px;height:8px;margin-right:7px;background:#' + COUL_STATUT[st] + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></span>' + esc(st) + '</h3><ul>' + l.map((e) => '<li>' + esc(e.fait) + ' <span class="leg">(' + esc([e.lieu, e.date, e.sources].filter(Boolean).join(' · ')) + ')</span></li>').join('') + '</ul>';
       });
     }
     if (n.signaux.length) h += sect('signaux') + '<ul>' + n.signaux.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
@@ -508,7 +511,7 @@
     const H = (cle) => {
       const s = sections.find((y) => y.cle === cle);
       return new D.Paragraph({ keepNext: true, spacing: { before: 220, after: 100 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET, space: 4 } },
-        children: [T(' ' + s.num + ' ', { bold: true, color: 'FFFFFF', size: 22, shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' } }), T('   ' + s.titre, { bold: true, color: NAVY, size: 26 })] });
+        children: [T(s.num + '.', { bold: true, color: BRONZE, size: 26 }), T('   ' + s.titre, { bold: true, color: NAVY, size: 26 })] });
     };
     const corps = [];
     // Bandeau méta, puis couverture bleu nuit à filet or (logo à gauche).
@@ -524,21 +527,21 @@
     }
     if (logoRun) cellules.push(cell(P(logoRun, { alignment: D.AlignmentType.CENTER }), { width: { size: 1800, type: D.WidthType.DXA }, shading: { type: D.ShadingType.CLEAR, fill: 'FFFFFF', color: 'auto' }, verticalAlign: D.VerticalAlign.CENTER, borders: bordCouv }));
     cellules.push(cell([
-      P(T(SURTITRE + '  ·  ' + n.perimetre.toUpperCase(), { bold: true, size: 16, color: OR }), { spacing: { after: 80 } }),
-      P(T(n.emetteur, { bold: true, size: 52, color: 'FFFFFF', font: SERIF }), { spacing: { after: 60 } }),
-      P(T(n.titreCourt, { bold: true, size: 26, color: CLAIR }), { spacing: { after: 0 } }),
+      P(T(String(n.emetteur).toUpperCase(), { bold: true, size: 16, color: OR }), { spacing: { after: 100 } }),
+      P(T(SURTITRE.charAt(0) + SURTITRE.slice(1).toLowerCase(), { bold: true, size: 44, color: 'FFFFFF' }), { spacing: { after: 60 } }),
+      P(T(n.titreCourt, { size: 22, color: CLAIR }), { spacing: { after: 0 } }),
     ], { width: { size: logoRun ? 7200 : 9000, type: D.WidthType.DXA }, shading: { type: D.ShadingType.CLEAR, fill: NUIT, color: 'auto' }, borders: bordCouv, margins: { top: 260, bottom: 260, left: 300, right: 200 } }));
     corps.push(new D.Table({ width: { size: 9000, type: D.WidthType.DXA }, columnWidths: logoRun ? [1800, 7200] : [9000], borders: SANS_BORD, rows: [new D.TableRow({ cantSplit: true, children: cellules })] }));
     corps.push(P(T(chapeau(n), { size: 20, color: GRIS }), { spacing: { before: 160, after: 160 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET, space: 4 } } }));
     // Bandeau de chiffres clés.
     const bordKpi = { top: { style: D.BorderStyle.SINGLE, size: 6, color: FILET }, bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET }, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: { style: D.BorderStyle.SINGLE, size: 4, color: FILET } };
     corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: bordKpi, rows: [new D.TableRow({ children: chiffres(n).map((k) => cell([
-      P(T(String(k.val), { bold: true, size: 40, color: k.coul }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
-      P(T(k.lib.toUpperCase(), { size: 14, color: GRIS }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
+      P(T(String(k.val), { bold: true, size: 36, color: NAVY }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
+      P(T(k.lib.charAt(0).toUpperCase() + k.lib.slice(1).toLowerCase(), { size: 15, color: GRIS }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
     ], { width: { size: 25, type: D.WidthType.PERCENTAGE } })) })] }));
     // I. L'essentiel, dans un encadré.
     corps.push(H('resume'));
-    n.resume.forEach((p) => corps.push(P(T(p, { size: 20 }), { shading: { type: D.ShadingType.CLEAR, fill: FOND, color: 'auto' }, border: { left: { style: D.BorderStyle.SINGLE, size: 18, color: BLEU, space: 8 } }, spacing: { after: 60 } })));
+    n.resume.forEach((p) => corps.push(P(T(p, { size: 20 }), { shading: { type: D.ShadingType.CLEAR, fill: FOND, color: 'auto' }, spacing: { after: 60 } })));
     if (n.risques.length) {
       corps.push(H('risques'));
       const entete = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => cell(P(T(t, { bold: true, color: 'FFFFFF', size: 18 })), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' } }));
@@ -557,16 +560,16 @@
       ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
         const l = n.etat.filter((e) => e.statut === st);
         if (!l.length) return;
-        corps.push(P(T(st, { bold: true, size: 22, color: COUL_STATUT[st] }), { keepNext: true, spacing: { before: 120, after: 60 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 8, color: COUL_STATUT[st], space: 2 } } }));
+        corps.push(P([T('■  ', { size: 18, color: COUL_STATUT[st] }), T(st, { bold: true, size: 22, color: NAVY })], { keepNext: true, spacing: { before: 120, after: 60 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET, space: 2 } } }));
         l.forEach((e) => corps.push(P([T(e.fait, { size: 20 }), T(' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', { color: GRIS, size: 17 })], { bullet: { level: 0 } })));
       });
     }
     if (n.signaux.length) { corps.push(H('signaux')); n.signaux.forEach((s) => corps.push(P(T(s, { size: 20 }), { bullet: { level: 0 } }))); }
     corps.push(H('reco'));
-    n.recommandations.forEach((r, i) => corps.push(P([T((i + 1) + '. ', { bold: true, color: BLEU, size: 20 }), T(r, { size: 20 })], { indent: { left: 300, hanging: 300 } })));
+    n.recommandations.forEach((r, i) => corps.push(P([T((i + 1) + '. ', { bold: true, color: NAVY, size: 20 }), T(r, { size: 20 })], { indent: { left: 300, hanging: 300 } })));
     if (n.marquants.length) {
       corps.push(H('marquants'));
-      const bordFait = { left: { style: D.BorderStyle.SINGLE, size: 18, color: BLEU, space: 8 } };
+      const bordFait = {};
       n.marquants.forEach((m) => {
         corps.push(P(T(m.titre, { bold: true, color: NAVY, size: 21 }), { keepNext: true, spacing: { before: 100, after: 20 }, border: bordFait }));
         corps.push(P(T(metaFait(m), { color: GRIS, size: 16 }), { keepNext: true, spacing: { after: 30 }, border: bordFait }));
@@ -580,11 +583,12 @@
     corps.push(H('sources'));
     corps.push(P(T(listeSources(n, 40), { size: 18 })));
     corps.push(P(T(n.methode, { italics: true, color: GRIS, size: 16 })));
-    // Ruban bleu nuit en pied de page : émetteur, date et périmètre, page.
+    // Pied sobre (19/12/2026) : un filet fin, émetteur, date et périmètre, page.
+    const FIL = { top: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, bottom: AUCUN, left: AUCUN, right: AUCUN };
     const pied = new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: SANS_BORD, rows: [new D.TableRow({ children: [
-      cell(P(T(n.emetteur, { bold: true, size: 16, color: 'FFFFFF' }), { spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 35, type: D.WidthType.PERCENTAGE } }),
-      cell(P(T(n.date + '  ·  ' + n.perimetre, { size: 14, color: CLAIR }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 45, type: D.WidthType.PERCENTAGE } }),
-      cell(P([T('Page ', { bold: true, size: 14, color: 'FFFFFF' }), new D.TextRun({ children: [D.PageNumber.CURRENT], bold: true, size: 14, color: 'FFFFFF', font: SANS })], { alignment: D.AlignmentType.RIGHT, spacing: { after: 0 } }), { shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, borders: SANS_BORD, width: { size: 20, type: D.WidthType.PERCENTAGE } }),
+      cell(P(T(n.emetteur, { bold: true, size: 15, color: NAVY }), { spacing: { after: 0 } }), { borders: FIL, width: { size: 35, type: D.WidthType.PERCENTAGE } }),
+      cell(P(T(n.date + '  ·  ' + n.perimetre, { size: 14, color: GRIS }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }), { borders: FIL, width: { size: 45, type: D.WidthType.PERCENTAGE } }),
+      cell(P([T('Page ', { size: 14, color: GRIS }), new D.TextRun({ children: [D.PageNumber.CURRENT], size: 14, color: GRIS, font: SANS })], { alignment: D.AlignmentType.RIGHT, spacing: { after: 0 } }), { borders: FIL, width: { size: 20, type: D.WidthType.PERCENTAGE } }),
     ] })] });
     return new D.Document({
       creator: n.emetteur, title: n.titre,
@@ -609,18 +613,18 @@
     let num = 0;
     const ruban = (s) => {
       num++;
-      s.addShape(FORME('rect'), { x: 0, y: 7.15, w: W, h: 0.35, fill: { color: NAVY }, line: { color: NAVY } });
-      s.addText(n.emetteur, { x: 0.35, y: 7.15, w: 4.5, h: 0.35, fontSize: 9, bold: true, color: 'FFFFFF', fontFace: SANS, valign: 'middle' });
-      s.addText(n.date + '  ·  ' + n.perimetre, { x: 4.2, y: 7.15, w: 5, h: 0.35, fontSize: 8.5, color: CLAIR, fontFace: SANS, valign: 'middle', align: 'center' });
-      s.addText('Page ' + num, { x: W - 1.6, y: 7.15, w: 1.25, h: 0.35, fontSize: 8.5, bold: true, color: 'FFFFFF', fontFace: SANS, valign: 'middle', align: 'right' });
+      // Pied sobre (19/12/2026) : filet fin et texte gris.
+      s.addShape(FORME('line'), { x: M, y: 7.08, w: W - 2 * M, h: 0, line: { color: FILET, width: 0.75 } });
+      s.addText(n.emetteur, { x: M, y: 7.1, w: 4.5, h: 0.3, fontSize: 9, bold: true, color: NAVY, fontFace: SANS, valign: 'middle' });
+      s.addText(n.date + '  ·  ' + n.perimetre, { x: 4.2, y: 7.1, w: 5, h: 0.3, fontSize: 9, color: GRIS, fontFace: SANS, valign: 'middle', align: 'center' });
+      s.addText('Page ' + num, { x: W - M - 1.25, y: 7.1, w: 1.25, h: 0.3, fontSize: 9, color: GRIS, fontFace: SANS, valign: 'middle', align: 'right' });
     };
     const diapo = (cle, suite) => {
       const x = sections.find((y) => y.cle === cle);
       const s = pptx.addSlide();
       s.background = { color: 'FFFFFF' };
-      s.addShape(FORME('rect'), { x: M, y: 0.42, w: 0.5, h: 0.5, fill: { color: NAVY }, line: { color: NAVY } });
-      s.addText(x.num, { x: M, y: 0.42, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fontFace: SANS });
-      s.addText(x.titre + (suite || ''), { x: M + 0.68, y: 0.38, w: W - 2 * M - 0.7, h: 0.6, fontSize: 24, bold: true, color: ENCRE, fontFace: SERIF, fit: 'shrink' });
+      s.addText(x.num + '.', { x: M, y: 0.38, w: 0.7, h: 0.6, fontSize: 22, bold: true, color: BRONZE, valign: 'middle', fontFace: SANS });
+      s.addText(x.titre + (suite || ''), { x: M + 0.7, y: 0.38, w: W - 2 * M - 0.7, h: 0.6, fontSize: 24, bold: true, color: ENCRE, valign: 'middle', fontFace: SANS, fit: 'shrink' });
       s.addShape(FORME('line'), { x: M, y: 1.08, w: W - 2 * M, h: 0, line: { color: FILET, width: 1 } });
       ruban(s);
       return s;
@@ -640,16 +644,17 @@
       c.addImage({ data: o.logo.data, x: M + 0.1, y: 2.45, w: lw, h: lh });
       tx = M + lw + 0.6;
     }
-    c.addText(SURTITRE + '  ·  ' + n.perimetre.toUpperCase(), { x: tx, y: 2.0, w: W - tx - M, h: 0.4, fontSize: 12, bold: true, color: OR, fontFace: SANS, charSpacing: 2 });
-    c.addText(n.emetteur, { x: tx, y: 2.45, w: W - tx - M, h: 1.1, fontSize: 44, bold: true, color: 'FFFFFF', fontFace: SERIF, fit: 'shrink' });
+    // 19/12/2026 : le titre du document en grand, l'émetteur au-dessus.
+    c.addText(String(n.emetteur).toUpperCase(), { x: tx, y: 2.0, w: W - tx - M, h: 0.4, fontSize: 12, bold: true, color: OR, fontFace: SANS, charSpacing: 1 });
+    c.addText(SURTITRE.charAt(0) + SURTITRE.slice(1).toLowerCase(), { x: tx, y: 2.45, w: W - tx - M, h: 1.1, fontSize: 40, bold: true, color: 'FFFFFF', fontFace: SANS, fit: 'shrink' });
     c.addShape(FORME('rect'), { x: tx, y: 3.7, w: 0.6, h: 0.04, fill: { color: OR }, line: { color: OR } });
-    c.addText(n.titreCourt, { x: tx, y: 3.9, w: W - tx - M, h: 0.7, fontSize: 22, bold: true, color: CLAIR, fontFace: SANS, fit: 'shrink' });
+    c.addText(n.titreCourt, { x: tx, y: 3.9, w: W - tx - M, h: 0.7, fontSize: 22, color: CLAIR, fontFace: SANS, fit: 'shrink' });
     c.addText(chapeau(n), { x: tx, y: 4.65, w: W - tx - M, h: 0.5, fontSize: 13, color: CLAIR, fontFace: SANS });
     // Chiffres clés en bas de couverture.
     const k = chiffres(n), kw = (W - 2 * M) / k.length;
     k.forEach((x, i) => {
       c.addText(String(x.val), { x: M + i * kw, y: 5.55, w: kw, h: 0.6, fontSize: 30, bold: true, color: 'FFFFFF', align: 'center', fontFace: SANS });
-      c.addText(x.lib.toUpperCase(), { x: M + i * kw, y: 6.15, w: kw, h: 0.3, fontSize: 9, color: OR, align: 'center', fontFace: SANS });
+      c.addText(x.lib.charAt(0).toUpperCase() + x.lib.slice(1).toLowerCase(), { x: M + i * kw, y: 6.15, w: kw, h: 0.3, fontSize: 11, color: CLAIR, align: 'center', fontFace: SANS });
     });
     c.addShape(FORME('rect'), { x: 0, y: 7.12, w: W, h: 0.06, fill: { color: OR }, line: { color: OR } });
     num++;
@@ -659,9 +664,8 @@
     // diapo, chacune avec son numéro ; quatre faits marquants par diapo.
     const sousTitre = (s, cle, x, y, w) => {
       const z = sections.find((v) => v.cle === cle);
-      s.addShape(FORME('rect'), { x, y: y + 0.04, w: 0.46, h: 0.34, fill: { color: NAVY }, line: { color: NAVY } });
-      s.addText(z.num, { x, y: y + 0.04, w: 0.46, h: 0.34, margin: 0, fontSize: 10.5, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fontFace: SANS });
-      s.addText(z.titre, { x: x + 0.56, y, w: w - 0.56, h: 0.42, fontSize: 16, bold: true, color: ENCRE, fontFace: SERIF, fit: 'shrink' });
+      s.addText(z.num + '.', { x, y, w: 0.56, h: 0.42, margin: 0, fontSize: 16, bold: true, color: BRONZE, valign: 'middle', fontFace: SANS });
+      s.addText(z.titre, { x: x + 0.56, y, w: w - 0.56, h: 0.42, fontSize: 16, bold: true, color: ENCRE, valign: 'middle', fontFace: SANS, fit: 'shrink' });
     };
     const L2 = (W - 2 * M - 0.4) / 2;
 
@@ -715,7 +719,7 @@
       const lot = n.marquants.slice(i, Math.min(i + PAR, nbM));
       lot.forEach((m, j) => {
         const y = 1.22 + j * (HB + 0.08);
-        s.addShape(FORME('rect'), { x: M, y, w: 0.05, h: HB, fill: { color: BLEU }, line: { color: BLEU } });
+        if (j) s.addShape(FORME('line'), { x: M, y: y - 0.04, w: W - 2 * M, h: 0, line: { color: FILET, width: 0.75 } });
         s.addText([
           { text: m.titre, options: { bold: true, color: NAVY, fontSize: 12.5, breakLine: true } },
           { text: metaFait(m), options: { color: GRIS, fontSize: 9.5, breakLine: true } },

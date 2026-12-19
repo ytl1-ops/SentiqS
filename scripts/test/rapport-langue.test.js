@@ -27,8 +27,10 @@ test('l emetteur du rapport est l identite d envoi, a defaut la marque', () => {
 
 test('les generateurs signent la couverture et le pied de l emetteur, pas de la marque', () => {
   const word = tranche('async function exportWord(type)', '</script>');
-  assert.match(word, /text:emetteurW,bold:true,size:56/);
-  assert.doesNotMatch(word, /text:nomMarqueActuelle\(\),bold:true,size:56/);
+  // 19/12/2026 : l'émetteur signe la couverture en petite ligne au-dessus
+  // du titre du document (plus en grand, en serif).
+  assert.match(word, /text:String\(emetteurW\)\.toUpperCase\(\),bold:true,size:16/);
+  assert.doesNotMatch(word, /text:nomMarqueActuelle\(\),bold:true/);
   assert.match(tranche('bulletinHeader(titre', 'statsGrid(items)'), /b\.emetteur \|\| nomMarqueActuelle\(\)/);
 });
 
