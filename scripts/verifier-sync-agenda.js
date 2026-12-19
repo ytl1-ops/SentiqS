@@ -75,6 +75,8 @@ function simulerCompte(payant) {
   await page.waitForTimeout(3000);
   await page.evaluate(() => {
     document.querySelectorAll('#authOverlay, .intro-ov, [id^="intro"]').forEach((el) => el.remove());
+    // La vidéo d'accueil rend le reste de la page inerte : on le rétablit.
+    document.querySelectorAll('[inert]').forEach((el) => { el.inert = false; });
     window.preTraduireRapport = async () => {};
     const t = document.querySelector('.ntab[data-view=agenda]');
     if (typeof switchView === 'function') switchView('agenda', t);
