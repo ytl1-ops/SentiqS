@@ -28960,6 +28960,7 @@ const RAPPORT_EN_MOTIFS = [
   [/^Aucun article disponible pour ce périmètre sur la période\.$/, 'No article available for this scope over the period.'],
   [/^Rapport opérationnel — (.+)$/, 'Operational report — $1'],
   [/^(\d+) sources · filtre anti-hallucination <(.+?) · (\d+) articles analysés$/, '$1 sources · anti-hallucination filter <$2 · $3 articles analysed'],
+  [/^(\d+) sources suivies · (\d+) articles analysés$/, '$1 sources tracked · $2 articles analysed'],
   [/^(\d+) pays · (\d+) art\.$/, '$1 countries · $2 art.'],
   [/^(\d+) thèmes? détectés? simultanément dans au moins 2 pays sur la période <(.+?) — une dynamique régionale qu'une lecture pays par pays ne révèle pas isolément\.$/, '$1 theme(s) detected simultaneously in at least 2 countries over the period <$2 — a regional dynamic that a country-by-country reading does not reveal on its own.'],
   [/^(\d+) publications analysées \((.*)\) — (\d+) positives, (\d+) négatives, (\d+) neutres\.$/, '$1 publications analysed ($2) — $3 positive, $4 negative, $5 neutral.'],
@@ -30634,7 +30635,7 @@ async function exportPPTX(type) {
         const y = 1.55 + i*1.08;
         const sentCol = p.sentiment==='positif'?GREEN:p.sentiment==='negatif'?RED:'9CA3AF';
         circle(s, 0.6, y+0.08, 0.16, sentCol);
-        s.addText(p.pays.flag+' '+L(p.pays.name)+'  ·  '+p.sujets.map(x=>x.label).join(', ')+'  ·  '+p.date, {x:0.95,y:y-0.05,w:11.6,h:0.3,fontSize:10,bold:true,color:BLUE,fontFace:'Arial'});
+        s.addText(L(p.pays.name)+'  ·  '+p.sujets.map(x=>x.label).join(', ')+'  ·  '+p.date, {x:0.95,y:y-0.05,w:11.6,h:0.3,fontSize:10,bold:true,color:BLUE,fontFace:'Arial'});
         s.addText(L(p.resume, true) || '', {x:0.95,y:y+0.22,w:11.6,h:0.5,fontSize:10.5,color:INK,fontFace:'Arial'});
         s.addText((sourcesVisibles() ? 'Source : '+p.source+' · ' : '')+'Fiabilité : '+p.fiabilite, {x:0.95,y:y+0.68,w:11.6,h:0.25,fontSize:8,italic:true,color:MUTED,fontFace:'Arial'});
       });
@@ -31988,7 +31989,7 @@ function _apArticleItem(a) {
   return '<div style="margin-bottom:18px;break-inside:avoid;display:flex;gap:14px;align-items:flex-start;">' + vignette + '<div style="flex:1;min-width:0;">'
     // Donnees pays EN GRAS AU-DESSUS du titre : pays, ville, niveau du pays, heure.
     + '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px;flex-wrap:wrap;font-weight:700;font-size:13px;color:#0B1A27;">'
-    + '<span>'+_apEsc((lp.flag?lp.flag+' ':'')+lp.nom+(lp.ville?' — '+lp.ville:''))+'</span>'
+    + '<span>'+_apEsc(lp.nom+(lp.ville?' — '+lp.ville:''))+'</span>'
     + _apCyNivPill(a)
     + (lp.quand ? '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;color:#4B5563;">'+_apEsc(lp.quand)+'</span>' : '')
     + '</div>'
@@ -32077,7 +32078,7 @@ function _apRubriques(groupes, numeroter, deja) {
     const col = '#' + g.rub.col;
     html += '<h2 style="font-family:\'IBM Plex Sans\',sans-serif;font-weight:700;font-size:16px;color:'+col+';border-bottom:2px solid '+col+';padding-bottom:6px;margin:24px 0 12px;">'+(numeroter ? String.fromCharCode(65 + n++)+'. ' : '')+_apEsc(g.libelle)+' <span style="font-weight:500;font-size:12px;">('+g.nb+')</span></h2>';
     g.pays.forEach(gp => {
-      html += '<h3 style="font-family:\'IBM Plex Sans\',sans-serif;font-weight:700;font-size:13.5px;color:#16233A;margin:14px 0 10px;">'+_apEsc((gp.pays.flag||'')+' '+gp.pays.name)+' <span style="font-weight:500;font-size:12px;color:#6B7280;">('+gp.items.length+')</span></h3>';
+      html += '<h3 style="font-family:\'IBM Plex Sans\',sans-serif;font-weight:700;font-size:13.5px;color:#16233A;margin:14px 0 10px;">'+_apEsc(gp.pays.name)+' <span style="font-weight:500;font-size:12px;color:#6B7280;">('+gp.items.length+')</span></h3>';
       html += gp.items.map(_apArticleItem).join('');
       if (deja) gp.items.forEach(a => deja.add(_articleKey(a)));
     });
@@ -32131,19 +32132,21 @@ function _apPageWrapBrut(titreSection, sousTitre, statsHTML, bodyHTML, type) {
   return '<!DOCTYPE html><html><head><meta charset="utf-8">'
     + '<title>'+_apEsc(_apEmetteur)+' '+_apEsc(titreSection)+' — '+_apEsc(fmtDateCourteRapport(now))+'</title>'
     + '<link rel="preconnect" href="https://fonts.googleapis.com">'
-    + '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'
     + '<style>'
     + '@page{size:letter;margin:0}'
     + 'html,body{margin:0;padding:0;background:#E7EBEF;font-family:\'IBM Plex Sans\',sans-serif;color:#111827}'
     + '*{box-sizing:border-box}'
     + '.sheet{width:8.5in;min-height:11in;margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(20,20,19,.12);border-radius:2px;padding:0.55in}'
     + '@media print{html,body{background:none}.sheet{width:auto;min-height:0;margin:0;box-shadow:none;border-radius:0}}'
+    // Aperçus imprimables (19/12/2026) : Arial partout, sans police de code
+    // ni lettres espacées ; plus de chargement de polices Google.
+    + 'body *{font-family:Arial,"Liberation Sans",Helvetica,sans-serif!important;letter-spacing:normal!important}'
     + '</style></head><body>'
     + _apToolbar(type)
     + '<div class="sheet">'
     // Couverture « bleu nuit » pleine largeur de feuille, filet or en pied :
     // meme identite que l'ecran, le PDF, le Word et le PowerPoint.
-    + '<div style="margin:-0.55in -0.55in 26px;padding:22px 0.55in 28px;background:linear-gradient(135deg,#071431,#0F2450);border-bottom:3px solid #E6BA6E;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;">'
+    + '<div style="margin:-0.55in -0.55in 26px;padding:22px 0.55in 28px;background:#071431;border-bottom:3px solid #E6BA6E;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;">'
     + '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(203,217,238,.28);padding-bottom:10px;margin-bottom:22px;">'
     + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.06em;color:#CBD9EE;text-transform:uppercase;">'+(LANG==='en'?'Generated on ':'Généré le ')+_apEsc(dateGenLong)+'</div>'
     + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.06em;color:#E6BA6E;font-weight:600;text-transform:uppercase;">'+_apEsc(mentionDiffusionActuelle())+'</div>'
@@ -32151,15 +32154,14 @@ function _apPageWrapBrut(titreSection, sousTitre, statsHTML, bodyHTML, type) {
     + '<div style="display:flex;align-items:center;gap:22px;">'
     + (logoMarqueHtml(64) ? '<div style="background:#fff;padding:8px 12px;display:flex;align-items:center;flex:none;">'+logoMarqueHtml(64)+'</div>' : '')
     + '<div style="min-width:0;">'
-    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.16em;color:#E6BA6E;font-weight:600;text-transform:uppercase;margin-bottom:8px;">'+_apEsc(titreSection)+' — '+_apEsc(perimetre)+'</div>'
-    + '<h1 style="font-family:\'Source Serif 4\',serif;font-weight:800;font-size:40px;letter-spacing:0.01em;color:#fff;margin:0 0 6px;line-height:1.1;">'+_apEsc(_apEmetteur)+'</h1>'
-    + '<div style="width:34px;height:2px;background:#E6BA6E;margin:0 0 10px;"></div>'
-    + '<div style="font-family:\'IBM Plex Sans\',sans-serif;font-weight:600;font-size:16px;color:#CBD9EE;">'+_apEsc(sousTitre)+'</div>'
+    + '<div style="font-size:11px;color:#E6BA6E;font-weight:700;text-transform:uppercase;margin-bottom:10px;">'+_apEsc(_apEmetteur)+'</div>'
+    + '<h1 style="font-weight:700;font-size:30px;color:#fff;margin:0 0 6px;line-height:1.15;">'+_apEsc(titreSection)+'</h1>'
+    + '<div style="font-size:15px;color:#CBD9EE;">'+_apEsc(perimetre)+(sousTitre ? ' &nbsp;·&nbsp; '+_apEsc(sousTitre) : '')+'</div>'
     + '</div></div></div>'
     + (noteTraductionRapport() ? '<p style="font-size:11px;font-style:italic;color:#6B7280;margin:0 0 10px">'+_apEsc(noteTraductionRapport())+'</p>' : '')
     + statsHTML
     + bodyHTML
-    + '<div style="margin-top:30px;background:#16233A;color:#FFFFFF;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;">'
+    + '<div style="margin-top:30px;border-top:1px solid #D1D9E0;color:#6B7280;padding:8px 0;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;">'
     + '<span style="display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:0.04em;"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#fff" stroke-width="1.3"/><circle cx="8" cy="8" r="1.5" fill="#fff"/></svg>'+_apEsc(_apEmetteur)+'</span>'
     + '<span style="color:#B9C6D6;">'+_apEsc(dateGenLong)+' '+libelleFuseau(now)+'</span>'
     + '</div>'
@@ -32167,11 +32169,11 @@ function _apPageWrapBrut(titreSection, sousTitre, statsHTML, bodyHTML, type) {
     + '</body></html>';
 }
 function _apStatsGrid(items) {
-  const cols = items.map((it,i) => '<div style="text-align:center;'+(i<items.length-1?'border-right:1px solid #D1D9E0;':'')+'"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:32px;color:'+it.color+';">'+it.value+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">'+_apEsc(it.label)+'</div></div>').join('');
+  const cols = items.map((it,i) => '<div style="text-align:center;'+(i<items.length-1?'border-right:1px solid #D1D9E0;':'')+'"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:32px;color:#16233A;">'+it.value+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">'+_apEsc(it.label)+'</div></div>').join('');
   return '<div style="display:grid;grid-template-columns:repeat('+items.length+',1fr);gap:0;margin:26px 0 30px;border-top:1px solid #D1D9E0;border-bottom:1px solid #D1D9E0;padding:18px 0;">'+cols+'</div>';
 }
 function _apSectionBand(titre) {
-  return '<div style="background:#16233A;color:#FFFFFF;padding:10px 14px;font-family:\'IBM Plex Sans\',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.03em;margin:26px 0 20px;">'+_apEsc(titre)+'</div>';
+  return '<div style="color:#16233A;border-bottom:1px solid #D1D9E0;padding:0 0 6px;font-weight:700;font-size:17px;margin:28px 0 18px;">'+_apEsc(titre)+'</div>';
 }
 function _apAgendaItem(e) {
   const statutLbl = {'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'}[e.status] || (e.status||'').toUpperCase();
@@ -32188,7 +32190,7 @@ function _apAlerteItem(score) {
   const n = score.niv;
   return '<div style="margin-bottom:14px;break-inside:avoid;border:1px solid #D1D9E0;border-radius:4px;padding:12px 14px;">'
     + '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">'
-    + '<span style="font-weight:700;font-size:15px;color:#0B1A27;">'+_apEsc(pays.flag+' '+pays.name)+'</span>'
+    + '<span style="font-weight:700;font-size:15px;color:#0B1A27;">'+_apEsc(pays.name)+'</span>'
     + '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:700;color:'+n.col+';">'+_apEsc(n.label)+' — '+score.total100+'/100</span>'
     + '</div>'
     + '<div style="font-size:12px;color:#6B7280;">Incidents : '+score.baseScore+' &nbsp;·&nbsp; Aggravants : '+score.specialScore+'</div>'
@@ -32329,13 +32331,15 @@ function _buildRapportSyntheseHTMLBrut(arts) {
   return '<!DOCTYPE html><html><head><meta charset="utf-8">'
     + '<title>'+_apEsc(_synthEmetteur)+' '+(LANG==='en'?'Summary':'Synthèse')+' — '+_apEsc(fmtDateCourteRapport(now))+'</title>'
     + '<link rel="preconnect" href="https://fonts.googleapis.com">'
-    + '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'
     + '<style>'
     + '@page{size:letter;margin:0}'
     + 'html,body{margin:0;padding:0;background:#E7EBEF;font-family:\'IBM Plex Sans\',sans-serif;color:#111827}'
     + '*{box-sizing:border-box}'
     + '.sheet{width:8.5in;min-height:11in;margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(20,20,19,.12);border-radius:2px;padding:0.55in}'
     + '@media print{html,body{background:none}.sheet{width:auto;min-height:0;margin:0;box-shadow:none;border-radius:0}}'
+    // Aperçus imprimables (19/12/2026) : Arial partout, sans police de code
+    // ni lettres espacées ; plus de chargement de polices Google.
+    + 'body *{font-family:Arial,"Liberation Sans",Helvetica,sans-serif!important;letter-spacing:normal!important}'
     + '</style></head><body>'
     + (typeof _apToolbar === 'function' ? _apToolbar('synthese') : '')
     + '<div class="sheet">'
@@ -32346,18 +32350,18 @@ function _buildRapportSyntheseHTMLBrut(arts) {
     + '</div>'
 
     + '<div style="text-align:center;margin-bottom:6px;">'
-    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.16em;color:#9CA3AF;text-transform:uppercase;margin-bottom:10px;">Rapport opérationnel — '+_apEsc(perimetre)+'</div>'
     + logoMarqueHtml(64)
-    + '<h1 style="font-family:\'Source Serif 4\',serif;font-weight:800;font-size:40px;letter-spacing:0.01em;color:#16233A;margin:0 0 8px;">'+_apEsc(_synthEmetteur)+'</h1>'
-    + '<div style="font-family:\'IBM Plex Sans\',sans-serif;font-weight:600;font-size:16px;color:#0B1A27;margin-bottom:14px;">Analyse sécuritaire opérationnelle</div>'
-    + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;color:#6B7280;">'+SRCS.length+' sources &nbsp;·&nbsp; filtre anti-hallucination &lt;'+libelleFenetreCourt()+' &nbsp;·&nbsp; '+arts.length+' articles analysés</div>'
+    + '<div style="font-size:11px;color:#9D732E;font-weight:700;text-transform:uppercase;margin-bottom:10px;">'+_apEsc(_synthEmetteur)+'</div>'
+    + '<h1 style="font-weight:700;font-size:30px;color:#16233A;margin:0 0 8px;">Analyse sécuritaire opérationnelle</h1>'
+    + '<div style="font-size:15px;color:#0B1A27;margin-bottom:12px;">'+_apEsc(perimetre)+'</div>'
+    + '<div style="font-size:12px;color:#6B7280;">'+SRCS.length+' sources suivies &nbsp;·&nbsp; '+arts.length+' articles analysés</div>'
     + '</div>'
 
     + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 30px;border-top:1px solid #D1D9E0;border-bottom:1px solid #D1D9E0;padding:18px 0;">'
-    + '<div style="text-align:center;border-right:1px solid #D1D9E0;"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:32px;color:#16233A;">'+arts.length+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">ARTICLES</div></div>'
-    + '<div style="text-align:center;border-right:1px solid #D1D9E0;"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:32px;color:#8B1A1A;">'+nbCritiques+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">CRITIQUES</div></div>'
-    + '<div style="text-align:center;border-right:1px solid #D1D9E0;"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:32px;color:#8A5D1A;">'+nbPaysCouverts+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">PAYS</div></div>'
-    + '<div style="text-align:center;"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:32px;color:#0F4F2A;">'+nbSrcActifs+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">SOURCES</div></div>'
+    + '<div style="text-align:center;border-right:1px solid #D1D9E0;"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:30px;color:#16233A;">'+arts.length+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">ARTICLES</div></div>'
+    + '<div style="text-align:center;border-right:1px solid #D1D9E0;"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:30px;color:#16233A;">'+nbCritiques+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">CRITIQUES</div></div>'
+    + '<div style="text-align:center;border-right:1px solid #D1D9E0;"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:30px;color:#16233A;">'+nbPaysCouverts+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">PAYS</div></div>'
+    + '<div style="text-align:center;"><div style="font-family:\'Source Serif 4\',serif;font-weight:700;font-size:30px;color:#16233A;">'+nbSrcActifs+'</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:0.08em;color:#6B7280;margin-top:4px;">SOURCES</div></div>'
     + '</div>'
 
     + '<div style="background:#16233A;color:#FFFFFF;padding:10px 14px;font-family:\'IBM Plex Sans\',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.03em;margin-bottom:20px;">I. SYNTHÈSE ANALYTIQUE — SITUATION RÉGIONALE</div>'
@@ -32365,7 +32369,7 @@ function _buildRapportSyntheseHTMLBrut(arts) {
     + sectionsHTML
     + corrHTML
 
-    + '<div style="margin-top:30px;background:#16233A;color:#FFFFFF;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;">'
+    + '<div style="margin-top:30px;border-top:1px solid #D1D9E0;color:#6B7280;padding:8px 0;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;">'
     + '<span style="display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:0.04em;"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#fff" stroke-width="1.3"/><circle cx="8" cy="8" r="1.5" fill="#fff"/></svg>'+_apEsc(_synthEmetteur)+'</span>'
     + '<span style="color:#B9C6D6;">'+_apEsc(dateGenLong)+' '+libelleFuseau(now)+'</span>'
     + '</div>'

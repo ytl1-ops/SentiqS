@@ -90,7 +90,8 @@ test('PowerPoint : le mot « Page » ne recouvre plus le numero', () => {
 
 test('apercu HTML : meme couverture bleu nuit que les autres formats', () => {
   const t = tranche('function _apPageWrap(', 'function _apStatsGrid(');
-  assert.match(t, /linear-gradient\(135deg,#071431,#0F2450\)/);
+  // Bleu nuit en aplat depuis le 19/12/2026 (le dégradé faisait gabarit).
+  assert.match(t, /background:#071431;border-bottom:3px solid #E6BA6E/);
   assert.match(t, /border-bottom:3px solid #E6BA6E/);
   // Imprime, un fond sans cette consigne sort blanc : texte blanc sur blanc.
   assert.match(t, /print-color-adjust:exact/);
