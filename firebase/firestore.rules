@@ -231,7 +231,10 @@ service cloud.firestore {
         && d.note is string && d.note.size() <= 500;
     }
     match /validations/{cle} {
-      allow read: if connecte();
+      // Lu par l'administrateur seul depuis le 19/12/2026 : le document porte
+      // l'adresse e-mail de l'analyste (par). Les clients lisent l'export
+      // statique sans adresse (web/agent/validations.json, validationsPubliques).
+      allow read: if estAdmin();
       allow create, update: if estAdmin()
         && request.resource.data.cle == cle
         && validationBienFormee(request.resource.data);

@@ -29387,7 +29387,7 @@ function libelleCotationR(cot) {
 //  matin avant le bulletin de 7 h GMT (decision deleguee du 13/11/2026).
 //
 //  Stockage : Firestore, deux collections ouvertes par firebase/firestore.rules
-//    · validations/{cle}           — l'etat courant, lu par tout compte connecte ;
+//    · validations/{cle}           — l'etat courant, lu par l administrateur seul (les clients lisent agent/validations.json, sans adresse) ;
 //    · journal_validations/{auto}  — une ligne par decision, jamais modifiable
 //      ni effacable, lu par l'administrateur seul. C'est la trace « qui a
 //      valide quoi et quand ».
@@ -29423,7 +29423,9 @@ async function chargerValidations() {
     // adresse d'analyste) ; la lecture Firestore ne sert qu'avant le premier
     // export, et à l'analyste, qui doit voir sa décision tout de suite.
     let data = await _lireFichierAgent('validations');
-    if (data === null || estAdmin(typeof getSession === 'function' ? getSession() : null)) {
+    // Firestore pour l'analyste seul : les règles refusent la lecture aux
+    // autres comptes depuis le 19/12/2026 (adresse de l'analyste).
+    if (estAdmin(typeof getSession === 'function' ? getSession() : null)) {
       const c = _clientValidation();
       if (!c) { if (data === null) return; }
       else {
