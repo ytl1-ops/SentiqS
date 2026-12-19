@@ -6462,3 +6462,38 @@ d'un compte affiche.
 - Réglages de compte = champs non commerciaux de `profiles.data` (les
   règles Firestore les laissent écrire), copie par adresse en localStorage.
 - Tests : `profils-compte`, `recommandations-audit`, `impact-surete`.
+
+---
+
+## Sources libres de droits : point du 19/12/2026
+
+YORO : « Reprends le chantier » (Google News et ACLED). Constat : le registre
+servi (`SRCS`, 376 sources) n'a plus aucune requête Google News ni source
+ACLED depuis la mise en ligne du 18/12 à 09 h 06 (commit 6b3430e, fusionné
+par 3085f76). Les 319 requêtes vues dans `webapp/src/lib/collecte/sources.ts`
+étaient une copie ancienne que rien n'importe (l'appli React lit la collecte
+partagée). Ce qui a été fait ce jour :
+
+- `webapp/src/lib/collecte/sources.ts` : entrées Google News et ACLED retirées
+  (175 restent), en-tête qui dit que le fichier n'est pas importé.
+- Méthodologie des Alertes : « ACLED » retiré de la liste des sources (FR/EN).
+- Géopolitique : le lien vers ACLED reste (un lien n'est pas une reprise),
+  description exacte : données sous licence, non reprises.
+- Socle `ALERTE_EVENTS` : quatre faits cités « ACLED » re-sourcés sur des
+  sources publiques relues (AP du 14/03/2026, ACI Afrique du 14/05/2026,
+  EUMAM Mozambique / Conseil de l'UE, HRW et ambassade des États-Unis à
+  Lusaka) ; le décompte « 11 événements, 8 morts » (Cabo Delgado, juin 2026),
+  qui est une donnée ACLED, est retiré. Plancher MZ 13 → 10 : reste marron ;
+  RW 8 et ZM 6 inchangés. Aucun niveau ne change.
+- Mentions légales : crédit et lien vers la page d'accueil d'allAfrica.com,
+  exigés par ses conditions d'utilisation des flux
+  (fr.allafrica.com/misc/tools/rss.html, lu le 19/12/2026 : titres affichables
+  sur un site avec crédit et lien, aucune exclusion commerciale écrite) ;
+  phrase « ni Google Actualités ni données ACLED ». Traduction dans
+  `dico-site-en.js`.
+
+Point ouvert, à trancher par YORO : `sourcesVisibles()` masque par défaut
+nom et lien du média chez tout compte non admin (écran et documents). Le
+client lit alors titre et extrait sans attribution, ce qui affaiblit la
+courte citation et contredit le crédit qu'AllAfrica demande. Le changer
+modifie le contenu des rapports : pas sans son accord.

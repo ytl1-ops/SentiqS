@@ -5015,7 +5015,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <strong>Score composite</strong> = (Nb incidents CRITIQUE × 4) + (Nb incidents ÉLEVÉ × 2) + (Nb incidents MODÉRÉ × 1) + bonus évènements agenda urgents.
             <br><strong>Seuils :</strong> Score ≥ 14 → ROUGE · Score 10-13 → MARRON · Score 6-9 → ORANGE · Score 2-5 → JAUNE · Score 0-1 → VERT.
             <br><strong>Facteurs aggravants :</strong> rupture accès humanitaire (+2), attaque capitale (+3), rupture diplomatique (+2), inondations actives (+1).
-            <br><strong>Sources :</strong> Flux RSS agences nationales, presse, ACLED, OCHA, ReliefWeb — actualisés à chaque collecte.
+            <br><strong>Sources :</strong> Flux RSS publics des agences nationales et de la presse, OCHA, ReliefWeb — actualisés à chaque collecte.
           </div>
         </div>
         </div>
@@ -8786,7 +8786,7 @@ const GEOPOLITIQUE_THEMES = {
 // ici à des données de référence plutôt qu'à des actualités.
 const GEOPOLITIQUE_PUBLICATIONS = [
   { nom: 'International Crisis Group — Africa', desc: 'Rapports de fond et CrisisWatch (suivi mensuel des conflits, mise à jour continue).', url: 'https://www.crisisgroup.org/africa', langue: 'FR/EN' },
-  { nom: 'ACLED — Africa', desc: 'Données ouvertes et analyses sur les événements de conflit armé, mises à jour hebdomadaires.', url: 'https://acleddata.com/region/africa/', langue: 'EN' },
+  { nom: 'ACLED — Africa', desc: 'Analyses publiques sur les conflits armés ; ses données sont sous licence et SentiqS ne les reprend pas.', url: 'https://acleddata.com/region/africa/', langue: 'EN' },
   { nom: 'ISS Africa (Institute for Security Studies)', desc: 'Notes d\'analyse et articles ISS Today sur la sécurité et la gouvernance en Afrique.', url: 'https://issafrica.org/', langue: 'FR/EN' },
   { nom: 'IFRI — Afrique subsaharienne', desc: 'Études et notes de l\'Institut français des relations internationales sur la région.', url: 'https://www.ifri.org/fr/centres-etudes/afrique-subsaharienne', langue: 'FR' },
   { nom: 'Africa Center for Strategic Studies', desc: 'Analyses et infographies sur la sécurité, la gouvernance et les tendances régionales.', url: 'https://africacenter.org/', langue: 'EN' },
@@ -26395,12 +26395,11 @@ const ALERTE_EVENTS = [
  {cy:'CD',date:'2026',title:'Reprise attaques ADF dans territoire de Mambasa (Ituri), hors zones habituelles',level:'marron',weight:2,src:'ONU Info'},
  {cy:'CD',date:'2025-2026',title:'Goma et Bukavu sous controle M23/AFC depuis plus d un an, millions de deplaces internes',level:'rouge',weight:3,src:'HRW World Report 2026'},
  {cy:'RW',date:'2026',title:'Sanctions internationales contre l armee rwandaise et hauts commandants pour soutien au M23',level:'marron',weight:2,src:'Vatican News · Afrikarabia'},
- {cy:'RW',date:'Mars 2026',title:'Menace de retrait des troupes rwandaises de lutte antiterroriste au Mozambique si financement UE non garanti',level:'jaune',weight:1,src:'ACLED Mozambique Monitor'},
+ {cy:'RW',date:'Mars 2026',title:'Menace de retrait des troupes rwandaises de lutte antiterroriste au Mozambique si financement UE non garanti',level:'jaune',weight:1,src:'Associated Press (14/03/2026)'},
  {cy:'RW',date:'18-19/01/2026',title:'Decouverte de fosses communes attribuees a l AFC-M23 et forces rwandaises pres d Uvira',level:'marron',weight:2,src:'Wikipedia · Human Rights Watch'},
- {cy:'MZ',date:'1-14/06/2026',title:'Au moins 11 evenements de violence politique et 8 morts en deux semaines a Cabo Delgado — EIS actif',level:'rouge',weight:3,src:'ACLED Conflict Monitor'},
- {cy:'MZ',date:'13/05/2026',title:'Eveques catholiques alertent sur extension de l insecurite au-dela de Cabo Delgado',level:'marron',weight:2,src:'ACLED Conflict Monitor'},
+ {cy:'MZ',date:'13/05/2026',title:'Eveques catholiques alertent sur extension de l insecurite au-dela de Cabo Delgado',level:'marron',weight:2,src:'ACI Afrique (14/05/2026)'},
  {cy:'MZ',date:'2025-2026',title:'Plus de 95 000 deplaces depuis janvier 2025, enlevements d enfants par Al-Shabab/EIS',level:'rouge',weight:3,src:'Human Rights Watch World Report 2026'},
- {cy:'MZ',date:'Mai 2026',title:'UE prolonge mission d assistance militaire jusqu a fin 2026, financement troupes rwandaises incertain',level:'jaune',weight:1,src:'ACLED Conflict Monitor'},
+ {cy:'MZ',date:'Mai 2026',title:'UE prolonge mission d assistance militaire jusqu a fin 2026, financement troupes rwandaises incertain',level:'jaune',weight:1,src:'EUMAM Mozambique, Conseil de l UE'},
  {cy:'LY',date:'12/05/2026',title:'Combats armes intenses a Tripoli apres assassinat du chef du groupe arme SSA — morts et destructions civiles',level:'rouge',weight:4,src:'Human Rights Watch World Report 2026'},
  {cy:'LY',date:'Juin 2025',title:'Affrontements zone frontaliere Libye-Soudan-Egypte entre milices LAAF et forces soudanaises RSF',level:'rouge',weight:3,src:'Human Rights Watch World Report 2026'},
  {cy:'LY',date:'Avril 2026',title:'Fragmentation institutionnelle persistante, deux gouvernements rivaux (Tripoli/Benghazi), situation economique critique',level:'marron',weight:2,src:'Security Council Report'},
@@ -26522,7 +26521,7 @@ const ALERTE_EVENTS = [
  {cy:'MR',date:'2025-2026',title:'Intensification des operations du groupe jihadiste JNIM a proximite des frontieres maliennes avec le Niger et la Mauritanie',level:'marron',weight:2,src:'ASIS International - Global Terrorism Index'},
  {cy:'TG',date:'26/06/2025',title:'Repression de manifestations anti-gouvernementales a Lome contre la reforme constitutionnelle : au moins 7 morts',level:'rouge',weight:3,src:'Al Jazeera - Amnesty International'},
  {cy:'TG',date:'30/08/2025',title:'Dispersion violente d une manifestation du mouvement M66 contre la vie chere et la reforme constitutionnelle a Lome',level:'orange',weight:2,src:'Al Jazeera'},
- {cy:'ZM',date:'18/02/2025',title:'Rupture d un bassin de residus miniers de la societe chinoise Sino-Metals Leach a Chambishi (Copperbelt) : deversement d effluents acides dans le bassin de la riviere Kafue',level:'marron',weight:2,src:'ACLED'},
+ {cy:'ZM',date:'18/02/2025',title:'Rupture d un bassin de residus miniers de la societe chinoise Sino-Metals Leach a Chambishi (Copperbelt) : deversement d effluents acides dans le bassin de la riviere Kafue',level:'marron',weight:2,src:'Human Rights Watch ; ambassade des Etats-Unis a Lusaka'},
  {cy:'ZM',date:'Mai 2025',title:'Arrestation de responsables de partis d opposition (FDD, CDP, PF) pour incitation a la haine et sedition',level:'orange',weight:1,src:'Human Rights Watch'},
  {cy:'ZM',date:'Juin 2026',title:'Violences politiques a Chawama (Lusaka) entre partisans de l UPND au pouvoir et de l opposition a l approche des elections generales d aout 2026',level:'orange',weight:2,src:'Zambian Observer'},
 ];
