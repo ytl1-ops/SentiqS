@@ -203,6 +203,7 @@
     "Alertes pays": "Country alerts",
     "Fiches pays, niveaux d'alerte, mesures et actualité nationale/régionale.": "Country sheets, alert levels, measures and national/regional news.",
     "Module Niveau d'Alerte Sûreté": "Security Alert Level module",
+    "Niveaux d'alerte — 54 pays": "Alert levels — 54 countries",
     "Mis à jour le 29/06/2026 à 12h45 UTC — Calculé sur les 24 dernières heures": "Updated on #/#/# at #:# UTC — Calculated over the last # hours",
     "Tableau récapitulatif — Niveaux d'alerte par pays": "Summary table — Alert levels by country",
     "Méthodologie de calcul du niveau d'alerte": "Alert level calculation method",

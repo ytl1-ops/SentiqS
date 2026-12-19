@@ -3466,7 +3466,7 @@ html.force-mobile .dash-resume .dr-n{font-size:28px;}
 .vm-date{font-family:var(--font-mono,'Roboto Mono',monospace);font-size:11px;color:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums;}
 .vm-pays{font-weight:700;white-space:nowrap;}
 .vm-pays em{display:block;font-style:normal;font-weight:400;font-size:11px;color:var(--t2);}
-.vm-imp{font-size:var(--fs-micro,10px);white-space:nowrap;}
+.vm-imp{font-size:var(--fs-micro,10px);white-space:nowrap;justify-self:start;}
 .vm-titre{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .vm-evo{grid-template-columns:minmax(0,1fr) auto auto;}
 .vm-ag{grid-template-columns:auto auto minmax(0,1fr);}
@@ -4605,7 +4605,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
         <div style="overflow-y:auto;flex:1">
           <div class="sy-wrap">
             <div class="sy-cv">
-              <div class="sy-tg">Rapport analytique operationnel — Usage restreint — Responsables surete</div>
+              <div class="sy-tg">Rapport analytique opérationnel — Usage restreint — Responsables sûreté</div>
               <div class="sy-tt" id="syTitreZone">Synthèse sécuritaire — Toutes zones</div>
               <div class="sy-sb" id="syDate">Actualisez pour generer la synthese automatique depuis les flux RSS</div>
               <div class="sy-bg">
@@ -4640,7 +4640,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           <div class="ag-hdr">
             <div>
               <div class="ag-tt" id="agTitreZone" style="font-family:var(--font-serif);font-weight:600;">Agenda — Toutes zones</div>
-              <div class="ag-sb">Evenements en cours · A venir · Echeances · Colloques · Concerts · Festivals</div>
+              <div class="ag-sb">Événements en cours · À venir · Échéances · Colloques · Concerts · Festivals</div>
             </div>
             <!-- Partage de l'agenda (18/12/2026) : dans l'en-tête, toujours visible (la barre d'export se replie avec « Filtres et outils »). -->
             <button class="share-trigger" id="agPartagerBtn" onclick="toggleShareMenuAgenda(event)" title="Partager l'agenda affiché : message, fichier calendrier, tableau"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
@@ -4870,7 +4870,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           <div style="display:flex;align-items:center;gap:8px;">
             <i class="ti ti-shield-exclamation" style="font-size:20px;color:#9CA3AF"></i>
             <div>
-              <div style="font-family:var(--font-serif);font-weight:600;font-size:15px;color:var(--t)">Module Niveau d'Alerte Sûreté</div>
+              <div style="font-family:var(--font-serif);font-weight:600;font-size:15px;color:var(--t)">Niveaux d'alerte — 54 pays</div>
               <div style="font-size:10px;color:var(--lg)" id="alerteLastUpdate">Mis à jour le 29/06/2026 à 12h45 UTC — Calculé sur les 24 dernières heures</div>
             </div>
           </div>
@@ -16990,8 +16990,8 @@ async function renderFeed() {
           // Barre de couverture : meme donnee que .rtg juste apres (a.score,
           // memes seuils rc()), visualisee en plus d'etre ecrite en toutes
           // lettres — rien n'est invente, voir CSS .score-bar.
-          '<span class="score-bar" title="Fiabilite '+a.score+'%"><span class="score-bar-fill" style="width:'+a.score+'%;background:var(--'+({rh:'g',rm:'a',rl:'r'}[rc(a.score)])+')"></span></span>'+
-          '<span class="rtg '+rc(a.score)+'">'+a.score+'%</span>'+
+          (typeof a.score === 'number' ? '<span class="score-bar" title="Fiabilite '+a.score+'%"><span class="score-bar-fill" style="width:'+a.score+'%;background:var(--'+({rh:'g',rm:'a',rl:'r'}[rc(a.score)])+')"></span></span>'+
+          '<span class="rtg '+rc(a.score)+'">'+a.score+'%</span>' : '')+
           (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+(a.crosses?.length||1)+(LANG==='en'?' sources':' sources')+'</span>':
                       '<span class="utg" title="'+(LANG==='en'?'Reported by one source only':'Rapporté par une seule source')+'">'+(LANG==='en'?'Single source':'Source unique')+'</span>')+
           (typeof badgeValidation==='function' ? badgeValidation(a) : '')+
@@ -17913,10 +17913,10 @@ function resumeDashboard(scores, enTension, nbCrit, nbHigh, couleurNiv) {
   const comp = k => scores.filter(s => s.key === k).length;
   const chips = ['rouge','marron','orange'].filter(k => comp(k)).map(k => {
     const n = NIV[k];
-    return '<span class="dr-chip" role="button" tabindex="0" data-filtre="alniv:' + k + '" style="border-left-color:' + couleurNiv(k) + '">' + glypheNiveau(n) + '<span>' + (en ? 'Level ' : 'Niveau ') + (Math.round(n.f / 25) + 1) + '/5 · ' + escHtml(n.label) + '</span><b>' + comp(k) + '</b></span>';
+    return '<span class="dr-chip" role="button" tabindex="0" data-filtre="alniv:' + k + '" style="border-left-color:' + couleurNiv(k) + '">' + glypheCouleur(n, couleurNiv(k)) + '<span>' + (en ? 'Level ' : 'Niveau ') + (Math.round(n.f / 25) + 1) + '/5 · ' + escHtml(n.label) + '</span><b>' + comp(k) + '</b></span>';
   }).join('');
   const top = enTension.slice(0, 3).map(s =>
-    '<div class="dr-pays" role="button" tabindex="0" data-filtre="pays:' + s.cy + '">' + glypheNiveau(s.niv) + '<b>' + escHtml(s.pays.name) + '</b><span>' + rangAlertePays(s.niv) + '</span></div>').join('');
+    '<div class="dr-pays" role="button" tabindex="0" data-filtre="pays:' + s.cy + '">' + glypheCouleur(s.niv, couleurNiv(s.key)) + '<b>' + escHtml(s.pays.name) + '</b><span>' + rangAlertePays(s.niv) + '</span></div>').join('');
   const titre = en ? (enTension.length === 1 ? 'country under tension' : 'countries under tension') : 'pays en tension';
   return '<section class="dash-resume" aria-label="' + (en ? 'Summary' : 'Résumé') + '">'
     + '<div><div><span class="dr-n">' + enTension.length + '</span><span class="dr-t">' + titre + '</span></div>'
@@ -18940,7 +18940,7 @@ async function renderAgenda() {
   _agendaAffiche = { liste: filt, zone: libelleZone };
 
   const titreEl = document.getElementById('agTitreZone');
-  if (titreEl) titreEl.textContent = 'Agenda surete — ' + libelleZone;
+  if (titreEl) titreEl.textContent = 'Agenda sûreté — ' + libelleZone;
   const cntEl = document.getElementById('agTotalCount');
   if (cntEl) cntEl.textContent = toutes.length+' evenement'+(toutes.length>1?'s':'');
 
@@ -25731,6 +25731,11 @@ const NIV = {
 // de marque et marron a 6,7 en theme sombre). Un disque dont le remplissage
 // monte avec la gravite : vide = stable, plein = grave. Herite la couleur du
 // texte (currentColor) : aucune couleur de gravite n'est touchee.
+// Glyphe à la couleur du niveau (19/12/2026) : dans la bande résumé du tableau
+// de bord, currentColor rendait le disque blanc, sans lien avec la couleur.
+function glypheCouleur(n, col) {
+  return glypheNiveau(n).replace('style="', 'style="color:' + col + ';');
+}
 function glypheNiveau(n) {
   return (n && typeof n.f === 'number') ? '<i class="niv-g" aria-hidden="true" style="--f:' + n.f + '"></i>' : '';
 }
