@@ -1,0 +1,41 @@
+· chargement
+· sans compte
+✓ sans compte, la case n'apparaît pas
+· forfait gratuit
+✓ avec un compte, la case apparaît dans l'en-tête de l'Agenda
+✓ forfait gratuit : la case se décoche
+✓ forfait gratuit : message « compris dans les forfaits payants »
+✓ forfait gratuit : rien d'enregistré
+· forfait payant
+✓ menu déroulant : 54 pays à cocher
+✓ « Tous les pays » coché par défaut
+✓ cocher un pays décoche « Tous les pays »
+✓ libellé : « 2 pays »
+✓ case cochée : abonnement enregistré et actif
+✓ pays enregistrés : ["CI","ML"]
+✓ jeton secret de 32 caractères
+✓ champs enregistrés conformes à la règle : actif,id,jeton,maj,pays,uid
+✓ avant la première mise à jour : « se prépare, prêt sous 3 h »
+· lien prêt
+✓ lien prêt : nombre d'événements affiché
+✓ Google Agenda s'ouvre sur « Ajouter cet agenda » avec le lien privé
+· boîte de dialogue : Créer un nouveau lien ? L'ancien cesse de fonctionner, et il faudra ajouter le nouveau dan
+✓ « Changer de lien » crée un nouveau jeton (l'ancien lien ne sera plus servi)
+✓ après changement : le nouveau lien se prépare
+✓ case décochée : abonnement arrêté
+· langue anglaise
+✓ en anglais, le libellé garde le choix : « 2 countries »
+· rendu publié par le job et fichier d'abonnement
+✓ rendu de l'Agenda : 154 entrées
+✓ rendu sans source ni lien
+✓ entrées rattachées à un pays : 127/154
+✓ 2 fichiers pour 2 abonnements payants, aucun pour le gratuit
+✓ tous les pays : 113 événements ; Côte d'Ivoire et Mali : 7
+✓ fichier calendrier bien formé, avec délai de relecture de 3 h
+✓ lignes de 75 octets au plus
+✓ aucun lien dans le fichier
+✓ aucune erreur JavaScript
+
+Tout est vérifié.
+verif-sync-agenda/abonnement-CI-ML.ics 7 événements, lu sans erreur
+verif-sync-agenda/abonnement-tous-les-pays.ics 113 événements, lu sans erreur

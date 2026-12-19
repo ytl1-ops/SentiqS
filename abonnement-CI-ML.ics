@@ -1,0 +1,123 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SentiqS//Agenda surete//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SentiqS — Agenda sûreté — CI\, ML
+REFRESH-INTERVAL;VALUE=DURATION:PT3H
+X-PUBLISHED-TTL:PT3H
+BEGIN:VEVENT
+UID:sentiqs-suza2x-20261219@sentiqs.com
+DTSTAMP:20261219T124905Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Meiway & le Zo Gang — « Le bal impérial » (Palais de la Cultur
+ e\, Treichville) (Côte d'Ivoire)
+LOCATION:Côte d'Ivoire
+DESCRIPTION:Concert de fin d'année de Meiway\, salle Anoumabo du Palais de
+  la Culture de Treichville\, à Abidjan. Second des deux concerts annoncé
+ s \; le premier a eu lieu le 12 décembre au Sofitel Abidjan Hôtel Ivoire
+ .\n\nType : Concert / Spectacle · Impact : FAIBLE · Statut : En cours\n\
+ nRecommandation : Affluence attendue — anticiper la saturation des abord
+ s du Palais de la Culture et des axes de Treichville en soirée.\n\nSentiq
+ S — Agenda sûreté
+CATEGORIES:Concert / Spectacle
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sentiqs-16a4jos-20261226@sentiqs.com
+DTSTAMP:20261219T124905Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Côte d’Ivoire-AIP/ Bondoukou : l’ artiste Lamté la Merveille 
+ annonce un concert live pour valoriser la culture du Gontougo (Côte d'Ivo
+ ire)
+LOCATION:Côte d'Ivoire
+DESCRIPTION:Bondoukou\, 11 déc 2026 (AIP)- L’artiste chanteur Lamté\, d
+ e son nom artistique L’Homme de la Merveille\, annonce un concert live p
+ révu le 26 décembre 2026 à Bondoukou\, dans le cadre d’un retour aux 
+ sour ...\n\nType : Concert / Spectacle · Impact : FAIBLE · Statut : Plan
+ ifié\n\nRecommandation : Affluence attendue — anticiper la saturation d
+ es abords du lieu et les délais sur les axes voisins.\n\nSentiqS — Agen
+ da sûreté
+CATEGORIES:Concert / Spectacle
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sentiqs-85eanh-20261227@sentiqs.com
+DTSTAMP:20261219T124905Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261230
+SUMMARY:Côte d'Ivoire : Massala\, le Festival « J'aime Dualla-Massala » 
+ lancé du 27 au 29 décembre 2026 autour du foncier rural et de l'emploi d
+ es jeunes (Côte d'Ivoire)
+LOCATION:Côte d'Ivoire
+DESCRIPTION:Lancement du festival (Ph KOACI) Les préparatifs s'accélèren
+ t dans le Worodougou en vue du Festival « J'aime Dualla... - KOACI l'Info
+  au Coeur de l'Afrique ...\n\nType : Festival · Impact : FAIBLE · Statut
+  : Planifié\n\nRecommandation : Affluence attendue — anticiper la satur
+ ation des abords du lieu et les délais sur les axes voisins.\n\nSentiqS 
+ — Agenda sûreté
+CATEGORIES:Festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sentiqs-1ez8paj-20261227@sentiqs.com
+DTSTAMP:20261219T124905Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261229
+SUMMARY:Culture : Davido\, Niska et Quavo annoncés à la 5e édition du Mo
+ ther Africa Festival les 27 et 28 décembre à Abidjan (Côte d'Ivoire)
+LOCATION:Côte d'Ivoire
+DESCRIPTION:Abidjan 24 novembre 2026 . La 5e édition du Mother Africa Fest
+ ival se tiendra les 27 et 28 décembre 2026 à Abidjan-Marcory. Davido\, N
+ iska\, Quavo\, Théodora et plusieurs autres artistes sont annoncés po ..
+ .\n\nType : Festival · Impact : FAIBLE · Statut : Planifié\n\nRecommand
+ ation : Affluence attendue — anticiper la saturation des abords du lieu 
+ et les délais sur les axes voisins.\n\nSentiqS — Agenda sûreté
+CATEGORIES:Festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sentiqs-1y71evs-20270120@sentiqs.com
+DTSTAMP:20261219T124905Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Journée des forces armées (Mali)
+LOCATION:Mali
+DESCRIPTION:Jour férié officiel : administrations et nombreux commerces f
+ ermés \; cérémonies ou défilés possibles selon la fête.\n\nType : C
+ érémonie · Impact : FAIBLE · Statut : Planifié\n\nSentiqS — Agenda 
+ sûreté
+CATEGORIES:Cérémonie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sentiqs-1w46653-20270305@sentiqs.com
+DTSTAMP:20261219T124905Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Nuit du Destin (Laylat al-Qadr) (date estimée) (Mali)
+LOCATION:Mali
+DESCRIPTION:Jour férié officiel : administrations et nombreux commerces f
+ ermés \; cérémonies ou défilés possibles selon la fête.\n\nType : C
+ érémonie · Impact : FAIBLE · Statut : Planifié\n\nSentiqS — Agenda 
+ sûreté
+CATEGORIES:Cérémonie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sentiqs-1t7lzzr-20270325@sentiqs.com
+DTSTAMP:20261219T124905Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Journée des martyrs (Mali)
+LOCATION:Mali
+DESCRIPTION:Jour férié officiel : administrations et nombreux commerces f
+ ermés \; cérémonies ou défilés possibles selon la fête.\n\nType : C
+ érémonie · Impact : FAIBLE · Statut : Planifié\n\nSentiqS — Agenda 
+ sûreté
+CATEGORIES:Cérémonie
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
