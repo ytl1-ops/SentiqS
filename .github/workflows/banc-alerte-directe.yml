@@ -1,0 +1,51 @@
+name: Banc alerte directe (temporaire)
+
+# OUTIL TEMPORAIRE (19/12/2026) : compare main et la branche sur une session
+# d'hier, une alerte touchée, une session de 31 jours, la déconnexion et
+# « Utiliser une autre adresse ». À retirer à la mise en ligne.
+on:
+  push:
+    branches: [claude/alerte-directe]
+    paths: ['web/**', 'scripts/banc-alerte-directe.js', 'scripts/banc/**', '.github/workflows/banc-alerte-directe.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: reference-main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Installe Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Avant (main)
+        run: node scripts/banc-alerte-directe.js reference-main/web avant | tee avant.json
+      - name: Après (branche)
+        run: node scripts/banc-alerte-directe.js web apres | tee apres.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banc-alerte-directe
+          path: |
+            captures-banc/
+            avant.json
+            apres.json
+      - name: Captures sur une branche lisible
+        run: |
+          set -e
+          mkdir -p /tmp/c && cp -r captures-banc/* /tmp/c/
+          git config user.name "banc" && git config user.email "banc@users.noreply.github.com"
+          git checkout --orphan claude/alerte-directe-captures
+          git rm -rq --cached . && git clean -fdq -e reference-main
+          rm -rf reference-main node_modules
+          cp /tmp/c/* . && git add *.png && git commit -qm "Captures du banc alerte directe"
+          git push -f origin claude/alerte-directe-captures

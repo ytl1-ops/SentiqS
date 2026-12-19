@@ -51,7 +51,8 @@ test('le code servi ne contient aucune adresse d\'administrateur', () => {
 
 test('l\'animation joue aussi quand la session du jour se rouvre d\'office', () => {
   const f = tranche('async function checkAuth()', 'afficherEcranConnexion();\n  // Lien Firebase');
-  assert.match(f, /if \(!_retourLien\) afficherIntroVideo\(true\);\s*const ok = await _ouvrirSessionDepuisCompte/);
+  // Depuis le 19/12/2026, sauf ouverture par une alerte (droit à l'actu).
+  assert.match(f, /if \(!_retourLien && !_ouvertureDepuisAlerte\(\)\) afficherIntroVideo\(true\);\s*const ok = await _ouvrirSessionDepuisCompte/);
   const a = tranche('function afficherIntroVideo(pleinEcran)', 'function afficherEcranConnexion()');
   assert.match(a, /document\.body\.appendChild\(ov\)/);
   assert.match(a, /classList\.contains\('hidden'\)\) return/);
