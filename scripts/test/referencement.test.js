@@ -34,12 +34,32 @@ test('domaine canonique : GitHub Pages et firebaseapp.com renvoient vers web.app
   assert.equal(D.adresseCanonique(l('https://sentiqs-235ce.firebaseapp.com/__/auth/handler')), null, 'Firebase Auth');
 });
 
-test('l\'application et la page de consentement ne quittent jamais leur adresse et ne sont pas indexées', () => {
+test('l\'application et la page de consentement renvoient vers Firebase (GitHub Pages interdit un service vendu) et ne sont pas indexées', () => {
   for (const f of ['SentiqS_Web.html', 'abonnement.html']) {
-    const h = lire(f);
-    assert.ok(!/<script[^>]+domaine-canonique\.js/.test(h), f + ' : les réglages locaux des utilisateurs vivent sur leur adresse');
+    const h = lire(f).replace(/<!--[\s\S]*?-->/g, '');
+    const pos = h.indexOf('<script src="js/domaine-canonique.js"></script>');
+    assert.ok(pos > 0, f + ' : renvoi vers l\'adresse Firebase');
+    const premier = h.search(/<script[^>]*src=/);
+    assert.equal(premier, pos, f + ' : le renvoi part avant tout autre script');
     assert.match(robots(h), /noindex/, f);
   }
+});
+
+test('les réglages locaux suivent le renvoi, sans la session ni les caches, et seulement depuis GitHub Pages', () => {
+  const memoire = (init) => { const m = new Map(Object.entries(init || {})); return {
+    get length() { return m.size; }, key: (i) => [...m.keys()][i], getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)), _m: m }; };
+  const ancien = memoire({ sentinel_marque_perso: '{"nom":"X"}', sentiq_profil_usage: 'surete', sentinel_auth_v1: 'jeton',
+    sentinel_public_snapshot_v1: 'gros', autre_site: 'non' });
+  const paquet = D.paquetReglages(ancien);
+  assert.deepEqual(Object.keys(paquet).sort(), ['sentinel_marque_perso', 'sentiq_profil_usage']);
+  const nom = D.PREFIXE_TRANSFERT + JSON.stringify(Object.assign({ sentinel_auth_v1: 'pirate' }, paquet));
+  const neuf = memoire({ sentiq_profil_usage: 'finance' });
+  assert.equal(D.reprendreReglages(nom, 'https://evil.example/', neuf), 0, 'autre provenance refusée');
+  assert.equal(D.reprendreReglages(nom, 'https://ytl1-ops.github.io/', neuf), 1);
+  assert.equal(neuf.getItem('sentinel_marque_perso'), '{"nom":"X"}');
+  assert.equal(neuf.getItem('sentiq_profil_usage'), 'finance', 'jamais d\'écrasement');
+  assert.equal(neuf.getItem('sentinel_auth_v1'), null, 'pas de session');
 });
 
 test('accueil FR et EN : canonique propre, hreflang croisé, image de partage, données structurées', () => {
