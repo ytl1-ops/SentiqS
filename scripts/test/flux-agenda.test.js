@@ -40,9 +40,9 @@ test('pays : codes de deux lettres, sans doublon, liste vide = tous', () => {
   assert.strictEqual(P.paysAbonnement(Array.from({ length: 80 }, (_, i) => String.fromCharCode(65 + (i % 26)) + String.fromCharCode(65 + Math.floor(i / 26)))).length, 54);
 });
 
-test('entrées : pays choisis, à venir ou finies depuis moins de 30 jours, sans source', () => {
+test('entrées : pays choisis (tous = régionaux compris), à venir ou finies depuis moins de 30 jours, sans source', () => {
   const tous = P.entreesAbonnement(RENDU, [], MAINTENANT).map((e) => e.title);
-  assert.deepStrictEqual(tous, ['Fini la semaine passée', 'Marché à Dakar', 'Festival à Abidjan', 'Élection au Mali']);
+  assert.deepStrictEqual(tous, ['Fini la semaine passée', 'Marché à Dakar', 'Sans pays', 'Festival à Abidjan', 'Élection au Mali']);
   const deux = P.entreesAbonnement(RENDU, ['CI', 'ML'], MAINTENANT).map((e) => e.title);
   assert.deepStrictEqual(deux, ['Fini la semaine passée', 'Festival à Abidjan', 'Élection au Mali']);
   P.entreesAbonnement(RENDU, [], MAINTENANT).forEach((e) => {

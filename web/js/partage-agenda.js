@@ -356,9 +356,9 @@ function entreesAbonnement(rendu, pays, maintenant) {
   var seuil = jourUtc(maintenant || Date.now()) - ABONNEMENT_PASSE_J * JOUR;
   return (rendu || []).filter(function (e) {
     if (!e || !e.title) return false;
+    // « Tous les pays » garde aussi les événements régionaux, sans pays unique.
     var code = String(e.code || '').toUpperCase();
-    if (!CODE_PAYS_RE.test(code)) return false;
-    if (!tous && choix.indexOf(code) === -1) return false;
+    if (!tous && (!CODE_PAYS_RE.test(code) || choix.indexOf(code) === -1)) return false;
     var d = debutJour(e);
     return d != null && finJour(e) >= seuil;
   }).map(function (e) {
