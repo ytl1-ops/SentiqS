@@ -128,6 +128,27 @@ function couper(t, max) {
 }
 function lisible(t) { return !!t && !/^(Traduction en cours|Translating)/i.test(String(t)); }
 
+// ── Sécurité (19/12/2026, YORO : « Sécurise ») ──────────────────────────
+// Les titres et extraits viennent de médias tiers : rien de ce qu'ils
+// contiennent ne doit agir chez le destinataire.
+// - caractères de contrôle et d'inversion d'écriture retirés : un titre ne
+//   peut ni casser une ligne d'un fichier, ni maquiller un texte ;
+// - une cellule de tableur qui commence par = + - @ serait lue comme une
+//   formule par Excel (injection de formule) : elle part précédée d'une
+//   apostrophe, qu'Excel n'affiche pas ;
+// - un lien n'est gardé que s'il est http(s) et d'un seul tenant.
+function nettoyer(t) {
+  return String(t == null ? '' : t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '');
+}
+function celluleSure(v) {
+  var t = nettoyer(v).replace(/^[\t\r]+/, '');
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
+}
+function lienSur(u) {
+  u = String(u || '').trim();
+  return (/^https?:\/\/[^\s<>"]+$/i.test(u) && !/[\u0000-\u001F\u007F]/.test(u)) ? u : '';
+}
+
 // ── Message texte ────────────────────────────────────────────────────────
 // o : { lang, marque, zone, periode, maintenant, signature }
 // Une ligne par événement, chacun suivi de sa recommandation quand elle
@@ -145,8 +166,8 @@ function message(liste, o) {
   for (var i = 0; i < liste.length; i++) {
     var e = liste[i];
     var l = '📅 ' + libelleDate(e, o.lang) + (e.pays ? ' — ' + (e.drapeau ? e.drapeau + ' ' : '') + e.pays : '')
-      + (e.typeLibelle ? ' · ' + e.typeLibelle : '') + '\n' + String(e.title || '').trim();
-    if (lisible(e.reco)) l += '\n→ ' + couper(e.reco, RECO_MAX);
+      + (e.typeLibelle ? ' · ' + e.typeLibelle : '') + '\n' + nettoyer(e.title).trim();
+    if (lisible(e.reco)) l += '\n→ ' + couper(nettoyer(e.reco), RECO_MAX);
     if (taille + l.length + 2 > TEXTE_MAX && n > 0) break;
     blocs.push(l); taille += l.length + 2; n++;
   }
@@ -160,7 +181,7 @@ function message(liste, o) {
 
 // ── Fichier calendrier (.ics) ────────────────────────────────────────────
 function echapperIcs(t) {
-  return String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
+  return nettoyer(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
 }
 // Lignes de 75 octets au plus (RFC 5545, 3.1), sans couper un caractère.
 function plierIcs(ligne) {
@@ -201,7 +222,7 @@ function descriptionEvenement(e, o) {
   if (e.statutLibelle) meta.push((en ? 'Status: ' : 'Statut : ') + e.statutLibelle);
   if (meta.length) l.push(meta.join(' · '));
   if (lisible(e.reco)) l.push((en ? 'Recommendation: ' : 'Recommandation : ') + String(e.reco).trim());
-  if (o.sources && e.src) l.push((en ? 'Source: ' : 'Source : ') + e.src + (e.lien ? ' — ' + e.lien : ''));
+  if (o.sources && e.src) l.push((en ? 'Source: ' : 'Source : ') + e.src + (lienSur(e.lien) ? ' — ' + lienSur(e.lien) : ''));
   l.push((o.marque || 'SentiqS') + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté'));
   return l.join('\n\n');
 }
@@ -240,7 +261,7 @@ function ics(liste, o) {
     if (e.pays) L.push('LOCATION:' + echapperIcs(e.pays));
     L.push('DESCRIPTION:' + echapperIcs(descriptionEvenement(e, o)));
     if (e.typeLibelle) L.push('CATEGORIES:' + echapperIcs(e.typeLibelle));
-    if (o.sources && e.lien && /^https?:\/\//i.test(e.lien)) L.push('URL:' + e.lien);
+    if (o.sources && lienSur(e.lien)) L.push('URL:' + lienSur(e.lien));
     L.push('TRANSP:TRANSPARENT');
     L.push('END:VEVENT');
   });
@@ -263,11 +284,10 @@ function lignesTableau(liste, o) {
     var d = debutJour(e);
     if (d == null) return;
     var h = heure(e);
-    var c = [isoJour(d), isoJour(finJour(e)), h ? h.slice(0, 2) + ':' + h.slice(2) : '', e.pays || '', e.typeLibelle || '',
-      e.statutLibelle || '', e.impact ? String(e.impact).toUpperCase() : '', String(e.title || '').trim(),
-      lisible(e.desc) ? String(e.desc) : '', lisible(e.reco) ? String(e.reco) : ''];
-    if (o.sources) c = c.concat([e.src || '', e.lien || '']);
-    lignes.push(c);
+    var c = [e.pays || '', e.typeLibelle || '', e.statutLibelle || '', e.impact ? String(e.impact).toUpperCase() : '',
+      String(e.title || '').trim(), lisible(e.desc) ? String(e.desc) : '', lisible(e.reco) ? String(e.reco) : ''];
+    if (o.sources) c = c.concat([e.src || '', lienSur(e.lien)]);
+    lignes.push([isoJour(d), isoJour(finJour(e)), h ? h.slice(0, 2) + ':' + h.slice(2) : ''].concat(c.map(celluleSure)));
   });
   return { tete: tete, lignes: lignes };
 }
@@ -290,7 +310,7 @@ function lienGoogleAgenda(e, o) {
     : aaaammjj(d) + '/' + aaaammjj(f + JOUR);
   var p = [
     'action=TEMPLATE',
-    'text=' + encodeURIComponent(String(e.title || '').trim() + (e.pays ? ' (' + e.pays + ')' : '')),
+    'text=' + encodeURIComponent(nettoyer(e.title).trim() + (e.pays ? ' (' + e.pays + ')' : '')),
     'dates=' + dates,
     'details=' + encodeURIComponent(couper(descriptionEvenement(e, o), DETAILS_LIEN_MAX)),
   ];
@@ -311,7 +331,7 @@ var API = {
   periode: periode, debutJour: debutJour, finJour: finJour, heure: heure,
   filtrerPeriode: filtrerPeriode, libelleDate: libelleDate, libellePeriode: libellePeriode, libellePerimetre: libellePerimetre,
   message: message, ics: ics, csv: csv, lignesTableau: lignesTableau, lienGoogleAgenda: lienGoogleAgenda, nomFichier: nomFichier,
-  echapperIcs: echapperIcs, plierIcs: plierIcs, uid: uid,
+  echapperIcs: echapperIcs, plierIcs: plierIcs, uid: uid, nettoyer: nettoyer, celluleSure: celluleSure, lienSur: lienSur,
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else global.SentiqPartageAgenda = API;

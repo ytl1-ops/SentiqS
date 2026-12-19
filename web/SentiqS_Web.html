@@ -19131,10 +19131,7 @@ function envoyerAgendaCanal(canal) {
   const titre = nomMarqueActuelle() + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté');
   if (format !== 'ics' && format !== 'csv' && format !== 'xlsx') {
     if (canal === 'telecharger') {
-      const o = _optsPartageAgenda();
-      _suppressAfficherPartage = true;
-      try { dlFile(new Blob([SentiqPartageAgenda.message(_agendaAPartager(), o)], { type: 'text/plain;charset=utf-8' }), SentiqPartageAgenda.nomFichier(o, 'txt'), 'agenda'); }
-      finally { _suppressAfficherPartage = false; }
+      _envoyerMessageAgendaFichier();
       return;
     }
     if (_verifierLimitePartage(canal === 'whatsapp_groupe' ? 'whatsapp' : canal)) return;
@@ -19164,11 +19161,19 @@ function envoyerAgendaCanal(canal) {
   }
   _envoyerFichierAgenda(format, canal, titre);
 }
+// Le message téléchargé compte comme un téléchargement (limites du forfait).
+async function _envoyerMessageAgendaFichier() {
+  if (await _verifierLimiteTelechargement('txt')) return;
+  const o = _optsPartageAgenda();
+  _suppressAfficherPartage = true;
+  try { dlFile(new Blob([SentiqPartageAgenda.message(_agendaAPartager(), o)], { type: 'text/plain;charset=utf-8' }), SentiqPartageAgenda.nomFichier(o, 'txt'), 'agenda'); }
+  finally { _suppressAfficherPartage = false; }
+}
 async function _envoyerFichierAgenda(format, canal, titre) {
   const en = LANG === 'en';
   let f;
   try { f = await _fichierPartageAgenda(format); }
-  catch (e) { _toastRapide(String(e && e.message || e), 'ti-lock'); return; }
+  catch (e) { _toastRapide(_apEsc(String(e && e.message || e)), 'ti-lock'); return; }
   if (!f.n) { _toastRapide(en ? 'No upcoming event on this scope and period' : 'Aucun événement à venir sur ce périmètre et cette période', 'ti-calendar-off'); return; }
   if (canal === 'natif' && navigator.share && navigator.canShare) {
     try {
@@ -19187,7 +19192,7 @@ async function _envoyerFichierAgenda(format, canal, titre) {
   // dans ce menu, et la vignette recouvrait le bouton Partager de l'en-tête.
   _suppressAfficherPartage = true;
   try { dlFile(f.blob, f.name, 'agenda'); } finally { _suppressAfficherPartage = false; }
-  if (canal === 'telecharger') _toastRapide((LANG === 'en' ? 'Downloaded: ' : 'Téléchargé : ') + f.name, 'ti-download');
+  if (canal === 'telecharger') _toastRapide((LANG === 'en' ? 'Downloaded: ' : 'Téléchargé : ') + _apEsc(f.name), 'ti-download');
   if (canal === 'telecharger') return;
   if (canal === 'whatsapp') _docWhatsappContacts();
   else if (canal === 'whatsapp_groupe') _docWhatsappGroupes();

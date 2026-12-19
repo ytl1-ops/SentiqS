@@ -160,3 +160,34 @@ test('le menu de partage de l\'Agenda propose Message, Excel, Google Agenda / Ou
   for (const f of ["['xlsx', 'Excel'", "'Google Agenda / Outlook'", "['csv', 'CSV'", "['texte', 'Message'"]) assert.ok(html.includes(f), f);
   assert.ok(/chargerBibliotheque\('xlsx'\)[\s\S]{0,400}P\.lignesTableau\(liste, o\)/.test(html), 'le classeur Excel part des mêmes lignes que le CSV');
 });
+
+test('sécurité : une cellule qui commence comme une formule ne peut pas s\'exécuter dans Excel', () => {
+  const piege = ev({ title: '=HYPERLINK("http://x.test","Cliquez")', desc: '+cmd|\' /C calc\'!A0', reco: '@SUM(1)', day: '19', month: 'Dec', year: '2026' });
+  const t = P.lignesTableau([piege], { lang: 'fr' });
+  assert.strictEqual(t.lignes[0][7], '\'=HYPERLINK("http://x.test","Cliquez")');
+  assert.strictEqual(t.lignes[0][8], '\'+cmd|\' /C calc\'!A0');
+  assert.strictEqual(t.lignes[0][9], '\'@SUM(1)');
+  assert.ok(P.csv([piege], {}).includes('"\'=HYPERLINK(""http://x.test"",""Cliquez"")"'));
+  assert.strictEqual(t.lignes[0][0], '2026-12-19', 'les dates restent des dates');
+  assert.strictEqual(P.celluleSure('-5 % de trafic'), '\'-5 % de trafic');
+  assert.strictEqual(P.celluleSure('Concert'), 'Concert');
+});
+
+test('sécurité : un titre piégé ne casse pas le fichier calendrier ni le message', () => {
+  const piege = ev({ title: 'Fête\r\nEND:VEVENT\r\nBEGIN:VEVENT\u202Egnp.exe', day: '19', month: 'Dec', year: '2026' });
+  const t = P.ics([piege], { maintenant: MAINTENANT });
+  const lignes = t.split('\r\n');
+  assert.strictEqual(lignes.filter(l => l === 'BEGIN:VEVENT').length, 1, 'un seul événement, l\'injection reste du texte');
+  assert.strictEqual(lignes.filter(l => l === 'END:VEVENT').length, 1);
+  assert.ok(!t.includes('\u202E'), 'caractère d\'inversion d\'écriture retiré');
+  assert.ok(!P.message([piege], { maintenant: MAINTENANT }).includes('\u202E'));
+});
+
+test('sécurité : un lien de source douteux n\'entre pas dans les fichiers', () => {
+  assert.strictEqual(P.lienSur('javascript:alert(1)'), '');
+  assert.strictEqual(P.lienSur('https://a.test/x\r\nURL:https://b.test'), '');
+  assert.strictEqual(P.lienSur('https://www.linfodrome.com/x'), 'https://www.linfodrome.com/x');
+  const e = ev({ day: '19', month: 'Dec', year: '2026', src: 'X', lien: 'javascript:alert(1)' });
+  assert.ok(!P.ics([e], { sources: true, maintenant: MAINTENANT }).includes('javascript'));
+  assert.ok(!P.csv([e], { sources: true }).includes('javascript'));
+});
