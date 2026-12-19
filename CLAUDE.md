@@ -6264,6 +6264,8 @@ du body dégradé → aucun, 0 erreur JS, débordements identiques avant/après.
 **Restent, signalés à YORO** : le petit losange en bas à droite de
 l'animation d'ouverture est la marque visible du générateur d'IA ; ne pas
 l'effacer soi-même, refaire un export propre ou changer de clip. Le bandeau
-« FLASH INFO » rouge permanent : proposition (or ou bleu) en attente.
+« FLASH INFO » : YORO a gardé le rouge ; le défilement est deux fois plus
+lent (28 px/s) et s'arrête au survol, au focus clavier et au doigt
+(`initFlashInfoArret`, reprise 3 s après).
 
 `scripts/test/sobriete-pro.test.js` (4, dont 3 vus échouer sur l'ancien code).
