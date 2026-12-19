@@ -2337,8 +2337,8 @@ function construireWord(D, donnees) {
   // Drapeau : un petit tableau de bandes, modifiable comme le reste.
   function drapeau(code) {
     const f = g.DRAPEAUX[code];
-    if (!f) return par(run(''));
-    const cel = (c, o) => new TableCell(Object.assign({ shading: { type: ShadingType.CLEAR, fill: c, color: 'auto' }, borders: CADRE, children: [par(run('', { size: 2 }))] }, o || {}));
+    if (!f) return par(run(''), { keepNext: true });
+    const cel = (c, o) => new TableCell(Object.assign({ shading: { type: ShadingType.CLEAR, fill: c, color: 'auto' }, borders: CADRE, children: [par(run('', { size: 2 }), { keepNext: true })] }, o || {}));
     let lignes;
     if (f.dir === 'bj') {
       lignes = [new TableRow({ height: { value: 300, rule: HeightRule.EXACT }, children: [cel(f.c[0], { rowSpan: 2, width: { size: 480, type: WidthType.DXA } }), cel(f.c[1], { width: { size: 720, type: WidthType.DXA } })] }),
@@ -2365,7 +2365,7 @@ function construireWord(D, donnees) {
     });
     // Document continu sur fond blanc (YORO, 19/12/2026 : « réduire au max le
     // nombre de pages ») : plus de saut de page avant chaque en-tête.
-    return [new Paragraph({ children: [], spacing: { after: 0, before: 160 }, run: { size: 2 } }), tableau, par(run('', { size: 12 }), { border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'A3A3A3', space: 1 } } })];
+    return [new Paragraph({ children: [], keepNext: true, spacing: { after: 0, before: 160 }, run: { size: 2 } }), tableau, par(run('', { size: 12 }), { keepNext: true, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'A3A3A3', space: 1 } } })];
   }
 
   // Une fiche par actu (demande de YORO du 14/11/2026), même contenu que le
