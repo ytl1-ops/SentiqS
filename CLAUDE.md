@@ -6308,3 +6308,16 @@ nombre d'actus « non incluses » (non traduites) varie d'une unité d'un
 passage à l'autre, même sur main. Outillage retiré à la mise en ligne.
 Tests : `rendu-documents-pro.test.js` (6, vus échouer sur main).
 
+
+## Une seule police, une seule échelle de tailles — 19/12/2026
+Demande de YORO : « Regarde la taille et le type de police d'écriture sur les
+modules et les rapports, notes, harmonisé ». L'écran utilise maintenant la
+même police que les documents : `--font-body` = Arial (pile système), et
+`--font-mono` / `--font-serif` pointent dessus. Google Fonts retiré (plus de
+chargement réseau). Les tailles d'écran passent par l'échelle `--fs-micro`
+… `--fs-xl` (10, 11, 12, 13, 15, 19, 26 px) ; exception gardée :
+`.kpi-tile .kpi-v` à 22 px. Les canvas de partage d'images utilisent Arial.
+Mesure sur 8 modules, mobile et bureau : 3 polices → 1, 20 tailles → 10,
+débordements inchangés. Non touchés : Présentation 1, bulletins pays,
+pages pays publiques, page d'accueil. Ne pas réintroduire de police web ni
+de taille en px hors échelle sans demande explicite.
