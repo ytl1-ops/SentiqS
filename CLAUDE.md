@@ -6369,3 +6369,21 @@ verrouillage également ».
   fait.
 - Tests : `scripts/test/alertes-popup.test.js`. Headless Chromium refuse
   les notifications : le rendu système se vérifie sur un vrai téléphone.
+
+---
+
+## Fermer une alerte d'un glissement — 19/12/2026
+
+YORO : « Ferme les alertes en glissant vers la gauche ou vers le haut. »
+`initGlisserAlertes` (après `dismissToastManual`) écoute le conteneur
+`#toastContainer` : toute carte `.alerte-pop` (FLASH, ALERTE, carte groupée,
+offre de notifications, confirmations brèves) suit le doigt et se ferme
+vers la gauche (60 à 80 px) ou vers le haut (40 px), décidé par
+`sensGlissementAlerte`. Un glissement court, vers la droite ou vers le bas
+la remet en place ; le clic qui suit un glissement est arrêté en capture,
+donc l'alerte ne s'ouvre pas. Glisser ne ferme que cette carte
+(`dismissToast`), jamais la pause de 30 min de la croix ; l'offre de
+notifications glissée vaut « Plus tard ». `.alerte-pop` porte
+`touch-action:none`. Banc tactile (CDP, 390 px) : gauche et haut ferment,
+les trois autres gestes non, toucher ouvre toujours, 0 erreur.
+`scripts/test/glisser-alertes.test.js` (2, vus échouer sur l'ancien code).
