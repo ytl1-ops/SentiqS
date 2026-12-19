@@ -7584,7 +7584,7 @@ function langueParVote(texte) {
   if (mots.length < 4) return null;
   const n = { fr: 0, en: 0, pt: 0, es: 0 };
   mots.forEach(m => {
-    if (MOTS_TITRE.fr.has(m) || m === 'à') n.fr++;
+    if (MOTS_TITRE.fr.has(m) || m === 'à' || m === 'se') n.fr++;
     if (MOTS_TITRE.en.has(m)) n.en++;
     if (MOTS_TITRE.pt.has(m) || MOTS_VOTE.pt.has(m)) n.pt++;
     if (MOTS_VOTE.es.has(m)) n.es++;

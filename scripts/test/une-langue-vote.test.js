@@ -92,5 +92,6 @@ test('un titre bantou, portugais ou français n\'est pas pris pour de l\'espagno
     'Hospitais centrais suspendem cirurgias electivas durante a quadra festiva',
     'Quelimane quer afirmar-se como referência turística',
     'James Eto’o veut quitter le CSKA Sofia',
+    'PRRM-TIM - La fracture politique se confirme',
   ]) assert.notStrictEqual(fr.langueSure(t), 'es', t);
 });
