@@ -6532,3 +6532,21 @@ déclaration ARTCI (loi 2013-450), suppression de la release
 Tests : `referencement`, `images-medias-defaut`, `disjoncteur`,
 `une-langue`, `traduction-hors-ligne-defaut`, `relais-publics`,
 `validations-adresse`. Aperçu : canal Firebase `juridique`.
+
+### Présentation 1 : plus de « source unique », option sans source — 19/12/2026
+
+YORO : « Rapport, ne plus insérer fait rapporté par une seule source. Présente
+l'actu clairement et fait une analyse sans préciser la source (option). »
+- `analyserFait` n'écrit plus « Fait rapporté par une seule source, à
+  confirmer » ; `rediger` n'écrit plus « Une seule source à ce stade ». Un fait
+  recoupé le reste dit. La cotation, sur la ligne du fait, porte le reste.
+- Option « Ne pas nommer les sources » du composeur (`donnees.sansSource`,
+  `redaction.reglerRendu`, posée au début de `construire` et
+  `construireWord`, et par la page avant la version PDF) : ni nom de média,
+  ni extrait cité (une citation doit nommer sa source), ni lien, ni sigle
+  d'agence en tête de titre (`sansMarqueMedia`) ; la fiche présente le fait
+  (date, lieu, rubrique) puis l'analyse ; ligne « Publié : date · Cotation » ;
+  note de rédaction propre. Par défaut, rien ne change.
+- Analyse sans espace de tête quand la lecture est vide ; « Lieu : , » évité.
+Tests : `grsci-analyse`, `grsci-marquants` (option). Exemple :
+/mnt/project-files/sentiqs/rapport-sans-source/.
