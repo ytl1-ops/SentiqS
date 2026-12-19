@@ -6189,3 +6189,42 @@ d'organe de presse. » Source unique : `web/js/regle-presse.js` (page et job).
 - Novembre 2026 refait conforme le 18/12 (0 photo de média, 153 citations de
   200 caractères au plus), commité dans web/rapports/mensuel. L'ancienne
   release `rapport-2026-11` (photos) reste à supprimer par YORO.
+
+---
+
+## Design fluide — 19/12/2026
+
+YORO : « Révise le design pour améliorer la fluidité et une meilleure note
+marketing », puis « Affiche l'animation avant la page de connexion ». Aucun
+chiffre, niveau, export ni fonction ne change.
+
+- **L'animation part avant la page de connexion.** Elle attendait
+  `checkAuth()`, donc tout le chargement de la page et du kit de connexion :
+  la carte de connexion s'affichait d'abord. Un petit script juste après
+  `#introVideoOverlay` la lance dès que son cadre existe, en plein écran
+  (mêmes règles de `js/intro.js` : une fois par onglet, « Passer »…). Jamais
+  avec une ancre dans l'adresse (`#collecteur-<JETON>`, retour de lien,
+  `#contact`) ni dans la version hors ligne. Un test l'exige.
+- **Rien de lourd avant la connexion.** Le panorama du tableau de bord lit
+  les cumuls du mois après `apresConnexion()`, et seulement le mois courant
+  quand les 14 jours qu'il compare y tiennent (`moisVeille`, chiffres
+  identiques prouvés par un test) ; les composeurs de la vue Rapports
+  (Présentation 1, note de risques) ne se montent qu'à son ouverture
+  (`updateDLCounts` les montait à 500 ms, cumul de 1,1 Mo et aperçu calculé
+  pour un visiteur). Banc (Chromium, visiteur sur l'écran de connexion) :
+  **4 870 Ko → 888 Ko**, 0 erreur ; temps des vues inchangés.
+- **Ordre des modules** : Tableau de bord, Alertes, Flux, Synthèse, Agenda,
+  Rapports, Géopolitique, Recherche (le tableau de bord était dernier).
+- **Écran de connexion** : logo à l'or de la marque (comme l'icône de
+  l'appli), promesse « Plateforme d'aide à la décision pour responsables
+  sûreté », trois atouts au premier passage au lieu de deux tirets (aucun
+  chiffre inventé), bouton Google plein. FR/EN dans `I18N`.
+- Accents rétablis (Alertes : « Recalculé », « vérifiés », « Vérifié ») ;
+  nom accentué du pays dans les en-têtes du Flux (`PAYS_INFO`, pas `CYS`,
+  que lisent les exports) ; sur téléphone, la bulle de Louis ne cache plus la
+  fin de la page.
+- Outils : `scripts/banc-design.js` et `.github/workflows/banc-design.yml`
+  (avant/après depuis GitHub, captures poussées sur une branche à part),
+  aperçu Firebase sur le canal `design`. À retirer avant la mise en ligne.
+
+`scripts/test/design-fluide.test.js` (7, vus échouer sur l'ancien code).
