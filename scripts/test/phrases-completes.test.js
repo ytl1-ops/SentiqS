@@ -121,7 +121,7 @@ test('la description collectee (parseJSON, parseRSS) est coupee sur une phrase c
 
 test('la synthese coupe l\'analyse AVANT de l\'echapper, sur une phrase complete', () => {
   const f = tranche('async function updSynthese()', 'function resolveAgendaCy');
-  assert.match(f, /extraitLoyal\(L\(a\.analysis\),\s*280\)/,
+  assert.match(f, /extraitLoyal\(L\(a\.analysis(,\s*true)?\),\s*280\)/,
     'la synthese doit reutiliser extraitLoyal (phrase complete), pas re-trancher un texte deja echappe');
   assert.doesNotMatch(f, /analyseL\.slice\(0,\s*280\)/,
     'l\'ancienne coupe brute sur le texte deja echappe (risque de couper une entite HTML en deux) ne doit plus exister');
