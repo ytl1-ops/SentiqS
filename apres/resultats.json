@@ -1,0 +1,74 @@
+{
+ "telephone": {
+  "fenetre": true,
+  "cartes": 3,
+  "apresChoix": {
+   "fermee": true,
+   "vueFlux": "finance",
+   "profil": "finance",
+   "compte": "finance"
+  },
+  "marqueActuel": "Finance",
+  "echapFerme": true,
+  "monAbonnement": "ForfaitProfessionnelStatut paiementÀ jourAccès valide jusqu'au—Prochaine échéance de paiementProfilFinanceRègle la vue du Flux et les fenêtres d'alerte à l'ouvertureChangerPays d'alerteLes 54 paysLes fenêtres et notifications ne s'ouvrent que pour ces paysChoisirFenêtres ALERTEUne à uneRésumé à 8 h ",
+  "reglages": "FORFAIT Professionnel STATUT PAIEMENT À jour ACCÈS VALIDE JUSQU'AU — Prochaine échéance de paiement PROFIL Finance Règle la vue du Flux et les fenêtres d'alerte à l'ouverture Changer PAYS D'ALERTE Côte d'Ivoire, Burkina Faso, Mali Les fenêtres et notifications ne s'ouvrent que pour ces pays Choisir FENÊTRES ALERTE Une à une Résumé à 8 h et 18 h Les FLASH (faits critiques) s'ouvrent toujours tout de suite MASQUÉ POUR VOUS 1 actu Retiré de votre Flux seulement, jamais des niveaux Tout réafficher LES OFFRES Découverte Gratuit, 72 h Compte gratuit valable 72h 1 pays suivi 5 partages par mode (What",
+  "paysCoches": [
+   "BF",
+   "CI",
+   "ML"
+  ],
+  "flux": {
+   "carte": false,
+   "boutonPasPertinent": false,
+   "fraicheur": "Actus mises à jour il y a 12 min (13:56)"
+  },
+  "vueSurete": {
+   "carte": false,
+   "badge": null
+  },
+  "masquer": {
+   "retire": true,
+   "note": " 1 actu masquée par vous · Tout réafficher"
+  },
+  "toasts": [
+   "RÉSUMÉ ✕ Résumé de 18:00 : 2 alertes Côte d'Ivoire, Burkina Faso Voir les niveaux ›"
+  ],
+  "erreurs": []
+ },
+ "ordinateur": {
+  "fenetre": true,
+  "cartes": 3,
+  "apresChoix": {
+   "fermee": true,
+   "vueFlux": "finance",
+   "profil": "finance",
+   "compte": "finance"
+  },
+  "marqueActuel": "Finance",
+  "echapFerme": true,
+  "monAbonnement": "ForfaitProfessionnelStatut paiementÀ jourAccès valide jusqu'au—Prochaine échéance de paiementProfilFinanceRègle la vue du Flux et les fenêtres d'alerte à l'ouvertureChangerPays d'alerteLes 54 paysLes fenêtres et notifications ne s'ouvrent que pour ces paysChoisirFenêtres ALERTEUne à uneRésumé à 8 h ",
+  "reglages": "FORFAIT Professionnel STATUT PAIEMENT À jour ACCÈS VALIDE JUSQU'AU — Prochaine échéance de paiement PROFIL Finance Règle la vue du Flux et les fenêtres d'alerte à l'ouverture Changer PAYS D'ALERTE Côte d'Ivoire, Burkina Faso, Mali Les fenêtres et notifications ne s'ouvrent que pour ces pays Choisir FENÊTRES ALERTE Une à une Résumé à 8 h et 18 h Les FLASH (faits critiques) s'ouvrent toujours tout de suite MASQUÉ POUR VOUS 1 actu Retiré de votre Flux seulement, jamais des niveaux Tout réafficher LES OFFRES Découverte Gratuit, 72 h Compte gratuit valable 72h 1 pays suivi 5 partages par mode (What",
+  "paysCoches": [
+   "BF",
+   "CI",
+   "ML"
+  ],
+  "flux": {
+   "carte": false,
+   "boutonPasPertinent": false,
+   "fraicheur": "Actus mises à jour il y a 12 min (13:56)"
+  },
+  "vueSurete": {
+   "carte": false,
+   "badge": null
+  },
+  "masquer": {
+   "retire": true,
+   "note": " 1 actu masquée par vous · Tout réafficher"
+  },
+  "toasts": [
+   "RÉSUMÉ ✕ Résumé de 18:00 : 2 alertes Côte d'Ivoire, Burkina Faso Voir les niveaux ›"
+  ],
+  "erreurs": []
+ }
+}
