@@ -1266,7 +1266,7 @@ const IMPACT_SURETE_REGLES = [
   { motif: 'couvre-feu ou état d\'urgence', en: 'curfew or state of emergency', re: /\b(couvre.?feu|etat d.?urgence|etat de siege|curfew|state of emergency|martial law|loi martiale)\b/ },
   { motif: 'violences', en: 'violence', re: /\b(attaques? (?:arm\w+|contre|d.?une?|de la|du|des)|attentats?|explosions?|fusillades?|affrontements?|heurts|violences? (?:politiques?|electorales?|post.?electorales?|intercommunautaires?|communautaires?)|clashes|killings?|gunmen|bombings?|shooting)\b/ },
   { motif: 'enlèvement', en: 'kidnapping', re: /\b(enlevements? d|enleve[es]? par|kidnapp\w*|rapts? d|abducted|abduction)\b/ },
-  { motif: 'manifestation ou émeute', en: 'protest or riot', re: /\b(manifestations?|manifestants?|marches? de protestation|emeutes?|emeutiers|soulevement|protests?|protesters?|riots?|unrest|demonstrations?|demonstrators?)\b/ },
+  { motif: 'manifestation ou émeute', en: 'protest or riot', re: /\b(manifestations? (?:de colere|des?|du|contre|pour|a|dans|devant|dispersees?|reprimees?|interdites?|violentes?|spontanees?|publiques?)|manifestations? (?:a|dans) |manifestants?|marches? de protestation|emeutes?|emeutiers|soulevement|protests?|protesters?|riots?|unrest|demonstrations?|demonstrators?)\b/ },
   { motif: 'pillages', en: 'looting', re: /\b(pillages?|pilles?|saccag\w*|looting|looted)\b/ },
   { motif: 'grève', en: 'strike', re: /\b(greves?|grevistes?|preavis de greve|strikes?|walkout)\b/ },
   { motif: 'blocage d\'axe ou de site', en: 'road or site blockade', re: /\b(blocus|barrages? routiers?|routes? coupees?|axes? bloques?|bloquent|bloque l.?acces|blockades?|roadblocks?|blocked roads?|sit.?in)\b/ },
@@ -1278,7 +1278,9 @@ const IMPACT_SURETE_REGLES = [
 ];
 // Ce qui ressemble à un fait de sûreté sans en être un : fin ou suspension du
 // mouvement, sens figuré, appel d'offres, commémoration.
-const IMPACT_SURETE_EXCLUS = /\b(etat d.?urgence leve|fin de la greve|greves? (?:levees?|suspendues?|terminees?)|suspend\w* (?:la |leur |sa )?(?:greve|manifestation)|leve l.?etat d.?urgence|levee de l.?etat d.?urgence|lifts? (?:the )?curfew|manifestations? d.?interet|coup d.?etat (?:constitutionnel|institutionnel|electoral)|constitutional coup|anniversaire|commemor\w*|il y a \d+ ans|years? ago|retro\w*)\b/;
+const IMPACT_SURETE_EXCLUS = /\b(19\d\d|intox|fake news|riot act|not (?:a )?protest|clash(?:es)? with (?:an? )?(?:interviewer|journalist|reporter|host)|diaspora|abroad|a l.?etranger|awards?|ballon d.?or|manifestations? (?:de la verite|culturelles?|sportives?|festives?|religieuses?|d.?interet)|manifestations? of|cadre juridique|encadrant|projet (?:de loi|d.?ordonnance)|droit de greve|etat d.?urgence leve|fin de la greve|greves? (?:levees?|suspendues?|terminees?)|suspend\w* (?:la |leur |sa )?(?:greve|manifestation)|leve l.?etat d.?urgence|levee de l.?etat d.?urgence|lifts? (?:the )?curfew|manifestations? d.?interet|coup d.?etat (?:constitutionnel|institutionnel|electoral)|constitutional coup|anniversaire|commemor\w*|il y a \d+ ans|years? ago|retro\w*)\b/;
+// Un démenti (« Non, aucun affrontement n'est attesté ») n'est pas un fait.
+const IMPACT_SURETE_DEMENTI = /(\bnon, |\baucune? \S.{0,80}\b(?:attestee?s?|confirmee?s?|avere(?:e|s)?)\b|\bfaux\b|\bfake\b)/;
 const CATS_A_RELIRE = ['economique', 'politique'];
 // Seul le TITRE est lu : mesuré le 19/12/2026 sur 2 737 actus économiques et
 // politiques d'octobre à décembre, le résumé ajoutait surtout du bruit (bilans
@@ -1288,7 +1290,7 @@ function impactSurete(article) {
   if (CATS_A_RELIRE.indexOf(a.cat) < 0) return null;
   const brut = String(a.title || '').replace(/[\u2018\u2019\u02bc]/g, "'");
   const t = neutraliserSensMarchand(normaliserAccents(brut).toLowerCase());
-  if (IMPACT_SURETE_EXCLUS.test(t)) return null;
+  if (IMPACT_SURETE_EXCLUS.test(t) || IMPACT_SURETE_DEMENTI.test(t)) return null;
   for (const r of IMPACT_SURETE_REGLES) if (r.re.test(t)) return { motif: r.motif, en: r.en };
   return null;
 }

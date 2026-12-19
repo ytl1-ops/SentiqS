@@ -28,6 +28,15 @@ test('ce qui y ressemble sans en être : rien', () => {
   assert.strictEqual(im('politique', 'Soudan du Sud: l\'état d\'urgence levé dans quatre États'), null);
   assert.strictEqual(im('economique', 'Opération d\'enlèvement des stocks résiduels de cacao'), null, 'sens marchand');
   assert.strictEqual(im('economique', 'La BRVM termine la semaine en hausse'), null);
+  // Vérification pays par pays du 19/12/2026 (décembre) : faux positifs retirés.
+  assert.strictEqual(im('politique', 'Impression de l\'ECO en France : Non, aucun affrontement entre le Ghana et la Côte d\'Ivoire à Abuja n’est attesté'), null, 'démenti');
+  assert.strictEqual(im('politique', 'Le Niger veut renforcer le cadre juridique encadrant les manifestations et réunions'), null, 'texte de loi');
+  assert.strictEqual(im('politique', 'Burundi / Diaspora : Manifestations à Bruxelles et Ottawa'), null, 'à l\'étranger');
+  assert.strictEqual(im('politique', 'Senegal protests CAF Awards, demands review of voting process'), null, 'sport');
+  assert.strictEqual(im('politique', 'Les manifestations du 11 décembre 1960, une réponse cinglante'), null, 'histoire');
+  assert.strictEqual(im('politique', '21ème Foire internationale de Lomé : une manifestation festive'), null, 'événement, pas manifestation de rue');
+  assert.strictEqual(im('politique', '2027 elections and CJN’s riot act to judges'), null, 'expression');
+  assert.strictEqual(im('politique', 'Opinion – Forms and manifestations of GBV'), null);
   assert.strictEqual(im('securite', 'Attaque armée près de la frontière'), null, 'déjà dans la Vue Sûreté par sa catégorie');
 });
 
