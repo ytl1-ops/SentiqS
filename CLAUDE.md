@@ -6269,3 +6269,42 @@ lent (28 px/s) et s'arrête au survol, au focus clavier et au doigt
 (`initFlashInfoArret`, reprise 3 s après).
 
 `scripts/test/sobriete-pro.test.js` (4, dont 3 vus échouer sur l'ancien code).
+
+---
+
+## Des documents sobres, au titre du document — 19/12/2026
+
+YORO : « Et les rendus, rapports et notes, tu les as améliorés ? », puis
+« Occupe-toi de ça maintenant » et « Mettre en ligne ». Sa demande lève,
+pour ce chantier, la règle « ne pas toucher la mise en page des rapports ».
+Aucun chiffre, niveau, cotation ni texte d'analyse ne change ; l'indice de
+confiance reste hors des documents.
+
+- **Couverture** (PDF `_pdfBuilder.bulletinHeader`, Word, PowerPoint, note,
+  aperçus) : le titre du document en grand (`b.titreDocument`, sinon le
+  libellé du rapport), l'émetteur en petite ligne or au-dessus, le
+  périmètre dessous. Plus de nom de marque en serif ni de panneau à anneaux.
+- **Pied et en-tête** : filet fin et texte gris (plus de ruban plein ni de
+  logo radar dessiné) ; dans les PDF, en-tête courant à partir de la page 2
+  (`b.titreCourant` + mention de diffusion).
+- **Titres** : chiffre romain bronze `9D732E` et un seul filet (plus de
+  pastille noire ni de double soulignement) ; rubriques à l'encre, leur
+  couleur dans un carré de repère ou un filet fin ; casse de phrase
+  (traductions anglaises ajoutées dans `RAPPORT_EN_FIXE` / motifs).
+- **Couleurs** : chiffres clés à l'encre ; gravité, niveau du pays,
+  probabilité et impact en toutes lettres à leur couleur, sans pastille.
+- **Polices** : Arial partout (Word remplaçait IBM Plex / Source Serif au
+  hasard), plus de chasse fixe ; les aperçus ne chargent plus de polices
+  Google. Plus de drapeaux emoji (Word sous Windows les écrit en lettres).
+- **Jargon** : plus de « filtre anti-hallucination » dans un document.
+- **Défaut corrigé** : le PDF Alertes dessinait « Ce que nous ne savons
+  pas » avant la couverture (page 1 isolée) ; il suit le guide de lecture.
+
+Non touchés : Présentation 1 (modèle de YORO), bulletins pays (job).
+Méthode : banc Chromium dans GitHub Actions (avant = main, après =
+branche), documents convertis par LibreOffice et lus en images ; mots
+identiques avant/après hors libellés et en-têtes. Bruit connu du banc : le
+nombre d'actus « non incluses » (non traduites) varie d'une unité d'un
+passage à l'autre, même sur main. Outillage retiré à la mise en ligne.
+Tests : `rendu-documents-pro.test.js` (6, vus échouer sur main).
+
