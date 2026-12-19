@@ -1,0 +1,45 @@
+name: Banc des polices
+
+# Mesure la fluidité et photographie l'appli (téléphone et bureau), avant
+# (main) et après (branche de travail). Ne publie rien : les captures et les
+# mesures sont jointes au run comme artefact.
+on:
+  push:
+    branches: [claude/harmonie-polices]
+    paths: ['web/**', 'scripts/banc-polices.js', '.github/workflows/banc-polices.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Version de main (avant)
+        run: git worktree add /tmp/avant origin/main
+      - name: Mesurer
+        run: |
+          PLEIN=1 node scripts/banc-polices.js /tmp/avant/web banc/avant 8811
+          PLEIN=1 node scripts/banc-polices.js web banc/apres 8812
+      # Les artefacts d'Actions ne sont pas lisibles depuis l'atelier de
+      # Claude : les captures sont déposées sur une branche à part, écrasée à
+      # chaque run, à supprimer une fois le chantier fini.
+      - name: Déposer les captures
+        run: |
+          cd banc
+          git init -q -b captures
+          git config user.name "banc-polices"; git config user.email "banc@sentiqs.invalid"
+          git add -A && git commit -q -m "Captures du banc design ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" captures:claude/harmonie-polices-captures
