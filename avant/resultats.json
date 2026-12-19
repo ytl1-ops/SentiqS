@@ -1,0 +1,29 @@
+{
+ "carteAffichee": true,
+ "gauche": {
+  "fermee": false,
+  "ouverte": 0
+ },
+ "haut": {
+  "fermee": false,
+  "ouverte": 0
+ },
+ "court": {
+  "reste": true
+ },
+ "droite": {
+  "reste": true
+ },
+ "bas": {
+  "reste": true
+ },
+ "toucher": {
+  "fermee": true,
+  "ouverte": 1
+ },
+ "pause30min": null,
+ "breve": {
+  "fermee": false
+ },
+ "erreurs": []
+}
