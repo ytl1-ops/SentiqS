@@ -63,7 +63,9 @@ const MODULES=(process.env.VUES||'dashboard,flux,alertes,analyse,agenda,rapports
      const main=document.querySelector('.view.active,.vw.active,[data-vue].active');return {deb,hautPage:document.documentElement.scrollHeight,hd};});
    vues[v]={ms:t,...mes};
    await page.screenshot({path:path.join(OUT,vp.n+'-'+v+'.jpg'),type:'jpeg',quality:80});
-   if(process.env.PLEIN)await page.screenshot({path:path.join(OUT,vp.n+'-'+v+'-plein.jpg'),type:'jpeg',quality:60,fullPage:true});
+   // Page entière bornée à 6 000 px : le JPEG ne dépasse pas 65 535 px et
+   // le Flux complet est bien plus long.
+   if(process.env.PLEIN){try{const H=Math.min(mes.hautPage,6000);await page.setViewportSize({width:vp.w,height:H});await page.screenshot({path:path.join(OUT,vp.n+'-'+v+'-plein.jpg'),type:'jpeg',quality:60});}catch(e){console.log('capture pleine '+v+' : '+e.message.split('\n')[0]);}await page.setViewportSize({width:vp.w,height:vp.h});}
   }
   rapport[vp.n]={vues,err:err.slice(0,5)};await ctx.close();
  }
