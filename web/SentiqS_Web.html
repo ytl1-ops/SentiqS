@@ -3793,6 +3793,30 @@ html.mvt-images .vact img.img-pret{opacity:1}
 .maj-donnees-pied::after{content:" ·"}
 @media (max-width:480px){.maj-donnees{display:none}}
 @media print{.bandeau-version{display:none}}
+/* ═══ DESIGN FLUIDE — 19/12/2026 (voir CLAUDE.md) ═══
+   Demande de YORO : plus de fluidité, une meilleure image. Écran seulement :
+   aucun chiffre, aucun niveau, aucune couleur de gravité, aucun document
+   exporté ne change.
+   · Connexion : le logo prend l'or de l'icône de l'appli (il était bleu,
+     seul élément de marque d'une autre couleur) ; la promesse se lit (elle
+     faisait 10 px) ; « Continuer avec Google » devient le seul bouton plein ;
+     une première visite lit trois atouts au lieu de deux tirets.
+   · La bulle « Veille active » ne cache plus la fin de la page sur
+     téléphone. */
+.auth-logo-ico{color:var(--sig)}
+.auth-promesse{font-size:12.5px;line-height:1.5;color:var(--t2);text-align:center;margin:-10px 0 16px;font-weight:500}
+.auth-atouts{list-style:none;margin:0 0 20px;padding:14px 0 0;border-top:1px solid var(--bd);display:grid;gap:9px}
+.auth-atouts[hidden]{display:none}
+.auth-atouts li{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;line-height:1.45;color:var(--t)}
+.auth-atouts i{color:var(--sig);font-size:16px;line-height:1.2;flex-shrink:0}
+.auth-stats.as-premiere,.auth-stats-sync.as-premiere{display:none}
+.auth-btn.auth-btn-google.auth-btn-premier{background:var(--sig);color:#FFFFFF !important;border-color:var(--sig);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+html[data-theme="dark"] .auth-btn.auth-btn-google.auth-btn-premier{background:var(--sig);color:#0A1733 !important;border-color:var(--sig);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.auth-btn.auth-btn-google.auth-btn-premier:hover,html[data-theme="dark"] .auth-btn.auth-btn-google.auth-btn-premier:hover{background:var(--sig);filter:brightness(1.06);border-color:var(--sig)}
+@media (max-width:760px){
+  html:not(.force-web) body:not(.plein-ecran-module) > .layout{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+html.force-mobile body:not(.plein-ecran-module) > .layout{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 /* ═══ MOBILE : LE CONTENU D'ABORD — 22/10/2026 (voir CLAUDE.md) ═══
    Capture de YORO sur téléphone (texte agrandi par le navigateur) : barre du
    haut, bandeau « Cliquez sur Actualiser », collecte, flash info, filtre pays,
@@ -3955,10 +3979,10 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
     </div>
     <div class="auth-logo">
       <div class="auth-logo-ico">
-        <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
-          <circle cx="8" cy="8" r="6.5" stroke="#5B8CAD" stroke-width="1.3"></circle>
-          <circle cx="8" cy="8" r="3" stroke="#5B8CAD" stroke-width="1" stroke-dasharray="2 1.5"></circle>
-          <circle cx="8" cy="8" r="1.5" fill="#5B8CAD"></circle>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"></circle>
+          <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5"></circle>
+          <circle cx="8" cy="8" r="1.5" fill="currentColor"></circle>
         </svg>
       </div>
       <div>
@@ -3966,9 +3990,12 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
         <div class="auth-logo-s" data-i18n="auth_logo_sub">Veille sûreté · 54 pays d'Afrique</div>
       </div>
     </div>
-    <div style="font-size:10px;color:var(--lg);text-align:center;margin:-4px 0 14px;line-height:1.5;">
-      Plateforme d'aide à la décision pour responsables sûreté
-    </div>
+    <div class="auth-promesse" data-i18n="auth_promesse">Plateforme d'aide à la décision pour responsables sûreté</div>
+    <ul class="auth-atouts" id="authAtouts" hidden>
+      <li><i class="ti ti-shield-check" aria-hidden="true"></i><span data-i18n="auth_atout_1">Un niveau d'alerte de 1 à 5 pour chaque pays</span></li>
+      <li><i class="ti ti-checks" aria-hidden="true"></i><span data-i18n="auth_atout_2">Des faits cotés Confirmé, Probable ou Non confirmé</span></li>
+      <li><i class="ti ti-file-text" aria-hidden="true"></i><span data-i18n="auth_atout_3">Des notes et rapports prêts en Word, PDF et PowerPoint</span></li>
+    </ul>
     <div class="auth-stats" id="authStats">
       <div class="as-item"><div class="as-n" id="asPays">54</div><div class="as-l" data-i18n="auth_stat_pays">Pays sous veille</div></div>
       <div class="as-item"><div class="as-n" id="asActus">—</div><div class="as-l" data-i18n="auth_stat_actus">Actus /{hc}</div></div>
@@ -4374,14 +4401,14 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
   <div class="nav-wrap" role="navigation" aria-label="Modules de l'application">
     <button class="nav-arrow nav-arrow-l" onclick="navScrollModule(-1)" aria-label="Module précédent" title="Module précédent"><i class="ti ti-chevron-left"></i></button>
     <div class="nav" id="navTabs" role="tablist" aria-label="Modules de l'application" aria-orientation="vertical">
+      <div class="ntab on" role="tab" aria-selected="true" tabindex="0" data-view="dashboard" onclick="ouvrirModulePleinEcran(&#39;dashboard&#39;,this)"><i class="ti ti-layout-dashboard"></i><span data-i18n="lbl_tableau_de_bord">Tableau de bord</span></div>
+      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabAlertes" data-view="alertes" onclick="ouvrirModulePleinEcran(&#39;alertes&#39;,this)"><i class="ti ti-shield-exclamation"></i><span data-i18n="nav_alertes">Alertes</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" data-view="flux" onclick="ouvrirModulePleinEcran(&#39;flux&#39;,this)"><i class="ti ti-radar-2"></i><span data-i18n="nav_flux">Flux</span><span class="nbadge" id="nbadge" style="display: none;">0</span></div>
-      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabRecherche" data-view="recherche" onclick="ouvrirModulePleinEcran(&#39;recherche&#39;,this)"><i class="ti ti-search"></i><span data-i18n="nav_recherche">Recherche</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" data-view="analyse" onclick="ouvrirModulePleinEcran(&#39;analyse&#39;,this)"><i class="ti ti-chart-dots"></i><span data-i18n="nav_analyse">Synthèse</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabAgenda" data-view="agenda" onclick="ouvrirModulePleinEcran(&#39;agenda&#39;,this)"><i class="ti ti-calendar-event"></i><span data-i18n="nav_agenda">Agenda</span></div>
-      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabGeopolitique" data-view="geopolitique" onclick="ouvrirModulePleinEcran(&#39;geopolitique&#39;,this)"><i class="ti ti-world"></i><span data-i18n="nav_geopolitique">Géopolitique</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" data-view="rapports" onclick="ouvrirModulePleinEcran(&#39;rapports&#39;,this)"><i class="ti ti-download"></i><span data-i18n="nav_rapports">Rapports</span></div>
-      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabAlertes" data-view="alertes" onclick="ouvrirModulePleinEcran(&#39;alertes&#39;,this)"><i class="ti ti-shield-exclamation"></i><span data-i18n="nav_alertes">Alertes</span></div>
-      <div class="ntab on" role="tab" aria-selected="true" tabindex="0" data-view="dashboard" onclick="ouvrirModulePleinEcran(&#39;dashboard&#39;,this)"><i class="ti ti-layout-dashboard"></i><span data-i18n="lbl_tableau_de_bord">Tableau de bord</span></div>
+      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabGeopolitique" data-view="geopolitique" onclick="ouvrirModulePleinEcran(&#39;geopolitique&#39;,this)"><i class="ti ti-world"></i><span data-i18n="nav_geopolitique">Géopolitique</span></div>
+      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabRecherche" data-view="recherche" onclick="ouvrirModulePleinEcran(&#39;recherche&#39;,this)"><i class="ti ti-search"></i><span data-i18n="nav_recherche">Recherche</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabParams" data-view="params" onclick="ouvrirModulePleinEcran(&#39;params&#39;,this)" style="display:none"><i class="ti ti-settings"></i><span>Parametres</span></div>
     </div>
     <button class="nav-arrow nav-arrow-r" onclick="navScrollModule(1)" aria-label="Module suivant" title="Module suivant"><i class="ti ti-chevron-right"></i></button>
@@ -6777,6 +6804,7 @@ const I18N = {
     intro_video_skip:'Passer',
     auth_logo_sub:"Veille sûreté · 54 pays d'Afrique",
     auth_stat_pays:'Pays sous veille', auth_stat_actus:'Actus /{hc}', auth_stat_alertes:'Pays en alerte',
+    auth_promesse:"Plateforme d'aide à la décision pour responsables sûreté", auth_atout_1:"Un niveau d'alerte de 1 à 5 pour chaque pays", auth_atout_2:'Des faits cotés Confirmé, Probable ou Non confirmé', auth_atout_3:'Des notes et rapports prêts en Word, PDF et PowerPoint',
     login_title:'Connexion ou inscription', login_sub:"Votre adresse e-mail suffit : nous vous envoyons un code, sans mot de passe.",
     login_options:'Options · zone prioritaire', otp_send:'Recevoir mon code par e-mail', otp_use_password:'Utiliser un mot de passe', otp_use_code:'Recevoir un code par e-mail à la place',
     otp_title:'Entrez votre code', otp_sent_to:"Un code vient d'être envoyé à", otp_code_label:'Code reçu par e-mail', otp_verify:'Valider et entrer',
@@ -6936,6 +6964,7 @@ const I18N = {
     intro_video_skip:'Skip',
     auth_logo_sub:'Security monitoring · 54 African countries',
     auth_stat_pays:'Countries monitored', auth_stat_actus:'News /{hc}', auth_stat_alertes:'Countries on alert',
+    auth_promesse:'Decision support for security managers', auth_atout_1:'An alert level from 1 to 5 for every country', auth_atout_2:'Facts rated Confirmed, Probable or Unconfirmed', auth_atout_3:'Notes and reports ready in Word, PDF and PowerPoint',
     login_title:'Log in or sign up', login_sub:'Your email address is enough: we send you a code, no password needed.',
     login_options:'Options · priority zone', otp_send:'Email me a code', otp_use_password:'Use a password', otp_use_code:'Email me a code instead',
     otp_title:'Enter your code', otp_sent_to:'A code was just sent to', otp_code_label:'Code received by email', otp_verify:'Confirm and enter',
@@ -17045,7 +17074,8 @@ async function renderFeed() {
 
     // En-tete pays uniquement si on est en mode "Tous les pays"
     if (fGeo === 'all') {
-      const cc = CYS.find(x=>x.code===cyCode) || {flag:'🌍', name:cyCode};
+      // Nom accentué (« Guinée », pas « Guinee » de CYS), et anglais en anglais.
+      const cc = Object.assign({}, CYS.find(x=>x.code===cyCode) || {flag:'🌍', name:cyCode}, PAYS_INFO[cyCode] ? { name: _asNomPays(cyCode) } : {});
       const artsCeTous = artsTous.filter(a => a.cy === cyCode);
       const totalPays = artsCeTous.length;
       // Refonte du 21/09/2026 : nom de pays en serif, meme traitement que
@@ -18083,12 +18113,30 @@ function setVeillePeriode(p) {
 function setVeilleRegion(id) { _veilleRegion = _veilleRegion === id ? null : id; rendreVeillePanorama(); }
 function moisVeille(maintenant) {
   const d = new Date(maintenant), cle = x => x.getUTCFullYear() + '-' + String(x.getUTCMonth() + 1).padStart(2, '0');
+  // Le mois précédent ne sert que si la plus longue comparaison (7 jours et
+  // les 7 d'avant) remonte jusqu'à lui, à un jour près : du 16 à la fin du
+  // mois il pesait ~0,5 Mo (compressé) pour ne rien compter. Les chiffres du
+  // panorama sont identiques (scripts/test/design-fluide.test.js).
+  const debutMois = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
+  const plusLongue = 2 * VEILLE_PERIODES['7j'];
+  if (maintenant - plusLongue > debutMois + 86400000) return [cle(d)];
   return [cle(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 15))), cle(d)];
+}
+// L'écran de connexion couvre le tableau de bord, qui se dessine dessous :
+// les relevés du mois (1 à 1,6 Mo compressés) partaient avant même que le
+// visiteur ait un compte. Ils attendent désormais que l'écran se ferme.
+function apresConnexion() {
+  const ov = document.getElementById('authOverlay');
+  if (!ov || ov.classList.contains('hidden')) return Promise.resolve();
+  return new Promise(res => {
+    const obs = new MutationObserver(() => { if (ov.classList.contains('hidden')) { obs.disconnect(); res(); } });
+    obs.observe(ov, { attributes: true, attributeFilter: ['class'] });
+  });
 }
 async function remplirVeilleMoment() {
   if (typeof estHorsLigne === 'function' && estHorsLigne()) { _veilleFaits = []; rendreVeillePanorama(); }
   else {
-    try { _veilleFaits = faitsVeilleDepuisCumuls(await Promise.all(moisVeille(Date.now()).map(_asCumulMois))); }
+    try { await apresConnexion(); _veilleFaits = faitsVeilleDepuisCumuls(await Promise.all(moisVeille(Date.now()).map(_asCumulMois))); }
     catch (_) { _veilleFaits = []; }
     rendreVeillePanorama();
   }
@@ -26100,7 +26148,7 @@ async function renderAlertCard(score) {
       : '';
     const liveTag = e.live
       ? '<span style="font-size:var(--fs-micro);font-weight:700;color:#7A5D00;background:#FEF9C3;border:1px solid #A3890044;padding:2px var(--sp-2);border-radius:var(--r-sm);margin-left:var(--sp-1);" title="Signal RSS non verifie manuellement">Signal RSS</span>'
-      : '<span style="font-size:var(--fs-micro);font-weight:700;color:#15803D;background:#DCFCE7;border:1px solid #15803D44;padding:2px var(--sp-2);border-radius:var(--r-sm);margin-left:var(--sp-1);">Verifie</span>';
+      : '<span style="font-size:var(--fs-micro);font-weight:700;color:#15803D;background:#DCFCE7;border:1px solid #15803D44;padding:2px var(--sp-2);border-radius:var(--r-sm);margin-left:var(--sp-1);">Vérifié</span>';
     // Un signal du jour est une actu du Flux : la ligne l'ouvre (13/11/2026).
     // Un incident verifie n'a pas d'actu derriere lui : sa ligne reste inerte.
     const ouvreActu = e.live && e.id && (ALL || []).some(x => x.id === e.id);
@@ -27122,7 +27170,7 @@ async function recalcAlertes(opts) {
   const now = new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   const upd = document.getElementById('alerteLastUpdate');
   const nbLive = scores.reduce((s,x) => s + x.events.filter(e=>e.live).length, 0);
-  if (upd) upd.textContent = `Recalcule le ${now} UTC — ${ALERTE_EVENTS.length} incidents verifies` + (nbLive ? ` + ${nbLive} signaux live (agences et presse)` : '') + ` — Mesures de protection actualisees automatiquement selon le niveau`;
+  if (upd) upd.textContent = `Recalculé le ${now} UTC — ${ALERTE_EVENTS.length} incidents vérifiés` + (nbLive ? ` + ${nbLive} signaux live (agences et presse)` : '') + ` — Mesures de protection actualisées automatiquement selon le niveau`;
 
   // Persistance des niveaux actifs
   if (typeof saveAlertesState === 'function') saveAlertesState();
@@ -27177,6 +27225,15 @@ function renderAuthStats() {
   // fenetre d'actualite, les compteurs du moment s'effacent et l'age se dit
   // en jours.
   const perime = !!snap && (Date.now() - snap.ts) > FENETRE_ACTUALITE_MS;
+  // Première visite sur cet appareil (19/12/2026) : deux tirets et « Veille
+  // pas encore activée » étaient la première chose qu'un prospect lisait. Sans
+  // instantané, les compteurs du moment laissent la place à ce que l'outil
+  // fait ; aucun chiffre n'est inventé, les compteurs reviennent dès la
+  // première veille sur l'appareil.
+  const atouts = document.getElementById('authAtouts'), stats = document.getElementById('authStats');
+  if (atouts) atouts.hidden = !!snap;
+  if (stats) stats.classList.toggle('as-premiere', !snap);
+  if (elSync) elSync.classList.toggle('as-premiere', !snap);
   elP.textContent = snap ? snap.pays : (typeof PAYS_INFO !== 'undefined' ? Object.keys(PAYS_INFO).length : 54);
   if (elA) elA.textContent = snap && !perime ? snap.actus24h : '—';
   if (elAl) elAl.textContent = snap && !perime ? snap.paysAlerte : '—';
@@ -27311,7 +27368,7 @@ function pushAlerteChangementToast(c, aggrave) {
       '<span style="font-size:10px;font-weight:700;color:'+c.niv.col+';text-transform:uppercase;letter-spacing:.04em;">Changement de niveau</span>'+
     '</div>'+
     '<div style="font-size:12px;font-weight:700;color:var(--t);margin-bottom:3px;">'+c.pays.flag+' '+c.pays.name+' passe a '+c.niv.label+'</div>'+
-    '<div style="font-size:9px;color:var(--lg);">Mesures de protection (expatries, locaux, installations, vehicules) actualisees automatiquement</div>';
+    '<div style="font-size:9px;color:var(--lg);">Mesures de protection (expatriés, locaux, installations, véhicules) actualisées automatiquement</div>';
   container.appendChild(el);
   requestAnimationFrame(() => { el.style.transform='translateX(0)'; el.style.opacity='1'; });
   setTimeout(() => {
