@@ -13882,7 +13882,8 @@ function _blocProfilAbonnement() {
         '<span class="rg-choix">' + choix('direct', en ? 'One by one' : 'Une à une') + choix('resume', en ? 'Digest at 8:00 and 18:00' : 'Résumé à 8 h et 18 h') + '</span>',
         en ? 'FLASH (critical) always opens at once' : 'Les FLASH (faits critiques) s\'ouvrent toujours tout de suite', '')
     + _ligneReglage(en ? 'Hidden for you' : 'Masqué pour vous',
-        nbM ? (m.faits.length + (en ? ' news item(s)' : ' actu(s)') + (m.sources.length ? ', ' + m.sources.length + ' source(s)' : '')) : (en ? 'Nothing' : 'Rien'),
+        nbM ? [m.faits.length ? m.faits.length + (en ? (m.faits.length > 1 ? ' news items' : ' news item') : (m.faits.length > 1 ? ' actus' : ' actu')) : '',
+               m.sources.length ? m.sources.length + (m.sources.length > 1 ? ' sources' : ' source') : ''].filter(Boolean).join(', ') : (en ? 'Nothing' : 'Rien'),
         en ? 'Hidden from your Feed only, never from the levels' : 'Retiré de votre Flux seulement, jamais des niveaux', nbM ? bouton(en ? 'Show all again' : 'Tout réafficher', 'reafficherMasques()') : '')
     + '</div>' + _tableauOffres();
 }
