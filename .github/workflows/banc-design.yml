@@ -1,0 +1,40 @@
+name: Banc du design
+
+# Mesure la fluidité et photographie l'appli (téléphone et bureau), avant
+# (main) et après (branche de travail). Ne publie rien : les captures et les
+# mesures sont jointes au run comme artefact.
+on:
+  push:
+    branches: [claude/design-fluide]
+    paths: ['web/**', 'scripts/banc-design.js', '.github/workflows/banc-design.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Version de main (avant)
+        run: git worktree add /tmp/avant origin/main
+      - name: Mesurer
+        run: |
+          PLEIN=1 node scripts/banc-design.js /tmp/avant/web banc/avant 8811
+          PLEIN=1 node scripts/banc-design.js web banc/apres 8812
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banc-design
+          path: banc/
+          retention-days: 7
