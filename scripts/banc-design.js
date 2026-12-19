@@ -42,7 +42,7 @@ const MODULES=(process.env.VUES||'dashboard,flux,alertes,analyse,agenda,rapports
   {const page=await ctx.newPage();const err=[];page.on('pageerror',e=>err.push(e.message));
    await page.route('**',r=>{const u=r.request().url();if(u.startsWith(base)||['font','stylesheet'].includes(r.request().resourceType()))return r.continue();return r.abort();});
    const t0=Date.now();await page.goto(base+'/SentiqS_Web.html',{waitUntil:'load'});const tLoad=Date.now()-t0;
-   const shots=[];for(const ms of [300,1500,3500,7000]){await page.waitForTimeout(ms-(shots.length?[300,1500,3500,7000][shots.length-1]:0));const p=path.join(OUT,vp.n+'-0-visiteur-'+ms+'.png');await page.screenshot({path:p});shots.push(p);}
+   const shots=[];for(const ms of [300,1500,3500,7000]){await page.waitForTimeout(ms-(shots.length?[300,1500,3500,7000][shots.length-1]:0));const p=path.join(OUT,vp.n+'-0-visiteur-'+ms+'.jpg');await page.screenshot({path:p,type:'jpeg',quality:80});shots.push(p);}
    const perf=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];const pt=performance.getEntriesByType('paint').map(x=>x.name+':'+Math.round(x.startTime));return {dcl:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd),paint:pt,res:performance.getEntriesByType('resource').length,bytes:performance.getEntriesByType('resource').reduce((s,r)=>s+(r.transferSize||0),0)+n.transferSize};});
    rapport[vp.n+'-visiteur']={tLoad,perf,err:err.slice(0,3)};await page.close();}
   // 2) Appli avec données
@@ -62,8 +62,8 @@ const MODULES=(process.env.VUES||'dashboard,flux,alertes,analyse,agenda,rapports
      const hd=[...document.querySelectorAll('header,.topbar,#topbar,.flash,.ntabs,.nav-tabs')].map(e=>e.className+':'+Math.round(e.getBoundingClientRect().height));
      const main=document.querySelector('.view.active,.vw.active,[data-vue].active');return {deb,hautPage:document.documentElement.scrollHeight,hd};});
    vues[v]={ms:t,...mes};
-   await page.screenshot({path:path.join(OUT,vp.n+'-'+v+'.png')});
-   if(process.env.PLEIN)await page.screenshot({path:path.join(OUT,vp.n+'-'+v+'-plein.png'),fullPage:true});
+   await page.screenshot({path:path.join(OUT,vp.n+'-'+v+'.jpg'),type:'jpeg',quality:80});
+   if(process.env.PLEIN)await page.screenshot({path:path.join(OUT,vp.n+'-'+v+'-plein.jpg'),type:'jpeg',quality:60,fullPage:true});
   }
   rapport[vp.n]={vues,err:err.slice(0,5)};await ctx.close();
  }
