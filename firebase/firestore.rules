@@ -331,6 +331,33 @@ service cloud.firestore {
         && programmationBienFormee(request.resource.data, uid);
       allow delete: if connecte() && (request.auth.uid == uid || estAdmin());
     }
+    // Abonnement à l'agenda (19/12/2026). Une case « Synchroniser avec Google
+    // Agenda » : le compte choisit ses pays et reçoit un lien privé (jeton de
+    // 32 caractères) vers un fichier .ics publié à chaque mise en ligne. Réservé
+    // aux forfaits payants : on peut toujours ARRÊTER (actif false), on ne peut
+    // ACTIVER qu'avec un forfait qui le permet, lu dans le profil. Le job
+    // revérifie le forfait avant chaque publication.
+    function abonnementAgendaBienForme(d, uid) {
+      return d.keys().hasOnly(['id', 'uid', 'actif', 'pays', 'jeton', 'maj', 'updated_at', 'created_at'])
+        && d.id == uid && d.uid == uid
+        && d.actif is bool
+        && d.pays is list && d.pays.size() <= 54
+        && d.jeton is string && d.jeton.matches('^[a-f0-9]{32}$')
+        && d.maj is string && d.maj.size() <= 40;
+    }
+    match /agenda_abonnements/{uid} {
+      allow read: if connecte() && (request.auth.uid == uid || estAdmin());
+      allow create, update: if connecte() && request.auth.uid == uid && profilActif()
+        && abonnementAgendaBienForme(request.resource.data, uid)
+        && (request.resource.data.actif == false || limiteBulletins() > 0);
+      allow delete: if connecte() && (request.auth.uid == uid || estAdmin());
+    }
+    // État des liens d'agenda (prêt, nombre d'événements) : écrit par le job
+    // seul, lu par son titulaire.
+    match /agenda_abonnements_etat/{id} {
+      allow read: if connecte() && (request.auth.uid == id || estAdmin());
+      allow write: if false;
+    }
     // État des envois (créneaux passés, destinataires et leur accord, chat
     // Telegram relié) : écrit par le job seul (compte de service), lu par son
     // titulaire. « _canaux » dit à tous les comptes connectés quels canaux

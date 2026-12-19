@@ -4697,6 +4697,12 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             </div>
             <!-- Partage de l'agenda (18/12/2026) : dans l'en-tête, toujours visible (la barre d'export se replie avec « Filtres et outils »). -->
             <button class="share-trigger" id="agPartagerBtn" onclick="toggleShareMenuAgenda(event)" title="Partager l'agenda affiché : message, fichier calendrier, tableau"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
+            <!-- Synchroniser avec Google Agenda (19/12/2026) : abonnement privé, pays au choix. -->
+            <div class="ag-sync" id="agSync" style="display:none;align-items:center;gap:6px;flex-wrap:wrap">
+              <label style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--t);cursor:pointer"><input type="checkbox" id="agSyncCase" onchange="basculerSyncAgenda(this.checked)"> <span data-i18n="ag_sync_case">Synchroniser avec Google Agenda</span></label>
+              <button class="share-trigger" type="button" onclick="toggleMenuPaysSync(event)" title="Pays à synchroniser"><i class="ti ti-map-pin"></i><span id="agSyncPaysLbl" data-i18n="ag_sync_tous">Tous les pays</span><i class="ti ti-chevron-down"></i></button>
+              <div id="agSyncPanneau" style="display:none;width:100%"></div>
+            </div>
             <div class="ag-flt">
               <button class="af on" onclick="setAgFilt(this,&#39;all&#39;)"><span data-i18n="btn_tout">Tout</span></button>
               <button class="af" onclick="setAgFilt(this,&#39;en-cours&#39;)"><span data-i18n="btn_en_cours">En cours</span></button>
@@ -6793,6 +6799,8 @@ const I18N = {
     btn_calendrier:'Calendrier',
     btn_vue_d_ensemble:'Vue d\'ensemble',
     btn_partager:'Partager',
+    ag_sync_case:'Synchroniser avec Google Agenda',
+    ag_sync_tous:'Tous les pays',
     btn_grille:'Grille',
     btn_chronologie:'Chronologie',
     btn_recalculer:'Recalculer',
@@ -6953,6 +6961,8 @@ const I18N = {
     btn_calendrier:'Calendar',
     btn_vue_d_ensemble:'Overview',
     btn_partager:'Share',
+    ag_sync_case:'Sync with Google Calendar',
+    ag_sync_tous:'All countries',
     btn_grille:'Grid',
     btn_chronologie:'Timeline',
     btn_recalculer:'Recalculate',
@@ -7240,6 +7250,9 @@ function setLang(lang) {
   if (typeof appliquerTheme === 'function') {
     appliquerTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   }
+  // Même chose pour le libellé des pays synchronisés avec Google Agenda : il
+  // dit le choix du compte, pas le texte par défaut du dictionnaire.
+  if (typeof rendreSyncAgenda === 'function') { try { rendreSyncAgenda(); } catch(_) {} }
   redessinerVuesOuvertes();
 }
 // redessinerVuesOuvertes() : re-rend le contenu deja affiche. Appele par
@@ -19151,6 +19164,8 @@ async function renderAgenda() {
   if (fAgType !== 'all') filt = filt.filter(e => (e.type||'securite') === fAgType);
   // Partage de l'agenda (18/12/2026) : on partage ce que l'écran montre.
   _agendaAffiche = { liste: filt, zone: libelleZone };
+  // Synchroniser avec Google Agenda (19/12/2026) : état de l'abonnement, lu une fois.
+  if (typeof chargerSyncAgenda === 'function' && !_SYNC.charge) chargerSyncAgenda();
 
   const titreEl = document.getElementById('agTitreZone');
   if (titreEl) titreEl.textContent = 'Agenda sûreté — ' + libelleZone;
@@ -19526,6 +19541,208 @@ function ajouterEvenementAgendaPerso(cle, mode) {
   _suppressAfficherPartage = true;
   try { dlFile(new Blob([P.ics([e], o)], { type: 'text/calendar;charset=utf-8' }), nom, 'agenda'); } finally { _suppressAfficherPartage = false; }
   _toastRapide(LANG === 'en' ? 'Calendar file downloaded: open it to add the event' : 'Fichier calendrier téléchargé : ouvrez-le pour ajouter l\'événement', 'ti-calendar-event');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  SYNCHRONISER AVEC GOOGLE AGENDA (19/12/2026)
+//  YORO : « une case à cocher pour actualiser Google Agenda en permanence à
+//  partir du rendu du module Agenda. Offrir la possibilité de choisir tous
+//  les pays, un ou plusieurs pays en cochant des cases d'un menu déroulant ».
+//
+//  La case crée un abonnement de calendrier à une adresse secrète propre au
+//  compte (agenda/flux/<jeton>.ics, jeton de 128 bits) :
+//    · le job de collecte publie le rendu de l'Agenda ; le déploiement, à
+//      chaque mise en ligne et toutes les trois heures, refait le fichier de
+//      chaque abonné (scripts/flux-agenda.js) ;
+//    · Google Agenda (et Outlook, l'iPhone) relit l'adresse de lui-même :
+//      plus rien à faire une fois l'agenda ajouté ;
+//    · sûreté : réservé aux forfaits payants (vérifié par les règles et par
+//      le job dans le profil), aucune source ni lien dans le fichier, rien
+//      dans le dépôt public, et « Changer de lien » coupe l'ancienne adresse.
+// ═══════════════════════════════════════════════════════════════════════════
+var _SYNC = { charge: false, enCours: false, uid: null, email: null, doc: null, etat: null, paysBrouillon: null };
+
+// Le rendu publié pour les abonnements (appelé par le job de collecte) : ce
+// que l'Agenda affiche, mis en forme comme pour un partage, sans source.
+async function agendaRenduPourAbonnements() {
+  const toutes = await agendaComplet();
+  return toutes.map(e => {
+    const x = _entreePartageAgenda(e);
+    if (!x.title || !actuLisible({ title: x.title })) return null;
+    return {
+      id: e.id || null, code: resolveAgendaCy(e.cy) || '', title: x.title, desc: x.desc || '', reco: x.reco || '',
+      pays: x.pays, drapeau: x.drapeau, typeLibelle: x.typeLibelle, statutLibelle: x.statutLibelle,
+      impact: e.impact || '', status: e.status || '', day: e.day, month: e.month, year: e.year, hour: e.hour || '',
+      _ts: typeof e._ts === 'number' ? e._ts : null, _finMs: typeof e._finMs === 'number' ? e._finMs : null,
+    };
+  }).filter(Boolean);
+}
+
+function _syncJeton() {
+  const t = new Uint8Array(16); crypto.getRandomValues(t);
+  return Array.from(t, b => b.toString(16).padStart(2, '0')).join('');
+}
+function _syncUrl(jeton) {
+  const chemin = SentiqPartageAgenda.cheminFlux(jeton);
+  return chemin ? new URL(chemin, location.href).href.replace(/^http:/, 'https:') : '';
+}
+function _syncPaysLibelle(pays) {
+  const en = LANG === 'en';
+  if (!pays || !pays.length) return en ? 'All countries' : 'Tous les pays';
+  if (pays.length === 1) return paysPartage(pays[0]).name;
+  return pays.length + (en ? ' countries' : ' pays');
+}
+
+async function chargerSyncAgenda(forcer) {
+  if ((_SYNC.charge && !forcer) || _SYNC.enCours) return;
+  _SYNC.enCours = true;
+  try {
+    const c = _clientPaiement();
+    const moi = c ? await _utilisateurPaiement(c) : null;
+    _SYNC.uid = moi ? moi.id : null; _SYNC.email = moi ? moi.email : null;
+    if (moi) {
+      const [doc, etat] = await Promise.all([
+        c.from('agenda_abonnements').select().eq('id', moi.id).maybeSingle(),
+        c.from('agenda_abonnements_etat').select().eq('id', moi.id).maybeSingle(),
+      ]);
+      _SYNC.doc = (doc && doc.data) || null;
+      _SYNC.etat = (etat && etat.data) || null;
+    }
+  } catch (_) { /* hors ligne : la case reste dans son dernier état connu */ }
+  _SYNC.charge = true; _SYNC.enCours = false;
+  rendreSyncAgenda();
+}
+
+async function _enregistrerSyncAgenda(modif) {
+  const c = _clientPaiement();
+  if (!c || !_SYNC.uid) return { ok: false, message: LANG === 'en' ? 'Sign in first.' : 'Connectez-vous d\'abord.' };
+  const d = Object.assign({ actif: false, pays: [], jeton: _syncJeton() }, _SYNC.doc || {}, modif);
+  const doc = { id: _SYNC.uid, uid: _SYNC.uid, actif: !!d.actif, pays: SentiqPartageAgenda.paysAbonnement(d.pays),
+    jeton: SentiqPartageAgenda.jetonValide(d.jeton) ? d.jeton : _syncJeton(), maj: new Date().toISOString() };
+  const { error } = await c.from('agenda_abonnements').upsert(doc);
+  if (error) return { ok: false, message: error.message || 'droits insuffisants' };
+  _SYNC.doc = doc;
+  return { ok: true };
+}
+
+async function basculerSyncAgenda(coche) {
+  const en = LANG === 'en';
+  const caseEl = document.getElementById('agSyncCase');
+  if (coche && !fonctionnalitePayante()) {
+    if (caseEl) caseEl.checked = false;
+    _toastRapide(en ? 'Google Calendar sync is included in paid plans.' : 'La synchronisation avec Google Agenda est comprise dans les forfaits payants.', 'ti-lock');
+    return;
+  }
+  if (!_SYNC.uid) await chargerSyncAgenda(true);
+  const r = await _enregistrerSyncAgenda({ actif: !!coche, pays: _SYNC.paysBrouillon || (_SYNC.doc && _SYNC.doc.pays) || [] });
+  if (!r.ok) {
+    if (caseEl) caseEl.checked = !coche;
+    _toastRapide(_apEsc((en ? 'Not saved: ' : 'Non enregistré : ') + r.message), 'ti-lock');
+    return;
+  }
+  _toastRapide(coche
+    ? (en ? 'Sync on. Your calendar link is ready within 3 hours.' : 'Synchronisation activée. Votre lien d\'agenda est prêt sous 3 h au plus.')
+    : (en ? 'Sync off. Your calendar stops updating.' : 'Synchronisation arrêtée. Votre agenda ne se met plus à jour.'), 'ti-check');
+  rendreSyncAgenda();
+}
+
+async function changerLienSyncAgenda() {
+  const en = LANG === 'en';
+  if (!confirm(en ? 'Create a new link? The current link stops working, and you will add the new one to Google Calendar.'
+    : 'Créer un nouveau lien ? L\'ancien cesse de fonctionner, et il faudra ajouter le nouveau dans Google Agenda.')) return;
+  const r = await _enregistrerSyncAgenda({ jeton: _syncJeton() });
+  _toastRapide(_apEsc(r.ok ? (en ? 'New link created. It is ready within 3 hours.' : 'Nouveau lien créé. Il est prêt sous 3 h au plus.') : r.message), r.ok ? 'ti-check' : 'ti-lock');
+  rendreSyncAgenda();
+}
+
+function copierLienSyncAgenda() {
+  const url = _SYNC.doc ? _syncUrl(_SYNC.doc.jeton) : '';
+  if (!url) return;
+  try { navigator.clipboard.writeText(url).then(() => _toastRapide(LANG === 'en' ? 'Link copied' : 'Lien copié', 'ti-check')).catch(() => {}); } catch (_) {}
+}
+function ouvrirGoogleSyncAgenda() {
+  const url = _SYNC.doc ? _syncUrl(_SYNC.doc.jeton) : '';
+  const g = SentiqPartageAgenda.lienAbonnementGoogle(url);
+  if (g) window.open(g, '_blank', 'noopener');
+}
+
+// Menu déroulant des pays : « Tous les pays » ou une case par pays.
+function toggleMenuPaysSync(ev) {
+  ev.stopPropagation();
+  const menuExistant = document.getElementById('shareMenuGlobal');
+  const dejaOuvert = menuExistant && menuExistant.dataset.actid === 'sync-pays';
+  closeShareMenu();
+  if (dejaOuvert) return;
+  const en = LANG === 'en';
+  const choisis = new Set(_SYNC.paysBrouillon || (_SYNC.doc && _SYNC.doc.pays) || []);
+  const pays = Object.keys(PAYS_INFO).filter(cy => cy !== 'INT').sort((a, b) => paysPartage(a).name.localeCompare(paysPartage(b).name, en ? 'en' : 'fr'));
+  const btn = ev.currentTarget;
+  const menu = document.createElement('div');
+  menu.id = 'shareMenuGlobal';
+  menu.className = 'share-menu';
+  menu.dataset.actid = 'sync-pays';
+  menu.innerHTML =
+    '<div class="share-id-lbl">' + (en ? 'Countries to sync' : 'Pays à synchroniser') + '</div>' +
+    '<label class="share-mi" style="font-weight:700"><input type="checkbox" id="agSyncTous"' + (choisis.size ? '' : ' checked') + ' onchange="_syncCocherTous(this.checked)"> ' + (en ? 'All countries' : 'Tous les pays') + '</label>' +
+    '<div style="max-height:260px;overflow-y:auto;border-top:1px solid var(--bd);margin-top:4px;padding-top:4px">' +
+    pays.map(cy => { const p = paysPartage(cy); return '<label class="share-mi" style="padding:4px 9px"><input type="checkbox" class="ag-sync-cy" value="' + cy + '"' + (choisis.has(cy) ? ' checked' : '') + ' onchange="_syncCocherPays()"> ' + _apEsc(p.flag + ' ' + p.name) + '</label>'; }).join('') +
+    '</div>' +
+    '<div style="display:flex;gap:6px;padding:6px 4px 2px"><button type="button" class="share-trigger" style="flex:1;justify-content:center" onclick="appliquerPaysSync()">' + (en ? 'Apply' : 'Appliquer') + '</button></div>';
+  document.body.appendChild(menu);
+  placerMenuPartage(menu, btn);
+  btn.classList.add('on');
+  setTimeout(() => {
+    document.addEventListener('click', _closeShareMenuOnOutsideClick);
+    document.addEventListener('keydown', _closeShareMenuOnEscape);
+  }, 0);
+}
+function _syncCocherTous(coche) {
+  if (coche) document.querySelectorAll('#shareMenuGlobal .ag-sync-cy').forEach(c => { c.checked = false; });
+}
+function _syncCocherPays() {
+  const n = document.querySelectorAll('#shareMenuGlobal .ag-sync-cy:checked').length;
+  const t = document.getElementById('agSyncTous');
+  if (t) t.checked = n === 0;
+}
+async function appliquerPaysSync() {
+  const pays = [...document.querySelectorAll('#shareMenuGlobal .ag-sync-cy:checked')].map(c => c.value);
+  closeShareMenu();
+  _SYNC.paysBrouillon = pays;
+  if (_SYNC.doc && _SYNC.doc.actif) {
+    const r = await _enregistrerSyncAgenda({ pays });
+    _toastRapide(_apEsc(r.ok ? (LANG === 'en' ? 'Countries saved. Your calendar follows them at the next update.' : 'Pays enregistrés. Votre agenda les suit à la prochaine mise à jour.') : r.message), r.ok ? 'ti-check' : 'ti-lock');
+  }
+  rendreSyncAgenda();
+}
+
+function rendreSyncAgenda() {
+  const zone = document.getElementById('agSync');
+  if (!zone) return;
+  const en = LANG === 'en';
+  // Sans compte (visiteur, session de collecte), rien à synchroniser.
+  zone.style.display = _SYNC.uid ? 'flex' : 'none';
+  const actif = !!(_SYNC.doc && _SYNC.doc.actif);
+  const caseEl = document.getElementById('agSyncCase');
+  if (caseEl) caseEl.checked = actif;
+  const lbl = document.getElementById('agSyncPaysLbl');
+  if (lbl) lbl.textContent = _syncPaysLibelle(_SYNC.paysBrouillon || (_SYNC.doc && _SYNC.doc.pays) || []);
+  const pan = document.getElementById('agSyncPanneau');
+  if (!pan) return;
+  if (!actif) { pan.style.display = 'none'; pan.innerHTML = ''; return; }
+  const etat = _SYNC.etat;
+  const pret = !!(etat && etat.pret && etat.jeton === _SYNC.doc.jeton);
+  const maj = etat && etat.maj ? bpIlYa(etat.maj) : null;
+  pan.style.display = '';
+  pan.innerHTML = pret
+    ? '<div style="font-size:10px;color:var(--t2);margin-bottom:6px">' + (en ? 'Your calendar link is ready: ' : 'Votre lien d\'agenda est prêt : ') + (etat.nombre || 0) + (en ? ' events' : ' événements') + (maj ? (en ? ', updated ' : ', mis à jour ') + maj : '') + '. '
+        + (en ? 'Add it once; Google Calendar then refreshes it by itself, usually several times a day.' : 'Ajoutez-le une fois ; Google Agenda le relit ensuite de lui-même, en général plusieurs fois par jour.') + '</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:6px">'
+      + '<button type="button" class="share-trigger" onclick="ouvrirGoogleSyncAgenda()"><i class="ti ti-brand-google"></i>' + (en ? 'Add to Google Calendar' : 'Ajouter à Google Agenda') + '</button>'
+      + '<button type="button" class="share-trigger" onclick="copierLienSyncAgenda()"><i class="ti ti-copy"></i>' + (en ? 'Copy link (Outlook, iPhone)' : 'Copier le lien (Outlook, iPhone)') + '</button>'
+      + '<button type="button" class="share-trigger" onclick="changerLienSyncAgenda()" title="' + (en ? 'The current link stops working' : 'L\'ancien lien cesse de fonctionner') + '"><i class="ti ti-lock"></i>' + (en ? 'Change link' : 'Changer de lien') + '</button>'
+      + '</div>'
+    : '<div style="font-size:10px;color:var(--t2)">' + (en ? 'Sync is on. Your private calendar link is being prepared and will be ready within 3 hours; come back here to add it to Google Calendar.'
+        : 'Synchronisation activée. Votre lien d\'agenda privé se prépare et sera prêt sous 3 h au plus ; revenez ici pour l\'ajouter à Google Agenda.') + '</div>';
 }
 
 // ── Vue Calendrier de l'Agenda ────────────────────────────────────────────

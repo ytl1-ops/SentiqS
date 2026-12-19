@@ -242,6 +242,11 @@ function ics(liste, o) {
   var nom = (o.marque || 'SentiqS') + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté') + (o.zone ? ' — ' + o.zone : '');
   var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SentiqS//Agenda surete//' + (en ? 'EN' : 'FR'),
     'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + echapperIcs(nom)];
+  // Abonnement : délai de relecture conseillé (Outlook et l'iPhone le
+  // suivent ; Google Agenda relit à son propre rythme).
+  if (o.rafraichirHeures) {
+    L.push('REFRESH-INTERVAL;VALUE=DURATION:PT' + o.rafraichirHeures + 'H', 'X-PUBLISHED-TTL:PT' + o.rafraichirHeures + 'H');
+  }
   (liste || []).forEach(function (e) {
     var d = debutJour(e);
     if (d == null) return;
@@ -326,12 +331,64 @@ function nomFichier(o, ext) {
   return 'SentiqS_Agenda' + (b ? '_' + b : '') + '_' + (p.jours == null ? 'tout' : p.jours + 'j') + '_' + isoJour(jourUtc(o.maintenant || Date.now())) + '.' + ext;
 }
 
+// ── Abonnement « Synchroniser avec Google Agenda » (19/12/2026) ──────────
+// YORO : « une case à cocher pour actualiser Google Agenda en permanence à
+// partir du rendu du module Agenda », pays au choix (tous, un ou plusieurs).
+// Le fichier d'abonnement vit à une adresse secrète propre au compte (jeton
+// de 128 bits), refaite par le job ; Google Agenda, Outlook ou l'iPhone le
+// relisent d'eux-mêmes. Rien n'est versionné dans le dépôt public.
+var JETON_RE = /^[a-f0-9]{32}$/;
+var CODE_PAYS_RE = /^[A-Z]{2}$/;
+var ABONNEMENT_PASSE_J = 30;   // un événement fini reste 30 jours dans l'agenda abonné
+var ABONNEMENT_MAX_PAYS = 54;
+function jetonValide(j) { return JETON_RE.test(String(j || '')); }
+// Les pays choisis : codes de deux lettres, sans doublon ; liste vide = tous.
+function paysAbonnement(liste) {
+  var vus = {};
+  return (Array.isArray(liste) ? liste : []).map(function (c) { return String(c || '').toUpperCase(); })
+    .filter(function (c) { if (!CODE_PAYS_RE.test(c) || vus[c]) return false; vus[c] = 1; return true; })
+    .slice(0, ABONNEMENT_MAX_PAYS);
+}
+// Entrées du rendu de l'Agenda gardées pour un abonnement : pays choisis,
+// à venir ou finies depuis moins de 30 jours. Les sources ne sortent jamais.
+function entreesAbonnement(rendu, pays, maintenant) {
+  var choix = paysAbonnement(pays), tous = !choix.length;
+  var seuil = jourUtc(maintenant || Date.now()) - ABONNEMENT_PASSE_J * JOUR;
+  return (rendu || []).filter(function (e) {
+    if (!e || !e.title) return false;
+    var code = String(e.code || '').toUpperCase();
+    if (!CODE_PAYS_RE.test(code)) return false;
+    if (!tous && choix.indexOf(code) === -1) return false;
+    var d = debutJour(e);
+    return d != null && finJour(e) >= seuil;
+  }).map(function (e) {
+    var c = {};
+    for (var k in e) if (k !== 'src' && k !== 'lien' && k !== 'surl') c[k] = e[k];
+    return c;
+  }).sort(function (a, b) { return debutJour(a) - debutJour(b) || String(a.title).localeCompare(String(b.title)); });
+}
+function fluxAbonnement(rendu, o) {
+  o = o || {};
+  var liste = entreesAbonnement(rendu, o.pays, o.maintenant);
+  return { nombre: liste.length, ics: ics(liste, { lang: o.lang, marque: o.marque, zone: o.zone, maintenant: o.maintenant, sources: false, rafraichirHeures: o.rafraichirHeures || 3 }) };
+}
+// Adresse d'abonnement d'un jeton, à côté de la page qui l'a créé.
+function cheminFlux(jeton) { return jetonValide(jeton) ? 'agenda/flux/' + jeton + '.ics' : ''; }
+// Lien qui ouvre Google Agenda sur « Ajouter cet agenda » avec l'adresse.
+function lienAbonnementGoogle(urlHttps) {
+  var u = String(urlHttps || '');
+  if (!/^https:\/\/[^\s]+\.ics$/.test(u)) return '';
+  return 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(u.replace(/^https:/, 'webcal:'));
+}
+
 var API = {
   PERIODES: PERIODES, PERIODE_DEFAUT: PERIODE_DEFAUT, TEXTE_MAX: TEXTE_MAX,
   periode: periode, debutJour: debutJour, finJour: finJour, heure: heure,
   filtrerPeriode: filtrerPeriode, libelleDate: libelleDate, libellePeriode: libellePeriode, libellePerimetre: libellePerimetre,
   message: message, ics: ics, csv: csv, lignesTableau: lignesTableau, lienGoogleAgenda: lienGoogleAgenda, nomFichier: nomFichier,
   echapperIcs: echapperIcs, plierIcs: plierIcs, uid: uid, nettoyer: nettoyer, celluleSure: celluleSure, lienSur: lienSur,
+  jetonValide: jetonValide, paysAbonnement: paysAbonnement, entreesAbonnement: entreesAbonnement, fluxAbonnement: fluxAbonnement,
+  cheminFlux: cheminFlux, lienAbonnementGoogle: lienAbonnementGoogle, ABONNEMENT_PASSE_J: ABONNEMENT_PASSE_J,
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else global.SentiqPartageAgenda = API;
