@@ -3953,6 +3953,29 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
   <button type="button" id="introVideoSkip" class="intro-video-skip" data-i18n="intro_video_skip">Passer</button>
   <div class="intro-progress" aria-hidden="true"></div>
 </div>
+<script>
+// Animation AVANT la page de connexion (19/12/2026, YORO : « Affiche
+// l'animation avant la page de connexion »). Elle ne partait qu'une fois
+// checkAuth() atteint, donc après le chargement de toute la page et du kit de
+// connexion : la carte de connexion s'affichait d'abord, l'animation venait
+// par-dessus quelques secondes plus tard. Elle part désormais ici, dès que son
+// cadre existe, en plein écran au-dessus de tout (connexion ou session du jour
+// rouverte), avec les mêmes règles qu'avant (js/intro.js : une fois par onglet,
+// « Passer », mouvement réduit, économiseur de données, démarrage trop lent).
+// Jamais avec une adresse à ancre : #collecteur-<JETON> (job planifié), retour
+// de lien de connexion, #contact… ; jamais dans la version hors ligne.
+(function () {
+  try {
+    if (location.hash || window.SENTIQ_HORS_LIGNE || typeof SentiqIntro === 'undefined') return;
+    var ov = document.getElementById('introVideoOverlay');
+    if (!ov || !document.body) return;
+    document.body.appendChild(ov);
+    ov.classList.add('intro-plein-ecran');
+    SentiqIntro.lancer({ overlay: ov, video: document.getElementById('introVideoEl'),
+      skip: document.getElementById('introVideoSkip') }, { fondu: 500 });
+  } catch (e) { /* jamais empêcher la connexion */ }
+})();
+</script>
 <div class="skyline-scene" aria-hidden="true">
   <div class="ops-grid"></div>
   <div class="ops-globe-wrap">

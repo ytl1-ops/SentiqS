@@ -77,3 +77,15 @@ test('les composeurs de la vue Rapports ne se montent pas avant son ouverture', 
   assert.doesNotMatch(corps.replace(/if \(moduleAffiche\('rapports'\)\) \{[\s\S]*?\n  \}/, ''), /initComposer/);
   assert.match(html, /if\(name==='rapports'\) \{\n    peuplerFiltresRapports\(\);\n    if \(typeof initComposerP1 === 'function'\) initComposerP1\(\);/);
 });
+
+test("l'animation part avant la page de connexion, jamais pour le collecteur ni hors ligne", () => {
+  const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  const ov = html.indexOf('id="introVideoOverlay"');
+  const carte = html.indexOf('<div class="skyline-scene"', ov);
+  const entre = html.slice(ov, carte);
+  assert.match(entre, /<script>[\s\S]*SentiqIntro\.lancer\(/, 'lancée dès que son cadre existe, avant la carte de connexion');
+  assert.match(entre, /if \(location\.hash \|\| window\.SENTIQ_HORS_LIGNE/, 'pas avec une ancre (#collecteur-…) ni hors ligne');
+  assert.match(entre, /classList\.add\('intro-plein-ecran'\)/);
+  // Le module se charge avant (en tête de page).
+  assert.ok(html.indexOf('<script src="js/intro.js"></script>') < ov);
+});
