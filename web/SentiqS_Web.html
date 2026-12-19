@@ -152,8 +152,6 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
 <meta name="twitter:title" content="SentiqS — Veille sûreté et sécurité en Afrique (54 pays)">
 <meta name="twitter:description" content="Veille sûreté en temps réel dans 54 pays d'Afrique : alertes fiables, sources vérifiées, synthèses et rapports pour anticiper les risques.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net/">
-<link rel="preconnect" href="https://api.rss2json.com/">
-<link rel="preconnect" href="https://api.allorigins.win/">
 <!-- Icônes (18/12/2026) : sous-ensemble des icônes Tabler réellement utilisées,
      servi avec la page (7 Ko de CSS et 33 Ko de police au lieu de 220 Ko et
      816 Ko depuis jsDelivr) : plus léger sur mobile, et plus de case vide
@@ -8955,7 +8953,39 @@ let fImp = 'all';
 const CATS_FILTRABLES = ['securite', 'humanitaire', 'politique', 'economique', 'divers'];
 
 // ── DETECTION DU MEILLEUR SERVICE DE COLLECTE ───────────────────────────────
+// Relais web gratuits (rss2json, allorigins, codetabs, cors.sh…) réservés au
+// job de collecte depuis le 19/12/2026 (revue juridique) : leurs conditions
+// limitent l'usage commercial et ils verraient l'adresse internet des
+// clients. Le job pilote Chromium (navigator.webdriver) et intercepte ces
+// adresses pour lire les flux lui-même, robots.txt compris
+// (scripts/lib/interception-proxy-directe.js) : chez lui rien ne change.
+// Un client lit la collecte partagée, publiée toutes les 30 min environ.
+function relaisPublicsPermis() {
+  try { return !!(typeof navigator !== 'undefined' && navigator.webdriver === true); } catch (_) { return false; }
+}
+async function actualiserDepuisCollectePartagee() {
+  const bar = document.getElementById('stbarLeft');
+  const ltx = document.getElementById('liveTxt');
+  let partagee = null;
+  try { partagee = (typeof lireCollectePartagee === 'function') ? await lireCollectePartagee() : null; } catch (_) {}
+  if (partagee) {
+    _appliquerArticlesPartages(partagee);
+    if (bar) bar.textContent = LANG === 'en' ? 'Up to date (shared collection)' : 'À jour (collecte partagée)';
+    if (ltx) ltx.textContent = LANG === 'en' ? 'Live' : 'En direct';
+    return true;
+  }
+  if (_cachePartagePerime && typeof _afficherArticlesProvisoires === 'function') {
+    const h = Math.round(_cachePartagePerime.ageMs / 3600000);
+    _afficherArticlesProvisoires(_cachePartagePerime.articles, LANG === 'en' ? ('Shared collection from ' + h + ' h ago') : ('Collecte partagée de ' + h + ' h'));
+  }
+  if (bar) bar.textContent = LANG === 'en'
+    ? 'The shared collection is being refreshed: new items arrive with its next run'
+    : 'La collecte partagée se met à jour : les nouvelles actus arrivent à son prochain passage';
+  return false;
+}
+
 async function detectProxy() {
+  if (!relaisPublicsPermis()) return;
   const ps = document.getElementById('pbPills');
   if (ps) ps.innerHTML = '<span class="ppp ppp-wait"><i class="ti ti-loader spin"></i>Test des services de collecte...</span>';
   const testUrl = 'https://www.france24.com/fr/afrique/rss';
@@ -13177,6 +13207,13 @@ async function doCollect() {
   // jamais, il le dit au lieu d'afficher « Collecte en cours ».
   if (estHorsLigne()) { if (typeof _toastRapide === 'function') _toastRapide(t('hl_pas_de_collecte'), 'ti-plug-connected-x'); return; }
   if (busy) return;
+  // Client ordinaire : pas de collecte par relais publics, la collecte
+  // partagée seule (voir relaisPublicsPermis).
+  if (!relaisPublicsPermis()) {
+    busy = true;
+    try { await actualiserDepuisCollectePartagee(); } finally { busy = false; }
+    return;
+  }
   busy = true;
   _cbarArt.reset();
   // Premier chargement : cartes fantômes à la place de « Cliquez sur
