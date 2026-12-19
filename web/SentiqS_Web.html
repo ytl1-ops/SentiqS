@@ -519,7 +519,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .flashinfo-item .tt-date i,.flashinfo-item .tt-heure i{font-size:10px}
 .flashinfo-sep{color:var(--lg);flex-shrink:0}
 @keyframes flashinfoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.flashinfo-piste:hover .flashinfo-list{animation-play-state:paused}
+.flashinfo-piste:hover .flashinfo-list,.flashinfo-piste:focus-within .flashinfo-list,.flashinfo-piste.fi-arret .flashinfo-list{animation-play-state:paused}
+/* Couleur (19/12/2026, choix délégué par YORO) : bandeau de marque, bleu nuit
+   et or, sans rouge permanent. Le rouge reste porté par la pastille de chaque
+   titre critique (tt-niv) : il n'apparaît que lorsqu'un fait l'est. Le point
+   ne clignote plus : il signalait une urgence même sans fait grave. */
+.flashinfo{border-bottom:1px solid var(--sig) !important}
+.flashinfo-label{background:var(--sig) !important;color:#fff}
+.flashinfo-label .fi-dot{animation:none !important}
+html[data-theme="dark"] .flashinfo{background:#0A0E27 !important;border-bottom-color:rgba(235,217,168,.35) !important}
 /* Replie : ne garde qu'une fine bande coloree + le libelle, cliquable pour
    redeplier. Fusionne visuellement avec la barre d'onglets plutot que
    d'occuper en permanence 30px de hauteur utile, surtout sensible sur mobile. */
@@ -15717,8 +15725,8 @@ async function majFlashInfo(force) {
   // Vitesse proportionnelle a la longueur du contenu pour garder un rythme de lecture constant
   requestAnimationFrame(() => {
     const largeurUnite = piste.scrollWidth / 2;
-    const vitessePxParSeconde = 55;
-    const duree = Math.max(20, largeurUnite / vitessePxParSeconde);
+    const vitessePxParSeconde = 28; // lent (YORO, 19/12/2026) : un titre se lit avant de sortir
+    const duree = Math.max(40, largeurUnite / vitessePxParSeconde);
     piste.style.animationDuration = duree + 's';
     piste.style.animationName = 'flashinfoScroll';
   });
@@ -19772,6 +19780,22 @@ function toggleFlashInfo(force) {
   bar.classList.toggle('collapsed', collapsed);
   try { localStorage.setItem('sentinel_flashinfo_collapsed', collapsed ? '1' : '0'); } catch(_) {}
 }
+// Arrêt au doigt (téléphone) : le survol n'existe pas au toucher. Le
+// défilement s'arrête tant que le doigt est posé et reprend 3 s après.
+(function initFlashInfoArret(){
+  let minuterie = null;
+  const piste = () => document.querySelector('#flashInfoBar .flashinfo-piste');
+  document.addEventListener('pointerdown', e => {
+    const p = piste(); if (!p || !p.contains(e.target)) return;
+    clearTimeout(minuterie); p.classList.add('fi-arret');
+  }, { passive: true });
+  const reprendre = e => {
+    const p = piste(); if (!p || !p.classList.contains('fi-arret')) return;
+    clearTimeout(minuterie); minuterie = setTimeout(() => p.classList.remove('fi-arret'), 3000);
+  };
+  document.addEventListener('pointerup', reprendre, { passive: true });
+  document.addEventListener('pointercancel', reprendre, { passive: true });
+})();
 (function initFlashInfoState(){
   try {
     if (localStorage.getItem('sentinel_flashinfo_collapsed') === '1') {

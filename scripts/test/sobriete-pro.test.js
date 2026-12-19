@@ -25,3 +25,11 @@ test('le survol ne recolore jamais la bordure gauche (gravité) d\'une carte', (
   const bloc = html.slice(html.indexOf('INDIGO ENCRE ET LUEUR'), html.indexOf('FENÊTRES ET NOTIFICATIONS — 15/11/2026'));
   assert.doesNotMatch(bloc, /\.art:hover\{[^}]*border-(left-)?color/);
 });
+
+test('FLASH INFO : lent, s\'arrête au pointeur, au clavier et au doigt, sans rouge permanent', () => {
+  assert.match(html, /const vitessePxParSeconde = 28;/);
+  assert.match(html, /\.flashinfo-piste:hover \.flashinfo-list,\.flashinfo-piste:focus-within \.flashinfo-list,\.flashinfo-piste\.fi-arret \.flashinfo-list\{animation-play-state:paused\}/);
+  assert.match(html, /initFlashInfoArret/);
+  assert.match(html, /\.flashinfo-label\{background:var\(--sig\) !important/);
+  assert.match(html, /\.flashinfo-label \.fi-dot\{animation:none !important\}/);
+});
