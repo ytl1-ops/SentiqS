@@ -54,9 +54,14 @@ async function ouvrir(navig, base, largeur) {
     _majReglageCompte('alertesSitesSeulement', true);
     _majDonneesTs = now - 12 * 60000;
     dessinerHeureDonnees();
-    if (typeof renderFeed === 'function') renderFeed();
   });
-  await page.waitForTimeout(800);
+  await page.evaluate(async () => {
+    toastQueue = []; document.querySelectorAll('#toastContainer > *').forEach((e) => e.remove());
+    switchView('flux', document.querySelector('.ntab'));
+    if (typeof renderFeed === 'function') await renderFeed();
+  });
+  await page.waitForTimeout(1200);
+  await page.evaluate(() => { toastQueue = []; document.querySelectorAll('#toastContainer > *').forEach((e) => e.remove()); });
   return { ctx, page, erreurs };
 }
 (async () => {
@@ -72,20 +77,23 @@ async function ouvrir(navig, base, largeur) {
     const r = { largeur };
     r.ligneDelai = await page.evaluate(() => { const e = document.getElementById('majDonneesFlux'); return e && !e.hidden ? e.textContent : null; });
     r.badges = await page.evaluate(() => Array.from(document.querySelectorAll('.pres-site')).map((e) => e.textContent.trim()));
+    r.cartesFlux = await page.evaluate(() => document.querySelectorAll('[id^="trt-banc"]').length);
+    r.vueFlux = await page.evaluate(() => !!document.querySelector('#v-flux.on'));
+    await page.evaluate(() => { const b = document.querySelector('.pres-site'); if (b) b.scrollIntoView({ block: 'center' }); });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: path.join(sortie, tag + '-1-flux.png') });
     r.filtre = await page.evaluate(() => ALL.filter((a) => alerteOuvrePourSites(a, sitesAlerteActuels(), sitesSeulementActuel())).map((a) => a.id));
-    await page.evaluate(() => { const a = ALL[1]; pushToast({ type: 'alerte', article: a }); });
+    await page.evaluate(() => { toastQueue = []; document.querySelectorAll('#toastContainer > *').forEach((e) => e.remove()); toastShowing = false; pushToast({ type: 'alerte', article: ALL[1] }); });
     await page.waitForTimeout(900);
     r.carte = await page.evaluate(() => { const e = document.querySelector('#toastContainer .alerte-pop'); return e ? e.innerText.replace(/\s+/g, ' ').slice(0, 200) : null; });
     await page.screenshot({ path: path.join(sortie, tag + '-2-alerte.png') });
-    await page.evaluate(() => { switchView('params', document.querySelector('#tabParams')); });
+    await page.evaluate(() => { toastQueue = []; document.querySelectorAll('#toastContainer > *').forEach((e) => e.remove()); switchView('params', document.querySelector('#tabParams')); });
     await page.waitForTimeout(500);
     await page.evaluate(() => { if (typeof renderMonAbonnement === 'function') renderMonAbonnement(); const l = Array.from(document.querySelectorAll('.rg-ligne')).find((x) => /Mes sites/.test(x.textContent)); if (l) l.scrollIntoView({ block: 'center' }); });
     await page.waitForTimeout(400);
     r.ligneReglage = await page.evaluate(() => { const l = Array.from(document.querySelectorAll('.rg-ligne')).find((x) => /Mes sites/.test(x.textContent)); return l ? l.innerText.replace(/\s+/g, ' ') : null; });
     await page.screenshot({ path: path.join(sortie, tag + '-3-reglage.png') });
-    await page.evaluate(() => ouvrirMesSites());
+    await page.evaluate(() => { toastQueue = []; document.querySelectorAll('#toastContainer > *').forEach((e) => e.remove()); ouvrirMesSites(); });
     await page.waitForTimeout(400);
     r.fenetre = await page.evaluate(() => { const o = document.getElementById('mesSitesOverlay'); return o ? { liste: o.querySelector('textarea').value, seulement: o.querySelector('#msSeulement').checked } : null; });
     await page.screenshot({ path: path.join(sortie, tag + '-4-mes-sites.png') });
