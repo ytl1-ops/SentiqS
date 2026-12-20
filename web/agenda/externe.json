@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-19T10:06:38.374Z",
+ "genere": "2026-12-20T00:02:52.800Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -65,17 +65,6 @@
   }
  },
  "evenements": [
-  {
-   "id": "ferie-NE-2026-12-18",
-   "date": "2026-12-18",
-   "cy": "NE",
-   "titre": "Nigerien Republic Day",
-   "titreEn": "Nigerien Republic Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/NE/2026"
-  },
   {
    "id": "ferie-ST-2026-12-21",
    "date": "2026-12-21",
@@ -2902,6 +2891,17 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/GA/2027"
+  },
+  {
+   "id": "ferie-ZW-2027-04-18",
+   "date": "2027-04-18",
+   "cy": "ZW",
+   "titre": "Independence Day",
+   "titreEn": "Independence Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ZW/2027"
   }
  ]
 }
