@@ -1,0 +1,73 @@
+name: Banc priorités de l'audit (temporaire)
+
+# OUTIL TEMPORAIRE (20/12/2026) : règles Firestore des alertes appli fermée
+# sur l'émulateur, droit d'envoi FCM du compte de service (validation seule,
+# rien n'est affiché), captures Mes sites et délai. À retirer à la mise en
+# ligne avec scripts/banc-priorites.js et scripts/banc/fcm-validation.js.
+on:
+  push:
+    branches: [claude/priorites-audit]
+    paths: ['web/**', 'scripts/**', 'firebase/**', '.github/workflows/banc-priorites.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Règles Firestore sur l'émulateur
+        run: |
+          npm i --no-save --no-package-lock firebase-tools@13.29.1 @firebase/rules-unit-testing@3.0.4 firebase@10.14.1
+          npx firebase emulators:exec --config firebase.emulateur.json --only firestore --project demo-sentiqs "node scripts/verifier-regles-firestore.js"
+  fcm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Droit d'envoi FCM (validation seule)
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/banc/fcm-validation.js
+      - name: Empreinte SRI du module de notifications
+        run: node scripts/verifier-integrite-cdn.js
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Installe Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Banc
+        run: node scripts/banc-priorites.js web | tee banc.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banc-priorites
+          path: |
+            captures-banc/
+            banc.json
+      - name: Captures sur une branche lisible
+        run: |
+          set -e
+          mkdir -p /tmp/c && cp -r captures-banc/* /tmp/c/ && cp banc.json /tmp/c/
+          git config user.name "banc" && git config user.email "banc@users.noreply.github.com"
+          git checkout --orphan claude/priorites-audit-captures
+          git rm -rq --cached . && git clean -fdq
+          rm -rf node_modules
+          cp /tmp/c/* . && git add *.png banc.json && git commit -qm "Captures du banc priorités de l'audit"
+          git push -f origin claude/priorites-audit-captures

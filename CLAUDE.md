@@ -6589,3 +6589,41 @@ mail de connexion selon les usages de sécurité. »
 
 `scripts/test/alerte-directe.test.js` (8, vus échouer sur l'ancien code).
 
+
+---
+
+## Priorités de l'audit face aux grands outils — 20/12/2026
+
+YORO : « Appliquées recommandations Audit possible dans l'immédiat » (audit du
+19/12/2026 face à Dataminr, Crisis24, Everbridge…, Claude Doc « Audit SentiqS
+face aux grands outils de veille sûreté »). Faites ici :
+
+- **Alertes appli fermée** : la page inscrit l'appareil quand les
+  notifications sont autorisées (`activerAlertesPush`, `alertes_push/{uid}`,
+  jetons Firebase Cloud Messaging, 5 appareils au plus, renouvelé chaque jour,
+  retiré à la déconnexion et à la suppression du compte). Le job de collecte
+  lit `alertesPourPush()` dans la page après chaque passage et pousse
+  (`scripts/lib/alertes-push.js`, API FCM v1, compte de service existant,
+  portée `firebase.messaging`). Mêmes réglages que les fenêtres
+  (`noyau.alertesPushPourCompte`) ; accès = règle `accesEnCours`
+  (`noyau.accesAlertesPush`). Un fait ne part qu'une fois
+  (`alertes_push_etat/_envoyes`), jamais s'il a plus de 6 h, rien au premier
+  passage. Le service worker (`web/sw-notifications.js`, écouteur `push`)
+  affiche, même tag que la page, rien si SentiqS est à l'écran. Clé VAPID par
+  défaut du SDK (aucune clé à créer) ; `messagingSenderId` ajouté à la
+  configuration publique ; module `firebase-messaging-compat.js` sous SRI,
+  chargé seulement pour un appareil qui a autorisé les notifications.
+- **Mes sites** (`sitesAlerte`, `alertesSitesSeulement` dans le profil) :
+  badge « Près de : X » (Flux, carte d'alerte) ; option « seulement près de mes
+  sites » pour les ALERTE (fenêtres, notifications de la page, push) ; les
+  FLASH arrivent toujours. Noyau : `sitesDuCompte`, `siteConcerne`,
+  `alerteOuvrePourSites`.
+- **Délai publication → SentiqS** : le job note `vu` (première vue) dans
+  chaque actu du cache partagé (`scripts/lib/premiere-vue.js`) ; la page
+  affiche la médiane sur 24 h en tête du Flux (`noyau.delaiCollecte`, null
+  sous 10 actus).
+
+Tests : `alertes-push.test.js` ; règles : `verifier-regles-firestore.js`
+(alertes_push). Ce qui reste au propriétaire : sources sous licence (autre
+chantier), Play Store, clients pilotes, relève plus rapide hors de GitHub
+(compte d'un service planifié).

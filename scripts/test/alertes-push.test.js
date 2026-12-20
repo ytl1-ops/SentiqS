@@ -153,3 +153,33 @@ test('Délai de collecte : médiane sur 24 h, première vue gardée', () => {
   assert.strictEqual(noyau.delaiCollecte(futur, MAINTENANT).medianeMin, 0, 'date dans le futur : zéro');
   assert.strictEqual(noyau.delaiCollecte(mk(10, 30 * 60), MAINTENANT), null, 'écart de plus de 24 h écarté');
 });
+
+test('Service worker : une alerte poussée s\'affiche appli fermée, pas en double appli ouverte', async () => {
+  const vm = require('node:vm');
+  const code = fs.readFileSync(path.join(__dirname, '../../web/sw-notifications.js'), 'utf8');
+  const monter = (visible) => {
+    const ecouteurs = {}, affichees = [];
+    const self = {
+      addEventListener: (n, f) => { ecouteurs[n] = f; },
+      skipWaiting() {}, clients: { claim: async () => {}, matchAll: async () => (visible ? [{ visibilityState: 'visible' }] : []) },
+      registration: { scope: 'https://x/', showNotification: async (t, o) => { affichees.push({ t, o }); } },
+    };
+    vm.runInNewContext(code, { self, URL, console });
+    return { ecouteurs, affichees };
+  };
+  const evenement = () => {
+    let attente = null;
+    return { data: { json: () => ({ data: { titre: 'FLASH · Mali', corps: 'Attaque\nConfirmé', tag: 'sentiqs-a1', id: 'a1', vue: '', crit: '1' }, from: '1' }) },
+      waitUntil: (p) => { attente = p; }, attendre: () => attente };
+  };
+  const ferme = monter(false);
+  const e1 = evenement(); ferme.ecouteurs.push(e1); await e1.attendre();
+  assert.strictEqual(ferme.affichees.length, 1);
+  assert.strictEqual(ferme.affichees[0].t, 'FLASH · Mali');
+  assert.strictEqual(ferme.affichees[0].o.tag, 'sentiqs-a1');
+  assert.strictEqual(ferme.affichees[0].o.requireInteraction, true, 'FLASH : reste affiché');
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(ferme.affichees[0].o.data)), { id: 'a1', vue: null });
+  const ouvert = monter(true);
+  const e2 = evenement(); ouvert.ecouteurs.push(e2); await e2.attendre();
+  assert.strictEqual(ouvert.affichees.length, 0, 'SentiqS à l\'écran : sa propre fenêtre suffit');
+});
