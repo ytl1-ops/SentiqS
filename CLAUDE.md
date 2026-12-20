@@ -6492,7 +6492,7 @@ partagée). Ce qui a été fait ce jour :
   phrase « ni Google Actualités ni données ACLED ». Traduction dans
   `dico-site-en.js`.
 
-Point ouvert, à trancher par YORO : `sourcesVisibles()` masque par défaut
+**Tranché le 20/12/2026 par YORO (« CGU et nom du média ») : nom et lien visibles pour tous, mis en ligne avec les CGU.** Point d'origine : `sourcesVisibles()` masquait par défaut
 nom et lien du média chez tout compte non admin (écran et documents). Le
 client lit alors titre et extrait sans attribution, ce qui affaiblit la
 courte citation et contredit le crédit qu'AllAfrica demande. Le changer
