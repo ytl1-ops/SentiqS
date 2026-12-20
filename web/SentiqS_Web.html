@@ -8103,6 +8103,42 @@ function resumeBulletinProgramme(cy) {
     })),
   };
 }
+// alertesPourPush() : les FLASH et ALERTES du moment, pour les alertes
+// appli fermée (20/12/2026, scripts/lib/alertes-push.js). Lue par le job de
+// collecte après chaque passage. MÊME règle que les fenêtres de la page
+// (critique ou élevé, récent, compte dans le niveau du pays) ; les réglages
+// de chaque compte (pays, profil, masques, rythme, Mes sites) sont appliqués
+// ensuite par le job, avec les fonctions du noyau. Titre, pays et cotation
+// sont donnés en français ET en anglais ; un titre qui ne peut pas
+// s'afficher dans une langue (actuLisible) y vaut null et n'est pas poussé.
+function alertesPourPush() {
+  const avant = LANG;
+  const out = [];
+  try {
+    const vus = new Set();
+    (typeof ALL === 'undefined' ? [] : ALL).forEach((a) => {
+      if (!a || !a.id || vus.has(a.id) || !(a.level === 'crit' || a.level === 'high')) return;
+      if (a.cat === 'sport' || a.cat === 'culture') return;
+      if (!estRecentReel(a) || !actuFaitLeNiveau(a)) return;
+      vus.add(a.id);
+      const cot = cotationActu(a);
+      const titres = {}, pays = {}, cotations = {};
+      ['fr', 'en'].forEach((l) => {
+        LANG = l;
+        titres[l] = actuLisible(a) ? L(a.title) : null;
+        pays[l] = _nomPaysAlerte(a.cy);
+        cotations[l] = cot ? (l === 'en' ? L(cot.libelle) : cot.libelle) : '';
+      });
+      LANG = avant;
+      out.push({
+        id: a.id, cy: a.cy, level: a.level, cat: a.cat || null, title: a.title,
+        analysis: typeof a.analysis === 'string' ? a.analysis.slice(0, 400) : '',
+        primary: a.primary || null, pubDate: a.pubDate || null, titres, pays, cotations,
+      });
+    });
+  } finally { LANG = avant; }
+  return out.sort((x, y) => (y.pubDate || 0) - (x.pubDate || 0)).slice(0, 80);
+}
 // faitsMoisPays(cy, depuisMs) : la matière du rapport mensuel de sûreté. Le
 // bulletin ne lit que la fenêtre d'actualité (36 h) ; le premier rapport
 // d'octobre 2026, produit ainsi, couvrait un mois avec deux faits pour la
@@ -21414,6 +21450,65 @@ async function demanderPermissionNotifWeb() {
   catch (_) { return false; }
 }
 
+// Alertes appli fermée (20/12/2026, audit face aux grands outils) : un
+// appareil qui a autorisé les notifications s'inscrit (alertes_push/{uid},
+// jeton Firebase Cloud Messaging, cinq appareils au plus par compte). Le job
+// de collecte y pousse chaque nouveau FLASH ou ALERTE selon les réglages du
+// compte (scripts/lib/alertes-push.js) ; le service worker les affiche, même
+// appli fermée. Le jeton est renouvelé une fois par jour. Discret : un échec
+// (navigateur sans Push, forfait échu, réseau) laisse la page telle quelle.
+const PUSH_JETON_KEY = 'sentiq_push_jeton';
+const PUSH_MAJ_KEY = 'sentiq_push_maj';
+let _pushEnCours = null;
+function activerAlertesPush(force) {
+  if (_pushEnCours) return _pushEnCours;
+  _pushEnCours = (async () => {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+    if (!('PushManager' in window) || !('serviceWorker' in navigator)) return false;
+    if (typeof SentiqFirebase === 'undefined' || !SentiqFirebase.actif()) return false;
+    const u = _compteConnecte();
+    if (!u || !u.id) return false;
+    const derniere = Number(_ls(() => localStorage.getItem(PUSH_MAJ_KEY + ':' + u.id), 0)) || 0;
+    if (!force && derniere && Date.now() - derniere < 24 * 3600e3) return true;
+    const reg = await swNotifications();
+    if (!reg) return false;
+    const fb = await SentiqFirebase.chargerMessagerie();
+    if (!fb || !fb.auth().currentUser || fb.auth().currentUser.uid !== u.id) return false;
+    const jeton = await fb.messaging().getToken({ serviceWorkerRegistration: reg });
+    if (!jeton) return false;
+    const ref = fb.firestore().collection('alertes_push').doc(u.id);
+    const snap = await ref.get().catch(() => null);
+    const d = snap && snap.exists ? snap.data() : {};
+    const ancien = _ls(() => localStorage.getItem(PUSH_JETON_KEY), '');
+    const autres = (Array.isArray(d.jetons) ? d.jetons : []).filter(j => j !== jeton && j !== ancien);
+    await ref.set({
+      id: u.id, actif: true, jetons: [jeton].concat(autres).slice(0, 5),
+      langue: LANG === 'en' ? 'en' : 'fr', maj: new Date().toISOString(),
+    });
+    _ls(() => localStorage.setItem(PUSH_JETON_KEY, jeton));
+    _ls(() => localStorage.setItem(PUSH_MAJ_KEY + ':' + u.id, String(Date.now())));
+    return true;
+  })().catch((e) => { console.warn('SentiqS — alertes appli fermée non activées :', e && e.message ? e.message : e); return false; })
+    .finally(() => { _pushEnCours = null; });
+  return _pushEnCours;
+}
+
+async function retirerAppareilAlertesPush() {
+  try {
+    const jeton = _ls(() => localStorage.getItem(PUSH_JETON_KEY), '');
+    const u = _compteConnecte();
+    if (!jeton || !u || !u.id || typeof firebase === 'undefined' || !firebase.firestore || !firebase.auth().currentUser) return;
+    const ref = firebase.firestore().collection('alertes_push').doc(u.id);
+    const snap = await ref.get();
+    if (snap.exists) {
+      const d = snap.data();
+      await ref.set(Object.assign({}, d, { jetons: (d.jetons || []).filter(j => j !== jeton), maj: new Date().toISOString() }));
+    }
+    _ls(() => localStorage.removeItem(PUSH_JETON_KEY));
+    _ls(() => localStorage.removeItem(PUSH_MAJ_KEY + ':' + u.id));
+  } catch (_) { /* hors ligne : le jeton sera retiré par FCM s'il devient invalide */ }
+}
+
 // Sur téléphone, le navigateur ne demande l'autorisation qu'après un toucher :
 // une carte propose de recevoir FLASH et ALERTES sur l'écran de verrouillage,
 // une fois. « Plus tard » la fait revenir dans sept jours.
@@ -21430,7 +21525,7 @@ function proposerNotificationsSysteme() {
   el.className = 'alerte-pop ap-offre ap-on';
   el.innerHTML = '<div class="ap-tete"><span class="ap-type">' + (en ? 'ALERTS' : 'ALERTES') + '</span>'
     + '<span class="ap-pays">' + (en ? 'On your lock screen' : 'Sur l\u2019écran de verrouillage') + '</span></div>'
-    + '<div class="ap-titre">' + (en ? 'Get FLASH and ALERT notifications, even with the phone locked.' : 'Recevoir les FLASH et ALERTES en notification, même téléphone verrouillé.') + '</div>'
+    + '<div class="ap-titre">' + (en ? 'Get FLASH and ALERT notifications, even with the phone locked and the app closed.' : 'Recevoir les FLASH et ALERTES en notification, même téléphone verrouillé et appli fermée.') + '</div>'
     + '<div class="ap-actions"><button type="button" class="ap-btn ap-btn-oui">' + (en ? 'Turn on' : 'Activer') + '</button>'
     + '<button type="button" class="ap-btn">' + (en ? 'Later' : 'Plus tard') + '</button></div>';
   const fermer = () => { _ls(() => localStorage.setItem(NOTIF_OFFRE_KEY, String(Date.now()))); el.remove(); };
@@ -21438,8 +21533,9 @@ function proposerNotificationsSysteme() {
     ev.stopPropagation();
     const ok = await demanderPermissionNotifWeb();
     fermer();
+    if (ok) activerAlertesPush(true);
     if (ok) notifierSysteme(en ? 'SentiqS alerts are on' : 'Alertes SentiqS activées', {
-      body: en ? 'FLASH and ALERT notifications will show here, lock screen included.' : 'Les FLASH et ALERTES s\u2019afficheront ici, écran de verrouillage compris.',
+      body: en ? 'FLASH and ALERT notifications will show here, lock screen included, even with SentiqS closed.' : 'Les FLASH et ALERTES s\u2019afficheront ici, écran de verrouillage compris, même SentiqS fermé.',
       tag: 'sentiqs-activation',
     });
   });
@@ -21820,6 +21916,8 @@ async function init() {
   setInterval(() => { chargerActusAgent().catch(() => {}); }, 30 * 60 * 1000);
   demanderPermissionNotifWeb();
   setTimeout(proposerNotificationsSysteme, 20000);
+  // Alertes appli fermée (20/12/2026) : inscription ou renouvellement du jeton.
+  setTimeout(() => { activerAlertesPush(); }, 12000);
   // Regle : si l'utilisateur a ferme la banniere de diagnostic recemment
   // (moins de 30 min), ne pas la reafficher — evite l'effet pop-up repetitif.
   try {
@@ -23268,6 +23366,11 @@ async function supprimerMonCompte() {
   if (!client || !client.auth || typeof client.auth.supprimerCompte !== 'function') {
     pmMsg(en ? 'Deletion is not available here: send the request with « Contact us ».' : 'Suppression indisponible ici : envoyez la demande avec « Nous contacter ».', 'err', 'supprMsg'); ouvrirContact('droits_suppression'); return;
   }
+  // Alertes appli fermée : la liste des appareils du compte part avec lui.
+  try {
+    const moi = _compteConnecte();
+    if (moi && moi.id && typeof firebase !== 'undefined' && firebase.firestore) await firebase.firestore().collection('alertes_push').doc(moi.id).delete();
+  } catch (_) { /* sans profil, le job n'envoie plus rien de toute façon */ }
   const { error } = await client.auth.supprimerCompte();
   if (error) {
     const msg = error.code === 'reconnexion'
@@ -23277,13 +23380,17 @@ async function supprimerMonCompte() {
         : (en ? 'Deletion failed: ' : 'La suppression a échoué : ') + (error.message || error.code);
     pmMsg(msg, 'err', 'supprMsg'); return;
   }
-  try { ['sentinel_marque_perso', STORE_KEY, ADRESSE_CONNEXION_KEY].forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  try { ['sentinel_marque_perso', STORE_KEY, ADRESSE_CONNEXION_KEY, PUSH_JETON_KEY].forEach(k => localStorage.removeItem(k)); } catch (_) {}
   if (champ) champ.value = '';
   await doLogout();
 }
 
 async function doLogout() {
   const client = getClientFirebase();
+  // Alertes appli fermée : cet appareil cesse de recevoir celles du compte
+  // (téléphone prêté, poste partagé), AVANT la déconnexion qui ôte le droit
+  // d'écrire. Les autres appareils du compte ne changent pas.
+  await retirerAppareilAlertesPush();
   if (client) { try { await client.auth.signOut(); } catch (_) {} }
   clearSession();
   document.getElementById('authOverlay').classList.remove('hidden');

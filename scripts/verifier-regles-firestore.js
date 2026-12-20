@@ -189,6 +189,20 @@ const { doc, getDoc, setDoc, deleteDoc } = require('firebase/firestore');
   await t('agenda : état lu par son titulaire', true, getDoc(doc(ctx('paye'), 'agenda_abonnements_etat', 'paye')));
   await t('agenda : état d un autre non lu', false, getDoc(doc(ctx('essai'), 'agenda_abonnements_etat', 'paye')));
   await t('agenda : état jamais écrit par un navigateur', false, setDoc(doc(ctx('paye'), 'agenda_abonnements_etat', 'paye'), { pret: true, nombre: 999 }));
+  // Alertes appli fermée (20/12/2026) : appareils inscrits par leur seul
+  // titulaire, compte actif ; état des envois écrit par le job seul.
+  const ap = (uid, x) => Object.assign({ id: uid, actif: true, jetons: ['jeton-' + uid], langue: 'fr', maj: maintenant }, x || {});
+  await t('alertes push : titulaire inscrit son appareil', true, setDoc(doc(ctx('paye'), 'alertes_push', 'paye'), ap('paye')));
+  await t('alertes push : titulaire relit', true, getDoc(doc(ctx('paye'), 'alertes_push', 'paye')));
+  await t('alertes push : un autre compte ne lit pas', false, getDoc(doc(ctx('essai'), 'alertes_push', 'paye')));
+  await t('alertes push : inscription au nom d un autre refusée', false, setDoc(doc(ctx('paye'), 'alertes_push', 'essai'), ap('essai')));
+  await t('alertes push : compte suspendu refusé', false, setDoc(doc(ctx('suspendu'), 'alertes_push', 'suspendu'), ap('suspendu')));
+  await t('alertes push : plus de cinq appareils refusés', false, setDoc(doc(ctx('paye'), 'alertes_push', 'paye'), ap('paye', { jetons: ['a', 'b', 'c', 'd', 'e', 'f'] })));
+  await t('alertes push : langue hors liste refusée', false, setDoc(doc(ctx('paye'), 'alertes_push', 'paye'), ap('paye', { langue: 'de' })));
+  await t('alertes push : champ en trop refusé', false, setDoc(doc(ctx('paye'), 'alertes_push', 'paye'), ap('paye', { plan: 'entreprise' })));
+  await t('alertes push : titulaire retire son inscription', true, deleteDoc(doc(ctx('paye'), 'alertes_push', 'paye')));
+  await t('alertes push : état jamais lu par un navigateur', false, getDoc(doc(ctx('paye'), 'alertes_push_etat', '_envoyes')));
+  await t('alertes push : état jamais écrit par un navigateur', false, setDoc(doc(ctx('admin'), 'alertes_push_etat', '_envoyes'), { ids: [] }));
   console.log(res.join('\n'));
   await env.cleanup();
   process.exit(res.some((r) => r.startsWith('FAIL')) ? 1 : 0);

@@ -20,6 +20,9 @@ window.SENTIQ_FIREBASE_CONFIG = {
   authDomain: 'sentiqs-235ce.firebaseapp.com',
   projectId: 'sentiqs-235ce',
   appId: '1:281714171549:web:c15bb3211bd6e2d9cdfe74',
+  // Numéro du projet, public lui aussi (il figure dans appId) : exigé par le
+  // module de notifications (alertes appli fermée, 20/12/2026).
+  messagingSenderId: '281714171549',
 };
 
 // Servie par Firebase Hosting (sentiqs-235ce.web.app), la page fait passer la

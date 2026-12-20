@@ -30,3 +30,32 @@ self.addEventListener('notificationclick', (ev) => {
     await self.clients.openWindow(url.href);
   })());
 });
+
+// Alertes appli fermée (20/12/2026, audit face aux grands outils). Le job de
+// collecte pousse chaque nouveau FLASH ou ALERTE par Firebase Cloud Messaging
+// (scripts/lib/alertes-push.js), en message de DONNÉES : c'est ici qu'on
+// construit la notification. Même tag que celles de la page ouverte
+// (« sentiqs-<id> ») : la même actu n'apparaît jamais deux fois. Si SentiqS
+// est à l'écran, la page affiche déjà sa propre fenêtre : rien de plus ici.
+self.addEventListener('push', (ev) => {
+  let p = {};
+  try { p = ev.data ? ev.data.json() : {}; } catch (_) { p = {}; }
+  const d = (p && p.data) || p || {};
+  if (!d.titre) return;
+  ev.waitUntil((async () => {
+    const fenetres = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (fenetres.some((c) => c.visibilityState === 'visible')) return;
+    const crit = d.crit === '1';
+    await self.registration.showNotification(String(d.titre), {
+      body: String(d.corps || ''),
+      tag: String(d.tag || ('sentiqs-' + (d.id || 'alerte'))),
+      icon: 'icons/icone-192.png',
+      badge: 'icons/icone-192.png',
+      renotify: true,
+      requireInteraction: crit,
+      vibrate: crit ? [200, 100, 200, 100, 200] : [150, 80, 150],
+      timestamp: Date.now(),
+      data: { id: d.id || null, vue: d.vue || null },
+    });
+  })());
+});

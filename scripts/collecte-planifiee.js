@@ -655,6 +655,30 @@ function ecrireResumeActions(md) {
           }
         }
 
+        // ── ALERTES APPLI FERMÉE (20/12/2026) ────────────────────────────
+        // Audit face aux grands outils : aucune alerte n'arrivait quand
+        // l'appli était fermée. Chaque nouveau FLASH ou ALERTE part ici en
+        // notification (Firebase Cloud Messaging, gratuit), avec les
+        // réglages de chaque compte. Voir scripts/lib/alertes-push.js. Un
+        // échec ne touche à rien d'autre du passage.
+        if (compteFirebase) {
+          try {
+            const alertesPush = await page.evaluate(() => (typeof alertesPourPush === 'function' ? alertesPourPush() : null));
+            if (Array.isArray(alertesPush)) {
+              const push = require('./lib/alertes-push');
+              const jetonP = await cacheFirestore.jetonAcces(compteFirebase, fetch);
+              const jetonFcm = await cacheFirestore.jetonAcces(compteFirebase, fetch, push.PORTEE_FCM);
+              await push.envoyer({
+                fsc: require('./lib/firestore-rest').client(compteFirebase.project_id, jetonP, fetch),
+                projet: compteFirebase.project_id, jetonFcm, alertes: alertesPush, fetchFn: fetch,
+                journal: (l) => console.log(l),
+              });
+            }
+          } catch (e) {
+            console.warn('  Alertes appli fermée non envoyées (' + ((e && e.message) || e) + ')');
+          }
+        }
+
         // ── RAPPORT MENSUEL GRSCI ───────────────────────────────────────
         // Demande du 20/10/2026 : « Faits marquants en Côte d'Ivoire » et
         // « Dynamiques régionales » dans la forme du modèle d'octobre 2024,

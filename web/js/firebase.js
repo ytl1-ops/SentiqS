@@ -46,6 +46,10 @@
     'firebase-app-compat.js': 'sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1',
     'firebase-auth-compat.js': 'sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj',
     'firebase-firestore-compat.js': 'sha384-Ke0FJhH7LyRqDxZ0wt+/OXV38yfQVu7g9VPEEGjYmB4RVOY/ta04uecRhsMwT7V3',
+    // Alertes appli fermée (20/12/2026) : chargé à part, seulement quand
+    // l'utilisateur a autorisé les notifications (chargerMessagerie). Même
+    // méthode d'empreinte (paquet npm firebase@10.14.1).
+    'firebase-messaging-compat.js': 'sha384-HY9kcCUNf5iP55Q7dt4qtyKGMq0L6BbtAwNb4LYA6MXDWUL8DRlsj1xhtwKBZ2BL',
   };
   // L'adresse saisie avant l'envoi du lien : Firebase l'exige à nouveau au
   // retour, pour qu'un lien intercepté ne suffise pas à ouvrir le compte.
@@ -75,6 +79,29 @@
         doc.head.appendChild(s);
       });
     })).then(function () { return global.firebase; });
+  }
+
+  // Module de notifications (Firebase Cloud Messaging), chargé après le kit
+  // principal et seulement pour un appareil qui a autorisé les
+  // notifications : les autres ne paient pas ses ~60 Ko.
+  var _messagerie = null;
+  function chargerMessagerie(doc) {
+    if (global.firebase && global.firebase.messaging) return Promise.resolve(global.firebase);
+    if (_messagerie) return _messagerie;
+    doc = doc || global.document;
+    var fichier = 'firebase-messaging-compat.js';
+    _messagerie = chargerSdk(doc).then(function () {
+      return new Promise(function (ok, ko) {
+        var s = doc.createElement('script');
+        s.src = BASE_SDK + fichier;
+        s.integrity = INTEGRITE_SDK[fichier];
+        s.crossOrigin = 'anonymous';
+        s.onload = function () { ok(global.firebase); };
+        s.onerror = function () { _messagerie = null; ko(new Error('SDK Firebase introuvable : ' + fichier)); };
+        doc.head.appendChild(s);
+      });
+    });
+    return _messagerie;
   }
 
   // Erreur Firebase -> forme { message, code, status } attendue par la page.
@@ -424,6 +451,7 @@
     configuree: configuree,
     creerClient: creerClient,
     chargerSdk: chargerSdk,
+    chargerMessagerie: chargerMessagerie,
     erreur: erreur,
     utilisateur: utilisateur,
     // Vrai dès que la configuration publique est remplie : la page bascule.

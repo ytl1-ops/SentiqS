@@ -412,6 +412,29 @@ service cloud.firestore {
     match /bulletins_instantanes/{id} {
       allow read, write: if false;
     }
+    // Alertes appli fermée (20/12/2026, audit face aux grands outils). Un
+    // document par compte : ses appareils inscrits (jetons Firebase Cloud
+    // Messaging, cinq au plus) et la langue des notifications. Écrit par son
+    // titulaire, compte actif ; lu par lui et l'admin ; le job (compte de
+    // service) le lit pour envoyer et retire les jetons morts. Ce que
+    // reçoit chaque compte se décide côté job, d'après son profil (forfait,
+    // essai, pays, profil, masques, rythme, Mes sites) : rien ici ne
+    // l'étend.
+    match /alertes_push/{uid} {
+      allow read: if connecte() && (request.auth.uid == uid || estAdmin());
+      allow create, update: if connecte() && request.auth.uid == uid && profilActif()
+        && request.resource.data.keys().hasOnly(['id', 'actif', 'jetons', 'langue', 'maj'])
+        && request.resource.data.id == uid
+        && request.resource.data.actif is bool
+        && request.resource.data.jetons is list && request.resource.data.jetons.size() <= 5
+        && request.resource.data.langue in ['fr', 'en']
+        && request.resource.data.maj is string && request.resource.data.maj.size() <= 40;
+      allow delete: if connecte() && (request.auth.uid == uid || estAdmin());
+    }
+    // Faits déjà poussés : le job seul.
+    match /alertes_push_etat/{id} {
+      allow read, write: if false;
+    }
     // Réponse d'un destinataire e-mail tiers (« J'accepte » / « Je refuse »,
     // lien reçu par e-mail, page web/abonnement.html, sans compte). Le jeton
     // de 40 caractères n'existe que dans la boîte du destinataire : le

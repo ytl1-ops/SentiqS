@@ -1374,6 +1374,131 @@ function rythmeAlertes(u, profil) {
   return profil === 'finance' || profil === 'autres' ? 'resume' : 'direct';
 }
 
+// ── Mes sites (20/12/2026, audit face aux grands outils) ───────────────────
+// YORO, 19/12 : « Appliquées recommandations Audit possible dans
+// l'immédiat ». Crisis24 et Everbridge relient chaque alerte aux sites et aux
+// personnes du client (carte, périmètre autour des sites). Version simple et
+// gratuite : le compte nomme ses villes, sites ou axes ; un fait qui en nomme
+// un porte « Près de : X ». Option « seulement près de mes sites » : les
+// ALERTE qui n'en nomment aucun ne s'ouvrent plus en fenêtre ni en
+// notification ; les FLASH arrivent TOUJOURS (un coup d'État ou une attaque
+// d'ampleur ne cite pas forcément la ville du client). Rien ne change aux
+// faits, aux niveaux ni aux cotations : c'est un filtre d'annonce.
+const SITES_MAX = 20;
+function normaliserLieu(s) {
+  return normaliserAccents(String(s || '')).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function sitesDuCompte(u) {
+  const brut = u && Array.isArray(u.sitesAlerte) ? u.sitesAlerte : [];
+  const vus = new Set();
+  const out = [];
+  brut.forEach((s) => {
+    const nom = String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 60);
+    const cle = normaliserLieu(nom);
+    if (cle.length < 2 || vus.has(cle)) return;
+    vus.add(cle);
+    out.push(nom);
+  });
+  return out.slice(0, SITES_MAX);
+}
+// Premier site nommé par le fait (titre, puis début du texte), en mot entier,
+// sans accents ni casse : « Abidjan » trouve « ABIDJAN », pas « Abidjanais ».
+function siteConcerne(article, sites) {
+  if (!Array.isArray(sites) || !sites.length) return null;
+  const a = article || {};
+  const texte = ' ' + normaliserLieu(String(a.title || '') + ' ' + String(typeof a.analysis === 'string' ? a.analysis.slice(0, 400) : '')) + ' ';
+  for (const s of sites) {
+    const cle = normaliserLieu(s);
+    if (cle.length >= 2 && texte.indexOf(' ' + cle + ' ') >= 0) return s;
+  }
+  return null;
+}
+function alerteOuvrePourSites(article, sites, seulement) {
+  if (!seulement || !Array.isArray(sites) || !sites.length) return true;
+  if ((article || {}).level === 'crit') return true;
+  return !!siteConcerne(article, sites);
+}
+
+// ── Alertes appli fermée (20/12/2026, audit face aux grands outils) ────────
+// Le premier écart relevé face à Dataminr, Crisis24 ou Everbridge : aucune
+// alerte n'arrivait quand l'appli était fermée. Le job de collecte pousse
+// désormais une notification (Firebase Cloud Messaging, gratuit) pour chaque
+// nouveau FLASH ou ALERTE, avec EXACTEMENT les réglages qui décident des
+// fenêtres dans la page : pays d'alerte, profil, faits et sources masqués,
+// rythme (résumé = FLASH seuls), Mes sites. Fonctions pures, partagées par la
+// page et par le job (scripts/lib/alertes-push.js).
+//
+// reglages : le champ data du profil Firestore (mêmes noms que la page).
+function alertesPushPourCompte(alertes, reglages) {
+  const r = reglages || {};
+  const profil = PROFILS_COMPTE.indexOf(r.profilUsage) >= 0 ? r.profilUsage : null;
+  const rythme = rythmeAlertes({ rythmeAlertes: r.rythmeAlertes }, profil);
+  const masques = {
+    faits: Array.isArray(r.faitsMasques) ? r.faitsMasques : [],
+    sources: Array.isArray(r.sourcesMasquees) ? r.sourcesMasquees : [],
+  };
+  const pays = Array.isArray(r.paysAlerte) ? r.paysAlerte.filter((c) => typeof c === 'string') : [];
+  const sites = sitesDuCompte(r);
+  return (alertes || []).filter((a) => a && a.id && (a.level === 'crit' || a.level === 'high')
+    && paysAlerteOk(a, pays)
+    && alerteOuvrePourProfil(a, profil)
+    && !estMasquePourCompte(a, masques)
+    && alerteOuvrePourSites(a, sites, r.alertesSitesSeulement === true)
+    && (a.level === 'crit' || rythme !== 'resume'));
+}
+// Le compte peut-il recevoir des alertes ? Même règle que l'accès au cache
+// partagé (firestore.rules, accesEnCours) : compte actif ; « accès valide
+// jusqu'au » posé par l'admin ; forfait payant ; essai gratuit compté au jour
+// près (jour de création + 4 jours). Un essai échu ne reçoit plus rien.
+function accesAlertesPush(profilDoc, maintenantMs) {
+  const p = profilDoc || {};
+  const d = p.data || {};
+  const now = maintenantMs || Date.now();
+  if (p.status !== 'active') return false;
+  if (p.role === 'admin') return true;
+  const jour = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+  if (typeof d.accesJusquau === 'string') { const j = jour(d.accesJusquau); return !isNaN(j) && now < j + 86400000; }
+  if (['standard', 'pro', 'entreprise'].indexOf(d.plan) >= 0) return true;
+  const c = jour(d.createdAt);
+  return !isNaN(c) && now < c + 4 * 86400000;
+}
+// Messages à pousser pour une langue : un fait = une notification
+// (« FLASH · Pays », le titre, la cotation) ; plusieurs du même type = une
+// notification groupée qui ouvre la vue Alertes. Un fait sans titre dans la
+// langue du compte n'est pas annoncé (règle de YORO du 19/12/2026 : jamais
+// une actu dans une autre langue que celle de l'appli).
+function messagesPush(alertes, langue) {
+  const en = langue === 'en';
+  const lisibles = (alertes || []).filter((a) => a && a.titres && a.titres[en ? 'en' : 'fr']);
+  const out = [];
+  [['crit', 'FLASH', 'FLASH', 'FLASH', 'FLASHES'], ['high', 'ALERTE', 'ALERTES', 'ALERT', 'ALERTS']].forEach(([niv, fr1, frN, en1, enN]) => {
+    const liste = lisibles.filter((a) => a.level === niv);
+    if (!liste.length) return;
+    const nomPays = (a) => (a.pays && (en ? a.pays.en : a.pays.fr)) || a.cy || '';
+    if (liste.length === 1) {
+      const a = liste[0];
+      const cot = a.cotations ? (en ? a.cotations.en : a.cotations.fr) : '';
+      out.push({
+        titre: (en ? en1 : fr1) + ' · ' + nomPays(a),
+        corps: a.titres[en ? 'en' : 'fr'] + (cot ? '\n' + cot : ''),
+        tag: 'sentiqs-' + a.id, id: a.id, vue: '', crit: niv === 'crit',
+      });
+      return;
+    }
+    const noms = [];
+    liste.forEach((a) => { const n = nomPays(a); if (n && noms.indexOf(n) < 0) noms.push(n); });
+    const pays = noms.slice(0, 4).join(', ') + (noms.length > 4 ? '…' : '');
+    const apercu = liste.slice(0, 2).map((a) => a.titres[en ? 'en' : 'fr']).join('\n');
+    const reste = liste.length - 2;
+    out.push({
+      titre: liste.length + ' ' + (en ? enN : frN) + (pays ? ' · ' + pays : ''),
+      corps: apercu + (reste > 0 ? '\n' + (en ? '+' + reste + ' more' : '+' + reste + ' autre' + (reste > 1 ? 's' : '')) : ''),
+      tag: 'sentiqs-groupe-' + niv, id: '', vue: 'alertes', crit: niv === 'crit',
+    });
+  });
+  return out;
+}
+
 // ── Exposition ─────────────────────────────────────────────────────────────
 // Navigateur : les noms deviennent globaux, exactement comme lorsqu'ils
 // etaient declares dans le script inline. Node : export CommonJS pour les
@@ -1454,6 +1579,8 @@ const API = {
   PROFILS_COMPTE, profilCompte, vueFluxDuProfil, alerteOuvrePourProfil,
   paysAlerteOk, estMasquePourCompte, RYTHMES_ALERTE, rythmeAlertes,
   IMPACT_SURETE_REGLES, impactSurete,
+  SITES_MAX, normaliserLieu, sitesDuCompte, siteConcerne, alerteOuvrePourSites,
+  alertesPushPourCompte, accesAlertesPush, messagesPush,
   MAX_LIVE_EVENTS_PAR_PAYS,
 };
 
