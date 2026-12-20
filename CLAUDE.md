@@ -6589,3 +6589,22 @@ mail de connexion selon les usages de sécurité. »
 
 `scripts/test/alerte-directe.test.js` (8, vus échouer sur l'ancien code).
 
+## CGU : annuaire de liens et retrait à la demande — 20/12/2026
+
+Demande de YORO (conseil d'une autre IA collé dans le fil) : décrire SentiqS
+comme un annuaire de liens et prévoir un retrait rapide. CGU en vigueur au
+20/12/2026 : article 5 complété (annuaire de liens, informations gardées
+telles que le flux les donne, robots.txt), nouvel article 6 « Retrait à la
+demande d'un éditeur » (formulaire `#contact=retrait_source`, preuve qu'il
+parle au nom du média, trois jours ouvrés, confirmation par e-mail,
+corrections, retour possible), articles suivants renumérotés 7 à 12.
+Mentions légales : phrase « annuaire de liens » et renvoi à l'article 6.
+Traductions dans `dico-site-en.js`. Test : `cgu-retrait.test.js`.
+
+AllAfrica **n'est pas retiré** : mesure du registre (seuil 70) — sans lui,
+AO ER GQ GW KM SC ST n'ont plus aucune source capable d'alerter et 33 autres
+pays n'en gardent qu'une. Les flux natifs de ces sept pays sont en portugais
+ou en espagnol (que `classify()` ne lit pas) ou sans flux vivant (voir
+« Source unique : de 21 à 6 pays », 19/11/2026). AllAfrica publie lui-même
+ses flux sous conditions écrites (titres avec crédit et lien). Décision
+laissée à YORO.
