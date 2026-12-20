@@ -3665,6 +3665,7 @@ html[data-theme="dark"] body .auth-overlay,html[data-theme="dark"] body .skyline
 .offre-actuelle{margin-left:auto;font-size:var(--fs-micro);font-weight:700;text-transform:uppercase;color:var(--lg)}
 .offre-prix{font-weight:700;color:var(--t);margin:4px 0}
 .offre ul{margin:0;padding-left:16px;line-height:1.5}
+.pres-site{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-micro);font-weight:700;color:var(--b);border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap}
 .impact-surete{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-micro);font-weight:700;color:var(--a);border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap}
 .cot-suite{font-size:var(--fs-micro);font-weight:700;color:var(--g);white-space:nowrap}
 .maj-flux{padding:5px 14px;font-size:var(--fs-micro);color:var(--lg);border-bottom:1px solid var(--bd)}
@@ -13989,6 +13990,9 @@ function _blocProfilAbonnement() {
     + _ligneReglage(en ? 'Alert countries' : 'Pays d\'alerte',
         pays.length ? escHtml(pays.map(_nomPaysReglage).slice(0, 4).join(', ') + (pays.length > 4 ? ' +' + (pays.length - 4) : '')) : (en ? 'All 54 countries' : 'Les 54 pays'),
         en ? 'Pop-ups and notifications open only for these countries' : 'Les fenêtres et notifications ne s\'ouvrent que pour ces pays', bouton(en ? 'Choose' : 'Choisir', 'ouvrirPaysAlerte()'))
+    + _ligneReglage(en ? 'My sites' : 'Mes sites',
+        (() => { const s = sitesAlerteActuels(); return s.length ? escHtml(s.slice(0, 4).join(', ') + (s.length > 4 ? ' +' + (s.length - 4) : '')) + (sitesSeulementActuel() ? (en ? ' · alerts near them only' : ' · alertes près d\'eux seulement') : '') : (en ? 'None' : 'Aucun'); })(),
+        en ? 'Towns, sites or roads: news naming them is marked « Near »' : 'Villes, sites ou axes : une actu qui les nomme porte « Près de »', bouton(en ? 'Choose' : 'Choisir', 'ouvrirMesSites()'))
     + _ligneReglage(en ? 'ALERT pop-ups' : 'Fenêtres ALERTE',
         '<span class="rg-choix">' + choix('direct', en ? 'One by one' : 'Une à une') + choix('resume', en ? 'Digest at 8:00 and 18:00' : 'Résumé à 8 h et 18 h') + '</span>',
         en ? 'FLASH (critical) always opens at once' : 'Les FLASH (faits critiques) s\'ouvrent toujours tout de suite', '')
@@ -14041,6 +14045,14 @@ function paysAlerteActuels() {
 function masquesActuels() {
   const f = _reglageCompte('faitsMasques'), s = _reglageCompte('sourcesMasquees');
   return { faits: Array.isArray(f) ? f : [], sources: Array.isArray(s) ? s : [] };
+}
+// Mes sites (20/12/2026, audit face aux grands outils) : voir noyau,
+// sitesDuCompte / siteConcerne / alerteOuvrePourSites.
+function sitesAlerteActuels() {
+  return sitesDuCompte({ sitesAlerte: _reglageCompte('sitesAlerte') });
+}
+function sitesSeulementActuel() {
+  return _reglageCompte('alertesSitesSeulement') === true && sitesAlerteActuels().length > 0;
 }
 function rythmeAlertesActuel() {
   return rythmeAlertes({ rythmeAlertes: _reglageCompte('rythmeAlertes') }, profilUsageActuel());
@@ -14124,6 +14136,52 @@ function enregistrerPaysAlerte() {
   if (typeof renderMonAbonnement === 'function') renderMonAbonnement();
   const en = LANG === 'en';
   _toastRapide(codes.length ? escHtml((en ? 'Alert countries: ' : 'Pays d\'alerte : ') + codes.length) : (en ? 'Alerts for all 54 countries.' : 'Alertes sur les 54 pays.'), 'ti-map-pin');
+}
+// Mes sites : une fenêtre, un site par ligne, et l'option « seulement près
+// de mes sites » (les FLASH arrivent toujours).
+function fermerMesSites() {
+  const ov = document.getElementById('mesSitesOverlay');
+  if (ov) ov.remove();
+  document.removeEventListener('keydown', _mesSitesEchap);
+}
+function _mesSitesEchap(e) { if (e.key === 'Escape') fermerMesSites(); }
+function ouvrirMesSites() {
+  fermerMesSites();
+  const en = LANG === 'en';
+  const ov = document.createElement('div');
+  ov.id = 'mesSitesOverlay';
+  ov.className = 'pu-ov';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('aria-labelledby', 'msTitre');
+  ov.innerHTML = '<div class="pu-boite">'
+    + '<h2 id="msTitre" class="pu-titre">' + (en ? 'My sites' : 'Mes sites') + '</h2>'
+    + '<p class="pu-intro">' + (en
+      ? 'One town, site or road per line (' + SITES_MAX + ' at most), for example Yopougon, San-Pédro, Abidjan-Bouaké. News that names one is marked « Near » in the Feed and in alerts.'
+      : 'Une ville, un site ou un axe par ligne (' + SITES_MAX + ' au plus), par exemple Yopougon, San-Pédro, Abidjan-Bouaké. Une actu qui en nomme un porte « Près de » dans le Flux et les alertes.') + '</p>'
+    + '<label for="msListe" class="pu-intro" style="display:block;font-weight:600;margin-bottom:4px">' + (en ? 'Sites' : 'Sites') + '</label>'
+    + '<textarea id="msListe" rows="6" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--w);color:var(--t)">' + escHtml(sitesAlerteActuels().join('\n')) + '</textarea>'
+    + '<label class="pa-pays" style="margin-top:10px;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="msSeulement"' + (_reglageCompte('alertesSitesSeulement') === true ? ' checked' : '') + '> '
+    + (en ? 'ALERT pop-ups and notifications only for news near my sites. FLASH (critical) always arrives.' : 'Fenêtres ALERTE et notifications seulement pour les actus près de mes sites. Les FLASH (faits critiques) arrivent toujours.') + '</label>'
+    + '<div class="pu-pied"><span></span><span><button type="button" class="pu-tard" onclick="fermerMesSites()">' + (en ? 'Cancel' : 'Annuler') + '</button> '
+    + '<button type="button" class="pu-btn" onclick="enregistrerMesSites()">' + (en ? 'Save' : 'Enregistrer') + '</button></span></div>'
+    + '</div>';
+  ov.addEventListener('click', e => { if (e.target === ov) fermerMesSites(); });
+  document.body.appendChild(ov);
+  document.addEventListener('keydown', _mesSitesEchap);
+  const zone = document.getElementById('msListe');
+  if (zone) zone.focus();
+}
+function enregistrerMesSites() {
+  const zone = document.getElementById('msListe');
+  const sites = sitesDuCompte({ sitesAlerte: String(zone ? zone.value : '').split(/[\n;]+/) });
+  const seul = !!(document.getElementById('msSeulement') || {}).checked;
+  _majReglageCompte('sitesAlerte', sites);
+  _majReglageCompte('alertesSitesSeulement', seul && sites.length > 0);
+  fermerMesSites();
+  _rafraichirApresReglage();
+  const en = LANG === 'en';
+  _toastRapide(sites.length ? escHtml((en ? 'My sites: ' : 'Mes sites : ') + sites.length) : (en ? 'No site saved.' : 'Aucun site enregistré.'), 'ti-map-pin');
 }
 // Les offres lues dans Mon abonnement (audit : « offre peu claire », 8 avis).
 function _tableauOffres() {
@@ -16091,12 +16149,13 @@ function annoncerAlertes(articles) {
   if (!P) return;
   const liste = articles || ALL || [];
   const profil = profilUsageActuel(), pays = paysAlerteActuels(), masques = masquesActuels();
+  const sites = sitesAlerteActuels(), seulSites = sitesSeulementActuel();
   const groupes = P.trier(liste, {
     estRecent: (a) => estRecentReel(a),
     faitNiveau: (a) => actuFaitLeNiveau(a),
     dejaVu: (id) => _vues().has(id),
     pourProfil: (a) => alerteOuvrePourProfil(a, profil),
-    dansMesPays: (a) => paysAlerteOk(a, pays),
+    dansMesPays: (a) => paysAlerteOk(a, pays) && alerteOuvrePourSites(a, sites, seulSites),
     masque: (a) => estMasquePourCompte(a, masques),
   });
   _annoncerSuitesCotation(liste, pays, masques);
@@ -16137,7 +16196,8 @@ function _contenuCarte(c) {
     const cot = (typeof cotationActu === 'function') ? cotationActu(a, ps) : null;
     return {
       pays: _nomPaysAlerte(a.cy), heure: _heureAlerte(a.pubDate), titre: L(a.title),
-      ligne: (ps && sourcesVisibles()) ? ps.n : '', cotation: cot,
+      ligne: [(() => { const st = siteConcerne(a, sitesAlerteActuels()); return st ? (en ? 'Near: ' : 'Près de : ') + st : ''; })(),
+        (ps && sourcesVisibles()) ? ps.n : ''].filter(Boolean).join(' · '), cotation: cot,
       lien: en ? 'View' : 'Voir',
       ouvrir: () => { switchView('flux', document.querySelector('.ntab')); showDet(a.id); },
     };
@@ -17782,6 +17842,8 @@ async function renderFeed() {
             return ct ? '<span class="var-cot une-cot une-cot-'+ct.cle+'" title="'+(LANG==='en'?'Rating':'Cotation')+'">'+ct.libelle+'</span>' : ''; })()+
           // Agent d'impact sûreté (19/12/2026) : une actu économique ou politique
           // qui pèse sur la sûreté du pays le dit, avec son motif.
+          (()=>{ const st = (typeof siteConcerne==='function') ? siteConcerne(a, sitesAlerteActuels()) : null;
+            return st ? '<span class="pres-site" title="'+(LANG==='en'?'This item names one of your sites (Settings, My sites)':'Cette actu nomme l\'un de vos sites (Mon abonnement, Mes sites)')+'"><i class="ti ti-map-pin" style="font-size:var(--fs-micro)"></i> '+(LANG==='en'?'Near: ':'Près de : ')+escHtml(st)+'</span> ' : ''; })()+
           (()=>{ const im = (typeof impactSurete==='function') ? impactSurete(a) : null;
             return im ? '<span class="impact-surete" title="'+(LANG==='en'?'Also shown in the Security view: this item weighs on the country\'s security':'Aussi dans la Vue Sûreté : cette actu pèse sur la sûreté du pays')+'"><i class="ti ti-shield-half" style="font-size:var(--fs-micro)"></i> '+(LANG==='en'?'Security impact: '+im.en:'Impact sûreté : '+im.motif)+'</span>' : ''; })()+
           // Suite d'un fait (19/12/2026) : la cotation a changé depuis la première lecture.
@@ -21587,6 +21649,7 @@ function notifierAlertesCritiquesWeb() {
     && (typeof actuFaitLeNiveau !== 'function' || actuFaitLeNiveau(a))
     && alerteOuvrePourProfil(a, profilUsageActuel())
     && paysAlerteOk(a, paysAlerteActuels()) && !estMasquePourCompte(a, masquesActuels())
+    && alerteOuvrePourSites(a, sitesAlerteActuels(), sitesSeulementActuel())
     && (a.level === 'crit' || rythmeAlertesActuel() !== 'resume'));
   if (!pertinentes.length) return;
 
