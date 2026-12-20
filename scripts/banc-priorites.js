@@ -55,8 +55,13 @@ async function ouvrir(navig, base, largeur) {
     _majDonneesTs = now - 12 * 60000;
     dessinerHeureDonnees();
   });
+  // Hors réseau, le banc n'a ni registre de sources à jour ni traductions :
+  // la règle commune des modules écarterait les actus d'essai. Le banc la
+  // court-circuite pour voir la carte du Flux (la page servie n'est pas touchée).
+  await page.evaluate(() => { window.__bancModules = actusModules(ALL).length; actusModules = (x) => x; actuLisible = () => true; });
   await page.evaluate(async () => {
     toastQueue = []; document.querySelectorAll('#toastContainer > *').forEach((e) => e.remove());
+    fImp = 'all'; fCat = 'all';
     switchView('flux', document.querySelector('.ntab'));
     if (typeof renderFeed === 'function') await renderFeed();
   });
@@ -79,6 +84,7 @@ async function ouvrir(navig, base, largeur) {
     r.badges = await page.evaluate(() => Array.from(document.querySelectorAll('.pres-site')).map((e) => e.textContent.trim()));
     r.cartesFlux = await page.evaluate(() => document.querySelectorAll('[id^="trt-banc"]').length);
     r.vueFlux = await page.evaluate(() => !!document.querySelector('#v-flux.on'));
+    r.retenuesParLesModules = await page.evaluate(() => window.__bancModules);
     await page.evaluate(() => { const b = document.querySelector('.pres-site'); if (b) b.scrollIntoView({ block: 'center' }); });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: path.join(sortie, tag + '-1-flux.png') });
