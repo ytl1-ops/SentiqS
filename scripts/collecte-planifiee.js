@@ -324,6 +324,15 @@ function ecrireResumeActions(md) {
         } catch (e) {
           console.warn('::warning::Second repli des doublons non fait : ' + ((e && e.message) || e));
         }
+        // Heure de première vue (20/12/2026, scripts/lib/premiere-vue.js) :
+        // mesure du délai entre publication et arrivée dans SentiqS.
+        try {
+          const nv = require('./lib/premiere-vue').marquerPremiereVue(fusionnes, existant ? existant.articles : [], Date.now());
+          const d = require('../web/js/noyau.js').delaiCollecte(fusionnes, Date.now());
+          console.log('Première vue notée : ' + nv + ' actu(s) neuve(s)' + (d ? ' ; délai médian publication → SentiqS sur 24 h : ' + d.medianeMin + ' min (' + d.n + ' actus)' : '') + '.');
+        } catch (e) {
+          console.warn('::warning::Première vue non notée : ' + ((e && e.message) || e));
+        }
         const pubFs = await cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch);
         console.log('Cache Firestore publié : ' + pubFs.nbArticles + ' articles, ' + pubFs.parts
           + ' morceau(x), ' + Math.round(pubFs.octets / 1024) + ' Ko (emplacement ' + pubFs.emplacement + ').');

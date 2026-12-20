@@ -1499,6 +1499,29 @@ function messagesPush(alertes, langue) {
   return out;
 }
 
+// ── Délai de collecte (20/12/2026, audit face aux grands outils) ───────────
+// Délai médian entre la publication d'une actu et sa première vue par
+// SentiqS (champ `vu`, noté par le job : scripts/lib/premiere-vue.js), sur
+// les 24 dernières heures. Une date de publication dans le futur (fuseau mal
+// déclaré par le média) compte pour zéro ; un écart de plus de 24 h (date
+// erronée, ancien article republié) est écarté. null sous 10 actus : un
+// chiffre sur trois actus ne dit rien.
+function delaiCollecte(articles, maintenantMs) {
+  const now = maintenantMs || Date.now();
+  const ecarts = [];
+  (articles || []).forEach((a) => {
+    if (!a || typeof a.vu !== 'number' || !a.pubDate) return;
+    if (now - a.vu > 24 * 3600 * 1000) return;
+    const e = a.vu - a.pubDate;
+    if (e > 24 * 3600 * 1000) return;
+    ecarts.push(Math.max(0, e));
+  });
+  if (ecarts.length < 10) return null;
+  ecarts.sort((x, y) => x - y);
+  const m = ecarts.length % 2 ? ecarts[(ecarts.length - 1) / 2] : (ecarts[ecarts.length / 2 - 1] + ecarts[ecarts.length / 2]) / 2;
+  return { medianeMin: Math.round(m / 60000), n: ecarts.length };
+}
+
 // ── Exposition ─────────────────────────────────────────────────────────────
 // Navigateur : les noms deviennent globaux, exactement comme lorsqu'ils
 // etaient declares dans le script inline. Node : export CommonJS pour les
@@ -1580,7 +1603,7 @@ const API = {
   paysAlerteOk, estMasquePourCompte, RYTHMES_ALERTE, rythmeAlertes,
   IMPACT_SURETE_REGLES, impactSurete,
   SITES_MAX, normaliserLieu, sitesDuCompte, siteConcerne, alerteOuvrePourSites,
-  alertesPushPourCompte, accesAlertesPush, messagesPush,
+  alertesPushPourCompte, accesAlertesPush, messagesPush, delaiCollecte,
   MAX_LIVE_EVENTS_PAR_PAYS,
 };
 

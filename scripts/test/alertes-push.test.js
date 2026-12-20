@@ -137,3 +137,19 @@ test('Page et service worker branchés', () => {
   assert.ok(fb.INTEGRITE_SDK['firebase-messaging-compat.js'], 'module de notifications sous empreinte SRI');
   assert.strictEqual(typeof fb.chargerMessagerie, 'function');
 });
+
+test('Délai de collecte : médiane sur 24 h, première vue gardée', () => {
+  const { marquerPremiereVue } = require('../lib/premiere-vue.js');
+  const existants = [{ id: 'ancien' }, { id: 'deja', vu: MAINTENANT - 2 * H }];
+  const arts = [{ id: 'ancien' }, { id: 'deja' }, { id: 'neuf' }];
+  assert.strictEqual(marquerPremiereVue(arts, existants, MAINTENANT), 1);
+  assert.strictEqual(arts[0].vu, undefined, 'arrivé avant la mesure : heure inconnue');
+  assert.strictEqual(arts[1].vu, MAINTENANT - 2 * H, 'première heure gardée');
+  assert.strictEqual(arts[2].vu, MAINTENANT);
+  const mk = (n, ecartMin) => Array.from({ length: n }, (_, i) => ({ id: 'x' + i, vu: MAINTENANT - H, pubDate: MAINTENANT - H - ecartMin * 60000 }));
+  assert.strictEqual(noyau.delaiCollecte(mk(9, 30), MAINTENANT), null, 'moins de 10 actus : rien');
+  assert.deepStrictEqual(noyau.delaiCollecte(mk(10, 30).concat(mk(1, 90)), MAINTENANT), { medianeMin: 30, n: 11 });
+  const futur = mk(10, -20);
+  assert.strictEqual(noyau.delaiCollecte(futur, MAINTENANT).medianeMin, 0, 'date dans le futur : zéro');
+  assert.strictEqual(noyau.delaiCollecte(mk(10, 30 * 60), MAINTENANT), null, 'écart de plus de 24 h écarté');
+});

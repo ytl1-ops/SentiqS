@@ -21949,8 +21949,15 @@ function dessinerHeureDonnees() {
   const fl = document.getElementById('majDonneesFlux');
   if (fl) {
     const en = LANG === 'en';
-    fl.textContent = min < 1 ? (en ? 'News updated just now (' + jour + heure + ')' : 'Actus mises à jour à l\'instant (' + jour + heure + ')')
-      : (en ? 'News updated ' + age + ' ago (' + jour + heure + ')' : 'Actus mises à jour il y a ' + age + ' (' + jour + heure + ')');
+    // Délai médian publication → SentiqS sur 24 h (20/12/2026, audit face aux
+    // grands outils : la vitesse se mesure et se dit, noyau.delaiCollecte).
+    const dl = (typeof delaiCollecte === 'function') ? delaiCollecte(typeof ALL !== 'undefined' ? ALL : [], Date.now()) : null;
+    const delai = dl ? (en ? ' · median delay from publication to SentiqS: ' : ' · délai médian entre publication et SentiqS : ')
+      + (dl.medianeMin < 60 ? dl.medianeMin + ' min' : Math.floor(dl.medianeMin / 60) + ' h ' + String(dl.medianeMin % 60).padStart(2, '0')) : '';
+    fl.textContent = (min < 1 ? (en ? 'News updated just now (' + jour + heure + ')' : 'Actus mises à jour à l\'instant (' + jour + heure + ')')
+      : (en ? 'News updated ' + age + ' ago (' + jour + heure + ')' : 'Actus mises à jour il y a ' + age + ' (' + jour + heure + ')')) + delai;
+    fl.title = dl ? (en ? 'Median over the last 24 hours, ' + dl.n + ' news items: time between the media\'s publication and SentiqS first seeing it.'
+      : 'Médiane sur les dernières 24 h, ' + dl.n + ' actus : temps entre la publication par le média et la première vue par SentiqS.') : '';
     fl.hidden = false;
     fl.classList.toggle('vieux', min > 120);
   }
