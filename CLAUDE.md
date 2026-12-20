@@ -6492,7 +6492,7 @@ partagée). Ce qui a été fait ce jour :
   phrase « ni Google Actualités ni données ACLED ». Traduction dans
   `dico-site-en.js`.
 
-Point ouvert, à trancher par YORO : `sourcesVisibles()` masque par défaut
+**Tranché le 20/12/2026 par YORO (« CGU et nom du média ») : nom et lien visibles pour tous, mis en ligne avec les CGU.** Point d'origine : `sourcesVisibles()` masquait par défaut
 nom et lien du média chez tout compte non admin (écran et documents). Le
 client lit alors titre et extrait sans attribution, ce qui affaiblit la
 courte citation et contredit le crédit qu'AllAfrica demande. Le changer
@@ -6627,3 +6627,32 @@ Tests : `alertes-push.test.js` ; règles : `verifier-regles-firestore.js`
 (alertes_push). Ce qui reste au propriétaire : sources sous licence (autre
 chantier), Play Store, clients pilotes, relève plus rapide hors de GitHub
 (compte d'un service planifié).
+
+## CGU : annuaire de liens et retrait à la demande — 20/12/2026
+
+Demande de YORO (conseil d'une autre IA collé dans le fil) : décrire SentiqS
+comme un annuaire de liens et prévoir un retrait rapide. CGU en vigueur au
+20/12/2026 : article 5 complété (annuaire de liens, informations gardées
+telles que le flux les donne, robots.txt), nouvel article 6 « Retrait à la
+demande d'un éditeur » (formulaire `#contact=retrait_source`, preuve qu'il
+parle au nom du média, trois jours ouvrés, confirmation par e-mail,
+corrections, retour possible), articles suivants renumérotés 7 à 12.
+Mentions légales : phrase « annuaire de liens » et renvoi à l'article 6.
+Traductions dans `dico-site-en.js`. Test : `cgu-retrait.test.js`.
+
+AllAfrica **n'est pas retiré** : mesure du registre (seuil 70) — sans lui,
+AO ER GQ GW KM SC ST n'ont plus aucune source capable d'alerter et 33 autres
+pays n'en gardent qu'une. Les flux natifs de ces sept pays sont en portugais
+ou en espagnol (que `classify()` ne lit pas) ou sans flux vivant (voir
+« Source unique : de 21 à 6 pays », 19/11/2026). AllAfrica publie lui-même
+ses flux sous conditions écrites (titres avec crédit et lien). Décision
+laissée à YORO.
+### Nom et lien du média visibles pour tous — 19/12/2026
+
+YORO : « Nom de média, décide à ma place ». `sourcesVisibles()` rend `true`
+pour tout compte : une courte citation doit nommer sa source, AllAfrica exige
+crédit et lien, et les mentions légales le promettent. Le droit `f_sources`
+quitte le tableau des droits ; le bloc « Masquage des sources » l'explique.
+Effet voulu sur les rapports : nom du média et lien y figurent pour les
+clients (ils n'y figuraient que pour l'administrateur). Test :
+`sources-visibles.test.js`.
