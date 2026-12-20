@@ -1,0 +1,58 @@
+[
+ {
+  "largeur": 390,
+  "ligneDelai": "Actus mises à jour il y a 12 min (00:05) · délai médian entre publication et SentiqS : 36 min",
+  "badges": [
+   "Près de : Yopougon",
+   "Près de : Bouaké",
+   "Près de : San-Pédro"
+  ],
+  "cartesFlux": 12,
+  "vueFlux": true,
+  "retenuesParLesModules": 0,
+  "filtre": [
+   "banc0",
+   "banc1",
+   "banc5"
+  ],
+  "carte": "ALERTE Côte d'Ivoire 23:12 ✕ Barrage routier sur l'axe Abidjan-Bouaké Près de : Bouaké · KOACI Probable Voir ›",
+  "ligneReglage": "MES SITES Yopougon, Bouaké, San-Pédro · alertes près d'eux seulement Villes, sites ou axes : une actu qui les nomme porte « Près de » Choisir",
+  "fenetre": {
+   "liste": "Yopougon\nBouaké\nSan-Pédro",
+   "seulement": true
+  },
+  "apresEnregistrement": [
+   "Yopougon",
+   "Plateau"
+  ],
+  "erreurs": []
+ },
+ {
+  "largeur": 1440,
+  "ligneDelai": "Actus mises à jour il y a 12 min (00:05) · délai médian entre publication et SentiqS : 36 min",
+  "badges": [
+   "Près de : Yopougon",
+   "Près de : Bouaké",
+   "Près de : San-Pédro"
+  ],
+  "cartesFlux": 12,
+  "vueFlux": true,
+  "retenuesParLesModules": 0,
+  "filtre": [
+   "banc0",
+   "banc1",
+   "banc5"
+  ],
+  "carte": "ALERTE Côte d'Ivoire 23:12 ✕ Barrage routier sur l'axe Abidjan-Bouaké Près de : Bouaké · KOACI Probable Voir ›",
+  "ligneReglage": "MES SITES Yopougon, Bouaké, San-Pédro · alertes près d'eux seulement Villes, sites ou axes : une actu qui les nomme porte « Près de » Choisir",
+  "fenetre": {
+   "liste": "Yopougon\nBouaké\nSan-Pédro",
+   "seulement": true
+  },
+  "apresEnregistrement": [
+   "Yopougon",
+   "Plateau"
+  ],
+  "erreurs": []
+ }
+]
