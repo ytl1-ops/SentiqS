@@ -245,8 +245,27 @@ const FAITS_PAR_PAGE = 2;
 // lit dix, les plus graves d'abord (l'ordre vient de faits-grsci.js).
 const MAX_FAITS_RUBRIQUE = 10;
 
+// LA RUBRIQUE SUIT LE FAIT, PAS SEULEMENT LA CATÉGORIE (21/12/2026). Captures
+// de YORO sur la Présentation 1 de novembre : « À Abengourou, deux marchés
+// touchés par des incendies », « Lutte contre l'orpaillage illégal : un
+// détachement de la BSSI », « Mariages précoces et forcés : l'ONU alerte »
+// étaient rangés sous « I - POLITIQUE » parce que le titre citait un maire,
+// un ministère ou l'ONU. La famille d'événement reconnue dans le titre
+// (js/reperes-surete.js, la même que l'analyse sous chaque fait) décide
+// quand elle est claire ; la catégorie du flux ne sert qu'à défaut.
+const FAMILLES_SECURITE = ['attaque', 'enlevement', 'coup', 'criminalite', 'trafic', 'homicide', 'accident', 'drame', 'animal'];
+const FAMILLES_SOCIAL = ['manifestation', 'naturel', 'frontiere', 'societe'];
+const OPERATION_SECURITE_RE = /\b(orpaillage illegal|orpailleurs? clandestins?|bssi|gendarmerie|police nationale|policiers?|forces de defense|fds|forces de l.ordre|militaires?|armee|patrouilles?|securisation|operation de securite|demantel\w*|saisie|interpell\w*)\b/;
 function rubriqueDe(fait) {
   const cat = fait.cat || null;
+  let fam = null;
+  try { fam = redaction.enjeuxSurete({ titre: fait.titre, titreFr: fait.titreFr, cat }).cle; } catch (e) { fam = null; }
+  if (FAMILLES_SECURITE.includes(fam)) return 'securite';
+  // Une manifestation politique (« contre un 4e mandat ») reste en Politique.
+  if (fam === 'manifestation' && cat === 'politique') return 'politique';
+  if (FAMILLES_SOCIAL.includes(fam)) return 'humanitaire';
+  if (fam === 'politique') return 'politique';
+  if (fam === 'contexte' && OPERATION_SECURITE_RE.test(String([fait.titreFr, fait.titre].filter(Boolean).join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())) return 'securite';
   return (RUBRIQUES.find((r) => r.cats.includes(cat)) || RUBRIQUES[3]).cle;
 }
 

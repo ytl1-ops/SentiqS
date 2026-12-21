@@ -7693,7 +7693,9 @@ function semerTraductionsArticles(arts) {
     ['fr', 'en'].forEach(c => {
       const t = a.tr[c];
       if (!t || typeof t !== 'object') return;
-      if (a.title && typeof t.t === 'string' && t.t) TR_CACHE[c + ':' + a.title] = t.t;
+      // Une traduction française restée à moitié anglaise n'est pas gardée
+      // (21/12/2026, voir traductionInachevee dans le noyau).
+      if (a.title && typeof t.t === 'string' && t.t && !(c === 'fr' && traductionInachevee(t.t, 'fr'))) TR_CACHE[c + ':' + a.title] = t.t;
       if (a.analysis && typeof t.s === 'string' && t.s) TR_CACHE[c + ':' + a.analysis] = t.s;
     });
   });
@@ -7719,6 +7721,7 @@ function actuLisible(a) {
   if (traductionTable(t) !== null) return true;
   const c = TR_CACHE[k];
   if (c === undefined) { _trPlanifier(t); return false; }
+  if (LANG === 'fr' && c !== t && traductionInachevee(c, 'fr')) return false;
   return c !== t || TR_DEJA_BON.has(k);
 }
 function nbActusMasqueesLangue(arts) {
@@ -8172,7 +8175,7 @@ function faitsMoisPays(cy, depuisMs) {
     // capitale par défaut, qui serait une localisation inventée), et l'image
     // ou la vidéo publiées par la source. Rien n'est rédigé ici.
     resume: resumeFaitMois(a),
-    ville: (() => { const g = detectGeo(cy, (a.title || '') + ' ' + (a.analysis || '')); return g && !g.estime ? g.ville : null; })(),
+    ville: (() => { const g = detectGeo(cy, (a.title || '') + ' ' + (a.analysis || ''), a.title || ''); return g && !g.estime ? g.ville : null; })(),
     img: mediaActu(a).img || null,
     video: mediaActu(a).video ? lienVideoActu(a) : null,
     // Traductions déjà faites par le job de traduction du cache (a.tr,
@@ -8363,8 +8366,9 @@ function L(texte) {
   // « Traduction en cours », et la traduction part en arriere-plan ; echec
   // de tous les moteurs : la mention, jamais le texte source.
   if (texteEtranger(texte)) {
-    if (cached !== undefined && cached !== texte) return _trTexteAffichable(cached);
+    if (cached !== undefined && cached !== texte && !(LANG === 'fr' && traductionInachevee(cached, 'fr'))) return _trTexteAffichable(cached);
     if (cached === texte && TR_DEJA_BON.has(cacheKey)) return texteAff;
+    if (cached !== undefined && cached !== texte) return secondaire ? '' : texteNonTraduit(texte);
     if (_docEnCours > 0) return secondaire ? '' : texteDocumentNonTraduit(texteAff);
     // À l'écran aussi (19/12/2026) : un chapô pas encore traduit n'affiche
     // rien, plutôt qu'une mention « traduction indisponible » sous un titre
@@ -9701,6 +9705,23 @@ function neutraliserFrappeFiguree(t) {
   if (!CONTEXTE_ARME_RE.test(out)) out = out.replace(FRAPPE_FORT, ' ').replace(CONTRE_ATTAQUE_FIGUREE, ' ');
   return out;
 }
+// « Tensions au RHDP dans le Gôh : Yssouf Diabaté attaque, la réaction d'Abel
+// Djohoré » sortait CRITIQUE et la note de risques Côte d'Ivoire en tirait
+// « Nouvelles attaques armées sur les axes » (captures de YORO, 21/12/2026).
+// Entre responsables politiques, « attaque » est une parole. Le verbe est
+// retiré quand le titre parle d'un parti, d'un élu ou d'une querelle et
+// qu'aucun mot d'arme, d'assaillant ou de victime n'y figure : « des hommes
+// armés attaquent le domicile du maire » garde son poids.
+const ACTEURS_POLITIQUES_RE = /\b(?:rhdp|pdci(?:-rda)?|ppa-ci|fpi|mfa|udpci|pastef|apr|parti|partis|opposition|opposants?|deputes?|deputee?s?|senateurs?|ministres?|maires?|candidats?|candidates?|militants?\s+du|cadres?\s+du|tensions?\s+au|au\s+sein\s+d[eu]|querelles?|polemiques?|reaction\s+d|repond|replique|riposte|accuse|contre\s+sa\s+personne)\b/;
+const VIOLENCE_PHYSIQUE_RE = /\b(?:armes?|armee|fama|fardc|soldats?|militaires?|forces|policiers?|gendarm\w*|drones?|hommes?\s+armes?|assaillants?|bandits?|inconnus|individus|loubards?|microbes|gros\s+bras|jeunes|foule|jihadistes?|djihadistes?|terroristes?|rebelles?|machettes?|gourdins?|couteaux?|tirs?|fusillade|balles?|morts?|mortel\w*|tues?|tuee?s?|blesses?|blessee?s?|victimes?|enlev\w*|rapt|otages?|domicile|maison|siege|permanence|meeting|rassemblements?|marches?|bureaux?|vehicule|convoi|cortege|incendi\w*|saccag\w*|vandalis\w*|lapid\w*|agress\w*|molest\w*|bastonn\w*|passe\s+a\s+tabac)\b/;
+// Français seulement : dans la presse anglophone (Nigeria, Ghana), « attack »
+// à côté d'un parti est presque toujours physique (« thugs attack rally »,
+// « Plateau attacks: death toll hits 62 ») — mesuré sur décembre.
+function neutraliserAttaqueVerbale(t) {
+  if (!/\battaqu/.test(t)) return t;
+  if (!ACTEURS_POLITIQUES_RE.test(t) || VIOLENCE_PHYSIQUE_RE.test(t)) return t;
+  return t.replace(/\battaqu\w*/g, ' ');
+}
 
 // SENS_ADMINISTRATIFS : « exécution » d'un budget, d'un arrêt ou d'un
 // chantier, « enlèvement » de marchandises, « fête des morts ». Mesure du
@@ -9744,6 +9765,14 @@ const SENS_ADMINISTRATIFS = [
   // « APC to Atiku: Miami anti-Tinubu campaign an attack on Nigeria's
   // sovereignty » : une attaque verbale contre une institution.
   /\battacks?\s+on\s+(?:\w+'s\s+|the\s+)?(?:sovereignty|democracy|press\s+freedom|constitution|judiciary|integrity|credibility)\b/g,
+  // « Attaque numérique des femmes : WIMSAL signale 133 cas de violence
+  // numérique » (Sierra Leone) sortait CRITIQUE et ouvrait la chronologie du
+  // pays (captures de YORO, 21/12/2026). Une attaque numérique, verbale ou
+  // en justice n'est pas une attaque armée ; la cybercriminalité n'est pas
+  // un thème suivi (20/10/2026).
+  /\battaques?\s+(?:numeriques?|informatiques?|en\s+ligne|verbales?|mediatiques?|personnelles?|en\s+regle|en\s+justice|judiciaires?)\b/g,
+  /\bviolences?\s+numeriques?\b/g,
+  /\b(?:online|verbal|digital)\s+(?:attacks?|abuse|violence)\b/g,
   // Statistiques et débats, pas des faits : « Tabagisme au Sénégal : 4 500
   // morts par an », « appelle à rétablir la peine de mort ».
   /\bmorts?\s+par\s+an\b/g,
@@ -9770,6 +9799,7 @@ function neutraliserExpressions(t) {
   // « mort » (audit du 12/12/2026).
   out = out.replace(/\b(menaces?)\s+de\s+mort\b/g, ' $1 ').replace(/\bdeath\s+threats?\b/g, ' menace ');
   for (const motif of SENS_ADMINISTRATIFS) out = out.replace(motif, ' ');
+  out = neutraliserAttaqueVerbale(out);
   // « Enlèvement des stocks de cacao », « rapt de bétail », « prendre en
   // otage les usagers » : un mot de rapt au sens marchand ou figuré n'est pas
   // une personne enlevée (erreur signalée le 18/12/2026, voir noyau.js).
@@ -10926,7 +10956,7 @@ function estSuiteJudiciaire(tTitre) { const t = tTitre.trim(); return SUITE_JUDI
 // reste VISIBLE — un autocar a vingt-cinq morts doit se voir, plafond
 // ELEVE — mais ne peut plus atteindre CRITIQUE ; le bilan routier
 // periodique, lui, redescend a MODERE.
-const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic)\b/;
+const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka))\b/;
 const BILAN_ROUTIER_RE = /\b(bilan routier|la route tue|morts sur (?:les|la|nos) routes?|tues sur (?:les|la|nos) routes?|road deaths|road toll|securite routiere)\b/;
 // Une attaque contre un vehicule reste une attaque : le plafond ne
 // s'applique jamais si le titre porte du vocabulaire d'agression. Sans
@@ -10964,6 +10994,32 @@ const CEREMONIE_RE = /\b(?:salon|colloque|seminaire|organise\s+un\s+atelier|cele
 // Un sinistre ou un bilan dans le titre l'emporte aussi : « un atelier
 // ravage par un incendie » n'est pas un atelier de formation.
 const SINISTRE_RE = /\b(?:incendie|ravage\w*|explosion|effondrement|noyade|morts?|tues?|blesses?|deces|victimes?|disparus?|fire|killed|dead|injured)\b/;
+// SPORT ET LOISIRS DANS LE TITRE (21/12/2026) : voir classify. Le titre
+// seul décide ; « de concert avec » n'est pas un concert.
+const SPORT_GENERIQUE_RE = /\b(?:football|futsal|basket(?:-?ball)?|hand-?ball|volley(?:-?ball)?|rugby|athletisme|cyclisme|tennis|judo|karate|taekwondo|boxe|natation|lutte traditionnelle|l1|l2|d1|d2|ligue (?:1|2|des champions|pro)|super ligue|premier league|montee en (?:l1|ligue 1|d1)|u1[5-9]|u2[0-3]|talents? de football|football feminin|slfa|fif|fsf|faf|caf)\b/;
+const LOISIRS_RE = /\b(?:concerts?|festivals?|spectacles?|showcases?|humoristes?|chanteu(?:r|se)s?|artistes? (?:musicien|chanteu)\w*|musique|carnaval|gala|miss (?:cote d'ivoire|\w+)|soirees? de gala|fete de la musique)\b/;
+const TROUBLE_LOISIR_RE = /\b(?:bousculade|bousculades|stampede|emeutes?|riots?|violences?|affrontements?|bagarres?|hooligan\w*|interpell\w*|arrest\w*|arretes?|annule\w* pour raisons? de securite|menaces?|threats?|security|securi\w*|alerte|coute la vie|drame|incidents?)\b/;
+function incidentAuSpectacle(tTitre) {
+  return /\b(?:bousculades?|stampede|morts?|tues?|tuee?s?|blesses?|blessee?s?|victimes?|incendie|effondrement|emeutes?|affrontements?|violences?|attaque\w*|fusillade|explosion|killed|dead|injured)\b/.test(String(tTitre || ''));
+}
+function loisirSansIncident(tTitre) {
+  const t = String(tTitre || '').replace(/\bde concert\b/g, ' ');
+  if (AGRESSION_RE.test(t) || SINISTRE_RE.test(t) || TROUBLE_LOISIR_RE.test(t)) return null;
+  if (SPORT_GENERIQUE_RE.test(t)) return 'sport';
+  if (LOISIRS_RE.test(t)) return 'culture';
+  return null;
+}
+// SUJETS DE SOCIÉTÉ (21/12/2026) : « Mariages précoces et forcés : l'ONU
+// alerte sur 650 millions de femmes » sortait ÉLEVÉ en Politique, et la
+// Présentation 1 le rangeait sous « POLITIQUE » avec un repère « climat
+// politique à suivre » (captures de YORO). Un rapport ou un plaidoyer sur
+// les droits des femmes ou des enfants est un fait social : Social, au plus
+// modéré, sauf si le titre décrit une agression précise.
+const SUJET_SOCIETE_RE = /\b(?:mariages? (?:precoces?|forces?|d'enfants|des enfants)|violences? (?:faites aux femmes|basees? sur le genre|de genre|fondees? sur le genre|conjugales|domestiques|numeriques)|excision|mutilations? genitales?|droits (?:des femmes|de l'enfant|des enfants)|egalite (?:des sexes|femmes-hommes|de genre)|travail des enfants|autonomisation des femmes|child marriage|gender-based violence|female genital|women's rights|16 jours d'activisme|numerique des femmes|en ligne contre les femmes|cyberharcelement)\b/;
+function estSujetSociete(tTitre) {
+  return SUJET_SOCIETE_RE.test(tTitre) && !AGRESSION_RE.test(tTitre)
+    && !/\b(?:tues?|tuee?s?|morts?|assassin\w*|meurtr\w*|feminicides?|enlev\w*|viols?|violee?s?|killed|dead|murder\w*|raped?)\b/.test(tTitre);
+}
 function estActiviteInstitutionnelle(tTitre) {
   return !AGRESSION_RE.test(tTitre) && !SINISTRE_RE.test(tTitre)
     && (DON_RE.test(tTitre) || CEREMONIE_RE.test(tTitre));
@@ -11001,7 +11057,7 @@ function motsTouches(texte, lexique) {
 // (économique, humanitaire) ; un média généraliste donne « Faits divers ».
 const CAT_LEX = {
   securite: /\b(?:agress\w*|groupes? armes?|islamist\w*|civils|securite|armee|armees|fama|forces armees|forces de securite|extremis\w*|africom|meurtr\w*|assassin\w*|egorg\w*|homicide\w*|tentative de viol|viols?|violee?s?|agression\w* sexuel\w*|violences? sexuel\w*|interpellations?|interpellee?s?(?! (?:le|la|les|l'|sur)\b)|disparitions? forcees?|brule\w* vi(?:f|ve)s?|fdlr|wazalendo|shebab|al-shabaab|arrestation\w*|arretes?|arretee?s?|mandats? d'arret|cavale|inculp\w*|garde a vue|detention|detenu\w*|prison\w*|ecroue\w*|braqu\w*|cambriol\w*|vols? a main armee|voleurs?|drogues?|antidrogue|stupefiants?|haschich|cannabis|cocaine|chanvre|trafi\w*|contrebande|police|policier\w*|gendarm\w*|commissariat|enquete\w*|enqueteurs?|machette|poignard\w*|couteau|explosifs?|engins explosifs|saisi\w* d'armes|douane\w* saisi\w*|armee de l'air|forces? de defense|defense nationale|militaires?|soldats?|terroris\w*|djihad\w*|jihad\w*|jnim|eigs|boko haram|bandits?|banditisme|criminalite|criminel\w*|crimes?|insecurite|securitaire|surete|securite (?:nationale|interieure|publique)|murder\w*|arrested|arrest|police|robbery|robbers|kidnap\w*|gunmen|bandits|terror\w*|militar\w*|troops|army|drug\w*|traffick\w*|smuggl\w*|seiz\w*|prison|jail\w*|stabbed|rape\w*|assassinat)\b/g,
-  politique: /\b(?:presidente?s?|presidentiel\w*|chef de l'etat|premier ministre|ministres?|gouvernement\w*|partis?|opposition|opposants?|militants|meeting|deputes?|assemblee nationale|senat\w*|senateurs?|parlement\w*|decrets?|conseil des ministres|diplomat\w*|ambassad\w*|ambassadeurs?|cooperation|visite officielle|audience|accueilli\w*|recu par|recoit|sommet|nations unies|onu|union africaine|cedeao|ecowas|aes|confederation|elections?|electora\w*|scrutin|vote|referendum|motion de censure|responsabilite du gouvernement|constitution\w*|pouvoir|regime|junte|transition|souverainete|condoleances|commandeur|ordre national|decore\w*|haute autorite|harc|maire|mairie|municipal\w*|prefet|gouverneur|tribune|opinion|politique\w*|president|minister|government|parliament|senate|election\w*|opposition|party|diplomat\w*|ambassador|summit|un meeting|sovereignty|manifestation\w*|marche pacifique)\b/g,
+  politique: /\b(?:rhdp|pdci(?:-rda)?|ppa-ci|udpci|slpp|apc|presidente?s?|presidentiel\w*|chef de l'etat|premier ministre|ministres?|gouvernement\w*|partis?|opposition|opposants?|militants|meeting|deputes?|assemblee nationale|senat\w*|senateurs?|parlement\w*|decrets?|conseil des ministres|diplomat\w*|ambassad\w*|ambassadeurs?|cooperation|visite officielle|audience|accueilli\w*|recu par|recoit|sommet|nations unies|onu|union africaine|cedeao|ecowas|aes|confederation|elections?|electora\w*|scrutin|vote|referendum|motion de censure|responsabilite du gouvernement|constitution\w*|pouvoir|regime|junte|transition|souverainete|condoleances|commandeur|ordre national|decore\w*|haute autorite|harc|maire|mairie|municipal\w*|prefet|gouverneur|tribune|opinion|politique\w*|president|minister|government|parliament|senate|election\w*|opposition|party|diplomat\w*|ambassador|summit|un meeting|sovereignty|manifestation\w*|marche pacifique)\b/g,
   humanitaire: /\b(?:sante|sanitaire\w*|hopita\w*|chu|clinique|medec\w*|medic\w*|infirmi\w*|patients?|maladies?|vih|sida|depistage|vaccin\w*|paludisme|cholera|ebola|diphterie|rougeole|meningite|dengue|mpox|polio\w*|epidemi\w*|pandemi\w*|grev\w*|syndica\w*|preavis|migrants?|migrations?|migratoire|emigra\w*|immigra\w*|rapatri\w*|refoul\w*|expulse\w*|refugie\w*|deplacee?s|personnes? deplacee?s?|deplacements? (?:force|massif|de population)\w*|humanitaire\w*|situations? d'urgence|urgence et (?:de )?resilience|urgences? (?:humanitaire|sanitaire|alimentaire)s?|aide d'urgence|inondation\w*|secheresse|cyclone\w*|tempetes? tropicales?|intemperies|fortes houles|climat\w*|cop\d*|environnement\w*|pollution|decharge|dechets|hygiene|assainissement|eau potable|malnutrition|alimentaire|faim|famine|cantines? scolaires?|vbg|violences? basees? sur le genre|violences? faites aux femmes|handicap\w*|pauvrete|health|hospital\w*|disease|outbreak|strike|union\w*|migrants?|refugees?|displaced|flood\w*|drought|climate|humanitarian|hunger|famine)\b/g,
   economique: /\b(?:econom\w*|fmi|banque mondiale|budget\w*|budgetaire|loi de finances|lfr|lfi|finances?|financ\w*|dette\w*|fcfa|f cfa|milliards?|millions de|investiss\w*|banques?|bancaire\w*|mobile money|paiements?|monnaie|billets|bceao|uemoa|croissance|inflation|prix|cherte|commerc\w*|entreprises?|emplois?|chomage|port autonome|exportat\w*|importat\w*|douane\w*|fiscal\w*|impots?|taxes?|agricole\w*|agricult\w*|producteurs?|recolte\w*|riz|cacao|coton|anacarde|semences?|elevage|mines?|minier\w*|petrol\w*|gaz|energie|electricite|marches?|vendeu\w*|bourse|startup|innovation|tarifs?|carburant|penurie|economy|economic|imf|world bank|budget|bank\w*|finance\w*|investment\w*|trade|market\w*|inflation|prices?|mining|oil|gas)\b/g,
   divers: /\b(?:accidents?|collision|circulation|drame routier|carambolage|crash|incendie\w*|flammes|brule\w*|noyade\w*|noye\w*|naufrage\w*|chavir\w*|electrocut\w*|effondrement|eboulement|foudre|fosse septique|retrouvee? morte?|retrouve mort|deces|decede\w*|obseques|funerailles|inhum\w*|piqure\w*|piquee?s?|morsure\w*|scorpions?|serpents?|abeilles|essaim|crocodiles?|hippopotames?|toussaint|noel|tabaski|ramadan|fete\w*|celebration\w*|festival|carnaval|concert|spectacle|defile de mode|semaine de la mode|fashion|podium|miss|baccalaureat|bac|bepc|cepe|examens?|concours|releve de notes|inaugur\w*|ceremonie\w*|anniversaire|memorial|commemorat\w*|mariage|insolite|astuces?|conseils?|voici comment|ce qu'il faut savoir|ce que vous devez savoir|bon a savoir|gestes a adopter|recette|fire|drown\w*|accident\w*|crash|festival|exam\w*|wedding|funeral)\b/g,
@@ -11092,6 +11148,7 @@ function categorieActu(tTitre, tCorps, srcCat) {
     scores.securite += 3 * (motsTouches(tTitre, CK_CRIT).size);
   }
   if (estAttaqueAnimale(tTitre)) return 'divers';
+  if (estSujetSociete(tTitre)) return 'humanitaire';
   // Le corps ne parle que si le titre se tait : il départagerait mal (un
   // compte rendu de remise d'hélicoptères à l'armée cite le président).
   if (!ORDRE_CATEGORIES.some((c) => scores[c] > 0)) {
@@ -11153,7 +11210,16 @@ function classify(txt, src, titre) {
   // force a 'ok' (Stable), categorie dediee, exclue du calcul des scores
   // d'alerte pays (voir getLiveAlertEvents, qui ne reconnait que crit/high/mod).
   if (estContenuSportif(tAcc)) return {lvl: 'ok', cat: 'sport'};
-  if (estContenuCulturel(tAcc)) return {lvl: 'ok', cat: 'culture'};
+  // Sauf un incident nommé dans le titre (21/12/2026) : « Bousculade au
+  // concert de … : trois morts » n'est pas un fait culturel.
+  if (estContenuCulturel(tAcc) && !incidentAuSpectacle((typeof titre === 'string' && titre) ? normaliserAccents(titre.toLowerCase()) : tAcc)) return {lvl: 'ok', cat: 'culture'};
+  // Sport et loisirs nommés seulement dans le titre (« Football L2 / L'Africa
+  // cale à Yakro », « Concert Tiakola à Abidjan : … fiasco », « Festival Bonne
+  // Année ») : ils remplissaient la veille régionale de la fiche pays
+  // (captures de YORO, 21/12/2026). Jamais quand le titre porte un sinistre,
+  // une agression ou des troubles : une bousculade au stade reste un fait.
+  { const loisir = loisirSansIncident((typeof titre === 'string' && titre) ? normaliserAccents(titre.toLowerCase()) : tAcc);
+    if (loisir) return {lvl: 'ok', cat: loisir}; }
 
   // Neutralisation des locutions figees ("coup de cœur", "siège social",
   // "explosion des prix", "larme"...) : ces expressions du francais courant
@@ -11233,6 +11299,7 @@ function classify(txt, src, titre) {
   if (lvl !== 'ok' && estBilanRoutier(tTitre)) lvl = 'mod';
   if (lvl === 'crit' && estNonEvenement(tTitre)) lvl = 'mod';
   if ((lvl === 'crit' || lvl === 'high') && estActiviteInstitutionnelle(tTitre)) lvl = 'mod';
+  if ((lvl === 'crit' || lvl === 'high') && estSujetSociete(tTitre)) lvl = 'mod';
   // `plafond` nomme la règle qui a abaissé le niveau : le rejeu sur un cumul
   // déjà versé (scripts/reclasser-cumul.js) n'applique au niveau que ces
   // règles-là, jamais l'écart dû à un chapô plus court que l'article.
@@ -11413,8 +11480,10 @@ function dedupliquerArticles(arts) {
         // source ne corrobore rien.
         const memeSource = a.primary === b.primary;
         if (memeSource) {
-          const tA = titreNormalise(a.title || '');
-          if (!((a.url && a.url === b.url) || (tA && tA === titreNormalise(b.title || '')))) continue;
+          // Titre presque identique aussi (21/12/2026) : « Concert Tiakola à
+          // Abidjan : … à viré au fiasco » et « Tiakola à Abidjan : … a viré
+          // au fiasco », même média, deux adresses (republicationMemeSource).
+          if (!((a.url && a.url === b.url) || republicationMemeSource(a, b))) continue;
         } else if (!articlesSontDoublonsLus(a, b) && !doublonParTrace(a, b)) continue;
         // Fusion : on garde la version la plus GRAVE, puis celle de la source
         // la mieux notée, et l'on unit les listes de sources/corroboration des
@@ -11752,6 +11821,23 @@ function actusModules(arts) {
 // documents à la demande, ne lit pas cette règle : les rapports ne changent pas.
 function actusAffichables(arts) {
   return (arts || []).filter(actuLisible);
+}
+// HORS SUJET SÛRETÉ (21/12/2026). Captures de YORO, fiche Côte d'Ivoire :
+// « Football L2 / L'Africa cale à Yakro », deux fois le concert Tiakola,
+// « Le Festival Bonne Année revient », « Le Conseil régional du Cavally
+// affiche un taux de réalisation de 92 % » remplissaient la veille régionale
+// et les dernières actus d'un outil de sûreté. Sport, loisirs et bilans
+// d'activité d'une institution ne s'y listent plus, sauf si le fait a un
+// niveau au-dessus du normal (une bousculade au stade reste un fait). Ils
+// restent dans le Flux et dans les comptes.
+const BILAN_INSTITUTIONNEL_RE = /\b(?:taux de realisation|taux d'execution|bilan (?:de|des) (?:ses|son|leurs?) (?:activites|engagements|mandat|actions)|rentree (?:solennelle|des cours)|resultats? (?:du|des|de l') (?:bac|bepc|cepe|wassce|wasce|examen\w*)|lot de resultats)\b/;
+function horsSujetSurete(a) {
+  if (!a) return true;
+  if (a.cat === 'sport' || a.cat === 'culture' || a.cat === 'people') return true;
+  if (a.level && a.level !== 'ok') return false;
+  const t = normaliserAccents(String(a.title || '').toLowerCase());
+  if (loisirSansIncident(t)) return true;
+  return BILAN_INSTITUTIONNEL_RE.test(t) && !SINISTRE_RE.test(t) && !AGRESSION_RE.test(t);
 }
 
 function antiHalluFilter(arts, maxAgeMs) {
@@ -12294,8 +12380,31 @@ function fmtSurvenance(article) {
     return { texte: LANG === 'en' ? 'Unknown' : 'Inconnue', ts: surv.ts, ancien:true, estimee:true, inconnue:true };
   }
   const ancien = (Date.now() - surv.ts) >= FENETRE_ACTUALITE_MS;
-  const suffixe = surv.label ? ' (' + libelleSurvenanceR(surv.label) + ')' : '';
-  return { texte: fmtFull(surv.ts) + suffixe, ts: surv.ts, ancien, estimee: surv.estimee, inconnue:false };
+  // Jour seul quand la date vient du texte (21/12/2026) : « dans la soirée du
+  // samedi 19 décembre » s'affichait « sam. 19 décembre à 12:00 UTC » — une
+  // heure inventée (midi par défaut). L'heure n'est donnée que si le texte
+  // ne dit rien (heure de publication), le moment de la journée s'il le dit.
+  if (surv.label) {
+    const explicite = /^\d/.test(surv.label);
+    const moment = momentDuJour(((article && article.title) || '') + ' ' + ((article && article.analysis) || ''));
+    const suffixe = explicite ? '' : ' (' + libelleSurvenanceR(surv.label) + ')';
+    return { texte: fmtJourSeul(surv.ts) + (moment ? ', ' + moment : '') + suffixe, ts: surv.ts, ancien, estimee: surv.estimee, inconnue:false, jourSeul: true };
+  }
+  return { texte: fmtFull(surv.ts), ts: surv.ts, ancien, estimee: surv.estimee, inconnue:false };
+}
+function fmtJourSeul(ts) {
+  if (!ts) return '—';
+  return new Date(ts).toLocaleDateString(localeRapport(), { weekday:'short', day:'numeric', month:'long', year:'numeric' });
+}
+// Le moment de la journée que le texte donne lui-même, sinon rien.
+function momentDuJour(texte) {
+  const t = normaliserAccents(String(texte || '').toLowerCase());
+  const en = LANG === 'en';
+  if (/\b(?:dans la|en|en fin de|en debut de|tard dans la) soiree\b|\b(?:ce|hier|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) soir\b|\bin the evening\b/.test(t)) return en ? 'in the evening' : 'dans la soirée';
+  if (/\bdans la nuit\b|\bnuit du\b|\bcette nuit\b|\bat night\b|\bovernight\b/.test(t)) return en ? 'during the night' : 'dans la nuit';
+  if (/\bdans l'apres-midi\b|\bcet apres-midi\b|\bin the afternoon\b/.test(t)) return en ? 'in the afternoon' : "dans l'après-midi";
+  if (/\b(?:dans la|en) matinee\b|\b(?:ce|hier|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) matin\b|\bin the morning\b/.test(t)) return en ? 'in the morning' : 'dans la matinée';
+  return '';
 }
 
 // ── Extraction des médias d'un item RSS (enclosure, media:content, img dans desc)
@@ -12667,7 +12776,8 @@ function ficheSynthese(a) {
     + (voir && a.primary ? ' — ' + srcName(a.primary) : '');
   const lignes = [
     [en ? 'Country' : 'Pays', pa.nom + (nivPays ? (en ? ' (country level: ' : ' (niveau pays : ') + nivPays + ')' : '')],
-    [en ? 'Place' : 'Lieu de survenance', pa.ville || (en ? 'Not specified' : 'Non précisé')],
+    // Une capitale posée par défaut n'est pas un lieu de survenance (21/12/2026).
+    [en ? 'Place' : 'Lieu de survenance', (pa.ville && !pa.villeEstimee) ? pa.ville : (en ? 'Not specified in the article' : 'Non précisé dans l\'article')],
     [en ? 'Date of the event' : 'Date de survenance', surv.inconnue ? (en ? 'Unknown — to be verified' : 'Inconnue — à vérifier') : surv.texte],
     [en ? 'Level of the item' : 'Niveau du fait', libelleNiveauPartage(a.level)],
     [en ? 'Fact' : 'Fait', String(L(a.title) || '').replace(/\s+/g, ' ').trim()],
@@ -15975,23 +16085,33 @@ const VILLES_COMMUNES = {
   }
 };
 
-// Detecte la ville et, si possible, la commune mentionnees dans un texte
-function detectGeo(cy, text) {
+// Detecte la ville et, si possible, la commune mentionnees dans un texte.
+// Mot entier depuis le 21/12/2026 (nomPresentDans, noyau) : « Sanhouman »
+// donnait « Man », « Kayanza » donnait « Kaya » (captures de YORO). Le titre
+// passe avant le chapô ; à défaut de ville connue, le lieu que le titre
+// nomme lui-même (lieuDuTitre : « Touba : … », « … morts à Sanhouman »).
+function detectGeo(cy, text, titre) {
   const villes = VILLES_COMMUNES[cy];
-  if (villes && text) {
-    const lower = text.toLowerCase();
+  const t0 = (typeof titre === 'string' && titre) ? titre : '';
+  const chercher = (txt) => {
+    if (!villes || !txt) return null;
     for (const ville in villes) {
-      if (lower.includes(ville.toLowerCase())) {
+      if (nomPresentDans(ville, txt)) {
         const communes = villes[ville];
         for (const commune of communes) {
-          if (lower.includes(commune.toLowerCase())) {
-            return { ville, commune, estime: false };
-          }
+          if (nomPresentDans(commune, txt)) return { ville, commune, estime: false };
         }
         return { ville, commune: null, estime: false };
       }
     }
-  }
+    return null;
+  };
+  const parTitre = chercher(t0);
+  if (parTitre) return parTitre;
+  const duTitre = typeof lieuDuTitre === 'function' ? lieuDuTitre(t0 || String(text || '').slice(0, 220)) : '';
+  if (duTitre) return { ville: duTitre, commune: null, estime: false, duTexte: true };
+  const parTexte = chercher(text);
+  if (parTexte) return parTexte;
   // Aucune ville detectee dans le texte : localisation par defaut sur la capitale
   const capitale = (PAYS_INFO[cy] || {}).capital;
   if (capitale) return { ville: capitale, commune: null, estime: true };
@@ -17831,7 +17951,10 @@ async function renderFeed() {
           // memes seuils rc()), visualisee en plus d'etre ecrite en toutes
           // lettres — rien n'est invente, voir CSS .score-bar.
           (typeof a.score === 'number' ? '<span class="score-bar" title="Fiabilite '+a.score+'%"><span class="score-bar-fill" style="width:'+a.score+'%;background:var(--'+({rh:'g',rm:'a',rl:'r'}[rc(a.score)])+')"></span></span>'+
-          '<span class="rtg '+rc(a.score)+'">'+a.score+'%</span>' : '')+
+          // Deux pourcentages côte à côte sans nom (captures de YORO, 21/12/2026) :
+          // « Non vérifié · 57 % » est le score de confiance du FAIT, celui-ci
+          // la fiabilité de la SOURCE. Il porte désormais son nom.
+          '<span class="rtg '+rc(a.score)+'" title="'+(LANG==='en'?'Reliability of the source, not of this item':'Fiabilité de la source, pas du fait')+'">'+(LANG==='en'?'Source reliability ':'Fiabilité source ')+a.score+' %</span>' : '')+
           (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+(a.crosses?.length||1)+(LANG==='en'?' sources':' sources')+'</span>':
                       '<span class="utg" title="'+(LANG==='en'?'Reported by one source only':'Rapporté par une seule source')+'">'+(LANG==='en'?'Single source':'Source unique')+'</span>')+
           (typeof badgeValidation==='function' ? badgeValidation(a) : '')+
@@ -17924,7 +18047,7 @@ async function renderFeed() {
 
     artsCe.forEach(a => {
       const text = a.title + ' ' + (a.analysis||'');
-      const { ville, commune, estime } = detectGeo(cyCode, text);
+      const { ville, commune, estime } = detectGeo(cyCode, text, a.title || '');
       a._ville = ville;
       a._communeDetect = commune;
       a._villeEstimee = estime;
@@ -18153,7 +18276,7 @@ async function showDet(id) {
       '<div class="dsrcs"><span style="font-size:var(--fs-micro);font-weight:700;color:var(--gr);text-transform:uppercase;letter-spacing:.05em">Sources :</span>'+srcHtml+'</div>'+
       '<div style="font-size:var(--fs-micro);color:var(--lg);padding:4px 0 0;font-style:italic;">'+
         (lienDirectDispo
-          ? 'Le lien ci-dessus mene directement a la depeche source.'
+          ? 'Le lien ci-dessus mène directement à la dépêche source.'
           : 'Aucun lien direct vers cette depeche precise n\'a ete trouve a la collecte : le lien mene vers la page de recherche ou de categorie du site source.')+
       '</div>'
     : '')+
@@ -19461,7 +19584,7 @@ async function updSynthese() {
       const lc={crit:'slc',high:'slh',mod:'slm',ok:'sli'}[a.level]||'sli';
       const lt={crit:'Critique',high:'Eleve',mod:'Modere',ok:'Stable'}[a.level]||'Info';
       const cc=CYS.find(x=>x.code===a.cy)||{flag:'🌍',name:a.cy};
-      const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''));
+      const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
       const villeTxt=geo.ville?(' · '+geo.ville+(geo.estime?' (estimé)':'')):'';
       // extraitLoyal AVANT escHtml (jamais l'inverse) : trancher un texte
       // deja echappe risquait de couper une entite HTML en deux (« &amp »
@@ -26568,118 +26691,118 @@ const ZONE_TYPE_META = {
 };
 
 const ALERTE_EVENTS = [
- {cy:'BF',date:'29/06/2026 07h00',title:'Rupture acces humanitaire Soum/Seno/Oudalan depuis 72h',level:'rouge',weight:4,src:'AIB · ReliefWeb'},
- {cy:'BF',date:'29/06/2026 06h00',title:'Incidents armes confirmes province Sanmatenga',level:'rouge',weight:4,src:'LeFaso.net · Burkina24'},
- {cy:'BF',date:'28/06/2026 09h15',title:'Attaque signalee convoi logistique axe Kaya-Dori',level:'rouge',weight:3,src:'Faso7 · Infowakat'},
- {cy:'BF',date:'27/06/2026 11h00',title:'Mission humanitaire Soum reportee sine die',level:'marron',weight:2,src:'Wakat Sera · ReliefWeb'},
- {cy:'BF',date:'26/06/2026 14h00',title:'Fermeture marches hebdomadaires Sahel burkinabe',level:'marron',weight:2,src:'Wakat Sera · Burkina24'},
- {cy:'BF',date:'26/06/2026',title:'RUPTURE DIPLOMATIQUE BF-France notifiee le 26/06/2026',level:'rouge',weight:3,src:'France Diplomatie · AllAfrica'},
- {cy:'ML',date:'25/04/2026',title:'Offensive JNIM/FLA Bamako Kati Kidal Gao Sevare Mopti',level:'rouge',weight:4,src:'Africa Center · AFP'},
- {cy:'ML',date:'28/06/2026 11h00',title:'Restrictions acces region Menaka — controles AES',level:'rouge',weight:4,src:'Maliactu · ReliefWeb'},
+ {cy:'BF',date:'29/06/2026 07h00',title:'Rupture accès humanitaire Soum/Seno/Oudalan depuis 72h',level:'rouge',weight:4,src:'AIB · ReliefWeb'},
+ {cy:'BF',date:'29/06/2026 06h00',title:'Incidents armés confirmés province Sanmatenga',level:'rouge',weight:4,src:'LeFaso.net · Burkina24'},
+ {cy:'BF',date:'28/06/2026 09h15',title:'Attaque signalée convoi logistique axe Kaya-Dori',level:'rouge',weight:3,src:'Faso7 · Infowakat'},
+ {cy:'BF',date:'27/06/2026 11h00',title:'Mission humanitaire Soum reportée sine die',level:'marron',weight:2,src:'Wakat Sera · ReliefWeb'},
+ {cy:'BF',date:'26/06/2026 14h00',title:'Fermeture marchés hebdomadaires Sahel burkinabè',level:'marron',weight:2,src:'Wakat Sera · Burkina24'},
+ {cy:'BF',date:'26/06/2026',title:'RUPTURE DIPLOMATIQUE BF-France notifiée le 26/06/2026',level:'rouge',weight:3,src:'France Diplomatie · AllAfrica'},
+ {cy:'ML',date:'25/04/2026',title:'Offensive JNIM/FLA Bamako Kati Kidal Gao Sévaré Mopti',level:'rouge',weight:4,src:'Africa Center · AFP'},
+ {cy:'ML',date:'28/06/2026 11h00',title:'Restrictions accès région Ménaka — contrôles AES',level:'rouge',weight:4,src:'Maliactu · ReliefWeb'},
  {cy:'ML',date:'28/06/2026 14h30',title:'Interruption aide humanitaire trois cercles Tombouctou',level:'rouge',weight:4,src:'Malijet · OCHA'},
- {cy:'ML',date:'27/06/2026',title:'Convoi humanitaire bloque 48h entree de Gao',level:'marron',weight:2,src:'ReliefWeb · Malijet'},
+ {cy:'ML',date:'27/06/2026',title:'Convoi humanitaire bloqué 48h entrée de Gao',level:'marron',weight:2,src:'ReliefWeb · Malijet'},
  {cy:'ML',date:'15/06/2026',title:'ONU : Sahel central dangereux point de basculement',level:'marron',weight:2,src:'OHCHR'},
- {cy:'NE',date:'28/06/2026 10h00',title:'Marches alimentaires sous pression Niamey/Tahoua/Agadez',level:'marron',weight:2,src:'Actuniger · ANP'},
- {cy:'NE',date:'27/06/2026 16h00',title:'Signaux de vigilance region Tillaberi zone tampon Sahel',level:'marron',weight:2,src:'Tamtaminfo · Actuniger'},
- {cy:'NE',date:'28/06/2026',title:'Fermeture bureau OCHA a Diffa — incident securitaire',level:'marron',weight:2,src:'Actuniger'},
- {cy:'NE',date:'Juin 2026',title:'Aeroport Diori Hamani frappe 2e fois par JNIM',level:'rouge',weight:3,src:'AFP · ANP'},
- {cy:'GN',date:'28/06/2026',title:'Tensions sociales persistantes Conakry — cout de la vie',level:'orange',weight:1,src:'Guineenews · Conakrylive'},
- {cy:'GN',date:'28/06/2026',title:'Mouvements Conakry — source unique non confirme',level:'jaune',weight:1,src:'Guineenews'},
- {cy:'GN',date:'Juin 2026',title:'Calendrier electoral CNRD annonce 2026-2027',level:'jaune',weight:1,src:'AGP · Jeune Afrique'},
+ {cy:'NE',date:'28/06/2026 10h00',title:'Marchés alimentaires sous pression Niamey/Tahoua/Agadez',level:'marron',weight:2,src:'Actuniger · ANP'},
+ {cy:'NE',date:'27/06/2026 16h00',title:'Signaux de vigilance région Tillabéri zone tampon Sahel',level:'marron',weight:2,src:'Tamtaminfo · Actuniger'},
+ {cy:'NE',date:'28/06/2026',title:'Fermeture bureau OCHA à Diffa — incident sécuritaire',level:'marron',weight:2,src:'Actuniger'},
+ {cy:'NE',date:'Juin 2026',title:'Aéroport Diori Hamani frappé 2e fois par JNIM',level:'rouge',weight:3,src:'AFP · ANP'},
+ {cy:'GN',date:'28/06/2026',title:'Tensions sociales persistantes Conakry — coût de la vie',level:'orange',weight:1,src:'Guineenews · Conakrylive'},
+ {cy:'GN',date:'28/06/2026',title:'Mouvements Conakry — source unique non confirmé',level:'jaune',weight:1,src:'Guineenews'},
+ {cy:'GN',date:'Juin 2026',title:'Calendrier électoral CNRD annoncé 2026-2027',level:'jaune',weight:1,src:'AGP · Jeune Afrique'},
  // Revue du socle ivoirien du 20/10/2026 (pays pilote, arbitrage de l'editeur :
  // « cadrer avec la realite sans etre alarmiste »). Trois incidents retires :
  // les inondations d'Abidjan du 29/06 (vigilance SODEXAM, route Abidjan-Dabou,
  // bilan ONPC). Episode de saison des pluies, clos, vieux de 113 jours : il
  // portait a lui seul 4 des 5 points du socle et maintenait le pays a l'orange.
  // Reste ce qui fait le risque de surete reel : la pression sur le nord.
- {cy:'CI',date:'29/06/2026 06h00',title:'Renforcement securitaire preventif regions nord Hambol/Poro',level:'jaune',weight:1,src:'KOACI · Linfodrome'},
- {cy:'SN',date:'29/06/2026 10h00',title:'Assemblee nationale : revision Constitution soumise au vote',level:'jaune',weight:1,src:'APS · Apanews'},
- {cy:'SN',date:'28/06/2026',title:'Tension sociale hausse tarifs electricite SENELEC',level:'jaune',weight:1,src:'Seneweb · Pressafrik'},
- {cy:'SN',date:'28/06/2026',title:'Casamance : calme confirme axes routiers',level:'vert',weight:0,src:'APS · Pressafrik'},
- {cy:'NG',date:'27/06/2026',title:'Enlevements Etat Kaduna — ressortissants etrangers potentiels',level:'marron',weight:2,src:'Premium Times · Channels TV'},
- {cy:'NG',date:'27/06/2026',title:'Operations militaires renforcees Etat Zamfara',level:'marron',weight:2,src:'Channels TV · Premium Times'},
+ {cy:'CI',date:'29/06/2026 06h00',title:'Renforcement sécuritaire préventif régions nord Hambol/Poro',level:'jaune',weight:1,src:'KOACI · Linfodrome'},
+ {cy:'SN',date:'29/06/2026 10h00',title:'Assemblée nationale : révision Constitution soumise au vote',level:'jaune',weight:1,src:'APS · Apanews'},
+ {cy:'SN',date:'28/06/2026',title:'Tension sociale hausse tarifs électricité SENELEC',level:'jaune',weight:1,src:'Seneweb · Pressafrik'},
+ {cy:'SN',date:'28/06/2026',title:'Casamance : calme confirmé axes routiers',level:'vert',weight:0,src:'APS · Pressafrik'},
+ {cy:'NG',date:'27/06/2026',title:'Enlèvements État Kaduna — ressortissants étrangers potentiels',level:'marron',weight:2,src:'Premium Times · Channels TV'},
+ {cy:'NG',date:'27/06/2026',title:'Opérations militaires renforcées État Zamfara',level:'marron',weight:2,src:'Channels TV · Premium Times'},
  {cy:'NG',date:'27/06/2026',title:'Crise humanitaire nord-est : bulletin OCHA Borno',level:'marron',weight:2,src:'ReliefWeb · NAN'},
- {cy:'NG',date:'26/06/2026',title:'Lac Tchad : activites groupes armes zone trilaterale',level:'marron',weight:2,src:'APA News'},
- {cy:'GH',date:'28/06/2026',title:'Region nord stable — patrouilles frontalieres renforcees',level:'vert',weight:0,src:'GNA · Graphic Online'},
+ {cy:'NG',date:'26/06/2026',title:'Lac Tchad : activités groupes armés zone trilatérale',level:'marron',weight:2,src:'APA News'},
+ {cy:'GH',date:'28/06/2026',title:'Région nord stable — patrouilles frontalières renforcées',level:'vert',weight:0,src:'GNA · Graphic Online'},
  {cy:'GH',date:'27/06/2026',title:'Manifestations Accra contre hausse carburants',level:'jaune',weight:1,src:'JoyOnline · GhanaWeb'},
- {cy:'GH',date:'27/04/2026',title:'Convoi militaire attaque pres de Bawku — 3 civils tues sur 140 passagers, sept assaillants neutralises',level:'orange',weight:2,src:'Africa Center for Strategic Studies'},
- {cy:'GH',date:'2026',title:'Conflit chefferie Kusasi-Mamprusi a Bawku, couvre-feux recurrents dans le Nord-Est',level:'jaune',weight:1,src:'France Diplomatie'},
- {cy:'BJ',date:'28/06/2026',title:'Zone Parc W : vigilance maintenue zone transfrontaliere',level:'jaune',weight:1,src:'ABP · Beninwebs'},
- {cy:'BJ',date:'28/06/2026',title:'Conseil de securite nationale sur situation nord Benin',level:'jaune',weight:1,src:'ABP · 24h Benin'},
+ {cy:'GH',date:'27/04/2026',title:'Convoi militaire attaqué près de Bawku — 3 civils tués sur 140 passagers, sept assaillants neutralisés',level:'orange',weight:2,src:'Africa Center for Strategic Studies'},
+ {cy:'GH',date:'2026',title:'Conflit chefferie Kusasi-Mamprusi à Bawku, couvre-feux récurrents dans le Nord-Est',level:'jaune',weight:1,src:'France Diplomatie'},
+ {cy:'BJ',date:'28/06/2026',title:'Zone Parc W : vigilance maintenue zone transfrontalière',level:'jaune',weight:1,src:'ABP · Beninwebs'},
+ {cy:'BJ',date:'28/06/2026',title:'Conseil de sécurité nationale sur situation nord Bénin',level:'jaune',weight:1,src:'ABP · 24h Benin'},
  {cy:'TG',date:'27/06/2026',title:'Tensions politiques post-constitutionnelles sous-jacentes',level:'jaune',weight:1,src:'ATOP · Icilome'},
- {cy:'TG',date:'27/06/2026',title:'Extension portuaire Lome — situation logistique normale',level:'vert',weight:0,src:'Togo First'},
- {cy:'MR',date:'27/06/2026',title:'Exercices militaires conjoints region Assaba',level:'jaune',weight:1,src:'AMI · Cridem'},
- {cy:'MR',date:'25/06/2026',title:'Sommet trilateral Mauritanie-Mali-Senegal securite',level:'vert',weight:0,src:'Cridem · APA News'},
- {cy:'LR',date:'30/03/2026',title:'Situation securitaire fragile et instable — manifestations possibles a Monrovia',level:'jaune',weight:1,src:'SPF Affaires etrangeres Belgique'},
- {cy:'LR',date:'10/03/2026',title:'Vigilance recommandee quartiers West Point, Somalia Drive, Red Light a Monrovia',level:'jaune',weight:1,src:'France Diplomatie'},
- {cy:'LR',date:'Fevrier 2026',title:'Absence d echeance electorale en 2026 — perspective politique stable',level:'vert',weight:0,src:'Coface'},
- {cy:'LR',date:'02/01/2026',title:'Liberia elu membre non permanent Conseil de securite ONU (mandat 2026-2027)',level:'vert',weight:0,src:'Africa24 TV · ONU'},
- {cy:'CD',date:'09/05/2026',title:'Frappes de drones Mushaki et massacres signales pres Uvira — accusations mutuelles Kinshasa/AFC-M23',level:'rouge',weight:4,src:'Actualite.cd'},
- {cy:'CD',date:'27/03/2026',title:'Frappe aerienne sur quartier residentiel de Goma tue 3 civils dont une employee Unicef — enquete crime de guerre ouverte en France',level:'rouge',weight:4,src:'Wikipedia · ONU Info'},
- {cy:'CD',date:'Mars 2026',title:'Situation securitaire et politique extremement tendue selon MONUSCO — recours croissant aux drones offensifs et brouillage GPS',level:'rouge',weight:3,src:'ONU Info'},
+ {cy:'TG',date:'27/06/2026',title:'Extension portuaire Lomé — situation logistique normale',level:'vert',weight:0,src:'Togo First'},
+ {cy:'MR',date:'27/06/2026',title:'Exercices militaires conjoints région Assaba',level:'jaune',weight:1,src:'AMI · Cridem'},
+ {cy:'MR',date:'25/06/2026',title:'Sommet trilatéral Mauritanie-Mali-Sénégal sécurité',level:'vert',weight:0,src:'Cridem · APA News'},
+ {cy:'LR',date:'30/03/2026',title:'Situation sécuritaire fragile et instable — manifestations possibles à Monrovia',level:'jaune',weight:1,src:'SPF Affaires etrangeres Belgique'},
+ {cy:'LR',date:'10/03/2026',title:'Vigilance recommandée quartiers West Point, Somalia Drive, Red Light à Monrovia',level:'jaune',weight:1,src:'France Diplomatie'},
+ {cy:'LR',date:'Fevrier 2026',title:'Absence d\'échéance électorale en 2026 — perspective politique stable',level:'vert',weight:0,src:'Coface'},
+ {cy:'LR',date:'02/01/2026',title:'Liberia élu membre non permanent Conseil de sécurité ONU (mandat 2026-2027)',level:'vert',weight:0,src:'Africa24 TV · ONU'},
+ {cy:'CD',date:'09/05/2026',title:'Frappes de drones Mushaki et massacres signalés près Uvira — accusations mutuelles Kinshasa/AFC-M23',level:'rouge',weight:4,src:'Actualite.cd'},
+ {cy:'CD',date:'27/03/2026',title:'Frappe aérienne sur quartier résidentiel de Goma tue 3 civils dont une employée Unicef — enquête crime de guerre ouverte en France',level:'rouge',weight:4,src:'Wikipedia · ONU Info'},
+ {cy:'CD',date:'Mars 2026',title:'Situation sécuritaire et politique extrêmement tendue selon MONUSCO — recours croissant aux drones offensifs et brouillage GPS',level:'rouge',weight:3,src:'ONU Info'},
  {cy:'CD',date:'2026',title:'Reprise attaques ADF dans territoire de Mambasa (Ituri), hors zones habituelles',level:'marron',weight:2,src:'ONU Info'},
- {cy:'CD',date:'2025-2026',title:'Goma et Bukavu sous controle M23/AFC depuis plus d un an, millions de deplaces internes',level:'rouge',weight:3,src:'HRW World Report 2026'},
- {cy:'RW',date:'2026',title:'Sanctions internationales contre l armee rwandaise et hauts commandants pour soutien au M23',level:'marron',weight:2,src:'Vatican News · Afrikarabia'},
+ {cy:'CD',date:'2025-2026',title:'Goma et Bukavu sous contrôle M23/AFC depuis plus d\'un an, millions de déplacés internes',level:'rouge',weight:3,src:'HRW World Report 2026'},
+ {cy:'RW',date:'2026',title:'Sanctions internationales contre l\'armée rwandaise et hauts commandants pour soutien au M23',level:'marron',weight:2,src:'Vatican News · Afrikarabia'},
  {cy:'RW',date:'Mars 2026',title:'Menace de retrait des troupes rwandaises de lutte antiterroriste au Mozambique si financement UE non garanti',level:'jaune',weight:1,src:'Associated Press (14/03/2026)'},
- {cy:'RW',date:'18-19/01/2026',title:'Decouverte de fosses communes attribuees a l AFC-M23 et forces rwandaises pres d Uvira',level:'marron',weight:2,src:'Wikipedia · Human Rights Watch'},
- {cy:'MZ',date:'13/05/2026',title:'Eveques catholiques alertent sur extension de l insecurite au-dela de Cabo Delgado',level:'marron',weight:2,src:'ACI Afrique (14/05/2026)'},
- {cy:'MZ',date:'2025-2026',title:'Plus de 95 000 deplaces depuis janvier 2025, enlevements d enfants par Al-Shabab/EIS',level:'rouge',weight:3,src:'Human Rights Watch World Report 2026'},
- {cy:'MZ',date:'Mai 2026',title:'UE prolonge mission d assistance militaire jusqu a fin 2026, financement troupes rwandaises incertain',level:'jaune',weight:1,src:'EUMAM Mozambique, Conseil de l UE'},
- {cy:'LY',date:'12/05/2026',title:'Combats armes intenses a Tripoli apres assassinat du chef du groupe arme SSA — morts et destructions civiles',level:'rouge',weight:4,src:'Human Rights Watch World Report 2026'},
- {cy:'LY',date:'Juin 2025',title:'Affrontements zone frontaliere Libye-Soudan-Egypte entre milices LAAF et forces soudanaises RSF',level:'rouge',weight:3,src:'Human Rights Watch World Report 2026'},
- {cy:'LY',date:'Avril 2026',title:'Fragmentation institutionnelle persistante, deux gouvernements rivaux (Tripoli/Benghazi), situation economique critique',level:'marron',weight:2,src:'Security Council Report'},
- {cy:'LY',date:'2026',title:'Munitions non explosees menacent civils, justice fragmentee, abus dans centres de detention de migrants',level:'marron',weight:2,src:'Human Rights Watch World Report 2026'},
- {cy:'ET',date:'2026',title:'Ethiopie figure parmi les pays africains reconnaissant historiquement la RASD — tensions diplomatiques avec le Maroc',level:'jaune',weight:1,src:'Yabiladi · The Conversation'},
- {cy:'ET',date:'2026',title:'Selection de l Ethiopie pour accueillir la COP-32 confirmee',level:'vert',weight:0,src:'AllAfrica'},
- {cy:'ZA',date:'2026',title:'Afrique du Sud parmi les pays reconnaissant la RASD — alignement avec l Algerie sur le dossier saharien',level:'jaune',weight:1,src:'Yabiladi'},
- {cy:'ZA',date:'26/06/2026',title:'Afrique du Sud maintenue sur la liste grise GAFI (conformite financiere)',level:'jaune',weight:1,src:'AllAfrica — Revue de presse Afrique francophone'},
- {cy:'MA',date:'31/10/2025',title:'Conseil de securite ONU soutient le plan d autonomie marocain comme base de negociation — tournant majeur',level:'jaune',weight:1,src:'Wikipedia · HRW'},
- {cy:'MA',date:'2020-2026',title:'Conflit arme actif entre Maroc et Front Polisario depuis rupture cessez-le-feu de 2020, droit international humanitaire applicable',level:'marron',weight:2,src:'Human Rights Watch'},
- {cy:'MA',date:'Fevrier 2026',title:'Cycles de negociations Washington/Madrid sous mediation americaine — Maroc, Algerie, Mauritanie, Polisario',level:'jaune',weight:1,src:'Maghreb Online'},
- {cy:'MA',date:'2026',title:'173 000 refugies sahraouis dans les camps de Tindouf (Algerie), situation humanitaire prolongee',level:'jaune',weight:1,src:'Human Rights Watch'},
- {cy:'SD',date:'Fevrier 2026',title:'Mille jours de guerre brutale — pres de 30 millions de personnes en detresse humanitaire',level:'rouge',weight:4,src:'ONU Geneve'},
- {cy:'SD',date:'2026',title:'24,6 millions de personnes en faim aigue, 2 millions au bord de la famine selon le PAM',level:'rouge',weight:4,src:'Human Rights Watch World Report 2026'},
- {cy:'SD',date:'Octobre 2025',title:'Chute d El Fasher (Darfour-Nord) apres 500 jours de siege — executions ciblees et viols de masse signales',level:'rouge',weight:4,src:'ONU Geneve · MSF'},
- {cy:'SD',date:'05/06/2026',title:'Attaque FSR sur village de Wad Al-Noora (Etat de Gezira) — plus de 100 morts, 35 enfants tues selon Unicef',level:'rouge',weight:3,src:'ONU Info'},
- {cy:'SD',date:'Jan-Mars 2026',title:'Plus de 500 civils tues par frappes de drones, principalement au Kordofan',level:'rouge',weight:3,src:'ONU Info'},
- {cy:'SS',date:'2026',title:'30 000 personnes fuient les violences a Lankien et Pieri (Etat de Jonglei), au moins 58 morts en 4 semaines',level:'rouge',weight:4,src:'Medecins Sans Frontieres'},
- {cy:'SS',date:'2026',title:'Pays au bord de la guerre civile selon ONU Geneve, acces humanitaire bloque par les autorites',level:'rouge',weight:3,src:'ONU Geneve · MSF'},
- {cy:'SS',date:'Janvier 2026',title:'Sept soldats tchadiens tues lors d un affrontement avec des elements FSR en zone frontaliere',level:'marron',weight:2,src:'ONU Geneve'},
- {cy:'CF',date:'2026',title:'Conflit arme actif dans la majeure partie du territoire, enlevements et crise humanitaire extreme',level:'rouge',weight:4,src:'Avertissement de voyage RCA 2026'},
- {cy:'CF',date:'05/01/2026',title:'Reelection contestee du president Touadera (76% des voix) — opposition denonce une mascarade electorale',level:'marron',weight:2,src:'COI Focus RCA'},
- {cy:'CF',date:'2025',title:'Groupes armes UPC et 3R restent actifs malgre annonce de retour a l accord de paix de 2019 — sources sceptiques',level:'marron',weight:2,src:'COI Focus RCA'},
- {cy:'CF',date:'2026',title:'MINUSCA prolongee jusqu en novembre 2026 dans un contexte de coupes budgetaires americaines',level:'jaune',weight:1,src:'COI Focus RCA'},
- {cy:'CM',date:'2026',title:'Region Extreme-Nord formellement deconseillee — risque terroriste et enlevement lies a Boko Haram',level:'rouge',weight:3,src:'France Diplomatie'},
- {cy:'CM',date:'2026',title:'Crise anglophone Nord-Ouest/Sud-Ouest active depuis 2017 — meurtres et enlevements reguliers',level:'marron',weight:2,src:'France Diplomatie'},
- {cy:'CM',date:'2026',title:'Frontiere RCA/Tchad formellement deconseillee sur 30km — bandes armees, porosite frontaliere',level:'marron',weight:2,src:'France Diplomatie'},
- {cy:'CM',date:'2026',title:'Cooperation militaire renforcee avec Nigeria et RCA — baisse partielle des activites malveillantes frontalieres',level:'jaune',weight:1,src:'237online.com'},
- {cy:'TD',date:'06/03/2026',title:'913 537 refugies soudanais a l Est du Tchad, insecurite alimentaire critique (phase 4)',level:'marron',weight:2,src:'OCHA'},
- {cy:'TD',date:'26/12/2025',title:'Attaque par drone contre position FDS a Tine — incursions armees FSR ayant cause plusieurs morts',level:'rouge',weight:3,src:'OCHA'},
- {cy:'TD',date:'16/01/2026',title:'Sept soldats tchadiens tues lors d un affrontement avec des elements FSR en zone frontaliere',level:'marron',weight:2,src:'ONU Geneve'},
- {cy:'SL',date:'23-24/02/2026',title:'Sierra Leone accuse la Guinee d incursion militaire a Kalieyereh — soldats et armes saisis',level:'jaune',weight:1,src:'Jeune Afrique'},
- {cy:'SL',date:'16/03/2026',title:'Sommet extraordinaire Conakry : Guinee/Liberia/Sierra Leone optent pour solution diplomatique frontaliere',level:'jaune',weight:1,src:'Anadolu Agency'},
- {cy:'SL',date:'12/03/2026',title:'Zone frontaliere avec le Liberia deconseillee sauf raison imperative, reste du pays vigilance renforcee',level:'jaune',weight:1,src:'France Diplomatie'},
- {cy:'TN',date:'19/03/2026',title:'Tunisie gagne 7 rangs dans l indice mondial du terrorisme 2026 — aucun incident terroriste en 2025',level:'jaune',weight:1,src:'Institute for Economics and Peace'},
- {cy:'TN',date:'2026',title:'Etat d urgence en vigueur depuis 2015, zones frontalieres Algerie/Libye formellement deconseillees',level:'jaune',weight:1,src:'France Diplomatie · SPF Belgique'},
- {cy:'AO',date:'21/02/2026',title:'Declaration d independance du FLEC a Cabinda (60% production petroliere) — risque insurrection juge faible',level:'jaune',weight:1,src:'Coface'},
- {cy:'AO',date:'2026',title:'Situation politique instable, mecontentement social croissant face au cout de la vie',level:'jaune',weight:1,src:'Coface'},
- {cy:'ZM',date:'Juin 2026',title:'Suspension campagne electorale a Mazabuka apres affrontements entre partisans rivaux',level:'jaune',weight:1,src:'APA News'},
- {cy:'DZ',date:'Avril 2025',title:'Incident drone malien abattu par l armee algerienne — qualifie d acte hostile par l AES',level:'orange',weight:2,src:'ISS Africa'},
- {cy:'DZ',date:'Septembre 2025',title:'Echanges virulents Algerie-Mali a l Assemblee generale ONU, fermeture mutuelle des espaces aeriens',level:'orange',weight:2,src:'ISS Africa'},
- {cy:'DZ',date:'2026',title:'Rechauffement diplomatique avec Niger et Burkina Faso — dons infrastructures energetiques, tensions persistantes avec Bamako',level:'jaune',weight:1,src:'ISS Africa · Jeune Afrique'},
- {cy:'DZ',date:'25-27/04/2026',title:'Mediation algerienne facilite le retrait pacifique de soldats lors de l offensive malienne',level:'vert',weight:0,src:'Wikipedia 2026 Mali offensives'},
- {cy:'CG',date:'21/05/2025',title:'Opposant Lassy Mbouity retrouve sequestre 10 jours en etat critique a l approche des elections',level:'orange',weight:2,src:'FIDH · OCDH'},
- {cy:'CG',date:'2026',title:'Accentuation des pratiques repressives envers les voix dissidentes a 9 mois de la presidentielle',level:'jaune',weight:1,src:'FIDH'},
- {cy:'CG',date:'2026',title:'Criminalite urbaine a Brazzaville et Pointe-Noire, risques regionaux limites malgre instabilite RCA/RDC voisine',level:'jaune',weight:1,src:'BTI Country Report'},
- {cy:'ZM',date:'2026',title:'Pays stable selon France Diplomatie, environnement regional marque par crises voisines (RDC, Mozambique)',level:'vert',weight:0,src:'France Diplomatie'},
- {cy:'ZW',date:'24/06/2026',title:'Senat adopte la prolongation du mandat presidentiel jusqu en 2030 et supprime l election directe',level:'orange',weight:2,src:'Nasuba Infos · HRW'},
- {cy:'ZW',date:'28/10/2025',title:'Incendie criminel presume vise les bureaux SAPES Trust a Harare, gardien enleve avant attaque',level:'marron',weight:2,src:'Human Rights Watch'},
- {cy:'ZW',date:'31/03/2026',title:'Au moins 82 manifestants inculpes lors de la Marche d un million d hommes contre Mnangagwa',level:'marron',weight:2,src:'Amnesty International'},
- {cy:'MG',date:'14/10/2025',title:'Coup d Etat militaire a Madagascar, le president Rajoelina renverse par l armee apres des semaines de manifestations',level:'rouge',weight:3,src:'ONU · Outre-mer La 1ere'},
- {cy:'MG',date:'Octobre 2025',title:'Au moins 22 morts durant la repression des manifestations de la Gen Z selon l ONU',level:'rouge',weight:3,src:'Haut-Commissariat ONU aux droits de l homme'},
- {cy:'MG',date:'Octobre 2025',title:'Le colonel Michael Randrianirina investi president d une Refondation politique',level:'marron',weight:2,src:'Outre-mer La 1ere'},
- {cy:'MG',date:'Juin 2026',title:'Etat d urgence energetique declare, crise d approvisionnement liee au contexte international',level:'orange',weight:1,src:'Madagascar Tribune'},
- {cy:'MG',date:'Juin 2026',title:'Tensions diplomatiques avec la France, un agent de l ambassade declare persona non grata',level:'jaune',weight:1,src:'Outre-mer La 1ere'},
+ {cy:'RW',date:'18-19/01/2026',title:'Découverte de fosses communes attribuées à l\'AFC-M23 et forces rwandaises près d\'Uvira',level:'marron',weight:2,src:'Wikipedia · Human Rights Watch'},
+ {cy:'MZ',date:'13/05/2026',title:'Évêques catholiques alertent sur extension de l\'insécurité au-delà de Cabo Delgado',level:'marron',weight:2,src:'ACI Afrique (14/05/2026)'},
+ {cy:'MZ',date:'2025-2026',title:'Plus de 95 000 déplacés depuis janvier 2025, enlèvements d\'enfants par Al-Shabab/EIS',level:'rouge',weight:3,src:'Human Rights Watch World Report 2026'},
+ {cy:'MZ',date:'Mai 2026',title:'UE prolonge mission d\'assistance militaire jusqu\'à fin 2026, financement troupes rwandaises incertain',level:'jaune',weight:1,src:'EUMAM Mozambique, Conseil de l UE'},
+ {cy:'LY',date:'12/05/2026',title:'Combats armés intenses à Tripoli après assassinat du chef du groupe armé SSA — morts et destructions civiles',level:'rouge',weight:4,src:'Human Rights Watch World Report 2026'},
+ {cy:'LY',date:'Juin 2025',title:'Affrontements zone frontalière Libye-Soudan-Égypte entre milices LAAF et forces soudanaises RSF',level:'rouge',weight:3,src:'Human Rights Watch World Report 2026'},
+ {cy:'LY',date:'Avril 2026',title:'Fragmentation institutionnelle persistante, deux gouvernements rivaux (Tripoli/Benghazi), situation économique critique',level:'marron',weight:2,src:'Security Council Report'},
+ {cy:'LY',date:'2026',title:'Munitions non explosees menacent civils, justice fragmentee, abus dans centres de détention de migrants',level:'marron',weight:2,src:'Human Rights Watch World Report 2026'},
+ {cy:'ET',date:'2026',title:'Éthiopie figure parmi les pays africains reconnaissant historiquement la RASD — tensions diplomatiques avec le Maroc',level:'jaune',weight:1,src:'Yabiladi · The Conversation'},
+ {cy:'ET',date:'2026',title:'Sélection de l\'Éthiopie pour accueillir la COP-32 confirmée',level:'vert',weight:0,src:'AllAfrica'},
+ {cy:'ZA',date:'2026',title:'Afrique du Sud parmi les pays reconnaissant la RASD — alignement avec l\'Algérie sur le dossier saharien',level:'jaune',weight:1,src:'Yabiladi'},
+ {cy:'ZA',date:'26/06/2026',title:'Afrique du Sud maintenue sur la liste grise GAFI (conformité financière)',level:'jaune',weight:1,src:'AllAfrica — Revue de presse Afrique francophone'},
+ {cy:'MA',date:'31/10/2025',title:'Conseil de sécurité ONU soutient le plan d\'autonomie marocain comme base de négociation — tournant majeur',level:'jaune',weight:1,src:'Wikipedia · HRW'},
+ {cy:'MA',date:'2020-2026',title:'Conflit armé actif entre Maroc et Front Polisario depuis rupture cessez-le-feu de 2020, droit international humanitaire applicable',level:'marron',weight:2,src:'Human Rights Watch'},
+ {cy:'MA',date:'Fevrier 2026',title:'Cycles de négociations Washington/Madrid sous médiation américaine — Maroc, Algérie, Mauritanie, Polisario',level:'jaune',weight:1,src:'Maghreb Online'},
+ {cy:'MA',date:'2026',title:'173 000 réfugiés sahraouis dans les camps de Tindouf (Algérie), situation humanitaire prolongée',level:'jaune',weight:1,src:'Human Rights Watch'},
+ {cy:'SD',date:'Fevrier 2026',title:'Mille jours de guerre brutale — près de 30 millions de personnes en détresse humanitaire',level:'rouge',weight:4,src:'ONU Geneve'},
+ {cy:'SD',date:'2026',title:'24,6 millions de personnes en faim aiguë, 2 millions au bord de la famine selon le PAM',level:'rouge',weight:4,src:'Human Rights Watch World Report 2026'},
+ {cy:'SD',date:'Octobre 2025',title:'Chute d\'El Fasher (Darfour-Nord) après 500 jours de siège — exécutions ciblées et viols de masse signalés',level:'rouge',weight:4,src:'ONU Geneve · MSF'},
+ {cy:'SD',date:'05/06/2026',title:'Attaque FSR sur village de Wad Al-Noora (État de Gezira) — plus de 100 morts, 35 enfants tués selon Unicef',level:'rouge',weight:3,src:'ONU Info'},
+ {cy:'SD',date:'Jan-Mars 2026',title:'Plus de 500 civils tués par frappes de drones, principalement au Kordofan',level:'rouge',weight:3,src:'ONU Info'},
+ {cy:'SS',date:'2026',title:'30 000 personnes fuient les violences à Lankien et Pieri (État de Jonglei), au moins 58 morts en 4 semaines',level:'rouge',weight:4,src:'Medecins Sans Frontieres'},
+ {cy:'SS',date:'2026',title:'Pays au bord de la guerre civile selon ONU Genève, accès humanitaire bloqué par les autorités',level:'rouge',weight:3,src:'ONU Geneve · MSF'},
+ {cy:'SS',date:'Janvier 2026',title:'Sept soldats tchadiens tués lors d\'un affrontement avec des éléments FSR en zone frontalière',level:'marron',weight:2,src:'ONU Geneve'},
+ {cy:'CF',date:'2026',title:'Conflit armé actif dans la majeure partie du territoire, enlèvements et crise humanitaire extrême',level:'rouge',weight:4,src:'Avertissement de voyage RCA 2026'},
+ {cy:'CF',date:'05/01/2026',title:'Réélection contestée du président Touadéra (76% des voix) — opposition dénonce une mascarade électorale',level:'marron',weight:2,src:'COI Focus RCA'},
+ {cy:'CF',date:'2025',title:'Groupes armés UPC et 3R restent actifs malgré annonce de retour à l\'accord de paix de 2019 — sources sceptiques',level:'marron',weight:2,src:'COI Focus RCA'},
+ {cy:'CF',date:'2026',title:'MINUSCA prolongée jusqu\'en novembre 2026 dans un contexte de coupes budgétaires américaines',level:'jaune',weight:1,src:'COI Focus RCA'},
+ {cy:'CM',date:'2026',title:'Région Extrême-Nord formellement déconseillée — risque terroriste et enlèvement liés à Boko Haram',level:'rouge',weight:3,src:'France Diplomatie'},
+ {cy:'CM',date:'2026',title:'Crise anglophone Nord-Ouest/Sud-Ouest active depuis 2017 — meurtres et enlèvements réguliers',level:'marron',weight:2,src:'France Diplomatie'},
+ {cy:'CM',date:'2026',title:'Frontière RCA/Tchad formellement déconseillée sur 30km — bandes armées, porosité frontalière',level:'marron',weight:2,src:'France Diplomatie'},
+ {cy:'CM',date:'2026',title:'Coopération militaire renforcée avec Nigeria et RCA — baisse partielle des activités malveillantes frontalières',level:'jaune',weight:1,src:'237online.com'},
+ {cy:'TD',date:'06/03/2026',title:'913 537 réfugiés soudanais à l\'Est du Tchad, insécurité alimentaire critique (phase 4)',level:'marron',weight:2,src:'OCHA'},
+ {cy:'TD',date:'26/12/2025',title:'Attaque par drone contre position FDS à Tine — incursions armées FSR ayant causé plusieurs morts',level:'rouge',weight:3,src:'OCHA'},
+ {cy:'TD',date:'16/01/2026',title:'Sept soldats tchadiens tués lors d\'un affrontement avec des éléments FSR en zone frontalière',level:'marron',weight:2,src:'ONU Geneve'},
+ {cy:'SL',date:'23-24/02/2026',title:'Sierra Leone accuse la Guinée d\'incursion militaire à Kalieyereh — soldats et armes saisis',level:'jaune',weight:1,src:'Jeune Afrique'},
+ {cy:'SL',date:'16/03/2026',title:'Sommet extraordinaire Conakry : Guinée/Liberia/Sierra Leone optent pour solution diplomatique frontalière',level:'jaune',weight:1,src:'Anadolu Agency'},
+ {cy:'SL',date:'12/03/2026',title:'Zone frontalière avec le Liberia déconseillée sauf raison impérative, reste du pays vigilance renforcée',level:'jaune',weight:1,src:'France Diplomatie'},
+ {cy:'TN',date:'19/03/2026',title:'Tunisie gagne 7 rangs dans l\'indice mondial du terrorisme 2026 — aucun incident terroriste en 2025',level:'jaune',weight:1,src:'Institute for Economics and Peace'},
+ {cy:'TN',date:'2026',title:'État d\'urgence en vigueur depuis 2015, zones frontalières Algérie/Libye formellement déconseillées',level:'jaune',weight:1,src:'France Diplomatie · SPF Belgique'},
+ {cy:'AO',date:'21/02/2026',title:'Déclaration d\'indépendance du FLEC à Cabinda (60% production pétrolière) — risque insurrection jugé faible',level:'jaune',weight:1,src:'Coface'},
+ {cy:'AO',date:'2026',title:'Situation politique instable, mécontentement social croissant face au coût de la vie',level:'jaune',weight:1,src:'Coface'},
+ {cy:'ZM',date:'Juin 2026',title:'Suspension campagne électorale à Mazabuka après affrontements entre partisans rivaux',level:'jaune',weight:1,src:'APA News'},
+ {cy:'DZ',date:'Avril 2025',title:'Incident drone malien abattu par l\'armée algérienne — qualifié d\'acte hostile par l\'AES',level:'orange',weight:2,src:'ISS Africa'},
+ {cy:'DZ',date:'Septembre 2025',title:'Échanges virulents Algérie-Mali à l\'Assemblée générale ONU, fermeture mutuelle des espaces aériens',level:'orange',weight:2,src:'ISS Africa'},
+ {cy:'DZ',date:'2026',title:'Réchauffement diplomatique avec Niger et Burkina Faso — dons infrastructures énergétiques, tensions persistantes avec Bamako',level:'jaune',weight:1,src:'ISS Africa · Jeune Afrique'},
+ {cy:'DZ',date:'25-27/04/2026',title:'Médiation algérienne facilite le retrait pacifique de soldats lors de l\'offensive malienne',level:'vert',weight:0,src:'Wikipedia 2026 Mali offensives'},
+ {cy:'CG',date:'21/05/2025',title:'Opposant Lassy Mbouity retrouvé séquestré 10 jours en état critique à l\'approche des élections',level:'orange',weight:2,src:'FIDH · OCDH'},
+ {cy:'CG',date:'2026',title:'Accentuation des pratiques répressives envers les voix dissidentes à 9 mois de la présidentielle',level:'jaune',weight:1,src:'FIDH'},
+ {cy:'CG',date:'2026',title:'Criminalité urbaine à Brazzaville et Pointe-Noire, risques régionaux limités malgré instabilité RCA/RDC voisine',level:'jaune',weight:1,src:'BTI Country Report'},
+ {cy:'ZM',date:'2026',title:'Pays stable selon France Diplomatie, environnement régional marqué par crises voisines (RDC, Mozambique)',level:'vert',weight:0,src:'France Diplomatie'},
+ {cy:'ZW',date:'24/06/2026',title:'Sénat adopte la prolongation du mandat présidentiel jusqu\'en 2030 et supprime l\'élection directe',level:'orange',weight:2,src:'Nasuba Infos · HRW'},
+ {cy:'ZW',date:'28/10/2025',title:'Incendie criminel présumé vise les bureaux SAPES Trust à Harare, gardien enlevé avant attaque',level:'marron',weight:2,src:'Human Rights Watch'},
+ {cy:'ZW',date:'31/03/2026',title:'Au moins 82 manifestants inculpés lors de la Marche d\'un million d\'hommes contre Mnangagwa',level:'marron',weight:2,src:'Amnesty International'},
+ {cy:'MG',date:'14/10/2025',title:'Coup d\'État militaire à Madagascar, le président Rajoelina renversé par l\'armée après des semaines de manifestations',level:'rouge',weight:3,src:'ONU · Outre-mer La 1ere'},
+ {cy:'MG',date:'Octobre 2025',title:'Au moins 22 morts durant la répression des manifestations de la Gen Z selon l\'ONU',level:'rouge',weight:3,src:'Haut-Commissariat ONU aux droits de l homme'},
+ {cy:'MG',date:'Octobre 2025',title:'Le colonel Michael Randrianirina investi président d\'une Refondation politique',level:'marron',weight:2,src:'Outre-mer La 1ere'},
+ {cy:'MG',date:'Juin 2026',title:'État d\'urgence énergétique déclaré, crise d\'approvisionnement liée au contexte international',level:'orange',weight:1,src:'Madagascar Tribune'},
+ {cy:'MG',date:'Juin 2026',title:'Tensions diplomatiques avec la France, un agent de l\'ambassade déclaré persona non grata',level:'jaune',weight:1,src:'Outre-mer La 1ere'},
 
  // ---- Recherche complementaire 19/07/2026 : 25 pays a couverture nulle/quasi
  // nulle (BI/BW/CV/DJ/EG/ER/GA/GM/GQ/GW/KE/KM/LS/MU/MW/NA/SO/ST/SZ/TZ/UG) +
@@ -26687,68 +26810,68 @@ const ALERTE_EVENTS = [
  // recherche web reelle sourcee, aucune donnee inventee (voir discipline
  // anti-hallucination du projet). Seychelles (SC) volontairement laissee sans
  // entree : aucun incident significatif et verifiable trouve.
- {cy:'BI',date:'01/04/2026',title:'Explosions dans un depot de munitions de l armee a Musaga (Bujumbura) : au moins 13 morts et 57 blesses selon l armee',level:'rouge',weight:4,src:'Al Jazeera - France 24'},
- {cy:'BI',date:'2025',title:'Elections legislatives senatoriales et locales sans opposition reelle (CNDD-FDD 96,5% des voix), arrestations arbitraires et violences imputees a la milice Imbonerakure',level:'marron',weight:3,src:'Human Rights Watch - OHCHR'},
- {cy:'BI',date:'Fin 2025',title:'Tensions frontalieres a Cibitoke avec bombardements imputes au Rwanda, degradation des relations Burundi-Rwanda',level:'marron',weight:2,src:'Burundi AGNews - International Crisis Group'},
- {cy:'BI',date:'2025',title:'Deploiement de troupes burundaises (FDNB) aux cotes des forces congolaises face a l avancee du M23 dans le Sud-Kivu',level:'orange',weight:2,src:'International Crisis Group'},
- {cy:'BW',date:'2025',title:'35 elephants tues par des braconniers dans les zones de Chobe et de l Okavango en 2025, sans arrestation recensee a ce jour',level:'jaune',weight:1,src:'Botswana Gazette'},
- {cy:'CV',date:'2025',title:'Saisie record de 5668 kg de cocaine a bord d un navire de peche bresilien dans l Atlantique lors d une operation internationale antidrogue',level:'orange',weight:2,src:'MAOC-N'},
- {cy:'CV',date:'08/04/2026',title:'Sept suspects arretes a Praia pour trafic de drogue et blanchiment d argent',level:'orange',weight:1,src:'Plataforma Media'},
- {cy:'DJ',date:'30/01/2025',title:'Frappe de drone djiboutienne contre le groupe rebelle afar FRUDA a Addorta pres de la frontiere ethiopienne : au moins 8 tues',level:'rouge',weight:3,src:'The Defense Post - VOA News'},
- {cy:'DJ',date:'28/02/2026',title:'L ambassade des Etats-Unis restreint l acces du personnel a la base de Camp Lemonnier face a la menace de drones et missiles houthis en mer Rouge',level:'marron',weight:2,src:'Ambassade des Etats-Unis a Djibouti'},
- {cy:'EG',date:'12/06/2025',title:'Repression de la Marche mondiale vers Gaza : plusieurs centaines de militants etrangers arretes et expulses, affrontements pres d Ismailia',level:'orange',weight:2,src:'Al Jazeera - Euronews'},
- {cy:'EG',date:'07/04/2026',title:'Alerte de l ambassade des Etats-Unis sur l interet d acteurs pro-iraniens pour des attaques visant sites touristiques et transports en commun',level:'jaune',weight:1,src:'Ambassade des Etats-Unis au Caire'},
- {cy:'EG',date:'2023-2026',title:'Insurrection residuelle d ISIS-Sinai dans le nord du Sinai : zone maintenue sous etat d alerte securitaire maximal',level:'marron',weight:2,src:'OSAC - Congressional Research Service'},
- {cy:'ER',date:'2025-2026',title:'Occupation persistante par les troupes erythreennes de zones frontalieres ethiopiennes conquises pendant la guerre du Tigre',level:'marron',weight:2,src:'International Crisis Group'},
- {cy:'ER',date:'Novembre 2025',title:'Escalade de la rhetorique hostile entre l Erythree et l Ethiopie autour de l acces a la mer (port d Assab)',level:'marron',weight:2,src:'Foreign Policy - Africa Defense Forum'},
- {cy:'GA',date:'12/04/2025',title:'Le chef de la junte Brice Oligui Nguema, auteur du coup d Etat de 2023, remporte l election presidentielle avec environ 90% des voix',level:'orange',weight:2,src:'The Africa Report - Amani Africa'},
- {cy:'GA',date:'2025',title:'Reforme constitutionnelle consolidant le pouvoir militaire post-transition, denoncee par l opposition comme un verrouillage institutionnel durable',level:'jaune',weight:1,src:'The Conversation - BTI 2026'},
- {cy:'GM',date:'08/05/2025',title:'27 manifestants et 2 journalistes arretes lors d une manifestation pacifique (GALA) contre la vente contestee de biens de l ex-president Jammeh',level:'orange',weight:1,src:'The Gambia Journal'},
- {cy:'GM',date:'22/08/2025',title:'23 arrestations lors d une manifestation a Serekunda contre une hausse du cout de l internet',level:'orange',weight:1,src:'ARTICLE 19'},
- {cy:'GM',date:'Septembre 2025',title:'Revocation anticipee du verificateur general Modou Ceesay par le gouvernement Barrow, manifestations et arrestations a Banjul',level:'orange',weight:1,src:'Africa Center - BTI 2026'},
- {cy:'GQ',date:'Mars 2025',title:'Piraterie au large de l ile de Principe : dix membres d equipage d un tanker asphaltier enleves, liberes le 14 avril 2025',level:'rouge',weight:3,src:'OSAC'},
- {cy:'GQ',date:'Juillet-Aout 2025',title:'Repression des manifestations sur l ile d Annobon contre la pollution miniere : une quarantaine d arrestations, coupure d internet et des telecommunications',level:'marron',weight:3,src:'UNPO - Experts des Nations Unies'},
- {cy:'GW',date:'31/10/2025',title:'Arrestation d officiers superieurs de l armee pour tentative de coup d Etat presumee',level:'marron',weight:3,src:'Al Jazeera'},
- {cy:'GW',date:'26/11/2025',title:'Coup d Etat militaire : arrestation du president Umaro Sissoco Embalo la veille de l annonce des resultats de la presidentielle, suspension du pays par la CEDEAO, l Union africaine et la CPLP',level:'rouge',weight:4,src:'Al Jazeera - UN News'},
- {cy:'GW',date:'Decembre 2025',title:'Au moins 18 personnes (responsables gouvernementaux, magistrats, opposants) detenues arbitrairement apres le coup ; manifestations et greves interdites par la junte',level:'marron',weight:2,src:'Amani Africa'},
- {cy:'KE',date:'26/01/2026',title:'Attaques d Al-Shabaab dans le comte de Garissa : assassinat d un agent du renseignement kenyan a Hulugho et attaque contre une base de l armee a Wel Marer',level:'rouge',weight:3,src:'Intelligence Briefs - Hiiraan Online'},
- {cy:'KE',date:'Decembre 2025',title:'Attaque repoussee d environ 40 miliciens d Al-Shabaab contre un site logeant des ouvriers chinois a Elwak',level:'rouge',weight:3,src:'Africa Defense Forum'},
- {cy:'KE',date:'Fevrier 2026',title:'Attentat dejoue a Nairobi : la police antiterroriste kenyane saisit armes et explosifs lies a des suspects d Al-Shabaab planifiant une attaque pendant le Ramadan',level:'marron',weight:2,src:'Hiiraan Online - The Kenya Times'},
- {cy:'KM',date:'13/09/2024',title:'Attaque au couteau contre le president Azali Assoumani lors de funerailles a Itsandra ; l agresseur retrouve mort en detention le lendemain',level:'rouge',weight:3,src:'France 24 - The National'},
- {cy:'KM',date:'09/05/2026',title:'Blocage economique de l archipel et greve contre une hausse des prix des hydrocarbures',level:'orange',weight:2,src:'HabarizaComores'},
- {cy:'KM',date:'26/05/2026',title:'L Opposition Unie de Moheli annonce ne plus reconnaitre Azali Assoumani comme president legitime',level:'orange',weight:1,src:'HabarizaComores'},
- {cy:'LS',date:'24/01/2025',title:'Fusillade contre le chef du Basotho National Party et depute Machesetsa Mofomobe a son domicile de Maseru ; il survit a l attaque',level:'rouge',weight:3,src:'Ifri'},
- {cy:'LS',date:'Mai 2025',title:'Interdiction de 12 groupes de musique Famo lies a des gangs rivaux et deploiement de l armee ; soldats accuses d avoir torture quatre personnes et tue deux autres',level:'marron',weight:3,src:'NPR - Al Jazeera'},
- {cy:'LS',date:'Juin 2025',title:'Suspension controversee de la directrice des poursuites publiques, denoncee comme politiquement motivee par le barreau du Lesotho',level:'jaune',weight:1,src:'BTI 2026'},
- {cy:'MU',date:'Fevrier 2025',title:'Revelation d un systeme de surveillance de masse (Mustache Leaks) ayant intercepte les communications de politiciens, journalistes et diplomates sans controle judiciaire',level:'marron',weight:2,src:'BTI 2026 - IDEA'},
- {cy:'MU',date:'15/02/2025',title:'Arrestation de l ex-Premier ministre Pravind Jugnauth pour blanchiment d argent par la Commission des crimes financiers',level:'orange',weight:1,src:'BTI 2026'},
- {cy:'MW',date:'26/06/2025',title:'Des hommes armes attaquent des manifestants reclamant un audit independant du fichier electoral, la police reste passive',level:'marron',weight:2,src:'Human Rights Watch'},
- {cy:'MW',date:'2025',title:'Violences et intimidations attribuees a des milices de jeunesse affiliees aux partis pendant la campagne electorale',level:'orange',weight:2,src:'Human Rights Watch - Pledge4Peace'},
- {cy:'NA',date:'Nov-Dec 2025',title:'Hausse de 114% des crimes graves signales pendant la periode des fetes (agressions, cambriolages, trafic de stupefiants)',level:'orange',weight:1,src:'NBC News Namibia'},
- {cy:'SO',date:'18/03/2025',title:'Tentative d assassinat du president Hassan Sheikh Mohamud : engin explosif improvise visant son convoi a Mogadiscio',level:'rouge',weight:4,src:'The Soufan Center'},
- {cy:'SO',date:'04/10/2025',title:'Attaque d Al-Shabaab contre une prison des services de renseignement (NISA) a Mogadiscio : au moins 10 morts',level:'rouge',weight:4,src:'Al Jazeera'},
- {cy:'SO',date:'Juillet 2025',title:'Offensive d Al-Shabaab dans le Bas-Shabelle : reprise des localites de Sabiid et Anole, a environ 40 km au sud-ouest de Mogadiscio',level:'rouge',weight:3,src:'The Soufan Center'},
- {cy:'ST',date:'07/01/2025',title:'Le president Carlos Vila Nova limoge le Premier ministre Patrice Trovoada (absences prolongees) et nomme Americo Ramos',level:'jaune',weight:1,src:'Euronews'},
- {cy:'ST',date:'24/03/2026',title:'Les Etats-Unis relevent leur avis aux voyageurs au niveau 3 en raison du risque de troubles lies au cycle electoral 2026',level:'orange',weight:2,src:'OSAC'},
- {cy:'SZ',date:'Juillet 2025',title:'Deux anciens parlementaires condamnes respectivement a 25 et 18 ans de prison pour leur participation aux manifestations pro-democratie de 2021',level:'marron',weight:2,src:'Human Rights Watch'},
- {cy:'SZ',date:'Avril 2026',title:'Vague d arrestations, disparitions forcees et repression ciblant des militants pro-democratie (PUDEMO, syndicat etudiant SNUS)',level:'marron',weight:2,src:'Peoples Dispatch'},
- {cy:'TZ',date:'29/10/2025',title:'Election generale contestee : manifestations et repression a Dar es Salaam, couvre-feu et coupure d internet imposes par le gouvernement',level:'rouge',weight:4,src:'Human Rights Watch - Chatham House'},
- {cy:'TZ',date:'Novembre 2025',title:'Repression meurtriere post-electorale : bilan officiel de 518 morts reconnu en avril 2026, opposition Chadema evoque entre 1000 et 2000 morts',level:'rouge',weight:4,src:'UN News - OHCHR'},
- {cy:'TZ',date:'19/03/2026',title:'Human Rights Watch documente des tirs des forces de securite ayant tue et blesse des passants non impliques dans les manifestations post-electorales',level:'rouge',weight:3,src:'Human Rights Watch'},
- {cy:'UG',date:'16/01/2026',title:'Violences post-electorales : au moins 7 morts apres la reelection contestee du president Museveni face a Bobi Wine',level:'rouge',weight:4,src:'Al Jazeera - NPR'},
- {cy:'UG',date:'28/01/2026',title:'Repression post-electorale : arrestations massives de militants du National Unity Platform (NUP) et disparition forcee de deux cadres du parti',level:'marron',weight:3,src:'Human Rights Watch'},
- {cy:'UG',date:'03/06/2025',title:'Tentative d attentat suicide dejouee pres du sanctuaire des martyrs de Munyonyo : deux rebelles presumes de l ADF tues dans l explosion',level:'rouge',weight:3,src:'Al Jazeera'},
- {cy:'UG',date:'22/06/2025',title:'Explosion avec victimes signalee pres du marche de Kalerwe a Kampala',level:'marron',weight:2,src:'Ambassade des Etats-Unis a Kampala'},
- {cy:'ET',date:'Fevrier 2026',title:'Le Premier ministre Abiy Ahmed reconnait pour la premiere fois la presence de forces erythreennes dans le Tigre et leur implication dans des exactions contre des civils',level:'marron',weight:2,src:'International Crisis Group'},
- {cy:'ET',date:'2025',title:'Acces humanitaire severement restreint dans la region Amhara : incidents violents et enlevements contre des travailleurs humanitaires dans le cadre de l insurrection Fano',level:'marron',weight:2,src:'Human Rights Watch'},
- {cy:'MR',date:'20/03/2026',title:'Assassinat de deux bergers mauritaniens dans la zone frontaliere avec le Mali par une force armee non clairement identifiee',level:'rouge',weight:3,src:'African Security Analysis'},
- {cy:'MR',date:'26/03/2026',title:'Incursion transfrontaliere de l armee malienne (FAMA) dans la region du Hodh El Gharbi ; execution de cinq villageois mauritaniens denoncee par Nouakchott',level:'rouge',weight:3,src:'African Security Analysis'},
- {cy:'MR',date:'2025-2026',title:'Intensification des operations du groupe jihadiste JNIM a proximite des frontieres maliennes avec le Niger et la Mauritanie',level:'marron',weight:2,src:'ASIS International - Global Terrorism Index'},
- {cy:'TG',date:'26/06/2025',title:'Repression de manifestations anti-gouvernementales a Lome contre la reforme constitutionnelle : au moins 7 morts',level:'rouge',weight:3,src:'Al Jazeera - Amnesty International'},
- {cy:'TG',date:'30/08/2025',title:'Dispersion violente d une manifestation du mouvement M66 contre la vie chere et la reforme constitutionnelle a Lome',level:'orange',weight:2,src:'Al Jazeera'},
- {cy:'ZM',date:'18/02/2025',title:'Rupture d un bassin de residus miniers de la societe chinoise Sino-Metals Leach a Chambishi (Copperbelt) : deversement d effluents acides dans le bassin de la riviere Kafue',level:'marron',weight:2,src:'Human Rights Watch ; ambassade des Etats-Unis a Lusaka'},
- {cy:'ZM',date:'Mai 2025',title:'Arrestation de responsables de partis d opposition (FDD, CDP, PF) pour incitation a la haine et sedition',level:'orange',weight:1,src:'Human Rights Watch'},
- {cy:'ZM',date:'Juin 2026',title:'Violences politiques a Chawama (Lusaka) entre partisans de l UPND au pouvoir et de l opposition a l approche des elections generales d aout 2026',level:'orange',weight:2,src:'Zambian Observer'},
+ {cy:'BI',date:'01/04/2026',title:'Explosions dans un dépôt de munitions de l\'armée à Musaga (Bujumbura) : au moins 13 morts et 57 blessés selon l\'armée',level:'rouge',weight:4,src:'Al Jazeera - France 24'},
+ {cy:'BI',date:'2025',title:'Élections législatives sénatoriales et locales sans opposition réelle (CNDD-FDD 96,5% des voix), arrestations arbitraires et violences imputées à la milice Imbonerakure',level:'marron',weight:3,src:'Human Rights Watch - OHCHR'},
+ {cy:'BI',date:'Fin 2025',title:'Tensions frontalières à Cibitoke avec bombardements imputés au Rwanda, dégradation des relations Burundi-Rwanda',level:'marron',weight:2,src:'Burundi AGNews - International Crisis Group'},
+ {cy:'BI',date:'2025',title:'Déploiement de troupes burundaises (FDNB) aux côtés des forces congolaises face à l\'avancée du M23 dans le Sud-Kivu',level:'orange',weight:2,src:'International Crisis Group'},
+ {cy:'BW',date:'2025',title:'35 éléphants tués par des braconniers dans les zones de Chobe et de l\'Okavango en 2025, sans arrestation recensée à ce jour',level:'jaune',weight:1,src:'Botswana Gazette'},
+ {cy:'CV',date:'2025',title:'Saisie record de 5668 kg de cocaïne à bord d\'un navire de pêche brésilien dans l\'Atlantique lors d\'une opération internationale antidrogue',level:'orange',weight:2,src:'MAOC-N'},
+ {cy:'CV',date:'08/04/2026',title:'Sept suspects arrêtés à Praia pour trafic de drogue et blanchiment d\'argent',level:'orange',weight:1,src:'Plataforma Media'},
+ {cy:'DJ',date:'30/01/2025',title:'Frappe de drone djiboutienne contre le groupe rebelle afar FRUDA à Addorta près de la frontière éthiopienne : au moins 8 tués',level:'rouge',weight:3,src:'The Defense Post - VOA News'},
+ {cy:'DJ',date:'28/02/2026',title:'L\'ambassade des États-Unis restreint l\'accès du personnel à la base de Camp Lemonnier face à la menace de drones et missiles houthis en mer Rouge',level:'marron',weight:2,src:'Ambassade des Etats-Unis a Djibouti'},
+ {cy:'EG',date:'12/06/2025',title:'Répression de la Marche mondiale vers Gaza : plusieurs centaines de militants étrangers arrêtés et expulsés, affrontements près d\'Ismailia',level:'orange',weight:2,src:'Al Jazeera - Euronews'},
+ {cy:'EG',date:'07/04/2026',title:'Alerte de l\'ambassade des États-Unis sur l\'intérêt d\'acteurs pro-iraniens pour des attaques visant sites touristiques et transports en commun',level:'jaune',weight:1,src:'Ambassade des Etats-Unis au Caire'},
+ {cy:'EG',date:'2023-2026',title:'Insurrection résiduelle d\'ISIS-Sinai dans le nord du Sinai : zone maintenue sous état d\'alerte sécuritaire maximal',level:'marron',weight:2,src:'OSAC - Congressional Research Service'},
+ {cy:'ER',date:'2025-2026',title:'Occupation persistante par les troupes érythréennes de zones frontalières éthiopiennes conquises pendant la guerre du Tigre',level:'marron',weight:2,src:'International Crisis Group'},
+ {cy:'ER',date:'Novembre 2025',title:'Escalade de la rhétorique hostile entre l\'Érythrée et l\'Éthiopie autour de l\'accès à la mer (port d\'Assab)',level:'marron',weight:2,src:'Foreign Policy - Africa Defense Forum'},
+ {cy:'GA',date:'12/04/2025',title:'Le chef de la junte Brice Oligui Nguema, auteur du coup d\'État de 2023, remporte l\'élection présidentielle avec environ 90% des voix',level:'orange',weight:2,src:'The Africa Report - Amani Africa'},
+ {cy:'GA',date:'2025',title:'Réforme constitutionnelle consolidant le pouvoir militaire post-transition, dénoncée par l\'opposition comme un verrouillage institutionnel durable',level:'jaune',weight:1,src:'The Conversation - BTI 2026'},
+ {cy:'GM',date:'08/05/2025',title:'27 manifestants et 2 journalistes arrêtés lors d\'une manifestation pacifique (GALA) contre la vente contestée de biens de l\'ex-président Jammeh',level:'orange',weight:1,src:'The Gambia Journal'},
+ {cy:'GM',date:'22/08/2025',title:'23 arrestations lors d\'une manifestation à Serekunda contre une hausse du coût de l\'internet',level:'orange',weight:1,src:'ARTICLE 19'},
+ {cy:'GM',date:'Septembre 2025',title:'Révocation anticipée du vérificateur général Modou Ceesay par le gouvernement Barrow, manifestations et arrestations à Banjul',level:'orange',weight:1,src:'Africa Center - BTI 2026'},
+ {cy:'GQ',date:'Mars 2025',title:'Piraterie au large de l\'île de Principe : dix membres d\'équipage d\'un tanker asphaltier enlevés, libérés le 14 avril 2025',level:'rouge',weight:3,src:'OSAC'},
+ {cy:'GQ',date:'Juillet-Aout 2025',title:'Répression des manifestations sur l\'île d\'Annobon contre la pollution minière : une quarantaine d\'arrestations, coupure d\'internet et des télécommunications',level:'marron',weight:3,src:'UNPO - Experts des Nations Unies'},
+ {cy:'GW',date:'31/10/2025',title:'Arrestation d\'officiers supérieurs de l\'armée pour tentative de coup d\'État présumée',level:'marron',weight:3,src:'Al Jazeera'},
+ {cy:'GW',date:'26/11/2025',title:'Coup d\'État militaire : arrestation du président Umaro Sissoco Embalo la veille de l\'annonce des résultats de la présidentielle, suspension du pays par la CEDEAO, l\'Union africaine et la CPLP',level:'rouge',weight:4,src:'Al Jazeera - UN News'},
+ {cy:'GW',date:'Decembre 2025',title:'Au moins 18 personnes (responsables gouvernementaux, magistrats, opposants) détenues arbitrairement après le coup ; manifestations et grèves interdites par la junte',level:'marron',weight:2,src:'Amani Africa'},
+ {cy:'KE',date:'26/01/2026',title:'Attaques d\'Al-Shabaab dans le comté de Garissa : assassinat d\'un agent du renseignement kényan à Hulugho et attaque contre une base de l\'armée à Wel Marer',level:'rouge',weight:3,src:'Intelligence Briefs - Hiiraan Online'},
+ {cy:'KE',date:'Decembre 2025',title:'Attaque repoussée d\'environ 40 miliciens d\'Al-Shabaab contre un site logeant des ouvriers chinois à Elwak',level:'rouge',weight:3,src:'Africa Defense Forum'},
+ {cy:'KE',date:'Fevrier 2026',title:'Attentat déjoué à Nairobi : la police antiterroriste kényane saisit armes et explosifs liés à des suspects d\'Al-Shabaab planifiant une attaque pendant le Ramadan',level:'marron',weight:2,src:'Hiiraan Online - The Kenya Times'},
+ {cy:'KM',date:'13/09/2024',title:'Attaque au couteau contre le président Azali Assoumani lors de funérailles à Itsandra ; l\'agresseur retrouvé mort en détention le lendemain',level:'rouge',weight:3,src:'France 24 - The National'},
+ {cy:'KM',date:'09/05/2026',title:'Blocage économique de l\'archipel et grève contre une hausse des prix des hydrocarbures',level:'orange',weight:2,src:'HabarizaComores'},
+ {cy:'KM',date:'26/05/2026',title:'L\'Opposition Unie de Mohéli annonce ne plus reconnaître Azali Assoumani comme président légitime',level:'orange',weight:1,src:'HabarizaComores'},
+ {cy:'LS',date:'24/01/2025',title:'Fusillade contre le chef du Basotho National Party et député Machesetsa Mofomobe à son domicile de Maseru ; il survit à l\'attaque',level:'rouge',weight:3,src:'Ifri'},
+ {cy:'LS',date:'Mai 2025',title:'Interdiction de 12 groupes de musique Famo liés à des gangs rivaux et déploiement de l\'armée ; soldats accusés d\'avoir torturé quatre personnes et tué deux autres',level:'marron',weight:3,src:'NPR - Al Jazeera'},
+ {cy:'LS',date:'Juin 2025',title:'Suspension controversée de la directrice des poursuites publiques, dénoncée comme politiquement motivée par le barreau du Lesotho',level:'jaune',weight:1,src:'BTI 2026'},
+ {cy:'MU',date:'Fevrier 2025',title:'Révélation d\'un système de surveillance de masse (Mustache Leaks) ayant intercepté les communications de politiciens, journalistes et diplomates sans contrôle judiciaire',level:'marron',weight:2,src:'BTI 2026 - IDEA'},
+ {cy:'MU',date:'15/02/2025',title:'Arrestation de l\'ex-Premier ministre Pravind Jugnauth pour blanchiment d\'argent par la Commission des crimes financiers',level:'orange',weight:1,src:'BTI 2026'},
+ {cy:'MW',date:'26/06/2025',title:'Des hommes armés attaquent des manifestants réclamant un audit indépendant du fichier électoral, la police reste passive',level:'marron',weight:2,src:'Human Rights Watch'},
+ {cy:'MW',date:'2025',title:'Violences et intimidations attribuées à des milices de jeunesse affiliées aux partis pendant la campagne électorale',level:'orange',weight:2,src:'Human Rights Watch - Pledge4Peace'},
+ {cy:'NA',date:'Nov-Dec 2025',title:'Hausse de 114% des crimes graves signalés pendant la période des fêtes (agressions, cambriolages, trafic de stupéfiants)',level:'orange',weight:1,src:'NBC News Namibia'},
+ {cy:'SO',date:'18/03/2025',title:'Tentative d\'assassinat du président Hassan Sheikh Mohamud : engin explosif improvisé visant son convoi à Mogadiscio',level:'rouge',weight:4,src:'The Soufan Center'},
+ {cy:'SO',date:'04/10/2025',title:'Attaque d\'Al-Shabaab contre une prison des services de renseignement (NISA) à Mogadiscio : au moins 10 morts',level:'rouge',weight:4,src:'Al Jazeera'},
+ {cy:'SO',date:'Juillet 2025',title:'Offensive d\'Al-Shabaab dans le Bas-Shabelle : reprise des localités de Sabiid et Anole, à environ 40 km au sud-ouest de Mogadiscio',level:'rouge',weight:3,src:'The Soufan Center'},
+ {cy:'ST',date:'07/01/2025',title:'Le président Carlos Vila Nova limoge le Premier ministre Patrice Trovoada (absences prolongées) et nomme Américo Ramos',level:'jaune',weight:1,src:'Euronews'},
+ {cy:'ST',date:'24/03/2026',title:'Les États-Unis relèvent leur avis aux voyageurs au niveau 3 en raison du risque de troubles liés au cycle électoral 2026',level:'orange',weight:2,src:'OSAC'},
+ {cy:'SZ',date:'Juillet 2025',title:'Deux anciens parlementaires condamnés respectivement à 25 et 18 ans de prison pour leur participation aux manifestations pro-démocratie de 2021',level:'marron',weight:2,src:'Human Rights Watch'},
+ {cy:'SZ',date:'Avril 2026',title:'Vague d\'arrestations, disparitions forcées et répression ciblant des militants pro-démocratie (PUDEMO, syndicat étudiant SNUS)',level:'marron',weight:2,src:'Peoples Dispatch'},
+ {cy:'TZ',date:'29/10/2025',title:'Élection générale contestée : manifestations et répression à Dar es Salaam, couvre-feu et coupure d\'internet imposés par le gouvernement',level:'rouge',weight:4,src:'Human Rights Watch - Chatham House'},
+ {cy:'TZ',date:'Novembre 2025',title:'Répression meurtrière post-électorale : bilan officiel de 518 morts reconnu en avril 2026, opposition Chadema évoque entre 1000 et 2000 morts',level:'rouge',weight:4,src:'UN News - OHCHR'},
+ {cy:'TZ',date:'19/03/2026',title:'Human Rights Watch documente des tirs des forces de sécurité ayant tué et blessé des passants non impliqués dans les manifestations post-électorales',level:'rouge',weight:3,src:'Human Rights Watch'},
+ {cy:'UG',date:'16/01/2026',title:'Violences post-électorales : au moins 7 morts après la réélection contestée du président Museveni face à Bobi Wine',level:'rouge',weight:4,src:'Al Jazeera - NPR'},
+ {cy:'UG',date:'28/01/2026',title:'Répression post-électorale : arrestations massives de militants du National Unity Platform (NUP) et disparition forcée de deux cadres du parti',level:'marron',weight:3,src:'Human Rights Watch'},
+ {cy:'UG',date:'03/06/2025',title:'Tentative d\'attentat suicide déjouée près du sanctuaire des martyrs de Munyonyo : deux rebelles présumés de l\'ADF tués dans l\'explosion',level:'rouge',weight:3,src:'Al Jazeera'},
+ {cy:'UG',date:'22/06/2025',title:'Explosion avec victimes signalée près du marché de Kalerwe à Kampala',level:'marron',weight:2,src:'Ambassade des Etats-Unis a Kampala'},
+ {cy:'ET',date:'Fevrier 2026',title:'Le Premier ministre Abiy Ahmed reconnaît pour la première fois la présence de forces érythréennes dans le Tigre et leur implication dans des exactions contre des civils',level:'marron',weight:2,src:'International Crisis Group'},
+ {cy:'ET',date:'2025',title:'Accès humanitaire sévèrement restreint dans la région Amhara : incidents violents et enlèvements contre des travailleurs humanitaires dans le cadre de l\'insurrection Fano',level:'marron',weight:2,src:'Human Rights Watch'},
+ {cy:'MR',date:'20/03/2026',title:'Assassinat de deux bergers mauritaniens dans la zone frontalière avec le Mali par une force armée non clairement identifiée',level:'rouge',weight:3,src:'African Security Analysis'},
+ {cy:'MR',date:'26/03/2026',title:'Incursion transfrontalière de l\'armée malienne (FAMA) dans la région du Hodh El Gharbi ; exécution de cinq villageois mauritaniens dénoncée par Nouakchott',level:'rouge',weight:3,src:'African Security Analysis'},
+ {cy:'MR',date:'2025-2026',title:'Intensification des opérations du groupe jihadiste JNIM à proximité des frontières maliennes avec le Niger et la Mauritanie',level:'marron',weight:2,src:'ASIS International - Global Terrorism Index'},
+ {cy:'TG',date:'26/06/2025',title:'Répression de manifestations anti-gouvernementales à Lomé contre la réforme constitutionnelle : au moins 7 morts',level:'rouge',weight:3,src:'Al Jazeera - Amnesty International'},
+ {cy:'TG',date:'30/08/2025',title:'Dispersion violente d\'une manifestation du mouvement M66 contre la vie chère et la réforme constitutionnelle à Lomé',level:'orange',weight:2,src:'Al Jazeera'},
+ {cy:'ZM',date:'18/02/2025',title:'Rupture d\'un bassin de résidus miniers de la société chinoise Sino-Metals Leach à Chambishi (Copperbelt) : déversement d\'effluents acides dans le bassin de la riviere Kafue',level:'marron',weight:2,src:'Human Rights Watch ; ambassade des Etats-Unis a Lusaka'},
+ {cy:'ZM',date:'Mai 2025',title:'Arrestation de responsables de partis d\'opposition (FDD, CDP, PF) pour incitation à la haine et sédition',level:'orange',weight:1,src:'Human Rights Watch'},
+ {cy:'ZM',date:'Juin 2026',title:'Violences politiques à Chawama (Lusaka) entre partisans de l\'UPND au pouvoir et de l\'opposition à l\'approche des élections générales d\'août 2026',level:'orange',weight:2,src:'Zambian Observer'},
 ];
 
 const FACTEURS_SPECIAUX = {
@@ -28034,6 +28157,9 @@ function allerSectionPays(id) {
 }
 // FIN FICHE PAYS EN DEUX COLONNES
 
+// Âge au-delà duquel un incident du socle vérifié est un antécédent et non
+// l'actualité de la fiche pays (21/12/2026).
+const INCIDENTS_FICHE_RECENTS_J = 90;
 async function ouvrirVuePays(cy) {
   applyGlobalCountryFilter(cy);
   const pays = PAYS_INFO[cy];
@@ -28048,22 +28174,36 @@ async function ouvrirVuePays(cy) {
   // les thèmes du pays se calculent toujours sur toutes ses actus.
   const actusPaysTous = (typeof ALL !== 'undefined' ? actusModules(ALL) : []).filter(a => a.cy === cy);
   const actusPays = actusAffichables(actusPaysTous)
+    .filter(a => !horsSujetSurete(a))
     .sort((a, b) => (b.pubDate || 0) - (a.pubDate || 0));
   const actus = actusPays.slice(0, 12);
+  const _actusIds = new Set(actus.map(a => a.id));
 
   // regionaux : actualites des sources REG_SOURCES (agences nationales, presse
   // locale, reseaux sociaux ancres dans ce pays) pour la fiche pays. Auparavant
   // puisait dans REG_DEMO/REG_ARTICLES, deux tableaux jamais alimentes (donc
   // toujours vides) — on relit desormais ALL, deja collecte par doCollect().
   const _regSrcIds = (typeof REG_SOURCES !== 'undefined') ? new Set(REG_SOURCES.map(s => s.id)) : new Set();
-  const regionaux = (typeof ALL !== 'undefined' ? ALL : [])
-    .filter(a => a.cy === cy && _regSrcIds.has(a.primary))
+  // Même règle que les dernières actus depuis le 21/12/2026 (fenêtre, langue,
+  // hors sujet), sans répéter ce que la colonne de droite liste déjà : la
+  // veille régionale relisait tout ALL, sport et doublons compris.
+  const regionaux = actusAffichables(actusPaysTous)
+    .filter(a => _regSrcIds.has(a.primary) && !horsSujetSurete(a) && !_actusIds.has(a.id))
     .sort((a, b) => (b.pubDate || 0) - (a.pubDate || 0))
     .slice(0, 8)
-    .map(a => ({title: a.title, srcName: (typeof srcName === 'function') ? srcName(a.primary) : a.primary}));
+    .map(a => ({id: a.id, title: a.title, srcName: (typeof srcName === 'function') ? srcName(a.primary) : a.primary}));
 
-  const incidents = (typeof ALERTE_EVENTS !== 'undefined' ? ALERTE_EVENTS : [])
-    .filter(e => e.cy === cy);
+  // Incidents du socle vérifié : les récents d'abord, datés ; les plus
+  // anciens (plus de INCIDENTS_FICHE_RECENTS_J jours) repliés sous
+  // « Antécédents », pour ne pas passer pour l'actualité (captures de YORO,
+  // 21/12/2026 : des faits de février, mars et juin en tête de la fiche).
+  const _incAge = e => { const d = (typeof dateEvenementMs === 'function') ? dateEvenementMs(e.date).ms : null; return d ? Date.now() - d : Infinity; };
+  const _incTous = (typeof ALERTE_EVENTS !== 'undefined' ? ALERTE_EVENTS : [])
+    .filter(e => e.cy === cy)
+    .map(e => Object.assign({}, e, { _age: _incAge(e) }))
+    .sort((a, b) => a._age - b._age);
+  const incidents = _incTous.filter(e => e._age <= INCIDENTS_FICHE_RECENTS_J * _JOUR_MS);
+  const incidentsAnciens = _incTous.filter(e => e._age > INCIDENTS_FICHE_RECENTS_J * _JOUR_MS);
   const facteurs = (typeof FACTEURS_SPECIAUX !== 'undefined' ? FACTEURS_SPECIAUX[cy] : null) || [];
 
   // Agenda à venir du pays, lu dans la même liste que le module Agenda et
@@ -28087,6 +28227,7 @@ async function ouvrirVuePays(cy) {
     ...actus.map(a => a.title),
     ...regionaux.map(a => a.title),
     ...incidents.map(e => e.title),
+    ...incidentsAnciens.map(e => e.title),
     ...evenementsAgenda.map(e => e.title),
   ]);
 
@@ -28098,7 +28239,7 @@ async function ouvrirVuePays(cy) {
 
   const postureTexte = (score && score.key && POSTURE_NIVEAU[score.key])
          ? POSTURE_NIVEAU[score.key]
-         : "Analyse en cours : aucune posture generique disponible pour ce niveau.";
+         : "Analyse en cours : aucune posture générique disponible pour ce niveau.";
      const htmlBriefing = `
          <div id="fcdoBox-${cy}" style="font-size:var(--fs-xs);color:var(--lg);padding:6px 0;">Chargement de l'avis officiel du Foreign Office (FCDO)...</div>
          <div style="padding:10px 0 2px 10px;border-left:3px solid ${niv ? niv.col : '#999'};margin-top:6px;">
@@ -28122,18 +28263,22 @@ async function ouvrirVuePays(cy) {
       ${sourcesVisibles() ? `<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:2px;">${a.srcName || a.srcId || ''}</div>` : ''}
     </div>`).join('') : '';
 
-  const htmlIncidents = incidents.length ? incidents.map((e,i) => {
+  const ligneIncident = (e,i) => {
     const d = (typeof NIV !== 'undefined' && NIV[e.level]) ? NIV[e.level] : {dot:'#718096'};
     const trId = 'vpi-'+(e.id || ('i'+i));
     return `<div style="display:flex;gap:7px;padding:6px 0;border-bottom:.5px solid var(--bd);">
       <span style="width:6px;height:6px;border-radius:50%;background:${d.dot};flex-shrink:0;margin-top:5px;"></span>
       <div style="flex:1;min-width:0;">
-        <div style="font-size:var(--fs-micro);color:var(--lg);font-weight:600;">${e.date}</div>
+        <div style="font-size:var(--fs-micro);color:var(--lg);font-weight:600;">${escHtml(e.date)}</div>
         <div style="font-size:var(--fs-xs);color:var(--t);line-height:1.4;" id="${trId}">${escHtml(L(e.title))}</div>
         ${sourcesVisibles() ? `<div style="font-size:var(--fs-micro);color:var(--lg);">${e.src}</div>` : ''}
       </div>
     </div>`;
-  }).join('') : '';
+  };
+  const _enInc = LANG === 'en';
+  const htmlIncidents = (incidents.length ? incidents.map(ligneIncident).join('')
+      : (incidentsAnciens.length ? `<div style="font-size:var(--fs-xs);color:var(--t2);padding:6px 0;">${_enInc ? 'No verified incident in the last ' + INCIDENTS_FICHE_RECENTS_J + ' days.' : 'Aucun incident vérifié ces ' + INCIDENTS_FICHE_RECENTS_J + ' derniers jours.'}</div>` : ''))
+    + (incidentsAnciens.length ? `<details class="vp-anciens" style="margin-top:4px;"><summary style="font-size:var(--fs-micro);color:var(--lg);cursor:pointer;">${_enInc ? 'Earlier incidents (older than ' + INCIDENTS_FICHE_RECENTS_J + ' days)' : 'Antécédents (plus de ' + INCIDENTS_FICHE_RECENTS_J + ' jours)'} · ${incidentsAnciens.length}</summary>${incidentsAnciens.map((e, i) => ligneIncident(e, 'a' + i)).join('')}</details>` : '');
 
   // La date de revue d'un facteur structurel, affichee la ou la decision se
   // prend. Ces facteurs pesent leur bonus plein et rien ne disait de quand ils
@@ -28194,7 +28339,7 @@ async function ouvrirVuePays(cy) {
         <nav class="vp-sommaire" aria-label="${LANG === 'en' ? 'Sections of the sheet' : 'Sections de la fiche'}">
           <a href="#" onclick="return allerSectionPays('vp-briefing-${cy}')">${LANG === 'en' ? 'Briefing' : 'Briefing'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
-          ${incidents.length || facteurs.length ? `<a href="#" onclick="return allerSectionPays('vp-incidents-${cy}')">${LANG === 'en' ? 'Incidents' : 'Incidents'}</a>` : ''}
+          ${incidents.length || incidentsAnciens.length || facteurs.length ? `<a href="#" onclick="return allerSectionPays('vp-incidents-${cy}')">${LANG === 'en' ? 'Incidents' : 'Incidents'}</a>` : ''}
           ${zones.length ? `<a href="#" onclick="return allerSectionPays('vp-zones-${cy}')">${LANG === 'en' ? 'Risk areas' : 'Zones à risque'}</a>` : ''}
           <a href="#" onclick="return allerSectionPays('vp-actus-${cy}')">${LANG === 'en' ? 'Latest news' : 'Dernières actus'}</a>
           ${evenementsAgenda.length ? `<a href="#" onclick="return allerSectionPays('vp-agenda-${cy}')">${LANG === 'en' ? 'Agenda' : 'Agenda'}</a>` : ''}
@@ -28209,13 +28354,13 @@ async function ouvrirVuePays(cy) {
         ${section('Veille régionale', 'ti-map-pin', regionaux.length, htmlRegio)}
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
           <button onclick="document.getElementById('vuePaysOverlay').remove();afficherAlerteCartePleinEcran('${cy}')" style="flex:1;min-width:160px;padding:9px;background:var(--b);border:none;border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;">
-            <i class="ti ti-shield-exclamation"></i> Detail complet Alertes
+            <i class="ti ti-shield-exclamation"></i> Détail complet des alertes
           </button>
           <button onclick="document.getElementById('vuePaysOverlay').remove();setSyntheseCy('${cy}');switchView('analyse',document.querySelector('.ntab[data-view=analyse]'))" style="flex:1;min-width:160px;padding:9px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;">
-            <i class="ti ti-chart-dots"></i> Synthese analytique
+            <i class="ti ti-chart-dots"></i> Synthèse analytique
           </button>
           <button onclick="document.getElementById('vuePaysOverlay').remove();setRapportCy('${cy}');switchView('rapports',document.querySelector('.ntab[data-view=rapports]'))" style="flex:1;min-width:160px;padding:9px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;">
-            <i class="ti ti-download"></i> Generer un rapport
+            <i class="ti ti-download"></i> Générer un rapport
           </button>
           <button class="share-trigger" onclick="toggleShareMenuAlerte(event,'${cy}')" style="flex:1;min-width:160px;padding:9px;justify-content:center;">
             <i class="ti ti-share-2"></i>${LANG==='en'?'Share':'Partager'}
@@ -28232,15 +28377,26 @@ async function ouvrirVuePays(cy) {
   document.body.appendChild(overlay);
   remplirChronologiePays(cy);
 
-     fetchFCDOAdvice(cy).then(data => {
+     fetchFCDOAdvice(cy).then(async data => {
        const box = document.getElementById('fcdoBox-' + cy);
        if (!box) return;
        if (data && (data.date || data.resume)) {
-         const dateTxt = data.date ? new Date(data.date).toLocaleDateString('fr-FR') : 'date inconnue';
+         // Avis FCDO (21/12/2026, captures de YORO) : le résumé du dernier
+         // changement est écrit en anglais par gov.uk. Une seule langue à
+         // l'écran : traduit, ou rien. La date est celle de la DERNIÈRE MISE
+         // À JOUR de l'avis ; quand elle est ancienne, la fiche le dit, pour
+         // qu'on ne la prenne pas pour une alerte du jour.
+         const en = LANG === 'en';
+         const d = data.date ? new Date(data.date) : null;
+         const dateTxt = d ? d.toLocaleDateString(en ? 'en-GB' : 'fr-FR') : (en ? 'unknown date' : 'date inconnue');
+         const vieux = d && (Date.now() - d.getTime()) > 90 * 86400000;
+         let resume = '';
+         if (data.resume) { try { await preTraduireRapport([data.resume]); } catch (_) {} resume = L(data.resume, true) || ''; }
          box.innerHTML = `
-           <div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.06em;">Avis officiel FCDO (Royaume-Uni) - mis a jour le ${dateTxt}</div>
-           <div style="font-size:var(--fs-sm);color:var(--t);margin-top:4px;line-height:1.5;">${escHtml(data.resume || '')}</div>
-           <a href="${data.url}" target="_blank" rel="noopener" style="font-size:var(--fs-xs);color:var(--b);">Avis complet sur gov.uk</a>`;
+           <div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.06em;">${en ? 'Official FCDO advice (United Kingdom), last updated on ' : 'Avis officiel FCDO (Royaume-Uni), dernière mise à jour le '}${dateTxt}</div>
+           ${vieux ? `<div style="font-size:var(--fs-micro);color:var(--t2);margin-top:2px;">${en ? 'No change to this advice for more than three months.' : 'Avis inchangé depuis plus de trois mois.'}</div>` : ''}
+           ${resume ? `<div style="font-size:var(--fs-sm);color:var(--t);margin-top:4px;line-height:1.5;">${escHtml(resume)}</div>` : ''}
+           <a href="${data.url}" target="_blank" rel="noopener" style="font-size:var(--fs-xs);color:var(--b);">${en ? 'Full advice on gov.uk' : 'Avis complet sur gov.uk'}</a>`;
        } else {
          box.innerHTML = '<div style="font-size:var(--fs-xs);color:var(--lg);">Avis officiel FCDO indisponible pour le moment.</div>';
        }
@@ -30261,13 +30417,13 @@ function localiserHtmlRapport(html) {
 function lignePaysArticle(a) {
   const cy = (a.cy && PAYS_INFO[a.cy]) ? a.cy : 'INT';
   const p = paysR(cy);
-  const geo = (typeof detectGeo === 'function') ? detectGeo(a.cy, String(a.title || '') + ' ' + String(a.analysis || '')) : {};
+  const geo = (typeof detectGeo === 'function') ? detectGeo(a.cy, String(a.title || '') + ' ' + String(a.analysis || ''), String(a.title || '')) : {};
   const villeNom = geo && geo.ville ? ((LANG === 'en' && VILLES_EN[geo.ville]) || geo.ville) : '';
   const ville = villeNom ? villeNom + (geo.estime ? (LANG === 'en' ? ' (estimated)' : ' (estimé)') : '') : '';
   const niveau = _cyNivTexteEtCouleur(a.cy);
   const quand = a.pubDate ? fmtQuandRapport(a.pubDate) : '';
   const texte = [p.name + (ville ? ' — ' + ville : ''), niveau ? niveau.texte : '', quand].filter(Boolean).join('   ·   ');
-  return { flag: p.flag || '', nom: p.name, ville, niveau, quand, texte };
+  return { flag: p.flag || '', nom: p.name, ville, villeEstimee: !!(geo && geo.estime), niveau, quand, texte };
 }
 
 // ── UPDATE COMPTEURS DL ───────────────────────────────────────────
@@ -30826,7 +30982,7 @@ function noteFaitDepuisActu(a) {
   return {
     titre: a.title, titreLu: /^(Traduction en cours|Translating)/i.test(titreLu) ? '' : titreLu, resume: a.analysis || '', url: a.url || '',
     source: srcName(a.primary), nSources: new Set((a.srcs && a.srcs.length ? a.srcs : [a.primary]).filter(Boolean)).size || 1,
-    cy: a.cy, pays: (PAYS_INFO[a.cy] || {}).name || a.cy, ville: pa.ville || '', niveau: a.level, cat: a.cat, ts: a.pubDate || 0,
+    cy: a.cy, pays: (PAYS_INFO[a.cy] || {}).name || a.cy, ville: (pa.ville && !pa.villeEstimee) ? pa.ville : '', niveau: a.level, cat: a.cat, ts: a.pubDate || 0,
     cotation: cot ? cot.cle : 'non_confirme',
   };
 }
@@ -31296,7 +31452,7 @@ async function exportExcel(type){
         .concat(sourcesVisibles() ? ['Source','Lien'] : [])
         .concat(['Publié il y a']);
       const rows=arts.map(a=>{
-        const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''));
+        const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
         const villeTxt=geo.ville?(geo.ville+(geo.estime?' (estimé)':'')):'';
         return [
           lvlFr(a.level), a.cy||'', villeTxt, a.sc||'',
@@ -31382,7 +31538,7 @@ async function exportCSV(type){
       ['Niveau','Pays','Ville','Portée','Titre','Analyse','Catégorie','Fiabilité']
         .concat(sourcesVisibles() ? ['Source','Lien'] : []).concat(['Age']).map(esc).join(','),
       ...arts.map(a=>{
-        const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''));
+        const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
         const villeTxt=geo.ville?(geo.ville+(geo.estime?' (estimé)':'')):'';
         return [
           lvlFr(a.level),a.cy,villeTxt,a.sc,L(a.title),L(a.analysis, true)||'',catFr(a.cat),a.score
