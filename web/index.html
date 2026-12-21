@@ -295,6 +295,8 @@ section{position:relative;padding:110px 0}
 .plan ul{list-style:none;margin-bottom:20px;flex:1}
 .plan li{display:flex;gap:8px;font-size:12px;color:var(--ink2);margin-bottom:9px;line-height:1.45}
 .plan li::before{content:'✓';color:var(--sky);font-weight:700;flex-shrink:0}
+.plan li.plan-inclus{color:var(--ink);font-weight:600}
+.plan li.plan-inclus::before{content:none}
 .plan .btn{margin-top:auto}
 @media (max-width:1000px){.plans{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.plans{grid-template-columns:1fr}}
@@ -1117,7 +1119,7 @@ document.getElementById('pricingCards').innerHTML = getPlans().map(p => {
     + '<div class="plan-price">' + (p.prix ? p.prix.toLocaleString('fr-FR') + ' FCFA' : 'Gratuit') + '<span>' + (p.prix ? p.periode : ' — 72h') + '</span></div>'
     + (eur ? '<div class="plan-price-alt">≈ ' + eur + ' € ' + p.periode + '</div>' : '')
     + '<div class="plan-desc">' + planDesc(p) + '</div>'
-    + '<ul>' + p.feats.map(f => '<li>' + f + '</li>').join('') + '</ul>'
+    + '<ul>' + p.feats.map(f => '<li' + (/ :$/.test(f) ? ' class="plan-inclus"' : '') + '>' + f + '</li>').join('') + '</ul>'
     + '<button class="btn ' + (p.featured ? 'btn-primary' : 'btn-ghost') + '" style="width:100%" onclick="openSignup(\'' + p.key + '\')">'
     + (p.key === 'gratuit' ? 'Créer un compte gratuit' : 'Choisir ce forfait') + '</button>'
     + '</div>';
