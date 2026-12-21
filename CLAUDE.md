@@ -6703,3 +6703,12 @@ lignes de métadonnées générées.
 Mesure (banc Chromium, 8 modules, téléphone et bureau) : 0 erreur JS,
 débordements identiques ou moindres. `scripts/test/skills-design.test.js`
 (5, vus échouer sur main).
+
+---
+
+## Allègement du code servi — 22/12/2026
+
+Mesure du 21/12 : SentiqS_Web.html pesait 2,4 Mo (692 Ko en gzip), dont 1,94 Mo pour le script en ligne, et web/js/*.js 1 Mo (338 Ko en gzip).
+`scripts/minifier-web.js` compacte au DÉPLOIEMENT seulement (terser + csso installés par le workflow, `--no-save`) : script en ligne de plus de 20 Ko, style en ligne, web/js/*.js. Le dépôt garde le code lisible.
+Règles : noms globaux jamais renommés (onclick="…"), `keep_fnames`, `keep_classnames`, CSS sans réordonnancement (`restructure: false`), un fichier refusé reste tel quel, jamais bloquant. Placé AVANT `ecrire-version.js` : la signature porte sur le code servi.
+Résultat : 692 → 415 Ko (page) et 338 → 228 Ko (scripts) en gzip, soit environ 38 % de moins au premier chargement. L'aperçu de branche compacte aussi, puis passe le test de fumée sur la page compactée avant publication.

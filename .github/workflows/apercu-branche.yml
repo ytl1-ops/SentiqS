@@ -5,7 +5,7 @@ name: Aperçu de la version de travail
 # (https://<projet>.web.app) n'est PAS touché : seul un push sur main le publie.
 on:
   push:
-    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres, claude/rapport-sans-source, claude/flux-medias-cgu]
+    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres, claude/rapport-sans-source, claude/flux-medias-cgu, claude/allegement]
     paths: ['web/**', 'firebase.json', '.github/workflows/apercu-branche.yml']
 
 permissions:
@@ -24,6 +24,16 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # Même allègement qu'en production, puis la page compactée est ouverte
+      # dans un vrai navigateur : un aperçu qui ne se charge pas n'est pas publié.
+      - name: Compacter le code servi
+        run: |
+          npm install --no-save --no-package-lock terser@5 csso@5 playwright@1
+          node scripts/minifier-web.js
+      - name: La page compactée se charge
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/test-fumee.js
       - name: Version de la page
         run: node scripts/ecrire-version.js
       - name: Publier sur le canal d'aperçu
@@ -44,6 +54,7 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "claude/sources-libres" ]; then canal=juridique; fi
           if [ "$GITHUB_REF_NAME" = "claude/rapport-sans-source" ]; then canal=rapport; fi
           if [ "$GITHUB_REF_NAME" = "claude/flux-medias-cgu" ]; then canal=cgu; fi
+          if [ "$GITHUB_REF_NAME" = "claude/allegement" ]; then canal=allege; fi
           npx -y firebase-tools@15.34.0 hosting:channel:deploy "$canal" \
             --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json"
           url=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const x=r.result||{};const v=Object.values(x)[0]||{};console.log(v.url||'')" "$RUNNER_TEMP/apercu.json")

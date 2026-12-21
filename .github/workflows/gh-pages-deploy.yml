@@ -37,6 +37,16 @@ jobs:
         run: node scripts/generer-seo.js
       # Signature du code servi (27/11/2026) : la page ouverte la compare à la
       # sienne et propose de recharger (scripts/ecrire-version.js).
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Allègement (22/12/2026) : code compacté au déploiement seulement, avant
+      # la signature de version. Jamais bloquant (scripts/minifier-web.js).
+      - name: Compacter le code servi
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock terser@5 csso@5
+          node scripts/minifier-web.js
       - name: Version de la page
         run: node scripts/ecrire-version.js
       # Fichiers d'abonnement à l'Agenda (agenda/flux/<jeton>.ics), écrits dans
@@ -106,6 +116,12 @@ jobs:
         # en 403 sur Service Usage avant même de toucher aux règles.
         if: steps.secret.outputs.present == 'true'
         run: node scripts/publier-regles-firestore.js
+      - name: Compacter le code servi
+        if: steps.secret.outputs.present == 'true'
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock terser@5 csso@5
+          node scripts/minifier-web.js
       - name: Version de la page
         if: steps.secret.outputs.present == 'true'
         run: node scripts/ecrire-version.js
