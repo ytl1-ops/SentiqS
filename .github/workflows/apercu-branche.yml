@@ -28,12 +28,13 @@ jobs:
       # dans un vrai navigateur : un aperçu qui ne se charge pas n'est pas publié.
       - name: Compacter le code servi
         run: |
-          npm install --no-save --no-package-lock terser@5 csso@5 playwright@1
-          node scripts/minifier-web.js
+          # Outils hors du dépôt : rien n'est ajouté à côté de web/ avant la publication.
+          npm install --prefix "$RUNNER_TEMP/outils" --no-save --no-package-lock terser@5 csso@5 playwright@1
+          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/minifier-web.js
       - name: La page compactée se charge
         run: |
-          npx playwright install --with-deps chromium
-          node scripts/test-fumee.js
+          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/test-fumee.js
       - name: Version de la page
         run: node scripts/ecrire-version.js
       - name: Publier sur le canal d'aperçu

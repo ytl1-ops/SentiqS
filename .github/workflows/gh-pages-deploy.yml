@@ -45,8 +45,9 @@ jobs:
       - name: Compacter le code servi
         continue-on-error: true
         run: |
-          npm install --no-save --no-package-lock terser@5 csso@5
-          node scripts/minifier-web.js
+          # Outils hors du dépôt : rien n'est ajouté à côté de web/ avant la publication.
+          npm install --prefix "$RUNNER_TEMP/outils" --no-save --no-package-lock terser@5 csso@5
+          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/minifier-web.js
       - name: Version de la page
         run: node scripts/ecrire-version.js
       # Fichiers d'abonnement à l'Agenda (agenda/flux/<jeton>.ics), écrits dans
@@ -120,8 +121,9 @@ jobs:
         if: steps.secret.outputs.present == 'true'
         continue-on-error: true
         run: |
-          npm install --no-save --no-package-lock terser@5 csso@5
-          node scripts/minifier-web.js
+          # Outils hors du dépôt : rien n'est ajouté à côté de web/ avant la publication.
+          npm install --prefix "$RUNNER_TEMP/outils" --no-save --no-package-lock terser@5 csso@5
+          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/minifier-web.js
       - name: Version de la page
         if: steps.secret.outputs.present == 'true'
         run: node scripts/ecrire-version.js
