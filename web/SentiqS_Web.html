@@ -11310,7 +11310,9 @@ function classify(txt, src, titre) {
   if (lvl === 'crit' && estNonEvenement(tTitre)) lvl = 'mod';
   if ((lvl === 'crit' || lvl === 'high') && estActiviteInstitutionnelle(tTitre)) { lvl = 'mod'; plafond = 'institutionnel'; }
   if ((lvl === 'crit' || lvl === 'high') && estSujetSociete(tTitre)) { lvl = 'mod'; plafond = 'societe'; }
-  if (typeof titre === 'string' && titre && /\battaqu|\bviolences?\s+numeriq/.test(normaliserAccents(titre.toLowerCase())) && !/\battaqu|\bviolences?\s+numeriq/.test(tTitre)) plafond = plafond || 'sens_figure';
+  if (typeof titre === 'string' && titre && /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(normaliserAccents(titre.toLowerCase())) && !/\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(tTitre)
+      && !/cyber|informati|phishing|piratage|hack|ransomware|rancongiciel/.test(normaliserAccents(titre.toLowerCase()))) plafond = plafond || 'sens_figure';
+  // (Une cyberattaque n'est pas une figure de style : son niveau versé reste.)
   // Un mot de rapt lu au sens marchand (« opération d'enlèvement des stocks de
   // cacao ») ne fait plus le niveau : il ne reste que ce que disent les autres
   // mots. Le rejeu applique ce niveau au cumul versé.
@@ -11338,7 +11340,7 @@ function niveauRejoue(titre, resume, niveau, cy, cat) {
   try {
     const nt = normaliserAccents(String(titre || '').toLowerCase());
     const possible = estFormatEditorial(nt) || estAttaqueAnimale(nt) || estVieePratique(nt)
-      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || !!loisirSansIncident(nt) || /\battaqu|\bviolences?\s+numeriq/.test(nt)
+      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || !!loisirSansIncident(nt) || /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(nt)
       || (typeof aSensMarchand === 'function' && aSensMarchand(normaliserAccents((String(titre || '') + ' ' + String(resume || '')).toLowerCase())));
     if (possible) {
       const r = classify(String(titre || '') + ' ' + String(resume || ''), { cy: cy || null, cat: cat || 'securite' }, String(titre || ''));

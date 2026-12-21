@@ -194,6 +194,11 @@ test('le rejeu du cumul applique les nouveaux plafonds, et seulement eux', () =>
   assert.strictEqual(c.niveauRejoue(sanhouman, '', 'crit', 'CI', 'securite'), 'high');
   assert.strictEqual(c.niveauRejoue('Immigration clandestine : et si le pillage de nos richesses poussait nos jeunes vers la mort ?', '', 'crit', 'CI'), 'ok');
   assert.strictEqual(c.niveauRejoue('Attaque numérique des femmes : WIMSAL signale 133 cas de violence numérique', '', 'crit', 'SL'), 'ok');
+  // Le cumul garde le titre d'origine, en anglais (Sierraloaded).
+  assert.notStrictEqual(c.niveauRejoue('Women Under Digital Attack: WIMSAL Flags 133 Cases of Digital Abuse', 'Women in the Media Sierra Leone (WIMSAL) has raised concerns over the growing prevalence of technology-facilitated gender-based violence', 'crit', 'SL'), 'crit');
+  assert.strictEqual(c.niveauRejoue('Gunmen attack Ebonyi NDC senatorial candidate', '', 'crit', 'NG'), 'crit');
+  // Une cyberattaque contre des banques garde son niveau versé.
+  assert.strictEqual(c.niveauRejoue('Six arrested over cyber attacks on Ghana’s digital banking systems', '', 'crit', 'GH'), 'crit');
   assert.strictEqual(c.niveauRejoue('AIP /Violences conjugales en Côte d’Ivoire : la présidente de l’ONG Vivre Sans Violence appelle les femmes à briser le silence', '', 'high', 'CI'), 'mod');
   assert.strictEqual(c.niveauRejoue('Guiglo : Les 1ères pierres du siège du Conseil régional et de la Maison des Arts et de la Culture du Cavally posées', '', 'high', 'CI'), 'mod');
   // Gardes : une vraie attaque, un vrai trafic gardent leur niveau versé.
