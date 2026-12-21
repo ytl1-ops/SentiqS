@@ -558,11 +558,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .sb{padding:7px 12px;font-size:var(--fs-xs);font-weight:600;color:#4a7a9b;cursor:pointer;
   letter-spacing:.04em;text-transform:uppercase;border:none;background:transparent;
   width:100%;text-align:left;display:flex;align-items:center;gap:6px;
-  border-left:2px solid transparent;transition:all .1s}
+  border-left:2px solid transparent;transition:color .1s,background-color .1s,border-color .1s,opacity .1s}
 .sb i{font-size:var(--fs-base)}.sb:hover{background:rgba(255,255,255,.04);color:#7aaac8}
 .sb.on{background:rgba(156,163,175,.1);color:#9CA3AF;border-left-color:#9CA3AF}
 .crow{display:flex;align-items:center;gap:6px;padding:5px 10px;cursor:pointer;
-  border-left:2px solid transparent;transition:all .1s}
+  border-left:2px solid transparent;transition:color .1s,background-color .1s,border-color .1s,opacity .1s}
 .crow:hover{background:rgba(255,255,255,.04)}
 .crow.on{background:rgba(156,163,175,.1);border-left-color:#9CA3AF}
 .cflag{font-size:var(--fs-base);flex-shrink:0}
@@ -597,7 +597,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0}
 .carte-couche-btn{padding:6px 11px;background:transparent;border:none;border-radius:6px;
   color:rgba(255,255,255,.55);font-size:var(--fs-micro);font-weight:700;cursor:pointer;
-  display:flex;align-items:center;gap:5px;transition:all .15s}
+  display:flex;align-items:center;gap:5px;transition:color .15s,background-color .15s,border-color .15s,opacity .15s}
 .carte-couche-btn i{font-size:var(--fs-sm)}
 .carte-couche-btn:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.06)}
 .carte-couche-btn.on{background:#4B5563;color:#fff}
@@ -620,7 +620,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .chip{padding:3px 9px;border-radius:4px;border:1px solid var(--bd);
   background:var(--w);font-size:var(--fs-micro);font-weight:700;color:var(--gr);
   cursor:pointer;letter-spacing:.04em;text-transform:uppercase;
-  display:flex;align-items:center;gap:3px;transition:all .1s;white-space:nowrap}
+  display:flex;align-items:center;gap:3px;transition:color .1s,background-color .1s,border-color .1s,opacity .1s;white-space:nowrap}
 .chip i{font-size:var(--fs-xs)}
 .chip:hover{border-color:var(--b);color:var(--b)}
 .chip.on{background:var(--bl);border-color:var(--b);color:var(--b)}
@@ -729,7 +729,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .aftr{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap}
 .slink{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);
   border:1px solid var(--bd);border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;
-  color:var(--b);background:var(--bl);white-space:nowrap;transition:all .1s}
+  color:var(--b);background:var(--bl);white-space:nowrap;transition:color .1s,background-color .1s,border-color .1s,opacity .1s}
 .slink:hover{background:var(--bb)}
 .slink .dot{width:5px;height:5px;border-radius:50%}
 .slink i{font-size:var(--fs-micro)}
@@ -862,7 +862,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .dact{display:flex;gap:5px;flex-wrap:wrap}
 .dbt{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;
   border-radius:5px;border:1px solid var(--bd);background:var(--w);
-  font-size:var(--fs-xs);font-weight:600;color:var(--gr);cursor:pointer;transition:all .1s}
+  font-size:var(--fs-xs);font-weight:600;color:var(--gr);cursor:pointer;transition:color .1s,background-color .1s,border-color .1s,opacity .1s}
 .dbt:hover{background:var(--sf)}.dbt i{font-size:var(--fs-sm)}
 .dbt.p{background:var(--b);color:#fff;border-color:var(--b)}
 .dbt.p:hover{background:#6E4A15}
@@ -996,7 +996,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .dlb{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;
   border-radius:6px;font-size:var(--fs-xs);font-weight:700;cursor:pointer;
   letter-spacing:.04em;text-transform:uppercase;border:1px solid transparent;
-  transition:all .1s}
+  transition:color .1s,background-color .1s,border-color .1s,opacity .1s}
 .dlb i{font-size:var(--fs-base)}
 .dlp{background:var(--b);color:#fff;border-color:var(--b)}
 .dlp:hover{background:#6E4A15}
@@ -1308,7 +1308,7 @@ html.force-mobile .ops-label{display:none}
 .bs-suspend{background:var(--rl);color:var(--r);border:1px solid var(--rb)}
 .btn-action{font-size:var(--fs-micro);font-weight:700;padding:3px 9px;border-radius:4px;
   cursor:pointer;border:1px solid;letter-spacing:.03em;text-transform:uppercase;
-  transition:all .1s}
+  transition:color .1s,background-color .1s,border-color .1s,opacity .1s}
 .btn-rev{background:var(--rl);color:var(--r);border-color:var(--rb)}
 .btn-rev:hover{background:var(--rb)}
 .btn-rest{background:var(--gl);color:#15803D;border-color:var(--gb)}
@@ -1599,7 +1599,7 @@ html.appli-android .achat-externe{display:none!important}
 .btn-dl{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;
   border-radius:5px;font-size:var(--fs-micro);font-weight:700;cursor:pointer;
   letter-spacing:.04em;text-transform:uppercase;border:1px solid transparent;
-  transition:all .12s;white-space:nowrap}
+  transition:color .12s,background-color .12s,border-color .12s,opacity .12s;white-space:nowrap}
 .btn-dl i{font-size:var(--fs-sm)}
 .btn-dl-word{background:#EFF6FF;color:#4B5563;border-color:#BFDBFE}
 .btn-dl-word:hover{background:#DBEAFE}
@@ -3924,6 +3924,43 @@ html[data-theme="dark"] .auth-btn.auth-btn-google.auth-btn-premier{background:va
   html:not(.force-web) body:not(.plein-ecran-module) > .layout{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 html.force-mobile body:not(.plein-ecran-module) > .layout{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* ═══ PASSE « SKILLS DE DESIGN » — 21/12/2026 (voir CLAUDE.md) ═══
+   YORO : « pas satisfait du design », appliquer anti-ui-slop, Hallmark et
+   web-design-guidelines. Écran seulement : niveaux, couleurs de gravité,
+   chiffres, exports et fonctions inchangés. On retire ce qui fait « gabarit
+   généré » : capitales espacées, sur-titre, points qui clignotent, verre
+   dépoli, cadres dans les cadres, boutons tous encadrés de la même façon. */
+/* 1. Libellés en casse de phrase, jamais en capitales espacées (Hallmark 9) */
+body *{text-transform:none!important;letter-spacing:normal!important}
+/* 2. Pas de sur-titre au-dessus d'un titre */
+.une-bande .sur-titre{display:none!important}
+/* 3. Points décoratifs et mouvements de décor arrêtés ; restent les
+   indicateurs de chargement (roue, squelette, points de Veille active). */
+.flashinfo-label .fi-dot,.ops-label .ops-dot{display:none!important}
+.ldot,.carte-pulse-ring,.ops-globe-wrap{animation:none!important}
+.radar-sweep,.ops-scan,.ops-grid{display:none!important}
+/* 4. Aplats au lieu du verre dépoli */
+body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* 5. Cadres dans les cadres : les tuiles du panorama n'ont plus de bordure,
+   un fond suffit à les grouper ; pastilles de région en angle droit. */
+.vm-total{border:0!important;background:var(--sf)!important}
+.vm-region,.vm-region-pays span{border-radius:4px!important}
+/* 6. Carte d'actu : les actions sont des boutons discrets (cadre au survol
+   et au clavier), les statuts du texte simple ; « RSS » ne dit rien au client. */
+.art .aftr .share-trigger{background:transparent!important;border-color:transparent!important;color:var(--t2)!important}
+.art .aftr .share-trigger:hover,.art .aftr .share-trigger:focus-visible{border-color:var(--bd)!important;color:var(--t)!important}
+.art .aftr .utg,.art .aftr .pub-time{background:transparent!important;border-color:transparent!important;padding-left:0!important;padding-right:0!important}
+.art .aftr .social-badge.sb-rss{display:none!important}
+/* 7. Bulle Veille active : sur ordinateur, l'icône seule (le bouton de la
+   barre du haut porte déjà le nom) ; elle ne masque plus le texte. */
+@media (min-width:761px){
+  html:not(.force-mobile) .louis-bulle{padding:4px!important;min-height:0!important}
+  html:not(.force-mobile) .louis-bulle .louis-bulle-txt{display:none!important}
+}
+/* 8. Focus clavier visible sur tout ce qui se manipule (web-design-guidelines) */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+html[data-theme="dark"] :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:#EBD9A8}
+
 /* ═══ MOBILE : LE CONTENU D'ABORD — 22/10/2026 (voir CLAUDE.md) ═══
    Capture de YORO sur téléphone (texte agrandi par le navigateur) : barre du
    haut, bandeau « Cliquez sur Actualiser », collecte, flash info, filtre pays,
@@ -4037,7 +4074,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
   background:#1F2937;color:#fff;font-size:var(--fs-xs);font-weight:600;
   padding:7px 13px;border-radius:6px;border:1px solid #374151;
   align-items:center;gap:6px;pointer-events:none;">
-  <i class="ti ti-loader-2" style="font-size:var(--fs-base);"></i>
+  <i class="ti ti-loader" style="font-size:var(--fs-base);"></i>
   <span id="ia-badge-txt">Analyse automatique en cours…</span>
 </div>
 
@@ -4120,7 +4157,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
       </div>
       <div>
         <div class="auth-logo-n">SentiqS</div>
-        <div class="auth-logo-s" data-i18n="auth_logo_sub">Veille sûreté · 54 pays d'Afrique</div>
+        <div class="auth-logo-s" data-i18n="auth_logo_sub">Veille sûreté sur 54 pays d'Afrique</div>
       </div>
     </div>
     <div class="auth-promesse" data-i18n="auth_promesse">Plateforme d'aide à la décision pour responsables sûreté</div>
@@ -4381,14 +4418,14 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
     </div>
     <div>
       <div class="logo-n">SentiqS</div>
-      <div class="logo-s" data-i18n="logo_sub">Veille multi-sources · Médias et agences · 54 pays d'Afrique</div>
+      <div class="logo-s" data-i18n="logo_sub">Veille sûreté sur 54 pays d'Afrique</div>
     </div>
   </div>
   <div class="tb-r">
     <div class="badge-r" id="tbAdminBadge" style="background:var(--gl);border-color:var(--gb);color:#15803D"><i class="ti ti-shield-check" style="font-size:var(--fs-micro);vertical-align:-1px"></i> Admin</div>
     <div class="live">
       <div class="ldot" id="liveDot"></div>
-      <span class="ltxt" id="liveTxt" data-i18n="live_pret">Collecte...</span>
+      <span class="ltxt" id="liveTxt" data-i18n="live_pret">Collecte…</span>
       <span class="maj-donnees" id="majDonnees" hidden></span>
     </div>
     <div id="globalCyBadge" onclick="clearGlobalCountryFilter()" title="Filtre pays actif sur toute la plateforme — cliquer pour reinitialiser" style="display:none;align-items:center;gap:5px;padding:5px 10px;background:rgba(138,93,26,.25);border:1px solid rgba(138,93,26,.5);border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;"></div>
@@ -4872,7 +4909,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 
           <div class="acard" id="rpPresentation" style="padding:14px;margin-bottom:12px" role="region" aria-label="Présentation des documents">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-              <i class="ti ti-id-badge-2" style="font-size:var(--fs-md);color:var(--b)" aria-hidden="true"></i>
+              <i class="ti ti-id" style="font-size:var(--fs-md);color:var(--b)" aria-hidden="true"></i>
               <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Présentation des documents</span>
             </div>
             <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">Vaut pour les rapports, la Présentation 1 et la note de risques. Les documents ne parlent au nom de personne : seuls le nom, le logo et la mention choisis y figurent. Sans choix, ils portent le nom SentiqS.</div>
@@ -6081,8 +6118,8 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 <!-- /layout -->
 
 <div class="stbar">
-  <span id="stbarLeft">Initialisation de la veille en direct...</span>
-  <span><span class="maj-donnees-pied" id="majDonneesPied" hidden></span> SentiqS · RSS live · Sans API · <a id="stbarContact" href="#contact" onclick="ouvrirContact();return false">Contact</a></span>
+  <span id="stbarLeft">Initialisation de la veille en direct…</span>
+  <span><span class="maj-donnees-pied" id="majDonneesPied" hidden></span> SentiqS <a id="stbarContact" style="margin-left:12px" href="#contact" onclick="ouvrirContact();return false">Contact</a></span>
 </div>
 
 <script>
@@ -6918,8 +6955,8 @@ const I18N = {
     empty_aucun:'Aucun article ne correspond à ces critères.',
     empty_filtres:"Essayez d'élargir les filtres actifs.",
     empty_actualiser:'Cliquez sur Actualiser pour lancer la collecte des flux.',
-    logo_sub:"Veille multi-sources · Médias et agences · 54 pays d'Afrique",
-    live_pret:'Collecte...', version_nouvelle:'Une nouvelle version de SentiqS est en ligne', version_recharger:'Recharger', version_plus_tard:'Plus tard', donnees_maj:'Actus de {q}', donnees_maj_titre:'Actus mises à jour à {q} (il y a {a})', btn_actualiser:'Actualiser', btn_diagnostic:'Diagnostic', btn_aller_a:'Aller à…', btn_assistant:'Veille active', btn_assistant_q:'Demander à Veille active', louis_bulle:'Veille active', btn_installer_app:'Installer l\'application', btn_hors_ligne:'Version hors ligne', hl_pas_de_collecte:'Version hors ligne : aucune collecte. Ouvrez l\'appli en ligne pour la veille en direct.', hl_reserve:'La version hors ligne est réservée aux forfaits payants.', hl_generation:'Préparation de la version hors ligne…', hl_pret:'Version hors ligne téléchargée. Ne la publiez pas : elle contient vos actus.', hl_echec:'Version hors ligne impossible pour le moment (réseau). Réessayez.', hl_depuis_fichier:'Ce fichier est déjà une version hors ligne.', btn_aller_pays:'Aller à un pays', btn_theme_sombre:'Sombre',
+    logo_sub:"Veille sûreté sur 54 pays d'Afrique",
+    live_pret:'Collecte…', version_nouvelle:'Une nouvelle version de SentiqS est en ligne', version_recharger:'Recharger', version_plus_tard:'Plus tard', donnees_maj:'Actus de {q}', donnees_maj_titre:'Actus mises à jour à {q} (il y a {a})', btn_actualiser:'Actualiser', btn_diagnostic:'Diagnostic', btn_aller_a:'Aller à…', btn_assistant:'Veille active', btn_assistant_q:'Demander à Veille active', louis_bulle:'Veille active', btn_installer_app:'Installer l\'application', btn_hors_ligne:'Version hors ligne', hl_pas_de_collecte:'Version hors ligne : aucune collecte. Ouvrez l\'appli en ligne pour la veille en direct.', hl_reserve:'La version hors ligne est réservée aux forfaits payants.', hl_generation:'Préparation de la version hors ligne…', hl_pret:'Version hors ligne téléchargée. Ne la publiez pas : elle contient vos actus.', hl_echec:'Version hors ligne impossible pour le moment (réseau). Réessayez.', hl_depuis_fichier:'Ce fichier est déjà une version hors ligne.', btn_aller_pays:'Aller à un pays', btn_theme_sombre:'Sombre',
     menu_params:'Paramètres & Administration', menu_access:'Gestion des accès', menu_logout:'Se déconnecter',
     menu_reclam:'Nous contacter', menu_paiement:'Déclarer un paiement',
     menu_mode_emploi:"Mode d'emploi (PDF)",
@@ -6944,7 +6981,7 @@ const I18N = {
     auth_ops_veille:'Veille active · 54 pays', auth_ops_reseau1:'Réseau de surveillance', auth_ops_reseau2:'Afrique · temps réel',
     auth_ops_flux:'Flux · Corrélations · Alertes', auth_ops_surete:'Sûreté opérationnelle',
     intro_video_skip:'Passer',
-    auth_logo_sub:"Veille sûreté · 54 pays d'Afrique",
+    auth_logo_sub:"Veille sûreté sur 54 pays d'Afrique",
     auth_stat_pays:'Pays sous veille', auth_stat_actus:'Actus /{hc}', auth_stat_alertes:'Pays en alerte',
     auth_promesse:"Plateforme d'aide à la décision pour responsables sûreté", auth_atout_1:"Un niveau d'alerte de 1 à 5 pour chaque pays", auth_atout_2:'Des faits cotés Confirmé, Probable ou Non confirmé', auth_atout_3:'Des notes et rapports prêts en Word, PDF et PowerPoint',
     login_title:'Connexion ou inscription', login_sub:"Votre adresse e-mail suffit : nous vous envoyons un code, sans mot de passe.",
@@ -7080,8 +7117,8 @@ const I18N = {
     empty_aucun:'No articles match these criteria.',
     empty_filtres:'Try widening the active filters.',
     empty_actualiser:'Click Refresh to start collecting feeds.',
-    logo_sub:'Multi-source monitoring · Media and agencies · 54 African countries',
-    live_pret:'Collecting...', version_nouvelle:'A new version of SentiqS is online', version_recharger:'Reload', version_plus_tard:'Later', donnees_maj:'News as of {q}', donnees_maj_titre:'News updated at {q} ({a} ago)', btn_actualiser:'Refresh', btn_diagnostic:'Diagnostic', btn_aller_a:'Go to…', btn_assistant:'Veille active', btn_assistant_q:'Ask Veille active', louis_bulle:'Veille active', btn_installer_app:'Install the app', btn_hors_ligne:'Offline version', hl_pas_de_collecte:'Offline version: no collection. Open the online app for live monitoring.', hl_reserve:'The offline version is reserved for paid plans.', hl_generation:'Preparing the offline version…', hl_pret:'Offline version downloaded. Do not publish it: it contains your news.', hl_echec:'Offline version unavailable right now (network). Try again.', hl_depuis_fichier:'This file is already an offline version.', btn_aller_pays:'Go to a country', btn_theme_sombre:'Dark',
+    logo_sub:'Security monitoring across 54 African countries',
+    live_pret:'Collecting…', version_nouvelle:'A new version of SentiqS is online', version_recharger:'Reload', version_plus_tard:'Later', donnees_maj:'News as of {q}', donnees_maj_titre:'News updated at {q} ({a} ago)', btn_actualiser:'Refresh', btn_diagnostic:'Diagnostic', btn_aller_a:'Go to…', btn_assistant:'Veille active', btn_assistant_q:'Ask Veille active', louis_bulle:'Veille active', btn_installer_app:'Install the app', btn_hors_ligne:'Offline version', hl_pas_de_collecte:'Offline version: no collection. Open the online app for live monitoring.', hl_reserve:'The offline version is reserved for paid plans.', hl_generation:'Preparing the offline version…', hl_pret:'Offline version downloaded. Do not publish it: it contains your news.', hl_echec:'Offline version unavailable right now (network). Try again.', hl_depuis_fichier:'This file is already an offline version.', btn_aller_pays:'Go to a country', btn_theme_sombre:'Dark',
     menu_params:'Settings & Administration', menu_access:'Access management', menu_logout:'Log out',
     menu_reclam:'Contact us', menu_paiement:'Declare a payment',
     menu_mode_emploi:'User guide (PDF)',
@@ -7106,7 +7143,7 @@ const I18N = {
     auth_ops_veille:'Active monitoring · 54 countries', auth_ops_reseau1:'Surveillance network', auth_ops_reseau2:'Africa · real-time',
     auth_ops_flux:'Feed · Correlations · Alerts', auth_ops_surete:'Operational security',
     intro_video_skip:'Skip',
-    auth_logo_sub:'Security monitoring · 54 African countries',
+    auth_logo_sub:'Security monitoring across 54 African countries',
     auth_stat_pays:'Countries monitored', auth_stat_actus:'News /{hc}', auth_stat_alertes:'Countries on alert',
     auth_promesse:'Decision support for security managers', auth_atout_1:'An alert level from 1 to 5 for every country', auth_atout_2:'Facts rated Confirmed, Probable or Unconfirmed', auth_atout_3:'Notes and reports ready in Word, PDF and PowerPoint',
     login_title:'Log in or sign up', login_sub:'Your email address is enough: we send you a code, no password needed.',
@@ -13281,7 +13318,7 @@ async function doCollect() {
   ico.className='ti ti-refresh spin';
   btn.disabled=true;
   dot.className='ldot';
-  ltx.textContent='Collecte...';
+  ltx.textContent='Collecte…';
   document.getElementById('cbar').classList.add('on');
   document.getElementById('cbarFill').style.width='0%';
   ['cbarOk','cbarErr','cbarNew'].forEach(id=>document.getElementById(id).textContent='0');
@@ -17825,7 +17862,7 @@ async function renderFeed() {
           '<button class="share-trigger" onclick="toggleShareMenu(event,\''+a.id+'\')" title="'+(LANG==='en'?'Share':'Partager')+'"><i class="ti ti-share-2"></i>'+(LANG==='en'?'Share':'Partager')+'</button>'+
           // Audit des avis (19/12/2026) : « pas pour moi » sans quitter le Flux.
           '<button class="share-trigger pas-pertinent" onclick="event.stopPropagation();masquerFaitPourMoi(\''+a.id+'\')" title="'+(LANG==='en'?'Hide this news item from your Feed (levels unchanged)':'Masquer cette actu de votre Flux (niveaux inchangés)')+'"><i class="ti ti-eye-off"></i>'+(LANG==='en'?'Not relevant':'Pas pertinent')+'</button>'+
-          (sourcesVisibles() && a.primary ? '<button class="share-trigger" onclick="event.stopPropagation();masquerSourcePourMoi(\''+a.primary+'\')" title="'+(LANG==='en'?'Hide this source from your Feed':'Masquer cette source de votre Flux')+'"><i class="ti ti-filter-off"></i>'+(LANG==='en'?'Hide source':'Masquer la source')+'</button>' : '')+
+          (sourcesVisibles() && a.primary ? '<button class="share-trigger" onclick="event.stopPropagation();masquerSourcePourMoi(\''+a.primary+'\')" title="'+(LANG==='en'?'Hide this source from your Feed':'Masquer cette source de votre Flux')+'"><i class="ti ti-filter"></i>'+(LANG==='en'?'Hide source':'Masquer la source')+'</button>' : '')+
           (typeof confBadge==='function' ? confBadge(a) : '')+
           // Barre de couverture : meme donnee que .rtg juste apres (a.score,
           // memes seuils rc()), visualisee en plus d'etre ecrite en toutes
@@ -22005,7 +22042,7 @@ async function init() {
   if(ALL.length===0){
     renderFeed(); updStats(); updSynthese();
     if (typeof majFlashInfo === 'function') majFlashInfo();
-    document.getElementById('stbarLeft').textContent='Initialisation de la veille en direct...';
+    document.getElementById('stbarLeft').textContent='Initialisation de la veille en direct…';
     document.getElementById('liveTxt').textContent='Collecte en cours';
   }
   tick(); renderCyList(); renderGeo(); renderAgenda(); renderSrcLeg();
@@ -30955,7 +30992,7 @@ async function initComposerNote() {
     + '<button type="button" class="btn-dl" data-note-format="pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>'
     + '<button type="button" class="btn-dl" data-note-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
     + '<button type="button" class="btn-dl" data-note-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
-    + '<button type="button" class="btn-dl" data-note-format="texte"><i class="ti ti-share" aria-hidden="true"></i> Message</button>'
+    + '<button type="button" class="btn-dl" data-note-format="texte"><i class="ti ti-share-2" aria-hidden="true"></i> Message</button>'
     + '</div>';
   noteRemplirIdentites();
   noteRemplirSujets();
