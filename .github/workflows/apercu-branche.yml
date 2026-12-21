@@ -54,7 +54,7 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "claude/sources-libres" ]; then canal=juridique; fi
           if [ "$GITHUB_REF_NAME" = "claude/rapport-sans-source" ]; then canal=rapport; fi
           if [ "$GITHUB_REF_NAME" = "claude/flux-medias-cgu" ]; then canal=cgu; fi
-          if [ "$GITHUB_REF_NAME" = "claude/allegement" ]; then canal=allege; fi
+          if [ "$GITHUB_REF_NAME" = "claude/allegement" ]; then canal=offres; fi
           npx -y firebase-tools@15.34.0 hosting:channel:deploy "$canal" \
             --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json"
           url=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const x=r.result||{};const v=Object.values(x)[0]||{};console.log(v.url||'')" "$RUNNER_TEMP/apercu.json")
