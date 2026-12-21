@@ -10931,7 +10931,10 @@ const FORMATS_EDITORIAUX_RE = /^(?:les?\s+|la\s+|l\s+|une?\s+)?(?:chroniques?|ed
 // et les tribunes signées « (Par Untel) » : une compilation ou un avis, pas un
 // incident. Audit du 18/12/2026 : quatre florilèges Seneweb classés CRITIQUE
 // parce qu'un de leurs cinq titres parlait d'une affaire judiciaire.
-const FORMATS_COMPILATION_RE = /(?:^|[:\-–|]\s*)(?:revue de (?:la )?presse|la une des journaux|a la une de la presse)\b|\b\d+\s+inf(?:os?)?(?:\s+a\s+ne\s+pas(?:\s+\w+)?)?\s*(?:\.{3}|…)?\s*$|\b\d+\s+infos?\s+a\s+ne\s+pas\s+(?:manquer|rater)\b|\(\s*par\s+[^)]{3,60}\)\s*$/;
+const FORMATS_COMPILATION_RE = /(?:^|[:\-–|]\s*)(?:revue de (?:la )?presse|la une des journaux|a la une de la presse)\b|\b\d+\s+inf(?:os?)?(?:\s+a\s+ne\s+pas(?:\s+\w+)?)?\s*(?:\.{3}|…)?\s*$|\b\d+\s+infos?\s+a\s+ne\s+pas\s+(?:manquer|rater)\b|\(\s*par\s+[^)]{3,60}\)\s*$|(?:^|[:\-–|]\s*)et\s+si\b[^?]{10,}\?\s*$/;
+// « Immigration clandestine : et si le pillage de nos richesses poussait nos
+// jeunes vers la mort ? » (Lebanco, 19/12/2026) : une question d'opinion, pas
+// un fait (captures de YORO, 21/12/2026).
 function estFormatEditorial(tTitre) { const t = tTitre.trim(); return FORMATS_EDITORIAUX_RE.test(t) || FORMATS_COMPILATION_RE.test(t); }
 
 // SUITES JUDICIAIRES : une condamnation pour meurtre parle d'un meurtre, mais
@@ -10956,7 +10959,7 @@ function estSuiteJudiciaire(tTitre) { const t = tTitre.trim(); return SUITE_JUDI
 // reste VISIBLE — un autocar a vingt-cinq morts doit se voir, plafond
 // ELEVE — mais ne peut plus atteindre CRITIQUE ; le bilan routier
 // periodique, lui, redescend a MODERE.
-const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka))\b/;
+const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka))\b/;
 const BILAN_ROUTIER_RE = /\b(bilan routier|la route tue|morts sur (?:les|la|nos) routes?|tues sur (?:les|la|nos) routes?|road deaths|road toll|securite routiere)\b/;
 // Une attaque contre un vehicule reste une attaque : le plafond ne
 // s'applique jamais si le titre porte du vocabulaire d'agression. Sans
@@ -10990,7 +10993,7 @@ function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
 // jamais si le titre porte du vocabulaire d'agression — « attaque lors de
 // la remise de dons » reste ce qu'elle est. Le plafond ne fait monter rien.
 const DON_RE = /\b(?:remet(?:tent)?|offre(?:nt)?|distribue(?:nt)?)\s+(?:des|du|de\s+la|de\s+l'|un|une|\d+)\s|\b(?:fai(?:t|tes)|font)\s+(?:un\s+)?dons?\b|\bremises?\s+de\s+dons?\b|\bdon\s+de\s+(?:materiel|vivres|riz|kits?|vehicules?|\d)|\b(?:donates?|donated|hands?\s+over)\b/;
-const CEREMONIE_RE = /\b(?:salon|colloque|seminaire|organise\s+un\s+atelier|celebre(?:nt)?|anniversaire|rentree\s+solennelle|semaine\s+nationale|lancement\s+officiel|lance\s+(?:le|la|les)\s+(?:chantier|travaux|semaine|campagne|caravane)|premiere\s+pierre|ceremonie\s+de\s+(?:signature|remise|lancement|sortie)|graduation|inaugur\w*)\b/;
+const CEREMONIE_RE = /\b(?:salon|colloque|seminaire|organise\s+un\s+atelier|celebre(?:nt)?|anniversaire|rentree\s+solennelle|semaine\s+nationale|lancement\s+officiel|lance\s+(?:le|la|les)\s+(?:chantier|travaux|semaine|campagne|caravane)|(?:premieres?|1eres?)\s+pierres?|ceremonie\s+de\s+(?:signature|remise|lancement|sortie)|graduation|inaugur\w*)\b/;
 // Un sinistre ou un bilan dans le titre l'emporte aussi : « un atelier
 // ravage par un incendie » n'est pas un atelier de formation.
 const SINISTRE_RE = /\b(?:incendie|ravage\w*|explosion|effondrement|noyade|morts?|tues?|blesses?|deces|victimes?|disparus?|fire|killed|dead|injured)\b/;
@@ -11219,7 +11222,7 @@ function classify(txt, src, titre) {
   // (captures de YORO, 21/12/2026). Jamais quand le titre porte un sinistre,
   // une agression ou des troubles : une bousculade au stade reste un fait.
   { const loisir = loisirSansIncident((typeof titre === 'string' && titre) ? normaliserAccents(titre.toLowerCase()) : tAcc);
-    if (loisir) return {lvl: 'ok', cat: loisir}; }
+    if (loisir) return {lvl: 'ok', cat: loisir, plafond: 'loisir'}; }
 
   // Neutralisation des locutions figees ("coup de cœur", "siège social",
   // "explosion des prix", "larme"...) : ces expressions du francais courant
@@ -11295,15 +11298,19 @@ function classify(txt, src, titre) {
   else lvl = 'ok';
 
   if (lvl !== 'ok' && estSuiteJudiciaire(tTitre)) lvl = 'mod';
-  if (lvl === 'crit' && estAccident(tTitre)) lvl = 'high';
-  if (lvl !== 'ok' && estBilanRoutier(tTitre)) lvl = 'mod';
-  if (lvl === 'crit' && estNonEvenement(tTitre)) lvl = 'mod';
-  if ((lvl === 'crit' || lvl === 'high') && estActiviteInstitutionnelle(tTitre)) lvl = 'mod';
-  if ((lvl === 'crit' || lvl === 'high') && estSujetSociete(tTitre)) lvl = 'mod';
   // `plafond` nomme la règle qui a abaissé le niveau : le rejeu sur un cumul
   // déjà versé (scripts/reclasser-cumul.js) n'applique au niveau que ces
   // règles-là, jamais l'écart dû à un chapô plus court que l'article.
   let plafond = null;
+  // 21/12/2026 (captures de YORO) : accident de la route, sujet de société et
+  // « attaque » au sens figuré portent aussi leur plafond, pour que la
+  // chronologie et la note relisent les faits déjà versés avec ces règles.
+  if (lvl === 'crit' && estAccident(tTitre)) { lvl = 'high'; plafond = 'accident'; }
+  if (lvl !== 'ok' && estBilanRoutier(tTitre)) lvl = 'mod';
+  if (lvl === 'crit' && estNonEvenement(tTitre)) lvl = 'mod';
+  if ((lvl === 'crit' || lvl === 'high') && estActiviteInstitutionnelle(tTitre)) { lvl = 'mod'; plafond = 'institutionnel'; }
+  if ((lvl === 'crit' || lvl === 'high') && estSujetSociete(tTitre)) { lvl = 'mod'; plafond = 'societe'; }
+  if (typeof titre === 'string' && titre && /\battaqu|\bviolences?\s+numeriq/.test(normaliserAccents(titre.toLowerCase())) && !/\battaqu|\bviolences?\s+numeriq/.test(tTitre)) plafond = plafond || 'sens_figure';
   // Un mot de rapt lu au sens marchand (« opération d'enlèvement des stocks de
   // cacao ») ne fait plus le niveau : il ne reste que ce que disent les autres
   // mots. Le rejeu applique ce niveau au cumul versé.
@@ -11331,6 +11338,7 @@ function niveauRejoue(titre, resume, niveau, cy, cat) {
   try {
     const nt = normaliserAccents(String(titre || '').toLowerCase());
     const possible = estFormatEditorial(nt) || estAttaqueAnimale(nt) || estVieePratique(nt)
+      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || !!loisirSansIncident(nt) || /\battaqu|\bviolences?\s+numeriq/.test(nt)
       || (typeof aSensMarchand === 'function' && aSensMarchand(normaliserAccents((String(titre || '') + ' ' + String(resume || '')).toLowerCase())));
     if (possible) {
       const r = classify(String(titre || '') + ' ' + String(resume || ''), { cy: cy || null, cat: cat || 'securite' }, String(titre || ''));
@@ -28000,6 +28008,7 @@ function chronologie30Jours(lignesSerie, faits, maintenantMs, nbJours) {
   });
   const index = new Map(jours.map(j => [j.jour, j]));
   const vus = new Set();
+  const gardes = [];
   let nbFaits = 0;
   (faits || [])
     .filter(f => f && f.titre && (f.niveau === 'crit' || f.niveau === 'high') && f.publieMs >= debutMs && f.publieMs <= maintenantMs)
@@ -28010,6 +28019,11 @@ function chronologie30Jours(lignesSerie, faits, maintenantMs, nbJours) {
       const cle = f.url || String(f.titre).toLowerCase().replace(/\s+/g, ' ').trim();
       if (vus.has(cle)) return;
       vus.add(cle);
+      // Même dépêche reprise sous un titre à peine différent (« écrase 2
+      // véhicules » / « écrase deux véhicules », captures du 21/12/2026).
+      const art = { title: f.titre };
+      if (typeof republicationMemeSource === 'function' && gardes.some(g => republicationMemeSource(g, art))) return;
+      gardes.push(art);
       const j = index.get(_jourUtc(f.publieMs));
       if (j) { j.faits.push(f); nbFaits++; }
     });

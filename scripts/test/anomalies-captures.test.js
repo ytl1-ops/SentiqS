@@ -20,6 +20,8 @@ test('un accident de la route sans le mot « accident » ne passe pas CRITIQUE',
   assert.strictEqual(cls('Touba : Un camion de transport de marchandises fait une sortie de route et tue un couple dans le village de Fouenan').lvl, 'high');
   // Garde : un camion attaqué par des hommes armés reste une attaque.
   assert.strictEqual(cls('Un camion attaqué par des hommes armés sur l’axe Bouna-Doropo : deux morts').lvl, 'crit');
+  // Garde : la « route des Canaries » est une route migratoire, pas une route.
+  assert.strictEqual(cls('Hécatombe sur la route des Canaries : plus de 250 morts et disparus en une semaine entre la Gambie, Nouadhibou et Dakhla', '', 'MR').lvl, 'crit');
 });
 
 test('une attaque numérique ou verbale n’est pas une attaque armée', () => {
@@ -180,3 +182,46 @@ function vm_agression(ctx) {
   const src = tranche('const AGRESSION_RE', 'function estAccident');
   require('node:vm').runInContext(src + '\nthis.AGRESSION_RE = AGRESSION_RE;', ctx);
 }
+
+// ── Chronologie 30 jours de la fiche pays (banc du 21/12/2026) ──────────────
+// Après les corrections, la chronologie montrait encore « Critique » pour
+// l'accident de Sanhouman, deux fois (« 2 véhicules » / « deux véhicules »),
+// et pour une question d'opinion de Lebanco : elle relit le cumul mensuel,
+// versé avec les niveaux d'avant.
+test('le rejeu du cumul applique les nouveaux plafonds, et seulement eux', () => {
+  const c = exposer(bac(tranche('const CK_CRIT', '//  FIABILITÉ & ANTI-HALLUCINATION')), 'niveauRejoue');
+  const sanhouman = 'Tragédie sur l’axe Aboisso-Noé : Un camion écrase deux véhicules et fait plusieurs morts à Sanhouman';
+  assert.strictEqual(c.niveauRejoue(sanhouman, '', 'crit', 'CI', 'securite'), 'high');
+  assert.strictEqual(c.niveauRejoue('Immigration clandestine : et si le pillage de nos richesses poussait nos jeunes vers la mort ?', '', 'crit', 'CI'), 'ok');
+  assert.strictEqual(c.niveauRejoue('Attaque numérique des femmes : WIMSAL signale 133 cas de violence numérique', '', 'crit', 'SL'), 'ok');
+  assert.strictEqual(c.niveauRejoue('AIP /Violences conjugales en Côte d’Ivoire : la présidente de l’ONG Vivre Sans Violence appelle les femmes à briser le silence', '', 'high', 'CI'), 'mod');
+  assert.strictEqual(c.niveauRejoue('Guiglo : Les 1ères pierres du siège du Conseil régional et de la Maison des Arts et de la Culture du Cavally posées', '', 'high', 'CI'), 'mod');
+  // Gardes : une vraie attaque, un vrai trafic gardent leur niveau versé.
+  assert.strictEqual(c.niveauRejoue('Des hommes armés attaquent le domicile du maire de Kong', '', 'crit', 'CI'), 'crit');
+  assert.strictEqual(c.niveauRejoue('Vavoua : Trafic de tramadol, exploitation des mineurs et soupçon de corruption, l’alerte est donnée', '', 'high', 'CI'), 'high');
+  // Le rejeu ne fait jamais monter : un fait versé MODÉRÉ reste MODÉRÉ.
+  assert.strictEqual(c.niveauRejoue(sanhouman, '', 'mod', 'CI'), 'mod');
+});
+
+test('la chronologie ne liste qu’une fois la même dépêche reprise sous un titre à peine différent', () => {
+  const CHRONO = tranche("// CHRONOLOGIE 30 JOURS D'UN PAYS", '// FIN CHRONOLOGIE 30 JOURS');
+  const TRI = tranche('// TRI DU TABLEAU DES ALERTES', 'async function renderAlertTable(scores) {');
+  const c = exposer(bac(TRI, CHRONO), 'chronologie30Jours');
+  const maintenant = Date.UTC(2026, 11, 21, 9);
+  const faits = [
+    { titre: 'Tragédie sur l’axe Aboisso-Noé : Un camion écrase deux véhicules et fait plusieurs morts à Sanhouman', niveau: 'high', publieMs: Date.UTC(2026, 11, 20, 7), url: 'https://l.ci/a' },
+    { titre: 'Tragédie sur l’axe Aboisso-Noé : Un camion écrase 2 véhicules et fait plusieurs morts à Sanhouman', niveau: 'high', publieMs: Date.UTC(2026, 11, 20, 8), url: 'https://l.ci/b' },
+    // Garde : deux faits distincts du même jour restent deux.
+    { titre: 'Bouna : deux morts dans une attaque contre un poste de gendarmerie', niveau: 'crit', publieMs: Date.UTC(2026, 11, 20, 9), url: 'https://l.ci/c' },
+  ];
+  const r = c.chronologie30Jours([], faits, maintenant);
+  assert.strictEqual(r.nbFaits, 2);
+});
+
+test('« et si … ? » est une question d’opinion ; une première pierre, une cérémonie', () => {
+  assert.strictEqual(cls('Immigration clandestine : et si le pillage de nos richesses poussait nos jeunes vers la mort ?').lvl, 'ok');
+  assert.strictEqual(cls('Guiglo : Les 1ères pierres du siège du Conseil régional et de la Maison des Arts et de la Culture du Cavally posées').lvl, 'mod');
+  // Gardes : « et si » sans point d'interrogation, une attaque contre un siège.
+  assert.strictEqual(cls('Kong : et si les assaillants revenaient, les habitants fuient après l’attaque qui a fait trois morts').lvl, 'crit');
+  assert.ok(['crit', 'high'].includes(cls('Des individus armés incendient le siège du Conseil régional à Guiglo').lvl));
+});

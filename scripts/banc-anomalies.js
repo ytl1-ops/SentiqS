@@ -90,7 +90,7 @@ const FIGER = () => { window.figerCache = (arts, fin) => {
     await page.evaluate(async (c) => { await ouvrirVuePays(c); }, cy); await page.waitForTimeout(2500);
     const sections = await page.evaluate((c) => [...document.querySelectorAll('#vuePaysOverlay details.vp-sec')].map((d) => ({ id: d.id, titre: d.querySelector('summary').textContent.trim(), texte: d.innerText.slice(0, 2500) })), cy);
     mesures['fiche-' + cy] = sections;
-    for (const [k, id] of [['haut', null], ['briefing', 'vp-briefing-' + cy], ['incidents', 'vp-incidents-' + cy], ['actus', 'vp-actus-' + cy]]) {
+    for (const [k, id] of [['haut', null], ['briefing', 'vp-briefing-' + cy], ['chrono', 'vp-chrono-' + cy], ['incidents', 'vp-incidents-' + cy], ['actus', 'vp-actus-' + cy]]) {
       await page.evaluate((x) => { const o = document.querySelector('#vuePaysOverlay > div'); if (!x) { o.scrollTop = 0; return; } const e = document.getElementById(x); if (e) e.scrollIntoView({ block: 'start' }); }, id);
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(OUT, 'fiche-' + cy + '-' + k + '.jpg'), type: 'jpeg', quality: 80 });
