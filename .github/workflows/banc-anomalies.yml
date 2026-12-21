@@ -1,0 +1,43 @@
+name: Banc des anomalies
+
+# OUTIL TEMPORAIRE (21/12/2026) : photographie, avant (main) et après (branche
+# de travail), ce que YORO a signalé sur ses captures, et régénère la note de
+# risques Côte d'Ivoire du 12 au 18 décembre. Ne publie rien sur le site : les
+# fichiers sont déposés sur une branche à part, à supprimer à la fin.
+on:
+  push:
+    branches: [claude/anomalies-captures]
+    paths: ['web/**', 'scripts/banc-anomalies.js', '.github/workflows/banc-anomalies.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Chromium et bibliothèques de documents
+        run: |
+          npm install playwright@1 docx@9 pptxgenjs@3 --no-save
+          npx playwright install --with-deps chromium
+      - name: Version de main (avant)
+        run: git worktree add /tmp/avant origin/main
+      - name: Rejouer
+        run: |
+          node scripts/banc-anomalies.js /tmp/avant/web banc/avant 8821 || echo "::warning::avant en échec"
+          node scripts/banc-anomalies.js web banc/apres 8822
+      - name: Déposer les captures
+        run: |
+          cd banc
+          git init -q -b captures
+          git config user.name "banc-anomalies"; git config user.email "banc@sentiqs.invalid"
+          git add -A && git commit -q -m "Captures du banc des anomalies ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" captures:claude/anomalies-captures-banc

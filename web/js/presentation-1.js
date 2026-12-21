@@ -110,13 +110,11 @@ const _sensMarchand = (function () {
 // de risques « Nouvelles attaques armées sur les axes » ; « Attaque numérique
 // des femmes » aussi. Même règle que neutraliserAttaqueVerbale dans la page.
 const ATTAQUE_FIGUREE_RE = /\battaques?\s+(?:numeriques?|informatiques?|en\s+ligne|verbales?|mediatiques?|personnelles?|en\s+regle|en\s+justice|judiciaires?)\b|\b(?:online|verbal|digital)\s+attacks?\b|\bviolences?\s+numeriques?\b/g;
-const ACTEURS_POLITIQUES_RE = /\b(?:rhdp|pdci(?:-rda)?|ppa-ci|fpi|udpci|parti|partis|opposition|opposants?|deputes?|deputee?s?|senateurs?|ministres?|maires?|candidats?|candidates?|militants?\s+du|cadres?\s+du|tensions?\s+au|au\s+sein\s+d[eu]|querelles?|polemiques?|reaction\s+d|repond|replique|riposte|accuse|apc|pdp|ndc|npp|party|lawmakers?|senators?|ministers?|governor)\b/;
-const VIOLENCE_PHYSIQUE_RE = /\b(?:armes?|armee|fama|fardc|soldats?|militaires?|forces|policiers?|gendarm\w*|drones?|troops|army|hommes?\s+armes?|gunmen|assaillants?|bandits?|inconnus|individus|unknown\s+men|jihadistes?|djihadistes?|terroristes?|rebelles?|machettes?|gourdins?|couteaux?|tirs?|fusillade|balles?|morts?|tues?|tuee?s?|blesses?|blessee?s?|killed|dead|injured|wounded|domicile|maison|siege|vehicule|convoi|cortege|incendi\w*|saccag\w*|vandalis\w*|lapid\w*|agress\w*|molest\w*|bastonn\w*|passe\s+a\s+tabac)\b/;
+const ACTEURS_POLITIQUES_RE = /\b(?:rhdp|pdci(?:-rda)?|ppa-ci|fpi|udpci|pastef|parti|partis|opposition|opposants?|deputes?|deputee?s?|senateurs?|ministres?|maires?|candidats?|candidates?|militants?\s+du|cadres?\s+du|tensions?\s+au|au\s+sein\s+d[eu]|querelles?|polemiques?|reaction\s+d|repond|replique|riposte|accuse|contre\s+sa\s+personne)\b/;
+const VIOLENCE_PHYSIQUE_RE = /\b(?:armes?|armee|fama|fardc|soldats?|militaires?|forces|policiers?|gendarm\w*|drones?|hommes?\s+armes?|assaillants?|bandits?|inconnus|individus|loubards?|microbes|gros\s+bras|jeunes|foule|jihadistes?|djihadistes?|terroristes?|rebelles?|machettes?|gourdins?|couteaux?|tirs?|fusillade|balles?|morts?|mortel\w*|tues?|tuee?s?|blesses?|blessee?s?|victimes?|enlev\w*|rapt|otages?|domicile|maison|siege|permanence|meeting|rassemblements?|marches?|bureaux?|vehicule|convoi|cortege|incendi\w*|saccag\w*|vandalis\w*|lapid\w*|agress\w*|molest\w*|bastonn\w*|passe\s+a\s+tabac)\b/;
 function sansAttaqueFiguree(t) {
   t = t.replace(ATTAQUE_FIGUREE_RE, ' ');
-  if (/\battaqu|\battack/.test(t) && ACTEURS_POLITIQUES_RE.test(t) && !VIOLENCE_PHYSIQUE_RE.test(t)) {
-    t = t.replace(/\battaqu\w*/g, ' ').replace(/\battack(?:s|ed|ing)?\b/g, ' ');
-  }
+  if (/\battaqu/.test(t) && ACTEURS_POLITIQUES_RE.test(t) && !VIOLENCE_PHYSIQUE_RE.test(t)) t = t.replace(/\battaqu\w*/g, ' ');
   return t;
 }
 // Une rumeur démentie n'est pas un fait (« 15 bébés morts en 4 mois à
@@ -156,7 +154,7 @@ function enjeuxSurete(f) {
   const chapo = sansFigure(sansAccents([f.resumeFr, f.resume].filter(Boolean).join(' ')));
   if (CONTEXTE_RE.test(titre) && !EVENEMENT_RE.test(titre)) return { cle: CONTEXTE.cle, texte: CONTEXTE.texte };
   if (DEMENTI_RE.test(titre)) return { cle: CONTEXTE.cle, texte: CONTEXTE.texte };
-  if (SOCIETE_RE.test(titre) && !AGRESSEUR_RE.test(titre)) return { cle: SOCIETE.cle, texte: SOCIETE.texte };
+  if (SOCIETE_RE.test(titre) && !AGRESSEUR_RE.test(titre) && !/\b(tue[es]?\b|tuee?s\b|morts?\b|assassin|meurtr|feminicide|enlev|viols?\b|violee?s?\b|killed|murder)/.test(titre)) return { cle: SOCIETE.cle, texte: SOCIETE.texte };
   const humain = AGRESSEUR_RE.test(titre);
   const candidates = humain ? ENJEUX.filter((e) => e.cle !== 'animal') : ENJEUX;
   // Le chapô ne donne qu'une famille sans gravité (21/12/2026) : « Mettre fin
