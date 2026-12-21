@@ -25211,11 +25211,11 @@ const PRICING_DEFAUT = [
   {key:'gratuit',   nom:'Découverte',              prix:0,     periode:'/mois', featured:false,
     feats:['Compte gratuit valable 72h','1 pays suivi','5 partages par mode (WhatsApp/Telegram/Email/Copier)']},
   {key:'standard',  nom:'Particulier',              prix:9000,  periode:'/mois', featured:false,
-    feats:['54 pays, tous modules','Sans publicité','Partages illimités (tous modes)','Exports Excel/CSV','1 compte utilisateur']},
+    feats:['54 pays : flux, alertes, synthèses et agenda','Bulletins programmés par e-mail, Telegram ou WhatsApp','Partages illimités (tous modes)','Exports Excel/CSV','1 compte utilisateur']},
   {key:'pro',       nom:'Professionnel',            prix:39000, periode:'/mois', featured:true,
-    feats:['Exports Word/PDF/PowerPoint illimités','Alertes multi-pays','Marque personnalisée (en-têtes, partages)','Captures image dimensionnées WhatsApp/Telegram/Email','5 comptes utilisateurs']},
+    feats:['Tout le forfait Particulier, plus :','Rapports Word/PDF/PowerPoint illimités','Rapports et partages à votre marque','Alertes multi-pays','Captures image dimensionnées WhatsApp/Telegram/Email','5 comptes utilisateurs']},
   {key:'entreprise',nom:'Institution / International', prix:250000, periode:'/mois', featured:false,
-    feats:['Facturation possible en USD/EUR pour bailleurs','Comptes illimités','API / intégration sur mesure','Accompagnement dédié, SLA prioritaire']},
+    feats:['Tout le forfait Professionnel, plus :','Comptes illimités','Facturation possible en USD/EUR pour bailleurs','Accompagnement dédié, SLA prioritaire','API / intégration : bientôt']},
 ];
 function getPricing()  { return _ls(()=>JSON.parse(localStorage.getItem(PRICING_KEY)||'null'),null) || PRICING_DEFAUT; }
 function savePricing(p){ _ls(()=>localStorage.setItem(PRICING_KEY,JSON.stringify(p))); }

@@ -356,6 +356,7 @@ footer{padding:60px 0 36px;border-top:1px solid var(--line2);margin-top:60px}
 .su-code{font-size:26px !important;letter-spacing:.5em;text-align:center;padding:12px 8px !important}
 .su-alt{text-align:center;margin-top:14px;font-size:12px;color:var(--ink3)}
 .su-alt a{color:var(--sky);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cov-pays a{color:var(--sky);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
 .su-alt a[aria-disabled=true]{color:var(--ink3);text-decoration:none;cursor:default}
 .modal-success{text-align:center;padding:10px 0}
 .modal-success .ico{width:52px;height:52px;border-radius:50%;background:rgba(15,79,42,.3);border:1px solid #1f7a45;
@@ -851,6 +852,7 @@ section p a{padding:5px 0}
         <h2 style="font-family:var(--serif);font-weight:700;font-size:clamp(24px,3vw,34px);color:#fff;margin:14px 0 18px">54 pays, huit zones régionales.</h2>
         <p style="color:var(--ink2);font-size:14.5px;line-height:1.7;margin-bottom:24px">Filtrez par pays ou par zone pour ne suivre que votre périmètre — le reste du continent reste disponible à tout moment.</p>
         <div class="zone-cloud" id="zoneCloud"></div>
+        <p class="cov-pays" style="color:var(--ink2);font-size:14px;line-height:1.8;margin-top:20px"><b style="color:#fff">Fiches risque pays :</b> <a href="pays/cote-divoire.html">Côte d'Ivoire</a> · <a href="pays/mali.html">Mali</a> · <a href="pays/burkina-faso.html">Burkina Faso</a> · <a href="pays/ghana.html">Ghana</a> · <a href="pays/guinee.html">Guinée</a> · <a href="pays/liberia.html">Liberia</a> · <a href="pays/nigeria.html">Nigeria</a> · <a href="pays/senegal.html">Sénégal</a> · <a href="pays/togo.html">Togo</a>. <a href="bulletins/index.html">Les bulletins des 54 pays</a></p>
       </div>
       <div class="cov-stats rv">
         <div class="cov-stat"><b>54</b><span>Pays suivis</span></div>
@@ -1091,11 +1093,11 @@ const PLANS_DEFAUT = [
   {key:'gratuit',   nom:'Découverte',              prix:0,     periode:'/mois', featured:false,
     feats:['Compte gratuit valable 72h','1 pays suivi','5 partages par mode (WhatsApp/Telegram/Email/Copier)']},
   {key:'standard',  nom:'Particulier',              prix:9000,  periode:'/mois', featured:false,
-    feats:['54 pays, tous modules','Sans publicité','Partages illimités (tous modes)','Exports Excel/CSV','1 compte utilisateur']},
+    feats:['54 pays : flux, alertes, synthèses et agenda','Bulletins programmés par e-mail, Telegram ou WhatsApp','Partages illimités (tous modes)','Exports Excel/CSV','1 compte utilisateur']},
   {key:'pro',       nom:'Professionnel',            prix:39000, periode:'/mois', featured:true,
-    feats:['Exports Word/PDF/PowerPoint illimités','Alertes multi-pays','Marque personnalisée (en-têtes, partages)','Captures image dimensionnées WhatsApp/Telegram/Email','5 comptes utilisateurs']},
+    feats:['Tout le forfait Particulier, plus :','Rapports Word/PDF/PowerPoint illimités','Rapports et partages à votre marque','Alertes multi-pays','Captures image dimensionnées WhatsApp/Telegram/Email','5 comptes utilisateurs']},
   {key:'entreprise',nom:'Institution / International', prix:250000, periode:'/mois', featured:false,
-    feats:['Facturation possible en USD/EUR pour bailleurs','Comptes illimités','API / intégration sur mesure','Accompagnement dédié, SLA prioritaire']},
+    feats:['Tout le forfait Professionnel, plus :','Comptes illimités','Facturation possible en USD/EUR pour bailleurs','Accompagnement dédié, SLA prioritaire','API / intégration : bientôt']},
 ];
 function getPlans() {
   try { const s = JSON.parse(localStorage.getItem(PRICING_KEY) || 'null'); if (Array.isArray(s) && s.length) return s; } catch (e) {}
@@ -1105,8 +1107,8 @@ const EUR_RATE = 655.957; // repli par defaut, editable cote admin (voir SentiqS
 function planDesc(p) {
   if (p.key === 'gratuit') return 'Découvrez la plateforme sans engagement.';
   if (p.key === 'entreprise') return 'Pour les ONG, bailleurs et organismes multi-pays.';
-  if (p.featured) return "Pour les responsables sûreté et leurs équipes.";
-  return "Pour un usage individuel, tous pays confondus.";
+  if (p.featured) return "Pour le responsable sûreté qui diffuse des rapports à sa direction et à ses équipes.";
+  return "Pour un analyste ou un consultant seul, sans rapports à diffuser.";
 }
 document.getElementById('pricingCards').innerHTML = getPlans().map(p => {
   const eur = p.prix ? Math.round(p.prix / EUR_RATE).toLocaleString('fr-FR') : null;
