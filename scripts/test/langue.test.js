@@ -13,7 +13,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { HTML } = require('./_bac.js');
 
-const EXEMPTES = new Set(['EN', 'FR', 'WEB', 'MOBILE', 'CSV', 'PDF', 'Excel', 'Word', '✕', 'MaJ', '-12h',
+const EXEMPTES = new Set(['EN', 'FR', 'WEB', 'MOBILE', 'Web', 'Mobile', 'CSV', 'PDF', 'Excel', 'Word', '✕', 'MaJ', '-12h',
   // Le libelle du bouton de theme est resynchronise par appliquerTheme(), pas par le dictionnaire.
   'Sombre',
   // Le nom d'une langue s'écrit dans cette langue (choix de Paramètres, 19/11/2026).

@@ -6656,3 +6656,50 @@ quitte le tableau des droits ; le bloc « Masquage des sources » l'explique.
 Effet voulu sur les rapports : nom du média et lien y figurent pour les
 clients (ils n'y figuraient que pour l'administrateur). Test :
 `sources-visibles.test.js`.
+
+---
+
+## Passe « skills de design » — 21/12/2026
+
+YORO : « applique les [skills de design], pas satisfait du design ». Lues
+comme référence (rien d'installé) : anti-ui-slop (playbook « produit et
+tableau de bord »), Hallmark (son plancher, branche « écran d'appli ») et
+web-design-guidelines (Vercel). canvas-design sert aux affiches, pas à
+l'écran. Écran seulement : niveaux, couleurs de gravité, chiffres, exports et
+fonctions inchangés.
+
+Bloc CSS « PASSE « SKILLS DE DESIGN » », juste avant le bloc mobile (il ne
+doit contenir aucune couleur de gravité : `mouvement.test.js` le lit).
+
+- **Casse de phrase** : plus aucune capitale espacée à l'écran
+  (`body *:not(#_):not(#_)`, le double `:not(#_)` passe devant les règles à
+  classe déjà marquées `!important`, ex. le logo de connexion). Les textes
+  écrits en capitales dans la source ont été réécrits (Flash info, Tablette,
+  Web, Mobile, Estimé, statuts de l'Agenda accentués, « Impact haut »,
+  « −3 h »). **Exception voulue** : les niveaux de gravité (CRITIQUE, ÉLEVÉ,
+  ROUGE…) restent en capitales, ce sont des codes partagés avec les
+  documents ; la pastille « Pays JAUNE » passe en minuscules par CSS (un
+  test fige `+npy.label`).
+- Plus de sur-titre (« Le plus grave d'abord »), de points qui clignotent
+  (Flash info, coins de connexion), de balayage radar ni de décor animé
+  (grille, halo) ; restent roue, squelette et points de Veille active
+  (chargement). Plus de verre dépoli. Tuiles du panorama sans cadre.
+- Carte du Flux : actions discrètes (cadre au survol et au clavier),
+  « Source unique » et l'heure en texte, « RSS » retiré.
+- Bulle Veille active réduite à l'icône sur ordinateur (le bouton de la
+  barre du haut porte le nom) : elle masquait du texte.
+- Focus clavier visible partout ; `transition:all` remplacé ; « … »
+  typographique ; sous-titre et pied sans points médians ni « RSS live ·
+  Sans API ».
+- **Défaut corrigé** : quatre icônes absentes du sous-ensemble de police
+  (`filter-off`, `id-badge-2`, `loader-2`, `share`) ; sur téléphone,
+  « Masquer la source » était un bouton vide. Un test vérifie désormais que
+  chaque `ti ti-…` de la page existe dans `css/icones.css`.
+
+Non touchés, signalés : drapeaux emoji (Windows les écrit en lettres),
+emoji de type dans l'Agenda, mois « Dec » de l'Agenda, points médians des
+lignes de métadonnées générées.
+
+Mesure (banc Chromium, 8 modules, téléphone et bureau) : 0 erreur JS,
+débordements identiques ou moindres. `scripts/test/skills-design.test.js`
+(5, vus échouer sur main).
