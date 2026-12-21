@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-20T10:12:22.717Z",
+ "genere": "2026-12-21T00:20:13.426Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,7 +61,7 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 258
+   "evenements": 259
   }
  },
  "evenements": [
@@ -2902,6 +2902,17 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/ZW/2027"
+  },
+  {
+   "id": "ferie-SZ-2027-04-19",
+   "date": "2027-04-19",
+   "cy": "SZ",
+   "titre": "King's Birthday",
+   "titreEn": "King's Birthday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SZ/2027"
   }
  ]
 }
