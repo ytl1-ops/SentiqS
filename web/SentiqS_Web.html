@@ -3931,7 +3931,11 @@ html.force-mobile body:not(.plein-ecran-module) > .layout{padding-bottom:calc(84
    généré » : capitales espacées, sur-titre, points qui clignotent, verre
    dépoli, cadres dans les cadres, boutons tous encadrés de la même façon. */
 /* 1. Libellés en casse de phrase, jamais en capitales espacées (Hallmark 9) */
-body *{text-transform:none!important;letter-spacing:normal!important}
+/* :not(#_) double : passe devant les règles à classe ou id déjà marquées !important. */
+body *:not(#_):not(#_){text-transform:none!important;letter-spacing:normal!important}
+/* « Pays JAUNE » : le nom du niveau, partagé avec les documents, est écrit
+   en capitales ; la pastille passe tout en minuscules (« pays jaune »). */
+.cy-niv-pill:not(#_):not(#_){text-transform:lowercase!important}
 /* 2. Pas de sur-titre au-dessus d'un titre */
 .une-bande .sur-titre{display:none!important}
 /* 3. Points décoratifs et mouvements de décor arrêtés ; restent les
@@ -3940,7 +3944,7 @@ body *{text-transform:none!important;letter-spacing:normal!important}
 .ldot,.carte-pulse-ring,.ops-globe-wrap{animation:none!important}
 .radar-sweep,.ops-scan,.ops-grid{display:none!important}
 /* 4. Aplats au lieu du verre dépoli */
-body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body *:not(#_):not(#_){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* 5. Cadres dans les cadres : les tuiles du panorama n'ont plus de bordure,
    un fond suffit à les grouper ; pastilles de région en angle droit. */
 .vm-total{border:0!important;background:var(--sf)!important}
@@ -4448,7 +4452,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
       <div class="tb-more-panel">
       <div class="disp-switch" id="dispSwitch" title="Forcer l&#39;affichage Web ou Mobile, quel que soit l&#39;écran utilisé">
         <button class="disp-btn" data-disp="web" onclick="setDisplayMode(&#39;web&#39;)" title="Affichage Web (bureau)"><i class="ti ti-device-desktop"></i><span>WEB</span></button>
-        <button class="disp-btn" data-disp="tablette" onclick="setDisplayMode(&#39;tablette&#39;)" title="Affichage Tablette"><i class="ti ti-device-tablet"></i><span data-i18n="disp_tablette">TABLETTE</span></button>
+        <button class="disp-btn" data-disp="tablette" onclick="setDisplayMode(&#39;tablette&#39;)" title="Affichage Tablette"><i class="ti ti-device-tablet"></i><span data-i18n="disp_tablette">Tablette</span></button>
         <button class="disp-btn" data-disp="mobile" onclick="setDisplayMode(&#39;mobile&#39;)" title="Affichage Mobile"><i class="ti ti-device-mobile"></i><span>MOBILE</span></button>
       </div>
       <button class="actu-btn" onclick="toggleTheme()" id="themeBtn" title="Choisir le thème clair ou sombre" style="background:var(--sf)">
@@ -4542,7 +4546,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 </div>
 
 <div class="flashinfo" id="flashInfoBar">
-  <div class="flashinfo-label" onclick="toggleFlashInfo()" style="cursor:pointer;" title="Replier/déplier le bandeau"><span class="fi-dot"></span> <span data-i18n="flashinfo_lbl">FLASH INFO</span><i class="ti ti-chevron-up" id="flashInfoChevron" style="font-size:var(--fs-xs);margin-left:2px;transition:transform .15s;"></i></div>
+  <div class="flashinfo-label" onclick="toggleFlashInfo()" style="cursor:pointer;" title="Replier/déplier le bandeau"><span class="fi-dot"></span> <span data-i18n="flashinfo_lbl">Flash info</span><i class="ti ti-chevron-up" id="flashInfoChevron" style="font-size:var(--fs-xs);margin-left:2px;transition:transform .15s;"></i></div>
   <div class="flashinfo-piste">
     <div class="flashinfo-list" id="flashInfoList"></div>
   </div>
@@ -6931,7 +6935,7 @@ const I18N = {
     aff_images:'Images et vidéos des sources', aff_images_oui:'Afficher', aff_images_non:'Économiser les données',
     suppr_titre:'Supprimer mon compte', suppr_sous:'Supprime votre identité et votre profil. Les rapports déjà téléchargés restent sur vos appareils.', suppr_label:'Tapez SUPPRIMER pour confirmer', suppr_btn:'Supprimer définitivement',
     aff_documents:'Images des sources dans les documents exportés', aff_documents_non:'Texte seul', aff_documents_oui:'Inclure (droits à vérifier)',
-    disp_tablette:'TABLETTE',
+    disp_tablette:'Tablette',
     lbl_aucun_logo:'Aucun logo', lbl_logo_organisation:'Logo de l\'organisation (PNG ou JPEG, imprimé en tête des rapports)', btn_retirer_le_logo:'Retirer le logo',
     ph_ex_cellule_surete_abc:'Ex. Cellule Sûreté ABC',
     ph_ex_mention_diffusion:'ex. : Diffusion limitée au comité de sûreté',
@@ -6966,7 +6970,7 @@ const I18N = {
     nav_alertes:'Alertes', nav_recherche:'Recherche',
     chip_tout:'Tout', chip_critique:'Critique', chip_eleve:'Élevé', chip_securite:'Sécurité',
     ph_recherche:'Rechercher...',
-    flashinfo_lbl:'FLASH INFO',
+    flashinfo_lbl:'Flash info',
     sb_geo:'Filtrer par pays / agence de presse', sb_agences:'Agences nationales',
     note_flux:'Flux opérationnel : actualités sourcées des dernières {h}, triables et filtrables par pays, catégorie et niveau d\'alerte. Le badge « recoupé » signale un fait rapporté par plusieurs sources. Titres et résumés sont traduits automatiquement en français, quelle que soit la langue de la source ; une actu pas encore traduite est masquée jusqu\'à l\'arrivée de sa traduction, et le Flux dit combien attendent.',
     note_recherche:'Recherche : retrouvez un pays, un événement, un thème ou une source dans l\'ensemble des données collectées par SentiqS.',
@@ -7093,7 +7097,7 @@ const I18N = {
     aff_images:'Source images and videos', aff_images_oui:'Show', aff_images_non:'Save data',
     suppr_titre:'Delete my account', suppr_sous:'Deletes your identity and profile. Reports already downloaded stay on your devices.', suppr_label:'Type DELETE to confirm', suppr_btn:'Delete permanently',
     aff_documents:'Source images in exported documents', aff_documents_non:'Text only', aff_documents_oui:'Include (check rights)',
-    disp_tablette:'TABLET',
+    disp_tablette:'Tablet',
     lbl_aucun_logo:'No logo', lbl_logo_organisation:'Organisation logo (PNG or JPEG, printed at the top of reports)', btn_retirer_le_logo:'Remove logo',
     ph_ex_cellule_surete_abc:'e.g. ABC Security Unit',
     ph_ex_mention_diffusion:'e.g. Limited to the security committee',
@@ -7128,7 +7132,7 @@ const I18N = {
     nav_alertes:'Alerts', nav_recherche:'Search',
     chip_tout:'All', chip_critique:'Critical', chip_eleve:'High', chip_securite:'Security',
     ph_recherche:'Search...',
-    flashinfo_lbl:'BREAKING NEWS',
+    flashinfo_lbl:'Breaking news',
     sb_geo:'Filter by country / press agency', sb_agences:'National agencies',
     note_flux:'Feed: sourced news from the last {h}, sortable and filterable by country, category and alert level. The cross-checked badge marks a fact reported by several sources. Headlines and summaries are translated automatically into English, whatever the language of the source; a news item not yet translated is hidden until its translation arrives, and the feed says how many are waiting.',
     note_recherche:'Search: find a country, event, theme or source across all data collected by SentiqS.',
@@ -17927,7 +17931,7 @@ async function renderFeed() {
 
   function buildVilleBlock(ville, g) {
     const total = g.sansCommune.length + Object.values(g.communes).flat().length;
-    const badgeEstime = g.estime ? '<span class="feed-estime">ESTIMÉ</span>' : '';
+    const badgeEstime = g.estime ? '<span class="feed-estime">'+(LANG==='en'?'Estimated':'Estimé')+'</span>' : '';
     let h = '<div class="geo-group-hd feed-ville">'+
       '<i class="ti ti-building-skyscraper" style="color:var(--b)"></i>'+ville+badgeEstime+
       '<span class="feed-ville-n">'+total+' article'+(total>1?'s':'')+'</span>'+
@@ -19834,20 +19838,20 @@ async function renderAgenda() {
   const titreEl = document.getElementById('agTitreZone');
   if (titreEl) titreEl.textContent = 'Agenda sûreté — ' + libelleZone;
   const cntEl = document.getElementById('agTotalCount');
-  if (cntEl) cntEl.textContent = toutes.length+' evenement'+(toutes.length>1?'s':'');
+  if (cntEl) cntEl.textContent = toutes.length+' événement'+(toutes.length>1?'s':'');
 
-  const SL={'en-cours':['bc','EN COURS'],'urgent':['bu','URGENT'],'planifie':['bp','PLANIFIE'],'surveillance':['bs','SURVEILLANCE'],'acheve':['ba','ACHEVE']};
+  const SL={'en-cours':['bc','En cours'],'urgent':['bu','Urgent'],'planifie':['bp','Planifié'],'surveillance':['bs','Surveillance'],'acheve':['ba','Achevé']};
   const IC={'haut':'ih','moyen':'im','faible':'if'};
-  const TYP={gouvernemental:['🏛️','Gouvernemental','#2C5AAE'],seminaire:['📋','Seminaire','#4B5563'],
+  const TYP={gouvernemental:['🏛️','Gouvernemental','#2C5AAE'],seminaire:['📋','Séminaire','#4B5563'],
     colloque:['🎓','Colloque','#4B5563'],sportif:['🏅','Sportif','#0F766E'],concert:['🎵','Concert / Spectacle','#7C3AED'],
-    festival:['🎭','Festival','#7C3AED'],foire:['🎪','Foire / Salon','#7C3AED'],securite:['🛡️','Securite','#8B1A1A'],humanitaire:['🤝','Humanitaire','#7C4A00'],
-    politique:['🗳️','Politique','#2C5AAE'],election:['🗳️','Election','#8B1A1A'],economique:['📊','Economique','#0F4F2A'],sanitaire:['⚕️','Sanitaire','#0E7490'],
+    festival:['🎭','Festival','#7C3AED'],foire:['🎪','Foire / Salon','#7C3AED'],securite:['🛡️','Sécurité','#8B1A1A'],humanitaire:['🤝','Humanitaire','#7C4A00'],
+    politique:['🗳️','Politique','#2C5AAE'],election:['🗳️','Élection','#8B1A1A'],economique:['📊','Économique','#0F4F2A'],sanitaire:['⚕️','Sanitaire','#0E7490'],
     travaux:['🚧','Travaux','#B45309'],manifestation:['📢','Manifestation','#8B1A1A'],
     religieux:['🕌','Rassemblement religieux','#7C4A00'],ceremonie:['🎖️','Cérémonie','#4B5563'],meeting:['📣','Meeting politique','#8B1A1A']};
   const agEl = document.getElementById('agTl');
   const calEl = document.getElementById('agCal');
   if (!filt.length && !agendaVueCalendrier) {
-    agEl.innerHTML = '<div class="empty"><i class="ti ti-calendar-off"></i><p>Aucun evenement pour ce filtre</p></div>';
+    agEl.innerHTML = '<div class="empty"><i class="ti ti-calendar-off"></i><p>Aucun événement pour ce filtre</p></div>';
     return;
   }
   // Les entrées du calendrier sont déjà écrites dans la langue de l'interface
@@ -19865,7 +19869,7 @@ async function renderAgenda() {
   calEl.style.display = 'none';
   const agHtml = filt.length
     ? filt.map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('')
-    : '<div class="empty"><i class="ti ti-calendar-off"></i><p>Aucun evenement pour ce filtre</p></div>';
+    : '<div class="empty"><i class="ti ti-calendar-off"></i><p>Aucun événement pour ce filtre</p></div>';
   agEl.innerHTML = '';
   requestAnimationFrame(() => { agEl.innerHTML = agHtml; });
 }
@@ -19885,9 +19889,9 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
   const tsParution = e._agent ? null : (e._publieMs || (e._detecteAuto ? _agendaTs(e) : null));
   const ageHFresh = tsParution ? (Date.now() - tsParution) / 3600000 : Infinity;
   const fresh = ageHFresh >= 0 && ageHFresh < 24;
-  const freshTag = fresh ? '<span style="font-size:var(--fs-micro);font-weight:700;color:#fff;background:#15803D;padding:1px 6px;border-radius:3px;margin-left:6px;">−' + Math.max(1, Math.round(ageHFresh)) + 'H</span>' : '';
+  const freshTag = fresh ? '<span style="font-size:var(--fs-micro);font-weight:700;color:#fff;background:#15803D;padding:1px 6px;border-radius:3px;margin-left:6px;">−' + Math.max(1, Math.round(ageHFresh)) + ' h</span>' : '';
   const calTag = e._calendrier ? '<span style="font-size:var(--fs-micro);font-weight:700;color:var(--t2);background:var(--sf);border:1px solid var(--bd);padding:1px 6px;border-radius:3px;margin-left:6px;" title="' + (e._ferie ? (LANG === 'en' ? 'Official public holiday' : 'Jour férié officiel') : (LANG === 'en' ? 'Date computed from the calendar' : 'Date calculée d\'après le calendrier')) + '"><i class="ti ti-calendar-event" style="font-size:var(--fs-micro);"></i> ' + (e._ferie ? (LANG === 'en' ? 'Public holiday' : 'Férié') : (LANG === 'en' ? 'Calendar' : 'Calendrier')) + '</span>' : '';
-  const autoTag = e._detecteAuto ? '<span style="font-size:var(--fs-micro);font-weight:700;color:var(--b);background:var(--bl);border:1px solid var(--bb);padding:1px 6px;border-radius:3px;margin-left:6px;" title="Detecte automatiquement depuis les flux RSS"><i class="ti ti-robot" style="font-size:var(--fs-micro);"></i> Auto</span>' : '';
+  const autoTag = e._detecteAuto ? '<span style="font-size:var(--fs-micro);font-weight:700;color:var(--b);background:var(--bl);border:1px solid var(--bb);padding:1px 6px;border-radius:3px;margin-left:6px;" title="Détecté automatiquement depuis les flux RSS"><i class="ti ti-robot" style="font-size:var(--fs-micro);"></i> Auto</span>' : '';
   const evId = e.id || ('agidx-' + i);
   const ttId = 'evtt-' + evId, dcId = 'evdc-' + evId, rcId = 'evrc-' + evId;
   return '<div class="ev ' + e.status + '">' +
@@ -19897,7 +19901,7 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
       '<div class="ev-dc" id="' + dcId + '">' + escHtml(e._calendrier ? e.desc : L(e.desc)) + '</div>' +
       '<div class="ev-mt">' +
         '<span class="ev-cy"' + (resolveAgendaCy(e.cy) ? ' style="cursor:pointer" onclick="ouvrirVuePays(\'' + resolveAgendaCy(e.cy) + '\')"' : '') + ' role="button" tabindex="0"><i class="ti ti-map-pin" style="font-size:var(--fs-micro)"></i>' + e.cy + '</span>' +
-        '<span class="ev-ip ' + IC[e.impact] + '">Impact ' + e.impact.toUpperCase() + '</span>' +
+        '<span class="ev-ip ' + IC[e.impact] + '">Impact ' + e.impact + '</span>' +
         (sourcesVisibles()
           ? (e.surl ? '<a href="' + safeUrl(e.surl, e.src) + '" target="_blank" class="ev-sc"><i class="ti ti-external-link"></i>' + e.src + '</a>' :
                       '<span class="ev-sc"><i class="ti ti-cpu"></i>' + e.src + '</span>')
