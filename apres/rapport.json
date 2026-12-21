@@ -1,0 +1,250 @@
+{
+ "mobile-visiteur": {
+  "tLoad": 651,
+  "perf": {
+   "dcl": 556,
+   "load": 647,
+   "paint": [
+    "first-paint:408",
+    "first-contentful-paint:408"
+   ],
+   "res": 35,
+   "lourds": [],
+   "bytes": 929939
+  },
+  "err": []
+ },
+ "mobile": {
+  "vues": {
+   "dashboard": {
+    "ms": 2141,
+    "caps": {
+     "SPAN.rpill.rc2 < DIV.une-kick": "CRITIQUE"
+    },
+    "deb": 42,
+    "hautPage": 8426,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "flux": {
+    "ms": 946,
+    "caps": {
+     "SPAN.rpill.rc2 < DIV.une-kick": "CRITIQUE",
+     "SPAN.rpill.var-niv.rh2 < DIV.art-top": "ÉLEVÉ",
+     "SPAN.rpill.var-niv.rm2 < DIV.art-top": "MODÉRÉ",
+     "SPAN.rpill.var-niv.rc2 < DIV.art-top": "CRITIQUE"
+    },
+    "deb": 39,
+    "hautPage": 12583,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "alertes": {
+    "ms": 1015,
+    "caps": {
+     "DIV.al-badge.sxr-307 < DIV.al-tete-niv": "ROUGE",
+     "DIV.sxr-301 < DIV.": "OHCHR",
+     "DIV.al-badge.sxr-304.sxr-307 < DIV.al-tete-niv": "JAUNE"
+    },
+    "deb": 296,
+    "hautPage": 53576,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "analyse": {
+    "ms": 1005,
+    "caps": {
+     "SPAN.rpill.rc2 < DIV.une-kick": "CRITIQUE"
+    },
+    "deb": 36,
+    "hautPage": 5389,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "agenda": {
+    "ms": 1053,
+    "caps": {
+     "A.ev-sc < DIV.ev-mt": "KOACI"
+    },
+    "deb": 5,
+    "hautPage": 32910,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "rapports": {
+    "ms": 733,
+    "caps": {},
+    "deb": 2,
+    "hautPage": 2880,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "geopolitique": {
+    "ms": 2060,
+    "caps": {
+     "SPAN.rpill.rc2 < DIV.": "CRITIQUE",
+     "SPAN.rpill.rh2 < DIV.": "ÉLEVÉ",
+     "SPAN.rpill.rm2 < DIV.": "MODÉRÉ"
+    },
+    "deb": 1,
+    "hautPage": 2819,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "recherche": {
+    "ms": 1042,
+    "caps": {
+     "SPAN.sxr-31.sxr-301 < DIV.": "ÉLEVÉ",
+     "SPAN.sxr-205.sxr-301 < DIV.": "MODÉRÉ",
+     "SPAN.sxr-73.sxr-301 < DIV.": "CRITIQUE",
+     "DIV.sxr-301 < DIV.sxr-314": "LES TITRES DU 21 DÉCEMBRE"
+    },
+    "deb": 0,
+    "hautPage": 19513,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   }
+  },
+  "err": []
+ },
+ "bureau-visiteur": {
+  "tLoad": 416,
+  "perf": {
+   "dcl": 362,
+   "load": 414,
+   "paint": [
+    "first-paint:268",
+    "first-contentful-paint:268"
+   ],
+   "res": 33,
+   "lourds": [],
+   "bytes": 929939
+  },
+  "err": []
+ },
+ "bureau": {
+  "vues": {
+   "dashboard": {
+    "ms": 509,
+    "caps": {
+     "SPAN.rpill.rc2 < DIV.une-kick": "CRITIQUE"
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "flux": {
+    "ms": 212,
+    "caps": {
+     "SPAN.rpill.rc2 < DIV.une-kick": "CRITIQUE",
+     "SPAN.rpill.var-niv.rh2 < DIV.art-top": "ÉLEVÉ",
+     "SPAN.rpill.var-niv.rm2 < DIV.art-top": "MODÉRÉ",
+     "SPAN.rpill.var-niv.rc2 < DIV.art-top": "CRITIQUE"
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "alertes": {
+    "ms": 223,
+    "caps": {
+     "DIV.al-badge.sxr-307 < DIV.al-tete-niv": "ROUGE",
+     "DIV.sxr-301 < DIV.": "OHCHR",
+     "DIV.al-badge.sxr-304.sxr-307 < DIV.al-tete-niv": "JAUNE"
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "analyse": {
+    "ms": 246,
+    "caps": {
+     "SPAN.rpill.rc2 < DIV.une-kick": "CRITIQUE"
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "agenda": {
+    "ms": 226,
+    "caps": {
+     "A.ev-sc < DIV.ev-mt": "KOACI"
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "rapports": {
+    "ms": 148,
+    "caps": {},
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "geopolitique": {
+    "ms": 446,
+    "caps": {
+     "SPAN.rpill.rc2 < DIV.": "CRITIQUE",
+     "SPAN.rpill.rh2 < DIV.": "ÉLEVÉ",
+     "SPAN.rpill.rm2 < DIV.": "MODÉRÉ"
+    },
+    "deb": 5,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   },
+   "recherche": {
+    "ms": 233,
+    "caps": {
+     "SPAN.sxr-31.sxr-301 < DIV.": "ÉLEVÉ",
+     "SPAN.sxr-205.sxr-301 < DIV.": "MODÉRÉ",
+     "SPAN.sxr-73.sxr-301 < DIV.": "CRITIQUE",
+     "DIV.sxr-301 < DIV.sxr-314": "LES TITRES DU 21 DÉCEMBRE"
+    },
+    "deb": 0,
+    "hautPage": 900,
+    "hd": [],
+    "rayonArt": "6px none",
+    "rayonUne": "6px none",
+    "fondBody": "none"
+   }
+  },
+  "err": []
+ }
+}
