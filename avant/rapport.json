@@ -1,0 +1,315 @@
+{
+ "tel": {
+  "vues": {
+   "dashboard": {
+    "largeur": 412,
+    "debordements": 28,
+    "petitesCibles": 34,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 40,
+    "barresFixes": [
+     "louisBulle y847 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290"
+    ],
+    "hautDuContenu": 169,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "alertes": {
+    "largeur": 412,
+    "debordements": 0,
+    "petitesCibles": 34,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 75,
+    "barresFixes": [
+     "louisBulle y847 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "flux": {
+    "largeur": 412,
+    "debordements": 28,
+    "petitesCibles": 44,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 60,
+    "barresFixes": [
+     "louisBulle y847 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290",
+     "feed-pays-hd y465 h37",
+     "feed-pays-hd y4291 h37",
+     "feed-pays-hd y5179 h37",
+     "feed-pays-hd y5802 h37",
+     "feed-pays-hd y6592 h37",
+     "feed-pays-hd y6920 h37",
+     "feed-pays-hd y7769 h37",
+     "feed-pays-hd y8095 h37",
+     "feed-pays-hd y8452 h37",
+     "feed-pays-hd y8779 h37",
+     "feed-pays-hd y10131 h37",
+     "feed-pays-hd y10482 h37",
+     "feed-pays-hd y10808 h37",
+     "feed-pays-hd y11115 h37",
+     "feed-pays-hd y11446 h37"
+    ],
+    "hautDuContenu": 213,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "analyse": {
+    "largeur": 412,
+    "debordements": 28,
+    "petitesCibles": 36,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 48,
+    "barresFixes": [
+     "louisBulle y847 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290"
+    ],
+    "hautDuContenu": 615,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "agenda": {
+    "largeur": 412,
+    "debordements": 0,
+    "petitesCibles": 42,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 55,
+    "barresFixes": [
+     "louisBulle y847 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290",
+     "ag-hdr y175 h85"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "rapports": {
+    "largeur": 412,
+    "debordements": 0,
+    "petitesCibles": 33,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 41,
+    "barresFixes": [
+     "louisBulle y847 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "params": {
+    "largeur": 412,
+    "debordements": 0,
+    "petitesCibles": 44,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 40,
+    "barresFixes": [
+     "louisBulle y847 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "doigt-flux": {
+    "largeur": 412,
+    "debordements": 28,
+    "petitesCibles": 35,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "sxr-301 38x31",
+     "sxr-301 sxr-306 sxr-307 87x24",
+     "nav-arrow nav-arrow-l 28x37",
+     "ntab 127x37",
+     "tabAlertes 84x37",
+     "ntab on 71x37",
+     "ntab 94x37"
+    ],
+    "textesSous12px": 51,
+    "barresFixes": [
+     "louisBulle y847 h52",
+     "modulePleinEcranOverlay y0 h915",
+     "feed-pays-hd y424 h37",
+     "feed-pays-hd y4250 h37",
+     "feed-pays-hd y5138 h37",
+     "feed-pays-hd y5761 h37",
+     "feed-pays-hd y6551 h37",
+     "feed-pays-hd y6879 h37",
+     "feed-pays-hd y7728 h37",
+     "feed-pays-hd y8054 h37",
+     "feed-pays-hd y8411 h37",
+     "feed-pays-hd y8738 h37",
+     "feed-pays-hd y10090 h37",
+     "feed-pays-hd y10441 h37",
+     "feed-pays-hd y10767 h37",
+     "feed-pays-hd y11074 h37",
+     "feed-pays-hd y11405 h37"
+    ],
+    "hautDuContenu": 172,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees",
+    "pleinEcran": true
+   }
+  },
+  "err": []
+ },
+ "tel-web-garde": {
+  "vues": {
+   "dashboard": {
+    "largeur": 412,
+    "debordements": 155,
+    "petitesCibles": 29,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "cySelectTop 117x30",
+     "assistantBtn 37x30",
+     "accesRapideBtn 34x30",
+     "lang-btn on 33x21",
+     "lang-btn 34x21",
+     "actuBtn 94x27",
+     "disp-btn on 53x22"
+    ],
+    "textesSous12px": 59,
+    "barresFixes": [
+     "louisBulle y815 h54",
+     "stbar y880 h35"
+    ],
+    "hautDuContenu": 177,
+    "classesHtml": "actus-editorial sans-images force-web pays-en-tete mvt-images bandes-repliees"
+   }
+  },
+  "err": []
+ },
+ "petit": {
+  "vues": {
+   "dashboard": {
+    "largeur": 360,
+    "debordements": 30,
+    "petitesCibles": 34,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 36,
+    "barresFixes": [
+     "louisBulle y672 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290"
+    ],
+    "hautDuContenu": 169,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "flux": {
+    "largeur": 360,
+    "debordements": 29,
+    "petitesCibles": 37,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "lang-btn on 27x32",
+     "lang-btn 28x32",
+     "actuBtn 41x32",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "themeBtn 188x32"
+    ],
+    "textesSous12px": 51,
+    "barresFixes": [
+     "louisBulle y672 h52",
+     "tb y0 h46",
+     "tb-more-panel y95 h290",
+     "feed-pays-hd y465 h37",
+     "feed-pays-hd y4713 h37",
+     "feed-pays-hd y5689 h37",
+     "feed-pays-hd y6398 h37",
+     "feed-pays-hd y7296 h37",
+     "feed-pays-hd y7644 h37",
+     "feed-pays-hd y8553 h37",
+     "feed-pays-hd y8923 h37",
+     "feed-pays-hd y9324 h37",
+     "feed-pays-hd y9671 h37",
+     "feed-pays-hd y11155 h37",
+     "feed-pays-hd y11549 h37",
+     "feed-pays-hd y11895 h37",
+     "feed-pays-hd y12222 h37",
+     "feed-pays-hd y12617 h37"
+    ],
+    "hautDuContenu": 213,
+    "classesHtml": "actus-editorial sans-images mvt-images bandes-repliees"
+   }
+  },
+  "err": []
+ }
+}
