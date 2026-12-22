@@ -12,9 +12,10 @@ aucun calcul de plus.
 
 1. Dernier contrôle hebdomadaire (lundi 06:17 UTC, ou à la demande :
    workflow « Contrôle des rendus des rapports ») :
-   `git fetch origin controle-rendus && git show origin/controle-rendus:rapport.md`
+   `git fetch origin controle-rendus && git show FETCH_HEAD:rapport.md` (FETCH_HEAD et non
+   origin/controle-rendus : un clone à une seule branche garde une vieille copie sans le dire).
 2. « Aucun défaut » : s'arrêter là et le dire en une ligne.
-3. Sinon, n'ouvrir que les documents cités (`git show origin/controle-rendus:documents/fr/<nom>`),
+3. Sinon, n'ouvrir que les documents cités (`git show FETCH_HEAD:documents/fr/<nom>`),
    en texte (`pdftotext -layout`), pas en images. Une image seulement pour
    juger la mise en page, une page à la fois (`pdftoppm -r 40 -f N -l N`).
 
