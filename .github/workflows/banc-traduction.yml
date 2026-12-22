@@ -1,0 +1,66 @@
+name: Banc de traduction
+
+# OUTIL TEMPORAIRE (22/12/2026) : compare la traduction en ligne (OPUS-MT de
+# base, Argos) et les modèles OPUS-MT « tc-big » (Helsinki-NLP, CC-BY 4.0,
+# gratuits, hors ligne) sur les actus réelles du cache figé du banc des
+# rapports. Rien n'est publié ; le résultat va sur la branche du banc.
+on:
+  push:
+    branches: [claude/rapports-erreurs]
+    paths: ['scripts/banc-traduction.py', '.github/workflows/banc-traduction.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache figé
+        run: |
+          git fetch -q origin claude/rapports-erreurs-banc
+          git show origin/claude/rapports-erreurs-banc:cache.json > "$RUNNER_TEMP/cache.json"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate/packages
+          key: argos-modeles-${{ runner.os }}-v1-${{ hashFiles('scripts/traducteur-local.py') }}
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/tcbig
+          key: tcbig-ct2-int8-v1
+      - name: Installer
+        run: |
+          pip install -r scripts/traducteur-local.requirements.txt
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install transformers sentencepiece sacremoses protobuf
+      - name: Convertir les modèles tc-big
+        run: |
+          D="$RUNNER_TEMP/tcbig"; mkdir -p "$D"
+          for p in en-fr itc-fr pt-fr itc-en pt-en itc-itc; do
+            [ -d "$D/$p" ] && { echo "déjà là : $p"; continue; }
+            if ct2-transformers-converter --model "Helsinki-NLP/opus-mt-tc-big-$p" --output_dir "$D/$p" --quantization int8 --copy_files source.spm target.spm > "$RUNNER_TEMP/conv-$p.log" 2>&1; then
+              echo "converti : $p"
+            else
+              echo "absent ou en échec : $p"; tail -3 "$RUNNER_TEMP/conv-$p.log"; rm -rf "$D/$p"
+            fi
+          done
+          du -sh "$D"/* || true
+      - name: Comparer
+        run: |
+          mkdir -p banc
+          python3 scripts/banc-traduction.py "$RUNNER_TEMP/cache.json" banc/traduction.json "$RUNNER_TEMP/tcbig"
+      - name: Déposer
+        run: |
+          git fetch -q origin claude/rapports-erreurs-banc
+          git worktree add /tmp/depot origin/claude/rapports-erreurs-banc
+          cp banc/traduction.json /tmp/depot/traduction.json
+          cd /tmp/depot
+          git config user.name "banc-traduction"; git config user.email "banc@sentiqs.invalid"
+          git add traduction.json && git commit -q -m "Banc de traduction ($GITHUB_SHA)"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:claude/rapports-erreurs-banc
