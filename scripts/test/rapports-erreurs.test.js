@@ -197,7 +197,8 @@ test('traduction : une traduction française de l’ancien moteur reste affiché
   ];
   const langues = new Map(arts.map((a) => [a.title, 'en']));
   const vus = [];
-  const fr = (l) => 'Version française de la ligne ' + l.length;
+  // Sans chiffre : un chiffre absent de l'original rend la traduction infidèle (22/12/2026).
+  const fr = (l) => 'Version française de la ligne ' + String(l.length).replace(/\d/g, (d) => 'abcdefghij'[d]);
   const local = async (lignes, source, cible) => { vus.push(...lignes.map((l) => cible + ':' + l)); return lignes.map((l) => cible === 'fr' ? fr(l) : 'EN ' + l); };
   const st = await traduireActus(arts, { langues, pauseMs: 0, fetchFn: async () => { throw new Error('hors ligne'); }, traducteurLocal: local, moteurFr: 'tcbig1' });
   assert.strictEqual(arts[0].tr.fr.t, fr(arts[0].title));
