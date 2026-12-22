@@ -24,6 +24,17 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # Même allègement qu'en production (scripts/minifier-web.js), puis la page compactée est ouverte
+      # dans un vrai navigateur : un aperçu qui ne se charge pas n'est pas publié.
+      - name: Compacter le code servi
+        run: |
+          # Outils hors du dépôt : rien n'est ajouté à côté de web/ avant la publication.
+          npm install --prefix "$RUNNER_TEMP/outils" --no-save --no-package-lock terser@5 csso@5 playwright@1
+          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/minifier-web.js
+      - name: La page compactée se charge
+        run: |
+          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/test-fumee.js
       - name: Version de la page
         run: node scripts/ecrire-version.js
       - name: Publier sur le canal d'aperçu
@@ -45,7 +56,8 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "claude/rapport-sans-source" ]; then canal=rapport; fi
           if [ "$GITHUB_REF_NAME" = "claude/flux-medias-cgu" ]; then canal=cgu; fi
           npx -y firebase-tools@15.34.0 hosting:channel:deploy "$canal" \
-            --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json"
+            --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json" \
+            || { echo "::error::Échec de la publication :"; cat "$RUNNER_TEMP/apercu.json"; exit 1; }
           url=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const x=r.result||{};const v=Object.values(x)[0]||{};console.log(v.url||'')" "$RUNNER_TEMP/apercu.json")
           echo "Aperçu : $url"
           echo "### Aperçu de la version de travail : $url/SentiqS_Web.html" >> "$GITHUB_STEP_SUMMARY"
