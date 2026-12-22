@@ -5,7 +5,7 @@ name: Banc allègement
 # Ne publie rien sur le site : les captures vont sur une branche à part.
 on:
   push:
-    branches: [claude/allegement]
+    branches: [claude/allegement-modules]
     paths: ['web/**', 'scripts/banc-allegement.js', '.github/workflows/banc-allegement.yml']
   workflow_dispatch:
 
@@ -39,4 +39,4 @@ jobs:
           git init -q -b captures
           git config user.name "banc-allegement"; git config user.email "banc@sentiqs.invalid"
           git add -A && git commit -q -m "Captures du banc mobile ($GITHUB_SHA)"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" captures:claude/allegement-captures
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" captures:claude/allegement-modules-captures
