@@ -26,7 +26,7 @@
 })();
 </script>
 
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Application installable (13/11/2026) : manifeste lu par Chrome et par
      l'application Android (TWA), qui ouvre ce même site. -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -111,6 +111,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
 try {
   if (localStorage.getItem('sentinel_theme_choix') === 'light') document.documentElement.setAttribute('data-theme', 'light');
 } catch (e) {}
+</script>
+<script>
+// Appli sur téléphone (22/12/2026, voir CLAUDE.md) : la classe appli-tel est
+// posée avant l'analyse du <body>, sans flash de la mise en page ordinateur.
+// Un écran de 760 px ou moins est toujours un téléphone, même si l'appareil
+// a gardé le format « Web » ou « Tablette » ; seul « Mobile » l'impose ailleurs.
+(function () {
+  var m = null;
+  try { m = localStorage.getItem('sentinel_display_mode'); } catch (e) {}
+  if (m === 'mobile' || window.innerWidth <= 760) document.documentElement.classList.add('appli-tel');
+})();
 </script>
 <!-- Langue de l'interface (21/10/2026) : la table FR -> EN et son
      application au DOM (js/langue.js). Chargees dans l'en-tete et appliquees
@@ -4021,6 +4032,76 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 </style>
 <!-- Sélecteurs [style*=…] compilés en classes : voir web/js/styles-rapides.js (recalcul de style ÷ 10). -->
 <script src="js/styles-rapides.js"></script>
+<style>
+/* ═══ UNE APPLI SUR TÉLÉPHONE — 22/12/2026 (voir CLAUDE.md) ═══
+   YORO : « Le rendu mobile est mauvais et ne fait pas appli », capture à
+   l'appui : le rail d'ordinateur occupait la moitié de son téléphone (format
+   « Web » gardé par l'appareil, désormais ignoré sous 761 px). Sous
+   html.appli-tel (posée dans l'en-tête, voir setDisplayMode) : navigation
+   d'appli par une barre fixe en bas (4 modules + « Plus »), barre de
+   collecte réduite à un filet de progression, pied de page retiré, bulle de
+   l'agent posée au-dessus de la barre, zones de toucher de 44 px. Règles
+   écrites une seule fois : la classe couvre l'écran étroit ET le format
+   « Mobile » imposé. Aucune couleur de gravité ici. */
+.barre-bas,.feuille-plus{display:none}
+html.appli-tel{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.appli-tel body{-webkit-tap-highlight-color:transparent;overscroll-behavior-x:none}
+html.appli-tel body:not(.plein-ecran-module){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+html.appli-tel body:not(.plein-ecran-module) > .tb{padding-top:env(safe-area-inset-top,0px);padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+html.appli-tel .nav-wrap{display:none !important}
+/* Barre du bas */
+html.appli-tel .barre-bas{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;
+  height:calc(62px + env(safe-area-inset-bottom,0px));padding:0 calc(4px + env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) calc(4px + env(safe-area-inset-left,0px));
+  background:var(--ink,#0A1733);border-top:1px solid var(--ink-line,#16305E)}
+html.appli-tel body:has(#authOverlay:not(.hidden)) .barre-bas,
+html.appli-tel body.plein-ecran-module .barre-bas{display:none}
+.barre-bas button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  margin:0;padding:6px 2px 4px;background:none;border:0;border-radius:0;color:var(--ink-mute,#9AA6BD);font:inherit;cursor:pointer;touch-action:manipulation}
+.barre-bas .bb-ico{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:15px;transition:background-color .15s ease}
+.barre-bas .bb-ico i{font-size:22px;line-height:1}
+.barre-bas .bb-lbl{font-size:var(--fs-xs);font-weight:600;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.barre-bas button.on{color:#FFFFFF}
+.barre-bas button.on .bb-ico{background:rgba(230,186,110,.20)}
+.barre-bas button.on .bb-ico i{color:var(--sig,#E6BA6E)}
+.barre-bas button:focus-visible{outline:2px solid #EBD9A8;outline-offset:-4px;border-radius:8px}
+.barre-bas .bb-pastille{position:absolute;top:0;left:34px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#E6BA6E;color:#0A1733;font-size:var(--fs-micro);font-weight:700;line-height:16px;text-align:center}
+.barre-bas .bb-pastille[hidden]{display:none}
+/* Feuille « Plus » */
+html.appli-tel .feuille-plus:not([hidden]){display:block;position:fixed;inset:0;z-index:960}
+.feuille-plus .fp-fond{position:absolute;inset:0;background:rgba(4,10,26,.55)}
+.feuille-plus .fp-boite{position:absolute;left:0;right:0;bottom:0;padding:8px 12px calc(16px + 62px + env(safe-area-inset-bottom,0px));
+  background:var(--w);color:var(--t);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35);animation:fpMonte .18s ease-out}
+.feuille-plus .fp-poignee{width:36px;height:4px;border-radius:2px;background:var(--bd);margin:2px auto 10px}
+.feuille-plus .fp-titre{font-size:var(--fs-sm);font-weight:600;color:var(--t2);padding:0 8px 6px}
+.feuille-plus button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 10px;margin:0;background:none;border:0;border-radius:10px;
+  color:var(--t);font:inherit;font-size:var(--fs-md,15px);font-weight:500;text-align:left;cursor:pointer}
+.feuille-plus button i{font-size:22px;color:var(--t2);width:24px;text-align:center}
+.feuille-plus button.on{background:var(--bl)}
+.feuille-plus button.on i{color:var(--b)}
+.feuille-plus button[hidden]{display:none}
+.feuille-plus button:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
+html.appli-tel.feuille-ouverte .barre-bas{z-index:970}
+@keyframes fpMonte{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.feuille-plus .fp-boite{animation:none}.barre-bas .bb-ico{transition:none}}
+/* Collecte : un filet de progression sous la barre du haut, pas un bandeau */
+html.appli-tel .cbar{height:3px;min-height:0;max-height:3px;padding:0 !important;gap:0;border:0;overflow:hidden;background:transparent}
+html.appli-tel .cbar > *:not(.cbar-track){display:none !important}
+html.appli-tel .cbar .cbar-track{flex:1 1 auto;max-width:none;height:3px;margin:0;border-radius:0}
+/* Pied de page de site : retiré (Contact reste dans le menu du compte) */
+html.appli-tel .stbar{display:none}
+/* Bulle de l'agent : un bouton rond au-dessus de la barre du bas */
+html.appli-tel .louis-bulle{bottom:calc(74px + env(safe-area-inset-bottom,0px)) !important;right:calc(14px + env(safe-area-inset-right,0px)) !important;padding:4px !important;min-height:0 !important}
+html.appli-tel .louis-bulle .louis-bulle-txt{display:none !important}
+html.appli-tel.feuille-ouverte .louis-bulle{display:none}
+/* Barre du haut d'appli : le nom de l'appli tient, le témoin de collecte
+   (redondant avec le filet de progression) laisse sa place. */
+html.appli-tel .tb .live{display:none}
+html.appli-tel .tb .logo{flex:1 1 auto}
+html.appli-tel .tb .logo-n{display:block;min-width:0}
+html.appli-tel .tb .actu-btn{padding:0 !important;justify-content:center}
+/* Zones de toucher de la barre du haut : 44 px */
+html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .assistant-btn,html.appli-tel .tb .user-chip,html.appli-tel .tb summary{min-height:44px;min-width:44px}
+</style>
 
   <!-- Bibliotheques d'export (Word, PowerPoint, PDF, Excel) : chargees A LA
        DEMANDE par chargerBibliotheque(), au premier clic sur un export.
@@ -4584,7 +4665,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" data-view="rapports" onclick="ouvrirModulePleinEcran(&#39;rapports&#39;,this)"><i class="ti ti-download"></i><span data-i18n="nav_rapports">Rapports</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabGeopolitique" data-view="geopolitique" onclick="ouvrirModulePleinEcran(&#39;geopolitique&#39;,this)"><i class="ti ti-world"></i><span data-i18n="nav_geopolitique">Géopolitique</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabRecherche" data-view="recherche" onclick="ouvrirModulePleinEcran(&#39;recherche&#39;,this)"><i class="ti ti-search"></i><span data-i18n="nav_recherche">Recherche</span></div>
-      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabParams" data-view="params" onclick="ouvrirModulePleinEcran(&#39;params&#39;,this)" style="display:none"><i class="ti ti-settings"></i><span>Parametres</span></div>
+      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabParams" data-view="params" onclick="ouvrirModulePleinEcran(&#39;params&#39;,this)" style="display:none"><i class="ti ti-settings"></i><span>Paramètres</span></div>
     </div>
     <button class="nav-arrow nav-arrow-r" onclick="navScrollModule(1)" aria-label="Module suivant" title="Module suivant"><i class="ti ti-chevron-right"></i></button>
   </div>
@@ -6109,6 +6190,30 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
   <!-- /main -->
 <!-- /layout -->
 
+<!-- BARRE DU BAS (téléphone) — 22/12/2026, voir CLAUDE.md « Une appli sur
+     téléphone ». Affichée seulement sous html.appli-tel, une fois connecté.
+     Les onglets .ntab restent la source : allerModule() les passe à
+     switchView(), donc tout ce qui ouvre un module par .ntab.click() marche. -->
+<nav class="barre-bas" id="barreBas" aria-label="Modules principaux">
+  <button type="button" data-vue="dashboard" onclick="allerModule('dashboard')"><span class="bb-ico"><i class="ti ti-layout-dashboard" aria-hidden="true"></i></span><span class="bb-lbl" data-i18n="bb_tableau">Tableau</span></button>
+  <button type="button" data-vue="alertes" onclick="allerModule('alertes')"><span class="bb-ico"><i class="ti ti-shield-exclamation" aria-hidden="true"></i></span><span class="bb-lbl" data-i18n="nav_alertes">Alertes</span></button>
+  <button type="button" data-vue="flux" onclick="allerModule('flux')"><span class="bb-ico"><i class="ti ti-radar-2" aria-hidden="true"></i><span class="bb-pastille" id="bbPastille" hidden></span></span><span class="bb-lbl" data-i18n="nav_flux">Flux</span></button>
+  <button type="button" data-vue="rapports" onclick="allerModule('rapports')"><span class="bb-ico"><i class="ti ti-download" aria-hidden="true"></i></span><span class="bb-lbl" data-i18n="nav_rapports">Rapports</span></button>
+  <button type="button" data-vue="plus" onclick="basculerFeuillePlus()" aria-haspopup="dialog" aria-expanded="false" aria-controls="feuillePlus"><span class="bb-ico"><i class="ti ti-dots" aria-hidden="true"></i></span><span class="bb-lbl" data-i18n="bb_plus">Plus</span></button>
+</nav>
+<div class="feuille-plus" id="feuillePlus" hidden>
+  <div class="fp-fond" onclick="fermerFeuillePlus()"></div>
+  <div class="fp-boite" role="dialog" aria-modal="true" aria-labelledby="fpTitre">
+    <div class="fp-poignee" aria-hidden="true"></div>
+    <div class="fp-titre" id="fpTitre" data-i18n="bb_plus_titre">Autres modules</div>
+    <button type="button" data-vue="analyse" onclick="allerModule('analyse')"><i class="ti ti-chart-dots" aria-hidden="true"></i><span data-i18n="nav_analyse">Synthèse</span></button>
+    <button type="button" data-vue="agenda" onclick="allerModule('agenda')"><i class="ti ti-calendar-event" aria-hidden="true"></i><span data-i18n="nav_agenda">Agenda</span></button>
+    <button type="button" data-vue="geopolitique" onclick="allerModule('geopolitique')"><i class="ti ti-world" aria-hidden="true"></i><span data-i18n="nav_geopolitique">Géopolitique</span></button>
+    <button type="button" data-vue="recherche" onclick="allerModule('recherche')"><i class="ti ti-search" aria-hidden="true"></i><span data-i18n="nav_recherche">Recherche</span></button>
+    <button type="button" data-vue="params" id="fpParams" onclick="allerModule('params')" hidden><i class="ti ti-settings" aria-hidden="true"></i><span data-i18n="bb_params">Paramètres</span></button>
+  </div>
+</div>
+
 <div class="stbar">
   <span id="stbarLeft">Initialisation de la veille en direct…</span>
   <span><span class="maj-donnees-pied" id="majDonneesPied" hidden></span> SentiqS <a id="stbarContact" style="margin-left:12px" href="#contact" onclick="ouvrirContact();return false">Contact</a></span>
@@ -6954,6 +7059,7 @@ const I18N = {
     menu_mode_emploi:"Mode d'emploi (PDF)",
     proxy_title:'Collecte RSS automatique — Cliquez Actualiser',
     cbar_lbl:'Collecte RSS', cbar_init:'Collecte en parallèle : Malijet... (15/195)',
+    bb_tableau:'Tableau', bb_plus:'Plus', bb_plus_titre:'Autres modules', bb_params:'Paramètres',
     nav_flux:'Flux', nav_analyse:'Synthèse', nav_agenda:'Agenda', nav_geopolitique:'Géopolitique', nav_rapports:'Rapports',
     nav_alertes:'Alertes', nav_recherche:'Recherche',
     chip_tout:'Tout', chip_critique:'Critique', chip_eleve:'Élevé', chip_securite:'Sécurité',
@@ -7116,6 +7222,7 @@ const I18N = {
     menu_mode_emploi:'User guide (PDF)',
     proxy_title:'Automatic RSS collection — Click Refresh',
     cbar_lbl:'RSS Collection', cbar_init:'Parallel collection: Malijet... (15/195)',
+    bb_tableau:'Dashboard', bb_plus:'More', bb_plus_titre:'More modules', bb_params:'Settings',
     nav_flux:'Feed', nav_analyse:'Synthesis', nav_agenda:'Agenda', nav_geopolitique:'Geopolitics', nav_rapports:'Reports',
     nav_alertes:'Alerts', nav_recherche:'Search',
     chip_tout:'All', chip_critique:'Critical', chip_eleve:'High', chip_securite:'Security',
@@ -7383,14 +7490,28 @@ function _MEM_SESSION_PRET() { try { return !!(typeof _MEM_SESSION !== 'undefine
 const MODES_AFFICHAGE = ['auto', 'web', 'tablette', 'mobile'];
 function setDisplayMode(mode) {
   if (!MODES_AFFICHAGE.includes(mode)) mode = 'auto';
-  const html = document.documentElement;
-  html.classList.remove('force-web', 'force-mobile', 'force-tablette');
-  if (mode !== 'auto') html.classList.add('force-' + mode);
+  appliquerModeAffichage(mode);
   document.querySelectorAll('.disp-btn').forEach(b => b.classList.toggle('on', b.dataset.disp === mode));
   try { localStorage.setItem('sentinel_display_mode', mode); } catch(_) {}
   if (typeof majReglagesAffichage === 'function') majReglagesAffichage();
   if (typeof majDebordementOnglets === 'function') { try { majDebordementOnglets(); } catch(_) {} }
   if (typeof placerFiltrePays === 'function') { try { placerFiltrePays(); } catch(_) {} }
+}
+// Appli sur téléphone (22/12/2026) : sous 761 px, « Web » et « Tablette »
+// ne s'appliquent pas (le choix reste enregistré et revient sur un grand
+// écran). Une capture de YORO montrait le rail d'ordinateur sur la moitié de
+// son téléphone : l'appareil avait gardé le format « Web ».
+function modeAffichageApplique(mode) {
+  if ((mode === 'web' || mode === 'tablette') && window.innerWidth <= 760) return 'auto';
+  return mode;
+}
+function appliquerModeAffichage(mode) {
+  const html = document.documentElement;
+  const applique = modeAffichageApplique(mode);
+  html.classList.remove('force-web', 'force-mobile', 'force-tablette');
+  if (applique !== 'auto') html.classList.add('force-' + applique);
+  if (applique === 'mobile' || (applique === 'auto' && window.innerWidth <= 760)) html.classList.add('appli-tel');
+  else html.classList.remove('appli-tel');
 }
 
 // Reglages d'affichage (Parametres > Affichage), propres a l'appareil.
@@ -7458,8 +7579,10 @@ function majReglagesAffichage() {
     const detecte = l <= 760 ? (en ? 'mobile' : 'mobile') : l <= 1180 ? (en ? 'tablet' : 'tablette') : (en ? 'computer' : 'ordinateur');
     aide.textContent = etat.format === 'auto'
       ? (en ? 'This screen (' + l + ' px) is shown as: ' : 'Cet écran (' + l + ' px) est affiché en : ') + detecte + '.'
-      : (etat.format === 'tablette' && l <= 760
-          ? (en ? 'Tablet layout needs at least 761 px: this screen stays in mobile layout.' : 'La mise en page tablette demande au moins 761 px : cet écran reste en mobile.')
+      : ((etat.format === 'tablette' || etat.format === 'web') && l <= 760
+          ? (etat.format === 'web'
+              ? (en ? 'Computer layout needs at least 761 px: this screen stays in mobile layout.' : 'La mise en page ordinateur demande au moins 761 px : cet écran reste en mobile.')
+              : (en ? 'Tablet layout needs at least 761 px: this screen stays in mobile layout.' : 'La mise en page tablette demande au moins 761 px : cet écran reste en mobile.'))
           : (en ? 'Forced format, whatever the screen.' : 'Format imposé, quel que soit l\'écran.'));
   }
 }
@@ -7468,6 +7591,17 @@ function majReglagesAffichage() {
   try { saved = localStorage.getItem('sentinel_display_mode') || 'auto'; } catch(_) {}
   Object.keys(REGLAGES_AFFICHAGE).forEach(n => appliquerReglageAffichage(n, lireReglageAffichage(n)));
   setDisplayMode(saved);
+  // Rotation, fenêtre redimensionnée : le format appliqué suit la largeur.
+  let _attenteLargeur = null;
+  if (typeof window.addEventListener === 'function') window.addEventListener('resize', () => {
+    clearTimeout(_attenteLargeur);
+    _attenteLargeur = setTimeout(() => {
+      let m = 'auto';
+      try { m = localStorage.getItem('sentinel_display_mode') || 'auto'; } catch(_) {}
+      appliquerModeAffichage(MODES_AFFICHAGE.includes(m) ? m : 'auto');
+      if (typeof placerFiltrePays === 'function') { try { placerFiltrePays(); } catch(_) {} }
+    }, 150);
+  });
 })();
 
 // détecteLangue(texte) : heuristique légère (hors ligne, sans API) qui devine
@@ -21542,6 +21676,7 @@ function switchView(name,el){
   if(name==='flux'){document.getElementById('nbadge').style.display='none';NEW_IDS.clear();renderFeed();}
   if(name==='recherche'){ peuplerFiltresRecherche(); renderRecherche(); }
   if (typeof logTraffic === 'function') logTraffic(name);
+  if (typeof majBarreBas === 'function') majBarreBas(name);
 }
 
 // ── Module en plein ecran (clic sur un onglet du menu) ─────────────────────
@@ -21566,6 +21701,15 @@ const MODULE_PLEIN_ECRAN_NOMS = {
   dashboard:'Tableau de bord', params:'Paramètres',
 };
 function ouvrirModulePleinEcran(name, el) {
+  // Sur téléphone (22/12/2026), la barre du bas fait la navigation d'une
+  // appli : changer de module change d'écran, sans fenêtre « Fermer » posée
+  // par-dessus, et l'on repart du haut de l'écran.
+  if (document.documentElement.classList.contains('appli-tel')) {
+    if (_modulePleinEcranActif) fermerModulePleinEcran();
+    switchView(name, el);
+    try { window.scrollTo(0, 0); } catch (_) {}
+    return;
+  }
   switchView(name, el);
   _modulePleinEcranCourant = name;
   if (!_modulePleinEcranActif) {
@@ -21629,6 +21773,59 @@ function navScrollModule(dir) {
   const next = tabs[(idx + dir + tabs.length) % tabs.length];
   ouvrirModulePleinEcran(next.dataset.view, next);
 }
+
+// ── Barre du bas sur téléphone (22/12/2026, voir CLAUDE.md) ─────────────────
+const MODULES_FEUILLE_PLUS = ['analyse', 'agenda', 'geopolitique', 'recherche', 'params'];
+function allerModule(v) {
+  fermerFeuillePlus();
+  const tab = document.querySelector('.ntab[data-view="' + v + '"]');
+  ouvrirModulePleinEcran(v, tab);
+}
+function majBarreBas(v) {
+  document.querySelectorAll('#barreBas [data-vue], #feuillePlus [data-vue]').forEach(b => {
+    const on = b.dataset.vue === v || (b.dataset.vue === 'plus' && MODULES_FEUILLE_PLUS.includes(v));
+    b.classList.toggle('on', on);
+    if (on && b.dataset.vue !== 'plus') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+function basculerFeuillePlus() {
+  const f = document.getElementById('feuillePlus');
+  if (!f) return;
+  if (f.hidden) ouvrirFeuillePlus(); else fermerFeuillePlus();
+}
+function ouvrirFeuillePlus() {
+  const f = document.getElementById('feuillePlus');
+  if (!f) return;
+  // Paramètres : seulement pour qui voit l'onglet (administrateur).
+  const tp = document.getElementById('tabParams'), fp = document.getElementById('fpParams');
+  if (tp && fp) fp.hidden = tp.style.display === 'none';
+  f.hidden = false;
+  document.documentElement.classList.add('feuille-ouverte');
+  const b = document.querySelector('#barreBas [data-vue="plus"]');
+  if (b) b.setAttribute('aria-expanded', 'true');
+  const premier = f.querySelector('button[data-vue]:not([hidden])');
+  if (premier) { try { premier.focus({ preventScroll: true }); } catch (_) {} }
+  document.addEventListener('keydown', _fermerFeuilleEchap);
+}
+function fermerFeuillePlus() {
+  const f = document.getElementById('feuillePlus');
+  if (!f || f.hidden) return;
+  f.hidden = true;
+  document.documentElement.classList.remove('feuille-ouverte');
+  const b = document.querySelector('#barreBas [data-vue="plus"]');
+  if (b) b.setAttribute('aria-expanded', 'false');
+  document.removeEventListener('keydown', _fermerFeuilleEchap);
+}
+function _fermerFeuilleEchap(e) { if (e.key === 'Escape') { fermerFeuillePlus(); const b = document.querySelector('#barreBas [data-vue="plus"]'); if (b) b.focus(); } }
+// La pastille des nouvelles actus du Flux suit celle de l'onglet (#nbadge).
+(function suivrePastilleFlux() {
+  const src = document.getElementById('nbadge'), dst = document.getElementById('bbPastille');
+  if (!src || !dst || typeof MutationObserver === 'undefined') return;
+  const maj = () => { const vis = src.style.display !== 'none' && src.textContent.trim() !== '' && src.textContent.trim() !== '0'; dst.hidden = !vis; dst.textContent = vis ? src.textContent.trim() : ''; };
+  new MutationObserver(maj).observe(src, { attributes: true, attributeFilter: ['style'], childList: true, characterData: true, subtree: true });
+  maj();
+})();
+(function () { const on = document.querySelector('.ntab.on'); majBarreBas(on ? on.dataset.view : 'dashboard'); })();
 
 // ── HORLOGE & AUTO-REFRESH ────────────────────────────────────────────────────
 function tick(){

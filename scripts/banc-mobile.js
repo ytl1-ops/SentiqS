@@ -67,7 +67,7 @@ const MESURE=()=>{const W=document.documentElement.clientWidth,H=innerHeight;let
   if(sc.n==='tel'){try{
     const sel=await page.evaluate(()=>document.querySelector('.barre-bas [data-vue="flux"]')?'.barre-bas [data-vue="flux"]':'.ntab[data-view="flux"]');
     await page.tap(sel);await page.waitForTimeout(1500);
-    vues['doigt-flux']=await page.evaluate(MESURE);vues['doigt-flux'].plein=document?undefined:undefined;
+    vues['doigt-flux']=await page.evaluate(MESURE);
     vues['doigt-flux'].pleinEcran=await page.evaluate(()=>document.body.classList.contains('plein-ecran-module'));
     await page.screenshot({path:path.join(OUT,sc.n+'-doigt-flux.jpg'),type:'jpeg',quality:82});
     const plus=await page.$('.barre-bas [data-vue="plus"]');if(plus){await plus.tap();await page.waitForTimeout(800);await page.screenshot({path:path.join(OUT,sc.n+'-doigt-plus.jpg'),type:'jpeg',quality:82});}
