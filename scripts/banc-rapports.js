@@ -30,6 +30,10 @@ const FIGER = () => {
     try { lireCollectePartagee = async () => null; lireTetePartagee = async () => null; } catch (_) {}
     try { preTraduireRapport = async () => {}; } catch (_) {}
     try { limiteDeTelechargementAtteinte = () => false; } catch (_) {}
+    // Comme le job de collecte avant de publier : tout le cache reclassé par
+    // le code servi (sans budget), pour que avant et après jugent chacun
+    // toutes les actus avec leurs propres règles.
+    try { if (typeof rehydrateArticles === 'function') rehydrateArticles(arts); } catch (e) { console.error('rehydrate', e && e.message); }
     _appliquerArticlesPartages(arts);
   };
 };
