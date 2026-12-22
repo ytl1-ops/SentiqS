@@ -6,6 +6,7 @@ const cacheFirestore = require('./lib/cache-firestore-ecriture');
 const { jetonAcces } = require('./lib/cache-firestore-ecriture');
 const { demarrerTraducteurLocal } = require('./lib/traducteur-local');
 const TP = require('../web/js/traductions-partagees.js');
+const { detecterLangues } = require('./traduire-cache');
 
 (async () => {
   const compte = cacheFirestore.lireCompte(process.env.FIREBASE_SERVICE_ACCOUNT || '');
@@ -30,12 +31,23 @@ const TP = require('../web/js/traductions-partagees.js');
   console.log('Les 300 lues par le job : ' + JSON.stringify(p2));
   const local = await demarrerTraducteurLocal();
   console.log('Local : ' + (local ? local.paires.join(',') : 'absent'));
-  for (const d of prem.slice(0, 40)) {
+  // Après correctif : langue relue par la page (langueSure), sans rien écrire.
+  const textes = [...new Set(prem.map((d) => v(d.fields || {}, 's')).filter(Boolean))];
+  const lu = await detecterLangues(textes);
+  const relue = new Map(textes.map((t, i) => [t, lu.langues[i]]));
+  const bilan = { traduites: 0, dejaDansLaLangue: 0, toujoursInconnue: 0, echecModele: 0 };
+  const exemples = [];
+  for (const d of prem) {
     const f = d.fields || {}; const s = v(f, 's'), l = v(f, 'l'), c = v(f, 'c');
-    const source = TP.LANGUES_SOURCE.indexOf(l) !== -1 && l !== 'other' ? l : 'auto';
-    let r = null;
-    if (local && source !== 'auto') r = await local([s], source, c).catch(() => null);
-    console.log('- [' + l + '>' + c + ' ' + (f.at ? f.at.timestampValue.slice(0, 16) : '') + '] ' + s.slice(0, 140).replace(/\s+/g, ' ') + '\n    → ' + (source === 'auto' ? '(langue inconnue : pas de modèle local)' : JSON.stringify(r && r[0]).slice(0, 160)));
+    let source = TP.LANGUES_SOURCE.indexOf(l) !== -1 && l !== 'other' ? l : 'auto';
+    if (source === 'auto' && relue.get(s) && relue.get(s) !== 'other') source = relue.get(s);
+    if (source === c) { bilan.dejaDansLaLangue++; continue; }
+    if (source === 'auto') { bilan.toujoursInconnue++; if (exemples.length < 60) exemples.push('INCONNUE | ' + s.slice(0, 120)); continue; }
+    const r = local ? await local([s], source, c).catch(() => null) : null;
+    if (r && r[0] && r[0].trim() && r[0].trim() !== s.trim()) { bilan.traduites++; if (exemples.length < 60) exemples.push(source + '>' + c + ' | ' + s.slice(0, 110) + '\n      → ' + r[0].slice(0, 130)); }
+    else bilan.echecModele++;
   }
+  console.log('APRÈS CORRECTIF (simulation, rien écrit) sur les 300 : ' + JSON.stringify(bilan));
+  exemples.forEach((e) => console.log('- ' + e));
   if (local) local.arreter();
 })();

@@ -108,10 +108,11 @@ async function principal() {
   // Les demandes des navigateurs passent après le cache, dans le même budget
   // (deux minutes de plus au plus : le cache est ce que tout le monde lit).
   try {
-    const d = await servirDemandes(compte, fetch, { echeance: debut + BUDGET_MS + 2 * 60 * 1000, traduireFn: traduireLocalDabord(local) });
+    const d = await servirDemandes(compte, fetch, { echeance: debut + BUDGET_MS + 2 * 60 * 1000, traduireFn: traduireLocalDabord(local),
+      detecter: (textes) => detecterLangues(textes).then((r) => r.langues) });
     console.log('Demandes de traduction des navigateurs : ' + d.lues + ' lue(s), ' + d.traduites + ' traduite(s) et rangée(s) pour tous, '
       + d.dejaRangees + ' déjà rangée(s), ' + d.echecs + ' échec(s) (gardées), ' + d.perimees + ' périmée(s), ' + d.invalides + ' invalide(s), '
-      + d.reportees + ' reportée(s).');
+      + d.reportees + ' reportée(s), ' + d.redetectees + ' langue(s) relue(s), ' + d.dejaDansLaLangue + ' déjà dans la langue demandée.');
   } catch (e) {
     console.warn('::warning::Demandes de traduction non servies : ' + ((e && e.message) || e));
   } finally {
@@ -169,4 +170,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { reporterTraductions };
+module.exports = { reporterTraductions, detecterLangues };

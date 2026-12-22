@@ -3,7 +3,7 @@ name: Diagnostic demandes de traduction (temporaire)
 on:
   push:
     branches: [claude/veille-traduction]
-    paths: [scripts/diag-demandes-traduction.js, .github/workflows/diag-demandes-traduction.yml]
+    paths: [scripts/diag-demandes-traduction.js, .github/workflows/diag-demandes-traduction.yml, scripts/lib/traductions-partagees-job.js]
 permissions:
   contents: read
 jobs:
@@ -29,6 +29,13 @@ jobs:
         with:
           path: ~/.cache/sentiqs-tcbig
           key: tcbig-ct2-int8-v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
+      - run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
       - run: pip install -r scripts/traducteur-local.requirements.txt
       - name: Diagnostic
         env:
