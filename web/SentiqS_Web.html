@@ -4145,7 +4145,7 @@ html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .as
 /* Allègement 22/12/2026 : sous-onglets des modules fusionnés */
 .sous-onglets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:4px;border:1px solid var(--bd);border-radius:9px;background:var(--w);width:fit-content;max-width:100%}
 .sous-onglet{appearance:none;border:0;background:transparent;color:var(--t2);font:inherit;font-size:var(--fs-sm);font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer;min-height:36px}
-.sous-onglet.on{background:var(--b);color:#fff}
+.sous-onglet.on{background:var(--b);color:var(--on-b,#0A1733)}
 .sous-onglet:focus-visible{outline:2px solid var(--b);outline-offset:2px}
 html.appli-tel .sous-onglets,html.force-mobile .sous-onglets{width:100%}
 html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6px;min-height:44px}
@@ -31149,7 +31149,8 @@ function chargerRapportsAuto(){
           t.textContent = 'Présentation 1 · ' + r.mois + (i === 0 ? ' (la plus récente)' : '') + per + quand.replace('généré', 'mise à jour');
         }
         ligne.appendChild(t);
-        (r.formats || []).forEach(function(f){
+        // Allègement 22/12/2026 : Rapport mensuel en PowerPoint et PDF seulement.
+        (r.formats || []).filter(function(f){ return f !== 'docx'; }).forEach(function(f){
           if (!NOMS[f] || !/^\d{4}-\d{2}$/.test(String(r.mois))) return;
           var a = document.createElement('a');
           // Le mois en cours est servi par sa release GitHub (`base`, choix de
