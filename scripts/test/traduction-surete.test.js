@@ -52,8 +52,8 @@ test('texte envoyé au traducteur : apostrophes, guillemets, barre, capitales', 
   assert.strictEqual(texteATraduire('Rap’Adio au « Soldaaru Mbed Show » à Paris le 16 janvier 2027', 'fr'), 'Rap\'Adio au "Soldaaru Mbed Show" à Paris le 16 janvier 2027');
   assert.strictEqual(texteATraduire('Météo | Des pluies éparses annoncées à l’extrême nord', 'fr'), 'Météo : Des pluies éparses annoncées à l\'extrême nord');
   assert.strictEqual(texteATraduire('Ziguinchor : clôture du projet ‘’Kayré mousso’’', 'fr'), 'Ziguinchor : clôture du projet "Kayré mousso"');
-  assert.strictEqual(texteATraduire('STORM KILLS CHILD, AFFECTS 177 HOUSEHOLDS', 'en'), 'Storm Kills Child, Affects 177 Households');
-  assert.strictEqual(texteATraduire('VP WITBOOI COMFORTS BEREAVED FAMILIES', 'en'), 'VP Witbooi Comforts Bereaved Families');
+  assert.strictEqual(texteATraduire('STORM KILLS CHILD, AFFECTS 177 HOUSEHOLDS', 'en'), 'Storm kills child, affects 177 households');
+  assert.strictEqual(texteATraduire('VP WITBOOI COMFORTS BEREAVED FAMILIES', 'en'), 'VP Witbooi comforts bereaved families');
   // Vers le français (tc-big), apostrophes et guillemets restent typographiques.
   assert.strictEqual(texteATraduire('Mahama’s ‘switch on your phones’ appeal', 'en'), 'Mahama’s ‘switch on your phones’ appeal');
   // Des sigles côte à côte restent des sigles.
@@ -98,4 +98,16 @@ test('langue probable d\'un titre court que langueSure laisse sans langue', () =
   assert.strictEqual(langueProbable('Afghanistan: Humanitarian Access Snapshot (November 2026)'), 'en');
   assert.strictEqual(langueProbable('Sao Tomé-et-Principe'), null);
   assert.strictEqual(langueProbable('قضاء لبنان يطارد 3 وزراء سابقين'), null);
+});
+
+test('titre anglais en casse de titre : envoyé en casse de phrase, traduction mot à mot refusée', () => {
+  // Cache du 22/12/2026 : « Gunmen Kidnap Woman, Son, One Other In Ondo Community »
+  // affiché « Gunmen Enlèvement Femme, Fils, Un Autre Dans Ondo Communauté ».
+  const src = '\u200eGunmen Kidnap Woman, Son, One Other In Ondo Community \u200e';
+  assert.strictEqual(texteATraduire(src, 'en', { contexte: 'Gunmen abducted a woman in Ondo State.' }), 'Gunmen kidnap woman, son, one other in Ondo community');
+  assert.strictEqual(texteATraduire('Kenya Railways Suspends Commuter Trains Linking 5 Routes', 'en'), 'Kenya Railways suspends commuter trains linking 5 routes');
+  assert.strictEqual(traductionInfidele(src, 'Gunmen Enlèvement Femme, Fils, Un Autre Dans Ondo Communauté', { titre: true }), 'casse');
+  assert.strictEqual(traductionInfidele(src, 'Des hommes armés enlèvent une femme, son fils et une autre personne dans une communauté d’Ondo', { titre: true }), '');
+  // Un titre court aux noms propres n'est pas visé.
+  assert.strictEqual(traductionInfidele('Kenya Railways Suspends Trains', 'Kenya Railways suspend les trains', { titre: true }), '');
 });

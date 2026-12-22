@@ -475,6 +475,10 @@ function traductionInfidele(source, traduction, opts) {
   if (o.titre) for (const n of nS.chiffres) if (!_retrouve(n, nD)) return 'chiffres';
   // Coupure : un titre de 40 signes ou plus rendu en moins du tiers.
   if (o.titre && src.length >= 40 && dst.length < src.length * 0.34) return 'coupee';
+  // Casse : titre anglais « Gunmen Kidnap Woman, Son… » rendu mot à mot en
+  // « Gunmen Enlèvement Femme, Fils… » (cache du 22/12/2026, 18 cas sur 650
+  // titres en casse de titre) : la traduction garde la casse de titre.
+  if (o.titre && enCasseDeTitre(src) && enCasseDeTitre(dst, 5)) return 'casse';
   return '';
 }
 
@@ -488,7 +492,37 @@ function traductionInfidele(source, traduction, opts) {
 // envoie donc (vers l'anglais) apostrophes et guillemets droits, et partout
 // « : » à la place de « | » et une suite de mots en capitales en casse de titre.
 // Le texte affiché, lui, ne change pas.
-function texteATraduire(t, source) {
+// enCasseDeTitre(t, min) : au moins `min` mots (4 par défaut) et les trois
+// quarts commencent par une majuscule sans être des sigles.
+function enCasseDeTitre(t, min) {
+  const w = String(t || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').split(/\s+/).filter((x) => /^\p{L}/u.test(x) && x.length > 1);
+  if (w.length < (min || 4)) return false;
+  const maj = w.filter((x) => /^\p{Lu}/u.test(x) && !/^\p{Lu}[\p{Lu}\d'’.\-]*$/u.test(x.replace(/[^\p{L}\d'’.\-]/gu, ''))).length;
+  return maj / w.length >= 0.75;
+}
+// Mots anglais courants des titres que la casse de titre met en majuscule.
+const CASSE_MOTS_EN = new Set(('a an the and or but nor of to in on at by for with from into onto over under after before amid against as is are was were be been has have had will would can could may might must shall should do does did not no yes its it this that these those his her their our your my one two three four five six seven eight nine ten first second other others another more most new old says say said year years month day week man men woman women son sons daughter wife husband widow child children boy girl people residents community communities village town city state police troops gunmen bandits soldiers suspects herders farmers traders students workers members leaders elders govt government court judge president minister governor senate assembly party election campaign rally polls vote votes bill law budget fund funds funding project projects price prices market shop shops rents rent fire flood floods attack attacks killed kills kill kidnap kidnaps kidnapped abduct abducts abducted arrest arrests arrested rescue rescues rescued release released free freed protest protests strike strikes ban bans warns warn urge urges calls call backs back slams hails hail eyes eye moves move plans plan set sets get gets push pushes take takes make makes give gives hold holds meet meets launch launches open opens close closes win wins lose loses lead leads face faces seek seeks deny denies demand demands vows vow threatens begins ends returns joins quits named appoints sacks suspends expand revive boost cut cuts rise rises fall falls hike hikes tension crisis deal talks peace war violence clash clashes death deaths dead body bodies water power fuel road roads bridge school schools hospital health food security safety transformation experience mentality concert umbrellas under very how why what who where when rural dams dam peaceful grace teachers nurses doctors youths youth chiefs monarch king queen affects affect household households family families comfort comforts').split(' '));
+let _lpEn = null;
+function _lpCourantEn(x) {
+  if (!_lpEn) _lpEn = new Set((LP_OUTILS.en + ' ' + (LP_COURANTS.en || '')).split(/\s+/).filter(Boolean));
+  return _lpEn.has(x);
+}
+function versCasseDePhrase(t, contexte) {
+  const ctx = new Set(String(contexte || '').split(/[^\p{L}'’]+/u).filter((x) => x && /^\p{Ll}/u.test(x)));
+  let premier = true, apresDeuxPoints = false;
+  return t.replace(/[\p{L}][\p{L}'’\-]*|[:.!?]/gu, (w) => {
+    if (/^[:.!?]$/.test(w)) { apresDeuxPoints = true; return w; }
+    if (premier || apresDeuxPoints) { premier = false; apresDeuxPoints = false; return w; }
+    if (!/^\p{Lu}\p{Ll}/u.test(w)) return w; // sigle, mot déjà en minuscules
+    const bas = w.toLowerCase();
+    const racine = bas.replace(/['’]s$/, '');
+    const sing = racine.replace(/(?<=[a-z]{3})(es|s)$/, '');
+    const courant = (x) => CASSE_MOTS_EN.has(x) || ctx.has(x) || _lpCourantEn(x);
+    const suffixe = bas.length >= 6 && /(ing|ings|ed|tion|tions|ment|ments|ness|ity|ities|ly|logy|ance|ence|ship|ships|ful)$/.test(bas);
+    return (courant(bas) || courant(racine) || courant(sing) || suffixe) ? bas : w;
+  });
+}
+function texteATraduire(t, source, opts) {
   // Apostrophes et guillemets : seulement vers l'anglais (modèle de base) ;
   // le modèle tc-big (anglais → français) les rend bien et garde ’ et « ».
   const typo = source !== 'en';
@@ -501,7 +535,7 @@ function texteATraduire(t, source) {
   s = s
     .replace(/\s*\|\s*/g, ' : ')
     .replace(/([A-Za-z])@(\d)/g, '$1 $2')
-    .replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, '');
+    .replace(/[\u200b\u200c\u200d\u2060\ufeff\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
   // Trois mots ou plus en capitales d'affilée (chiffres admis entre eux).
   s = s.replace(/(?:\b[A-ZÀ-Ý][A-ZÀ-Ý'\-]+\b[\s,;:!?.\-–]*|\b\d[\d,.]*\b[\s,;:!?.\-–]*){3,}/g, (m) => {
     // Au moins trois mots de quatre lettres : « UN SG AU CEDEAO » (sigles) reste tel quel.
@@ -511,6 +545,11 @@ function texteATraduire(t, source) {
     return m.replace(/[A-ZÀ-Ý][A-ZÀ-Ý'\-]{2,}/g, (w) => w.charAt(0) + w.slice(1).toLowerCase())
       .replace(/\b(TO|BY|OF|IN|ON|AT|AS|IS|AN|OR|IT|BE|DE|DU|LA|LE|EN|ET|AU)\b/g, (w) => w.toLowerCase());
   });
+  // Casse de titre anglaise (« Gunmen Kidnap Woman, Son, One Other In Ondo
+  // Community ») : tc-big la traduit mot à mot. On la ramène en casse de
+  // phrase ; un mot garde sa majuscule s'il n'est ni courant ni écrit en
+  // minuscules dans le résumé de l'article (noms propres : Ondo, Tinubu).
+  if (source === 'en' && enCasseDeTitre(s)) s = versCasseDePhrase(s, opts && opts.contexte);
   return s.replace(/\s{2,}/g, ' ').trim();
 }
 
@@ -1991,7 +2030,7 @@ const API = {
   MAX_LIVE_EVENTS_PAR_PAYS,
   LIEUX_AMBIGUS, nomPresentDans, lieuDuTitre,
   montantsDuTitre, memeMontantMemeLieu, republicationMemeSource, MOTS_ANGLAIS_RESIDUELS, traductionInachevee,
-  traductionInfidele, texteATraduire, langueProbable,
+  traductionInfidele, texteATraduire, langueProbable, enCasseDeTitre,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
