@@ -63,6 +63,8 @@ const FORMAT_FN = { word: 'exportWord', pdf: 'exportPDF', pptx: 'exportPPTX', ex
     await page.evaluate(() => switchView('rapports', document.querySelector('.ntab[data-view="rapports"]')));
     await page.waitForTimeout(3000);
     journal.push(lang + ' ALL=' + await page.evaluate(() => ALL.length) + ' heure=' + new Date(FIXE).toISOString());
+    // Sonde : niveau final de quelques actus surveillées (contre-audit 22/12).
+    journal.push(lang + ' sonde ' + await page.evaluate(() => JSON.stringify(ALL.filter((a) => /Mbuji-Mayi|Genocide Memorial|corrige une faille/.test(a.title || '')).map((a) => [a.title.slice(0, 40), a.level, a.primary, !!SRCS.find((s) => s.id === a.primary), a._rv === signatureCode(), typeof classify === 'function' ? classify((a.title || '') + ' ' + (a.analysis || ''), SRCS.find((s) => s.id === a.primary) || {}, a.title || '').lvl : '?']))));
     const telecharger = async (nom, fn) => {
       try {
         const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), page.evaluate(fn)]);
