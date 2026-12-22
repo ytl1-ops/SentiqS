@@ -1,0 +1,32 @@
+name: Captures écran téléphone (temporaire)
+# TEMPORAIRE, à retirer (22/12/2026). Lecture seule de Firestore ; dépose les
+# captures sur la branche captures-ecran-resultat.
+on:
+  push:
+    branches: [claude/captures-ecran]
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - run: node scripts/captures-ecran.js web "$RUNNER_TEMP/cache.json" captures
+      - run: cp "$RUNNER_TEMP/cache.json" captures/cache.json
+      - if: always()
+        run: |
+          cd captures
+          git init -q -b r
+          git config user.name "captures"; git config user.email "captures@sentiqs.invalid"
+          git add -A && git commit -q -m "Captures ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" r:captures-ecran-resultat
