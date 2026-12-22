@@ -17,6 +17,22 @@ function sansAccents(s) {
 // Familles d'événements, testées dans l'ordre : la première qui reconnaît le
 // titre ou le chapô donne le repère. Mots en français ET en anglais, comme
 // les lexiques de la page (62 titres sur 262 étaient en anglais).
+const DOMESTIQUE_RE = /\b(?:kills?|killed|murders?|murdered|stabs?|stabbed|tue|tues|tuee?|assassine|poignarde|egorge)\b[^.:;]{0,40}\b(?:(?:his|her|sa|son|ses) )?(?:wife|husband|girlfriend|boyfriend|partner|lover|children|kids|son|daughter|sister|brother|mother|father|family|epouse|femme|mari|copine|compagne|concubine|petite amie|enfants?|fils|fille|soeur|frere|mere|pere|famille)\b|\b(?:homicide-suicide|murder-suicide|drame (?:conjugal|familial)|feminicide|femicide)\b/;
+const NON_DOMESTIQUE_RE = /\b(?:bandits?|gunmen|terror\w*|jihad\w*|djihad\w*|insurg\w*|militants?|soldiers?|soldats?|army|armee|police\w*|rebels?|rebelles?|assailants?|assaillants?|hommes armes|attackers?)\b/;
+const ENLEVEMENT_MOT_RE = /\b(enlev|kidnapp|otage|hostage|rapt|abduct|captiv|sequestr)/;
+const LIBERATION_RE = /\b(liber\w*|relach\w*|remis\w* aux|remis a|freed|released?|release of|rescued?|rescue of|secouru\w*|delivr\w*|regain\w* (?:leur |their )?(?:liberte|freedom)|handed over)\b/;
+// « Ndume supplie le gouvernement de secourir les écoliers enlevés » : un appel, pas une libération.
+const APPEL_RE = /\b(begs?|urges?|calls? (?:on|for)|appeals?|pleads?|supplie\w*|exhorte\w*|appelle\w*|demande\w*|reclame\w*)\b|\bto (?:rescue|free|release|secure)\b|\bpour (?:secourir|liberer|obtenir)\b/;
+const FORCES_RE = /\b(police|policiers?|gendarm\w*|militaires?|soldats?|armee|forces? (?:de defense|de securite|armees|speciales|de l.ordre)|fds|fama|fanci|troops|soldiers|army|military|navy|air force|security forces|operatives|vigilantes?|residents?|habitants)\b/;
+const ACTION_FORCES_RE = /\b(neutralis\w*|tuent|tue|abattent|abattu\w*|interpell\w*|arret\w*|repouss\w*|deloge\w*|demantel\w*|kill|kills|killed|neutrali[sz]\w*|arrest\w*|repel\w*|dislodge\w*|rescue\w*|raid\w*|bust\w*|nab\w*|capture\w*)\b/;
+const CIBLE_FORCES_RE = /\b(bandits?|terroris\w*|jihad\w*|djihad\w*|insurg\w*|rebelles?|rebels?|militants|assaillants?|ravisseurs|kidnappers?|gunmen|criminals?|suspects?|boko haram|iswap|jnim|eigs|al.?shabaa?b|shebab|hors-la-loi)\b/;
+const VIOLENCE_RE = /\b(attaqu\w*|attack\w*|violence\w*|agress\w*|heurts|affrontement\w*|clash\w*|thugs|voyous|loubards|casseurs|microbes)\b/;
+const POLITIQUE_CTX_RE = /\b(partisans?|supporters?|militants? (?:du|de la|de l)|rally|rallies|meeting|campagne|campaign|candidat\w*|candidates?|electoral|electorale?s?|election\w*|scrutin|vote|parti|party|thugs|loubards)\b/;
+const TEXTES_EXTRA = {
+  liberation: 'Dénouement d\'un enlèvement : la menace de rapt reste présente dans la zone. Maintenir la discrétion des déplacements et le suivi des personnels en mission ; s\'informer des conditions de la libération.',
+  operation: 'Opération des forces de sécurité : activité armée dans la zone et représailles possibles des groupes visés. Garder de la marge sur les axes concernés et suivre les consignes des autorités.',
+  violence_politique: 'Violence liée à la compétition politique : éviter les meetings, les sièges de partis et les cortèges, et adapter les déplacements aux dates de rassemblement.',
+};
 const ENJEUX = [
   // EN TÊTE depuis le 27/11/2026 : « Piqûre de scorpion : voici les gestes à
   // adopter après une attaque » recevait le repère « menace armée sur les
@@ -29,7 +45,7 @@ const ENJEUX = [
     texte: 'Instabilité institutionnelle : couvre-feu, fermeture des frontières ou coupure des communications possibles. Vérifier les plans d\'évacuation et de continuité d\'activité, et les moyens de joindre les personnels.' },
   { cle: 'enlevement', re: /\b(enlev|kidnapp|otage|hostage|rapt|abduct)/,
     texte: 'Risque d\'enlèvement : discrétion des déplacements, suivi des personnels en mission et des visiteurs, vérification des procédures de crise et des contacts d\'urgence.' },
-  { cle: 'attaque', re: /\b(attaqu|attack|embuscade|ambush|jihad|djihad|terror|insurg|bandits? arm|hommes armes|gunmen|assaillant|engin explosif|\bied\b|kamikaze|suicide bomb|massacre|frappes? aeriennes?|airstrikes?|frappes? de drone|attaque de drone|drone strike|al.?shabaa?b|shebab|boko haram|iswap|jnim|etat islamique|islamic state|rebelles?\b|rebels?\b|casques bleus|soldats? de la paix|peacekeepers?)/,
+  { cle: 'attaque', re: /\b(attaqu|attack|embuscade|ambush|jihad|djihad|terror|insurg|bandits?\b|hommes armes|gunmen|assaillant|engin explosif|\bied\b|kamikaze|suicide bomb|massacre|frappes? aeriennes?|airstrikes?|frappes? de drone|attaque de drone|drone strike|al.?shabaa?b|shebab|boko haram|iswap|jnim|etat islamique|islamic state|rebelles?\b|rebels?\b|casques bleus|soldats? de la paix|peacekeepers?)/,
     texte: 'Menace armée sur les axes et localités de la zone : réévaluer les déplacements terrestres (horaires, convois, itinéraires de repli) et les consignes des sites et des personnels présents à proximité.' },
   { cle: 'manifestation', re: /\b(manifest|greve|strike|protest|emeute|riot|marche pacifique|marche de protestation|sit-in|barricade|soulevement|boycott|syndicat)/,
     texte: 'Perturbations possibles de l\'activité et de la circulation : éviter les rassemblements, prévoir des horaires décalés ou le travail à distance, informer les personnels.' },
@@ -45,7 +61,7 @@ const ENJEUX = [
   // Vocabulaire routier sans le mot « accident » (21/12/2026) : « Un camion
   // de transport de marchandises fait une sortie de route et tue un couple »
   // recevait le repère « violences meurtrières » par « tue ».
-  { cle: 'accident', re: /\b(accident|crash|collision|incendie|fire|explosion|effondr|collapse|naufrage|chavir|sortie de route|carambol|(?:tragedie|drame|hecatombe) sur (?:l.axe|la route|l.autoroute)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?)\s+(?:\S+\s+){0,3}?(?:ecras|percut|renvers|fauch|derap|se couch))/,
+  { cle: 'accident', re: /\b(securite routiere|code de la route|conducteurs? indiscipline|chauffards?|controles? routiers?|road safety|reckless driv|drunk driv|accident|crash|collision|incendie|fire|explosion|effondr|collapse|naufrage|chavir|sortie de route|carambol|(?:tragedie|drame|hecatombe) sur (?:l.axe|la route|l.autoroute)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?)\s+(?:\S+\s+){0,3}?(?:ecras|percut|renvers|fauch|derap|se couch))/,
     texte: 'Risque accidentel ou technique : rappeler les consignes de sécurité routière et incendie, vérifier l\'exposition des sites et des prestataires.' },
   // Ajoutée le 24/11/2026 avec l'analyse : un suicide ou une noyade recevait
   // le repère « climat politique » de sa rubrique.
@@ -53,7 +69,7 @@ const ENJEUX = [
     texte: 'Drame individuel : aucun lien établi à ce stade avec la sûreté des sites ou des personnels. Pas de mesure particulière sans élément nouveau.' },
   // Ajoutée le 24/11/2026 avec l'analyse : « un instituteur tué à la machette »
   // tombait dans la famille politique par un mot du chapô.
-  { cle: 'homicide', re: /\b(tue[es]?\b|tuee?s\b|meurtr|assassin|homicide|machette|poignard|egorge|lynch|killed|murder|stabbed|shot dead)/,
+  { cle: 'homicide', re: /\b(tue[es]?\b|tuee?s\b|meurtr|assassin|homicide|machette|poignard|egorge|lynch|kills?\b|killed|murder|stabbed|shot dead)/,
     texte: 'Violence criminelle ou interpersonnelle, localisée : rien n\'indique à ce stade une menace dirigée contre les entreprises ou les expatriés. Rappeler la vigilance aux personnels de la zone.' },
   { cle: 'politique', re: /\b(election|electoral|scrutin|vote|campagne|candidat|opposition|partis?\b|referendum|constitution|parlement|assemblee nationale|gouvernement|ministre|president|arrestation|arrest|detention)/,
     texte: 'Climat politique à suivre : tensions possibles autour des échéances et des décisions institutionnelles. Adapter la veille et les déplacements aux dates sensibles.' },
@@ -124,7 +140,7 @@ const EVENEMENT_RE = /\b(tue[es]?\b|tuee?s\b|morts?\b|attaqu|embuscade|frappe|ex
 const CONTEXTE_RE = /\b(lutte contre|face au|face a la|poursuites|parquet|proces\b|juges?\b|jugement|condamn|tribunal|assises|reclusion|plans?\b|strategie|cooperation|partenariat|formation|formes?\b|atelier|seminaire|conference|sommet|forum|debat|sensibilis|recoit|audience|visite|dessous|tribune|interview|entretien|plaidoyer|condoleances|remaniement|nomination|nomme|surveillance)/;
 const CONTEXTE = { cle: 'contexte', texte: 'Fait de contexte (procédure, décision, déclaration ou coopération) : il éclaire la situation du pays sans être un incident sur le terrain. À intégrer à l\'analyse pays plutôt qu\'aux consignes opérationnelles.' };
 const AGRESSEUR_RE = /\b(hommes armes|assaillant|gunmen|jihad|djihad|terror|bandits? arm|militaire|soldat|police|rebelle|insurg|kidnapp|enlev)/;
-function enjeuxSurete(f) {
+function enjeuxSurete(f, opts) {
   // Le titre décide, le chapô ne sert qu'à défaut (même règle que classify) :
   // « Le Burkina Faso rétablit la peine de mort », dont le chapô cite les
   // crimes de terrorisme, est un fait juridique, pas une attaque armée.
@@ -133,6 +149,20 @@ function enjeuxSurete(f) {
   if (CONTEXTE_RE.test(titre) && !EVENEMENT_RE.test(titre)) return { cle: CONTEXTE.cle, texte: CONTEXTE.texte };
   if (DEMENTI_RE.test(titre)) return { cle: CONTEXTE.cle, texte: CONTEXTE.texte };
   if (SOCIETE_RE.test(titre) && !AGRESSEUR_RE.test(titre) && !/\b(tue[es]?\b|tuee?s\b|morts?\b|assassin|meurtr|feminicide|enlev|viols?\b|violee?s?\b|killed|murder)/.test(titre)) return { cle: SOCIETE.cle, texte: SOCIETE.texte };
+  // Drame familial (22/12/2026) : « Limpopo massacre: Man kills girlfriend,
+  // sister and two kids, then himself » recevait le repère « menace armée sur
+  // les axes » par « massacre ». Un meurtre dans le cercle familial est une
+  // violence criminelle localisée.
+  // Trois situations que les familles générales lisaient de travers (rapports
+  // du 22/12/2026) : « Six otages chinois enlevés au Mali remis aux autorités
+  // algériennes » recevait « demandes de rançon », « La police, les militaires
+  // tuent des bandits à Zamfara » et « Les Thugs attaquent les partisans de
+  // Peter Obi » le même « menace armée sur les axes » qu'une embuscade.
+  const nouvelles = !(opts && opts.sansFamillesDu22);
+  if (nouvelles && ENLEVEMENT_MOT_RE.test(titre) && LIBERATION_RE.test(titre) && !APPEL_RE.test(titre)) return { cle: 'liberation', texte: TEXTES_EXTRA.liberation };
+  if (nouvelles && FORCES_RE.test(titre) && ACTION_FORCES_RE.test(titre) && CIBLE_FORCES_RE.test(titre) && !/\b(?:tuent|tue|kill|killed|kills|abattent|abattu)\b[^.:;]{0,30}\b(?:soldats?|soldiers?|policiers?|policemen|militaires?|troops)\b/.test(titre)) return { cle: 'operation', texte: TEXTES_EXTRA.operation };
+  if (nouvelles && VIOLENCE_RE.test(titre) && POLITIQUE_CTX_RE.test(titre)) return { cle: 'violence_politique', texte: TEXTES_EXTRA.violence_politique };
+  if (DOMESTIQUE_RE.test(titre) && !AGRESSEUR_RE.test(titre) && !NON_DOMESTIQUE_RE.test(titre)) { const h = ENJEUX.find((e) => e.cle === 'homicide'); return { cle: h.cle, texte: h.texte }; }
   const humain = AGRESSEUR_RE.test(titre);
   const candidates = humain ? ENJEUX.filter((e) => e.cle !== 'animal') : ENJEUX;
   // Le chapô ne donne qu'une famille sans gravité (21/12/2026) : « Mettre fin
@@ -186,7 +216,10 @@ function compteDansNiveau(f) {
   if (!titre.trim()) return false;
   if (HORS_INCIDENT_RE.test(titre) || SPORT_ANIMAL_RE.test(titre)) return false;
   if (COMBAT_RE.test(titre)) return true;
-  const e = enjeuxSurete({ titre: String(f.titre || '').replace(/\ben embuscade\b/gi, ' '), titreFr: f.titreFr ? String(f.titreFr).replace(/\ben embuscade\b/gi, ' ') : f.titreFr, cat: f.cat });
+  // Les familles du 22/12/2026 (libération, opération des forces, violence
+  // politique) ne changent que le texte de l'analyse : le niveau d'alerte se
+  // lit sur les familles d'avant, pour qu'il ne bouge pas.
+  const e = enjeuxSurete({ titre: String(f.titre || '').replace(/\ben embuscade\b/gi, ' '), titreFr: f.titreFr ? String(f.titreFr).replace(/\ben embuscade\b/gi, ' ') : f.titreFr, cat: f.cat }, { sansFamillesDu22: true });
   // Criminalité : le braquage, le vol à main armée, les coupeurs de route
   // menacent les personnes ; un trafic, une fraude ou une affaire de drogue
   // relèvent de l'enquête, pas de la sûreté du jour (« Le trafic menace la
@@ -228,6 +261,9 @@ const SURVEILLER = {
   homicide: 'identification et mobile des auteurs, répétition dans la même localité, tensions communautaires éventuelles.',
   societe: 'mesures annoncées par les autorités, mobilisations éventuelles, effets sur le personnel local.',
   categorie: 'suites données par les autorités et reprise du sujet par d\'autres médias.',
+  liberation: 'conditions de la libération, sort des autres otages, réaction des groupes armés, consignes des ambassades.',
+  operation: 'bilan communiqué par les autorités, représailles des groupes visés, restrictions de circulation ou couvre-feu.',
+  violence_politique: 'nouvelles violences entre camps, réponse des forces de l\'ordre, calendrier des meetings et des rassemblements.',
 };
 
 // Les mêmes repères en anglais, pour la fiche de synthèse quand l'interface est
@@ -251,6 +287,9 @@ const IMPLICATIONS_EN = {
   frontiere: 'Border pressure and population movements: follow the status of crossing points and reception areas on the routes used.',
   contexte: 'Context item (procedure, decision, statement or cooperation): it sheds light on the country situation without being an incident on the ground. To include in the country analysis rather than in operational instructions.',
   societe: 'Social issue: it sheds light on the social context of the country without being a security incident. To include in the country analysis and staff awareness, not in operational instructions.',
+  liberation: 'End of a kidnapping: the abduction threat remains in the area. Keep movements discreet and track staff on assignment; find out the conditions of the release.',
+  operation: 'Security forces operation: armed activity in the area and possible reprisals by the targeted groups. Keep a margin on the roads concerned and follow the authorities\' instructions.',
+  violence_politique: 'Violence linked to political competition: avoid rallies, party offices and convoys, and adapt movements to rally dates.',
 };
 const IMPLICATIONS_CATEGORIE_EN = {
   securite: 'Security item to follow: check its impact on sites, routes and staff present in the area.',
@@ -276,6 +315,9 @@ const SURVEILLER_EN = {
   homicide: 'identification and motive of the perpetrators, repetition in the same locality, possible community tensions.',
   societe: 'measures announced by the authorities, possible mobilisations, effects on local staff.',
   categorie: 'follow-up by the authorities and coverage of the subject by other media.',
+  liberation: 'conditions of the release, fate of the other hostages, reaction of the armed groups, embassy advice.',
+  operation: 'toll announced by the authorities, reprisals by the targeted groups, traffic restrictions or curfew.',
+  violence_politique: 'new violence between camps, response by law enforcement, calendar of rallies and gatherings.',
 };
-  return { compteDansNiveau, FAMILLES_NIVEAU, SOCIETE, DEMENTI_RE, sansAttaqueFiguree, IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
+  return { TEXTES_EXTRA, compteDansNiveau, FAMILLES_NIVEAU, SOCIETE, DEMENTI_RE, sansAttaqueFiguree, IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
 });

@@ -28,6 +28,9 @@
     return String(t || '')
       // Mention coupée par le flux avant « appeared first » : après « […] ».
       .replace(/\s*\[(…|\.\.\.)\]\s*(The post|L[’']article)\b[\s\S]*$/i, ' …')
+      // Même mention coupée après « … » sans crochets (« … The post Boss LAJ’s
+      // January 6 Concert in Limbo… », Agenda exporté du 22/12/2026).
+      .replace(/\s*(?:\.{3}|…)\s*(The post|L[’']article)\s[\s\S]*$/i, ' …')
       .replace(/\s*The post\b[\s\S]*?\bappeared first on\b[^.]*\.?/gi, ' ')
       // WordPress en français : « L'article <titre> est apparu en premier sur <site>. »
       // Le négatif « (?!L'article) » garde un « L'article 7 de la Constitution »
@@ -38,6 +41,18 @@
       .replace(/\s*Listen to «[^»]{0,300}» on Spreaker\.?/gi, ' ')
       .replace(/^\s*Source\s*:[^.]*?(Please refer to the attached file\.?|\.)\s*/i, '')
       .replace(/\s*Please refer to the attached file\.?\s*/gi, ' ')
+      // « … lire la suite <titre repris> », « Read more », et la mention de
+      // fin traduite (« Le contenu <titre> … », de « O conteúdo … aparece
+      // primeiro em ») : vus dans les rapports du 22/12/2026.
+      .replace(/\s*(?:lire la suite|lire plus|read more|continue reading|continuer la lecture|leia mais)\b[\s\S]*$/i, ' …')
+      .replace(/\s*(?:\.{3}|…)\s*(?:Le contenu|O conte[úu]do|The content|Il contenuto)\b[\s\S]*$/i, ' …')
+      .replace(/\s*(?:Le contenu|O conte[úu]do|The content)\b[\s\S]{0,400}?\b(?:aparece primeiro em|apparaît en premier sur|appears? first on|appeared first on)\b[^.]*\.?/gi, ' ')
+      // Mention traduite par la machine au milieu d'une phrase (« …, avec The
+      // post IP met en garde … est apparu en … », Synthèse du 22/12/2026), ou
+      // seule, sans « L'article » (« … frappe de drones est apparu en premier
+      // sur Radio Tamazuj. »).
+      .replace(/\s*(?:The post|L[’']article)\s[\s\S]{0,400}?\best apparu en\b[\s\S]*$/i, ' …')
+      .replace(/[^.!?…]{0,300}\best apparu en premier sur\b[^.]*\.?/gi, ' ')
       .replace(/\s*\[(…|\.\.\.)\]\s*$/, ' …')
       // Bouche-trou posé par parseRSS quand le flux n'a pas de description
       // (12/12/2026 : imprimé 4 fois dans le Flux et les Alertes exportés).

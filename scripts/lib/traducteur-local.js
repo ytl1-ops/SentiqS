@@ -57,6 +57,10 @@ function demarrerTraducteurLocal(opts) {
           enfant.stdin.write(JSON.stringify({ id, source, cible, lignes }) + '\n');
         });
         traduire.paires = paires;
+        // Moteur des traductions françaises (22/12/2026) : « tcbig1 » quand les
+        // modèles tc-big sont là ; traduction-actus.js retraduit alors, après le
+        // reste, les traductions faites par l'ancien modèle.
+        traduire.moteurs = (msg.moteurs && typeof msg.moteurs === 'object') ? msg.moteurs : {};
         traduire.arreter = () => { try { enfant.stdin.end(); } catch (_) {} };
         fin(traduire);
         return;

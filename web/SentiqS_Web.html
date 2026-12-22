@@ -4648,9 +4648,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
       <!-- Barre DL Flux -->
       <div class="dl-toolbar" id="dlBarFlux">
         <span class="dl-toolbar-label"><i class="ti ti-download"></i>Exporter</span>
-        <button class="btn-dl btn-dl-word" onclick="exportWord(&#39;flux&#39;)"><i class="ti ti-file-text"></i>Word</button>
         <button class="btn-dl btn-dl-excel" onclick="exportExcel(&#39;flux&#39;)"><i class="ti ti-table"></i>Excel</button>
-        <button class="btn-dl btn-dl-pdf" onclick="exportPDF(&#39;flux&#39;)"><i class="ti ti-file-type-pdf"></i>PDF</button>
         <button class="btn-dl btn-dl-csv" onclick="exportCSV(&#39;flux&#39;)"><i class="ti ti-file-spreadsheet"></i>CSV</button>
         <div class="dl-sep"></div>
         <label class="idmod-inline" data-id-module-wrap="flux"><span class="dl-toolbar-label"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="flux" onchange="changerIdentiteModule(this)"></select></label>
@@ -4940,29 +4938,17 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           </div>
 
           <div class="rp-grille" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-            <div class="acard" style="padding:14px">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-                <i class="ti ti-file-invoice" style="font-size:var(--fs-md);color:var(--b)"></i>
-                <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Rapport complet</span>
-              </div>
-              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">Synthèse + flux + agenda, en un seul document Word.</div>
-              <div class="idmod-row" data-id-module-wrap="rapport_complet"><span class="idmod-lbl"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="rapport_complet" onchange="changerIdentiteModule(this)"></select></div>
-              <div style="display:flex;gap:8px">
-                <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'rapport_complet')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
-                <button class="btn-dl btn-dl-apercu" onclick="apercuRapport('rapport_complet')" title="Aperçu impression"><i class="ti ti-printer"></i></button>
-              </div>
-            </div>
-
+            <!-- Rapport complet retiré le 22/12/2026 à la demande de YORO : il
+                 recollait la Synthèse, le Flux et l'Agenda (1 213 pages). -->
             <div class="acard" style="padding:14px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
                 <i class="ti ti-radar-2" style="font-size:var(--fs-md);color:var(--b)"></i>
                 <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Flux opérationnel</span>
               </div>
-              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px" id="dlFluxCount">Articles des dernières 36h.</div>
+              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px" id="dlFluxCount">Articles des dernières 36h, en tableau Excel ou CSV.</div>
               <div class="idmod-row" data-id-module-wrap="flux"><span class="idmod-lbl"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="flux" onchange="changerIdentiteModule(this)"></select></div>
               <div style="display:flex;gap:8px">
                 <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'flux')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
-                <button class="btn-dl btn-dl-apercu" onclick="apercuRapport('flux')" title="Aperçu impression"><i class="ti ti-printer"></i></button>
               </div>
             </div>
 
@@ -5614,7 +5600,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
               </div>
             </div>
             <div class="pm-sec-body">
-              <div class="dl-rights-grid" id="dlRightsGrid"><div class="dl-right-card owned"><div class="dl-rc-top"><div class="dl-rc-ico" style="background:#0A1A2D"><i class="ti ti-shield-lock" style="color:#9CA3AF"></i></div><span class="dl-rc-tag tag-own">Illimite</span></div><div><div class="dl-rc-name">Rapport analytique quotidien</div><div class="dl-rc-desc">Analyse securitaire operationnelle complete — 7 sections</div></div><div style="margin-top:4px"><div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Roles autorises</div><div style="display:flex;flex-wrap:wrap;gap:6px"><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_quotidien&#39;,&#39;admin&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Admin</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_quotidien&#39;,&#39;user&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Utilisateur</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_quotidien&#39;,&#39;reader&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Lecteur</span></label></div></div><div class="dl-rc-foot"><button class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px" onclick="exportWord('rapport_complet')"><i class="ti ti-download"></i><span data-i18n="btn_telecharger">Télécharger</span></button><div class="dl-rc-access"><i class="ti ti-circle-check"></i>Votre acces: Autorise</div></div></div><div class="dl-right-card owned"><div class="dl-rc-top"><div class="dl-rc-ico" style="background:#0A1A10"><i class="ti ti-leaf" style="color:#4ade80"></i></div><span class="dl-rc-tag tag-own">Illimite</span></div><div><div class="dl-rc-name">Bulletin humanitaire hebdomadaire</div><div class="dl-rc-desc">Securite des operations — Sahel — Corridors logistiques</div></div><div style="margin-top:4px"><div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Roles autorises</div><div style="display:flex;flex-wrap:wrap;gap:6px"><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_humanitaire&#39;,&#39;admin&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Admin</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_humanitaire&#39;,&#39;user&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Utilisateur</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_humanitaire&#39;,&#39;reader&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Lecteur</span></label></div></div><div class="dl-rc-foot"><button class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px" onclick="exportWord(&#39;rapport_complet&#39;)"><i class="ti ti-download"></i><span data-i18n="btn_telecharger">Télécharger</span></button><div class="dl-rc-access"><i class="ti ti-circle-check"></i>Votre acces: Autorise</div></div></div><div class="dl-right-card owned"><div class="dl-rc-top"><div class="dl-rc-ico" style="background:#1A0A0A"><i class="ti ti-shield" style="color:#ff8080"></i></div><span class="dl-rc-tag tag-own">Illimite</span></div><div><div class="dl-rc-name">Bulletin menaces armees mensuel</div><div class="dl-rc-desc">Groupes armes — Zones instabilite — Indicateurs risque</div></div><div style="margin-top:4px"><div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Roles autorises</div><div style="display:flex;flex-wrap:wrap;gap:6px"><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_menaces&#39;,&#39;admin&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Admin</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_menaces&#39;,&#39;user&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Utilisateur</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_menaces&#39;,&#39;reader&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Lecteur</span></label></div></div><div class="dl-rc-foot"><button class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px" onclick="exportWord(&#39;rapport_complet&#39;)"><i class="ti ti-download"></i><span data-i18n="btn_telecharger">Télécharger</span></button><div class="dl-rc-access"><i class="ti ti-circle-check"></i>Votre acces: Autorise</div></div></div><div class="dl-right-card owned"><div class="dl-rc-top"><div class="dl-rc-ico" style="background:#1A1400"><i class="ti ti-chart-line" style="color:#ffb84d"></i></div><span class="dl-rc-tag tag-own">Illimite</span></div><div><div class="dl-rc-name">Evaluation risques sectoriels trimestriel</div><div class="dl-rc-desc">Securite logistique — Transports valeurs — Risques portuaires</div></div><div style="margin-top:4px"><div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Roles autorises</div><div style="display:flex;flex-wrap:wrap;gap:6px"><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_sectoriel&#39;,&#39;admin&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Admin</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_sectoriel&#39;,&#39;user&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Utilisateur</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_sectoriel&#39;,&#39;reader&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Lecteur</span></label></div></div><div class="dl-rc-foot"><button class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px" onclick="exportWord(&#39;rapport_complet&#39;)"><i class="ti ti-download"></i><span data-i18n="btn_telecharger">Télécharger</span></button><div class="dl-rc-access"><i class="ti ti-circle-check"></i>Votre acces: Autorise</div></div></div><div class="dl-right-card owned"><div class="dl-rc-top"><div class="dl-rc-ico" style="background:#0A1525"><i class="ti ti-file-analytics" style="color:#9CA3AF"></i></div><span class="dl-rc-tag tag-own">Illimite</span></div><div><div class="dl-rc-name">Export synthese analytique</div><div class="dl-rc-desc">Synthese generee depuis les flux RSS collectes</div></div><div style="margin-top:4px"><div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Roles autorises</div><div style="display:flex;flex-wrap:wrap;gap:6px"><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_synthese&#39;,&#39;admin&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Admin</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_synthese&#39;,&#39;user&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Utilisateur</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_synthese&#39;,&#39;reader&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Lecteur</span></label></div></div><div class="dl-rc-foot"><button class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px" onclick="exportWord(&#39;rapport_complet&#39;)"><i class="ti ti-download"></i><span data-i18n="btn_telecharger">Télécharger</span></button><div class="dl-rc-access"><i class="ti ti-circle-check"></i>Votre acces: Autorise</div></div></div><div class="dl-right-card owned"><div class="dl-rc-top"><div class="dl-rc-ico" style="background:#0A1A2D"><i class="ti ti-calendar-event" style="color:#a78bfa"></i></div><span class="dl-rc-tag tag-own">Illimite</span></div><div><div class="dl-rc-name">Export agenda surete</div><div class="dl-rc-desc">Evenements en cours et a venir — Format PDF</div></div><div style="margin-top:4px"><div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Roles autorises</div><div style="display:flex;flex-wrap:wrap;gap:6px"><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_agenda&#39;,&#39;admin&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Admin</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_agenda&#39;,&#39;user&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Utilisateur</span></label><label class="tgl" style="margin-right:10px"><input type="checkbox" checked="" onchange="toggleDLRole(&#39;rp_agenda&#39;,&#39;reader&#39;,this.checked)"><div class="tgl-sw"></div><span class="tgl-lbl" style="font-size:var(--fs-micro)">Lecteur</span></label></div></div><div class="dl-rc-foot"><button class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px" onclick="exportWord(&#39;rapport_complet&#39;)"><i class="ti ti-download"></i><span data-i18n="btn_telecharger">Télécharger</span></button><div class="dl-rc-access"><i class="ti ti-circle-check"></i>Votre acces: Autorise</div></div></div></div>
+              <div class="dl-rights-grid" id="dlRightsGrid"></div>
             </div>
           </div>
 
@@ -7752,13 +7738,36 @@ function semerTraductionsArticles(arts) {
 // La langue d'un titre ne change pas : sa détection est retenue, par langue
 // d'affichage (le Flux relit des milliers de titres à chaque rendu).
 const _ETRANGER_MEMO = new Map();
+// Titre trop court pour dire sa langue (22/12/2026) : « Stop The Bloodshed »
+// (Leadership, Nigeria) sortait tel quel dans la Synthèse en français. Le job
+// n'avait rangé que la traduction du chapô : pour lui, le titre ne changeait
+// pas. On lit alors la langue du chapô ; un titre qui porte des mots outils de
+// cette langue étrangère n'est pas dans la langue choisie.
+const MOTS_OUTILS_LANGUE = {
+  en: /\b(?:the|of|and|to|in|for|on|with|after|over|from|at|by|is|are)\b/i,
+  fr: /\b(?:le|la|les|des|du|et|pour|sur|avec|dans|par|aux)\b/i,
+  pt: /\b(?:os|as|do|da|dos|das|em|para|com|no|na)\b/i,
+};
+function titreCourtEtranger(a) {
+  if (!a || !a.analysis || (a.tr && a.tr[LANG] && a.tr[LANG].t)) return false;
+  const t = _trTexteAffichable(a.title);
+  if (langueSure(t)) return false;
+  // 22/12/2026 : « Police probe deadly mall shooting » s'imprimait en anglais
+  // dans les Alertes en français. Son résumé avait été traduit, pas son
+  // titre : un titre sans aucun mot outil ni accent français, dont le résumé
+  // a dû être traduit, n'est pas écrit en français. Règle de YORO : jamais
+  // une actu dans une autre langue que celle de l'appli.
+  if (LANG === 'fr' && a.tr && a.tr.fr && a.tr.fr.s && !/\b(?:le|la|les|des|du|de|d|l|un|une|et|en|au|aux|pour|sur|avec|dans|par|à)\b/i.test(t.replace(/[’']/g, ' ')) && !/[àâçéèêëîïôûùüœ]/i.test(t)) return true;
+  const lc = langueSure(_trTexteAffichable(a.analysis));
+  return !!(lc && lc !== LANG && MOTS_OUTILS_LANGUE[lc] && MOTS_OUTILS_LANGUE[lc].test(t));
+}
 function actuLisible(a) {
   if (!a || !a.title) return false;
   const t = a.title;
   const k = LANG + ':' + t;
   let etr = _ETRANGER_MEMO.get(k);
   if (etr === undefined) { etr = texteEtranger(t); _ETRANGER_MEMO.set(k, etr); }
-  if (!etr) return true;
+  if (!etr) return !titreCourtEtranger(a);
   if (traductionTable(t) !== null) return true;
   const c = TR_CACHE[k];
   if (c === undefined) { _trPlanifier(t); return false; }
@@ -8349,6 +8358,11 @@ async function preTraduireRapport(textes) {
 }
 let _rapportNonTraduits = 0;
 function noteTraductionRapport() {
+  const portee = (typeof notePorteeDocument === 'function') ? notePorteeDocument() : '';
+  const t = noteTraductionSeule();
+  return [portee, t].filter(Boolean).join(' ');
+}
+function noteTraductionSeule() {
   const ex = _docActusExclues;
   if (!_rapportNonTraduits && !(ex && ex.n)) return '';
   const en = LANG === 'en';
@@ -8458,6 +8472,8 @@ function enDocument(fn) {
     // n'ont vraiment pas pu l'être.
     if (_docEnCours === 0) {
       _docActusExclues = null;
+      _docHorsPortee = null;
+      _docImplVues = new Map();
       try {
         const cand = (ALL || []).filter(a => a && a.title && filtreZonePaysActif(a.cy) && !actuLisible(a));
         if (cand.length) await preTraduireRapport(cand.flatMap(a => [a.title, a.analysis]));
@@ -9588,7 +9604,7 @@ function parseJSON(d, src) {
 // seul mot anglais dans ces listes. Les termes anglais ci-dessous sont ceux
 // qui apparaissent reellement dans les titres de ces sources.
 const CK_CRIT = ['attaque','attentat','enlev',"enlevement",'massacre','explosion','mort','morts','tue','tues','tuee','tuees','coup d','putsch','assaut',"prise d'otage",'prise d otage','embuscade','frappe','drone','bombardement','meurtre','execution','genocide',
-  'attack','attacks','attacked','killed','kills','kidnap','kidnapped','kidnapping','abduction','abducted','bombing','ambush','gunmen','shooting','beheaded','airstrike','hostage','hostages',
+  'attack','attacks','attacked','kill','killed','kills','kidnap','kidnapped','kidnapping','abduction','abducted','bombing','ambush','gunmen','shooting','beheaded','airstrike','hostage','hostages',
   // Formes accordées et conjuguées (audit du 20/11/2026). matchMot compare des
   // MOTS ENTIERS : « attaque » ne reconnaît ni « attaqués » ni « attaquent ».
   // « Des hommes armés attaquent le poste de Djibo », « Deux soldats attaqués
@@ -9638,7 +9654,11 @@ const CK_SEC  = ['securite','securitaire','arme','armee','militaire','terrorisme
   'djihadistes','jihadistes','militaires','soldats','soldat','policier','policiers','gendarmes','insurges','assaillants',
   'rebelles','hommes armes','individus armes',
   'seguranca','seguridad','militares','militar','policia','forcas armadas','fuerzas armadas','insurgentes',
-  'terroristas','jihadistas','rebeldes','homens armados','hombres armados','grupo armado','grupos armados'];
+  'terroristas','jihadistas','rebeldes','homens armados','hombres armados','grupo armado','grupos armados',
+  // « Le Tchad met en garde le Soudan et invoque son droit à la légitime
+  // défense » ne tenait au niveau modéré que par le mot « sécurité » du
+  // Conseil de sécurité, qui ne compte plus (audit du 22/12/2026).
+  'legitime defense','self-defence','self-defense'];
 const CK_HUM  = ['alimentaire','humanitaire','famine','soudure','refugie','deplace','deplacement','ocha','fao','malnutrition','aide humanitaire','cholera','ebola','epidemie','urgence','crise alimentaire'];
 const CK_POL  = ['election','president','gouvernement','parlement','constitution','loi','diplomatique','sommet','junte','transition','coup','veto','sanctions','greve','manifestation'];
 const CK_ECO  = ['economie','marche','prix','croissance','investissement','entreprise','commerce','port','export','inflation','bceao','monnaie',
@@ -9683,9 +9703,13 @@ const EXPRESSIONS_NON_SECURITAIRES = [
   // Faso » (Mali 24) sortait CRITIQUE dans la Présentation 1 de novembre
   // (audit du 15/11/2026).
   "coup d'avance",'coup d avance','coup de gueule','coup double',
-  'siege social','siege de l\'entreprise','siege de l entreprise','siege regional',
+  'siege social','siege de l\'entreprise','siege de l entreprise','siege regional','siege institutionnel','institutional siege',
   'explosion des prix','explosion demographique','explosion de couleurs','explosion de joie',
   'explosion de talent','explosion des cas',
+  // 22/12/2026 (Synthèse rédigée) : « Having a hacking panic attack? … tips
+  // to protect your money » sortait CRITIQUE et « fait le plus grave » de
+  // l'Afrique du Sud.
+  'panic attack','heart attack','anxiety attack','asthma attack','attaque de panique',
   'crise de nerfs','crise cardiaque','crise d\'angoisse','crise d angoisse',
   "crise d'epilepsie",'crise d epilepsie','crise epileptique',"crise d'asthme",'crise d asthme',
   'crise de paludisme','crise de palu','crise de panique','crise de foie','crise de fievre',
@@ -9813,6 +9837,8 @@ const SENS_ADMINISTRATIFS = [
   // un thème suivi (20/10/2026).
   /\battaques?\s+(?:numeriques?|informatiques?|en\s+ligne|verbales?|mediatiques?|personnelles?|en\s+regle|en\s+justice|judiciaires?)\b/g,
   /\bviolences?\s+numeriques?\b/g,
+  // « Senate moves to kill controversial bill » (22/12/2026) : tuer un projet de loi.
+  /\bkill(?:s|ed|ing)?\s+(?:\w+\s+){0,2}(?:bills?|deals?|motions?|plans?|proposals?|projects?|ideas?|talks|switch(?:es)?|mood|time|jobs?|businesses|economy|growth|investments?|trade|industr\w*|livelihoods?|competition|innovation|confidence|hopes?|dreams?|momentum|appetite|demand|sales|profits?|revenues?|vibe|buzz)\b/g,
   /\b(?:online|verbal|digital)\s+(?:attacks?|abuse|violence)\b/g,
   // Statistiques et débats, pas des faits : « Tabagisme au Sénégal : 4 500
   // morts par an », « appelle à rétablir la peine de mort ».
@@ -9840,6 +9866,14 @@ function neutraliserExpressions(t) {
   // « mort » (audit du 12/12/2026).
   out = out.replace(/\b(menaces?)\s+de\s+mort\b/g, ' $1 ').replace(/\bdeath\s+threats?\b/g, ' menace ');
   for (const motif of SENS_ADMINISTRATIFS) out = out.replace(motif, ' ');
+  // « ONU : le Conseil de sécurité recommande Catherine Pollard pour un
+  // intérim » sortait MODÉRÉ, et ÉLEVÉ en anglais, sur le seul mot
+  // « sécurité » du nom de l'institution, repris sous 18 pays (audit des
+  // rapports du 22/12/2026). Le nom de l'organe ne dit rien du fait : ce
+  // que le Conseil condamne ou constate garde ses propres mots. Le conseil
+  // national de sécurité d'un pays n'est pas touché.
+  out = out.replace(/\b(?:un |u n |united nations )?security council\b/g, ' onu ')
+    .replace(/\bconseil de securite(?! national)\b/g, ' onu ');
   out = neutraliserAttaqueVerbale(out);
   // « Enlèvement des stocks de cacao », « rapt de bétail », « prendre en
   // otage les usagers » : un mot de rapt au sens marchand ou figuré n'est pas
@@ -11000,13 +11034,19 @@ function estSuiteJudiciaire(tTitre) { const t = tTitre.trim(); return SUITE_JUDI
 // reste VISIBLE — un autocar a vingt-cinq morts doit se voir, plafond
 // ELEVE — mais ne peut plus atteindre CRITIQUE ; le bilan routier
 // periodique, lui, redescend a MODERE.
-const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka))\b/;
+const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka)|(?:trucks?|lorry|lorries|tankers?|trailers?|buses|bus|cars?|vehicles?|okada|keke|minibus\w*)\s+(?:\S+\s+){0,3}?(?:crush\w*|rams?|rammed|plunge\w*|somersault\w*|overturn\w*|veers?|skid\w*|runs? over|ran over|knock\w* down)|(?:crushed|run over|knocked down|mowed down) by (?:a|an) (?:truck|lorry|bus|vehicle|car|tanker|trailer)|road (?:mishap|crash)|(?:killed|die[sd]?|dead|injured|perish(?:ed)?) in (?:a |an |the )?(?:\w+ )?crash|(?:fatal|deadly|tragic|horror|ghastly) crash|(?<!market |stock |price |currency )crash (?:kills?|claims?)|motor accident|auto crash|(?:reckless|drunk|dangerous) driving|speeding|(?:shaft|mine|pit|building|bridge|wall|roof|well) collapse|collapse of|effondrement (?:d[eu']|des)\s*\S*\s*(?:puits|mine|immeuble|batiment|pont|mur|toit|galerie))\b/;
 const BILAN_ROUTIER_RE = /\b(bilan routier|la route tue|morts sur (?:les|la|nos) routes?|tues sur (?:les|la|nos) routes?|road deaths|road toll|securite routiere)\b/;
 // Une attaque contre un vehicule reste une attaque : le plafond ne
 // s'applique jamais si le titre porte du vocabulaire d'agression. Sans
 // cette garde, « bus attaque par des hommes armes » serait plafonne.
 const AGRESSION_RE = /\b(attaque|attaques|attentat|attack|attacks|attacked|ambush|embuscade|gunmen|armed|armes|explosion|bombe|bomb|bombing|terroriste|terrorist|jihad|djihad|militants|assaillants|braquage|kidnap|enlevement|abduction|shooting|tirs)\b/;
 function estAccident(tTitre) { return !AGRESSION_RE.test(tTitre) && ACCIDENT_RE.test(tTitre); }
+// Drame familial (22/12/2026) : « Limpopo massacre: Man kills girlfriend, sister
+// and two kids, then himself » sortait CRITIQUE avec le repère « menace armée
+// sur les axes ». Un meurtre dans le cercle familial est une violence
+// criminelle localisée : ÉLEVÉ au plus, sauf hommes armés ou jihadistes.
+const DOMESTIQUE_RE = /\b(?:kills?|killed|murders?|murdered|stabs?|stabbed|tue|tues|tuee?|assassine|poignarde|egorge)\b[^.:;]{0,40}\b(?:(?:(?:his|her|sa|son|ses) )?(?:wife|husband|girlfriend|boyfriend|partner|lover|children|kids|son|daughter|sister|brother|mother|father|family|epouse|femme|mari|copine|compagne|concubine|petite amie|enfants?|fils|fille|soeur|sœur|frere|mere|pere|famille))\b|\b(?:homicide-suicide|murder-suicide|drame (?:conjugal|familial)|feminicide|femicide)\b/;
+function estViolenceDomestique(tTitre) { return DOMESTIQUE_RE.test(tTitre) && !/\b(?:bandits?|gunmen|terror\w*|jihad\w*|djihad\w*|insurg\w*|militants?|soldiers?|soldats?|army|armee|police\w*|rebels?|rebelles?|assailants?|assaillants?|hommes armes|attackers?)\b/.test(tTitre); }
 function estBilanRoutier(tTitre) { return !AGRESSION_RE.test(tTitre) && BILAN_ROUTIER_RE.test(tTitre); }
 
 // NON-EVENEMENTS : une ceremonie du souvenir et un avis de police ne sont
@@ -11019,7 +11059,14 @@ function estBilanRoutier(tTitre) { return !AGRESSION_RE.test(tTitre) && BILAN_RO
 // réclame une reconnaissance », « les victimes des massacres de Kabambare
 // réclament justice, plus de vingt ans après », « deux ans après
 // l'enlèvement du journaliste… » parlent d'un fait passé.
-const NON_EVENEMENT_RE = /\b(\w+ ans apres|\w+ years (?:after|on)|(?:de|en|of|in) (?:19\d\d|200\d|201\d)|to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre)\b/;
+const NON_EVENEMENT_RE = /\b(\w+ ans apres|\w+ years (?:after|on)|(?:de|en|of|in) (?:19\d\d|200\d|201\d)|to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre|warns? of|warned of|raises? (?:the )?alarm (?:over|on)|sounds? (?:the )?alarm)\b/;
+// Une déclaration sur des violences n'est pas une violence (22/12/2026, rapports
+// de YORO) : « Roelf Meyer slams Trump's white genocide claims » et « MRA warns
+// of attacks on female journalists » sortaient CRITIQUE. Un verbe de parole en
+// tête, sans victime nommée dans le titre : niveau MODÉRÉ au plus.
+const DECLARATION_RE = /\b(?:slams?|slammed|condemns?|condemned|decries|decried|denounces?|denounced|dismiss(?:es|ed)?|rejects?|rejected|lambast\w*|blasts?|fustige\w*|denonce\w*|condamne\w*|rejette\w*|balaie|qualifie)\b[^:]{0,80}\b(?:claims?|allegations?|accusations?|narrative|rhetoric|propos|accusations?|allegations?|recit|discours)\b/;
+const VICTIMES_TITRE_RE = /\b(?:tues?|tuee?s?|morts?|blesses?|victimes?|killed|dead|deaths?|wounded|injured|massacred|kidnapped|abducted|enleve\w*)\b/;
+function estDeclaration(tTitre) { return DECLARATION_RE.test(tTitre) && !VICTIMES_TITRE_RE.test(tTitre); }
 function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
 
 // ACTIVITES INSTITUTIONNELLES : une remise de dons, un salon, un anniversaire,
@@ -11034,7 +11081,7 @@ function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
 // jamais si le titre porte du vocabulaire d'agression — « attaque lors de
 // la remise de dons » reste ce qu'elle est. Le plafond ne fait monter rien.
 const DON_RE = /\b(?:remet(?:tent)?|offre(?:nt)?|distribue(?:nt)?)\s+(?:des|du|de\s+la|de\s+l'|un|une|\d+)\s|\b(?:fai(?:t|tes)|font)\s+(?:un\s+)?dons?\b|\bremises?\s+de\s+dons?\b|\bdon\s+de\s+(?:materiel|vivres|riz|kits?|vehicules?|\d)|\b(?:donates?|donated|hands?\s+over)\b/;
-const CEREMONIE_RE = /\b(?:salon|colloque|seminaire|organise\s+un\s+atelier|celebre(?:nt)?|anniversaire|rentree\s+solennelle|semaine\s+nationale|lancement\s+officiel|lance\s+(?:le|la|les)\s+(?:chantier|travaux|semaine|campagne|caravane)|(?:premieres?|1eres?)\s+pierres?|ceremonie\s+de\s+(?:signature|remise|lancement|sortie)|graduation|inaugur\w*)\b/;
+const CEREMONIE_RE = /\b(?:salon|colloque|seminaire|organise\s+un\s+atelier|celebre(?:nt)?|anniversaire|rentree\s+solennelle|semaine\s+nationale|lancement\s+officiel|lance\s+(?:le|la|les)\s+(?:chantier|travaux|semaine|campagne|caravane)|(?:premieres?|1eres?)\s+pierres?|sommet\s+(?:de|d'|des|du|extraordinaire|ordinaire)|summit\b|prendra le temoin|passation de (?:pouvoir|charges?|service)|ceremonie\s+de\s+(?:signature|remise|lancement|sortie)|graduation|inaugur\w*)\b/;
 // Un sinistre ou un bilan dans le titre l'emporte aussi : « un atelier
 // ravage par un incendie » n'est pas un atelier de formation.
 const SINISTRE_RE = /\b(?:incendie|ravage\w*|explosion|effondrement|noyade|morts?|tues?|blesses?|deces|victimes?|disparus?|fire|killed|dead|injured)\b/;
@@ -11349,6 +11396,8 @@ function classify(txt, src, titre) {
   if (lvl === 'crit' && estAccident(tTitre)) { lvl = 'high'; plafond = 'accident'; }
   if (lvl !== 'ok' && estBilanRoutier(tTitre)) lvl = 'mod';
   if (lvl === 'crit' && estNonEvenement(tTitre)) lvl = 'mod';
+  if ((lvl === 'crit' || lvl === 'high') && estDeclaration(tTitre)) { lvl = 'mod'; plafond = 'declaration'; }
+  if (lvl === 'crit' && estViolenceDomestique(tTitre)) { lvl = 'high'; plafond = 'domestique'; }
   if ((lvl === 'crit' || lvl === 'high') && estActiviteInstitutionnelle(tTitre)) { lvl = 'mod'; plafond = 'institutionnel'; }
   if ((lvl === 'crit' || lvl === 'high') && estSujetSociete(tTitre)) { lvl = 'mod'; plafond = 'societe'; }
   if (typeof titre === 'string' && titre && /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(normaliserAccents(titre.toLowerCase())) && !/\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(tTitre)
@@ -11381,7 +11430,7 @@ function niveauRejoue(titre, resume, niveau, cy, cat) {
   try {
     const nt = normaliserAccents(String(titre || '').toLowerCase());
     const possible = estFormatEditorial(nt) || estAttaqueAnimale(nt) || estVieePratique(nt)
-      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || !!loisirSansIncident(nt) || /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(nt)
+      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || estDeclaration(nt) || estViolenceDomestique(nt) || !!loisirSansIncident(nt) || /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(nt)
       || (typeof aSensMarchand === 'function' && aSensMarchand(normaliserAccents((String(titre || '') + ' ' + String(resume || '')).toLowerCase())));
     if (possible) {
       const r = classify(String(titre || '') + ' ' + String(resume || ''), { cy: cy || null, cat: cat || 'securite' }, String(titre || ''));
@@ -12779,6 +12828,22 @@ function analyseSureteActu(a) {
       : rep.texte;
     surveiller = (en ? R.SURVEILLER_EN : R.SURVEILLER)[rep.cle] || '';
     surveiller = surveiller.charAt(0).toUpperCase() + surveiller.slice(1);
+    // Aucune famille reconnue : la phrase de rubrique et « suites données par
+    // les autorités » ne disaient rien de ce fait (22/12/2026). Le niveau de
+    // risque reste.
+    if (rep.cle === 'categorie') { implique = ''; surveiller = ''; }
+    // 22/12/2026 (« les rendus sont mauvais ») : la Synthèse imprimait la même
+    // phrase « Menace armée sur les axes… » sous chaque fait d'un même pays.
+    // Dans un document, l'enjeu d'une famille est dit une fois par pays ; les
+    // faits suivants y renvoient, et gardent leur niveau de risque.
+    if (typeof _docEnCours !== 'undefined' && _docEnCours > 0 && typeof _docImplVues !== 'undefined' && implique && a.cy && a.cy !== 'INT') {
+      const k = a.cy + '|' + rep.cle;
+      const premier = _docImplVues.get(k);
+      if (premier !== undefined && premier !== (a.id || a.title)) {
+        implique = en ? 'Same issue as above for this country.' : 'Même enjeu que plus haut pour ce pays.';
+        surveiller = '';
+      } else _docImplVues.set(k, a.id || a.title);
+    }
   }
   const npy = (a.cy && a.cy !== 'INT' && typeof niveauAlertePays === 'function') ? niveauAlertePays(a.cy) : null;
   const cleNiv = npy ? (Object.keys(NIV).find(k => NIV[k] === npy) || 'vert') : null;
@@ -12902,7 +12967,10 @@ function detailRapportActu(a) {
   const media = mediaActu(a);
   return {
     resume, infos,
-    analyse: (typeof analyseSureteActu === 'function') ? analyseSureteActu(a) : null,
+    // Analyse sûreté pour les faits critiques et élevés seulement (22/12/2026) :
+    // sous un fait modéré, c'était la même phrase passe-partout des centaines
+    // de fois.
+    analyse: (typeof analyseSureteActu === 'function' && (a.level === 'crit' || a.level === 'high')) ? analyseSureteActu(a) : null,
     lienArticle: voir ? safeUrl(articleLienDirect(a), srcName(a.primary)) : null,
     lienVideo: media.video ? safeUrl(lienVideoActu(a)) : null,
     libelleArticle: en ? 'Read the article' : 'Lire l\'article',
@@ -20037,7 +20105,7 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
     '<div class="ev-dt"><div class="ev-d">' + e.day + '</div><div class="ev-m">' + e.month + '</div>' + (e.hour ? '<div class="ev-h" style="font-size:var(--fs-micro);color:var(--lg);font-weight:600;margin-top:2px;">' + e.hour + '</div>' : '') + '</div>' +
     '<div class="ev-bd">' +
       '<div class="ev-tp"><div class="ev-tt"><span id="' + ttId + '"' + (artAg ? ' onclick="showDet(\'' + e.id + '\')" role="button" tabindex="0" title="' + (LANG === 'en' ? 'Open the news' : 'Ouvrir l\'actu') + '" style="cursor:pointer"' : '') + '>' + escHtml(e._calendrier ? e.title : L(e.title)) + '</span>' + typBadge + freshTag + autoTag + calTag + '</div><span class="ev-bg ' + sl[0] + '"' + (e.status ? attrFiltre('agstatut:' + e.status, (LANG === 'en' ? 'Show events with this status' : 'Voir les événements de ce statut')) : '') + '>' + sl[1] + '</span></div>' +
-      '<div class="ev-dc" id="' + dcId + '">' + escHtml(e._calendrier ? e.desc : L(e.desc)) + '</div>' +
+      '<div class="ev-dc" id="' + dcId + '">' + escHtml(e._calendrier ? e.desc : descAgendaDoc(e, false)) + '</div>' +
       '<div class="ev-mt">' +
         '<span class="ev-cy"' + (resolveAgendaCy(e.cy) ? ' style="cursor:pointer" onclick="ouvrirVuePays(\'' + resolveAgendaCy(e.cy) + '\')"' : '') + ' role="button" tabindex="0"><i class="ti ti-map-pin" style="font-size:var(--fs-micro)"></i>' + e.cy + '</span>' +
         '<span class="ev-ip ' + IC[e.impact] + '">Impact ' + e.impact + '</span>' +
@@ -20062,12 +20130,20 @@ function _enregistrerEvenementPartage(e, cle) {
   _EVENEMENTS_PARTAGE.set(k, e);
   return k;
 }
+// descAgendaDoc(e) : description d'une ligne d'agenda, traduite, sans la
+// mention de pied ajoutée par le flux (« The post … », « L'article … est
+// apparu en premier sur … ») imprimée dans l'Agenda exporté le 22/12/2026.
+function descAgendaDoc(e, strict) {
+  const t = L(e.desc, strict !== false);
+  if (!t || typeof SentiqResume === 'undefined' || !SentiqResume.sansMentionsDeFlux) return t;
+  return SentiqResume.sansMentionsDeFlux(t);
+}
 function texteEvenementAgenda(e) {
   const en = LANG === 'en';
   const lignes = [nomMarqueActuelle() + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté'),
     '📅 ' + e.day + ' ' + e.month + (e.year ? ' ' + e.year : '') + (e.hour && e.hour !== '00:00' ? ' · ' + e.hour : '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : ''),
     '', _texteImage(e.title)];
-  const desc = e._calendrier ? e.desc : L(e.desc);
+  const desc = e._calendrier ? e.desc : descAgendaDoc(e, false);
   if (desc && !/^(Traduction en cours|Translating)/i.test(desc)) lignes.push('', desc);
   if (e.impact) lignes.push('', (en ? 'Impact: ' : 'Impact : ') + String(e.impact).toUpperCase());
   const reco = e.reco ? L(e.reco) : '';
@@ -24164,9 +24240,9 @@ const DL_REPORTS = [
     file:null, exportFn:"exportPDF('synthese')",
     icon:'ti-leaf', bg:'#0A1A10', color:'#4ade80',
     roles:['admin','user'] },
-  { id:'rp_flux', name:'Flux opérationnel (Word)',
-    desc:'Articles des dernières '+libelleFenetre()+', filtrés sur le périmètre sélectionné.',
-    file:null, exportFn:"exportWord('flux')",
+  { id:'rp_flux', name:'Flux opérationnel (Excel)',
+    desc:'Articles des dernières '+libelleFenetre()+', filtrés sur le périmètre sélectionné, une ligne par actu.',
+    file:null, exportFn:"exportExcel('flux')",
     icon:'ti-shield', bg:'#1A0A0A', color:'#ff8080',
     roles:['admin'] },
   { id:'rp_agenda', name:'Agenda sûreté (PDF)',
@@ -24178,11 +24254,6 @@ const DL_REPORTS = [
     desc:'Fiches pays — niveau d\'alerte composite, mesures et actualité nationale/régionale.',
     file:null, exportFn:"exportPDF('alertes')",
     icon:'ti-shield-lock', bg:'#1A0A0A', color:'#ff8080',
-    roles:['admin'] },
-  { id:'rp_complet', name:'Rapport complet (Word)',
-    desc:'Synthèse + flux + agenda, en un seul document.',
-    file:null, exportFn:"exportWord('rapport_complet')",
-    icon:'ti-chart-line', bg:'#1A1400', color:'#ffb84d',
     roles:['admin'] },
 ];
 
@@ -24285,7 +24356,7 @@ function renderDLRights() {
       '<div class="dl-rc-foot">' +
         (rp.file ?
           '<a href="' + rp.file + '" class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px"><i class="ti ti-download"></i>Telecharger</a>' :
-          '<button class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px" onclick="' + (rp.exportFn||"exportWord('rapport_complet')") + '"><i class="ti ti-download"></i>Télécharger</button>') +
+          '<button class="dlb dlp" style="font-size:var(--fs-micro);padding:5px 12px" onclick="' + (rp.exportFn||"exportWord('synthese')") + '"><i class="ti ti-download"></i>Télécharger</button>') +
         '<div class="dl-rc-access' + (hasAccess?'':' no') + '"><i class="ti ti-' + (hasAccess?'circle-check':'circle-x') + '"></i>' + (hasAccess?'Votre acces: Autorise':'Votre acces: Restreint') + '</div>' +
       '</div>' +
     '</div>';
@@ -29183,8 +29254,9 @@ function toggleShareMenuDocument(ev) {
 // En tête de liste : c'est le seul format que ces canaux transportent
 // vraiment (les fichiers y arrivaient comme « téléchargez puis joignez »).
 const RAPPORT_TYPES = {
-  rapport_complet: { formats: ['texte','word','pdf','pptx','image'] },
-  flux:            { formats: ['texte','word','pdf','pptx','excel','csv','image'] },
+  // 22/12/2026, YORO : Rapport complet retiré, Flux en tableau seulement (le
+  // Flux en Word, PDF ou PowerPoint faisait 1 205 pages sur une journée).
+  flux:            { formats: ['texte','excel','csv'] },
   synthese:        { formats: ['texte','word','pdf','pptx','image'] },
   agenda:          { formats: ['texte','word','excel','pdf','pptx','image'] },
   sources:         { formats: ['word','pdf','pptx','excel','image'] },
@@ -29705,7 +29777,15 @@ function getExportAgenda() {
   const detectesExp = (typeof ALL !== 'undefined' ? ALL : [])
     .filter(a => a._estAgenda && estAgendaRecent(a))
     .map(a => articleVersAgenda(a));
-  return [...AGENDA, ...detectesExp].filter(e => {
+  // 22/12/2026 (banc des rapports) : l'Agenda exporté imprimait « 83
+  // événements en cours ou à venir » dont le sommet de la CEDEAO du 2 juillet
+  // en « URGENT » et la présidentielle zambienne du 13 août « PLANIFIÉE » : il
+  // lisait les statuts figés de la saisie. Il passe désormais par la même
+  // mise à jour que l'écran (agendaAJour : la date fait le statut), ne garde
+  // que ce qui est en cours ou à venir, et suit l'ordre de l'écran.
+  const aJour = (typeof agendaAJour === 'function') ? agendaAJour([...AGENDA, ...detectesExp]) : [...AGENDA, ...detectesExp];
+  const triee = (typeof trierAgenda === 'function') ? trierAgenda(aJour) : aJour;
+  return triee.filter(e => e && e.status !== 'acheve').filter(e => {
     // 12/12/2026 : le Rapport complet en anglais imprimait 35 fois « French
     // text — not translated, see the source » en guise de titre d'agenda.
     // Dans un document, un événement dont le titre n'est pas lisible dans la
@@ -29764,8 +29844,57 @@ function dedoublonnerExport(arts) {
   return _dedupExportMemo.plan.map(p => p.extra ? Object.assign({}, liste[p.i], p.extra) : liste[p.i]);
 }
 function getExportData(){
-  const arts = filtrerLangueDocument(ALL.filter(a=>estActuModule(a) && filtreZonePaysActif(a.cy)));
+  const arts = filtrerPorteeDocument(filtrerLangueDocument(ALL.filter(a=>estActuModule(a) && filtreZonePaysActif(a.cy))));
   return (typeof dedoublonnerExport === 'function') ? dedoublonnerExport(arts) : arts;
+}
+// PORTÉE D'UN DOCUMENT (22/12/2026). YORO : « Trop d'erreurs dans les
+// rapports. » Le banc du jour sur le cache réel (5 016 actus) : la Synthèse,
+// les Alertes pays et le Flux imprimaient 4 554 actus de niveau normal
+// (économie, jazz, football), chacune suivie de la même « analyse sûreté »
+// passe-partout, et des faits hors d'Afrique classés « International »
+// (Ukraine, Gaza, Iran, Australie) avec le repère « menace armée sur les
+// axes ». Un document ne garde que les faits modérés à critiques qui
+// concernent l'Afrique ; les autres restent dans l'appli, et le document dit
+// combien il en a laissés. Le tableau Excel ou CSV garde tout (_docTableur).
+let _docTableur = 0;
+let _docImplVues = new Map();
+let _docHorsPortee = null;
+let _afriqueMotsRe = null;
+function afriqueMotsRe() { return _afriqueMotsRe || (_afriqueMotsRe = new RegExp('\\b(?:afri\\w*|sahel\\w*|maghreb\\w*|cedeao|ecowas|uemoa|cemac|sadc|aes\\b|union africaine|african union|corne de l.afrique|horn of africa|lac tchad|lake chad|golfe de guinee|gulf of guinea|grands lacs|great lakes|ivoir\\w*|ivory coast|'
+  + Object.keys(PAYS_INFO).flatMap(c => [PAYS_INFO[c].name, (typeof PAYS_EN !== 'undefined' && PAYS_EN[c]) || '', PAYS_INFO[c].capital || ''])
+    .filter(Boolean).map(n => normaliserAccents(String(n).toLowerCase()).replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')).join('|') + ')')); }
+function concerneAfrique(a) {
+  if (!a) return false;
+  if (a.cy && a.cy !== 'INT') return true;
+  const tr = a.tr || {};
+  const texte = [a.title, a.analysis, tr.fr && tr.fr.t, tr.en && tr.en.t].filter(Boolean).join(' ');
+  return afriqueMotsRe().test(normaliserAccents(texte.toLowerCase()));
+}
+function filtrerPorteeDocument(arts) {
+  if (!(_docEnCours > 0) || _docTableur > 0) return arts;
+  const garde = [];
+  let normal = 0, horsAfrique = 0;
+  arts.forEach(a => {
+    if (!concerneAfrique(a)) horsAfrique++;
+    else if (a.level === 'ok') normal++;
+    else garde.push(a);
+  });
+  if (normal || horsAfrique) {
+    const d = _docHorsPortee || { normal: 0, horsAfrique: 0 };
+    if (normal + horsAfrique > d.normal + d.horsAfrique) _docHorsPortee = { normal, horsAfrique };
+  }
+  return garde;
+}
+function notePorteeDocument() {
+  const d = _docHorsPortee;
+  if (!d || !(d.normal || d.horsAfrique)) return '';
+  const en = LANG === 'en';
+  const parts = [];
+  if (d.normal) parts.push(en ? d.normal + ' news item(s) at normal level' : d.normal + ' actu(s) de niveau normal');
+  if (d.horsAfrique) parts.push(en ? d.horsAfrique + ' international item(s) unrelated to Africa' : d.horsAfrique + ' actu(s) internationale(s) sans lien avec l\'Afrique');
+  return en
+    ? 'This document keeps the moderate to critical facts concerning Africa. ' + parts.join(' and ') + ' remain in the app\'s Feed and its Excel export.'
+    : 'Ce document retient les faits modérés à critiques qui concernent l\'Afrique. ' + parts.join(' et ') + ' restent dans le Flux de l\'appli et son export Excel.';
 }
 function lvlFr(l){
   const dict = LANG==='en'
@@ -30326,6 +30455,117 @@ function groupesRubriquePays(arts, opts) {
     return { rub: r, libelle: libelleRubrique(r), nb: items.length, pays };
   });
 }
+// SYNTHÈSE RÉDIGÉE (22/12/2026). Demande de YORO, après « Quelle est
+// l'utilité d'avoir alerte et synthèse en même temps ? » : 32 des 40 faits de
+// la Synthèse étaient déjà, avec la même fiche, dans les Alertes pays. La
+// Synthèse devient une page rédigée par thème : combien, où, quoi, et ce qu'il
+// faut faire. Tout vient des faits du document (aucun mot inventé) : les
+// nombres sont comptés, les lieux sont ceux lus dans le texte (jamais une
+// capitale estimée), la nature des faits est la famille de l'analyse sûreté
+// (js/reperes-surete.js) et les consignes sont ses phrases. Les fiches
+// détaillées restent dans les Alertes pays.
+const FAMILLES_SYNTHESE = {
+  attaque: ['attaque armée', 'attaques armées', 'armed attack', 'armed attacks'],
+  enlevement: ['enlèvement', 'enlèvements', 'kidnapping', 'kidnappings'],
+  liberation: ['libération d\'otages', 'libérations d\'otages', 'hostage release', 'hostage releases'],
+  operation: ['opération des forces contre des groupes armés', 'opérations des forces contre des groupes armés', 'security forces operation against armed groups', 'security forces operations against armed groups'],
+  violence_politique: ['violence politique', 'violences politiques', 'political violence incident', 'political violence incidents'],
+  coup: ['fait d\'instabilité institutionnelle', 'faits d\'instabilité institutionnelle', 'institutional instability event', 'institutional instability events'],
+  manifestation: ['manifestation ou grève', 'manifestations ou grèves', 'protest or strike', 'protests or strikes'],
+  criminalite: ['fait de criminalité', 'faits de criminalité', 'crime', 'crimes'],
+  trafic: ['affaire de trafic', 'affaires de trafic', 'trafficking case', 'trafficking cases'],
+  homicide: ['violence criminelle', 'violences criminelles', 'criminal violence incident', 'criminal violence incidents'],
+  accident: ['accident', 'accidents', 'accident', 'accidents'],
+  drame: ['drame individuel', 'drames individuels', 'individual tragedy', 'individual tragedies'],
+  naturel: ['risque naturel ou sanitaire', 'risques naturels ou sanitaires', 'natural or health risk', 'natural or health risks'],
+  frontiere: ['fait aux frontières', 'faits aux frontières', 'border event', 'border events'],
+  politique: ['fait politique', 'faits politiques', 'political development', 'political developments'],
+  justice: ['décision de justice ou loi', 'décisions de justice ou lois', 'court ruling or law', 'court rulings or laws'],
+  contexte: ['décision, déclaration ou coopération', 'décisions, déclarations ou coopérations', 'decision, statement or cooperation', 'decisions, statements or cooperation'],
+  societe: ['fait de société', 'faits de société', 'social issue', 'social issues'],
+  animal: ['risque animal', 'risques animaux', 'animal risk', 'animal risks'],
+  categorie: ['autre fait', 'autres faits', 'other item', 'other items'],
+};
+function _familleSynthese(a) {
+  const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+  if (!R) return 'categorie';
+  const tr = a.tr && a.tr.fr;
+  try { return R.enjeuxSurete({ titre: a.title, titreFr: tr && tr.t, resume: a.analysis, resumeFr: tr && tr.s, cat: a.cat }).cle || 'categorie'; } catch (_) { return 'categorie'; }
+}
+function _implicationFamille(cle) {
+  const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+  if (!R || cle === 'categorie') return '';
+  if (LANG === 'en') return (R.IMPLICATIONS_EN && R.IMPLICATIONS_EN[cle]) || '';
+  const e = (R.ENJEUX || []).find(x => x.cle === cle);
+  if (e) return e.texte;
+  if (cle === 'contexte' && R.CONTEXTE) return R.CONTEXTE.texte;
+  if (cle === 'societe' && R.SOCIETE) return R.SOCIETE.texte;
+  const extra = R.TEXTES_EXTRA || {};
+  return extra[cle] || '';
+}
+function _lieuLu(a) {
+  try {
+    const g = detectGeo(a.cy, String(a.title || '') + ' ' + String(a.analysis || ''), String(a.title || ''));
+    if (!g || g.estime || !g.ville) return '';
+    return (LANG === 'en' && typeof VILLES_EN !== 'undefined' && VILLES_EN[g.ville]) || g.ville;
+  } catch (_) { return ''; }
+}
+function _listeEt(xs) {
+  const et = LANG === 'en' ? ' and ' : ' et ';
+  return xs.length <= 1 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + et + xs[xs.length - 1];
+}
+function syntheseRedigee(arts) {
+  const en = LANG === 'en';
+  const rang = { crit: 0, high: 1, mod: 2, ok: 3 };
+  const lib = (cle, n) => { const f = FAMILLES_SYNTHESE[cle] || FAMILLES_SYNTHESE.categorie; return n + ' ' + f[(en ? 2 : 0) + (n > 1 ? 1 : 0)]; };
+  const NIV = en ? { crit: 'critical', high: 'high' } : { crit: 'critique', high: 'élevé' };
+  return groupesRubriquePays(arts).map(g => {
+    const items = g.pays.flatMap(gp => gp.items);
+    const nCrit = items.filter(a => a.level === 'crit').length, nHigh = items.filter(a => a.level === 'high').length;
+    const nPays = g.pays.filter(gp => gp.cy !== 'INT').length;
+    const graves = [];
+    if (nCrit) graves.push(nCrit + ' ' + (en ? 'critical' : (nCrit > 1 ? 'critiques' : 'critique')));
+    if (nHigh) graves.push(nHigh + ' ' + (en ? 'high' : (nHigh > 1 ? 'élevés' : 'élevé')));
+    const ouverture = en
+      ? items.length + (items.length > 1 ? ' items' : ' item') + ' retained' + (nPays ? ' in ' + nPays + (nPays > 1 ? ' countries' : ' country') : '') + (graves.length ? ', including ' + _listeEt(graves) : '') + '.'
+      : items.length + (items.length > 1 ? ' faits retenus' : ' fait retenu') + (nPays ? ' dans ' + nPays + ' pays' : '') + (graves.length ? ', dont ' + _listeEt(graves) : '') + '.';
+    const famTot = {};
+    const pays = g.pays.slice(0, 6).map(gp => {
+      const fam = {}, lieux = [];
+      gp.items.forEach(a => {
+        const c = _familleSynthese(a); fam[c] = (fam[c] || 0) + 1; famTot[c] = (famTot[c] || 0) + (a.level === 'crit' ? 3 : a.level === 'high' ? 2 : 1);
+        const l = _lieuLu(a); if (l && lieux.indexOf(l) === -1) lieux.push(l);
+      });
+      // Les trois natures les plus nombreuses, « autres faits » toujours en
+      // dernier et regroupé avec ce qui dépasse : une phrase, pas un inventaire.
+      const triees = Object.keys(fam).filter(c => c !== 'categorie').sort((x, y) => fam[y] - fam[x]);
+      const nature = triees.slice(0, 3).map(c => lib(c, fam[c]));
+      // Le fait mis en avant est d'abord un incident qui compte dans le niveau
+      // du pays (compteDansNiveau), puis le plus grave, puis le plus récent.
+      const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+      const incident = a => { try { const tr = a.tr && a.tr.fr; return R && R.compteDansNiveau({ titre: a.title, titreFr: tr && tr.t, cat: a.cat }) ? 0 : 1; } catch (_) { return 1; } };
+      const top = gp.items.slice().sort((x, y) => incident(x) - incident(y) || (rang[x.level] ?? 3) - (rang[y.level] ?? 3) || (y.pubDate || 0) - (x.pubDate || 0))[0];
+      const titreTop = top ? String(L(top.title) || '').trim() : '';
+      const nom = gp.cy === 'INT' ? (en ? 'International' : 'International') : gp.pays.name;
+      // « Nigeria (74 faits) : surtout 16 attaques armées, 7 opérations… » :
+      // le total, puis ce qui domine ; le reste est dans les Alertes pays.
+      const nb = gp.items.length;
+      const tete = nom + ' (' + nb + (en ? (nb > 1 ? ' items' : ' item') : (nb > 1 ? ' faits' : ' fait')) + ')';
+      const lieuxTxt = lieux.length ? ' (' + lieux.slice(0, 3).join(', ') + ')' : '';
+      let phrase = nature.length
+        ? tete + (en ? ': ' : ' : ') + (nb > nature.reduce((n, t) => n + parseInt(t, 10), 0) ? (en ? 'mainly ' : 'surtout ') : '') + _listeEt(nature) + lieuxTxt + '.'
+        : tete + lieuxTxt + '.';
+      const cite = t => en ? '"' + t + '"' : '« ' + t + ' »';
+      if (titreTop && top && NIV[top.level]) phrase += (en ? ' Most serious (' + NIV[top.level] + '): ' : ' Le plus grave (' + NIV[top.level] + ') : ') + cite(titreTop) + '.';
+      else if (titreTop) phrase += (en ? ' Main item: ' : ' À retenir : ') + cite(titreTop) + '.';
+      return phrase;
+    });
+    const reste = g.pays.length - 6;
+    if (reste > 0) pays.push(en ? reste + ' other ' + (reste > 1 ? 'countries' : 'country') + ', detailed in the Country alerts.' : reste + ' autre' + (reste > 1 ? 's' : '') + ' pays, détaillé' + (reste > 1 ? 's' : '') + ' dans les Alertes pays.');
+    const aFaire = Object.keys(famTot).sort((x, y) => famTot[y] - famTot[x]).map(_implicationFamille).filter(Boolean).filter((t, i, xs) => xs.indexOf(t) === i).slice(0, 2);
+    return { rub: g.rub, libelle: g.libelle, nb: items.length, ouverture, pays, aFaire };
+  });
+}
 // ── Libelles fixes des rapports, dits dans la langue choisie ──────────────
 // Les generateurs ecrivent encore beaucoup de libelles en francais (titres de
 // section, intitules, phrases a trous). Plutot que de ternariser cent
@@ -30485,7 +30725,12 @@ function lignePaysArticle(a) {
   const p = paysR(cy);
   const geo = (typeof detectGeo === 'function') ? detectGeo(a.cy, String(a.title || '') + ' ' + String(a.analysis || ''), String(a.title || '')) : {};
   const villeNom = geo && geo.ville ? ((LANG === 'en' && VILLES_EN[geo.ville]) || geo.ville) : '';
-  const ville = villeNom ? villeNom + (geo.estime ? (LANG === 'en' ? ' (estimated)' : ' (estimé)') : '') : '';
+  // 22/12/2026 : « Nigeria — Abuja (estimé) » au-dessus de « les résidents
+  // de Sokoto tuent cinq bandits », « Mali — Bamako (estimé) » pour un rapt
+  // dans le désert. Une ville estimée est la capitale par défaut : dans un
+  // document qu'on diffuse, elle passe pour le lieu du fait. Seul un lieu lu
+  // dans le texte est imprimé ; l'écran et l'export Excel gardent l'estimation.
+  const ville = villeNom && !geo.estime ? villeNom : '';
   const niveau = _cyNivTexteEtCouleur(a.cy);
   const quand = a.pubDate ? fmtQuandRapport(a.pubDate) : '';
   const texte = [p.name + (ville ? ' — ' + ville : ''), niveau ? niveau.texte : '', quand].filter(Boolean).join('   ·   ');
@@ -30608,6 +30853,15 @@ async function p1CumulPeriode(Per, debut, fin) {
   if (!cumuls.length) throw new Error('aucun fait collecté sur cette période');
   const pays = {};
   cumuls.forEach((c) => Object.entries(c.pays || {}).forEach(([cy, l]) => { pays[cy] = (pays[cy] || []).concat(l); }));
+  // Lieu de survenance relu avec la règle courante (22/12/2026) : « Lieu :
+  // Man » pour l'accident de Sanhouman, versé avant le correctif du 21/12.
+  // Copie de chaque fait : le cumul chargé reste tel qu'il est servi.
+  if (typeof detectGeo === 'function') Object.keys(pays).forEach((cy) => {
+    pays[cy] = pays[cy].map((f) => {
+      try { const g = detectGeo(cy, (f.titre || '') + ' ' + (f.resume || ''), f.titre || ''); const v = g && !g.estime && g.ville ? g.ville : '';
+        if ((f.ville || '') === v) return f; const x = Object.assign({}, f); if (v) x.ville = v; else delete x.ville; return x; } catch (_) { return f; }
+    });
+  });
   return { mois: fin.slice(0, 7), pays };
 }
 // [début, fin] de la période choisie, en jours AAAA-MM-JJ (UTC, comme les
@@ -31069,7 +31323,9 @@ async function noteFaits(c) {
       S.faits.faitsDuMois(cumul, cy, nom).forEach((f) => faits.push({
         titre: f.titre, titreLu: f.titreFr || f.titre, resume: f.resume || '', url: f.url || ((f.liens || [])[0] || {}).url || '',
         source: (f.sources || [])[0] || f.source || '', nSources: (f.sources || []).length || 1,
-        cy, pays: nom, ville: f.ville || '', niveau: f.niveau, cat: f.cat, ts: f.publieMs || 0, cotation: f.cotation || 'non_confirme',
+        // Lieu relu avec la règle courante (22/12/2026 : « Man » pour l'accident de Sanhouman, versé avant le correctif).
+        cy, pays: nom, ville: (() => { try { const g = detectGeo(cy, f.titre + ' ' + (f.resume || ''), f.titre); return g && !g.estime && g.ville ? g.ville : ''; } catch (_) { return f.ville || ''; } })(),
+        niveau: f.niveau, cat: f.cat, ts: f.publieMs || 0, cotation: f.cotation || 'non_confirme',
       }));
       if (typeof S.faits.faitsNonTraduits === 'function') nonTraduits += S.faits.faitsNonTraduits(cumul, cy, nom, c.du, c.au);
     });
@@ -31546,7 +31802,7 @@ async function exportExcel(type){
       const SL={'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
       const agendaX=getExportAgenda();
       await preTraduireRapport(agendaX.flatMap(e=>[e.title,e.desc,e.reco]));
-      const rows2=agendaX.map(e=>[e.day+' '+e.month, SL[e.status]||e.status, L(e.title), L(e.desc, true)||'', e.cy, e.impact.toUpperCase(), L(e.reco, true)||'']);
+      const rows2=agendaX.map(e=>[e.day+' '+e.month, SL[e.status]||e.status, L(e.title), descAgendaDoc(e)||'', e.cy, e.impact.toUpperCase(), L(e.reco, true)||'']);
       const ws2=XLSX.utils.aoa_to_sheet([header2,...rows2]);
       ws2['!cols']=[{wch:8},{wch:14},{wch:40},{wch:65},{wch:20},{wch:9},{wch:55}];
       XLSX.utils.book_append_sheet(wb, ws2, 'Agenda sûreté');
@@ -32239,7 +32495,9 @@ function _pdfSafe(text) {
   // planter drawText() avec "WinAnsi cannot encode" si on ne la filtre pas
   // ici, au point de passage unique (b.wrap appelle _pdfSafe systematiquement).
   const avantFiltre = s.trim();
-  s = s.replace(/[^\x20-\x7E\xA0-\xFF\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u2022]/g, '');
+  // 22/12/2026 : « œ », « Œ » et « € » sont dans WinAnsi mais étaient
+  // retirés ici : « sa sœur » s'imprimait « sa sur », « œuvre » « uvre ».
+  s = s.replace(/[^\x20-\x7E\xA0-\xFF\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u2022\u0152\u0153\u0160\u0161\u0178\u017D\u017E\u20AC\u201A\u201E\u2039\u203A\u2030]/g, '');
   s = s.replace(/ {2,}/g, ' ').trim();
   if (!s && avantFiltre) s = '[texte en écriture non latine, non affichable en PDF]';
   return s;
@@ -33116,9 +33374,21 @@ async function exportPDF(type) {
       // l'aperçu HTML (gabarit Claude Design), pour une lecture identique
       // quel que soit le format d'export.
       b.bulletinSection(LANG==='en'?'I. Analytical Summary — Regional Situation':'I. Synthèse analytique — situation régionale');
-      const groupesSP = groupesRubriquePays(arts, {max:8});
-      b.rubriques(groupesSP, true);
-      if (!groupesSP.length) b.empty(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.');
+      // Synthèse rédigée (22/12/2026) : les fiches détaillées sont dans les
+      // Alertes pays ; ici, par thème, combien, où, quoi et que faire.
+      const redigeeP = syntheseRedigee(arts);
+      redigeeP.forEach((r, i) => {
+        b.catHeading(String.fromCharCode(65 + i) + '. ' + r.libelle + '  (' + r.nb + ')', '#' + r.rub.col);
+        b.para(r.ouverture, {size:10});
+        r.pays.forEach(t => b.bullet(t, {size:9.5}));
+        if (r.aFaire.length) {
+          b.para(LANG==='en'?'What to do':'Ce qu\'il faut faire', {bold:true, size:9.5});
+          r.aFaire.forEach(t => b.bullet(t, {size:9.5}));
+        }
+        b.y -= 6;
+      });
+      if (!redigeeP.length) b.empty(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.');
+      else b.para(LANG==='en'?'Each item is detailed, country by country, in the Country alerts report.':'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.', {size:8.5, color:rgb(0.42,0.46,0.5)});
 
       const socialArts = arts.filter(a=>a._isSocial);
       if (socialArts.length) {
@@ -33208,7 +33478,7 @@ async function exportPDF(type) {
       agenda.forEach(e=>{
         b.sub((e.day||'')+' '+(e.month||'')+'  —  '+(SL[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
         b.para(L(e.title)||'', {bold:true, size:10.5});
-        if (e.desc && L(e.desc, true)) b.para(L(e.desc, true), {size:9});
+        if (e.desc && descAgendaDoc(e)) b.para(descAgendaDoc(e), {size:9});
         if (e.reco && L(e.reco, true)) b.para('Recommandation : '+L(e.reco, true), {size:8.5, color:rgb(0.42,0.46,0.5)});
         b.y -= 4;
       });
@@ -33378,7 +33648,7 @@ async function exportPDF(type) {
       agendaC.forEach(e=>{
         b.sub((e.day||'')+' '+(e.month||'')+'  —  '+(SLC[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
         b.para(L(e.title)||'', {bold:true, size:10.5});
-        if (e.desc && L(e.desc, true)) b.para(L(e.desc, true), {size:9});
+        if (e.desc && descAgendaDoc(e)) b.para(descAgendaDoc(e), {size:9});
         if (e.reco && L(e.reco, true)) b.para('Recommandation : '+L(e.reco, true), {size:8.5, color:rgb(0.42,0.46,0.5)});
         b.y -= 4;
       });
@@ -33789,7 +34059,13 @@ function _buildRapportSyntheseHTMLBrut(arts) {
   const nbPaysCouverts = new Set(arts.filter(a => a.cy && a.cy!=='INT').map(a => a.cy)).size;
   const nbSrcActifs = new Set(arts.map(a => a.primary)).size;
 
-  let sectionsHTML = _apRubriques(groupesRubriquePays(arts, {max:8}), true);
+  // Synthèse rédigée (22/12/2026) : voir syntheseRedigee.
+  let sectionsHTML = syntheseRedigee(arts).map((r, i) =>
+    '<div style="margin:18px 0 8px;font-weight:700;font-size:15px;color:#' + r.rub.col + ';border-bottom:1px solid #' + r.rub.col + ';padding-bottom:4px;">' + String.fromCharCode(65 + i) + '. ' + _apEsc(r.libelle) + ' (' + r.nb + ')</div>'
+    + '<p style="font-size:13px;margin:6px 0;">' + _apEsc(r.ouverture) + '</p>'
+    + '<ul style="font-size:13px;margin:4px 0 8px 18px;padding:0;">' + r.pays.map(t => '<li style="margin:3px 0;">' + _apEsc(t) + '</li>').join('') + '</ul>'
+    + (r.aFaire.length ? '<p style="font-size:13px;font-weight:700;margin:8px 0 2px;">' + (LANG === 'en' ? 'What to do' : 'Ce qu\'il faut faire') + '</p><ul style="font-size:13px;margin:2px 0 8px 18px;padding:0;">' + r.aFaire.map(t => '<li style="margin:3px 0;">' + _apEsc(t) + '</li>').join('') + '</ul>' : '')
+  ).join('') + '<p style="font-size:11px;color:#6B7280;margin-top:14px;">' + (LANG === 'en' ? 'Each item is detailed, country by country, in the Country alerts report.' : 'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.') + '</p>';
 
   sectionsHTML += _apSocialSection(arts);
 
@@ -34266,10 +34542,27 @@ async function exportWord(type){
       // Rubriques puis pays (groupesRubriquePays) : 8 actus au plus par rubrique,
       // les plus graves d'abord ; chaque actu garde ses donnees pays au-dessus
       // de son titre. Les actus montrees ici ne reviennent pas dans le flux.
+      if (type==='synthese') {
+        // Synthèse rédigée (22/12/2026) : voir syntheseRedigee.
+        const redigeeW = syntheseRedigee(arts);
+        const puce = t => new Paragraph({children:[new TextRun({text:t,size:21,color:'111827',font:FONT_SANS})], bullet:{level:0}, spacing:{after:60}});
+        redigeeW.forEach((r, i) => {
+          children.push(heading(String.fromCharCode(65 + i) + '. ' + r.libelle + ' (' + r.nb + ')', 2, r.rub.col));
+          children.push(para(r.ouverture));
+          r.pays.forEach(t => children.push(puce(t)));
+          if (r.aFaire.length) {
+            children.push(para(LANG==='en'?'What to do':'Ce qu\'il faut faire', {bold:true}));
+            r.aFaire.forEach(t => children.push(puce(t)));
+          }
+        });
+        if (!redigeeW.length) children.push(para(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.', {italic:true, color:'6B7280'}));
+        else children.push(para(LANG==='en'?'Each item is detailed, country by country, in the Country alerts report.':'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.', {italic:true, color:'6B7280'}));
+      } else {
       const groupesSW=groupesRubriquePays(arts,{max:8});
       groupesSW.forEach(g=>g.pays.forEach(gp=>gp.items.forEach(a=>usedKeysWDoc.add(_articleKey(a)))));
       children.push(...rubriquesW(groupesSW,true));
       if(!groupesSW.length) children.push(para(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.', {italic:true, color:'6B7280'}));
+      }
 
       const socialArts=arts.filter(a=>a._isSocial);
       if(socialArts.length){
@@ -34379,7 +34672,7 @@ async function exportWord(type){
             new TextRun({text:L(e.title),bold:true,size:22,color:'0B1A27'}),
           ],spacing:{before:100,after:40}
         }));
-        children.push(para(L(e.desc, true)||''));
+        children.push(para(descAgendaDoc(e)||''));
         if(e.reco && L(e.reco, true)) children.push(new Paragraph({
           children:[new TextRun({text:'▶ '+(L(e.reco, true)||''),size:20,italic:true,color:'1B5FA8'})],
           spacing:{after:80}
@@ -34539,6 +34832,10 @@ exportPDF = enDocument(exportPDF);
 exportPPTX = enDocument(exportPPTX);
 exportExcel = enDocument(exportExcel);
 exportCSV = enDocument(exportCSV);
+// Le tableau garde toutes les actus (niveau normal et international compris).
+{ const _x = exportExcel, _c = exportCSV;
+  exportExcel = async function () { _docTableur++; try { return await _x.apply(this, arguments); } finally { _docTableur--; } };
+  exportCSV = async function () { _docTableur++; try { return await _c.apply(this, arguments); } finally { _docTableur--; } }; }
 apercuRapport = enDocument(apercuRapport);
 apercuSynthese = enDocument(apercuSynthese);
 genererImageRapportBlob = enDocument(genererImageRapportBlob);

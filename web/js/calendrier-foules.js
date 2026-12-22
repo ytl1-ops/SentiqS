@@ -507,6 +507,11 @@ function auPasse(brut) {
 const FUTUR_RE = /\b(aura lieu|auront lieu|se tiendra|se tiendront|se deroulera|se derouleront|prevue?s?|programmee?s?|sera|seront|aura|auront|va|vont|devra|devront|attendue?s?|annoncee?s? pour|will|is set|are set|to be held|scheduled|expected|upcoming|ahead of|vai|vao|decorrera|tera lugar)\b/;
 function auFutur(brut) { return FUTUR_RE.test(sansAccents(brut).replace(/initialement prevue?s?/g, '')); }
 function racontePasse(brut) { return auPasse(brut) && !auFutur(brut); }
+// Passé simple anglais d'un compte rendu (« was booed », « were held »,
+// « returned to the summit », « delivered a ruthless display ») : lu
+// seulement pour un jour nommé sans date écrite (voir annonceAgenda).
+const PASSE_SIMPLE_EN_RE = /\b(?:was|were)\s+(?:\w+\s+)?[a-z]+(?:ed|en|wn|ung|ught)\b|\b(?:returned|delivered|crushed|thrashed|edged|clinched|secured|claimed|recorded|hosted|honou?red|celebrated|marked|staged|attended|addressed|dispersed|booed|heckled|stormed|beat|won|lost|drew|arrived|apologi[sz]ed|issued|warned|cautioned|condemned|critici[sz]ed|unveiled|launched|inaugurated|graduated|received|presented|handed over)\b/;
+function passeSimpleAnglais(brut) { return PASSE_SIMPLE_EN_RE.test(plat(brut)); }
 // Minuscules sans accents, même longueur que le texte d'origine : les
 // positions trouvées sur l'un valent pour l'autre.
 function plat(t) { return String(t || '').toLowerCase().replace(/[’‘]/g, "'").split('').map((c) => c.normalize('NFD')[0]).join(''); }
@@ -557,18 +562,20 @@ function dateRelative(texte, pub) {
     const cible = JOURS_SEMAINE[m[1] || m[2]];
     const jp = new Date(p0).getUTCDay();
     const suivant = !!m[2] || /^(next|prochain|this coming)\b/.test(m[0]);
-    const passe = !suivant && tempsPres(texte, m.index, m[0].length) === 'passe';
+    const temps = suivant ? 'futur' : tempsPres(texte, m.index, m[0].length);
+    const passe = temps === 'passe';
     const ecart = passe ? -(((jp - cible) + 7) % 7) : (((cible - jp) + 7) % 7 || (suivant ? 7 : 0));
-    return { debutMs: p0 + ecart * JOUR, finMs: p0 + ecart * JOUR, relative: true, passe };
+    return { debutMs: p0 + ecart * JOUR, finMs: p0 + ecart * JOUR, relative: true, passe, temps };
   }
   const mw = WEEKEND_RE.exec(t);
   if (mw) {
-    if (tempsPres(texte, mw.index, mw[0].length) === 'passe') {
+    const temps = tempsPres(texte, mw.index, mw[0].length);
+    if (temps === 'passe') {
       const recul = new Date(p0).getUTCDay() || 7;
       return { debutMs: p0 - (recul + 1) * JOUR, finMs: p0 - recul * JOUR, relative: true, passe: true };
     }
     const ecart = ((6 - new Date(p0).getUTCDay()) + 7) % 7;
-    return { debutMs: p0 + ecart * JOUR, finMs: p0 + (ecart + 1) * JOUR, relative: true };
+    return { debutMs: p0 + ecart * JOUR, finMs: p0 + (ecart + 1) * JOUR, relative: true, temps };
   }
   return null;
 }
@@ -602,6 +609,13 @@ function annonceAgenda(titre, extrait, publieMs, type) {
   const rel = dateRelative(titre, pub) || dateRelative(sansDateline(extrait), pub);
   if (rel) {
     if (rel.finMs < auj + JOUR && (rel.passe || passe)) return enCours ? enCoursParution : null;
+    // Banc des rapports du 22/12/2026 : « Vance was booed at a conference in
+    // Arizona on Saturday », « Tigresses crush Thunder Queens in a derby on
+    // Sunday », « Ce week-end, le Polisario a dispersé un rassemblement »
+    // sortaient PLANIFIÉS au samedi et au dimanche suivants. Un jour nommé
+    // sans temps lisible autour de lui prend le temps de l'article : un
+    // compte rendu au passé, sans rien d'annoncé, ne date pas un rendez-vous.
+    if (!rel.temps && (passe || passeSimpleAnglais(String(titre || '') + ' . ' + String(extrait || ''))) && !auFutur(String(titre || '') + ' . ' + String(extrait || ''))) return enCours ? enCoursParution : null;
     return rel;
   }
   if (enCours) return enCoursParution;

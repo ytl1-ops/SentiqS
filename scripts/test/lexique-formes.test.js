@@ -11,9 +11,12 @@ const niveau = (t, cy) => ctx.classify(t, { cy: cy || 'SN', cat: 'politique' }, 
 test('les formes conjuguées et accordées d\'une attaque sortent critiques', () => {
   for (const t of ['Des hommes armés attaquent le poste de Djibo', 'Deux soldats attaqués près de Kaya',
     'Attaques djihadistes dans le nord du Togo', 'Une octogénaire massacrée à la machette à Bouaké',
-    'Touba : une mère égorge son fils de 3 ans', 'Une dispute tourne à la fusillade à Cambérène']) {
+    'Une dispute tourne à la fusillade à Cambérène']) {
     assert.strictEqual(niveau(t), 'crit', t);
   }
+  // « égorge » est reconnu ; un drame familial est plafonné ÉLEVÉ depuis le
+  // 22/12/2026 (violence criminelle localisée, rapports de YORO).
+  assert.strictEqual(niveau('Touba : une mère égorge son fils de 3 ans'), 'high');
 });
 
 test('portugais et espagnol : une attaque meurtrière sort critique', () => {

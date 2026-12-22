@@ -86,7 +86,8 @@ test('le message texte d’un rapport est construit sans attente', () => {
 });
 
 test('l’analyse sûreté suit l’actu partout où elle est rendue', () => {
-  assert.match(HTML, /analyse: \(typeof analyseSureteActu === 'function'\) \? analyseSureteActu\(a\)/, 'détail du rapport');
+  // Faits critiques et élevés seulement depuis le 22/12/2026.
+  assert.match(HTML, /analyse: \(typeof analyseSureteActu === 'function' && \(a\.level === 'crit' \|\| a\.level === 'high'\)\) \? analyseSureteActu\(a\)/, 'détail du rapport');
   assert.match(HTML, /_apAnalyseActu\(d\.analyse\)/, 'aperçu');
   assert.match(tranche('function construireContenuPartage(a, format) {', '// whatsappMessageActu'), /an\.texte/, 'message partagé');
 });

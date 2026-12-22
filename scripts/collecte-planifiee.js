@@ -296,7 +296,7 @@ function ecrireResumeActions(md) {
               : await demarrerTraducteurLocal({ delaiDemarrageMs: 60 * 1000 }).catch(() => null);
             let st;
             try {
-              st = await traduireActus(fusionnes, { existants: existant ? existant.articles : [], langues, resumeMax: det.resumeMax, echeance, traducteurLocal: local });
+              st = await traduireActus(fusionnes, { existants: existant ? existant.articles : [], langues, resumeMax: det.resumeMax, echeance, traducteurLocal: local, moteurFr: (local && local.moteurs && local.moteurs.fr) || null });
             } finally {
               if (local) local.arreter();
             }
@@ -741,6 +741,25 @@ function ecrireResumeActions(md) {
               if (deplaces.length) faitsGrsci.ecrireCumul(RACINE_GRSCI, cumul);
             }
           } catch (e) { console.warn('::warning::Rattachement des faits du mois non revu : ' + ((e && e.message) || e)); }
+          // Lieu de survenance relu avec la règle courante (22/12/2026) : la
+          // note de risques et la Présentation 1 imprimaient encore « Lieu :
+          // Man » pour l'accident de Sanhouman, versé avant le correctif du
+          // 21/12. Une capitale posée par défaut ne vaut pas un lieu.
+          try {
+            const plats = [];
+            Object.entries(cumul.pays || {}).forEach(([cy, l]) => l.forEach((f) => plats.push({ cy, titre: f.titre, resume: f.resume || '' })));
+            const villes = await page.evaluate((liste) => (typeof detectGeo === 'function')
+              ? liste.map((f) => { const g = detectGeo(f.cy, f.titre + ' ' + f.resume, f.titre); return g && !g.estime && g.ville ? g.ville : ''; })
+              : null, plats);
+            if (Array.isArray(villes)) {
+              let n = 0, i = 0;
+              Object.entries(cumul.pays || {}).forEach(([, l]) => l.forEach((f) => {
+                const v = villes[i++];
+                if ((f.ville || '') !== v) { if (v) f.ville = v; else delete f.ville; n++; }
+              }));
+              if (n) { console.log('  Présentation 1 : ' + n + ' lieu(x) de survenance relu(s)'); faitsGrsci.ecrireCumul(RACINE_GRSCI, cumul); }
+            }
+          } catch (e) { console.warn('::warning::Lieux des faits du mois non relus : ' + ((e && e.message) || e)); }
           // Classement courant rejoué sur les faits déjà versés (audit du
           // 27/11/2026 : une piqûre de scorpion restait en « politique » tout
           // le mois). Catégorie toujours, niveau seulement par une règle qui

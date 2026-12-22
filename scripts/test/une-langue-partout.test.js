@@ -48,7 +48,7 @@ test('le passage de traduction seul reporte ses traductions et garde la date du 
   assert.strictEqual(frais[1].tr, undefined);
   const src = lire('scripts/traduire-cache.js');
   assert.match(src, /ecrireCache\(compte, cible, fetch, \{ maintenant: date \}\)/, 'un cache traduit n\'est pas un cache plus frais');
-  assert.match(src, /if \(!st\.traduits\)/, 'rien n\'est réécrit sans traduction nouvelle');
+  assert.match(src, /if \(!st\.traduits && !st\.rafraichis\)/, 'rien n\'est réécrit sans traduction nouvelle ni retraduction');
 });
 
 test('le workflow de traduction a son propre groupe : il ne remplace jamais une collecte en attente', () => {

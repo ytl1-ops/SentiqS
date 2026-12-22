@@ -109,9 +109,9 @@
   // gravité (naturel, frontière…).
   function _enjeu(f) {
     if (!Reperes) return { cle: 'categorie', texte: '' };
-    const complet = Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, resume: f.resume, cat: f.cat });
+    const complet = Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, resume: f.resume, cat: f.cat }, { sansFamillesDu22: true });
     if (FAMILLES_GRAVES.indexOf(complet.cle) === -1) return complet;
-    const titreSeul = Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, cat: f.cat });
+    const titreSeul = Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, cat: f.cat }, { sansFamillesDu22: true });
     return titreSeul.cle === complet.cle ? complet : titreSeul;
   }
   function familleDe(f) {

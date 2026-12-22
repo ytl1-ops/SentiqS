@@ -122,6 +122,14 @@ jobs:
           path: ~/.local/share/argos-translate
           key: argos-modeles-${{ runner.os }}-v1-${{ hashFiles('scripts/traducteur-local.py') }}
           restore-keys: argos-modeles-${{ runner.os }}-v1-
+      # Modèles OPUS-MT « tc-big » (22/12/2026) : convertis et gardés par
+      # traduction-actus.yml ; restauration seule ici.
+      - name: Restaurer les modèles tc-big
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/sentiqs-tcbig
+          key: tcbig-ct2-int8-v2
       - name: Installer le traducteur hors ligne
         continue-on-error: true
         run: pip install -r scripts/traducteur-local.requirements.txt
