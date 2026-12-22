@@ -81,7 +81,10 @@ async function page(fichier) {
 async function scriptsExternes() {
   const dir = path.join(WEB, 'js');
   let avant = 0, apres = 0;
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js'))) {
+  // firebase-config.js reste tel quel : les workflows et plusieurs scripts y
+  // lisent projectId avec une expression régulière (guillemets simples).
+  const GARDES = new Set(['firebase-config.js']);
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js') && !GARDES.has(x))) {
     const p = path.join(dir, f);
     const code = fs.readFileSync(p, 'utf8');
     const c = await compacterJs(code, 'js/' + f);
