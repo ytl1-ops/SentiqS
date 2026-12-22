@@ -30540,8 +30540,6 @@ function syntheseRedigee(arts) {
       // dernier et regroupé avec ce qui dépasse : une phrase, pas un inventaire.
       const triees = Object.keys(fam).filter(c => c !== 'categorie').sort((x, y) => fam[y] - fam[x]);
       const nature = triees.slice(0, 3).map(c => lib(c, fam[c]));
-      const resteN = triees.slice(3).reduce((n, c) => n + fam[c], 0) + (fam.categorie || 0);
-      if (resteN) nature.push(lib('categorie', resteN));
       // Le fait mis en avant est d'abord un incident qui compte dans le niveau
       // du pays (compteDansNiveau), puis le plus grave, puis le plus récent.
       const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
@@ -30549,7 +30547,14 @@ function syntheseRedigee(arts) {
       const top = gp.items.slice().sort((x, y) => incident(x) - incident(y) || (rang[x.level] ?? 3) - (rang[y.level] ?? 3) || (y.pubDate || 0) - (x.pubDate || 0))[0];
       const titreTop = top ? String(L(top.title) || '').trim() : '';
       const nom = gp.cy === 'INT' ? (en ? 'International' : 'International') : gp.pays.name;
-      let phrase = nom + ' : ' + _listeEt(nature) + (lieux.length ? (en ? ' (' + lieux.slice(0, 3).join(', ') + ')' : ' (' + lieux.slice(0, 3).join(', ') + ')') : '') + '.';
+      // « Nigeria (74 faits) : surtout 16 attaques armées, 7 opérations… » :
+      // le total, puis ce qui domine ; le reste est dans les Alertes pays.
+      const nb = gp.items.length;
+      const tete = nom + ' (' + nb + (en ? (nb > 1 ? ' items' : ' item') : (nb > 1 ? ' faits' : ' fait')) + ')';
+      const lieuxTxt = lieux.length ? ' (' + lieux.slice(0, 3).join(', ') + ')' : '';
+      let phrase = nature.length
+        ? tete + ' : ' + (nb > nature.reduce((n, t) => n + parseInt(t, 10), 0) ? (en ? 'mainly ' : 'surtout ') : '') + _listeEt(nature) + lieuxTxt + '.'
+        : tete + lieuxTxt + '.';
       if (titreTop && top && NIV[top.level]) phrase += (en ? ' Most serious (' : ' Le plus grave (') + NIV[top.level] + ') : « ' + titreTop + ' ».';
       else if (titreTop) phrase += (en ? ' Main item: « ' : ' À retenir : « ') + titreTop + ' ».';
       return phrase;
