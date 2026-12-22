@@ -1044,8 +1044,24 @@ function regrouper(faits, nomPays) {
  * sûreté (hors-surete.js, demande de YORO du 14/11/2026) sont écartés ICI,
  * pas dans le cumul : une règle corrigée vaut pour tout le mois.
  */
+// La vie interne de l'ONU (succession du secrétaire général, intérim) n'est
+// pas un fait du pays qui la rapporte (22/12/2026 : « ONU : Catherine Pollard
+// désignée SG intérimaire » sortait sous « Politique » de la Côte d'Ivoire,
+// et 25 fois ailleurs). Une décision de l'ONU sur le pays (mandat de la
+// MONUSCO, siège obtenu) reste.
+const ONU_TETE_RE = /^\s*(?:Afrique\s*:\s*)?(?:ONU|UN|Nations[- ]?[Uu]nies|United Nations|(?:UN )?Security Council)\b/;
+const ONU_INTERNE_RE = /secr[ée]taire[- ]g[ée]n[ée]ral|secretary[- ]general|\bSG\b|Guterres|Pollard|succession|successeur|int[ée]rim|caretaker|interim/i;
+const ONU_SUJET_PAYS_RE = /famine|guerre|\bwar\b|conflit|conflict|attaque|attack|crise humanitaire|humanitarian/i;
+function estVieInterneOnu(f, nomPays) {
+  const t = String((f && f.titre) || '');
+  if (!ONU_TETE_RE.test(t) || !ONU_INTERNE_RE.test(t)) return false;
+  // Le pays nommé, ou une guerre, une famine : le fait parle du pays.
+  const sansAccent = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (nomPays && sansAccent(t).includes(sansAccent(nomPays))) return false;
+  return !ONU_SUJET_PAYS_RE.test(t);
+}
 function faitsDuMois(cumul, cy, nomPays) {
-  const liste = (cumul && cumul.pays && cumul.pays[cy]) || [];
+  const liste = ((cumul && cumul.pays && cumul.pays[cy]) || []).filter((f) => !estVieInterneOnu(f, nomPays));
   // Un fait que le classement courant ramène au niveau normal, au sport ou à
   // la culture (reclasser, 27/11/2026) n'est plus un fait du mois.
   return regrouper(liste.filter((f) => !horsSurete.estHorsSurete(f, cy) && !estSortiDuRadar(f)), nomPays)
@@ -1118,7 +1134,7 @@ function faitEnFrancais(f) {
   return !(LANGUES_ETRANGERES.has(l) || l === 'es');
 }
 
-module.exports = { langueTexte, faitEnFrancais, faitsNonTraduits, cheminCumul, cumuler, ecrireCumul, lireCumul, nettoyerTitre, regrouper, faitsDuMois, trier, reattribuer, reclasser, estSortiDuRadar, retirerDoublonsEntrePays };
+module.exports = { estVieInterneOnu, langueTexte, faitEnFrancais, faitsNonTraduits, cheminCumul, cumuler, ecrireCumul, lireCumul, nettoyerTitre, regrouper, faitsDuMois, trier, reattribuer, reclasser, estSortiDuRadar, retirerDoublonsEntrePays };
 
   });
   definir("./redaction-p1", function (module, exports, require, __dirname) {
@@ -1729,7 +1745,9 @@ function pageCouverture(pptx, ctx) {
   s.addText(TITRE_COUVERTURE.join(' '), { x, y: 2.0, w: 12.5 - x, h: 1.0, fontFace: POLICE_TITRE, fontSize: 44, color: VERT, fit: 'shrink' });
   s.addShape('line', { x, y: 3.1, w: 12.5 - x, h: 0, line: { color: VERT, width: 2 } });
   if (ctx.libelle) s.addText(ctx.libelle, { x, y: 3.25, w: 12.5 - x, h: 0.5, fontFace: POLICE, fontSize: 20, bold: true, color: TEXTE, fit: 'shrink' });
-  s.addText(libellePeriode(ctx.jour, ctx.debut) + '  ·  ' + dateLongue(ctx.jour), { x, y: ctx.libelle ? 3.8 : 3.3, w: 12.5 - x, h: 0.4, fontFace: POLICE, fontSize: 14, color: LEGERE });
+  // « Période du 1er au 22 décembre 2026 · 22 décembre 2026 » se lisait comme une
+  // période mal fermée (22/12/2026) : la seconde date est celle de l'édition.
+  s.addText(libellePeriode(ctx.jour, ctx.debut) + '  ·  Édité le ' + dateLongue(ctx.jour), { x, y: ctx.libelle ? 3.8 : 3.3, w: 12.5 - x, h: 0.4, fontFace: POLICE, fontSize: 14, color: LEGERE });
   pied(s, ctx, ctx.numero());
 }
 

@@ -48,3 +48,26 @@ test('le PowerPoint d’un rapport prend les mêmes faits que son PDF', () => {
   assert.match(HTML, /const memeFenetre = type !== 'rapport_complet' && type !== 'flux';/);
   assert.match(HTML, /const redigeePptx = type==='synthese' \? syntheseRedigee\(arts\) : \[\];/);
 });
+
+test('rétrospective, démenti, avis au public et arrestation ne sont pas des faits critiques', () => {
+  assert.strictEqual(niv('Eastern DR Congo: Thirty Years of Ignored Persecution Against Congolese Tutsi. Massacres and drone strikes killed many.', 'CD'), 'mod');
+  assert.strictEqual(niv('Le Burundi rejette les affirmations des rebelles concernant les attaques de drones dans l\'est de la RDC', 'BI'), 'mod');
+  assert.strictEqual(niv('CSA alerts public to ongoing Microsoft server attacks', 'GH'), 'mod');
+  assert.strictEqual(niv('Hawks nab three suspects after KuGompo City man kidnapped for ransom', 'ZA'), 'high');
+  // Gardes : l'attaque elle-même, et l'enlèvement, restent critiques.
+  assert.strictEqual(niv('FRN says it shot down drone from Burundi amid renewed fighting', 'BI'), 'crit');
+  assert.strictEqual(niv('Gunmen kidnap 12 worshippers in Kaduna church attack', 'NG'), 'crit');
+});
+
+const pays = exposer(bac(tranche('const PAYS_DETECT', 'function classify')), '_detecterPaysCoeur');
+test('Heiban et les monts Nuba sont au Soudan, même publiés au Soudan du Sud', () => {
+  assert.strictEqual(pays._detecterPaysCoeur('Nuba Mountains Observatory reports 605 suspected malnutrition-related deaths in Heiban', '', 'SS').cy, 'SD');
+  assert.strictEqual(pays._detecterPaysCoeur('Juba: South Sudan bans airport receptions', '', 'SS').cy, 'SS');
+});
+
+test('la vie interne de l’ONU n’est pas un fait du pays dans la Présentation 1', () => {
+  const F = require('../lib/faits-grsci.js');
+  assert.strictEqual(F.estVieInterneOnu({ titre: 'ONU : Catherine Pollard désignée SG intérimaire après 11 scrutins sans vainqueur' }, 'Côte d\'Ivoire'), true);
+  assert.strictEqual(F.estVieInterneOnu({ titre: 'UN Security Council Extends MONUSCO’s Mandate to December 2027' }, 'RD Congo'), false);
+  assert.strictEqual(F.estVieInterneOnu({ titre: 'UN Secretary-General António Guterres warns: ‘19m face famine in Sudan’' }, 'Soudan'), false);
+});
