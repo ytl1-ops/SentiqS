@@ -261,6 +261,9 @@ const SURVEILLER = {
   homicide: 'identification et mobile des auteurs, répétition dans la même localité, tensions communautaires éventuelles.',
   societe: 'mesures annoncées par les autorités, mobilisations éventuelles, effets sur le personnel local.',
   categorie: 'suites données par les autorités et reprise du sujet par d\'autres médias.',
+  liberation: 'conditions de la libération, sort des autres otages, réaction des groupes armés, consignes des ambassades.',
+  operation: 'bilan communiqué par les autorités, représailles des groupes visés, restrictions de circulation ou couvre-feu.',
+  violence_politique: 'nouvelles violences entre camps, réponse des forces de l\'ordre, calendrier des meetings et des rassemblements.',
 };
 
 // Les mêmes repères en anglais, pour la fiche de synthèse quand l'interface est

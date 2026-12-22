@@ -214,3 +214,9 @@ test('« panic attack » n’est pas une attaque', () => {
   assert.strictEqual(niv('Having a hacking panic attack? Pause and follow these top tips to protect your money', 'ZA'), 'ok');
   assert.strictEqual(niv('Gunmen attack police station in Zamfara, kill two officers'), 'crit');
 });
+
+test('les familles du 22/12 ont leur « À surveiller » en français et en anglais', () => {
+  ['liberation', 'operation', 'violence_politique'].forEach((c) => {
+    assert.ok(Reperes.SURVEILLER[c] && Reperes.SURVEILLER_EN[c] && Reperes.IMPLICATIONS_EN[c], c);
+  });
+});
