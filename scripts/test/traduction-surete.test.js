@@ -95,6 +95,7 @@ test('langue probable d\'un titre court que langueSure laisse sans langue', () =
   // Espagnol : jamais pris pour du français.
   assert.notStrictEqual(langueProbable('Un accidente de tráfico en la carretera Luba-Malabo deja un fallecido'), 'fr');
   // Rien de sûr : aucune langue devinée.
-  assert.strictEqual(langueProbable('Afghanistan: Humanitarian Access Snapshot (November 2026)'), null);
+  assert.strictEqual(langueProbable('Afghanistan: Humanitarian Access Snapshot (November 2026)'), 'en');
+  assert.strictEqual(langueProbable('Sao Tomé-et-Principe'), null);
   assert.strictEqual(langueProbable('قضاء لبنان يطارد 3 وزراء سابقين'), null);
 });

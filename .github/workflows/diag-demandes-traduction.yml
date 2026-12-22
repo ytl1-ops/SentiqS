@@ -1,0 +1,43 @@
+name: Diagnostic demandes de traduction (temporaire)
+# TEMPORAIRE, à retirer (22/12/2026). Lecture seule de traductions_demandes.
+on:
+  push:
+    branches: [claude/anomalies-en]
+    paths: [scripts/diag-demandes-traduction.js, .github/workflows/diag-demandes-traduction.yml, web/js/noyau.js]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/traducteur-local.requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: argos-modeles-${{ runner.os }}-v1-${{ hashFiles('scripts/traducteur-local.py') }}
+          restore-keys: argos-modeles-${{ runner.os }}-v1-
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/sentiqs-tcbig
+          key: tcbig-ct2-int8-v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
+      - run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - run: pip install -r scripts/traducteur-local.requirements.txt
+      - name: Diagnostic
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/diag-demandes-traduction.js
