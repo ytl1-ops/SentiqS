@@ -7752,6 +7752,12 @@ function titreCourtEtranger(a) {
   if (!a || !a.analysis || (a.tr && a.tr[LANG] && a.tr[LANG].t)) return false;
   const t = _trTexteAffichable(a.title);
   if (langueSure(t)) return false;
+  // 22/12/2026 : « Police probe deadly mall shooting » s'imprimait en anglais
+  // dans les Alertes en français. Son résumé avait été traduit, pas son
+  // titre : un titre sans aucun mot outil ni accent français, dont le résumé
+  // a dû être traduit, n'est pas écrit en français. Règle de YORO : jamais
+  // une actu dans une autre langue que celle de l'appli.
+  if (LANG === 'fr' && a.tr && a.tr.fr && a.tr.fr.s && !/\b(?:le|la|les|des|du|de|d|l|un|une|et|en|au|aux|pour|sur|avec|dans|par|à)\b/i.test(t.replace(/[’']/g, ' ')) && !/[àâçéèêëîïôûùüœ]/i.test(t)) return true;
   const lc = langueSure(_trTexteAffichable(a.analysis));
   return !!(lc && lc !== LANG && MOTS_OUTILS_LANGUE[lc] && MOTS_OUTILS_LANGUE[lc].test(t));
 }

@@ -150,3 +150,15 @@ test('« tués dans un accident » en anglais : ÉLEVÉ ; « sœur » imprimée 
   assert.strictEqual(Resume.sansMentionsDeFlux('Des civils ont été tués. Le gouvernement condamne la frappe de drones est apparu en premier sur Radio Tamazuj.'), 'Des civils ont été tués.');
   assert.strictEqual(Resume.sansMentionsDeFlux('La famine menace trois comtés, avec The post IP met en garde contre la famine est apparu en …'), 'La famine menace trois comtés, avec …');
 });
+
+test('un titre resté en anglais dont seul le résumé a été traduit ne s’imprime pas en français', () => {
+  const src = 'var LANG = "fr"; var _trTexteAffichable = t => t; var langueSure = () => null;\n'
+    + tranche('const MOTS_OUTILS_LANGUE', 'function actuLisible');
+  const { titreCourtEtranger } = exposer(bac(src), 'titreCourtEtranger');
+  const tr = { fr: { s: 'Le motif de la fusillade est inconnu à ce stade.' } };
+  assert.strictEqual(titreCourtEtranger({ title: 'Police probe deadly mall shooting', analysis: 'The motive is unknown.', tr }), true);
+  // Gardes : un titre français, ou traduit, reste affiché.
+  assert.strictEqual(titreCourtEtranger({ title: 'Abidjan : fusillade dans un centre commercial', analysis: 'x', tr }), false);
+  assert.strictEqual(titreCourtEtranger({ title: 'Police probe deadly mall shooting', analysis: 'x', tr: { fr: { t: 'La police enquête', s: 'x' } } }), false);
+  assert.strictEqual(titreCourtEtranger({ title: 'Kinshasa : accalmie à Sange', analysis: 'x', tr }), false);
+});
