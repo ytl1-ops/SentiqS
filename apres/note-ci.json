@@ -1,0 +1,154 @@
+{
+ "risques": [
+  {
+   "cle": "politique",
+   "nom": "Climat politique",
+   "scenario": "Tensions autour des échéances et décisions politiques",
+   "probabilite": "Élevée",
+   "impact": "Moyen",
+   "score": 6,
+   "effets": "Climat politique à suivre : tensions possibles autour des échéances et des décisions institutionnelles. Adapter la veille et les déplacements aux dates sensibles.",
+   "n": 7,
+   "nConfirmes": 2,
+   "soutenu": false,
+   "exemple": "Fêtes de fin d’année : Le ministre menace les conducteurs indisciplinés de sanctions fermes (16/12)"
+  },
+  {
+   "cle": "manifestation",
+   "nom": "Manifestations et grèves",
+   "scenario": "Mobilisations, grèves ou troubles à l'ordre public",
+   "probabilite": "Élevée",
+   "impact": "Moyen",
+   "score": 6,
+   "effets": "Perturbations possibles de l'activité et de la circulation : éviter les rassemblements, prévoir des horaires décalés ou le travail à distance, informer les personnels.",
+   "n": 6,
+   "nConfirmes": 0,
+   "soutenu": false,
+   "exemple": "Collectivités : La Coalition Plus arrête la grève et espère des mesures lors du discours de fin d'année (16/12)"
+  },
+  {
+   "cle": "accident",
+   "nom": "Accidents et incendies",
+   "scenario": "Accidents graves, incendies ou explosions",
+   "probabilite": "Moyenne",
+   "impact": "Moyen",
+   "score": 4,
+   "effets": "Risque accidentel ou technique : rappeler les consignes de sécurité routière et incendie, vérifier l'exposition des sites et des prestataires.",
+   "n": 2,
+   "nConfirmes": 0,
+   "soutenu": false,
+   "exemple": "Touba : Un camion de transport de marchandises fait une sortie de route et tue un couple dans le village de Fouenan (16/12)"
+  },
+  {
+   "cle": "trafic",
+   "nom": "Trafics et criminalité organisée",
+   "scenario": "Trafics (drogue, médicaments, contrefaçons) et criminalité organisée",
+   "probabilite": "Moyenne",
+   "impact": "Moyen",
+   "score": 4,
+   "effets": "Trafics et criminalité organisée : pas de menace directe sur les personnes à ce stade ; vigilance sur les prestataires, les approvisionnements et les zones de deal ou de stockage signalées.",
+   "n": 1,
+   "nConfirmes": 0,
+   "soutenu": false,
+   "exemple": "Vavoua : Trafic de tramadol, exploitation des mineurs et soupçon de corruption, l’alerte est donnée (17/12)"
+  },
+  {
+   "cle": "criminalite",
+   "nom": "Criminalité",
+   "scenario": "Braquages, vols et criminalité visant les personnes et les biens",
+   "probabilite": "Moyenne",
+   "impact": "Moyen",
+   "score": 4,
+   "effets": "Criminalité de droit commun : vigilance sur les trajets et les arrêts, sécurisation des sites, des véhicules et des transferts de fonds.",
+   "n": 1,
+   "nConfirmes": 0,
+   "soutenu": true,
+   "exemple": "Man : Interpellés après le braquage d’un policier à Zouan Hounien, les présumés auteurs parlent (12/12)"
+  },
+  {
+   "cle": "naturel",
+   "nom": "Risques naturels et sanitaires",
+   "scenario": "Inondations, épidémies ou crise sanitaire",
+   "probabilite": "Moyenne",
+   "impact": "Moyen",
+   "score": 4,
+   "effets": "Risque naturel ou sanitaire : anticiper les perturbations logistiques et les mesures de protection des personnels (vaccination, consignes d'hygiène, déplacements).",
+   "n": 1,
+   "nConfirmes": 0,
+   "soutenu": false,
+   "exemple": "Lorsqu’une alerte épidémique franchit une frontière, qui peut agir ? (12/12)"
+  }
+ ],
+ "etat": [
+  {
+   "statut": "Confirmé",
+   "fait": "Côte d'Ivoire: quelles conséquences pour le PDCI après l'annulation de l'élection de Tidjane Thiam?",
+   "lieu": "Côte d'Ivoire",
+   "date": "18/12",
+   "sources": "source officielle"
+  },
+  {
+   "statut": "Confirmé",
+   "fait": "Côte d’Ivoire-AIP/Orpaillage illégal : 891 sites déguerpis et 1 468 ressortissants étrangers incarcérés depuis le début des opérations (Conseil national de sécurité)",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": "source officielle"
+  },
+  {
+   "statut": "Confirmé",
+   "fait": "Côte d’Ivoire: la justice annule l’élection de Tidjane Thiam à la tête du parti d’opposition PDCI-RDA",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": "source officielle"
+  },
+  {
+   "statut": "Confirmé",
+   "fait": "Côte d'Ivoire : 891 sites d'orpaillage illégal évacués, 1 468 étrangers bientôt expulsés",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": "source officielle"
+  },
+  {
+   "statut": "Probable",
+   "fait": "Vavoua : Trafic de tramadol, exploitation des mineurs et soupçon de corruption, l’alerte est donnée",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": ""
+  },
+  {
+   "statut": "Probable",
+   "fait": "Collectivités : La Coalition Plus arrête la grève et espère des mesures lors du discours de fin d'année",
+   "lieu": "Côte d'Ivoire",
+   "date": "16/12",
+   "sources": ""
+  },
+  {
+   "statut": "Probable",
+   "fait": "Grève dans les mairies : Le maire d'Adjamé rappelle la loi et fixe la reprise au jeudi 17 décembre",
+   "lieu": "Côte d'Ivoire",
+   "date": "16/12",
+   "sources": ""
+  },
+  {
+   "statut": "Non confirmé",
+   "fait": "Côte d’Ivoire : menacée de grève par ses livreurs, Glovo répond aux accusations du syndicat",
+   "lieu": "Côte d'Ivoire",
+   "date": "16/12",
+   "sources": ""
+  },
+  {
+   "statut": "Non confirmé",
+   "fait": "Côte d’Ivoire : 7 220 agents mobilisés pour la sécurité des fêtes dès ce vendredi",
+   "lieu": "Côte d'Ivoire",
+   "date": "18/12",
+   "sources": ""
+  },
+  {
+   "statut": "Non confirmé",
+   "fait": "Côte d’Ivoire : l’indice général de sécurité en baisse de 19 %, 7 220 soldats mobilisés pour les fêtes",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": ""
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "risques": [
+  {
+   "cle": "politique",
+   "nom": "Climat politique",
+   "scenario": "Tensions autour des échéances et décisions politiques",
+   "probabilite": "Élevée",
+   "impact": "Moyen",
+   "score": 6,
+   "effets": "Climat politique à suivre : tensions possibles autour des échéances et des décisions institutionnelles. Adapter la veille et les déplacements aux dates sensibles.",
+   "n": 11,
+   "nConfirmes": 2,
+   "soutenu": false,
+   "exemple": "Fêtes de fin d’année : Le ministre menace les conducteurs indisciplinés de sanctions fermes (16/12)"
+  },
+  {
+   "cle": "manifestation",
+   "nom": "Manifestations et grèves",
+   "scenario": "Mobilisations, grèves ou troubles à l'ordre public",
+   "probabilite": "Élevée",
+   "impact": "Moyen",
+   "score": 6,
+   "effets": "Perturbations possibles de l'activité et de la circulation : éviter les rassemblements, prévoir des horaires décalés ou le travail à distance, informer les personnels.",
+   "n": 6,
+   "nConfirmes": 0,
+   "soutenu": false,
+   "exemple": "Collectivités : La Coalition Plus arrête la grève et espère des mesures lors du discours de fin d'année (16/12)"
+  },
+  {
+   "cle": "attaque",
+   "nom": "Attaques armées et terrorisme",
+   "scenario": "Nouvelles attaques armées sur les axes et localités de la zone",
+   "probabilite": "Moyenne",
+   "impact": "Fort",
+   "score": 6,
+   "effets": "Menace armée sur les axes et localités de la zone : réévaluer les déplacements terrestres (horaires, convois, itinéraires de repli) et les consignes des sites et des personnels présents à proximité.",
+   "n": 1,
+   "nConfirmes": 0,
+   "soutenu": true,
+   "exemple": "Tensions au RHDP dans le Gôh : Yssouf Diabaté attaque, la réaction d’Abel Djohoré (16/12)"
+  },
+  {
+   "cle": "naturel",
+   "nom": "Risques naturels et sanitaires",
+   "scenario": "Inondations, épidémies ou crise sanitaire",
+   "probabilite": "Moyenne",
+   "impact": "Moyen",
+   "score": 4,
+   "effets": "Risque naturel ou sanitaire : anticiper les perturbations logistiques et les mesures de protection des personnels (vaccination, consignes d'hygiène, déplacements).",
+   "n": 2,
+   "nConfirmes": 0,
+   "soutenu": false,
+   "exemple": "« 15 bébés morts en 4 mois à Biantouo 2 » : Le ministère de la Santé dément la rumeur (12/12)"
+  },
+  {
+   "cle": "criminalite",
+   "nom": "Criminalité",
+   "scenario": "Braquages, vols et criminalité visant les personnes et les biens",
+   "probabilite": "Moyenne",
+   "impact": "Moyen",
+   "score": 4,
+   "effets": "Criminalité de droit commun : vigilance sur les trajets et les arrêts, sécurisation des sites, des véhicules et des transferts de fonds.",
+   "n": 2,
+   "nConfirmes": 0,
+   "soutenu": true,
+   "exemple": "Vavoua : Trafic de tramadol, exploitation des mineurs et soupçon de corruption, l’alerte est donnée (17/12)"
+  },
+  {
+   "cle": "homicide",
+   "nom": "Violences criminelles",
+   "scenario": "Violences meurtrières localisées",
+   "probabilite": "Moyenne",
+   "impact": "Moyen",
+   "score": 4,
+   "effets": "Violence criminelle ou interpersonnelle, localisée : rien n'indique à ce stade une menace dirigée contre les entreprises ou les expatriés. Rappeler la vigilance aux personnels de la zone.",
+   "n": 1,
+   "nConfirmes": 0,
+   "soutenu": false,
+   "exemple": "Touba : Un camion de transport de marchandises fait une sortie de route et tue un couple dans le village de Fouenan (16/12)"
+  },
+  {
+   "cle": "accident",
+   "nom": "Accidents et incendies",
+   "scenario": "Accidents graves, incendies ou explosions",
+   "probabilite": "Moyenne",
+   "impact": "Moyen",
+   "score": 4,
+   "effets": "Risque accidentel ou technique : rappeler les consignes de sécurité routière et incendie, vérifier l'exposition des sites et des prestataires.",
+   "n": 1,
+   "nConfirmes": 0,
+   "soutenu": false,
+   "exemple": "Côte d’Ivoire-AIP/Incendie du grand marché d’Oumé : trois sites aménagés pour le recasement des commerçants sinistrés (15/12)"
+  }
+ ],
+ "etat": [
+  {
+   "statut": "Confirmé",
+   "fait": "Côte d'Ivoire: quelles conséquences pour le PDCI après l'annulation de l'élection de Tidjane Thiam?",
+   "lieu": "Côte d'Ivoire",
+   "date": "18/12",
+   "sources": ""
+  },
+  {
+   "statut": "Confirmé",
+   "fait": "Côte d’Ivoire-AIP/Orpaillage illégal : 891 sites déguerpis et 1 468 ressortissants étrangers incarcérés depuis le début des opérations (Conseil national de sécurité)",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": ""
+  },
+  {
+   "statut": "Confirmé",
+   "fait": "Côte d’Ivoire: la justice annule l’élection de Tidjane Thiam à la tête du parti d’opposition PDCI-RDA",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": ""
+  },
+  {
+   "statut": "Confirmé",
+   "fait": "Côte d'Ivoire : 891 sites d'orpaillage illégal évacués, 1 468 étrangers bientôt expulsés",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": ""
+  },
+  {
+   "statut": "Probable",
+   "fait": "Touba : Un camion de transport de marchandises fait une sortie de route et tue un couple dans le village de Fouenan",
+   "lieu": "Côte d'Ivoire",
+   "date": "16/12",
+   "sources": ""
+  },
+  {
+   "statut": "Probable",
+   "fait": "Tensions au RHDP dans le Gôh : Yssouf Diabaté attaque, la réaction d’Abel Djohoré",
+   "lieu": "Côte d'Ivoire",
+   "date": "16/12",
+   "sources": ""
+  },
+  {
+   "statut": "Probable",
+   "fait": "« 15 bébés morts en 4 mois à Biantouo 2 » : Le ministère de la Santé dément la rumeur",
+   "lieu": "Côte d'Ivoire",
+   "date": "12/12",
+   "sources": ""
+  },
+  {
+   "statut": "Non confirmé",
+   "fait": "Côte d’Ivoire : menacée de grève par ses livreurs, Glovo répond aux accusations du syndicat",
+   "lieu": "Côte d'Ivoire",
+   "date": "16/12",
+   "sources": ""
+  },
+  {
+   "statut": "Non confirmé",
+   "fait": "Côte d’Ivoire : 7 220 agents mobilisés pour la sécurité des fêtes dès ce vendredi",
+   "lieu": "Côte d'Ivoire",
+   "date": "18/12",
+   "sources": ""
+  },
+  {
+   "statut": "Non confirmé",
+   "fait": "Côte d’Ivoire : l’indice général de sécurité en baisse de 19 %, 7 220 soldats mobilisés pour les fêtes",
+   "lieu": "Côte d'Ivoire",
+   "date": "17/12",
+   "sources": ""
+  }
+ ]
+}
