@@ -9706,6 +9706,10 @@ const EXPRESSIONS_NON_SECURITAIRES = [
   'siege social','siege de l\'entreprise','siege de l entreprise','siege regional','siege institutionnel','institutional siege',
   'explosion des prix','explosion demographique','explosion de couleurs','explosion de joie',
   'explosion de talent','explosion des cas',
+  // 22/12/2026 (Synthèse rédigée) : « Having a hacking panic attack? … tips
+  // to protect your money » sortait CRITIQUE et « fait le plus grave » de
+  // l'Afrique du Sud.
+  'panic attack','heart attack','anxiety attack','asthma attack','attaque de panique',
   'crise de nerfs','crise cardiaque','crise d\'angoisse','crise d angoisse',
   "crise d'epilepsie",'crise d epilepsie','crise epileptique',"crise d'asthme",'crise d asthme',
   'crise de paludisme','crise de palu','crise de panique','crise de foie','crise de fievre',
@@ -30532,8 +30536,17 @@ function syntheseRedigee(arts) {
         const c = _familleSynthese(a); fam[c] = (fam[c] || 0) + 1; famTot[c] = (famTot[c] || 0) + (a.level === 'crit' ? 3 : a.level === 'high' ? 2 : 1);
         const l = _lieuLu(a); if (l && lieux.indexOf(l) === -1) lieux.push(l);
       });
-      const nature = Object.keys(fam).sort((x, y) => fam[y] - fam[x] || (x === 'categorie') - (y === 'categorie')).map(c => lib(c, fam[c]));
-      const top = gp.items.slice().sort((x, y) => (rang[x.level] ?? 3) - (rang[y.level] ?? 3) || (y.pubDate || 0) - (x.pubDate || 0))[0];
+      // Les trois natures les plus nombreuses, « autres faits » toujours en
+      // dernier et regroupé avec ce qui dépasse : une phrase, pas un inventaire.
+      const triees = Object.keys(fam).filter(c => c !== 'categorie').sort((x, y) => fam[y] - fam[x]);
+      const nature = triees.slice(0, 3).map(c => lib(c, fam[c]));
+      const resteN = triees.slice(3).reduce((n, c) => n + fam[c], 0) + (fam.categorie || 0);
+      if (resteN) nature.push(lib('categorie', resteN));
+      // Le fait mis en avant est d'abord un incident qui compte dans le niveau
+      // du pays (compteDansNiveau), puis le plus grave, puis le plus récent.
+      const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+      const incident = a => { try { const tr = a.tr && a.tr.fr; return R && R.compteDansNiveau({ titre: a.title, titreFr: tr && tr.t, cat: a.cat }) ? 0 : 1; } catch (_) { return 1; } };
+      const top = gp.items.slice().sort((x, y) => incident(x) - incident(y) || (rang[x.level] ?? 3) - (rang[y.level] ?? 3) || (y.pubDate || 0) - (x.pubDate || 0))[0];
       const titreTop = top ? String(L(top.title) || '').trim() : '';
       const nom = gp.cy === 'INT' ? (en ? 'International' : 'International') : gp.pays.name;
       let phrase = nom + ' : ' + _listeEt(nature) + (lieux.length ? (en ? ' (' + lieux.slice(0, 3).join(', ') + ')' : ' (' + lieux.slice(0, 3).join(', ') + ')') : '') + '.';

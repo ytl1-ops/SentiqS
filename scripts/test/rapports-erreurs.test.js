@@ -209,3 +209,8 @@ test('traduction : une traduction française de l’ancien moteur reste affiché
   // Ce qui manquait passe avant les retraductions.
   assert.ok(vus.indexOf('fr:' + arts[1].title) < vus.indexOf('fr:' + arts[0].title));
 });
+
+test('« panic attack » n’est pas une attaque', () => {
+  assert.strictEqual(niv('Having a hacking panic attack? Pause and follow these top tips to protect your money', 'ZA'), 'ok');
+  assert.strictEqual(niv('Gunmen attack police station in Zamfara, kill two officers'), 'crit');
+});
