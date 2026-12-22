@@ -29734,7 +29734,15 @@ function getExportAgenda() {
   const detectesExp = (typeof ALL !== 'undefined' ? ALL : [])
     .filter(a => a._estAgenda && estAgendaRecent(a))
     .map(a => articleVersAgenda(a));
-  return [...AGENDA, ...detectesExp].filter(e => {
+  // 22/12/2026 (banc des rapports) : l'Agenda exporté imprimait « 83
+  // événements en cours ou à venir » dont le sommet de la CEDEAO du 2 juillet
+  // en « URGENT » et la présidentielle zambienne du 13 août « PLANIFIÉE » : il
+  // lisait les statuts figés de la saisie. Il passe désormais par la même
+  // mise à jour que l'écran (agendaAJour : la date fait le statut), ne garde
+  // que ce qui est en cours ou à venir, et suit l'ordre de l'écran.
+  const aJour = (typeof agendaAJour === 'function') ? agendaAJour([...AGENDA, ...detectesExp]) : [...AGENDA, ...detectesExp];
+  const triee = (typeof trierAgenda === 'function') ? trierAgenda(aJour) : aJour;
+  return triee.filter(e => e && e.status !== 'acheve').filter(e => {
     // 12/12/2026 : le Rapport complet en anglais imprimait 35 fois « French
     // text — not translated, see the source » en guise de titre d'agenda.
     // Dans un document, un événement dont le titre n'est pas lisible dans la

@@ -90,3 +90,10 @@ test('« kill » au présent est un mot de gravité, sauf pour un projet de loi'
   assert.strictEqual(niv('Bandits kill five in Zamfara'), 'crit');
   assert.notStrictEqual(niv('Senate moves to kill controversial bill'), 'crit');
 });
+
+test('l’Agenda exporté suit les statuts de l’écran et ne garde que ce qui vient', () => {
+  const i = HTML.indexOf('function getExportAgenda() {');
+  const src = HTML.slice(i, HTML.indexOf('\n}\n', i));
+  assert.match(src, /agendaAJour\(\[\.\.\.AGENDA, \.\.\.detectesExp\]\)/);
+  assert.match(src, /e\.status !== 'acheve'/);
+});

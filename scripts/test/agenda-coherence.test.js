@@ -82,8 +82,10 @@ test('le module Agenda lit la même liste que Louis, agent compris', () => {
   const rendu = tranche('async function renderAgenda() {', 'function ligneAgendaHtml(');
   assert.match(rendu, /await agendaComplet\(\)/);
   assert.match(tranche('async function agendaComplet() {', 'function agendaAJour('), /agendaAgent\(\)/);
-  // Les exports ne passent pas par agendaAJour : ils restent tels quels.
-  assert.doesNotMatch(tranche('function getExportAgenda() {', 'function getExportSources()'), /agendaAJour/);
+  // Depuis le 22/12/2026, à la demande de YORO (« trop d'erreurs dans les
+  // rapports ») : l'export passe aussi par agendaAJour, sinon il imprimait le
+  // sommet CEDEAO de juillet en « URGENT » en décembre.
+  assert.match(tranche('function getExportAgenda() {', 'function getExportSources()'), /agendaAJour/);
 });
 
 test('un événement à venir n’affiche pas « −1H »', () => {
