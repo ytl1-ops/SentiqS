@@ -111,3 +111,32 @@ test('une mesure de sécurité routière n’est pas du « climat politique »',
   // Garde : une décision du ministre sur les élections reste politique.
   assert.strictEqual(Reperes.enjeuxSurete({ titre: 'Le ministre annonce le calendrier des élections municipales', cat: 'politique' }).cle, 'politique');
 });
+
+test('le nom du Conseil de sécurité de l’ONU ne fait pas un fait de sûreté', () => {
+  // Repris sous 18 pays dans le Rapport complet du 22/12/2026, MODÉRÉ et même ÉLEVÉ en anglais.
+  assert.strictEqual(niv('ONU : le Conseil de sécurité recommande Catherine Pollard pour un intérim de deux mois', 'SN'), 'ok');
+  assert.strictEqual(niv('UN security council recommends Catherine Pollard for caretaker secretary-general following a deadlock', 'KE'), 'ok');
+  // Gardes : ce que le Conseil condamne garde ses mots ; le conseil national de sécurité d'un pays reste un signal.
+  assert.strictEqual(niv('UN Security Council condemns attack that killed 20 soldiers in Mali', 'ML'), 'crit');
+  assert.strictEqual(niv('Conseil de sécurité : le Tchad met en garde le Soudan et invoque son droit à la légitime défense', 'TD'), 'mod');
+  assert.strictEqual(niv('Le Conseil national de sécurité se réunit après l’attaque de Djibo', 'BF'), 'crit');
+});
+
+test('un compte rendu au passé avec un jour nommé n’est pas un rendez-vous à venir', () => {
+  const C = require('../../web/js/calendrier-foules.js');
+  const lundi = Date.UTC(2026, 11, 21, 12); // lundi 21/12/2026
+  // Imprimés « PLANIFIÉ » au samedi ou au dimanche suivants dans l'Agenda exporté du 22/12/2026.
+  assert.strictEqual(C.annonceAgenda('Vance calls out hecklers as he’s booed at conservative conference', 'US Vice-President JD Vance was booed and heckled repeatedly during remarks he made at a conservative conference in Arizona on Saturday.', lundi, 'gouvernemental'), null);
+  assert.strictEqual(C.annonceAgenda('Tigresses show their claws in derby triumph', 'Tigresses delivered a ruthless display of attacking brilliance to crush city rivals Thunder Queens 52-39 in a Blantyre derby on Sunday.', lundi, 'sportif'), null);
+  assert.strictEqual(C.annonceAgenda('Tindouf : les milices du Polisario dispersent par la force une manifestation', 'Ce week-end, des éléments du Front Polisario ont dispersé par la force un rassemblement d’habitants des camps de Tindouf devant un point de passage.', lundi, 'manifestation'), null);
+  // Gardes : une annonce garde son jour.
+  const d = C.annonceAgenda('Concert de Meiway ce samedi au Palais de la culture', 'Le chanteur se produira ce samedi à Abidjan.', lundi, 'concert');
+  assert.ok(d && new Date(d.debutMs).getUTCDate() === 26);
+  const m = C.annonceAgenda('Lagos: residents to protest on Saturday over power cuts', 'Residents will gather on Saturday at the council secretariat.', lundi, 'manifestation');
+  assert.ok(m && new Date(m.debutMs).getUTCDate() === 26);
+});
+
+test('la mention de pied coupée après « … » sort de la description', () => {
+  assert.strictEqual(Resume.sansMentionsDeFlux('Le spectacle pourrait être annulé... The post Boss LAJ’s January 6 Concert in Limbo...'), 'Le spectacle pourrait être annulé …');
+  assert.ok(/descAgendaDoc\(e\)/.test(HTML) && !/L\(e\.desc, true\)/.test(HTML));
+});

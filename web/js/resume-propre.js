@@ -28,6 +28,9 @@
     return String(t || '')
       // Mention coupée par le flux avant « appeared first » : après « […] ».
       .replace(/\s*\[(…|\.\.\.)\]\s*(The post|L[’']article)\b[\s\S]*$/i, ' …')
+      // Même mention coupée après « … » sans crochets (« … The post Boss LAJ’s
+      // January 6 Concert in Limbo… », Agenda exporté du 22/12/2026).
+      .replace(/\s*(?:\.{3}|…)\s*(The post|L[’']article)\s[\s\S]*$/i, ' …')
       .replace(/\s*The post\b[\s\S]*?\bappeared first on\b[^.]*\.?/gi, ' ')
       // WordPress en français : « L'article <titre> est apparu en premier sur <site>. »
       // Le négatif « (?!L'article) » garde un « L'article 7 de la Constitution »

@@ -9647,7 +9647,11 @@ const CK_SEC  = ['securite','securitaire','arme','armee','militaire','terrorisme
   'djihadistes','jihadistes','militaires','soldats','soldat','policier','policiers','gendarmes','insurges','assaillants',
   'rebelles','hommes armes','individus armes',
   'seguranca','seguridad','militares','militar','policia','forcas armadas','fuerzas armadas','insurgentes',
-  'terroristas','jihadistas','rebeldes','homens armados','hombres armados','grupo armado','grupos armados'];
+  'terroristas','jihadistas','rebeldes','homens armados','hombres armados','grupo armado','grupos armados',
+  // « Le Tchad met en garde le Soudan et invoque son droit à la légitime
+  // défense » ne tenait au niveau modéré que par le mot « sécurité » du
+  // Conseil de sécurité, qui ne compte plus (audit du 22/12/2026).
+  'legitime defense','self-defence','self-defense'];
 const CK_HUM  = ['alimentaire','humanitaire','famine','soudure','refugie','deplace','deplacement','ocha','fao','malnutrition','aide humanitaire','cholera','ebola','epidemie','urgence','crise alimentaire'];
 const CK_POL  = ['election','president','gouvernement','parlement','constitution','loi','diplomatique','sommet','junte','transition','coup','veto','sanctions','greve','manifestation'];
 const CK_ECO  = ['economie','marche','prix','croissance','investissement','entreprise','commerce','port','export','inflation','bceao','monnaie',
@@ -9851,6 +9855,14 @@ function neutraliserExpressions(t) {
   // « mort » (audit du 12/12/2026).
   out = out.replace(/\b(menaces?)\s+de\s+mort\b/g, ' $1 ').replace(/\bdeath\s+threats?\b/g, ' menace ');
   for (const motif of SENS_ADMINISTRATIFS) out = out.replace(motif, ' ');
+  // « ONU : le Conseil de sécurité recommande Catherine Pollard pour un
+  // intérim » sortait MODÉRÉ, et ÉLEVÉ en anglais, sur le seul mot
+  // « sécurité » du nom de l'institution, repris sous 18 pays (audit des
+  // rapports du 22/12/2026). Le nom de l'organe ne dit rien du fait : ce
+  // que le Conseil condamne ou constate garde ses propres mots. Le conseil
+  // national de sécurité d'un pays n'est pas touché.
+  out = out.replace(/\b(?:un |u n |united nations )?security council\b/g, ' onu ')
+    .replace(/\bconseil de securite(?! national)\b/g, ' onu ');
   out = neutraliserAttaqueVerbale(out);
   // « Enlèvement des stocks de cacao », « rapt de bétail », « prendre en
   // otage les usagers » : un mot de rapt au sens marchand ou figuré n'est pas
@@ -20070,7 +20082,7 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
     '<div class="ev-dt"><div class="ev-d">' + e.day + '</div><div class="ev-m">' + e.month + '</div>' + (e.hour ? '<div class="ev-h" style="font-size:var(--fs-micro);color:var(--lg);font-weight:600;margin-top:2px;">' + e.hour + '</div>' : '') + '</div>' +
     '<div class="ev-bd">' +
       '<div class="ev-tp"><div class="ev-tt"><span id="' + ttId + '"' + (artAg ? ' onclick="showDet(\'' + e.id + '\')" role="button" tabindex="0" title="' + (LANG === 'en' ? 'Open the news' : 'Ouvrir l\'actu') + '" style="cursor:pointer"' : '') + '>' + escHtml(e._calendrier ? e.title : L(e.title)) + '</span>' + typBadge + freshTag + autoTag + calTag + '</div><span class="ev-bg ' + sl[0] + '"' + (e.status ? attrFiltre('agstatut:' + e.status, (LANG === 'en' ? 'Show events with this status' : 'Voir les événements de ce statut')) : '') + '>' + sl[1] + '</span></div>' +
-      '<div class="ev-dc" id="' + dcId + '">' + escHtml(e._calendrier ? e.desc : L(e.desc)) + '</div>' +
+      '<div class="ev-dc" id="' + dcId + '">' + escHtml(e._calendrier ? e.desc : descAgendaDoc(e, false)) + '</div>' +
       '<div class="ev-mt">' +
         '<span class="ev-cy"' + (resolveAgendaCy(e.cy) ? ' style="cursor:pointer" onclick="ouvrirVuePays(\'' + resolveAgendaCy(e.cy) + '\')"' : '') + ' role="button" tabindex="0"><i class="ti ti-map-pin" style="font-size:var(--fs-micro)"></i>' + e.cy + '</span>' +
         '<span class="ev-ip ' + IC[e.impact] + '">Impact ' + e.impact + '</span>' +
@@ -20095,12 +20107,20 @@ function _enregistrerEvenementPartage(e, cle) {
   _EVENEMENTS_PARTAGE.set(k, e);
   return k;
 }
+// descAgendaDoc(e) : description d'une ligne d'agenda, traduite, sans la
+// mention de pied ajoutée par le flux (« The post … », « L'article … est
+// apparu en premier sur … ») imprimée dans l'Agenda exporté le 22/12/2026.
+function descAgendaDoc(e, strict) {
+  const t = L(e.desc, strict !== false);
+  if (!t || typeof SentiqResume === 'undefined' || !SentiqResume.sansMentionsDeFlux) return t;
+  return SentiqResume.sansMentionsDeFlux(t);
+}
 function texteEvenementAgenda(e) {
   const en = LANG === 'en';
   const lignes = [nomMarqueActuelle() + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté'),
     '📅 ' + e.day + ' ' + e.month + (e.year ? ' ' + e.year : '') + (e.hour && e.hour !== '00:00' ? ' · ' + e.hour : '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : ''),
     '', _texteImage(e.title)];
-  const desc = e._calendrier ? e.desc : L(e.desc);
+  const desc = e._calendrier ? e.desc : descAgendaDoc(e, false);
   if (desc && !/^(Traduction en cours|Translating)/i.test(desc)) lignes.push('', desc);
   if (e.impact) lignes.push('', (en ? 'Impact: ' : 'Impact : ') + String(e.impact).toUpperCase());
   const reco = e.reco ? L(e.reco) : '';
@@ -31642,7 +31662,7 @@ async function exportExcel(type){
       const SL={'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
       const agendaX=getExportAgenda();
       await preTraduireRapport(agendaX.flatMap(e=>[e.title,e.desc,e.reco]));
-      const rows2=agendaX.map(e=>[e.day+' '+e.month, SL[e.status]||e.status, L(e.title), L(e.desc, true)||'', e.cy, e.impact.toUpperCase(), L(e.reco, true)||'']);
+      const rows2=agendaX.map(e=>[e.day+' '+e.month, SL[e.status]||e.status, L(e.title), descAgendaDoc(e)||'', e.cy, e.impact.toUpperCase(), L(e.reco, true)||'']);
       const ws2=XLSX.utils.aoa_to_sheet([header2,...rows2]);
       ws2['!cols']=[{wch:8},{wch:14},{wch:40},{wch:65},{wch:20},{wch:9},{wch:55}];
       XLSX.utils.book_append_sheet(wb, ws2, 'Agenda sûreté');
@@ -33304,7 +33324,7 @@ async function exportPDF(type) {
       agenda.forEach(e=>{
         b.sub((e.day||'')+' '+(e.month||'')+'  —  '+(SL[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
         b.para(L(e.title)||'', {bold:true, size:10.5});
-        if (e.desc && L(e.desc, true)) b.para(L(e.desc, true), {size:9});
+        if (e.desc && descAgendaDoc(e)) b.para(descAgendaDoc(e), {size:9});
         if (e.reco && L(e.reco, true)) b.para('Recommandation : '+L(e.reco, true), {size:8.5, color:rgb(0.42,0.46,0.5)});
         b.y -= 4;
       });
@@ -33474,7 +33494,7 @@ async function exportPDF(type) {
       agendaC.forEach(e=>{
         b.sub((e.day||'')+' '+(e.month||'')+'  —  '+(SLC[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
         b.para(L(e.title)||'', {bold:true, size:10.5});
-        if (e.desc && L(e.desc, true)) b.para(L(e.desc, true), {size:9});
+        if (e.desc && descAgendaDoc(e)) b.para(descAgendaDoc(e), {size:9});
         if (e.reco && L(e.reco, true)) b.para('Recommandation : '+L(e.reco, true), {size:8.5, color:rgb(0.42,0.46,0.5)});
         b.y -= 4;
       });
@@ -34475,7 +34495,7 @@ async function exportWord(type){
             new TextRun({text:L(e.title),bold:true,size:22,color:'0B1A27'}),
           ],spacing:{before:100,after:40}
         }));
-        children.push(para(L(e.desc, true)||''));
+        children.push(para(descAgendaDoc(e)||''));
         if(e.reco && L(e.reco, true)) children.push(new Paragraph({
           children:[new TextRun({text:'▶ '+(L(e.reco, true)||''),size:20,italic:true,color:'1B5FA8'})],
           spacing:{after:80}
