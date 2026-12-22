@@ -30553,10 +30553,11 @@ function syntheseRedigee(arts) {
       const tete = nom + ' (' + nb + (en ? (nb > 1 ? ' items' : ' item') : (nb > 1 ? ' faits' : ' fait')) + ')';
       const lieuxTxt = lieux.length ? ' (' + lieux.slice(0, 3).join(', ') + ')' : '';
       let phrase = nature.length
-        ? tete + ' : ' + (nb > nature.reduce((n, t) => n + parseInt(t, 10), 0) ? (en ? 'mainly ' : 'surtout ') : '') + _listeEt(nature) + lieuxTxt + '.'
+        ? tete + (en ? ': ' : ' : ') + (nb > nature.reduce((n, t) => n + parseInt(t, 10), 0) ? (en ? 'mainly ' : 'surtout ') : '') + _listeEt(nature) + lieuxTxt + '.'
         : tete + lieuxTxt + '.';
-      if (titreTop && top && NIV[top.level]) phrase += (en ? ' Most serious (' : ' Le plus grave (') + NIV[top.level] + ') : « ' + titreTop + ' ».';
-      else if (titreTop) phrase += (en ? ' Main item: « ' : ' À retenir : « ') + titreTop + ' ».';
+      const cite = t => en ? '"' + t + '"' : '« ' + t + ' »';
+      if (titreTop && top && NIV[top.level]) phrase += (en ? ' Most serious (' + NIV[top.level] + '): ' : ' Le plus grave (' + NIV[top.level] + ') : ') + cite(titreTop) + '.';
+      else if (titreTop) phrase += (en ? ' Main item: ' : ' À retenir : ') + cite(titreTop) + '.';
       return phrase;
     });
     const reste = g.pays.length - 6;
