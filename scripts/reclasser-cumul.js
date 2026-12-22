@@ -41,6 +41,7 @@ function classeur() {
 
 // reclasserCumul(cumul) : met à jour niveau et catégorie de chaque fait, rend
 // la liste des changements (pour le journal et la mesure).
+const RANG = { ok: 0, mod: 1, high: 2, crit: 3 };
 function reclasserCumul(cumul) {
   const classer = classeur();
   // Le niveau versé vient de l'article entier, le rejeu ne lit que son chapô :
@@ -50,7 +51,11 @@ function reclasserCumul(cumul) {
   return faitsGrsci.reclasser(cumul, (f, cy) => {
     const r = classer(f, cy);
     const hors = r.cat === 'sport' || r.cat === 'culture';
-    return { niveau: (r.plafond || hors) ? r.lvl : f.niveau, cat: r.cat };
+    // Contre-audit du 22/12/2026 : un plafond ne fait que baisser. Sans ce
+    // garde-fou, le plafond « arrestation » (critique → élevé) remontait en
+    // élevé deux faits versés en modéré.
+    const baisse = r.plafond && (RANG[r.lvl] || 0) < (RANG[f.niveau] || 0);
+    return { niveau: (baisse || hors) ? r.lvl : f.niveau, cat: r.cat };
   });
 }
 

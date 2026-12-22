@@ -1,0 +1,59 @@
+name: Contrôle des rendus des rapports
+
+# Chaque lundi (et à la demande) : génère tous les rapports proposés au client,
+# en français et en anglais, sur le cache partagé réel, avec la version en
+# ligne (main), puis vérifie pages, mots interdits et mélange de langues
+# (scripts/controle-rendus.js). Tourne sur GitHub, jamais dans l'appli : la
+# page et le téléphone du client ne sont pas touchés. Lecture seule de
+# Firestore. Résultat : résumé du job + branche « controle-rendus »
+# (rapport.md et documents). Mode d'emploi : .claude/skills/audit-rapports.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: controle-rendus
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Cache partagé réel
+        run: node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y -q poppler-utils unzip >/dev/null
+      - name: Générer les rapports
+        run: HEURE_FIXE_MS=$(date +%s000) node scripts/banc-rendus.js web "$RUNNER_TEMP/cache.json" controle/documents 8831
+      - name: Contrôler
+        id: controle
+        continue-on-error: true
+        run: node scripts/controle-rendus.js controle/documents controle/rapport.md
+      - name: Résumé
+        if: always()
+        run: '[ -f controle/rapport.md ] && cat controle/rapport.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - name: Déposer
+        if: always()
+        run: |
+          cd controle
+          git init -q -b controle
+          git config user.name "controle-rendus"; git config user.email "controle@sentiqs.invalid"
+          git add -A && git commit -q -m "Contrôle des rendus ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" controle:controle-rendus
+      - name: Échec si défaut
+        if: steps.controle.outcome == 'failure'
+        run: exit 1

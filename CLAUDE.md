@@ -6750,3 +6750,8 @@ Partager, plus aperçus, Note de risques et Présentation 1, lus page par page.
 Vus et non traités : rétrospectives et démentis encore CRITIQUES, Heiban
 (Soudan) rangé au Soudan du Sud, actus hors sujet dans la Présentation 1,
 titres à moitié traduits. Test : `audit-rendus.test.js` (6).
+
+### Contre-audit des rapports — 22/12/2026 (soir)
+- Un plafond de `classify()` sans `plafond = '…'` ne baisse qu'une actu neuve : `niveauRejoue` et `reclasser-cumul.js` ne relisent un fait déjà enregistré qu'à travers un plafond nommé. La règle des non-événements n'en avait pas : « vie et mort des diamantaires » ouvrait la RDC en CRITIQUE dans les Alertes.
+- Le rejeu du cumul mensuel ne fait que baisser (garde-fou `RANG`) : le plafond « arrestation » remontait des faits modérés en élevé.
+- Lire les résultats du contrôle avec `git show FETCH_HEAD:…` après `git fetch origin controle-rendus` : un clone à une seule branche garde `origin/controle-rendus` figé, et l'on relit un vieux rapport sans le savoir.

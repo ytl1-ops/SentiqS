@@ -9952,7 +9952,9 @@ const PAYS_DETECT = {
   SO:['somalie','mogadiscio','somalien','al-shabaab','al shabaab','Somalia','Somália','الصومال'],
   ZA:['afrique du sud','pretoria','johannesburg','sud-africain','le cap','durban','South Africa','África do Sul','جنوب إفريقيا'],
   SS:['soudan du sud','sud-soudan','djouba','juba','jonglei','South Sudan','Sudão do Sul','جنوب السودان'],
-  SD:['soudan','khartoum','soudanais','darfour','el fasher','el-fasher','fsr','Sudan','السودان'],
+  // Kordofan et monts Nuba (22/12/2026) : « 605 décès à Heiban », publié par
+  // une radio du Soudan du Sud, partait au Soudan du Sud.
+  SD:['soudan','khartoum','soudanais','darfour','darfur','el fasher','el-fasher','fsr','kordofan','monts nuba','montagnes de nuba','nuba mountains','heiban','kadugli','dilling','el obeid','omdurman','Sudan','السودان'],
   TZ:['tanzanie','dodoma','dar es salaam','tanzanien','zanzibar','Tanzania','Tanzânia','تنزانيا'],
   TN:['tunisie','tunis','tunisien','sfax','Tunisia','Tunísia','تونس'],
   UG:['ouganda','kampala','ougandais','Uganda','Uganda','أوغندا'],
@@ -11076,14 +11078,36 @@ function estBilanRoutier(tTitre) { return !AGRESSION_RE.test(tTitre) && BILAN_RO
 // réclame une reconnaissance », « les victimes des massacres de Kabambare
 // réclament justice, plus de vingt ans après », « deux ans après
 // l'enlèvement du journaliste… » parlent d'un fait passé.
-const NON_EVENEMENT_RE = /\b(\w+ ans apres|\w+ years (?:after|on)|(?:de|en|of|in) (?:19\d\d|200\d|201\d)|to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre|warns? of|warned of|raises? (?:the )?alarm (?:over|on)|sounds? (?:the )?alarm)\b/;
+// 22/12/2026 (audit des rendus) : une rétrospective (« Trente ans de
+// persécutions ignorées », « Thirty years of… ») et un avis au public
+// (« CSA alerts public to… ») sortaient CRITIQUES.
+// Contre-audit du 22/12/2026 (soir) : un correctif de logiciel (« Apple
+// corrige une faille critique sur iPhone ») et la visite d'un mémorial
+// (« Sri Lankan Foreign Minister Visits Kigali Genocide Memorial ») sortaient
+// CRITIQUES. Même soir : « RDC : à Mbuji-Mayi, vie et mort des diamantaires »
+// (reportage) ouvrait la RDC en CRITIQUE ; un rappel de produit sortait ÉLEVÉ.
+const NON_EVENEMENT_RE = /\b(vie et mort d\w*|life and death of|retire\w* du marche|rappel (?:de|d'un) produit|product recall|recalls? (?:of )?(?:a |an )?\w+ (?:device|product)|(?:corrige|corrigent|patche?s?|fix(?:es|ed)?) (?:une |a |an )?(?:\w+ )?(?:faille|vulnerabilit\w*|flaw|bug)|visits? (?:the )?(?:\w+ )?(?:genocide )?memorial|visite (?:le|du) memorial|(?:\d{2,}|dix|quinze|vingt|trente|quarante|cinquante|cent) ans de|(?:\d{2,}|ten|fifteen|twenty|thirty|forty|fifty|hundred) years of|alerts? (?:the )?public|alerte (?:le public|la population)|\w+ ans apres|\w+ years (?:after|on)|(?:de|en|of|in) (?:19\d\d|200\d|201\d)|to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre|warns? of|warned of|raises? (?:the )?alarm (?:over|on)|sounds? (?:the )?alarm)\b/;
 // Une déclaration sur des violences n'est pas une violence (22/12/2026, rapports
 // de YORO) : « Roelf Meyer slams Trump's white genocide claims » et « MRA warns
 // of attacks on female journalists » sortaient CRITIQUE. Un verbe de parole en
 // tête, sans victime nommée dans le titre : niveau MODÉRÉ au plus.
-const DECLARATION_RE = /\b(?:slams?|slammed|condemns?|condemned|decries|decried|denounces?|denounced|dismiss(?:es|ed)?|rejects?|rejected|lambast\w*|blasts?|fustige\w*|denonce\w*|condamne\w*|rejette\w*|balaie|qualifie)\b[^:]{0,80}\b(?:claims?|allegations?|accusations?|narrative|rhetoric|propos|accusations?|allegations?|recit|discours)\b/;
+const DECLARATION_RE = /\b(?:slams?|slammed|condemns?|condemned|decries|decried|denounces?|denounced|dismiss(?:es|ed)?|rejects?|rejected|lambast\w*|blasts?|fustige\w*|denonce\w*|condamne\w*|rejette\w*|balaie|qualifie)\b[^:]{0,80}\b(?:claims?|allegations?|accusations?|narrative|rhetoric|propos|accusations?|allegations?|affirmations?|recit|discours)\b/;
+// Un démenti est une déclaration (22/12/2026) : « L'armée dément avoir utilisé
+// l'aéroport… », « Le Burundi rejette les affirmations des rebelles ».
+const DEMENTI_RE = /\b(?:dement(?:ent)?|dementi\w*|denies|denied)\b/;
 const VICTIMES_TITRE_RE = /\b(?:tues?|tuee?s?|morts?|blesses?|victimes?|killed|dead|deaths?|wounded|injured|massacred|kidnapped|abducted|enleve\w*)\b/;
-function estDeclaration(tTitre) { return DECLARATION_RE.test(tTitre) && !VICTIMES_TITRE_RE.test(tTitre); }
+// Le démenti ne vaut déclaration que s'il ouvre le titre : « Frappe aérienne
+// sur un marché : l'armée dément » reste la frappe.
+function estDementi(tTitre) {
+  const m = DEMENTI_RE.exec(tTitre);
+  return !!m && !AGRESSION_RE.test(tTitre.slice(0, m.index)) && !/\b(?:frappe|bombardement|strike|airstrike)\b/.test(tTitre.slice(0, m.index));
+}
+function estDeclaration(tTitre) { return (DECLARATION_RE.test(tTitre) || estDementi(tTitre)) && !VICTIMES_TITRE_RE.test(tTitre); }
+// ARRESTATION (22/12/2026) : « Hawks nab three suspects after man kidnapped »
+// sortait CRITIQUE. Une arrestation annoncée en tête du titre est la suite
+// d'un fait, pas le fait : ÉLEVÉ au plus.
+const ARRESTATION_RE = /^.{0,50}\b(?:arrest(?:s|ed)?|nab(?:s|bed)?|apprehend(?:s|ed)?|ont arrete|arretent|interpelle(?:nt)?|ont interpelle|mettent la main sur)\b/;
+function estArrestation(tTitre) { return ARRESTATION_RE.test(tTitre); }
 function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
 // DÉCÈS NATUREL D'UNE PERSONNALITÉ (22/12/2026, audit des rendus) : « Icône de
 // la pop égyptienne, Mohamed Mounir est mort à l'âge de 72 ans » ouvrait la
@@ -11421,10 +11445,11 @@ function classify(txt, src, titre) {
   // chronologie et la note relisent les faits déjà versés avec ces règles.
   if (lvl === 'crit' && estAccident(tTitre)) { lvl = 'high'; plafond = 'accident'; }
   if (lvl !== 'ok' && estBilanRoutier(tTitre)) lvl = 'mod';
-  if (lvl === 'crit' && estNonEvenement(tTitre)) lvl = 'mod';
+  if (lvl === 'crit' && estNonEvenement(tTitre)) { lvl = 'mod'; plafond = 'non_evenement'; }
   if ((lvl === 'crit' || lvl === 'high') && estDecesNaturel(tTitre)) { lvl = 'mod'; plafond = 'deces_naturel'; }
   if ((lvl === 'crit' || lvl === 'high') && estDeclaration(tTitre)) { lvl = 'mod'; plafond = 'declaration'; }
   if (lvl === 'crit' && estViolenceDomestique(tTitre)) { lvl = 'high'; plafond = 'domestique'; }
+  if (lvl === 'crit' && estArrestation(tTitre)) { lvl = 'high'; plafond = 'arrestation'; }
   if ((lvl === 'crit' || lvl === 'high') && estActiviteInstitutionnelle(tTitre)) { lvl = 'mod'; plafond = 'institutionnel'; }
   if ((lvl === 'crit' || lvl === 'high') && estSujetSociete(tTitre)) { lvl = 'mod'; plafond = 'societe'; }
   if (typeof titre === 'string' && titre && /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(normaliserAccents(titre.toLowerCase())) && !/\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(tTitre)
@@ -11457,7 +11482,7 @@ function niveauRejoue(titre, resume, niveau, cy, cat) {
   try {
     const nt = normaliserAccents(String(titre || '').toLowerCase());
     const possible = estFormatEditorial(nt) || estAttaqueAnimale(nt) || estVieePratique(nt)
-      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || estDeclaration(nt) || estDecesNaturel(nt) || estViolenceDomestique(nt) || !!loisirSansIncident(nt) || /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(nt)
+      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || estDeclaration(nt) || estDecesNaturel(nt) || estArrestation(nt) || estNonEvenement(nt) || estViolenceDomestique(nt) || !!loisirSansIncident(nt) || /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(nt)
       || (typeof aSensMarchand === 'function' && aSensMarchand(normaliserAccents((String(titre || '') + ' ' + String(resume || '')).toLowerCase())));
     if (possible) {
       const r = classify(String(titre || '') + ' ' + String(resume || ''), { cy: cy || null, cat: cat || 'securite' }, String(titre || ''));
