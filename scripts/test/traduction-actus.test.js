@@ -197,6 +197,6 @@ test('un document ne contient que des actus lisibles dans sa langue, et dit comb
   const doc = en.enDocument(async () => en.getExportData());
   const arts = await doc();
   assert.strictEqual(arts.map(a => a.cy).join(','), 'NG,BF', 'le titre français sans traduction est écarté');
-  assert.match(en.noteTraductionRapport(), /^Note: 1 news item\(s\) not included, including 1 critical/);
+  assert.match(en.noteTraductionRapport(), /^Note: 1 news item not included, including 1 critical/);
   assert.doesNotMatch(en.noteTraductionRapport(), /\(EN\)|\(FR\)/);
 });
