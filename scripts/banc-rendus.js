@@ -63,8 +63,9 @@ const FORMAT_FN = { word: 'exportWord', pdf: 'exportPDF', pptx: 'exportPPTX', ex
     await page.evaluate(() => switchView('rapports', document.querySelector('.ntab[data-view="rapports"]')));
     await page.waitForTimeout(3000);
     journal.push(lang + ' ALL=' + await page.evaluate(() => ALL.length) + ' heure=' + new Date(FIXE).toISOString());
-    // Sonde : niveau final de quelques actus surveillées (contre-audit 22/12).
-    journal.push(lang + ' sonde ' + await page.evaluate(() => JSON.stringify(ALL.filter((a) => /Mbuji-Mayi|Genocide Memorial|corrige une faille/.test(a.title || '')).map((a) => [a.title.slice(0, 40), a.level, a.primary, !!SRCS.find((s) => s.id === a.primary), a._rv === signatureCode(), typeof classify === 'function' ? classify((a.title || '') + ' ' + (a.analysis || ''), SRCS.find((s) => s.id === a.primary) || {}, a.title || '').lvl : '?']))));
+    // Sonde : niveau de quelques actus surveillées (contre-audit 22/12).
+    const sonde = async (quand) => journal.push(lang + ' sonde ' + quand + ' ' + await page.evaluate(() => JSON.stringify({ n: ALL.length, reste: rehydrateArticles.reste, items: ALL.filter((a) => /Mbuji-Mayi|Genocide Memorial|corrige une faille/.test(a.title || '')).map((a) => [a.title.slice(0, 30), a.level, a._rv === signatureCode()]) })));
+    await sonde('avant');
     const telecharger = async (nom, fn) => {
       try {
         const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), page.evaluate(fn)]);
@@ -76,7 +77,7 @@ const FORMAT_FN = { word: 'exportWord', pdf: 'exportPDF', pptx: 'exportPPTX', ex
     journal.push(lang + ' formats : ' + JSON.stringify(types));
     for (const [t, cfg] of Object.entries(types)) {
       for (const f of cfg.formats) {
-        if (FORMAT_FN[f]) { await telecharger(t + '-' + f, `${FORMAT_FN[f]}('${t}')`); continue; }
+        if (FORMAT_FN[f]) { await telecharger(t + '-' + f, `${FORMAT_FN[f]}('${t}')`); if (t === 'alertes' && f === 'pdf') await sonde('après Alertes PDF'); continue; }
         if (f === 'texte') {
           try { const txt = await page.evaluate((t) => texteRapportPartage(t), t); fs.writeFileSync(path.join(dossier, t + '-texte.txt'), String(txt)); journal.push(lang + ' ok ' + t + '-texte'); } catch (e) { journal.push(lang + ' ÉCHEC ' + t + '-texte : ' + e.message.split('\n')[0]); }
         }
