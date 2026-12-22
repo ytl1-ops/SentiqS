@@ -49,13 +49,16 @@ test('traduction fidèle : nombres en lettres, unités, heures, milliers, arabe'
 });
 
 test('texte envoyé au traducteur : apostrophes, guillemets, barre, capitales', () => {
-  assert.strictEqual(texteATraduire('Rap’Adio au « Soldaaru Mbed Show » à Paris le 16 janvier 2027'), 'Rap\'Adio au "Soldaaru Mbed Show" à Paris le 16 janvier 2027');
-  assert.strictEqual(texteATraduire('Météo | Des pluies éparses annoncées à l’extrême nord'), 'Météo : Des pluies éparses annoncées à l\'extrême nord');
-  assert.strictEqual(texteATraduire('Ziguinchor : clôture du projet ‘’Kayré mousso’’'), 'Ziguinchor : clôture du projet "Kayré mousso"');
-  assert.strictEqual(texteATraduire('STORM KILLS CHILD, AFFECTS 177 HOUSEHOLDS'), 'Storm kills child, affects 177 households');
+  assert.strictEqual(texteATraduire('Rap’Adio au « Soldaaru Mbed Show » à Paris le 16 janvier 2027', 'fr'), 'Rap\'Adio au "Soldaaru Mbed Show" à Paris le 16 janvier 2027');
+  assert.strictEqual(texteATraduire('Météo | Des pluies éparses annoncées à l’extrême nord', 'fr'), 'Météo : Des pluies éparses annoncées à l\'extrême nord');
+  assert.strictEqual(texteATraduire('Ziguinchor : clôture du projet ‘’Kayré mousso’’', 'fr'), 'Ziguinchor : clôture du projet "Kayré mousso"');
+  assert.strictEqual(texteATraduire('STORM KILLS CHILD, AFFECTS 177 HOUSEHOLDS', 'en'), 'Storm Kills Child, Affects 177 Households');
+  assert.strictEqual(texteATraduire('VP WITBOOI COMFORTS BEREAVED FAMILIES', 'en'), 'VP Witbooi Comforts Bereaved Families');
+  // Vers le français (tc-big), apostrophes et guillemets restent typographiques.
+  assert.strictEqual(texteATraduire('Mahama’s ‘switch on your phones’ appeal', 'en'), 'Mahama’s ‘switch on your phones’ appeal');
   // Des sigles côte à côte restent des sigles.
   assert.strictEqual(texteATraduire('RDC : la MONUSCO, les FARDC et la SADC'), 'RDC : la MONUSCO, les FARDC et la SADC');
-  assert.strictEqual(texteATraduire('NCA@30: Ghana’s telecom growth'), 'NCA 30: Ghana\'s telecom growth');
+  assert.strictEqual(texteATraduire('NCA@30: Ghana’s telecom growth', 'en'), 'NCA 30: Ghana’s telecom growth');
 });
 
 test('job : le texte part normalisé, une traduction infidèle n\'est ni rangée ni reprise', async () => {

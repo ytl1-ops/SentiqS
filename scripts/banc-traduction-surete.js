@@ -19,7 +19,7 @@ const { demarrerTraducteurLocal } = require('./lib/traducteur-local.js');
     else if (en && !fr) cand.push({ a, source: 'fr', cible: 'en', stocke: en });
   });
   const signale = cand.filter((c) => traductionInfidele(c.a.title, c.stocke, { titre: true }));
-  const typo = cand.filter((c) => !signale.includes(c) && texteATraduire(c.a.title) !== c.a.title);
+  const typo = cand.filter((c) => !signale.includes(c) && texteATraduire(c.a.title, c.source) !== c.a.title);
   const autres = cand.filter((c) => !signale.includes(c) && !typo.includes(c));
   let g = 7; const hasard = () => { g = (g * 48271) % 2147483647; return g / 2147483647; };
   const tirer = (l, n) => l.map((x) => [hasard(), x]).sort((p, q) => p[0] - q[0]).slice(0, n).map((x) => x[1]);
@@ -33,7 +33,7 @@ const { demarrerTraducteurLocal } = require('./lib/traducteur-local.js');
       const l = liste.filter((c) => c.source === sens[0]);
       for (let i = 0; i < l.length; i += 40) {
         const part = l.slice(i, i + 40);
-        const r = await local(part.map((c) => norm ? texteATraduire(c.a.title) : c.a.title), sens[0], sens[1]) || [];
+        const r = await local(part.map((c) => norm ? texteATraduire(c.a.title, sens[0]) : c.a.title), sens[0], sens[1]) || [];
         part.forEach((c, k) => out.push({ c, t: r[k] || '' }));
       }
     }

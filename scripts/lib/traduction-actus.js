@@ -208,12 +208,12 @@ async function traduireActus(articles, opts) {
           if (cible === 'fr' && aJour.has(cleMemoire('fr', texte))) poser(a, 'fr', 'm' + champ, moteurFr);
           // Ancien moteur : la traduction reste, et repart après ce qui manque.
           if (moteurFr && cible === 'fr' && source !== 'other' && !aJour.has(cleMemoire('fr', texte))) {
-            items.push({ a, champ, cible, texte, source, envoye: bornerTexte(texteATraduire(texte), max), rang: 20 + rang, rafraichir: true });
+            items.push({ a, champ, cible, texte, source, envoye: bornerTexte(texteATraduire(texte, source), max), rang: 20 + rang, rafraichir: true });
           }
           return;
         }
         items.push({ a, champ, cible, texte, source: source === 'other' ? 'auto' : source,
-          envoye: bornerTexte(texteATraduire(texte), max), rang });
+          envoye: bornerTexte(texteATraduire(texte, source), max), rang });
       });
     });
   });

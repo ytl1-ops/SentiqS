@@ -485,15 +485,20 @@ function traductionInfidele(source, traduction, opts) {
 // « [Tribune] “Made in Europe”… » → « [Tribune] ») et à la barre verticale
 // (« Météo | Des pluies… » → « Weather »). Un titre tout en capitales
 // (« STORM KILLS CHILD, AFFECTS 177 HOUSEHOLDS ») ressort en charabia. On
-// envoie donc apostrophes et guillemets droits, « : » à la place de « | », et
-// une suite de mots en capitales en minuscules (première lettre gardée).
+// envoie donc (vers l'anglais) apostrophes et guillemets droits, et partout
+// « : » à la place de « | » et une suite de mots en capitales en casse de titre.
 // Le texte affiché, lui, ne change pas.
-function texteATraduire(t) {
-  let s = String(t || '')
+function texteATraduire(t, source) {
+  // Apostrophes et guillemets : seulement vers l'anglais (modèle de base) ;
+  // le modèle tc-big (anglais → français) les rend bien et garde ’ et « ».
+  const typo = source !== 'en';
+  let s = String(t || '');
+  if (typo) s = s
     .replace(/[\u2018\u2019\u201b\u02bc\u2032`´]{2}/g, '"')
     .replace(/[\u2018\u2019\u201b\u02bc\u2032`´]/g, "'")
     .replace(/\u00ab\s*/g, '"').replace(/\s*\u00bb/g, '"')
-    .replace(/[\u201c\u201d\u201e\u201f]/g, '"')
+    .replace(/[\u201c\u201d\u201e\u201f]/g, '"');
+  s = s
     .replace(/\s*\|\s*/g, ' : ')
     .replace(/([A-Za-z])@(\d)/g, '$1 $2')
     .replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, '');
@@ -501,8 +506,9 @@ function texteATraduire(t) {
   s = s.replace(/(?:\b[A-ZÀ-Ý][A-ZÀ-Ý'\-]+\b[\s,;:!?.\-–]*|\b\d[\d,.]*\b[\s,;:!?.\-–]*){3,}/g, (m) => {
     // Au moins trois mots de quatre lettres : « UN SG AU CEDEAO » (sigles) reste tel quel.
     if ((m.match(/\b[A-ZÀ-Ý][A-ZÀ-Ý'\-]{3,}\b/g) || []).length < 3) return m;
-    const bas = m.toLowerCase();
-    return bas.charAt(0).toUpperCase() + bas.slice(1);
+    // Casse de titre (« Storm Kills Child ») : les noms propres gardent leur
+    // majuscule ; les mots de trois lettres au plus restent tels quels (VP, UN).
+    return m.replace(/[A-ZÀ-Ý][A-ZÀ-Ý'\-]{3,}/g, (w) => w.charAt(0) + w.slice(1).toLowerCase());
   });
   return s.replace(/\s{2,}/g, ' ').trim();
 }

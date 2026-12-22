@@ -72,5 +72,6 @@ Connu, non bloquant : Note de risques et Présentation 1 existent en français s
 | pricing | offres et tarifs SentiqS | page de vente, abonnements |
 | seo-audit, content-strategy | site de vente, référencement | marketing, pas l'appli |
 | canvas-design | visuels (fiche Play Store) | images de marque |
-Aucune skill de veille ou de traduction n'existe : la traduction est le
-moteur OPUS-MT tc-big (gratuit, hors ligne, crédité dans les mentions légales).
+Veille et traduction : skills `veille-surete` et `traduction-surete`
+(22/12/2026), dans `.claude/skills/`. Moteur OPUS-MT tc-big (gratuit, hors
+ligne, crédité dans les mentions légales) et contrôle de fidélité.
