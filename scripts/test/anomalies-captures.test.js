@@ -230,3 +230,36 @@ test('« et si … ? » est une question d’opinion ; une première pierre, une
   assert.strictEqual(cls('Kong : et si les assaillants revenaient, les habitants fuient après l’attaque qui a fait trois morts').lvl, 'crit');
   assert.ok(['crit', 'high'].includes(cls('Des individus armés incendient le siège du Conseil régional à Guiglo').lvl));
 });
+
+// ── Agenda partagé et abonnement Google Agenda (22/12/2026) ─────────────────
+// Sept événements importés le 21/12 dans le Google Agenda de YORO portaient
+// pour titre « Texte en anglais — traduction indisponible pour le moment
+// (Namibie) ». Règle de YORO : une actu qu'on ne peut pas traduire ne
+// s'affiche pas.
+test('agenda partagé : un titre non traduit ne sort ni dans le fichier, ni dans le message, ni dans l’abonnement', () => {
+  const P = require('../../web/js/partage-agenda.js');
+  const ev = (title, extra) => Object.assign({ title, day: '25', month: 'Déc', year: '2026', pays: 'Malawi', code: 'MW', status: 'planifie' }, extra || {});
+  const liste = [
+    ev('Texte en anglais — traduction indisponible pour le moment'),
+    ev('English text — translation unavailable right now'),
+    ev('Traduction en cours…'),
+    ev('Rassemblement de campagne de l’APC à Kano', { desc: 'Texte en anglais — traduction indisponible pour le moment', code: 'NG', pays: 'Nigeria' }),
+  ];
+  const o = { lang: 'fr', marque: 'SentiqS', maintenant: Date.UTC(2026, 11, 22) };
+  const ics = P.ics(liste, o);
+  assert.strictEqual((ics.match(/BEGIN:VEVENT/g) || []).length, 1);
+  assert.ok(!/indisponible|unavailable|Traduction en cours/.test(ics));
+  assert.ok(ics.includes('Kano'));
+  assert.strictEqual(P.lignesTableau(liste, o).lignes.length, 1);
+  assert.ok(!/indisponible/.test(P.message(liste, o)));
+  assert.strictEqual(P.fluxAbonnement(liste, { maintenant: Date.UTC(2026, 11, 22) }).nombre, 1);
+});
+
+test('l’écran de l’Agenda et son partage écartent un titre non traduit', () => {
+  const { HTML } = require('./_bac.js');
+  const i = HTML.indexOf('await preTraduireRapport(filt.filter(e => !e._calendrier)');
+  assert.ok(i > 0);
+  assert.ok(HTML.slice(i, i + 600).includes("filt = filt.filter(e => e._calendrier || actuLisible({ title: e.title }))"));
+  const j = HTML.indexOf('function _entreePartageAgenda(e)');
+  assert.ok(HTML.slice(j, j + 900).includes("lisibleIci(e.title)"));
+});

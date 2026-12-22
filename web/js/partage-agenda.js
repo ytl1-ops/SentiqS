@@ -126,7 +126,14 @@ function couper(t, max) {
   t = String(t || '').replace(/\s+/g, ' ').trim();
   return t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : t;
 }
-function lisible(t) { return !!t && !/^(Traduction en cours|Translating)/i.test(String(t)); }
+// Une mention mise à la place d'un texte resté dans une autre langue n'est
+// pas un texte : règle de YORO (19/12/2026), une actu qu'on ne peut pas
+// traduire ne s'affiche pas. Le 21/12/2026, sept événements importés dans son
+// Google Agenda s'intitulaient « Texte en anglais — traduction indisponible
+// pour le moment (Namibie) ». Un événement sans titre lisible ne sort plus.
+var MENTION_NON_TRADUIT_RE = /^(?:Traduction en cours|Translating)|(?:traduction indisponible|translation unavailable|non traduit, voir la source|not translated, see the source)/i;
+function lisible(t) { return !!t && !MENTION_NON_TRADUIT_RE.test(String(t)); }
+function partageables(liste) { return (liste || []).filter(function (e) { return e && lisible(e.title); }); }
 
 // ── Sécurité (19/12/2026, YORO : « Sécurise ») ──────────────────────────
 // Les titres et extraits viennent de médias tiers : rien de ce qu'ils
@@ -155,6 +162,7 @@ function lienSur(u) {
 // existe ; ce qui ne tient pas est compté, jamais coupé en silence.
 function message(liste, o) {
   o = o || {};
+  liste = partageables(liste);
   var en = o.lang === 'en';
   var entete = (o.marque || 'SentiqS') + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté') + '\n'
     + libellePerimetre({ lang: o.lang, zone: o.zone, periode: o.periode, nombre: liste.length }) + '\n'
@@ -236,6 +244,7 @@ function horodatageUtc(ms) {
 // dans le pays de l'événement, qu'aucun fuseau du destinataire ne doit
 // décaler.
 function ics(liste, o) {
+  liste = partageables(liste);
   o = o || {};
   var en = o.lang === 'en';
   var maintenant = o.maintenant || Date.now();
@@ -278,6 +287,7 @@ function ics(liste, o) {
 // CSV. Point-virgule pour le CSV en français : c'est le séparateur qu'Excel
 // attend sur un poste réglé en français ; la virgule en anglais.
 function lignesTableau(liste, o) {
+  liste = partageables(liste);
   o = o || {};
   var en = o.lang === 'en';
   var tete = en
@@ -355,7 +365,7 @@ function entreesAbonnement(rendu, pays, maintenant) {
   var choix = paysAbonnement(pays), tous = !choix.length;
   var seuil = jourUtc(maintenant || Date.now()) - ABONNEMENT_PASSE_J * JOUR;
   return (rendu || []).filter(function (e) {
-    if (!e || !e.title) return false;
+    if (!e || !lisible(e.title)) return false;
     // « Tous les pays » garde aussi les événements régionaux, sans pays unique.
     var code = String(e.code || '').toUpperCase();
     if (!tous && (!CODE_PAYS_RE.test(code) || choix.indexOf(code) === -1)) return false;

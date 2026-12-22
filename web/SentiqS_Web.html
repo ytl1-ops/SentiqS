@@ -19950,6 +19950,12 @@ async function renderAgenda() {
   // (web/js/calendrier-foules.js) : les envoyer au traducteur bloquait le
   // rendu de tout l'agenda (mesuré le 14/11/2026, hors réseau).
   await preTraduireRapport(filt.filter(e => !e._calendrier).flatMap(e => [e.title, e.desc, e.reco]));
+  // Un événement dont le titre n'a pas pu être traduit ne s'affiche pas
+  // (règle de YORO, 19/12/2026) : l'écran, le partage et l'abonnement Google
+  // Agenda montraient « Texte en anglais — traduction indisponible pour le
+  // moment » à la place du titre (son agenda du 21/12/2026).
+  filt = filt.filter(e => e._calendrier || actuLisible({ title: e.title }));
+  _agendaAffiche = { liste: filt, zone: libelleZone };
 
   if (agendaVueCalendrier) {
     agEl.style.display = 'none';
@@ -20075,9 +20081,12 @@ function _entreePartageAgenda(e) {
   const lg = LANG === 'en' ? 'en' : 'fr';
   const cy = resolveAgendaCy(e.cy);
   const pp = cy ? paysPartage(cy) : null;
-  const txt = v => (e._calendrier ? (v || '') : (v ? L(v) : ''));
+  // Un texte resté dans une autre langue n'est pas remplacé par une mention :
+  // le titre vide écarte l'événement, un chapô ou une recommandation est omis.
+  const lisibleIci = v => e._calendrier || actuLisible({ title: v });
+  const txt = v => (e._calendrier ? (v || '') : (v && lisibleIci(v) ? L(v) : ''));
   return Object.assign({}, e, {
-    title: _texteImage(e._calendrier ? e.title : L(e.title)),
+    title: (e.title && lisibleIci(e.title)) ? _texteImage(e._calendrier ? e.title : L(e.title)) : '',
     desc: txt(e.desc), reco: txt(e.reco),
     pays: pp ? pp.name : (e.cy && e.cy !== 'INT' ? String(e.cy) : ''),
     drapeau: pp ? pp.flag : '',
