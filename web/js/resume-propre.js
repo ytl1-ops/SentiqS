@@ -38,6 +38,12 @@
       .replace(/\s*Listen to «[^»]{0,300}» on Spreaker\.?/gi, ' ')
       .replace(/^\s*Source\s*:[^.]*?(Please refer to the attached file\.?|\.)\s*/i, '')
       .replace(/\s*Please refer to the attached file\.?\s*/gi, ' ')
+      // « … lire la suite <titre repris> », « Read more », et la mention de
+      // fin traduite (« Le contenu <titre> … », de « O conteúdo … aparece
+      // primeiro em ») : vus dans les rapports du 22/12/2026.
+      .replace(/\s*(?:lire la suite|lire plus|read more|continue reading|continuer la lecture|leia mais)\b[\s\S]*$/i, ' …')
+      .replace(/\s*(?:\.{3}|…)\s*(?:Le contenu|O conte[úu]do|The content|Il contenuto)\b[\s\S]*$/i, ' …')
+      .replace(/\s*(?:Le contenu|O conte[úu]do|The content)\b[\s\S]{0,400}?\b(?:aparece primeiro em|apparaît en premier sur|appears? first on|appeared first on)\b[^.]*\.?/gi, ' ')
       .replace(/\s*\[(…|\.\.\.)\]\s*$/, ' …')
       // Bouche-trou posé par parseRSS quand le flux n'a pas de description
       // (12/12/2026 : imprimé 4 fois dans le Flux et les Alertes exportés).

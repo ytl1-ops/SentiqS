@@ -39,6 +39,8 @@ function sansAccents(s) {
 // Familles d'événements, testées dans l'ordre : la première qui reconnaît le
 // titre ou le chapô donne le repère. Mots en français ET en anglais, comme
 // les lexiques de la page (62 titres sur 262 étaient en anglais).
+const DOMESTIQUE_RE = /\b(?:kills?|killed|murders?|murdered|stabs?|stabbed|tue|tues|tuee?|assassine|poignarde|egorge)\b[^.:;]{0,40}\b(?:(?:his|her|sa|son|ses) )?(?:wife|husband|girlfriend|boyfriend|partner|lover|children|kids|son|daughter|sister|brother|mother|father|family|epouse|femme|mari|copine|compagne|concubine|petite amie|enfants?|fils|fille|soeur|frere|mere|pere|famille)\b|\b(?:homicide-suicide|murder-suicide|drame (?:conjugal|familial)|feminicide|femicide)\b/;
+const NON_DOMESTIQUE_RE = /\b(?:bandits?|gunmen|terror\w*|jihad\w*|djihad\w*|insurg\w*|militants?|soldiers?|soldats?|army|armee|police\w*|rebels?|rebelles?|assailants?|assaillants?|hommes armes|attackers?)\b/;
 const ENJEUX = [
   // EN TÊTE depuis le 27/11/2026 : « Piqûre de scorpion : voici les gestes à
   // adopter après une attaque » recevait le repère « menace armée sur les
@@ -51,7 +53,7 @@ const ENJEUX = [
     texte: 'Instabilité institutionnelle : couvre-feu, fermeture des frontières ou coupure des communications possibles. Vérifier les plans d\'évacuation et de continuité d\'activité, et les moyens de joindre les personnels.' },
   { cle: 'enlevement', re: /\b(enlev|kidnapp|otage|hostage|rapt|abduct)/,
     texte: 'Risque d\'enlèvement : discrétion des déplacements, suivi des personnels en mission et des visiteurs, vérification des procédures de crise et des contacts d\'urgence.' },
-  { cle: 'attaque', re: /\b(attaqu|attack|embuscade|ambush|jihad|djihad|terror|insurg|bandits? arm|hommes armes|gunmen|assaillant|engin explosif|\bied\b|kamikaze|suicide bomb|massacre|frappes? aeriennes?|airstrikes?|frappes? de drone|attaque de drone|drone strike|al.?shabaa?b|shebab|boko haram|iswap|jnim|etat islamique|islamic state|rebelles?\b|rebels?\b|casques bleus|soldats? de la paix|peacekeepers?)/,
+  { cle: 'attaque', re: /\b(attaqu|attack|embuscade|ambush|jihad|djihad|terror|insurg|bandits?\b|hommes armes|gunmen|assaillant|engin explosif|\bied\b|kamikaze|suicide bomb|massacre|frappes? aeriennes?|airstrikes?|frappes? de drone|attaque de drone|drone strike|al.?shabaa?b|shebab|boko haram|iswap|jnim|etat islamique|islamic state|rebelles?\b|rebels?\b|casques bleus|soldats? de la paix|peacekeepers?)/,
     texte: 'Menace armée sur les axes et localités de la zone : réévaluer les déplacements terrestres (horaires, convois, itinéraires de repli) et les consignes des sites et des personnels présents à proximité.' },
   { cle: 'manifestation', re: /\b(manifest|greve|strike|protest|emeute|riot|marche pacifique|marche de protestation|sit-in|barricade|soulevement|boycott|syndicat)/,
     texte: 'Perturbations possibles de l\'activité et de la circulation : éviter les rassemblements, prévoir des horaires décalés ou le travail à distance, informer les personnels.' },
@@ -75,7 +77,7 @@ const ENJEUX = [
     texte: 'Drame individuel : aucun lien établi à ce stade avec la sûreté des sites ou des personnels. Pas de mesure particulière sans élément nouveau.' },
   // Ajoutée le 24/11/2026 avec l'analyse : « un instituteur tué à la machette »
   // tombait dans la famille politique par un mot du chapô.
-  { cle: 'homicide', re: /\b(tue[es]?\b|tuee?s\b|meurtr|assassin|homicide|machette|poignard|egorge|lynch|killed|murder|stabbed|shot dead)/,
+  { cle: 'homicide', re: /\b(tue[es]?\b|tuee?s\b|meurtr|assassin|homicide|machette|poignard|egorge|lynch|kills?\b|killed|murder|stabbed|shot dead)/,
     texte: 'Violence criminelle ou interpersonnelle, localisée : rien n\'indique à ce stade une menace dirigée contre les entreprises ou les expatriés. Rappeler la vigilance aux personnels de la zone.' },
   { cle: 'politique', re: /\b(election|electoral|scrutin|vote|campagne|candidat|opposition|partis?\b|referendum|constitution|parlement|assemblee nationale|gouvernement|ministre|president|arrestation|arrest|detention)/,
     texte: 'Climat politique à suivre : tensions possibles autour des échéances et des décisions institutionnelles. Adapter la veille et les déplacements aux dates sensibles.' },
@@ -155,6 +157,11 @@ function enjeuxSurete(f) {
   if (CONTEXTE_RE.test(titre) && !EVENEMENT_RE.test(titre)) return { cle: CONTEXTE.cle, texte: CONTEXTE.texte };
   if (DEMENTI_RE.test(titre)) return { cle: CONTEXTE.cle, texte: CONTEXTE.texte };
   if (SOCIETE_RE.test(titre) && !AGRESSEUR_RE.test(titre) && !/\b(tue[es]?\b|tuee?s\b|morts?\b|assassin|meurtr|feminicide|enlev|viols?\b|violee?s?\b|killed|murder)/.test(titre)) return { cle: SOCIETE.cle, texte: SOCIETE.texte };
+  // Drame familial (22/12/2026) : « Limpopo massacre: Man kills girlfriend,
+  // sister and two kids, then himself » recevait le repère « menace armée sur
+  // les axes » par « massacre ». Un meurtre dans le cercle familial est une
+  // violence criminelle localisée.
+  if (DOMESTIQUE_RE.test(titre) && !AGRESSEUR_RE.test(titre) && !NON_DOMESTIQUE_RE.test(titre)) { const h = ENJEUX.find((e) => e.cle === 'homicide'); return { cle: h.cle, texte: h.texte }; }
   const humain = AGRESSEUR_RE.test(titre);
   const candidates = humain ? ENJEUX.filter((e) => e.cle !== 'animal') : ENJEUX;
   // Le chapô ne donne qu'une famille sans gravité (21/12/2026) : « Mettre fin
@@ -344,6 +351,12 @@ const SURVEILLER_EN = {
       .replace(/\s*Listen to «[^»]{0,300}» on Spreaker\.?/gi, ' ')
       .replace(/^\s*Source\s*:[^.]*?(Please refer to the attached file\.?|\.)\s*/i, '')
       .replace(/\s*Please refer to the attached file\.?\s*/gi, ' ')
+      // « … lire la suite <titre repris> », « Read more », et la mention de
+      // fin traduite (« Le contenu <titre> … », de « O conteúdo … aparece
+      // primeiro em ») : vus dans les rapports du 22/12/2026.
+      .replace(/\s*(?:lire la suite|lire plus|read more|continue reading|continuer la lecture|leia mais)\b[\s\S]*$/i, ' …')
+      .replace(/\s*(?:\.{3}|…)\s*(?:Le contenu|O conte[úu]do|The content|Il contenuto)\b[\s\S]*$/i, ' …')
+      .replace(/\s*(?:Le contenu|O conte[úu]do|The content)\b[\s\S]{0,400}?\b(?:aparece primeiro em|apparaît en premier sur|appears? first on|appeared first on)\b[^.]*\.?/gi, ' ')
       .replace(/\s*\[(…|\.\.\.)\]\s*$/, ' …')
       // Bouche-trou posé par parseRSS quand le flux n'a pas de description
       // (12/12/2026 : imprimé 4 fois dans le Flux et les Alertes exportés).

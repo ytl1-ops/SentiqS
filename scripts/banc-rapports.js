@@ -68,6 +68,7 @@ const FIGER = () => {
         journal.push(lang + ' ok ' + nom);
       } catch (e) { journal.push(lang + ' ÉCHEC ' + nom + ' : ' + e.message.split('\n')[0]); }
     };
+    await telecharger('flux-excel', "exportExcel('flux')");
     for (const t of ['flux', 'synthese', 'alertes', 'agenda', 'rapport_complet']) {
       await telecharger(t + '-word', `exportWord('${t}')`);
       await telecharger(t + '-pdf', `exportPDF('${t}')`);
