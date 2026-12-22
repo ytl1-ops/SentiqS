@@ -1,0 +1,54 @@
+name: Banc des rapports
+
+# OUTIL TEMPORAIRE (22/12/2026) : génère tous les rapports, en français et en
+# anglais, sur le cache partagé réel, avec la version en ligne (main) puis la
+# version de travail. Lecture seule de Firestore ; rien n'est publié sur le
+# site. Les documents sont déposés sur une branche à part, à supprimer.
+on:
+  push:
+    branches: [claude/rapports-erreurs]
+    paths: ['web/**', 'scripts/banc-rapports.js', '.github/workflows/banc-rapports.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banc-rapports
+  cancel-in-progress: false
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Cache partagé réel (figé une fois, réutilisé)
+        run: |
+          git fetch -q origin claude/rapports-erreurs-banc && git show origin/claude/rapports-erreurs-banc:cache.json > "$RUNNER_TEMP/cache.json" 2>/dev/null || true
+          [ -s "$RUNNER_TEMP/cache.json" ] || node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Version en ligne (avant)
+        run: git worktree add /tmp/avant origin/main
+      - name: Rejouer
+        run: |
+          node scripts/banc-rapports.js /tmp/avant/web "$RUNNER_TEMP/cache.json" banc/avant 8831 || echo "::warning::avant en échec"
+          node scripts/banc-rapports.js web "$RUNNER_TEMP/cache.json" banc/apres 8832
+      - name: Déposer
+        run: |
+          cp "$RUNNER_TEMP/cache.json" banc/cache.json
+          cd banc
+          git init -q -b captures
+          git config user.name "banc-rapports"; git config user.email "banc@sentiqs.invalid"
+          git add -A && git commit -q -m "Banc des rapports ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" captures:claude/rapports-erreurs-banc
