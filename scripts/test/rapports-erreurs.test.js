@@ -64,7 +64,7 @@ test('un document ne garde que les faits modérés à critiques qui concernent l
   ];
   const garde = ctx.filtrerPorteeDocument(arts).map((a) => a.title);
   assert.deepStrictEqual(JSON.parse(JSON.stringify(garde)), ['Attaque à Djibo', 'La junte malienne interdit les ONG critiques des autorités', 'Sahel : l’Union européenne relance sa stratégie sécuritaire']);
-  assert.match(ctx.notePorteeDocument(), /1 actu\(s\) de niveau normal et 1 actu\(s\) internationale\(s\) sans lien avec l'Afrique/);
+  assert.match(ctx.notePorteeDocument(), /1 actu de niveau normal et 1 actu internationale sans lien avec l'Afrique/);
 });
 
 test('le tableau Excel ou CSV du Flux garde toutes les actus', () => {

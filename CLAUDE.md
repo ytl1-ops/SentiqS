@@ -6712,3 +6712,41 @@ Mesure du 21/12 : SentiqS_Web.html pesait 2,4 Mo (692 Ko en gzip), dont 1,94 Mo 
 `scripts/minifier-web.js` compacte au DÉPLOIEMENT seulement (terser + csso installés par le workflow, `--no-save`) : script en ligne de plus de 20 Ko, style en ligne, web/js/*.js (sauf firebase-config.js, lu par les workflows). Le dépôt garde le code lisible.
 Règles : noms globaux jamais renommés (onclick="…"), `keep_fnames`, `keep_classnames`, CSS sans réordonnancement (`restructure: false`), un fichier refusé reste tel quel, jamais bloquant. Placé AVANT `ecrire-version.js` : la signature porte sur le code servi.
 Résultat : 692 → 415 Ko (page) et 338 → 228 Ko (scripts) en gzip, soit environ 38 % de moins au premier chargement. L'aperçu de branche compacte aussi, puis passe le test de fumée sur la page compactée avant publication.
+
+---
+
+## Audit des rendus des rapports — 22/12/2026
+
+YORO : « Audit les rendus des rapports, nombre de page, design pro,
+traduction... ». Banc temporaire (Chromium, vraie page, cache réel de 5 966
+actus, FR et EN) : chaque rapport encore proposé, dans chaque format du menu
+Partager, plus aperçus, Note de risques et Présentation 1, lus page par page.
+
+- **Corrélations entre pays** retirées de la Synthèse dans tous les formats
+  (`RAPPORT_CORRELATIONS = false`) : des mots (#security, #mort, #killed)
+  avec des actus sans lien dessous.
+- **Mêmes faits dans tous les formats** : le PowerPoint de la Synthèse, des
+  Alertes et de l'Agenda lisait 30 jours (« mensuel », 5 292 actus) quand le
+  PDF lisait 36 h (611). `memeFenetre` dans `exportPPTX` ; le choix « Période
+  PowerPoint » est caché. Synthèse PowerPoint = `syntheseRedigee` ; Alertes
+  PowerPoint = graphique + tableau des 54 pays ; Agenda PowerPoint complet.
+  `sectionHead(…, suite)` garde le numéro d'une diapositive de suite.
+- **Alertes pays 69 → 34 pages** : sur plusieurs pays, plus de rubrique
+  « régionale » (le 4e fait d'un pays sortait sous son voisin) ; la ligne
+  « Niveau de risque » n'est plus imprimée sous chaque fait d'un document
+  (elle reste à l'écran et dans les messages).
+- **Agenda exporté** : `agendaUtileSurete` écarte les événements DÉTECTÉS de
+  type concert, festival, foire, colloque, séminaire, sport ou cérémonie
+  d'impact faible ; l'agenda saisi à la main reste. Mois en français
+  (`moisAgendaAff`).
+- **Finitions** : « Confirmé (source officielle) » au lieu de « (source
+  unique) », score « 88,5 » (`fmtScore100`), pluriels écrits, socle ancien
+  de tous les pays dit en une phrase, aperçus en A4, titre unique de la
+  Synthèse, message de la Synthèse tiré de la Synthèse rédigée, plus de
+  « rapport complet » dans les messages, chiffres de l'image = document.
+- **Classement** : décès naturel d'une personnalité plafonné à MODÉRÉ
+  (`estDecesNaturel`, rejoué par `niveauRejoue`).
+
+Vus et non traités : rétrospectives et démentis encore CRITIQUES, Heiban
+(Soudan) rangé au Soudan du Sud, actus hors sujet dans la Présentation 1,
+titres à moitié traduits. Test : `audit-rendus.test.js` (6).

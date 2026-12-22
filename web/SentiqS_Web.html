@@ -4897,8 +4897,10 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <select id="rpCyFilter" aria-label="Pays du rapport" onchange="setRapportCy(this.value)" style="padding:4px 8px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs);font-weight:600;color:var(--t);background:var(--w)">
               <option value="all">Tous les pays</option>
             </select>
-            <span style="font-size:var(--fs-xs);font-weight:700;color:var(--t);margin-left:10px">Période PowerPoint :</span>
-            <select id="rpPeriode" aria-label="Periode PowerPoint" style="padding:4px 8px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs);font-weight:600;color:var(--t);background:var(--w)">
+            <!-- 22/12/2026 : la période PowerPoint ne sert plus (chaque rapport prend
+                 la même fenêtre dans tous ses formats) ; le choix reste caché. -->
+            <span style="display:none;font-size:var(--fs-xs);font-weight:700;color:var(--t);margin-left:10px">Période PowerPoint :</span>
+            <select id="rpPeriode" aria-label="Periode PowerPoint" hidden style="padding:4px 8px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs);font-weight:600;color:var(--t);background:var(--w)">
               <option value="hebdo">Hebdomadaire (7 jours)</option>
               <option value="mensuel" selected>Mensuel (30 jours)</option>
               <option value="trimestriel">Trimestriel (90 jours)</option>
@@ -8055,7 +8057,13 @@ function texteAngleMort(am) {
   if (am.muets.length) lignes.push(rl('am_muets') + ' (' + am.muets.length + ') : ' + noms(am.muets));
   if (am.horsAlerte.length) lignes.push(rl('am_hors') + ' (' + am.horsAlerte.length + ') : ' + noms(am.horsAlerte));
   if (am.sourceUnique.length) lignes.push(rl('am_unique') + ' (' + am.sourceUnique.length + ') : ' + noms(am.sourceUnique));
-  if (am.socleAncien.length) lignes.push(rl('am_socle') + ' (' + am.socleAncien.length + ') : ' + noms(am.socleAncien));
+  // Tous les pays du périmètre : la liste de 54 noms ne disait rien de plus
+  // qu'une phrase (22/12/2026).
+  if (am.socleAncien.length && am.perimetre > 1 && am.socleAncien.length === am.perimetre)
+    lignes.push(LANG === 'en'
+      ? 'Verified baseline older than 90 days in every country of this scope: levels rest mainly on recent collection.'
+      : 'Socle vérifié de plus de 90 jours dans tous les pays du périmètre : les niveaux reposent surtout sur la collecte récente.');
+  else if (am.socleAncien.length) lignes.push(rl('am_socle') + ' (' + am.socleAncien.length + ') : ' + noms(am.socleAncien));
   return lignes;
 }
 function blocAngleMortHTML(am) {
@@ -8372,8 +8380,8 @@ function noteTraductionSeule() {
     if (ex.high) dont.push(ex.high + (en ? ' high' : (ex.high > 1 ? ' élevées' : ' élevée')));
     const d = dont.length ? (en ? ', including ' : ', dont ') + dont.join(en ? ' and ' : ' et ') : '';
     return en
-      ? 'Note: ' + ex.n + ' news item(s) not included' + d + ': no English translation was available when this document was produced. They appear in the app as soon as they are translated.'
-      : 'Note : ' + ex.n + ' actu(s) non incluse(s)' + d + ' : aucune traduction française n\'était disponible à la production de ce document. Elles apparaissent dans l\'appli dès qu\'elles sont traduites.';
+      ? 'Note: ' + ex.n + (ex.n > 1 ? ' news items' : ' news item') + ' not included' + d + ': no English translation was available when this document was produced. ' + (ex.n > 1 ? 'They appear' : 'It appears') + ' in the app as soon as ' + (ex.n > 1 ? 'they are' : 'it is') + ' translated.'
+      : 'Note : ' + ex.n + (ex.n > 1 ? ' actus non incluses' : ' actu non incluse') + d + ' : aucune traduction française n\'était disponible à la production de ce document. ' + (ex.n > 1 ? 'Elles apparaissent' : 'Elle apparaît') + ' dans l\'appli dès ' + (ex.n > 1 ? 'qu\'elles sont traduites.' : 'qu\'elle est traduite.');
   }
   return en
     ? 'Note: ' + _rapportNonTraduits + ' secondary text(s) could not be translated and are left out of this document.'
@@ -10960,6 +10968,15 @@ function articleVersAgenda(a, srcOverride) {
 // planifie/surveillance (le plus proche dans le temps d'abord) > echeances
 // deja passees, reléguees en fin de liste.
 const MOIS_IDX = {Jan:0,Fev:1,Mar:2,Avr:3,Mai:4,Jun:5,Jul:6,Aou:7,Sep:8,Oct:9,Nov:10,Dec:11};
+// Mois écrit dans un document ou un message (22/12/2026) : la clé interne
+// (« Dec », « Fev », « Aou ») sortait telle quelle, en anglais ou sans accent,
+// dans des documents en français.
+const MOIS_AFF_FR = {Jan:'janv.',Fev:'févr.',Mar:'mars',Avr:'avr.',Mai:'mai',Jun:'juin',Jul:'juil.',Aou:'août',Sep:'sept.',Oct:'oct.',Nov:'nov.',Dec:'déc.'};
+const MOIS_AFF_EN = {Jan:'Jan',Fev:'Feb',Mar:'Mar',Avr:'Apr',Mai:'May',Jun:'Jun',Jul:'Jul',Aou:'Aug',Sep:'Sep',Oct:'Oct',Nov:'Nov',Dec:'Dec'};
+function moisAgendaAff(m) {
+  const t = LANG === 'en' ? MOIS_AFF_EN : MOIS_AFF_FR;
+  return t[m] || m || '';
+}
 function _agendaTs(e) {
   if (typeof e._ts === 'number') return e._ts;
   const y = parseInt(e.year || '2026', 10);
@@ -11068,6 +11085,15 @@ const DECLARATION_RE = /\b(?:slams?|slammed|condemns?|condemned|decries|decried|
 const VICTIMES_TITRE_RE = /\b(?:tues?|tuee?s?|morts?|blesses?|victimes?|killed|dead|deaths?|wounded|injured|massacred|kidnapped|abducted|enleve\w*)\b/;
 function estDeclaration(tTitre) { return DECLARATION_RE.test(tTitre) && !VICTIMES_TITRE_RE.test(tTitre); }
 function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
+// DÉCÈS NATUREL D'UNE PERSONNALITÉ (22/12/2026, audit des rendus) : « Icône de
+// la pop égyptienne, Mohamed Mounir est mort à l'âge de 72 ans » ouvrait la
+// liste du Flux et de la Synthèse en CRITIQUE. Un décès annoncé avec l'âge,
+// une nécrologie ou « s'est éteint », sans mot d'agression ni de sinistre
+// dans le titre, plafonne à MODÉRÉ. « Tué à 72 ans », « mort dans
+// l'incendie » restent ce qu'ils sont.
+const DECES_NATUREL_RE = /\b(?:(?:est |etait )?(?:mort|morte|decede|decedee|disparu|disparue) a l.age de \d+ ans|s.est eteinte?|nous a quitte(?:e|s|es)?|necrologie|died aged \d+|dies aged \d+|(?:died|dies) at (?:the age of )?\d+|passe[sd]? away|obituary)\b/;
+const SINISTRE_DECES_RE = /\b(?:tue|tuee|tues|assassin\w*|abattu\w*|incendie|accident|noyade|explosion|killed|murdered|shot|crash|fire)\b/;
+function estDecesNaturel(tTitre) { return DECES_NATUREL_RE.test(tTitre) && !AGRESSION_RE.test(tTitre) && !SINISTRE_DECES_RE.test(tTitre); }
 
 // ACTIVITES INSTITUTIONNELLES : une remise de dons, un salon, un anniversaire,
 // une pose de premiere pierre ne sont pas des incidents. Test fondateur du
@@ -11396,6 +11422,7 @@ function classify(txt, src, titre) {
   if (lvl === 'crit' && estAccident(tTitre)) { lvl = 'high'; plafond = 'accident'; }
   if (lvl !== 'ok' && estBilanRoutier(tTitre)) lvl = 'mod';
   if (lvl === 'crit' && estNonEvenement(tTitre)) lvl = 'mod';
+  if ((lvl === 'crit' || lvl === 'high') && estDecesNaturel(tTitre)) { lvl = 'mod'; plafond = 'deces_naturel'; }
   if ((lvl === 'crit' || lvl === 'high') && estDeclaration(tTitre)) { lvl = 'mod'; plafond = 'declaration'; }
   if (lvl === 'crit' && estViolenceDomestique(tTitre)) { lvl = 'high'; plafond = 'domestique'; }
   if ((lvl === 'crit' || lvl === 'high') && estActiviteInstitutionnelle(tTitre)) { lvl = 'mod'; plafond = 'institutionnel'; }
@@ -11430,7 +11457,7 @@ function niveauRejoue(titre, resume, niveau, cy, cat) {
   try {
     const nt = normaliserAccents(String(titre || '').toLowerCase());
     const possible = estFormatEditorial(nt) || estAttaqueAnimale(nt) || estVieePratique(nt)
-      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || estDeclaration(nt) || estViolenceDomestique(nt) || !!loisirSansIncident(nt) || /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(nt)
+      || estAccident(nt) || estActiviteInstitutionnelle(nt) || estSujetSociete(nt) || estDeclaration(nt) || estDecesNaturel(nt) || estViolenceDomestique(nt) || !!loisirSansIncident(nt) || /\battaqu|\battacks?\b|\bviolences?\s+numeriq/.test(nt)
       || (typeof aSensMarchand === 'function' && aSensMarchand(normaliserAccents((String(titre || '') + ' ' + String(resume || '')).toLowerCase())));
     if (possible) {
       const r = classify(String(titre || '') + ' ' + String(resume || ''), { cy: cy || null, cat: cat || 'securite' }, String(titre || ''));
@@ -12155,6 +12182,13 @@ function _corrCleMot(mot) {
   // Singulier et pluriel : un seul thème (« mort » / « morts »).
   return m.length > 4 ? m.replace(/[sx]$/, '') : m;
 }
+// AUDIT DES RENDUS (22/12/2026). YORO : « Audit les rendus des rapports ».
+// La section « Corrélations entre pays » des documents comptait des mots
+// (#security, #mort, #killed, #calls…) et rangeait dessous des actus sans
+// lien (nécrologie, maquillage, vente de chèvres) : ce n'est pas une
+// analyse. Elle sort de la Synthèse dans tous les formats (PDF, Word,
+// PowerPoint, aperçu). La fonction reste pour un usage futur mesuré.
+const RAPPORT_CORRELATIONS = false;
 function _corrBuildSignaux(arts) {
   const table = {}; // cle -> { formes:{}, articles:[] }
   arts.forEach(a => {
@@ -12856,7 +12890,10 @@ function analyseSureteActu(a) {
   const morceaux = [];
   morceaux.push((en ? 'Item ' : 'Fait ') + nivFait);
   if (pays && nivPays) morceaux.push(en ? pays + ' at ' + nivPays + ' level' : pays + ' au niveau ' + nivPays);
-  if (cot && typeof libelleCotationR === 'function') morceaux.push(libelleCotationR(cot) + ' (' + (nSrc > 1 ? (en ? nSrc + ' sources' : nSrc + ' sources') : (en ? 'single source' : 'source unique')) + ')');
+  // « Confirmé (source unique) » se contredisait (22/12/2026) : seule
+  // une source officielle confirme sans second média (cotationArticle).
+  const seuleOff = cot && cot.cle === 'confirme' && nSrc <= 1;
+  if (cot && typeof libelleCotationR === 'function') morceaux.push(libelleCotationR(cot) + ' (' + (nSrc > 1 ? (en ? nSrc + ' sources' : nSrc + ' sources') : seuleOff ? (en ? 'official source' : 'source officielle') : (en ? 'single source' : 'source unique')) + ')');
   if (pays && typeof actuFaitLeNiveau === 'function' && ['crit', 'high', 'mod'].includes(a.level)) {
     morceaux.push(actuFaitLeNiveau(a)
       ? (en ? 'counts in the country level' : 'compte dans le niveau du pays')
@@ -12865,7 +12902,13 @@ function analyseSureteActu(a) {
   const risque = morceaux.join(' · ');
   const lignes = [];
   if (implique) lignes.push([en ? 'What it implies' : 'Ce que ça implique', implique]);
-  lignes.push([en ? 'Risk level' : 'Niveau de risque', risque]);
+  // AUDIT DES RENDUS (22/12/2026) : dans un document, la ligne « Niveau de
+  // risque » redisait sous chaque fait la gravité (déjà en tête de la
+  // carte), le niveau du pays (en tête de la section pays) et la cotation
+  // (déjà sur la ligne « Cotation ») : 249 fois dans les Alertes pays, 69
+  // pages. Elle reste à l'écran et dans les messages partagés.
+  const enDoc = typeof _docEnCours !== 'undefined' && _docEnCours > 0;
+  if (!enDoc) lignes.push([en ? 'Risk level' : 'Niveau de risque', risque]);
   if (surveiller) lignes.push([en ? 'To watch' : 'À surveiller', surveiller]);
   const titre = en ? 'Security analysis' : 'Analyse sûreté';
   const note = en
@@ -12888,7 +12931,7 @@ function ficheSynthese(a) {
   const an = analyseSureteActu(a);
   const impact = an ? an.implique : '', surveiller = an ? an.surveiller : '';
   const fiabilite = libelleCotationR(cot) + ' · '
-    + (nSrc > 1 ? (en ? 'cross-checked by ' + nSrc + ' sources' : 'recoupé par ' + nSrc + ' sources') : (en ? 'single source' : 'source unique'))
+    + (nSrc > 1 ? (en ? 'cross-checked by ' + nSrc + ' sources' : 'recoupé par ' + nSrc + ' sources') : (cot && cot.cle === 'confirme') ? (en ? 'official source' : 'source officielle') : (en ? 'single source' : 'source unique'))
     + (voir && a.primary ? ' — ' + srcName(a.primary) : '');
   const lignes = [
     [en ? 'Country' : 'Pays', pa.nom + (nivPays ? (en ? ' (country level: ' : ' (niveau pays : ') + nivPays + ')' : '')],
@@ -29314,7 +29357,7 @@ function texteRapportPartage(type) {
       .sort((a, b) => (NIV[b.key].f - NIV[a.key].f) || ((b.total || 0) - (a.total || 0)));
     const lignes = scores.slice(0, 15).map(x => (EMOJI_NIV_PAYS[x.key] || '⚪') + ' ' + paysPartage(x.cy).name + ' : ' + (en ? (rl('niv')[x.key] || NIV[x.key].label) : NIV[x.key].label));
     blocs.push(lignes.length ? lignes.join('\n') : (en ? 'No country above green on this scope.' : 'Aucun pays au-dessus du vert sur ce périmètre.'));
-    pied = scores.length > 15 ? (en ? '+ ' + (scores.length - 15) + ' more countries in the full report.' : '+ ' + (scores.length - 15) + ' autres pays dans le rapport complet.') : '';
+    pied = scores.length > 15 ? (en ? '+ ' + (scores.length - 15) + ' more countries in the attached Country alerts.' : '+ ' + (scores.length - 15) + ' autres pays dans les Alertes pays jointes.') : '';
   } else if (type === 'agenda') {
     // Échéances passées écartées (un événement « planifié » de février restait
     // en tête), puis même ordre que le module Agenda.
@@ -29323,9 +29366,24 @@ function texteRapportPartage(type) {
       && (e._detecteAuto || typeof _agendaTs !== 'function' || _agendaTs(e) >= hier));
     const ag = (typeof trierAgenda === 'function') ? trierAgenda(agBrut) : agBrut;
     const SL = en ? { 'en-cours': 'ONGOING', urgent: 'URGENT', planifie: 'PLANNED', surveillance: 'WATCH' } : { 'en-cours': 'EN COURS', urgent: 'URGENT', planifie: 'PLANIFIÉ', surveillance: 'SURVEILLANCE' };
-    const lignes = ag.slice(0, 10).map(e => '📅 ' + e.day + ' ' + e.month + ' · ' + (SL[e.status] || '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : '') + '\n' + _texteImage(e.title));
+    const lignes = ag.slice(0, 10).map(e => '📅 ' + e.day + ' ' + moisAgendaAff(e.month) + ' · ' + (SL[e.status] || '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : '') + '\n' + _texteImage(e.title));
     blocs.push(lignes.length ? lignes.join('\n\n') : (en ? 'No upcoming event on this scope.' : 'Aucun événement à venir sur ce périmètre.'));
     pied = ag.length > 10 ? (en ? ag.length + ' events in total, see the attached report.' : ag.length + ' événements au total, voir le rapport en pièce jointe.') : '';
+  } else if (type === 'synthese' && typeof syntheseRedigee === 'function') {
+    // Le message de la Synthèse recopiait celui du Flux (22/12/2026) : il
+    // reprend désormais la Synthèse rédigée, thème par thème (combien, où, le
+    // pays qui domine), comme le document joint.
+    const arts = getExportData().filter(a => actuLisible(a) && a.level !== 'ok' && (typeof concerneAfrique !== 'function' || concerneAfrique(a)));
+    const red = syntheseRedigee(arts);
+    let taille = entete.length;
+    red.forEach(r => {
+      const bloc = r.libelle + ' (' + r.nb + ')\n' + r.ouverture + (r.pays[0] ? '\n• ' + r.pays[0] : '') + (r.aFaire[0] ? '\n→ ' + r.aFaire[0] : '');
+      if (taille + bloc.length > TEXTE_RAPPORT_MAX && blocs.length) return;
+      blocs.push(bloc); taille += bloc.length + 2;
+    });
+    if (!blocs.length) blocs.push(en ? 'No significant item on this scope.' : 'Aucun fait marquant sur ce périmètre.');
+    pied = (en ? 'Details in the attached document. ' : 'Le détail est dans le document joint. ')
+      + (en ? 'Analysis: automatic markers, to be validated by the analyst.' : 'Analyse : repères automatiques, à valider par l\'analyste.');
   } else {
     const arts = getExportData().filter(a => actuLisible(a));
     const rang = { crit: 0, high: 1, mod: 2, ok: 3 };
@@ -29347,7 +29405,11 @@ function texteRapportPartage(type) {
     }
     if (!n) blocs.push(en ? 'No significant item on this scope.' : 'Aucun fait marquant sur ce périmètre.');
     const reste = arts.length - n;
-    if (reste > 0) pied = en ? reste + ' other items in the full report.' : reste + ' autres actus dans le rapport complet.';
+    // « rapport complet » : retiré le 22/12/2026 ; le reste du Flux est dans
+    // son tableau Excel, celui de la Synthèse dans son document joint.
+    if (reste > 0) pied = type === 'flux'
+      ? (en ? reste + ' other items in the Feed spreadsheet.' : reste + ' autres actus dans le tableau Excel du Flux.')
+      : (en ? reste + ' other items in the attached document.' : reste + ' autres actus dans le document joint.');
     pied += (pied ? '\n' : '') + (en ? 'Analysis: automatic markers, to be validated by the analyst.' : 'Analyse : repères automatiques, à valider par l\'analyste.');
   }
   return entete + '\n\n' + blocs.join('\n\n') + (pied ? '\n\n' + pied : '') + signatureEnvoiActuelle(type);
@@ -29400,7 +29462,14 @@ function _envoyerRapportTexte(type, canal) {
 // synthese d'un rapport, calcules a partir des memes donnees que l'export
 // texte correspondant (getExportData/calcAlertScore/SRCS) — jamais de
 // chiffre invente.
+// Les chiffres de l'image sont ceux du document qu'elle accompagne
+// (22/12/2026) : elle annonçait 86 événements d'agenda pour un document qui
+// en liste 22, et comptait les actus de niveau normal dans la Synthèse.
 function calculerStatsRapportImage(type) {
+  _docEnCours++;
+  try { return _calculerStatsRapportImage(type); } finally { _docEnCours--; }
+}
+function _calculerStatsRapportImage(type) {
   const L1 = LANG==='en' ? {art:'Articles',crit:'Critical',high:'High',cy:'Countries',src:'Sources',ev:'Events',red:'Red',brown:'Brown',orange:'Orange'}
                          : {art:'Articles',crit:'Critiques',high:'Élevés',cy:'Pays',src:'Sources',ev:'Événements',red:'Rouge',brown:'Marron',orange:'Orange'};
   if (type === 'flux' || type === 'rapport_complet') {
@@ -29421,9 +29490,7 @@ function calculerStatsRapportImage(type) {
     ];
   }
   if (type === 'agenda') {
-    const detectes = (typeof ALL !== 'undefined' ? ALL : []).filter(a => a._estAgenda && estAgendaRecent(a));
-    const n = (typeof AGENDA !== 'undefined' ? AGENDA.length : 0) + detectes.length;
-    return [ { n, l: L1.ev } ];
+    return [ { n: getExportAgenda().length, l: L1.ev } ];
   }
   if (type === 'sources') {
     return [ { n: (typeof SRCS !== 'undefined' ? SRCS.length : 0), l: L1.src } ];
@@ -29769,6 +29836,21 @@ function agendaSansDoublonFlux(agenda, arts) {
   (arts || []).forEach(a => { if (a.id != null) ids.add(a.id); (a._idsRepliees || []).forEach(x => ids.add(x)); });
   return (agenda || []).filter(e => !(e && e._detecteAuto && ids.has(e.id)));
 }
+// AUDIT DES RENDUS (22/12/2026). L'Agenda sûreté exporté listait un tournoi
+// d'e-sport, un salon du livre, des funérailles de musicien, des concerts et
+// des foires, chacun avec « Affluence attendue — anticiper la saturation des
+// abords » : 14 des 22 événements. Dans les documents et le message, un
+// événement DÉTECTÉ dans les actus de type culturel, sportif, commercial ou
+// de cérémonie n'est gardé que si l'actu qui l'annonce est au moins élevée
+// (impact moyen ou haut). Les élections, sommets, réunions politiques,
+// manifestations, grèves, travaux et rassemblements religieux restent, comme
+// tout l'agenda saisi à la main. L'écran Agenda n'est pas touché.
+const AGENDA_TYPES_HORS_SURETE = new Set(['concert', 'festival', 'foire', 'colloque', 'seminaire', 'sportif', 'ceremonie']);
+function agendaUtileSurete(e) {
+  if (!e || !e._detecteAuto) return true;
+  if (!AGENDA_TYPES_HORS_SURETE.has(e.type)) return true;
+  return e.impact === 'moyen' || e.impact === 'haut';
+}
 function getExportAgenda() {
   // Fusionne l'agenda cure manuellement avec les evenements detectes
   // automatiquement dans les flux (colloque, seminaire, travaux...) — sans
@@ -29785,7 +29867,7 @@ function getExportAgenda() {
   // que ce qui est en cours ou à venir, et suit l'ordre de l'écran.
   const aJour = (typeof agendaAJour === 'function') ? agendaAJour([...AGENDA, ...detectesExp]) : [...AGENDA, ...detectesExp];
   const triee = (typeof trierAgenda === 'function') ? trierAgenda(aJour) : aJour;
-  return triee.filter(e => e && e.status !== 'acheve').filter(e => {
+  return triee.filter(e => e && e.status !== 'acheve').filter(agendaUtileSurete).filter(e => {
     // 12/12/2026 : le Rapport complet en anglais imprimait 35 fois « French
     // text — not translated, see the source » en guise de titre d'agenda.
     // Dans un document, un événement dont le titre n'est pas lisible dans la
@@ -29890,11 +29972,20 @@ function notePorteeDocument() {
   if (!d || !(d.normal || d.horsAfrique)) return '';
   const en = LANG === 'en';
   const parts = [];
-  if (d.normal) parts.push(en ? d.normal + ' news item(s) at normal level' : d.normal + ' actu(s) de niveau normal');
-  if (d.horsAfrique) parts.push(en ? d.horsAfrique + ' international item(s) unrelated to Africa' : d.horsAfrique + ' actu(s) internationale(s) sans lien avec l\'Afrique');
+  // Pluriels écrits en entier (22/12/2026) : « 4384 actu(s) » faisait
+  // formulaire, pas rapport.
+  const nb = n => Number(n).toLocaleString(en ? 'en-GB' : 'fr-FR');
+  if (d.normal) parts.push(en ? nb(d.normal) + (d.normal > 1 ? ' news items' : ' news item') + ' at normal level' : nb(d.normal) + (d.normal > 1 ? ' actus de niveau normal' : ' actu de niveau normal'));
+  if (d.horsAfrique) parts.push(en ? nb(d.horsAfrique) + (d.horsAfrique > 1 ? ' international items' : ' international item') + ' unrelated to Africa' : nb(d.horsAfrique) + (d.horsAfrique > 1 ? ' actus internationales' : ' actu internationale') + ' sans lien avec l\'Afrique');
   return en
     ? 'This document keeps the moderate to critical facts concerning Africa. ' + parts.join(' and ') + ' remain in the app\'s Feed and its Excel export.'
     : 'Ce document retient les faits modérés à critiques qui concernent l\'Afrique. ' + parts.join(' et ') + ' restent dans le Flux de l\'appli et son export Excel.';
+}
+// Score composite écrit à la française dans un document (« 88,5/100 », pas
+// « 88.5/100 ») ; en anglais, le point reste (22/12/2026).
+function fmtScore100(n) {
+  const v = Math.round(Number(n || 0) * 10) / 10;
+  return LANG === 'en' ? String(v) : String(v).replace('.', ',');
 }
 function lvlFr(l){
   const dict = LANG==='en'
@@ -31802,7 +31893,7 @@ async function exportExcel(type){
       const SL={'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
       const agendaX=getExportAgenda();
       await preTraduireRapport(agendaX.flatMap(e=>[e.title,e.desc,e.reco]));
-      const rows2=agendaX.map(e=>[e.day+' '+e.month, SL[e.status]||e.status, L(e.title), descAgendaDoc(e)||'', e.cy, e.impact.toUpperCase(), L(e.reco, true)||'']);
+      const rows2=agendaX.map(e=>[e.day+' '+moisAgendaAff(e.month), SL[e.status]||e.status, L(e.title), descAgendaDoc(e)||'', e.cy, e.impact.toUpperCase(), L(e.reco, true)||'']);
       const ws2=XLSX.utils.aoa_to_sheet([header2,...rows2]);
       ws2['!cols']=[{wch:8},{wch:14},{wch:40},{wch:65},{wch:20},{wch:9},{wch:55}];
       XLSX.utils.book_append_sheet(wb, ws2, 'Agenda sûreté');
@@ -31914,9 +32005,17 @@ async function exportPPTX(type) {
       trimestriel: {jours:90, label:LANG==='en'?'Quarterly':'Trimestriel'},
     };
     const periodeSel = (document.getElementById('rpPeriode')||{}).value || 'mensuel';
-    const periode = PERIODES[periodeSel] || PERIODES.mensuel;
+    let periode = PERIODES[periodeSel] || PERIODES.mensuel;
+    // AUDIT DES RENDUS (22/12/2026). Le PowerPoint de la Synthèse, des
+    // Alertes et de l'Agenda couvrait 30 jours (« mensuel ») et comptait
+    // 5 292 actus, quand le PDF et le Word du même rapport en couvraient 36 h
+    // et 611 : deux documents du même nom qui ne disaient pas la même chose.
+    // Ces rapports prennent désormais, dans tous les formats, les mêmes faits
+    // (getExportData : fenêtre d'actualité, portée du document).
+    const memeFenetre = type !== 'rapport_complet' && type !== 'flux';
+    if (memeFenetre) periode = { jours: FENETRE_ACTUALITE_MS / 86400000, label: (LANG === 'en' ? 'Last ' : 'Dernières ') + libelleFenetre() };
 
-    const arts = getExportDataPeriode(periode.jours);
+    const arts = memeFenetre ? getExportData() : getExportDataPeriode(periode.jours);
     // Images des sources (chargerImagesRapport), posees a droite du detail.
     const imagesPptx = await chargerImagesRapport(arts, 16);
     const perimetre = libellePerimetreRapport();
@@ -32020,8 +32119,11 @@ async function exportPPTX(type) {
     // modèle des en-têtes de section du rapport mensuel — la numérotation ne compte que
     // les diapositives de contenu effectivement incluses dans ce rapport.
     let secN = 0;
-    const sectionHead = (sl, title, sub) => {
-      secN++;
+    // `suite` : diapositive qui continue la section précédente. Elle garde
+    // son numéro : le sommaire disait « III. Corrélations » quand la
+    // diapositive « III. » était la suite des incidents (22/12/2026).
+    const sectionHead = (sl, title, sub, suite) => {
+      if (!suite || !secN) secN++;
       // Numéro et titre sur une ligne, un filet fin (19/12/2026) : plus de
       // pastille ronde ni de serif de gabarit.
       sl.addText(_toRoman(secN)+'.', {x:0.6,y:0.4,w:0.7,h:0.6,fontSize:22,bold:true,color:'9D732E',valign:'middle',fontFace:'Arial'});
@@ -32101,10 +32203,12 @@ async function exportPPTX(type) {
     const socialArtsP = arts.filter(a=>a._isSocial);
     const postsPPTX = getPostsPrioritaires(socialArtsP, 5);
     const agendaBrut = (typeof getExportAgenda === 'function' ? getExportAgenda() : []);
-    const agenda = (type==='rapport_complet' ? agendaSansDoublonFlux(agendaBrut, arts) : agendaBrut).slice(0,8);
+    // L'Agenda en PowerPoint s'arrêtait aux 8 premiers événements quand le
+    // PDF en donnait 22 (22/12/2026) : il les donne tous, 8 par diapositive.
+    const agenda = (type==='rapport_complet' ? agendaSansDoublonFlux(agendaBrut, arts) : agendaBrut).slice(0, type==='agenda' ? 120 : 8);
     // Corrélations entre pays — memes signaux que le module Correlations de
     // l'interface (_corrBuildSignaux), pour aligner PPTX sur PDF/Word.
-    const signauxPPTX = (typeof _corrBuildSignaux === 'function') ? _corrBuildSignaux(arts) : [];
+    const signauxPPTX = (RAPPORT_CORRELATIONS && typeof _corrBuildSignaux === 'function') ? _corrBuildSignaux(arts) : [];
 
     // Synthèse par catégorie (A-D) — même contenu détaillé article par
     // article (pastille de niveau + titre + lieu/heure) que la section
@@ -32126,7 +32230,12 @@ async function exportPPTX(type) {
 
     const incVue    = (type==='rapport_complet' || type==='synthese');
     const incAlerte = (type==='rapport_complet' || type==='alertes') && scoresSlide.length;
-    const incMarq   = type==='synthese' && marquants.length;
+    // La Synthèse en PowerPoint suit la Synthèse rédigée du PDF et du Word
+    // (22/12/2026) : elle montrait trois « incidents marquants » et des
+    // « corrélations » de mots, un autre document sous le même nom.
+    const redigeePptx = type==='synthese' ? syntheseRedigee(arts) : [];
+    const incRedigee = redigeePptx.length > 0;
+    const incMarq   = false;
     const incCatDetail = type==='rapport_complet' && CAT_DEFS_PPTX.length;
     const incSocial = (type==='rapport_complet' || type==='synthese') && postsPPTX.length;
     const incAgenda = (type==='rapport_complet' || type==='agenda') && agenda.length;
@@ -32156,6 +32265,7 @@ async function exportPPTX(type) {
     if (incVue)     sommaireItems.push('Vue d\'ensemble');
     if (incAlerte)  sommaireItems.push('Niveau d\'alerte');
     if (incMarq)    sommaireItems.push('Incidents marquants');
+    if (incRedigee) redigeePptx.forEach(r => sommaireItems.push(r.libelle));
     if (incCatDetail) CAT_DEFS_PPTX.forEach(cd => sommaireItems.push(cd.lettre+'. '+cd.lb));
     if (incFlux)    sommaireItems.push('Flux opérationnel');
     if (incSocial)  sommaireItems.push('Réseaux sociaux — publications prioritaires');
@@ -32249,7 +32359,7 @@ async function exportPPTX(type) {
         // Actualité nationale + régionale (pays limitrophes) — dossier pays,
         // sur une diapositive dédiée pour laisser la place nécessaire.
         const rangOrdreP = {crit:0, high:1, mod:2, ok:3};
-        const artsP = getExportDataPeriode(periode.jours).slice().sort((x,y) => {
+        const artsP = (memeFenetre ? getExportData() : getExportDataPeriode(periode.jours)).slice().sort((x,y) => {
           const r = (rangOrdreP[x.level]??3)-(rangOrdreP[y.level]??3); if (r!==0) return r;
           return (y.pubDate||0)-(x.pubDate||0);
         });
@@ -32268,7 +32378,7 @@ async function exportPPTX(type) {
         rubriquesP.forEach(r => {
           if (!r.items.length) return;
           s = newSlide('FFFFFF');
-          sectionHead(s, 'Dossier pays — Actualité', scoresSlide[0].pays.name);
+          sectionHead(s, 'Dossier pays — Actualité', scoresSlide[0].pays.name, true);
           s.addText(r.titre, {x:0.6,y:1.6,w:11.6,h:0.3,fontSize:11,bold:true,color:BLUE,fontFace:'Arial'});
           r.items.forEach((a, i) => {
             const yP = 1.95 + i*1.3;
@@ -32290,6 +32400,35 @@ async function exportPPTX(type) {
           showValue:true, valAxisTitle:'Score composite (/100)', showLegend:false,
           catAxisLabelFontSize:11, valAxisLabelFontSize:10,
         });
+        // AUDIT DES RENDUS (22/12/2026) : les Alertes pays en PowerPoint
+        // s'arrêtaient à ce graphique des dix premiers pays, quand le PDF
+        // détaille les 54. Un tableau suit : pays, niveau, score, nombre de
+        // faits retenus et le fait principal, 12 pays par diapositive.
+        if (type === 'alertes') {
+          const rangA = {crit:0, high:1, mod:2, ok:3};
+          const parCyA = {};
+          arts.forEach(a => { if (a.cy && a.cy !== 'INT') (parCyA[a.cy] = parCyA[a.cy] || []).push(a); });
+          const enT = LANG === 'en';
+          const entete = [enT ? 'Country' : 'Pays', enT ? 'Level' : 'Niveau', 'Score', enT ? 'Items' : 'Faits', enT ? 'Main item' : 'Fait principal']
+            .map(t => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: NAVY } } }));
+          const lignesA = scoresSlide.map(x => {
+            const fa = (parCyA[x.cy] || []).slice().sort((p, q) => ((rangA[p.level] ?? 3) - (rangA[q.level] ?? 3)) || ((q.pubDate || 0) - (p.pubDate || 0)));
+            const t = fa[0] ? String(L(fa[0].title) || '') : '';
+            const col = (NIV[x.sc.key] || { col: '#4B5563' }).col.replace('#', '');
+            return [
+              { text: L(x.pays.name) },
+              { text: rl('niv')[x.sc.key] || '—', options: { bold: true, color: col } },
+              { text: fmtScore100(x.sc.total100) },
+              { text: String(fa.length) },
+              { text: t.length > 110 ? t.slice(0, 107).replace(/\s+\S*$/, '') + '…' : t },
+            ];
+          });
+          for (let ci = 0; ci < lignesA.length; ci += 12) {
+            s = newSlide('FFFFFF');
+            sectionHead(s, 'Niveau d\'alerte', perimetre + (enT ? ' — all countries' : ' — tous les pays') + (ci ? (enT ? ' (continued)' : ' (suite)') : ''), true);
+            s.addTable([entete, ...lignesA.slice(ci, ci + 12)], { x: 0.6, y: 1.55, w: 12.13, colW: [1.9, 1.15, 0.85, 0.75, 7.48], fontSize: 9.5, fontFace: 'Arial', color: INK, border: { type: 'solid', pt: 0.5, color: LINE }, rowH: 0.36, valign: 'middle', autoPage: false });
+          }
+        }
       }
     }
 
@@ -32299,7 +32438,7 @@ async function exportPPTX(type) {
       // liens (demande de l'editeur du 20/10/2026, plus seulement le titre).
       marquants.forEach((a,iTot)=>{
         const i = iTot % 3;
-        if (i === 0) { s = newSlide('FFFFFF'); sectionHead(s, 'Incidents marquants', iTot===0 ? (periode.label+' — '+perimetre) : (perimetre+' (suite)')); }
+        if (i === 0) { s = newSlide('FFFFFF'); sectionHead(s, 'Incidents marquants', iTot===0 ? (periode.label+' — '+perimetre) : (perimetre+' (suite)'), iTot > 0); }
         const y = 1.55 + i*1.85;
         const pays = paysR(a.cy);
         const col = LVL_COL[a.level] || '9CA3AF';
@@ -32307,6 +32446,29 @@ async function exportPPTX(type) {
         s.addText(ligneRunsPptx(a, 10), {x:0.95,y:y-0.08,w:11.6,h:0.3});
         s.addText(L(a.title)||'', {x:0.95,y:y+0.18,w:11.6,h:0.55,fontSize:13,bold:true,color:INK,fontFace:'Arial'});
         detailPptx(s, a, 0.95, y+0.74, 11.6, 420);
+      });
+    }
+
+    // ── Slides — Synthèse rédigée, un thème par diapositive (suite au-delà
+    // de quatre pays), « Ce qu'il faut faire » en encadré, comme le PDF.
+    if (incRedigee) {
+      redigeePptx.forEach(r => {
+        const lignes = r.pays;
+        // Cinq lignes par diapositive : les six pays et la ligne « autres
+        // pays » tiennent en deux diapositives au plus.
+        const PAR = 5;
+        for (let ci = 0; ci < Math.max(lignes.length, 1); ci += PAR) {
+          s = newSlide('FFFFFF');
+          sectionHead(s, r.libelle + ' (' + r.nb + ')', ci === 0 ? r.ouverture : (perimetre + (LANG === 'en' ? ' (continued)' : ' (suite)')), ci > 0);
+          const morceau = lignes.slice(ci, ci + PAR);
+          if (morceau.length) s.addText(morceau.map(t => ({ text: t, options: { bullet: true, breakLine: true, paraSpaceAfter: 8 } })),
+            { x: 0.6, y: 1.55, w: 12.1, h: 3.7, fontSize: 13.5, color: INK, fontFace: 'Arial', valign: 'top' });
+          if (ci + PAR >= lignes.length && r.aFaire.length) {
+            s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 5.35, w: 12.13, h: 1.3, fill: { color: PAPER }, line: { color: LINE, width: 0.75 } });
+            s.addText(LANG === 'en' ? 'What to do' : 'Ce qu\'il faut faire', { x: 0.85, y: 5.42, w: 8, h: 0.3, fontSize: 12, bold: true, color: INK, fontFace: 'Arial' });
+            s.addText(r.aFaire.map(t => ({ text: t, options: { bullet: true, breakLine: true } })), { x: 0.85, y: 5.74, w: 11.7, h: 0.85, fontSize: 11, color: '374151', fontFace: 'Arial', valign: 'top' });
+          }
+        }
       });
     }
 
@@ -32322,7 +32484,7 @@ async function exportPPTX(type) {
         for (let ci = 0; ci < cd.items.length; ci += chunkSizeCat) {
           const chunk = cd.items.slice(ci, ci+chunkSizeCat);
           s = newSlide('FFFFFF');
-          sectionHead(s, cd.lettre+'. '+cd.lb, ci===0 ? (periode.label+' — '+perimetre) : (perimetre+' (suite)'));
+          sectionHead(s, cd.lettre+'. '+cd.lb, ci===0 ? (periode.label+' — '+perimetre) : (perimetre+' (suite)'), ci > 0);
           chunk.forEach((a,i)=>{
             const y = 1.55 + i*1.85;
             const pays = paysR(a.cy);
@@ -32344,7 +32506,7 @@ async function exportPPTX(type) {
       for (let ci = 0; ci < evenementsFlux.length; ci += chunkSizeF) {
         const chunk = evenementsFlux.slice(ci, ci+chunkSizeF);
         s = newSlide('FFFFFF');
-        sectionHead(s, 'Flux opérationnel', ci===0 ? (evenementsFlux.length+' événements des dernières '+libelleFenetre()+' — '+perimetre) : (perimetre+' (suite)'));
+        sectionHead(s, 'Flux opérationnel', ci===0 ? (evenementsFlux.length+' événements des dernières '+libelleFenetre()+' — '+perimetre) : (perimetre+' (suite)'), ci > 0);
         chunk.forEach((a,i)=>{
           const y = 1.5 + i*1.36;
           // Carte : fond clair, barre de gravite a gauche, image de la source
@@ -32380,12 +32542,12 @@ async function exportPPTX(type) {
 
     // ── Slide — Agenda / echeances du perimetre ─────────────────────────
     if (incAgenda) {
-      s = newSlide('FFFFFF');
-      sectionHead(s, 'Agenda & échéances', perimetre);
-      agenda.forEach((e,i)=>{
+      agenda.forEach((e,iTot)=>{
+        const i = iTot % 8;
+        if (i === 0) { s = newSlide('FFFFFF'); sectionHead(s, 'Agenda & échéances', iTot === 0 ? perimetre : perimetre + (LANG === 'en' ? ' (continued)' : ' (suite)'), iTot > 0); }
         const col = i % 2 === 0 ? BLUE : NAVY2;
         const y = 1.6 + i*0.68;
-        s.addText((e.day||'')+' '+(e.month||''), {x:0.6,y:y,w:1.3,h:0.5,fontSize:12,bold:true,color:col,fontFace:'Arial'});
+        s.addText((e.day||'')+' '+moisAgendaAff(e.month), {x:0.6,y:y,w:1.3,h:0.5,fontSize:12,bold:true,color:col,fontFace:'Arial'});
         s.addText(L(e.title)||'', {x:2.05,y:y,w:10.6,h:0.5,fontSize:12,color:INK,fontFace:'Arial'});
       });
     }
@@ -32460,7 +32622,7 @@ async function exportPPTX(type) {
     // comme les autres formats pour beneficier du bouton de partage
     // post-enregistrement.
     const pptxBlob = await pres.write('blob');
-    dlFile(pptxBlob, 'SentiqS_'+titrePPTX.replace(/\s+/g,'_')+'_'+periode.label+suffixePerimetre()+'_'+new Date().toISOString().slice(0,10)+'.pptx', type);
+    dlFile(pptxBlob, 'SentiqS_'+titrePPTX.replace(/\s+/g,'_')+'_'+periode.label.replace(/\s+/g,'_')+suffixePerimetre()+'_'+new Date().toISOString().slice(0,10)+'.pptx', type);
   } catch(e) {
     alert('Erreur PowerPoint: '+e.message);
   } finally {
@@ -33427,7 +33589,7 @@ async function exportPDF(type) {
       // ── Corrélations entre pays — memes signaux que le module Correlations
       // de l'interface (_corrBuildSignaux), pour une lecture regionale en
       // plus de la lecture pays par pays ci-dessus.
-      if (typeof _corrBuildSignaux === 'function') {
+      if (RAPPORT_CORRELATIONS && typeof _corrBuildSignaux === 'function') {
         const signauxP = _corrBuildSignaux(arts);
         if (signauxP.length) {
           b.bulletinSection(LANG==='en'?'F. Cross-Country Correlations — Regional Signals':'F. Corrélations entre pays — signaux régionaux');
@@ -33476,7 +33638,7 @@ async function exportPDF(type) {
       b.bulletinSection((LANG==='en'?'Security Agenda — ':'Agenda sûreté — ') + perimetre);
       const SL = {'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
       agenda.forEach(e=>{
-        b.sub((e.day||'')+' '+(e.month||'')+'  —  '+(SL[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
+        b.sub((e.day||'')+' '+moisAgendaAff(e.month)+'  —  '+(SL[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
         b.para(L(e.title)||'', {bold:true, size:10.5});
         if (e.desc && descAgendaDoc(e)) b.para(descAgendaDoc(e), {size:9});
         if (e.reco && L(e.reco, true)) b.para('Recommandation : '+L(e.reco, true), {size:8.5, color:rgb(0.42,0.46,0.5)});
@@ -33509,7 +33671,12 @@ async function exportPDF(type) {
       // articles qui restent l'actualite nationale d'un voisin traite plus
       // tard dans la boucle).
       scores.forEach(s => { if (s && s.cy) s.dossier = { national: pickNationalNews(s.cy, artsAl, usedKeysAl, 3), regional: [] }; });
-      scores.forEach(s => { if (s && s.cy) s.dossier.regional = pickRegionalNews(s.cy, artsAl, usedKeysAl, 3); });
+      // AUDIT DES RENDUS (22/12/2026) : sur plusieurs pays, la rubrique
+      // « Actualité régionale » rangeait le 4e fait du Soudan du Sud sous la
+      // RD Congo, et le lecteur du Soudan du Sud ne le trouvait pas ; elle
+      // faisait aussi 115 des 277 fiches (69 pages). Chaque fait reste sous
+      // son pays ; la rubrique régionale ne sert plus qu'au rapport d'un pays.
+      if (fRapportCy !== 'all') scores.forEach(s => { if (s && s.cy) s.dossier.regional = pickRegionalNews(s.cy, artsAl, usedKeysAl, 3); });
 
       // Traduction FR->EN des données dynamiques du rapport (noms de pays,
       // mesures de protection, titres d'actualité) si l'interface est
@@ -33556,7 +33723,7 @@ async function exportPDF(type) {
         try {
           if (!s || !s.pays || !s.sc) { paysEnErreur++; return; }
           const nivLabel = rl('niv')[s.sc.key] || '—';
-          b.sub(s.pays.flag+' '+L(s.pays.name)+'  —  '+nivLabel+'  ('+rl('score')+' '+s.sc.total100+'/100)', rgb(0.114,0.373,0.659));
+          b.sub(s.pays.flag+' '+L(s.pays.name)+'  —  '+nivLabel+'  ('+rl('score')+' '+fmtScore100(s.sc.total100)+'/100)', rgb(0.114,0.373,0.659));
           b.para(rl('incidents')+' : '+s.sc.baseScore+' '+rl('verifies')+' · '+rl('facteurs')+' : '+s.sc.specialScore, {size:8.5, color:rgb(0.42,0.46,0.5)});
           const mes = MESURES[s.sc.key];
           if (mes && mes.expatries && mes.expatries[0]) b.bullet(rl('expatries')+' : '+L(mes.expatries[0]));
@@ -33622,7 +33789,7 @@ async function exportPDF(type) {
       b.rubriques(groupesSC, true, usedKeysC);
       if (!groupesSC.length) b.empty(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.');
 
-      if (typeof _corrBuildSignaux === 'function') {
+      if (RAPPORT_CORRELATIONS && typeof _corrBuildSignaux === 'function') {
         const signauxC = _corrBuildSignaux(arts);
         if (signauxC.length) {
           b.bulletinSection(LANG==='en'?'F. Cross-Country Correlations — Regional Signals':'F. Corrélations entre pays — signaux régionaux');
@@ -33885,10 +34052,10 @@ function _apPageWrapBrut(titreSection, sousTitre, statsHTML, bodyHTML, type) {
   return '<!DOCTYPE html><html><head><meta charset="utf-8">'
     + '<title>'+_apEsc(_apEmetteur)+' '+_apEsc(titreSection)+' — '+_apEsc(fmtDateCourteRapport(now))+'</title>'
     + '<style>'
-    + '@page{size:letter;margin:0}'
+    + '@page{size:A4;margin:0}'
     + 'html,body{margin:0;padding:0;background:#E7EBEF;font-family:Arial,sans-serif;color:#111827}'
     + '*{box-sizing:border-box}'
-    + '.sheet{width:8.5in;min-height:11in;margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(20,20,19,.12);border-radius:2px;padding:0.55in}'
+    + '.sheet{width:210mm;min-height:297mm;margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(20,20,19,.12);border-radius:2px;padding:0.55in}'
     + '@media print{html,body{background:none}.sheet{width:auto;min-height:0;margin:0;box-shadow:none;border-radius:0}}'
     // Aperçus imprimables (19/12/2026) : Arial partout, sans police de code
     // ni lettres espacées ; plus de chargement de polices Google.
@@ -33934,7 +34101,7 @@ function _apAgendaItem(e) {
     + '<span style="font-family:Arial,sans-serif;font-size:11px;font-weight:600;color:#8A5D1A;background:#FBF3E7;padding:2px 7px;border-radius:3px;">'+_apEsc(statutLbl)+'</span>'
     + '<span style="font-weight:600;font-size:15px;color:#111827;">'+_apEsc(L(e.title))+'</span>'
     + '</div>'
-    + '<div style="font-family:Arial,sans-serif;font-size:12px;color:#9CA3AF;">'+_apEsc([e.day,e.month,e.hour].filter(Boolean).join(' '))+(e.cy?' &nbsp;·&nbsp; '+_apEsc(e.cy):'')+'</div>'
+    + '<div style="font-family:Arial,sans-serif;font-size:12px;color:#9CA3AF;">'+_apEsc([e.day,moisAgendaAff(e.month),e.hour].filter(Boolean).join(' '))+(e.cy?' &nbsp;·&nbsp; '+_apEsc(e.cy):'')+'</div>'
     + '</div>';
 }
 function _apAlerteItem(score) {
@@ -33943,7 +34110,7 @@ function _apAlerteItem(score) {
   return '<div style="margin-bottom:14px;break-inside:avoid;border:1px solid #D1D9E0;border-radius:4px;padding:12px 14px;">'
     + '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">'
     + '<span style="font-weight:700;font-size:15px;color:#0B1A27;">'+_apEsc(pays.name)+'</span>'
-    + '<span style="font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:'+n.col+';">'+_apEsc(n.label)+' — '+score.total100+'/100</span>'
+    + '<span style="font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:'+n.col+';">'+_apEsc(n.label)+' — '+fmtScore100(score.total100)+'/100</span>'
     + '</div>'
     + '<div style="font-size:12px;color:#6B7280;">Incidents : '+score.baseScore+' &nbsp;·&nbsp; Aggravants : '+score.specialScore+'</div>'
     + '</div>';
@@ -34070,7 +34237,7 @@ function _buildRapportSyntheseHTMLBrut(arts) {
   sectionsHTML += _apSocialSection(arts);
 
   let corrHTML = '';
-  if (typeof _corrBuildSignaux === 'function') {
+  if (RAPPORT_CORRELATIONS && typeof _corrBuildSignaux === 'function') {
     const signaux = _corrBuildSignaux(arts);
     if (signaux.length) {
       corrHTML = '<h2 style="font-family:Arial,sans-serif;font-weight:700;font-size:16px;color:#4B5563;border-bottom:2px solid #4B5563;padding-bottom:6px;margin:26px 0 14px;">F. Corrélations entre pays — Signaux régionaux</h2>'
@@ -34089,10 +34256,10 @@ function _buildRapportSyntheseHTMLBrut(arts) {
   return '<!DOCTYPE html><html><head><meta charset="utf-8">'
     + '<title>'+_apEsc(_synthEmetteur)+' '+(LANG==='en'?'Summary':'Synthèse')+' — '+_apEsc(fmtDateCourteRapport(now))+'</title>'
     + '<style>'
-    + '@page{size:letter;margin:0}'
+    + '@page{size:A4;margin:0}'
     + 'html,body{margin:0;padding:0;background:#E7EBEF;font-family:Arial,sans-serif;color:#111827}'
     + '*{box-sizing:border-box}'
-    + '.sheet{width:8.5in;min-height:11in;margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(20,20,19,.12);border-radius:2px;padding:0.55in}'
+    + '.sheet{width:210mm;min-height:297mm;margin:24px auto;background:#fff;box-shadow:0 2px 14px rgba(20,20,19,.12);border-radius:2px;padding:0.55in}'
     + '@media print{html,body{background:none}.sheet{width:auto;min-height:0;margin:0;box-shadow:none;border-radius:0}}'
     // Aperçus imprimables (19/12/2026) : Arial partout, sans police de code
     // ni lettres espacées ; plus de chargement de polices Google.
@@ -34109,7 +34276,8 @@ function _buildRapportSyntheseHTMLBrut(arts) {
     + '<div style="text-align:center;margin-bottom:6px;">'
     + logoMarqueHtml(64)
     + '<div style="font-size:11px;color:#9D732E;font-weight:700;text-transform:uppercase;margin-bottom:10px;">'+_apEsc(_synthEmetteur)+'</div>'
-    + '<h1 style="font-weight:700;font-size:30px;color:#16233A;margin:0 0 8px;">Analyse sécuritaire opérationnelle</h1>'
+    // Même titre que le PDF, le Word et le PowerPoint (22/12/2026).
+    + '<h1 style="font-weight:700;font-size:30px;color:#16233A;margin:0 0 8px;">'+_apEsc(RAPPORT_TITRES.synthese)+'</h1>'
     + '<div style="font-size:15px;color:#0B1A27;margin-bottom:12px;">'+_apEsc(perimetre)+'</div>'
     + '<div style="font-size:12px;color:#6B7280;">'+SRCS.length+' sources suivies &nbsp;·&nbsp; '+arts.length+' articles analysés</div>'
     + '</div>'
@@ -34628,7 +34796,7 @@ async function exportWord(type){
       // signaux que le module Correlations de l'interface (voir
       // _corrBuildSignaux), pour que le rapport reflete cette lecture
       // regionale et pas seulement une liste d'articles pays par pays.
-      if (typeof _corrBuildSignaux === 'function') {
+      if (RAPPORT_CORRELATIONS && typeof _corrBuildSignaux === 'function') {
         const signauxW = _corrBuildSignaux(arts);
         children.push(heading('F. Corrélations entre pays — Signaux régionaux', 2, '4B5563'));
         if (signauxW.length) {
@@ -34667,7 +34835,7 @@ async function exportWord(type){
       for(const e of agendaW){
         children.push(new Paragraph({
           children:[
-            new TextRun({text:e.day+' '+e.month+' — ',bold:true,size:22,color:'1B5FA8'}),
+            new TextRun({text:e.day+' '+moisAgendaAff(e.month)+' — ',bold:true,size:22,color:'1B5FA8'}),
             new TextRun({text:'['+SL[e.status]+'] ',bold:true,size:20,color:e.status==='urgent'?'8B1A1A':e.status==='en-cours'?'0F4F2A':'1B5FA8'}),
             new TextRun({text:L(e.title),bold:true,size:22,color:'0B1A27'}),
           ],spacing:{before:100,after:40}
@@ -34731,13 +34899,14 @@ async function exportWord(type){
       // Deux passes (voir buildCountryDossier) : national de tous les pays
       // reservé avant que le regional d'aucun pays ne soit rempli.
       scoresW.forEach(s => { if (s && s.cy) s.dossier = { national: pickNationalNews(s.cy, artsW, usedKeysW, 3), regional: [] }; });
-      scoresW.forEach(s => { if (s && s.cy) s.dossier.regional = pickRegionalNews(s.cy, artsW, usedKeysW, 3); });
+      // Sur plusieurs pays, chaque fait reste sous son pays (voir le PDF).
+      if (fRapportCy !== 'all') scoresW.forEach(s => { if (s && s.cy) s.dossier.regional = pickRegionalNews(s.cy, artsW, usedKeysW, 3); });
       let paysEnErreurW = 0;
       for (const s of scoresW) {
         try {
           if (!s || !s.pays || !s.sc) { paysEnErreurW++; continue; }
           const nivLabel = rl('niv')[s.sc.key] || '—';
-          children.push(heading((s.pays.flag||'')+' '+L(s.pays.name)+'  —  '+nivLabel+'  ('+rl('score')+' '+s.sc.total100+'/100)', 2, '1B5FA8'));
+          children.push(heading((s.pays.flag||'')+' '+L(s.pays.name)+'  —  '+nivLabel+'  ('+rl('score')+' '+fmtScore100(s.sc.total100)+'/100)', 2, '1B5FA8'));
           children.push(para(rl('incidents')+' : '+s.sc.baseScore+' '+rl('verifies')+' · '+rl('facteurs')+' : '+s.sc.specialScore, {color:'6B7280'}));
           const mesW = MESURES[s.sc.key];
           if (mesW && mesW.expatries && mesW.expatries[0]) children.push(para('▶ '+rl('expatries')+' : '+L(mesW.expatries[0])));
