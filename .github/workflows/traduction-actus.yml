@@ -59,6 +59,27 @@ jobs:
           path: ~/.local/share/argos-translate
           key: argos-modeles-${{ runner.os }}-v1-${{ hashFiles('scripts/traducteur-local.py') }}
           restore-keys: argos-modeles-${{ runner.os }}-v1-
+      # Modèles OPUS-MT « tc-big » (22/12/2026, Helsinki-NLP, CC-BY 4.0) :
+      # convertis une fois pour CTranslate2 (int8), puis relus du cache. La
+      # conversion seule a besoin de torch et transformers, installés à part.
+      # Sans eux, le traducteur garde le modèle de base.
+      - name: Modèles de traduction tc-big
+        id: tcbig
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/sentiqs-tcbig
+          key: tcbig-ct2-int8-v2
+      - name: Convertir les modèles tc-big (une seule fois)
+        if: steps.tcbig.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/conversion && . /tmp/conversion/bin/activate
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -q transformers sentencepiece sacremoses ctranslate2==4.9.1
+          for p in en-fr itc-itc; do
+            ct2-transformers-converter --model "Helsinki-NLP/opus-mt-tc-big-$p" --output_dir ~/.cache/sentiqs-tcbig/$p --quantization int8 --copy_files source.spm target.spm || rm -rf ~/.cache/sentiqs-tcbig/$p
+          done
       - name: Installer le traducteur hors ligne
         continue-on-error: true
         run: |

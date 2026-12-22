@@ -296,7 +296,7 @@ function ecrireResumeActions(md) {
               : await demarrerTraducteurLocal({ delaiDemarrageMs: 60 * 1000 }).catch(() => null);
             let st;
             try {
-              st = await traduireActus(fusionnes, { existants: existant ? existant.articles : [], langues, resumeMax: det.resumeMax, echeance, traducteurLocal: local });
+              st = await traduireActus(fusionnes, { existants: existant ? existant.articles : [], langues, resumeMax: det.resumeMax, echeance, traducteurLocal: local, moteurFr: (local && local.moteurs && local.moteurs.fr) || null });
             } finally {
               if (local) local.arreter();
             }

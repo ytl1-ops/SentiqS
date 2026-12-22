@@ -138,14 +138,15 @@ async function passageCache(compte, debut, local) {
   const textes = [...new Set(articles.flatMap((a) => [a && a.title, a && a.analysis]).filter((t) => typeof t === 'string' && t))];
   const det = await detecterLangues(textes);
   const langues = new Map(textes.map((t, i) => [t, det.langues[i]]));
-  const st = await traduireActus(articles, { existants: articles, langues, resumeMax: det.resumeMax, echeance: debut + BUDGET_MS, traducteurLocal: local });
+  const st = await traduireActus(articles, { existants: articles, langues, resumeMax: det.resumeMax, echeance: debut + BUDGET_MS, traducteurLocal: local, moteurFr: (local && local.moteurs && local.moteurs.fr) || null });
   console.log('Traduction des actus (FR/EN, passage seul) : ' + st.repris + ' reprise(s), ' + st.traduits + ' nouvelle(s), '
     + st.echecs + ' échec(s), ' + (st.locaux || 0) + ' hors ligne, ' + st.reportes + ' reportée(s), ' + st.requetes + ' requête(s), en ' + Math.round((Date.now() - debut) / 1000) + ' s.');
   // Échantillon relu dans le journal : la qualité d'un traducteur se juge
   // sur des titres, pas sur un compte.
   articles.filter((a) => a && a.tr && a.tr.en && a.tr.en.t && (a.level === 'crit' || a.level === 'high')).slice(0, 6)
     .forEach((a) => console.log('  ' + a.title.slice(0, 110) + '  →  ' + a.tr.en.t.slice(0, 110)));
-  if (!st.traduits) { console.log('Aucune traduction nouvelle : le cache n\'est pas réécrit.'); return; }
+  if (st.rafraichis) console.log('Retraduites par le moteur tc-big : ' + st.rafraichis + ' ; restant à retraduire : ' + (st.aRafraichir || 0) + '.');
+  if (!st.traduits && !st.rafraichis) { console.log('Aucune traduction nouvelle : le cache n\'est pas réécrit.'); return; }
 
   // Une collecte a pu publier pendant ce passage : on relit, et on reporte.
   let cible = articles;

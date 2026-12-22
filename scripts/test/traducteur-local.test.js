@@ -68,7 +68,11 @@ test('le workflow installe le traducteur hors ligne sans pouvoir bloquer le pass
   assert.match(req, /^ctranslate2==\d+\.\d+\.\d+$/m, 'version exacte');
   assert.match(req, /^sentencepiece==\d+\.\d+\.\d+$/m, 'version exacte');
   assert.doesNotMatch(req, /argostranslate|torch/);
-  assert.doesNotMatch(wf, /pip install[^\n]*(argostranslate|pytorch)/);
+  // 22/12/2026 : torch ne sert qu'à convertir une fois les modèles tc-big,
+  // dans un environnement à part ; le traducteur lui-même n'en dépend pas.
+  const install = wf.slice(wf.indexOf('- name: Installer le traducteur hors ligne'));
+  assert.doesNotMatch(install, /pip install[^\n]*(argostranslate|pytorch)/);
+  assert.match(wf, /if: steps\.tcbig\.outputs\.cache-hit != 'true'[\s\S]*python3 -m venv \/tmp\/conversion/);
 });
 
 test('une réponse locale partielle range ce qui est traduit, et seulement cela', async () => {

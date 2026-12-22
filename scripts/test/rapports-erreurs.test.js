@@ -187,3 +187,25 @@ test('la Synthèse est rédigée par thème et ne répète plus les fiches des A
   assert.ok(n >= 4, 'PDF, Word et aperçu passent par syntheseRedigee (' + n + ')');
   assert.ok(/Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays\./.test(HTML));
 });
+
+test('traduction : une traduction française de l’ancien moteur reste affichée et repart après ce qui manque', async () => {
+  const { traduireActus } = require('../lib/traduction-actus.js');
+  const arts = [
+    { id: 'a', level: 'crit', title: 'Germany warns of power vacuum after Guterres leaves UN', tr: { fr: { t: 'L\'Allemagne met en garde contre le vide énergétique' } } },
+    { id: 'b', level: 'high', title: 'Bandits kill four in Zamfara village raid' },
+    { id: 'c', level: 'mod', title: 'Police arrest suspects after Kano market fire', tr: { fr: { t: 'La police arrête des suspects après l\'incendie du marché de Kano', mt: 'tcbig1' } } },
+  ];
+  const langues = new Map(arts.map((a) => [a.title, 'en']));
+  const vus = [];
+  const fr = (l) => 'Version française de la ligne ' + l.length;
+  const local = async (lignes, source, cible) => { vus.push(...lignes.map((l) => cible + ':' + l)); return lignes.map((l) => cible === 'fr' ? fr(l) : 'EN ' + l); };
+  const st = await traduireActus(arts, { langues, pauseMs: 0, fetchFn: async () => { throw new Error('hors ligne'); }, traducteurLocal: local, moteurFr: 'tcbig1' });
+  assert.strictEqual(arts[0].tr.fr.t, fr(arts[0].title));
+  assert.strictEqual(arts[0].tr.fr.mt, 'tcbig1');
+  assert.strictEqual(arts[1].tr.fr.mt, 'tcbig1');
+  // Déjà faite par le moteur courant : reprise telle quelle, jamais renvoyée.
+  assert.ok(!vus.includes('fr:' + arts[2].title));
+  assert.strictEqual(st.rafraichis, 1);
+  // Ce qui manquait passe avant les retraductions.
+  assert.ok(vus.indexOf('fr:' + arts[1].title) < vus.indexOf('fr:' + arts[0].title));
+});

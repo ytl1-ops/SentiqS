@@ -54,6 +54,18 @@ DOSSIER = os.path.expanduser(
     os.environ.get("ARGOS_PACKAGES_DIR", "~/.local/share/argos-translate/packages")
 )
 LOT_PHRASES = int(os.environ.get("TRAD_LOT_PHRASES", "32"))
+# 22/12/2026 — modèles OPUS-MT « tc-big » d'Helsinki-NLP (licence CC-BY 4.0,
+# gratuits, hors ligne), convertis pour CTranslate2 (int8) par les workflows
+# et gardés dans le cache Actions. Banc du 22/12/2026 sur 252 actus réelles :
+# « Quarenta especialistas » rendu « Quatre experts » par le modèle de base,
+# « Quarante experts » par tc-big ; « Western donors rebuke Mayen's NGO order
+# as deadline hits and famine looms » coupé en « Les donateurs occidentaux
+# récusent Mayen. », rendu en entier ; « power vacuum » devenu « vide
+# énergétique », rendu « vide du pouvoir ». Vers le français seulement :
+# en→fr (en-fr), pt/es→fr en direct (itc-itc, préfixe >>fra<<). Le modèle de
+# base reste le repli et sert toujours vers l'anglais.
+DOSSIER_BIG = os.path.expanduser(os.environ.get("TRAD_TCBIG_DIR", "~/.cache/sentiqs-tcbig"))
+MOTEUR_BIG = "tcbig1"
 FAISCEAU = int(os.environ.get("TRAD_FAISCEAU", "4"))
 
 
@@ -160,6 +172,46 @@ class Modele:
         return sortie
 
 
+class ModeleBig:
+    """OPUS-MT tc-big converti (CTranslate2) : source.spm / target.spm séparés."""
+
+    def __init__(self, dossier, prefixe_source=None):
+        import ctranslate2
+        import sentencepiece as spm
+
+        self.ss = spm.SentencePieceProcessor(model_file=os.path.join(dossier, "source.spm"))
+        self.st = spm.SentencePieceProcessor(model_file=os.path.join(dossier, "target.spm"))
+        self.pre = prefixe_source
+        self.tr = ctranslate2.Translator(dossier, device="cpu", inter_threads=1,
+                                         intra_threads=os.cpu_count() or 0, compute_type="int8")
+
+    def phrases(self, phrases):
+        if not phrases:
+            return []
+        jetons = [([self.pre] if self.pre else []) + self.ss.encode(p, out_type=str) + ["</s>"] for p in phrases]
+        res = self.tr.translate_batch(
+            jetons, replace_unknowns=True, max_batch_size=LOT_PHRASES, batch_type="examples",
+            beam_size=FAISCEAU, length_penalty=1.0,
+            max_decoding_length=min(512, 3 * max(len(j) for j in jetons) + 16),
+        )
+        return [self.st.decode_pieces(r.hypotheses[0]).replace("▁", " ").strip() for r in res]
+
+
+# Mots que le modèle laisse en anglais dans un titre français (banc du
+# 22/12/2026 : « Les Thugs attaquent les partisans de Peter Obi »).
+GLOSSAIRE_FR = [
+    (re.compile(r"\b[Ll]es Thugs\b"), "Des voyous"),
+    (re.compile(r"\b[Tt]hugs\b"), "voyous"),
+    (re.compile(r"\b[Tt]huggery\b"), "violences de voyous"),
+]
+
+
+def glossaire_fr(t):
+    for motif, rempl in GLOSSAIRE_FR:
+        t = motif.sub(rempl, t)
+    return t
+
+
 # Découpage en phrases : point, ! ? … ou ؟ suivi d'une espace puis d'une
 # majuscule, d'un chiffre ou d'un guillemet. « M. Ouattara », « U.S. » et
 # « 3.5 » ne coupent pas (pas d'espace, ou initiale isolée).
@@ -196,6 +248,14 @@ def main():
         telecharger(manquants)
         trouves = paquets_installes()
     modeles = {}
+    gros = {}
+    for nom, pre in (("en-fr", None), ("itc-itc", ">>fra<<")):
+        d = os.path.join(DOSSIER_BIG, nom)
+        if os.path.isfile(os.path.join(d, "model.bin")):
+            try:
+                gros[nom] = ModeleBig(d, pre)
+            except Exception as e:
+                journal("Modèle tc-big", nom, "inutilisable :", type(e).__name__, str(e)[:120])
 
     def modele(a, b):
         if (a, b) not in modeles:
@@ -220,9 +280,27 @@ def main():
             i += len(d)
         return sortie
 
+    def etape_big(textes, m):
+        decoupes = [decouper(t) for t in textes]
+        plat = [p for d in decoupes for p in d]
+        trad = m.phrases(plat)
+        sortie, i = [], 0
+        for d in decoupes:
+            sortie.append(glossaire_fr(" ".join(x for x in trad[i:i + len(d)] if x).strip()))
+            i += len(d)
+        return sortie
+
     def lot(textes, source, cible):
         if source == cible:
             return list(textes)
+        if cible == "fr" and "en-fr" in gros:
+            if source == "en":
+                return etape_big(textes, gros["en-fr"])
+            if source in ("pt", "es") and "itc-itc" in gros:
+                return etape_big(textes, gros["itc-itc"])
+            if (source, "en") in trouves:
+                milieu = etape(textes, source, "en")
+                return etape_big(milieu, gros["en-fr"]) if milieu is not None else None
         if (source, cible) in trouves:
             return etape(textes, source, cible)
         # Pivot par l'anglais : pt → en → fr.
@@ -231,7 +309,9 @@ def main():
             return etape(milieu, "en", cible) if milieu is not None else None
         return None
 
-    print(json.dumps({"pret": True, "paires": sorted("%s>%s" % p for p in trouves)}), flush=True)
+    paires = sorted(set("%s>%s" % p for p in trouves) | ({"en>fr"} if "en-fr" in gros else set()) | ({"pt>fr", "es>fr"} if "itc-itc" in gros else set()))
+    moteurs = {"fr": MOTEUR_BIG} if "en-fr" in gros else {}
+    print(json.dumps({"pret": True, "paires": paires, "moteurs": moteurs}), flush=True)
     for brut in sys.stdin:
         brut = brut.strip()
         if not brut:

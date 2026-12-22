@@ -7,7 +7,7 @@ name: Banc des rapports
 on:
   push:
     branches: [claude/rapports-erreurs]
-    paths: ['web/**', 'scripts/banc-rapports.js', '.github/workflows/banc-rapports.yml']
+    paths: ['web/**', 'scripts/banc-rapports.js', 'scripts/banc-retraduire.js', 'scripts/traducteur-local.py', 'scripts/lib/traduction-actus.js', '.github/workflows/banc-rapports.yml']
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,35 @@ jobs:
           [ -s "$RUNNER_TEMP/cache.json" ] || node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Modèles OPUS-MT « tc-big » (22/12/2026, Helsinki-NLP, CC-BY 4.0) :
+      # convertis une fois pour CTranslate2 (int8), puis relus du cache. La
+      # conversion seule a besoin de torch et transformers, installés à part.
+      # Sans eux, le traducteur garde le modèle de base.
+      - name: Modèles de traduction tc-big
+        id: tcbig
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/sentiqs-tcbig
+          key: tcbig-ct2-int8-v2
+      - name: Convertir les modèles tc-big (une seule fois)
+        if: steps.tcbig.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/conversion && . /tmp/conversion/bin/activate
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -q transformers sentencepiece sacremoses ctranslate2==4.9.1
+          for p in en-fr itc-itc; do
+            ct2-transformers-converter --model "Helsinki-NLP/opus-mt-tc-big-$p" --output_dir ~/.cache/sentiqs-tcbig/$p --quantization int8 --copy_files source.spm target.spm || rm -rf ~/.cache/sentiqs-tcbig/$p
+          done
+      - name: Retraduire en français les faits modérés à critiques (version d'essai)
+        continue-on-error: true
+        run: |
+          pip install -q -r scripts/traducteur-local.requirements.txt
+          node scripts/banc-retraduire.js "$RUNNER_TEMP/cache.json" "$RUNNER_TEMP/cache-apres.json"
       - name: Chromium
         run: |
           npm install playwright@1 --no-save
@@ -43,7 +72,8 @@ jobs:
       - name: Rejouer
         run: |
           node scripts/banc-rapports.js /tmp/avant/web "$RUNNER_TEMP/cache.json" banc/avant 8831 || echo "::warning::avant en échec"
-          node scripts/banc-rapports.js web "$RUNNER_TEMP/cache.json" banc/apres 8832
+          [ -s "$RUNNER_TEMP/cache-apres.json" ] && C="$RUNNER_TEMP/cache-apres.json" || C="$RUNNER_TEMP/cache.json"
+          node scripts/banc-rapports.js web "$C" banc/apres 8832
       - name: Déposer
         run: |
           cp "$RUNNER_TEMP/cache.json" banc/cache.json

@@ -45,6 +45,21 @@ const cleMemoire = (cible, texte) => cible + '\u0001' + texte;
 
 // Mémoire des traductions déjà faites, lue dans les articles du cache
 // précédent (et dans ceux du passage, qui ont pu en hériter).
+// Traductions françaises faites par le moteur courant (22/12/2026) : chaque
+// champ porte sa marque (tr.fr.mt pour le titre, tr.fr.ms pour le chapô).
+// Une traduction sans la marque du moteur courant reste affichée, mais repart
+// en traduction après tout ce qui manque (voir opts.moteurFr).
+function aJourMoteur(articles, moteur) {
+  const k = new Set();
+  if (!moteur) return k;
+  (articles || []).forEach((a) => {
+    const t = a && a.tr && a.tr.fr;
+    if (!t) return;
+    if (a.title && t.mt === moteur) k.add(cleMemoire('fr', a.title));
+    if (a.analysis && t.ms === moteur) k.add(cleMemoire('fr', a.analysis));
+  });
+  return k;
+}
 function memoire(articles) {
   const m = new Map();
   (articles || []).forEach((a) => {
@@ -149,6 +164,8 @@ async function traduireActus(articles, opts) {
   const fetchFn = o.fetchFn || (typeof fetch === 'function' ? fetch : null);
   const langues = o.langues instanceof Map ? o.langues : new Map(Object.entries(o.langues || {}));
   const mem = memoire([].concat(o.existants || [], articles || []));
+  const moteurFr = o.moteurFr || null;
+  const aJour = aJourMoteur([].concat(o.existants || [], articles || []), moteurFr);
   const echeance = o.echeance || (Date.now() + 3 * 60 * 1000);
   const pauseMs = o.pauseMs === undefined ? PAUSE_ENTRE_REQUETES_MS : o.pauseMs;
   const delaiMs = o.delaiMs || DELAI_REQUETE_MS;
@@ -174,9 +191,18 @@ async function traduireActus(articles, opts) {
       CIBLES.forEach((cible) => {
         if (cible === source) return;
         const connu = mem.get(cleMemoire(cible, texte));
-        if (connu) { poser(a, cible, champ, connu); stats.repris++; return; }
+        const rang = (champ === 't' ? 0 : 10) + (NIV[a.level] !== undefined ? NIV[a.level] : 3);
+        if (connu) {
+          poser(a, cible, champ, connu); stats.repris++;
+          if (cible === 'fr' && aJour.has(cleMemoire('fr', texte))) poser(a, 'fr', 'm' + champ, moteurFr);
+          // Ancien moteur : la traduction reste, et repart après ce qui manque.
+          if (moteurFr && cible === 'fr' && source !== 'other' && !aJour.has(cleMemoire('fr', texte))) {
+            items.push({ a, champ, cible, texte, source, envoye: bornerTexte(texte, max), rang: 20 + rang, rafraichir: true });
+          }
+          return;
+        }
         items.push({ a, champ, cible, texte, source: source === 'other' ? 'auto' : source,
-          envoye: bornerTexte(texte, max), rang: (champ === 't' ? 0 : 10) + (NIV[a.level] !== undefined ? NIV[a.level] : 3) });
+          envoye: bornerTexte(texte, max), rang });
       });
     });
   });
@@ -195,13 +221,17 @@ async function traduireActus(articles, opts) {
   if (!fetchFn) { stats.reportes = uniques.length; return stats; }
 
   // 2. Traduction par paquets ; un paquet refusé est rejoué ligne par ligne.
-  const ranger = (u, trad) => {
+  const ranger = (u, trad, parLocal) => {
     let propre = trad && trad.trim() && trad.trim() !== u.envoye ? trad.trim() : null;
     if (propre && u.cible === 'fr' && u.champ === 't' && traductionInachevee(propre, 'fr')) propre = null;
-    if (!propre) { stats.echecs++; return; }
+    // Retraduction ratée : l'ancienne traduction reste en place.
+    if (!propre) { if (u.rafraichir) stats.rafraichisRates = (stats.rafraichisRates || 0) + 1; else stats.echecs++; return; }
     mem.set(cleMemoire(u.cible, u.texte), propre);
-    u.cibles.forEach((it) => poser(it.a, it.cible, it.champ, propre));
-    stats.traduits++;
+    u.cibles.forEach((it) => {
+      poser(it.a, it.cible, it.champ, propre);
+      if (parLocal && moteurFr && it.cible === 'fr') poser(it.a, 'fr', 'm' + it.champ, moteurFr);
+    });
+    if (u.rafraichir) stats.rafraichis = (stats.rafraichis || 0) + 1; else stats.traduits++;
   };
   // Traducteur hors ligne (scripts/lib/traducteur-local.js) EN PREMIER pour
   // les langues qu'il connaît, depuis le 25/11/2026. Avant, Google passait
@@ -264,7 +294,10 @@ async function traduireActus(articles, opts) {
     }
   };
   for (const lot of lots) {
-    if (Date.now() >= echeance) { stats.reportes += lot.length; continue; }
+    if (Date.now() >= echeance) {
+      lot.forEach((u) => { if (u.rafraichir) stats.aRafraichir = (stats.aRafraichir || 0) + 1; else stats.reportes++; });
+      continue;
+    }
     const res = local && lot[0].source !== 'auto' ? await parLocal(lot) : null;
     if (res) {
       // Une ligne que le local a laissée vide part en ligne, avec les autres
@@ -272,14 +305,17 @@ async function traduireActus(articles, opts) {
       const restes = [];
       lot.forEach((u, i) => {
         const ok = typeof res[i] === 'string' && res[i].trim() && !(u.cible === 'fr' && u.champ === 't' && traductionInachevee(res[i], 'fr'));
-        if (ok) ranger(u, res[i]); else restes.push(u);
+        if (ok) ranger(u, res[i], true); else if (u.rafraichir) stats.rafraichisRates = (stats.rafraichisRates || 0) + 1; else restes.push(u);
       });
       if (restes.length) await enLigne(restes);
     } else {
-      await enLigne(lot);
+      // Une retraduction ne part jamais en ligne : l'ancienne traduction reste.
+      const manquants = lot.filter((u) => !u.rafraichir);
+      if (manquants.length < lot.length) stats.rafraichisRates = (stats.rafraichisRates || 0) + (lot.length - manquants.length);
+      if (manquants.length) await enLigne(manquants);
     }
   }
   return stats;
 }
 
-module.exports = { traduireActus, memoire, cleMemoire, paquets, traduirePaquetGoogle, bornerTexte, CIBLES, PAQUET_LOCAL_LIGNES };
+module.exports = { traduireActus, aJourMoteur, memoire, cleMemoire, paquets, traduirePaquetGoogle, bornerTexte, CIBLES, PAQUET_LOCAL_LIGNES };
