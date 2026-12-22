@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      # Même allègement qu'en production, puis la page compactée est ouverte
+      # Même allègement qu'en production (scripts/minifier-web.js), puis la page compactée est ouverte
       # dans un vrai navigateur : un aperçu qui ne se charge pas n'est pas publié.
       - name: Compacter le code servi
         run: |
