@@ -62,3 +62,19 @@ test('les corrélations entre pays sont la partie II, jamais une seconde lettre 
   assert.ok(!/['>]F\. Corr[ée]lations|'F\. Cross-Country/.test(HTML), 'lettre F en dur : elle doublait la rubrique F');
   assert.match(HTML, /II\. Corrélations entre pays/);
 });
+
+test('téléphone : une seule fenêtre d alerte à la fois (elles couvraient 80 % de l écran)', () => {
+  const P = require('../../web/js/alertes-popup.js');
+  const a = (id, level) => ({ id, level, cy: 'SN', title: 't' + id });
+  const g = { flash: [a(1, 'crit'), a(2, 'crit'), a(3, 'crit')], alerte: [a(4, 'high')], infos: [a(5, 'mod')] };
+  assert.ok(P.planifier(g, {}).length > 1, 'grand écran : plusieurs cartes');
+  const tel = P.planifier(g, { telephone: true });
+  assert.strictEqual(tel.length, 1);
+  assert.strictEqual(tel[0].type, 'synthese');
+  assert.strictEqual(tel[0].flash.length + tel[0].alerte.length, 4);
+  assert.match(HTML, /length >= \(_alertesSurTelephone\(\) \? 1 : 3\)\) return;/);
+});
+
+test('Flash info : le pays porte son nom accentué de l écran', () => {
+  assert.match(tranche('async function majFlashInfo(force) {', 'flashinfoScroll'), /paysR\(a\.cy\)\.name/);
+});

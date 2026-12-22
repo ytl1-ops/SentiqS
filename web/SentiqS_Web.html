@@ -16469,8 +16469,14 @@ function pushToast(carte) {
   processToastQueue();
 }
 
+// Téléphone : une fenêtre d'alerte à la fois (22/12/2026), trois sur grand écran.
+function _alertesSurTelephone() {
+  return typeof document !== 'undefined' && document.documentElement.classList.contains('appli-tel');
+}
 function processToastQueue() {
   if (toastShowing || toastQueue.length === 0) return;
+  const _pile = document.getElementById('toastContainer');
+  if (_pile && _pile.querySelectorAll('.alerte-pop:not(.ap-off)').length >= (_alertesSurTelephone() ? 1 : 3)) return;
   toastShowing = true;
   renderToast(toastQueue.shift());
 }
@@ -16605,7 +16611,7 @@ function annoncerAlertes(articles) {
   if (ids.length) {
     _marquerVues(ids);
     if (resume && groupes.alerte.length) { _ajouterAuResume(groupes.alerte); groupes.alerte = []; }
-    P.planifier(groupes, { premiere }).forEach((c) => pushToast(c));
+    P.planifier(groupes, { premiere, telephone: _alertesSurTelephone() }).forEach((c) => pushToast(c));
   }
   if (resume) _annoncerResumeSiCreneau();
 }
@@ -16723,8 +16729,8 @@ async function renderToast(c) {
   requestAnimationFrame(() => el.classList.add('ap-on'));
   lancer();
   // Une carte à la fois ne bloque pas les suivantes : la suivante s'empile
-  // dessous (trois au plus à l'écran).
-  setTimeout(() => { toastShowing = false; if (container.querySelectorAll('.alerte-pop').length < 3) processToastQueue(); }, 600);
+  // dessous (trois au plus à l'écran, une seule sur téléphone).
+  setTimeout(() => { toastShowing = false; if (container.querySelectorAll('.alerte-pop').length < (_alertesSurTelephone() ? 1 : 3)) processToastQueue(); }, 600);
 }
 
 function dismissToast(id) {
@@ -16964,7 +16970,8 @@ async function majFlashInfo(force) {
     const npy = (a.cy && a.cy!=='INT') ? niveauAlertePays(a.cy) : null;
     return '<span class="flashinfo-item" onclick="switchView(\'flux\',document.querySelector(\'.ntab[onclick*=flux]\'));showDet(\''+a.id+'\')" role="button" tabindex="0">'+
       '<span class="tt-niv" style="background:'+col+';color:#fff;" title="Niveau de cette actu">'+lb+'</span>'+
-      '<span class="tt-pays">'+c.flag+' '+c.name+'</span>'+
+      // Nom accentué et dans la langue de l'écran (« Sénégal », pas « Senegal ») : 22/12/2026.
+      '<span class="tt-pays">'+c.flag+' '+((a.cy && a.cy!=='INT' && typeof paysR==='function') ? (paysR(a.cy).name || c.name) : c.name)+'</span>'+
       (npy ? '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)"><i class="ti ti-shield-half" style="font-size:var(--fs-micro)"></i>'+glypheNiveau(npy)+(LANG==='en'?'Country ':'Pays ')+npy.label+'</span>' : '')+
       '<span class="tt-date"><i class="ti ti-calendar"></i>'+dateTxt+'</span>'+
       '<span class="tt-heure"><i class="ti ti-clock"></i>'+heureTxt+'</span>'+

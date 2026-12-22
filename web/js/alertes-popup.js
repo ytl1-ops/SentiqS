@@ -94,6 +94,11 @@
     const reste = prio.slice(CARTES_MAX);
     if (reste.length) cartes.push({ type: 'synthese', flash: reste.filter((a) => a.level === 'crit'), alerte: reste.filter((a) => a.level !== 'crit'), infos: 0, suite: true });
     if (infos.length) cartes.push({ type: 'infos', infos });
+    // Téléphone (22/12/2026, YORO : les fenêtres empilées couvraient 80 % de
+    // l'écran) : une seule carte, la synthèse de tout ce qui précède.
+    if (o && o.telephone && cartes.length > 1) {
+      return [{ type: 'synthese', flash: prio.filter((a) => a.level === 'crit'), alerte: prio.filter((a) => a.level !== 'crit'), infos: infos.length, suite: true }];
+    }
     return cartes;
   }
 
