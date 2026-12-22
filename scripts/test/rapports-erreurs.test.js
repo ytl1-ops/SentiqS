@@ -140,3 +140,13 @@ test('la mention de pied coupée après « … » sort de la description', () =>
   assert.strictEqual(Resume.sansMentionsDeFlux('Le spectacle pourrait être annulé... The post Boss LAJ’s January 6 Concert in Limbo...'), 'Le spectacle pourrait être annulé …');
   assert.ok(/descAgendaDoc\(e\)/.test(HTML) && !/L\(e\.desc, true\)/.test(HTML));
 });
+
+test('« tués dans un accident » en anglais : ÉLEVÉ ; « sœur » imprimée en PDF ; mention traduite retirée', () => {
+  assert.strictEqual(niv('Limpopo Premier mourns 14 people killed in crash', 'ZA'), 'high');
+  assert.strictEqual(niv('Gunmen kill 5 in attack, 3 others killed in crash while fleeing'), 'crit');
+  assert.strictEqual(niv('Market crash kills investor confidence'), 'ok');
+  const { _pdfSafe } = exposer(bac('const trRapport = t => t;\n' + tranche('function _pdfSafe(text)', '// Numéros de section')), '_pdfSafe');
+  assert.strictEqual(_pdfSafe('sa sœur, une œuvre, 12 €'), 'sa sœur, une œuvre, 12 €');
+  assert.strictEqual(Resume.sansMentionsDeFlux('Des civils ont été tués. Le gouvernement condamne la frappe de drones est apparu en premier sur Radio Tamazuj.'), 'Des civils ont été tués.');
+  assert.strictEqual(Resume.sansMentionsDeFlux('La famine menace trois comtés, avec The post IP met en garde contre la famine est apparu en …'), 'La famine menace trois comtés, avec …');
+});

@@ -9827,7 +9827,7 @@ const SENS_ADMINISTRATIFS = [
   /\battaques?\s+(?:numeriques?|informatiques?|en\s+ligne|verbales?|mediatiques?|personnelles?|en\s+regle|en\s+justice|judiciaires?)\b/g,
   /\bviolences?\s+numeriques?\b/g,
   // « Senate moves to kill controversial bill » (22/12/2026) : tuer un projet de loi.
-  /\bkill(?:s|ed|ing)?\s+(?:\w+\s+){0,2}(?:bills?|deals?|motions?|plans?|proposals?|projects?|ideas?|talks|switch(?:es)?|mood|time|jobs?|businesses|economy|growth|investments?|trade|industr\w*|livelihoods?|competition|innovation)\b/g,
+  /\bkill(?:s|ed|ing)?\s+(?:\w+\s+){0,2}(?:bills?|deals?|motions?|plans?|proposals?|projects?|ideas?|talks|switch(?:es)?|mood|time|jobs?|businesses|economy|growth|investments?|trade|industr\w*|livelihoods?|competition|innovation|confidence|hopes?|dreams?|momentum|appetite|demand|sales|profits?|revenues?|vibe|buzz)\b/g,
   /\b(?:online|verbal|digital)\s+(?:attacks?|abuse|violence)\b/g,
   // Statistiques et débats, pas des faits : « Tabagisme au Sénégal : 4 500
   // morts par an », « appelle à rétablir la peine de mort ».
@@ -11023,7 +11023,7 @@ function estSuiteJudiciaire(tTitre) { const t = tTitre.trim(); return SUITE_JUDI
 // reste VISIBLE — un autocar a vingt-cinq morts doit se voir, plafond
 // ELEVE — mais ne peut plus atteindre CRITIQUE ; le bilan routier
 // periodique, lui, redescend a MODERE.
-const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka)|(?:trucks?|lorry|lorries|tankers?|trailers?|buses|bus|cars?|vehicles?|okada|keke|minibus\w*)\s+(?:\S+\s+){0,3}?(?:crush\w*|rams?|rammed|plunge\w*|somersault\w*|overturn\w*|veers?|skid\w*|runs? over|ran over|knock\w* down)|(?:crushed|run over|knocked down|mowed down) by (?:a|an) (?:truck|lorry|bus|vehicle|car|tanker|trailer)|road (?:mishap|crash)|motor accident|auto crash|(?:reckless|drunk|dangerous) driving|speeding|(?:shaft|mine|pit|building|bridge|wall|roof|well) collapse|collapse of|effondrement (?:d[eu']|des)\s*\S*\s*(?:puits|mine|immeuble|batiment|pont|mur|toit|galerie))\b/;
+const ACCIDENT_RE = /\b(accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka)|(?:trucks?|lorry|lorries|tankers?|trailers?|buses|bus|cars?|vehicles?|okada|keke|minibus\w*)\s+(?:\S+\s+){0,3}?(?:crush\w*|rams?|rammed|plunge\w*|somersault\w*|overturn\w*|veers?|skid\w*|runs? over|ran over|knock\w* down)|(?:crushed|run over|knocked down|mowed down) by (?:a|an) (?:truck|lorry|bus|vehicle|car|tanker|trailer)|road (?:mishap|crash)|(?:killed|die[sd]?|dead|injured|perish(?:ed)?) in (?:a |an |the )?(?:\w+ )?crash|(?:fatal|deadly|tragic|horror|ghastly) crash|(?<!market |stock |price |currency )crash (?:kills?|claims?)|motor accident|auto crash|(?:reckless|drunk|dangerous) driving|speeding|(?:shaft|mine|pit|building|bridge|wall|roof|well) collapse|collapse of|effondrement (?:d[eu']|des)\s*\S*\s*(?:puits|mine|immeuble|batiment|pont|mur|toit|galerie))\b/;
 const BILAN_ROUTIER_RE = /\b(bilan routier|la route tue|morts sur (?:les|la|nos) routes?|tues sur (?:les|la|nos) routes?|road deaths|road toll|securite routiere)\b/;
 // Une attaque contre un vehicule reste une attaque : le plafond ne
 // s'applique jamais si le titre porte du vocabulaire d'agression. Sans
@@ -32355,7 +32355,9 @@ function _pdfSafe(text) {
   // planter drawText() avec "WinAnsi cannot encode" si on ne la filtre pas
   // ici, au point de passage unique (b.wrap appelle _pdfSafe systematiquement).
   const avantFiltre = s.trim();
-  s = s.replace(/[^\x20-\x7E\xA0-\xFF\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u2022]/g, '');
+  // 22/12/2026 : « œ », « Œ » et « € » sont dans WinAnsi mais étaient
+  // retirés ici : « sa sœur » s'imprimait « sa sur », « œuvre » « uvre ».
+  s = s.replace(/[^\x20-\x7E\xA0-\xFF\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u2022\u0152\u0153\u0160\u0161\u0178\u017D\u017E\u20AC\u201A\u201E\u2039\u203A\u2030]/g, '');
   s = s.replace(/ {2,}/g, ' ').trim();
   if (!s && avantFiltre) s = '[texte en écriture non latine, non affichable en PDF]';
   return s;
