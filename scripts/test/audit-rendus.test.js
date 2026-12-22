@@ -83,3 +83,16 @@ test('un reportage « vie et mort » n’est pas un fait critique, une victime e
   assert.strictEqual(niv('RDC : à Mbuji-Mayi, vie et mort des diamantaires', 'CD'), 'mod');
   assert.strictEqual(niv('Un homme entre la vie et la mort après une attaque à la machette à Bouaké', 'CI'), 'crit');
 });
+
+test('un fait déjà enregistré en critique est relu avec la règle des non-événements', () => {
+  const { niveauRejoue } = exposer(bac(tranche('const CK_CRIT', '//  FIABILITÉ & ANTI-HALLUCINATION')), 'niveauRejoue');
+  assert.strictEqual(niveauRejoue('RDC : à Mbuji-Mayi, vie et mort des diamantaires', '', 'crit', 'CD', 'securite'), 'mod');
+  assert.strictEqual(niveauRejoue('Des hommes armés tuent 24 personnes à Zamfara', '', 'crit', 'NG', 'securite'), 'crit');
+});
+
+test('le rejeu du cumul mensuel ne remonte jamais un fait', () => {
+  const { reclasserCumul } = require('../reclasser-cumul.js');
+  const cumul = { mois: '2026-12', pays: { NG: [{ id: 'a', titre: 'Kano police rescue abducted 7-year-old boy, arrest suspect', resume: '', niveau: 'mod', cat: 'securite' }] } };
+  reclasserCumul(cumul);
+  assert.strictEqual(cumul.pays.NG[0].niveau, 'mod');
+});

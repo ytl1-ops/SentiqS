@@ -11445,7 +11445,7 @@ function classify(txt, src, titre) {
   // chronologie et la note relisent les faits déjà versés avec ces règles.
   if (lvl === 'crit' && estAccident(tTitre)) { lvl = 'high'; plafond = 'accident'; }
   if (lvl !== 'ok' && estBilanRoutier(tTitre)) lvl = 'mod';
-  if (lvl === 'crit' && estNonEvenement(tTitre)) lvl = 'mod';
+  if (lvl === 'crit' && estNonEvenement(tTitre)) { lvl = 'mod'; plafond = 'non_evenement'; }
   if ((lvl === 'crit' || lvl === 'high') && estDecesNaturel(tTitre)) { lvl = 'mod'; plafond = 'deces_naturel'; }
   if ((lvl === 'crit' || lvl === 'high') && estDeclaration(tTitre)) { lvl = 'mod'; plafond = 'declaration'; }
   if (lvl === 'crit' && estViolenceDomestique(tTitre)) { lvl = 'high'; plafond = 'domestique'; }
