@@ -58,7 +58,7 @@ test('accents, casse et espaces sont indifférents ; la casse de sortie suit la 
 });
 
 test('les nombres sont reportés dans l\'ordre, et le singulier est respecté', () => {
-  const t = L.traduire('Interdiction de 12 groupes de musique Famo lies a des gangs rivaux et deploiement de l armee ; soldats accuses d avoir torture quatre personnes et tue deux autres');
+  const t = L.traduire('Interdiction de 12 groupes de musique Famo liés à des gangs rivaux et déploiement de l\'armée ; soldats accusés d\'avoir torturé quatre personnes et tué deux autres');
   assert.match(t, /^Ban on 12 Famo music groups/);
   assert.strictEqual(L.traduire('69e sommet ordinaire de la CEDEAO, du 12 au 19 juillet 2026 — premier sommet CEDEAO jamais accueilli en Sierra Leone.'),
     '69th ordinary ECOWAS summit, 12 to 19 July 2026 — the first ECOWAS summit ever hosted in Sierra Leone.');

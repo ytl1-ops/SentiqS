@@ -55,11 +55,19 @@ const ENJEUX = [
     texte: 'Menace armée sur les axes et localités de la zone : réévaluer les déplacements terrestres (horaires, convois, itinéraires de repli) et les consignes des sites et des personnels présents à proximité.' },
   { cle: 'manifestation', re: /\b(manifest|greve|strike|protest|emeute|riot|marche pacifique|marche de protestation|sit-in|barricade|soulevement|boycott|syndicat)/,
     texte: 'Perturbations possibles de l\'activité et de la circulation : éviter les rassemblements, prévoir des horaires décalés ou le travail à distance, informer les personnels.' },
-  { cle: 'criminalite', re: /\b(braquage|braqueur|robbery|vol a main|cambriol|coupeurs? de route|gang|criminal|cybercrim|escroquer|fraude|trafic|drogue|drug)/,
+  { cle: 'criminalite', re: /\b(braquage|braqueur|robbery|vol a main|cambriol|coupeurs? de route|gangs? arm|car-?jack|criminal gang)/,
     texte: 'Criminalité de droit commun : vigilance sur les trajets et les arrêts, sécurisation des sites, des véhicules et des transferts de fonds.' },
+  // Séparés des braquages le 21/12/2026 : « Vavoua : trafic de tramadol,
+  // exploitation des mineurs… » illustrait dans la note de risques le risque
+  // « braquages, vols et criminalité visant les personnes et les biens ».
+  { cle: 'trafic', re: /\b(trafic|trafiqu|drogue|drug|stupefiant|tramadol|cannabis|cocaine|kush|contrefa|counterfeit|fake (?:goods|shoes|sneakers)|escroquer|arnaque|fraude|cybercrim|gang|criminal|blanchiment)/,
+    texte: 'Trafics et criminalité organisée : pas de menace directe sur les personnes à ce stade ; vigilance sur les prestataires, les approvisionnements et les zones de deal ou de stockage signalées.' },
   // Avant « homicide » depuis le 24/11/2026 : « trois enfants tués dans un
   // accident » est un accident.
-  { cle: 'accident', re: /\b(accident|crash|collision|incendie|fire|explosion|effondr|collapse|naufrage|chavir)/,
+  // Vocabulaire routier sans le mot « accident » (21/12/2026) : « Un camion
+  // de transport de marchandises fait une sortie de route et tue un couple »
+  // recevait le repère « violences meurtrières » par « tue ».
+  { cle: 'accident', re: /\b(accident|crash|collision|incendie|fire|explosion|effondr|collapse|naufrage|chavir|sortie de route|carambol|(?:tragedie|drame|hecatombe) sur (?:l.axe|la route|l.autoroute)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?)\s+(?:\S+\s+){0,3}?(?:ecras|percut|renvers|fauch|derap|se couch))/,
     texte: 'Risque accidentel ou technique : rappeler les consignes de sécurité routière et incendie, vérifier l\'exposition des sites et des prestataires.' },
   // Ajoutée le 24/11/2026 avec l'analyse : un suicide ou une noyade recevait
   // le repère « climat politique » de sa rubrique.
@@ -97,8 +105,30 @@ const _sensMarchand = (function () {
   if (typeof neutraliserSensMarchand === 'function') return neutraliserSensMarchand;
   try { return require('./noyau.js').neutraliserSensMarchand; } catch (e) { return null; }
 })();
+// Attaque au sens figuré (captures de YORO, 21/12/2026) : « Yssouf Diabaté
+// attaque, la réaction d'Abel Djohoré » (querelle au RHDP) donnait à la note
+// de risques « Nouvelles attaques armées sur les axes » ; « Attaque numérique
+// des femmes » aussi. Même règle que neutraliserAttaqueVerbale dans la page.
+const ATTAQUE_FIGUREE_RE = /\battaques?\s+(?:numeriques?|informatiques?|en\s+ligne|verbales?|mediatiques?|personnelles?|en\s+regle|en\s+justice|judiciaires?)\b|\b(?:online|verbal|digital)\s+attacks?\b|\bviolences?\s+numeriques?\b/g;
+const ACTEURS_POLITIQUES_RE = /\b(?:rhdp|pdci(?:-rda)?|ppa-ci|fpi|udpci|pastef|parti|partis|opposition|opposants?|deputes?|deputee?s?|senateurs?|ministres?|maires?|candidats?|candidates?|militants?\s+du|cadres?\s+du|tensions?\s+au|au\s+sein\s+d[eu]|querelles?|polemiques?|reaction\s+d|repond|replique|riposte|accuse|contre\s+sa\s+personne)\b/;
+const VIOLENCE_PHYSIQUE_RE = /\b(?:armes?|armee|fama|fardc|soldats?|militaires?|forces|policiers?|gendarm\w*|drones?|hommes?\s+armes?|assaillants?|bandits?|inconnus|individus|loubards?|microbes|gros\s+bras|jeunes|foule|jihadistes?|djihadistes?|terroristes?|rebelles?|machettes?|gourdins?|couteaux?|tirs?|fusillade|balles?|morts?|mortel\w*|tues?|tuee?s?|blesses?|blessee?s?|victimes?|enlev\w*|rapt|otages?|domicile|maison|siege|permanence|meeting|rassemblements?|marches?|bureaux?|vehicule|convoi|cortege|incendi\w*|saccag\w*|vandalis\w*|lapid\w*|agress\w*|molest\w*|bastonn\w*|passe\s+a\s+tabac)\b/;
+function sansAttaqueFiguree(t) {
+  t = t.replace(ATTAQUE_FIGUREE_RE, ' ');
+  if (/\battaqu/.test(t) && ACTEURS_POLITIQUES_RE.test(t) && !VIOLENCE_PHYSIQUE_RE.test(t)) t = t.replace(/\battaqu\w*/g, ' ');
+  return t;
+}
+// Une rumeur démentie n'est pas un fait (« 15 bébés morts en 4 mois à
+// Biantouo 2 : le ministère de la Santé dément la rumeur » était l'exemple
+// « inondations, épidémies » de la note du 18/12/2026).
+const DEMENTI_RE = /\b(dement|dementi|rumeur|fausse information|fake news|infox|intox|il ne s.agit pas|n.a jamais eu lieu|denies|debunk|false report|hoax)/;
+// Sujets de société (même règle que estSujetSociete dans la page) : un
+// rapport sur les mariages précoces ou la violence de genre n'est ni un
+// climat politique ni un incident.
+const SOCIETE_RE = /\b(mariages? (?:precoces?|forces?|d.enfants|des enfants)|violences? (?:faites aux femmes|basees? sur le genre|de genre|fondees? sur le genre|conjugales|domestiques)|excision|mutilations? genitales?|droits (?:des femmes|de l.enfant|des enfants)|egalite (?:des sexes|femmes-hommes|de genre)|travail des enfants|autonomisation des femmes|child marriage|gender-based violence|16 jours d.activisme)/;
+const SOCIETE = { cle: 'societe', texte: 'Fait de société : il éclaire le contexte social du pays sans être un incident de sûreté. À intégrer à l\'analyse pays et à la sensibilisation des personnels, pas aux consignes opérationnelles.' };
 function sansFigure(t) {
   if (_sensMarchand) t = _sensMarchand(t);
+  t = sansAttaqueFiguree(t);
   // « loi de finances » est un budget, pas une évolution du cadre pénal.
   return t.replace(/\bloi de finances\w*( rectificative)?/g, ' budget ').replace(/\bs.attaqu\w*\s+(a|au|aux|a la|a l.)\s*(la |le |les |l.)?(violence|pauvrete|chomage|defi|probleme|corruption|maladie|vih|sida|paludisme|inegalite|cherte|vie chere|fleau|racine|question|dossier|contrainte)\w*/g, ' ');
 }
@@ -123,9 +153,17 @@ function enjeuxSurete(f) {
   const titre = sansFigure(sansAccents([f.titreFr, f.titre].filter(Boolean).join(' ')));
   const chapo = sansFigure(sansAccents([f.resumeFr, f.resume].filter(Boolean).join(' ')));
   if (CONTEXTE_RE.test(titre) && !EVENEMENT_RE.test(titre)) return { cle: CONTEXTE.cle, texte: CONTEXTE.texte };
+  if (DEMENTI_RE.test(titre)) return { cle: CONTEXTE.cle, texte: CONTEXTE.texte };
+  if (SOCIETE_RE.test(titre) && !AGRESSEUR_RE.test(titre) && !/\b(tue[es]?\b|tuee?s\b|morts?\b|assassin|meurtr|feminicide|enlev|viols?\b|violee?s?\b|killed|murder)/.test(titre)) return { cle: SOCIETE.cle, texte: SOCIETE.texte };
   const humain = AGRESSEUR_RE.test(titre);
   const candidates = humain ? ENJEUX.filter((e) => e.cle !== 'animal') : ENJEUX;
-  const famille = candidates.find((e) => e.re.test(titre)) || candidates.find((e) => e.re.test(chapo));
+  // Le chapô ne donne qu'une famille sans gravité (21/12/2026) : « Mettre fin
+  // à la violence de genre — 5 points à retenir du dialogue » recevait
+  // « climat politique » par un mot de son chapô, et « 15 bébés morts…
+  // le ministère dément la rumeur » le repère épidémie. Une famille grave,
+  // politique ou judiciaire doit être dans le titre.
+  const PAR_CHAPO = ['animal', 'accident', 'naturel', 'frontiere'];
+  const famille = candidates.find((e) => e.re.test(titre)) || (DEMENTI_RE.test(chapo) ? null : candidates.find((e) => PAR_CHAPO.indexOf(e.cle) !== -1 && e.re.test(chapo)));
   if (famille) return { cle: famille.cle, texte: famille.texte };
   return { cle: 'categorie', texte: ENJEU_PAR_CATEGORIE[f.cat] || ENJEU_PAR_CATEGORIE.economique };
 }
@@ -201,6 +239,7 @@ const SURVEILLER = {
   attaque: 'bilan définitif, revendication, riposte des forces de défense, extension aux localités et axes voisins.',
   manifestation: 'durée du mot d\'ordre, appels à de nouvelles mobilisations, réponse des autorités, points de rassemblement.',
   criminalite: 'répétition du mode opératoire, axes et horaires visés, réponse policière.',
+  trafic: 'saisies et démantèlements annoncés, extension à d\'autres localités, violences liées aux réseaux.',
   politique: 'calendrier des échéances, réactions de l\'opposition et de la rue, mesures de sécurité annoncées.',
   justice: 'entrée en vigueur, premières applications, réactions nationales et internationales.',
   accident: 'cause établie, mesures des autorités, perturbations durables de la circulation ou de l\'activité.',
@@ -209,6 +248,7 @@ const SURVEILLER = {
   drame: 'conclusions de l\'enquête et lien éventuel avec un contexte plus large.',
   contexte: 'mise en œuvre effective de ce qui est annoncé, et ses effets sur le terrain.',
   homicide: 'identification et mobile des auteurs, répétition dans la même localité, tensions communautaires éventuelles.',
+  societe: 'mesures annoncées par les autorités, mobilisations éventuelles, effets sur le personnel local.',
   categorie: 'suites données par les autorités et reprise du sujet par d\'autres médias.',
 };
 
@@ -223,6 +263,7 @@ const IMPLICATIONS_EN = {
   attaque: 'Armed threat on the roads and localities of the area: reassess overland movements (timing, convoys, fallback routes) and the instructions for nearby sites and staff.',
   manifestation: 'Possible disruption of activity and traffic: avoid gatherings, plan staggered hours or remote work, inform staff.',
   criminalite: 'Ordinary crime: stay alert on journeys and stops, secure sites, vehicles and cash transfers.',
+  trafic: 'Trafficking and organised crime: no direct threat to people at this stage; stay alert on contractors, supplies and reported dealing or storage areas.',
   accident: 'Accidental or technical risk: restate road and fire safety instructions, check the exposure of sites and contractors.',
   drame: 'Individual tragedy: no link established at this stage with the security of sites or staff. No specific measure without new information.',
   homicide: 'Localised criminal or interpersonal violence: nothing at this stage points to a threat aimed at companies or expatriates. Remind staff in the area to stay alert.',
@@ -231,6 +272,7 @@ const IMPLICATIONS_EN = {
   naturel: 'Natural or health risk: anticipate logistical disruption and staff protection measures (vaccination, hygiene instructions, movements).',
   frontiere: 'Border pressure and population movements: follow the status of crossing points and reception areas on the routes used.',
   contexte: 'Context item (procedure, decision, statement or cooperation): it sheds light on the country situation without being an incident on the ground. To include in the country analysis rather than in operational instructions.',
+  societe: 'Social issue: it sheds light on the social context of the country without being a security incident. To include in the country analysis and staff awareness, not in operational instructions.',
 };
 const IMPLICATIONS_CATEGORIE_EN = {
   securite: 'Security item to follow: check its impact on sites, routes and staff present in the area.',
@@ -245,6 +287,7 @@ const SURVEILLER_EN = {
   attaque: 'final toll, claim of responsibility, response by the defence forces, spread to neighbouring localities and roads.',
   manifestation: 'duration of the call to action, calls for new mobilisations, response by the authorities, gathering points.',
   criminalite: 'repetition of the modus operandi, roads and hours targeted, police response.',
+  trafic: 'announced seizures and dismantling, spread to other localities, violence linked to the networks.',
   politique: 'calendar of deadlines, reactions from the opposition and the street, announced security measures.',
   justice: 'entry into force, first applications, national and international reactions.',
   accident: 'established cause, measures by the authorities, lasting disruption to traffic or activity.',
@@ -253,9 +296,10 @@ const SURVEILLER_EN = {
   drame: 'findings of the investigation and any link with a wider context.',
   contexte: 'actual implementation of what is announced, and its effects on the ground.',
   homicide: 'identification and motive of the perpetrators, repetition in the same locality, possible community tensions.',
+  societe: 'measures announced by the authorities, possible mobilisations, effects on local staff.',
   categorie: 'follow-up by the authorities and coverage of the subject by other media.',
 };
-  return { compteDansNiveau, FAMILLES_NIVEAU, IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
+  return { compteDansNiveau, FAMILLES_NIVEAU, SOCIETE, DEMENTI_RE, sansAttaqueFiguree, IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
 });
 
   });
@@ -1547,8 +1591,27 @@ const FAITS_PAR_PAGE = 2;
 // lit dix, les plus graves d'abord (l'ordre vient de faits-p1.js).
 const MAX_FAITS_RUBRIQUE = 10;
 
+// LA RUBRIQUE SUIT LE FAIT, PAS SEULEMENT LA CATÉGORIE (21/12/2026). Captures
+// de YORO sur la Présentation 1 de novembre : « À Abengourou, deux marchés
+// touchés par des incendies », « Lutte contre l'orpaillage illégal : un
+// détachement de la BSSI », « Mariages précoces et forcés : l'ONU alerte »
+// étaient rangés sous « I - POLITIQUE » parce que le titre citait un maire,
+// un ministère ou l'ONU. La famille d'événement reconnue dans le titre
+// (js/reperes-surete.js, la même que l'analyse sous chaque fait) décide
+// quand elle est claire ; la catégorie du flux ne sert qu'à défaut.
+const FAMILLES_SECURITE = ['attaque', 'enlevement', 'coup', 'criminalite', 'trafic', 'homicide', 'accident', 'drame', 'animal'];
+const FAMILLES_SOCIAL = ['manifestation', 'naturel', 'frontiere', 'societe'];
+const OPERATION_SECURITE_RE = /\b(orpaillage illegal|orpailleurs? clandestins?|bssi|gendarmerie|police nationale|policiers?|forces de defense|fds|forces de l.ordre|militaires?|armee|patrouilles?|securisation|operation de securite|demantel\w*|saisie|interpell\w*)\b/;
 function rubriqueDe(fait) {
   const cat = fait.cat || null;
+  let fam = null;
+  try { fam = redaction.enjeuxSurete({ titre: fait.titre, titreFr: fait.titreFr, cat }).cle; } catch (e) { fam = null; }
+  if (FAMILLES_SECURITE.includes(fam)) return 'securite';
+  // Une manifestation politique (« contre un 4e mandat ») reste en Politique.
+  if (fam === 'manifestation' && cat === 'politique') return 'politique';
+  if (FAMILLES_SOCIAL.includes(fam)) return 'humanitaire';
+  if (fam === 'politique') return 'politique';
+  if (fam === 'contexte' && OPERATION_SECURITE_RE.test(String([fait.titreFr, fait.titre].filter(Boolean).join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())) return 'securite';
   return (RUBRIQUES.find((r) => r.cats.includes(cat)) || RUBRIQUES[3]).cle;
 }
 

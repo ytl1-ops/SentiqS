@@ -40,6 +40,7 @@ const DELAI_REQUETE_MS = 12000;
 const PAUSE_ENTRE_REQUETES_MS = 250;
 const GOOGLE_ECHECS_MAX = 3;
 
+const { traductionInachevee } = require('../../web/js/noyau.js');
 const cleMemoire = (cible, texte) => cible + '\u0001' + texte;
 
 // Mémoire des traductions déjà faites, lue dans les articles du cache
@@ -51,7 +52,10 @@ function memoire(articles) {
     CIBLES.forEach((c) => {
       const t = a.tr[c];
       if (!t) return;
-      if (a.title && typeof t.t === 'string' && t.t) m.set(cleMemoire(c, a.title), t.t);
+      // Une traduction française restée à moitié anglaise (« … Amid Rehab
+      // Centre Fermeture ») n'est pas reprise : elle repart en traduction
+      // (21/12/2026, traductionInachevee dans le noyau).
+      if (a.title && typeof t.t === 'string' && t.t && !(c === 'fr' && traductionInachevee(t.t, 'fr'))) m.set(cleMemoire(c, a.title), t.t);
       if (a.analysis && typeof t.s === 'string' && t.s) m.set(cleMemoire(c, a.analysis), t.s);
     });
   });
@@ -192,7 +196,8 @@ async function traduireActus(articles, opts) {
 
   // 2. Traduction par paquets ; un paquet refusé est rejoué ligne par ligne.
   const ranger = (u, trad) => {
-    const propre = trad && trad.trim() && trad.trim() !== u.envoye ? trad.trim() : null;
+    let propre = trad && trad.trim() && trad.trim() !== u.envoye ? trad.trim() : null;
+    if (propre && u.cible === 'fr' && u.champ === 't' && traductionInachevee(propre, 'fr')) propre = null;
     if (!propre) { stats.echecs++; return; }
     mem.set(cleMemoire(u.cible, u.texte), propre);
     u.cibles.forEach((it) => poser(it.a, it.cible, it.champ, propre));
@@ -265,7 +270,10 @@ async function traduireActus(articles, opts) {
       // Une ligne que le local a laissée vide part en ligne, avec les autres
       // lignes vides du même lot.
       const restes = [];
-      lot.forEach((u, i) => { if (typeof res[i] === 'string' && res[i].trim()) ranger(u, res[i]); else restes.push(u); });
+      lot.forEach((u, i) => {
+        const ok = typeof res[i] === 'string' && res[i].trim() && !(u.cible === 'fr' && u.champ === 't' && traductionInachevee(res[i], 'fr'));
+        if (ok) ranger(u, res[i]); else restes.push(u);
+      });
       if (restes.length) await enLigne(restes);
     } else {
       await enLigne(lot);

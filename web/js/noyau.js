@@ -246,9 +246,96 @@ function articlesSontDoublons(a, b) {
     if (communs >= DEDUP_MIN_COMMUNS && communs / Math.min(motsA.length, motsB.length) >= DEDUP_MIN_RATIO) return true;
   }
   if (memeFaitParRacines(a, b)) return true;
+  // Même montant et même lieu (21/12/2026, captures de YORO) : « Homme
+  // mozambicain arrêté avec R3m de "fausses chaussures" à Mpumalanga » (IOL)
+  // et « La police saisit de fausses baskets suspectées d'une valeur de R3m à
+  // Mpumalanga » (The Citizen) restaient deux cartes.
+  if (memeMontantMemeLieu(a, b)) return true;
   // Meme langue, pas assez de mots communs — ou langues differentes, aucun
   // mot commun : le pont par nombre et famille d'evenement tranche.
   return memeEvenementEntreLangues(a, b);
+}
+// Un montant écrit comme un montant (R3m, $5m, 2,5 milliards, 300 millions
+// FCFA, 10 kg) : jamais une année ni un simple nombre.
+const MONTANT_RE = /(?:^|[^a-z0-9])((?:r|n|\$|usd|ksh|ghs|zar|cfa|fcfa|€|£)\s?\d+(?:[.,]\d+)?\s?(?:m|bn|k|million|millions|milliards?|billion)?|\d+(?:[.,]\d+)?\s?(?:m|bn|millions?|milliards?|billions?|tonnes?|kg|kilos?)(?:\s+(?:de\s+)?(?:fcfa|cfa|rands?|nairas?|dollars?|euros?|cedis?|shillings?|usd|zar))?)(?=$|[^a-z0-9])/g;
+function montantsDuTitre(titre) {
+  const t = String(titre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const out = new Set();
+  for (const m of t.matchAll(MONTANT_RE)) {
+    const v = m[1].replace(/\s+/g, '').replace(',', '.').replace(/^(?:usd|\$)/, '$').replace(/^(?:zar)/, 'r');
+    if (/\d/.test(v) && !/^\d+$/.test(v)) out.add(v.replace(/(millions?|million)$/, 'm').replace(/(milliards?|billions?|billion)$/, 'bn'));
+  }
+  return out;
+}
+function memeMontantMemeLieu(a, b) {
+  const mA = montantsDuTitre(a.title);
+  if (!mA.size) return false;
+  const mB = montantsDuTitre(b.title);
+  if (![...mA].some((m) => mB.has(m))) return false;
+  const setB = new Set(motsSignificatifs(b.title));
+  const communs = [...new Set(motsSignificatifs(a.title))].filter((m) => setB.has(m) && !/^\d+$/.test(m));
+  return communs.length >= 2 || communs.some((m) => m.length >= 8);
+}
+
+// ── Republication par la même source (21/12/2026) ─────────────────
+// « Concert Tiakola à Abidjan : comment l'un des concerts les plus attendus
+// à viré au fiasco » et « Tiakola à Abidjan : comment l'un des concerts les
+// plus attendus a viré au fiasco » : le même média, deux adresses, deux
+// cartes. La règle du 26/11/2026 tient : une source qui REFORMULE son titre
+// garde ses deux articles (« contre » / « visant un convoi » peuvent être
+// deux attaques). Seule la republication au mot près se replie : un titre
+// normalisé (accents, ponctuation) contenu tel quel dans l'autre, à trois
+// mots près, ou les deux qui ne diffèrent que d'une coquille.
+function _distanceBornee(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prec = Array.from({ length: b.length + 1 }, (_, k) => k);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let minLigne = i;
+    for (let k = 1; k <= b.length; k++) {
+      cur[k] = Math.min(prec[k] + 1, cur[k - 1] + 1, prec[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1));
+      if (cur[k] < minLigne) minLigne = cur[k];
+    }
+    if (minLigne > max) return max + 1;
+    prec = cur;
+  }
+  return prec[b.length];
+}
+// « deux véhicules » / « 2 véhicules » : le même titre (Linfodrome, 20/12/2026).
+const CHIFFRES_EN_LETTRES = { deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, two: 2, three: 3, four: 4, five: 5, seven: 7, eight: 8, nine: 9, ten: 10 };
+function _chiffres(t) { return t.replace(/\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|two|three|four|five|seven|eight|nine|ten)\b/g, (m) => String(CHIFFRES_EN_LETTRES[m])); }
+function republicationMemeSource(a, b) {
+  const tA = _chiffres(titreNormalise(a && a.title)), tB = _chiffres(titreNormalise(b && b.title));
+  if (!tA || !tB) return false;
+  if (tA === tB) return true;
+  const [court, long] = tA.length <= tB.length ? [tA, tB] : [tB, tA];
+  const nCourt = court.split(' ').length, nLong = long.split(' ').length;
+  if (nCourt >= 6 && nLong - nCourt <= 3 && (' ' + long + ' ').indexOf(' ' + court + ' ') !== -1) return true;
+  return nCourt >= 6 && _distanceBornee(court, long, 2) <= 2;
+}
+
+// ── Traduction inachevée (21/12/2026) ─────────────────────────────
+// « Kono Drug Abuse Crisis: Les victimes de Kush prennent dans les rues Amid
+// Rehab Centre Fermeture », « Sierra Leone : Armoiries sur le plancher de la
+// maison d'État Sparks Critique » (captures de YORO) : le traducteur a laissé
+// des mots anglais. Règle de YORO : jamais d'actu dans une autre langue que
+// celle de l'appli. Une traduction française qui garde des mots-outils ou des
+// mots de titre anglais n'est pas une traduction : elle ne s'affiche pas.
+const MOTS_ANGLAIS_RESIDUELS = new Set(['the', 'of', 'and', 'with', 'for', 'from', 'into', 'over', 'after', 'amid', 'against', 'between', 'says', 'said', 'sparks', 'slams', 'urges', 'warns', 'calls', 'takes', 'take', 'hits', 'set', 'sets', 'gets', 'its', 'their', 'his', 'her', 'who', 'what', 'why', 'how', 'will', 'would', 'should', 'could', 'has', 'have', 'been', 'being', 'was', 'were', 'are', 'is', 'this', 'that', 'these', 'those', 'crisis', 'drug', 'abuse', 'closure', 'victims', 'streets', 'criticism', 'floor', 'house', 'state', 'police', 'arrested', 'killed', 'shooting', 'news', 'update', 'week', 'year', 'new', 'first', 'last']);
+const MOTS_FRANCAIS_HOMONYMES = new Set(['police', 'crisis', 'centre', 'rehab', 'news']);
+function traductionInachevee(t, langue) {
+  if (langue && langue !== 'fr') return false;
+  const mots = String(t || '').replace(/[’']/g, ' ').split(/[^A-Za-zÀ-ÿ]+/).filter(Boolean);
+  if (mots.length < 3) return false;
+  let n = 0;
+  for (const m of mots) {
+    const b = m.toLowerCase();
+    if (!MOTS_ANGLAIS_RESIDUELS.has(b)) continue;
+    // « police » existe en français : il ne compte que s'il porte une majuscule
+    // au milieu d'une suite de mots anglais.
+    if (MOTS_FRANCAIS_HOMONYMES.has(b) && m[0] === m[0].toLowerCase()) continue;
+    n++;
+  }
+  return n >= 2 || (n >= 1 && /\b(?:Amid|Sparks|Slams|Urges|Warns)\b/.test(t));
 }
 
 // ── Le même fait, lu dans la langue de l'écran (19/12/2026) ─────
@@ -1578,6 +1665,73 @@ function neutraliserSensMarchand(t) {
 // sert au rejeu du classement sur un cumul déjà versé (plafond).
 function aSensMarchand(t) { const s = String(t || '').replace(/[\u2018\u2019\u02bc]/g, "'"); return neutraliserSensMarchand(s) !== s; }
 
+// ── LIEU DE SURVENANCE (21/12/2026) ─────────────────────────────────────────
+// Captures de YORO : « Tragédie sur l'axe Aboisso-Noé : un camion écrase 2
+// véhicules et fait plusieurs morts à Sanhouman » avait pour lieu de
+// survenance « Man ». La page cherchait les villes connues comme des
+// morceaux de texte : « man » est dans « Sanhouman », « Kaya » dans
+// « Kayanza », « Plateau » dans « plateau technique ». Deux règles :
+//  - nomPresentDans : un nom de lieu est un mot entier ; un nom court ou
+//    qui est aussi un mot courant (Man, Gao, Kati, Plateau…) doit garder sa
+//    majuscule ;
+//  - lieuDuTitre : à défaut de ville connue, le lieu que le titre nomme
+//    lui-même (« Touba : … », « dans le village de Fouenan », « plusieurs
+//    morts à Sanhouman »). Rien n'est deviné : sans indice, pas de lieu.
+const LIEUX_AMBIGUS = new Set(['man', 'gao', 'kati', 'dori', 'kaya', 'plateau', 'bouna', 'mali', 'kidal', 'ziguinchor', 'buchanan', 'harper', 'assaba', 'casamance', 'songon', 'lome', 'diffa']);
+function _sansAccentsMin(t) { return normaliserAccents(String(t || '').toLowerCase()); }
+function nomPresentDans(nom, texte) {
+  if (!nom || !texte) return false;
+  const n = String(nom).trim();
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const bord = "(^|[^\\p{L}\\p{N}])";
+  const fin = "(?=$|[^\\p{L}\\p{N}])";
+  const cle = _sansAccentsMin(n);
+  if (cle.length <= 4 || LIEUX_AMBIGUS.has(cle)) {
+    // Majuscule exigée, accents tolérés.
+    const t = normaliserAccents(String(texte));
+    return new RegExp(bord + esc(normaliserAccents(n)) + fin, 'u').test(t);
+  }
+  return new RegExp(bord + esc(cle) + fin, 'u').test(_sansAccentsMin(texte));
+}
+// Mots qui ouvrent un titre suivis de « : » sans être un lieu.
+const PAS_UN_LIEU = new Set(['afrique', 'africa', 'urgent', 'exclusif', 'communique', 'justice', 'politique', 'economie', 'societe', 'sante', 'sport', 'sports', 'football', 'insecurite', 'securite', 'drame', 'tragedie', 'necrologie', 'opinion', 'tribune', 'editorial', 'edito', 'diplomatie', 'education', 'interview', 'enquete', 'agriculture', 'culture', 'religion', 'environnement', 'faits', 'breaking', 'update', 'live', 'video', 'photos', 'direct', 'alerte', 'flash', 'infos', 'info', 'covid', 'cacao', 'coton', 'decryptage', 'analyse', 'portrait', 'reportage', 'temoignage', 'cameroun', 'senegal', 'niger', 'nigeria', 'ghana', 'togo', 'benin', 'guinee', 'liberia', 'tchad', 'soudan', 'somalie', 'kenya', 'ouganda', 'rwanda', 'burundi', 'congo', 'rdc', 'gabon', 'angola', 'zambie', 'zimbabwe', 'mozambique', 'madagascar', 'maroc', 'algerie', 'tunisie', 'libye', 'egypte', 'ethiopie', 'erythree', 'djibouti', 'mauritanie', 'gambie', 'namibie', 'botswana', 'lesotho', 'eswatini', 'malawi', 'tanzanie', 'comores', 'maurice', 'seychelles', 'burkina', 'abidjan.net', 'aip', 'apa', 'afp', 'reuters', 'onu', 'cedeao', 'ecowas', 'uemoa', 'gouvernement', 'parlement', 'assemblee', 'ministere', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche', 'janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre', 'noel', 'tabaski', 'ramadan', 'can', 'fif', 'caf', 'mali', 'tchad', 'soudan', 'egypte', 'libye', 'tunisie', 'algerie', 'maroc', 'mauritanie', 'nigeria', 'kenya', 'ethiopie', 'somalie', 'erythree', 'ouganda', 'tanzanie', 'zambie', 'cap-vert', 'sierra', 'leone', 'liberia', 'guinee-bissau', 'centrafrique', 'rca', 'cameroun', 'senegal', 'gambie', 'france', 'chine', 'russie', 'usa', 'israel', 'gaza', 'iran', 'ukraine', 'paludisme', 'cholera', 'ebola', 'dengue', 'mpox', 'sida', 'vih', 'intoxication', 'cybersecurite', 'cybercriminalite', 'collectivites', 'whatsapp', 'facebook', 'tiktok', 'instagram', 'youtube', 'chat', 'internet', 'drogue', 'drogues', 'immigration', 'migration', 'emploi', 'jeunesse', 'femmes', 'enfants', 'police', 'gendarmerie', 'armee', 'douane', 'douanes', 'transport', 'transports', 'routes', 'route', 'circulation', 'inondations', 'pluies', 'meteo', 'elections', 'election', 'presidentielle', 'legislatives', 'municipales', 'fraude', 'corruption', 'terrorisme', 'insecurite', 'braquage', 'braquages', 'vol', 'viol', 'incendie', 'accident', 'accidents', 'secheresse', 'famine', 'faits divers', 'fait divers', 'necro', 'religion', 'islam', 'eglise', 'mosquee', 'tabaski', 'noel', 'fetes', 'livestream', 'cyberattacks', 'cyberattaque', 'cyberattaques', 'breaking news', 'exclusive', 'watch', 'photos', 'opinion', 'editorial']);
+const EVENEMENT_LIEU_RE = /\b(morts?|tues?|tuee?s?|blesses?|blessee?s?|deces|accident|collision|incendie|feu|attaque|braquage|enlev\w*|explosion|drame|tragedie|affrontements?|heurts|camion|vehicules?|ecras\w*|noy\w*|effondr\w*|inondation\w*|eboulement|manifestation|greve|marche|sit-in|arrestation|interpell\w*|killed|dead|attack|crash|fire|flood)\b/;
+function _lieuValide(x) {
+  if (!x) return '';
+  const nom = String(x).replace(/[’']$/, '').trim();
+  if (nom.length < 3 || nom.length > 40) return '';
+  if (nom === nom.toUpperCase()) return ''; // sigle (RHDP, PDCI-RDA)
+  if (PAS_UN_LIEU.has(_sansAccentsMin(nom))) return '';
+  if (_sansAccentsMin(nom).split(/[\s-]+/).some((m) => PAS_UN_LIEU.has(m) && m.length > 3 && !/^(saint|sainte|grand|petit|port|san|santa|bouna)$/.test(m))) return '';
+  return nom;
+}
+const MAJ = "[A-ZÀ-ÖØ-Þ]";
+const SUITE_NOM = "[\\p{L}’'-]*";
+function lieuDuTitre(titre) {
+  const t = String(titre || '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  // Un lieu tiré du titre ne vaut que si le titre décrit un fait (« Touba :
+  // un camion… tue un couple ») : « WhatsApp : alerte arnaque » ou
+  // « Collectivités : la grève… » ne nomment pas un lieu.
+  if (!EVENEMENT_LIEU_RE.test(_sansAccentsMin(t))) return '';
+  // Un hommage ou une nécrologie nomme une personne après « à ».
+  if (/\b(hommage|necrologie|obseques|deces de|tribute)\b/.test(_sansAccentsMin(t))) return '';
+  // « Touba : … », « Grand-Bassam : … » (un seul nom avant les deux-points).
+  let m = t.match(new RegExp('^(' + MAJ + SUITE_NOM + ')\\s*:', 'u'));
+  if (m && _lieuValide(m[1])) return _lieuValide(m[1]);
+  // « dans le village de Fouenan », « la commune d'Attécoubé ».
+  m = t.match(new RegExp("\\b(?:village|localite|localité|ville|commune|quartier|sous-pr[eé]fecture|d[eé]partement|cit[eé]|campement|hameau)\\s+(?:de\\s+|d[’']\\s*)(" + MAJ + SUITE_NOM + "(?:[ -]" + MAJ + SUITE_NOM + ")?)", 'u'));
+  if (m && _lieuValide(m[1])) return _lieuValide(m[1]);
+  // « fait plusieurs morts à Sanhouman » : seulement si le titre décrit un fait.
+  {
+    const re = new RegExp("(?:^|\\s)(?:à|a|au|près de|pres de|in|at)\\s+(" + MAJ + SUITE_NOM + "(?:[ -]" + MAJ + SUITE_NOM + ")?)", 'gu');
+    let r, dernier = '';
+    while ((r = re.exec(t))) { const v = _lieuValide(r[1]); if (v) dernier = v; }
+    if (dernier) return dernier;
+  }
+  return '';
+}
+
 const API = {
   normaliserAccents, neutraliserSensMarchand, aSensMarchand, SENS_MARCHAND_RE, TERMES_AMBIGUS_MASQUES, masquerTermesComposes, matchMot,
   MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons, memeFaitParRacines,
@@ -1605,6 +1759,8 @@ const API = {
   SITES_MAX, normaliserLieu, sitesDuCompte, siteConcerne, alerteOuvrePourSites,
   alertesPushPourCompte, accesAlertesPush, messagesPush, delaiCollecte,
   MAX_LIVE_EVENTS_PAR_PAYS,
+  LIEUX_AMBIGUS, nomPresentDans, lieuDuTitre,
+  montantsDuTitre, memeMontantMemeLieu, republicationMemeSource, MOTS_ANGLAIS_RESIDUELS, traductionInachevee,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

@@ -33,6 +33,8 @@
     coup: { nom: 'Instabilité institutionnelle', scenario: 'Coup de force, mutinerie ou crise au sommet de l\'État' },
     manifestation: { nom: 'Manifestations et grèves', scenario: 'Mobilisations, grèves ou troubles à l\'ordre public' },
     criminalite: { nom: 'Criminalité', scenario: 'Braquages, vols et criminalité visant les personnes et les biens' },
+    trafic: { nom: 'Trafics et criminalité organisée', scenario: 'Trafics (drogue, médicaments, contrefaçons) et criminalité organisée' },
+    societe: { nom: 'Faits de société', scenario: 'Faits de société qui éclairent le contexte social' },
     homicide: { nom: 'Violences criminelles', scenario: 'Violences meurtrières localisées' },
     politique: { nom: 'Climat politique', scenario: 'Tensions autour des échéances et décisions politiques' },
     justice: { nom: 'Cadre juridique et judiciaire', scenario: 'Décisions de justice ou nouvelles règles ayant un effet sur la sûreté' },
@@ -52,6 +54,7 @@
     coup: 'Vérifier le plan d\'évacuation et de continuité : réserves d\'eau, de carburant et de liquidités, moyens de communication de secours, points de regroupement.',
     manifestation: 'Éviter les lieux de rassemblement, prévoir horaires décalés ou télétravail les jours d\'appel à manifester, informer les personnels la veille.',
     criminalite: 'Renforcer la sécurité des sites, des véhicules et des transferts de fonds, et rappeler les consignes sur les arrêts et les trajets de nuit.',
+    trafic: 'Vérifier les prestataires et les approvisionnements sensibles, et signaler aux personnels les zones de trafic connues.',
     homicide: 'Rappeler la vigilance aux personnels de la zone et éviter les déplacements isolés dans les localités touchées.',
     politique: 'Caler la veille et les déplacements sur le calendrier politique : éviter les déplacements non essentiels les jours sensibles (annonces, scrutins, décisions).',
     justice: 'Intégrer les nouvelles règles à la sensibilisation des personnels expatriés et locaux.',
@@ -62,7 +65,7 @@
   };
   // Familles qui ne sont pas des risques en soi : rangées après les autres,
   // jamais citées comme signal ni comme risque principal.
-  const FAIBLES = ['categorie', 'contexte', 'drame'];
+  const FAIBLES = ['categorie', 'contexte', 'drame', 'societe'];
   const FAMILLES_GRAVES = ['coup', 'attaque', 'enlevement', 'manifestation', 'criminalite', 'homicide'];
   // Niveau d'alerte du pays (rouge … vert) vers le niveau de veille du modèle.
   const VEILLE = {
@@ -200,8 +203,8 @@
   }
   function impact(fam, rangMax) {
     let r = rangMax >= 4 ? 3 : rangMax >= 3 ? 2 : 1;
-    if (['drame', 'contexte', 'categorie', 'justice'].includes(fam)) r = Math.min(r, 1);
-    if (['accident', 'politique', 'frontiere', 'animal'].includes(fam)) r = Math.min(r, 2);
+    if (['drame', 'contexte', 'categorie', 'justice', 'societe'].includes(fam)) r = Math.min(r, 1);
+    if (['accident', 'politique', 'frontiere', 'animal', 'trafic'].includes(fam)) r = Math.min(r, 2);
     if (['coup', 'attaque', 'enlevement'].includes(fam) && rangMax >= 3) r = 3;
     return { cle: r, nom: ['', 'Faible', 'Moyen', 'Fort'][r] };
   }
@@ -214,6 +217,17 @@
     t = t.replace(/^\s*[A-Z][A-Za-z0-9.]{1,15}(?:-[A-Za-z-]{2,25})?\s*\/\s+/, '');
     const src = f && f.source ? String(f.source).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
     return src ? t.replace(new RegExp('\\s+[-–—|:]\\s*' + src + '\\s*$', 'i'), '') : t;
+  }
+  // « Confirmé » à une seule source (captures de YORO, 21/12/2026) : depuis
+  // le 18/12/2026 une source officielle capable d'alerter confirme seule
+  // (cotationArticle). La ligne doit le dire, sinon « Confirmé » et « source
+  // unique » se contredisent sous les yeux du lecteur.
+  function mentionSources(f) {
+    if (sansSource) return RANG_COT[f.cotation] >= 3 && !(f.nSources > 1) ? 'source officielle' : '';
+    if (f.nSources > 1) return f.nSources + ' sources';
+    if (f.cotation === 'valide') return 'validé par l\'analyste';
+    if (RANG_COT[f.cotation] >= 3) return 'source officielle';
+    return '';
   }
   function libelleFait(f) { return sansMarque(nettoyer(f.titreLu || f.titre), f); }
   function lieuFait(f) { return [f.ville, f.pays].filter(Boolean).join(', '); }
@@ -312,7 +326,7 @@
     const parStatut = (st, k) => tries.filter((f) => statut(f) === st).slice(0, k);
     const etat = parStatut('Confirmé', 4).concat(parStatut('Probable', 3), parStatut('Non confirmé', 3)).map((f) => ({
       statut: statut(f), fait: libelleFait(f), lieu: lieuFait(f), date: f.ts ? dateCourte(f.ts) : '',
-      sources: !sansSource && f.nSources > 1 ? f.nSources + ' sources' : '',
+      sources: mentionSources(f),
     })).sort((a, b) => ['Confirmé', 'Probable', 'Non confirmé'].indexOf(a.statut) - ['Confirmé', 'Probable', 'Non confirmé'].indexOf(b.statut));
 
     // Signaux faibles : ce qui ferait évoluer la lecture (repères par
@@ -341,7 +355,7 @@
     const marquants = tries.slice(0, opts.maxFaits || 8).map((f) => ({
       titre: libelleFait(f), lieu: lieuFait(f), date: f.ts ? dateCourte(f.ts) : '',
       niveau: NIVEAU_FAIT[f.niveau] || 'Info', cotation: COTATION[f.cotation] || 'Non confirmé',
-      sources: !sansSource && f.nSources > 1 ? f.nSources + ' sources' : '',
+      sources: mentionSources(f),
       source: sansSource ? '' : (f.source || ''), url: !sansSource && opts.sourcesVisibles ? (f.url || '') : '',
       implication: implicationDe(f),
       surveiller: Reperes && Reperes.SURVEILLER[familleDe(f)] ? maj1(Reperes.SURVEILLER[familleDe(f)]) : '',
