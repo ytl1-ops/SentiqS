@@ -1,0 +1,324 @@
+{
+ "tel": {
+  "vues": {
+   "dashboard": {
+    "largeur": 412,
+    "debordements": 28,
+    "petitesCibles": 19,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "diagBtn 188x36",
+     "flashinfo-label 78x24",
+     "sous-onglet on 130x30",
+     "sous-onglet 130x30"
+    ],
+    "textesSous12px": 36,
+    "barresFixes": [
+     "louisBulle y793 h48",
+     "tb y0 h47",
+     "tb-more-panel y101 h350",
+     "barreBas y853 h62"
+    ],
+    "hautDuContenu": 169,
+    "classesHtml": "appli-tel actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "alertes": {
+    "largeur": 412,
+    "debordements": 0,
+    "petitesCibles": 19,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "diagBtn 188x36",
+     "flashinfo-label 78x24",
+     "sous-onglet 130x30",
+     "sous-onglet on 130x30"
+    ],
+    "textesSous12px": 71,
+    "barresFixes": [
+     "louisBulle y793 h48",
+     "tb y0 h47",
+     "tb-more-panel y101 h350",
+     "barreBas y853 h62"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "appli-tel actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "flux": {
+    "largeur": 412,
+    "debordements": 28,
+    "petitesCibles": 28,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "diagBtn 188x36",
+     "flashinfo-label 78x24",
+     "sous-onglet on 198x30",
+     "sous-onglet 198x30"
+    ],
+    "textesSous12px": 56,
+    "barresFixes": [
+     "louisBulle y793 h48",
+     "tb y0 h47",
+     "tb-more-panel y101 h350",
+     "feed-pays-hd y465 h37",
+     "feed-pays-hd y4291 h37",
+     "feed-pays-hd y5179 h37",
+     "feed-pays-hd y5802 h37",
+     "feed-pays-hd y6592 h37",
+     "feed-pays-hd y6920 h37",
+     "feed-pays-hd y7769 h37",
+     "feed-pays-hd y8095 h37",
+     "feed-pays-hd y8452 h37",
+     "feed-pays-hd y8779 h37",
+     "feed-pays-hd y10131 h37",
+     "feed-pays-hd y10482 h37",
+     "feed-pays-hd y10808 h37",
+     "feed-pays-hd y11115 h37",
+     "feed-pays-hd y11446 h37",
+     "barreBas y853 h62"
+    ],
+    "hautDuContenu": 213,
+    "classesHtml": "appli-tel actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "recherche": {
+    "largeur": 412,
+    "debordements": 0,
+    "petitesCibles": 10,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "diagBtn 188x36",
+     "flashinfo-label 78x24",
+     "sous-onglet 198x30",
+     "sous-onglet on 198x30"
+    ],
+    "textesSous12px": 48,
+    "barresFixes": [
+     "louisBulle y793 h48",
+     "tb y0 h47",
+     "tb-more-panel y101 h350",
+     "barreBas y853 h62"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "appli-tel actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "agenda": {
+    "largeur": 412,
+    "debordements": 0,
+    "petitesCibles": 24,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "diagBtn 188x36",
+     "flashinfo-label 78x24",
+     "bande-btn 148x24",
+     "agPartagerBtn 74x19"
+    ],
+    "textesSous12px": 52,
+    "barresFixes": [
+     "louisBulle y793 h48",
+     "tb y0 h47",
+     "tb-more-panel y101 h350",
+     "ag-hdr y123 h85",
+     "barreBas y853 h62"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "appli-tel actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "rapports": {
+    "largeur": 412,
+    "debordements": 0,
+    "petitesCibles": 17,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "diagBtn 188x36",
+     "flashinfo-label 78x24",
+     "sous-onglet on 198x30",
+     "sous-onglet 198x30"
+    ],
+    "textesSous12px": 37,
+    "barresFixes": [
+     "louisBulle y793 h48",
+     "tb y0 h47",
+     "tb-more-panel y101 h350",
+     "barreBas y853 h62"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "appli-tel actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "analyse": {
+    "largeur": 412,
+    "debordements": 28,
+    "petitesCibles": 20,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "diagBtn 188x36",
+     "flashinfo-label 78x24",
+     "sous-onglet 198x30",
+     "sous-onglet on 198x30"
+    ],
+    "textesSous12px": 44,
+    "barresFixes": [
+     "louisBulle y793 h48",
+     "tb y0 h47",
+     "tb-more-panel y101 h350",
+     "barreBas y853 h62"
+    ],
+    "hautDuContenu": 615,
+    "classesHtml": "appli-tel actus-editorial sans-images mvt-images bandes-repliees"
+   },
+   "doigt-flux": {
+    "largeur": 412,
+    "debordements": 28,
+    "petitesCibles": 28,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "disp-btn 53x22",
+     "disp-btn 70x22",
+     "disp-btn 64x22",
+     "diagBtn 188x36",
+     "flashinfo-label 78x24",
+     "sous-onglet on 198x30",
+     "sous-onglet 198x30"
+    ],
+    "textesSous12px": 56,
+    "barresFixes": [
+     "louisBulle y793 h48",
+     "tb y0 h47",
+     "tb-more-panel y101 h350",
+     "feed-pays-hd y465 h37",
+     "feed-pays-hd y4291 h37",
+     "feed-pays-hd y5179 h37",
+     "feed-pays-hd y5802 h37",
+     "feed-pays-hd y6592 h37",
+     "feed-pays-hd y6920 h37",
+     "feed-pays-hd y7769 h37",
+     "feed-pays-hd y8095 h37",
+     "feed-pays-hd y8452 h37",
+     "feed-pays-hd y8779 h37",
+     "feed-pays-hd y10131 h37",
+     "feed-pays-hd y10482 h37",
+     "feed-pays-hd y10808 h37",
+     "feed-pays-hd y11115 h37",
+     "feed-pays-hd y11446 h37",
+     "barreBas y853 h62"
+    ],
+    "hautDuContenu": 213,
+    "classesHtml": "appli-tel actus-editorial sans-images mvt-images bandes-repliees",
+    "pleinEcran": false
+   }
+  },
+  "err": []
+ },
+ "pc": {
+  "vues": {
+   "dashboard": {
+    "largeur": 1440,
+    "debordements": 0,
+    "petitesCibles": 38,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "cySelectTop 117x30",
+     "assistantBtn 111x30",
+     "accesRapideBtn 129x30",
+     "lang-btn on 33x21",
+     "lang-btn 34x21",
+     "actuBtn 94x27",
+     "disp-btn on 53x22"
+    ],
+    "textesSous12px": 65,
+    "barresFixes": [
+     "louisBulle y802 h52",
+     "stbar y876 h24"
+    ],
+    "hautDuContenu": 206,
+    "classesHtml": "actus-editorial sans-images force-web pays-en-tete mvt-images bandes-repliees"
+   },
+   "alertes": {
+    "largeur": 1440,
+    "debordements": 0,
+    "petitesCibles": 37,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "cySelectTop 117x30",
+     "assistantBtn 111x30",
+     "accesRapideBtn 129x30",
+     "lang-btn on 33x21",
+     "lang-btn 34x21",
+     "actuBtn 94x27",
+     "disp-btn on 53x22"
+    ],
+    "textesSous12px": 213,
+    "barresFixes": [
+     "louisBulle y802 h52",
+     "stbar y876 h24"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "actus-editorial sans-images force-web pays-en-tete mvt-images bandes-repliees"
+   },
+   "rapports": {
+    "largeur": 1440,
+    "debordements": 0,
+    "petitesCibles": 39,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "cySelectTop 117x30",
+     "assistantBtn 111x30",
+     "accesRapideBtn 129x30",
+     "lang-btn on 33x21",
+     "lang-btn 34x21",
+     "actuBtn 94x27",
+     "disp-btn on 53x22"
+    ],
+    "textesSous12px": 62,
+    "barresFixes": [
+     "louisBulle y802 h52",
+     "stbar y876 h24"
+    ],
+    "hautDuContenu": null,
+    "classesHtml": "actus-editorial sans-images force-web pays-en-tete mvt-images bandes-repliees"
+   },
+   "analyse": {
+    "largeur": 1440,
+    "debordements": 0,
+    "petitesCibles": 30,
+    "exemplesPetites": [
+     "saut-contenu 192x35",
+     "cySelectTop 117x30",
+     "assistantBtn 111x30",
+     "accesRapideBtn 129x30",
+     "lang-btn on 33x21",
+     "lang-btn 34x21",
+     "actuBtn 94x27",
+     "disp-btn on 53x22"
+    ],
+    "textesSous12px": 54,
+    "barresFixes": [
+     "louisBulle y802 h52",
+     "stbar y876 h24"
+    ],
+    "hautDuContenu": 522,
+    "classesHtml": "actus-editorial sans-images force-web pays-en-tete mvt-images bandes-repliees"
+   }
+  },
+  "err": []
+ }
+}
