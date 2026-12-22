@@ -546,10 +546,13 @@ function texteATraduire(t, source, opts) {
       .replace(/\b(TO|BY|OF|IN|ON|AT|AS|IS|AN|OR|IT|BE|DE|DU|LA|LE|EN|ET|AU)\b/g, (w) => w.toLowerCase());
   });
   // Casse de titre anglaise (« Gunmen Kidnap Woman, Son, One Other In Ondo
-  // Community ») : tc-big la traduit mot à mot. On la ramène en casse de
-  // phrase ; un mot garde sa majuscule s'il n'est ni courant ni écrit en
-  // minuscules dans le résumé de l'article (noms propres : Ondo, Tinubu).
-  if (source === 'en' && enCasseDeTitre(s)) s = versCasseDePhrase(s, opts && opts.contexte);
+  // Community ») : tc-big la traduit en général bien, mais parfois mot à mot
+  // (18 titres sur 650 le 22/12/2026). Seulement pour ce second essai
+  // (opts.casseDePhrase), on la ramène en casse de phrase ; un mot garde sa
+  // majuscule s'il n'est ni courant ni écrit en minuscules dans le résumé
+  // (noms propres : Ondo, Tinubu). En premier envoi, le banc du 22/12 montrait
+  // des noms propres abîmés (« Kaizer Chiefs » → « chefs de Kaizer »).
+  if (opts && opts.casseDePhrase && source === 'en' && enCasseDeTitre(s)) s = versCasseDePhrase(s, opts.contexte);
   return s.replace(/\s{2,}/g, ' ').trim();
 }
 

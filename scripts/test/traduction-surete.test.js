@@ -52,8 +52,8 @@ test('texte envoyé au traducteur : apostrophes, guillemets, barre, capitales', 
   assert.strictEqual(texteATraduire('Rap’Adio au « Soldaaru Mbed Show » à Paris le 16 janvier 2027', 'fr'), 'Rap\'Adio au "Soldaaru Mbed Show" à Paris le 16 janvier 2027');
   assert.strictEqual(texteATraduire('Météo | Des pluies éparses annoncées à l’extrême nord', 'fr'), 'Météo : Des pluies éparses annoncées à l\'extrême nord');
   assert.strictEqual(texteATraduire('Ziguinchor : clôture du projet ‘’Kayré mousso’’', 'fr'), 'Ziguinchor : clôture du projet "Kayré mousso"');
-  assert.strictEqual(texteATraduire('STORM KILLS CHILD, AFFECTS 177 HOUSEHOLDS', 'en'), 'Storm kills child, affects 177 households');
-  assert.strictEqual(texteATraduire('VP WITBOOI COMFORTS BEREAVED FAMILIES', 'en'), 'VP Witbooi comforts bereaved families');
+  assert.strictEqual(texteATraduire('STORM KILLS CHILD, AFFECTS 177 HOUSEHOLDS', 'en'), 'Storm Kills Child, Affects 177 Households');
+  assert.strictEqual(texteATraduire('VP WITBOOI COMFORTS BEREAVED FAMILIES', 'en'), 'VP Witbooi Comforts Bereaved Families');
   // Vers le français (tc-big), apostrophes et guillemets restent typographiques.
   assert.strictEqual(texteATraduire('Mahama’s ‘switch on your phones’ appeal', 'en'), 'Mahama’s ‘switch on your phones’ appeal');
   // Des sigles côte à côte restent des sigles.
@@ -104,10 +104,25 @@ test('titre anglais en casse de titre : envoyé en casse de phrase, traduction m
   // Cache du 22/12/2026 : « Gunmen Kidnap Woman, Son, One Other In Ondo Community »
   // affiché « Gunmen Enlèvement Femme, Fils, Un Autre Dans Ondo Communauté ».
   const src = '\u200eGunmen Kidnap Woman, Son, One Other In Ondo Community \u200e';
-  assert.strictEqual(texteATraduire(src, 'en', { contexte: 'Gunmen abducted a woman in Ondo State.' }), 'Gunmen kidnap woman, son, one other in Ondo community');
-  assert.strictEqual(texteATraduire('Kenya Railways Suspends Commuter Trains Linking 5 Routes', 'en'), 'Kenya Railways suspends commuter trains linking 5 routes');
+  const opt = { casseDePhrase: true, contexte: 'Gunmen abducted a woman in Ondo State.' };
+  assert.strictEqual(texteATraduire(src, 'en', opt), 'Gunmen kidnap woman, son, one other in Ondo community');
+  assert.strictEqual(texteATraduire('Kenya Railways Suspends Commuter Trains Linking 5 Routes', 'en', { casseDePhrase: true }), 'Kenya Railways suspends commuter trains linking 5 routes');
+  // Premier envoi : le titre part tel quel (noms propres intacts).
+  assert.strictEqual(texteATraduire('Itumeleng Khune Speaks On Kaizer Chiefs Farewell Match', 'en'), 'Itumeleng Khune Speaks On Kaizer Chiefs Farewell Match');
   assert.strictEqual(traductionInfidele(src, 'Gunmen Enlèvement Femme, Fils, Un Autre Dans Ondo Communauté', { titre: true }), 'casse');
   assert.strictEqual(traductionInfidele(src, 'Des hommes armés enlèvent une femme, son fils et une autre personne dans une communauté d’Ondo', { titre: true }), '');
   // Un titre court aux noms propres n'est pas visé.
   assert.strictEqual(traductionInfidele('Kenya Railways Suspends Trains', 'Kenya Railways suspend les trains', { titre: true }), '');
+});
+
+test('job : titre rendu mot à mot, second essai en casse de phrase', async () => {
+  const titre = 'Gunmen Kidnap Woman, Son, One Other In Ondo Community';
+  const arts = [{ id: 'x', title: titre, analysis: 'Gunmen abducted a woman, her son and another resident in Ondo State.', level: 'crit' }];
+  const vus = [];
+  const local = async (lignes) => lignes.map((l) => { vus.push(l);
+    return l === titre ? 'Gunmen Enlèvement Femme, Fils, Un Autre Dans Ondo Communauté'
+      : (l === 'Gunmen kidnap woman, son, one other in Ondo community' ? 'Des hommes armés enlèvent une femme, son fils et une autre personne à Ondo' : null); });
+  const st = await traduireActus(arts, { langues: new Map([[titre, 'en']]), pauseMs: 0, fetchFn: async () => { throw new Error('hors ligne'); }, traducteurLocal: local, moteurFr: 'tcbig1' });
+  assert.strictEqual(arts[0].tr.fr.t, 'Des hommes armés enlèvent une femme, son fils et une autre personne à Ondo');
+  assert.strictEqual(st.casseCorrigee, 1);
 });

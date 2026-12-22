@@ -16,8 +16,12 @@ const { demarrerTraducteurLocal } = require('./lib/traducteur-local.js');
   if (!local) { console.log('Traducteur absent'); process.exit(1); }
   const trad = async (l, f) => { const out = []; for (let i = 0; i < l.length; i += 40) { const p = l.slice(i, i + 40); const r = await local(p.map(f), 'en', 'fr') || []; out.push(...p.map((_, k) => r[k] || '')); } return out; };
   for (const [nom, l] of [['mauvais', mauvais], ['hasard', autres]]) {
-    const av = await trad(l, (a) => ancien.texteATraduire(a.title, 'en'));
-    const ap = await trad(l, (a) => neuf.texteATraduire(a.title, 'en', { contexte: a.analysis }));
+    const av = await trad(l, (a) => neuf.texteATraduire(a.title, 'en'));
+    // APRÈS = le job : envoi tel quel, puis second essai en casse de phrase si la sortie garde la casse de titre.
+    const ap = av.slice();
+    const re = l.map((a, i) => [a, i]).filter(([a, i]) => neuf.traductionInfidele(a.title, av[i], { titre: true }) === 'casse');
+    const r2 = await trad(re.map((x) => x[0]), (a) => neuf.texteATraduire(a.title, 'en', { casseDePhrase: true, contexte: a.analysis }));
+    re.forEach(([a, i], k) => { ap[i] = r2[k]; });
     const st = { total: l.length, casseAvant: 0, casseApres: 0, infideleApres: 0, changes: 0 };
     l.forEach((a, i) => {
       if (neuf.enCasseDeTitre(av[i], 5)) st.casseAvant++;

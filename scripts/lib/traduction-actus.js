@@ -212,12 +212,12 @@ async function traduireActus(articles, opts) {
           if (cible === 'fr' && aJour.has(cleMemoire('fr', texte))) poser(a, 'fr', 'm' + champ, moteurFr);
           // Ancien moteur : la traduction reste, et repart après ce qui manque.
           if (moteurFr && cible === 'fr' && source !== 'other' && !aJour.has(cleMemoire('fr', texte))) {
-            items.push({ a, champ, cible, texte, source, envoye: bornerTexte(texteATraduire(texte, source, { contexte: champ === 't' ? a.analysis : '' }), max), rang: 20 + rang, rafraichir: true });
+            items.push({ a, champ, cible, texte, source, envoye: bornerTexte(texteATraduire(texte, source), max), rang: 20 + rang, rafraichir: true });
           }
           return;
         }
         items.push({ a, champ, cible, texte, source: source === 'other' ? 'auto' : source,
-          envoye: bornerTexte(texteATraduire(texte, source, { contexte: champ === 't' ? a.analysis : '' }), max), rang });
+          envoye: bornerTexte(texteATraduire(texte, source), max), rang });
       });
     });
   });
@@ -318,12 +318,27 @@ async function traduireActus(articles, opts) {
     if (res) {
       // Une ligne que le local a laissée vide part en ligne, avec les autres
       // lignes vides du même lot.
-      const restes = [];
+      const restes = [], secondes = [];
       lot.forEach((u, i) => {
         const ok = typeof res[i] === 'string' && res[i].trim() && !(u.cible === 'fr' && u.champ === 't' && traductionInachevee(res[i], 'fr'))
           && !(infidele(u.champ, u.champ === 't' ? u.texte : u.envoye, res[i]) && (stats.infideles = (stats.infideles || 0) + 1));
-        if (ok) ranger(u, res[i], true); else if (u.rafraichir) stats.rafraichisRates = (stats.rafraichisRates || 0) + 1; else restes.push(u);
+        // Titre anglais en casse de titre rendu mot à mot (« Gunmen Enlèvement
+        // Femme… ») : second essai en casse de phrase (22/12/2026).
+        const essai2 = !ok && u.champ === 't' && typeof res[i] === 'string'
+          && traductionInfidele(u.texte, res[i], { titre: true }) === 'casse'
+          ? texteATraduire(u.envoye, u.source, { casseDePhrase: true, contexte: u.cibles && u.cibles[0] && u.cibles[0].a && u.cibles[0].a.analysis }) : '';
+        if (ok) ranger(u, res[i], true);
+        else if (essai2 && essai2 !== u.envoye) secondes.push(Object.assign({}, u, { envoye: essai2, origine: u }));
+        else if (u.rafraichir) stats.rafraichisRates = (stats.rafraichisRates || 0) + 1; else restes.push(u);
       });
+      if (secondes.length) {
+        const r2 = await parLocal(secondes);
+        secondes.forEach((u, k) => {
+          const t = r2 && typeof r2[k] === 'string' ? r2[k].trim() : '';
+          if (t && !infidele('t', u.texte, t)) { ranger(u, t, true); stats.casseCorrigee = (stats.casseCorrigee || 0) + 1; }
+          else if (u.rafraichir) stats.rafraichisRates = (stats.rafraichisRates || 0) + 1; else restes.push(u.origine);
+        });
+      }
       if (restes.length) await enLigne(restes);
     } else {
       // Une retraduction ne part jamais en ligne : l'ancienne traduction reste.
