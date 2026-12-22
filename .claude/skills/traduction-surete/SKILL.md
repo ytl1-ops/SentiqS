@@ -27,9 +27,13 @@ seulement). Un service payant (DeepL, Google Cloud) = accord écrit de YORO.
 Mesuré le 22/12/2026 : le modèle fr→en coupe ou abîme un titre à
 l'apostrophe et au guillemet typographiques (« Rap’Adio… » → « Rap »,
 « N’Djaména » → « N的Djamena ») et à la barre « | » ; un titre tout en
-capitales ressort en charabia. On envoie apostrophes et guillemets droits,
-« : » pour « | », les suites de mots en capitales en minuscules (sigles
-gardés). Le texte affiché d'origine ne change pas.
+capitales ressort en charabia ou sans accents (« FRONTIRE »). Vers l'anglais,
+on envoie apostrophes et guillemets droits (le modèle tc-big vers le
+français les gère et garde ’ et « ») ; partout « : » pour « | » et les
+suites de mots en capitales en casse de titre (« Storm Kills Child », mots
+de deux lettres comme VP gardés). Le texte affiché d'origine ne change pas.
+Banc du 22/12/2026 : 30 infidèles → 6 sur 33 signalées, 200 témoins
+identiques.
 
 ## 3. Après le modèle : le contrôle (`traductionInfidele`)
 

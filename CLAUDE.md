@@ -6787,8 +6787,11 @@ Global Guardian (critères par catégorie, pas d'alerte sans impact).
   au journal de la collecte) : l'actu se masque dans cette langue, comme toute
   traduction impossible.
 - **Banc** avec les vrais modèles (Actions, cache des modèles), titres du
-  cache figé envoyés tels quels puis normalisés : voir les chiffres dans le
-  rapport du fil. Témoins sans typographie : traduction identique.
+  cache figé envoyés tels quels puis normalisés (run 51175359238) : sur 33
+  traductions signalées, 30 infidèles avant, 6 après (24 corrigées, aucune
+  abîmée) ; 200 titres à typographie ou capitales : 114 changent, aucun
+  infidèle ; 200 témoins : traduction identique. 59 titres anglais en
+  capitales du cache sortaient sans accents (« FRONTIRE », « ROUTIRE »).
 
 Test : `traduction-surete.test.js` (5). Temporaire à retirer à la fusion :
 `scripts/banc-traduction-surete.js`, `.github/workflows/banc-traduction-surete.yml`.
