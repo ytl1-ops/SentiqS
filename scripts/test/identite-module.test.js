@@ -232,7 +232,8 @@ test('envoyerRapportCanal remet a zero le choix d envoi, y compris en cas d eche
 });
 
 test('chaque module de rapport a sa liste d identite dans le module Rapports', () => {
-  for (const module of ['flux', 'synthese', 'agenda', 'sources', 'alertes']) {
+  // Alertes pays retiré du module Rapports le 22/12/2026 (allègement).
+  for (const module of ['flux', 'synthese', 'agenda', 'sources']) {
     assert.ok(HTML.includes('data-id-module="' + module + '"'), 'liste manquante pour ' + module);
   }
   // Rapport complet retiré le 22/12/2026 à la demande de YORO (doublon de la

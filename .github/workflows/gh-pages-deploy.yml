@@ -40,6 +40,15 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # Garde-fou (22/12/2026, allègement) : un changement de code ne part plus
+      # en ligne si un test échoue (avant, les tests tournaient à côté, sans
+      # bloquer la publication). Les publications programmées des données
+      # (cron) ne sont pas bloquées : elles ne changent pas le code.
+      - name: Tests avant publication
+        if: github.event_name == 'push'
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
       # Allègement (22/12/2026) : code compacté au déploiement seulement, avant
       # la signature de version. Jamais bloquant (scripts/minifier-web.js).
       - name: Compacter le code servi
@@ -96,6 +105,15 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # Garde-fou (22/12/2026, allègement) : un changement de code ne part plus
+      # en ligne si un test échoue (avant, les tests tournaient à côté, sans
+      # bloquer la publication). Les publications programmées des données
+      # (cron) ne sont pas bloquées : elles ne changent pas le code.
+      - name: Tests avant publication
+        if: github.event_name == 'push'
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
       - name: Secret présent ?
         id: secret
         run: |

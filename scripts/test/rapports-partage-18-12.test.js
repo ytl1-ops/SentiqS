@@ -72,7 +72,8 @@ test('le rapport complet ne répète pas en agenda une actu déjà montrée', ()
 test('chaque rapport partageable propose un message texte, sauf la matrice des sources', () => {
   const ctx = exposer(bac('var LANG="fr";\n' + tranche('const RAPPORT_TYPES = {', 'const RAPPORT_TITRES = {')), 'RAPPORT_TYPES', 'RAPPORT_FORMAT_LABELS');
   for (const [type, cfg] of Object.entries(ctx.RAPPORT_TYPES)) {
-    if (type === 'sources') assert.ok(!cfg.formats.includes('texte'));
+    // Tableaux seuls depuis l'allègement du 22/12/2026 : Flux, Agenda, sources.
+    if (['sources', 'flux', 'agenda'].includes(type)) assert.deepStrictEqual([...cfg.formats], ['excel']);
     else assert.strictEqual(cfg.formats[0], 'texte', type);
   }
   assert.strictEqual(ctx.RAPPORT_FORMAT_LABELS.texte, 'Message');

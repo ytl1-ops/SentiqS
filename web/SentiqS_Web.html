@@ -26,7 +26,7 @@
 })();
 </script>
 
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Application installable (13/11/2026) : manifeste lu par Chrome et par
      l'application Android (TWA), qui ouvre ce même site. -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -111,6 +111,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
 try {
   if (localStorage.getItem('sentinel_theme_choix') === 'light') document.documentElement.setAttribute('data-theme', 'light');
 } catch (e) {}
+</script>
+<script>
+// Appli sur téléphone (22/12/2026, voir CLAUDE.md) : la classe appli-tel est
+// posée avant l'analyse du <body>, sans flash de la mise en page ordinateur.
+// Un écran de 760 px ou moins est toujours un téléphone, même si l'appareil
+// a gardé le format « Web » ou « Tablette » ; seul « Mobile » l'impose ailleurs.
+(function () {
+  var m = null;
+  try { m = localStorage.getItem('sentinel_display_mode'); } catch (e) {}
+  if (m === 'mobile' || window.innerWidth <= 760) document.documentElement.classList.add('appli-tel');
+})();
 </script>
 <!-- Langue de l'interface (21/10/2026) : la table FR -> EN et son
      application au DOM (js/langue.js). Chargees dans l'en-tete et appliquees
@@ -4019,15 +4030,79 @@ html.force-mobile .view-note{display:none}
 html.force-mobile #dashEntete{display:none}
 html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-start;gap:2px;text-transform:none;letter-spacing:0;font-weight:500}
 
-/* Allègement 22/12/2026 : sous-onglets des modules fusionnés */
-.sous-onglets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:4px;border:1px solid var(--bd);border-radius:9px;background:var(--w);width:fit-content;max-width:100%}
-.sous-onglet{appearance:none;border:0;background:transparent;color:var(--t2);font:inherit;font-size:var(--fs-sm);font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer;min-height:36px}
-.sous-onglet.on{background:var(--b);color:#fff}
-.sous-onglet:focus-visible{outline:2px solid var(--b);outline-offset:2px}
-@media (max-width:640px){.sous-onglets{width:100%}.sous-onglet{flex:1;padding:8px 6px}}
 </style>
 <!-- Sélecteurs [style*=…] compilés en classes : voir web/js/styles-rapides.js (recalcul de style ÷ 10). -->
 <script src="js/styles-rapides.js"></script>
+<style>
+/* ═══ UNE APPLI SUR TÉLÉPHONE — 22/12/2026 (voir CLAUDE.md) ═══
+   YORO : « Le rendu mobile est mauvais et ne fait pas appli », capture à
+   l'appui : le rail d'ordinateur occupait la moitié de son téléphone (format
+   « Web » gardé par l'appareil, désormais ignoré sous 761 px). Sous
+   html.appli-tel (posée dans l'en-tête, voir setDisplayMode) : navigation
+   d'appli par une barre fixe en bas (4 modules + « Plus »), barre de
+   collecte réduite à un filet de progression, pied de page retiré, bulle de
+   l'agent posée au-dessus de la barre, zones de toucher de 44 px. Règles
+   écrites une seule fois : la classe couvre l'écran étroit ET le format
+   « Mobile » imposé. Aucune couleur de gravité ici. */
+.barre-bas,.feuille-plus{display:none}
+html.appli-tel{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.appli-tel body{-webkit-tap-highlight-color:transparent;overscroll-behavior-x:none}
+html.appli-tel body:not(.plein-ecran-module){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+html.appli-tel body:not(.plein-ecran-module) > .tb{padding-top:env(safe-area-inset-top,0px);padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+html.appli-tel .nav-wrap{display:none !important}
+/* Barre du bas */
+html.appli-tel .barre-bas{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;
+  height:calc(62px + env(safe-area-inset-bottom,0px));padding:0 calc(4px + env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) calc(4px + env(safe-area-inset-left,0px));
+  background:var(--ink,#0A1733);border-top:1px solid var(--ink-line,#16305E)}
+html.appli-tel body:has(#authOverlay:not(.hidden)) .barre-bas,
+html.appli-tel body.plein-ecran-module .barre-bas{display:none}
+.barre-bas button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  margin:0;padding:6px 2px 4px;background:none;border:0;border-radius:0;color:var(--ink-mute,#9AA6BD);font:inherit;cursor:pointer;touch-action:manipulation}
+.barre-bas .bb-ico{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:15px;transition:background-color .15s ease}
+.barre-bas .bb-ico i{font-size:22px;line-height:1}
+.barre-bas .bb-lbl{font-size:var(--fs-xs);font-weight:600;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.barre-bas button.on{color:#FFFFFF}
+.barre-bas button.on .bb-ico{background:rgba(230,186,110,.20)}
+.barre-bas button.on .bb-ico i{color:var(--sig,#E6BA6E)}
+.barre-bas button:focus-visible{outline:2px solid #EBD9A8;outline-offset:-4px;border-radius:8px}
+.barre-bas .bb-pastille{position:absolute;top:0;left:34px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#E6BA6E;color:#0A1733;font-size:var(--fs-micro);font-weight:700;line-height:16px;text-align:center}
+.barre-bas .bb-pastille[hidden]{display:none}
+/* Feuille « Plus » */
+html.appli-tel .feuille-plus:not([hidden]){display:block;position:fixed;inset:0;z-index:960}
+.feuille-plus .fp-fond{position:absolute;inset:0;background:rgba(4,10,26,.55)}
+.feuille-plus .fp-boite{position:absolute;left:0;right:0;bottom:0;padding:8px 12px calc(16px + 62px + env(safe-area-inset-bottom,0px));
+  background:var(--w);color:var(--t);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35);animation:fpMonte .18s ease-out}
+.feuille-plus .fp-poignee{width:36px;height:4px;border-radius:2px;background:var(--bd);margin:2px auto 10px}
+.feuille-plus .fp-titre{font-size:var(--fs-sm);font-weight:600;color:var(--t2);padding:0 8px 6px}
+.feuille-plus button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 10px;margin:0;background:none;border:0;border-radius:10px;
+  color:var(--t);font:inherit;font-size:var(--fs-md,15px);font-weight:500;text-align:left;cursor:pointer}
+.feuille-plus button i{font-size:22px;color:var(--t2);width:24px;text-align:center}
+.feuille-plus button.on{background:var(--bl)}
+.feuille-plus button.on i{color:var(--b)}
+.feuille-plus button[hidden]{display:none}
+.feuille-plus button:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
+html.appli-tel.feuille-ouverte .barre-bas{z-index:970}
+@keyframes fpMonte{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.feuille-plus .fp-boite{animation:none}.barre-bas .bb-ico{transition:none}}
+/* Collecte : un filet de progression sous la barre du haut, pas un bandeau */
+html.appli-tel .cbar{height:3px;min-height:0;max-height:3px;padding:0 !important;gap:0;border:0;overflow:hidden;background:transparent}
+html.appli-tel .cbar > *:not(.cbar-track){display:none !important}
+html.appli-tel .cbar .cbar-track{flex:1 1 auto;max-width:none;height:3px;margin:0;border-radius:0}
+/* Pied de page de site : retiré (Contact reste dans le menu du compte) */
+html.appli-tel .stbar{display:none}
+/* Bulle de l'agent : un bouton rond au-dessus de la barre du bas */
+html.appli-tel .louis-bulle{bottom:calc(74px + env(safe-area-inset-bottom,0px)) !important;right:calc(14px + env(safe-area-inset-right,0px)) !important;padding:4px !important;min-height:0 !important}
+html.appli-tel .louis-bulle .louis-bulle-txt{display:none !important}
+html.appli-tel.feuille-ouverte .louis-bulle{display:none}
+/* Barre du haut d'appli : le nom de l'appli tient, le témoin de collecte
+   (redondant avec le filet de progression) laisse sa place. */
+html.appli-tel .tb .live{display:none}
+html.appli-tel .tb .logo{flex:1 1 auto}
+html.appli-tel .tb .logo-n{display:block;min-width:0}
+html.appli-tel .tb .actu-btn{padding:0 !important;justify-content:center}
+/* Zones de toucher de la barre du haut : 44 px */
+html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .assistant-btn,html.appli-tel .tb .user-chip,html.appli-tel .tb summary{min-height:44px;min-width:44px}
+</style>
 
   <!-- Bibliotheques d'export (Word, PowerPoint, PDF, Excel) : chargees A LA
        DEMANDE par chargerBibliotheque(), au premier clic sur un export.
@@ -4066,6 +4141,16 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
     return _bibliothequesEnCours[nom];
   }
   </script>
+<style>
+/* Allègement 22/12/2026 : sous-onglets des modules fusionnés */
+.sous-onglets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:4px;border:1px solid var(--bd);border-radius:9px;background:var(--w);width:fit-content;max-width:100%}
+.sous-onglet{appearance:none;border:0;background:transparent;color:var(--t2);font:inherit;font-size:var(--fs-sm);font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer;min-height:36px}
+.sous-onglet.on{background:var(--b);color:#fff}
+.sous-onglet:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+html.appli-tel .sous-onglets,html.force-mobile .sous-onglets{width:100%}
+html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6px;min-height:44px}
+
+</style>
 </head>
 <body>
 
@@ -4591,7 +4676,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" data-view="rapports" onclick="ouvrirModulePleinEcran(&#39;rapports&#39;,this)"><i class="ti ti-download"></i><span data-i18n="nav_rapports">Rapports</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabGeopolitique" data-view="geopolitique" data-sous-onglet="1" style="display:none" onclick="ouvrirModulePleinEcran(&#39;geopolitique&#39;,this)"><i class="ti ti-world"></i><span data-i18n="nav_geopolitique">Géopolitique</span></div>
       <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabRecherche" data-view="recherche" data-sous-onglet="1" style="display:none" onclick="ouvrirModulePleinEcran(&#39;recherche&#39;,this)"><i class="ti ti-search"></i><span data-i18n="nav_recherche">Recherche</span></div>
-      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabParams" data-view="params" onclick="ouvrirModulePleinEcran(&#39;params&#39;,this)" style="display:none"><i class="ti ti-settings"></i><span>Parametres</span></div>
+      <div class="ntab" role="tab" aria-selected="false" tabindex="-1" id="tabParams" data-view="params" onclick="ouvrirModulePleinEcran(&#39;params&#39;,this)" style="display:none"><i class="ti ti-settings"></i><span>Paramètres</span></div>
     </div>
     <button class="nav-arrow nav-arrow-r" onclick="navScrollModule(1)" aria-label="Module suivant" title="Module suivant"><i class="ti ti-chevron-right"></i></button>
   </div>
@@ -4656,7 +4741,6 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
       <div class="dl-toolbar" id="dlBarFlux">
         <span class="dl-toolbar-label"><i class="ti ti-download"></i>Exporter</span>
         <button class="btn-dl btn-dl-excel" onclick="exportExcel(&#39;flux&#39;)"><i class="ti ti-table"></i>Excel</button>
-        <button class="btn-dl btn-dl-csv" onclick="exportCSV(&#39;flux&#39;)"><i class="ti ti-file-spreadsheet"></i>CSV</button>
         <div class="dl-sep"></div>
         <label class="idmod-inline" data-id-module-wrap="flux"><span class="dl-toolbar-label"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="flux" onchange="changerIdentiteModule(this)"></select></label>
         <div class="dl-sep"></div>
@@ -4785,9 +4869,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
     <div class="view" id="v-agenda">
       <div class="dl-toolbar" id="dlBarAgenda">
         <span class="dl-toolbar-label"><i class="ti ti-download"></i>Exporter</span>
-        <button class="btn-dl btn-dl-word" onclick="exportWord(&#39;agenda&#39;)"><i class="ti ti-file-text"></i>Word</button>
         <button class="btn-dl btn-dl-excel" onclick="exportExcel(&#39;agenda&#39;)"><i class="ti ti-table"></i>Excel</button>
-        <button class="btn-dl btn-dl-pdf" onclick="exportPDF(&#39;agenda&#39;)"><i class="ti ti-file-type-pdf"></i>PDF</button>
         <div class="dl-sep"></div>
         <label class="idmod-inline" data-id-module-wrap="agenda"><span class="dl-toolbar-label"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="agenda" onchange="changerIdentiteModule(this)"></select></label>
         <div class="dl-sep"></div>
@@ -4934,12 +5016,12 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
           <div class="acard" id="rpAuto" style="padding:14px;margin-bottom:12px" role="region" aria-label="Présentation 1 et bulletins pays">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
               <i class="ti ti-calendar-event" style="font-size:var(--fs-md);color:var(--b)"></i>
-              <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Présentation 1 et bulletins pays</span>
+              <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Rapport mensuel (Présentation 1)</span>
             </div>
-            <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">La Présentation 1, rapport de sûreté (faits marquants et dynamiques régionales), se compose à la demande : choisissez la période, le pays, la zone ou la région, puis le PowerPoint, le Word ou l'impression en PDF. Elle n'est plus produite d'elle-même. Les versions déjà générées restent téléchargeables ci-dessous. Les bulletins pays, eux, sont produits chaque jour par la collecte.</div>
+            <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">La Présentation 1, rapport de sûreté (faits marquants et dynamiques régionales), se compose à la demande : choisissez la période, le pays, la zone ou la région, puis le PowerPoint ou le PDF. Les versions déjà générées restent téléchargeables ci-dessous.</div>
             <div id="rpP1" class="p1-compo" role="group" aria-label="Composer une Présentation 1 sur mesure"></div>
             <div id="rpAutoListe" style="font-size:var(--fs-xs);color:var(--t);margin-top:10px">Chargement…</div>
-            <div id="rpBulletins" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);font-size:var(--fs-xs);color:var(--t)">Chargement des bulletins pays…</div>
+            <div id="rpBulletins" hidden style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);font-size:var(--fs-xs);color:var(--t)">Chargement des bulletins pays…</div>
           </div>
 
           <div class="acard" id="rpNoteCarte" style="padding:14px;margin-bottom:12px" role="region" aria-label="Note de risques sûreté">
@@ -4954,7 +5036,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
                 <i class="ti ti-radar-2" style="font-size:var(--fs-md);color:var(--b)"></i>
                 <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Flux opérationnel</span>
               </div>
-              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px" id="dlFluxCount">Articles des dernières 36h, en tableau Excel ou CSV.</div>
+              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px" id="dlFluxCount">Articles des dernières 36h, en tableau Excel.</div>
               <div class="idmod-row" data-id-module-wrap="flux"><span class="idmod-lbl"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="flux" onchange="changerIdentiteModule(this)"></select></div>
               <div style="display:flex;gap:8px">
                 <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'flux')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
@@ -4964,9 +5046,9 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
             <div class="acard" style="padding:14px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
                 <i class="ti ti-chart-dots" style="font-size:var(--fs-md);color:var(--b)"></i>
-                <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Synthèse analytique</span>
+                <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Bulletin quotidien</span>
               </div>
-              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px" id="dlSyntheseDate">Analyse thématique régionale.</div>
+              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px" id="dlSyntheseDate">La synthèse du jour : faits marquants par rubrique et signaux régionaux, en PDF, Word ou message.</div>
               <div class="idmod-row" data-id-module-wrap="synthese"><span class="idmod-lbl"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="synthese" onchange="changerIdentiteModule(this)"></select></div>
               <div style="display:flex;gap:8px">
                 <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'synthese')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
@@ -4979,11 +5061,10 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
                 <i class="ti ti-calendar-event" style="font-size:var(--fs-md);color:var(--b)"></i>
                 <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Agenda sûreté</span>
               </div>
-              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">Événements en cours et à venir.</div>
+              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">Événements en cours et à venir, en tableau Excel. Le fichier agenda se partage depuis le module Agenda.</div>
               <div class="idmod-row" data-id-module-wrap="agenda"><span class="idmod-lbl"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="agenda" onchange="changerIdentiteModule(this)"></select></div>
               <div style="display:flex;gap:8px">
                 <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'agenda')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
-                <button class="btn-dl btn-dl-apercu" onclick="apercuRapport('agenda')" title="Aperçu impression"><i class="ti ti-printer"></i></button>
               </div>
             </div>
 
@@ -4999,18 +5080,8 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
               </div>
             </div>
 
-            <div class="acard" style="padding:14px">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-                <i class="ti ti-shield-exclamation" style="font-size:var(--fs-md);color:var(--b)"></i>
-                <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Alertes pays</span>
-              </div>
-              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">Fiches pays, niveaux d'alerte, mesures et actualité nationale/régionale.</div>
-              <div class="idmod-row" data-id-module-wrap="alertes"><span class="idmod-lbl"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="alertes" onchange="changerIdentiteModule(this)"></select></div>
-              <div style="display:flex;gap:8px">
-                <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'alertes')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
-                <button class="btn-dl btn-dl-apercu" onclick="apercuRapport('alertes')" title="Aperçu impression"><i class="ti ti-printer"></i></button>
-              </div>
-            </div>
+            <!-- Alertes pays (66 pages) retiré le 22/12/2026 : les niveaux des 54 pays
+                 sont dans le Bulletin quotidien et la Note de risques par pays. -->
           </div>
         </div>
       </div>
@@ -6116,6 +6187,30 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
   <!-- /main -->
 <!-- /layout -->
 
+<!-- BARRE DU BAS (téléphone) — 22/12/2026, voir CLAUDE.md « Une appli sur
+     téléphone ». Affichée seulement sous html.appli-tel, une fois connecté.
+     Les onglets .ntab restent la source : allerModule() les passe à
+     switchView(), donc tout ce qui ouvre un module par .ntab.click() marche. -->
+<nav class="barre-bas" id="barreBas" aria-label="Modules principaux">
+  <button type="button" data-vue="dashboard" onclick="allerModule('dashboard')"><span class="bb-ico"><i class="ti ti-layout-dashboard" aria-hidden="true"></i></span><span class="bb-lbl" data-i18n="nav_situation">Situation</span></button>
+  <button type="button" data-vue="flux" onclick="allerModule('flux')"><span class="bb-ico"><i class="ti ti-radar-2" aria-hidden="true"></i><span class="bb-pastille" id="bbPastille" hidden></span></span><span class="bb-lbl" data-i18n="nav_flux">Flux</span></button>
+  <button type="button" data-vue="agenda" onclick="allerModule('agenda')"><span class="bb-ico"><i class="ti ti-calendar-event" aria-hidden="true"></i></span><span class="bb-lbl" data-i18n="nav_agenda">Agenda</span></button>
+  <button type="button" data-vue="rapports" onclick="allerModule('rapports')"><span class="bb-ico"><i class="ti ti-download" aria-hidden="true"></i></span><span class="bb-lbl" data-i18n="nav_rapports">Rapports</span></button>
+  <button type="button" data-vue="plus" onclick="basculerFeuillePlus()" aria-haspopup="dialog" aria-expanded="false" aria-controls="feuillePlus"><span class="bb-ico"><i class="ti ti-dots" aria-hidden="true"></i></span><span class="bb-lbl" data-i18n="bb_plus">Plus</span></button>
+</nav>
+<div class="feuille-plus" id="feuillePlus" hidden>
+  <div class="fp-fond" onclick="fermerFeuillePlus()"></div>
+  <div class="fp-boite" role="dialog" aria-modal="true" aria-labelledby="fpTitre">
+    <div class="fp-poignee" aria-hidden="true"></div>
+    <div class="fp-titre" id="fpTitre" data-i18n="bb_plus_titre">Raccourcis</div>
+    <button type="button" data-vue="alertes" onclick="allerModule('alertes')"><i class="ti ti-shield-exclamation" aria-hidden="true"></i><span data-i18n="so_niveaux">Niveaux d'alerte</span></button>
+    <button type="button" data-vue="geopolitique" onclick="allerModule('geopolitique')"><i class="ti ti-world" aria-hidden="true"></i><span data-i18n="nav_geopolitique">Géopolitique</span></button>
+    <button type="button" data-vue="recherche" onclick="allerModule('recherche')"><i class="ti ti-search" aria-hidden="true"></i><span data-i18n="nav_recherche">Recherche</span></button>
+    <button type="button" data-vue="analyse" onclick="allerModule('analyse')"><i class="ti ti-chart-dots" aria-hidden="true"></i><span data-i18n="so_synthese_jour">Synthèse du jour</span></button>
+    <button type="button" data-vue="params" id="fpParams" onclick="allerModule('params')" hidden><i class="ti ti-settings" aria-hidden="true"></i><span data-i18n="bb_params">Paramètres</span></button>
+  </div>
+</div>
+
 <div class="stbar">
   <span id="stbarLeft">Initialisation de la veille en direct…</span>
   <span><span class="maj-donnees-pied" id="majDonneesPied" hidden></span> SentiqS <a id="stbarContact" style="margin-left:12px" href="#contact" onclick="ouvrirContact();return false">Contact</a></span>
@@ -6961,6 +7056,7 @@ const I18N = {
     menu_mode_emploi:"Mode d'emploi (PDF)",
     proxy_title:'Collecte RSS automatique — Cliquez Actualiser',
     cbar_lbl:'Collecte RSS', cbar_init:'Collecte en parallèle : Malijet... (15/195)',
+    bb_tableau:'Tableau', bb_plus:'Plus', bb_plus_titre:'Raccourcis', so_niveaux:'Niveaux d\'alerte', so_synthese_jour:'Synthèse du jour', bb_params:'Paramètres',
     nav_situation:'Situation', nav_flux:'Flux', nav_analyse:'Synthèse', nav_agenda:'Agenda', nav_geopolitique:'Géopolitique', nav_rapports:'Rapports',
     nav_alertes:'Alertes', nav_recherche:'Recherche',
     chip_tout:'Tout', chip_critique:'Critique', chip_eleve:'Élevé', chip_securite:'Sécurité',
@@ -7123,6 +7219,7 @@ const I18N = {
     menu_mode_emploi:'User guide (PDF)',
     proxy_title:'Automatic RSS collection — Click Refresh',
     cbar_lbl:'RSS Collection', cbar_init:'Parallel collection: Malijet... (15/195)',
+    bb_tableau:'Dashboard', bb_plus:'More', bb_plus_titre:'Shortcuts', so_niveaux:'Alert levels', so_synthese_jour:'Daily summary', bb_params:'Settings',
     nav_situation:'Situation', nav_flux:'Feed', nav_analyse:'Synthesis', nav_agenda:'Agenda', nav_geopolitique:'Geopolitics', nav_rapports:'Reports',
     nav_alertes:'Alerts', nav_recherche:'Search',
     chip_tout:'All', chip_critique:'Critical', chip_eleve:'High', chip_securite:'Security',
@@ -7390,14 +7487,28 @@ function _MEM_SESSION_PRET() { try { return !!(typeof _MEM_SESSION !== 'undefine
 const MODES_AFFICHAGE = ['auto', 'web', 'tablette', 'mobile'];
 function setDisplayMode(mode) {
   if (!MODES_AFFICHAGE.includes(mode)) mode = 'auto';
-  const html = document.documentElement;
-  html.classList.remove('force-web', 'force-mobile', 'force-tablette');
-  if (mode !== 'auto') html.classList.add('force-' + mode);
+  appliquerModeAffichage(mode);
   document.querySelectorAll('.disp-btn').forEach(b => b.classList.toggle('on', b.dataset.disp === mode));
   try { localStorage.setItem('sentinel_display_mode', mode); } catch(_) {}
   if (typeof majReglagesAffichage === 'function') majReglagesAffichage();
   if (typeof majDebordementOnglets === 'function') { try { majDebordementOnglets(); } catch(_) {} }
   if (typeof placerFiltrePays === 'function') { try { placerFiltrePays(); } catch(_) {} }
+}
+// Appli sur téléphone (22/12/2026) : sous 761 px, « Web » et « Tablette »
+// ne s'appliquent pas (le choix reste enregistré et revient sur un grand
+// écran). Une capture de YORO montrait le rail d'ordinateur sur la moitié de
+// son téléphone : l'appareil avait gardé le format « Web ».
+function modeAffichageApplique(mode) {
+  if ((mode === 'web' || mode === 'tablette') && window.innerWidth <= 760) return 'auto';
+  return mode;
+}
+function appliquerModeAffichage(mode) {
+  const html = document.documentElement;
+  const applique = modeAffichageApplique(mode);
+  html.classList.remove('force-web', 'force-mobile', 'force-tablette');
+  if (applique !== 'auto') html.classList.add('force-' + applique);
+  if (applique === 'mobile' || (applique === 'auto' && window.innerWidth <= 760)) html.classList.add('appli-tel');
+  else html.classList.remove('appli-tel');
 }
 
 // Reglages d'affichage (Parametres > Affichage), propres a l'appareil.
@@ -7465,8 +7576,10 @@ function majReglagesAffichage() {
     const detecte = l <= 760 ? (en ? 'mobile' : 'mobile') : l <= 1180 ? (en ? 'tablet' : 'tablette') : (en ? 'computer' : 'ordinateur');
     aide.textContent = etat.format === 'auto'
       ? (en ? 'This screen (' + l + ' px) is shown as: ' : 'Cet écran (' + l + ' px) est affiché en : ') + detecte + '.'
-      : (etat.format === 'tablette' && l <= 760
-          ? (en ? 'Tablet layout needs at least 761 px: this screen stays in mobile layout.' : 'La mise en page tablette demande au moins 761 px : cet écran reste en mobile.')
+      : ((etat.format === 'tablette' || etat.format === 'web') && l <= 760
+          ? (etat.format === 'web'
+              ? (en ? 'Computer layout needs at least 761 px: this screen stays in mobile layout.' : 'La mise en page ordinateur demande au moins 761 px : cet écran reste en mobile.')
+              : (en ? 'Tablet layout needs at least 761 px: this screen stays in mobile layout.' : 'La mise en page tablette demande au moins 761 px : cet écran reste en mobile.'))
           : (en ? 'Forced format, whatever the screen.' : 'Format imposé, quel que soit l\'écran.'));
   }
 }
@@ -7475,6 +7588,17 @@ function majReglagesAffichage() {
   try { saved = localStorage.getItem('sentinel_display_mode') || 'auto'; } catch(_) {}
   Object.keys(REGLAGES_AFFICHAGE).forEach(n => appliquerReglageAffichage(n, lireReglageAffichage(n)));
   setDisplayMode(saved);
+  // Rotation, fenêtre redimensionnée : le format appliqué suit la largeur.
+  let _attenteLargeur = null;
+  if (typeof window.addEventListener === 'function') window.addEventListener('resize', () => {
+    clearTimeout(_attenteLargeur);
+    _attenteLargeur = setTimeout(() => {
+      let m = 'auto';
+      try { m = localStorage.getItem('sentinel_display_mode') || 'auto'; } catch(_) {}
+      appliquerModeAffichage(MODES_AFFICHAGE.includes(m) ? m : 'auto');
+      if (typeof placerFiltrePays === 'function') { try { placerFiltrePays(); } catch(_) {} }
+    }, 150);
+  });
 })();
 
 // détecteLangue(texte) : heuristique légère (hors ligne, sans API) qui devine
@@ -8005,7 +8129,7 @@ const RAPPORT_LBL = {
     am_autres:n=>' et '+n+' autre'+(n>1?'s':''),
     am_note:'Un pays listé ici n\'est pas plus dangereux : c\'est un pays sur lequel l\'outil voit mal. Son niveau peut sous-estimer la situation.',
     niv:{rouge:'ROUGE',marron:'MARRON',orange:'ORANGE',jaune:'JAUNE',vert:'VERT'},
-    titres_rapport:{synthese:'Synthèse analytique', flux:'Flux opérationnel', agenda:'Agenda sûreté', alertes:'Alertes pays', rapport_complet:'Rapport complet', sources:'Matrice des sources'},
+    titres_rapport:{synthese:'Bulletin quotidien', flux:'Flux opérationnel', agenda:'Agenda sûreté', alertes:'Alertes pays', rapport_complet:'Rapport complet', sources:'Matrice des sources'},
   },
   en: {
     alertes_titre:'COUNTRY ALERTS', pays_perimetre:n=>n+' countries in this scope.',
@@ -8020,7 +8144,7 @@ const RAPPORT_LBL = {
     am_autres:n=>' and '+n+' more',
     am_note:'A country listed here is not more dangerous: it is a country the tool sees poorly. Its level may understate the situation.',
     niv:{rouge:'RED',marron:'MAROON',orange:'ORANGE',jaune:'YELLOW',vert:'GREEN'},
-    titres_rapport:{synthese:'Analytical summary', flux:'Operational feed', agenda:'Security agenda', alertes:'Country alerts', rapport_complet:'Full report', sources:'Sources matrix'},
+    titres_rapport:{synthese:'Daily bulletin', flux:'Operational feed', agenda:'Security agenda', alertes:'Country alerts', rapport_complet:'Full report', sources:'Sources matrix'},
   },
 };
 function rl(cle) {
@@ -21553,6 +21677,7 @@ function switchView(name,el){
   if(name==='flux'){document.getElementById('nbadge').style.display='none';NEW_IDS.clear();renderFeed();}
   if(name==='recherche'){ peuplerFiltresRecherche(); renderRecherche(); }
   if (typeof logTraffic === 'function') logTraffic(name);
+  if (typeof majBarreBas === 'function') majBarreBas(name);
 }
 
 // ── Module en plein ecran (clic sur un onglet du menu) ─────────────────────
@@ -21607,6 +21732,15 @@ function rendreSousOnglets(name) {
     + ' onclick="switchView(\'' + v + '\',null)">' + (en ? anglais : fr) + '</button>').join('');
 }
 function ouvrirModulePleinEcran(name, el) {
+  // Sur téléphone (22/12/2026), la barre du bas fait la navigation d'une
+  // appli : changer de module change d'écran, sans fenêtre « Fermer » posée
+  // par-dessus, et l'on repart du haut de l'écran.
+  if (document.documentElement.classList.contains('appli-tel')) {
+    if (_modulePleinEcranActif) fermerModulePleinEcran();
+    switchView(name, el);
+    try { window.scrollTo(0, 0); } catch (_) {}
+    return;
+  }
   switchView(name, el);
   _modulePleinEcranCourant = name;
   if (!_modulePleinEcranActif) {
@@ -21670,6 +21804,62 @@ function navScrollModule(dir) {
   const next = tabs[(idx + dir + tabs.length) % tabs.length];
   ouvrirModulePleinEcran(next.dataset.view, next);
 }
+
+// ── Barre du bas sur téléphone (22/12/2026, voir CLAUDE.md) ─────────────────
+// Allègement 22/12/2026 : la barre allume l'onglet du groupe (GROUPE_VUE) ;
+// seuls les Paramètres allument « Plus ».
+const MODULES_FEUILLE_PLUS = ['params'];
+function allerModule(v) {
+  fermerFeuillePlus();
+  const tab = document.querySelector('.ntab[data-view="' + v + '"]');
+  ouvrirModulePleinEcran(v, tab);
+}
+function majBarreBas(v) {
+  v = (typeof GROUPE_VUE !== 'undefined' && GROUPE_VUE[v]) || v;
+  document.querySelectorAll('#barreBas [data-vue], #feuillePlus [data-vue]').forEach(b => {
+    const on = b.dataset.vue === v || (b.dataset.vue === 'plus' && MODULES_FEUILLE_PLUS.includes(v));
+    b.classList.toggle('on', on);
+    if (on && b.dataset.vue !== 'plus') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+function basculerFeuillePlus() {
+  const f = document.getElementById('feuillePlus');
+  if (!f) return;
+  if (f.hidden) ouvrirFeuillePlus(); else fermerFeuillePlus();
+}
+function ouvrirFeuillePlus() {
+  const f = document.getElementById('feuillePlus');
+  if (!f) return;
+  // Paramètres : seulement pour qui voit l'onglet (administrateur).
+  const tp = document.getElementById('tabParams'), fp = document.getElementById('fpParams');
+  if (tp && fp) fp.hidden = tp.style.display === 'none';
+  f.hidden = false;
+  document.documentElement.classList.add('feuille-ouverte');
+  const b = document.querySelector('#barreBas [data-vue="plus"]');
+  if (b) b.setAttribute('aria-expanded', 'true');
+  const premier = f.querySelector('button[data-vue]:not([hidden])');
+  if (premier) { try { premier.focus({ preventScroll: true }); } catch (_) {} }
+  document.addEventListener('keydown', _fermerFeuilleEchap);
+}
+function fermerFeuillePlus() {
+  const f = document.getElementById('feuillePlus');
+  if (!f || f.hidden) return;
+  f.hidden = true;
+  document.documentElement.classList.remove('feuille-ouverte');
+  const b = document.querySelector('#barreBas [data-vue="plus"]');
+  if (b) b.setAttribute('aria-expanded', 'false');
+  document.removeEventListener('keydown', _fermerFeuilleEchap);
+}
+function _fermerFeuilleEchap(e) { if (e.key === 'Escape') { fermerFeuillePlus(); const b = document.querySelector('#barreBas [data-vue="plus"]'); if (b) b.focus(); } }
+// La pastille des nouvelles actus du Flux suit celle de l'onglet (#nbadge).
+(function suivrePastilleFlux() {
+  const src = document.getElementById('nbadge'), dst = document.getElementById('bbPastille');
+  if (!src || !dst || typeof MutationObserver === 'undefined') return;
+  const maj = () => { const vis = src.style.display !== 'none' && src.textContent.trim() !== '' && src.textContent.trim() !== '0'; dst.hidden = !vis; dst.textContent = vis ? src.textContent.trim() : ''; };
+  new MutationObserver(maj).observe(src, { attributes: true, attributeFilter: ['style'], childList: true, characterData: true, subtree: true });
+  maj();
+})();
+(function () { const on = document.querySelector('.ntab.on'); majBarreBas(on ? on.dataset.view : 'dashboard'); })();
 
 // ── HORLOGE & AUTO-REFRESH ────────────────────────────────────────────────────
 function tick(){
@@ -29365,17 +29555,21 @@ function toggleShareMenuDocument(ev) {
 const RAPPORT_TYPES = {
   // 22/12/2026, YORO : Rapport complet retiré, Flux en tableau seulement (le
   // Flux en Word, PDF ou PowerPoint faisait 1 205 pages sur une journée).
-  flux:            { formats: ['texte','excel','csv'] },
-  synthese:        { formats: ['texte','word','pdf','pptx','image'] },
-  agenda:          { formats: ['texte','word','excel','pdf','pptx','image'] },
-  sources:         { formats: ['word','pdf','pptx','excel','image'] },
-  alertes:         { formats: ['texte','word','pdf','pptx','image'] },
+  // Allègement du 22/12/2026 (YORO : rapports « pléthoriques ») : 3 documents
+  // (Bulletin quotidien = synthèse, Note de risques, Rapport mensuel) et deux
+  // tableaux (Flux, Agenda). Plus d'image, de CSV ni de PowerPoint pour les
+  // documents du jour ; « alertes » ne reste que pour le partage interne.
+  flux:            { formats: ['excel'] },
+  synthese:        { formats: ['texte','pdf','word'] },
+  agenda:          { formats: ['excel'] },
+  sources:         { formats: ['excel'] },
+  alertes:         { formats: ['texte','pdf'] },
 };
 const RAPPORT_FORMAT_LABELS = { texte:(LANG==='en'?'Message':'Message'), word:'Word', pdf:'PDF', pptx:'PowerPoint', excel:'Excel', csv:'CSV', image:(LANG==='en'?'Image':'Image') };
 const RAPPORT_TITRES = {
   rapport_complet: LANG==='en' ? 'Full report' : 'Rapport complet',
   flux:            LANG==='en' ? 'Operational feed' : 'Flux opérationnel',
-  synthese:        LANG==='en' ? 'Analytical summary' : 'Synthèse analytique',
+  synthese:        LANG==='en' ? 'Daily bulletin' : 'Bulletin quotidien',
   agenda:          LANG==='en' ? 'Security agenda' : 'Agenda sûreté',
   sources:         LANG==='en' ? 'Source matrix' : 'Matrice des sources',
   alertes:         LANG==='en' ? 'Country alerts' : 'Alertes pays',
@@ -30671,6 +30865,28 @@ function _listeEt(xs) {
   const et = LANG === 'en' ? ' and ' : ' et ';
   return xs.length <= 1 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + et + xs[xs.length - 1];
 }
+// niveauxBulletin() : les niveaux d'alerte du périmètre pour le Bulletin
+// quotidien (allègement du 22/12/2026, Alertes pays retiré). UN SEUL contenu,
+// mis en page ensuite par le PDF et le Word : une correction faite ici vaut
+// pour les deux formats. Pays au niveau orange ou plus, du plus grave au
+// moins grave ; le décompte des autres niveaux en une phrase.
+function niveauxBulletin() {
+  const en = LANG === 'en';
+  const LIB_EN = { rouge:'RED', marron:'BROWN', orange:'ORANGE', jaune:'YELLOW', vert:'GREEN' };
+  const ORDRE = ['rouge','marron','orange','jaune','vert'];
+  const cys = fRapportCy !== 'all' ? [fRapportCy]
+    : Object.keys(PAYS_INFO).filter(cy => !fRapportZone || fRapportZone === 'all' || CY_TO_ZONE[cy] === fRapportZone);
+  const liste = cys.map(cy => ({ cy, nom: paysR(cy).name || cy, sc: calcAlertScore(cy) }))
+    .filter(x => x.sc && NIV[x.sc.key])
+    .sort((a, b) => ORDRE.indexOf(a.sc.key) - ORDRE.indexOf(b.sc.key) || (b.sc.total100 || 0) - (a.sc.total100 || 0));
+  const lib = k => en ? LIB_EN[k] : NIV[k].label;
+  const graves = liste.filter(x => ['rouge','marron','orange'].includes(x.sc.key));
+  const compte = ORDRE.map(k => [k, liste.filter(x => x.sc.key === k).length]).filter(([, n]) => n);
+  const intro = (en ? liste.length + ' countries in scope: ' : liste.length + ' pays dans le périmètre : ')
+    + compte.map(([k, n]) => n + ' ' + lib(k).toLowerCase()).join(', ') + '.';
+  const lignes = graves.map(x => x.nom + ' : ' + lib(x.sc.key) + (x.sc.total100 != null ? ' (' + Math.round(x.sc.total100) + '/100)' : ''));
+  return { titre: en ? 'Alert levels — orange and above' : 'Niveaux d\'alerte — orange et plus', intro, lignes };
+}
 function syntheseRedigee(arts) {
   const en = LANG === 'en';
   const rang = { crit: 0, high: 1, mod: 2, ok: 3 };
@@ -30718,7 +30934,7 @@ function syntheseRedigee(arts) {
       return phrase;
     });
     const reste = g.pays.length - 6;
-    if (reste > 0) pays.push(en ? reste + ' other ' + (reste > 1 ? 'countries' : 'country') + ', detailed in the Country alerts.' : reste + ' autre' + (reste > 1 ? 's' : '') + ' pays, détaillé' + (reste > 1 ? 's' : '') + ' dans les Alertes pays.');
+    if (reste > 0) pays.push(en ? reste + ' other ' + (reste > 1 ? 'countries' : 'country') + ' (see each country\'s Risk note).' : reste + ' autre' + (reste > 1 ? 's' : '') + ' pays (voir la Note de risques de chaque pays).');
     const aFaire = Object.keys(famTot).sort((x, y) => famTot[y] - famTot[x]).map(_implicationFamille).filter(Boolean).filter((t, i, xs) => xs.indexOf(t) === i).slice(0, 2);
     return { rub: g.rub, libelle: g.libelle, nb: items.length, ouverture, pays, aFaire };
   });
@@ -31206,7 +31422,6 @@ async function initComposerP1() {
     + '<div id="p1Etat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
     + '<div class="p1-actions">'
     + '<button type="button" class="btn-dl" data-p1-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
-    + '<button type="button" class="btn-dl" data-p1-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
     + '<button type="button" class="btn-dl" data-p1-format="pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>'
     + '</div>';
   // « Signé par » part de l'identité d'envoi choisie dans Paramètres (YORO,
@@ -31589,7 +31804,6 @@ async function initComposerNote() {
     + '<div class="p1-actions">'
     + '<button type="button" class="btn-dl" data-note-format="pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>'
     + '<button type="button" class="btn-dl" data-note-format="docx"><i class="ti ti-file-text" aria-hidden="true"></i> Word</button>'
-    + '<button type="button" class="btn-dl" data-note-format="pptx"><i class="ti ti-presentation" aria-hidden="true"></i> PowerPoint</button>'
     + '<button type="button" class="btn-dl" data-note-format="texte"><i class="ti ti-share-2" aria-hidden="true"></i> Message</button>'
     + '</div>';
   noteRemplirIdentites();
@@ -31791,7 +32005,8 @@ async function genererNoteRisques(format, btn) {
 // sans bulletin publié n'est pas proposé.
 function chargerBulletinsPays(){
   var el = document.getElementById('rpBulletins');
-  if (!el) return;
+  // Allègement 22/12/2026 : la Note de risques par pays remplace les bulletins pays.
+  if (!el || el.hidden) return;
   fetch('bulletins/index.json', { cache: 'no-cache' })
     .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){
@@ -33601,6 +33816,11 @@ async function exportPDF(type) {
       // Sections A-D par catégorie — même découpage/couleurs que le Word et
       // l'aperçu HTML (gabarit Claude Design), pour une lecture identique
       // quel que soit le format d'export.
+      const nivP = niveauxBulletin();
+      b.catHeading(nivP.titre, '#7C4A00');
+      b.para(nivP.intro, {size:10});
+      nivP.lignes.forEach(t => b.bullet(t, {size:9.5}));
+      b.y -= 6;
       b.bulletinSection(LANG==='en'?'I. Analytical Summary — Regional Situation':'I. Synthèse analytique — situation régionale');
       // Synthèse rédigée (22/12/2026) : les fiches détaillées sont dans les
       // Alertes pays ; ici, par thème, combien, où, quoi et que faire.
@@ -33616,7 +33836,7 @@ async function exportPDF(type) {
         b.y -= 6;
       });
       if (!redigeeP.length) b.empty(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.');
-      else b.para(LANG==='en'?'Each item is detailed, country by country, in the Country alerts report.':'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.', {size:8.5, color:rgb(0.42,0.46,0.5)});
+      else b.para(LANG==='en'?'For one country in detail, use the Risk note for that country.':'Pour le détail d\'un pays, composez sa Note de risques.', {size:8.5, color:rgb(0.42,0.46,0.5)});
 
       const socialArts = arts.filter(a=>a._isSocial);
       if (socialArts.length) {
@@ -34298,7 +34518,7 @@ function _buildRapportSyntheseHTMLBrut(arts) {
     + '<p style="font-size:13px;margin:6px 0;">' + _apEsc(r.ouverture) + '</p>'
     + '<ul style="font-size:13px;margin:4px 0 8px 18px;padding:0;">' + r.pays.map(t => '<li style="margin:3px 0;">' + _apEsc(t) + '</li>').join('') + '</ul>'
     + (r.aFaire.length ? '<p style="font-size:13px;font-weight:700;margin:8px 0 2px;">' + (LANG === 'en' ? 'What to do' : 'Ce qu\'il faut faire') + '</p><ul style="font-size:13px;margin:2px 0 8px 18px;padding:0;">' + r.aFaire.map(t => '<li style="margin:3px 0;">' + _apEsc(t) + '</li>').join('') + '</ul>' : '')
-  ).join('') + '<p style="font-size:11px;color:#6B7280;margin-top:14px;">' + (LANG === 'en' ? 'Each item is detailed, country by country, in the Country alerts report.' : 'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.') + '</p>';
+  ).join('') + '<p style="font-size:11px;color:#6B7280;margin-top:14px;">' + (LANG === 'en' ? 'For one country in detail, use the Risk note for that country.' : 'Pour le détail d\'un pays, composez sa Note de risques.') + '</p>';
 
   sectionsHTML += _apSocialSection(arts);
 
@@ -34780,6 +35000,10 @@ async function exportWord(type){
         // Synthèse rédigée (22/12/2026) : voir syntheseRedigee.
         const redigeeW = syntheseRedigee(arts);
         const puce = t => new Paragraph({children:[new TextRun({text:t,size:21,color:'111827',font:FONT_SANS})], bullet:{level:0}, spacing:{after:60}});
+        const nivW = niveauxBulletin();
+        children.push(heading(nivW.titre, 2, '7C4A00'));
+        children.push(para(nivW.intro));
+        nivW.lignes.forEach(t => children.push(puce(t)));
         redigeeW.forEach((r, i) => {
           children.push(heading(String.fromCharCode(65 + i) + '. ' + r.libelle + ' (' + r.nb + ')', 2, r.rub.col));
           children.push(para(r.ouverture));
@@ -34790,7 +35014,7 @@ async function exportWord(type){
           }
         });
         if (!redigeeW.length) children.push(para(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.', {italic:true, color:'6B7280'}));
-        else children.push(para(LANG==='en'?'Each item is detailed, country by country, in the Country alerts report.':'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.', {italic:true, color:'6B7280'}));
+        else children.push(para(LANG==='en'?'For one country in detail, use the Risk note for that country.':'Pour le détail d\'un pays, composez sa Note de risques.', {italic:true, color:'6B7280'}));
       } else {
       const groupesSW=groupesRubriquePays(arts,{max:8});
       groupesSW.forEach(g=>g.pays.forEach(gp=>gp.items.forEach(a=>usedKeysWDoc.add(_articleKey(a)))));

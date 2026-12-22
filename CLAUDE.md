@@ -33,6 +33,24 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
   paiement sans demande explicite du propriétaire** : appelé depuis GitHub,
   on propose une PR et le propriétaire décide.
 
+### Allègement du 22/12/2026 (choix de YORO, `scripts/test/allegement.test.js`)
+
+- **4 onglets** : Situation (vue d'ensemble + niveaux d'alerte + géopolitique),
+  Flux (fil + recherche), Agenda, Rapports (documents + synthèse du jour).
+  Les vues fusionnées s'ouvrent par les sous-onglets (`GROUPE_VUE`,
+  `SOUS_ONGLETS`). Ne pas remettre un module en onglet sans demande.
+- **3 documents + 2 tableaux** : Bulletin quotidien (message, PDF, Word),
+  Note de risques (PDF, Word, message), Rapport mensuel = Présentation 1
+  (PowerPoint, PDF) ; Flux et Agenda en Excel. Pas d'image, de CSV ni de
+  PowerPoint pour les documents du jour.
+- **Un contenu, plusieurs mises en page.** Un document se construit UNE fois
+  (`syntheseRedigee`, `niveauxBulletin`, `SentiqNoteRisques.construire`) puis
+  chaque format le met en page. Ne jamais recalculer une sélection, une
+  traduction ou un dédoublonnage dans un seul format : c'est ce qui faisait
+  revenir les mêmes erreurs (corrigé dans le PDF, resté faux dans le Word).
+- **Tests avant publication** : `gh-pages-deploy.yml` lance `npm test` à
+  chaque push ; un test rouge bloque la mise en ligne du code.
+
 ---
 
 ## Ce qui est réellement servi
@@ -6812,3 +6830,46 @@ Tests : `traduction-surete.test.js` (6), `traductions-partagees.test.js` (+2).
 Banc et diagnostic temporaires (branche `claude/veille-traduction`) retirés
 à la mise en ligne du 22/12/2026 ; les reprendre de l'historique de la branche
 pour un nouvel essai avec les vrais modèles.
+
+---
+
+## Une appli sur téléphone — 22/12/2026
+
+YORO : « Le rendu mobile est mauvais et ne fait pas appli », avec une capture
+de son téléphone : rail d'ordinateur sur la moitié de l'écran, tableau de bord
+tassé dans l'autre moitié, mots coupés, pied de page de site. **Cause** :
+l'appareil avait gardé le format « Web » (Paramètres > Affichage), qui
+s'imposait quelle que soit la largeur. Reproduit tel quel par le banc
+(Chromium, 412 px, `sentinel_display_mode = web`).
+
+- **Sous 761 px, « Web » et « Tablette » ne s'appliquent plus**
+  (`modeAffichageApplique`) ; le choix reste enregistré et revient sur grand
+  écran ; l'aide de Paramètres > Affichage le dit. Recalcul au redimensionnement.
+- **Classe `appli-tel`** sur `<html>`, posée par un petit script de l'en-tête
+  (pas de flash) puis tenue par `appliquerModeAffichage` : écran ≤ 760 px ou
+  format « Mobile » imposé. Les nouvelles règles sont écrites **une seule
+  fois** sous cette classe, dans leur propre `<style>` placé après
+  `js/styles-rapides.js` (le bloc « MOBILE : LE CONTENU D'ABORD » et sa règle
+  de double écriture restent tels quels ; `rendu-rapide.test.js` exige que le
+  compilateur suive la PREMIÈRE feuille).
+- **Barre du bas** (`#barreBas`) : Tableau, Alertes, Flux, Rapports, Plus ;
+  « Plus » ouvre la feuille « Autres modules » (Synthèse, Agenda,
+  Géopolitique, Recherche, Paramètres pour l'administrateur). Les `.ntab`
+  restent la source : `allerModule()` passe par `ouvrirModulePleinEcran()`,
+  qui sur téléphone fait un simple `switchView()` et remonte en haut (plus de
+  fenêtre « Fermer » posée par-dessus) ; `switchView()` appelle
+  `majBarreBas()`. La rangée d'onglets du haut est masquée sur téléphone. La
+  pastille des nouvelles actus suit `#nbadge`. Masquée tant que l'écran de
+  connexion est ouvert (`:has(#authOverlay:not(.hidden))`).
+- Collecte réduite à un filet de progression de 3 px, témoin « Collecte » et
+  pied de page (`.stbar`) retirés sur téléphone, nom « SentiqS » visible dans
+  la barre du haut, bulle de l'agent en bouton rond au-dessus de la barre,
+  boutons de la barre du haut à 44 px, `viewport-fit=cover` et marges
+  `env(safe-area-inset-*)`.
+
+Mesure (banc Chromium, 412 × 915, 7 modules) : haut du contenu du tableau de
+bord 169 → 117 px, cibles tactiles de moins de 40 px visibles 34 → 16, 0
+erreur JS, débordements identiques (le carrousel « À la une » défile en
+largeur, c'est voulu). Niveaux, chiffres, sources et rapports inchangés.
+`scripts/test/appli-telephone.test.js` (4, vus échouer sur main).
+

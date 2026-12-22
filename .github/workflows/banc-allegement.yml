@@ -1,0 +1,42 @@
+name: Banc allègement
+
+# Temporaire (22/12/2026), retiré à la mise en ligne : photographie l'appli
+# sur un écran de téléphone, avant (main) et après (branche de travail).
+# Ne publie rien sur le site : les captures vont sur une branche à part.
+on:
+  push:
+    branches: [claude/allegement]
+    paths: ['web/**', 'scripts/banc-allegement.js', '.github/workflows/banc-allegement.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - name: Version de main (avant)
+        run: git worktree add /tmp/avant origin/main
+      - name: Mesurer
+        run: |
+          node scripts/banc-allegement.js /tmp/avant/web banc/avant 8811
+          node scripts/banc-allegement.js web banc/apres 8812
+      - name: Déposer les captures
+        run: |
+          cd banc
+          git init -q -b captures
+          git config user.name "banc-allegement"; git config user.email "banc@sentiqs.invalid"
+          git add -A && git commit -q -m "Captures du banc mobile ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" captures:claude/allegement-captures

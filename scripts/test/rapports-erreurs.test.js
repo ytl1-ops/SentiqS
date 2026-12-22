@@ -78,7 +78,7 @@ test('Rapport complet retiré, Flux en tableau seulement (choix de YORO, 22/12/2
   assert.ok(!/exportWord\(&#39;flux&#39;\)|exportPDF\(&#39;flux&#39;\)/.test(HTML));
   const ctx = exposer(bac('var LANG="fr";\n' + tranche('const RAPPORT_TYPES = {', 'const RAPPORT_TITRES = {')), 'RAPPORT_TYPES');
   assert.ok(!('rapport_complet' in ctx.RAPPORT_TYPES));
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.RAPPORT_TYPES.flux.formats)), ['texte', 'excel', 'csv']);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.RAPPORT_TYPES.flux.formats)), ['excel']);
 });
 
 test('l’analyse sûreté passe-partout n’est plus imprimée', () => {
@@ -185,7 +185,9 @@ test('la Synthèse est rédigée par thème et ne répète plus les fiches des A
   assert.ok(/function syntheseRedigee\(arts\)/.test(HTML));
   const n = (HTML.match(/syntheseRedigee\(arts\)/g) || []).length;
   assert.ok(n >= 4, 'PDF, Word et aperçu passent par syntheseRedigee (' + n + ')');
-  assert.ok(/Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays\./.test(HTML));
+  // Alertes pays retiré (22/12/2026) : le renvoi pointe vers la Note de risques.
+  assert.ok(/Pour le détail d\\'un pays, composez sa Note de risques\./.test(HTML));
+  assert.ok(!/dans le rapport Alertes pays\./.test(HTML));
 });
 
 test('traduction : une traduction française de l’ancien moteur reste affichée et repart après ce qui manque', async () => {

@@ -92,11 +92,12 @@ test('message court, page imprimable complète et échappée', () => {
   assert.match(NR.nomFichier(note, 'docx'), /^Note-risques-test-afrique-\d{4}-\d{2}-\d{2}\.docx$/);
 });
 
-test('la page propose la note dans les Rapports, en PDF, Word, PowerPoint et message', () => {
+test('la page propose la note dans les Rapports, en PDF, Word et message (allègement 22/12/2026)', () => {
   assert.ok(HTML.includes('id="rpNote"'));
   assert.ok(HTML.includes("chargerScriptLocal('js/note-risques.js', 'SentiqNoteRisques')"));
   assert.match(HTML, /rapports: \(\) => \{[^\n]*initComposerNote\(\)/);
-  ['pdf', 'docx', 'pptx', 'texte'].forEach((f) => assert.ok(HTML.includes('data-note-format="' + f + '"'), f));
+  ['pdf', 'docx', 'texte'].forEach((f) => assert.ok(HTML.includes('data-note-format="' + f + '"'), f));
+  assert.ok(!HTML.includes('data-note-format="pptx"'), 'plus de PowerPoint pour la note');
   assert.ok(fs.existsSync(path.join(__dirname, '../../web/js/note-risques.js')));
 });
 
