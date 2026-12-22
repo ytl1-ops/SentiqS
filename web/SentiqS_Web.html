@@ -11081,7 +11081,12 @@ function estBilanRoutier(tTitre) { return !AGRESSION_RE.test(tTitre) && BILAN_RO
 // 22/12/2026 (audit des rendus) : une rétrospective (« Trente ans de
 // persécutions ignorées », « Thirty years of… ») et un avis au public
 // (« CSA alerts public to… ») sortaient CRITIQUES.
-const NON_EVENEMENT_RE = /\b((?:\d{2,}|dix|quinze|vingt|trente|quarante|cinquante|cent) ans de|(?:\d{2,}|ten|fifteen|twenty|thirty|forty|fifty|hundred) years of|alerts? (?:the )?public|alerte (?:le public|la population)|\w+ ans apres|\w+ years (?:after|on)|(?:de|en|of|in) (?:19\d\d|200\d|201\d)|to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre|warns? of|warned of|raises? (?:the )?alarm (?:over|on)|sounds? (?:the )?alarm)\b/;
+// Contre-audit du 22/12/2026 (soir) : un correctif de logiciel (« Apple
+// corrige une faille critique sur iPhone ») et la visite d'un mémorial
+// (« Sri Lankan Foreign Minister Visits Kigali Genocide Memorial ») sortaient
+// CRITIQUES. Même soir : « RDC : à Mbuji-Mayi, vie et mort des diamantaires »
+// (reportage) ouvrait la RDC en CRITIQUE ; un rappel de produit sortait ÉLEVÉ.
+const NON_EVENEMENT_RE = /\b(vie et mort d\w*|life and death of|retire\w* du marche|rappel (?:de|d'un) produit|product recall|recalls? (?:of )?(?:a |an )?\w+ (?:device|product)|(?:corrige|corrigent|patche?s?|fix(?:es|ed)?) (?:une |a |an )?(?:faille|vulnerabilit\w*|flaw|bug)|visits? (?:the )?(?:\w+ )?(?:genocide )?memorial|visite (?:le|du) memorial|(?:\d{2,}|dix|quinze|vingt|trente|quarante|cinquante|cent) ans de|(?:\d{2,}|ten|fifteen|twenty|thirty|forty|fifty|hundred) years of|alerts? (?:the )?public|alerte (?:le public|la population)|\w+ ans apres|\w+ years (?:after|on)|(?:de|en|of|in) (?:19\d\d|200\d|201\d)|to be remembered|remembrance|commemorat\w*|memorial service|hommage aux?|ceremonie du souvenir|warns? against|warned against|cautions? against|met(?:tent)? en garde contre|mise en garde contre|warns? of|warned of|raises? (?:the )?alarm (?:over|on)|sounds? (?:the )?alarm)\b/;
 // Une déclaration sur des violences n'est pas une violence (22/12/2026, rapports
 // de YORO) : « Roelf Meyer slams Trump's white genocide claims » et « MRA warns
 // of attacks on female journalists » sortaient CRITIQUE. Un verbe de parole en

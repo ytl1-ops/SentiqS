@@ -71,3 +71,15 @@ test('la vie interne de l’ONU n’est pas un fait du pays dans la Présentatio
   assert.strictEqual(F.estVieInterneOnu({ titre: 'UN Security Council Extends MONUSCO’s Mandate to December 2027' }, 'RD Congo'), false);
   assert.strictEqual(F.estVieInterneOnu({ titre: 'UN Secretary-General António Guterres warns: ‘19m face famine in Sudan’' }, 'Soudan'), false);
 });
+
+test('un correctif de logiciel et la visite d’un mémorial ne sont pas des faits critiques', () => {
+  assert.strictEqual(niv('Apple corrige une faille critique sur iPhone, potentiellement exploitée dans des attaques', 'SN'), 'mod');
+  assert.strictEqual(niv('Sri Lankan Foreign Minister Visits Kigali Genocide Memorial', 'RW'), 'mod');
+  // Garde : une attaque réelle reste critique.
+  assert.strictEqual(niv('Des hommes armés attaquent un marché et tuent 12 civils à Kidal', 'ML'), 'crit');
+});
+
+test('un reportage « vie et mort » n’est pas un fait critique, une victime entre la vie et la mort l’est', () => {
+  assert.strictEqual(niv('RDC : à Mbuji-Mayi, vie et mort des diamantaires', 'CD'), 'mod');
+  assert.strictEqual(niv('Un homme entre la vie et la mort après une attaque à la machette à Bouaké', 'CI'), 'crit');
+});
