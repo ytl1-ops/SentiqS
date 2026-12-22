@@ -29635,7 +29635,9 @@ function texteRapportPartage(type) {
     // pays qui domine), comme le document joint.
     const arts = getExportData().filter(a => actuLisible(a) && a.level !== 'ok' && (typeof concerneAfrique !== 'function' || concerneAfrique(a)));
     const red = syntheseRedigee(arts);
-    let taille = entete.length;
+    const nivT = niveauxBulletin();
+    blocs.push(nivT.titre + '\n' + nivT.intro + nivT.lignes.map(t => '\n• ' + t).join(''));
+    let taille = entete.length + blocs[0].length;
     red.forEach(r => {
       const bloc = r.libelle + ' (' + r.nb + ')\n' + r.ouverture + (r.pays[0] ? '\n• ' + r.pays[0] : '') + (r.aFaire[0] ? '\n→ ' + r.aFaire[0] : '');
       if (taille + bloc.length > TEXTE_RAPPORT_MAX && blocs.length) return;
@@ -30884,7 +30886,9 @@ function niveauxBulletin() {
   const compte = ORDRE.map(k => [k, liste.filter(x => x.sc.key === k).length]).filter(([, n]) => n);
   const intro = (en ? liste.length + ' countries in scope: ' : liste.length + ' pays dans le périmètre : ')
     + compte.map(([k, n]) => n + ' ' + lib(k).toLowerCase()).join(', ') + '.';
-  const lignes = graves.map(x => x.nom + ' : ' + lib(x.sc.key) + (x.sc.total100 != null ? ' (' + Math.round(x.sc.total100) + '/100)' : ''));
+  // Une ligne par niveau (et non par pays : 34 lignes le 22/12, illisible).
+  const lignes = ['rouge','marron','orange'].map(k => [k, graves.filter(x => x.sc.key === k)]).filter(([, l]) => l.length)
+    .map(([k, l]) => lib(k) + ' (' + l.length + ') : ' + l.map(x => x.nom).join(', '));
   return { titre: en ? 'Alert levels — orange and above' : 'Niveaux d\'alerte — orange et plus', intro, lignes };
 }
 function syntheseRedigee(arts) {
@@ -34513,8 +34517,13 @@ function _buildRapportSyntheseHTMLBrut(arts) {
   const nbPaysCouverts = new Set(arts.filter(a => a.cy && a.cy!=='INT').map(a => a.cy)).size;
   const nbSrcActifs = new Set(arts.map(a => a.primary)).size;
 
+  // Niveaux d'alerte (allègement 22/12/2026) : même contenu que le PDF et le Word.
+  const nivA = niveauxBulletin();
+  const nivHTML = '<div style="margin:6px 0 8px;font-weight:700;font-size:15px;color:#7C4A00;border-bottom:1px solid #7C4A00;padding-bottom:4px;">' + _apEsc(nivA.titre) + '</div>'
+    + '<p style="font-size:13px;margin:6px 0;">' + _apEsc(nivA.intro) + '</p>'
+    + '<ul style="font-size:13px;margin:4px 0 8px 18px;padding:0;">' + nivA.lignes.map(t => '<li style="margin:3px 0;">' + _apEsc(t) + '</li>').join('') + '</ul>';
   // Synthèse rédigée (22/12/2026) : voir syntheseRedigee.
-  let sectionsHTML = syntheseRedigee(arts).map((r, i) =>
+  let sectionsHTML = nivHTML + syntheseRedigee(arts).map((r, i) =>
     '<div style="margin:18px 0 8px;font-weight:700;font-size:15px;color:#' + r.rub.col + ';border-bottom:1px solid #' + r.rub.col + ';padding-bottom:4px;">' + String.fromCharCode(65 + i) + '. ' + _apEsc(r.libelle) + ' (' + r.nb + ')</div>'
     + '<p style="font-size:13px;margin:6px 0;">' + _apEsc(r.ouverture) + '</p>'
     + '<ul style="font-size:13px;margin:4px 0 8px 18px;padding:0;">' + r.pays.map(t => '<li style="margin:3px 0;">' + _apEsc(t) + '</li>').join('') + '</ul>'

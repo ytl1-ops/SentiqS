@@ -53,6 +53,9 @@ test('le Bulletin quotidien a un seul contenu, mis en page par le PDF et le Word
     assert.match(src, /syntheseRedigee\(arts\)/, nom + ' : synthèse recalculée à part');
   }
   assert.match(HTML, /titres_rapport:\{synthese:'Bulletin quotidien'/);
+  // L'aperçu d'impression et le message texte reprennent le même contenu.
+  assert.match(tranche('function _buildRapportSyntheseHTMLBrut(arts) {', '// ── '), /niveauxBulletin\(\)/);
+  assert.match(tranche('function texteRapportPartage(type) {', '// _envoyerRapportTexte'), /niveauxBulletin\(\)/);
 });
 
 test('les corrélations entre pays sont la partie II, jamais une seconde lettre F', () => {
