@@ -33,6 +33,15 @@ jobs:
         run: |
           node scripts/banc-allegement.js /tmp/avant/web banc/avant 8811
           node scripts/banc-allegement.js web banc/apres 8812
+      - name: Documents de la version d'essai (données réelles)
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          sudo apt-get install -y -q poppler-utils unzip >/dev/null
+          node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+          HEURE_FIXE_MS=$(date +%s000) node scripts/banc-rendus.js web "$RUNNER_TEMP/cache.json" banc/documents 8831
+          node scripts/controle-rendus.js banc/documents banc/controle.md || true
       - name: Déposer les captures
         run: |
           cd banc
