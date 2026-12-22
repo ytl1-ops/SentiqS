@@ -6755,3 +6755,60 @@ titres à moitié traduits. Test : `audit-rendus.test.js` (6).
 - Un plafond de `classify()` sans `plafond = '…'` ne baisse qu'une actu neuve : `niveauRejoue` et `reclasser-cumul.js` ne relisent un fait déjà enregistré qu'à travers un plafond nommé. La règle des non-événements n'en avait pas : « vie et mort des diamantaires » ouvrait la RDC en CRITIQUE dans les Alertes.
 - Le rejeu du cumul mensuel ne fait que baisser (garde-fou `RANG`) : le plafond « arrestation » remontait des faits modérés en élevé.
 - Lire les résultats du contrôle avec `git show FETCH_HEAD:…` après `git fetch origin controle-rendus` : un clone à une seule branche garde `origin/controle-rendus` figé, et l'on relit un vieux rapport sans le savoir.
+
+---
+
+## Skills de veille et de traduction — 22/12/2026
+
+YORO : « Créé des skills de veille et de traduction efficace pour l'appli,
+tous les modules », en s'inspirant des applis citées (Dataminr, Crisis24).
+Lus sur leurs pages publiques : Dataminr (1 M+ sources, 150 langues, briefs
+qui se régénèrent, « quoi + portée »), Crisis24 Horizon (l'IA trie, l'analyste
+juge, une synthèse suivie au lieu de dix alertes, seuils par profil client),
+Global Guardian (critères par catégorie, pas d'alerte sans impact).
+
+- **Skills** : `.claude/skills/veille-surete` (collecte, recherche, tri,
+  regroupement, fiche d'alerte : tableau « ce que font les grands / ce que
+  SentiqS en reprend gratuitement ») et `.claude/skills/traduction-surete`.
+- **Mesure de la traduction** sur le cache figé du 22/12/2026
+  (`origin/claude/audit-rendus-banc:cache.json`, 12 417 traductions) :
+  ~100 infidèles. Le modèle de base (français → anglais) coupe le titre à
+  l'apostrophe ou au guillemet typographique et à « | » (« Rap’Adio… » →
+  « Rap », « Météo | … » → « Weather »), écrit « N的Djamena » ; des chiffres
+  changent (« Total 93,469,008 » → « 93 469 098 », « (01–31 October) » →
+  « (013131 octobre) ») ; un titre en capitales sort en charabia.
+- **Envoi** : `texteATraduire(texte, source)` (noyau) — vers l'anglais,
+  apostrophes et guillemets droits ; partout « : » pour « | » et capitales en
+  casse de titre. Le texte affiché ne change pas.
+- **Contrôle** : `traductionInfidele` (noyau) — chiffres (en lettres FR/EN/PT/
+  ES, romains, ×1 000, heures, unités admis ; pas pour un original arabe),
+  autre écriture, boucle, coupure. `traduction-actus.js` refuse, ne reprend
+  pas de la mémoire, retire de l'article (`infideles`, `infidelesRetirees`
+  au journal de la collecte) : l'actu se masque dans cette langue, comme toute
+  traduction impossible.
+- **Banc** avec les vrais modèles (Actions, cache des modèles), titres du
+  cache figé envoyés tels quels puis normalisés (run 51175359238) : sur 33
+  traductions signalées, 30 infidèles avant, 6 après (24 corrigées, aucune
+  abîmée) ; 200 titres à typographie ou capitales : 114 changent, aucun
+  infidèle ; 200 témoins : traduction identique. 59 titres anglais en
+  capitales du cache sortaient sans accents (« FRONTIRE », « ROUTIRE »).
+
+- **Demandes des navigateurs jamais servies** (YORO : « La traduction n'a
+  pas fonctionné », 22/12/2026 21:39). Diagnostic en lecture seule :
+  407 demandes en attente depuis le 18/12, dont 390 marquées « other » par
+  `detectLangue` (12 % de mots-outils exigés, hors de portée d'un titre) ;
+  le traducteur hors ligne exige une langue connue et les services en ligne
+  sont coupés : **0 traduite sur 300 à chaque passage**, les mêmes 300
+  relues sans fin. Correctif dans le job (`servirDemandes`, option
+  `detecter`) : langue relue par `langueSure` de la page, puis
+  `langueProbable` (noyau, second avis déterministe pour titres courts,
+  job seulement) ; une demande déjà dans la langue demandée est effacée ;
+  même contrôle de fidélité que le cache. Simulation sur les 300 vraies
+  demandes, rien écrit : 0 → 90 traduites, 161 déjà dans la bonne langue
+  (effacées), 48 encore sans langue. `traduireActus` prend aussi
+  `langueProbable` pour un titre « other ».
+
+Tests : `traduction-surete.test.js` (6), `traductions-partagees.test.js` (+2).
+Banc et diagnostic temporaires (branche `claude/veille-traduction`) retirés
+à la mise en ligne du 22/12/2026 ; les reprendre de l'historique de la branche
+pour un nouvel essai avec les vrais modèles.

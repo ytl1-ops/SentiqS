@@ -303,7 +303,8 @@ function ecrireResumeActions(md) {
             memoireTraductions = memoireTraductionsActus(fusionnes);
             console.log('Traduction des actus (FR/EN) : ' + st.repris + ' reprise(s), ' + st.traduits + ' nouvelle(s), '
               + st.echecs + ' échec(s), ' + (st.locaux || 0) + ' hors ligne' + (local ? '' : ' (traducteur hors ligne absent)') + ', '
-              + st.reportes + ' reportée(s) au passage suivant, ' + st.requetes + ' requête(s).');
+              + st.reportes + ' reportée(s) au passage suivant, ' + st.requetes + ' requête(s), '
+              + (st.infideles || 0) + ' infidèle(s) refusée(s), ' + (st.infidelesRetirees || 0) + ' infidèle(s) retirée(s) du cache.');
           }
         } catch (e) {
           console.warn('::warning::Traduction des actus non faite : ' + ((e && e.message) || e));

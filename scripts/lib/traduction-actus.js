@@ -40,7 +40,11 @@ const DELAI_REQUETE_MS = 12000;
 const PAUSE_ENTRE_REQUETES_MS = 250;
 const GOOGLE_ECHECS_MAX = 3;
 
-const { traductionInachevee } = require('../../web/js/noyau.js');
+const { traductionInachevee, traductionInfidele, texteATraduire, langueProbable } = require('../../web/js/noyau.js');
+// Skill « traduction-surete » (22/12/2026) : le texte part normalisé
+// (texteATraduire) et une traduction infidèle (chiffres, écriture, boucle,
+// coupure) n'est ni rangée ni reprise de la mémoire.
+const infidele = (champ, source, trad) => !!traductionInfidele(source, trad, { titre: champ === 't' });
 const cleMemoire = (cible, texte) => cible + '\u0001' + texte;
 
 // Mémoire des traductions déjà faites, lue dans les articles du cache
@@ -70,8 +74,8 @@ function memoire(articles) {
       // Une traduction française restée à moitié anglaise (« … Amid Rehab
       // Centre Fermeture ») n'est pas reprise : elle repart en traduction
       // (21/12/2026, traductionInachevee dans le noyau).
-      if (a.title && typeof t.t === 'string' && t.t && !(c === 'fr' && traductionInachevee(t.t, 'fr'))) m.set(cleMemoire(c, a.title), t.t);
-      if (a.analysis && typeof t.s === 'string' && t.s) m.set(cleMemoire(c, a.analysis), t.s);
+      if (a.title && typeof t.t === 'string' && t.t && !(c === 'fr' && traductionInachevee(t.t, 'fr')) && !infidele('t', a.title, t.t)) m.set(cleMemoire(c, a.title), t.t);
+      if (a.analysis && typeof t.s === 'string' && t.s && !infidele('s', a.analysis, t.s)) m.set(cleMemoire(c, a.analysis), t.s);
     });
   });
   return m;
@@ -183,13 +187,24 @@ async function traduireActus(articles, opts) {
     if (!a) return;
     [['t', a.title, 0], ['s', a.analysis, o.resumeMax || 0]].forEach(([champ, texte, max]) => {
       if (!texte || typeof texte !== 'string') return;
-      const source = langues.get(texte);
+      let source = langues.get(texte);
+      // Titre court sans langue sûre (« Police probe deadly mall shooting ») :
+      // second avis déterministe, sinon il restait « other », sans modèle
+      // local, donc jamais traduit (22/12/2026).
+      if (source === 'other' && champ === 't') source = langueProbable(texte) || 'other';
       // Langue inconnue ou texte trop court (noms, sigles) : la page l'affiche
       // tel quel ; « other » (langue locale longue) part en détection
       // automatique, et seulement pour les titres.
       if (!source || (source === 'other' && champ !== 't')) return;
       CIBLES.forEach((cible) => {
         if (cible === source) return;
+        // Traduction infidèle déjà rangée dans l'article : retirée, l'actu se
+        // masque dans cette langue jusqu'à une traduction fidèle.
+        const deja = a.tr && a.tr[cible] && a.tr[cible][champ];
+        if (typeof deja === 'string' && deja && infidele(champ, texte, deja)) {
+          delete a.tr[cible][champ]; delete a.tr[cible]['m' + champ];
+          stats.infidelesRetirees = (stats.infidelesRetirees || 0) + 1;
+        }
         const connu = mem.get(cleMemoire(cible, texte));
         const rang = (champ === 't' ? 0 : 10) + (NIV[a.level] !== undefined ? NIV[a.level] : 3);
         if (connu) {
@@ -197,12 +212,12 @@ async function traduireActus(articles, opts) {
           if (cible === 'fr' && aJour.has(cleMemoire('fr', texte))) poser(a, 'fr', 'm' + champ, moteurFr);
           // Ancien moteur : la traduction reste, et repart après ce qui manque.
           if (moteurFr && cible === 'fr' && source !== 'other' && !aJour.has(cleMemoire('fr', texte))) {
-            items.push({ a, champ, cible, texte, source, envoye: bornerTexte(texte, max), rang: 20 + rang, rafraichir: true });
+            items.push({ a, champ, cible, texte, source, envoye: bornerTexte(texteATraduire(texte, source), max), rang: 20 + rang, rafraichir: true });
           }
           return;
         }
         items.push({ a, champ, cible, texte, source: source === 'other' ? 'auto' : source,
-          envoye: bornerTexte(texte, max), rang });
+          envoye: bornerTexte(texteATraduire(texte, source), max), rang });
       });
     });
   });
@@ -224,6 +239,7 @@ async function traduireActus(articles, opts) {
   const ranger = (u, trad, parLocal) => {
     let propre = trad && trad.trim() && trad.trim() !== u.envoye ? trad.trim() : null;
     if (propre && u.cible === 'fr' && u.champ === 't' && traductionInachevee(propre, 'fr')) propre = null;
+    if (propre && infidele(u.champ, u.champ === 't' ? u.texte : u.envoye, propre)) { propre = null; stats.infideles = (stats.infideles || 0) + 1; }
     // Retraduction ratée : l'ancienne traduction reste en place.
     if (!propre) { if (u.rafraichir) stats.rafraichisRates = (stats.rafraichisRates || 0) + 1; else stats.echecs++; return; }
     mem.set(cleMemoire(u.cible, u.texte), propre);
@@ -304,7 +320,8 @@ async function traduireActus(articles, opts) {
       // lignes vides du même lot.
       const restes = [];
       lot.forEach((u, i) => {
-        const ok = typeof res[i] === 'string' && res[i].trim() && !(u.cible === 'fr' && u.champ === 't' && traductionInachevee(res[i], 'fr'));
+        const ok = typeof res[i] === 'string' && res[i].trim() && !(u.cible === 'fr' && u.champ === 't' && traductionInachevee(res[i], 'fr'))
+          && !(infidele(u.champ, u.champ === 't' ? u.texte : u.envoye, res[i]) && (stats.infideles = (stats.infideles || 0) + 1));
         if (ok) ranger(u, res[i], true); else if (u.rafraichir) stats.rafraichisRates = (stats.rafraichisRates || 0) + 1; else restes.push(u);
       });
       if (restes.length) await enLigne(restes);

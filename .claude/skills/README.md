@@ -48,3 +48,14 @@ seulement, copiés sans modification (provenance dans `SOURCE.md` de chacun).
 `brainstorming` impose des questions avant d'agir (le propriétaire délègue et
 lit plus tard) ; worktrees et sous-agents en parallèle consomment le quota sans
 gain ici. CLAUDE.md prime toujours.
+
+## Skills propres à SentiqS (22/12/2026)
+
+Écrits ici à la demande de YORO (« skills de veille et de traduction
+efficaces »), pas copiés d'ailleurs.
+
+| Skill | Pourquoi il est là |
+|---|---|
+| `audit-rapports` | Contrôle hebdomadaire et correction des rapports (pages, traduction, classement). |
+| `veille-surete` | Collecte, recherche, tri, regroupement, fiche d'alerte : ce que font Dataminr et Crisis24, refait sur sources gratuites et légales. |
+| `traduction-surete` | Moteur hors ligne, texte normalisé à l'envoi, contrôle de fidélité (chiffres, écriture, boucle, coupure), banc avec les vrais modèles. |

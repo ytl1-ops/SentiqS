@@ -338,6 +338,236 @@ function traductionInachevee(t, langue) {
   return n >= 2 || (n >= 1 && /\b(?:Amid|Sparks|Slams|Urges|Warns)\b/.test(t));
 }
 
+// ── Traduction infidèle (22/12/2026) ──────────────────────────────
+// Skill « traduction-surete ». Mesure sur le cache du 22/12/2026 (5 966 actus,
+// 12 417 traductions rangées) : le traducteur hors ligne invente ou perd des
+// chiffres (« Round 21 (01–31 October) » → « (013131 octobre) », « R2 211 105
+// million » → « 211 105 millions de roupies »), coupe un titre (« Rap’Adio au
+// Soldaaru Mbed Show à Paris le 16 janvier 2027 » → « Rap »), insère des
+// caractères d'une autre écriture (« ‘的Kayré ») ou boucle (« N422 milliards
+// N422 milliards… »). Pour un outil de sûreté, un bilan faux est pire qu'une
+// actu absente : une traduction infidèle ne s'affiche pas (règle d'une seule
+// langue), et le job la refait au passage suivant.
+// Contrôle déterministe, sans modèle : chiffres, écriture, boucle, coupure.
+const NOMBRES_EN_LETTRES = {
+  un: 1, une: 1, one: 1, deux: 2, two: 2, trois: 3, three: 3, quatre: 4, four: 4, cinq: 5, five: 5,
+  six: 6, sept: 7, seven: 7, huit: 8, eight: 8, neuf: 9, nine: 9, dix: 10, ten: 10, onze: 11, eleven: 11,
+  douze: 12, twelve: 12, dozen: 12, douzaine: 12, treize: 13, thirteen: 13, quatorze: 14, fourteen: 14,
+  quinze: 15, fifteen: 15, quinzaine: 15, seize: 16, sixteen: 16, seventeen: 17, eighteen: 18,
+  nineteen: 19, vingt: 20, twenty: 20, vingtaine: 20, trente: 30, thirty: 30, trentaine: 30,
+  quarante: 40, forty: 40, quarantaine: 40, cinquante: 50, fifty: 50, cinquantaine: 50, soixante: 60,
+  sixty: 60, soixantaine: 60, seventy: 70, eighty: 80, ninety: 90, cent: 100, hundred: 100, centaine: 100,
+  mille: 1000, thousand: 1000, millier: 1000, milliers: 1000,
+  first: 1, premier: 1, premiere: 1, premiers: 1, premieres: 1, second: 2, deuxieme: 2, seconde: 2,
+  third: 3, troisieme: 3, fourth: 4, quatrieme: 4, fifth: 5, cinquieme: 5, sixth: 6, sixieme: 6,
+  seventh: 7, septieme: 7, eighth: 8, huitieme: 8, ninth: 9, neuvieme: 9, tenth: 10, dixieme: 10,
+  onzieme: 11, douzieme: 12, treizieme: 13, quatorzieme: 14, quinzieme: 15, vingtieme: 20, centieme: 100,
+  eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17,
+  eighteenth: 18, nineteenth: 19, twentieth: 20, dixhuitieme: 18,
+  noventa: 90, cem: 100, cien: 100, mil: 1000,
+  twice: 2, double: 2, triple: 3, half: 0.5, moitie: 0.5,
+  dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10,
+  dos: 2, cuatro: 4, siete: 7, ocho: 8, nueve: 9, diez: 10,
+};
+const ROMAIN_RE = /\b([IVXLC]{1,6})(?:e|er|ème|eme|è|th|st|nd|rd)?\b/g;
+function _romain(r) {
+  const v = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  let n = 0;
+  for (let i = 0; i < r.length; i++) {
+    const a = v[r[i]], b = v[r[i + 1]] || 0;
+    n += a < b ? -a : a;
+  }
+  return n;
+}
+function _sansAccents(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+// Les nombres d'un texte, normalisés : chiffres arabes-indiens ramenés aux
+// chiffres latins, séparateurs de milliers ôtés, virgule décimale = point,
+// zéros de tête ôtés. Rend un Set de chaînes, plus les nombres écrits en
+// lettres et en chiffres romains (pour l'autre côté de la comparaison).
+const EXPOSANTS = { '²': '2', '³': '3', '₂': '2', '₃': '3', '¹': '1' };
+function _composes(s) {
+  // « dix-huit » 18, « trente-deux » 32, « quatre-vingts » 80, « vingt-et-un » 21.
+  return s.replace(/\b([a-z]+(?:-(?:et-)?[a-z]+)+)\b/g, (m) => {
+    const parts = m.split('-').filter((x) => x !== 'et').map((x) => NOMBRES_EN_LETTRES[x.replace(/s$/, '')] !== undefined ? NOMBRES_EN_LETTRES[x.replace(/s$/, '')] : NOMBRES_EN_LETTRES[x]);
+    if (parts.some((x) => x === undefined)) return m;
+    let v = 0;
+    parts.forEach((x, i) => { v = (i > 0 && x === 20 && parts[i - 1] === 4) ? v - 4 + 80 : v + x; });
+    return ' ' + v + ' ';
+  });
+}
+function _nombres(t) {
+  let s = String(t || '')
+    .replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+    .replace(/[\u06f0-\u06f9]/g, (c) => String(c.charCodeAt(0) - 0x06f0))
+    // Unités et formules : m², km2, m³, CO₂ ne sont pas des nombres du fait.
+    .replace(/\b(k?m|cm|CO|NO|H)[²³₂₃23](?![0-9A-Za-z])/g, '$1')
+    .replace(/[²³₂₃¹]/g, (c) => EXPOSANTS[c])
+    // « 24 heures sur 24 », « 24/7 », « 24h/24 » : une tournure, pas un chiffre.
+    .replace(/\b24\s*(?:h(?:eures)?\s*(?:sur|\/)\s*24|\/\s*7)\b/gi, ' ')
+    // « 11.30 a.m. » = « 11 h 30 ».
+    .replace(/\b(\d{1,2})[.:](\d{2})(?=\s*(?:a\.?m|p\.?m|h\b))/gi, '$1 $2');
+  s = _composes(_sansAccents(s.toLowerCase()));
+  // Séparateur de milliers : espace (fine ou non), virgule ou point suivis
+  // d'exactement trois chiffres.
+  for (let i = 0, av = ''; i < 8 && av !== s; i++) { av = s; s = s.replace(/(\d)[\u00a0\u202f ,.](\d{3})(?!\d)/g, '$1$2'); }
+  s = s.replace(/(\d),(\d)/g, '$1.$2');
+  const chiffres = new Set();
+  (s.match(/\d+(?:\.\d+)?/g) || []).forEach((n) => { if (parseFloat(n)) chiffres.add(String(parseFloat(n))); });
+  const lettres = new Set();
+  s.split(/[^a-z]+/).forEach((m) => {
+    if (NOMBRES_EN_LETTRES[m] !== undefined) lettres.add(String(NOMBRES_EN_LETTRES[m]));
+  });
+  let r;
+  ROMAIN_RE.lastIndex = 0;
+  while ((r = ROMAIN_RE.exec(String(t || '')))) {
+    if (r[1].length >= 2 || r[0].length > 1) lettres.add(String(_romain(r[1])));
+  }
+  return { chiffres, lettres };
+}
+// Un nombre est « retrouvé » de l'autre côté s'il y figure en chiffres ou en
+// lettres, multiplié par mille ou un million (« 500 ألف » → « 500 000 »,
+// « 30 mil » → « 30 000 », « R108m » → « 108 millions »), ou converti d'une
+// heure sur 24 h à 12 h (« 23 h » → « 11 pm »).
+function _retrouve(n, autre) {
+  const v = parseFloat(n);
+  const tous = new Set([...autre.chiffres, ...autre.lettres]);
+  if (tous.has(n)) return true;
+  for (const x of autre.chiffres) {
+    const w = parseFloat(x);
+    if (!w) continue;
+    if ([1e3, 1e6, 1e9].some((k) => Math.abs(v - w * k) < 1e-6 || Math.abs(w - v * k) < 1e-6)) return true;
+    if (Number.isInteger(v) && Number.isInteger(w) && v <= 24 && w <= 24 && Math.abs(v - w) === 12) return true;
+  }
+  return false;
+}
+const AUTRES_ECRITURES_RE = /[\u0400-\u04ff\u0590-\u05ff\u0600-\u06ff\u0900-\u097f\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g;
+// traductionInfidele(source, traduction, opts) → '' si rien à redire, sinon
+// la raison : 'chiffres', 'ecriture', 'boucle' ou 'coupee'.
+// opts.titre : le texte d'origine est entier (titre) ; pour un chapô, le texte
+// envoyé a pu être borné, on ne reproche donc que les chiffres AJOUTÉS.
+function traductionInfidele(source, traduction, opts) {
+  const o = opts || {};
+  const src = String(source || ''), dst = String(traduction || '');
+  if (!src || !dst) return '';
+  // Écriture : un caractère chinois, cyrillique, arabe… absent de l'original.
+  const etr = dst.match(AUTRES_ECRITURES_RE);
+  if (etr && etr.some((c) => src.indexOf(c) === -1)) return 'ecriture';
+  // Boucle : le même groupe de trois mots trois fois, ou le même mot quatre
+  // fois de suite.
+  const mots = _sansAccents(dst.toLowerCase()).split(/[^a-z0-9]+/).filter(Boolean);
+  const vus = new Map();
+  const motsSrc = _sansAccents(src.toLowerCase()).split(/[^a-z0-9]+/).filter(Boolean);
+  const repeteDeja = (() => { const v = new Map(); for (let i = 0; i + 3 < motsSrc.length; i++) { const k = motsSrc.slice(i, i + 4).join(' '); v.set(k, (v.get(k) || 0) + 1); if (v.get(k) >= 2) return true; } return false; })();
+  for (let i = 0; !repeteDeja && i + 3 < mots.length; i++) {
+    const k = mots.slice(i, i + 4).join(' ');
+    vus.set(k, (vus.get(k) || 0) + 1);
+    if (vus.get(k) >= 3) return 'boucle';
+  }
+  for (let i = 0; i + 3 < mots.length; i++) {
+    if (mots[i] === mots[i + 1] && mots[i] === mots[i + 2] && mots[i] === mots[i + 3]) return 'boucle';
+  }
+  // Chiffres, pour un original en écriture latine seulement : en arabe, les
+  // nombres s'écrivent souvent en lettres (« أربعة آلاف ») et l'on ne sait
+  // pas encore les lire.
+  if (/[\u0600-\u06ff]/.test(src)) return '';
+  const nS = _nombres(src), nD = _nombres(dst);
+  for (const n of nD.chiffres) if (!_retrouve(n, nS)) return 'chiffres';
+  if (o.titre) for (const n of nS.chiffres) if (!_retrouve(n, nD)) return 'chiffres';
+  // Coupure : un titre de 40 signes ou plus rendu en moins du tiers.
+  if (o.titre && src.length >= 40 && dst.length < src.length * 0.34) return 'coupee';
+  return '';
+}
+
+// texteATraduire(t) : le texte tel qu'on l'envoie au traducteur (22/12/2026).
+// Mesure sur le cache du 22/12/2026 : le modèle français → anglais coupe ou
+// abîme un titre à l'apostrophe ou au guillemet typographique (« Rap’Adio… »
+// → « Rap », « L’Africa cale… » → « L », « N’Djaména » → « N的Djamena »,
+// « [Tribune] “Made in Europe”… » → « [Tribune] ») et à la barre verticale
+// (« Météo | Des pluies… » → « Weather »). Un titre tout en capitales
+// (« STORM KILLS CHILD, AFFECTS 177 HOUSEHOLDS ») ressort en charabia. On
+// envoie donc (vers l'anglais) apostrophes et guillemets droits, et partout
+// « : » à la place de « | » et une suite de mots en capitales en casse de titre.
+// Le texte affiché, lui, ne change pas.
+function texteATraduire(t, source) {
+  // Apostrophes et guillemets : seulement vers l'anglais (modèle de base) ;
+  // le modèle tc-big (anglais → français) les rend bien et garde ’ et « ».
+  const typo = source !== 'en';
+  let s = String(t || '');
+  if (typo) s = s
+    .replace(/[\u2018\u2019\u201b\u02bc\u2032`´]{2}/g, '"')
+    .replace(/[\u2018\u2019\u201b\u02bc\u2032`´]/g, "'")
+    .replace(/\u00ab\s*/g, '"').replace(/\s*\u00bb/g, '"')
+    .replace(/[\u201c\u201d\u201e\u201f]/g, '"');
+  s = s
+    .replace(/\s*\|\s*/g, ' : ')
+    .replace(/([A-Za-z])@(\d)/g, '$1 $2')
+    .replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, '');
+  // Trois mots ou plus en capitales d'affilée (chiffres admis entre eux).
+  s = s.replace(/(?:\b[A-ZÀ-Ý][A-ZÀ-Ý'\-]+\b[\s,;:!?.\-–]*|\b\d[\d,.]*\b[\s,;:!?.\-–]*){3,}/g, (m) => {
+    // Au moins trois mots de quatre lettres : « UN SG AU CEDEAO » (sigles) reste tel quel.
+    if ((m.match(/\b[A-ZÀ-Ý][A-ZÀ-Ý'\-]{3,}\b/g) || []).length < 3) return m;
+    // Casse de titre (« Storm Kills Child ») : les noms propres gardent leur
+    // majuscule ; les mots de deux lettres restent tels quels (VP, UN, RA).
+    return m.replace(/[A-ZÀ-Ý][A-ZÀ-Ý'\-]{2,}/g, (w) => w.charAt(0) + w.slice(1).toLowerCase())
+      .replace(/\b(TO|BY|OF|IN|ON|AT|AS|IS|AN|OR|IT|BE|DE|DU|LA|LE|EN|ET|AU)\b/g, (w) => w.toLowerCase());
+  });
+  return s.replace(/\s{2,}/g, ' ').trim();
+}
+
+// langueProbable(t) → 'fr' | 'en' | 'pt' | 'es' | null (22/12/2026). Second
+// avis POUR LE JOB seulement, quand langueSure ne tranche pas : un titre de
+// presse a peu de mots-outils (« Police probe deadly mall shooting »,
+// « Operations militaires renforcees Etat Zamfara »). Sur les 300 demandes de
+// traduction des navigateurs du 22/12/2026, langueSure en laissait 146 sans
+// langue, donc jamais traduites. Indices : mots-outils (2 points), mots
+// courants des titres, terminaisons et graphies propres à chaque langue.
+// Ne tranche qu'avec une avance nette ; sinon null (rien n'est deviné).
+const LP_OUTILS = {
+  en: 'the of and to in for on with as at by after over from near into onto its his her their is are was were be has have will says amid against off out up who what how why than this that these those new',
+  fr: 'le la les des du de et en un une pour dans sur au aux avec par est sont ne pas qui que se sa son ses leurs leur ce cette ces entre selon vers chez apres sous lors contre plus nouvel nouvelle',
+  pt: 'do da dos das em no na nos nas um uma para com os pelo pela ao aos mais sobre entre nao sao',
+  es: 'el los las del y al por con una para sobre entre tras segun mas deja hasta durante desde pero sus han fue esta tambien',
+};
+const LP_COURANTS = {
+  en: 'police probe deadly shooting killed kills killing dead death wins win won loses loss sack sacked appoints appointed defends pushes results top cases dump warns warning face faces jail court arrests arrested seize seizes seized storm floods attack attacks gunmen bandits fire minister president government state governor election vote rally protest strike workers students school health hospital doctors bank bond lists unveils rewards award honours honors celebrates climbed thrash retains sweeps announces championship league cup title season episode trailer daily weekly report update plan action conference opens launches mall truck overturns minibus near prices soar steal christmas show heart referrals shopping deadline traditional elected deputy general secretaries scholars somali prime',
+  fr: 'operations militaires renforcees etat fermeture marches hebdomadaires vigilance maintenue zone transfrontaliere enlevements ressortissants etrangers potentiels calme confirme axes routiers point situation quotidien extension portuaire logistique normale elections generales presidentielle legislatives assemblee nationale revision constitution soumise vote elu membre permanent conseil securite mandat lettre controles acces maintenus mouvements source unique confirme ceremonie officielle place ecrase refondation inspire dialogue inclusif gabonais bande annonce saison episode foi manifestants interpellations mobilisation sociale',
+};
+const _lpSet = {};
+['en', 'fr', 'pt', 'es'].forEach((l) => { _lpSet[l] = new Set(LP_OUTILS[l].split(' ')); });
+const _lpCour = { en: new Set(LP_COURANTS.en.split(' ')), fr: new Set(LP_COURANTS.fr.split(' ')) };
+function langueProbable(t) {
+  const brut = String(t || '');
+  if (!brut.trim() || /[\u0600-\u06ff]/.test(brut)) return null;
+  const sc = { en: 0, fr: 0, pt: 0, es: 0 };
+  if (/[éèêàùçœ]/i.test(brut)) sc.fr += 2;
+  if (/[ãõ]|ção|ções/i.test(brut)) sc.pt += 3;
+  if (/ñ|¿|¡/.test(brut)) sc.es += 3;
+  // á í ó ú sans accent français : espagnol (ou portugais, départagé plus bas).
+  const indiceEs = /[áíóúñ]/i.test(brut) && !/[éèêàùçœãõ]/i.test(brut);
+  if (indiceEs) { sc.es += 2; sc.pt += 1; }
+  if (/(?:ción|ciones)\b/i.test(brut)) sc.es += 3;
+  if (/\b[ldjnmsc][’']\s?[a-zà-ÿ]/i.test(brut)) sc.fr += 2;
+  if (/\w[’']s\b/i.test(brut)) sc.en += 2;
+  const mots = _sansAccents(brut.toLowerCase()).replace(/[’']/g, ' ').split(/[^a-z]+/).filter((m) => m.length > 1);
+  mots.forEach((m) => {
+    ['en', 'fr', 'pt', 'es'].forEach((l) => { if (_lpSet[l].has(m)) sc[l] += 2; });
+    // un, de, en, la : communs au français et à l'espagnol ; comptés pour
+    // l'espagnol seulement quand ses accents sont là.
+    if (indiceEs && (m === 'un' || m === 'de' || m === 'en' || m === 'la')) sc.es += 2;
+    if (_lpCour.en.has(m)) sc.en += 1.5;
+    if (_lpCour.fr.has(m)) sc.fr += 1.5;
+    if (/(?:ing|ed|ly|ness|ship)$/.test(m) && m.length > 4) sc.en += 1;
+    if (/(?:th|wh|sh|ck|ght|w)/.test(m)) sc.en += 0.5;
+    if (/(?:eau|eux|aux|ees|ment|tion|ique|oire|elle)$/.test(m) && m.length > 4) sc.fr += 1;
+    if (/(?:ou|oi|ai)/.test(m) && !/(?:ough|our)/.test(m)) sc.fr += 0.3;
+    if (/(?:ado|ada|idos|idas|dad|mente)$/.test(m) && m.length > 4) sc.es += 1;
+  });
+  const tri = Object.entries(sc).sort((a, b) => b[1] - a[1]);
+  const [l1, v1] = tri[0], v2 = tri[1][1];
+  if (v1 >= 2 && v1 >= 2 * v2 + 0.5) return l1;
+  return null;
+}
+
 // ── Le même fait, lu dans la langue de l'écran (19/12/2026) ─────
 // YORO : « éviter les doublons, répétitions d'actu sous plusieurs sources ».
 // Mesure sur le cache partagé du 19/12/2026 à 15 h 20 (5 888 actus, 36 h) :
@@ -1761,6 +1991,7 @@ const API = {
   MAX_LIVE_EVENTS_PAR_PAYS,
   LIEUX_AMBIGUS, nomPresentDans, lieuDuTitre,
   montantsDuTitre, memeMontantMemeLieu, republicationMemeSource, MOTS_ANGLAIS_RESIDUELS, traductionInachevee,
+  traductionInfidele, texteATraduire, langueProbable,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

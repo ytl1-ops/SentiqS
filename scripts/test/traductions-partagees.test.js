@@ -202,3 +202,38 @@ test('les règles : traductions écrites par le seul job, demandes en création 
   const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
   assert.ok(html.includes('<script src="js/traductions-partagees.js"></script>'));
 });
+
+// 22/12/2026 : 390 demandes sur 407 portaient la langue « other » et aucune
+// n'était jamais traduite (le traducteur hors ligne exige une langue connue).
+test('une demande en langue « other » est relue par le job, et effacée si elle est déjà dans la langue demandée', async () => {
+  const store = fauxFirestore();
+  const EN = 'Egypt, World Bank discuss cooperation on employment, vocational training';
+  const FR = 'Contrôles d\'accès maintenus';
+  const doc = (c, s) => ({ c: { stringValue: c }, s: { stringValue: s }, l: { stringValue: 'other' }, at: { timestampValue: new Date().toISOString() } });
+  store.docs.set(nomDem('fr', EN), doc('fr', EN));
+  store.docs.set(nomDem('fr', FR), doc('fr', FR));
+  const vus = [];
+  const traduireFn = async (texte, source) => { vus.push(source); return source === 'en' ? 'L\'Égypte et la Banque mondiale discutent de coopération' : null; };
+  // Sans relecture : comme avant, rien n'est traduit.
+  const avant = await servir(store, { traduireFn });
+  assert.strictEqual(avant.traduites, 0);
+  assert.deepStrictEqual(vus, ['auto', 'auto']);
+  const detecter = async (textes) => textes.map((t) => (t === EN ? 'en' : 'fr'));
+  const st = await servir(store, { traduireFn, detecter });
+  assert.strictEqual(st.traduites, 1);
+  assert.strictEqual(st.redetectees, 2);
+  assert.strictEqual(st.dejaDansLaLangue, 1);
+  assert.ok(store.docs.has(nomTrad('fr', EN)));
+  assert.ok(!store.docs.has(nomDem('fr', FR)), 'demande inutile effacée');
+  assert.ok(!store.docs.has(nomTrad('fr', FR)), 'aucune fausse traduction rangée');
+});
+
+test('une traduction infidèle d\'une demande n\'est pas rangée', async () => {
+  const store = fauxFirestore();
+  const T = '2027 Somalia PSEA Action Plan';
+  store.docs.set(nomDem('fr', T), { c: { stringValue: 'fr' }, s: { stringValue: T }, l: { stringValue: 'en' }, at: { timestampValue: new Date().toISOString() } });
+  const st = await servir(store, { traduireFn: async () => 'Plan d\'action de la LEFP' });
+  assert.strictEqual(st.traduites, 0);
+  assert.strictEqual(st.infideles, 1);
+  assert.ok(!store.docs.has(nomTrad('fr', T)));
+});
