@@ -507,8 +507,8 @@ function texteATraduire(t, source) {
     // Au moins trois mots de quatre lettres : « UN SG AU CEDEAO » (sigles) reste tel quel.
     if ((m.match(/\b[A-ZÀ-Ý][A-ZÀ-Ý'\-]{3,}\b/g) || []).length < 3) return m;
     // Casse de titre (« Storm Kills Child ») : les noms propres gardent leur
-    // majuscule ; les mots de trois lettres au plus restent tels quels (VP, UN).
-    return m.replace(/[A-ZÀ-Ý][A-ZÀ-Ý'\-]{3,}/g, (w) => w.charAt(0) + w.slice(1).toLowerCase());
+    // majuscule ; les mots de deux lettres restent tels quels (VP, UN, RA).
+    return m.replace(/[A-ZÀ-Ý][A-ZÀ-Ý'\-]{2,}/g, (w) => w.charAt(0) + w.slice(1).toLowerCase());
   });
   return s.replace(/\s{2,}/g, ' ').trim();
 }
