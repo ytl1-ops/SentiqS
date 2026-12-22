@@ -97,3 +97,17 @@ test('l’Agenda exporté suit les statuts de l’écran et ne garde que ce qui 
   assert.match(src, /agendaAJour\(\[\.\.\.AGENDA, \.\.\.detectesExp\]\)/);
   assert.match(src, /e\.status !== 'acheve'/);
 });
+
+test('le lieu d’un fait déjà versé est relu avec la règle courante (note, Présentation 1, cumul)', () => {
+  const i = HTML.indexOf('async function p1CumulPeriode(Per, debut, fin) {');
+  assert.match(HTML.slice(i, i + 1500), /detectGeo\(cy, \(f\.titre \|\| ''\) \+ ' ' \+ \(f\.resume \|\| ''\), f\.titre \|\| ''\)/);
+  assert.match(HTML, /ville: \(\(\) => \{ try \{ const g = detectGeo\(cy, f\.titre \+ ' ' \+ \(f\.resume \|\| ''\), f\.titre\);/);
+  const job = require('fs').readFileSync(require('path').join(__dirname, '..', 'collecte-planifiee.js'), 'utf8');
+  assert.match(job, /lieu\(x\) de survenance relu\(s\)/);
+});
+
+test('une mesure de sécurité routière n’est pas du « climat politique »', () => {
+  assert.strictEqual(Reperes.enjeuxSurete({ titre: 'Fêtes de fin d’année : Le ministre menace les conducteurs indisciplinés de sanctions fermes', cat: 'politique' }).cle, 'accident');
+  // Garde : une décision du ministre sur les élections reste politique.
+  assert.strictEqual(Reperes.enjeuxSurete({ titre: 'Le ministre annonce le calendrier des élections municipales', cat: 'politique' }).cle, 'politique');
+});

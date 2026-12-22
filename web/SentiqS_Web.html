@@ -30693,6 +30693,15 @@ async function p1CumulPeriode(Per, debut, fin) {
   if (!cumuls.length) throw new Error('aucun fait collecté sur cette période');
   const pays = {};
   cumuls.forEach((c) => Object.entries(c.pays || {}).forEach(([cy, l]) => { pays[cy] = (pays[cy] || []).concat(l); }));
+  // Lieu de survenance relu avec la règle courante (22/12/2026) : « Lieu :
+  // Man » pour l'accident de Sanhouman, versé avant le correctif du 21/12.
+  // Copie de chaque fait : le cumul chargé reste tel qu'il est servi.
+  if (typeof detectGeo === 'function') Object.keys(pays).forEach((cy) => {
+    pays[cy] = pays[cy].map((f) => {
+      try { const g = detectGeo(cy, (f.titre || '') + ' ' + (f.resume || ''), f.titre || ''); const v = g && !g.estime && g.ville ? g.ville : '';
+        if ((f.ville || '') === v) return f; const x = Object.assign({}, f); if (v) x.ville = v; else delete x.ville; return x; } catch (_) { return f; }
+    });
+  });
   return { mois: fin.slice(0, 7), pays };
 }
 // [début, fin] de la période choisie, en jours AAAA-MM-JJ (UTC, comme les
@@ -31154,7 +31163,9 @@ async function noteFaits(c) {
       S.faits.faitsDuMois(cumul, cy, nom).forEach((f) => faits.push({
         titre: f.titre, titreLu: f.titreFr || f.titre, resume: f.resume || '', url: f.url || ((f.liens || [])[0] || {}).url || '',
         source: (f.sources || [])[0] || f.source || '', nSources: (f.sources || []).length || 1,
-        cy, pays: nom, ville: f.ville || '', niveau: f.niveau, cat: f.cat, ts: f.publieMs || 0, cotation: f.cotation || 'non_confirme',
+        // Lieu relu avec la règle courante (22/12/2026 : « Man » pour l'accident de Sanhouman, versé avant le correctif).
+        cy, pays: nom, ville: (() => { try { const g = detectGeo(cy, f.titre + ' ' + (f.resume || ''), f.titre); return g && !g.estime && g.ville ? g.ville : ''; } catch (_) { return f.ville || ''; } })(),
+        niveau: f.niveau, cat: f.cat, ts: f.publieMs || 0, cotation: f.cotation || 'non_confirme',
       }));
       if (typeof S.faits.faitsNonTraduits === 'function') nonTraduits += S.faits.faitsNonTraduits(cumul, cy, nom, c.du, c.au);
     });

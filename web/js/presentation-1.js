@@ -69,7 +69,7 @@ const ENJEUX = [
   // Vocabulaire routier sans le mot « accident » (21/12/2026) : « Un camion
   // de transport de marchandises fait une sortie de route et tue un couple »
   // recevait le repère « violences meurtrières » par « tue ».
-  { cle: 'accident', re: /\b(accident|crash|collision|incendie|fire|explosion|effondr|collapse|naufrage|chavir|sortie de route|carambol|(?:tragedie|drame|hecatombe) sur (?:l.axe|la route|l.autoroute)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?)\s+(?:\S+\s+){0,3}?(?:ecras|percut|renvers|fauch|derap|se couch))/,
+  { cle: 'accident', re: /\b(securite routiere|code de la route|conducteurs? indiscipline|chauffards?|controles? routiers?|road safety|reckless driv|drunk driv|accident|crash|collision|incendie|fire|explosion|effondr|collapse|naufrage|chavir|sortie de route|carambol|(?:tragedie|drame|hecatombe) sur (?:l.axe|la route|l.autoroute)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?)\s+(?:\S+\s+){0,3}?(?:ecras|percut|renvers|fauch|derap|se couch))/,
     texte: 'Risque accidentel ou technique : rappeler les consignes de sécurité routière et incendie, vérifier l\'exposition des sites et des prestataires.' },
   // Ajoutée le 24/11/2026 avec l'analyse : un suicide ou une noyade recevait
   // le repère « climat politique » de sa rubrique.
