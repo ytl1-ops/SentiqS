@@ -19,6 +19,7 @@ const crypto = require('crypto');
 const { jetonAcces } = require('./cache-firestore-ecriture');
 const { traduire } = require('./traduction-job');
 const TP = require('../../web/js/traductions-partagees.js');
+const { traductionInfidele } = require('../../web/js/noyau.js');
 
 const DEMANDES_PAR_PASSAGE = 300;
 const DEMANDE_MAX_AGE_MS = 3 * 24 * 3600 * 1000;
@@ -96,6 +97,9 @@ async function servirDemandes(compte, fetchFn, opts) {
     let t = null;
     try { t = await traduireFn(s, source, { cible: c, fetchFn }); } catch (_) { t = null; }
     if (pause) await new Promise((ok) => setTimeout(ok, pause));
+    // Même contrôle de fidélité que les actus du cache (22/12/2026) : « 2027
+    // Somalia PSEA Action Plan » rendu « Plan d'action de la LEFP » est refusé.
+    if (t && traductionInfidele(s, String(t), { titre: s.length < 160 })) { st.infideles = (st.infideles || 0) + 1; t = null; }
     if (!t || !String(t).trim() || String(t).length > TP.TRADUCTION_MAX || String(t).trim() === s.trim()) {
       st.echecs++;
       const at = f.at && f.at.timestampValue ? Date.parse(f.at.timestampValue) : NaN;

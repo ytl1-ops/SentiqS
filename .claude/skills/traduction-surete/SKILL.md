@@ -51,6 +51,17 @@ suivant :
 
 Et `traductionInachevee` : traduction française qui garde des mots anglais.
 
+## 3 bis. La langue d'origine
+
+Sans langue connue, le traducteur hors ligne ne fait rien (services en ligne
+coupés). La page (`detectLangue`) marque « other » la plupart des titres
+courts : le job relit la langue avec `langueSure` puis `langueProbable`
+(noyau, job seulement, ne devine jamais sans avance nette). Une demande des
+navigateurs déjà dans la langue voulue est effacée. Le 22/12/2026, 0 → 90
+traductions sur 300 demandes bloquées depuis le 18/12.
+Lire au journal du job « Traduction des actus » la ligne « Demandes de
+traduction des navigateurs » : « 0 traduite » sur des centaines = panne.
+
 ## 4. Corriger un défaut vu par YORO
 
 1. Retrouver l'actu dans un cache figé

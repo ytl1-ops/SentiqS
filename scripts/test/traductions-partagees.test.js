@@ -227,3 +227,13 @@ test('une demande en langue « other » est relue par le job, et effacée si ell
   assert.ok(!store.docs.has(nomDem('fr', FR)), 'demande inutile effacée');
   assert.ok(!store.docs.has(nomTrad('fr', FR)), 'aucune fausse traduction rangée');
 });
+
+test('une traduction infidèle d\'une demande n\'est pas rangée', async () => {
+  const store = fauxFirestore();
+  const T = '2027 Somalia PSEA Action Plan';
+  store.docs.set(nomDem('fr', T), { c: { stringValue: 'fr' }, s: { stringValue: T }, l: { stringValue: 'en' }, at: { timestampValue: new Date().toISOString() } });
+  const st = await servir(store, { traduireFn: async () => 'Plan d\'action de la LEFP' });
+  assert.strictEqual(st.traduites, 0);
+  assert.strictEqual(st.infideles, 1);
+  assert.ok(!store.docs.has(nomTrad('fr', T)));
+});

@@ -6793,5 +6793,22 @@ Global Guardian (critères par catégorie, pas d'alerte sans impact).
   infidèle ; 200 témoins : traduction identique. 59 titres anglais en
   capitales du cache sortaient sans accents (« FRONTIRE », « ROUTIRE »).
 
-Test : `traduction-surete.test.js` (5). Temporaire à retirer à la fusion :
-`scripts/banc-traduction-surete.js`, `.github/workflows/banc-traduction-surete.yml`.
+- **Demandes des navigateurs jamais servies** (YORO : « La traduction n'a
+  pas fonctionné », 22/12/2026 21:39). Diagnostic en lecture seule :
+  407 demandes en attente depuis le 18/12, dont 390 marquées « other » par
+  `detectLangue` (12 % de mots-outils exigés, hors de portée d'un titre) ;
+  le traducteur hors ligne exige une langue connue et les services en ligne
+  sont coupés : **0 traduite sur 300 à chaque passage**, les mêmes 300
+  relues sans fin. Correctif dans le job (`servirDemandes`, option
+  `detecter`) : langue relue par `langueSure` de la page, puis
+  `langueProbable` (noyau, second avis déterministe pour titres courts,
+  job seulement) ; une demande déjà dans la langue demandée est effacée ;
+  même contrôle de fidélité que le cache. Simulation sur les 300 vraies
+  demandes, rien écrit : 0 → 90 traduites, 161 déjà dans la bonne langue
+  (effacées), 48 encore sans langue. `traduireActus` prend aussi
+  `langueProbable` pour un titre « other ».
+
+Tests : `traduction-surete.test.js` (6), `traductions-partagees.test.js` (+2).
+Temporaire à retirer à la fusion : `scripts/banc-traduction-surete.js`,
+`.github/workflows/banc-traduction-surete.yml`, `scripts/diag-demandes-traduction.js`,
+`.github/workflows/diag-demandes-traduction.yml`.
