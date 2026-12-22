@@ -75,6 +75,7 @@ test('la vie interne de l’ONU n’est pas un fait du pays dans la Présentatio
 test('un correctif de logiciel et la visite d’un mémorial ne sont pas des faits critiques', () => {
   assert.strictEqual(niv('Apple corrige une faille critique sur iPhone, potentiellement exploitée dans des attaques', 'SN'), 'mod');
   assert.strictEqual(niv('Sri Lankan Foreign Minister Visits Kigali Genocide Memorial', 'RW'), 'mod');
+  assert.strictEqual(niv('Apple fixes iPhone flaw it says may have been exploited in targeted attacks', 'GH'), 'mod');
   // Garde : une attaque réelle reste critique.
   assert.strictEqual(niv('Des hommes armés attaquent un marché et tuent 12 civils à Kidal', 'ML'), 'crit');
 });
