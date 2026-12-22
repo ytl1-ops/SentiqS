@@ -41,6 +41,20 @@ function sansAccents(s) {
 // les lexiques de la page (62 titres sur 262 étaient en anglais).
 const DOMESTIQUE_RE = /\b(?:kills?|killed|murders?|murdered|stabs?|stabbed|tue|tues|tuee?|assassine|poignarde|egorge)\b[^.:;]{0,40}\b(?:(?:his|her|sa|son|ses) )?(?:wife|husband|girlfriend|boyfriend|partner|lover|children|kids|son|daughter|sister|brother|mother|father|family|epouse|femme|mari|copine|compagne|concubine|petite amie|enfants?|fils|fille|soeur|frere|mere|pere|famille)\b|\b(?:homicide-suicide|murder-suicide|drame (?:conjugal|familial)|feminicide|femicide)\b/;
 const NON_DOMESTIQUE_RE = /\b(?:bandits?|gunmen|terror\w*|jihad\w*|djihad\w*|insurg\w*|militants?|soldiers?|soldats?|army|armee|police\w*|rebels?|rebelles?|assailants?|assaillants?|hommes armes|attackers?)\b/;
+const ENLEVEMENT_MOT_RE = /\b(enlev|kidnapp|otage|hostage|rapt|abduct|captiv|sequestr)/;
+const LIBERATION_RE = /\b(liber\w*|relach\w*|remis\w* aux|remis a|freed|released?|release of|rescued?|rescue of|secouru\w*|delivr\w*|regain\w* (?:leur |their )?(?:liberte|freedom)|handed over)\b/;
+// « Ndume supplie le gouvernement de secourir les écoliers enlevés » : un appel, pas une libération.
+const APPEL_RE = /\b(begs?|urges?|calls? (?:on|for)|appeals?|pleads?|supplie\w*|exhorte\w*|appelle\w*|demande\w*|reclame\w*)\b|\bto (?:rescue|free|release|secure)\b|\bpour (?:secourir|liberer|obtenir)\b/;
+const FORCES_RE = /\b(police|policiers?|gendarm\w*|militaires?|soldats?|armee|forces? (?:de defense|de securite|armees|speciales|de l.ordre)|fds|fama|fanci|troops|soldiers|army|military|navy|air force|security forces|operatives|vigilantes?|residents?|habitants)\b/;
+const ACTION_FORCES_RE = /\b(neutralis\w*|tuent|tue|abattent|abattu\w*|interpell\w*|arret\w*|repouss\w*|deloge\w*|demantel\w*|kill|kills|killed|neutrali[sz]\w*|arrest\w*|repel\w*|dislodge\w*|rescue\w*|raid\w*|bust\w*|nab\w*|capture\w*)\b/;
+const CIBLE_FORCES_RE = /\b(bandits?|terroris\w*|jihad\w*|djihad\w*|insurg\w*|rebelles?|rebels?|militants|assaillants?|ravisseurs|kidnappers?|gunmen|criminals?|suspects?|boko haram|iswap|jnim|eigs|al.?shabaa?b|shebab|hors-la-loi)\b/;
+const VIOLENCE_RE = /\b(attaqu\w*|attack\w*|violence\w*|agress\w*|heurts|affrontement\w*|clash\w*|thugs|voyous|loubards|casseurs|microbes)\b/;
+const POLITIQUE_CTX_RE = /\b(partisans?|supporters?|militants? (?:du|de la|de l)|rally|rallies|meeting|campagne|campaign|candidat\w*|candidates?|electoral|electorale?s?|election\w*|scrutin|vote|parti|party|thugs|loubards)\b/;
+const TEXTES_EXTRA = {
+  liberation: 'Dénouement d\'un enlèvement : la menace de rapt reste présente dans la zone. Maintenir la discrétion des déplacements et le suivi des personnels en mission ; s\'informer des conditions de la libération.',
+  operation: 'Opération des forces de sécurité : activité armée dans la zone et représailles possibles des groupes visés. Garder de la marge sur les axes concernés et suivre les consignes des autorités.',
+  violence_politique: 'Violence liée à la compétition politique : éviter les meetings, les sièges de partis et les cortèges, et adapter les déplacements aux dates de rassemblement.',
+};
 const ENJEUX = [
   // EN TÊTE depuis le 27/11/2026 : « Piqûre de scorpion : voici les gestes à
   // adopter après une attaque » recevait le repère « menace armée sur les
@@ -148,7 +162,7 @@ const EVENEMENT_RE = /\b(tue[es]?\b|tuee?s\b|morts?\b|attaqu|embuscade|frappe|ex
 const CONTEXTE_RE = /\b(lutte contre|face au|face a la|poursuites|parquet|proces\b|juges?\b|jugement|condamn|tribunal|assises|reclusion|plans?\b|strategie|cooperation|partenariat|formation|formes?\b|atelier|seminaire|conference|sommet|forum|debat|sensibilis|recoit|audience|visite|dessous|tribune|interview|entretien|plaidoyer|condoleances|remaniement|nomination|nomme|surveillance)/;
 const CONTEXTE = { cle: 'contexte', texte: 'Fait de contexte (procédure, décision, déclaration ou coopération) : il éclaire la situation du pays sans être un incident sur le terrain. À intégrer à l\'analyse pays plutôt qu\'aux consignes opérationnelles.' };
 const AGRESSEUR_RE = /\b(hommes armes|assaillant|gunmen|jihad|djihad|terror|bandits? arm|militaire|soldat|police|rebelle|insurg|kidnapp|enlev)/;
-function enjeuxSurete(f) {
+function enjeuxSurete(f, opts) {
   // Le titre décide, le chapô ne sert qu'à défaut (même règle que classify) :
   // « Le Burkina Faso rétablit la peine de mort », dont le chapô cite les
   // crimes de terrorisme, est un fait juridique, pas une attaque armée.
@@ -161,6 +175,15 @@ function enjeuxSurete(f) {
   // sister and two kids, then himself » recevait le repère « menace armée sur
   // les axes » par « massacre ». Un meurtre dans le cercle familial est une
   // violence criminelle localisée.
+  // Trois situations que les familles générales lisaient de travers (rapports
+  // du 22/12/2026) : « Six otages chinois enlevés au Mali remis aux autorités
+  // algériennes » recevait « demandes de rançon », « La police, les militaires
+  // tuent des bandits à Zamfara » et « Les Thugs attaquent les partisans de
+  // Peter Obi » le même « menace armée sur les axes » qu'une embuscade.
+  const nouvelles = !(opts && opts.sansFamillesDu22);
+  if (nouvelles && ENLEVEMENT_MOT_RE.test(titre) && LIBERATION_RE.test(titre) && !APPEL_RE.test(titre)) return { cle: 'liberation', texte: TEXTES_EXTRA.liberation };
+  if (nouvelles && FORCES_RE.test(titre) && ACTION_FORCES_RE.test(titre) && CIBLE_FORCES_RE.test(titre) && !/\b(?:tuent|tue|kill|killed|kills|abattent|abattu)\b[^.:;]{0,30}\b(?:soldats?|soldiers?|policiers?|policemen|militaires?|troops)\b/.test(titre)) return { cle: 'operation', texte: TEXTES_EXTRA.operation };
+  if (nouvelles && VIOLENCE_RE.test(titre) && POLITIQUE_CTX_RE.test(titre)) return { cle: 'violence_politique', texte: TEXTES_EXTRA.violence_politique };
   if (DOMESTIQUE_RE.test(titre) && !AGRESSEUR_RE.test(titre) && !NON_DOMESTIQUE_RE.test(titre)) { const h = ENJEUX.find((e) => e.cle === 'homicide'); return { cle: h.cle, texte: h.texte }; }
   const humain = AGRESSEUR_RE.test(titre);
   const candidates = humain ? ENJEUX.filter((e) => e.cle !== 'animal') : ENJEUX;
@@ -215,7 +238,10 @@ function compteDansNiveau(f) {
   if (!titre.trim()) return false;
   if (HORS_INCIDENT_RE.test(titre) || SPORT_ANIMAL_RE.test(titre)) return false;
   if (COMBAT_RE.test(titre)) return true;
-  const e = enjeuxSurete({ titre: String(f.titre || '').replace(/\ben embuscade\b/gi, ' '), titreFr: f.titreFr ? String(f.titreFr).replace(/\ben embuscade\b/gi, ' ') : f.titreFr, cat: f.cat });
+  // Les familles du 22/12/2026 (libération, opération des forces, violence
+  // politique) ne changent que le texte de l'analyse : le niveau d'alerte se
+  // lit sur les familles d'avant, pour qu'il ne bouge pas.
+  const e = enjeuxSurete({ titre: String(f.titre || '').replace(/\ben embuscade\b/gi, ' '), titreFr: f.titreFr ? String(f.titreFr).replace(/\ben embuscade\b/gi, ' ') : f.titreFr, cat: f.cat }, { sansFamillesDu22: true });
   // Criminalité : le braquage, le vol à main armée, les coupeurs de route
   // menacent les personnes ; un trafic, une fraude ou une affaire de drogue
   // relèvent de l'enquête, pas de la sûreté du jour (« Le trafic menace la
@@ -280,6 +306,9 @@ const IMPLICATIONS_EN = {
   frontiere: 'Border pressure and population movements: follow the status of crossing points and reception areas on the routes used.',
   contexte: 'Context item (procedure, decision, statement or cooperation): it sheds light on the country situation without being an incident on the ground. To include in the country analysis rather than in operational instructions.',
   societe: 'Social issue: it sheds light on the social context of the country without being a security incident. To include in the country analysis and staff awareness, not in operational instructions.',
+  liberation: 'End of a kidnapping: the abduction threat remains in the area. Keep movements discreet and track staff on assignment; find out the conditions of the release.',
+  operation: 'Security forces operation: armed activity in the area and possible reprisals by the targeted groups. Keep a margin on the roads concerned and follow the authorities\' instructions.',
+  violence_politique: 'Violence linked to political competition: avoid rallies, party offices and convoys, and adapt movements to rally dates.',
 };
 const IMPLICATIONS_CATEGORIE_EN = {
   securite: 'Security item to follow: check its impact on sites, routes and staff present in the area.',
@@ -305,6 +334,9 @@ const SURVEILLER_EN = {
   homicide: 'identification and motive of the perpetrators, repetition in the same locality, possible community tensions.',
   societe: 'measures announced by the authorities, possible mobilisations, effects on local staff.',
   categorie: 'follow-up by the authorities and coverage of the subject by other media.',
+  liberation: 'conditions of the release, fate of the other hostages, reaction of the armed groups, embassy advice.',
+  operation: 'toll announced by the authorities, reprisals by the targeted groups, traffic restrictions or curfew.',
+  violence_politique: 'new violence between camps, response by law enforcement, calendar of rallies and gatherings.',
 };
   return { compteDansNiveau, FAMILLES_NIVEAU, SOCIETE, DEMENTI_RE, sansAttaqueFiguree, IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
 });
@@ -1180,7 +1212,7 @@ function sansMarqueMedia(t) {
 
 const FAMILLES_INCIDENT = new Set(['coup', 'enlevement', 'attaque', 'manifestation', 'criminalite', 'accident', 'homicide', 'naturel', 'frontiere']);
 function analyserFait(f, faitsPays) {
-  const famille = enjeuxSurete(f);
+  const famille = enjeuxSurete(f, { sansFamillesDu22: true });
   const sources = (f.sources && f.sources.length ? f.sources : [f.source]).filter(Boolean);
   const morceaux = [];
   // « Fait rapporté par une seule source, à confirmer » n'est plus écrit
@@ -1202,7 +1234,7 @@ function analyserFait(f, faitsPays) {
     const jf = jour(f.publieMs);
     const jours = new Map();
     for (const x of faitsPays) {
-      if (!x || x === f || !x.publieMs || jour(x.publieMs) === jf || enjeuxSurete(x).cle !== famille.cle) continue;
+      if (!x || x === f || !x.publieMs || jour(x.publieMs) === jf || enjeuxSurete(x, { sansFamillesDu22: true }).cle !== famille.cle) continue;
       const j = jour(x.publieMs);
       if (!jours.has(j) || x.publieMs > jours.get(j)) jours.set(j, x.publieMs);
     }
@@ -1627,7 +1659,7 @@ const OPERATION_SECURITE_RE = /\b(orpaillage illegal|orpailleurs? clandestins?|b
 function rubriqueDe(fait) {
   const cat = fait.cat || null;
   let fam = null;
-  try { fam = redaction.enjeuxSurete({ titre: fait.titre, titreFr: fait.titreFr, cat }).cle; } catch (e) { fam = null; }
+  try { fam = redaction.enjeuxSurete({ titre: fait.titre, titreFr: fait.titreFr, cat }, { sansFamillesDu22: true }).cle; } catch (e) { fam = null; }
   if (FAMILLES_SECURITE.includes(fam)) return 'securite';
   // Une manifestation politique (« contre un 4e mandat ») reste en Politique.
   if (fam === 'manifestation' && cat === 'politique') return 'politique';

@@ -259,7 +259,7 @@ const OPERATION_SECURITE_RE = /\b(orpaillage illegal|orpailleurs? clandestins?|b
 function rubriqueDe(fait) {
   const cat = fait.cat || null;
   let fam = null;
-  try { fam = redaction.enjeuxSurete({ titre: fait.titre, titreFr: fait.titreFr, cat }).cle; } catch (e) { fam = null; }
+  try { fam = redaction.enjeuxSurete({ titre: fait.titre, titreFr: fait.titreFr, cat }, { sansFamillesDu22: true }).cle; } catch (e) { fam = null; }
   if (FAMILLES_SECURITE.includes(fam)) return 'securite';
   // Une manifestation politique (« contre un 4e mandat ») reste en Politique.
   if (fam === 'manifestation' && cat === 'politique') return 'politique';

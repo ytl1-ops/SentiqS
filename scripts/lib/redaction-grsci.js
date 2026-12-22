@@ -91,7 +91,7 @@ function sansMarqueMedia(t) {
 
 const FAMILLES_INCIDENT = new Set(['coup', 'enlevement', 'attaque', 'manifestation', 'criminalite', 'accident', 'homicide', 'naturel', 'frontiere']);
 function analyserFait(f, faitsPays) {
-  const famille = enjeuxSurete(f);
+  const famille = enjeuxSurete(f, { sansFamillesDu22: true });
   const sources = (f.sources && f.sources.length ? f.sources : [f.source]).filter(Boolean);
   const morceaux = [];
   // « Fait rapporté par une seule source, à confirmer » n'est plus écrit
@@ -113,7 +113,7 @@ function analyserFait(f, faitsPays) {
     const jf = jour(f.publieMs);
     const jours = new Map();
     for (const x of faitsPays) {
-      if (!x || x === f || !x.publieMs || jour(x.publieMs) === jf || enjeuxSurete(x).cle !== famille.cle) continue;
+      if (!x || x === f || !x.publieMs || jour(x.publieMs) === jf || enjeuxSurete(x, { sansFamillesDu22: true }).cle !== famille.cle) continue;
       const j = jour(x.publieMs);
       if (!jours.has(j) || x.publieMs > jours.get(j)) jours.set(j, x.publieMs);
     }

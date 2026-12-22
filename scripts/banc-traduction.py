@@ -50,12 +50,12 @@ def par_phrases(m, textes):
     return out
 
 trouves = tl.paquets_installes()
-if [p for p in tl.PAIRES if p not in trouves]: tl.telecharger([p for p in tl.PAIRES if p not in trouves]); trouves = tl.paquets_installes()
 argos = {k: tl.Modele(v) for k, v in trouves.items() if k in (('en', 'fr'), ('pt', 'en'))}
+journal_argos = sorted('%s>%s' % k for k in argos)
 en_fr = big('en-fr')
 pt_fr = big('itc-fr') or big('pt-fr') or (big('itc-itc', '>>fra<<'))
 pt_en = big('itc-en') or big('pt-en')
-journal = {'modeles': {'en-fr': bool(en_fr), 'pt-fr': bool(pt_fr), 'pt-en': bool(pt_en)}, 'temps': {}}
+journal = {'argos': journal_argos, 'modeles': {'en-fr': bool(en_fr), 'pt-fr': bool(pt_fr), 'pt-en': bool(pt_en)}, 'temps': {}}
 
 res = []
 for l, liste in ech.items():
@@ -63,10 +63,14 @@ for l, liste in ech.items():
     for a in liste:
         textes += [a['title'], (a.get('analysis') or '')[:400]]
     t0 = time.time()
-    if l == 'en':
+    if ('en', 'fr') not in argos:
+        A = [None] * len(textes)
+    elif l == 'en':
         A = par_phrases(argos[('en', 'fr')], textes)
-    else:
+    elif ('pt', 'en') in argos:
         A = par_phrases(argos[('en', 'fr')], par_phrases(argos[('pt', 'en')], textes))
+    else:
+        A = [None] * len(textes)
     journal['temps']['argos-' + l] = round(time.time() - t0, 1)
     t0 = time.time()
     if l == 'en':

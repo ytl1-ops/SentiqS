@@ -162,3 +162,21 @@ test('un titre resté en anglais dont seul le résumé a été traduit ne s’im
   assert.strictEqual(titreCourtEtranger({ title: 'Police probe deadly mall shooting', analysis: 'x', tr: { fr: { t: 'La police enquête', s: 'x' } } }), false);
   assert.strictEqual(titreCourtEtranger({ title: 'Kinshasa : accalmie à Sange', analysis: 'x', tr }), false);
 });
+
+test('analyse : libération d’otages, opération des forces et violence politique ont leur propre enjeu, sans toucher au niveau', () => {
+  const fam = (t) => Reperes.enjeuxSurete({ titre: t, cat: 'securite' }).cle;
+  assert.strictEqual(fam('Six otages chinois enlevés au Mali ont été remis aux autorités algériennes'), 'liberation');
+  assert.strictEqual(fam('Police, military kill suspected bandits in Zamfara battle'), 'operation');
+  assert.strictEqual(fam('2027: Thugs attack Peter Obi supporters in Lagos'), 'violence_politique');
+  // Gardes : un appel à libérer n'est pas une libération ; des bandits qui tuent des soldats restent une attaque.
+  assert.strictEqual(fam('Ndume begs FG to rescue abducted Borno schoolboys before Christmas'), 'enlevement');
+  assert.strictEqual(fam('Bandits kill five soldiers in ambush'), 'attaque');
+  // Le niveau d'alerte du pays se lit sur les familles d'avant.
+  assert.strictEqual(Reperes.compteDansNiveau({ titre: 'Police, military kill suspected bandits in Zamfara battle', cat: 'securite' }), true);
+  assert.strictEqual(Reperes.enjeuxSurete({ titre: 'Police, military kill suspected bandits in Zamfara battle', cat: 'securite' }, { sansFamillesDu22: true }).cle, 'attaque');
+});
+
+test('document : enjeu dit une fois par pays, ville estimée non imprimée', () => {
+  assert.ok(/_docImplVues\.get\(k\)/.test(HTML) && /Même enjeu que plus haut pour ce pays\./.test(HTML));
+  assert.ok(/const ville = villeNom && !geo\.estime \? villeNom : '';/.test(HTML));
+});

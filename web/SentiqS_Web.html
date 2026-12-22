@@ -8473,6 +8473,7 @@ function enDocument(fn) {
     if (_docEnCours === 0) {
       _docActusExclues = null;
       _docHorsPortee = null;
+      _docImplVues = new Map();
       try {
         const cand = (ALL || []).filter(a => a && a.title && filtreZonePaysActif(a.cy) && !actuLisible(a));
         if (cand.length) await preTraduireRapport(cand.flatMap(a => [a.title, a.analysis]));
@@ -12827,6 +12828,18 @@ function analyseSureteActu(a) {
     // les autorités » ne disaient rien de ce fait (22/12/2026). Le niveau de
     // risque reste.
     if (rep.cle === 'categorie') { implique = ''; surveiller = ''; }
+    // 22/12/2026 (« les rendus sont mauvais ») : la Synthèse imprimait la même
+    // phrase « Menace armée sur les axes… » sous chaque fait d'un même pays.
+    // Dans un document, l'enjeu d'une famille est dit une fois par pays ; les
+    // faits suivants y renvoient, et gardent leur niveau de risque.
+    if (typeof _docEnCours !== 'undefined' && _docEnCours > 0 && typeof _docImplVues !== 'undefined' && implique && a.cy && a.cy !== 'INT') {
+      const k = a.cy + '|' + rep.cle;
+      const premier = _docImplVues.get(k);
+      if (premier !== undefined && premier !== (a.id || a.title)) {
+        implique = en ? 'Same issue as above for this country.' : 'Même enjeu que plus haut pour ce pays.';
+        surveiller = '';
+      } else _docImplVues.set(k, a.id || a.title);
+    }
   }
   const npy = (a.cy && a.cy !== 'INT' && typeof niveauAlertePays === 'function') ? niveauAlertePays(a.cy) : null;
   const cleNiv = npy ? (Object.keys(NIV).find(k => NIV[k] === npy) || 'vert') : null;
@@ -29840,6 +29853,7 @@ function getExportData(){
 // concernent l'Afrique ; les autres restent dans l'appli, et le document dit
 // combien il en a laissés. Le tableau Excel ou CSV garde tout (_docTableur).
 let _docTableur = 0;
+let _docImplVues = new Map();
 let _docHorsPortee = null;
 let _afriqueMotsRe = null;
 function afriqueMotsRe() { return _afriqueMotsRe || (_afriqueMotsRe = new RegExp('\\b(?:afri\\w*|sahel\\w*|maghreb\\w*|cedeao|ecowas|uemoa|cemac|sadc|aes\\b|union africaine|african union|corne de l.afrique|horn of africa|lac tchad|lake chad|golfe de guinee|gulf of guinea|grands lacs|great lakes|ivoir\\w*|ivory coast|'
@@ -30596,7 +30610,12 @@ function lignePaysArticle(a) {
   const p = paysR(cy);
   const geo = (typeof detectGeo === 'function') ? detectGeo(a.cy, String(a.title || '') + ' ' + String(a.analysis || ''), String(a.title || '')) : {};
   const villeNom = geo && geo.ville ? ((LANG === 'en' && VILLES_EN[geo.ville]) || geo.ville) : '';
-  const ville = villeNom ? villeNom + (geo.estime ? (LANG === 'en' ? ' (estimated)' : ' (estimé)') : '') : '';
+  // 22/12/2026 : « Nigeria — Abuja (estimé) » au-dessus de « les résidents
+  // de Sokoto tuent cinq bandits », « Mali — Bamako (estimé) » pour un rapt
+  // dans le désert. Une ville estimée est la capitale par défaut : dans un
+  // document qu'on diffuse, elle passe pour le lieu du fait. Seul un lieu lu
+  // dans le texte est imprimé ; l'écran et l'export Excel gardent l'estimation.
+  const ville = villeNom && !geo.estime ? villeNom : '';
   const niveau = _cyNivTexteEtCouleur(a.cy);
   const quand = a.pubDate ? fmtQuandRapport(a.pubDate) : '';
   const texte = [p.name + (ville ? ' — ' + ville : ''), niveau ? niveau.texte : '', quand].filter(Boolean).join('   ·   ');
