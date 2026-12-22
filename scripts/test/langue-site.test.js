@@ -62,7 +62,7 @@ test('les pages légales sont complètes (22/11/2026), indexées, liées depuis 
 });
 
 test('les cinq pages légales sont traduites en entier (identifiants et noms propres exceptés)', () => {
-  const garder = new Set(['Google LLC (Firebase)', 'GitHub, Inc.', 'github.com', 'firebase.google.com', '10. Contact', '11. Contact']);
+  const garder = new Set(['Google LLC (Firebase)', 'GitHub, Inc.', 'github.com', 'firebase.google.com', '10. Contact', '11. Contact', 'Creative Commons Attribution 4.0']);
   for (const p of Object.keys(PAGES).filter((x) => x.startsWith('legal/'))) {
     const h = lire(p);
     const main = h.slice(h.indexOf('<main>'), h.indexOf('</main>')).replace(/<code>[^<]*<\/code>/g, '<x>');
