@@ -30451,6 +30451,102 @@ function groupesRubriquePays(arts, opts) {
     return { rub: r, libelle: libelleRubrique(r), nb: items.length, pays };
   });
 }
+// SYNTHÈSE RÉDIGÉE (22/12/2026). Demande de YORO, après « Quelle est
+// l'utilité d'avoir alerte et synthèse en même temps ? » : 32 des 40 faits de
+// la Synthèse étaient déjà, avec la même fiche, dans les Alertes pays. La
+// Synthèse devient une page rédigée par thème : combien, où, quoi, et ce qu'il
+// faut faire. Tout vient des faits du document (aucun mot inventé) : les
+// nombres sont comptés, les lieux sont ceux lus dans le texte (jamais une
+// capitale estimée), la nature des faits est la famille de l'analyse sûreté
+// (js/reperes-surete.js) et les consignes sont ses phrases. Les fiches
+// détaillées restent dans les Alertes pays.
+const FAMILLES_SYNTHESE = {
+  attaque: ['attaque armée', 'attaques armées', 'armed attack', 'armed attacks'],
+  enlevement: ['enlèvement', 'enlèvements', 'kidnapping', 'kidnappings'],
+  liberation: ['libération d\'otages', 'libérations d\'otages', 'hostage release', 'hostage releases'],
+  operation: ['opération des forces contre des groupes armés', 'opérations des forces contre des groupes armés', 'security forces operation against armed groups', 'security forces operations against armed groups'],
+  violence_politique: ['violence politique', 'violences politiques', 'political violence incident', 'political violence incidents'],
+  coup: ['fait d\'instabilité institutionnelle', 'faits d\'instabilité institutionnelle', 'institutional instability event', 'institutional instability events'],
+  manifestation: ['manifestation ou grève', 'manifestations ou grèves', 'protest or strike', 'protests or strikes'],
+  criminalite: ['fait de criminalité', 'faits de criminalité', 'crime', 'crimes'],
+  trafic: ['affaire de trafic', 'affaires de trafic', 'trafficking case', 'trafficking cases'],
+  homicide: ['violence criminelle', 'violences criminelles', 'criminal violence incident', 'criminal violence incidents'],
+  accident: ['accident', 'accidents', 'accident', 'accidents'],
+  drame: ['drame individuel', 'drames individuels', 'individual tragedy', 'individual tragedies'],
+  naturel: ['risque naturel ou sanitaire', 'risques naturels ou sanitaires', 'natural or health risk', 'natural or health risks'],
+  frontiere: ['fait aux frontières', 'faits aux frontières', 'border event', 'border events'],
+  politique: ['fait politique', 'faits politiques', 'political development', 'political developments'],
+  justice: ['décision de justice ou loi', 'décisions de justice ou lois', 'court ruling or law', 'court rulings or laws'],
+  contexte: ['décision, déclaration ou coopération', 'décisions, déclarations ou coopérations', 'decision, statement or cooperation', 'decisions, statements or cooperation'],
+  societe: ['fait de société', 'faits de société', 'social issue', 'social issues'],
+  animal: ['risque animal', 'risques animaux', 'animal risk', 'animal risks'],
+  categorie: ['autre fait', 'autres faits', 'other item', 'other items'],
+};
+function _familleSynthese(a) {
+  const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+  if (!R) return 'categorie';
+  const tr = a.tr && a.tr.fr;
+  try { return R.enjeuxSurete({ titre: a.title, titreFr: tr && tr.t, resume: a.analysis, resumeFr: tr && tr.s, cat: a.cat }).cle || 'categorie'; } catch (_) { return 'categorie'; }
+}
+function _implicationFamille(cle) {
+  const R = (typeof SentiqReperes !== 'undefined') ? SentiqReperes : null;
+  if (!R || cle === 'categorie') return '';
+  if (LANG === 'en') return (R.IMPLICATIONS_EN && R.IMPLICATIONS_EN[cle]) || '';
+  const e = (R.ENJEUX || []).find(x => x.cle === cle);
+  if (e) return e.texte;
+  if (cle === 'contexte' && R.CONTEXTE) return R.CONTEXTE.texte;
+  if (cle === 'societe' && R.SOCIETE) return R.SOCIETE.texte;
+  const extra = R.TEXTES_EXTRA || {};
+  return extra[cle] || '';
+}
+function _lieuLu(a) {
+  try {
+    const g = detectGeo(a.cy, String(a.title || '') + ' ' + String(a.analysis || ''), String(a.title || ''));
+    if (!g || g.estime || !g.ville) return '';
+    return (LANG === 'en' && typeof VILLES_EN !== 'undefined' && VILLES_EN[g.ville]) || g.ville;
+  } catch (_) { return ''; }
+}
+function _listeEt(xs) {
+  const et = LANG === 'en' ? ' and ' : ' et ';
+  return xs.length <= 1 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + et + xs[xs.length - 1];
+}
+function syntheseRedigee(arts) {
+  const en = LANG === 'en';
+  const rang = { crit: 0, high: 1, mod: 2, ok: 3 };
+  const lib = (cle, n) => { const f = FAMILLES_SYNTHESE[cle] || FAMILLES_SYNTHESE.categorie; return n + ' ' + f[(en ? 2 : 0) + (n > 1 ? 1 : 0)]; };
+  const NIV = en ? { crit: 'critical', high: 'high' } : { crit: 'critique', high: 'élevé' };
+  return groupesRubriquePays(arts).map(g => {
+    const items = g.pays.flatMap(gp => gp.items);
+    const nCrit = items.filter(a => a.level === 'crit').length, nHigh = items.filter(a => a.level === 'high').length;
+    const nPays = g.pays.filter(gp => gp.cy !== 'INT').length;
+    const graves = [];
+    if (nCrit) graves.push(nCrit + ' ' + (en ? 'critical' : (nCrit > 1 ? 'critiques' : 'critique')));
+    if (nHigh) graves.push(nHigh + ' ' + (en ? 'high' : (nHigh > 1 ? 'élevés' : 'élevé')));
+    const ouverture = en
+      ? items.length + (items.length > 1 ? ' items' : ' item') + ' retained' + (nPays ? ' in ' + nPays + (nPays > 1 ? ' countries' : ' country') : '') + (graves.length ? ', including ' + _listeEt(graves) : '') + '.'
+      : items.length + (items.length > 1 ? ' faits retenus' : ' fait retenu') + (nPays ? ' dans ' + nPays + ' pays' : '') + (graves.length ? ', dont ' + _listeEt(graves) : '') + '.';
+    const famTot = {};
+    const pays = g.pays.slice(0, 6).map(gp => {
+      const fam = {}, lieux = [];
+      gp.items.forEach(a => {
+        const c = _familleSynthese(a); fam[c] = (fam[c] || 0) + 1; famTot[c] = (famTot[c] || 0) + (a.level === 'crit' ? 3 : a.level === 'high' ? 2 : 1);
+        const l = _lieuLu(a); if (l && lieux.indexOf(l) === -1) lieux.push(l);
+      });
+      const nature = Object.keys(fam).sort((x, y) => fam[y] - fam[x] || (x === 'categorie') - (y === 'categorie')).map(c => lib(c, fam[c]));
+      const top = gp.items.slice().sort((x, y) => (rang[x.level] ?? 3) - (rang[y.level] ?? 3) || (y.pubDate || 0) - (x.pubDate || 0))[0];
+      const titreTop = top ? String(L(top.title) || '').trim() : '';
+      const nom = gp.cy === 'INT' ? (en ? 'International' : 'International') : gp.pays.name;
+      let phrase = nom + ' : ' + _listeEt(nature) + (lieux.length ? (en ? ' (' + lieux.slice(0, 3).join(', ') + ')' : ' (' + lieux.slice(0, 3).join(', ') + ')') : '') + '.';
+      if (titreTop && top && NIV[top.level]) phrase += (en ? ' Most serious (' : ' Le plus grave (') + NIV[top.level] + ') : « ' + titreTop + ' ».';
+      else if (titreTop) phrase += (en ? ' Main item: « ' : ' À retenir : « ') + titreTop + ' ».';
+      return phrase;
+    });
+    const reste = g.pays.length - 6;
+    if (reste > 0) pays.push(en ? reste + ' other ' + (reste > 1 ? 'countries' : 'country') + ', detailed in the Country alerts.' : reste + ' autre' + (reste > 1 ? 's' : '') + ' pays, détaillé' + (reste > 1 ? 's' : '') + ' dans les Alertes pays.');
+    const aFaire = Object.keys(famTot).sort((x, y) => famTot[y] - famTot[x]).map(_implicationFamille).filter(Boolean).filter((t, i, xs) => xs.indexOf(t) === i).slice(0, 2);
+    return { rub: g.rub, libelle: g.libelle, nb: items.length, ouverture, pays, aFaire };
+  });
+}
 // ── Libelles fixes des rapports, dits dans la langue choisie ──────────────
 // Les generateurs ecrivent encore beaucoup de libelles en francais (titres de
 // section, intitules, phrases a trous). Plutot que de ternariser cent
@@ -33259,9 +33355,21 @@ async function exportPDF(type) {
       // l'aperçu HTML (gabarit Claude Design), pour une lecture identique
       // quel que soit le format d'export.
       b.bulletinSection(LANG==='en'?'I. Analytical Summary — Regional Situation':'I. Synthèse analytique — situation régionale');
-      const groupesSP = groupesRubriquePays(arts, {max:8});
-      b.rubriques(groupesSP, true);
-      if (!groupesSP.length) b.empty(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.');
+      // Synthèse rédigée (22/12/2026) : les fiches détaillées sont dans les
+      // Alertes pays ; ici, par thème, combien, où, quoi et que faire.
+      const redigeeP = syntheseRedigee(arts);
+      redigeeP.forEach((r, i) => {
+        b.catHeading(String.fromCharCode(65 + i) + '. ' + r.libelle + '  (' + r.nb + ')', '#' + r.rub.col);
+        b.para(r.ouverture, {size:10});
+        r.pays.forEach(t => b.bullet(t, {size:9.5}));
+        if (r.aFaire.length) {
+          b.para(LANG==='en'?'What to do':'Ce qu\'il faut faire', {bold:true, size:9.5});
+          r.aFaire.forEach(t => b.bullet(t, {size:9.5}));
+        }
+        b.y -= 6;
+      });
+      if (!redigeeP.length) b.empty(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.');
+      else b.para(LANG==='en'?'Each item is detailed, country by country, in the Country alerts report.':'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.', {size:8.5, color:rgb(0.42,0.46,0.5)});
 
       const socialArts = arts.filter(a=>a._isSocial);
       if (socialArts.length) {
@@ -33932,7 +34040,13 @@ function _buildRapportSyntheseHTMLBrut(arts) {
   const nbPaysCouverts = new Set(arts.filter(a => a.cy && a.cy!=='INT').map(a => a.cy)).size;
   const nbSrcActifs = new Set(arts.map(a => a.primary)).size;
 
-  let sectionsHTML = _apRubriques(groupesRubriquePays(arts, {max:8}), true);
+  // Synthèse rédigée (22/12/2026) : voir syntheseRedigee.
+  let sectionsHTML = syntheseRedigee(arts).map((r, i) =>
+    '<div style="margin:18px 0 8px;font-weight:700;font-size:15px;color:#' + r.rub.col + ';border-bottom:1px solid #' + r.rub.col + ';padding-bottom:4px;">' + String.fromCharCode(65 + i) + '. ' + _apEsc(r.libelle) + ' (' + r.nb + ')</div>'
+    + '<p style="font-size:13px;margin:6px 0;">' + _apEsc(r.ouverture) + '</p>'
+    + '<ul style="font-size:13px;margin:4px 0 8px 18px;padding:0;">' + r.pays.map(t => '<li style="margin:3px 0;">' + _apEsc(t) + '</li>').join('') + '</ul>'
+    + (r.aFaire.length ? '<p style="font-size:13px;font-weight:700;margin:8px 0 2px;">' + (LANG === 'en' ? 'What to do' : 'Ce qu\'il faut faire') + '</p><ul style="font-size:13px;margin:2px 0 8px 18px;padding:0;">' + r.aFaire.map(t => '<li style="margin:3px 0;">' + _apEsc(t) + '</li>').join('') + '</ul>' : '')
+  ).join('') + '<p style="font-size:11px;color:#6B7280;margin-top:14px;">' + (LANG === 'en' ? 'Each item is detailed, country by country, in the Country alerts report.' : 'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.') + '</p>';
 
   sectionsHTML += _apSocialSection(arts);
 
@@ -34409,10 +34523,27 @@ async function exportWord(type){
       // Rubriques puis pays (groupesRubriquePays) : 8 actus au plus par rubrique,
       // les plus graves d'abord ; chaque actu garde ses donnees pays au-dessus
       // de son titre. Les actus montrees ici ne reviennent pas dans le flux.
+      if (type==='synthese') {
+        // Synthèse rédigée (22/12/2026) : voir syntheseRedigee.
+        const redigeeW = syntheseRedigee(arts);
+        const puce = t => new Paragraph({children:[new TextRun({text:t,size:21,color:'111827',font:FONT_SANS})], bullet:{level:0}, spacing:{after:60}});
+        redigeeW.forEach((r, i) => {
+          children.push(heading(String.fromCharCode(65 + i) + '. ' + r.libelle + ' (' + r.nb + ')', 2, r.rub.col));
+          children.push(para(r.ouverture));
+          r.pays.forEach(t => children.push(puce(t)));
+          if (r.aFaire.length) {
+            children.push(para(LANG==='en'?'What to do':'Ce qu\'il faut faire', {bold:true}));
+            r.aFaire.forEach(t => children.push(puce(t)));
+          }
+        });
+        if (!redigeeW.length) children.push(para(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.', {italic:true, color:'6B7280'}));
+        else children.push(para(LANG==='en'?'Each item is detailed, country by country, in the Country alerts report.':'Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays.', {italic:true, color:'6B7280'}));
+      } else {
       const groupesSW=groupesRubriquePays(arts,{max:8});
       groupesSW.forEach(g=>g.pays.forEach(gp=>gp.items.forEach(a=>usedKeysWDoc.add(_articleKey(a)))));
       children.push(...rubriquesW(groupesSW,true));
       if(!groupesSW.length) children.push(para(LANG==='en'?'No article available for this scope over the period.':'Aucun article disponible pour ce périmètre sur la période.', {italic:true, color:'6B7280'}));
+      }
 
       const socialArts=arts.filter(a=>a._isSocial);
       if(socialArts.length){

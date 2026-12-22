@@ -180,3 +180,10 @@ test('document : enjeu dit une fois par pays, ville estimée non imprimée', () 
   assert.ok(/_docImplVues\.get\(k\)/.test(HTML) && /Même enjeu que plus haut pour ce pays\./.test(HTML));
   assert.ok(/const ville = villeNom && !geo\.estime \? villeNom : '';/.test(HTML));
 });
+
+test('la Synthèse est rédigée par thème et ne répète plus les fiches des Alertes', () => {
+  assert.ok(/function syntheseRedigee\(arts\)/.test(HTML));
+  const n = (HTML.match(/syntheseRedigee\(arts\)/g) || []).length;
+  assert.ok(n >= 4, 'PDF, Word et aperçu passent par syntheseRedigee (' + n + ')');
+  assert.ok(/Chaque fait est détaillé, pays par pays, dans le rapport Alertes pays\./.test(HTML));
+});
