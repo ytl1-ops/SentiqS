@@ -32454,13 +32454,16 @@ async function exportPPTX(type) {
     if (incRedigee) {
       redigeePptx.forEach(r => {
         const lignes = r.pays;
-        for (let ci = 0; ci < Math.max(lignes.length, 1); ci += 4) {
+        // Cinq lignes par diapositive : les six pays et la ligne « autres
+        // pays » tiennent en deux diapositives au plus.
+        const PAR = 5;
+        for (let ci = 0; ci < Math.max(lignes.length, 1); ci += PAR) {
           s = newSlide('FFFFFF');
           sectionHead(s, r.libelle + ' (' + r.nb + ')', ci === 0 ? r.ouverture : (perimetre + (LANG === 'en' ? ' (continued)' : ' (suite)')), ci > 0);
-          const morceau = lignes.slice(ci, ci + 4);
-          if (morceau.length) s.addText(morceau.map(t => ({ text: t, options: { bullet: true, breakLine: true, paraSpaceAfter: 9 } })),
-            { x: 0.6, y: 1.6, w: 12.1, h: 3.65, fontSize: 12.5, color: INK, fontFace: 'Arial', valign: 'top' });
-          if (ci + 4 >= lignes.length && r.aFaire.length) {
+          const morceau = lignes.slice(ci, ci + PAR);
+          if (morceau.length) s.addText(morceau.map(t => ({ text: t, options: { bullet: true, breakLine: true, paraSpaceAfter: 8 } })),
+            { x: 0.6, y: 1.55, w: 12.1, h: 3.7, fontSize: 13.5, color: INK, fontFace: 'Arial', valign: 'top' });
+          if (ci + PAR >= lignes.length && r.aFaire.length) {
             s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 5.35, w: 12.13, h: 1.3, fill: { color: PAPER }, line: { color: LINE, width: 0.75 } });
             s.addText(LANG === 'en' ? 'What to do' : 'Ce qu\'il faut faire', { x: 0.85, y: 5.42, w: 8, h: 0.3, fontSize: 12, bold: true, color: INK, fontFace: 'Arial' });
             s.addText(r.aFaire.map(t => ({ text: t, options: { bullet: true, breakLine: true } })), { x: 0.85, y: 5.74, w: 11.7, h: 0.85, fontSize: 11, color: '374151', fontFace: 'Arial', valign: 'top' });
@@ -33668,7 +33671,12 @@ async function exportPDF(type) {
       // articles qui restent l'actualite nationale d'un voisin traite plus
       // tard dans la boucle).
       scores.forEach(s => { if (s && s.cy) s.dossier = { national: pickNationalNews(s.cy, artsAl, usedKeysAl, 3), regional: [] }; });
-      scores.forEach(s => { if (s && s.cy) s.dossier.regional = pickRegionalNews(s.cy, artsAl, usedKeysAl, 3); });
+      // AUDIT DES RENDUS (22/12/2026) : sur plusieurs pays, la rubrique
+      // « Actualité régionale » rangeait le 4e fait du Soudan du Sud sous la
+      // RD Congo, et le lecteur du Soudan du Sud ne le trouvait pas ; elle
+      // faisait aussi 115 des 277 fiches (69 pages). Chaque fait reste sous
+      // son pays ; la rubrique régionale ne sert plus qu'au rapport d'un pays.
+      if (fRapportCy !== 'all') scores.forEach(s => { if (s && s.cy) s.dossier.regional = pickRegionalNews(s.cy, artsAl, usedKeysAl, 3); });
 
       // Traduction FR->EN des données dynamiques du rapport (noms de pays,
       // mesures de protection, titres d'actualité) si l'interface est
@@ -34891,7 +34899,8 @@ async function exportWord(type){
       // Deux passes (voir buildCountryDossier) : national de tous les pays
       // reservé avant que le regional d'aucun pays ne soit rempli.
       scoresW.forEach(s => { if (s && s.cy) s.dossier = { national: pickNationalNews(s.cy, artsW, usedKeysW, 3), regional: [] }; });
-      scoresW.forEach(s => { if (s && s.cy) s.dossier.regional = pickRegionalNews(s.cy, artsW, usedKeysW, 3); });
+      // Sur plusieurs pays, chaque fait reste sous son pays (voir le PDF).
+      if (fRapportCy !== 'all') scoresW.forEach(s => { if (s && s.cy) s.dossier.regional = pickRegionalNews(s.cy, artsW, usedKeysW, 3); });
       let paysEnErreurW = 0;
       for (const s of scoresW) {
         try {
