@@ -514,6 +514,60 @@ function texteATraduire(t, source) {
   return s.replace(/\s{2,}/g, ' ').trim();
 }
 
+// langueProbable(t) → 'fr' | 'en' | 'pt' | 'es' | null (22/12/2026). Second
+// avis POUR LE JOB seulement, quand langueSure ne tranche pas : un titre de
+// presse a peu de mots-outils (« Police probe deadly mall shooting »,
+// « Operations militaires renforcees Etat Zamfara »). Sur les 300 demandes de
+// traduction des navigateurs du 22/12/2026, langueSure en laissait 146 sans
+// langue, donc jamais traduites. Indices : mots-outils (2 points), mots
+// courants des titres, terminaisons et graphies propres à chaque langue.
+// Ne tranche qu'avec une avance nette ; sinon null (rien n'est deviné).
+const LP_OUTILS = {
+  en: 'the of and to in for on with as at by after over from near into onto its his her their is are was were be has have will says amid against off out up who what how why than this that these those new',
+  fr: 'le la les des du de et en un une pour dans sur au aux avec par est sont ne pas qui que se sa son ses leurs leur ce cette ces entre selon vers chez apres sous lors contre plus nouvel nouvelle',
+  pt: 'do da dos das em no na nos nas um uma para com os pelo pela ao aos mais sobre entre nao sao',
+  es: 'el los las del y al por con una para sobre entre tras segun mas deja hasta durante desde pero sus han fue esta tambien',
+};
+const LP_COURANTS = {
+  en: 'police probe deadly shooting killed kills killing dead death wins win won loses loss sack sacked appoints appointed defends pushes results top cases dump warns warning face faces jail court arrests arrested seize seizes seized storm floods attack attacks gunmen bandits fire minister president government state governor election vote rally protest strike workers students school health hospital doctors bank bond lists unveils rewards award honours honors celebrates climbed thrash retains sweeps announces championship league cup title season episode trailer daily weekly report update plan action conference opens launches mall truck overturns minibus near prices soar steal christmas show heart referrals shopping deadline traditional elected deputy general secretaries scholars somali prime',
+  fr: 'operations militaires renforcees etat fermeture marches hebdomadaires vigilance maintenue zone transfrontaliere enlevements ressortissants etrangers potentiels calme confirme axes routiers point situation quotidien extension portuaire logistique normale elections generales presidentielle legislatives assemblee nationale revision constitution soumise vote elu membre permanent conseil securite mandat lettre controles acces maintenus mouvements source unique confirme ceremonie officielle place ecrase refondation inspire dialogue inclusif gabonais bande annonce saison episode foi manifestants interpellations mobilisation sociale',
+};
+const _lpSet = {};
+['en', 'fr', 'pt', 'es'].forEach((l) => { _lpSet[l] = new Set(LP_OUTILS[l].split(' ')); });
+const _lpCour = { en: new Set(LP_COURANTS.en.split(' ')), fr: new Set(LP_COURANTS.fr.split(' ')) };
+function langueProbable(t) {
+  const brut = String(t || '');
+  if (!brut.trim() || /[\u0600-\u06ff]/.test(brut)) return null;
+  const sc = { en: 0, fr: 0, pt: 0, es: 0 };
+  if (/[éèêàùçœ]/i.test(brut)) sc.fr += 2;
+  if (/[ãõ]|ção|ções/i.test(brut)) sc.pt += 3;
+  if (/ñ|¿|¡/.test(brut)) sc.es += 3;
+  // á í ó ú sans accent français : espagnol (ou portugais, départagé plus bas).
+  const indiceEs = /[áíóúñ]/i.test(brut) && !/[éèêàùçœãõ]/i.test(brut);
+  if (indiceEs) { sc.es += 2; sc.pt += 1; }
+  if (/(?:ción|ciones)\b/i.test(brut)) sc.es += 3;
+  if (/\b[ldjnmsc][’']\s?[a-zà-ÿ]/i.test(brut)) sc.fr += 2;
+  if (/\w[’']s\b/i.test(brut)) sc.en += 2;
+  const mots = _sansAccents(brut.toLowerCase()).replace(/[’']/g, ' ').split(/[^a-z]+/).filter((m) => m.length > 1);
+  mots.forEach((m) => {
+    ['en', 'fr', 'pt', 'es'].forEach((l) => { if (_lpSet[l].has(m)) sc[l] += 2; });
+    // un, de, en, la : communs au français et à l'espagnol ; comptés pour
+    // l'espagnol seulement quand ses accents sont là.
+    if (indiceEs && (m === 'un' || m === 'de' || m === 'en' || m === 'la')) sc.es += 2;
+    if (_lpCour.en.has(m)) sc.en += 1.5;
+    if (_lpCour.fr.has(m)) sc.fr += 1.5;
+    if (/(?:ing|ed|ly|ness|ship)$/.test(m) && m.length > 4) sc.en += 1;
+    if (/(?:th|wh|sh|ck|ght|w)/.test(m)) sc.en += 0.5;
+    if (/(?:eau|eux|aux|ees|ment|tion|ique|oire|elle)$/.test(m) && m.length > 4) sc.fr += 1;
+    if (/(?:ou|oi|ai)/.test(m) && !/(?:ough|our)/.test(m)) sc.fr += 0.3;
+    if (/(?:ado|ada|idos|idas|dad|mente)$/.test(m) && m.length > 4) sc.es += 1;
+  });
+  const tri = Object.entries(sc).sort((a, b) => b[1] - a[1]);
+  const [l1, v1] = tri[0], v2 = tri[1][1];
+  if (v1 >= 2 && v1 >= 2 * v2 + 0.5) return l1;
+  return null;
+}
+
 // ── Le même fait, lu dans la langue de l'écran (19/12/2026) ─────
 // YORO : « éviter les doublons, répétitions d'actu sous plusieurs sources ».
 // Mesure sur le cache partagé du 19/12/2026 à 15 h 20 (5 888 actus, 36 h) :
@@ -1937,7 +1991,7 @@ const API = {
   MAX_LIVE_EVENTS_PAR_PAYS,
   LIEUX_AMBIGUS, nomPresentDans, lieuDuTitre,
   montantsDuTitre, memeMontantMemeLieu, republicationMemeSource, MOTS_ANGLAIS_RESIDUELS, traductionInachevee,
-  traductionInfidele, texteATraduire,
+  traductionInfidele, texteATraduire, langueProbable,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

@@ -35,6 +35,7 @@ const { traduireActus, memoire, cleMemoire, CIBLES } = require('./lib/traduction
 const { demarrerTraducteurLocal } = require('./lib/traducteur-local');
 const { servirDemandes } = require('./lib/traductions-partagees-job');
 const { traduire: traduireJob } = require('./lib/traduction-job');
+const { langueProbable } = require('../web/js/noyau.js');
 
 const BUDGET_MS = Number(process.env.TRAD_BUDGET_MS || 8 * 60 * 1000);
 const RACINE = path.join(__dirname, '..', 'web');
@@ -109,7 +110,9 @@ async function principal() {
   // (deux minutes de plus au plus : le cache est ce que tout le monde lit).
   try {
     const d = await servirDemandes(compte, fetch, { echeance: debut + BUDGET_MS + 2 * 60 * 1000, traduireFn: traduireLocalDabord(local),
-      detecter: (textes) => detecterLangues(textes).then((r) => r.langues) });
+      // langueSure d'abord ; langueProbable (noyau) pour les titres courts
+      // qu'elle laisse sans langue (22/12/2026).
+      detecter: (textes) => detecterLangues(textes).then((r) => r.langues.map((l, i) => (l && l !== 'other' ? l : (langueProbable(textes[i]) || 'other')))) });
     console.log('Demandes de traduction des navigateurs : ' + d.lues + ' lue(s), ' + d.traduites + ' traduite(s) et rangée(s) pour tous, '
       + d.dejaRangees + ' déjà rangée(s), ' + d.echecs + ' échec(s) (gardées), ' + d.perimees + ' périmée(s), ' + d.invalides + ' invalide(s), '
       + d.reportees + ' reportée(s), ' + d.redetectees + ' langue(s) relue(s), ' + d.dejaDansLaLangue + ' déjà dans la langue demandée.');

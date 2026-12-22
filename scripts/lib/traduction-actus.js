@@ -40,7 +40,7 @@ const DELAI_REQUETE_MS = 12000;
 const PAUSE_ENTRE_REQUETES_MS = 250;
 const GOOGLE_ECHECS_MAX = 3;
 
-const { traductionInachevee, traductionInfidele, texteATraduire } = require('../../web/js/noyau.js');
+const { traductionInachevee, traductionInfidele, texteATraduire, langueProbable } = require('../../web/js/noyau.js');
 // Skill « traduction-surete » (22/12/2026) : le texte part normalisé
 // (texteATraduire) et une traduction infidèle (chiffres, écriture, boucle,
 // coupure) n'est ni rangée ni reprise de la mémoire.
@@ -187,7 +187,11 @@ async function traduireActus(articles, opts) {
     if (!a) return;
     [['t', a.title, 0], ['s', a.analysis, o.resumeMax || 0]].forEach(([champ, texte, max]) => {
       if (!texte || typeof texte !== 'string') return;
-      const source = langues.get(texte);
+      let source = langues.get(texte);
+      // Titre court sans langue sûre (« Police probe deadly mall shooting ») :
+      // second avis déterministe, sinon il restait « other », sans modèle
+      // local, donc jamais traduit (22/12/2026).
+      if (source === 'other' && champ === 't') source = langueProbable(texte) || 'other';
       // Langue inconnue ou texte trop court (noms, sigles) : la page l'affiche
       // tel quel ; « other » (langue locale longue) part en détection
       // automatique, et seulement pour les titres.

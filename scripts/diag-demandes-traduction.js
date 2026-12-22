@@ -34,7 +34,8 @@ const { detecterLangues } = require('./traduire-cache');
   // Après correctif : langue relue par la page (langueSure), sans rien écrire.
   const textes = [...new Set(prem.map((d) => v(d.fields || {}, 's')).filter(Boolean))];
   const lu = await detecterLangues(textes);
-  const relue = new Map(textes.map((t, i) => [t, lu.langues[i]]));
+  const { langueProbable } = require('../web/js/noyau.js');
+  const relue = new Map(textes.map((t, i) => [t, lu.langues[i] && lu.langues[i] !== 'other' ? lu.langues[i] : (langueProbable(t) || 'other')]));
   const bilan = { traduites: 0, dejaDansLaLangue: 0, toujoursInconnue: 0, echecModele: 0 };
   const exemples = [];
   for (const d of prem) {

@@ -3,7 +3,7 @@
 // 22/12/2026 (5 966 actus, 12 417 traductions rangées), lus un par un.
 const test = require('node:test');
 const assert = require('node:assert');
-const { traductionInfidele, texteATraduire } = require('../../web/js/noyau.js');
+const { traductionInfidele, texteATraduire, langueProbable } = require('../../web/js/noyau.js');
 const { traduireActus } = require('../lib/traduction-actus.js');
 
 const T = { titre: true };
@@ -85,4 +85,16 @@ test('job : le texte part normalisé, une traduction infidèle n\'est ni rangée
   assert.strictEqual(arts[1].tr.en.t, 'Weather: scattered rains announced in the far north');
   assert.ok(!(arts[2].tr.fr && arts[2].tr.fr.t), 'infidèle retirée du cache (177 perdu)');
   assert.ok(st.infideles >= 1 && st.infidelesRetirees === 1);
+});
+
+test('langue probable d\'un titre court que langueSure laisse sans langue', () => {
+  assert.strictEqual(langueProbable('Police probe deadly mall shooting'), 'en');
+  assert.strictEqual(langueProbable('Truck overturns onto minibus near Noé, killing 14'), 'en');
+  assert.strictEqual(langueProbable('Operations militaires renforcees Etat Zamfara'), 'fr');
+  assert.strictEqual(langueProbable('Refondation : Madagascar s’inspire du Dialogue national inclusif gabonais'), 'fr');
+  // Espagnol : jamais pris pour du français.
+  assert.notStrictEqual(langueProbable('Un accidente de tráfico en la carretera Luba-Malabo deja un fallecido'), 'fr');
+  // Rien de sûr : aucune langue devinée.
+  assert.strictEqual(langueProbable('Afghanistan: Humanitarian Access Snapshot (November 2026)'), null);
+  assert.strictEqual(langueProbable('قضاء لبنان يطارد 3 وزراء سابقين'), null);
 });
