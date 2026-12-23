@@ -58,3 +58,4 @@ const { lireRegistreFichier } = require('./lib/registre-page');
 // Relance du 19/12 après mise en ligne.
 // Relance du 19/12, 18 h.
 // Relance du 23/12.
+// Relance du 23/12, 9 h 30.
