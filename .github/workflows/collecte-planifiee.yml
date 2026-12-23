@@ -427,12 +427,12 @@ jobs:
       # passages quotidiens une fois par jour s'ils n'ont pas encore réussi.
       # Chaque workflow garde son groupe de concurrence : un seul passage en
       # attente, jamais deux en même temps. Le cron de chacun reste le filet.
-      - name: Relancer traduction, agent et passages quotidiens
+      - name: Relancer traduction, agent, envois et passages quotidiens
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
-          for wf in traduction-actus.yml agent-recherche.yml; do
+          for wf in traduction-actus.yml agent-recherche.yml envoi-bulletins.yml; do
             gh workflow run "$wf" -R "$GITHUB_REPOSITORY" --ref main \
               && echo "$wf demandé." \
               || echo "::warning::$wf non demandé — son cron prendra le relais."

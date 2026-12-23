@@ -12,7 +12,7 @@ const relance = wf.slice(wf.indexOf('\n  relance:'), wf.indexOf('\n  alerte:'));
 
 test('la relance redemande la traduction et l\'agent à chaque passage', () => {
   assert.ok(relance.length > 200, 'job relance introuvable');
-  for (const f of ['traduction-actus.yml', 'agent-recherche.yml']) {
+  for (const f of ['traduction-actus.yml', 'agent-recherche.yml', 'envoi-bulletins.yml']) {
     assert.match(relance, new RegExp('for wf in [^\\n]*' + f.replace('.', '\\.')), f);
   }
   // Avant l'attente : le cache est frais juste après la collecte.
@@ -26,7 +26,7 @@ test('les passages quotidiens sont redemandés une fois par jour seulement', () 
 });
 
 test('chaque passage annexe accepte workflow_dispatch', () => {
-  for (const f of ['traduction-actus', 'agent-recherche', 'avis-officiels', 'sources-agenda']) {
+  for (const f of ['traduction-actus', 'agent-recherche', 'envoi-bulletins', 'avis-officiels', 'sources-agenda']) {
     const y = fs.readFileSync(path.join(__dirname, '../../.github/workflows/' + f + '.yml'), 'utf8');
     assert.match(y, /^\s*workflow_dispatch:/m, f);
   }

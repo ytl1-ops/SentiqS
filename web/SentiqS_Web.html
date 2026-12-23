@@ -62,6 +62,7 @@
 <script src="js/hors-ligne.js"></script>
 <script src="js/noyau.js"></script>
 <script src="js/reperes-surete.js"></script>
+<script src="js/mes-sites.js"></script>
 <script src="js/alertes-popup.js"></script>
 <script src="js/resume-propre.js"></script>
 <script src="js/veille-active-savoir.js"></script>
@@ -3712,7 +3713,7 @@ html.fenetre-ouverte,html.fenetre-ouverte body{overflow:hidden !important}
 .admin-panel:not(.hidden)>.admin-box,.val-boite,#kpiDrillOverlay>div,#diagOverlay>div{animation:fenetreParait .18s ease-out}
 @media (prefers-reduced-motion:reduce){.admin-box,.val-boite,#kpiDrillOverlay>div,#diagOverlay>div{animation:none !important}}
 @media (max-width:760px){
-  html:not(.force-web) #toastContainer{top:calc(56px + env(safe-area-inset-top,0px)) !important;left:8px !important;right:8px !important;max-width:none !important}
+  html:not(.force-web) #toastContainer{right:8px !important;max-width:calc(100vw - 16px) !important}
   html:not(.force-web) .admin-panel,html:not(.force-web) .val-dlg,html:not(.force-web) #kpiDrillOverlay,html:not(.force-web) #diagOverlay{align-items:flex-end !important;padding:0 !important;padding-top:24px !important}
   html:not(.force-web) .admin-box,html:not(.force-web) .val-boite,html:not(.force-web) #kpiDrillOverlay>div,html:not(.force-web) #diagOverlay>div{margin:0 !important;width:100% !important;max-width:none !important;max-height:92dvh !important;overflow-y:auto;
     border-radius:16px 16px 0 0 !important;border-bottom:0 !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;animation:fenetreMonte .22s ease-out}
@@ -3720,7 +3721,7 @@ html.fenetre-ouverte,html.fenetre-ouverte body{overflow:hidden !important}
   html:not(.force-web) #diagOverlay>div{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px)) !important}
   html:not(.force-web) .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:8px;max-height:calc(100dvh - 72px);overflow-y:auto}
 }
-html.force-mobile #toastContainer{top:calc(56px + env(safe-area-inset-top,0px)) !important;left:8px !important;right:8px !important;max-width:none !important}
+html.force-mobile #toastContainer{right:8px !important;max-width:calc(100vw - 16px) !important}
 html.force-mobile .admin-panel,html.force-mobile .val-dlg,html.force-mobile #kpiDrillOverlay,html.force-mobile #diagOverlay{align-items:flex-end !important;padding:0 !important;padding-top:24px !important}
 html.force-mobile .admin-box,html.force-mobile .val-boite,html.force-mobile #kpiDrillOverlay>div,html.force-mobile #diagOverlay>div{margin:0 !important;width:100% !important;max-width:none !important;max-height:92dvh !important;overflow-y:auto;
     border-radius:16px 16px 0 0 !important;border-bottom:0 !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;animation:fenetreMonte .22s ease-out}
@@ -3766,9 +3767,21 @@ html[data-theme="dark"] .ap-type{color:var(--on-b)}
 .ap-btn-oui{background:var(--b);border-color:var(--b);color:var(--on-b)}
 @media (prefers-reduced-motion:reduce){.alerte-pop{transition:none}.ap-temps span{animation:none}}
 @media (max-width:760px){
-  html:not(.force-web) #toastContainer{width:auto !important}
+  html:not(.force-web) #toastContainer{width:min(340px,calc(100vw - 16px)) !important}
 }
-html.force-mobile #toastContainer{width:auto !important}
+html.force-mobile #toastContainer{width:min(340px,calc(100vw - 16px)) !important}
+/* En bas à droite, au-dessus de la bulle de veille (23/12/2026, YORO). */
+#toastContainer{top:auto !important;left:auto !important;right:14px;bottom:calc(104px + env(safe-area-inset-bottom,0px)) !important}
+html.appli-tel #toastContainer{right:8px !important;bottom:calc(134px + env(safe-area-inset-bottom,0px)) !important}
+.alerte-pop{transform:translateY(6px)}
+.cloche{position:relative}
+@media (max-width:420px){html.appli-tel .tb{gap:4px !important}html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .user-chip,html.appli-tel .tb summary{min-width:36px !important}html.appli-tel .tb .logo-n{font-size:var(--fs-md)}}
+.cloche-nb{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--r);color:#fff;font-size:var(--fs-micro);font-weight:800;line-height:16px;text-align:center}
+html[data-theme="dark"] .cloche-nb{color:var(--on-b)}
+.cloche .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:8px;width:min(340px,calc(100vw - 16px));max-height:60dvh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--bd);border-radius:8px;box-sizing:border-box}
+.cloche-ligne{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--w);color:var(--t);font:inherit;font-size:var(--fs-xs);cursor:pointer}
+.cloche-ligne b{display:block;font-size:var(--fs-sm)}
+.cloche-ligne small{color:var(--t2);font-size:var(--fs-micro)}
 
 /* ═══ PRÉSENTATIONS DU FLUX — 09/12/2026 ═══
    Trois mises en forme au choix (Paramètres > Affichage) : éditorial (défaut),
@@ -3778,6 +3791,7 @@ html.force-mobile #toastContainer{width:auto !important}
    écrites deux fois (écran étroit et html.force-mobile). */
 .flux-liste{display:flex;flex-direction:column}
 .var-niv,.var-cot{display:none}
+#v-flux .art .var-cot{display:inline-flex;font-size:var(--fs-micro);padding:2px 7px;align-items:center}
 html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art{--vact-niv:var(--lg);border-left:4px solid var(--vact-niv)!important;background:linear-gradient(135deg,var(--w),var(--sf))!important}
 html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art[data-level="crit"]{--vact-niv:var(--r)}
 html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art[data-level="high"]{--vact-niv:var(--a)}
@@ -4568,6 +4582,10 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
         <i class="ti ti-stethoscope"></i> <span data-i18n="btn_diagnostic">Diagnostic</span>
       </button>
       </div>
+    </details>
+    <details class="tb-more cloche" id="tbCloche" ontoggle="if(this.open)ouvrirCloche()">
+      <summary class="actu-btn" aria-label="Notifications" title="Notifications"><i class="ti ti-bell" aria-hidden="true"></i><b class="cloche-nb" id="clocheNb" hidden></b></summary>
+      <div class="tb-more-panel" id="clochePanneau"></div>
     </details>
     <span style="font-size:var(--fs-micro);color:var(--lg);font-weight:500;white-space:nowrap" id="tbTime">—</span>
     <div class="user-wrap" id="userWrap" style="display:none">
@@ -14541,6 +14559,7 @@ function rythmeAlertesActuel() {
   return rythmeAlertes({ rythmeAlertes: _reglageCompte('rythmeAlertes') }, profilUsageActuel());
 }
 function _rafraichirApresReglage() {
+  if (typeof renderDashboard === 'function' && document.querySelector('#v-dashboard.on')) renderDashboard();
   if (typeof renderFeed === 'function') { try { renderFeed(); } catch (_) {} }
   if (typeof renderMonAbonnement === 'function') renderMonAbonnement();
 }
@@ -14868,12 +14887,30 @@ function identiteEnvoiActuelle(module) {
   if (!fonctionnalitePayante()) return '';
   const m = getMarquePerso();
   const { identite1, identite2, identite3, active } = identitesMarquePerso(m);
-  const identites = { 1: identite1, 2: identite2, 3: identite3 };
+  // 4 = « Autre nom… » saisi au partage (23/12/2026) : ne vaut que comme
+  // choix explicite, jamais comme identité active ou désignée.
+  const identites = { 1: identite1, 2: identite2, 3: identite3, 4: identiteLibre() };
   const choixExplicite = (module && !_rapportPartageEnCours) ? null : _partageIdentiteChoisie;
   if (choixExplicite && identites[choixExplicite]) return identites[choixExplicite];
   const designee = module ? identitesModulesMarquePerso(m)[module] : 0;
   if (designee && identites[designee]) return identites[designee];
   return identites[active] || '';
+}
+function identiteLibre() {
+  try { return (localStorage.getItem('sentiqs_identite_libre') || '').trim().slice(0, 60); } catch (_) { return ''; }
+}
+function boutonAutreNom() {
+  const nom = identiteLibre();
+  return '<button type="button" class="share-fmt share-id-btn" onclick="event.stopPropagation();_saisirIdentiteLibre(this)" title="' + _apEsc(nom) + '">'
+    + (LANG === 'en' ? 'Other name…' : 'Autre nom…') + '</button>';
+}
+function _saisirIdentiteLibre(btn) {
+  const saisi = prompt(LANG === 'en' ? 'Sign this share as:' : 'Signer cet envoi en tant que :', identiteLibre());
+  const nom = String(saisi || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!nom) return;
+  try { localStorage.setItem('sentiqs_identite_libre', nom); } catch (_) { return; }
+  _choisirIdentitePartage(btn, 4);
+  btn.textContent = nom;
 }
 function signatureEnvoiActuelle(module) {
   const identite = identiteEnvoiActuelle(module);
@@ -15946,7 +15983,7 @@ function toggleShareMenu(ev, id) {
     menu.dataset.identite = active;
     identiteRow = '<div class="share-id-lbl">'+(LANG==='en'?'Sign as':'Signer en tant que')+'</div><div class="share-fmt-row">'+
       dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn'+(idx===active?' on':'')+'" onclick="_choisirIdentitePartage(this,'+idx+')" title="'+_apEsc(val)+'">'+_apEsc(_nomIdentiteBouton(val, dispo.length))+'</button>').join('')+
-    '</div>';
+    boutonAutreNom()+'</div>';
   }
   menu.innerHTML =
     '<div class="share-fmt-row">'+
@@ -16524,8 +16561,62 @@ function _alertesSuspendues() {
 
 // pushToast(carte) : met une carte en file. Une carte = description lue par
 // renderToast (voir js/alertes-popup.js, planifier()).
+// Cloche (23/12/2026, YORO) : une fenêtre n'est ouverte que pour une ACTU ; les
+// bilans chiffrés et les changements de niveau se rangent ici.
+const CLOCHE_KEY = 'sentiqs_cloche', CLOCHE_VUE_KEY = 'sentiqs_cloche_vue';
+function _clocheListe() {
+  try { const l = JSON.parse(localStorage.getItem(CLOCHE_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (_) { return []; }
+}
+function ajouterCloche(carte) {
+  const d = _contenuCarte(carte);
+  const l = _clocheListe().filter(x => x.titre !== d.titre);
+  l.unshift({ ts: Date.now(), type: carte.type, titre: (d.pays ? d.pays + ' — ' : '') + (d.titre || d.etiquette || ''), ligne: d.ligne || '' });
+  try { localStorage.setItem(CLOCHE_KEY, JSON.stringify(l.slice(0, 30))); } catch (_) {}
+  majCloche();
+}
+function majCloche() {
+  const nb = document.getElementById('clocheNb');
+  if (!nb) return;
+  let vue = 0;
+  try { vue = Number(localStorage.getItem(CLOCHE_VUE_KEY) || 0); } catch (_) {}
+  const n = _clocheListe().filter(x => x.ts > vue).length;
+  nb.textContent = n > 9 ? '9+' : String(n);
+  nb.hidden = !n;
+}
+function ouvrirCloche() {
+  const zone = document.getElementById('clochePanneau');
+  if (!zone) return;
+  const en = LANG === 'en', l = _clocheListe();
+  zone.innerHTML = l.length ? l.map((x, i) => '<button type="button" class="cloche-ligne" onclick="ouvrirNotification(' + i + ')"><b>' + escHtml(x.titre) + '</b>'
+      + (x.ligne ? escHtml(x.ligne) + '<br>' : '') + '<small>' + escHtml(new Date(x.ts).toLocaleString(localeRapport(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) + '</small></button>').join('')
+    : '<p class="bp-aide">' + (en ? 'No notification.' : 'Aucune notification.') + '</p>';
+  try { localStorage.setItem(CLOCHE_VUE_KEY, String(Date.now())); } catch (_) {}
+  majCloche();
+}
+function ouvrirNotification(i) {
+  const x = _clocheListe()[i];
+  const d = document.getElementById('tbCloche');
+  if (d) d.open = false;
+  if (!x) return;
+  const vue = x.type === 'infos' ? 'flux' : 'alertes';
+  switchView(vue, document.querySelector(vue === 'flux' ? '.ntab' : '.ntab[onclick*=alertes]'));
+}
+document.addEventListener('click', ev => {
+  const d = document.getElementById('tbCloche');
+  if (d && d.open && !d.contains(ev.target)) d.open = false;
+});
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', majCloche, { once: true }); else setTimeout(majCloche, 0);
 function pushToast(carte) {
-  if (!carte || _alertesSuspendues()) return;
+  if (!carte) return;
+  if (['synthese', 'resume', 'infos', 'niveau'].includes(carte.type)) {
+    ajouterCloche(carte);
+    // La synthèse d'ouverture (et celle du téléphone) regroupe des actus : la
+    // plus grave garde sa fenêtre, sinon un flash ne s'afficherait plus.
+    const a = carte.type === 'synthese' && (!carte.suite || _alertesSurTelephone()) ? ((carte.flash || [])[0] || (carte.alerte || [])[0]) : null;
+    if (a) pushToast({ type: a.level === 'crit' ? 'flash' : 'alerte', article: a });
+    return;
+  }
+  if (_alertesSuspendues()) return;
   toastQueue.push(carte);
   processToastQueue();
 }
@@ -18336,22 +18427,15 @@ async function renderFeed() {
           // Audit des avis (19/12/2026) : « pas pour moi » sans quitter le Flux.
           '<button class="share-trigger pas-pertinent" onclick="event.stopPropagation();masquerFaitPourMoi(\''+a.id+'\')" title="'+(LANG==='en'?'Hide this news item from your Feed (levels unchanged)':'Masquer cette actu de votre Flux (niveaux inchangés)')+'"><i class="ti ti-eye-off"></i>'+(LANG==='en'?'Not relevant':'Pas pertinent')+'</button>'+
           (sourcesVisibles() && a.primary ? '<button class="share-trigger" onclick="event.stopPropagation();masquerSourcePourMoi(\''+a.primary+'\')" title="'+(LANG==='en'?'Hide this source from your Feed':'Masquer cette source de votre Flux')+'"><i class="ti ti-filter"></i>'+(LANG==='en'?'Hide source':'Masquer la source')+'</button>' : '')+
-          (typeof confBadge==='function' ? confBadge(a) : '')+
-          // Barre de couverture : meme donnee que .rtg juste apres (a.score,
-          // memes seuils rc()), visualisee en plus d'etre ecrite en toutes
-          // lettres — rien n'est invente, voir CSS .score-bar.
-          (typeof a.score === 'number' ? '<span class="score-bar" title="Fiabilite '+a.score+'%"><span class="score-bar-fill" style="width:'+a.score+'%;background:var(--'+({rh:'g',rm:'a',rl:'r'}[rc(a.score)])+')"></span></span>'+
-          // Deux pourcentages côte à côte sans nom (captures de YORO, 21/12/2026) :
-          // « Non vérifié · 57 % » est le score de confiance du FAIT, celui-ci
-          // la fiabilité de la SOURCE. Il porte désormais son nom.
-          '<span class="rtg '+rc(a.score)+'" title="'+(LANG==='en'?'Reliability of the source, not of this item':'Fiabilité de la source, pas du fait')+'">'+(LANG==='en'?'Source reliability ':'Fiabilité source ')+a.score+' %</span>' : '')+
-          (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+(a.crosses?.length||1)+(LANG==='en'?' sources':' sources')+'</span>':
-                      '<span class="utg" title="'+(LANG==='en'?'Reported by one source only':'Rapporté par une seule source')+'">'+(LANG==='en'?'Single source':'Source unique')+'</span>')+
+          // 23/12/2026 (YORO) : « Non vérifié 57 % », « Fiabilité source 68 % » et
+          // « Non confirmé » disaient trois fois la même chose. La carte garde la
+          // cotation ; les scores restent dans le détail de l'actu.
+          (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+(a.crosses?.length||1)+(LANG==='en'?' sources':' sources')+'</span>':'')+
           (typeof badgeValidation==='function' ? badgeValidation(a) : '')+
           // Cotation en clair sur la carte (présentations éditoriales : masquée
           // ailleurs, la ligne ci-dessus portait déjà « Recoupé / Source unique »).
           (()=>{ const ct = (typeof cotationArticle==='function') ? cotationActu(a, ps) : null;
-            return ct ? '<span class="var-cot une-cot une-cot-'+ct.cle+'" title="'+(LANG==='en'?'Rating':'Cotation')+'">'+ct.libelle+'</span>' : ''; })()+
+            return ct ? '<span class="var-cot une-cot une-cot-'+ct.cle+'" title="'+(LANG==='en'?'Rating':'Cotation')+'">'+libelleCotationR(ct)+'</span>' : ''; })()+
           // Agent d'impact sûreté (19/12/2026) : une actu économique ou politique
           // qui pèse sur la sûreté du pays le dit, avec son motif.
           (()=>{ const st = (typeof siteConcerne==='function') ? siteConcerne(a, sitesAlerteActuels()) : null;
@@ -19470,6 +19554,46 @@ function veilleDashboard(artsActifs, couleurNiv) {
     + '<div class="vm-carte"><div class="vm-hd"><h3><i class="ti ti-calendar-event" aria-hidden="true"></i>' + (en ? 'Events to anticipate' : 'Événements à anticiper') + '</h3><span class="vm-lien" role="button" tabindex="0" onclick="switchView(\'agenda\',document.querySelector(\'.ntab[data-view=agenda]\'))">' + (en ? 'Open the Agenda' : 'Ouvrir l\'agenda') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div><div id="veilleAgenda"><p class="vm-vide">' + (en ? 'Reading the agenda…' : 'Lecture de l\'agenda…') + '</p></div></div>'
     + '</section>';
 }
+// « Mes sites critiques » (23/12/2026) : logique dans js/mes-sites.js.
+function mesSitesDashboard() {
+  if (typeof SentiqMesSites === 'undefined') return '';
+  const en = LANG === 'en';
+  const sites = sitesAlerteActuels();
+  const masques = masquesActuels();
+  const actus = actusAffichables(actusModules(ALL)).filter(a => !estMasquePourCompte(a, masques));
+  const lignes = SentiqMesSites.lignesSites(sites, actus, siteConcerne);
+  const entete = '<div class="vm-hd"><h3><i class="ti ti-map-pin" aria-hidden="true"></i>' + (en ? 'My critical sites' : 'Mes sites critiques') + '</h3>'
+    + '<span class="vm-lien" role="button" tabindex="0" onclick="ouvrirMesSites()">' + (sites.length ? (en ? 'Edit' : 'Modifier') : (en ? 'Choose my sites' : 'Choisir mes sites')) + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div>';
+  const corps = !sites.length
+    ? '<p class="vm-vide">' + (en ? 'Name your towns, sites or roads to follow them here.' : 'Nommez vos villes, sites ou axes pour les suivre ici.') + '</p>'
+    : '<p class="vm-leg">' + (en ? 'News naming the site, last ' + libelleFenetre() + '. No mention is not proof of calm.' : 'Actus qui nomment le site, dernières ' + libelleFenetre() + '. L’absence de mention ne prouve pas le calme.') + '</p>'
+      + lignes.map((l, i) => {
+        const faits = l.faits.map(a => '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))">'
+          + '<span class="vm-date">' + _veilleDate(a.pubDate || 0, true) + '</span>'
+          + '<span class="vm-pays">' + escHtml(libelleCotationR(cotationActu(a))) + '</span>'
+          + '<span class="rtag ' + lp(a.level)[0] + ' vm-imp">' + lp(a.level)[1] + '</span>'
+          + '<span class="vm-titre">' + escHtml(L(a.title)) + '</span></div>').join('');
+        const reste = l.total - l.faits.length;
+        return '<div><h4 style="margin:10px 0 2px;font-size:var(--fs-md)">' + escHtml(l.site)
+          + ' <span style="font-weight:400;color:var(--t2);font-size:var(--fs-sm)">' + (l.total ? l.total + (en ? ' item(s)' : ' actu(s)') : (en ? 'no mention' : 'aucune mention')) + '</span></h4>'
+          + faits + (reste > 0 ? '<p class="vm-leg">+' + reste + (en ? ' more in the Feed' : ' autres dans le Flux') + '</p>' : '')
+          + '<p class="vm-leg ms-agenda" data-site="' + i + '" hidden></p></div>';
+      }).join('');
+  if (sites.length) setTimeout(() => remplirAgendaSites(lignes.map(l => l.site)), 0);
+  return '<section class="vm-carte" style="margin-bottom:10px" aria-label="' + (en ? 'My critical sites' : 'Mes sites critiques') + '">' + entete + corps + '</section>';
+}
+async function remplirAgendaSites(sites) {
+  let liste = [];
+  try { liste = await agendaComplet(); } catch (_) { return; }
+  const en = LANG === 'en';
+  sites.forEach((site, i) => {
+    const x = SentiqMesSites.evenementSite(site, liste, siteConcerne, Date.now(), _agendaTs);
+    const hote = document.querySelector('.ms-agenda[data-site="' + i + '"]');
+    if (!x || !hote) return;
+    hote.textContent = (en ? 'Upcoming: ' : 'À venir : ') + _veilleDate(x.ts, false) + ' — ' + (x.e.title || '');
+    hote.hidden = false;
+  });
+}
 function panoramaVeilleHtml(p) {
   const en = LANG === 'en';
   const ecart = (n, prec) => prec === null ? '' : '<span class="vm-ecart">' + (n - prec >= 0 ? '+' : '−') + Math.abs(n - prec) + (en ? ' vs previous ' : ' vs période précédente') + (en ? (_veillePeriode === '7j' ? '7 days' : '24 h') : '') + '</span>';
@@ -19875,6 +19999,7 @@ const cartogramme = () => {
         ${kpiCard(enTension.length,'Pays en tension',cv('--j-txt','#854D0E'),'ti-trending-up','tension','Niveau orange, marron ou rouge')}
         ${kpiCard(scores.filter(s=>s.confiance&&s.confiance.cle==='faible').length,'Confiance faible','var(--t)','ti-eye-off','confiance','Niveau peu étayé par du récent')}
       </div>
+      ${mesSitesDashboard()}
 
       <!-- Actualites a traiter (dans la fenetre) -->
       ${panelATraiterHTML}
@@ -25152,16 +25277,22 @@ function bpEtatCanaux() {
   const retard = isFinite(Date.parse(k.maj || '')) && (Date.now() - Date.parse(k.maj)) > 3 * 3600000;
   const sm = comptes.smtp, wa = comptes.whatsapp;
   const etatCompte = (c) => !c ? null : (c.statut === 'ok' ? bpT('votre compte, essai réussi', 'your account, test passed') : (c.statut === 'erreur' ? null : bpT('votre compte, enregistré', 'your account, saved')));
-  const emailActif = etatCompte(sm) || (k.email ? bpT('serveur de l\'éditeur', 'publisher\'s server') : null);
-  const emailDet = sm && sm.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(sm.message)) + '</span>'
+  const attente = (type) => bpCompteEnAttente(type) ? bpT('enregistré, vérification au prochain passage', 'saved, will be checked on the next run') : null;
+  const emailActif = attente('smtp') || etatCompte(sm) || (k.email ? bpT('serveur de l\'éditeur', 'publisher\'s server') : null);
+  const emailDet = bpCompteEnAttente('smtp') ? '' : sm && sm.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(sm.message)) + '</span>'
     : (emailActif ? '' : bpT('désignez votre propre adresse d\'envoi ci-dessous ; les envois prévus sont notés et partiront dès qu\'un serveur est configuré', 'set your own sending address below; scheduled sends are recorded and will go out once a server is set'));
-  const waActif = etatCompte(wa);
-  const waDet = wa && wa.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(wa.message)) + '</span>'
+  const waActif = attente('whatsapp') || etatCompte(wa);
+  // Contacts et listes des « Canaux de partage » : ils servent au partage en un
+  // clic, pas à l'envoi automatique. Le dire, pour ne pas lire « rien ».
+  const nbWa = getWhatsappContacts().length, nbEm = getEmailGroupes().length;
+  const unClic = (nbWa || nbEm) ? '<li><b>' + bpT('Partage en un clic', 'One-click sharing') + '</b> : <span class="bp-ok">' + bpT('prêt', 'ready') + '</span> — '
+    + nbWa + bpT(' contact(s) ou groupe(s) WhatsApp, ', ' WhatsApp contact(s) or group(s), ') + nbEm + bpT(' liste(s) e-mail. Ci-dessous : l\'envoi automatique.', ' e-mail list(s). Below: automatic sending.') + '</li>' : '';
+  const waDet = bpCompteEnAttente('whatsapp') ? '' : wa && wa.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(wa.message)) + '</span>'
     : (waActif ? '' : bpT('l\'envoi automatique part de votre propre compte WhatsApp Business (guide ci-dessous) ; les rappels WhatsApp en un clic, plus bas, restent gratuits', 'automatic sending uses your own WhatsApp Business account (guide below); one-click WhatsApp reminders, further down, stay free'));
-  return '<ul class="bp-canaux">'
-    + lig(bpT('E-mail', 'E-mail'), emailActif, emailDet, !emailActif && sm && sm.statut === 'erreur')
+  return '<ul class="bp-canaux">' + unClic
+    + lig(bpT('E-mail automatique', 'Automatic e-mail'), emailActif, emailDet, !emailActif && sm && sm.statut === 'erreur')
     + lig('Telegram', k.telegram ? bpT('activé', 'active') : null, k.telegram ? '' : bpT('pas encore activé par l\'éditeur', 'not yet enabled by the publisher'))
-    + lig('WhatsApp', waActif, waDet, wa && wa.statut === 'erreur')
+    + lig(bpT('WhatsApp automatique', 'Automatic WhatsApp'), waActif, waDet, wa && wa.statut === 'erreur')
     + (passe ? '<li class="' + (retard ? 'bp-off' : '') + '">' + bpT('Dernier passage du service d\'envoi : ', 'Last run of the sending service: ') + escHtml(passe) + (retard ? bpT(' (en retard ; GitHub peut différer les passages)', ' (late; GitHub may delay runs)') : '') + '</li>' : '')
     + '</ul>';
 }
@@ -25173,10 +25304,25 @@ function bpEtatCanaux() {
 // du service d'envoi (web/js/identifiants-envoi.js) avant d'être écrit ;
 // Firestore refuse ensuite toute relecture depuis un navigateur.
 const _bpComptesLocal = { whatsapp: null, smtp: null };
+// Un navigateur ne relit jamais les identifiants (règles) : sans repère local,
+// la page disait « non configuré » jusqu'au passage suivant du service, parfois
+// des heures (23/12/2026). Le repère n'est qu'une date, jamais un secret.
+function _bpCleRepere(type) { return 'sentiqs_compte_envoi_' + type + '_' + (_BP.uid || ''); }
+function bpMarquerCompte(type, garde) {
+  try { if (garde) localStorage.setItem(_bpCleRepere(type), new Date().toISOString()); else localStorage.removeItem(_bpCleRepere(type)); } catch (_) {}
+}
+// Enregistré ou essai demandé, et le service n'est pas repassé depuis.
+function bpCompteEnAttente(type) {
+  let t = 0;
+  try { t = Date.parse(localStorage.getItem(_bpCleRepere(type)) || '') || 0; } catch (_) {}
+  return !!t && t > (Date.parse((_BP.canaux && _BP.canaux.maj) || '') || 0);
+}
 // Les messages d'état écrits par le service d'envoi sont en français ; en
 // anglais, les formules connues sont rendues en anglais (une seule langue à
 // l'écran). Un message d'erreur de Meta ou du serveur SMTP reste tel quel.
 function bpMsgJob(t) {
+  // Ancienne erreur SMTP : elle citait le mot de passe encodé (23/12/2026).
+  t = String(t || '').replace(/(après )(?!connexion|identification|EHLO|STARTTLS|AUTH|MAIL|RCPT|DATA|RSET|QUIT)[A-Za-z0-9+\/]{4,}={0,2}/g, '$1identification');
   t = String(t || '');
   if (LANG !== 'en') return t;
   return t.replace(/^e-mail d'essai envoyé à /, 'test e-mail sent to ')
@@ -25191,9 +25337,9 @@ function bpMsgJob(t) {
 }
 function bpStatutCompte(type) {
   const c = ((_BP.etat && _BP.etat.comptes) || {})[type];
-  const local = _bpComptesLocal[type];
+  const local = _bpComptesLocal[type] || (bpCompteEnAttente(type) ? 'enregistre' : null);
   if (local === 'supprime') return '<div class="bp-aide">' + bpT('Identifiants supprimés.', 'Credentials deleted.') + '</div>';
-  if (local === 'enregistre') return '<div class="bp-aide">' + bpT('Enregistré et chiffré. Le service d\'envoi les vérifiera à son prochain passage (quinze minutes à une heure).', 'Saved and encrypted. The sending service will check them on its next run (fifteen minutes to an hour).') + '</div>';
+  if (local === 'enregistre') return '<div class="bp-aide">' + bpT('Enregistré et chiffré (les champs restent vides par sécurité). Vérification au prochain passage du service d\'envoi.', 'Saved and encrypted. The sending service will check them on its next run (fifteen minutes to an hour).') + '</div>';
   if (local === 'essai') return '<div class="bp-aide">' + bpT('Essai demandé : résultat ici au prochain passage du service d\'envoi.', 'Test requested: the result will appear here after the next run.') + '</div>';
   if (!c) return '<div class="bp-aide">' + bpT('Aucun identifiant enregistré.', 'No credentials saved.') + '</div>';
   const quand = c.testeLe ? ' (' + bpT('essai ', 'test ') + escHtml(bpIlYa(c.testeLe) || '') + ')' : '';
@@ -25208,6 +25354,7 @@ function bpComptesHtml() {
   const smtp = '<details class="bp-compte" id="bpCompteSmtp"><summary>' + bpT('Mon adresse d\'envoi e-mail (facultatif)', 'My sending e-mail address (optional)') + '</summary>'
     + '<p class="bp-aide">' + bpT('Les bulletins partent de votre propre adresse e-mail. Tapez-la : pour Gmail, Outlook, Hotmail et Yahoo, SentiqS remplit seul les réglages techniques. Il ne vous reste que le mot de passe. Les adresses qui REÇOIVENT les bulletins se choisissent dans chaque programmation.', 'Bulletins are sent from your own e-mail address. Type it in: for Gmail, Outlook, Hotmail and Yahoo, SentiqS fills in the technical settings for you. Only the password is left to enter. The addresses that RECEIVE bulletins are chosen in each schedule.') + '</p>'
     + bpStatutCompte('smtp')
+    // Réglages prêts à l'emploi (23/12/2026) : l'adresse suffit à les remplir.
     + '<div class="bp-grille2">'
     + '<div class="bp-champ"><label for="bpSmtpExp">' + bpT('Votre adresse e-mail', 'Your e-mail address') + '</label><input type="email" id="bpSmtpExp" autocomplete="email" inputmode="email" placeholder="' + bpT('nom@gmail.com', 'name@gmail.com') + '" oninput="bpSmtpPreremplir()" onchange="bpSmtpPreremplir()"></div>'
     + '<div class="bp-champ"><label for="bpSmtpNom">' + bpT('Nom affiché', 'Display name') + '</label><input type="text" id="bpSmtpNom" maxlength="60" placeholder="' + bpT('Cellule Sûreté', 'Security Unit') + '"></div>'
@@ -25215,6 +25362,8 @@ function bpComptesHtml() {
     + '<div class="bp-reconnu" id="bpSmtpReconnu" role="status"></div>'
     + '<div class="bp-champ" style="margin-top:6px;max-width:520px"><label for="bpSmtpMdp" id="bpSmtpMdpLib">' + bpT('Mot de passe (ou mot de passe d\'application)', 'Password (or app password)') + '</label><input type="password" id="bpSmtpMdp" autocomplete="new-password"></div>'
     + '<details class="bp-guide" id="bpSmtpAvance"><summary>' + bpT('Réglages techniques (remplis seuls pour Gmail, Outlook et Yahoo)', 'Technical settings (filled in for Gmail, Outlook and Yahoo)') + '</summary>'
+    + '<div class="bp-actions" style="margin-top:6px"><button type="button" class="btn-action" onclick="bpPreregler(\'m365\')">' + bpT('Adresse professionnelle Microsoft 365', 'Microsoft 365 work address') + '</button></div>'
+    + '<p class="bp-aide" id="bpSmtpConseil" role="status"></p>'
     + '<div class="bp-grille2" style="margin-top:6px">'
     + '<div class="bp-champ"><label for="bpSmtpHote">' + bpT('Serveur d\'envoi (SMTP)', 'Sending server (SMTP)') + '</label><input type="text" id="bpSmtpHote" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="smtp.exemple.com"></div>'
     + '<div class="bp-champ"><label for="bpSmtpPort">Port</label><select id="bpSmtpPort"><option value="465">465 (TLS)</option><option value="587">587 (STARTTLS)</option></select></div>'
@@ -25327,6 +25476,21 @@ function bpCauseSmtpTexte(cause) {
 }
 
 function bpMsgCompte(type) { return type === 'smtp' ? 'bpMsgSmtp' : 'bpMsgWa'; }
+const BP_SMTP_PRETS = {
+  gmail: { hote: 'smtp.gmail.com', port: '465' },
+  m365: { hote: 'smtp.office365.com', port: '587' },
+};
+function bpPreregler(cle) {
+  const r = BP_SMTP_PRETS[cle], el = id => document.getElementById(id);
+  if (!r || !el('bpSmtpHote')) return;
+  el('bpSmtpHote').value = r.hote; el('bpSmtpHote').dataset.auto = 'm365';
+  el('bpSmtpPort').value = r.port;
+  const adresse = el('bpSmtpExp').value.trim();
+  if (adresse) { el('bpSmtpUtil').value = adresse; el('bpSmtpUtil').dataset.auto = '1'; }
+  el('bpSmtpConseil').textContent = cle === 'gmail'
+    ? bpT('Utilisez un mot de passe d\'application Google (16 lettres), pas votre mot de passe habituel.', 'Use a Google app password (16 letters), not your usual password.')
+    : bpT('Votre service informatique doit autoriser « SMTP authentifié » sur ce compte. Microsoft le coupe par défaut à partir de fin décembre 2026.', 'Your IT team must allow “authenticated SMTP” on this account. Microsoft turns it off by default from the end of December 2026.');
+}
 function bpRouvrirCompte(type) { const d = document.getElementById(type === 'smtp' ? 'bpCompteSmtp' : 'bpCompteWa'); if (d) d.open = true; }
 
 async function bpEnregistrerCompte(type) {
@@ -25359,6 +25523,7 @@ async function bpEnregistrerCompte(type) {
   const { error } = await c.from(type === 'smtp' ? 'smtp_comptes' : 'whatsapp_comptes').upsert(ligne);
   if (error) { pmMsg(bpT('Non enregistré : ', 'Not saved: ') + escHtml(error.message || ''), 'err', idMsg); return; }
   _bpComptesLocal[type] = 'enregistre';
+  bpMarquerCompte(type, true);
   renderBulletinsProgrammes(); bpRouvrirCompte(type);
 }
 
@@ -25375,6 +25540,7 @@ async function bpEssaiCompte(type) {
   const { error } = await c.from(type === 'smtp' ? 'smtp_comptes' : 'whatsapp_comptes').update(maj).eq('id', _BP.uid);
   if (error) { pmMsg(bpT('Enregistrez d\'abord vos identifiants.', 'Save your credentials first.'), 'err', idMsg); return; }
   _bpComptesLocal[type] = 'essai';
+  bpMarquerCompte(type, true);
   renderBulletinsProgrammes(); bpRouvrirCompte(type);
 }
 
@@ -25388,6 +25554,7 @@ async function bpSupprimerCompte(type) {
   const { error } = await c.from(type === 'smtp' ? 'smtp_comptes' : 'whatsapp_comptes').delete().eq('id', _BP.uid);
   if (error) { pmMsg(bpT('Non supprimé : ', 'Not deleted: ') + escHtml(error.message || ''), 'err', idMsg); return; }
   _bpComptesLocal[type] = 'supprime';
+  bpMarquerCompte(type, false);
   renderBulletinsProgrammes(); bpRouvrirCompte(type);
 }
 
@@ -25423,6 +25590,7 @@ function renderBulletinsProgrammes() {
       + '<button type="button" class="bp-lien achat-externe" onclick="document.getElementById(\'pricingGrid\')?.scrollIntoView({behavior:\'smooth\'})">Voir les tarifs</button></div>';
     return;
   }
+  h += bpPretHtml();
   h += bpEtatCanaux();
   h += bpComptesHtml();
   if (_BP.erreur === 'lecture') h += '<div class="bp-alerte">Programmations illisibles pour le moment (réseau). Réessayez dans un instant.</div>';
@@ -25465,6 +25633,29 @@ function renderBulletinsProgrammes() {
   box.innerHTML = h;
 }
 
+// Prêt à l'emploi (23/12/2026) : dire ce qui manque pour qu'un bulletin parte,
+// et créer la programmation courante en un appui.
+function bpPretHtml() {
+  const smtp = ((_BP.etat && _BP.etat.comptes) || {}).smtp;
+  const email = !!(_BP.canaux && _BP.canaux.email) || !!(smtp && smtp.statut !== 'erreur') || bpCompteEnAttente('smtp');
+  let h = '';
+  if (!email) {
+    h += '<div class="bp-alerte">' + bpT('Aucun e-mail ne partira pour l\'instant : il manque votre adresse d\'envoi.', 'No e-mail will be sent yet: your sending address is missing.')
+      + ' <button type="button" class="bp-lien" onclick="bpRouvrirCompte(\'smtp\')">' + bpT('La renseigner', 'Add it') + '</button></div>';
+  }
+  if (!_BP.programmations.length) {
+    h += '<div class="bp-actions"><button type="button" class="btn-action btn-rest" onclick="bpActiverRapide()"><i class="ti ti-player-play" aria-hidden="true"></i> '
+      + bpT('Activer le bulletin quotidien de 7 h (mon e-mail)', 'Turn on the daily 7 am bulletin (my e-mail)') + '</button></div>';
+  }
+  return h;
+}
+function bpActiverRapide() {
+  const pays = paysAlerteActuels().filter(cy => PAYS_INFO[cy]).slice(0, 5);
+  bpModifier(-1);
+  _BP.edition.pays = pays.length ? pays : ['CI'];
+  renderBulletinsProgrammes();
+  bpEnregistrer();
+}
 function bpDestinatairesHtml(c) {
   const dest = (_BP.etat && _BP.etat.destinataires) || {};
   const parEmail = {};
@@ -30048,7 +30239,7 @@ function toggleShareMenuRapport(ev, type) {
     menu.dataset.identite = defaut;
     identiteRow = '<div class="share-id-lbl">'+(LANG==='en'?'Sign as':'Signer en tant que')+'</div><div class="share-fmt-row">'+
       dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn'+(idx===defaut?' on':'')+'" onclick="_choisirIdentitePartage(this,'+idx+')" title="'+_apEsc(val)+'">'+_apEsc(_nomIdentiteBouton(val, dispo.length))+'</button>').join('')+
-    '</div>';
+    boutonAutreNom()+'</div>';
   }
 
   const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
