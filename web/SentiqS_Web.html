@@ -25198,7 +25198,7 @@ function bpStatutCompte(type) {
   if (!c) return '<div class="bp-aide">' + bpT('Aucun identifiant enregistré.', 'No credentials saved.') + '</div>';
   const quand = c.testeLe ? ' (' + bpT('essai ', 'test ') + escHtml(bpIlYa(c.testeLe) || '') + ')' : '';
   const lib = c.statut === 'ok' ? '<span class="bp-ok">' + bpT('Fonctionne', 'Working') + '</span>' + quand
-    : (c.statut === 'erreur' ? '<span class="bp-alerte-txt">' + bpT('Erreur : ', 'Error: ') + escHtml((type === 'smtp' && bpCauseSmtpTexte(IdentifiantsEnvoi.causeErreurSmtp(c.message))) || bpMsgJob(c.message)) + '</span>' + quand
+    : (c.statut === 'erreur' ? '<span class="bp-alerte-txt">' + bpT('Erreur : ', 'Error: ') + escHtml((type === 'smtp' && IdentifiantsEnvoi.causeErreurSmtp && bpCauseSmtpTexte(IdentifiantsEnvoi.causeErreurSmtp(c.message))) || bpMsgJob(c.message)) + '</span>' + quand
       : '<span class="bp-off">' + bpT('Enregistré, pas encore essayé', 'Saved, not tested yet') + '</span>');
   return '<div class="bp-ligne">' + lib + (c.resume ? ' · ' + escHtml(bpMsgJob(c.resume)) : '') + (c.statut === 'ok' && c.message ? ' · ' + escHtml(bpMsgJob(c.message)) : '') + '</div>';
 }
@@ -25290,7 +25290,8 @@ function bpSmtpPreremplir() {
   const el = id => document.getElementById(id);
   const exp = el('bpSmtpExp'), hote = el('bpSmtpHote'), port = el('bpSmtpPort'), util = el('bpSmtpUtil'), aide = el('bpSmtpReconnu'), lib = el('bpSmtpMdpLib'), avance = el('bpSmtpAvance');
   if (!exp || !hote || !port || !util) return;
-  const f = IdentifiantsEnvoi.fournisseurSmtp(exp.value);
+  // Ancienne copie de js/identifiants-envoi.js encore en cache : la page reste utilisable.
+  const f = typeof IdentifiantsEnvoi.fournisseurSmtp === 'function' ? IdentifiantsEnvoi.fournisseurSmtp(exp.value) : null;
   if (f) {
     hote.value = f.hote; port.value = String(f.port); util.value = f.utilisateur; util.dataset.auto = '1';
     hote.dataset.auto = '1';
@@ -25305,7 +25306,7 @@ function bpSmtpPreremplir() {
   if (lib) lib.textContent = bpT('Mot de passe (ou mot de passe d\'application)', 'Password (or app password)');
   const v = exp.value.trim();
   if (aide) {
-    if (IdentifiantsEnvoi.RE_EMAIL.test(v)) {
+    if (IdentifiantsEnvoi.RE_EMAIL && IdentifiantsEnvoi.RE_EMAIL.test(v)) {
       aide.classList.add('bp-inconnu');
       aide.innerHTML = bpT('Adresse d\'entreprise ou autre messagerie : demandez à votre service informatique le serveur d\'envoi (SMTP), le port et l\'identifiant, puis saisissez-les dans « Réglages techniques ».', 'Company or other mail address: ask your IT team for the sending server (SMTP), the port and the username, then enter them under “Technical settings”.');
       if (avance) avance.open = true;
@@ -25338,8 +25339,8 @@ async function bpEnregistrerCompte(type) {
   let ligne, secret, fautes;
   if (type === 'smtp') {
     const o = { hote: v('bpSmtpHote').toLowerCase(), port: Number(v('bpSmtpPort')), utilisateur: v('bpSmtpUtil'), motDePasse: (document.getElementById('bpSmtpMdp') || {}).value || '', expediteur: v('bpSmtpExp'), nom: v('bpSmtpNom') };
-    const f = IdentifiantsEnvoi.fournisseurSmtp(o.expediteur);
-    if (f) { if (!o.hote) { o.hote = f.hote; o.port = f.port; } if (!o.utilisateur) o.utilisateur = f.utilisateur; if (f.motDePasseAppli) o.motDePasse = IdentifiantsEnvoi.nettoyerMotDePasseAppli(o.motDePasse); }
+    const f = typeof IdentifiantsEnvoi.fournisseurSmtp === 'function' ? IdentifiantsEnvoi.fournisseurSmtp(o.expediteur) : null;
+    if (f) { if (!o.hote) { o.hote = f.hote; o.port = f.port; } if (!o.utilisateur) o.utilisateur = f.utilisateur; if (f.motDePasseAppli && IdentifiantsEnvoi.nettoyerMotDePasseAppli) o.motDePasse = IdentifiantsEnvoi.nettoyerMotDePasseAppli(o.motDePasse); }
     else if (!o.utilisateur) o.utilisateur = o.expediteur;
     fautes = IdentifiantsEnvoi.verifierSmtp(o);
     secret = o.motDePasse;

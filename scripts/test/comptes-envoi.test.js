@@ -208,3 +208,13 @@ test('SMTP : réglages connus remplis depuis l\'adresse', () => {
   assert.match(HTML, /id="bpSmtpAvance"/);
   assert.match(HTML, /mot de passe d\\'application :<ol>/);
 });
+
+// « Le lien n'est pas à jour » (23/12/2026) : js/** est servi avec
+// stale-while-revalidate ; le déploiement marque les scripts locaux d'une
+// version, et la page tolère une ancienne copie du module.
+test('Déploiement : scripts locaux versionnés, page tolérante à un module en cache', () => {
+  const { versionnerScripts } = require('../ecrire-version.js');
+  const h = '<script src="js/noyau.js"></script><script src="https://cdn.x/y.js"></script><script src="js/a.js?v=1"></script>';
+  assert.strictEqual(versionnerScripts(h, 'abc123'), '<script src="js/noyau.js?v=abc123"></script><script src="https://cdn.x/y.js"></script><script src="js/a.js?v=1"></script>');
+  assert.match(HTML, /typeof IdentifiantsEnvoi\.fournisseurSmtp === 'function'/);
+});
