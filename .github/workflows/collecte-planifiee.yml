@@ -353,6 +353,8 @@ jobs:
           # Bulletin quotidien des pays pilotes (scripts/lib/bulletin.js).
           [ -d web/bulletins ] && git add web/bulletins
           # Rapport mensuel de sûreté (scripts/lib/rapport-grsci.js).
+          # Résumé léger du panorama (évite 6 Mo à chaque ouverture de l'appli).
+          node scripts/lib/veille-legere.js || echo "::warning::Résumé de veille non écrit"
           [ -d web/rapports ] && git add web/rapports
           jour=$(date -u +%Y-%m-%d)
           git commit -m "Archive des niveaux d'alerte du $jour"

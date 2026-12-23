@@ -4168,6 +4168,8 @@ html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .as
 html.appli-tel .sous-onglets,html.force-mobile .sous-onglets{width:100%}
 html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6px;min-height:44px}
 
+/* Petits téléphones (320px) : la cloche sortait de l'écran (23/12/2026). */
+@media (max-width:360px){.tb{padding-left:6px!important;padding-right:6px!important}.tb .tb-r{gap:2px!important}.tb .logo{gap:6px!important}.tb .tb-r .actu-btn,.tb .tb-r .tb-more,.tb .tb-r .tb-more>summary{width:34px!important;min-width:34px!important}}
 </style>
 </head>
 <body>
@@ -19661,10 +19663,22 @@ function apresConnexion() {
     obs.observe(ov, { attributes: true, attributeFilter: ['class'] });
   });
 }
+// Résumé léger publié par la collecte (scripts/lib/veille-legere.js) ; les
+// cumuls entiers ne servent que s'il manque ou date de plus d'un jour.
+let _veilleResume = null;
+async function cumulsVeille(maintenant) {
+  // Un seul téléchargement par quart d'heure, même si le tableau se redessine.
+  if (!_veilleResume || maintenant - _veilleResume.lu > 900000) {
+    _veilleResume = { lu: maintenant, p: fetch('rapports/mensuel/veille.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null) };
+  }
+  const d = await _veilleResume.p;
+  if (d && d.pays && maintenant - d.genere < 86400000) return [d];
+  return Promise.all(moisVeille(maintenant).map(_asCumulMois));
+}
 async function remplirVeilleMoment() {
   if (typeof estHorsLigne === 'function' && estHorsLigne()) { _veilleFaits = []; rendreVeillePanorama(); }
   else {
-    try { await apresConnexion(); _veilleFaits = faitsVeilleDepuisCumuls(await Promise.all(moisVeille(Date.now()).map(_asCumulMois))); }
+    try { await apresConnexion(); _veilleFaits = faitsVeilleDepuisCumuls(await cumulsVeille(Date.now())); }
     catch (_) { _veilleFaits = []; }
     rendreVeillePanorama();
   }
