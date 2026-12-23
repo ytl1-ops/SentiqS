@@ -25261,8 +25261,12 @@ function bpComptesHtml() {
   const smtp = '<details class="bp-compte" id="bpCompteSmtp"><summary>' + bpT('Mon adresse d\'envoi e-mail (facultatif)', 'My sending e-mail address (optional)') + '</summary>'
     + '<p class="bp-aide">' + bpT('Les bulletins partent de l\'adresse que vous désignez, avec son serveur d\'envoi (SMTP). Sans elle, ils partent du serveur de l\'éditeur s\'il en a configuré un. Les adresses qui REÇOIVENT les bulletins se choisissent dans chaque programmation.', 'Bulletins are sent from the address you set, through its sending server (SMTP). Without it, they go through the publisher\'s server if one is set. The addresses that RECEIVE bulletins are chosen in each schedule.') + '</p>'
     + bpStatutCompte('smtp')
+    // Réglages prêts à l'emploi (23/12/2026) : l'adresse suffit à les remplir.
+    + '<div class="bp-actions"><button type="button" class="btn-action" onclick="bpPreregler(\'gmail\')">Gmail</button>'
+    + '<button type="button" class="btn-action" onclick="bpPreregler(\'m365\')">' + bpT('Outlook professionnel (Microsoft 365)', 'Work Outlook (Microsoft 365)') + '</button></div>'
+    + '<p class="bp-aide" id="bpSmtpConseil" role="status"></p>'
     + '<div class="bp-grille2">'
-    + '<div class="bp-champ"><label for="bpSmtpExp">' + bpT('Adresse d\'envoi', 'Sending address') + '</label><input type="email" id="bpSmtpExp" autocomplete="email" placeholder="veille@exemple.com"></div>'
+    + '<div class="bp-champ"><label for="bpSmtpExp">' + bpT('Adresse d\'envoi', 'Sending address') + '</label><input type="email" id="bpSmtpExp" autocomplete="email" placeholder="veille@exemple.com" onchange="bpAdresseSaisie()"></div>'
     + '<div class="bp-champ"><label for="bpSmtpNom">' + bpT('Nom affiché', 'Display name') + '</label><input type="text" id="bpSmtpNom" maxlength="60" placeholder="Cellule Sûreté"></div>'
     + '<div class="bp-champ"><label for="bpSmtpHote">' + bpT('Serveur SMTP', 'SMTP server') + '</label><input type="text" id="bpSmtpHote" autocomplete="off" placeholder="smtp.gmail.com"></div>'
     + '<div class="bp-champ"><label for="bpSmtpPort">Port</label><select id="bpSmtpPort"><option value="465">465 (TLS)</option><option value="587">587 (STARTTLS)</option></select></div>'
@@ -25320,6 +25324,29 @@ function bpComptesHtml() {
 }
 
 function bpMsgCompte(type) { return type === 'smtp' ? 'bpMsgSmtp' : 'bpMsgWa'; }
+const BP_SMTP_PRETS = {
+  gmail: { hote: 'smtp.gmail.com', port: '465' },
+  m365: { hote: 'smtp.office365.com', port: '587' },
+};
+function bpPreregler(cle) {
+  const r = BP_SMTP_PRETS[cle], el = id => document.getElementById(id);
+  if (!r || !el('bpSmtpHote')) return;
+  el('bpSmtpHote').value = r.hote;
+  el('bpSmtpPort').value = r.port;
+  const adresse = el('bpSmtpExp').value.trim();
+  if (adresse) el('bpSmtpUtil').value = adresse;
+  el('bpSmtpConseil').textContent = cle === 'gmail'
+    ? bpT('Utilisez un mot de passe d\'application Google (16 lettres), pas votre mot de passe habituel.', 'Use a Google app password (16 letters), not your usual password.')
+    : bpT('Votre service informatique doit autoriser « SMTP authentifié » sur ce compte. Microsoft le coupe par défaut à partir de fin décembre 2026.', 'Your IT team must allow “authenticated SMTP” on this account. Microsoft turns it off by default from the end of December 2026.');
+}
+function bpAdresseSaisie() {
+  const adresse = (document.getElementById('bpSmtpExp') || {}).value || '';
+  const domaine = adresse.trim().toLowerCase().split('@')[1] || '';
+  if (/^(gmail|googlemail)\.com$/.test(domaine)) bpPreregler('gmail');
+  else if (/^(outlook|hotmail|live|msn)\./.test(domaine)) {
+    document.getElementById('bpSmtpConseil').textContent = bpT('Une adresse personnelle Outlook ou Hotmail ne peut pas envoyer : Microsoft n\'y accepte plus de mot de passe. Utilisez Gmail ou Brevo.', 'A personal Outlook or Hotmail address cannot send: Microsoft no longer accepts a password there. Use Gmail or Brevo.');
+  }
+}
 function bpRouvrirCompte(type) { const d = document.getElementById(type === 'smtp' ? 'bpCompteSmtp' : 'bpCompteWa'); if (d) d.open = true; }
 
 async function bpEnregistrerCompte(type) {
