@@ -29388,6 +29388,15 @@ async function recalcAlertes(opts) {
   const grid  = document.getElementById('alerteGrid');
   const table = document.getElementById('alerteTable');
   if (!grid || !table) return; // vue Alertes pas encore ouverte : le calcul reste fait, juste pas affiche
+  // Vue Alertes fermée (23/12/2026, appli pas fluide sur téléphone à peu de
+  // mémoire) : les 54 fiches et le tableau faisaient ~6 900 éléments créés
+  // dès l'ouverture et refaits à chaque collecte, sans être vus. Les niveaux
+  // restent calculés et enregistrés ; l'affichage se fait à l'ouverture de
+  // l'onglet (switchView('alertes') rappelle recalcAlertes).
+  if (typeof moduleAffiche === 'function' && !moduleAffiche('alertes')) {
+    if (typeof saveAlertesState === 'function') saveAlertesState();
+    return;
+  }
 
   const legendeEl = document.getElementById('alerteLegende');
   if (legendeEl) legendeEl.innerHTML = renderLegendeNiveaux();
