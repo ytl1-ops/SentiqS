@@ -4168,6 +4168,8 @@ html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .as
 html.appli-tel .sous-onglets,html.force-mobile .sous-onglets{width:100%}
 html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6px;min-height:44px}
 
+/* Petits téléphones (320px) : la cloche sortait de l'écran (23/12/2026). */
+@media (max-width:360px){.tb{padding-left:6px!important;padding-right:6px!important}.tb .tb-r{gap:2px!important}.tb .logo{gap:6px!important}.tb .tb-r .actu-btn,.tb .tb-r .tb-more,.tb .tb-r .tb-more>summary{width:34px!important;min-width:34px!important}}
 </style>
 </head>
 <body>
@@ -33969,6 +33971,4 @@ initMobileCollapsibles();
   };
 })();
 </script>
-</body></html>/* Petits téléphones (320px) : la cloche sortait de l'écran (23/12/2026). */
-@media (max-width:360px){.tb{padding-left:6px!important;padding-right:6px!important}.tb .tb-r{gap:2px!important}}
-
+</body></html>
