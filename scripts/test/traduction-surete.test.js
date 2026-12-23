@@ -99,3 +99,30 @@ test('langue probable d\'un titre court que langueSure laisse sans langue', () =
   assert.strictEqual(langueProbable('Sao Tomé-et-Principe'), null);
   assert.strictEqual(langueProbable('قضاء لبنان يطارد 3 وزراء سابقين'), null);
 });
+
+test('titre anglais en casse de titre : envoyé en casse de phrase, traduction mot à mot refusée', () => {
+  // Cache du 22/12/2026 : « Gunmen Kidnap Woman, Son, One Other In Ondo Community »
+  // affiché « Gunmen Enlèvement Femme, Fils, Un Autre Dans Ondo Communauté ».
+  const src = '\u200eGunmen Kidnap Woman, Son, One Other In Ondo Community \u200e';
+  const opt = { casseDePhrase: true, contexte: 'Gunmen abducted a woman in Ondo State.' };
+  assert.strictEqual(texteATraduire(src, 'en', opt), 'Gunmen kidnap woman, son, one other in Ondo community');
+  assert.strictEqual(texteATraduire('Kenya Railways Suspends Commuter Trains Linking 5 Routes', 'en', { casseDePhrase: true }), 'Kenya Railways suspends commuter trains linking 5 routes');
+  // Premier envoi : le titre part tel quel (noms propres intacts).
+  assert.strictEqual(texteATraduire('Itumeleng Khune Speaks On Kaizer Chiefs Farewell Match', 'en'), 'Itumeleng Khune Speaks On Kaizer Chiefs Farewell Match');
+  assert.strictEqual(traductionInfidele(src, 'Gunmen Enlèvement Femme, Fils, Un Autre Dans Ondo Communauté', { titre: true }), 'casse');
+  assert.strictEqual(traductionInfidele(src, 'Des hommes armés enlèvent une femme, son fils et une autre personne dans une communauté d’Ondo', { titre: true }), '');
+  // Un titre court aux noms propres n'est pas visé.
+  assert.strictEqual(traductionInfidele('Kenya Railways Suspends Trains', 'Kenya Railways suspend les trains', { titre: true }), '');
+});
+
+test('job : titre rendu mot à mot, second essai en casse de phrase', async () => {
+  const titre = 'Gunmen Kidnap Woman, Son, One Other In Ondo Community';
+  const arts = [{ id: 'x', title: titre, analysis: 'Gunmen abducted a woman, her son and another resident in Ondo State.', level: 'crit' }];
+  const vus = [];
+  const local = async (lignes) => lignes.map((l) => { vus.push(l);
+    return l === titre ? 'Gunmen Enlèvement Femme, Fils, Un Autre Dans Ondo Communauté'
+      : (l === 'Gunmen kidnap woman, son, one other in Ondo community' ? 'Des hommes armés enlèvent une femme, son fils et une autre personne à Ondo' : null); });
+  const st = await traduireActus(arts, { langues: new Map([[titre, 'en']]), pauseMs: 0, fetchFn: async () => { throw new Error('hors ligne'); }, traducteurLocal: local, moteurFr: 'tcbig1' });
+  assert.strictEqual(arts[0].tr.fr.t, 'Des hommes armés enlèvent une femme, son fils et une autre personne à Ondo');
+  assert.strictEqual(st.casseCorrigee, 1);
+});
