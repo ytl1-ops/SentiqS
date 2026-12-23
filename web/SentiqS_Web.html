@@ -14869,12 +14869,30 @@ function identiteEnvoiActuelle(module) {
   if (!fonctionnalitePayante()) return '';
   const m = getMarquePerso();
   const { identite1, identite2, identite3, active } = identitesMarquePerso(m);
-  const identites = { 1: identite1, 2: identite2, 3: identite3 };
+  // 4 = « Autre nom… » saisi au partage (23/12/2026) : ne vaut que comme
+  // choix explicite, jamais comme identité active ou désignée.
+  const identites = { 1: identite1, 2: identite2, 3: identite3, 4: identiteLibre() };
   const choixExplicite = (module && !_rapportPartageEnCours) ? null : _partageIdentiteChoisie;
   if (choixExplicite && identites[choixExplicite]) return identites[choixExplicite];
   const designee = module ? identitesModulesMarquePerso(m)[module] : 0;
   if (designee && identites[designee]) return identites[designee];
   return identites[active] || '';
+}
+function identiteLibre() {
+  try { return (localStorage.getItem('sentiqs_identite_libre') || '').trim().slice(0, 60); } catch (_) { return ''; }
+}
+function boutonAutreNom() {
+  const nom = identiteLibre();
+  return '<button type="button" class="share-fmt share-id-btn" onclick="event.stopPropagation();_saisirIdentiteLibre(this)" title="' + _apEsc(nom) + '">'
+    + (LANG === 'en' ? 'Other name…' : 'Autre nom…') + '</button>';
+}
+function _saisirIdentiteLibre(btn) {
+  const saisi = prompt(LANG === 'en' ? 'Sign this share as:' : 'Signer cet envoi en tant que :', identiteLibre());
+  const nom = String(saisi || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!nom) return;
+  try { localStorage.setItem('sentiqs_identite_libre', nom); } catch (_) { return; }
+  _choisirIdentitePartage(btn, 4);
+  btn.textContent = nom;
 }
 function signatureEnvoiActuelle(module) {
   const identite = identiteEnvoiActuelle(module);
@@ -15947,7 +15965,7 @@ function toggleShareMenu(ev, id) {
     menu.dataset.identite = active;
     identiteRow = '<div class="share-id-lbl">'+(LANG==='en'?'Sign as':'Signer en tant que')+'</div><div class="share-fmt-row">'+
       dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn'+(idx===active?' on':'')+'" onclick="_choisirIdentitePartage(this,'+idx+')" title="'+_apEsc(val)+'">'+_apEsc(_nomIdentiteBouton(val, dispo.length))+'</button>').join('')+
-    '</div>';
+    boutonAutreNom()+'</div>';
   }
   menu.innerHTML =
     '<div class="share-fmt-row">'+
@@ -25394,6 +25412,7 @@ function renderBulletinsProgrammes() {
       + '<button type="button" class="bp-lien achat-externe" onclick="document.getElementById(\'pricingGrid\')?.scrollIntoView({behavior:\'smooth\'})">Voir les tarifs</button></div>';
     return;
   }
+  h += bpPretHtml();
   h += bpEtatCanaux();
   h += bpComptesHtml();
   if (_BP.erreur === 'lecture') h += '<div class="bp-alerte">Programmations illisibles pour le moment (réseau). Réessayez dans un instant.</div>';
@@ -25436,6 +25455,29 @@ function renderBulletinsProgrammes() {
   box.innerHTML = h;
 }
 
+// Prêt à l'emploi (23/12/2026) : dire ce qui manque pour qu'un bulletin parte,
+// et créer la programmation courante en un appui.
+function bpPretHtml() {
+  const smtp = ((_BP.etat && _BP.etat.comptes) || {}).smtp;
+  const email = !!(_BP.canaux && _BP.canaux.email) || !!(smtp && smtp.statut !== 'erreur') || _bpComptesLocal.smtp === 'enregistre';
+  let h = '';
+  if (!email) {
+    h += '<div class="bp-alerte">' + bpT('Aucun e-mail ne partira pour l\'instant : il manque votre adresse d\'envoi.', 'No e-mail will be sent yet: your sending address is missing.')
+      + ' <button type="button" class="bp-lien" onclick="bpRouvrirCompte(\'smtp\')">' + bpT('La renseigner', 'Add it') + '</button></div>';
+  }
+  if (!_BP.programmations.length) {
+    h += '<div class="bp-actions"><button type="button" class="btn-action btn-rest" onclick="bpActiverRapide()"><i class="ti ti-player-play" aria-hidden="true"></i> '
+      + bpT('Activer le bulletin quotidien de 7 h (mon e-mail)', 'Turn on the daily 7 am bulletin (my e-mail)') + '</button></div>';
+  }
+  return h;
+}
+function bpActiverRapide() {
+  const pays = paysAlerteActuels().filter(cy => PAYS_INFO[cy]).slice(0, 5);
+  bpModifier(-1);
+  _BP.edition.pays = pays.length ? pays : ['CI'];
+  renderBulletinsProgrammes();
+  bpEnregistrer();
+}
 function bpDestinatairesHtml(c) {
   const dest = (_BP.etat && _BP.etat.destinataires) || {};
   const parEmail = {};
@@ -30019,7 +30061,7 @@ function toggleShareMenuRapport(ev, type) {
     menu.dataset.identite = defaut;
     identiteRow = '<div class="share-id-lbl">'+(LANG==='en'?'Sign as':'Signer en tant que')+'</div><div class="share-fmt-row">'+
       dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn'+(idx===defaut?' on':'')+'" onclick="_choisirIdentitePartage(this,'+idx+')" title="'+_apEsc(val)+'">'+_apEsc(_nomIdentiteBouton(val, dispo.length))+'</button>').join('')+
-    '</div>';
+    boutonAutreNom()+'</div>';
   }
 
   const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
