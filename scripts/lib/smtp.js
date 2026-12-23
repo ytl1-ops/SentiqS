@@ -85,9 +85,14 @@ function conversation(socket, delaiMs) {
     if (ligne !== null) socket.write(ligne + '\r\n');
     const r = await lire();
     if (attendus.indexOf(r.code) < 0) {
-      // Jamais le mot de passe dans un message d'erreur : seule la commande
-      // (et pas son argument) est citée.
-      throw new Error('SMTP ' + r.code + ' après ' + (ligne === null ? 'connexion' : String(ligne).split(' ')[0]) + ' : ' + r.texte.slice(0, 160));
+      // Jamais le mot de passe dans un message d'erreur. Pendant AUTH LOGIN la
+      // ligne envoyée EST l'identifiant ou le mot de passe en base64, sans
+      // espace : en citer le premier mot les publiait dans le journal (fuite
+      // du 23/12/2026). Seul un verbe SMTP connu est cité.
+      const verbe = ligne === null ? 'connexion'
+        : ((/^(EHLO|STARTTLS|AUTH|MAIL|RCPT|DATA|RSET|QUIT|\.)(?= |:|$)/.exec(String(ligne)) || [])[1] || 'identification');
+      const conseil = (r.code === 534 || r.code === 535) ? ' Mot de passe refusé : utilisez un mot de passe d\'application.' : '';
+      throw new Error('SMTP ' + r.code + ' après ' + verbe + ' :' + conseil + ' ' + r.texte.slice(0, 160));
     }
     return r;
   }

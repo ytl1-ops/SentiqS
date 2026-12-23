@@ -70,7 +70,12 @@ function configSmtp(doc, privatePem) {
 /** Retire de tout texte le jeton (et ce qui y ressemble) avant qu'il sorte. */
 function nettoyer(texte, secret) {
   let t = String(texte || '');
-  if (secret && String(secret).length >= 4) t = t.split(String(secret)).join('•••');
+  if (secret && String(secret).length >= 4) {
+    t = t.split(String(secret)).join('•••');
+    t = t.split(Buffer.from(String(secret), 'utf8').toString('base64')).join('•••');
+  }
+  // Messages enregistrés avant le correctif du 23/12/2026 : « après <base64> ».
+  t = t.replace(/(après )(?!connexion|identification|EHLO|STARTTLS|AUTH|MAIL|RCPT|DATA|RSET|QUIT)[A-Za-z0-9+\/]{4,}={0,2}/g, '$1identification');
   return t.replace(/EAA[A-Za-z0-9]{20,}/g, '•••').replace(/Bearer\s+\S+/gi, 'Bearer •••').slice(0, 200);
 }
 
