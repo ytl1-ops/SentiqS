@@ -28,8 +28,16 @@ test('le survol ne recolore jamais la bordure gauche (gravité) d\'une carte', (
 
 test('FLASH INFO : lent, s\'arrête au pointeur, au clavier et au doigt, rouge gardé', () => {
   assert.match(html, /const vitessePxParSeconde = 28;/);
-  assert.match(html, /\.flashinfo-piste:hover \.flashinfo-list,\.flashinfo-piste:focus-within \.flashinfo-list,\.flashinfo-piste\.fi-arret \.flashinfo-list\{animation-play-state:paused\}/);
+  assert.match(html, /\.flashinfo-piste:hover \.flashinfo-list,\.flashinfo-piste:focus-within \.flashinfo-list,\.flashinfo-piste\.fi-arret \.flashinfo-list\{animation-play-state:paused(!important)?\}/);
   assert.match(html, /initFlashInfoArret/);
   assert.match(html, /\.flashinfo-label\{background:var\(--r\);/);
   assert.doesNotMatch(html, /\.flashinfo-label\{background:var\(--sig\)/);
+});
+
+// 23/12/2026 (YORO : « les actu du flash ne s'arrêtent pas ») : un ruban vide
+// au démarrage posait « animation: none » en ligne, ce qui figeait
+// animation-play-state à running et annulait l'arrêt au survol pour toujours.
+test('FLASH INFO : jamais « animation » en ligne sur le ruban', () => {
+  const H = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  assert.doesNotMatch(H, /piste\.style\.animation\s*=/);
 });
