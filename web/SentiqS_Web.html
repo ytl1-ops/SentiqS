@@ -62,6 +62,7 @@
 <script src="js/hors-ligne.js"></script>
 <script src="js/noyau.js"></script>
 <script src="js/reperes-surete.js"></script>
+<script src="js/mes-sites.js"></script>
 <script src="js/alertes-popup.js"></script>
 <script src="js/resume-propre.js"></script>
 <script src="js/veille-active-savoir.js"></script>
@@ -14539,6 +14540,7 @@ function rythmeAlertesActuel() {
   return rythmeAlertes({ rythmeAlertes: _reglageCompte('rythmeAlertes') }, profilUsageActuel());
 }
 function _rafraichirApresReglage() {
+  if (typeof renderDashboard === 'function' && document.querySelector('#v-dashboard.on')) renderDashboard();
   if (typeof renderFeed === 'function') { try { renderFeed(); } catch (_) {} }
   if (typeof renderMonAbonnement === 'function') renderMonAbonnement();
 }
@@ -19468,6 +19470,46 @@ function veilleDashboard(artsActifs, couleurNiv) {
     + '<div class="vm-carte"><div class="vm-hd"><h3><i class="ti ti-calendar-event" aria-hidden="true"></i>' + (en ? 'Events to anticipate' : 'Événements à anticiper') + '</h3><span class="vm-lien" role="button" tabindex="0" onclick="switchView(\'agenda\',document.querySelector(\'.ntab[data-view=agenda]\'))">' + (en ? 'Open the Agenda' : 'Ouvrir l\'agenda') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div><div id="veilleAgenda"><p class="vm-vide">' + (en ? 'Reading the agenda…' : 'Lecture de l\'agenda…') + '</p></div></div>'
     + '</section>';
 }
+// « Mes sites critiques » (23/12/2026) : logique dans js/mes-sites.js.
+function mesSitesDashboard() {
+  if (typeof SentiqMesSites === 'undefined') return '';
+  const en = LANG === 'en';
+  const sites = sitesAlerteActuels();
+  const masques = masquesActuels();
+  const actus = actusAffichables(actusModules(ALL)).filter(a => !estMasquePourCompte(a, masques));
+  const lignes = SentiqMesSites.lignesSites(sites, actus, siteConcerne);
+  const entete = '<div class="vm-hd"><h3><i class="ti ti-map-pin" aria-hidden="true"></i>' + (en ? 'My critical sites' : 'Mes sites critiques') + '</h3>'
+    + '<span class="vm-lien" role="button" tabindex="0" onclick="ouvrirMesSites()">' + (sites.length ? (en ? 'Edit' : 'Modifier') : (en ? 'Choose my sites' : 'Choisir mes sites')) + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div>';
+  const corps = !sites.length
+    ? '<p class="vm-vide">' + (en ? 'Name your towns, sites or roads to follow them here.' : 'Nommez vos villes, sites ou axes pour les suivre ici.') + '</p>'
+    : '<p class="vm-leg">' + (en ? 'News naming the site, last ' + libelleFenetre() + '. No mention is not proof of calm.' : 'Actus qui nomment le site, dernières ' + libelleFenetre() + '. L’absence de mention ne prouve pas le calme.') + '</p>'
+      + lignes.map((l, i) => {
+        const faits = l.faits.map(a => '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))">'
+          + '<span class="vm-date">' + _veilleDate(a.pubDate || 0, true) + '</span>'
+          + '<span class="vm-pays">' + escHtml(libelleCotationR(cotationActu(a))) + '</span>'
+          + '<span class="rtag ' + lp(a.level)[0] + ' vm-imp">' + lp(a.level)[1] + '</span>'
+          + '<span class="vm-titre">' + escHtml(L(a.title)) + '</span></div>').join('');
+        const reste = l.total - l.faits.length;
+        return '<div><h4 style="margin:10px 0 2px;font-size:var(--fs-md)">' + escHtml(l.site)
+          + ' <span style="font-weight:400;color:var(--t2);font-size:var(--fs-sm)">' + (l.total ? l.total + (en ? ' item(s)' : ' actu(s)') : (en ? 'no mention' : 'aucune mention')) + '</span></h4>'
+          + faits + (reste > 0 ? '<p class="vm-leg">+' + reste + (en ? ' more in the Feed' : ' autres dans le Flux') + '</p>' : '')
+          + '<p class="vm-leg ms-agenda" data-site="' + i + '" hidden></p></div>';
+      }).join('');
+  if (sites.length) setTimeout(() => remplirAgendaSites(lignes.map(l => l.site)), 0);
+  return '<section class="vm-carte" style="margin-bottom:10px" aria-label="' + (en ? 'My critical sites' : 'Mes sites critiques') + '">' + entete + corps + '</section>';
+}
+async function remplirAgendaSites(sites) {
+  let liste = [];
+  try { liste = await agendaComplet(); } catch (_) { return; }
+  const en = LANG === 'en';
+  sites.forEach((site, i) => {
+    const x = SentiqMesSites.evenementSite(site, liste, siteConcerne, Date.now(), _agendaTs);
+    const hote = document.querySelector('.ms-agenda[data-site="' + i + '"]');
+    if (!x || !hote) return;
+    hote.textContent = (en ? 'Upcoming: ' : 'À venir : ') + _veilleDate(x.ts, false) + ' — ' + (x.e.title || '');
+    hote.hidden = false;
+  });
+}
 function panoramaVeilleHtml(p) {
   const en = LANG === 'en';
   const ecart = (n, prec) => prec === null ? '' : '<span class="vm-ecart">' + (n - prec >= 0 ? '+' : '−') + Math.abs(n - prec) + (en ? ' vs previous ' : ' vs période précédente') + (en ? (_veillePeriode === '7j' ? '7 days' : '24 h') : '') + '</span>';
@@ -19873,6 +19915,7 @@ const cartogramme = () => {
         ${kpiCard(enTension.length,'Pays en tension',cv('--j-txt','#854D0E'),'ti-trending-up','tension','Niveau orange, marron ou rouge')}
         ${kpiCard(scores.filter(s=>s.confiance&&s.confiance.cle==='faible').length,'Confiance faible','var(--t)','ti-eye-off','confiance','Niveau peu étayé par du récent')}
       </div>
+      ${mesSitesDashboard()}
 
       <!-- Actualites a traiter (dans la fenetre) -->
       ${panelATraiterHTML}
