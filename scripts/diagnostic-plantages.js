@@ -20,7 +20,9 @@ async function sonder(navigateur, url, profil) {
     koTransferes: 0, requetes: 0, domPretMs: null, connexionVisibleMs: null, noeuds: null, minuteries: null };
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Network.enable');
-  cdp.on('Network.loadingFinished', (e) => { r.koTransferes += e.encodedDataLength / 1024; r.requetes++; });
+  const urls = {}; r.lourds = [];
+  cdp.on('Network.responseReceived', (e) => { urls[e.requestId] = e.response.url.replace(/^https?:\/\/[^/]+/, '').slice(0, 90); });
+  cdp.on('Network.loadingFinished', (e) => { r.koTransferes += e.encodedDataLength / 1024; r.requetes++; r.lourds.push([Math.round(e.encodedDataLength / 1024), urls[e.requestId] || '?']); });
   if (faible) {
     // Réseau lent (≈ 3G lente : 400 kb/s, 400 ms) et processeur divisé par 4.
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 400, downloadThroughput: 400 * 1024 / 8, uploadThroughput: 400 * 1024 / 8 });
@@ -60,13 +62,15 @@ async function sonder(navigateur, url, profil) {
     const m = await page.evaluate(() => ({ l: window.__longues || [], mem: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, n: document.getElementsByTagName('*').length }));
     r.longues = m.l.filter((d) => d > 200).length; r.plusLongue = Math.max(0, ...m.l); r.totalLonguesMs = m.l.reduce((a, b) => a + b, 0); r.memoireMo = m.mem; r.noeuds = m.n;
     r.koTransferes = Math.round(r.koTransferes);
+    r.lourds = r.lourds.sort((a, b) => b[0] - a[0]).slice(0, 15);
+    r.noeudsParVue = await page.evaluate(() => Array.from(document.querySelectorAll('[id^="v-"]')).map((v) => [v.id, v.getElementsByTagName('*').length]).filter((x) => x[1] > 300));
   } catch (e) { r.erreurs.push('[sonde] ' + String(e.message).slice(0, 200)); }
   await ctx.close();
   return r;
 }
 (async () => {
   const navigateur = await chromium.launch();
-  for (const url of process.argv.slice(2)) for (const profil of ['telephone', 'ordinateur', 'telephone-faible', 'ordinateur-faible']) {
+  for (const url of process.argv.slice(2)) for (const profil of (process.env.DIAG_PROFILS || 'telephone,ordinateur,telephone-faible,ordinateur-faible').split(',')) {
     console.log(JSON.stringify(await sonder(navigateur, url, profil), null, 1));
   }
   await navigateur.close();
