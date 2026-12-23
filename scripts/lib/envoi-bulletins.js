@@ -91,7 +91,7 @@ async function executer(env) {
     if (!doc) { delete etat.comptes[type]; return; }
     const prec = etat.comptes[type] || {};
     const c = { statut: conf.cfg ? (prec.statut === 'ok' || prec.statut === 'erreur' ? prec.statut : 'enregistre') : 'erreur',
-      message: conf.cfg ? (prec.message || null) : (conf.erreur || 'identifiants absents'),
+      message: conf.cfg ? (prec.message ? nettoyerTexte(prec.message) : null) : (conf.erreur || 'identifiants absents'),
       testeLe: prec.testeLe || null, essaiTraite: prec.essaiTraite || null,
       resume: type === 'whatsapp' ? (conf.cfg ? 'numéro ' + IE.masquer(conf.cfg.numeroId) + ', modèle ' + conf.cfg.modele : null)
         : (conf.cfg ? conf.cfg.expediteur.replace(/^(.).*@/, '$1•••@') + ' via ' + conf.cfg.hote : null),
