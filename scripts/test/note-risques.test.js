@@ -155,7 +155,7 @@ test('la note a la présentation des rapports habituels', () => {
 });
 
 test('la page propose « Aucune » identité par défaut et construit le PDF comme exportPDF', () => {
-  const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  const html = (fs.readFileSync(path.join(__dirname, '../../web/js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8'));
   assert.ok(!html.includes("champ('noteIdentite', 'Signé par'"));
   assert.ok(/opt\('', 'Aucune \(pas de nom\)', true\)/.test(html));
   const pdf = html.slice(html.indexOf('async function notePdfOctets'), html.indexOf('async function genererNoteRisques'));

@@ -57,8 +57,9 @@ test('la mention de diffusion des rapports : défaut historique, aucune, ou sais
 });
 
 test('les rapports lisent la mention choisie, plus aucune mention figée', () => {
-  const exports = HTML.slice(HTML.indexOf('async function exportPPTX('), HTML.indexOf('async function exportWord('))
-    + HTML.slice(HTML.indexOf('async function exportWord('), HTML.indexOf('async function exportWord(') + 60000);
+  // Moteurs d'export dans js/exports-documents.js (23/12/2026), _pdfBuilder resté dans la page.
+  const exports = HTML.slice(HTML.indexOf('async function exportPPTX('), HTML.indexOf('window._exportPPTXReel'))
+    + HTML.slice(HTML.indexOf('function _pdfBuilder('), HTML.indexOf('function _pdfBuilder(') + 30000);
   assert.ok(!/'USAGE RESTREINT — RESPONSABLES SÛRETÉ'|>Usage restreint — responsables sûreté</.test(exports), 'mention figée restante');
   assert.ok((exports.match(/mentionDiffusionActuelle\(\)/g) || []).length >= 4);
 });

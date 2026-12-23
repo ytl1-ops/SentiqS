@@ -121,7 +121,7 @@ test('anglais : une seule langue dans la réponse', () => {
 });
 
 test('la page charge le module et ne l\'appelle qu\'avec ses propres données', () => {
-  const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  const html = (fs.readFileSync(path.join(__dirname, '../../web/js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8'));
   assert.match(html, /<script src="js\/assistant\.js"><\/script>/);
   const glue = html.slice(html.indexOf('ASSISTANT DE VEILLE — 14/11/2026 (voir CLAUDE.md et web/js/assistant.js)'), html.indexOf('function fermerAccesRapide('));
   assert.ok(glue.length > 1000);

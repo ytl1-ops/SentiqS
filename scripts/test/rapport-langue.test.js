@@ -26,7 +26,7 @@ test('l emetteur du rapport est l identite d envoi, a defaut la marque', () => {
 });
 
 test('les generateurs signent la couverture et le pied de l emetteur, pas de la marque', () => {
-  const word = tranche('async function exportWord(type)', '</script>');
+  const word = tranche('async function exportWord(type)', 'window._exportPPTXReel');
   // 19/12/2026 : l'émetteur signe la couverture en petite ligne au-dessus
   // du titre du document (plus en grand, en serif).
   assert.match(word, /text:String\(emetteurW\)\.toUpperCase\(\),bold:true,size:16/);

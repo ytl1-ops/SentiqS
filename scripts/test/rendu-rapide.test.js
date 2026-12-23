@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { tranche, bac, exposer } = require('./_bac.js');
 const sr = require('../../web/js/styles-rapides.js');
-const HTML = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+const HTML = (fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8'));
 
 test('un sélecteur d\'attribut style devient une classe, la casse suivie', () => {
   const motifs = [], index = {};

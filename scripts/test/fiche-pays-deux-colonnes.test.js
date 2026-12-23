@@ -6,7 +6,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const HTML = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+const HTML = (fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8'));
 
 const tranche = (debut, fin) => {
   const i = HTML.indexOf(debut);

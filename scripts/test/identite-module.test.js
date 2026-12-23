@@ -188,11 +188,11 @@ function genere(debut, fin) {
 
 const GENERATEURS = [
   ['image de rapport', 'async function genererImageRapportBlob', 'function toggleShareMenuRapport', 'identiteEnvoiActuelle(type)'],
-  ['PowerPoint', 'async function exportPPTX(type)', 'function _pdfBuilder', 'identiteEnvoiActuelle(type)'],
-  ['PDF', 'async function exportPDF(type)', 'function _apPageWrap', 'identiteEnvoiActuelle(type)'],
+  ['PowerPoint', 'async function exportPPTX(type)', 'async function genererModeEmploiPDF', 'identiteEnvoiActuelle(type)'],
+  ['PDF', 'async function exportPDF(type)', 'async function exportWord(type)', 'identiteEnvoiActuelle(type)'],
   ['aperçu HTML', 'function _apPageWrap(', 'function _buildRapportSyntheseHTML', 'emetteurRapport(type)'],
   ['aperçu Synthèse', 'function _buildRapportSyntheseHTML', 'async function apercuSynthese', "emetteurRapport('synthese')"],
-  ['Word', 'async function exportWord(type)', '</script>', 'emetteurRapport(type)'],
+  ['Word', 'async function exportWord(type)', 'window._exportPPTXReel', 'emetteurRapport(type)'],
   ['Excel', 'async function exportExcel(type)', 'async function exportCSV', 'identiteEnvoiActuelle(type)'],
 ];
 for (const [nom, debut, fin, attendu] of GENERATEURS) {

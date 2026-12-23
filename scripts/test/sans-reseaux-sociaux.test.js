@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const WEB = path.join(__dirname, '..', '..', 'web');
-const HTML = fs.readFileSync(path.join(WEB, 'SentiqS_Web.html'), 'utf8');
+const HTML = (fs.readFileSync(path.join(WEB, 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(WEB, 'SentiqS_Web.html'), 'utf8'));
 
 test('plus de pastille ni de filtre « Réseaux sociaux » dans le Flux', () => {
   assert.doesNotMatch(HTML, /chip-social/);

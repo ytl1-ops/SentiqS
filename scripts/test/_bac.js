@@ -12,7 +12,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const CHEMIN_HTML = path.join(__dirname, '../../web/SentiqS_Web.html');
-const HTML = fs.readFileSync(CHEMIN_HTML, 'utf8');
+// Moteurs d'export chargés à la demande (23/12/2026) : lus avec la page.
+const HTML = fs.readFileSync(path.join(__dirname, '../../web/js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(CHEMIN_HTML, 'utf8');
 const noyau = require('../../web/js/noyau.js');
 
 // tranche(debut, fin) : le texte du fichier de production entre deux

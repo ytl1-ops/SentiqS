@@ -121,7 +121,7 @@ test('Envoi : fait périmé, essai échu, jeton mort', async () => {
 });
 
 test('Page et service worker branchés', () => {
-  const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  const html = (fs.readFileSync(path.join(__dirname, '../../web/js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8'));
   const sw = fs.readFileSync(path.join(__dirname, '../../web/sw-notifications.js'), 'utf8');
   const collecte = fs.readFileSync(path.join(__dirname, '../collecte-planifiee.js'), 'utf8');
   assert.match(html, /function alertesPourPush\(\)/);

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
-const html = fs.readFileSync(require('path').join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+const html = (fs.readFileSync(require('path').join(__dirname, '../../web/js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(require('path').join(__dirname, '../../web/SentiqS_Web.html'), 'utf8'));
 const i = html.indexOf('REFONTE LOT 4');
 const bloc = i < 0 ? '' : html.slice(i, html.indexOf('REFONTE LOT 2', i));
 

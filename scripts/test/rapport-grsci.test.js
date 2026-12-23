@@ -147,7 +147,7 @@ test("le rapport est retrouvable : index lu par l'appli, sans copie « dernier �
   const apres = g.reconstruireIndex(dir);
   assert.deepStrictEqual(apres[0].formats, ['pptx', 'pdf'], 'le PDF ajouté après coup est vu par l\u2019index');
   assert.strictEqual(apres[0].genere, idx[0].genere, 'la date de génération déjà écrite est conservée');
-  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+  const html = (fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8'));
   assert.ok(/id="rpAutoListe"/.test(html) && /fetch\('rapports\/mensuel\/index\.json'/.test(html));
   assert.ok(/function updateDLCounts\(\)\{\s*chargerRapportsAuto\(\)/.test(html));
 });
@@ -239,7 +239,7 @@ test('aucune mention du groupe GRSCI n\u2019atteint le lecteur', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mensuel-'));
   await w.ecrireWord(dir, docx, { jour: '2026-10-25', ci, regionaux: reg });
   assert.doesNotMatch(textes.join('\n'), interdit);
-  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+  const html = (fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8'));
   const debut = html.indexOf('function chargerRapportsAuto');
   assert.ok(debut > 0);
   assert.doesNotMatch(html.slice(debut, html.indexOf('\n}', debut)), /GRSCI/);
@@ -297,7 +297,7 @@ test('le modèle s’appelle « Présentation 1 », sans le sigle nulle part', (
   }
   assert.ok(!fs.existsSync(path.join(__dirname, '..', 'assets', 'grsci')), 'ancien dossier d’images');
   assert.match(String(p.title), /^Présentation 1 — /);
-  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+  const html = (fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8'));
   const debut = html.indexOf('function chargerRapportsAuto');
   const fn = html.slice(debut, html.indexOf('\n}', debut));
   assert.match(fn, /'Présentation 1 · '/);

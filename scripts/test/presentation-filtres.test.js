@@ -112,7 +112,7 @@ test('les images du modèle servies au navigateur sont celles du job', () => {
 });
 
 test('la page compose avec ces modules, chargés à l’ouverture du module Rapports seulement', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+  const html = (fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8'));
   assert.match(html, /id="rpP1"/);
   assert.doesNotMatch(html, /<script[^>]+src="js\/presentation-(1|perimetre)\.js"/, 'pas de chargement au démarrage');
   assert.match(html, /chargerScriptLocal\('js\/presentation-1\.js'/);

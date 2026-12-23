@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const HTML = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+const HTML = (fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8'));
 const bloc = HTML.slice(HTML.indexOf("// ═══ BANDES D'OUTILS RÉTRACTABLES"), HTML.indexOf('// initMobileCollapsibles() : les blocs'));
 
 test('chaque module à bande d\'outils a son entrée, le même bouton partout', () => {

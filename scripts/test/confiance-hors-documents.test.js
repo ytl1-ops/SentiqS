@@ -12,7 +12,7 @@ const bulletin = require('../lib/bulletin.js');
 const message = require('../../web/js/bulletin-message.js');
 
 const RACINE = path.join(__dirname, '..', '..');
-const page = fs.readFileSync(path.join(RACINE, 'web', 'SentiqS_Web.html'), 'utf8');
+const page = (fs.readFileSync(path.join(RACINE, 'web', 'js/exports-documents.js'), 'utf8') + '\n' + fs.readFileSync(path.join(RACINE, 'web', 'SentiqS_Web.html'), 'utf8'));
 
 const d = {
   cy: 'CI', nom: 'Côte d\'Ivoire', niveau: 'jaune', libelle: 'JAUNE', sous: 'Modéré',
