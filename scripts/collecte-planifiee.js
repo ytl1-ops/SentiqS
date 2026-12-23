@@ -204,7 +204,9 @@ function ecrireResumeActions(md) {
     if (compteFirebase) console.log('Cache partage : Firestore (' + compteFirebase.project_id + ', compte ' + compteFirebase.client_email + ').');
     const ageCachePrecedent = compteFirebase ? await (async () => {
       try {
-        const a = await cacheFirestore.lireCache(compteFirebase, fetch);
+        const jeton = await cacheFirestore.jetonAcces(compteFirebase, fetch);
+        const a = await require('../web/js/cache-firestore.js').lireAnnonce({ projectId: compteFirebase.project_id, apiKey: '' },
+          (url) => fetch(url.replace(/\?key=$/, ''), { headers: { Authorization: 'Bearer ' + jeton } }));
         return a && a.updated_at ? Date.now() - new Date(a.updated_at).getTime() : null;
       } catch (_) { return null; }
     })() : null;
@@ -263,7 +265,8 @@ function ecrireResumeActions(md) {
     if (secretFirebase) {
       try {
         if (!compteFirebase) throw new Error('FIREBASE_SERVICE_ACCOUNT illisible ou d\'un autre projet que la page');
-        const existant = await cacheFirestore.lireCache(compteFirebase, fetch);
+        const copie = require('./lib/copie-cache').copieCache(compteFirebase);
+        const existant = await cacheFirestore.lireCache(compteFirebase, fetch, { copie });
         let fusionnes = await page.evaluate((existants) => {
           if (!Array.isArray(ALL) || !ALL.length) return null;
           return fusionnerCachePartage(existants, ALL);
@@ -341,7 +344,7 @@ function ecrireResumeActions(md) {
         } catch (e) {
           console.warn('::warning::Première vue non notée : ' + ((e && e.message) || e));
         }
-        const pubFs = await cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch);
+        const pubFs = await cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch, { precedent: existant });
         console.log('Cache Firestore publié : ' + pubFs.nbArticles + ' articles, ' + pubFs.parts
           + ' morceau(x), ' + Math.round(pubFs.octets / 1024) + ' Ko (emplacement ' + pubFs.emplacement + ').');
         publicationExterne = { ok: true, nbArticles: pubFs.nbArticles };

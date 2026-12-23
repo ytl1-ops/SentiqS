@@ -85,6 +85,15 @@ jobs:
         run: |
           pip install -r scripts/traducteur-local.requirements.txt
           python3 scripts/traducteur-local.py < /dev/null
+      # Copie chiffrée du cache d'actus du passage précédent
+      # (scripts/lib/copie-cache.js) : évite de le retélécharger en entier.
+      - name: Copie du cache d'actus
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/sentiqs-actus
+          key: sentiqs-actus-${{ github.run_id }}
+          restore-keys: sentiqs-actus-
+
       - name: Traduire les actus du cache partagé
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

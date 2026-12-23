@@ -37,7 +37,8 @@ async function principal() {
   if (!cle) { console.log('GEMINI_API_KEY absente : aucun résumé rédigé, la page garde les extraits.'); return; }
   const compte = cacheFirestore.lireCompte(process.env.FIREBASE_SERVICE_ACCOUNT || '');
   if (!compte) { console.log('FIREBASE_SERVICE_ACCOUNT absent ou illisible.'); return; }
-  const lu = await cacheFirestore.lireCache(compte, fetch);
+  const copie = require('./lib/copie-cache').copieCache(compte);
+  const lu = await cacheFirestore.lireCache(compte, fetch, { copie });
   if (!lu || !lu.articles.length) { console.log('Cache partagé vide.'); return; }
   const liste = aResumer(lu.articles);
   const modele = process.env.GEMINI_MODELE || MODELE_DEFAUT;
@@ -64,10 +65,10 @@ async function principal() {
     return;
   }
   if (!resumes.size) return;
-  const frais = await cacheFirestore.lireCache(compte, fetch);
+  const frais = await cacheFirestore.lireCache(compte, fetch, { copie });
   const cible = frais && frais.articles.length ? frais : lu;
   const n = reporter(cible.articles, resumes);
-  const pub = await cacheFirestore.ecrireCache(compte, cible.articles, fetch, { maintenant: cible.updated_at });
+  const pub = await cacheFirestore.ecrireCache(compte, cible.articles, fetch, { maintenant: cible.updated_at, precedent: cible });
   console.log('Cache réécrit : ' + n + ' résumé(s) posé(s) sur ' + pub.nbArticles + ' articles.');
 }
 

@@ -48,7 +48,7 @@ test('la tête garde tout ce qui fait un niveau, un pays muet ou un pays hors al
 });
 
 test('le job publie la tête après le cache complet, sans bloquer la publication', () => {
-  const i = JOB.indexOf('cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch)');
+  const i = JOB.indexOf('cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch');
   const j = JOB.indexOf('commun.selectionnerTete(fusionnes)');
   assert.ok(i > 0 && j > i, 'la tête doit être écrite après le cache complet');
   assert.match(JOB.slice(j - 400, j + 600), /try \{[\s\S]*catch \(e\)/, 'un échec de la tête ne doit pas faire tomber la publication');
