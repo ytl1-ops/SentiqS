@@ -79,6 +79,34 @@ Après un correctif : `node scripts/reclasser-cumul.js AAAA-MM` (faits déjà
 enregistrés), relire la liste des changements, ajouter le cas signalé à
 `scripts/test/hors-pays.test.js`.
 
+### Confusions récurrentes à contrôler (recherche du 23/12/2026)
+
+« Vu » = cas rencontré dans SentiqS. « À tester » = risque connu, pas encore
+vérifié sur nos données.
+
+| Famille | Confusion | Contrôle | État |
+|---|---|---|---|
+| Pays | Pays du média pris pour le pays du fait | Lieu du fait d'abord, média en dernier recours | Vu |
+| Pays | Plusieurs lieux dans l'article : agence de presse, fait ancien rappelé, endroit d'où parle le journaliste | Titre avant corps ; retirer signature d'agence et rappels | À tester |
+| Pays | Homonymes : Niger (État nigérian), Bénin City, Guinée(s), Congo(s), Soudan(s), Gaza (province du Mozambique) | Capitale, gentilé ou chef de l'État pour confirmer | Vu en partie |
+| Pays | Ville, personne ou institution portant un nom de lieu | Mot entier ; un nom de personne n'est pas un lieu | Vu (« Man ») |
+| Thème | Sens figuré (« frappe fort », « coup », « explosion des prix ») | Liste de locutions, plafond nommé | Vu |
+| Thème | Sport, culture, célébrité, nécrologie | Hors rubrique pays | Vu |
+| Thème | Procès, anniversaire ou bilan d'un fait ancien compté comme nouveau | Date de survenance, pas de publication | À tester |
+| Thème | Exercice, simulation, formation, hypothèse, menace non réalisée | Jamais au niveau d'un fait accompli | À tester |
+| Thème | Tribune, opinion, « Unes des journaux » | Pas une alerte | Vu |
+| Doublon | Même fait sous plusieurs titres, langues ou médias | Une entrée, les sources listées | Vu |
+| Doublon | Plusieurs faits dans un seul article | Ne pas fusionner deux faits distincts | À tester |
+| Source | Reprise d'une même dépêche comptée comme recoupement | « Confirmé » exige deux origines, pas deux sites | À tester |
+| Source | Ancien article remis en circulation | Vérifier la date d'origine | À tester |
+
+Références : géolocalisation d'événements (https://arxiv.org/pdf/1611.04837),
+contexte du média dans GDELT (https://blog.gdeltproject.org/?p=1350),
+doublons et non-événements (https://pmc.ncbi.nlm.nih.gov/articles/PMC9525611).
+
+Traiter un « À tester » : chercher des exemples dans le cache ; corriger
+seulement s'il y en a, avec un test.
+
 ## 4. Regrouper le même fait
 
 - Même règle stricte sur titres d'origine et traduits ; jamais de rapprochement
