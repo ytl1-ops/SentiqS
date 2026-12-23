@@ -59,12 +59,7 @@
       .replace(/\u2029/g, '\\u2029');
   }
 
-  // « ?v=… » : marque de version posée au déploiement (scripts/ecrire-version.js).
-  var RE_SCRIPT_LOCAL = /<script\s+src="(js\/[A-Za-z0-9._-]+\.js)(?:\?v=[A-Za-z0-9]+)?"\s*><\/script>/g;
-  // Scripts que la page charge à la demande (moteurs d'export, 23/12/2026) :
-  // le fichier autonome n'a pas de serveur où les demander, il les embarque
-  // en fin de page, après les fonctions d'attente qu'ils remplacent.
-  var A_LA_DEMANDE = ['js/exports-documents.js'];
+  var RE_SCRIPT_LOCAL = /<script\s+src="(js\/[A-Za-z0-9._-]+\.js)"\s*><\/script>/g;
   function scriptsLocaux(html) {
     var res = [], m;
     RE_SCRIPT_LOCAL.lastIndex = 0;
@@ -118,9 +113,6 @@
       pos = h.index + h[0].length;
     }
     var res = inline(html.slice(0, pos)) + '\n' + tete + inline(html.slice(pos));
-    var fin = A_LA_DEMANDE.filter(function (src) { return typeof scripts[src] === 'string'; })
-      .map(function (src) { return '<script data-src="' + src + '">' + echapperScript(scripts[src]) + '\n</script>'; }).join('\n');
-    if (fin) { var b = res.lastIndexOf('</body>'); res = b >= 0 ? res.slice(0, b) + fin + '\n' + res.slice(b) : res + fin; }
     if (opts.cssIcones) {
       res = res.replace(RE_LIEN_ICONES, function () { return '<style data-src="icones">' + String(opts.cssIcones).replace(/<\/style/gi, '<\\/style') + '</style>'; });
       res = res.replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*?font-src\s)/, '$1data: ');
@@ -256,7 +248,6 @@
       var aLire = scriptsLocaux(html);
       if (aLire.indexOf('js/hors-ligne.js') < 0) aLire.push('js/hors-ligne.js');
       if (html.indexOf(TABLE_EN) >= 0 && aLire.indexOf(TABLE_EN) < 0) aLire.push(TABLE_EN);
-      A_LA_DEMANDE.forEach(function (src) { if (html.indexOf(src) >= 0 && aLire.indexOf(src) < 0) aLire.push(src); });
       var scripts = {};
       var donnees = FICHIERS_DONNEES.map(function (c) {
         return lire(c, true).then(function (j) { instantane.fichiers[c] = j; }, function () { /* absent : la page s'en passe */ });
