@@ -539,7 +539,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .flashinfo-item .tt-date i,.flashinfo-item .tt-heure i{font-size:var(--fs-micro)}
 .flashinfo-sep{color:var(--lg);flex-shrink:0}
 @keyframes flashinfoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.flashinfo-piste:hover .flashinfo-list,.flashinfo-piste:focus-within .flashinfo-list,.flashinfo-piste.fi-arret .flashinfo-list{animation-play-state:paused}
+.flashinfo-piste:hover .flashinfo-list,.flashinfo-piste:focus-within .flashinfo-list,.flashinfo-piste.fi-arret .flashinfo-list{animation-play-state:paused!important}
 /* Rouge gardé (YORO, 19/12/2026) : seuls la vitesse et l'arrêt changent. */
 /* Replie : ne garde qu'une fine bande coloree + le libelle, cliquable pour
    redeplier. Fusionne visuellement avec la barre d'onglets plutot que
@@ -17092,11 +17092,15 @@ async function majFlashInfo(force) {
 
   if (!items.length) {
     piste.innerHTML = '<div class="flashinfo-item" style="color:#6B7280">En attente de collecte des flux en direct</div>';
-    piste.style.animation = 'none';
+    // animationName seul : « animation: none » en ligne remettait aussi
+    // animation-play-state à running et annulait pour toujours l'arrêt au
+    // survol et au doigt (YORO, 23/12/2026 : « ne s'arrêtent pas »).
+    piste.style.animationName = 'none';
     piste.dataset.empty = '1';
     return; // ne compte pas comme une generation aboutie : retente au prochain appel
   }
   delete piste.dataset.empty;
+  piste.style.removeProperty('animation-play-state');
   FLASH_INFO_LAST_GEN = Date.now();
 
   const cc = cy => (CYS.find(x => x.code === cy) || {flag:'🌐', name:'International'});
