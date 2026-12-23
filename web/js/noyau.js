@@ -656,6 +656,73 @@ function articlesSontDoublonsLus(a, b) {
   return false;
 }
 
+// ── Le même fait sous deux pays (23/12/2026) ────────────────────
+// YORO : « actu redondantes … dans le flux ». Cache partagé du 23/12 à 8 h 28
+// (5 368 actus) : aucun doublon dans un même pays, mais la recommandation de
+// Catherine Pollard à l'ONU y figurait sous une vingtaine de pays, chaque
+// média la rattachant au sien. Le repli du Flux (dedupliquerArticles) reste
+// pays par pays : replier entre pays retirerait le fait de la vue d'un pays
+// et toucherait son niveau. On ne fait que REPÉRER ces répétitions, pour que
+// la vue « tous pays » n'en montre qu'une (marquerDoublonsEntrePays, page).
+// Règle plus stricte que dans un pays, faute de la garde du pays commun :
+// titre identique (vingt caractères et quatre mots porteurs de sens au
+// moins), ou cinq mots porteurs de sens communs couvrant la moitié du titre
+// le plus court, sans bilans chiffrés différents, ET un même nom propre
+// (Pollard, Maradona, OMVS…). Sans la garde du nom propre, « Le Maroc émet une
+// alerte orange pour les vents forts » et « Le sud du Mozambique sous alerte
+// rouge pour de fortes pluies et des vents » passaient. Un titre écrit en
+// capitales n'a pas de nom propre lisible : il lui faut six mots communs.
+// Mesure, cas relus : 23/12, 89 paires, 1 fausse ; 19/12, 61 paires, 3 à 4
+// discutables.
+const ENTRE_PAYS_MIN_MOTS = 5;
+const ENTRE_PAYS_RATIO = 0.5;
+const ENTRE_PAYS_MIN_MOTS_SANS_NOM = 6;
+function nomsPropresDuTitre(t) {
+  const s = String(t || '');
+  const maj = s.replace(/[^A-ZÀ-Ý]/g, '').length, min = s.replace(/[^a-zà-ÿ]/g, '').length;
+  if (maj > min) return null; // titre en capitales : rien de lisible
+  const out = new Set();
+  const mots = s.split(/\s+/);
+  mots.forEach((w, i) => {
+    const prec = i ? mots[i - 1] : '';
+    if (i === 0 || /[:.!?]$/.test(prec) || /^[–—|\-]$/.test(prec)) return; // début de phrase
+    const m = w.match(/^[«“"(]?([A-ZÀ-Ý][\p{L}'’-]{2,})/u);
+    if (!m) return;
+    const k = titreNormalise(m[1].replace(/['’].*$/, ''));
+    if (k.length >= 3) out.add(k);
+  });
+  return out;
+}
+function memeFaitTitresEntrePays(x, y) {
+  const mA = motsSignificatifs(x), mB = motsSignificatifs(y);
+  const nA0 = titreNormalise(x);
+  if (nA0.length >= TITRE_LU_MIN_CARACTERES && mA.length >= 4 && nA0 === titreNormalise(y)) return true;
+  if (mA.length < ENTRE_PAYS_MIN_MOTS || mB.length < ENTRE_PAYS_MIN_MOTS) return false;
+  const setB = new Set(mB);
+  const k = new Set(mA.filter(m => setB.has(m))).size;
+  if (k < ENTRE_PAYS_MIN_MOTS || k / Math.min(mA.length, mB.length) < ENTRE_PAYS_RATIO) return false;
+  const nA = nombresDuTitre(x), nB = nombresDuTitre(y);
+  if (nA.size && nB.size && ![...nA].some(n => nB.has(n))) return false;
+  const pA = nomsPropresDuTitre(x), pB = nomsPropresDuTitre(y);
+  if (pA && pB) return [...pA].some(p => pB.has(p));
+  return k >= ENTRE_PAYS_MIN_MOTS_SANS_NOM;
+}
+// Les titres à comparer : l'original et ses traductions qui tiennent debout.
+function titresComparables(a) {
+  const out = [a && a.title || ''];
+  const tr = a && a.tr && typeof a.tr === 'object' ? a.tr : null;
+  for (const l of ['fr', 'en']) {
+    const t = tr && tr[l] && tr[l].t;
+    if (titreLuUtilisable(t) && !out.includes(t)) out.push(t);
+  }
+  return out;
+}
+function memeFaitEntrePays(a, b) {
+  const va = titresComparables(a), vb = titresComparables(b);
+  for (const x of va) for (const y of vb) if (memeFaitTitresEntrePays(x, y)) return true;
+  return false;
+}
+
 // memeFaitParRacines(a, b) : deux médias qui écrivent le même fait avec des
 // mots accordés ou conjugués autrement. Audit des rendus du 09/12/2026 :
 // « JNIM attaque l'armée… Ségou » / « des jihadistes du JNIM attaquent
@@ -2008,6 +2075,7 @@ const API = {
   normaliserAccents, neutraliserSensMarchand, aSensMarchand, SENS_MARCHAND_RE, TERMES_AMBIGUS_MASQUES, masquerTermesComposes, matchMot,
   MOTS_VIDES_DEDUP, motsSignificatifs, titreNormalise, articlesSontDoublons, memeFaitParRacines,
   TITRE_LU_MIN_CARACTERES, TITRE_LU_MIN_MOTS, titreLuUtilisable, titresParLangue, articlesSontDoublonsLus,
+  ENTRE_PAYS_MIN_MOTS, ENTRE_PAYS_RATIO, ENTRE_PAYS_MIN_MOTS_SANS_NOM, nomsPropresDuTitre, memeFaitTitresEntrePays, titresComparables, memeFaitEntrePays,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,
   DOC_DOUBLON_FENETRE_MS, expressionsCitees, memeFaitDocument, dedoublonnerPourDocument,

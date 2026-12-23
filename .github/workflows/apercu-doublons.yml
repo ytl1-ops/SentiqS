@@ -1,0 +1,50 @@
+name: Aperçu doublons entre pays (temporaire)
+
+# Publie web/ de claude/doublons-pays sur le canal Firebase « doublons »
+# (adresse séparée, expire au bout de 7 jours) et range l'adresse sur la
+# branche essai/doublons-donnees. Le site en ligne n'est PAS touché.
+# À retirer à la mise en ligne.
+on:
+  push:
+    branches: [claude/doublons-pays]
+    paths: ['web/**', '.github/workflows/apercu-doublons.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: firebase-hosting
+      cancel-in-progress: false
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Version de la page
+        run: node scripts/ecrire-version.js
+      - name: Publier sur le canal d'aperçu
+        run: |
+          set -euo pipefail
+          umask 077
+          cle="$RUNNER_TEMP/compte-firebase.json"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$cle"
+          node -e "const fs=require('fs');const t=fs.readFileSync(process.argv[1],'utf8').trim();try{JSON.parse(t)}catch(_){fs.writeFileSync(process.argv[1],Buffer.from(t,'base64').toString('utf8'))}" "$cle"
+          trap 'rm -f "$cle"' EXIT
+          export GOOGLE_APPLICATION_CREDENTIALS="$cle"
+          projet=$(node -e "const s=require('fs').readFileSync('web/js/firebase-config.js','utf8');console.log((s.match(/projectId:\s*'([^']+)'/)||[])[1]||'')")
+          npx -y firebase-tools@15.34.0 hosting:channel:deploy doublons \
+            --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json"
+          url=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const x=r.result||{};const v=Object.values(x)[0]||{};console.log(v.url||'')" "$RUNNER_TEMP/apercu.json")
+          echo "$url" > "$RUNNER_TEMP/apercu-url.txt"
+      - name: Range l'adresse
+        run: |
+          set -e
+          d="$RUNNER_TEMP/d"; git clone -q --depth 1 -b essai/doublons-donnees "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$d"
+          cp "$RUNNER_TEMP/apercu-url.txt" "$d/apercu-url.txt"; echo "${{ github.sha }}" > "$d/apercu-sha.txt"
+          cd "$d"; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Adresse de l'aperçu" && git push -q origin HEAD:essai/doublons-donnees

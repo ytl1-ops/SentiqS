@@ -11818,6 +11818,56 @@ function dedupliquerArticles(arts) {
   return aSupprimer.size ? arts.filter(a => !aSupprimer.has(a.id)) : arts;
 }
 
+// marquerDoublonsEntrePays(arts) : repère le même fait rattaché à plusieurs
+// pays (23/12/2026, voir memeFaitEntrePays dans le noyau). Rien n'est retiré :
+// chaque pays garde sa carte, son niveau et ses rapports. La version la plus
+// grave, puis la mieux notée, porte la liste des autres pays (_aussiPays) ;
+// les autres portent l'identifiant de celle-ci (_repliEntrePays), et la vue
+// « tous pays » du Flux ne les montre pas. Appelée par le job avant chaque
+// publication du cache : aucun calcul dans le navigateur des visiteurs.
+// Index de mots : seules les paires qui partagent assez de mots sont
+// comparées (5 368 actus : quelques centaines de paires au lieu de 14 millions).
+function marquerDoublonsEntrePays(arts) {
+  const liste = (arts || []).filter(a => a && a.id && a.cy && a.title);
+  liste.forEach(a => { delete a._repliEntrePays; delete a._aussiPays; });
+  const RANG = { crit: 0, high: 1, mod: 2, ok: 3 };
+  const ordre = liste.slice().sort((x, y) => ((RANG[x.level] ?? 4) - (RANG[y.level] ?? 4)) || ((y.score || 0) - (x.score || 0)));
+  const FENETRE = 36 * 3600 * 1000, MOT_TROP_COURANT = 150;
+  const motsDe = new Map(), index = new Map(), parTitre = new Map();
+  ordre.forEach((a, i) => {
+    const mots = new Set();
+    titresComparables(a).forEach(t => {
+      motsSignificatifs(t).forEach(m => mots.add(m));
+      const n = titreNormalise(t);
+      if (n.length >= 20) (parTitre.get(n) || parTitre.set(n, []).get(n)).push(i);
+    });
+    motsDe.set(i, mots);
+    mots.forEach(m => (index.get(m) || index.set(m, []).get(m)).push(i));
+  });
+  const replie = new Set();
+  ordre.forEach((a, i) => {
+    if (replie.has(i)) return;
+    const compte = new Map();
+    motsDe.get(i).forEach(m => {
+      const l = index.get(m);
+      if (!l || l.length > MOT_TROP_COURANT) return;
+      l.forEach(j => { if (j > i) compte.set(j, (compte.get(j) || 0) + 1); });
+    });
+    titresComparables(a).forEach(t => (parTitre.get(titreNormalise(t)) || []).forEach(j => { if (j > i) compte.set(j, 99); }));
+    compte.forEach((k, j) => {
+      if (k < 4 || replie.has(j)) return;
+      const b = ordre[j];
+      if (b.cy === a.cy || b.primary === a.primary) return;
+      if (Math.abs((a.pubDate || 0) - (b.pubDate || 0)) > FENETRE) return;
+      if (!memeFaitEntrePays(a, b)) return;
+      replie.add(j);
+      b._repliEntrePays = a.id;
+      a._aussiPays = [...new Set([...(a._aussiPays || []), b.cy])];
+    });
+  });
+  return replie.size;
+}
+
 function attachConfidenceScores() {
   if (typeof ALL === 'undefined' || !ALL.length) return;
   ALL.forEach(a => {
@@ -16354,6 +16404,11 @@ function getFiltered() {
   if (_masques && (_masques.faits.length || _masques.sources.length)) a = a.filter(x => !estMasquePourCompte(x, _masques));
   if (!sansMasqueLangue) _nbMasquesCompte = _n0 - a.length;
   if(fCy!=='all') a=a.filter(x=>x.cy===fCy);
+  // Vue « tous pays » (23/12/2026) : le même fait rattaché à plusieurs pays
+  // n'y paraît qu'une fois, sous sa version la plus grave (marquée par le job,
+  // voir marquerDoublonsEntrePays). Une version n'est cachée que si celle qui
+  // la porte est elle-même dans la liste affichée ; chaque pays garde la sienne.
+  if(fCy==='all' && fGeo==='all'){ const _vis=new Set(a.map(x=>x.id)); a=a.filter(x=>!x._repliEntrePays || !_vis.has(x._repliEntrePays)); }
   if(fGeo!=='all') a=a.filter(x=>x.cy===fGeo);
   if(fSc!=='all') a=a.filter(x=>x.sc===fSc);
   if(fPastille) a=a.filter(correspondPastille);
@@ -18228,6 +18283,10 @@ async function renderFeed() {
             : '')+
           '<span class="survtime'+(surv.ancien?' ancien':'')+'"><i class="ti ti-history"></i>'+surv.texte+'</span>'+
           survSuf+
+          // Le même fait sous d'autres pays (23/12/2026), dans la vue « tous pays ».
+          ((typeof fCy==='undefined'||fCy==='all') && Array.isArray(a._aussiPays) && a._aussiPays.length
+            ? '<span class="meta-neutre aussi-pays" title="'+escHtml(a._aussiPays.map(cy=>paysR(cy).name).join(', '))+'">'+(LANG==='en'?'Also under ':'Aussi sous ')+a._aussiPays.length+(LANG==='en'?(a._aussiPays.length>1?' countries':' country'):(' pays'))+'</span>'
+            : '')+
           // Bouton affiche uniquement quand la langue detectee de l'actu differe
           // de la langue active (LANG) — inutile sur une actu deja dans la bonne
           // langue, ou trFetch/retraduireActu n'auraient de toute facon aucun effet.
@@ -23052,6 +23111,8 @@ function fusionnerCachePartage(existants, articles) {
   // sert, pas avec celle d'il y a douze heures.
   if (typeof rehydrateArticles === 'function') rehydrateArticles(fusionnes);
   if (typeof dedupliquerArticles === 'function') fusionnes = dedupliquerArticles(fusionnes);
+  // Même fait sous plusieurs pays : repéré pour la vue « tous pays » (23/12/2026).
+  if (typeof marquerDoublonsEntrePays === 'function') marquerDoublonsEntrePays(fusionnes);
   // Règle presse (18/12/2026, js/regle-presse.js) : le cache partagé ne garde
   // qu'un très court extrait, y compris pour les articles publiés avant.
   fusionnes.forEach((a) => { if (a && typeof a.analysis === 'string' && a.analysis.length > EXTRAIT_MAX_CARACTERES) a.analysis = extraitLoyal(a.analysis); });
