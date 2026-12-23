@@ -1209,7 +1209,7 @@ html.force-mobile .ops-label{display:none}
 .bp-badge{font-size:var(--fs-micro,10px);font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:2px;background:var(--bl);color:var(--b);border:1px solid var(--bb);text-transform:none}
 .bp-badge-lock{background:var(--al);color:var(--a);border-color:var(--ab)}
 .bp-aide{font-size:var(--fs-xs);color:var(--lg);line-height:1.6;margin:0 0 10px}
-.bp-reconnu{font-size:var(--fs-xs);line-height:1.55;color:var(--t2);border-left:3px solid var(--g);padding:6px 10px;margin:2px 0 4px;border-radius:4px}.bp-reconnu:empty{display:none}.bp-reconnu ol{margin:4px 0 0;padding-left:18px}.bp-reconnu a{word-break:break-all}
+.bp-reconnu{font-size:var(--fs-xs);line-height:1.55;color:var(--t2);border-left:3px solid var(--g);padding:6px 10px;margin:2px 0 4px;border-radius:4px}.bp-reconnu:empty{display:none}.bp-reconnu ol{margin:4px 0 0;padding-left:18px}.bp-reconnu a{word-break:break-all;text-decoration:underline;color:var(--t)}
 .bp-reconnu.bp-inconnu{border-left-color:var(--bd)}
 .bp-alerte{font-size:var(--fs-sm);color:var(--t);background:var(--al);border:1px solid var(--ab);border-radius:6px;padding:8px 10px;margin:6px 0}
 .bp-canaux{list-style:none;margin:0 0 12px;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:var(--fs-xs);color:var(--t2);display:grid;gap:3px}
@@ -4153,12 +4153,12 @@ function bpComptesHtml() {
     + '<div class="bp-champ"><label for="bpSmtpNom">' + bpT('Nom affiché', 'Display name') + '</label><input type="text" id="bpSmtpNom" maxlength="60" placeholder="' + bpT('Cellule Sûreté', 'Security Unit') + '"></div>'
     + '</div>'
     + '<div class="bp-reconnu" id="bpSmtpReconnu" role="status"></div>'
-    + '<div class="bp-champ"><label for="bpSmtpMdp" id="bpSmtpMdpLib">' + bpT('Mot de passe (ou mot de passe d\'application)', 'Password (or app password)') + '</label><input type="password" id="bpSmtpMdp" autocomplete="new-password"></div>'
+    + '<div class="bp-champ" style="margin-top:6px;max-width:520px"><label for="bpSmtpMdp" id="bpSmtpMdpLib">' + bpT('Mot de passe (ou mot de passe d\'application)', 'Password (or app password)') + '</label><input type="password" id="bpSmtpMdp" autocomplete="new-password"></div>'
     + '<details class="bp-guide" id="bpSmtpAvance"><summary>' + bpT('Réglages techniques (remplis seuls pour Gmail, Outlook et Yahoo)', 'Technical settings (filled in for Gmail, Outlook and Yahoo)') + '</summary>'
     + '<div class="bp-grille2" style="margin-top:6px">'
     + '<div class="bp-champ"><label for="bpSmtpHote">' + bpT('Serveur d\'envoi (SMTP)', 'Sending server (SMTP)') + '</label><input type="text" id="bpSmtpHote" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="smtp.exemple.com"></div>'
     + '<div class="bp-champ"><label for="bpSmtpPort">Port</label><select id="bpSmtpPort"><option value="465">465 (TLS)</option><option value="587">587 (STARTTLS)</option></select></div>'
-    + '<div class="bp-champ"><label for="bpSmtpUtil">' + bpT('Identifiant (souvent votre adresse)', 'Username (usually your address)') + '</label><input type="text" id="bpSmtpUtil" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'
+    + '<div class="bp-champ"><label for="bpSmtpUtil">' + bpT('Identifiant (souvent votre adresse)', 'Username (usually your address)') + '</label><input type="text" id="bpSmtpUtil" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="this.dataset.auto=\'\'"></div>'
     + '</div></details>'
     + '<div class="bp-actions"><button type="button" class="btn-action btn-rest" onclick="bpEnregistrerCompte(\'smtp\')"><i class="ti ti-lock" aria-hidden="true"></i> ' + bpT('Chiffrer et enregistrer', 'Encrypt and save') + '</button>'
     + '<button type="button" class="btn-action" onclick="bpEssaiCompte(\'smtp\')">' + bpT('M\'envoyer un e-mail d\'essai', 'Send me a test e-mail') + '</button>'
@@ -4229,7 +4229,7 @@ function bpSmtpPreremplir() {
   if (!exp || !hote || !port || !util) return;
   const f = IdentifiantsEnvoi.fournisseurSmtp(exp.value);
   if (f) {
-    hote.value = f.hote; port.value = String(f.port); util.value = f.utilisateur;
+    hote.value = f.hote; port.value = String(f.port); util.value = f.utilisateur; util.dataset.auto = '1';
     hote.dataset.auto = '1';
     if (aide) { aide.classList.remove('bp-inconnu'); aide.innerHTML = bpSmtpAideHtml(f); }
     if (lib) lib.textContent = f.id === 'gmail' ? bpT('Mot de passe d\'application Gmail (16 lettres)', 'Gmail app password (16 letters)')
@@ -4246,7 +4246,7 @@ function bpSmtpPreremplir() {
       aide.classList.add('bp-inconnu');
       aide.innerHTML = bpT('Adresse d\'entreprise ou autre messagerie : demandez à votre service informatique le serveur d\'envoi (SMTP), le port et l\'identifiant, puis saisissez-les dans « Réglages techniques ».', 'Company or other mail address: ask your IT team for the sending server (SMTP), the port and the username, then enter them under “Technical settings”.');
       if (avance) avance.open = true;
-      if (!util.value) util.value = v;
+      if (!util.value || util.dataset.auto === '1') { util.value = v; util.dataset.auto = '1'; }
     } else aide.innerHTML = '';
   }
 }
