@@ -69,6 +69,46 @@
     return e;
   }
 
+  // Messageries grand public : réglages d'envoi connus, remplis dès que
+  // l'utilisateur tape son adresse (23/12/2026, demande de YORO). Le mot de
+  // passe reste à saisir ; Gmail et Yahoo exigent un mot de passe
+  // d'application. Autres domaines : null, l'utilisateur remplit lui-même.
+  var TLD = '(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})';
+  var FOURNISSEURS_SMTP = [
+    { id: 'gmail', nom: 'Gmail', re: /^(gmail|googlemail)\.com$/, hote: 'smtp.gmail.com', port: 465, motDePasseAppli: true,
+      lien: 'https://myaccount.google.com/apppasswords' },
+    { id: 'outlook', nom: 'Outlook / Hotmail', re: new RegExp('^((outlook|hotmail|live)\\.' + TLD + '|msn\\.com)$'), hote: 'smtp-mail.outlook.com', port: 587, motDePasseAppli: false,
+      lien: 'https://account.microsoft.com/security' },
+    { id: 'yahoo', nom: 'Yahoo', re: new RegExp('^(yahoo\\.' + TLD + '|ymail\\.com|rocketmail\\.com)$'), hote: 'smtp.mail.yahoo.com', port: 465, motDePasseAppli: true,
+      lien: 'https://login.yahoo.com/account/security' }
+  ];
+  /** Réglages connus pour une adresse (Gmail, Outlook/Hotmail/Live, Yahoo), sinon null. */
+  function fournisseurSmtp(adresse) {
+    var a = String(adresse || '').trim().toLowerCase();
+    var i = a.lastIndexOf('@');
+    if (i < 1) return null;
+    var dom = a.slice(i + 1);
+    for (var k = 0; k < FOURNISSEURS_SMTP.length; k++) {
+      var f = FOURNISSEURS_SMTP[k];
+      if (f.re.test(dom)) return { id: f.id, nom: f.nom, hote: f.hote, port: f.port, utilisateur: a, motDePasseAppli: f.motDePasseAppli, lien: f.lien };
+    }
+    return null;
+  }
+  /** Mot de passe d'application collé avec ses espaces (« abcd efgh ijkl mnop ») : on les retire. */
+  function nettoyerMotDePasseAppli(m) {
+    var s = String(m || '');
+    var sans = s.replace(/\s+/g, '');
+    return (/\s/.test(s.trim()) && /^[A-Za-z]{16}$/.test(sans)) ? sans : s;
+  }
+  /** Erreur d'essai SMTP rendue par le job -> cause simple ('microsoft_bloque', 'auth', 'serveur') ou null. */
+  function causeErreurSmtp(msg) {
+    var t = String(msg || '');
+    if (/SmtpClientAuthentication is disabled|basic authentication is disabled/i.test(t)) return 'microsoft_bloque';
+    if (/\b(530|534|535)\b|authenticat|AUTH/i.test(t)) return 'auth';
+    if (/ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|timeout|délai/i.test(t)) return 'serveur';
+    return null;
+  }
+
   function b64(buf) {
     var o = new Uint8Array(buf), s = '';
     for (var i = 0; i < o.length; i++) s += String.fromCharCode(o[i]);
@@ -109,8 +149,9 @@
   function masquer(t) { var s = String(t || ''); return s.length > 4 ? '•••' + s.slice(-4) : '•••'; }
 
   var API = { RE_JETON: RE_JETON, RE_NUMERO_ID: RE_NUMERO_ID, RE_MODELE: RE_MODELE, RE_LANGUE: RE_LANGUE, RE_HOTE: RE_HOTE,
-    MODELE_ESSAI: MODELE_ESSAI, LANGUE_ESSAI: LANGUE_ESSAI, verifierWhatsapp: verifierWhatsapp, verifierSmtp: verifierSmtp,
-    chiffrer: chiffrer, masquer: masquer };
+    RE_EMAIL: RE_EMAIL, MODELE_ESSAI: MODELE_ESSAI, LANGUE_ESSAI: LANGUE_ESSAI, verifierWhatsapp: verifierWhatsapp, verifierSmtp: verifierSmtp,
+    chiffrer: chiffrer, masquer: masquer, FOURNISSEURS_SMTP: FOURNISSEURS_SMTP, fournisseurSmtp: fournisseurSmtp,
+    nettoyerMotDePasseAppli: nettoyerMotDePasseAppli, causeErreurSmtp: causeErreurSmtp };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else global.IdentifiantsEnvoi = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
