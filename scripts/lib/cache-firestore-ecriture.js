@@ -103,9 +103,41 @@ async function lireCache(compte, fetchFn, options) {
   const enveloppe = (url, entetes) => lire(url);
   const annonce = await commun.lireAnnonce(cfg, enveloppe);
   if (!annonce) return null;
-  const b64 = await commun.lireMorceaux(cfg, enveloppe, annonce);
-  const articles = await commun.decoder(b64);
-  return { articles: Array.isArray(articles) ? articles : [], updated_at: annonce.updated_at, annonce };
+  // `copie` (scripts/lib/copie-cache.js) : la version gardée du passage
+  // précédent évite de retélécharger 3,3 Mo quand elle suffit.
+  const copie = o.copie || null;
+  const c = await commun.contenu(cfg, enveloppe, annonce, copie ? copie.lire() : null);
+  if (copie && c.mode !== 'copie') {
+    copie.garder({ updated_at: annonce.updated_at, emplacement: annonce.emplacement, v: annonce.v, donnees: c.donnees });
+  }
+  if (copie) console.log('Cache partagé relu : ' + c.mode + '.');
+  // `donnees` : le contenu tel que publié, avant que l'appelant ne le modifie ;
+  // c'est la base de la différence à la prochaine écriture.
+  return { articles: Array.isArray(c.articles) ? c.articles : [], updated_at: annonce.updated_at, annonce, donnees: c.donnees };
+}
+
+// Différence avec la publication précédente. Rend la liste à annoncer ; vide
+// (lecture complète chez tous) au moindre doute. Ne fait jamais échouer
+// l'écriture du cache.
+async function publierDifference(cfg, fetchFn, jeton, cle, courant, precedent, articles, v) {
+  try {
+    const avant = precedent && precedent.annonce;
+    if (!avant || !courant || !courant.v || courant.v !== avant.v) return [];
+    const diff = commun.difference(await commun.decoder(precedent.donnees), articles);
+    if (!diff) return [];
+    const b64 = encoder(diff);
+    if (b64.length > commun.PARTIE_MAX) return [];
+    const liste = (courant.deltas || []).slice(-(commun.NB_DELTAS - 1));
+    const s = liste.length ? (liste[liste.length - 1].s + 1) % commun.NB_DELTAS : 0;
+    await ecrireDocument(cfg, fetchFn, jeton, commun.idDelta(cle, s),
+      { d: { stringValue: b64 }, de: { stringValue: courant.v }, v: { stringValue: v } });
+    console.log('Différence publiée : ' + diff.m.length + ' actu(s) neuve(s) ou changée(s), ' + diff.r.length
+      + ' retirée(s), ' + Math.round(b64.length / 1024) + ' Ko.');
+    return liste.concat({ de: courant.v, v, s, o: b64.length });
+  } catch (e) {
+    console.warn('::warning::Différence du cache non publiée : ' + ((e && e.message) || e));
+    return [];
+  }
 }
 
 // Publie `articles`. Remplit l'emplacement non annoncé, puis bascule
@@ -120,9 +152,14 @@ async function ecrireCache(compte, articles, fetchFn, options) {
   try {
     const a = await commun.lireAnnonce({ projectId: compte.project_id, apiKey: '', cle }, (url) =>
       fetchFn(url.replace(/\?key=$/, ''), { headers: { Authorization: 'Bearer ' + jeton } }));
-    courant = a && a.emplacement;
+    courant = a;
   } catch (_) { courant = null; }
-  const emplacement = courant === 'a' ? 'b' : 'a';
+  const emplacement = courant && courant.emplacement === 'a' ? 'b' : 'a';
+  const v = Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
+  // Différences pour le seul cache d'actus, et seulement si l'appelant donne la
+  // version qu'il a relue (`precedent`, rendu par lireCache).
+  const deltas = cle === commun.ID_ANNONCE
+    ? await publierDifference(cfg, fetchFn, jeton, cle, courant, o.precedent, articles, v) : [];
   const b64 = encoder(articles);
   const morceaux = commun.decouper(b64);
   for (let n = 0; n < morceaux.length; n++) {
@@ -134,6 +171,9 @@ async function ecrireCache(compte, articles, fetchFn, options) {
     parts: { integerValue: String(morceaux.length) },
     emplacement: { stringValue: emplacement },
     nb: { integerValue: String(articles.length) },
+    v: { stringValue: v },
+    o: { integerValue: String(b64.length) },
+    deltas: { stringValue: JSON.stringify(deltas) },
   });
   return { ok: true, nbArticles: articles.length, parts: morceaux.length, octets: b64.length, emplacement, updated_at: maintenant };
 }

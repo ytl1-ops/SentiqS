@@ -23138,7 +23138,7 @@ const FS_PANNE_PAUSE_MS = 10 * 60 * 1000;
 const COLLECTE_PARTAGEE_DEGRADEE_MAX_MS = 24 * 60 * 60 * 1000;
 async function _lireCacheFirestore() {
   if (!_fournisseurFirebase() || !window.SentiqCacheFirestore) return null;
-  let stockage = null; try { stockage = window.localStorage; } catch (_) {}
+  const stockage = window.SentiqCacheFirestore.stockageNavigateur();
   const cfg = window.SENTIQ_FIREBASE_CONFIG;
   if (Date.now() < _fsPanneJusqua) return window.SentiqCacheFirestore.lireLocal(cfg, stockage);
   try {
@@ -23378,7 +23378,7 @@ async function lireAgendaPartagee() {
   // encore publie : on retombe sur Supabase, comme pour le cache d'actus.
   if (_fournisseurFirebase() && window.SentiqCacheFirestore) {
     try {
-      let stockage = null; try { stockage = window.localStorage; } catch (_) {}
+      const stockage = window.SentiqCacheFirestore.stockageNavigateur();
       const entetes = await _entetesFirestore();
       const r = entetes ? await window.SentiqCacheFirestore.lire(
         Object.assign({}, window.SENTIQ_FIREBASE_CONFIG, { cle: 'agenda' }), { stockage, entetes }) : null;

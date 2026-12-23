@@ -170,6 +170,15 @@ jobs:
           restore-keys: |
             sante-collecte-
 
+      # Copie chiffrée du cache d'actus du passage précédent
+      # (scripts/lib/copie-cache.js) : évite de le retélécharger en entier.
+      - name: Copie du cache d'actus
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/sentiqs-actus
+          key: sentiqs-actus-${{ github.run_id }}
+          restore-keys: sentiqs-actus-
+
       - name: Lancer la collecte planifiée
         # Garde propre a l'etape (20/11/2026). Une etape qui depasse sa garde
         # ECHOUE, elle n'annule pas le job : les etapes suivantes en

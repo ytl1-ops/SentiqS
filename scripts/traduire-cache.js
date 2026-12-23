@@ -136,7 +136,8 @@ function traduireLocalDabord(local) {
 }
 
 async function passageCache(compte, debut, local) {
-  const lu = await cacheFirestore.lireCache(compte, fetch);
+  const copie = require('./lib/copie-cache').copieCache(compte);
+  const lu = await cacheFirestore.lireCache(compte, fetch, { copie });
   if (!lu || !lu.articles.length) { console.log('Cache partagé vide ou illisible : rien à traduire.'); return; }
   const articles = lu.articles;
   const textes = [...new Set(articles.flatMap((a) => [a && a.title, a && a.analysis]).filter((t) => typeof t === 'string' && t))];
@@ -155,14 +156,14 @@ async function passageCache(compte, debut, local) {
   // Une collecte a pu publier pendant ce passage : on relit, et on reporte.
   let cible = articles;
   let date = lu.updated_at;
-  const frais = await cacheFirestore.lireCache(compte, fetch);
+  const frais = await cacheFirestore.lireCache(compte, fetch, { copie });
   if (frais && frais.updated_at !== lu.updated_at) {
     cible = frais.articles;
     date = frais.updated_at;
     const n = reporterTraductions(cible, memoire(articles));
     console.log('Une collecte a publié pendant ce passage : ' + n + ' traduction(s) reportée(s) sur son cache.');
   }
-  const pub = await cacheFirestore.ecrireCache(compte, cible, fetch, { maintenant: date });
+  const pub = await cacheFirestore.ecrireCache(compte, cible, fetch, { maintenant: date, precedent: frais || lu });
   console.log('Cache réécrit avec ses traductions : ' + pub.nbArticles + ' articles, date de publication gardée (' + date + ').');
 }
 
