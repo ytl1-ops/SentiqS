@@ -396,7 +396,9 @@ jobs:
   #
   # Chaque passage relance donc le suivant par workflow_dispatch (exception
   # documentée au garde-fou du GITHUB_TOKEN, déjà utilisée pour Pages), après
-  # avoir attendu que COLLECTE_CADENCE_MIN (30 par défaut) se soient écoulées
+  # avoir attendu que COLLECTE_CADENCE_MIN (15 par défaut depuis le 23/12/2026 ;
+  # 30 avant : une collecte dure 6 à 9 min, puis attendait 23 min à vide, et une
+  # alerte critique en anglais restait masquée jusqu'à 38 min) se soient écoulées
   # depuis son début. Le groupe de concurrence ne garde qu'un passage en
   # attente : si le cron en ajoute un, les deux chaînes se fondent en une. Le
   # cron reste le filet qui relance la chaîne si elle casse.
@@ -450,7 +452,7 @@ jobs:
       - name: Attendre la cadence puis relancer
         env:
           GH_TOKEN: ${{ github.token }}
-          CADENCE_MIN: ${{ vars.COLLECTE_CADENCE_MIN || '30' }}
+          CADENCE_MIN: ${{ vars.COLLECTE_CADENCE_MIN || '15' }}
         run: |
           set -euo pipefail
           debut=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
