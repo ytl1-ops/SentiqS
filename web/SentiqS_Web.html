@@ -1381,6 +1381,8 @@ html.force-mobile .ops-label{display:none}
 .bp-badge{font-size:var(--fs-micro,10px);font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:2px;background:var(--bl);color:var(--b);border:1px solid var(--bb);text-transform:none}
 .bp-badge-lock{background:var(--al);color:var(--a);border-color:var(--ab)}
 .bp-aide{font-size:var(--fs-xs);color:var(--lg);line-height:1.6;margin:0 0 10px}
+.bp-reconnu{font-size:var(--fs-xs);line-height:1.55;color:var(--t2);border-left:3px solid var(--g);padding:6px 10px;margin:2px 0 4px;border-radius:4px}.bp-reconnu:empty{display:none}.bp-reconnu ol{margin:4px 0 0;padding-left:18px}.bp-reconnu a{word-break:break-all}
+.bp-reconnu.bp-inconnu{border-left-color:var(--bd)}
 .bp-alerte{font-size:var(--fs-sm);color:var(--t);background:var(--al);border:1px solid var(--ab);border-radius:6px;padding:8px 10px;margin:6px 0}
 .bp-canaux{list-style:none;margin:0 0 12px;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:var(--fs-xs);color:var(--t2);display:grid;gap:3px}
 .bp-ok{color:var(--g);font-weight:700}.bp-off{color:var(--t2);font-weight:600}
@@ -25056,9 +25058,9 @@ const BP_ERREURS = {
   wa_numero_id: 'L\'identifiant du numéro WhatsApp est une suite de chiffres (Phone number ID, pas le numéro lui-même).',
   wa_modele: 'Nom de modèle invalide : minuscules, chiffres et soulignés, comme dans Meta.',
   wa_langue: 'Langue du modèle invalide.',
-  smtp_hote: 'Serveur SMTP invalide (ex. smtp.gmail.com).', smtp_port: 'Port 465 ou 587 seulement (connexion chiffrée).',
-  smtp_utilisateur: 'Identifiant SMTP manquant.', smtp_mot_de_passe: 'Mot de passe SMTP manquant.',
-  smtp_expediteur: 'Adresse d\'envoi invalide.', smtp_nom: 'Nom affiché trop long (60 caractères au plus).',
+  smtp_hote: 'Serveur d\'envoi manquant ou invalide : ouvrez « Réglages techniques ».', smtp_port: 'Port 465 ou 587 seulement (connexion chiffrée).',
+  smtp_utilisateur: 'Identifiant manquant : ouvrez « Réglages techniques ».', smtp_mot_de_passe: 'Mot de passe manquant.',
+  smtp_expediteur: 'Adresse e-mail invalide.', smtp_nom: 'Nom affiché trop long (60 caractères au plus).',
 };
 const BP_STATUT_DEST = {
   titulaire: 'votre adresse', non_demande: 'demande d\'accord pas encore envoyée', en_attente: 'en attente de son accord',
@@ -25196,7 +25198,7 @@ function bpStatutCompte(type) {
   if (!c) return '<div class="bp-aide">' + bpT('Aucun identifiant enregistré.', 'No credentials saved.') + '</div>';
   const quand = c.testeLe ? ' (' + bpT('essai ', 'test ') + escHtml(bpIlYa(c.testeLe) || '') + ')' : '';
   const lib = c.statut === 'ok' ? '<span class="bp-ok">' + bpT('Fonctionne', 'Working') + '</span>' + quand
-    : (c.statut === 'erreur' ? '<span class="bp-alerte-txt">' + bpT('Erreur : ', 'Error: ') + escHtml(bpMsgJob(c.message)) + '</span>' + quand
+    : (c.statut === 'erreur' ? '<span class="bp-alerte-txt">' + bpT('Erreur : ', 'Error: ') + escHtml((type === 'smtp' && bpCauseSmtpTexte(IdentifiantsEnvoi.causeErreurSmtp(c.message))) || bpMsgJob(c.message)) + '</span>' + quand
       : '<span class="bp-off">' + bpT('Enregistré, pas encore essayé', 'Saved, not tested yet') + '</span>');
   return '<div class="bp-ligne">' + lib + (c.resume ? ' · ' + escHtml(bpMsgJob(c.resume)) : '') + (c.statut === 'ok' && c.message ? ' · ' + escHtml(bpMsgJob(c.message)) : '') + '</div>';
 }
@@ -25204,26 +25206,34 @@ function bpStatutCompte(type) {
 function bpComptesHtml() {
   const lien = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>';
   const smtp = '<details class="bp-compte" id="bpCompteSmtp"><summary>' + bpT('Mon adresse d\'envoi e-mail (facultatif)', 'My sending e-mail address (optional)') + '</summary>'
-    + '<p class="bp-aide">' + bpT('Les bulletins partent de l\'adresse que vous désignez, avec son serveur d\'envoi (SMTP). Sans elle, ils partent du serveur de l\'éditeur s\'il en a configuré un. Les adresses qui REÇOIVENT les bulletins se choisissent dans chaque programmation.', 'Bulletins are sent from the address you set, through its sending server (SMTP). Without it, they go through the publisher\'s server if one is set. The addresses that RECEIVE bulletins are chosen in each schedule.') + '</p>'
+    + '<p class="bp-aide">' + bpT('Les bulletins partent de votre propre adresse e-mail. Tapez-la : pour Gmail, Outlook, Hotmail et Yahoo, SentiqS remplit seul les réglages techniques. Il ne vous reste que le mot de passe. Les adresses qui REÇOIVENT les bulletins se choisissent dans chaque programmation.', 'Bulletins are sent from your own e-mail address. Type it in: for Gmail, Outlook, Hotmail and Yahoo, SentiqS fills in the technical settings for you. Only the password is left to enter. The addresses that RECEIVE bulletins are chosen in each schedule.') + '</p>'
     + bpStatutCompte('smtp')
     + '<div class="bp-grille2">'
-    + '<div class="bp-champ"><label for="bpSmtpExp">' + bpT('Adresse d\'envoi', 'Sending address') + '</label><input type="email" id="bpSmtpExp" autocomplete="email" placeholder="veille@exemple.com"></div>'
-    + '<div class="bp-champ"><label for="bpSmtpNom">' + bpT('Nom affiché', 'Display name') + '</label><input type="text" id="bpSmtpNom" maxlength="60" placeholder="Cellule Sûreté"></div>'
-    + '<div class="bp-champ"><label for="bpSmtpHote">' + bpT('Serveur SMTP', 'SMTP server') + '</label><input type="text" id="bpSmtpHote" autocomplete="off" placeholder="smtp.gmail.com"></div>'
-    + '<div class="bp-champ"><label for="bpSmtpPort">Port</label><select id="bpSmtpPort"><option value="465">465 (TLS)</option><option value="587">587 (STARTTLS)</option></select></div>'
-    + '<div class="bp-champ"><label for="bpSmtpUtil">' + bpT('Identifiant', 'Username') + '</label><input type="text" id="bpSmtpUtil" autocomplete="off"></div>'
-    + '<div class="bp-champ"><label for="bpSmtpMdp">' + bpT('Mot de passe (ou mot de passe d\'application)', 'Password (or app password)') + '</label><input type="password" id="bpSmtpMdp" autocomplete="new-password"></div>'
+    + '<div class="bp-champ"><label for="bpSmtpExp">' + bpT('Votre adresse e-mail', 'Your e-mail address') + '</label><input type="email" id="bpSmtpExp" autocomplete="email" inputmode="email" placeholder="' + bpT('nom@gmail.com', 'name@gmail.com') + '" oninput="bpSmtpPreremplir()" onchange="bpSmtpPreremplir()"></div>'
+    + '<div class="bp-champ"><label for="bpSmtpNom">' + bpT('Nom affiché', 'Display name') + '</label><input type="text" id="bpSmtpNom" maxlength="60" placeholder="' + bpT('Cellule Sûreté', 'Security Unit') + '"></div>'
     + '</div>'
+    + '<div class="bp-reconnu" id="bpSmtpReconnu" role="status"></div>'
+    + '<div class="bp-champ"><label for="bpSmtpMdp" id="bpSmtpMdpLib">' + bpT('Mot de passe (ou mot de passe d\'application)', 'Password (or app password)') + '</label><input type="password" id="bpSmtpMdp" autocomplete="new-password"></div>'
+    + '<details class="bp-guide" id="bpSmtpAvance"><summary>' + bpT('Réglages techniques (remplis seuls pour Gmail, Outlook et Yahoo)', 'Technical settings (filled in for Gmail, Outlook and Yahoo)') + '</summary>'
+    + '<div class="bp-grille2" style="margin-top:6px">'
+    + '<div class="bp-champ"><label for="bpSmtpHote">' + bpT('Serveur d\'envoi (SMTP)', 'Sending server (SMTP)') + '</label><input type="text" id="bpSmtpHote" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="smtp.exemple.com"></div>'
+    + '<div class="bp-champ"><label for="bpSmtpPort">Port</label><select id="bpSmtpPort"><option value="465">465 (TLS)</option><option value="587">587 (STARTTLS)</option></select></div>'
+    + '<div class="bp-champ"><label for="bpSmtpUtil">' + bpT('Identifiant (souvent votre adresse)', 'Username (usually your address)') + '</label><input type="text" id="bpSmtpUtil" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'
+    + '</div></details>'
     + '<div class="bp-actions"><button type="button" class="btn-action btn-rest" onclick="bpEnregistrerCompte(\'smtp\')"><i class="ti ti-lock" aria-hidden="true"></i> ' + bpT('Chiffrer et enregistrer', 'Encrypt and save') + '</button>'
     + '<button type="button" class="btn-action" onclick="bpEssaiCompte(\'smtp\')">' + bpT('M\'envoyer un e-mail d\'essai', 'Send me a test e-mail') + '</button>'
     + '<button type="button" class="btn-action btn-del" onclick="bpSupprimerCompte(\'smtp\')"><i class="ti ti-trash" aria-hidden="true"></i> ' + bpT('Supprimer', 'Delete') + '</button>'
     + '<span class="pmu-msg" id="bpMsgSmtp" role="status"></span></div>'
-    + '<details class="bp-guide"><summary>' + bpT('Guide : quel serveur indiquer ?', 'Guide: which server to enter?') + '</summary><ol>'
+    + '<details class="bp-guide"><summary>' + bpT('Guide : autres messageries (Brevo, messagerie d\'entreprise)', 'Guide: other mail services (Brevo, company mail)') + '</summary><ol>'
     + bpT('<li><b>Gmail</b> : activez la validation en deux étapes, puis créez un mot de passe d\'application (' + lien('https://myaccount.google.com/apppasswords', 'myaccount.google.com/apppasswords') + '). Serveur <code>smtp.gmail.com</code>, port 465, identifiant = votre adresse Gmail, mot de passe = les 16 lettres données par Google. Environ 500 envois par jour.</li>'
+      + '<li><b>Outlook, Hotmail, Live</b> : serveur <code>smtp-mail.outlook.com</code>, port 587, identifiant = votre adresse, mot de passe de votre compte Microsoft (ou mot de passe d\'application si la validation en deux étapes est active). Microsoft bloque l\'envoi depuis des applications sur certains comptes : si l\'essai échoue, prenez une adresse Gmail.</li>'
+      + '<li><b>Yahoo</b> : serveur <code>smtp.mail.yahoo.com</code>, port 465, identifiant = votre adresse, mot de passe d\'application créé dans la page Sécurité du compte Yahoo.</li>'
       + '<li><b>Brevo</b> (gratuit, 300 envois par jour) : créez un compte sur ' + lien('https://www.brevo.com', 'brevo.com') + ', validez votre adresse d\'expédition, puis « SMTP &amp; API » &gt; « Générer une clé SMTP ». Serveur <code>smtp-relay.brevo.com</code>, port 587, identifiant et mot de passe = ceux affichés par Brevo.</li>'
       + '<li><b>Messagerie d\'entreprise</b> (Microsoft 365, OVH, Zimbra…) : demandez à votre service informatique le serveur SMTP, le port (465 ou 587) et un compte autorisé à envoyer. Sur Microsoft 365, l\'administrateur doit parfois activer « SMTP authentifié » pour ce compte.</li>'
       + '<li>Enregistrez, puis « M\'envoyer un e-mail d\'essai » : il arrive dans la boîte d\'envoi elle-même.</li>',
       '<li><b>Gmail</b>: turn on 2-step verification, then create an app password (' + lien('https://myaccount.google.com/apppasswords', 'myaccount.google.com/apppasswords') + '). Server <code>smtp.gmail.com</code>, port 465, username = your Gmail address, password = the 16 letters Google gives you. About 500 sends a day.</li>'
+      + '<li><b>Outlook, Hotmail, Live</b>: server <code>smtp-mail.outlook.com</code>, port 587, username = your address, your Microsoft account password (or an app password if 2-step verification is on). Microsoft blocks sending from apps on some accounts: if the test fails, use a Gmail address.</li>'
+      + '<li><b>Yahoo</b>: server <code>smtp.mail.yahoo.com</code>, port 465, username = your address, an app password created on your Yahoo account Security page.</li>'
       + '<li><b>Brevo</b> (free, 300 sends a day): sign up at ' + lien('https://www.brevo.com', 'brevo.com') + ', verify your sender address, then “SMTP &amp; API” &gt; “Generate an SMTP key”. Server <code>smtp-relay.brevo.com</code>, port 587, username and password = those shown by Brevo.</li>'
       + '<li><b>Company mail</b> (Microsoft 365, OVH, Zimbra…): ask your IT team for the SMTP server, the port (465 or 587) and an account allowed to send. On Microsoft 365 the administrator may need to enable “Authenticated SMTP” for that account.</li>'
       + '<li>Save, then “Send me a test e-mail”: it arrives in the sending mailbox itself.</li>')
@@ -25264,6 +25274,57 @@ function bpComptesHtml() {
   return '<div class="bp-comptes">' + smtp + wa + '</div>';
 }
 
+// Préremplissage des réglages d'envoi (23/12/2026) : Gmail, Outlook/Hotmail,
+// Yahoo reconnus dès la saisie de l'adresse ; aide au mot de passe adaptée.
+function bpSmtpAideHtml(f) {
+  const lien = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>';
+  const court = f.lien.replace(/^https:\/\//, '');
+  if (f.id === 'gmail') return bpT('<b>Adresse Gmail reconnue</b> : réglages techniques remplis. Gmail refuse votre mot de passe habituel, il faut un mot de passe d\'application :<ol><li>Activez la validation en deux étapes de votre compte Google.</li><li>Ouvrez ' + lien(f.lien, court) + ', tapez « SentiqS », puis « Créer ».</li><li>Copiez les 16 lettres affichées dans le champ ci-dessous.</li></ol>',
+    '<b>Gmail address recognised</b>: technical settings filled in. Gmail refuses your usual password, you need an app password:<ol><li>Turn on 2-step verification on your Google account.</li><li>Open ' + lien(f.lien, court) + ', type “SentiqS”, then “Create”.</li><li>Copy the 16 letters shown into the field below.</li></ol>');
+  if (f.id === 'yahoo') return bpT('<b>Adresse Yahoo reconnue</b> : réglages techniques remplis. Yahoo demande un mot de passe d\'application :<ol><li>Ouvrez la page Sécurité de votre compte : ' + lien(f.lien, court) + '.</li><li>« Générer un mot de passe d\'application », tapez « SentiqS ».</li><li>Copiez le mot de passe obtenu dans le champ ci-dessous.</li></ol>',
+    '<b>Yahoo address recognised</b>: technical settings filled in. Yahoo needs an app password:<ol><li>Open your account Security page: ' + lien(f.lien, court) + '.</li><li>“Generate app password”, type “SentiqS”.</li><li>Copy the password into the field below.</li></ol>');
+  return bpT('<b>Adresse Outlook / Hotmail reconnue</b> : réglages techniques remplis. Saisissez le mot de passe de votre compte Microsoft. Si la validation en deux étapes est active, créez un mot de passe d\'application dans ' + lien(f.lien, court) + ' (Options de sécurité avancées). Microsoft bloque l\'envoi depuis des applications sur certains comptes, surtout récents : si l\'e-mail d\'essai échoue, prenez une adresse Gmail.',
+    '<b>Outlook / Hotmail address recognised</b>: technical settings filled in. Enter your Microsoft account password. If 2-step verification is on, create an app password at ' + lien(f.lien, court) + ' (Advanced security options). Microsoft blocks sending from apps on some accounts, especially new ones: if the test e-mail fails, use a Gmail address.');
+}
+function bpSmtpPreremplir() {
+  const el = id => document.getElementById(id);
+  const exp = el('bpSmtpExp'), hote = el('bpSmtpHote'), port = el('bpSmtpPort'), util = el('bpSmtpUtil'), aide = el('bpSmtpReconnu'), lib = el('bpSmtpMdpLib'), avance = el('bpSmtpAvance');
+  if (!exp || !hote || !port || !util) return;
+  const f = IdentifiantsEnvoi.fournisseurSmtp(exp.value);
+  if (f) {
+    hote.value = f.hote; port.value = String(f.port); util.value = f.utilisateur;
+    hote.dataset.auto = '1';
+    if (aide) { aide.classList.remove('bp-inconnu'); aide.innerHTML = bpSmtpAideHtml(f); }
+    if (lib) lib.textContent = f.id === 'gmail' ? bpT('Mot de passe d\'application Gmail (16 lettres)', 'Gmail app password (16 letters)')
+      : (f.id === 'yahoo' ? bpT('Mot de passe d\'application Yahoo', 'Yahoo app password') : bpT('Mot de passe du compte Microsoft', 'Microsoft account password'));
+    if (avance) avance.open = false;
+    return;
+  }
+  // Domaine non reconnu : on efface ce qui avait été rempli seul, l'utilisateur garde ses saisies.
+  if (hote.dataset.auto === '1') { hote.value = ''; util.value = ''; port.value = '465'; delete hote.dataset.auto; }
+  if (lib) lib.textContent = bpT('Mot de passe (ou mot de passe d\'application)', 'Password (or app password)');
+  const v = exp.value.trim();
+  if (aide) {
+    if (IdentifiantsEnvoi.RE_EMAIL.test(v)) {
+      aide.classList.add('bp-inconnu');
+      aide.innerHTML = bpT('Adresse d\'entreprise ou autre messagerie : demandez à votre service informatique le serveur d\'envoi (SMTP), le port et l\'identifiant, puis saisissez-les dans « Réglages techniques ».', 'Company or other mail address: ask your IT team for the sending server (SMTP), the port and the username, then enter them under “Technical settings”.');
+      if (avance) avance.open = true;
+      if (!util.value) util.value = v;
+    } else aide.innerHTML = '';
+  }
+}
+const BP_ERREURS_SMTP_EN = {
+  smtp_hote: 'Sending server missing or invalid: open “Technical settings”.', smtp_port: 'Port 465 or 587 only (encrypted connection).',
+  smtp_utilisateur: 'Username missing: open “Technical settings”.', smtp_mot_de_passe: 'Password missing.',
+  smtp_expediteur: 'Invalid e-mail address.', smtp_nom: 'Display name too long (60 characters at most).',
+};
+function bpCauseSmtpTexte(cause) {
+  if (cause === 'microsoft_bloque') return bpT('Microsoft bloque l\'envoi depuis des applications sur ce compte. Prenez une adresse Gmail ou Yahoo.', 'Microsoft blocks sending from apps on this account. Use a Gmail or Yahoo address.');
+  if (cause === 'auth') return bpT('Adresse ou mot de passe refusé par votre messagerie. Pour Gmail et Yahoo, utilisez un mot de passe d\'application, pas votre mot de passe habituel, puis enregistrez de nouveau.', 'Address or password refused by your mail service. For Gmail and Yahoo, use an app password, not your usual password, then save again.');
+  if (cause === 'serveur') return bpT('Serveur d\'envoi injoignable : vérifiez le serveur et le port dans « Réglages techniques ».', 'Sending server unreachable: check the server and port under “Technical settings”.');
+  return '';
+}
+
 function bpMsgCompte(type) { return type === 'smtp' ? 'bpMsgSmtp' : 'bpMsgWa'; }
 function bpRouvrirCompte(type) { const d = document.getElementById(type === 'smtp' ? 'bpCompteSmtp' : 'bpCompteWa'); if (d) d.open = true; }
 
@@ -25277,6 +25338,9 @@ async function bpEnregistrerCompte(type) {
   let ligne, secret, fautes;
   if (type === 'smtp') {
     const o = { hote: v('bpSmtpHote').toLowerCase(), port: Number(v('bpSmtpPort')), utilisateur: v('bpSmtpUtil'), motDePasse: (document.getElementById('bpSmtpMdp') || {}).value || '', expediteur: v('bpSmtpExp'), nom: v('bpSmtpNom') };
+    const f = IdentifiantsEnvoi.fournisseurSmtp(o.expediteur);
+    if (f) { if (!o.hote) { o.hote = f.hote; o.port = f.port; } if (!o.utilisateur) o.utilisateur = f.utilisateur; if (f.motDePasseAppli) o.motDePasse = IdentifiantsEnvoi.nettoyerMotDePasseAppli(o.motDePasse); }
+    else if (!o.utilisateur) o.utilisateur = o.expediteur;
     fautes = IdentifiantsEnvoi.verifierSmtp(o);
     secret = o.motDePasse;
     ligne = { id: _BP.uid, hote: o.hote, port: o.port, utilisateur: o.utilisateur, expediteur: o.expediteur, nom: o.nom, maj: new Date().toISOString() };
@@ -25286,7 +25350,8 @@ async function bpEnregistrerCompte(type) {
     secret = o.jeton;
     ligne = { id: _BP.uid, numeroId: o.numeroId, modele: o.modele, langue: o.langue, maj: new Date().toISOString() };
   }
-  if (fautes.length) { pmMsg(fautes.map(k => escHtml(BP_ERREURS[k] || k)).join('<br>'), 'err', idMsg); return; }
+  if (fautes.length) { if (type === 'smtp' && fautes.some(k => k === 'smtp_hote' || k === 'smtp_utilisateur')) { const d = document.getElementById('bpSmtpAvance'); if (d) d.open = true; }
+    pmMsg(fautes.map(k => escHtml((LANG === 'en' && BP_ERREURS_SMTP_EN[k]) || BP_ERREURS[k] || k)).join('<br>'), 'err', idMsg); return; }
   try { ligne.chiffre = await IdentifiantsEnvoi.chiffrer(secret, pem); }
   catch (e) { pmMsg(bpT('Chiffrement impossible dans ce navigateur : ', 'Encryption failed in this browser: ') + escHtml(e.message || ''), 'err', idMsg); return; }
   secret = null;
