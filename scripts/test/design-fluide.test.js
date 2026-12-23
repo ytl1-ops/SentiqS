@@ -96,5 +96,6 @@ test('modules : glyphes du résumé à la couleur du niveau, pas de « undefined
   const f = html.slice(a, html.indexOf('\n}\n', a));
   assert.strictEqual((f.match(/glypheCouleur\(/g) || []).length, 2);
   assert.match(html, /function glypheCouleur\(n, col\) \{\n  return glypheNiveau\(n\)\.replace/);
-  assert.match(html, /\(typeof a\.score === 'number' \? '<span class="score-bar"/);
+  // 23/12/2026 : plus aucun score sur la carte, seulement la cotation.
+  assert.doesNotMatch(html, /<span class="score-bar"|'Fiabilité source '/);
 });

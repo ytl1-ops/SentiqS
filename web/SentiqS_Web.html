@@ -3777,6 +3777,7 @@ html.force-mobile #toastContainer{width:auto !important}
    écrites deux fois (écran étroit et html.force-mobile). */
 .flux-liste{display:flex;flex-direction:column}
 .var-niv,.var-cot{display:none}
+#v-flux .art .var-cot{display:inline-flex;font-size:var(--fs-micro);padding:2px 7px;align-items:center}
 html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art{--vact-niv:var(--lg);border-left:4px solid var(--vact-niv)!important;background:linear-gradient(135deg,var(--w),var(--sf))!important}
 html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art[data-level="crit"]{--vact-niv:var(--r)}
 html:is(.actus-editorial,.actus-veille,.actus-grille) #v-flux .art[data-level="high"]{--vact-niv:var(--a)}
@@ -18336,22 +18337,15 @@ async function renderFeed() {
           // Audit des avis (19/12/2026) : « pas pour moi » sans quitter le Flux.
           '<button class="share-trigger pas-pertinent" onclick="event.stopPropagation();masquerFaitPourMoi(\''+a.id+'\')" title="'+(LANG==='en'?'Hide this news item from your Feed (levels unchanged)':'Masquer cette actu de votre Flux (niveaux inchangés)')+'"><i class="ti ti-eye-off"></i>'+(LANG==='en'?'Not relevant':'Pas pertinent')+'</button>'+
           (sourcesVisibles() && a.primary ? '<button class="share-trigger" onclick="event.stopPropagation();masquerSourcePourMoi(\''+a.primary+'\')" title="'+(LANG==='en'?'Hide this source from your Feed':'Masquer cette source de votre Flux')+'"><i class="ti ti-filter"></i>'+(LANG==='en'?'Hide source':'Masquer la source')+'</button>' : '')+
-          (typeof confBadge==='function' ? confBadge(a) : '')+
-          // Barre de couverture : meme donnee que .rtg juste apres (a.score,
-          // memes seuils rc()), visualisee en plus d'etre ecrite en toutes
-          // lettres — rien n'est invente, voir CSS .score-bar.
-          (typeof a.score === 'number' ? '<span class="score-bar" title="Fiabilite '+a.score+'%"><span class="score-bar-fill" style="width:'+a.score+'%;background:var(--'+({rh:'g',rm:'a',rl:'r'}[rc(a.score)])+')"></span></span>'+
-          // Deux pourcentages côte à côte sans nom (captures de YORO, 21/12/2026) :
-          // « Non vérifié · 57 % » est le score de confiance du FAIT, celui-ci
-          // la fiabilité de la SOURCE. Il porte désormais son nom.
-          '<span class="rtg '+rc(a.score)+'" title="'+(LANG==='en'?'Reliability of the source, not of this item':'Fiabilité de la source, pas du fait')+'">'+(LANG==='en'?'Source reliability ':'Fiabilité source ')+a.score+' %</span>' : '')+
-          (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+(a.crosses?.length||1)+(LANG==='en'?' sources':' sources')+'</span>':
-                      '<span class="utg" title="'+(LANG==='en'?'Reported by one source only':'Rapporté par une seule source')+'">'+(LANG==='en'?'Single source':'Source unique')+'</span>')+
+          // 23/12/2026 (YORO) : « Non vérifié 57 % », « Fiabilité source 68 % » et
+          // « Non confirmé » disaient trois fois la même chose. La carte garde la
+          // cotation ; les scores restent dans le détail de l'actu.
+          (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+(a.crosses?.length||1)+(LANG==='en'?' sources':' sources')+'</span>':'')+
           (typeof badgeValidation==='function' ? badgeValidation(a) : '')+
           // Cotation en clair sur la carte (présentations éditoriales : masquée
           // ailleurs, la ligne ci-dessus portait déjà « Recoupé / Source unique »).
           (()=>{ const ct = (typeof cotationArticle==='function') ? cotationActu(a, ps) : null;
-            return ct ? '<span class="var-cot une-cot une-cot-'+ct.cle+'" title="'+(LANG==='en'?'Rating':'Cotation')+'">'+ct.libelle+'</span>' : ''; })()+
+            return ct ? '<span class="var-cot une-cot une-cot-'+ct.cle+'" title="'+(LANG==='en'?'Rating':'Cotation')+'">'+libelleCotationR(ct)+'</span>' : ''; })()+
           // Agent d'impact sûreté (19/12/2026) : une actu économique ou politique
           // qui pèse sur la sûreté du pays le dit, avec son motif.
           (()=>{ const st = (typeof siteConcerne==='function') ? siteConcerne(a, sitesAlerteActuels()) : null;
