@@ -6,6 +6,7 @@
   Voir LICENSE et legal/mentions-legales.html. Empreinte : sqs-128675fcd44a5781
 -->
 <html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="sentiqs-v-exports" content="">
 <script>
 /* Appli Android (Play Store, 18/12/2026). L'appli Android ouvre ce site avec
    ?appli=android. Google Play interdit d'y vendre un abonnement numerique
@@ -32633,10 +32634,11 @@ function chargerExportsDocuments() {
   if (typeof _exportWordReel === 'function') return Promise.resolve(window);
   if (!_exportsDocuments) {
     _exportsDocuments = new Promise((ok, ko) => {
-      const ref = document.querySelector('script[src*="js/noyau.js"]');
-      const v = ((ref && ref.getAttribute('src')) || '').match(/\?v=[A-Za-z0-9]+/);
+      // Empreinte du module posée au déploiement (scripts/ecrire-version.js).
+      const m = document.querySelector('meta[name="sentiqs-v-exports"]');
+      const v = ((m && m.getAttribute('content')) || '').replace(/[^A-Za-z0-9]/g, '');
       const sc = document.createElement('script');
-      sc.src = 'js/exports-documents.js' + (v ? v[0] : '');
+      sc.src = 'js/exports-documents.js' + (v ? '?v=' + v : '');
       sc.onload = () => ok(window);
       sc.onerror = () => { _exportsDocuments = null; ko(new Error(LANG === 'en' ? 'Export module unavailable: check the connection and try again.' : 'Module d\'export indisponible : vérifiez la connexion et réessayez.')); };
       document.head.appendChild(sc);

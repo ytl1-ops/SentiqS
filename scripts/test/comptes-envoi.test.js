@@ -218,3 +218,19 @@ test('Déploiement : scripts locaux versionnés, page tolérante à un module en
   assert.strictEqual(versionnerScripts(h, 'abc123'), '<script src="js/noyau.js?v=abc123"></script><script src="https://cdn.x/y.js"></script><script src="js/a.js?v=1"></script>');
   assert.match(HTML, /typeof IdentifiantsEnvoi\.fournisseurSmtp === 'function'/);
 });
+
+test('scripts marqués de leur contenu : même fichier, même adresse d un déploiement à l autre', () => {
+  const ev = require('../ecrire-version.js');
+  const fs = require('fs'), path = require('path');
+  const web = path.join(__dirname, '../../web');
+  const h = '<script src="js/noyau.js"></script><script src="js/absent-xyz.js"></script>';
+  const a = ev.versionnerScripts(h, (s) => ev.empreinteFichier(web, s));
+  assert.strictEqual(a, ev.versionnerScripts(h, (s) => ev.empreinteFichier(web, s)));
+  assert.match(a, /js\/noyau\.js\?v=[0-9a-f]{10}"/);
+  assert.match(a, /src="js\/absent-xyz\.js"/, 'fichier absent : laissé sans marque');
+  const page = fs.readFileSync(path.join(web, 'SentiqS_Web.html'), 'utf8');
+  assert.match(page.slice(0, 2000), /<meta name="sentiqs-v-exports" content="">/);
+  assert.match(ev.versionnerExports(page, 'abc123def0'), /<meta name="sentiqs-v-exports" content="abc123def0">/);
+  const src = fs.readFileSync(path.join(__dirname, '../ecrire-version.js'), 'utf8');
+  assert.ok(!/GITHUB_SHA \|\| v\.deploye\)/.test(src), 'plus de marque par déploiement');
+});
