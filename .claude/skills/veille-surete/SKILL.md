@@ -114,6 +114,29 @@ seulement s'il y en a, avec un test.
 - Entre pays, on ne replie pas (le fait disparaîtrait de la vue d'un pays).
 - Au repli : garder la version la plus grave, puis la mieux notée.
 
+### Reprises sur plusieurs sources : pas de doublon (23/12/2026)
+
+YORO : pas de doublons d'actu. **Un fait = une entrée par pays**, avec la liste
+des médias, dans chaque endroit qui liste des actus.
+
+| Où | Repli à appliquer |
+|---|---|
+| Flux | `dedupliquerArticles` |
+| Fiche pays, chronologie 30 jours | `dedoublonnerPourDocument` dans `faitsPays30Jours` (direct + historique + cumul) |
+| Documents et partages | `dedoublonnerPourDocument` |
+| Présentation 1 | `regrouper` |
+
+- Tout nouvel écran ou export qui liste des actus passe par un de ces replis
+  avant d'afficher.
+- Comparer le titre d'origine ET le titre traduit.
+- Reprises d'une même dépêche : les médias sont listés, mais cela ne vaut pas
+  recoupement à soi seul (contrôle à tester, voir le tableau ci-dessus).
+- Deux faits distincts restent séparés (lieu, date ou bilan différents) :
+  un fait effacé coûte plus qu'un doublon.
+- Doublon signalé : ajouter les titres exacts à
+  `scripts/test/hors-pays.test.js`, le voir échouer, puis corriger.
+  Exemple : un carambolage à Tambacounda, trois titres, une seule entrée.
+
 ## 5. La fiche d'alerte et la synthèse
 
 - Une fiche dit : quoi, où (ville sûre ou rien), quand (date de l'événement,
