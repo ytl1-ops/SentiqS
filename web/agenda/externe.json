@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-22T11:42:50.193Z",
+ "genere": "2026-12-23T00:15:00.066Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,21 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 259
+   "evenements": 258
   }
  },
  "evenements": [
-  {
-   "id": "ferie-ST-2026-12-21",
-   "date": "2026-12-21",
-   "cy": "ST",
-   "titre": "Dia de São Tomé (São Tomé Day)",
-   "titreEn": "São Tomé Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/ST/2026"
-  },
   {
    "id": "ferie-ZW-2026-12-22",
    "date": "2026-12-22",
