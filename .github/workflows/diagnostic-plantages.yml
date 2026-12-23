@@ -17,7 +17,7 @@ jobs:
           node-version: 22
       - run: npm install --prefix "$RUNNER_TEMP/outils" --no-save --no-package-lock playwright@1 && "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
       - name: Attendre l'aperçu
-        run: sleep 5
+        run: sleep 270
       - env:
-          DIAG_PROFILS: ordinateur
-        run: NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/diagnostic-plantages.js https://sentiqs-235ce.web.app/SentiqS_Web.html
+          DIAG_PROFILS: ordinateur,telephone-faible
+        run: NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/diagnostic-plantages.js https://sentiqs-235ce--synchro-ly3k14iv.web.app/SentiqS_Web.html

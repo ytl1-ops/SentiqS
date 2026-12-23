@@ -17347,13 +17347,22 @@ function ouvrirAccesRapide() {
 //  (rapports/mensuel/faits-AAAA-MM.json), agenda — et le passe au module, qui
 //  compose la réponse. Rien n'est recalculé à côté, rien n'est rédigé.
 // ════════════════════════════════════════════════════════════════════════════
-const _asCumuls = new Map();
+// Un seul téléchargement du cumul du mois pour toute la page (23/12/2026,
+// YORO : « pas fluide pour les débits faibles ») : l'assistant (Panorama des
+// faits) et la Présentation 1 chargeaient chacun le même fichier, ~1 Mo
+// compressé, soit 2 Mo sur les 2,8 Mo de l'ouverture. Un échec n'est pas gardé.
+const _cumulsMois = new Map();
+function chargerCumulMois(cle) {
+  if (!_cumulsMois.has(cle)) {
+    _cumulsMois.set(cle, fetch('rapports/mensuel/faits-' + cle + '.json', { cache: 'no-cache' })
+      .then(async r => ({ statut: r.status, data: r.ok ? await r.json() : null }))
+      .catch(() => ({ statut: 0, data: null }))
+      .then(x => { if (!x.data && x.statut !== 404) _cumulsMois.delete(cle); return x; }));
+  }
+  return _cumulsMois.get(cle);
+}
 async function _asCumulMois(cle) {
-  if (_asCumuls.has(cle)) return _asCumuls.get(cle);
-  const p = fetch('rapports/mensuel/faits-' + cle + '.json', { cache: 'no-cache' })
-    .then(r => (r.ok ? r.json() : null)).catch(() => null);
-  _asCumuls.set(cle, p);
-  return p;
+  return (await chargerCumulMois(cle)).data;
 }
 function _asNomPays(cy) {
   const en = typeof LANG !== 'undefined' && LANG === 'en';
@@ -31554,10 +31563,10 @@ async function p1Ressources(S) {
 }
 async function p1Cumul(mois) {
   if (_p1.cumuls[mois]) return _p1.cumuls[mois];
-  const r = await fetch('rapports/mensuel/faits-' + mois + '.json', { cache: 'no-cache' });
-  if (r.status === 404) return (_p1.cumuls[mois] = null);
-  if (!r.ok) throw new Error('faits du mois ' + mois + ' indisponibles (HTTP ' + r.status + ')');
-  return (_p1.cumuls[mois] = await r.json());
+  const x = await chargerCumulMois(mois);
+  if (x.statut === 404) return (_p1.cumuls[mois] = null);
+  if (!x.data) throw new Error('faits du mois ' + mois + ' indisponibles (HTTP ' + x.statut + ')');
+  return (_p1.cumuls[mois] = x.data);
 }
 // Les faits d'une période qui peut chevaucher deux mois (27/11/2026 : « offrir
 // le choix des périodes ») : les cumuls mensuels concernés, mis bout à bout.
