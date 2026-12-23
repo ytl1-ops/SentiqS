@@ -63,6 +63,7 @@
 <script src="js/noyau.js"></script>
 <script src="js/reperes-surete.js"></script>
 <script src="js/mes-sites.js"></script>
+<script src="js/securite-pays.js"></script>
 <script src="js/alertes-popup.js"></script>
 <script src="js/resume-propre.js"></script>
 <script src="js/veille-active-savoir.js"></script>
@@ -29103,6 +29104,7 @@ async function ouvrirVuePays(cy) {
         <div class="vp-themes">${themesPaysHtml(cy, actusPaysTous)}</div>
         <nav class="vp-sommaire" aria-label="${LANG === 'en' ? 'Sections of the sheet' : 'Sections de la fiche'}">
           <a href="#" onclick="return allerSectionPays('vp-briefing-${cy}')">${LANG === 'en' ? 'Briefing' : 'Briefing'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-urgences-${cy}')">${LANG === 'en' ? 'Emergency' : 'Urgences'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
           ${incidents.length || incidentsAnciens.length || facteurs.length ? `<a href="#" onclick="return allerSectionPays('vp-incidents-${cy}')">${LANG === 'en' ? 'Incidents' : 'Incidents'}</a>` : ''}
           ${zones.length ? `<a href="#" onclick="return allerSectionPays('vp-zones-${cy}')">${LANG === 'en' ? 'Risk areas' : 'Zones à risque'}</a>` : ''}
@@ -29113,6 +29115,7 @@ async function ouvrirVuePays(cy) {
       <div class="vp-grille">
        <div class="vp-col">
         ${section('Briefing exécutif et conformité', 'ti-briefcase', '', htmlBriefing, 'briefing')}
+        ${section(LANG === 'en' ? 'Emergency and contacts' : 'Urgences et contacts', 'ti-phone', '', htmlSecuritePays(cy, pays.name, LANG === 'en'), 'urgences')}
         ${section('Chronologie 30 jours', 'ti-timeline', '', `<div id="chrono30-${cy}" class="c30"><p class="c30-vide">Chargement de la chronologie…</p></div>`, 'chrono')}
         ${section('Incidents et alertes sûreté', 'ti-shield-exclamation', incidents.length, htmlIncidents + htmlFacteurs, 'incidents')}
         ${section('Zones à risque cartographiées', 'ti-map-2', zones.length, htmlZones, 'zones')}
