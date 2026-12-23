@@ -54,12 +54,88 @@ de YORO.
 - Lieu : un nom de ville dans un autre mot (« Man » dans Sanhouman) n'est pas
   un lieu ; un village rattaché au bon pays (Heiban → Soudan).
 
+### Rubrique d'un pays : le fait doit concerner ce pays (23/12/2026)
+
+YORO : interdit d'y mettre une actu qui ne le concerne pas (cas réel : la mort
+de Clint Eastwood en « critique, sécurité » en Mauritanie et au Sénégal).
+
+Avant qu'un fait entre dans une rubrique pays, trois questions :
+
+1. **Est-ce un fait de sûreté ?** « Mort » ne suffit pas. Nécrologie, célébrité,
+   cinéma, sport (« Lutte : … »), décès à 80 ans et plus sans violence
+   (`plafond = 'deces-age'`) : jamais une alerte.
+2. **Se passe-t-il dans ce pays ?** Le pays du média n'est pas le pays du fait.
+   Sujet manifestement étranger (lieu, personne, institution hors d'Afrique) et
+   aucun pays africain dans le titre : hors rubrique.
+3. **Est-il déjà là ?** Un fait = une entrée dans la fiche pays
+   (`dedoublonnerPourDocument` dans `faitsPays30Jours`), quel que soit le nombre
+   de médias ou de versions (direct, historique, cumul).
+
+Limite connue : une actu qui ne nomme aucun pays reste rattachée à celui du
+média (la plupart des faits divers locaux sont écrits ainsi). Ne pas tout
+exclure ; ajouter le signal étranger manquant.
+
+Après un correctif : `node scripts/reclasser-cumul.js AAAA-MM` (faits déjà
+enregistrés), relire la liste des changements, ajouter le cas signalé à
+`scripts/test/hors-pays.test.js`.
+
+### Confusions récurrentes à contrôler (recherche du 23/12/2026)
+
+« Vu » = cas rencontré dans SentiqS. « À tester » = risque connu, pas encore
+vérifié sur nos données.
+
+| Famille | Confusion | Contrôle | État |
+|---|---|---|---|
+| Pays | Pays du média pris pour le pays du fait | Lieu du fait d'abord, média en dernier recours | Vu |
+| Pays | Plusieurs lieux dans l'article : agence de presse, fait ancien rappelé, endroit d'où parle le journaliste | Titre avant corps ; retirer signature d'agence et rappels | À tester |
+| Pays | Homonymes : Niger (État nigérian), Bénin City, Guinée(s), Congo(s), Soudan(s), Gaza (province du Mozambique) | Capitale, gentilé ou chef de l'État pour confirmer | Vu en partie |
+| Pays | Ville, personne ou institution portant un nom de lieu | Mot entier ; un nom de personne n'est pas un lieu | Vu (« Man ») |
+| Thème | Sens figuré (« frappe fort », « coup », « explosion des prix ») | Liste de locutions, plafond nommé | Vu |
+| Thème | Sport, culture, célébrité, nécrologie | Hors rubrique pays | Vu |
+| Thème | Procès, anniversaire ou bilan d'un fait ancien compté comme nouveau | Date de survenance, pas de publication | À tester |
+| Thème | Exercice, simulation, formation, hypothèse, menace non réalisée | Jamais au niveau d'un fait accompli | À tester |
+| Thème | Tribune, opinion, « Unes des journaux » | Pas une alerte | Vu |
+| Doublon | Même fait sous plusieurs titres, langues ou médias | Une entrée, les sources listées | Vu |
+| Doublon | Plusieurs faits dans un seul article | Ne pas fusionner deux faits distincts | À tester |
+| Source | Reprise d'une même dépêche comptée comme recoupement | « Confirmé » exige deux origines, pas deux sites | À tester |
+| Source | Ancien article remis en circulation | Vérifier la date d'origine | À tester |
+
+Références : géolocalisation d'événements (https://arxiv.org/pdf/1611.04837),
+contexte du média dans GDELT (https://blog.gdeltproject.org/?p=1350),
+doublons et non-événements (https://pmc.ncbi.nlm.nih.gov/articles/PMC9525611).
+
+Traiter un « À tester » : chercher des exemples dans le cache ; corriger
+seulement s'il y en a, avec un test.
+
 ## 4. Regrouper le même fait
 
 - Même règle stricte sur titres d'origine et traduits ; jamais de rapprochement
   « voisin » (90 % de justes, trop peu pour la sûreté), jamais en chaîne.
 - Entre pays, on ne replie pas (le fait disparaîtrait de la vue d'un pays).
 - Au repli : garder la version la plus grave, puis la mieux notée.
+
+### Reprises sur plusieurs sources : pas de doublon (23/12/2026)
+
+YORO : pas de doublons d'actu. **Un fait = une entrée par pays**, avec la liste
+des médias, dans chaque endroit qui liste des actus.
+
+| Où | Repli à appliquer |
+|---|---|
+| Flux | `dedupliquerArticles` |
+| Fiche pays, chronologie 30 jours | `dedoublonnerPourDocument` dans `faitsPays30Jours` (direct + historique + cumul) |
+| Documents et partages | `dedoublonnerPourDocument` |
+| Présentation 1 | `regrouper` |
+
+- Tout nouvel écran ou export qui liste des actus passe par un de ces replis
+  avant d'afficher.
+- Comparer le titre d'origine ET le titre traduit.
+- Reprises d'une même dépêche : les médias sont listés, mais cela ne vaut pas
+  recoupement à soi seul (contrôle à tester, voir le tableau ci-dessus).
+- Deux faits distincts restent séparés (lieu, date ou bilan différents) :
+  un fait effacé coûte plus qu'un doublon.
+- Doublon signalé : ajouter les titres exacts à
+  `scripts/test/hors-pays.test.js`, le voir échouer, puis corriger.
+  Exemple : un carambolage à Tambacounda, trois titres, une seule entrée.
 
 ## 5. La fiche d'alerte et la synthèse
 
