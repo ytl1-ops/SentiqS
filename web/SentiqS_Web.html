@@ -25205,16 +25205,22 @@ function bpEtatCanaux() {
   const retard = isFinite(Date.parse(k.maj || '')) && (Date.now() - Date.parse(k.maj)) > 3 * 3600000;
   const sm = comptes.smtp, wa = comptes.whatsapp;
   const etatCompte = (c) => !c ? null : (c.statut === 'ok' ? bpT('votre compte, essai réussi', 'your account, test passed') : (c.statut === 'erreur' ? null : bpT('votre compte, enregistré', 'your account, saved')));
-  const emailActif = etatCompte(sm) || (k.email ? bpT('serveur de l\'éditeur', 'publisher\'s server') : null);
+  const attente = (type) => bpCompteEnAttente(type) ? bpT('enregistré, vérification au prochain passage', 'saved, will be checked on the next run') : null;
+  const emailActif = attente('smtp') || etatCompte(sm) || (k.email ? bpT('serveur de l\'éditeur', 'publisher\'s server') : null);
   const emailDet = sm && sm.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(sm.message)) + '</span>'
     : (emailActif ? '' : bpT('désignez votre propre adresse d\'envoi ci-dessous ; les envois prévus sont notés et partiront dès qu\'un serveur est configuré', 'set your own sending address below; scheduled sends are recorded and will go out once a server is set'));
-  const waActif = etatCompte(wa);
+  const waActif = attente('whatsapp') || etatCompte(wa);
+  // Contacts et listes des « Canaux de partage » : ils servent au partage en un
+  // clic, pas à l'envoi automatique. Le dire, pour ne pas lire « rien ».
+  const nbWa = getWhatsappContacts().length, nbEm = getEmailGroupes().length;
+  const unClic = (nbWa || nbEm) ? '<li><b>' + bpT('Partage en un clic', 'One-click sharing') + '</b> : <span class="bp-ok">' + bpT('prêt', 'ready') + '</span> — '
+    + nbWa + bpT(' contact(s) ou groupe(s) WhatsApp, ', ' WhatsApp contact(s) or group(s), ') + nbEm + bpT(' liste(s) e-mail. Ci-dessous : l\'envoi automatique.', ' e-mail list(s). Below: automatic sending.') + '</li>' : '';
   const waDet = wa && wa.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(wa.message)) + '</span>'
     : (waActif ? '' : bpT('l\'envoi automatique part de votre propre compte WhatsApp Business (guide ci-dessous) ; les rappels WhatsApp en un clic, plus bas, restent gratuits', 'automatic sending uses your own WhatsApp Business account (guide below); one-click WhatsApp reminders, further down, stay free'));
-  return '<ul class="bp-canaux">'
-    + lig(bpT('E-mail', 'E-mail'), emailActif, emailDet, !emailActif && sm && sm.statut === 'erreur')
+  return '<ul class="bp-canaux">' + unClic
+    + lig(bpT('E-mail automatique', 'Automatic e-mail'), emailActif, emailDet, !emailActif && sm && sm.statut === 'erreur')
     + lig('Telegram', k.telegram ? bpT('activé', 'active') : null, k.telegram ? '' : bpT('pas encore activé par l\'éditeur', 'not yet enabled by the publisher'))
-    + lig('WhatsApp', waActif, waDet, wa && wa.statut === 'erreur')
+    + lig(bpT('WhatsApp automatique', 'Automatic WhatsApp'), waActif, waDet, wa && wa.statut === 'erreur')
     + (passe ? '<li class="' + (retard ? 'bp-off' : '') + '">' + bpT('Dernier passage du service d\'envoi : ', 'Last run of the sending service: ') + escHtml(passe) + (retard ? bpT(' (en retard ; GitHub peut différer les passages)', ' (late; GitHub may delay runs)') : '') + '</li>' : '')
     + '</ul>';
 }
@@ -25226,6 +25232,19 @@ function bpEtatCanaux() {
 // du service d'envoi (web/js/identifiants-envoi.js) avant d'être écrit ;
 // Firestore refuse ensuite toute relecture depuis un navigateur.
 const _bpComptesLocal = { whatsapp: null, smtp: null };
+// Un navigateur ne relit jamais les identifiants (règles) : sans repère local,
+// la page disait « non configuré » jusqu'au passage suivant du service, parfois
+// des heures (23/12/2026). Le repère n'est qu'une date, jamais un secret.
+function _bpCleRepere(type) { return 'sentiqs_compte_envoi_' + type + '_' + (_BP.uid || ''); }
+function bpMarquerCompte(type, garde) {
+  try { if (garde) localStorage.setItem(_bpCleRepere(type), new Date().toISOString()); else localStorage.removeItem(_bpCleRepere(type)); } catch (_) {}
+}
+// Enregistré ou essai demandé, et le service n'est pas repassé depuis.
+function bpCompteEnAttente(type) {
+  let t = 0;
+  try { t = Date.parse(localStorage.getItem(_bpCleRepere(type)) || '') || 0; } catch (_) {}
+  return !!t && t > (Date.parse((_BP.canaux && _BP.canaux.maj) || '') || 0);
+}
 // Les messages d'état écrits par le service d'envoi sont en français ; en
 // anglais, les formules connues sont rendues en anglais (une seule langue à
 // l'écran). Un message d'erreur de Meta ou du serveur SMTP reste tel quel.
@@ -25244,9 +25263,9 @@ function bpMsgJob(t) {
 }
 function bpStatutCompte(type) {
   const c = ((_BP.etat && _BP.etat.comptes) || {})[type];
-  const local = _bpComptesLocal[type];
+  const local = _bpComptesLocal[type] || (bpCompteEnAttente(type) ? 'enregistre' : null);
   if (local === 'supprime') return '<div class="bp-aide">' + bpT('Identifiants supprimés.', 'Credentials deleted.') + '</div>';
-  if (local === 'enregistre') return '<div class="bp-aide">' + bpT('Enregistré et chiffré. Le service d\'envoi les vérifiera à son prochain passage (quinze minutes à une heure).', 'Saved and encrypted. The sending service will check them on its next run (fifteen minutes to an hour).') + '</div>';
+  if (local === 'enregistre') return '<div class="bp-aide">' + bpT('Enregistré et chiffré (les champs restent vides par sécurité). Vérification au prochain passage du service d\'envoi.', 'Saved and encrypted. The sending service will check them on its next run (fifteen minutes to an hour).') + '</div>';
   if (local === 'essai') return '<div class="bp-aide">' + bpT('Essai demandé : résultat ici au prochain passage du service d\'envoi.', 'Test requested: the result will appear here after the next run.') + '</div>';
   if (!c) return '<div class="bp-aide">' + bpT('Aucun identifiant enregistré.', 'No credentials saved.') + '</div>';
   const quand = c.testeLe ? ' (' + bpT('essai ', 'test ') + escHtml(bpIlYa(c.testeLe) || '') + ')' : '';
@@ -25375,6 +25394,7 @@ async function bpEnregistrerCompte(type) {
   const { error } = await c.from(type === 'smtp' ? 'smtp_comptes' : 'whatsapp_comptes').upsert(ligne);
   if (error) { pmMsg(bpT('Non enregistré : ', 'Not saved: ') + escHtml(error.message || ''), 'err', idMsg); return; }
   _bpComptesLocal[type] = 'enregistre';
+  bpMarquerCompte(type, true);
   renderBulletinsProgrammes(); bpRouvrirCompte(type);
 }
 
@@ -25391,6 +25411,7 @@ async function bpEssaiCompte(type) {
   const { error } = await c.from(type === 'smtp' ? 'smtp_comptes' : 'whatsapp_comptes').update(maj).eq('id', _BP.uid);
   if (error) { pmMsg(bpT('Enregistrez d\'abord vos identifiants.', 'Save your credentials first.'), 'err', idMsg); return; }
   _bpComptesLocal[type] = 'essai';
+  bpMarquerCompte(type, true);
   renderBulletinsProgrammes(); bpRouvrirCompte(type);
 }
 
@@ -25404,6 +25425,7 @@ async function bpSupprimerCompte(type) {
   const { error } = await c.from(type === 'smtp' ? 'smtp_comptes' : 'whatsapp_comptes').delete().eq('id', _BP.uid);
   if (error) { pmMsg(bpT('Non supprimé : ', 'Not deleted: ') + escHtml(error.message || ''), 'err', idMsg); return; }
   _bpComptesLocal[type] = 'supprime';
+  bpMarquerCompte(type, false);
   renderBulletinsProgrammes(); bpRouvrirCompte(type);
 }
 
@@ -25486,7 +25508,7 @@ function renderBulletinsProgrammes() {
 // et créer la programmation courante en un appui.
 function bpPretHtml() {
   const smtp = ((_BP.etat && _BP.etat.comptes) || {}).smtp;
-  const email = !!(_BP.canaux && _BP.canaux.email) || !!(smtp && smtp.statut !== 'erreur') || _bpComptesLocal.smtp === 'enregistre';
+  const email = !!(_BP.canaux && _BP.canaux.email) || !!(smtp && smtp.statut !== 'erreur') || bpCompteEnAttente('smtp');
   let h = '';
   if (!email) {
     h += '<div class="bp-alerte">' + bpT('Aucun e-mail ne partira pour l\'instant : il manque votre adresse d\'envoi.', 'No e-mail will be sent yet: your sending address is missing.')
