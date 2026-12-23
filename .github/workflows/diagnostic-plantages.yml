@@ -1,0 +1,23 @@
+name: Diagnostic plantages (branche d'essai)
+# Temporaire (23/12/2026) : à retirer avant la mise en ligne.
+on:
+  push:
+    branches: [claude/premier-affichage]
+    paths: ['scripts/diagnostic-plantages.js', '.github/workflows/diagnostic-plantages.yml', 'web/**']
+permissions:
+  contents: read
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --prefix "$RUNNER_TEMP/outils" --no-save --no-package-lock playwright@1 && "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Attendre l'aperçu
+        run: sleep 300
+      - env:
+          DIAG_PROFILS: ordinateur,telephone-faible
+        run: NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/diagnostic-plantages.js https://sentiqs-235ce.web.app/SentiqS_Web.html https://sentiqs-235ce--affichage-oyc6o67t.web.app/SentiqS_Web.html
