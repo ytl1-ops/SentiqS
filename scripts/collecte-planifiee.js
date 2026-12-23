@@ -317,7 +317,14 @@ function ecrireResumeActions(md) {
         // cache est publié tel quel, comme avant.
         try {
           const avantRepli = fusionnes.length;
-          const replies = await page.evaluate((arts) => (typeof dedupliquerArticles === 'function' ? dedupliquerArticles(arts) : null), fusionnes);
+          const replies = await page.evaluate((arts) => {
+            if (typeof dedupliquerArticles !== 'function') return null;
+            const r = dedupliquerArticles(arts);
+            // Même fait sous plusieurs pays (23/12/2026) : repéré sur les titres
+            // traduits aussi, pour la vue « tous pays » du Flux.
+            if (typeof marquerDoublonsEntrePays === 'function') marquerDoublonsEntrePays(r);
+            return r;
+          }, fusionnes);
           if (Array.isArray(replies) && replies.length && replies.length <= avantRepli) {
             fusionnes = replies;
             console.log('Doublons repliés après traduction : ' + (avantRepli - replies.length) + '.');
