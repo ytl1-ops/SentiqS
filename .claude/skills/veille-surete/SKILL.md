@@ -54,6 +54,31 @@ de YORO.
 - Lieu : un nom de ville dans un autre mot (« Man » dans Sanhouman) n'est pas
   un lieu ; un village rattaché au bon pays (Heiban → Soudan).
 
+### Rubrique d'un pays : le fait doit concerner ce pays (23/12/2026)
+
+YORO : interdit d'y mettre une actu qui ne le concerne pas (cas réel : la mort
+de Clint Eastwood en « critique, sécurité » en Mauritanie et au Sénégal).
+
+Avant qu'un fait entre dans une rubrique pays, trois questions :
+
+1. **Est-ce un fait de sûreté ?** « Mort » ne suffit pas. Nécrologie, célébrité,
+   cinéma, sport (« Lutte : … »), décès à 80 ans et plus sans violence
+   (`plafond = 'deces-age'`) : jamais une alerte.
+2. **Se passe-t-il dans ce pays ?** Le pays du média n'est pas le pays du fait.
+   Sujet manifestement étranger (lieu, personne, institution hors d'Afrique) et
+   aucun pays africain dans le titre : hors rubrique.
+3. **Est-il déjà là ?** Un fait = une entrée dans la fiche pays
+   (`dedoublonnerPourDocument` dans `faitsPays30Jours`), quel que soit le nombre
+   de médias ou de versions (direct, historique, cumul).
+
+Limite connue : une actu qui ne nomme aucun pays reste rattachée à celui du
+média (la plupart des faits divers locaux sont écrits ainsi). Ne pas tout
+exclure ; ajouter le signal étranger manquant.
+
+Après un correctif : `node scripts/reclasser-cumul.js AAAA-MM` (faits déjà
+enregistrés), relire la liste des changements, ajouter le cas signalé à
+`scripts/test/hors-pays.test.js`.
+
 ## 4. Regrouper le même fait
 
 - Même règle stricte sur titres d'origine et traduits ; jamais de rapprochement

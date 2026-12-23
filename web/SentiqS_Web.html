@@ -11522,6 +11522,12 @@ function classify(txt, src, titre) {
   // Nécrologie d'une célébrité : « est mort » n'est pas un incident.
   if (/\b(hollywood|clint eastwood|acteur et realisateur|actor and director)\b/.test(tAcc)
       && !/\b(attaque\w*|fusillade|explosion|bousculade|incendie|effondrement|affrontements?|emeutes?|assassin\w*|abattu\w*|meurtre|shooting|killed)\b/.test(tAcc)) return {lvl: 'ok', cat: 'culture'};
+  // Décès à 80 ans et plus sans violence ni accident dans le texte : mort
+  // naturelle, jamais une alerte, quel que soit le nom (23/12/2026).
+  { const tt = (typeof titre === 'string' && titre) ? normaliserAccents(titre.toLowerCase()) : tAcc;
+    if (/\b(mort|morte|deces|decede|decedee|dies|died|dead|eteint|eteinte)\b.{0,25}\b(a|at|aged)( l.age de| the age of)? (8\d|9\d|10\d)\b/.test(tt)
+        && !/\b(attaque\w*|attentat|fusillade|explosion|bousculade|incendie|effondrement|affrontements?|emeutes?|assassin\w*|abattu\w*|tue|tuee|meurtre|accident|noyade|agress\w*|shooting|killed|attack)\b/.test(tAcc))
+      return {lvl: 'ok', cat: (src && src.cat) || 'securite', plafond: 'deces-age'}; }
   if (estContenuCulturel(tAcc) && !incidentAuSpectacle((typeof titre === 'string' && titre) ? normaliserAccents(titre.toLowerCase()) : tAcc)) return {lvl: 'ok', cat: 'culture'};
   // Sport et loisirs nommés seulement dans le titre (« Football L2 / L'Africa
   // cale à Yakro », « Concert Tiakola à Abidjan : … fiasco », « Festival Bonne

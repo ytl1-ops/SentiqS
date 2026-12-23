@@ -17,3 +17,10 @@ test('un même carambolage sous trois titres : une seule entrée', () => {
     .map((title) => ({ title, pubDate: 1, level: 'high', cy: 'SN' })));
   assert.strictEqual(r.length, 1);
 });
+test('décès âgé sans violence : pas d’alerte ; violence : inchangé', () => {
+  const faits = ['L’écrivain Jean Dupont est mort à 91 ans', 'Un homme mort à 85 ans dans un incendie']
+    .map((titre) => ({ titre, niveau: 'crit', cat: 'securite', source: 'x', publieMs: 1 }));
+  reclasserCumul({ pays: { SN: faits } });
+  assert.strictEqual(faits[0].niveau, 'ok');
+  assert.strictEqual(faits[1].niveau, 'crit');
+});
