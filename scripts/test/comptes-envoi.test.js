@@ -184,3 +184,27 @@ test('aucun secret WhatsApp côté éditeur, et la page chiffre avant d\'écrire
   assert.match(HTML, /System users/);
   assert.match(HTML, /bulletin_surete/);
 });
+
+// Préremplissage des réglages d'envoi (23/12/2026, demande de YORO) : Gmail,
+// Outlook/Hotmail/Live et Yahoo remplis dès la saisie ; autres domaines libres.
+test('SMTP : réglages connus remplis depuis l\'adresse', () => {
+  const f = a => { const r = W.fournisseurSmtp(a); return r && [r.id, r.hote, r.port, r.utilisateur]; };
+  assert.deepStrictEqual(f('Yoro.1@Hotmail.com '), ['outlook', 'smtp-mail.outlook.com', 587, 'yoro.1@hotmail.com']);
+  assert.deepStrictEqual(f('a@outlook.fr'), ['outlook', 'smtp-mail.outlook.com', 587, 'a@outlook.fr']);
+  assert.deepStrictEqual(f('a@live.co.uk')[0], 'outlook');
+  assert.deepStrictEqual(f('a@gmail.com'), ['gmail', 'smtp.gmail.com', 465, 'a@gmail.com']);
+  assert.deepStrictEqual(f('a@yahoo.fr'), ['yahoo', 'smtp.mail.yahoo.com', 465, 'a@yahoo.fr']);
+  assert.strictEqual(f('a@ymail.com')[0], 'yahoo');
+  for (const a of ['a@entreprise.ci', 'a@gmail.com.exemple.ci', 'a@live.exemple.com', 'gmail.com', '']) assert.strictEqual(W.fournisseurSmtp(a), null, a);
+  // Chaque réglage connu passe la vérification de la page.
+  for (const r of W.FOURNISSEURS_SMTP) assert.deepStrictEqual(W.verifierSmtp({ hote: r.hote, port: r.port, utilisateur: 'a@b.com', motDePasse: 'abcdefghijklmnop', expediteur: 'a@b.com' }), []);
+  assert.strictEqual(W.nettoyerMotDePasseAppli('abcd efgh ijkl mnop'), 'abcdefghijklmnop');
+  assert.strictEqual(W.nettoyerMotDePasseAppli('mon mot de passe'), 'mon mot de passe');
+  assert.strictEqual(W.causeErreurSmtp('SMTP 535 après AUTH : 5.7.139 SmtpClientAuthentication is disabled for the Mailbox'), 'microsoft_bloque');
+  assert.strictEqual(W.causeErreurSmtp('SMTP 535 après AUTH : bad credentials'), 'auth');
+  assert.strictEqual(W.causeErreurSmtp('getaddrinfo ENOTFOUND smtp.x.ci'), 'serveur');
+  // Câblage dans la page : saisie de l'adresse, aide au mot de passe, réglages techniques repliés.
+  assert.match(HTML, /id="bpSmtpExp"[^>]*oninput="bpSmtpPreremplir\(\)"/);
+  assert.match(HTML, /id="bpSmtpAvance"/);
+  assert.match(HTML, /mot de passe d\\'application :<ol>/);
+});
