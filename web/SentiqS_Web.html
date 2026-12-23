@@ -25277,7 +25277,7 @@ function bpEtatCanaux() {
   const etatCompte = (c) => !c ? null : (c.statut === 'ok' ? bpT('votre compte, essai réussi', 'your account, test passed') : (c.statut === 'erreur' ? null : bpT('votre compte, enregistré', 'your account, saved')));
   const attente = (type) => bpCompteEnAttente(type) ? bpT('enregistré, vérification au prochain passage', 'saved, will be checked on the next run') : null;
   const emailActif = attente('smtp') || etatCompte(sm) || (k.email ? bpT('serveur de l\'éditeur', 'publisher\'s server') : null);
-  const emailDet = sm && sm.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(sm.message)) + '</span>'
+  const emailDet = bpCompteEnAttente('smtp') ? '' : sm && sm.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(sm.message)) + '</span>'
     : (emailActif ? '' : bpT('désignez votre propre adresse d\'envoi ci-dessous ; les envois prévus sont notés et partiront dès qu\'un serveur est configuré', 'set your own sending address below; scheduled sends are recorded and will go out once a server is set'));
   const waActif = attente('whatsapp') || etatCompte(wa);
   // Contacts et listes des « Canaux de partage » : ils servent au partage en un
@@ -25285,7 +25285,7 @@ function bpEtatCanaux() {
   const nbWa = getWhatsappContacts().length, nbEm = getEmailGroupes().length;
   const unClic = (nbWa || nbEm) ? '<li><b>' + bpT('Partage en un clic', 'One-click sharing') + '</b> : <span class="bp-ok">' + bpT('prêt', 'ready') + '</span> — '
     + nbWa + bpT(' contact(s) ou groupe(s) WhatsApp, ', ' WhatsApp contact(s) or group(s), ') + nbEm + bpT(' liste(s) e-mail. Ci-dessous : l\'envoi automatique.', ' e-mail list(s). Below: automatic sending.') + '</li>' : '';
-  const waDet = wa && wa.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(wa.message)) + '</span>'
+  const waDet = bpCompteEnAttente('whatsapp') ? '' : wa && wa.statut === 'erreur' ? '<span class="bp-alerte-txt">' + escHtml(bpMsgJob(wa.message)) + '</span>'
     : (waActif ? '' : bpT('l\'envoi automatique part de votre propre compte WhatsApp Business (guide ci-dessous) ; les rappels WhatsApp en un clic, plus bas, restent gratuits', 'automatic sending uses your own WhatsApp Business account (guide below); one-click WhatsApp reminders, further down, stay free'));
   return '<ul class="bp-canaux">' + unClic
     + lig(bpT('E-mail automatique', 'Automatic e-mail'), emailActif, emailDet, !emailActif && sm && sm.statut === 'erreur')
@@ -25319,6 +25319,8 @@ function bpCompteEnAttente(type) {
 // anglais, les formules connues sont rendues en anglais (une seule langue à
 // l'écran). Un message d'erreur de Meta ou du serveur SMTP reste tel quel.
 function bpMsgJob(t) {
+  // Ancienne erreur SMTP : elle citait le mot de passe encodé (23/12/2026).
+  t = String(t || '').replace(/(après )(?!connexion|identification|EHLO|STARTTLS|AUTH|MAIL|RCPT|DATA|RSET|QUIT)[A-Za-z0-9+\/]{4,}={0,2}/g, '$1identification');
   t = String(t || '');
   if (LANG !== 'en') return t;
   return t.replace(/^e-mail d'essai envoyé à /, 'test e-mail sent to ')
