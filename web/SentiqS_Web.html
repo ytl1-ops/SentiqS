@@ -3711,7 +3711,7 @@ html.fenetre-ouverte,html.fenetre-ouverte body{overflow:hidden !important}
 .admin-panel:not(.hidden)>.admin-box,.val-boite,#kpiDrillOverlay>div,#diagOverlay>div{animation:fenetreParait .18s ease-out}
 @media (prefers-reduced-motion:reduce){.admin-box,.val-boite,#kpiDrillOverlay>div,#diagOverlay>div{animation:none !important}}
 @media (max-width:760px){
-  html:not(.force-web) #toastContainer{top:calc(56px + env(safe-area-inset-top,0px)) !important;left:8px !important;right:8px !important;max-width:none !important}
+  html:not(.force-web) #toastContainer{right:8px !important;max-width:calc(100vw - 16px) !important}
   html:not(.force-web) .admin-panel,html:not(.force-web) .val-dlg,html:not(.force-web) #kpiDrillOverlay,html:not(.force-web) #diagOverlay{align-items:flex-end !important;padding:0 !important;padding-top:24px !important}
   html:not(.force-web) .admin-box,html:not(.force-web) .val-boite,html:not(.force-web) #kpiDrillOverlay>div,html:not(.force-web) #diagOverlay>div{margin:0 !important;width:100% !important;max-width:none !important;max-height:92dvh !important;overflow-y:auto;
     border-radius:16px 16px 0 0 !important;border-bottom:0 !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;animation:fenetreMonte .22s ease-out}
@@ -3719,7 +3719,7 @@ html.fenetre-ouverte,html.fenetre-ouverte body{overflow:hidden !important}
   html:not(.force-web) #diagOverlay>div{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px)) !important}
   html:not(.force-web) .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:8px;max-height:calc(100dvh - 72px);overflow-y:auto}
 }
-html.force-mobile #toastContainer{top:calc(56px + env(safe-area-inset-top,0px)) !important;left:8px !important;right:8px !important;max-width:none !important}
+html.force-mobile #toastContainer{right:8px !important;max-width:calc(100vw - 16px) !important}
 html.force-mobile .admin-panel,html.force-mobile .val-dlg,html.force-mobile #kpiDrillOverlay,html.force-mobile #diagOverlay{align-items:flex-end !important;padding:0 !important;padding-top:24px !important}
 html.force-mobile .admin-box,html.force-mobile .val-boite,html.force-mobile #kpiDrillOverlay>div,html.force-mobile #diagOverlay>div{margin:0 !important;width:100% !important;max-width:none !important;max-height:92dvh !important;overflow-y:auto;
     border-radius:16px 16px 0 0 !important;border-bottom:0 !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;animation:fenetreMonte .22s ease-out}
@@ -3765,9 +3765,21 @@ html[data-theme="dark"] .ap-type{color:var(--on-b)}
 .ap-btn-oui{background:var(--b);border-color:var(--b);color:var(--on-b)}
 @media (prefers-reduced-motion:reduce){.alerte-pop{transition:none}.ap-temps span{animation:none}}
 @media (max-width:760px){
-  html:not(.force-web) #toastContainer{width:auto !important}
+  html:not(.force-web) #toastContainer{width:min(340px,calc(100vw - 16px)) !important}
 }
-html.force-mobile #toastContainer{width:auto !important}
+html.force-mobile #toastContainer{width:min(340px,calc(100vw - 16px)) !important}
+/* En bas à droite, au-dessus de la bulle de veille (23/12/2026, YORO). */
+#toastContainer{top:auto !important;left:auto !important;right:14px;bottom:calc(104px + env(safe-area-inset-bottom,0px)) !important}
+html.appli-tel #toastContainer{right:8px !important;bottom:calc(134px + env(safe-area-inset-bottom,0px)) !important}
+.alerte-pop{transform:translateY(6px)}
+.cloche{position:relative}
+@media (max-width:420px){html.appli-tel .tb{gap:4px !important}html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .user-chip,html.appli-tel .tb summary{min-width:36px !important}html.appli-tel .tb .logo-n{font-size:var(--fs-md)}}
+.cloche-nb{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--r);color:#fff;font-size:var(--fs-micro);font-weight:800;line-height:16px;text-align:center}
+html[data-theme="dark"] .cloche-nb{color:var(--on-b)}
+.cloche .tb-more-panel{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:8px;width:min(340px,calc(100vw - 16px));max-height:60dvh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--bd);border-radius:8px;box-sizing:border-box}
+.cloche-ligne{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--w);color:var(--t);font:inherit;font-size:var(--fs-xs);cursor:pointer}
+.cloche-ligne b{display:block;font-size:var(--fs-sm)}
+.cloche-ligne small{color:var(--t2);font-size:var(--fs-micro)}
 
 /* ═══ PRÉSENTATIONS DU FLUX — 09/12/2026 ═══
    Trois mises en forme au choix (Paramètres > Affichage) : éditorial (défaut),
@@ -4568,6 +4580,10 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
         <i class="ti ti-stethoscope"></i> <span data-i18n="btn_diagnostic">Diagnostic</span>
       </button>
       </div>
+    </details>
+    <details class="tb-more cloche" id="tbCloche" ontoggle="if(this.open)ouvrirCloche()">
+      <summary class="actu-btn" aria-label="Notifications" title="Notifications"><i class="ti ti-bell" aria-hidden="true"></i><b class="cloche-nb" id="clocheNb" hidden></b></summary>
+      <div class="tb-more-panel" id="clochePanneau"></div>
     </details>
     <span style="font-size:var(--fs-micro);color:var(--lg);font-weight:500;white-space:nowrap" id="tbTime">—</span>
     <div class="user-wrap" id="userWrap" style="display:none">
@@ -16543,8 +16559,62 @@ function _alertesSuspendues() {
 
 // pushToast(carte) : met une carte en file. Une carte = description lue par
 // renderToast (voir js/alertes-popup.js, planifier()).
+// Cloche (23/12/2026, YORO) : une fenêtre n'est ouverte que pour une ACTU ; les
+// bilans chiffrés et les changements de niveau se rangent ici.
+const CLOCHE_KEY = 'sentiqs_cloche', CLOCHE_VUE_KEY = 'sentiqs_cloche_vue';
+function _clocheListe() {
+  try { const l = JSON.parse(localStorage.getItem(CLOCHE_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (_) { return []; }
+}
+function ajouterCloche(carte) {
+  const d = _contenuCarte(carte);
+  const l = _clocheListe().filter(x => x.titre !== d.titre);
+  l.unshift({ ts: Date.now(), type: carte.type, titre: (d.pays ? d.pays + ' — ' : '') + (d.titre || d.etiquette || ''), ligne: d.ligne || '' });
+  try { localStorage.setItem(CLOCHE_KEY, JSON.stringify(l.slice(0, 30))); } catch (_) {}
+  majCloche();
+}
+function majCloche() {
+  const nb = document.getElementById('clocheNb');
+  if (!nb) return;
+  let vue = 0;
+  try { vue = Number(localStorage.getItem(CLOCHE_VUE_KEY) || 0); } catch (_) {}
+  const n = _clocheListe().filter(x => x.ts > vue).length;
+  nb.textContent = n > 9 ? '9+' : String(n);
+  nb.hidden = !n;
+}
+function ouvrirCloche() {
+  const zone = document.getElementById('clochePanneau');
+  if (!zone) return;
+  const en = LANG === 'en', l = _clocheListe();
+  zone.innerHTML = l.length ? l.map((x, i) => '<button type="button" class="cloche-ligne" onclick="ouvrirNotification(' + i + ')"><b>' + escHtml(x.titre) + '</b>'
+      + (x.ligne ? escHtml(x.ligne) + '<br>' : '') + '<small>' + escHtml(new Date(x.ts).toLocaleString(localeRapport(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) + '</small></button>').join('')
+    : '<p class="bp-aide">' + (en ? 'No notification.' : 'Aucune notification.') + '</p>';
+  try { localStorage.setItem(CLOCHE_VUE_KEY, String(Date.now())); } catch (_) {}
+  majCloche();
+}
+function ouvrirNotification(i) {
+  const x = _clocheListe()[i];
+  const d = document.getElementById('tbCloche');
+  if (d) d.open = false;
+  if (!x) return;
+  const vue = x.type === 'infos' ? 'flux' : 'alertes';
+  switchView(vue, document.querySelector(vue === 'flux' ? '.ntab' : '.ntab[onclick*=alertes]'));
+}
+document.addEventListener('click', ev => {
+  const d = document.getElementById('tbCloche');
+  if (d && d.open && !d.contains(ev.target)) d.open = false;
+});
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', majCloche, { once: true }); else setTimeout(majCloche, 0);
 function pushToast(carte) {
-  if (!carte || _alertesSuspendues()) return;
+  if (!carte) return;
+  if (['synthese', 'resume', 'infos', 'niveau'].includes(carte.type)) {
+    ajouterCloche(carte);
+    // La synthèse d'ouverture (et celle du téléphone) regroupe des actus : la
+    // plus grave garde sa fenêtre, sinon un flash ne s'afficherait plus.
+    const a = carte.type === 'synthese' && (!carte.suite || _alertesSurTelephone()) ? ((carte.flash || [])[0] || (carte.alerte || [])[0]) : null;
+    if (a) pushToast({ type: a.level === 'crit' ? 'flash' : 'alerte', article: a });
+    return;
+  }
+  if (_alertesSuspendues()) return;
   toastQueue.push(carte);
   processToastQueue();
 }
