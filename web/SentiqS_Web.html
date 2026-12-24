@@ -5427,7 +5427,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
                 <div>
                   <label style="font-size:var(--fs-micro);color:var(--lg);display:block;margin-bottom:3px" for="rappelWaNumero">Numéro WhatsApp (avec indicatif pays)</label>
-                  <input type="text" id="rappelWaNumero" data-i18n-ph="ph_ex_2250747974398" placeholder="Ex. 2250747974398" style="width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-sm)">
+                  <input type="text" id="rappelWaNumero" data-i18n-ph="ph_ex_numero_wa" placeholder="Ex. 2250700000000" style="width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-sm)">
                 </div>
                 <div>
                   <label style="font-size:var(--fs-micro);color:var(--lg);display:block;margin-bottom:3px" for="rappelWaHeures">Heures (HH:MM, séparées par des virgules)</label>
@@ -6974,7 +6974,7 @@ const I18N = {
     ph_votre_email_com:'votre@email.com',
     ph_votre_organisation_com:'votre@organisation.com',
     ph_email_organisation_com:'email@organisation.com',
-    ph_ex_2250747974398:'Ex. 2250747974398',
+    ph_ex_numero_wa:'Ex. 2250700000000',
     ph_ex_https_t_me_joinchat_xxxxxxxxxx:'Ex. https://t.me/joinchat/XXXXXXXXXX',
     ph_ex_service_xxxxxxx:'Ex. service_xxxxxxx',
     ph_ex_template_xxxxxxx:'Ex. template_xxxxxxx',
@@ -7137,7 +7137,7 @@ const I18N = {
     ph_votre_email_com:'your@email.com',
     ph_votre_organisation_com:'your@organisation.com',
     ph_email_organisation_com:'email@organisation.com',
-    ph_ex_2250747974398:'e.g. 2250747974398',
+    ph_ex_numero_wa:'e.g. 2250700000000',
     ph_ex_https_t_me_joinchat_xxxxxxxxxx:'e.g. https://t.me/joinchat/XXXXXXXXXX',
     ph_ex_service_xxxxxxx:'e.g. service_xxxxxxx',
     ph_ex_template_xxxxxxx:'e.g. template_xxxxxxx',
@@ -22464,9 +22464,20 @@ function notifierAlertesCritiquesWeb() {
 // ═══════════════════════════════════════════════════════════════════════════
 const RAPPEL_WA_KEY = 'sentinel_rappels_whatsapp_v1';
 function getRappelsWhatsappConfig() {
-  return _ls(() => JSON.parse(localStorage.getItem(RAPPEL_WA_KEY) || 'null'), null) || {
-    actif: true, numero: '2250747974398', heures: ['06:00', '16:30', '20:30'], dernierRappelParCreneau: {},
+  const cfg = _ls(() => JSON.parse(localStorage.getItem(RAPPEL_WA_KEY) || 'null'), null) || {
+    actif: false, numero: '', heures: ['06:00', '16:30', '20:30'], dernierRappelParCreneau: {},
   };
+  // 24/12/2026 : un numéro personnel était posé par défaut chez tous les
+  // comptes, et resté en mémoire chez certains. Retiré partout ailleurs que
+  // chez l'administrateur ; reconnu à son empreinte, jamais écrit ici.
+  const u = typeof _compteConnecte === 'function' ? _compteConnecte() : null;
+  if (cfg.numero && _empreinte(cfg.numero) === 792256356 && !(u && u.role === 'admin')) { cfg.numero = ''; cfg.actif = false; }
+  return cfg;
+}
+function _empreinte(t) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0;
+  return h;
 }
 function saveRappelsWhatsappConfig(cfg) {
   _ls(() => localStorage.setItem(RAPPEL_WA_KEY, JSON.stringify(cfg)));
@@ -24137,12 +24148,14 @@ function _persoModifie(cle) {
 }
 // À la connexion, avant l'envoi du profil : le compte d'abord, sinon la copie
 // de cette adresse, sinon ce qui est saisi sur l'appareil s'il est à elle.
-function restaurerReglagesPerso(user) {
+function restaurerReglagesPerso(user, precedente) {
   _ls(() => {
     const email = String(user.email || '').toLowerCase();
     if (!email) return;
     const proprio = localStorage.getItem(PERSO_PROPRIO);
-    const aMoi = !proprio || proprio === email;
+    const avant = String(precedente || '').toLowerCase();
+    // Saisies pas encore attribuées : à la dernière adresse connectée ici.
+    const aMoi = proprio ? proprio === email : (!avant || avant === email);
     let copie = {};
     try { copie = JSON.parse(localStorage.getItem(PERSO_CACHE + ':' + email) || '{}') || {}; } catch (e) { copie = {}; }
     const compte = user.reglagesPerso || {};
@@ -24168,8 +24181,15 @@ function restaurerReglagesPerso(user) {
     if (Object.keys(perso).length) user.reglagesPerso = perso;
   });
 }
+// À la déconnexion, les saisies quittent l'écran ; la copie par adresse reste.
+function effacerReglagesPersoAffiches() {
+  _ls(() => {
+    if (localStorage.getItem(PERSO_PROPRIO)) _clesPerso().forEach((cle) => localStorage.removeItem(cle));
+  });
+}
 function finaliserConnexion(user) {
   user.lastLogin=new Date().toISOString();
+  const adressePrecedente = adresseConnexionMemorisee();
   memoriserAdresseConnexion(user.email);
   // Zone prioritaire choisie a l'ecran de connexion (voir doCollect) — suit le
   // compte, et memorisee aussi comme defaut de l'appareil pour pre-remplir le
@@ -24179,7 +24199,7 @@ function finaliserConnexion(user) {
     user.zonePrioritaire = zoneSel.value || '';
     _ls(() => localStorage.setItem(ZONE_PRIO_DEFAUT_KEY, user.zonePrioritaire));
   }
-  restaurerReglagesPerso(user);
+  restaurerReglagesPerso(user, adressePrecedente);
   _majUnProfil(user);
   saveSession({email:user.email,name:user.name,role:user.role,loginAt:new Date().toISOString()});
   refreshUsersDepuisServeur();
@@ -24320,6 +24340,7 @@ async function doLogout() {
   // d'écrire. Les autres appareils du compte ne changent pas.
   await retirerAppareilAlertesPush();
   if (client) { try { await client.auth.signOut(); } catch (_) {} }
+  effacerReglagesPersoAffiches();
   clearSession();
   document.getElementById('authOverlay').classList.remove('hidden');
   document.getElementById('userWrap').style.display='none';

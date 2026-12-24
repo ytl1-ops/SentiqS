@@ -212,7 +212,7 @@ export default function ProfileScreen() {
               style={s.rappelInput}
               value={rappelNumero}
               onChangeText={setRappelNumero}
-              placeholder="Ex. 2250747974398"
+              placeholder="Ex. 2250700000000"
               placeholderTextColor={Colors.textMuted}
               keyboardType="phone-pad"
             />

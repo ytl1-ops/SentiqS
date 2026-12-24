@@ -7,7 +7,7 @@ const path = require('node:path');
 // 24/12/2026 : les saisies suivent l'adresse e-mail du compte.
 const HTML = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
 const debut = HTML.indexOf("const PERSO_CACHE = 'sentiq_perso'");
-const code = HTML.slice(debut, HTML.indexOf('function finaliserConnexion(user) {', debut));
+const code = HTML.slice(debut, HTML.indexOf('// À la déconnexion, les saisies', debut));
 const CLES = ['MARQUE_PERSO_KEY', 'WHATSAPP_CONTACTS_KEY', 'TELEGRAM_GROUPES_KEY', 'EMAIL_GROUPES_KEY', 'RAPPEL_WA_KEY', 'NOTE_SUJETS_PERSO_CLE', 'NOTE_IDENTITE_CLE', 'MENTION_DIFFUSION_CLE'];
 
 function appareil() {
@@ -39,4 +39,11 @@ test('un autre compte sur le même appareil ne voit pas les saisies du précéde
   assert.strictEqual(v.reglagesPerso, undefined);
   a.connecter({ email: 'a@x.ci' });
   assert.strictEqual(a.m.WHATSAPP_CONTACTS_KEY, '[{"nom":"DG"}]');
+});
+
+test('aucun numéro personnel par défaut, et des saisies anonymes restent à la dernière adresse', () => {
+  assert.ok(HTML.includes("actif: false, numero: ''"));
+  assert.ok(!/numero: '\d{8,}'/.test(HTML));
+  assert.ok(HTML.includes('effacerReglagesPersoAffiches();\n  clearSession();'));
+  assert.ok(HTML.includes('restaurerReglagesPerso(user, adressePrecedente);'));
 });
