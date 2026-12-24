@@ -976,8 +976,14 @@ function racines(titre, motsPays) {
 // région, à deux semaines d'intervalle, ont des titres voisins et ne doivent
 // jamais se replier en une — un fait effacé coûte plus qu'un doublon.
 const ECART_MAX_MS = 4 * 86400000;
+const sinistre = (() => {
+  if (typeof memeSinistre === 'function') return memeSinistre; // navigateur
+  try { return require('../../web/js/noyau.js').memeSinistre; } catch (e) { return null; }
+})();
 function memeFait(a, b) {
   if (a.t && b.t && Math.abs(a.t - b.t) > ECART_MAX_MS) return false;
+  // Même sinistre au même lieu (noyau.js) : à trois jours au plus.
+  if (sinistre && Math.abs((a.t || 0) - (b.t || 0)) <= 3 * 86400000 && sinistre(a.titre, b.titre)) return true;
   let commun = 0;
   for (const r of a.r) if (b.r.has(r)) commun++;
   const part = commun / Math.min(a.r.size, b.r.size);
@@ -1009,7 +1015,7 @@ function regrouper(faits, nomPays) {
   const motsPays = new Set(sansAccents(String(nomPays || '').toLowerCase()).split(/[^a-z0-9]+/).filter(Boolean));
   const groupes = [];
   for (const f of trier(faits)) {
-    const r = { r: racines(f.titreFr || f.titre, motsPays), t: f.publieMs || 0 };
+    const r = { r: racines(f.titreFr || f.titre, motsPays), t: f.publieMs || 0, titre: f.titreFr || f.titre };
     // Comparé à chaque titre déjà rangé dans le groupe, pas à l'union de
     // leurs mots : une union grossirait à chaque ajout et finirait par
     // avaler des faits voisins mais distincts.

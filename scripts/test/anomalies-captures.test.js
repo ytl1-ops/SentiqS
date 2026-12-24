@@ -143,9 +143,10 @@ test('note de risques : « Confirmé » à une seule source dit pourquoi', () =>
     { titre: 'Côte d’Ivoire : la justice annule l’élection de Tidjane Thiam à la tête du PDCI-RDA', cy: 'CI', niveau: 'high', cat: 'politique', ts: t0, cotation: 'confirme', nSources: 9, source: 'AIP' },
   ];
   const n = Note.construire(faits, { pays: [{ cy: 'CI', nom: 'Côte d’Ivoire', niveau: 'jaune', libelle: 'JAUNE' }], debutMs: t0 - 6 * 86400000, finMs: t0, maintenantMs: t0 });
-  const conf = n.etat.filter((e) => e.statut === 'Confirmé');
-  assert.strictEqual(conf.find((e) => /messages clés/.test(e.fait)).sources, 'source officielle');
-  assert.strictEqual(conf.find((e) => /Thiam/.test(e.fait)).sources, '9 sources');
+  // 24/12/2026 : un fait n'est écrit qu'une fois ; les deux sont ici marquants.
+  assert.strictEqual(n.marquants.find((e) => /messages clés/.test(e.titre)).sources, 'source officielle');
+  assert.strictEqual(n.marquants.find((e) => /Thiam/.test(e.titre)).sources, '9 sources');
+  assert.strictEqual(n.etat.length, 0);
 });
 
 test('note de risques : les exemples des captures ne portent plus un risque qui n’est pas le leur', () => {

@@ -797,10 +797,51 @@ function _expressionsCitees(titre) {
   }
   return out;
 }
+// ── Le même sinistre raconté trois fois (24/12/2026) ─────────────
+// Note de risques Côte d'Ivoire : « Tragédie sur l'axe Aboisso-Noé… »,
+// « 14 morts dans un accident sur l'axe Aboisso-Noé… » et « enquête
+// technique… 14 morts près d'Aboisso » : un seul accident, trois faits. Deux
+// titres du même type de sinistre qui nomment le même lieu, sans bilans
+// différents, le racontent. Attaques et enlèvements n'en sont pas : un même
+// lieu peut être frappé deux fois.
+const SINISTRES = [
+  /\b(?:accidents?|collisions?|crash\w*|carambolage|ecrase\w*|percute\w*|sortie de route)\b/,
+  /\b(?:incendies?|brasier|ravage par les flammes|fire|blaze)\b/,
+  /\b(?:naufrages?|chavire\w*|shipwreck|capsize\w*)\b/,
+];
+const LIEU_TROP_LARGE = new Set(('jakarta afrique africa cote ivoire ivory coast senegal mali niger nigeria ghana benin togo burkina faso guinee guinea cameroun cameroon tchad chad soudan sudan congo kenya maroc algerie tunisie libye egypte ethiopie ouganda uganda rwanda burundi tanzanie tanzania angola zambie zimbabwe mozambique madagascar mauritanie mauritania gabon gambie liberia sierra leone somalie somalia centrafrique africaine sud nord ouest abidjan dakar bamako niamey lagos abuja accra cotonou lome ouagadougou conakry yaounde douala kinshasa nairobi rabat casablanca alger tunis caire kampala johannesburg autoroute route axe alerte drame tragedie accident incendie video photos urgent morts blesses').split(' '));
+function lieuxNommes(titre) {
+  const out = new Set();
+  // Titre « à l'anglaise » (chaque mot en majuscule) : la majuscule ne
+  // désigne plus un lieu (« Three Killed… »), on ne conclut rien.
+  const mots = String(titre || '').split(/\s+/).filter((w) => w.length >= 4);
+  if (mots.length >= 4 && mots.filter((w) => /^[A-ZÀ-Ý]/.test(w)).length / mots.length > 0.7) return out;
+  String(titre || '').split(/\s+/).slice(1).forEach((bloc) => bloc.split(/[-–—'’«»“”"():,;.!?\/]+/).forEach((w) => {
+    if (!/^[A-ZÀ-Ý][a-zà-ÿ]{3,}$/.test(w)) return;
+    const k = titreNormalise(w);
+    if (!LIEU_TROP_LARGE.has(k)) out.add(k);
+  }));
+  return out;
+}
+function clesSinistre(titre) {
+  const t = titreNormalise(titre);
+  const types = SINISTRES.map((re, i) => (re.test(t) ? i : -1)).filter((i) => i >= 0);
+  if (!types.length) return [];
+  const lieux = [...lieuxNommes(titre)];
+  return types.flatMap((i) => lieux.map((l) => i + ' ' + l));
+}
+function memeSinistre(ta, tb) {
+  const a = clesSinistre(ta);
+  if (!a.length) return false;
+  const b = new Set(clesSinistre(tb));
+  if (!a.some((k) => b.has(k))) return false;
+  const nA = nombresDuTitre(ta), nB = nombresDuTitre(tb);
+  return !(nA.size && nB.size && ![...nA].some((n) => nB.has(n)));
+}
 function memeFaitDocument(titresA, titresB) {
   for (const ta of titresA) for (const tb of titresB) {
     if (!ta || !tb) continue;
-    if (articlesSontDoublons({ title: ta }, { title: tb })) return true;
+    if (articlesSontDoublons({ title: ta }, { title: tb }) || memeSinistre(ta, tb)) return true;
     const ea = expressionsCitees(ta);
     if (ea.size) { const eb = expressionsCitees(tb); for (const e of ea) if (eb.has(e)) return true; }
   }
@@ -821,6 +862,7 @@ function pairesPossibles(groupes) {
       racinesSignificatives(t).forEach(r => racines.add(r));
       montantsDuTitre(t).forEach(m => forts.add('m ' + m));
       expressionsCitees(t).forEach(e => forts.add('e ' + e));
+      clesSinistre(t).forEach(k => forts.add('s ' + k));
       const fam = famillesEvenement(t);
       nombresDuTitre(t).forEach(nb => fam.forEach(f => forts.add('n ' + nb + ' ' + f)));
     }
@@ -2123,7 +2165,7 @@ const API = {
   ENTRE_PAYS_MIN_MOTS, ENTRE_PAYS_RATIO, ENTRE_PAYS_MIN_MOTS_SANS_NOM, nomsPropresDuTitre, memeFaitTitresEntrePays, titresComparables, memeFaitEntrePays,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,
-  DOC_DOUBLON_FENETRE_MS, expressionsCitees, memeFaitDocument, dedoublonnerPourDocument,
+  DOC_DOUBLON_FENETRE_MS, memeSinistre, expressionsCitees, memeFaitDocument, dedoublonnerPourDocument,
   getNivKey,
   MOIS_FR_IDX, dateEvenementMs, facteurFraicheur, poidsVerifie,
   DECROISSANCE_PLEIN_J, DECROISSANCE_NULLE_J, POIDS_CONTEXTE_NON_DATE,

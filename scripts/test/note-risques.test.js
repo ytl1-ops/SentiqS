@@ -68,7 +68,12 @@ test('la note suit le plan du modèle et n’invente aucun fait', () => {
   assert.strictEqual(note.veille, 'Renforcé');
   assert.ok(note.recommandations.some((r) => /trois niveaux/.test(r)));
   assert.ok(note.recommandations.some((r) => /Revoir cette note le/.test(r)));
-  assert.deepStrictEqual([...new Set(note.etat.map((e) => e.statut))], ['Confirmé', 'Probable', 'Non confirmé']);
+  // 24/12/2026 : un fait n'est écrit qu'une fois. Les statuts se lisent sur
+  // les faits marquants, les autres faits prennent la suite sans les redire.
+  assert.deepStrictEqual([...new Set(note.marquants.map((m) => m.cotation))].sort(), ['Confirmé', 'Non confirmé', 'Probable']);
+  const court = NR.construire(g, { maintenantMs: NOW, maxFaits: 2 });
+  assert.ok(court.etat.length);
+  court.etat.forEach((e) => assert.ok(!court.marquants.some((m) => m.titre === e.fait), e.fait));
 });
 
 test('un pays au rouge propose le niveau de crise', () => {
@@ -86,8 +91,8 @@ test('message court, page imprimable complète et échappée', () => {
   const g = NR.filtrer(FAITS.concat([fait('<script>alert(1)</script> attaque', { niveau: 'crit' })]), CRIT);
   const note = NR.construire(g, { maintenantMs: NOW, sujet: 'test' });
   assert.ok(NR.texte(note, 800).length <= 800);
-  const h = NR.html(note);
-  ['Risques classés', 'Ce qui est confirmé', 'Signaux faibles à surveiller', 'Recommandations pour le responsable sûreté', 'Sources'].forEach((s) => assert.ok(h.includes(s), s));
+  const h = NR.html(NR.construire(g, { maintenantMs: NOW, sujet: 'test', maxFaits: 2 }));
+  ['Risques classés', 'Autres faits relevés', 'Signaux faibles à surveiller', 'Recommandations pour le responsable sûreté', 'Sources'].forEach((s) => assert.ok(h.includes(s), s));
   assert.ok(!h.includes('<script>alert'));
   assert.match(NR.nomFichier(note, 'docx'), /^Note-risques-test-afrique-\d{4}-\d{2}-\d{2}\.docx$/);
 });
