@@ -4513,6 +4513,8 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <div id="pdExpire" class="pd-expire" role="status" hidden></div>
       <!-- Google Pay (15/11/2026) : rempli par majGooglePay() seulement si
            l'appareil sait payer ; masqué sinon. -->
+      <!-- Le forfait se choisit avant de payer. -->
+      <select id="pdForfait" aria-label="Forfait" style="display:block;width:100%;margin-bottom:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--w);color:var(--t);font-size:var(--fs-base);font-family:inherit"></select>
       <div id="pdGooglePay" class="pd-gpay" hidden></div>
       <div id="pdAuto" class="pd-auto" hidden>
         <button type="button" id="pdAutoBtn" onclick="payerMaintenant()" data-i18n="btn_payer_maintenant">Payer maintenant</button>
@@ -4527,7 +4529,6 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       </div>
       <div id="pdMoyens" aria-live="polite"></div>
       <div class="user-form" style="flex-direction:column;align-items:stretch">
-        <select id="pdForfait" aria-label="Forfait" style="padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--w);color:var(--t);font-size:var(--fs-base);font-family:inherit"></select>
         <select id="pdMoyen" aria-label="Moyen de paiement" style="padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--w);color:var(--t);font-size:var(--fs-base);font-family:inherit"></select>
         <input type="text" id="pdReference" data-i18n-ph="ph_reference_de_transaction_sms_de_confirma" placeholder="Référence de transaction (SMS de confirmation)">
         <textarea id="pdNote" data-i18n-ph="ph_note_complementaire_optionnel" placeholder="Note complémentaire (optionnel)" rows="2" style="padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--w);color:var(--t);font-size:var(--fs-base);font-family:inherit;resize:vertical"></textarea>
