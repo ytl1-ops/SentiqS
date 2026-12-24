@@ -74,6 +74,7 @@
 <script src="js/bulletin-message.js"></script>
 <script src="js/identifiants-envoi.js"></script>
 <script src="js/google-pay.js"></script>
+<script src="js/paiement-auto.js"></script>
 <script src="js/intro.js"></script>
 <!-- Comptes, donnees partagees et connexion : Firebase seul depuis le
      15/11/2026 (voir getClientFirebase et FIREBASE.md). -->
@@ -3392,6 +3393,11 @@ html.force-mobile .as-boite{margin:0;width:100%;height:100%;border-radius:0;bord
 .pd-expire-actions button{flex:1;min-height:44px;border:1px solid var(--bd);border-radius:8px;background:var(--w);color:var(--t);font:inherit;font-weight:600;cursor:pointer}
 .pd-expire[hidden],.pd-expire-actions[hidden]{display:none}
 .pd-alerte{color:#B42318;font-weight:700;font-size:var(--fs-micro)}
+.pd-auto{margin-bottom:12px}
+.pd-auto[hidden]{display:none}
+.pd-auto button{width:100%;min-height:46px;border:0;border-radius:8px;background:var(--b);color:var(--sf);font:inherit;font-weight:800;cursor:pointer}
+.pd-auto button:disabled{opacity:.6}
+.pd-auto-aide{font-size:var(--fs-xs);color:var(--t2);margin-top:6px}
 .contact-admin-note{font-size:var(--fs-micro,10px);color:var(--lg);padding:10px 16px 0;line-height:1.5}
 .contact-table-wrap{overflow-x:auto}
 .contact-texte{max-width:340px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-sm);line-height:1.5}
@@ -4508,6 +4514,12 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <!-- Google Pay (15/11/2026) : rempli par majGooglePay() seulement si
            l'appareil sait payer ; masqué sinon. -->
       <div id="pdGooglePay" class="pd-gpay" hidden></div>
+      <div id="pdAuto" class="pd-auto" hidden>
+        <button type="button" id="pdAutoBtn" onclick="payerMaintenant()" data-i18n="btn_payer_maintenant">Payer maintenant</button>
+        <div class="pd-auto-aide">Wave, Orange Money, MTN ou carte : l'accès s'ouvre tout seul après le paiement.</div>
+        <div id="pdAutoMsg" class="admin-msg" aria-live="polite"></div>
+        <div class="pd-gpay-ou">ou par transfert, vérifié à la main</div>
+      </div>
       <div style="font-size:var(--fs-xs);color:var(--t2);margin-bottom:10px;line-height:1.6">
         Transférez d'abord le montant vers l'un des numéros ci-dessous, puis renseignez ici la référence de
         transaction fournie par l'opérateur (SMS de confirmation). Un administrateur vérifiera le paiement avant
@@ -7010,6 +7022,7 @@ const I18N = {
     btn_ajouter:'Ajouter',
     btn_envoyer:'Envoyer',
     btn_declarer_le_paiement:'Déclarer le paiement',
+    btn_payer_maintenant:'Payer maintenant',
     btn_verifier_acces:'J\'ai payé : vérifier mon accès', btn_se_deconnecter_pd:'Se déconnecter',
     btn_actualiser:'Actualiser',
     btn_rapport_word:'Rapport Word',
@@ -7174,6 +7187,7 @@ const I18N = {
     btn_ajouter:'Add',
     btn_envoyer:'Send',
     btn_declarer_le_paiement:'Report payment',
+    btn_payer_maintenant:'Pay now',
     btn_verifier_acces:'I have paid: check my access', btn_se_deconnecter_pd:'Sign out',
     btn_actualiser:'Refresh',
     btn_rapport_word:'Word report',
@@ -24057,6 +24071,7 @@ async function _ouvrirSessionDepuisCompte(authUser) {
   const client = getClientFirebase();
   if (!client || !authUser) return false;
   const errEl = document.getElementById('loginErr');
+  await reprendrePaiement();
   let { data: row, error } = await client.from('profiles').select('*').eq('id', authUser.id).maybeSingle();
   if (error) {
     if (errEl) { errEl.textContent = 'Erreur de chargement du profil : ' + error.message; errEl.classList.add('show'); }
@@ -27137,6 +27152,7 @@ async function openPaiementDeclare() {
   majMoyensPaiementClient();
   document.getElementById('paiementPanel').classList.remove('hidden');
   majGooglePay();
+  majPaiementAuto();
   // Les numéros publiés par l'administrateur, puis l'état des déclarations
   // déjà faites par ce client.
   await chargerMoyensPaiement();
@@ -27183,6 +27199,48 @@ async function majGooglePay() {
     },
   });
   box.hidden = !affiche;
+}
+// ── Accès automatique après paiement (24/12/2026) ────────────────────────
+function majPaiementAuto() {
+  const box = document.getElementById('pdAuto');
+  if (!box || typeof SentiqPaiementAuto === 'undefined') return;
+  box.hidden = !SentiqPaiementAuto.visible(SentiqPaiementAuto.CONFIG, estAdmin(getSession()));
+}
+async function _jetonPaiement() {
+  const c = _clientPaiement();
+  try { return c && c.auth && c.auth.jeton ? await c.auth.jeton() : null; } catch (_) { return null; }
+}
+async function payerMaintenant() {
+  const btn = document.getElementById('pdAutoBtn'), msg = document.getElementById('pdAutoMsg');
+  const plan = _planPaiementChoisi();
+  btn.disabled = true; msg.textContent = '';
+  try {
+    const jeton = await _jetonPaiement();
+    if (!jeton || !plan) throw new Error('session');
+    const r = await SentiqPaiementAuto.appeler(SentiqPaiementAuto.CONFIG, '/payer', jeton, { forfait: plan.key });
+    if (!/^https:\/\/checkout\.paystack\.com\//.test(r.url || '')) throw new Error('adresse');
+    location.assign(r.url);
+  } catch (_) {
+    btn.disabled = false;
+    msg.textContent = 'Paiement en ligne indisponible pour le moment. Vous pouvez payer par transfert ci-dessous.';
+    msg.className = 'admin-msg err';
+  }
+}
+// Au retour de la page de paiement : on demande au serveur de vérifier avant
+// de lire le profil. En attente (mobile money lent), la référence reste dans
+// l'adresse pour le prochain essai.
+async function reprendrePaiement() {
+  if (typeof SentiqPaiementAuto === 'undefined' || !SentiqPaiementAuto.CONFIG.url) return;
+  const reference = SentiqPaiementAuto.referenceRetour(location.search);
+  const jeton = reference ? await _jetonPaiement() : null;
+  if (!jeton) return;
+  try {
+    const r = await SentiqPaiementAuto.appeler(SentiqPaiementAuto.CONFIG, '/verifier', jeton, { reference });
+    if (r.etat !== 'attente') history.replaceState(null, '', location.pathname);
+    const texte = { actif: 'Paiement reçu : votre accès est ouvert.', attente: 'Paiement en cours de confirmation.',
+      a_verifier: 'Paiement reçu : il sera vérifié à la main.', echec: 'Le paiement n\'a pas abouti.' }[r.etat];
+    if (texte && typeof _toastRapide === 'function') _toastRapide(texte, 'ti-receipt');
+  } catch (_) { /* le serveur sera aussi prévenu par Paystack */ }
 }
 function closePaiementDeclare() {
   document.getElementById('paiementPanel').classList.add('hidden');

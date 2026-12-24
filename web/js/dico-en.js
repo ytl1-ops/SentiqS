@@ -14,6 +14,13 @@
   if (typeof SentiqLangue === 'undefined') return;
   SentiqLangue.ajouter({
     // Paiement et fin d'abonnement (24/12/2026)
+    "Wave, Orange Money, MTN ou carte : l'accès s'ouvre tout seul après le paiement.": "Wave, Orange Money, MTN or card: access opens by itself after payment.",
+    "ou par transfert, vérifié à la main": "or by transfer, checked by hand",
+    "Paiement en ligne indisponible pour le moment. Vous pouvez payer par transfert ci-dessous.": "Online payment is unavailable right now. You can pay by transfer below.",
+    "Paiement reçu : votre accès est ouvert.": "Payment received: your access is open.",
+    "Paiement en cours de confirmation.": "Payment being confirmed.",
+    "Paiement reçu : il sera vérifié à la main.": "Payment received: it will be checked by hand.",
+    "Le paiement n'a pas abouti.": "The payment did not go through.",
     "Forfait inconnu": "Unknown plan",
     "Forfait inconnu : rien n'a été confirmé. Rejetez cette déclaration.": "Unknown plan: nothing was confirmed. Reject this declaration.",
     "Sans date de fin": "No end date",

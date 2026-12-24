@@ -1,0 +1,37 @@
+name: Serveur de paiement (accès automatique)
+
+# Lancé à la main seulement. Sans les clés du propriétaire, ne fait rien.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAYSTACK_SECRET_KEY: ${{ secrets.PAYSTACK_SECRET_KEY }}
+      PAYSTACK_WEBHOOK_SECRET: ${{ secrets.PAYSTACK_WEBHOOK_SECRET }}
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      EMAILS_ESSAI: ${{ secrets.EMAILS_ESSAI }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Tests
+        run: node --test scripts/test/paiement-auto.test.js
+      - name: Publier le serveur et ses secrets
+        run: |
+          set -euo pipefail
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID PAYSTACK_SECRET_KEY FIREBASE_SERVICE_ACCOUNT; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v absent"; exit 1; }
+          done
+          cd serveur/paiement
+          npx -y wrangler@4 deploy
+          for v in PAYSTACK_SECRET_KEY PAYSTACK_WEBHOOK_SECRET FIREBASE_SERVICE_ACCOUNT EMAILS_ESSAI; do
+            [ -z "${!v}" ] || printf '%s' "${!v}" | npx -y wrangler@4 secret put "$v"
+          done

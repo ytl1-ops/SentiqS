@@ -1,0 +1,10 @@
+name = "sentiqs-paiement"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+PROJET = "sentiqs-235ce"
+SITE = "https://sentiqs-235ce.web.app"
+ORIGINES = "https://sentiqs-235ce.web.app,https://ytl1-ops.github.io"
+# Secrets (jamais ici) : PAYSTACK_SECRET_KEY, PAYSTACK_WEBHOOK_SECRET,
+# FIREBASE_SERVICE_ACCOUNT, EMAILS_ESSAI.
