@@ -126,7 +126,8 @@ export async function confirmer({ reference, env, fetchFn, maintenant, uidAttend
   if (typeof meta === 'string') { try { meta = JSON.parse(meta); } catch (_) { meta = null; } }
   if (!meta || !meta.uid || !/^[\w-]{1,128}$/.test(meta.uid)) return { etat: 'inconnu' };
   if (uidAttendu && meta.uid !== uidAttendu) return { etat: 'inconnu' };
-  if (tx.status !== 'success') return { etat: ['failed', 'abandoned', 'reversed'].includes(tx.status) ? 'echec' : 'attente' };
+  // « abandoned » peut précéder un mobile money encore en cours : on attend.
+  if (tx.status !== 'success') return { etat: ['failed', 'reversed'].includes(tx.status) ? 'echec' : 'attente' };
 
   const racine = `projects/${env.PROJET}/databases/(default)/documents`;
   const base = 'https://firestore.googleapis.com/v1/' + racine;
