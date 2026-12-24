@@ -40,9 +40,11 @@ function fausseBase() {
         await page.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
         await page.goto(`http://localhost:${port}/SentiqS_Web.html`, { waitUntil: 'load' });
         await page.waitForTimeout(2500);
+        await page.evaluate(() => { const s = document.getElementById('introVideoSkip'); if (s) s.click(); });
+        await page.waitForTimeout(1000);
         await page.evaluate(`(${fausseBase})()`);
         await page.evaluate(async (l) => { setLang(l); await _ouvrirSessionDepuisCompte({ id: 'u1', email: 'client@exemple.test' });
-          const i = document.getElementById('introVideoOverlay'); if (i) i.remove(); }, langue);
+          const s = document.getElementById('introVideoSkip'); if (s) s.click(); }, langue);
         await page.waitForTimeout(1500);
         const nom = `${ecran}-${etat}${langue === 'en' ? '-en' : ''}`;
         await page.screenshot({ path: path.join(sortie, nom + '.png') });
@@ -50,6 +52,7 @@ function fausseBase() {
         if (etat === 'apres') {
           r.texte = await page.evaluate(() => document.getElementById('paiementPanel').innerText);
           r.deborde = await page.evaluate(() => { const b = document.querySelector('#paiementPanel .admin-box'); return b.scrollWidth > b.clientWidth + 1; });
+          r.inerte = await page.evaluate(() => !!document.getElementById('paiementPanel').closest('[inert]'));
           await page.fill('#pdReference', 'ESSAI-123'); await page.click('#pdEnvoyer'); await page.waitForTimeout(800);
           r.message = await page.innerText('#pdMsg');
           await page.locator('#pdExpireActions').scrollIntoViewIfNeeded();

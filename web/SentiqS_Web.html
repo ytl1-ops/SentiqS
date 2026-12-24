@@ -27084,7 +27084,11 @@ function majMoyensPaiementClient() {
 let _COMPTE_A_RENOUVELER = null;
 async function ouvrirRenouvellement(user) {
   _COMPTE_A_RENOUVELER = user;
-  afficherEcranConnexion();
+  // Pas d'animation d'accueil ici : elle rendrait le paiement inactif le temps
+  // de la vidéo.
+  document.getElementById('authOverlay').classList.remove('hidden');
+  document.getElementById('userWrap').style.display = 'none';
+  showLoginForm();
   await openPaiementDeclare();
 }
 async function quitterRenouvellement() {
