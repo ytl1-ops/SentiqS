@@ -38,7 +38,7 @@ test('la collecte a sa propre garde de temps, et l alerte couvre une annulation'
   const etape = wf.slice(wf.indexOf('- name: Lancer la collecte planifiée'), wf.indexOf('- name: Sauvegarder la mémoire inter-runs'));
   assert.match(etape, /timeout-minutes:\s*\d+/, 'pas de garde au niveau de l etape');
   const garde = Number(etape.match(/timeout-minutes:\s*(\d+)/)[1]);
-  const job = Number(wf.match(/collecte:\n\s+runs-on: ubuntu-latest[\s\S]*?timeout-minutes:\s*(\d+)/)[1]);
+  const job = Number(wf.match(/collecte:\n\s+runs-on: [^\n]*ubuntu-latest[^\n]*[\s\S]*?timeout-minutes:\s*(\d+)/)[1]);
   assert.ok(job - garde >= 12, 'il faut laisser au moins 12 min au PDF et a l archive (' + job + ' - ' + garde + ')');
   assert.match(wf, /needs\.collecte\.result != 'success'/, 'alerte qui ignore les annulations');
 });

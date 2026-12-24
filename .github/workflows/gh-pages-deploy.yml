@@ -24,7 +24,10 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Dépôt privé : GitHub Pages n'existe plus sur l'offre gratuite. La variable
+    # DEPOT_PRIVE=oui saute ce job ; Firebase (ci-dessous) reste la mise en ligne.
+    if: vars.DEPOT_PRIVE != 'oui'
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.premier-essai.outputs.page_url }}
@@ -94,7 +97,7 @@ jobs:
   # Le compte de service doit porter le rôle « Administrateur Firebase »
   # (voir FIREBASE.md, « Déployer »).
   firebase:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     concurrency:
       group: firebase-hosting
       cancel-in-progress: false

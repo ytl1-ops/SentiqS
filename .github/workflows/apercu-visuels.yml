@@ -22,7 +22,7 @@ permissions:
 jobs:
   apercu:
     name: Visuels sur le cache publié
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     continue-on-error: true
     steps:
       - uses: actions/checkout@v5

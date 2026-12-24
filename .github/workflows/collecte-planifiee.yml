@@ -60,7 +60,7 @@ concurrency:
 
 jobs:
   collecte:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     # 30 = installation du navigateur (jusqu'a 5 min sans cache) + 16 min
     # d'echeance (COLLECTE_ECHEANCE_EPOCH, fixee apres l'installation) + PDF
     # (borne a 8 min) + archive + marge. A 20, le passage n° 1143 (27/10/2026)
@@ -417,7 +417,7 @@ jobs:
   # minutes d'Actions de l'attente ne coûtent rien.
   relance:
     name: Relancer le passage suivant
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     needs: collecte
     # Variable absente = null, et GitHub compare null à '0' en nombres
     # (null → 0, '0' → 0) : « vars.X != '0' » était FAUX sans variable, et le
@@ -494,7 +494,7 @@ jobs:
 
   alerte:
     name: Signaler l'échec
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     needs: collecte
     # cancelled() : un job tue par sa garde de temps n'est pas « en echec » pour
     # GitHub, et deux cycles ont ete perdus sans un mot les 03 et 04/09/2026.

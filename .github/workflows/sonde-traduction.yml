@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   sonde:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   candidats:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v5
       - name: Cherche et telecharge

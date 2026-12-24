@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>SentiqS a changé d'adresse</title>
+<meta name="robots" content="noindex">
+<p><a id="lien" href="https://sentiqs-235ce.web.app/">SentiqS est sur sentiqs-235ce.web.app</a></p>
+<script>
+  if (/^\/sentiqs(\/|$)/i.test(location.pathname)) {
+    var cible = 'https://sentiqs-235ce.web.app' + location.pathname.replace(/^\/sentiqs/i, '') + location.search + location.hash;
+    document.getElementById('lien').href = cible;
+    location.replace(cible);
+  }
+</script>
+</html>

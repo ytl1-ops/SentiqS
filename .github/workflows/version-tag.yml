@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   etiqueter:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v5
         with:
