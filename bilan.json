@@ -1,0 +1,46 @@
+[
+ {
+  "nom": "telephone-avant",
+  "erreurs": []
+ },
+ {
+  "nom": "telephone-apres",
+  "erreurs": [],
+  "texte": "Déclarer un paiement\n✕\nVotre essai gratuit est terminé. Choisissez un forfait et payez : SentiqS rouvre dès que le paiement est vérifié.\nTransférez d'abord le montant vers l'un des numéros ci-dessous, puis renseignez ici la référence de transaction fournie par l'opérateur (SMS de confirmation). Un administrateur vérifiera le paiement avant d'activer votre abonnement.\nMontant à transférer : 39 000 FCFA\nOrange Money\n+225 07 47 70 84 40\nWave\n+225 07 47 70 84 40\nParticulier — 9 000 FCFA/mois\nProfessionnel — 39 000 FCFA/mois\nInstitution / International — 250 000 FCFA/mois\nOrange Money\nWave\n Déclarer le paiement\nJ'ai payé : vérifier mon accès\nSe déconnecter",
+  "deborde": false,
+  "inerte": false,
+  "message": "Paiement déclaré. L'administrateur vérifie la référence dans son relevé, puis active votre abonnement : il sera actif à votre prochaine connexion.",
+  "retourConnexion": true
+ },
+ {
+  "nom": "telephone-apres-en",
+  "erreurs": [],
+  "texte": "Declare a payment\n✕\nYour free trial has ended. Choose a plan and pay: SentiqS reopens as soon as the payment is checked.\nFirst transfer the amount to one of the numbers below, then enter here the transaction reference provided by the operator (confirmation SMS). An administrator will verify the payment before activating your subscription.\nAmount to transfer: 39 000 FCFA\nOrange Money\n+225 07 47 70 84 40\nWave\n+225 07 47 70 84 40\nIndividual — 9,000 FCFA/month\nProfessional — 39,000 FCFA/month\nInstitution / International — 250,000 FCFA/month\nOrange Money\nWave\n Report payment\nI have paid: check my access\nSign out",
+  "deborde": false,
+  "inerte": false,
+  "message": "Payment declared. The administrator checks the reference in their statement, then activates your subscription: it will be active at your next sign-in.",
+  "retourConnexion": true
+ },
+ {
+  "nom": "ordinateur-avant",
+  "erreurs": []
+ },
+ {
+  "nom": "ordinateur-apres",
+  "erreurs": [],
+  "texte": "Déclarer un paiement\n✕\nVotre essai gratuit est terminé. Choisissez un forfait et payez : SentiqS rouvre dès que le paiement est vérifié.\nTransférez d'abord le montant vers l'un des numéros ci-dessous, puis renseignez ici la référence de transaction fournie par l'opérateur (SMS de confirmation). Un administrateur vérifiera le paiement avant d'activer votre abonnement.\nMontant à transférer : 39 000 FCFA\nOrange Money\n+225 07 47 70 84 40\nWave\n+225 07 47 70 84 40\nParticulier — 9 000 FCFA/mois\nProfessionnel — 39 000 FCFA/mois\nInstitution / International — 250 000 FCFA/mois\nOrange Money\nWave\n Déclarer le paiement\nJ'ai payé : vérifier mon accès\nSe déconnecter",
+  "deborde": false,
+  "inerte": false,
+  "message": "Paiement déclaré. L'administrateur vérifie la référence dans son relevé, puis active votre abonnement : il sera actif à votre prochaine connexion.",
+  "retourConnexion": true
+ },
+ {
+  "nom": "ordinateur-apres-en",
+  "erreurs": [],
+  "texte": "Declare a payment\n✕\nYour free trial has ended. Choose a plan and pay: SentiqS reopens as soon as the payment is checked.\nFirst transfer the amount to one of the numbers below, then enter here the transaction reference provided by the operator (confirmation SMS). An administrator will verify the payment before activating your subscription.\nAmount to transfer: 39 000 FCFA\nOrange Money\n+225 07 47 70 84 40\nWave\n+225 07 47 70 84 40\nIndividual — 9,000 FCFA/month\nProfessional — 39,000 FCFA/month\nInstitution / International — 250,000 FCFA/month\nOrange Money\nWave\n Report payment\nI have paid: check my access\nSign out",
+  "deborde": false,
+  "inerte": false,
+  "message": "Payment declared. The administrator checks the reference in their statement, then activates your subscription: it will be active at your next sign-in.",
+  "retourConnexion": true
+ }
+]
