@@ -27269,10 +27269,15 @@ async function chargerPaiementsAdmin() {
     return data;
   } catch (_) { return null; }
 }
+// Tout ce qui est déclaré vient du navigateur du client, y compris le nom du
+// forfait : l'administrateur voit celui qui sera réellement activé (planKey).
+function _forfaitPayant(planKey) {
+  return (typeof PRICING_DEFAUT !== 'undefined' ? PRICING_DEFAUT : getPricing()).find(x => x.key === planKey && x.prix) || null;
+}
 // Le montant déclaré vient du navigateur du client : on le compare au tarif
 // officiel. Seul le relevé Mobile Money dit ce qui a vraiment été reçu.
 function _alerteMontant(p) {
-  const officiel = (typeof PRICING_DEFAUT !== 'undefined' ? PRICING_DEFAUT : getPricing()).find(x => x.key === p.planKey);
+  const officiel = _forfaitPayant(p.planKey);
   return officiel && Number(p.montant) !== officiel.prix
     ? '<div class="pd-alerte">Tarif officiel : ' + officiel.prix.toLocaleString('fr-FR') + ' FCFA</div>' : '';
 }
@@ -27299,7 +27304,7 @@ async function renderPaiementsAdmin() {
     return '<tr>'+
       '<td style="white-space:nowrap">'+escHtml(new Date(p.date).toLocaleString('fr-FR'))+'</td>'+
       '<td>'+escHtml(p.nom||p.email)+'<div style="color:var(--lg)">'+escHtml(p.email)+'</div></td>'+
-      '<td>'+escHtml(p.plan)+(p.montant ? '<div style="color:var(--lg)">'+Number(p.montant).toLocaleString('fr-FR')+' FCFA</div>' : '')+_alerteMontant(p)+'</td>'+
+      '<td>'+escHtml((_forfaitPayant(p.planKey) || {nom: 'Forfait inconnu'}).nom)+(p.montant ? '<div style="color:var(--lg)">'+Number(p.montant).toLocaleString('fr-FR')+' FCFA</div>' : '')+_alerteMontant(p)+'</td>'+
       '<td>'+escHtml(p.moyen)+'</td>'+
       '<td style="font-family:var(--font-body);font-size:var(--fs-micro)" translate="no">'+escHtml(p.reference)+(p.statut==='a_verifier' && _referenceDejaConfirmee(p) ? '<div class="pd-alerte">Déjà confirmée</div>' : '')+'</td>'+
       '<td>'+(p.note ? escHtml(p.note) : '—')+'</td>'+
@@ -27320,6 +27325,7 @@ async function _trancherPaiement(id, statut) {
   if (!c || !p) { pmMsg('Déclaration introuvable : rechargez la page.', 'err', 'paiementsMsg'); return false; }
   let fin = null;
   if (statut === 'confirme') {
+    if (!_forfaitPayant(p.planKey)) { pmMsg('Forfait inconnu : rien n\'a été confirmé. Rejetez cette déclaration.', 'err', 'paiementsMsg'); return false; }
     // Le compte doit exister AVANT de marquer la déclaration confirmée :
     // sinon elle sortirait de la file sans qu'aucun forfait ne soit activé.
     await refreshUsersDepuisServeur();

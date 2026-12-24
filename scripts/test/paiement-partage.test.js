@@ -229,3 +229,19 @@ test("l'activation écrit la date de fin, une seule fois par déclaration, et ja
   ctx.getClientFirebase = () => ({ from: () => ({ update: () => ({ eq: async () => ({ error: { message: 'refus' } }) }) }) });
   assert.strictEqual(await ctx.activationReelle('c@x', 'pro', 'm', 'p2'), null);
 });
+
+test("l'administrateur voit le forfait qui sera activé, pas le libellé envoyé par le client", async () => {
+  const base = fausseBase(null);
+  base.tables('paiements_declares').set('p1', { uid: 'u', email: 'c@x', plan: 'Particulier', planKey: 'entreprise', montant: 9000,
+    moyen: 'Wave', reference: 'R', note: '', statut: 'a_verifier', date: '2026-12-24T10:00:00Z' });
+  const { ctx, doc } = page({ base, session: { email: 'a@x', role: 'admin' }, users: [{ email: 'c@x' }] });
+  ctx.getPricing = () => [...PLANS, { key: 'entreprise', nom: 'Institution', prix: 250000 }];
+  await ctx.renderPaiementsAdmin();
+  const html = doc.els.paiementsBody.innerHTML;
+  assert.match(html, /Institution/);
+  assert.doesNotMatch(html, /Particulier/);
+  assert.match(html, /Tarif officiel/);
+  base.tables('paiements_declares').get('p1').planKey = 'inconnu';
+  await ctx.renderPaiementsAdmin();
+  assert.strictEqual(await ctx.pmConfirmerPaiement('p1'), false);
+});

@@ -14,6 +14,8 @@
   if (typeof SentiqLangue === 'undefined') return;
   SentiqLangue.ajouter({
     // Paiement et fin d'abonnement (24/12/2026)
+    "Forfait inconnu": "Unknown plan",
+    "Forfait inconnu : rien n'a été confirmé. Rejetez cette déclaration.": "Unknown plan: nothing was confirmed. Reject this declaration.",
     "Sans date de fin": "No end date",
     "Déjà confirmée": "Already confirmed",
     "Tarif officiel : # FCFA": "Official price: # FCFA",
