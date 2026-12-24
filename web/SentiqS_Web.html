@@ -27115,7 +27115,10 @@ async function openPaiementDeclare() {
   }
   const sel = document.getElementById('pdForfait');
   const plans = getPricing().filter(p => p.prix);
-  sel.innerHTML = plans.map(p => '<option value="'+escHtml(p.key)+'">'+escHtml(p.nom)+' — '+p.prix.toLocaleString('fr-FR')+' FCFA'+escHtml(p.periode||'')+'</option>').join('');
+  // Une seule langue à l'écran : en anglais, noms et période le sont aussi.
+  const en = typeof LANG !== 'undefined' && LANG === 'en';
+  const NOMS_EN = { standard: 'Individual', pro: 'Professional' };
+  sel.innerHTML = plans.map(p => '<option value="'+escHtml(p.key)+'">'+escHtml((en && NOMS_EN[p.key]) || p.nom)+' — '+p.prix.toLocaleString(en ? 'en-GB' : 'fr-FR')+' FCFA'+escHtml(en ? '/month' : p.periode||'')+'</option>').join('');
   // Pre-selection du forfait choisi a l'inscription (page publique, voir
   // index.html/planSouhaite) — evite au client de devoir re-identifier le
   // bon forfait dans la liste alors qu'il l'a deja choisi une fois.
