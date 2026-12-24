@@ -1,0 +1,36 @@
+name: Captures du paiement (version d'essai)
+
+# Temporaire : à retirer avant la fusion. Aucun secret, fausse base.
+on:
+  push:
+    branches: [claude/paiement]
+
+permissions:
+  contents: write
+
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Captures avant et après
+        run: |
+          git worktree add "$RUNNER_TEMP/avant" origin/main
+          node scripts/captures-paiement.js "$RUNNER_TEMP/avant/web" web "$RUNNER_TEMP/sortie"
+      - name: Pousser les images
+        run: |
+          cd "$RUNNER_TEMP/sortie"
+          git init -q && git checkout -q -b apercu
+          git config user.name "captures" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "Captures du paiement"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apercu:apercus/paiement

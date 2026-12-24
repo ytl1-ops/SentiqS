@@ -13,6 +13,21 @@
   'use strict';
   if (typeof SentiqLangue === 'undefined') return;
   SentiqLangue.ajouter({
+    // Paiement et fin d'abonnement (24/12/2026)
+    "Sans date de fin": "No end date",
+    "Déjà confirmée": "Already confirmed",
+    "Tarif officiel : # FCFA": "Official price: # FCFA",
+    "Cette référence a déjà été confirmée une fois. Confirmer quand même ?": "This reference was already confirmed once. Confirm anyway?",
+    "Activation non enregistrée : rien n'a été confirmé. Réessayez.": "Activation not saved: nothing was confirmed. Try again.",
+    "Grille enregistrée sur cet appareil seulement : les clients voient toujours la grille officielle.": "Price list saved on this device only: customers still see the official one.",
+    "Votre essai gratuit est terminé. Choisissez un forfait et payez : SentiqS rouvre dès que le paiement est vérifié.": "Your free trial has ended. Choose a plan and pay: SentiqS reopens as soon as the payment is checked.",
+    "Votre abonnement est terminé. Renouvelez-le : SentiqS rouvre dès que le paiement est vérifié.": "Your subscription has ended. Renew it: SentiqS reopens as soon as the payment is checked.",
+    "J'ai payé : vérifier mon accès": "I have paid: check my access",
+    "Se déconnecter": "Sign out",
+    "Cette référence est déjà déclarée.": "This reference is already declared.",
+    "Déclaration non envoyée. Vérifiez votre connexion et réessayez.": "Declaration not sent. Check your connection and try again.",
+    "Fin de la période payée": "End of the paid period",
+    "Votre abonnement se termine le #/#/#. Renouvelez dans le menu du compte.": "Your subscription ends on #/#/#. Renew it from the account menu.",
     // Présentation 1 sur mesure (25/11/2026). Le document reste en français,
     // comme le modèle ; l'écran qui le compose suit la langue.
     "Composer une Présentation 1 sur mesure": "Build a custom Presentation 1",

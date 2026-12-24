@@ -3386,6 +3386,12 @@ html.force-mobile .as-boite{margin:0;width:100%;height:100%;border-radius:0;bord
 #contactMsg.ok{color:var(--g);background:var(--sf);border-color:var(--bd)}
 #contactMsg.err{color:var(--r);background:var(--sf);border-color:var(--bd)}
 #contactPanel .admin-box{max-height:calc(100dvh - 32px);overflow:auto}
+#contactPanel{z-index:100001 !important}
+.pd-expire{font-size:var(--fs-base);font-weight:600;line-height:1.5;color:var(--t);border:1px solid var(--bd);border-left:4px solid var(--b);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.pd-expire-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pd-expire-actions button{flex:1;min-height:44px;border:1px solid var(--bd);border-radius:8px;background:var(--w);color:var(--t);font:inherit;font-weight:600;cursor:pointer}
+.pd-expire[hidden],.pd-expire-actions[hidden]{display:none}
+.pd-alerte{color:#B42318;font-weight:700;font-size:var(--fs-micro)}
 .contact-admin-note{font-size:var(--fs-micro,10px);color:var(--lg);padding:10px 16px 0;line-height:1.5}
 .contact-table-wrap{overflow-x:auto}
 .contact-texte{max-width:340px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-sm);line-height:1.5}
@@ -4498,6 +4504,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <span class="admin-close" onclick="closePaiementDeclare()" role="button" tabindex="0">✕</span>
     </div>
     <div class="admin-sec">
+      <div id="pdExpire" class="pd-expire" role="status" hidden></div>
       <!-- Google Pay (15/11/2026) : rempli par majGooglePay() seulement si
            l'appareil sait payer ; masqué sinon. -->
       <div id="pdGooglePay" class="pd-gpay" hidden></div>
@@ -4516,6 +4523,10 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       </div>
       <div class="admin-msg" id="pdMsg"></div>
       <div id="pdMesPaiements"></div>
+      <div id="pdExpireActions" class="pd-expire-actions" hidden>
+        <button type="button" onclick="location.reload()" data-i18n="btn_verifier_acces">J'ai payé : vérifier mon accès</button>
+        <button type="button" onclick="closePaiementDeclare()" data-i18n="btn_se_deconnecter_pd">Se déconnecter</button>
+      </div>
     </div>
   </div>
 </div>
@@ -6999,6 +7010,7 @@ const I18N = {
     btn_ajouter:'Ajouter',
     btn_envoyer:'Envoyer',
     btn_declarer_le_paiement:'Déclarer le paiement',
+    btn_verifier_acces:'J\'ai payé : vérifier mon accès', btn_se_deconnecter_pd:'Se déconnecter',
     btn_actualiser:'Actualiser',
     btn_rapport_word:'Rapport Word',
     btn_apercu_impression:'Aperçu impression',
@@ -7162,6 +7174,7 @@ const I18N = {
     btn_ajouter:'Add',
     btn_envoyer:'Send',
     btn_declarer_le_paiement:'Report payment',
+    btn_verifier_acces:'I have paid: check my access', btn_se_deconnecter_pd:'Sign out',
     btn_actualiser:'Refresh',
     btn_rapport_word:'Word report',
     btn_apercu_impression:'Print preview',
@@ -15053,6 +15066,13 @@ function enregistrerTelechargement(name) {
     localStorage.setItem(DL_STATS_KEY, JSON.stringify(stats));
   } catch (e) {}
 }
+// Essai gratuit : tous les exports comptent. Forfait payant, qui se paie au
+// mois : ceux du mois en cours seulement.
+function exportsComptes(email) {
+  const plan = (typeof planUtilisateurActuel === 'function') ? planUtilisateurActuel() : 'gratuit';
+  const d = new Date(), debut = plan === 'gratuit' ? 0 : new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+  return getDLStats().filter(s => s.email === email && (s.ts || 0) >= debut).length;
+}
 function telechargementsRestants() {
   const email = (typeof getSession === 'function' ? getSession().email : null) || null;
   // Quota propre au client (Parametres > Gestion clientele), prioritaire sur
@@ -15067,8 +15087,7 @@ function telechargementsRestants() {
     limite = getDLQuotas()[plan];
   }
   if (limite === null || limite === undefined) return Infinity;
-  const n = getDLStats().filter(s => s.email === email).length;
-  return Math.max(0, limite - n);
+  return Math.max(0, limite - exportsComptes(email));
 }
 function limiteDeTelechargementAtteinte() { return telechargementsRestants() <= 0; }
 // _verifierLimiteTelechargement() : a appeler en tete de chaque fonction
@@ -24082,6 +24101,10 @@ async function _ouvrirSessionDepuisCompte(authUser) {
     return false;
   }
   if (compteGratuitExpire(user)) {
+    // Un compte expiré doit pouvoir payer : la session reste ouverte pour le
+    // seul écran de paiement (l'application n'est pas démarrée, et les règles
+    // Firestore refusent les données). L'appli Android n'y vend rien.
+    if (!(typeof APPLI_ANDROID !== 'undefined' && APPLI_ANDROID)) { await ouvrirRenouvellement(user); return true; }
     await client.auth.signOut();
     const causeManuelle = !!user.accesJusquau;
     if (errEl) { errEl.textContent = t(causeManuelle ? 'err_acces_expire' : 'err_trial_expired'); errEl.classList.add('show'); }
@@ -24216,6 +24239,11 @@ function finaliserConnexion(user) {
   // de repli part d'ici, même si aucune actu n'arrive), puis à chaque
   // chargement d'actus (annoncerAlertes).
   if (typeof _ouvrirLienNotification === 'function') setTimeout(() => _ouvrirLienNotification(), 0);
+  // Abonnement payant : prévenir cinq jours avant la fin.
+  if (!estAdmin(user) && (user.plan || 'gratuit') !== 'gratuit' && user.accesJusquau && typeof _toastRapide === 'function') {
+    const jours = Math.ceil((new Date(user.accesJusquau + 'T23:59:59').getTime() - Date.now()) / 86400000);
+    if (jours <= 5) _toastRapide('Votre abonnement se termine le ' + new Date(user.accesJusquau + 'T12:00:00').toLocaleDateString('fr-FR') + '. Renouvelez dans le menu du compte.', 'ti-clock');
+  }
   // Rappel discret de la validite du plan gratuit (72h a compter de la creation
   // du compte) — n'affecte jamais les plans payants ni l'administrateur.
   if (!estAdmin(user) && (user.plan || 'gratuit') === 'gratuit' && user.createdAt && typeof _toastRapide === 'function') {
@@ -26049,7 +26077,7 @@ function renderMonAbonnement() {
   let expirationLbl, expirationSous;
   if (u.accesJusquau) {
     expirationLbl = new Date(u.accesJusquau + 'T23:59:59').toLocaleDateString('fr-FR');
-    expirationSous = 'Date fixée par l\'administrateur';
+    expirationSous = planKey === 'gratuit' ? 'Date fixée par l\'administrateur' : 'Fin de la période payée';
   } else if (planKey === 'gratuit') {
     const limite = u.createdAt ? new Date(new Date(u.createdAt).getTime() + COMPTE_GRATUIT_VALIDITE_MS) : null;
     expirationLbl = limite ? limite.toLocaleDateString('fr-FR') + ' ' + limite.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) : '—';
@@ -26077,7 +26105,7 @@ function renderMesTelechargements() {
   const u = getUsers().find(x => x.email === session.email) || {};
   const planKey = u.plan || 'gratuit';
   const quotaBase = (u.dlQuotaOverride !== undefined && u.dlQuotaOverride !== null) ? u.dlQuotaOverride : getDLQuotas()[planKey];
-  const utilises = getDLStats().filter(s => s.email === session.email).length;
+  const utilises = exportsComptes(session.email);
   const quotaAffiche = (quotaBase === null || quotaBase === undefined) ? 'Illimité' : quotaBase;
   const restantAffiche = restant === Infinity ? 'Illimité' : restant;
   el.innerHTML =
@@ -26241,7 +26269,7 @@ function pmSavePricing() {
     return {...p, prix: isNaN(v) ? p.prix : v};
   });
   savePricing(plans);
-  pmMsg('Grille tarifaire enregistrée.', 'ok', 'pricingMsg');
+  pmMsg('Grille enregistrée sur cet appareil seulement : les clients voient toujours la grille officielle.', 'ok', 'pricingMsg');
 }
 
 // ── TÉLÉCHARGEMENTS PAR ABONNEMENT (voir DL_QUOTA_KEY/telechargementsRestants) ──
@@ -26431,7 +26459,7 @@ async function renderClientele() {
         '<option value="en_retard"'+(paiement==='en_retard'?' selected':'')+'>En retard</option>'+
         '<option value="impaye"'+(paiement==='impaye'?' selected':'')+'>Impayé</option>'+
       '</select></td>'+
-      '<td><input type="date" value="'+accesVal+'" onchange="pmSetClientAcces(\''+u.email+'\',this.value)" style="padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)" title="Laisser vide pour revenir a la regle automatique (72h essai gratuit, ou echeance de paiement)"></td>'+
+      '<td><input type="date" value="'+accesVal+'" onchange="pmSetClientAcces(\''+u.email+'\',this.value)" style="padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)" title="Laisser vide pour revenir a la regle automatique (72h essai gratuit, ou echeance de paiement)">'+(plan!=='gratuit' && !accesVal ? '<div class="pd-alerte">Sans date de fin</div>' : '')+'</td>'+
       '<td style="display:flex;align-items:center;gap:5px;white-space:nowrap">'+
         '<input type="number" min="0" placeholder="'+(quotaPlan===null||quotaPlan===undefined?'∞':quotaPlan)+'" value="'+quotaOverride+'" onchange="pmSetClientQuota(\''+u.email+'\',this.value)" style="width:56px;padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)" title="Nombre de telechargements autorises pour ce client precisement (remplace le quota du forfait). Vide = quota du forfait.">'+
         '<span style="font-size:var(--fs-micro);color:var(--lg)">'+nUtilises+'/'+quotaAffiche+' utilisés</span>'+
@@ -26966,27 +26994,6 @@ function _chargerSdkEmailjs() {
   return _emailjsSdkPromise;
 }
 
-// activerAbonnementEtEnvoyerCode(email, planKey, msgElId) : appelee apres
-// confirmation manuelle d'un paiement declare — active le forfait et marque
-// le paiement a jour. Le client garde son propre mot de passe (Supabase
-// Auth, jamais visible/regenerable par l'admin) : plus besoin d'envoyer un
-// code, il lui suffit de se reconnecter normalement une fois son abonnement
-// actif.
-function activerAbonnementEtEnvoyerCode(email, planKey, msgElId) {
-  const users = getUsers();
-  const u = users.find(x => x.email === email);
-  if (!u) return;
-  u.plan = planKey;
-  u.paiement = 'a_jour';
-  const echeance = new Date(); echeance.setMonth(echeance.getMonth() + 1);
-  u.echeance = echeance.toLocaleDateString('fr-FR');
-  saveUsers(users);
-  pmMsg('Abonnement activé pour ' + escHtml(u.email) + '.', 'ok', msgElId);
-  renderClientele();
-}
-
-
-
 // ── PAIEMENT DÉCLARÉ (pas de compte entreprise requis) ────────────────────
 // Le client transfère lui-même le montant vers un des numéros Mobile
 // Money/RIB configurés dans "Moyens de paiement", puis déclare son paiement
@@ -27001,6 +27008,47 @@ function savePaiementsDeclares(p){ _ls(()=>localStorage.setItem(PAIEMENTS_KEY,JS
 // Les déclarations vivent dans Firestore (paiements_declares) depuis le
 // 13/11/2026 : en localStorage, elles n'atteignaient jamais l'administrateur.
 // Le client ne lit que les siennes (règles), l'administrateur les lit toutes.
+// Un paiement confirmé ouvre UN MOIS (conditions de vente, §4). La date de fin
+// va dans `accesJusquau`, que la page, les règles Firestore et l'envoi des
+// bulletins font déjà respecter. Avant (24/12/2026) seul `echeance`, un texte
+// d'affichage, était posé : un seul paiement ouvrait l'accès pour toujours.
+// Même forfait renouvelé avant la fin : le mois s'ajoute à ce qui reste.
+function finAbonnement(u, planKey, aujourdhui) {
+  const deux = n => String(n).padStart(2, '0');
+  const iso = d => d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate());
+  let base = new Date(aujourdhui);
+  if (u && u.accesJusquau && u.plan === planKey && u.accesJusquau >= iso(base)) base = new Date(u.accesJusquau + 'T12:00:00');
+  // Le 31 janvier + un mois donne le dernier jour de février, pas le 3 mars.
+  const fin = new Date(base.getFullYear(), base.getMonth() + 1, 1, 12);
+  fin.setDate(Math.min(base.getDate(), new Date(fin.getFullYear(), fin.getMonth() + 1, 0).getDate()));
+  return iso(fin);
+}
+// activerAbonnementEtEnvoyerCode : appelee apres confirmation manuelle d'un
+// paiement declare. Attend la réponse du serveur : « activé » n'est jamais
+// affiché si l'écriture a échoué. Rend la date de fin, ou null. La même
+// déclaration confirmée deux fois n'ajoute qu'un mois (`dernierPaiement`).
+async function activerAbonnementEtEnvoyerCode(email, planKey, msgElId, paiementId) {
+  const users = getUsers();
+  const u = users.find(x => x.email === email);
+  const c = _clientPaiement();
+  if (!u || !u.id || !c) return null;
+  const maj = Object.assign({}, u);
+  if (!paiementId || u.dernierPaiement !== paiementId) {
+    maj.accesJusquau = finAbonnement(u, planKey, new Date());
+    maj.plan = planKey;
+    maj.paiement = 'a_jour';
+    maj.echeance = new Date(maj.accesJusquau + 'T12:00:00').toLocaleDateString('fr-FR');
+    if (paiementId) maj.dernierPaiement = paiementId;
+  }
+  const profil = _utilisateurVersProfil(maj);
+  const { error } = await c.from('profiles').update({ role: profil.role, status: profil.status, data: profil.data }).eq('id', profil.id);
+  if (error) return null;
+  Object.assign(u, maj);
+  _ls(() => localStorage.setItem(USERS_KEY, JSON.stringify(users)));
+  renderClientele();
+  return maj.accesJusquau || null;
+}
+
 let _PAIEMENTS_PARTAGES = [];
 const PAIEMENT_REFERENCE_MAX = 80;
 const PAIEMENT_NOTE_MAX = 500;
@@ -27033,6 +27081,29 @@ function majMoyensPaiementClient() {
   const btn = document.getElementById('pdEnvoyer');
   if (btn) btn.disabled = !moyens.length;
 }
+let _COMPTE_A_RENOUVELER = null;
+async function ouvrirRenouvellement(user) {
+  _COMPTE_A_RENOUVELER = user;
+  afficherEcranConnexion();
+  await openPaiementDeclare();
+}
+async function quitterRenouvellement() {
+  _COMPTE_A_RENOUVELER = null;
+  _majBandeauExpire();
+  const c = _clientPaiement();
+  try { if (c) await c.auth.signOut(); } catch (_) {}
+  clearSession();
+}
+function _majBandeauExpire() {
+  const haut = document.getElementById('pdExpire'), bas = document.getElementById('pdExpireActions');
+  if (!haut || !bas) return;
+  const u = _COMPTE_A_RENOUVELER;
+  haut.hidden = bas.hidden = !u;
+  if (!u) return;
+  haut.textContent = (u.plan || 'gratuit') === 'gratuit'
+    ? 'Votre essai gratuit est terminé. Choisissez un forfait et payez : SentiqS rouvre dès que le paiement est vérifié.'
+    : 'Votre abonnement est terminé. Renouvelez-le : SentiqS rouvre dès que le paiement est vérifié.';
+}
 async function openPaiementDeclare() {
   if (typeof APPLI_ANDROID !== 'undefined' && APPLI_ANDROID) {
     _toastRapide(LANG === 'en' ? 'Not available in the Android app.' : 'Non disponible dans l\'application Android.', 'ti-info-circle');
@@ -27046,10 +27117,11 @@ async function openPaiementDeclare() {
   // bon forfait dans la liste alors qu'il l'a deja choisi une fois.
   const session = getSession();
   const users = getUsers();
-  const moi = users.find(u => u.email === session.email);
-  if (moi && moi.planSouhaite && plans.some(p => p.key === moi.planSouhaite)) {
-    sel.value = moi.planSouhaite;
-  }
+  const moi = _COMPTE_A_RENOUVELER || users.find(u => u.email === session.email);
+  // Renouvellement : le forfait en cours ; sinon celui choisi à l'inscription.
+  const prefere = moi && moi.plan && moi.plan !== 'gratuit' ? moi.plan : moi && moi.planSouhaite;
+  if (prefere && plans.some(p => p.key === prefere)) sel.value = prefere;
+  _majBandeauExpire();
   sel.onchange = majMoyensPaiementClient;
   document.getElementById('pdReference').value = '';
   document.getElementById('pdNote').value = '';
@@ -27079,6 +27151,9 @@ async function majGooglePay() {
   if (!box || typeof SentiqGooglePay === 'undefined') return;
   box.hidden = true;
   const test = SentiqGooglePay.CONFIG.environnement === 'TEST';
+  // Sans prestataire d'encaissement le bouton ne fait rien payer : seul
+  // l'administrateur le voit, pour ses essais.
+  if (test && !estAdmin(getSession())) return;
   box.innerHTML = '<div class="pd-gpay-hd">Payer par carte avec Google Pay</div>' +
     '<div class="pd-gpay-btn" id="pdGooglePayBtn"></div>' +
     (test ? '<div class="pd-gpay-test">Mode test : aucun montant n\'est débité.</div>' : '') +
@@ -27102,7 +27177,10 @@ async function majGooglePay() {
   });
   box.hidden = !affiche;
 }
-function closePaiementDeclare() { document.getElementById('paiementPanel').classList.add('hidden'); }
+function closePaiementDeclare() {
+  document.getElementById('paiementPanel').classList.add('hidden');
+  if (_COMPTE_A_RENOUVELER) quitterRenouvellement();
+}
 
 // L'identité qui signe une déclaration est celle de la session Firebase
 // (uid + adresse vérifiée par le serveur), jamais un champ de la page : les
@@ -27142,7 +27220,7 @@ async function submitPaiementDeclare() {
   const dire = (html, cls) => { msgEl.innerHTML = html; msgEl.className = 'admin-msg ' + cls; };
   if (!forfait || !moyen || !reference) { dire('Forfait, moyen de paiement et référence de transaction sont requis.', 'err'); return false; }
   if (reference.length > PAIEMENT_REFERENCE_MAX) { dire('La référence est trop longue (' + PAIEMENT_REFERENCE_MAX + ' caractères au plus).', 'err'); return false; }
-  const session = getSession();
+  const session = _COMPTE_A_RENOUVELER || getSession();
   const c = _clientPaiement();
   const moi = c ? await _utilisateurPaiement(c) : null;
   // Sans base partagée, une déclaration resterait dans ce navigateur et
@@ -27160,12 +27238,18 @@ async function submitPaiementDeclare() {
     moyen: methode ? methode.nom : moyen, reference, note: note.slice(0, PAIEMENT_NOTE_MAX),
     statut: 'a_verifier', date: new Date().toISOString(),
   };
+  // Un second envoi de la même référence n'apporte rien à vérifier.
+  try {
+    const { data } = await c.from('paiements_declares').select().eq('uid', moi.id);
+    if ((data || []).some(x => x.reference === reference && x.statut !== 'rejete')) { dire('Cette référence est déjà déclarée.', 'err'); return false; }
+  } catch (_) {}
   dire('Envoi…', '');
   const btn = document.getElementById('pdEnvoyer');
   if (btn) btn.disabled = true;
   const { error } = await c.from('paiements_declares').insert(declaration);
   if (btn) btn.disabled = false;
-  if (error) { dire('Déclaration non envoyée : ' + escHtml(error.message || 'erreur') + '. Réessayez.', 'err'); return false; }
+  // Jamais le message brut du serveur : il est en anglais et ne dit rien au client.
+  if (error) { dire('Déclaration non envoyée. Vérifiez votre connexion et réessayez.', 'err'); return false; }
   dire('<b>Paiement déclaré.</b> L\'administrateur vérifie la référence dans son relevé, puis active votre abonnement : il sera actif à votre prochaine connexion.', 'ok');
   renderMesPaiements();
   return true;
@@ -27180,6 +27264,13 @@ async function chargerPaiementsAdmin() {
     _PAIEMENTS_PARTAGES = data;
     return data;
   } catch (_) { return null; }
+}
+// Le montant déclaré vient du navigateur du client : on le compare au tarif
+// officiel. Seul le relevé Mobile Money dit ce qui a vraiment été reçu.
+function _alerteMontant(p) {
+  const officiel = (typeof PRICING_DEFAUT !== 'undefined' ? PRICING_DEFAUT : getPricing()).find(x => x.key === p.planKey);
+  return officiel && Number(p.montant) !== officiel.prix
+    ? '<div class="pd-alerte">Tarif officiel : ' + officiel.prix.toLocaleString('fr-FR') + ' FCFA</div>' : '';
 }
 async function renderPaiementsAdmin() {
   const body = document.getElementById('paiementsBody');
@@ -27204,9 +27295,9 @@ async function renderPaiementsAdmin() {
     return '<tr>'+
       '<td style="white-space:nowrap">'+escHtml(new Date(p.date).toLocaleString('fr-FR'))+'</td>'+
       '<td>'+escHtml(p.nom||p.email)+'<div style="color:var(--lg)">'+escHtml(p.email)+'</div></td>'+
-      '<td>'+escHtml(p.plan)+(p.montant ? '<div style="color:var(--lg)">'+Number(p.montant).toLocaleString('fr-FR')+' FCFA</div>' : '')+'</td>'+
+      '<td>'+escHtml(p.plan)+(p.montant ? '<div style="color:var(--lg)">'+Number(p.montant).toLocaleString('fr-FR')+' FCFA</div>' : '')+_alerteMontant(p)+'</td>'+
       '<td>'+escHtml(p.moyen)+'</td>'+
-      '<td style="font-family:var(--font-body);font-size:var(--fs-micro)" translate="no">'+escHtml(p.reference)+'</td>'+
+      '<td style="font-family:var(--font-body);font-size:var(--fs-micro)" translate="no">'+escHtml(p.reference)+(p.statut==='a_verifier' && _referenceDejaConfirmee(p) ? '<div class="pd-alerte">Déjà confirmée</div>' : '')+'</td>'+
       '<td>'+(p.note ? escHtml(p.note) : '—')+'</td>'+
       '<td><span class="badge-status '+cls+'">'+txt+'</span>'+
         (p.statut==='a_verifier' ? ' <button class="btn-action btn-rest" onclick="pmConfirmerPaiement(\''+id+'\')" style="margin-left:4px">Confirmer</button>'+
@@ -27214,10 +27305,16 @@ async function renderPaiementsAdmin() {
       '</td></tr>';
   }).join('');
 }
+// Une référence de transaction ne paie qu'une fois.
+function _referenceDejaConfirmee(p) {
+  const n = v => String(v || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  return _PAIEMENTS_PARTAGES.some(x => x.id !== p.id && x.statut === 'confirme' && n(x.reference) === n(p.reference));
+}
 async function _trancherPaiement(id, statut) {
   const c = _clientPaiement();
   const p = _PAIEMENTS_PARTAGES.find(x => x.id === id);
   if (!c || !p) { pmMsg('Déclaration introuvable : rechargez la page.', 'err', 'paiementsMsg'); return false; }
+  let fin = null;
   if (statut === 'confirme') {
     // Le compte doit exister AVANT de marquer la déclaration confirmée :
     // sinon elle sortirait de la file sans qu'aucun forfait ne soit activé.
@@ -27226,12 +27323,16 @@ async function _trancherPaiement(id, statut) {
       pmMsg('Aucun compte pour ' + escHtml(p.email) + ' : rien n\'a été confirmé.', 'err', 'paiementsMsg');
       return false;
     }
+    if (_referenceDejaConfirmee(p) && !confirm('Cette référence a déjà été confirmée une fois. Confirmer quand même ?')) return false;
+    // Activer d'abord : si l'écriture échoue, la déclaration reste à vérifier.
+    fin = await activerAbonnementEtEnvoyerCode(p.email, p.planKey, 'paiementsMsg', p.id);
+    if (!fin) { pmMsg('Activation non enregistrée : rien n\'a été confirmé. Réessayez.', 'err', 'paiementsMsg'); return false; }
   }
   const { error } = await c.from('paiements_declares').update({
     statut, traitePar: getSession().email || null, traiteLe: new Date().toISOString(),
   }).eq('id', id);
-  if (error) { pmMsg('Non enregistré : ' + escHtml(error.message || 'droits insuffisants'), 'err', 'paiementsMsg'); return false; }
-  if (statut === 'confirme') activerAbonnementEtEnvoyerCode(p.email, p.planKey, 'paiementsMsg');
+  if (error) { pmMsg('Non enregistré : ' + escHtml(error.message || 'droits insuffisants') + (fin ? '. Le forfait est actif : confirmez de nouveau, aucun mois ne sera ajouté en double.' : ''), 'err', 'paiementsMsg'); return false; }
+  if (fin) pmMsg('Abonnement activé pour ' + escHtml(p.email) + ' jusqu\'au ' + new Date(fin + 'T12:00:00').toLocaleDateString('fr-FR') + '.', 'ok', 'paiementsMsg');
   else pmMsg('Déclaration rejetée.', 'ok', 'paiementsMsg');
   renderPaiementsAdmin();
   return true;
