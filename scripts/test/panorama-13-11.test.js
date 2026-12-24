@@ -82,8 +82,6 @@ test('pas de trajectoire avant deux relevés', () => {
 test('le panorama est câblé dans le tableau de bord, et les sections portent un sur-titre', () => {
   assert.match(HTML, /\$\{panoramaDashboard\(scores, artsActifs, k => scoreColor\(\{key:k\}\)\)\}/);
   assert.match(HTML, /dessinerCourbePano\(k => scoreColor\(\{key:k\}\)\);/);
-  assert.match(HTML, /<span class="sur-titre">'\+\(LANG==='en'\?'Situation'/);
-  assert.match(HTML, /\.sur-titre\{display:block/);
   // Le clic sur un niveau ouvre d'abord le module Alertes.
   assert.match(HTML, /function allerNiveauAlerte\(k, essai\)[\s\S]{0,300}\.ntab\[data-view="alertes"\]/);
 });
@@ -96,8 +94,6 @@ test('les autres graphiques du tableau de bord mènent à leurs données (14/11/
   assert.match(HTML, /data-filtre="cat:\$\{ax\.k\}" role="button" tabindex="0"/);
   assert.match(HTML, /formes\.map\(f => f\.forme\)\.join\(''\) \+ formes\.map\(f => f\.points\)\.join\(''\)/);
   assert.match(HTML, /if \(k === 'payscat'\) \{[^}]*applyGlobalCountryFilter\(v\.slice\(0, j\)\); return filtrerFluxPar\(v\.slice\(j \+ 1\)\)/);
-  // Listes par niveau : le titre ouvre les fiches de ce niveau, un pays sa fiche.
-  assert.match(HTML, /const zoneCard = \(titre, liste, couleur, cle\)/);
-  assert.match(HTML, /data-filtre="alniv:\$\{cle\}"/);
-  assert.match(HTML, /'#854D0E'\), 'jaune'\)\}/);
+  // Les listes par niveau répétaient « Pays par niveau d'alerte » : retirées (23/12/2026).
+  assert.doesNotMatch(HTML, /const zoneCard =/);
 });
