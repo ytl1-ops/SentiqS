@@ -14294,6 +14294,7 @@ function getWhatsappContacts() {
 }
 function saveWhatsappContacts(list) {
   try { localStorage.setItem(WHATSAPP_CONTACTS_KEY, JSON.stringify(list)); } catch (e) {}
+  _persoModifie(WHATSAPP_CONTACTS_KEY);
 }
 // ═══════════════════════════════════════════════════════════════════════════
 //  GROUPES TELEGRAM ET EMAIL — meme principe que les contacts WhatsApp
@@ -14314,6 +14315,7 @@ function getTelegramGroupes() {
 }
 function saveTelegramGroupes(list) {
   try { localStorage.setItem(TELEGRAM_GROUPES_KEY, JSON.stringify(list)); } catch (e) {}
+  _persoModifie(TELEGRAM_GROUPES_KEY);
 }
 const EMAIL_GROUPES_KEY = 'sentinel_email_groupes';
 function getEmailGroupes() {
@@ -14321,6 +14323,7 @@ function getEmailGroupes() {
 }
 function saveEmailGroupes(list) {
   try { localStorage.setItem(EMAIL_GROUPES_KEY, JSON.stringify(list)); } catch (e) {}
+  _persoModifie(EMAIL_GROUPES_KEY);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -14348,6 +14351,7 @@ function getMarquePerso() {
 }
 function saveMarquePerso(m) {
   try { localStorage.setItem(MARQUE_PERSO_KEY, JSON.stringify(m)); } catch (e) {}
+  _persoModifie(MARQUE_PERSO_KEY);
 }
 
 // planUtilisateurActuel() : plan de l'utilisateur connecte ('gratuit' par
@@ -14814,6 +14818,7 @@ function mentionDiffusionActuelle() {
 }
 function definirMentionDiffusion(v) {
   try { localStorage.setItem(MENTION_DIFFUSION_CLE, String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 60)); } catch (e) {}
+  if (typeof _persoModifie === 'function') _persoModifie(MENTION_DIFFUSION_CLE);
 }
 function logoMarqueHtml(hauteurPx) {
   const l = logoMarqueActuelle();
@@ -22473,6 +22478,7 @@ function pmSaveRappelsWhatsapp() {
   cfg.heures = (document.getElementById('rappelWaHeures').value || '')
     .split(',').map(h => h.trim()).filter(h => /^([01]\d|2[0-3]):[0-5]\d$/.test(h));
   saveRappelsWhatsappConfig(cfg);
+  _persoModifie(RAPPEL_WA_KEY);
   const msg = document.getElementById('rappelWaMsg');
   if (msg) { msg.textContent = 'Enregistre.'; msg.style.color = 'var(--gr)'; setTimeout(() => { msg.textContent = ''; }, 2500); }
 }
@@ -24099,6 +24105,69 @@ function profilInscriptionEnAttente(email) {
   return JSON.parse(JSON.stringify({ name, organisation, zonePrioritaire, planSouhaite }));
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+//  SAISIES RATTACHÉES À L'ADRESSE E-MAIL (24/12/2026, YORO : « pour ne pas les
+//  réinsérer à chaque connexion »). Marque, identités, contacts, groupes,
+//  rappels et préférences de note restaient dans CE navigateur seulement, sans
+//  compte : perdus sur un autre appareil ou une autre adresse du site. Ils sont
+//  désormais dans le profil du compte (profiles.data.reglagesPerso), avec une
+//  copie sur l'appareil par adresse. Un autre compte sur le même appareil ne
+//  reprend pas ceux du précédent.
+// ═══════════════════════════════════════════════════════════════════════════
+const PERSO_CACHE = 'sentiq_perso';            // copie par adresse : sentiq_perso:<e-mail>
+const PERSO_PROPRIO = 'sentiq_perso_proprio';  // à qui sont les clés de l'appareil
+function _clesPerso() {
+  return [MARQUE_PERSO_KEY, WHATSAPP_CONTACTS_KEY, TELEGRAM_GROUPES_KEY, EMAIL_GROUPES_KEY,
+    RAPPEL_WA_KEY, NOTE_SUJETS_PERSO_CLE, NOTE_IDENTITE_CLE, MENTION_DIFFUSION_CLE];
+}
+function _persoModifie(cle) {
+  _ls(() => {
+    const v = localStorage.getItem(cle);
+    const email = String((getSession() || {}).email || '').toLowerCase();
+    if (!email || v === null) return;
+    // La copie de l'appareil complète le profil pas encore rechargé : une
+    // saisie n'efface jamais les autres.
+    let copie = {};
+    try { copie = JSON.parse(localStorage.getItem(PERSO_CACHE + ':' + email) || '{}') || {}; } catch (e) { copie = {}; }
+    const perso = Object.assign({}, _reglageCompte('reglagesPerso'), copie, { [cle]: v });
+    localStorage.setItem(PERSO_PROPRIO, email);
+    localStorage.setItem(PERSO_CACHE + ':' + email, JSON.stringify(perso));
+    _majReglageCompte('reglagesPerso', perso);
+  });
+}
+// À la connexion, avant l'envoi du profil : le compte d'abord, sinon la copie
+// de cette adresse, sinon ce qui est saisi sur l'appareil s'il est à elle.
+function restaurerReglagesPerso(user) {
+  _ls(() => {
+    const email = String(user.email || '').toLowerCase();
+    if (!email) return;
+    const proprio = localStorage.getItem(PERSO_PROPRIO);
+    const aMoi = !proprio || proprio === email;
+    let copie = {};
+    try { copie = JSON.parse(localStorage.getItem(PERSO_CACHE + ':' + email) || '{}') || {}; } catch (e) { copie = {}; }
+    const compte = user.reglagesPerso || {};
+    const perso = {};
+    _clesPerso().forEach((cle) => {
+      let v = typeof compte[cle] === 'string' ? compte[cle] : copie[cle];
+      if (typeof v !== 'string' && aMoi) v = localStorage.getItem(cle);
+      if (typeof v === 'string') {
+        perso[cle] = v;
+        // L'heure du dernier rappel envoyé reste propre à l'appareil.
+        if (cle === RAPPEL_WA_KEY && aMoi) {
+          try {
+            const ici = JSON.parse(localStorage.getItem(cle) || 'null');
+            if (ici && ici.dernierRappelParCreneau) v = JSON.stringify(Object.assign(JSON.parse(v), { dernierRappelParCreneau: ici.dernierRappelParCreneau }));
+          } catch (e) { /* copie illisible : la version du compte suffit */ }
+        }
+        localStorage.setItem(cle, v);
+      }
+      else localStorage.removeItem(cle);
+    });
+    localStorage.setItem(PERSO_PROPRIO, email);
+    localStorage.setItem(PERSO_CACHE + ':' + email, JSON.stringify(perso));
+    if (Object.keys(perso).length) user.reglagesPerso = perso;
+  });
+}
 function finaliserConnexion(user) {
   user.lastLogin=new Date().toISOString();
   memoriserAdresseConnexion(user.email);
@@ -24110,6 +24179,7 @@ function finaliserConnexion(user) {
     user.zonePrioritaire = zoneSel.value || '';
     _ls(() => localStorage.setItem(ZONE_PRIO_DEFAUT_KEY, user.zonePrioritaire));
   }
+  restaurerReglagesPerso(user);
   _majUnProfil(user);
   saveSession({email:user.email,name:user.name,role:user.role,loginAt:new Date().toISOString()});
   refreshUsersDepuisServeur();
@@ -31682,6 +31752,7 @@ function p1Emetteur() {
   if (choix === '__autre') {
     choix = String(_p1v('p1IdentiteLibre') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     try { if (choix) localStorage.setItem(NOTE_IDENTITE_CLE, choix); } catch (e) {}
+    if (typeof _persoModifie === 'function') _persoModifie(NOTE_IDENTITE_CLE);
   }
   const identite = choix || 'SentiqS';
   const em = { identite, signature: null, logo: null, logoRatio: 1 };
@@ -31955,7 +32026,7 @@ const NOTE_SUJETS_PERSO_CLE = 'sentiqs_note_sujets_perso';
 function noteSujetsPerso() {
   try { const l = JSON.parse(localStorage.getItem(NOTE_SUJETS_PERSO_CLE) || '[]'); return Array.isArray(l) ? l.filter((x) => typeof x === 'string' && x.trim()).slice(0, 40) : []; } catch (e) { return []; }
 }
-function noteSujetsPersoEnregistrer(l) { try { localStorage.setItem(NOTE_SUJETS_PERSO_CLE, JSON.stringify(l.slice(0, 40))); } catch (e) { /* stockage plein ou interdit */ } }
+function noteSujetsPersoEnregistrer(l) { try { localStorage.setItem(NOTE_SUJETS_PERSO_CLE, JSON.stringify(l.slice(0, 40))); } catch (e) { /* stockage plein ou interdit */ } _persoModifie(NOTE_SUJETS_PERSO_CLE); }
 function noteRemplirSujets(choix) {
   const sel = document.getElementById('noteSujetListe');
   if (!sel) return;
@@ -32047,6 +32118,7 @@ function noteIdentiteChoisie() {
   if (v === '__autre') {
     const nom = _nv('noteIdentiteLibre').replace(/\s+/g, ' ').trim().slice(0, 80);
     try { if (nom) localStorage.setItem(NOTE_IDENTITE_CLE, nom); } catch (e) {}
+    if (typeof _persoModifie === 'function') _persoModifie(NOTE_IDENTITE_CLE);
     return nom;
   }
   return v;
