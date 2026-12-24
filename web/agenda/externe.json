@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-23T11:34:09.602Z",
+ "genere": "2026-12-24T00:10:47.216Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,21 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 258
+   "evenements": 257
   }
  },
  "evenements": [
-  {
-   "id": "ferie-ZW-2026-12-22",
-   "date": "2026-12-22",
-   "cy": "ZW",
-   "titre": "Unity Day",
-   "titreEn": "Unity Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/ZW/2026"
-  },
   {
    "id": "ferie-GW-2026-12-24",
    "date": "2026-12-24",
