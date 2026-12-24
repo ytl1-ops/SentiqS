@@ -44,5 +44,8 @@ test('vue Rapports : le repli est calculé une fois et gardé tant que les actus
   const corps = tranche('let _dedupExportMemo = null;', 'function getExportData(){');
   assert.match(corps, /_dedupExportMemo\.cle !== cle/);
   const compteurs = tranche('function updateDLCounts(){', '// ════');
-  assert.strictEqual((compteurs.match(/getExportData\(\)/g) || []).length, 1, 'un seul calcul par mise à jour');
+  assert.doesNotMatch(compteurs, /getExportData\(\)/, 'pas de calcul dans la mise à jour elle-même');
+  const differe = tranche('function compterFluxExportable(){', 'function updateDLCounts(){');
+  assert.match(differe, /if \(!moduleAffiche\('rapports'\)\) return;/);
+  assert.strictEqual((differe.match(/getExportData\(\)/g) || []).length, 1, 'un seul calcul par mise à jour');
 });

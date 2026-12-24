@@ -87,8 +87,12 @@ function _carApres(s, i) {
   const cp = s.codePointAt(i);
   return String.fromCodePoint(cp);
 }
+let _dernierTexte = '', _dernierBas = '';
 function matchMot(texte, terme) {
-  const t = String(masquerTermesComposes(String(texte == null ? '' : texte), terme)).toLowerCase();
+  // classify() pose plus de mille termes au même texte : une seule mise en minuscules.
+  const brut = String(masquerTermesComposes(String(texte == null ? '' : texte), terme));
+  if (brut !== _dernierTexte) { _dernierTexte = brut; _dernierBas = brut.toLowerCase(); }
+  const t = _dernierBas;
   const m = String(terme == null ? '' : terme).toLowerCase();
   if (!m) return true;
   let i = t.indexOf(m);
@@ -124,6 +128,7 @@ const _cache_nombresDuTitre = new Map();
 const _cache_famillesEvenement = new Map();
 const _cache_racinesSignificatives = new Map();
 const _cache_expressionsCitees = new Map();
+const _cache_montantsDuTitre = new Map();
 
 // ── Mots significatifs et doublons ──────────────────────────────
 const MOTS_VIDES_DEDUP = new Set([
@@ -258,7 +263,8 @@ function articlesSontDoublons(a, b) {
 // Un montant écrit comme un montant (R3m, $5m, 2,5 milliards, 300 millions
 // FCFA, 10 kg) : jamais une année ni un simple nombre.
 const MONTANT_RE = /(?:^|[^a-z0-9])((?:r|n|\$|usd|ksh|ghs|zar|cfa|fcfa|€|£)\s?\d+(?:[.,]\d+)?\s?(?:m|bn|k|million|millions|milliards?|billion)?|\d+(?:[.,]\d+)?\s?(?:m|bn|millions?|milliards?|billions?|tonnes?|kg|kilos?)(?:\s+(?:de\s+)?(?:fcfa|cfa|rands?|nairas?|dollars?|euros?|cedis?|shillings?|usd|zar))?)(?=$|[^a-z0-9])/g;
-function montantsDuTitre(titre) {
+function montantsDuTitre(titre) { return _memoTitre(_cache_montantsDuTitre, titre, _montantsDuTitre); }
+function _montantsDuTitre(titre) {
   const t = String(titre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const out = new Set();
   for (const m of t.matchAll(MONTANT_RE)) {
@@ -791,15 +797,95 @@ function _expressionsCitees(titre) {
   }
   return out;
 }
+// ── Le même sinistre raconté trois fois (24/12/2026) ─────────────
+// Note de risques Côte d'Ivoire : « Tragédie sur l'axe Aboisso-Noé… »,
+// « 14 morts dans un accident sur l'axe Aboisso-Noé… » et « enquête
+// technique… 14 morts près d'Aboisso » : un seul accident, trois faits. Deux
+// titres du même type de sinistre qui nomment le même lieu, sans bilans
+// différents, le racontent. Attaques et enlèvements n'en sont pas : un même
+// lieu peut être frappé deux fois.
+const SINISTRES = [
+  /\b(?:accidents?|collisions?|crash\w*|carambolage|ecrase\w*|percute\w*|sortie de route)\b/,
+  /\b(?:incendies?|brasier|ravage par les flammes|fire|blaze)\b/,
+  /\b(?:naufrages?|chavire\w*|shipwreck|capsize\w*)\b/,
+];
+const LIEU_TROP_LARGE = new Set(('jakarta afrique africa cote ivoire ivory coast senegal mali niger nigeria ghana benin togo burkina faso guinee guinea cameroun cameroon tchad chad soudan sudan congo kenya maroc algerie tunisie libye egypte ethiopie ouganda uganda rwanda burundi tanzanie tanzania angola zambie zimbabwe mozambique madagascar mauritanie mauritania gabon gambie liberia sierra leone somalie somalia centrafrique africaine sud nord ouest abidjan dakar bamako niamey lagos abuja accra cotonou lome ouagadougou conakry yaounde douala kinshasa nairobi rabat casablanca alger tunis caire kampala johannesburg autoroute route axe alerte drame tragedie accident incendie video photos urgent morts blesses').split(' '));
+function lieuxNommes(titre) {
+  const out = new Set();
+  // Titre « à l'anglaise » (chaque mot en majuscule) : la majuscule ne
+  // désigne plus un lieu (« Three Killed… »), on ne conclut rien.
+  const mots = String(titre || '').split(/\s+/).filter((w) => w.length >= 4);
+  if (mots.length >= 4 && mots.filter((w) => /^[A-ZÀ-Ý]/.test(w)).length / mots.length > 0.7) return out;
+  String(titre || '').split(/\s+/).slice(1).forEach((bloc) => bloc.split(/[-–—'’«»“”"():,;.!?\/]+/).forEach((w) => {
+    if (!/^[A-ZÀ-Ý][a-zà-ÿ]{3,}$/.test(w)) return;
+    const k = titreNormalise(w);
+    if (!LIEU_TROP_LARGE.has(k)) out.add(k);
+  }));
+  return out;
+}
+function clesSinistre(titre) {
+  const t = titreNormalise(titre);
+  const types = SINISTRES.map((re, i) => (re.test(t) ? i : -1)).filter((i) => i >= 0);
+  if (!types.length) return [];
+  const lieux = [...lieuxNommes(titre)];
+  return types.flatMap((i) => lieux.map((l) => i + ' ' + l));
+}
+function memeSinistre(ta, tb) {
+  const a = clesSinistre(ta);
+  if (!a.length) return false;
+  const b = new Set(clesSinistre(tb));
+  if (!a.some((k) => b.has(k))) return false;
+  const nA = nombresDuTitre(ta), nB = nombresDuTitre(tb);
+  return !(nA.size && nB.size && ![...nA].some((n) => nB.has(n)));
+}
 function memeFaitDocument(titresA, titresB) {
   for (const ta of titresA) for (const tb of titresB) {
     if (!ta || !tb) continue;
-    if (articlesSontDoublons({ title: ta }, { title: tb })) return true;
+    if (articlesSontDoublons({ title: ta }, { title: tb }) || memeSinistre(ta, tb)) return true;
     const ea = expressionsCitees(ta);
     if (ea.size) { const eb = expressionsCitees(tb); for (const e of ea) if (eb.has(e)) return true; }
   }
   return false;
 }
+// Comparer chaque actu à toutes les autres figeait le téléphone (23/12/2026 :
+// 5 600 actus, plus d'une minute de gel). Chaque règle de memeFaitDocument
+// exige un élément commun : titre identique, quatre mots ou trois racines,
+// un montant, un nombre avec la même famille d'évènement, une citation. On ne
+// compare que les paires qui en ont un ; le résultat est identique.
+function pairesPossibles(groupes) {
+  const fiches = groupes.map(titres => {
+    const forts = new Set(), mots = new Set(), racines = new Set();
+    for (const t of titres) {
+      const n = titreNormalise(t);
+      if (n) forts.add('t ' + n);
+      motsSignificatifs(t).forEach(m => mots.add(m));
+      racinesSignificatives(t).forEach(r => racines.add(r));
+      montantsDuTitre(t).forEach(m => forts.add('m ' + m));
+      expressionsCitees(t).forEach(e => forts.add('e ' + e));
+      clesSinistre(t).forEach(k => forts.add('s ' + k));
+      const fam = famillesEvenement(t);
+      nombresDuTitre(t).forEach(nb => fam.forEach(f => forts.add('n ' + nb + ' ' + f)));
+    }
+    return { forts, mots, racines };
+  });
+  const indexer = champ => {
+    const index = new Map();
+    fiches.forEach((f, x) => f[champ].forEach(k => { const l = index.get(k); if (l) l.push(x); else index.set(k, [x]); }));
+    return index;
+  };
+  const iForts = indexer('forts'), iMots = indexer('mots'), iRacines = indexer('racines');
+  return x => {
+    const retenus = new Set();
+    fiches[x].forts.forEach(k => iForts.get(k).forEach(y => { if (y > x) retenus.add(y); }));
+    for (const [champ, index, seuil] of [['mots', iMots, DEDUP_MIN_COMMUNS], ['racines', iRacines, DEDUP_RACINE_COURT_MIN]]) {
+      const compte = new Map();
+      fiches[x][champ].forEach(k => index.get(k).forEach(y => { if (y > x) compte.set(y, (compte.get(y) || 0) + 1); }));
+      compte.forEach((c, y) => { if (c >= seuil) retenus.add(y); });
+    }
+    return [...retenus].sort((a, b) => a - b);
+  };
+}
+
 function dedoublonnerPourDocument(arts, opts) {
   const titreLu = (opts && opts.titreLu) || (() => '');
   const fenetre = (opts && opts.fenetreMs) || DOC_DOUBLON_FENETRE_MS;
@@ -841,10 +927,11 @@ function dedoublonnerPourDocument(arts, opts) {
   const parPays = {};
   liste.forEach((a, i) => { if (!ecarte[i]) (parPays[a.cy || 'INT'] = parPays[a.cy || 'INT'] || []).push(i); });
   Object.values(parPays).forEach(idx => {
+    const candidats = pairesPossibles(idx.map(i => titres[i]));
     for (let x = 0; x < idx.length; x++) {
       const i = idx[x];
       if (ecarte[i]) continue;
-      for (let y = x + 1; y < idx.length; y++) {
+      for (const y of candidats(x)) {
         const j = idx[y];
         if (ecarte[j] || ecarte[i]) continue;
         const ti = liste[i].pubDate || 0, tj = liste[j].pubDate || 0;
@@ -2078,7 +2165,7 @@ const API = {
   ENTRE_PAYS_MIN_MOTS, ENTRE_PAYS_RATIO, ENTRE_PAYS_MIN_MOTS_SANS_NOM, nomsPropresDuTitre, memeFaitTitresEntrePays, titresComparables, memeFaitEntrePays,
   FAMILLES_EVENEMENT, nombresDuTitre, famillesEvenement, memeEvenementEntreLangues,
   DEDUP_MIN_COMMUNS, DEDUP_MIN_RATIO,
-  DOC_DOUBLON_FENETRE_MS, expressionsCitees, memeFaitDocument, dedoublonnerPourDocument,
+  DOC_DOUBLON_FENETRE_MS, memeSinistre, expressionsCitees, memeFaitDocument, dedoublonnerPourDocument,
   getNivKey,
   MOIS_FR_IDX, dateEvenementMs, facteurFraicheur, poidsVerifie,
   DECROISSANCE_PLEIN_J, DECROISSANCE_NULLE_J, POIDS_CONTEXTE_NON_DATE,

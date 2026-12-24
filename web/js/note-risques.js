@@ -20,6 +20,8 @@
   'use strict';
 
   const JOUR = 86400000;
+  const repli = typeof dedoublonnerPourDocument === 'function' ? dedoublonnerPourDocument
+    : (typeof require === 'function' ? require('./noyau.js').dedoublonnerPourDocument : null);
   const RANG = { crit: 4, high: 3, mod: 2, ok: 1 };
   const NIVEAU_FAIT = { crit: 'Critique', high: 'Élevé', mod: 'Modéré', ok: 'Faible' };
   const MENTION_DEFAUT = 'USAGE RESTREINT — RESPONSABLES SÛRETÉ';
@@ -182,7 +184,24 @@
       vus.add(cleT); if (cleU) vus.add(cleU); vus.add(cle);
       garde.push(f);
     });
-    return garde;
+    return regrouper(garde);
+  }
+
+  // Un même événement raconté par plusieurs titres n'est qu'un fait
+  // (noyau.js, même règle que les autres documents) ; deux médias distincts
+  // le recoupent.
+  function regrouper(faits) {
+    if (!repli) return faits;
+    const arts = faits.map((f, i) => ({
+      title: f.titre, pubDate: f.ts || 0, level: f.niveau, cy: f.cy, score: RANG_COT[f.cotation] || 0,
+      srcs: [f.source || ('#' + i)], i,
+    }));
+    return repli(arts, { titreLu: (a) => faits[a.i].titreLu || '' }).map((o) => {
+      const f = faits[o.i];
+      if (!o._versionsRepliees) return f;
+      const n = Math.max(f.nSources || 1, o.srcs.filter((s) => s[0] !== '#').length);
+      return Object.assign({}, f, { nSources: n }, n > 1 && (RANG_COT[f.cotation] || 0) < 3 ? { cotation: 'confirme' } : null);
+    });
   }
 
   function ordreGravite(a, b) {
@@ -277,7 +296,6 @@
         probabilite: p.nom, impact: im.nom, score: p.cle * im.cle,
         effets: implicationDe(l[0]),
         n: l.length, nConfirmes: nc, soutenu,
-        exemple: libelleFait(l[0]) + (l[0].ts ? ' (' + dateCourte(l[0].ts) + ')' : ''),
       };
     }).sort((a, b) => b.score - a.score || b.n - a.n);
     // Le tableau garde les vrais risques ; les faits de contexte, drames
@@ -314,7 +332,7 @@
       }
       resume.push('Cotation : ' + [nConf ? pluriel(nConf, 'fait confirmé', 'faits confirmés') : '', tries.length - nConf - nUnique ? pluriel(tries.length - nConf - nUnique, 'probable') : '',
         nUnique ? pluriel(nUnique, 'non confirmé', 'non confirmés') + ' (à vérifier)' : ''].filter(Boolean).join(', ') + '.');
-      if (principal) resume.push('Risque principal pour les entreprises : ' + principal.nom.toLowerCase() + '. ' + maj1(String(principal.effets).replace(/^[^:]{3,60} : /, '')));
+      if (principal) resume.push('Risque principal pour les entreprises : ' + principal.nom.toLowerCase() + '.');
     } else {
       resume.push('Aucun fait ne correspond à ces critères du ' + dateLongue(debut) + ' au ' + dateLongue(fin) + '.');
     }
@@ -323,7 +341,8 @@
     const statut = (f) => (RANG_COT[f.cotation] >= 3 ? 'Confirmé' : f.cotation === 'probable' ? 'Probable' : 'Non confirmé');
     // Les plus graves de chaque statut : 4 confirmés, 3 probables, 3 non
     // confirmés au plus, pour que la section dise les trois.
-    const parStatut = (st, k) => tries.filter((f) => statut(f) === st).slice(0, k);
+    const enTete = new Set(tries.slice(0, opts.maxFaits || 8));
+    const parStatut = (st, k) => tries.filter((f) => statut(f) === st && !enTete.has(f)).slice(0, k);
     const etat = parStatut('Confirmé', 4).concat(parStatut('Probable', 3), parStatut('Non confirmé', 3)).map((f) => ({
       statut: statut(f), fait: libelleFait(f), lieu: lieuFait(f), date: f.ts ? dateCourte(f.ts) : '',
       sources: mentionSources(f),
@@ -336,8 +355,6 @@
       const s = Reperes && Reperes.SURVEILLER[r.cle];
       if (s) signaux.push(r.nom + ' : ' + s);
     });
-    tries.filter((f) => (RANG[f.niveau] || 0) >= 3 && RANG_COT[f.cotation] < 3).slice(0, 4)
-      .forEach((f) => signaux.push('À recouper : ' + libelleFait(f) + ' (' + [sansSource ? '' : f.source, f.cotation === 'probable' ? 'probable' : 'non confirmé'].filter(Boolean).join(', ') + ')'));
 
     // Recommandations pour le responsable sûreté.
     const reco = [];
@@ -357,8 +374,6 @@
       niveau: NIVEAU_FAIT[f.niveau] || 'Info', cotation: COTATION[f.cotation] || 'Non confirmé',
       sources: mentionSources(f),
       source: sansSource ? '' : (f.source || ''), url: !sansSource && opts.sourcesVisibles ? (f.url || '') : '',
-      implication: implicationDe(f),
-      surveiller: Reperes && Reperes.SURVEILLER[familleDe(f)] ? maj1(Reperes.SURVEILLER[familleDe(f)]) : '',
     }));
 
     // Agenda à venir sur le périmètre.
@@ -417,10 +432,10 @@
   function plan(n) {
     const s = [{ cle: 'resume', titre: 'L\'essentiel' }];
     if (n.risques.length) s.push({ cle: 'risques', titre: 'Risques classés' });
-    if (n.etat.length) s.push({ cle: 'etat', titre: 'Ce qui est confirmé au ' + n.date });
+    if (n.etat.length) s.push({ cle: 'etat', titre: 'Autres faits relevés au ' + n.date });
     if (n.signaux.length) s.push({ cle: 'signaux', titre: 'Signaux faibles à surveiller' });
     s.push({ cle: 'reco', titre: 'Recommandations pour le responsable sûreté' });
-    if (n.marquants.length) s.push({ cle: 'marquants', titre: 'Faits marquants et analyse' });
+    if (n.marquants.length) s.push({ cle: 'marquants', titre: 'Faits marquants' });
     if (n.agenda.length) s.push({ cle: 'agenda', titre: 'À venir' });
     s.push({ cle: 'sources', titre: n.sansSource ? 'Méthode' : 'Sources et méthode' });
     return s.map((x, i) => Object.assign(x, { num: ROMAINS[i] || String(i + 1) }));
@@ -435,7 +450,7 @@
     ];
   }
   function chapeau(n) { return n.periode + '. Niveau de veille proposé : ' + n.veille.toLowerCase() + '.'; }
-  function legendeRisque(r) { return pluriel(r.n, 'fait relevé', 'faits relevés') + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '. Ex. : ' + r.exemple; }
+  function legendeRisque(r) { return pluriel(r.n, 'fait relevé', 'faits relevés') + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '.'; }
   function metaFait(m) { return [m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · '); }
   function listeSources(n, max) { if (n.sansSource) return ''; return n.sources.length ? n.sources.slice(0, max).join(' · ') + (n.sources.length > max ? ' · …' : '') : 'Aucune source pour ce périmètre.'; }
 

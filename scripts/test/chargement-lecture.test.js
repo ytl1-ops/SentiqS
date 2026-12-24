@@ -126,7 +126,7 @@ test('un article deja classe par ce code n\'est pas reclasse', () => {
 test('un article classe par un autre code est reclasse, puis estampille', () => {
   const { ctx, appels } = bacRehydratation([{ textContent: 'code v1' }]);
   const a = art({ _rv: 'ancien' });
-  const sans = art();
+  const sans = art({ id: 'a2' });
   vm.runInContext('rehydrateArticles', ctx)([a, sans]);
   assert.strictEqual(appels.classify, 2, 'apres un deploiement, le correctif de lexique doit prendre effet');
   assert.strictEqual(a.level, 'high');

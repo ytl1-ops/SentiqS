@@ -5427,7 +5427,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
                 <div>
                   <label style="font-size:var(--fs-micro);color:var(--lg);display:block;margin-bottom:3px" for="rappelWaNumero">Numéro WhatsApp (avec indicatif pays)</label>
-                  <input type="text" id="rappelWaNumero" data-i18n-ph="ph_ex_2250747974398" placeholder="Ex. 2250747974398" style="width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-sm)">
+                  <input type="text" id="rappelWaNumero" data-i18n-ph="ph_ex_numero_wa" placeholder="Ex. 2250700000000" style="width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-sm)">
                 </div>
                 <div>
                   <label style="font-size:var(--fs-micro);color:var(--lg);display:block;margin-bottom:3px" for="rappelWaHeures">Heures (HH:MM, séparées par des virgules)</label>
@@ -6974,7 +6974,7 @@ const I18N = {
     ph_votre_email_com:'votre@email.com',
     ph_votre_organisation_com:'votre@organisation.com',
     ph_email_organisation_com:'email@organisation.com',
-    ph_ex_2250747974398:'Ex. 2250747974398',
+    ph_ex_numero_wa:'Ex. 2250700000000',
     ph_ex_https_t_me_joinchat_xxxxxxxxxx:'Ex. https://t.me/joinchat/XXXXXXXXXX',
     ph_ex_service_xxxxxxx:'Ex. service_xxxxxxx',
     ph_ex_template_xxxxxxx:'Ex. template_xxxxxxx',
@@ -7137,7 +7137,7 @@ const I18N = {
     ph_votre_email_com:'your@email.com',
     ph_votre_organisation_com:'your@organisation.com',
     ph_email_organisation_com:'email@organisation.com',
-    ph_ex_2250747974398:'e.g. 2250747974398',
+    ph_ex_numero_wa:'e.g. 2250700000000',
     ph_ex_https_t_me_joinchat_xxxxxxxxxx:'e.g. https://t.me/joinchat/XXXXXXXXXX',
     ph_ex_service_xxxxxxx:'e.g. service_xxxxxxx',
     ph_ex_template_xxxxxxx:'e.g. template_xxxxxxx',
@@ -9526,6 +9526,7 @@ function signatureCode() {
 // on recalcule dans la limite du budget et on laisse le reste (rehydraterParLots
 // reprend). Sans budget (job de collecte, publication) le calcul est complet :
 // publier un cache a moitie recalcule serait pire que ne rien changer.
+const _memoVerdicts = new Map();
 function rehydrateArticles(arts, opts) {
   if (typeof semerTraductionsArticles === 'function') semerTraductionsArticles(arts);
   const _sig = signatureCode();
@@ -9543,9 +9544,17 @@ function rehydrateArticles(arts, opts) {
     // les corrections de detection) restent figes sur leur ancien pays —
     // typiquement le pays de la source, jamais reclasse. On recalcule donc a
     // chaque rehydratation a partir du titre + resume, comme a la collecte.
+    // Verdicts gardés en mémoire (23/12/2026) : chaque actualisation du cache
+    // rapporte les mêmes actus, et les recalculer toutes gelait le téléphone.
+    let memo = {};
+    if (_sig && !_aJour && src && !a._demo) {
+      const cle = _sig + (a.id || '') + src.id + '\u0001' + (a.title || '') + '\u0001' + (a.analysis || '');
+      memo = _memoVerdicts.get(cle);
+      if (!memo) { if (_memoVerdicts.size >= 20000) _memoVerdicts.clear(); _memoVerdicts.set(cle, memo = {}); }
+    }
     if (!_aJour && src && typeof detectPaysFromText === 'function' && !a._demo) {
       const texteAnalyse = (a.analysis && !/^voir sur /i.test(a.analysis.trim())) ? a.analysis : '';
-      const cyRecalc = detectPaysFromText(a.title || '', texteAnalyse, src.cy);
+      const cyRecalc = memo.cy !== undefined ? memo.cy : (memo.cy = detectPaysFromText(a.title || '', texteAnalyse, src.cy));
       if (cyRecalc && cyRecalc !== a.cy) {
         a.cy = cyRecalc;
         a.sc = (cyRecalc === 'INT') ? 'regional' : ((cyRecalc !== src.cy) ? 'national' : src.sc);
@@ -9561,13 +9570,13 @@ function rehydrateArticles(arts, opts) {
     if (src && typeof classify === 'function' && !a._demo) {
       if (!_aJour) {
         const texteClass = (a.title || '') + ' ' + ((a.analysis && !/^voir sur /i.test(a.analysis.trim())) ? a.analysis : '');
-        const r = classify(texteClass, src, a.title || '');
+        const r = memo.r !== undefined ? memo.r : (memo.r = classify(texteClass, src, a.title || ''));
         if (r && r.lvl) { a.level = r.lvl; a.cat = r.cat; }
         // Le type d'agenda suit la même règle : sans ce recalcul, un
         // correctif de détection (rassemblements du 14/11/2026) ne
         // s'appliquerait qu'aux articles collectés après lui.
         if (typeof typeEvenementDetecte === 'function') {
-          const typeAg = typeEvenementDetecte(texteClass, a.title || '');
+          const typeAg = memo.ag !== undefined ? memo.ag : (memo.ag = typeEvenementDetecte(texteClass, a.title || ''));
           a._estAgenda = typeAg !== null && estAnnonceAgenda(a.title, a.analysis, a.pubDate, typeAg); a._agendaType = typeAg;
         }
         if (_sig) a._rv = _sig;
@@ -14285,6 +14294,7 @@ function getWhatsappContacts() {
 }
 function saveWhatsappContacts(list) {
   try { localStorage.setItem(WHATSAPP_CONTACTS_KEY, JSON.stringify(list)); } catch (e) {}
+  _persoModifie(WHATSAPP_CONTACTS_KEY);
 }
 // ═══════════════════════════════════════════════════════════════════════════
 //  GROUPES TELEGRAM ET EMAIL — meme principe que les contacts WhatsApp
@@ -14305,6 +14315,7 @@ function getTelegramGroupes() {
 }
 function saveTelegramGroupes(list) {
   try { localStorage.setItem(TELEGRAM_GROUPES_KEY, JSON.stringify(list)); } catch (e) {}
+  _persoModifie(TELEGRAM_GROUPES_KEY);
 }
 const EMAIL_GROUPES_KEY = 'sentinel_email_groupes';
 function getEmailGroupes() {
@@ -14312,6 +14323,7 @@ function getEmailGroupes() {
 }
 function saveEmailGroupes(list) {
   try { localStorage.setItem(EMAIL_GROUPES_KEY, JSON.stringify(list)); } catch (e) {}
+  _persoModifie(EMAIL_GROUPES_KEY);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -14339,6 +14351,7 @@ function getMarquePerso() {
 }
 function saveMarquePerso(m) {
   try { localStorage.setItem(MARQUE_PERSO_KEY, JSON.stringify(m)); } catch (e) {}
+  _persoModifie(MARQUE_PERSO_KEY);
 }
 
 // planUtilisateurActuel() : plan de l'utilisateur connecte ('gratuit' par
@@ -14805,6 +14818,7 @@ function mentionDiffusionActuelle() {
 }
 function definirMentionDiffusion(v) {
   try { localStorage.setItem(MENTION_DIFFUSION_CLE, String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 60)); } catch (e) {}
+  if (typeof _persoModifie === 'function') _persoModifie(MENTION_DIFFUSION_CLE);
 }
 function logoMarqueHtml(hauteurPx) {
   const l = logoMarqueActuelle();
@@ -18117,7 +18131,7 @@ async function chargerActusAgent() {
   if (_actusAgent.length && typeof ALL !== 'undefined' && ALL.length) {
     const avant = ALL.length;
     ALL = fusionnerActusAgent(ALL, _actusAgent);
-    if (ALL.length > avant) { try { rehydrateArticles(ALL); } catch (_) {} synchroniserTousLesModules(); }
+    if (ALL.length > avant) { try { rehydraterParLots(ALL); } catch (_) {} synchroniserTousLesModules(); }
   }
 }
 function fusionnerActusAgent(articles, agent) {
@@ -19080,14 +19094,7 @@ async function renderPanelATraiter(cyFiltre, zoneFiltre) {
       Aucune actualité de moins de ${libelleFenetre()} en attente de traitement.
     </div>`;
   }
-  // Les faits les plus graves de la file, image d'abord (meme carte que
-  // « A la une » du Flux, voir carteUneHtml) : le tableau de bord et la
-  // Synthese montrent les memes faits que le Flux, sous la meme forme.
-  const une = choisirALaUne(arts, 4);
-  const uneHtml = une.length >= 3
-    ? '<section class="une-bande une-bande-panneau" aria-label="'+(LANG==='en'?'Today\'s key facts':'Les faits du jour')+'"><span class="sur-titre">'+(LANG==='en'?'Situation':'Situation')+'</span><h2 class="une-titre">'+(LANG==='en'?'Today\'s key facts':'Les faits du jour')+'</h2><div class="une-grille">'+une.map(carteUneHtml).join('')+'</div></section>'
-    : '';
-  return uneHtml + `<div style="background:var(--w);border:1px solid var(--bd);border-left:3px solid var(--b);border-radius:9px;padding:12px;margin-bottom:12px;">
+  return `<div style="background:var(--w);border:1px solid var(--bd);border-left:3px solid var(--b);border-radius:9px;padding:12px;margin-bottom:12px;">
     <div style="font-size:var(--fs-xs);font-weight:700;color:var(--t);margin-bottom:10px;display:flex;align-items:center;gap:6px;">
       <i class="ti ti-clock-exclamation" style="color:var(--b)"></i>
       Actualités à traiter (moins de ${libelleFenetre()})
@@ -20017,18 +20024,6 @@ const cartogramme = () => {
     <style>@media (max-width:760px){#dashContent .ops-carto-grid{grid-template-columns:1fr!important;grid-template-areas:'nord' 'sahel' 'corne' 'cotiere' 'golfe' 'centrale' 'lacs' 'austral'!important;}}</style>`;
   };
 
-  const zoneCard = (titre, liste, couleur, cle) => !liste.length ? '' :
-    `<div style="background:var(--w);border:1px solid var(--bd);border-left:3px solid ${couleur};border-radius:9px;padding:12px;margin-bottom:8px;">
-       <div style="font-size:var(--fs-micro);font-weight:700;color:${couleur};text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;cursor:pointer;"${cle?` data-filtre="alniv:${cle}" role="button" tabindex="0" title="${LANG==='en'?'Open the sheets of this level':'Ouvrir les fiches de ce niveau'}"`:''}>${titre} (${liste.length} pays)</div>
-       <div style="display:flex;flex-wrap:wrap;gap:6px;">
-         ${liste.slice(0,12).map(s=>`<span data-filtre="pays:${s.cy}" title="${LANG==='en'?'Open the country sheet':'Ouvrir la fiche du pays'}" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:${couleur}12;border:1px solid ${couleur}44;border-radius:5px;font-size:var(--fs-xs);font-weight:600;color:${couleur};" role="button" tabindex="0">
-           ${s.pays.flag} ${s.pays.name} <span style="font-family:var(--font-mono,'Roboto Mono',monospace);font-size:var(--fs-micro);opacity:.8;">${s.score}</span>
-         </span>`).join('')}
-         ${liste.length > 12 && cle ? `<span data-filtre="alniv:${cle}" role="button" tabindex="0" style="cursor:pointer;display:inline-flex;align-items:center;padding:4px 9px;border:1px dashed ${couleur}66;border-radius:5px;font-size:var(--fs-xs);font-weight:600;color:var(--t2);">+${liste.length - 12} ${LANG==='en'?'more':'autres'}</span>` : ''}
-       </div>
-     </div>`;
-
-  const panelATraiterHTML = await renderPanelATraiter(GLOBAL_CY_FILTER);
   requestAnimationFrame(() => {
     el.innerHTML = `
       ${resumeDashboard(scores, enTension.slice().sort((a,b)=>b.score-a.score), nbCrit, nbHigh, k => scoreColor({key:k}))}
@@ -20038,16 +20033,12 @@ const cartogramme = () => {
       <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:10px;">
         ${kpiCard(artsActifs.length,'Articles actifs','var(--t)','ti-file-text','articles')}
         ${kpiCard(nbPays,'Pays couverts','var(--b)','ti-world','pays','Dernières '+libelleFenetre())}
-        ${kpiCard(nbCrit,'Critiques','#8B1A1A','ti-alert-triangle','crit')}
-        ${kpiCard(nbHigh,'Élevés','#7C4A00','ti-alert-circle','high')}
         ${kpiCard(nbSrcs,_tentees?'Sources joignables':'Sources ayant publié','#0F4F2A','ti-antenna','sources',_tentees?('sur '+_tentees+' interrogées · '+nbSrcsFraiches+' ont publié'):'Aucune mesure sur cet appareil')}
         ${kpiCard(enTension.length,'Pays en tension',cv('--j-txt','#854D0E'),'ti-trending-up','tension','Niveau orange, marron ou rouge')}
         ${kpiCard(scores.filter(s=>s.confiance&&s.confiance.cle==='faible').length,'Confiance faible','var(--t)','ti-eye-off','confiance','Niveau peu étayé par du récent')}
       </div>
       ${mesSitesDashboard()}
 
-      <!-- Actualites a traiter (dans la fenetre) -->
-      ${panelATraiterHTML}
 
       <!-- Panorama : niveaux, trajectoire, themes, classement (13/11/2026) -->
       ${panoramaDashboard(scores, artsActifs, k => scoreColor({key:k}))}
@@ -20061,12 +20052,6 @@ const cartogramme = () => {
         ${cartoMode==='profil' ? profilView() : cartoMode==='radar' ? radarView() : cartogramme()}
       </div>
 
-      <!-- Zones de risque -->
-      ${zoneCard('🔴 RISQUE GRAVE — Rouge', rouge, cv('--r','#8B1A1A'), 'rouge')}
-      ${zoneCard('🟤 RISQUE CRITIQUE — Marron', marron, cv('--m','#78350F'), 'marron')}
-      ${zoneCard('🟠 RISQUE TENDU — Orange', orange, cv('--a','#7C4A00'), 'orange')}
-      ${zoneCard('🟡 RISQUE MODÉRÉ — Jaune', jaune, cv('--j-txt','#854D0E'), 'jaune')}
-      ${zoneCard('🟢 SITUATION NORMALE — Vert', vert, cv('--g','#0F4F2A'), 'vert')}
     `;
     dessinerCourbePano(k => scoreColor({key:k}));
     remplirVeilleMoment();
@@ -20111,7 +20096,8 @@ async function updSynthese() {
   document.getElementById('sySrc').innerHTML='<i class="ti ti-database" style="font-size:var(--fs-micro);vertical-align:-1px"></i> '+okSrc+' source'+(okSrc>1?'s':'')+' ayant publié';
 
   const byCat={securite:[],humanitaire:[],politique:[],economique:[],divers:[]};
-  actusAffichables(perimetre).sort((a,b)=>(b.pubDate||0)-(a.pubDate||0)).slice(0,60)
+  const enTete = new Set(getArticlesATraiter(fSyCy !== 'all' ? fSyCy : 'all', fSyZone !== 'all' ? fSyZone : 'all').slice(0,15).map(a=>a.id));
+  actusAffichables(perimetre).filter(a=>!enTete.has(a.id)).sort((a,b)=>(b.pubDate||0)-(a.pubDate||0)).slice(0,60)
     .forEach(a=>{if(byCat[a.cat])byCat[a.cat].push(a);});
 
   const cats=[
@@ -20351,9 +20337,15 @@ async function renderRecherche() {
   const qEl = document.getElementById('searchQ');
   const q = qEl ? qEl.value.trim() : '';
   const tokens = _seTokenize(q);
-  const results = buildRecherche(q, fSeScope, fSeCy, fSeCat);
   const cont = document.getElementById('seResults');
   const countEl = document.getElementById('seCount');
+  // Sans mot cherché ni filtre, la liste recopiait tout le Fil (23/12/2026).
+  if (!q && fSeScope === 'all' && fSeCy === 'all' && fSeCat === 'all') {
+    if (countEl) countEl.textContent = '';
+    if (cont) cont.innerHTML = '<div class="empty"><i class="ti ti-search"></i><p>' + (LANG === 'en' ? 'Type a word or choose a filter.' : 'Tapez un mot ou choisissez un filtre.') + '</p></div>';
+    return;
+  }
+  const results = buildRecherche(q, fSeScope, fSeCy, fSeCat);
   if (countEl) countEl.textContent = q
     ? (results.length + ' resultat' + (results.length>1?'s':'') + ' pour "' + q + '"')
     : (results.length + ' element' + (results.length>1?'s':'') + ' recent' + (results.length>1?'s':'') + ' · tapez pour rechercher');
@@ -22472,9 +22464,20 @@ function notifierAlertesCritiquesWeb() {
 // ═══════════════════════════════════════════════════════════════════════════
 const RAPPEL_WA_KEY = 'sentinel_rappels_whatsapp_v1';
 function getRappelsWhatsappConfig() {
-  return _ls(() => JSON.parse(localStorage.getItem(RAPPEL_WA_KEY) || 'null'), null) || {
-    actif: true, numero: '2250747974398', heures: ['06:00', '16:30', '20:30'], dernierRappelParCreneau: {},
+  const cfg = _ls(() => JSON.parse(localStorage.getItem(RAPPEL_WA_KEY) || 'null'), null) || {
+    actif: false, numero: '', heures: ['06:00', '16:30', '20:30'], dernierRappelParCreneau: {},
   };
+  // 24/12/2026 : un numéro personnel était posé par défaut chez tous les
+  // comptes, et resté en mémoire chez certains. Retiré partout ailleurs que
+  // chez l'administrateur ; reconnu à son empreinte, jamais écrit ici.
+  const u = typeof _compteConnecte === 'function' ? _compteConnecte() : null;
+  if (cfg.numero && _empreinte(cfg.numero) === 792256356 && !(u && u.role === 'admin')) { cfg.numero = ''; cfg.actif = false; }
+  return cfg;
+}
+function _empreinte(t) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0;
+  return h;
 }
 function saveRappelsWhatsappConfig(cfg) {
   _ls(() => localStorage.setItem(RAPPEL_WA_KEY, JSON.stringify(cfg)));
@@ -22486,6 +22489,7 @@ function pmSaveRappelsWhatsapp() {
   cfg.heures = (document.getElementById('rappelWaHeures').value || '')
     .split(',').map(h => h.trim()).filter(h => /^([01]\d|2[0-3]):[0-5]\d$/.test(h));
   saveRappelsWhatsappConfig(cfg);
+  _persoModifie(RAPPEL_WA_KEY);
   const msg = document.getElementById('rappelWaMsg');
   if (msg) { msg.textContent = 'Enregistre.'; msg.style.color = 'var(--gr)'; setTimeout(() => { msg.textContent = ''; }, 2500); }
 }
@@ -23502,15 +23506,18 @@ async function publierConfigEmailjsPartagee(cfg) {
 // filtres, qui restaient perimes jusqu'a ce que l'utilisateur quitte
 // l'onglet puis y revienne — un module pouvait afficher un instantane de
 // donnees different de celui d'un autre module ouvert au meme moment.
+// Seul le module à l'écran est redessiné (23/12/2026) : redessiner aussi les
+// autres à chaque actualisation gelait le téléphone. switchView redessine
+// chacun à son ouverture.
 function synchroniserTousLesModules() {
-  renderFeed();
+  if (moduleAffiche('flux')) renderFeed();
   updStats();
-  updSynthese();
+  if (moduleAffiche('analyse')) updSynthese();
   if (typeof renderSrcLeg === 'function') renderSrcLeg();
-  if (typeof renderAgenda === 'function') renderAgenda();
+  if (typeof renderAgenda === 'function' && moduleAffiche('agenda')) renderAgenda();
   if (typeof renderGeo === 'function') renderGeo();
   if (typeof renderCyList === 'function') renderCyList();
-  if (typeof renderDashboard === 'function' && document.getElementById('dashContent')) renderDashboard();
+  if (typeof renderDashboard === 'function' && moduleAffiche('dashboard') && document.getElementById('dashContent')) renderDashboard();
   if (typeof peuplerFiltresSynthese === 'function') peuplerFiltresSynthese();
   if (typeof peuplerFiltresAgenda === 'function') peuplerFiltresAgenda();
   if (typeof peuplerFiltresRapports === 'function') peuplerFiltresRapports();
@@ -24109,8 +24116,80 @@ function profilInscriptionEnAttente(email) {
   return JSON.parse(JSON.stringify({ name, organisation, zonePrioritaire, planSouhaite }));
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+//  SAISIES RATTACHÉES À L'ADRESSE E-MAIL (24/12/2026, YORO : « pour ne pas les
+//  réinsérer à chaque connexion »). Marque, identités, contacts, groupes,
+//  rappels et préférences de note restaient dans CE navigateur seulement, sans
+//  compte : perdus sur un autre appareil ou une autre adresse du site. Ils sont
+//  désormais dans le profil du compte (profiles.data.reglagesPerso), avec une
+//  copie sur l'appareil par adresse. Un autre compte sur le même appareil ne
+//  reprend pas ceux du précédent.
+// ═══════════════════════════════════════════════════════════════════════════
+const PERSO_CACHE = 'sentiq_perso';            // copie par adresse : sentiq_perso:<e-mail>
+const PERSO_PROPRIO = 'sentiq_perso_proprio';  // à qui sont les clés de l'appareil
+function _clesPerso() {
+  return [MARQUE_PERSO_KEY, WHATSAPP_CONTACTS_KEY, TELEGRAM_GROUPES_KEY, EMAIL_GROUPES_KEY,
+    RAPPEL_WA_KEY, NOTE_SUJETS_PERSO_CLE, NOTE_IDENTITE_CLE, MENTION_DIFFUSION_CLE];
+}
+function _persoModifie(cle) {
+  _ls(() => {
+    const v = localStorage.getItem(cle);
+    const email = String((getSession() || {}).email || '').toLowerCase();
+    if (!email || v === null) return;
+    // La copie de l'appareil complète le profil pas encore rechargé : une
+    // saisie n'efface jamais les autres.
+    let copie = {};
+    try { copie = JSON.parse(localStorage.getItem(PERSO_CACHE + ':' + email) || '{}') || {}; } catch (e) { copie = {}; }
+    const perso = Object.assign({}, _reglageCompte('reglagesPerso'), copie, { [cle]: v });
+    localStorage.setItem(PERSO_PROPRIO, email);
+    localStorage.setItem(PERSO_CACHE + ':' + email, JSON.stringify(perso));
+    _majReglageCompte('reglagesPerso', perso);
+  });
+}
+// À la connexion, avant l'envoi du profil : le compte d'abord, sinon la copie
+// de cette adresse, sinon ce qui est saisi sur l'appareil s'il est à elle.
+function restaurerReglagesPerso(user, precedente) {
+  _ls(() => {
+    const email = String(user.email || '').toLowerCase();
+    if (!email) return;
+    const proprio = localStorage.getItem(PERSO_PROPRIO);
+    const avant = String(precedente || '').toLowerCase();
+    // Saisies pas encore attribuées : à la dernière adresse connectée ici.
+    const aMoi = proprio ? proprio === email : (!avant || avant === email);
+    let copie = {};
+    try { copie = JSON.parse(localStorage.getItem(PERSO_CACHE + ':' + email) || '{}') || {}; } catch (e) { copie = {}; }
+    const compte = user.reglagesPerso || {};
+    const perso = {};
+    _clesPerso().forEach((cle) => {
+      let v = typeof compte[cle] === 'string' ? compte[cle] : copie[cle];
+      if (typeof v !== 'string' && aMoi) v = localStorage.getItem(cle);
+      if (typeof v === 'string') {
+        perso[cle] = v;
+        // L'heure du dernier rappel envoyé reste propre à l'appareil.
+        if (cle === RAPPEL_WA_KEY && aMoi) {
+          try {
+            const ici = JSON.parse(localStorage.getItem(cle) || 'null');
+            if (ici && ici.dernierRappelParCreneau) v = JSON.stringify(Object.assign(JSON.parse(v), { dernierRappelParCreneau: ici.dernierRappelParCreneau }));
+          } catch (e) { /* copie illisible : la version du compte suffit */ }
+        }
+        localStorage.setItem(cle, v);
+      }
+      else localStorage.removeItem(cle);
+    });
+    localStorage.setItem(PERSO_PROPRIO, email);
+    localStorage.setItem(PERSO_CACHE + ':' + email, JSON.stringify(perso));
+    if (Object.keys(perso).length) user.reglagesPerso = perso;
+  });
+}
+// À la déconnexion, les saisies quittent l'écran ; la copie par adresse reste.
+function effacerReglagesPersoAffiches() {
+  _ls(() => {
+    if (localStorage.getItem(PERSO_PROPRIO)) _clesPerso().forEach((cle) => localStorage.removeItem(cle));
+  });
+}
 function finaliserConnexion(user) {
   user.lastLogin=new Date().toISOString();
+  const adressePrecedente = adresseConnexionMemorisee();
   memoriserAdresseConnexion(user.email);
   // Zone prioritaire choisie a l'ecran de connexion (voir doCollect) — suit le
   // compte, et memorisee aussi comme defaut de l'appareil pour pre-remplir le
@@ -24120,6 +24199,7 @@ function finaliserConnexion(user) {
     user.zonePrioritaire = zoneSel.value || '';
     _ls(() => localStorage.setItem(ZONE_PRIO_DEFAUT_KEY, user.zonePrioritaire));
   }
+  restaurerReglagesPerso(user, adressePrecedente);
   _majUnProfil(user);
   saveSession({email:user.email,name:user.name,role:user.role,loginAt:new Date().toISOString()});
   refreshUsersDepuisServeur();
@@ -24260,6 +24340,7 @@ async function doLogout() {
   // d'écrire. Les autres appareils du compte ne changent pas.
   await retirerAppareilAlertesPush();
   if (client) { try { await client.auth.signOut(); } catch (_) {} }
+  effacerReglagesPersoAffiches();
   clearSession();
   document.getElementById('authOverlay').classList.remove('hidden');
   document.getElementById('userWrap').style.display='none';
@@ -28498,7 +28579,9 @@ async function renderAlertCard(score) {
       <div class="al-chiffre" data-filtre="pays:${score.cy}" role="button" tabindex="0" title="${LANG==='en'?'Open the country sheet':'Ouvrir la fiche du pays'}" style="font-size:var(--fs-micro);color:var(--lg);">Total : <strong style="color:${n.col};">${score.total100}/100</strong></div>
       <div style="font-size:var(--fs-micro);color:var(--lg);">${marqueConfiance(score.confiance, true)}</div>
     </div>
-    <!-- CONTENU EN COLONNES -->
+    <!-- CONTENU EN COLONNES, replié (23/12/2026) : 54 fiches dépliées -->
+    <details${surligne?' open':''}>
+    <summary style="padding:8px 12px;cursor:pointer;font-size:var(--fs-micro);font-weight:700;color:var(--t2);background:var(--w);">${LANG==='en'?'Incidents and protective measures':'Incidents et mesures de protection'}</summary>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
       <!-- Colonne gauche : incidents + aggravants -->
       <div style="padding:10px 12px;border-right:1px solid var(--bd);background:var(--w);">
@@ -28520,6 +28603,7 @@ async function renderAlertCard(score) {
         ${mesureBlock(t('mes_vehic'),'ti-car',m.vehicules,'vehic')}
       </div>
     </div>
+    </details>
     <!-- PARTAGE DE LA FICHE PAYS -->
     <div style="padding:8px 12px;background:var(--sf);border-top:1px solid var(--bd);display:flex;justify-content:flex-end;">
       <button class="share-trigger" onclick="toggleShareMenuAlerte(event,'${score.cy}')" title="${LANG==='en'?'Share this country card':'Partager cette fiche pays'}"><i class="ti ti-share-2"></i>${LANG==='en'?'Share':'Partager'}</button>
@@ -31689,6 +31773,7 @@ function p1Emetteur() {
   if (choix === '__autre') {
     choix = String(_p1v('p1IdentiteLibre') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     try { if (choix) localStorage.setItem(NOTE_IDENTITE_CLE, choix); } catch (e) {}
+    if (typeof _persoModifie === 'function') _persoModifie(NOTE_IDENTITE_CLE);
   }
   const identite = choix || 'SentiqS';
   const em = { identite, signature: null, logo: null, logoRatio: 1 };
@@ -31962,7 +32047,7 @@ const NOTE_SUJETS_PERSO_CLE = 'sentiqs_note_sujets_perso';
 function noteSujetsPerso() {
   try { const l = JSON.parse(localStorage.getItem(NOTE_SUJETS_PERSO_CLE) || '[]'); return Array.isArray(l) ? l.filter((x) => typeof x === 'string' && x.trim()).slice(0, 40) : []; } catch (e) { return []; }
 }
-function noteSujetsPersoEnregistrer(l) { try { localStorage.setItem(NOTE_SUJETS_PERSO_CLE, JSON.stringify(l.slice(0, 40))); } catch (e) { /* stockage plein ou interdit */ } }
+function noteSujetsPersoEnregistrer(l) { try { localStorage.setItem(NOTE_SUJETS_PERSO_CLE, JSON.stringify(l.slice(0, 40))); } catch (e) { /* stockage plein ou interdit */ } _persoModifie(NOTE_SUJETS_PERSO_CLE); }
 function noteRemplirSujets(choix) {
   const sel = document.getElementById('noteSujetListe');
   if (!sel) return;
@@ -32054,6 +32139,7 @@ function noteIdentiteChoisie() {
   if (v === '__autre') {
     const nom = _nv('noteIdentiteLibre').replace(/\s+/g, ' ').trim().slice(0, 80);
     try { if (nom) localStorage.setItem(NOTE_IDENTITE_CLE, nom); } catch (e) {}
+    if (typeof _persoModifie === 'function') _persoModifie(NOTE_IDENTITE_CLE);
     return nom;
   }
   return v;
@@ -32493,6 +32579,21 @@ function ouvrirPersonnalisationMarque() {
   switchView('params', document.getElementById('tabParams'));
   setTimeout(() => { const s = document.getElementById('pmMarque'); if (s) s.scrollIntoView({ block: 'start' }); }, 400);
 }
+// Le compteur d'export trie tout le Flux : seulement quand le module Rapports
+// est à l'écran, et après l'affichage (23/12/2026 : il gelait le téléphone à
+// chaque actualisation, quel que soit l'onglet ouvert).
+let _compteurFlux = 0;
+function compterFluxExportable(){
+  clearTimeout(_compteurFlux);
+  if (!moduleAffiche('rapports')) return;
+  _compteurFlux = setTimeout(() => {
+    const el=document.getElementById('dlFluxCount');
+    if(!el) return;
+    const donnees=getExportData(), n=donnees.length;
+    const nSocial=donnees.filter(a=>a.platform).length;
+    el.textContent=n+' article'+(n>1?'s':'')+' (<'+libelleFenetreCourt()+')'+(nSocial?' · '+nSocial+' sociaux':'');
+  }, 300);
+}
 function updateDLCounts(){
   chargerRapportsAuto();
   chargerBulletinsPays();
@@ -32505,13 +32606,7 @@ function updateDLCounts(){
     if (typeof initComposerP1 === 'function') initComposerP1();
     if (typeof initComposerNote === 'function') initComposerNote();
   }
-  const donnees=getExportData();
-  const n=donnees.length;
-  const el=document.getElementById('dlFluxCount');
-  if(el){
-    const nSocial=donnees.filter(a=>a.platform).length;
-    el.textContent=n+' article'+(n>1?'s':'')+' (<'+libelleFenetreCourt()+')'+(nSocial?' · '+nSocial+' sociaux':'');
-  }
+  compterFluxExportable();
   const el2=document.getElementById('dlSyntheseDate');
   if(el2) el2.textContent='Données du '+nowStr();
 }
