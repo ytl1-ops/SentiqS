@@ -7487,7 +7487,7 @@ function setLang(lang) {
     SentiqLangue.activer(LANG, { ignorer: estContenuSource });
     // Table anglaise absente (visiteur venu en francais) : elle se charge
     // maintenant et le document se retraduit a son arrivee.
-    if (LANG === 'en' && !SentiqLangue.tableEn && SentiqLangue.chargerTable) SentiqLangue.chargerTable('js/dico-en.js');
+    if (LANG === 'en' && !SentiqLangue.tableEn && SentiqLangue.chargerTable) SentiqLangue.chargerTable('js/dico-en.js').then(function () { if (LANG === 'en') redessinerVuesOuvertes(); });
   }
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
   document.querySelectorAll('.lang-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG ? 'true' : 'false'));

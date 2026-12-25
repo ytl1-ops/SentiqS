@@ -98,7 +98,7 @@
       .sort((a, b) => a.ts - b.ts);
     await preTraduireRapport(proches.map((e) => e.titre));
     return proches.map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre) }))
-      .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)/i.test(e.titre)) return false; vus.add(c); return true; });
+      .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)|(translation unavailable right now|traduction indisponible pour le moment)$/i.test(e.titre)) return false; vus.add(c); return true; });
   }
   // La même date et le même titre chez plusieurs pays : une seule ligne.
   function fusionnerVenir(liste) {
@@ -465,9 +465,9 @@
     // Ce que « Envoyer à mon équipe » transmet : ce que l'accueil montre.
     aEnvoyer = {
       lang: typeof LANG !== 'undefined' && LANG === 'en' ? 'en' : 'fr', date,
-      niveaux: niveaux.map((n) => ({ pays: PAYS_INFO[n.cy].name, niveau: L(NIV[n.cle].label), fond: COULEURS[n.cle][0] })),
-      faits: lus.slice(0, 20).map((f) => ({ pays: f.pays, niveau: L(f.a.level === 'crit' ? 'Critique' : f.a.level === 'high' ? 'Élevé' : 'À suivre'), date: f.a.pubDate ? new Date(f.a.pubDate).toISOString().slice(0, 10) : '', titre: titreEcran(f.a), media: nomMedia(f.a), url: safeUrl(articleLienDirect(f.a), f.a.title) })),
-      venir: venir.slice(0, 20).map((e) => ({ date: e.date, titre: titreCourt(e.titre), pays: e.cys.map((c) => PAYS_INFO[c].name).join(', ') })),
+      niveaux: niveaux.map((n) => ({ pays: paysPartage(n.cy).name, niveau: L(NIV[n.cle].label), fond: COULEURS[n.cle][0] })),
+      faits: lus.slice(0, 20).map((f) => ({ pays: paysPartage(f.a.cy).name, niveau: L(f.a.level === 'crit' ? 'Critique' : f.a.level === 'high' ? 'Élevé' : 'À suivre'), date: f.a.pubDate ? new Date(f.a.pubDate).toISOString().slice(0, 10) : '', titre: titreEcran(f.a), media: nomMedia(f.a), url: safeUrl(articleLienDirect(f.a), f.a.title) })),
+      venir: venir.slice(0, 20).map((e) => ({ date: e.date, titre: titreCourt(e.titre), pays: e.cys.map((c) => paysPartage(c).name).join(', ') })),
     };
     if (moi !== tirage) return; // un choix plus récent est en cours de dessin
     const options = Object.keys(PAYS_INFO).sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'))

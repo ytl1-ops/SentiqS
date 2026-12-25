@@ -19,6 +19,7 @@ test('message : expéditeur en tête, liens seulement si demandés', () => {
   assert.ok(!sans.includes('https://'));
   assert.ok(liens.includes('https://exemple.test/a'));
   assert.ok(sans.includes('26/12 Concert au stade (Mali)'));
+  assert.match(E.texte(avec({ lang: 'en' }), false), /\nSent by: Direction Sûreté\n/);
 });
 
 test('documents : même contenu et expéditeur ; sans sources, ni média ni lien', () => {
