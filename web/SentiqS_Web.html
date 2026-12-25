@@ -4086,11 +4086,11 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 .v3-tag{display:inline-block;padding:0 7px;margin-right:4px;border-radius:5px;border:1px solid var(--bd);font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--t)}
 .v3 h3{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;font-size:var(--fs-sm);scroll-margin-top:70px}
 .v3 h3::after{content:"";flex:1;height:1px;background:var(--bd)}
-.v3-poste-agenda{margin-bottom:10px}.v3-poste-agenda .v3-kpi{cursor:default}
+.v3-poste-agenda{margin-bottom:10px}.v3-kpi[aria-pressed=true],.v3-kpi[aria-expanded=true]{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
 .ag-suite{display:block;width:100%;min-height:46px;margin:8px 0;border:1px solid var(--bd);border-radius:23px;background:var(--sf);color:var(--t);font-weight:700;cursor:pointer}
 @media (max-width:760px){.view button,.view select{min-height:36px}}
 .v3 .v3-venir{display:flex;flex-direction:column;padding:4px 14px}.v3 h4.v3-jour{margin:12px 0 2px;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--t2)}
-.v3-rdv{padding:8px 0;border-top:1px solid var(--bd)}.v3-rdv strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.35}.v3-rdv small{display:block;margin-top:2px;font-size:var(--fs-xs);color:var(--t2)}
+.v3-rdv{display:block;width:100%;padding:8px 0;border:0;border-top:1px solid var(--bd);background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}.v3-rdv b{color:var(--b);white-space:nowrap}.v3-liste{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.v3-liste[hidden]{display:none}.v3-rdv strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.35}.v3-rdv small{display:block;margin-top:2px;font-size:var(--fs-xs);color:var(--t2)}
 .v3-fait small{color:var(--t2);font-size:var(--fs-micro)}.v3-fait strong{font-size:var(--fs-base);line-height:1.35}
 .v3-bloc{padding:10px 12px;margin:0;font-size:var(--fs-sm)}ul.v3-bloc,ol.v3-bloc{padding-left:28px}
 .v3-bloc ul{margin:4px 0 0;padding-left:18px}.v3-bloc li{margin:3px 0}
@@ -20652,9 +20652,10 @@ async function renderAgenda() {
   calEl.style.display = 'none';
   // Plus de 200 rendez-vous d'un bloc faisaient une page de 40 000 pixels : ils
   // s'affichent par 40, tous restent accessibles (et dans les exports).
-  _agendaSuite = { filt, SL, IC, TYP, n: AGENDA_PAS };
+  const vus = _agPoste ? filt.filter(AG_POSTES[_agPoste][2]) : filt;
+  _agendaSuite = { filt: vus, SL, IC, TYP, n: AGENDA_PAS };
   const agHtml = filt.length
-    ? htmlPosteAgenda(filt) + filt.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(filt.length - AGENDA_PAS)
+    ? htmlPosteAgenda(filt) + vus.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(vus.length - AGENDA_PAS)
     : '<div class="empty"><i class="ti ti-calendar-off"></i><p>' + (LANG === 'en' ? 'No event for this filter' : 'Aucun événement pour ce filtre') + '</p></div>';
   agEl.innerHTML = '';
   requestAnimationFrame(() => { agEl.innerHTML = agHtml; });
@@ -20666,15 +20667,21 @@ async function renderAgenda() {
 // renderAgendaCalendrierHtml) sans dupliquer ce template.
 const AGENDA_PAS = 40;
 let _agendaSuite = null;
+// Les quatre chiffres : chacun ne montre que ce qu'il compte (25/12/2026).
+let _agPoste = '';
+const AG_POSTES = {
+  cours: ['En cours', 'Under way', e => e.status === 'en-cours' || e.status === 'urgent'],
+  sept: ['7 prochains jours', 'Next 7 days', e => { const t = _agendaTs(e); return t >= Date.now() - 86400000 && t <= Date.now() + 7 * 86400000; }],
+  travaux: ['Travaux', 'Roadworks', e => e.type === 'travaux'],
+  tous: ['Au total', 'Events', () => true],
+};
+function filtrerPosteAgenda(cle) {
+  _agPoste = (cle === 'tous' || cle === _agPoste) ? '' : cle;
+  renderAgenda();
+}
 function htmlPosteAgenda(liste) {
-  const en = LANG === 'en', fin = Date.now() + 7 * 86400000, debut = Date.now() - 86400000;
-  const n = [
-    [liste.filter(e => e.status === 'en-cours' || e.status === 'urgent').length, en ? 'Under way' : 'En cours'],
-    [liste.filter(e => { const t = _agendaTs(e); return t >= debut && t <= fin; }).length, en ? 'Next 7 days' : '7 prochains jours'],
-    [liste.filter(e => e.type === 'travaux').length, en ? 'Roadworks' : 'Travaux'],
-    [liste.length, en ? 'Events' : 'Au total'],
-  ];
-  return '<div class="v3-poste v3-poste-agenda">' + n.map(([v, nom]) => '<div class="v3-kpi"><b>' + v + '</b>' + nom + '</div>').join('') + '</div>';
+  const en = LANG === 'en';
+  return '<div class="v3-poste v3-poste-agenda">' + Object.entries(AG_POSTES).map(([cle, p]) => '<button type="button" class="v3-kpi" aria-pressed="' + (cle === _agPoste) + '" onclick="filtrerPosteAgenda(\'' + cle + '\')"><b>' + liste.filter(p[2]).length + '</b>' + (en ? p[1] : p[0]) + '</button>').join('') + '</div>';
 }
 function htmlSuiteAgenda(reste) {
   return reste > 0 ? '<button type="button" class="ag-suite" onclick="suiteAgenda(this)">' + (LANG === 'en' ? 'Show more (' + reste + ')' : 'Afficher la suite (' + reste + ')') + '</button>' : '';
