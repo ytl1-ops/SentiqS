@@ -1,7 +1,10 @@
 {
- "cle": "BW,ER",
+ "cle": "BW,ER,LR,LS,SC",
  "pays": [
   "BW",
-  "ER"
+  "ER",
+  "LR",
+  "LS",
+  "SC"
  ]
 }
