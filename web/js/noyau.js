@@ -506,6 +506,71 @@ function enCasseDeTitre(t, min) {
   const maj = w.filter((x) => /^\p{Lu}/u.test(x) && !/^\p{Lu}[\p{Lu}\d'’.\-]*$/u.test(x.replace(/[^\p{L}\d'’.\-]/gu, ''))).length;
   return maj / w.length >= 0.75;
 }
+// ── Titres écrits tout en MAJUSCULES → phrase normale (YORO, 25/12/2026) ──
+// Les noms propres et les sigles gardent leurs majuscules : liste sûre, puis
+// l'usage relevé dans les autres textes (le résumé de l'article compris).
+const SIGLES = new Set('cedeao uemoa cemac onu ua ue fmi bad boad oms ong rdc pm dg pdg fds fama fan vdp aes cnsp cnrd mpsr pam hcr cicr jnim eigs iswap chu chr can caf fifa pme tic tv rti rtb ortm sonabel sonatel cie sodeci'.split(' '));
+const PROPRES = new Set('afrique africa europe asie sahel burkina faso côte ivoire mali niger nigeria guinée guinea bissau sénégal senegal togo bénin benin ghana liberia libéria sierra leone mauritanie tchad cameroun gabon congo abidjan yamoussoukro bouaké korhogo ouagadougou bobo dioulasso bamako conakry niamey dakar lomé cotonou accra monrovia abuja lagos yaoundé douala france paris dieu noël ramadan tabaski'.split(' '));
+const MOT_RE = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu;
+const toutEnCapitales = (m) => /\p{Lu}/u.test(m) && !/\p{Ll}/u.test(m);
+// Au moins 3 mots et 70 % des lettres en capitales, ou 4 mots de suite.
+function titreCrie(t) {
+  const s = String(t || '');
+  const lettres = (s.match(/[\p{Lu}\p{Ll}]/gu) || []).length;
+  const mots = (s.match(MOT_RE) || []).filter((m) => /\p{L}{2}/u.test(m));
+  if (mots.length >= 3 && (s.match(/\p{Lu}/gu) || []).length >= lettres * 0.7) return true;
+  let suite = 0;
+  return mots.some((m) => { suite = toutEnCapitales(m) ? suite + 1 : 0; return suite >= 4; });
+}
+function lexiqueCasse(textes) {
+  const lex = new Map();
+  for (const t of textes) {
+    if (!t || titreCrie(t)) continue;
+    for (const phrase of String(t).split(/[.!?:«"]+/)) {
+      (phrase.match(MOT_RE) || []).forEach((m, i) => {
+        const cle = m.toLowerCase();
+        const u = lex.get(cle) || [0, 0, 0]; // minuscules, Majuscule, CAPITALES
+        if (/^\p{Ll}/u.test(m)) u[0]++;
+        else if (m.length > 1 && toutEnCapitales(m)) u[2]++;
+        else if (i) u[1]++;
+        lex.set(cle, u);
+      });
+    }
+  }
+  return lex;
+}
+function enPhrase(titre, lexique) {
+  if (!titreCrie(titre)) return titre;
+  const tout = (String(titre).match(/\p{Lu}/gu) || []).length >= (String(titre).match(/[\p{Lu}\p{Ll}]/gu) || []).length * 0.7;
+  const majuscule = (m) => m.replace(/(^|-)(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
+  let debut = true, fin = 0;
+  return String(titre).replace(MOT_RE, (m, i, s) => {
+    if (/[.!?]/.test(s.slice(fin, i))) debut = true;
+    fin = i + m.length;
+    const premier = debut;
+    debut = false;
+    // Titre en partie crié : ce qui est déjà en minuscules ne change pas.
+    if (!tout && !toutEnCapitales(m)) return m;
+    const cle = m.toLowerCase();
+    // Sigle à points (F.D.S.), chiffres (G5, COVID-19), chiffres romains.
+    if (/\p{N}/u.test(m) || (m.length === 1 && s[fin] === '.') || /^[IVXL]{2,}$/.test(m) || SIGLES.has(cle) || (m.length > 1 && !/[aeiouyàâäéèêëîïôöùûü]/.test(cle))) return m;
+    const u = (lexique && lexique.get(cle)) || [0, 0, 0];
+    if (u[2] > u[0] && u[2] > u[1]) return m;
+    const propre = PROPRES.has(cle) || u[1] > u[0];
+    return propre || premier ? majuscule(cle) : cle;
+  });
+}
+// Corrige sur place les titres criés d'une liste d'articles.
+function casserMajuscules(articles, graines) {
+  const cries = (articles || []).filter((a) => a && titreCrie(a.title));
+  if (!cries.length) return 0;
+  const textes = [String(graines || '')];
+  articles.forEach((a) => { if (a) textes.push(a.title, a.analysis, a.desc); });
+  const lexique = lexiqueCasse(textes);
+  let n = 0;
+  cries.forEach((a) => { const t = enPhrase(a.title, lexique); if (t !== a.title) { a.title = t; n++; } });
+  return n;
+}
 // Mots anglais courants des titres que la casse de titre met en majuscule.
 const CASSE_MOTS_EN = new Set(('a an the and or but nor of to in on at by for with from into onto over under after before amid against as is are was were be been has have had will would can could may might must shall should do does did not no yes its it this that these those his her their our your my one two three four five six seven eight nine ten first second other others another more most new old says say said year years month day week man men woman women son sons daughter wife husband widow child children boy girl people residents community communities village town city state police troops gunmen bandits soldiers suspects herders farmers traders students workers members leaders elders govt government court judge president minister governor senate assembly party election campaign rally polls vote votes bill law budget fund funds funding project projects price prices market shop shops rents rent fire flood floods attack attacks killed kills kill kidnap kidnaps kidnapped abduct abducts abducted arrest arrests arrested rescue rescues rescued release released free freed protest protests strike strikes ban bans warns warn urge urges calls call backs back slams hails hail eyes eye moves move plans plan set sets get gets push pushes take takes make makes give gives hold holds meet meets launch launches open opens close closes win wins lose loses lead leads face faces seek seeks deny denies demand demands vows vow threatens begins ends returns joins quits named appoints sacks suspends expand revive boost cut cuts rise rises fall falls hike hikes tension crisis deal talks peace war violence clash clashes death deaths dead body bodies water power fuel road roads bridge school schools hospital health food security safety transformation experience mentality concert umbrellas under very how why what who where when rural dams dam peaceful grace teachers nurses doctors youths youth chiefs monarch king queen affects affect household households family families comfort comforts').split(' '));
 let _lpEn = null;
@@ -2189,6 +2254,7 @@ const API = {
   LIEUX_AMBIGUS, nomPresentDans, lieuDuTitre,
   montantsDuTitre, memeMontantMemeLieu, republicationMemeSource, MOTS_ANGLAIS_RESIDUELS, traductionInachevee,
   traductionInfidele, texteATraduire, langueProbable, enCasseDeTitre,
+  titreCrie, lexiqueCasse, enPhrase, casserMajuscules,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

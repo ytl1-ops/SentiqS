@@ -7,16 +7,42 @@
   const FORMATS = [['texte', 'Message'], ['liens', 'Message + liens'], ['image', 'Image'], ['pdf', 'PDF'], ['word', 'Word'], ['excel', 'Excel']];
   const CANAUX = [['whatsapp', 'ti-brand-whatsapp', 'WhatsApp'], ['telegram', 'ti-brand-telegram', 'Telegram'], ['email', 'ti-mail', 'Email'], ['copier', 'ti-copy', 'Copier'], ['natif', 'ti-share-2', 'Autres applications…']];
   const MOTS = {
-    fr: { titre: 'Point de situation', de: 'Envoyé par', niveaux: 'Niveaux d’alerte', faits: 'À retenir', venir: 'Demain et après', rien: 'Aucun fait publié pour ces pays dans la fenêtre.', joindre: 'Fichier enregistré : joignez-le depuis vos téléchargements.', col: ['Rubrique', 'Pays', 'Date', 'Niveau', 'Titre', 'Média', 'Lien'] },
-    en: { titre: 'Situation update', de: 'Sent by', niveaux: 'Alert levels', faits: 'Key facts', venir: 'Tomorrow and after', rien: 'No fact published for these countries in the window.', joindre: 'File saved: attach it from your downloads.', col: ['Section', 'Country', 'Date', 'Level', 'Title', 'Outlet', 'Link'] },
+    fr: { titre: 'Point de situation', de: 'Envoyé par', niveaux: 'Niveaux d’alerte', faits: 'À retenir', venir: 'Demain et après', rien: 'Aucun fait publié pour ce choix dans la fenêtre.', joindre: 'Fichier enregistré : joignez-le depuis vos téléchargements.', col: ['Rubrique', 'Pays', 'Date', 'Niveau', 'Titre', 'Média', 'Lien'] },
+    en: { titre: 'Situation update', de: 'Sent by', niveaux: 'Alert levels', faits: 'Key facts', venir: 'Tomorrow and after', rien: 'No fact published for this selection in the window.', joindre: 'File saved: attach it from your downloads.', col: ['Section', 'Country', 'Date', 'Level', 'Title', 'Outlet', 'Link'] },
   };
+  // Les thématiques que l'expéditeur peut retenir (YORO, 25/12/2026).
+  const THEMES = [['securite', 'Sécurité', 'Security'], ['manifs', 'Manifestations et grèves', 'Protests and strikes'], ['routes', 'Routes et transport', 'Roads and transport'], ['evenements', 'Événements', 'Events'], ['eco', 'Économie et prix', 'Economy and prices'], ['sante', 'Santé et météo', 'Health and weather']];
+  const nomTheme = (cle, lang) => { const t = THEMES.find((x) => x[0] === cle); return t ? t[lang === 'en' ? 2 : 1] : ''; };
+  // Ne garde que les pays (codes) et les thématiques choisis ; liste vide = tous.
+  // Le choix est écrit dans chaque format, pour que l'équipe sache ce qu'elle lit.
+  function filtrer(d, choix) {
+    const pays = (choix && choix.pays) || [], themes = (choix && choix.themes) || [];
+    const oui = (liste, v) => !liste.length || liste.includes(v);
+    const noms = new Map((d.niveaux || []).map((n) => [n.cy, n.pays]));
+    const tous = d.lang === 'en' ? 'all' : 'tous';
+    const venir = [];
+    (d.venir || []).forEach((e) => {
+      const cys = (e.cys || []).filter((c) => oui(pays, c));
+      if (!oui(themes, e.theme) || (pays.length && !cys.length)) return;
+      venir.push(pays.length ? Object.assign({}, e, { pays: cys.map((c) => noms.get(c) || c).join(', ') }) : e);
+    });
+    return Object.assign({}, d, {
+      niveaux: (d.niveaux || []).filter((n) => oui(pays, n.cy)),
+      faits: (d.faits || []).filter((f) => oui(pays, f.cy) && oui(themes, f.theme)),
+      venir,
+      choix: [
+        (d.lang === 'en' ? 'Countries: ' : 'Pays : ') + (pays.length ? pays.map((c) => noms.get(c) || c).join(', ') : tous),
+        (d.lang === 'en' ? 'Topics: ' : 'Thématiques : ') + (themes.length ? themes.map((t) => nomTheme(t, d.lang)).join(', ') : tous),
+      ],
+    });
+  }
   const jour = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
   const deux = (c) => (c.lang === 'en' ? ': ' : ' : ');
 
   // c = { lang, marque, expediteur, date, niveaux:[{pays,niveau,fond,encre}],
   //       faits:[{pays,niveau,date,titre,media,url}], venir:[{date,titre,pays}] }
   function entete(c) {
-    return [c.marque + ' — ' + MOTS[c.lang].titre, c.date].concat(c.expediteur ? [MOTS[c.lang].de + deux(c) + c.expediteur] : []);
+    return [c.marque + ' — ' + MOTS[c.lang].titre, c.date].concat(c.expediteur ? [MOTS[c.lang].de + deux(c) + c.expediteur] : [], c.choix || []);
   }
   function texte(c, liens) {
     const m = MOTS[c.lang];
@@ -29,7 +55,7 @@
   }
   function lignesTableau(c) {
     const m = MOTS[c.lang];
-    const l = [[entete(c)[0]], [c.date]].concat(c.expediteur ? [[m.de, c.expediteur]] : [], [[]], [m.col]);
+    const l = [[entete(c)[0]], [c.date]].concat(c.expediteur ? [[m.de, c.expediteur]] : [], (c.choix || []).map((x) => [x]), [[]], [m.col]);
     c.niveaux.forEach((n) => l.push([m.niveaux, n.pays, '', n.niveau, '', '', '']));
     c.faits.forEach((f) => l.push([m.faits, f.pays, f.date ? jour(f.date) : '', f.niveau, f.titre, f.media, f.url]));
     c.venir.forEach((e) => l.push([m.venir, e.pays, jour(e.date), '', e.titre, '', '']));
@@ -41,6 +67,7 @@
     const m = MOTS[c.lang];
     const p = [['titre', entete(c)[0]], ['petit', c.date]];
     if (c.expediteur) p.push(['fort', m.de + deux(c) + c.expediteur]);
+    (c.choix || []).forEach((x) => p.push(['petit', x]));
     p.push(['rubrique', m.niveaux]);
     c.niveaux.forEach((n) => p.push(['niveau', n.pays + deux(c) + n.niveau, '', n]));
     p.push(['rubrique', m.faits]);
@@ -202,7 +229,13 @@
       menu.dataset.identite = active;
       qui += '<div class="share-fmt-row" style="flex-wrap:wrap">' + dispo.map(([i, v]) => '<button type="button" class="share-fmt share-id-btn' + (i === active ? ' on' : '') + '" onclick="_choisirIdentitePartage(this,' + i + ')" title="' + _apEsc(v) + '">' + _apEsc(_nomIdentiteBouton(v, dispo.length)) + '</button>').join('') + boutonAutreNom() + '</div>';
     } else qui += '<div class="share-id-lbl">SentiqS</div>';
-    menu.innerHTML = '<div class="share-id-lbl">' + (en ? 'Send as' : 'Envoyer en') + '</div><div class="share-fmt-row" style="flex-wrap:wrap">'
+    // Pays et thématiques : « Tous » tant que rien n'est coché.
+    const puces = (groupe, titre, liste) => '<div class="share-id-lbl">' + titre + '</div><div class="share-fmt-row" data-groupe="' + groupe + '">'
+      + [['', en ? 'All' : 'Tous']].concat(liste).map(([v, nom]) => '<button type="button" class="share-fmt' + (v ? '' : ' on') + '" style="min-height:32px;flex:0 1 auto;padding:4px 9px" data-v="' + _apEsc(v) + '" aria-pressed="' + !v + '" onclick="SentiqEnvoi.cocher(this)">' + _apEsc(nom) + '</button>').join('') + '</div>';
+    menu.style.maxWidth = 'min(340px,94vw)';
+    menu.innerHTML = puces('pays', en ? 'Countries' : 'Pays', (donnees.niveaux || []).map((n) => [n.cy, n.pays]))
+      + puces('themes', en ? 'Topics' : 'Thématiques', THEMES.map((t) => [t[0], t[en ? 2 : 1]]))
+      + '<div class="share-id-lbl">' + (en ? 'Send as' : 'Envoyer en') + '</div><div class="share-fmt-row" style="flex-wrap:wrap">'
       + FORMATS.map(([f, nom], i) => '<button type="button" class="share-fmt' + (i ? '' : ' on') + '" onclick="_choisirFormatPartage(this,\'' + f + '\');SentiqEnvoi.preparer(\'' + f + '\')">' + (en ? nom.replace('liens', 'links') : nom) + '</button>').join('') + '</div>'
       + qui
       + CANAUX.map(([canal, icone, nom]) => '<button type="button" class="share-mi" style="border:0;background:none;width:100%;color:inherit;font:inherit;min-height:40px" onclick="SentiqEnvoi.choisir(\'' + canal + '\')"><i class="ti ' + icone + '" aria-hidden="true"></i>' + (en ? { copier: 'Copy', natif: 'Other apps…' }[canal] || nom : nom) + '</button>').join('');
@@ -211,13 +244,24 @@
     placerMenuPartage(menu, btn);
     setTimeout(() => { document.addEventListener('click', _closeShareMenuOnOutsideClick); document.addEventListener('keydown', _closeShareMenuOnEscape); }, 0);
   }
+  function cocher(btn) {
+    const groupe = btn.parentNode, tous = groupe.querySelector('[data-v=""]');
+    if (btn === tous) groupe.querySelectorAll('.share-fmt').forEach((b) => b.classList.toggle('on', b === tous));
+    else {
+      btn.classList.toggle('on');
+      tous.classList.toggle('on', !groupe.querySelector('.share-fmt.on:not([data-v=""])'));
+    }
+    groupe.querySelectorAll('.share-fmt').forEach((b) => b.setAttribute('aria-pressed', String(b.classList.contains('on'))));
+  }
+  const coches = (groupe) => Array.from(document.querySelectorAll('#shareMenuGlobal [data-groupe="' + groupe + '"] .share-fmt.on')).map((b) => b.dataset.v).filter(Boolean);
   function choisir(canal) {
     const format = shareFormatCourant(), identite = shareIdentiteCourante();
+    const choix = { pays: coches('pays'), themes: coches('themes') };
     closeShareMenu();
-    envoyer(courant, format, canal, identite);
+    envoyer(filtrer(courant, choix), format, canal, identite);
   }
 
-  const api = { texte, lignesTableau, paragraphes, contenu, ouvrir, choisir, preparer };
+  const api = { THEMES, filtrer, texte, lignesTableau, paragraphes, contenu, ouvrir, cocher, choisir, preparer };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqEnvoi = api;
 })(typeof window !== 'undefined' ? window : globalThis);

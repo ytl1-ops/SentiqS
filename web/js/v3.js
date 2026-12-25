@@ -93,11 +93,11 @@
     const fin = debut.getTime() + (jours || 7) * JOUR;
     const vus = new Set();
     const proches = liste.filter((e) => e && e.status !== 'acheve' && ((e._pays && e._pays.includes(cy)) || agendaMatchesCy(e, cy)))
-      .map((e) => ({ ts: _agendaTs(e), titre: e.title }))
+      .map((e) => ({ ts: _agendaTs(e), titre: e.title, type: e.type }))
       .filter((e) => e.ts >= debut.getTime() && e.ts <= fin)
       .sort((a, b) => a.ts - b.ts);
     await preTraduireRapport(proches.map((e) => e.titre));
-    return proches.map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre) }))
+    return proches.map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre), type: e.type }))
       .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)|(translation unavailable right now|traduction indisponible pour le moment)$/i.test(e.titre)) return false; vus.add(c); return true; });
   }
   // La même date et le même titre chez plusieurs pays : une seule ligne.
@@ -105,7 +105,7 @@
     const par = new Map();
     liste.forEach((e) => {
       const c = e.date + e.titre;
-      if (!par.has(c)) par.set(c, { date: e.date, titre: e.titre, cys: [] });
+      if (!par.has(c)) par.set(c, { date: e.date, titre: e.titre, type: e.type, cys: [] });
       if (!par.get(c).cys.includes(e.cy)) par.get(c).cys.push(e.cy);
     });
     return [...par.values()].sort((a, b) => a.date.localeCompare(b.date));
@@ -360,7 +360,7 @@
   const nomMedia = (a) => (a.primary && typeof srcName === 'function' ? srcName(a.primary) : '');
   const titreEcran = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
   const carteFait = (x) => '<a class="v3-fait" style="border-left-color:' + (x.a.level === 'crit' ? COULEURS.rouge[0] : x.a.level === 'high' ? COULEURS.orange[0] : 'var(--b)')
-    + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(x.pays ? x.pays + ' · ' : '') + ech(L(x.theme))
+    + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(x.pays ? x.pays + ' · ' : '') + (x.theme ? '<span class="v3-tag">' + ech(L(x.theme)) + '</span>' : '')
     + (x.a.pubDate ? ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) : '') + (nomMedia(x.a) ? ' · ' + ech(nomMedia(x.a)) : '') + '</small><strong>' + ech(titreEcran(x.a)) + '</strong>' + htmlMontants(x.a.title, x.a.cy) + '</a>';
   async function htmlProches() {
     const tete = '<h3>Autour de moi</h3>';
@@ -425,7 +425,22 @@
       if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') await localiser();
     } catch (_) { /* pas d'API permissions : le bouton reste */ }
   }
+  // Les thématiques de « Envoyer à mon équipe » (YORO, 25/12/2026).
+  const THEME_FAIT = { 'Transport': 'routes', 'Grève et manifestation': 'manifs', 'Carburant': 'eco', 'Prix': 'eco', 'Électricité et eau': 'eco', 'Santé': 'sante', 'Météo': 'sante' };
+  const themeEvenement = (type) => (type === 'travaux' ? 'routes' : type === 'manifestation' ? 'manifs' : 'evenements');
   let aEnvoyer = null;
+  // Les quatre chiffres du poste de commandement, chacun mène à sa liste.
+  function htmlPoste(lus, niveaux, venir) {
+    const dans48h = new Date(Date.now() + 2 * JOUR).toISOString().slice(0, 10);
+    const kpi = (n, nom, cible, chaud) => '<button type="button" class="v3-kpi' + (chaud && n ? ' chaud' : '') + '" onclick="SentiqV3.aller(\'' + cible + '\')"><b>' + n + '</b>' + ech(L(nom)) + '</button>';
+    return '<div class="v3-poste">'
+      + kpi(lus.filter((x) => x.a.level === 'crit').length, 'Faits critiques', 'v3Retenir', true)
+      + kpi(niveaux.filter((n) => n.cle === 'rouge' || n.cle === 'marron').length, 'Pays en alerte', 'v3Pays', true)
+      + kpi(venir.filter((e) => e.date <= dans48h).length, 'Événements 48 h', 'v3Venir')
+      + kpi(venir.filter((e) => e.type === 'travaux').length + lus.filter((x) => x.theme === 'Transport').length, 'Routes à suivre', 'v3Venir')
+      + '</div>';
+  }
+  const aller = (id) => { const z = document.getElementById(id); if (z) z.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   // Le menu d'envoi et ses formats ne sont chargés qu'au premier toucher.
   async function envoyerEquipe(ev) {
     ev.stopPropagation();
@@ -465,9 +480,9 @@
     // Ce que « Envoyer à mon équipe » transmet : ce que l'accueil montre.
     aEnvoyer = {
       lang: typeof LANG !== 'undefined' && LANG === 'en' ? 'en' : 'fr', date,
-      niveaux: niveaux.map((n) => ({ pays: paysPartage(n.cy).name, niveau: L(NIV[n.cle].label), fond: COULEURS[n.cle][0] })),
-      faits: lus.slice(0, 20).map((f) => ({ pays: paysPartage(f.a.cy).name, niveau: L(f.a.level === 'crit' ? 'Critique' : f.a.level === 'high' ? 'Élevé' : 'À suivre'), date: f.a.pubDate ? new Date(f.a.pubDate).toISOString().slice(0, 10) : '', titre: titreEcran(f.a), media: nomMedia(f.a), url: safeUrl(articleLienDirect(f.a), f.a.title) })),
-      venir: venir.slice(0, 20).map((e) => ({ date: e.date, titre: titreCourt(e.titre), pays: e.cys.map((c) => paysPartage(c).name).join(', ') })),
+      niveaux: niveaux.map((n) => ({ cy: n.cy, pays: paysPartage(n.cy).name, niveau: L(NIV[n.cle].label), fond: COULEURS[n.cle][0] })),
+      faits: lus.slice(0, 40).map((f) => ({ cy: f.a.cy, theme: THEME_FAIT[f.theme] || 'securite', pays: paysPartage(f.a.cy).name, niveau: L(f.a.level === 'crit' ? 'Critique' : f.a.level === 'high' ? 'Élevé' : 'À suivre'), date: f.a.pubDate ? new Date(f.a.pubDate).toISOString().slice(0, 10) : '', titre: titreEcran(f.a), media: nomMedia(f.a), url: safeUrl(articleLienDirect(f.a), f.a.title) })),
+      venir: venir.slice(0, 80).map((e) => ({ date: e.date, titre: titreCourt(e.titre), theme: themeEvenement(e.type), cys: e.cys, pays: e.cys.map((c) => paysPartage(c).name).join(', ') })),
     };
     if (moi !== tirage) return; // un choix plus récent est en cours de dessin
     const options = Object.keys(PAYS_INFO).sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'))
@@ -477,15 +492,18 @@
     const ouverte = !!(liste && liste.open), defile = ouverte ? liste.lastElementChild.scrollTop : 0;
     const depliees = [...el.querySelectorAll('details.v3-plus[open]')].map((d) => d.dataset.k);
     el.innerHTML = '<h2 class="v3-titre">' + ech(L(moment.titre)) + '</h2><div class="v3-date"><span>' + ech(date) + '</span> · <span id="v3Heure">' + heureLocale() + '</span><span id="v3Lieu">' + htmlLieu() + '</span></div>'
-      + '<div class="v3-pays">' + niveaux.map((n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>').join('') + '</div>'
+      + htmlPoste(lus, niveaux, venir)
+      + '<div class="v3-actions"><button type="button" class="v3-principal" onclick="SentiqV3.envoyerEquipe(event)">Envoyer à mon équipe</button>'
+      + '<button type="button" class="v3-action" onclick="switchView(\'agenda\', document.querySelector(\'[data-view=agenda]\'))">Agenda</button>'
+      + '<button type="button" class="v3-action" onclick="switchView(\'flux\', document.querySelector(\'[data-view=flux]\'))">Flux</button></div>'
+      + '<div class="v3-pays" id="v3Pays">' + niveaux.map((n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>').join('') + '</div>'
       + '<details class="v3-choix"' + (ouverte ? ' open' : '') + '><summary>Choisir mes pays (10 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
       + proches
-      + '<h3>À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
+      + '<h3 id="v3Retenir">À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
         : '<p class="v3-vide">Aucun fait publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
-      + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e, k) => (k && venir[k - 1].date === e.date ? '' : '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>')
+      + (venir.length ? '<h3 id="v3Venir">' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e, k) => (k && venir[k - 1].date === e.date ? '' : '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>')
         + '<div class="v3-rdv"><strong>' + ech(titreCourt(e.titre)) + '</strong><small>' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</small></div>'), 5, (h) => '<div class="v3-bloc v3-venir">' + h + '</div>') : '')
-      + (taux ? '<p class="v3-vide">' + ech(L('Conversions au taux indicatif du')) + ' ' + jourCourt(tauxDate) + '</p>' : '')
-      + '<button type="button" class="v3-principal" onclick="SentiqV3.envoyerEquipe(event)">Envoyer à mon équipe</button>';
+      + (taux ? '<p class="v3-vide">' + ech(L('Conversions au taux indicatif du')) + ' ' + jourCourt(tauxDate) + '</p>' : '');
     if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
     depliees.forEach((k) => { const d = el.querySelector('details.v3-plus[data-k="' + k + '"]'); if (d) d.open = true; });
     // Toutes les 30 s : l'heure et l'âge des données ; nouveau bloc quand le moment
@@ -564,7 +582,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, aller, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
