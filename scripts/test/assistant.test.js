@@ -127,5 +127,5 @@ test('la page charge le module et ne l\'appelle qu\'avec ses propres données', 
   assert.ok(glue.length > 1000);
   // Aucune requête hors de l'application : seul le cumul mensuel publié par le job est lu.
   const fetchs = glue.match(/fetch\('[^']+/g) || [];
-  fetchs.forEach((f) => assert.match(f, /fetch\('(rapports\/mensuel\/faits-|agenda\/externe\.json)/));
+  fetchs.forEach((f) => assert.match(f, /fetch\('(rapports\/mensuel\/faits-|agenda\/(externe|veille)\.json)/));
 });

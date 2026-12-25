@@ -38,3 +38,19 @@ test('le bouton de l’accueil ouvre les formats du partage, sans lien d’envoi
   const src = fs.readFileSync(path.join(__dirname, '../../web/js/envoi-equipe.js'), 'utf8');
   for (const f of ['texte', 'liens', 'image', 'pdf', 'word', 'excel']) assert.ok(src.includes("['" + f + "',"), f);
 });
+
+test('envoi ciblé : seuls les pays et thématiques choisis partent, et le choix est écrit', () => {
+  const d = avec({
+    niveaux: [{ cy: 'CI', pays: 'Côte d’Ivoire', niveau: 'Modéré', fond: '#E8C11C' }, { cy: 'ML', pays: 'Mali', niveau: 'Élevé', fond: '#B9302B' }],
+    faits: [{ cy: 'CI', theme: 'routes', pays: 'Côte d’Ivoire', date: '2026-12-25', titre: 'Pont fermé à Abidjan' }, { cy: 'ML', theme: 'securite', pays: 'Mali', date: '2026-12-25', titre: 'Attaque près de Ségou' }],
+    venir: [{ date: '2026-12-26', titre: 'Travaux au Plateau', theme: 'routes', cys: ['CI', 'ML'], pays: 'Côte d’Ivoire, Mali' }, { date: '2026-12-27', titre: 'Concert au stade', theme: 'evenements', cys: ['CI'], pays: 'Côte d’Ivoire' }],
+  });
+  const c = E.filtrer(d, { pays: ['CI'], themes: ['routes'] });
+  const t = E.texte(c, false);
+  assert.ok(t.includes('Pays : Côte d’Ivoire') && t.includes('Thématiques : Routes et transport'));
+  assert.ok(t.includes('Pont fermé') && t.includes('26/12 Travaux au Plateau (Côte d’Ivoire)'));
+  assert.ok(!t.includes('Mali') && !t.includes('Concert'));
+  assert.ok(E.lignesTableau(c).some((l) => l[0] === 'Thématiques : Routes et transport'));
+  assert.ok(E.paragraphes(c).some((p) => p[1] === 'Pays : Côte d’Ivoire'));
+  assert.equal(E.filtrer(d, { pays: [], themes: [] }).faits.length, 2);
+});
