@@ -77,13 +77,20 @@
       .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0)));
     return trierFaits(notables, cy, outilsPage(cy));
   }
+  // Annonces tirées de l'actu sans enjeu de sûreté (25/12/2026, demande de YORO).
+  // Le calendrier (fêtes, jours fériés, grands rassemblements) reste entier.
+  const TYPES_LOISIRS = ['concert', 'festival', 'foire', 'colloque', 'seminaire', 'sportif', 'ceremonie'];
+  const MOTS_LOISIRS = /concert|festival|championnat|tournoi|\bmatch\b|judo|foot(ball)?\b|\bgala\b|spectacle|arbre de no[eë]l|c[eé]l[eè]bre la naissance/i;
+  function aVenirUtile(e) {
+    return !!e && (!!e._calendrier || (!TYPES_LOISIRS.includes(e.type) && !MOTS_LOISIRS.test(e.title || '')));
+  }
   async function aVenirPays(cy, jours) {
     let liste = [];
     try { liste = await agendaComplet(); } catch (_) { return []; }
     const debut = new Date(); debut.setHours(0, 0, 0, 0);
     const fin = debut.getTime() + (jours || 7) * JOUR;
     const vus = new Set();
-    const proches = liste.filter((e) => e && e.status !== 'acheve' && agendaMatchesCy(e, cy))
+    const proches = liste.filter((e) => aVenirUtile(e) && e.status !== 'acheve' && agendaMatchesCy(e, cy))
       .map((e) => ({ ts: _agendaTs(e), titre: e.title }))
       .filter((e) => e.ts >= debut.getTime() && e.ts <= fin)
       .sort((a, b) => a.ts - b.ts);
@@ -139,21 +146,62 @@
 
   // ── Ma matinée : les pays choisis, trois faits, ce qui arrive.
   const CLE_PAYS = 'sentiqs_mes_pays';
+  const MAX_PAYS = 10;
   function mesPays() {
     try {
       const v = JSON.parse(localStorage.getItem(CLE_PAYS) || '[]').filter((c) => PAYS_INFO[c]);
-      if (v.length) return v.slice(0, 5);
+      if (v.length) return v.slice(0, MAX_PAYS);
     } catch (_) { /* stockage illisible : défaut */ }
     return ['CI', 'BF', 'ML'];
   }
   function choisirMesPays(cases) {
-    const v = [...cases].filter((c) => c.checked).map((c) => c.value).slice(0, 5);
+    const v = [...cases].filter((c) => c.checked).map((c) => c.value).slice(0, MAX_PAYS);
     try { localStorage.setItem(CLE_PAYS, JSON.stringify(v)); } catch (_) { /* choix non mémorisé */ }
     remplirMatinee();
+  }
+  // ── Heure et lieu : la position n'est lue qu'à la demande de l'utilisateur.
+  let lieu = '', lieuEtat = '', autoFait = false, horloge = null, tirage = 0;
+  const CLE_LIEU = 'sentiqs_ville_ok';
+  const heureLocale = () => new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+  const nomLieu = (d) => [d && d.locality, d && d.city].filter((x, i, t) => x && t.indexOf(x) === i).join(', ');
+  function htmlLieu() {
+    if (lieu) return ' · ' + ech(lieu);
+    if (lieuEtat === 'attente') return ' · …';
+    const bouton = ' · <button type="button" class="v3-lieu" onclick="SentiqV3.localiser()">';
+    if (lieuEtat === 'refus') return ' · ' + ech(L('Localisation non autorisée'));
+    return bouton + ech(L(lieuEtat === 'echec' ? 'Ville introuvable, réessayer' : 'Afficher ma ville')) + '</button>';
+  }
+  const dessinerLieu = () => { const z = document.getElementById('v3Lieu'); if (z) z.innerHTML = htmlLieu(); };
+  async function localiser() {
+    if (!navigator.geolocation) return;
+    lieuEtat = 'attente';
+    dessinerLieu();
+    try {
+      const p = await new Promise((ok, ko) => navigator.geolocation.getCurrentPosition(ok, ko, { timeout: 15000, maximumAge: 600000 }));
+      // Deux décimales (environ 1 km) : assez pour la localité, rien de plus fin ne sort de l'appareil.
+      const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + p.coords.latitude.toFixed(2)
+        + '&longitude=' + p.coords.longitude.toFixed(2) + '&localityLanguage=' + (LANG === 'en' ? 'en' : 'fr'));
+      lieu = r.ok ? nomLieu(await r.json()) : '';
+      lieuEtat = lieu ? '' : 'echec';
+      if (lieu) try { localStorage.setItem(CLE_LIEU, '1'); } catch (_) { /* redemandé la prochaine fois */ }
+    } catch (e) {
+      lieuEtat = e && e.code === 1 ? 'refus' : 'echec';
+    }
+    dessinerLieu();
+  }
+  // Déjà accordé lors d'une visite précédente : la ville revient sans rien redemander.
+  async function localiserSiAccorde() {
+    if (autoFait) return;
+    autoFait = true;
+    try {
+      if (localStorage.getItem(CLE_LIEU) !== '1') return;
+      if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') await localiser();
+    } catch (_) { /* pas d'API permissions : le bouton reste */ }
   }
   async function remplirMatinee() {
     const el = document.getElementById('v3Matinee');
     if (!el) return;
+    const moi = ++tirage;
     const pays = mesPays();
     const faits = pays.flatMap((cy) => faitsPays(cy).filter((a) => a.level !== 'mod' && estGrave(titreLuPourDoublons(a) || a.title)).slice(0, 3))
       .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0))).slice(0, 3);
@@ -165,15 +213,22 @@
     const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));
     const message = 'SentiqS — ' + date + '\n' + niveaux.map((n) => PAYS_INFO[n.cy].name + ' : ' + NIV[n.cle].label).join('\n')
       + '\n\n' + faits.map((a, i) => (i + 1) + '. ' + PAYS_INFO[a.cy].name + ' — ' + titre(a)).join('\n');
+    if (moi !== tirage) return; // un choix plus récent est en cours de dessin
     const options = Object.keys(PAYS_INFO).sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'))
-      .map((c) => '<label><input type="checkbox" value="' + c + '"' + (pays.includes(c) ? ' checked' : '') + '> ' + ech(PAYS_INFO[c].name) + '</label>').join('');
-    el.innerHTML = '<div class="v3-date">' + ech(date) + '</div><h2 class="v3-titre">Ma matinée</h2>'
+      .map((c) => '<label><input type="checkbox" value="' + c + '"' + (pays.includes(c) ? ' checked' : pays.length >= MAX_PAYS ? ' disabled' : '') + '> ' + ech(PAYS_INFO[c].name) + '</label>').join('');
+    // La liste reste ouverte, au même endroit, pendant qu'on coche plusieurs pays.
+    const liste = el.querySelector('.v3-choix');
+    const ouverte = !!(liste && liste.open), defile = ouverte ? liste.lastElementChild.scrollTop : 0;
+    el.innerHTML = '<h2 class="v3-titre">Ma matinée</h2><div class="v3-date"><span>' + ech(date) + '</span> · <span id="v3Heure">' + heureLocale() + '</span><span id="v3Lieu">' + htmlLieu() + '</span></div>'
       + '<div class="v3-pays">' + niveaux.map((n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>').join('') + '</div>'
-      + '<details class="v3-choix"><summary>Choisir mes pays (5 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
+      + '<details class="v3-choix"' + (ouverte ? ' open' : '') + '><summary>Choisir mes pays (10 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
       + '<h3>À retenir</h3>' + (faits.length ? faits.map((a) => '<button type="button" class="v3-fait" style="border-left-color:' + COULEURS[calcAlertScore(a.cy).key][0] + '" onclick="ouvrirVuePays(\'' + a.cy + '\')"><small>' + ech(PAYS_INFO[a.cy].name) + '</small><strong>' + ech(titre(a)) + '</strong></button>').join('')
         : '<p class="v3-vide">Aucun fait grave publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
       + (venir.length ? '<h3>À venir</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(PAYS_INFO[e.cy].name) + '</li>').join('') + '</ul>' : '')
       + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
+    if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
+    if (!horloge) horloge = setInterval(() => { const h = document.getElementById('v3Heure'); if (h) h.textContent = heureLocale(); }, 30000);
+    localiserSiAccorde();
   }
 
   // ── Fiche pays : « Que faire ».
@@ -238,7 +293,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

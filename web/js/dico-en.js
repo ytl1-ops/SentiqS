@@ -32,7 +32,10 @@
     "Votre abonnement se termine le #/#/#. Renouvelez dans le menu du compte.": "Your subscription ends on #/#/#. Renew it from the account menu.",
     // Maquettes du 25/12/2026 : matinée, carte des 54 pays, « Que faire », mode crise.
     "Ma matinée": "My morning",
-    "Choisir mes pays (5 au plus)": "Choose my countries (5 max)",
+    "Choisir mes pays (10 au plus)": "Choose my countries (10 max)",
+    "Afficher ma ville": "Show my city",
+    "Ville introuvable, réessayer": "City not found, try again",
+    "Localisation non autorisée": "Location not allowed",
     "À retenir": "To remember",
     "Aucun fait grave publié pour ces pays dans la fenêtre. Ce n'est pas forcément le calme.": "No serious event published for these countries in the window. That does not mean all is calm.",
     "À venir": "Coming up",

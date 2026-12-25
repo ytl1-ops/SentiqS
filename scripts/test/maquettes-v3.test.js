@@ -56,3 +56,18 @@ test('le bulletin dit les consignes du niveau, l\'agenda et le partage', () => {
   assert.match(html, /<strong>01\/01<\/strong> Jour de l/);
   assert.match(html, /wa\.me\/\?text=/);
 });
+
+test('« À venir » : ni concert, ni sport, le calendrier reste', () => {
+  assert.strictEqual(V.aVenirUtile({ type: 'sportif', title: 'Judo : Championnat national' }), false);
+  assert.strictEqual(V.aVenirUtile({ type: 'religieux', title: 'Winners Chapel célèbre la naissance du Christ' }), false);
+  assert.strictEqual(V.aVenirUtile({ type: 'securite', title: 'Massala, le Festival lancé du 27 au 29' }), false);
+  assert.strictEqual(V.aVenirUtile({ type: 'election', title: 'Élection présidentielle' }), true);
+  assert.strictEqual(V.aVenirUtile({ type: 'manifestation', title: 'Marche de l’opposition à Bamako' }), true);
+  assert.strictEqual(V.aVenirUtile({ type: 'ceremonie', title: 'Jour férié : Noël', _calendrier: true }), true);
+});
+
+test('lieu : localité puis ville, sans répétition', () => {
+  assert.strictEqual(V.nomLieu({ locality: 'Cocody', city: 'Abidjan' }), 'Cocody, Abidjan');
+  assert.strictEqual(V.nomLieu({ locality: 'Bouaké', city: 'Bouaké' }), 'Bouaké');
+  assert.strictEqual(V.nomLieu({}), '');
+});

@@ -50,7 +50,7 @@
      X-Frame-Options:DENY en en-tete HTTP reel) retire — seul GitHub Pages
      sert desormais le site, et GitHub Pages ne permet pas de personnaliser
      les en-tetes de reponse : X-Frame-Options n'est plus applique. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.sheetjs.com https://apis.google.com https://pay.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://pay.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://pay.google.com https://*.googleapis.com https://api.rss2json.com https://api.allorigins.win https://api.codetabs.com https://proxy.cors.sh https://test.cors.workers.dev https://corsproxy.org https://thingproxy.freeboard.io https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.sheetjs.com https://apis.google.com https://pay.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://pay.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://pay.google.com https://*.googleapis.com https://api.rss2json.com https://api.allorigins.win https://api.codetabs.com https://proxy.cors.sh https://test.cors.workers.dev https://corsproxy.org https://thingproxy.freeboard.io https://cdn.jsdelivr.net https://api.bigdatacloud.net; object-src 'none'; base-uri 'self';">
 <!-- Anti-clickjacking en JS : GitHub Pages (seul hebergeur desormais, voir
      plus haut) ne permet pas de fixer l'en-tete HTTP X-Frame-Options —
      cette protection compense en sortant la page de tout iframe cross-
@@ -4062,7 +4062,8 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 /* ── Maquettes du 25/12/2026 : matinée, carte, événements, mode crise ── */
 .v3{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;max-width:560px}
 .v3:empty{display:none}
-.v3-date{font-size:var(--fs-xs);color:var(--t2)}.v3-date::first-letter{text-transform:uppercase}
+.v3-date{font-size:var(--fs-xs);color:var(--t2)}.v3-date>span:first-child{display:inline-block}.v3-date>span:first-child::first-letter{text-transform:uppercase}
+.v3-lieu{background:none;border:0;padding:0;min-height:32px;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .v3-titre{font-size:var(--fs-xl);font-weight:800;margin:0;color:var(--t)}
 .v3 h3{font-size:var(--fs-md);margin:6px 0 0;color:var(--t)}
 .v3-pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
