@@ -32,6 +32,7 @@ const PAYS = ['BF', 'CI', 'GH', 'GN', 'SN', 'ML'];
     try { marquerDoublonsEntrePays(ALL); renderFeed(); updStats(); await SentiqV3.remplirMatinee(); if (typeof renderDashboard === 'function') await renderDashboard(); } catch (e) { return 'erreur ' + e.message; }
     return ALL.length;
   }, flux.filter(Boolean)));
+  console.log('PAIRE', await p.evaluate(() => JSON.stringify(ALL.filter((a) => /orientale/i.test(a.title)).map((a) => ({ id: a.id, cy: a.cy, p: a.primary, t: a.title, d: a.pubDate, r: a._repliEntrePays, n: titreNormalise(a.title).length, m: motsSignificatifs(a.title).length })))));
   const bilan = {};
   for (const v of ['dashboard', 'alertes', 'flux', 'analyse', 'agenda', 'rapports']) {
     await p.evaluate((v) => { switchView(v, document.querySelector('.ntab[data-view="' + v + '"]')); window.scrollTo(0, 0); }, v);
