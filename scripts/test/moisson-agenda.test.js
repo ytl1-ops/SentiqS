@@ -31,6 +31,13 @@ test('route : une fermeture annoncée entre à l’agenda', () => {
   assert.equal(M.evenement(a, detecter, Object.assign({}, o, { theme: 'route' }), false).type, 'travaux');
 });
 
+test('un événement placé ailleurs n’entre pas', () => {
+  const noms = { CI: { fr: 'Côte d\'Ivoire' }, ML: { fr: 'Mali' } };
+  const a = { titre: 'Roseline Layo renoue avec son public parisien en concert le 3 janvier', url: 'https://ex.test/p', pub: maintenant, corps: '' };
+  assert.equal(M.evenement(a, detecter, Object.assign({}, o, { noms }), false), null);
+  assert.equal(M.evenement(Object.assign({}, a, { titre: 'Mali : concert géant le 3 janvier' }), detecter, Object.assign({}, o, { noms }), false), null);
+});
+
 test('fusion : ni doublon ni passé', () => {
   const e = { cy: 'CI', type: 'concert', titre: 'Concert X', debut: '2027-01-02', fin: '2027-01-02', url: 'https://ex.test/x' };
   const r = M.fusionner([e, Object.assign({}, e, { url: 'https://ex.test/y', debut: '2026-12-01', fin: '2026-12-01' })], [e], maintenant);

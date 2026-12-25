@@ -23,7 +23,13 @@ const DEDIEES = [
   ['BF', 'Burkina24 Infrastructures', 'route', 'https://burkina24.com/category/actualite/societe/infrastructures/feed/'],
   ['SN', 'AGEROUTE Sénégal', 'route', 'https://ageroute.sn/category/communiques'],
   ['GN', 'Guinéenews Culture', 'showbiz', 'https://guineenews.org/category/culture/feed/'],
+  ['CI', 'AIP Culture', 'showbiz', 'https://www.aip.ci/category/culture/feed/'],
+  ['CI', 'AIP Société', 'presse', 'https://www.aip.ci/category/societe/feed/'],
+  ['CI', 'Fraternité Matin Culture', 'showbiz', 'https://www.fratmat.info/category/culture/feed/'],
 ];
+// Les annonces datent souvent de plusieurs semaines : les pages suivantes d'un
+// flux (WordPress) sont lues aussi, jusqu'à 45 jours en arrière.
+const PAGES_FLUX = 6;
 // Recherches sur les sites de presse qui les acceptent (flux de recherche).
 const RECHERCHES = { fr: [['concert', 'showbiz'], ['festival', 'showbiz'], ['spectacle', 'showbiz'], ['foire', 'presse'], ['forum', 'presse'], ['se tiendra', 'presse'], ['prévu le', 'presse'], ['fermeture', 'route'], ['déviation', 'route'], ['travaux route', 'route']],
   en: [['concert', 'showbiz'], ['festival', 'showbiz'], ['conference', 'presse'], ['scheduled', 'presse'], ['road closure', 'route']] };
@@ -52,7 +58,8 @@ async function enParallele(liste, n, f) {
 async function main() {
   const html = fs.readFileSync(path.join(RACINE, 'web', 'SentiqS_Web.html'), 'utf8');
   const detecter = M.detecteur(html);
-  const registre = lireRegistre(html).srcs.filter((s) => PAYS.includes(s.cy));
+  const { srcs, noms } = lireRegistre(html);
+  const registre = srcs.filter((s) => PAYS.includes(s.cy));
   const taches = DEDIEES.map(([cy, source, theme, url]) => ({ cy, source, theme, url, dediee: true }));
   const sites = new Map();
   for (const s of registre.filter((x) => /^https?:/.test(x.rss || '') && !/google|bing|gdelt|reliefweb/.test(x.rss)).sort((a, b) => b.score - a.score)) {
@@ -63,6 +70,7 @@ async function main() {
   for (const [origine, s] of sites) {
     for (const [q, theme] of RECHERCHES[['NG', 'GH', 'KE'].includes(s.cy) ? 'en' : 'fr']) taches.push({ cy: s.cy, source: s.source, theme, url: origine + '/?s=' + encodeURIComponent(q) + '&feed=rss2' });
   }
+  taches.forEach((t) => { t.noms = noms; });
   const trouves = [], aOuvrir = new Map(), muets = new Set();
   await enParallele(taches, 24, async (t) => {
     if (refus.has(new URL(t.url).origin + '?s') && t.url.includes('?s=')) return;
@@ -71,6 +79,15 @@ async function main() {
     const flux = /<(rss|feed|rdf)[\s>:]/i.test(r.texte.slice(0, 1000));
     if (!flux && !t.dediee) { if (t.url.includes('?s=')) refus.set(new URL(t.url).origin + '?s', 'pas un flux'); return; }
     const articles = flux ? M.lireFlux(r.texte) : M.liensPage(r.texte, t.url).slice(0, 40);
+    if (flux && !t.url.includes('?s=') && /feed\/?$/.test(t.url)) {
+      for (let n = 2; n <= PAGES_FLUX && articles.length; n++) {
+        const p = await lire(t.url + '?paged=' + n);
+        const suite = p.texte ? M.lireFlux(p.texte) : [];
+        if (!suite.length || suite[0].url === articles[0].url) break;
+        articles.push(...suite);
+        if (suite[suite.length - 1].pub < Date.now() - 45 * 86400000) break;
+      }
+    }
     for (const a of articles) {
       const e = flux ? M.evenement(a, detecter, t, false) : null;
       if (e) trouves.push(e);

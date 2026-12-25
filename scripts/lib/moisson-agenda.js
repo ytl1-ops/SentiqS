@@ -76,6 +76,16 @@ function dateDAnnonce(corps, pub, maintenant) {
   return null;
 }
 
+// Titre qui place l'événement ailleurs : un autre pays nommé (et pas le sien),
+// ou un public étranger (« son public parisien », « Expo Belgrade »).
+function ailleurs(titre, o) {
+  const t = ' ' + plat(titre).replace(/[^a-z0-9']+/g, ' ') + ' ';
+  if (/ (parisiens?|a paris|belgrade|assouan|rdc) /.test(t) && o.cy !== 'CD') return true;
+  const noms = o.noms || {};
+  const a = (cy) => noms[cy] && t.includes(' ' + plat(noms[cy].fr).replace(/[^a-z0-9']+/g, ' ') + ' ');
+  return !a(o.cy) && Object.keys(noms).some((cy) => cy !== o.cy && a(cy));
+}
+
 // Un article → un événement { cy, type, titre, debut, fin, url, source, theme } ou null.
 // o : { cy, source, theme, maintenant }. `entier` : le corps vient de la page.
 function evenement(a, detecter, o, entier) {
@@ -91,7 +101,7 @@ function evenement(a, detecter, o, entier) {
   if (!aVenir(d, maintenant)) d = entier ? dateDAnnonce(a.corps, pub, maintenant) : null;
   if (!d) return null;
   const tout = a.titre + ' ' + a.corps.slice(0, 600);
-  if (C.lieuEtranger(tout) || C.lieuAutrePays(tout, o.cy)) return null;
+  if (C.lieuEtranger(tout) || C.lieuAutrePays(tout, o.cy) || ailleurs(a.titre, o)) return null;
   const jour = (ms) => new Date(ms).toISOString().slice(0, 10);
   return { cy: o.cy, type, titre: a.titre.slice(0, 200), debut: jour(d.debutMs), fin: jour(d.finMs), url: a.url, source: o.source, theme: o.theme };
 }
