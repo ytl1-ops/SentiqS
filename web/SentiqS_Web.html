@@ -4077,6 +4077,16 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 .v3-pays button,.v3-fait,.v3-bloc{background:var(--sf);border:1px solid var(--bd);border-radius:12px;color:var(--t);text-align:left}
 .v3-pays button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px;min-height:44px;cursor:pointer;font-size:var(--fs-xs);font-weight:700}
 .v3-fait{display:flex;flex-direction:column;gap:4px;padding:12px;border-left:5px solid;cursor:pointer}
+.v3-poste{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.v3-kpi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 2px;background:var(--sf);border:1px solid var(--bd);border-top:3px solid var(--bd);border-radius:10px;color:var(--t2);font-size:var(--fs-micro);line-height:1.2;text-align:center;cursor:pointer}
+.v3-kpi b{font-size:var(--fs-xl);font-weight:800;color:var(--t);font-variant-numeric:tabular-nums}
+.v3-kpi.chaud{border-top-color:#B9302B}.v3-kpi.chaud b{color:#F0645E}
+.v3-actions{display:flex;gap:6px}
+.v3-actions .v3-principal{flex:1;width:auto}
+.v3-action{min-height:46px;padding:0 14px;border:1px solid var(--bd);border-radius:23px;background:var(--sf);color:var(--t);font-weight:700;font-size:var(--fs-sm);cursor:pointer}
+.v3-tag{display:inline-block;padding:0 7px;margin-right:4px;border-radius:5px;border:1px solid var(--bd);font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--t)}
+.v3 h3{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;font-size:var(--fs-sm);scroll-margin-top:70px}
+.v3 h3::after{content:"";flex:1;height:1px;background:var(--bd)}
 .v3 .v3-venir{display:flex;flex-direction:column;padding:4px 14px}.v3 h4.v3-jour{margin:12px 0 2px;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--t2)}
 .v3-rdv{padding:8px 0;border-top:1px solid var(--bd)}.v3-rdv strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.35}.v3-rdv small{display:block;margin-top:2px;font-size:var(--fs-xs);color:var(--t2)}
 .v3-fait small{color:var(--t2);font-size:var(--fs-micro)}.v3-fait strong{font-size:var(--fs-base);line-height:1.35}
@@ -17949,6 +17959,34 @@ function agendaExterne() {
   }
   return _agendaExterne;
 }
+// Moisson d'agenda (agenda/veille.json, scripts/moisson-agenda.js) : médias,
+// rubriques showbiz et routes des pays prioritaires, chaque ligne avec son lien.
+let _veille = null, _veilleEntrees = [];
+function agendaVeille() {
+  if (!_veille) {
+    _veille = fetch('agenda/veille.json', { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(j => (_veilleEntrees = (j && Array.isArray(j.evenements) ? j.evenements : []).map(veilleVersEntree).filter(Boolean)))
+      .catch(() => []);
+  }
+  return _veille;
+}
+function veilleVersEntree(e) {
+  const MOIS_ABBR = ['Jan','Fev','Mar','Avr','Mai','Jun','Jul','Aou','Sep','Oct','Nov','Dec'];
+  const debut = Date.parse(e && e.debut + 'T12:00:00Z'), fin = Date.parse(e && (e.fin || e.debut) + 'T12:00:00Z');
+  // Un fichier reste une donnée : texte sans balise, lien http(s) seulement.
+  const titre = String((e && e.titre) || '').replace(/[<>]/g, '').trim().slice(0, 200);
+  const url = String((e && e.url) || '');
+  if (!e || !PAYS_INFO[e.cy] || e.cy === 'INT' || !(debut > 0) || fin < Date.now() - 86400000 || titre.length < 8 || !/^https?:\/\/[^"'<>\s]+$/.test(url)) return null;
+  const d = new Date(debut);
+  return {
+    id: 'veille-' + e.cy + '-' + e.debut + '-' + titre.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 30),
+    day: String(d.getUTCDate()).padStart(2, '0'), month: MOIS_ABBR[d.getUTCMonth()], year: String(d.getUTCFullYear()),
+    title: titre, desc: '', status: 'planifie', type: String(e.type || 'gouvernemental').replace(/[^a-z]/g, ''), cy: e.cy,
+    impact: (e.type === 'travaux' || e.type === 'manifestation') ? 'moyen' : 'faible',
+    surl: url, src: String(e.source || '').replace(/[<>]/g, ''), reco: recoAgendaAuto(e.type), _detecteAuto: true, _agent: true, _ts: debut, _finMs: fin, _cotation: 'probable',
+  };
+}
 const AGENDA_CALENDRIER_HORIZON_J = 120;
 async function entreesCalendrierAgenda() {
   if (typeof SentiqCalendrier === 'undefined') return [];
@@ -17968,7 +18006,8 @@ async function agendaComplet() {
   const partages = (typeof agendaPartageeMisAJour === 'function') ? await agendaPartageeMisAJour() : [];
   const cal = await entreesCalendrierAgenda();
   const agent = (typeof agendaAgent === 'function') ? await agendaAgent().catch(() => []) : [];
-  const liste = agendaAJour([...AGENDA, ...detectes, ...(partages || []).filter(e => !ids.has(e.id)), ...agent, ...cal]);
+  const veille = await agendaVeille();
+  const liste = agendaAJour([...AGENDA, ...detectes, ...(partages || []).filter(e => !ids.has(e.id)), ...agent, ...veille, ...cal]);
   return typeof SentiqV3 === 'undefined' ? liste : SentiqV3.dedoublonnerAgenda(liste);
 }
 
@@ -20392,7 +20431,7 @@ function buildRecherche(query, scope, cyFilter, catFilter) {
   }
   if (inScope('agenda')) {
     const detectes = (ALL||[]).filter(a => a._estAgenda && estAgendaRecent(a)).map(a => articleVersAgenda(a));
-    [...AGENDA, ...detectes].forEach((e, idx) => {
+    [...AGENDA, ...detectes, ..._veilleEntrees].forEach((e, idx) => {
       const cy = resolveAgendaCy(e.cy);
       if (cyFilter !== 'all' && cy !== cyFilter) return;
       if (catFilter !== 'all' && e.type !== catFilter) return;
@@ -30799,6 +30838,7 @@ function getExportAgenda() {
   // lisait les statuts figés de la saisie. Il passe désormais par la même
   // mise à jour que l'écran (agendaAJour : la date fait le statut), ne garde
   // que ce qui est en cours ou à venir, et suit l'ordre de l'écran.
+  detectesExp.push(..._veilleEntrees);
   const aJour = (typeof agendaAJour === 'function') ? agendaAJour([...AGENDA, ...detectesExp]) : [...AGENDA, ...detectesExp];
   const uniques = (typeof SentiqV3 === 'undefined') ? aJour : SentiqV3.dedoublonnerAgenda(aJour);
   const triee = (typeof trierAgenda === 'function') ? trierAgenda(uniques) : uniques;
