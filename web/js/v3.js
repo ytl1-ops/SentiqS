@@ -13,12 +13,16 @@
   // ── Hors sûreté vu dans les bulletins du 25/12 ; un mot d'atteinte garde le fait.
   const HORS = /\b(arbre de noel|repas de noel|journee de compassion|quand consulter|calculs? (du rein|renaux)|formes? aux?|beneficiaires formes|10 things|voici comment|ce qu il faut savoir)\b/;
   const ATTEINTE = /\b(tue[es]?|morts?|blesse|attaque|enlev|kidnap|incendi|inondation|manifest|emeute|braquage|killed|attack)/;
+  // « À retenir » : le titre doit dire une atteinte, pas seulement un mot de sûreté.
+  const GRAVE = /\b(tue[es]?|morts?|blesse|attaque|enlev|kidnap|otage|incendi|inondation|manifest|emeute|heurts|affrontement|braquage|explosion|fusillade|embuscade|assassin|couvre.feu|disparus?|frontiere|killed|attack)/;
+  const estGrave = (titre) => GRAVE.test(sansAccents(titre));
   const horsBulletin = (titre) => { const t = sansAccents(titre); return HORS.test(t) && !ATTEINTE.test(t); };
 
   // ── Un même événement : même pays, même famille d'aléa, un même lieu, 48 h.
-  const FAMILLES = [/inondation|flood|fortes pluies/, /incendie|\bfire\b|\bblaze\b/, /effondrement|collapse|eboulement/, /naufrage|chavire|capsiz/, /accident|collision|\bcrash/];
+  const FAMILLES = [/inondation|flood|pluies/, /incendie|\bfire\b|\bblaze\b/, /effondrement|collapse|eboulement/, /naufrage|chavire|capsiz/, /accident|collision|\bcrash/];
   const PAS_UN_LIEU = new Set(('les des une dans pour avec apres selon plus deux trois cinq inondations inondation incendie accident effondrement naufrage fortes pluies morts bilan provisoire afrique drame grave nouveau violent terrible route floods flood fire killed dead heavy rains least').split(' '));
-  const lieux = (titre) => (String(titre).match(/(?<![\wÀ-ÿ])[A-ZÉÈ][a-zà-ÿ]{3,}/g) || []).map(sansAccents).filter((m) => !PAS_UN_LIEU.has(m));
+  // Six premières lettres : « Kinshassa » et « Kinshasa » sont le même lieu.
+  const lieux = (titre) => (String(titre).match(/(?<![\wÀ-ÿ])[A-ZÉÈ][a-zà-ÿ]{3,}/g) || []).map(sansAccents).filter((m) => !PAS_UN_LIEU.has(m)).map((m) => m.slice(0, 6));
   function memeEvenement(a, b, titreLu) {
     if (!a.cy || a.cy !== b.cy || Math.abs((a.pubDate || 0) - (b.pubDate || 0)) > 2 * JOUR) return false;
     const ta = titreLu(a), tb = titreLu(b);
@@ -26,7 +30,7 @@
     if (!fam || !fam.test(sansAccents(tb))) return false;
     const pays = sansAccents((typeof PAYS_INFO !== 'undefined' && PAYS_INFO[a.cy] && PAYS_INFO[a.cy].name) || '');
     const lb = new Set(lieux(tb));
-    return lieux(ta).some((l) => lb.has(l) && !pays.includes(l));
+    return lieux(ta).some((l) => lb.has(l) && !pays.split(' ').some((p) => p.startsWith(l)));
   }
   // Le représentant garde sa place dans la liste ; les autres se rangent sous lui.
   function regrouperEvenements(arts, titreLu) {
@@ -151,7 +155,7 @@
     const el = document.getElementById('v3Matinee');
     if (!el) return;
     const pays = mesPays();
-    const faits = pays.flatMap((cy) => faitsPays(cy).filter((a) => a.level !== 'mod').slice(0, 3))
+    const faits = pays.flatMap((cy) => faitsPays(cy).filter((a) => a.level !== 'mod' && estGrave(titreLuPourDoublons(a) || a.title)).slice(0, 3))
       .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0))).slice(0, 3);
     await preTraduireRapport(faits.map((a) => a.title));
     const venir = (await Promise.all(pays.map((cy) => aVenirPays(cy, 7).then((l) => l.map((e) => Object.assign({ cy }, e))))))
@@ -234,7 +238,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

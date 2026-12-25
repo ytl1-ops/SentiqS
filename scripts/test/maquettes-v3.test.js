@@ -23,6 +23,13 @@ test('même aléa au même lieu : un seul événement, sans mêler deux villes',
   assert.strictEqual(r[0]._groupe.length, 1);
 });
 
+test('pluies à « Kinshassa » et « Kinshasa » : le même événement ; « à retenir » exige une atteinte', () => {
+  const r = V.regrouperEvenements([art('RDC: 115 morts, bilan des pluies torrentielles à Kinshassa'), art('Kinshasa : 81 morts et 15 disparus après de fortes pluies')]);
+  assert.strictEqual(r.length, 1);
+  assert.ok(V.estGrave('Kaduna : 6 personnes enlevées'));
+  assert.ok(!V.estGrave('Mali : les militaires auront droit à une indemnité de départ à la retraite'));
+});
+
 test('les bilans ne s\'affichent que s\'ils divergent', () => {
   assert.strictEqual(V.bilans(['81 morts à Kinshasa', 'au moins 115 morts']), 'Bilans annoncés : de 81 à 115 morts');
   assert.strictEqual(V.bilans(['81 morts', '81 morts']), '');
