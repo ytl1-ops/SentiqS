@@ -114,3 +114,16 @@ test('carburant : la dernière annonce reste jusqu’à la suivante', () => {
   assert.strictEqual(m.CI.date, '2026-12-31');
   assert.strictEqual(V.majCarburant(m, [a('Prix du carburant ancien', 2)]).CI.date, '2026-12-31');
 });
+
+test('montants : lus dans la monnaie du pays, convertis en FCFA et en dollars', () => {
+  const m = V.extraireMontants('En décembre, le Gasoil à 725 F, le Super SP à 905 F', 'CI');
+  assert.deepStrictEqual(m.map((x) => [x.produit, x.valeur, x.code]), [['Gasoil', 725, 'XOF'], ['Super', 905, 'XOF']]);
+  const n = V.extraireMontants('Petrol price rises to N1,050 per litre', 'NG');
+  assert.deepStrictEqual(n.map((x) => [x.valeur, x.code]), [[1050, 'NGN']]);
+  assert.deepStrictEqual(V.extraireMontants('Énergie : 322,5 millions de dollars', 'CI').map((x) => [x.valeur, x.code]), [[322500000, 'USD']]);
+  assert.deepStrictEqual(V.extraireMontants('Tunisie : le litre à 2,525 dinars', 'TN').map((x) => x.valeur), [2.525]);
+  assert.deepStrictEqual(V.extraireMontants('2 morts, 56 blessés en 2026', 'CI'), []);
+  assert.deepStrictEqual(V.extraireMontants('Le naira recule : 500 nairas', 'CI'), []);
+  const c = V.convertir({ valeur: 1000, code: 'NGN' }, 'NG', { ngn: 2000, xof: 600 });
+  assert.deepStrictEqual(c, [['NGN', 1000], ['XOF', 300], ['USD', 0.5]]);
+});

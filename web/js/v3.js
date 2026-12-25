@@ -198,7 +198,7 @@
     (arts || []).forEach((a) => {
       if (!a || !a.cy || a.cy === 'INT' || !/^https?:/.test(a.url || '') || !a.pubDate || !estCarburant(a.title)) return;
       const date = new Date(a.pubDate).toISOString().slice(0, 10);
-      if (!neuf[a.cy] || date > neuf[a.cy].date) neuf[a.cy] = { titre: a.title, url: a.url, media: a.media || '', date };
+      if (!neuf[a.cy] || date > neuf[a.cy].date) neuf[a.cy] = { titre: a.title, resume: String(a.analysis || '').slice(0, 200), url: a.url, media: a.media || '', date };
     });
     return neuf;
   }
@@ -217,7 +217,83 @@
     if (e) await traduire([e.titre]);
     if (!e || !actuLisible({ title: e.titre })) return { url: '', html: '<p class="v3-vide">' + ech(L('Carburant : aucune actu connue pour ce pays.')) + '</p>' };
     return { url: e.url, html: '<a class="v3-fait" style="border-left-color:' + COULEURS.jaune[0] + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(e.url) ? e.url : '#') + '"><small>'
-      + ech(L('Carburant')) + ' · ' + jourCourt(e.date) + (e.media ? ' · ' + ech(e.media) : '') + '</small><strong>' + ech(L(e.titre)) + '</strong></a>' };
+      + ech(L('Carburant')) + ' · ' + jourCourt(e.date) + (e.media ? ' · ' + ech(e.media) : '') + '</small><strong>' + ech(L(e.titre)) + '</strong>' + (htmlMontants(e.titre, cy) || htmlMontants(e.resume, cy)) + '</a>' };
+  }
+
+  // ── Montants cités : monnaie du pays, FCFA et dollars US (YORO, 25/12/2026).
+  const MONNAIE = {};
+  ('XOF BJ BF CI GW ML NE SN TG,XAF CM CF TD CG GQ GA,DZD DZ,AOA AO,BWP BW,BIF BI,CVE CV,KMF KM,CDF CD,DJF DJ,EGP EG,ERN ER,SZL SZ,ETB ET,GMD GM,GHS GH,GNF GN,'
+    + 'KES KE,LSL LS,LRD LR,LYD LY,MGA MG,MWK MW,MRU MR,MUR MU,MAD MA,MZN MZ,NAD NA,NGN NG,RWF RW,STN ST,SCR SC,SLE SL,SOS SO,ZAR ZA,SSP SS,SDG SD,TZS TZ,TND TN,UGX UG,ZMW ZM,USD ZW')
+    .split(',').forEach((g) => { const [code, ...pays] = g.split(' '); pays.forEach((cy) => { MONNAIE[cy] = code; }); });
+  const NOMS_MONNAIE = { XOF: 'FCFA', XAF: 'FCFA', NGN: 'nairas', GHS: 'cedis', KES: 'shillings', TZS: 'shillings', UGX: 'shillings', ZAR: 'rands', DZD: 'dinars', TND: 'dinars', MAD: 'dirhams', ETB: 'birrs', USD: '$ US' };
+  // Le mot lu dans le titre n'est converti que s'il désigne la monnaie du pays (ou FCFA, ou dollar).
+  const MOTS_MONNAIE = [
+    [/^(f ?cfa|francs? cfa)$/i, () => 'XOF'], [/^(us ?\$|usd|\$( us)?|dollars?)$/i, () => 'USD'],
+    [/^(f|francs?)$/i, (m) => (['XOF', 'XAF', 'GNF', 'CDF', 'RWF', 'BIF', 'DJF', 'KMF'].includes(m) ? m : '')],
+    [/^(nairas?|₦|n)$/i, (m) => (m === 'NGN' ? m : '')], [/^(cedis?|gh[₵¢])$/i, (m) => (m === 'GHS' ? m : '')],
+    [/^(shillings?|k?sh|tsh|ugx)$/i, (m) => (['KES', 'TZS', 'UGX', 'SOS'].includes(m) ? m : '')], [/^(rands?|r)$/i, (m) => (['ZAR', 'NAD', 'LSL'].includes(m) ? m : '')],
+    [/^dinars?$/i, (m) => (['DZD', 'TND', 'LYD'].includes(m) ? m : '')], [/^dirhams?$/i, (m) => (m === 'MAD' ? m : '')], [/^birrs?$/i, (m) => (m === 'ETB' ? m : '')],
+  ];
+  const NB = '(\\d{1,3}(?:[ \\u00a0\\u202f.,]\\d{3})+(?:[.,]\\d{1,2})?|\\d+(?:[.,]\\d+)?)';
+  const MULT = '(?:\\s*(milliards?|billion|bn|millions?))?';
+  const MOTS = 'f ?cfa|francs? cfa|francs?|f|nairas?|cedis?|shillings?|rands?|dinars?|dirhams?|birrs?|us ?\\$|usd|\\$(?: us)?|dollars?';
+  const APRES = new RegExp(NB + MULT + '\\s*(?:de |d[\'’] ?)?(' + MOTS + ')(?![a-zà-ÿ])', 'gi');
+  const AVANT = new RegExp('(?<![a-zà-ÿ0-9])(us\\$|usd|\\$|₦|gh[₵¢]|ksh|tsh|ugx|r(?=\\d)|n(?=\\d))\\s?' + NB + MULT, 'gi');
+  const PRODUIT = /gasoil|gazole|diesel|super|sans plomb|essence|petrol|kerosene|p[ée]trole lampant|butane/gi;
+  function nombre(t, code) {
+    let s = t.replace(/[\s\u00a0\u202f]/g, '');
+    if (/^\d{1,3}([.,]\d{3})+([.,]\d{1,2})?$/.test(s) && !(['TND', 'LYD'].includes(code) && /^\d[.,]\d{3}$/.test(s))) s = s.replace(/[.,](?=\d{3}(\D|$))/g, '');
+    return Number(s.replace(',', '.'));
+  }
+  function extraireMontants(texte, cy) {
+    const local = MONNAIE[cy], t = String(texte || ''), lus = [];
+    const lire = (chiffres, mult, mot, i) => {
+      const regle = MOTS_MONNAIE.find(([re]) => re.test(mot));
+      const code = regle ? regle[1](local) : '';
+      if (!code) return;
+      const f = /^(milliard|billion|bn)/i.test(mult || '') ? 1e9 : /^million/i.test(mult || '') ? 1e6 : 1;
+      const produit = (t.slice(Math.max(0, i - 40), i).match(PRODUIT) || []).pop() || '';
+      const valeur = nombre(chiffres, code) * f;
+      if (valeur > 0) lus.push({ i, produit: produit && produit[0].toUpperCase() + produit.slice(1).toLowerCase(), valeur, code });
+    };
+    for (const m of t.matchAll(APRES)) lire(m[1], m[2], m[3], m.index);
+    for (const m of t.matchAll(AVANT)) lire(m[2], m[3], m[1], m.index);
+    const vus = new Set();
+    return lus.sort((a, b) => a.i - b.i).filter((x) => { const c = x.code + x.valeur + x.produit; if (vus.has(c)) return false; vus.add(c); return true; }).slice(0, 3);
+  }
+  // taux : unités pour 1 dollar, clés en minuscules (format de la source).
+  function convertir(m, cy, taux) {
+    const local = MONNAIE[cy];
+    const parDollar = (code) => (code === 'USD' ? 1 : taux && taux[(code === 'XAF' ? 'xof' : code.toLowerCase())]);
+    const dollars = parDollar(m.code) ? m.valeur / parDollar(m.code) : null;
+    const sortie = [[m.code, m.valeur]];
+    if (dollars != null) {
+      for (const c of [local, 'XOF', 'USD']) {
+        if (!c || !parDollar(c) || sortie.some(([d]) => (NOMS_MONNAIE[d] || d) === (NOMS_MONNAIE[c] || c))) continue;
+        sortie.push([c, dollars * parDollar(c)]);
+      }
+      sortie.sort((a, b) => [local, 'XOF', 'USD'].indexOf(a[0]) - [local, 'XOF', 'USD'].indexOf(b[0]));
+    }
+    return sortie;
+  }
+  function ecrireMontant(v, code) {
+    const f = (x, d) => x.toLocaleString(LANG === 'en' ? 'en-GB' : 'fr-FR', { maximumFractionDigits: d });
+    const n = v >= 1e9 ? f(v / 1e9, 1) + (LANG === 'en' ? ' billion' : ' milliards') : v >= 1e6 ? f(v / 1e6, 1) + ' millions' : f(v, v >= 100 ? 0 : 2);
+    return n + ' ' + (NOMS_MONNAIE[code] || code);
+  }
+  let taux = null, tauxDate = '', tauxLu = 0;
+  async function lireTaux() {
+    if (taux && Date.now() - tauxLu < 6 * 3600000) return;
+    try {
+      // Taux quotidiens du domaine public (CC0), servis par jsDelivr.
+      const r = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', { signal: AbortSignal.timeout(6000) });
+      const d = r.ok ? await r.json() : null;
+      if (d && d.usd && d.usd.xof) { taux = d.usd; tauxDate = d.date; tauxLu = Date.now(); }
+    } catch (_) { /* sans taux : le montant d'origine seul */ }
+  }
+  function htmlMontants(texte, cy) {
+    return extraireMontants(texte, cy).map((m) => '<span class="v3-montants">' + (m.produit ? ech(L(m.produit)) + ' : ' : '')
+      + ech(convertir(m, cy, taux).map(([c, v], i) => (i ? '≈ ' : '') + ecrireMontant(v, c)).join(' · ')) + '</span>').join('');
   }
 
   // « Sans exception » (YORO, 25/12/2026) : tout ce qui peut toucher la sûreté du
@@ -252,7 +328,7 @@
   const titreEcran = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
   const carteFait = (x) => '<a class="v3-fait" style="border-left-color:' + (x.a.level === 'crit' ? COULEURS.rouge[0] : x.a.level === 'high' ? COULEURS.orange[0] : 'var(--b)')
     + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(x.pays ? x.pays + ' · ' : '') + ech(L(x.theme))
-    + (x.a.pubDate ? ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) : '') + (nomMedia(x.a) ? ' · ' + ech(nomMedia(x.a)) : '') + '</small><strong>' + ech(titreEcran(x.a)) + '</strong></a>';
+    + (x.a.pubDate ? ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) : '') + (nomMedia(x.a) ? ' · ' + ech(nomMedia(x.a)) : '') + '</small><strong>' + ech(titreEcran(x.a)) + '</strong>' + htmlMontants(x.a.title, x.a.cy) + '</a>';
   async function htmlProches() {
     const tete = '<h3>Autour de moi</h3>';
     if (!lieu) return tete + '<p class="v3-vide">' + ech(L('Touchez « Afficher ma ville » pour voir les actus autour de vous.')) + '</p>';
@@ -328,6 +404,7 @@
   }
   async function dessinerMatinee(el) {
     const moi = ++tirage;
+    await lireTaux();
     const moment = periode(new Date().getHours());
     periodeDessinee = moment.cle;
     const tard = moment.cle === 'soir' || moment.cle === 'nuit';
@@ -360,6 +437,7 @@
       + '<h3>À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
         : '<p class="v3-vide">Aucun fait publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
       + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</li>'), 5, (h) => '<ul class="v3-bloc">' + h + '</ul>') : '')
+      + (taux ? '<p class="v3-vide">' + ech(L('Conversions au taux indicatif du')) + ' ' + jourCourt(tauxDate) + '</p>' : '')
       + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
     if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
     depliees.forEach((k) => { const d = el.querySelector('details.v3-plus[data-k="' + k + '"]'); if (d) d.open = true; });
@@ -439,7 +517,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
