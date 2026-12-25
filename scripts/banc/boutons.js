@@ -50,6 +50,8 @@ const CIBLES = 'button,a[href],[onclick],[role=button],[data-filtre],summary,sel
   console.log('actus', await charger());
   const bilan = { vues: {} };
   const ouvrir = async (v) => {
+    const asst = await p.evaluate(() => { const a = document.getElementById('assistant'); if (a && a.classList.contains('on')) { fermerAssistant(true); return true; } return false; });
+    if (asst) console.log('assistant ouvert avant', v);
     await p.evaluate((v) => {
       // ferme tout ce qu'un bouton précédent a ouvert
       document.querySelectorAll('.modal.on,.mo.on,.overlay.on,.on.drawer,#v3Crise,.share-menu,.env-menu,[role=dialog]').forEach((e) => { if (e.id === 'v3Crise') e.remove(); else { e.classList.remove('on', 'open'); e.style.display = 'none'; } });
