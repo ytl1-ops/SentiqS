@@ -31,6 +31,7 @@ jobs:
           node -e "const c=require(process.argv[1]).articles;const [a,b]=[process.argv[2],process.argv[3]].map(p=>require(p).regrouperEvenements(c).map(x=>x.id+'/'+(x._groupe||[]).map(y=>y.id).join(',')).join(';'));console.log('regroupement', a===b?'identique':'DIFFERENT', c.length)" "$RUNNER_TEMP/cache.json" /tmp/avant/web/js/v3.js "$PWD/web/js/v3.js" > /tmp/vitesse/regroupement.txt || true
           (cd /tmp/avant && node scripts/minifier-web.js)
           cp -r . /tmp/apres && (cd /tmp/apres && node scripts/minifier-web.js)
+          grep -o '#v3Matinee:empty{[^}]*}\|body:has(#authOverlay:not(.hidden)) main{[^}]*}' /tmp/apres/web/SentiqS_Web.html >> /tmp/vitesse/regroupement.txt || echo 'règles absentes' >> /tmp/vitesse/regroupement.txt
           node scripts/banc-vitesse.js /tmp/avant/web avant "$RUNNER_TEMP/cache.json" /tmp/vitesse 8751 || true
           node scripts/banc-vitesse.js /tmp/apres/web apres "$RUNNER_TEMP/cache.json" /tmp/vitesse 8752 || true
       - name: Déposer

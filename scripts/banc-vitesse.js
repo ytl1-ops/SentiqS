@@ -12,7 +12,7 @@ const OBS = () => {
   const nom = (n) => !n ? '?' : (n.nodeType === 3 ? n.parentElement : n);
   const d = (n) => { n = nom(n); return n && n.tagName ? n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (n.classList.length ? '.' + [...n.classList].slice(0, 2).join('.') : '') : '?'; };
   new PerformanceObserver((l) => l.getEntries().forEach((e) => { __m.lcp = e.startTime; __m.lcpEl = d(e.element) + ' ' + Math.round(e.size); })).observe({ type: 'largest-contentful-paint', buffered: true });
-  new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (e.hadRecentInput) return; __m.cls += e.value; __m.dec.push(Math.round(e.startTime) + 'ms ' + e.value.toFixed(3) + ' ' + (e.sources || []).slice(0, 4).map((s) => d(s.node) + ' y' + Math.round(s.previousRect.y) + '>' + Math.round(s.currentRect.y) + ' h' + Math.round(s.previousRect.height) + '>' + Math.round(s.currentRect.height)).join(' , ')); })).observe({ type: 'layout-shift', buffered: true });
+  new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (e.hadRecentInput) return; __m.cls += e.value; __m.dec.push(Math.round(e.startTime) + 'ms ' + e.value.toFixed(3) + ' [' + [...((document.getElementById('dashContent') || {}).children || [])].map((c) => d(c) + ':' + Math.round(c.getBoundingClientRect().y) + '/' + Math.round(c.getBoundingClientRect().height) + (c.childElementCount ? '' : ' vide')).join(' ') + '] ' + (e.sources || []).slice(0, 4).map((s) => d(s.node) + ' y' + Math.round(s.previousRect.y) + '>' + Math.round(s.currentRect.y) + ' h' + Math.round(s.previousRect.height) + '>' + Math.round(s.currentRect.height)).join(' , ')); })).observe({ type: 'layout-shift', buffered: true });
   new PerformanceObserver((l) => l.getEntries().forEach((e) => __m.longs.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ type: 'longtask', buffered: true });
 };
 function resumerProfil(p) {
@@ -46,7 +46,7 @@ function resumerProfil(p) {
         await page.waitForTimeout(6000);
         await page.evaluate(() => { try { doCollect = async () => {}; lireCollectePartagee = async () => null; lireTetePartagee = async () => null; } catch (_) {} __m.longs = []; });
         await cdp.send('Profiler.start');
-        o.appliquer = await page.evaluate((arts) => { const t = performance.now(); try { rehydrateArticles(arts); } catch (_) {} _appliquerArticlesPartages(arts); return Math.round(performance.now() - t); }, ARTS);
+        o.appliquer = await page.evaluate((arts) => { const sig = signatureCode(); arts.forEach((x) => { x._rv = sig; }); const t = performance.now(); try { rehydrateArticles(arts); } catch (_) {} _appliquerArticlesPartages(arts); return Math.round(performance.now() - t); }, ARTS);
         await page.waitForTimeout(8000);
         for (const v of ['flux', 'agenda', 'dashboard']) {
           o[v] = await page.evaluate(async (vue) => { const t = performance.now(); await switchView(vue, document.querySelector('[data-view=' + vue + ']')); await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))); return Math.round(performance.now() - t); }, v);
