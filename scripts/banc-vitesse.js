@@ -23,7 +23,8 @@ function resumerProfil(p) {
 (async () => {
   await new Promise((ok) => http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') u = '/index.html'; const f = path.join(RACINE, u); if (!f.startsWith(RACINE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream', 'content-encoding': 'gzip', 'cache-control': 'max-age=300' }); r.end(zlib.gzipSync(fs.readFileSync(f))); }).listen(+PORT, ok));
   const base = 'http://localhost:' + PORT + '/SentiqS_Web.html';
-  const jeton = fs.readFileSync(RACINE + '/SentiqS_Web.html', 'utf8').match(/COLLECTOR_TOKEN *= *'([^']+)'/);
+  const jeton = fs.readFileSync(RACINE + '/SentiqS_Web.html', 'utf8').match(/COLLECTOR_TOKEN\s*=\s*["'`]([^"'`]+)["'`]/);
+  if (!jeton) throw new Error('COLLECTOR_TOKEN introuvable dans ' + RACINE);
   const nav = await chromium.launch({ args: ['--no-sandbox'] });
   for (const scen of ['visite', 'connecte']) {
     const res = [];
