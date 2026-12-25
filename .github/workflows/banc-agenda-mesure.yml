@@ -1,23 +1,24 @@
-name: Banc — moisson 54 pays
+name: Banc — écrans de chaque module
 on:
   push:
     branches: [claude/banc-agenda]
 permissions:
   contents: write
 jobs:
-  moisson:
+  modules:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Moisson
+      - name: Écrans
         run: |
           mkdir -p /tmp/m
-          COUVERTURE=/tmp/m/couverture.json node scripts/moisson-agenda.js 2>&1 | tee /tmp/m/journal.txt || true
-          cp web/agenda/veille.json /tmp/m/ || true
+          npm install --prefix "$RUNNER_TEMP/o" --no-save --no-package-lock playwright@1
+          "$RUNNER_TEMP/o/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/o/node_modules" node scripts/banc/modules.js 2>&1 | tee /tmp/m/journal.txt || true
           cd /tmp/m && git init -q && git add -A
-          git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "moisson54"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/vitesse-resultats
+          git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "modules"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/rendu-modules
