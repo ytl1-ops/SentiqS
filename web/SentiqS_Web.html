@@ -10765,7 +10765,8 @@ const EVENT_PLANIFIE_KW = {
                   // pour qu'un député cité au corps n'en fasse pas un événement.
                   'ouverture de la session', 'clôture de la session', 'session ordinaire',
                   'session extraordinaire', 'session parlementaire', 'session budgétaire',
-                  'rentrée parlementaire', 'opening of parliament', 'state opening of parliament',
+                  'rentrée parlementaire', "rentrée de l'assemblée", 'rentrée solennelle', 'rentrée judiciaire',
+                  'conseil économique, social', 'cesec', 'opening of parliament', 'state opening of parliament',
                   'parliament session', 'parliamentary session'],
   // Election/scrutin/referendum : fenetre a haut risque securitaire
   // (mobilisation, tensions, parfois violences) pour un module Agenda a
@@ -10809,7 +10810,8 @@ const EVENT_PLANIFIE_KW = {
                   'travaux de voirie', 'travaux de construction', 'grands travaux', 'chantier de',
                   'lancement des travaux', 'démarrage des travaux', 'début des travaux',
                   'fermeture de route', 'fermeture de pont', 'route barrée', 'axe fermé', 'voie fermée',
-                  'route fermée', 'pont fermé', 'déviation de circulation', 'chantier routier',
+                  'route fermée', 'pont fermé', 'déviation de circulation', 'chantier routier', 'circulation perturbée', 'circulation interrompue',
+                  'circulation coupée', 'chantier bloquant', 'travaux bloquant',
                   'construction du pont', 'réhabilitation de la route', 'réfection de la route',
                   'fermeture temporaire de la route', "fermeture de l'aéroport", 'aéroport fermé',
                   'fermeture de la frontière', 'frontière fermée', 'élargissement de la route',
@@ -19818,8 +19820,7 @@ async function remplirVeilleMoment() {
   // cours (commencé avant aujourd'hui, pas fini) ne prend que les places
   // restantes, à la date du jour (18/12/2026 : quatre festivals en cours
   // cachaient le concert de Meiway du lendemain).
-  // 25/12/2026 (revue des modules) : même tri que « À venir » de Ma matinée.
-  const aVenir = (liste || []).filter(e => e && e.status !== 'acheve' && (typeof SentiqV3 === 'undefined' || SentiqV3.aVenirUtile(e)))
+  const aVenir = (liste || []).filter(e => e && e.status !== 'acheve')
     .map(e => { const t0 = _agendaTs(e), t1 = Math.max(t0, Number(e._finMs) || t0); return { e, ts: Math.max(t0, debut), fin: t1, enCours: t0 < debut }; })
     .filter(x => x.fin >= debut && x.ts <= fin)
     .sort((a, b) => (a.enCours - b.enCours) || (a.ts - b.ts)).slice(0, 6)
@@ -20578,7 +20579,7 @@ async function renderAgenda() {
   // (règle de YORO, 19/12/2026) : l'écran, le partage et l'abonnement Google
   // Agenda montraient « Texte en anglais — traduction indisponible pour le
   // moment » à la place du titre (son agenda du 21/12/2026).
-  filt = filt.filter(e => e._calendrier || actuLisible({ title: e.title })).filter(agendaUtileSurete);
+  filt = filt.filter(e => e._calendrier || actuLisible({ title: e.title }));
   _agendaAffiche = { liste: filt, zone: libelleZone };
 
   if (agendaVueCalendrier) {
@@ -30757,12 +30758,8 @@ function agendaSansDoublonFlux(agenda, arts) {
 // (impact moyen ou haut). Les élections, sommets, réunions politiques,
 // manifestations, grèves, travaux et rassemblements religieux restent, comme
 // tout l'agenda saisi à la main. L'écran Agenda n'est pas touché.
-const AGENDA_TYPES_HORS_SURETE = new Set(['concert', 'festival', 'foire', 'colloque', 'seminaire', 'sportif', 'ceremonie']);
-function agendaUtileSurete(e) {
-  if (!e || (!e._detecteAuto && !e._agent)) return true;
-  if (!AGENDA_TYPES_HORS_SURETE.has(e.type)) return true;
-  return e.impact === 'moyen' || e.impact === 'haut';
-}
+// Tous les événements planifiés sont gardés, loisirs compris (YORO,
+// 25/12/2026 : « tout spectacle doit être inséré »).
 function getExportAgenda() {
   // Fusionne l'agenda cure manuellement avec les evenements detectes
   // automatiquement dans les flux (colloque, seminaire, travaux...) — sans
@@ -30779,7 +30776,7 @@ function getExportAgenda() {
   // que ce qui est en cours ou à venir, et suit l'ordre de l'écran.
   const aJour = (typeof agendaAJour === 'function') ? agendaAJour([...AGENDA, ...detectesExp]) : [...AGENDA, ...detectesExp];
   const triee = (typeof trierAgenda === 'function') ? trierAgenda(aJour) : aJour;
-  return triee.filter(e => e && e.status !== 'acheve').filter(agendaUtileSurete).filter(e => {
+  return triee.filter(e => e && e.status !== 'acheve').filter(e => {
     // 12/12/2026 : le Rapport complet en anglais imprimait 35 fois « French
     // text — not translated, see the source » en guise de titre d'agenda.
     // Dans un document, un événement dont le titre n'est pas lisible dans la

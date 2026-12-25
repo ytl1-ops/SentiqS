@@ -77,20 +77,13 @@
       .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0)));
     return trierFaits(notables, cy, outilsPage(cy));
   }
-  // Annonces tirées de l'actu sans enjeu de sûreté (25/12/2026, demande de YORO).
-  // Le calendrier (fêtes, jours fériés, grands rassemblements) reste entier.
-  const TYPES_LOISIRS = ['concert', 'festival', 'foire', 'colloque', 'seminaire', 'sportif', 'ceremonie'];
-  const MOTS_LOISIRS = /concert|festival|championnat|tournoi|\bmatch\b|judo|foot(ball)?\b|\bgala\b|spectacle|arbre de no[eë]l|c[eé]l[eè]bre la naissance/i;
-  function aVenirUtile(e) {
-    return !!e && (!!e._calendrier || e.impact === 'haut' || e.impact === 'moyen' || (!TYPES_LOISIRS.includes(e.type) && !MOTS_LOISIRS.test(e.title || '')));
-  }
   async function aVenirPays(cy, jours) {
     let liste = [];
     try { liste = await agendaComplet(); } catch (_) { return []; }
     const debut = new Date(); debut.setHours(0, 0, 0, 0);
     const fin = debut.getTime() + (jours || 7) * JOUR;
     const vus = new Set();
-    const proches = liste.filter((e) => aVenirUtile(e) && e.status !== 'acheve' && ((e._pays && e._pays.includes(cy)) || agendaMatchesCy(e, cy)))
+    const proches = liste.filter((e) => e && e.status !== 'acheve' && ((e._pays && e._pays.includes(cy)) || agendaMatchesCy(e, cy)))
       .map((e) => ({ ts: _agendaTs(e), titre: e.title }))
       .filter((e) => e.ts >= debut.getTime() && e.ts <= fin)
       .sort((a, b) => a.ts - b.ts);
@@ -416,7 +409,8 @@
     const lus = faits.filter((x) => actuLisible(x.a));
     // Le soir et la nuit, ce qui arrive commence demain.
     const aujourdhui = new Date().toISOString().slice(0, 10);
-    const venir = fusionnerVenir((await Promise.all(pays.map((cy) => aVenirPays(cy, 7).catch(() => []).then((l) => l.map((e) => Object.assign({ cy }, e)))))).flat())
+    const paysVenir = PAYS_INFO[lieuPays] && !pays.includes(lieuPays) ? pays.concat(lieuPays) : pays;
+    const venir = fusionnerVenir((await Promise.all(paysVenir.map((cy) => aVenirPays(cy, 30).catch(() => []).then((l) => l.map((e) => Object.assign({ cy }, e)))))).flat())
       .filter((e) => !tard || e.date > aujourdhui);
     const proches = await htmlProches().catch((e) => { console.error(e); return ''; });
     const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
@@ -517,7 +511,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
