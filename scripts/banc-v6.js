@@ -24,6 +24,13 @@ const dire = (...a) => { console.log(...a); journal.push(a.join(' ')); };
   await page.waitForTimeout(3000);
   await Promise.race([page.evaluate(async () => { await detectProxy(); await doCollect(); }).catch((e) => dire('collecte : ' + e.message.split('\n')[0])), page.waitForTimeout(4 * 60000)]);
   await page.waitForTimeout(30000);
+  // Une collecte d'atelier peut revenir presque vide : deux reprises au plus.
+  for (let k = 0; k < 2 && await page.evaluate(() => ALL.length < 250); k++) {
+    dire('collecte reprise, actus : ' + await page.evaluate(() => ALL.length));
+    await page.waitForTimeout(60000);
+    await Promise.race([page.evaluate(async () => { localStorage.removeItem('sentinel_src_health'); SRC_HEALTH = {}; await doCollect(); }).catch((e) => dire('collecte : ' + e.message.split('\n')[0])), page.waitForTimeout(4 * 60000)]);
+    await page.waitForTimeout(30000);
+  }
   dire(await page.evaluate(() => {
     const pays = ['CI', 'SN', 'ML', 'BF', 'NG', 'CM', 'KE', 'ZA'];
     return 'actus ' + ALL.length + ' ; ' + pays.map((c) => { const a = ALL.filter((x) => x.cy === c && (x.pubDate || 0) > Date.now() - 7 * 86400000); const t = a.map((x) => SentiqV3.themeProche(x.title)).filter(Boolean); return c + ' ' + a.length + ' actus, ' + t.length + ' pratiques, ' + t.filter((x) => x === 'Carburant').length + ' carburant'; }).join(' | ');
