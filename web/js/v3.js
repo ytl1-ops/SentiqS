@@ -209,15 +209,22 @@
     const tete = '<h3>Autour de moi</h3>';
     if (!lieu) return tete + '<p class="v3-vide">' + ech(L('Touchez « Afficher ma ville » pour voir les actus autour de vous.')) + '</p>';
     if (!PAYS_INFO[lieuPays]) return tete + '<p class="v3-vide">' + ech(L("Hors d'Afrique : pas d'actus locales ici.")) + '</p>';
-    const arts = actusModules(ALL).filter((a) => a.cy === lieuPays && a.cat !== 'sport' && a.cat !== 'culture' && !horsBulletin(a.title));
+    // Sept jours : le prix du carburant ou une coupure annoncée ne changent pas toutes les heures.
+    const arts = ALL.filter((a) => a.cy === lieuPays && !a._estAgenda && (a.pubDate || 0) > Date.now() - 7 * JOUR
+      && a.cat !== 'sport' && a.cat !== 'culture' && !horsBulletin(a.title));
     const uniques = regrouperEvenements(arts, (a) => titreLuPourDoublons(a) || a.title);
     const liste = trierProches(uniques, lieu.split(', '));
+    if (liste.length < 4) {
+      const deja = new Set(liste.map((x) => x.a));
+      uniques.filter((a) => !deja.has(a)).sort((a, b) => (b.pubDate || 0) - (a.pubDate || 0))
+        .slice(0, 4 - liste.length).forEach((a) => liste.push({ a, theme: 'Actualité' }));
+    }
     await preTraduireRapport(liste.map((x) => x.a.title));
     const lisibles = liste.filter((x) => actuLisible(x.a));
     const titre = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
     const age = typeof _majDonneesTs !== 'undefined' && _majDonneesTs ? _majDonneesTs : 0;
     return tete + '<div class="v3-date">' + ech(PAYS_INFO[lieuPays].name) + (age ? ' · <span id="v3Age">' + ech(texteAge(age)) + '</span>' : '') + '</div>'
-      + lisibles.map((x) => '<a class="v3-fait" style="border-left-color:var(--b)" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(L(x.theme)) + '</small><strong>' + ech(titre(x.a)) + '</strong></a>').join('')
+      + lisibles.map((x) => '<a class="v3-fait" style="border-left-color:var(--b)" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(L(x.theme)) + ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) + '</small><strong>' + ech(titre(x.a)) + '</strong></a>').join('')
       + (lisibles.some((x) => x.theme === 'Carburant') ? '' : '<p class="v3-vide">' + ech(L('Carburant : aucune actu publiée en ce moment.')) + '</p>');
   }
   const texteAge = (ts) => {
@@ -271,6 +278,14 @@
   async function remplirMatinee() {
     const el = document.getElementById('v3Matinee');
     if (!el) return;
+    try {
+      await dessinerMatinee(el);
+    } catch (e) {
+      console.error('[Ma matinée]', e);
+      el.innerHTML = '<p class="v3-vide">' + ech(L('Ce bloc n\'a pas pu s\'afficher.')) + '</p><button type="button" class="v3-principal" onclick="SentiqV3.remplirMatinee()">' + ech(L('Réessayer')) + '</button>';
+    }
+  }
+  async function dessinerMatinee(el) {
     const moi = ++tirage;
     const moment = periode(new Date().getHours());
     periodeDessinee = moment.cle;
@@ -278,12 +293,12 @@
     const pays = mesPays();
     const faits = pays.flatMap((cy) => faitsPays(cy).filter((a) => a.level !== 'mod' && estGrave(titreLuPourDoublons(a) || a.title)).slice(0, 3))
       .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0))).slice(0, 3);
-    await preTraduireRapport(faits.map((a) => a.title));
+    await preTraduireRapport(faits.map((a) => a.title)).catch(() => {});
     // Le soir et la nuit, ce qui arrive commence demain.
     const aujourdhui = new Date().toISOString().slice(0, 10);
-    const venir = fusionnerVenir((await Promise.all(pays.map((cy) => aVenirPays(cy, 7).then((l) => l.map((e) => Object.assign({ cy }, e)))))).flat())
+    const venir = fusionnerVenir((await Promise.all(pays.map((cy) => aVenirPays(cy, 7).catch(() => []).then((l) => l.map((e) => Object.assign({ cy }, e)))))).flat())
       .filter((e) => !tard || e.date > aujourdhui).slice(0, 3);
-    const proches = await htmlProches();
+    const proches = await htmlProches().catch((e) => { console.error(e); return ''; });
     const titre = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
     const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));

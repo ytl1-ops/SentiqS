@@ -1,0 +1,24 @@
+name: Surveillance du site
+# Toutes les 3 h : ouvre le site en ligne. En cas de panne le passage est rouge
+# et GitHub prévient par e-mail. Gratuit, aucun secret.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  surveillance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Navigateur
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/outils" playwright@1
+          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Contrôle du site
+        run: NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/surveillance.js

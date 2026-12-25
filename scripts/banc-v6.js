@@ -26,7 +26,7 @@ const dire = (...a) => { console.log(...a); journal.push(a.join(' ')); };
   await page.waitForTimeout(30000);
   dire(await page.evaluate(() => {
     const pays = ['CI', 'SN', 'ML', 'BF', 'NG', 'CM', 'KE', 'ZA'];
-    return 'actus ' + ALL.length + ' ; ' + pays.map((c) => { const a = actusModules(ALL).filter((x) => x.cy === c); const t = a.map((x) => SentiqV3.themeProche(x.title)).filter(Boolean); return c + ' ' + a.length + ' actus, ' + t.length + ' pratiques, ' + t.filter((x) => x === 'Carburant').length + ' carburant'; }).join(' | ');
+    return 'actus ' + ALL.length + ' ; ' + pays.map((c) => { const a = ALL.filter((x) => x.cy === c && (x.pubDate || 0) > Date.now() - 7 * 86400000); const t = a.map((x) => SentiqV3.themeProche(x.title)).filter(Boolean); return c + ' ' + a.length + ' actus, ' + t.length + ' pratiques, ' + t.filter((x) => x === 'Carburant').length + ' carburant'; }).join(' | ');
   }));
   await page.evaluate(() => { preTraduireRapport = async () => {}; document.querySelectorAll('[id*="Overlay"],[id*="opup"]').forEach((e) => { e.style.display = 'none'; }); switchView('dashboard', document.querySelector('[data-view=dashboard]')); });
   await page.waitForSelector('#v3Matinee h2', { timeout: 60000 });

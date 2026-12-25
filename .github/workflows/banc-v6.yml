@@ -20,6 +20,8 @@ jobs:
           "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
       - name: Captures
         run: NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/banc-v6.js
+      - name: La surveillance passe sur le site en ligne
+        run: NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/surveillance.js
       - name: Déposer les captures
         if: always()
         run: |

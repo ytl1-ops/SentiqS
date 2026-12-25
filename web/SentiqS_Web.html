@@ -9258,8 +9258,19 @@ function _gererErreurGlobale() {
   _agentAuditeurDebloquerBoutons();
   if (erreurRepetee(Date.now())) afficherBandeauErreur();
 }
+// Écran resté vide après une erreur au démarrage (25/12/2026) : une seule
+// relance par visite, jamais hors ligne.
+function relancerSiEcranVide() {
+  try {
+    const z = document.getElementById('dashContent');
+    if (!navigator.onLine || !z || z.children.length || sessionStorage.getItem('sentiqs_relance')) return;
+    sessionStorage.setItem('sentiqs_relance', '1');
+    location.reload();
+  } catch (_) { /* stockage refusé : pas de relance, donc pas de boucle */ }
+}
 window.addEventListener('error', (e) => {
   console.error('SentiqS — Erreur non interceptée :', e.error || e.message);
+  if (e.error && performance.now() < 30000) setTimeout(relancerSiEcranVide, 10000);
   _gererErreurGlobale();
 });
 window.addEventListener('unhandledrejection', (e) => {
