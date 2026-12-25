@@ -26,6 +26,7 @@ const DEDIEES = [
   ['CI', 'AIP Culture', 'showbiz', 'https://www.aip.ci/category/culture/feed/'],
   ['CI', 'AIP Société', 'presse', 'https://www.aip.ci/category/societe/feed/'],
   ['CI', 'Fraternité Matin Culture', 'showbiz', 'https://www.fratmat.info/category/culture/feed/'],
+  ['CI', 'Économie Ivoirienne, agenda', 'presse', 'https://www.economie-ivoirienne.ci/agenda'],
 ];
 // Les annonces datent souvent de plusieurs semaines : les pages suivantes d'un
 // flux (WordPress) sont lues aussi, jusqu'à 45 jours en arrière.

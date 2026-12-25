@@ -31,13 +31,16 @@ const decoder = (t) => String(t)
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(Math.min(parseInt(n, 16), 0x10ffff)))
   .replace(/&([a-z]+);/gi, (m, n) => (n in ENTITES ? ENTITES[n] : m));
 const texte = (t) => decoder(decoder(String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/<script[\s\S]*?<\/script>|<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+// « Abidjan.net - 25 décembre 2026 … » : la date de parution collée au titre ne
+// doit pas passer pour la date de l'événement.
+const sansDatage = (t) => t.replace(/^abidjan\.net\s*-\s*\d{1,2}(er)?\s+\S+\s+\d{4}\s+/i, '');
 const champ = (bloc, noms) => { for (const n of noms) { const m = bloc.match(new RegExp('<' + n + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + n + '>', 'i')); if (m && m[1].trim()) return m[1]; } return ''; };
 
 // Flux RSS ou Atom → [{ titre, url, corps, pub }]
 function lireFlux(xml) {
   return (String(xml).match(/<(item|entry)[\s>][\s\S]*?<\/\1>/g) || []).map((b) => {
     const lien = texte(champ(b, ['link'])) || (b.match(/<link[^>]+href="([^"]+)"/) || [])[1] || '';
-    return { titre: texte(champ(b, ['title'])), url: decoder(lien), corps: texte(champ(b, ['content:encoded', 'content']) || champ(b, ['description', 'summary'])).slice(0, 2500), pub: Date.parse(texte(champ(b, ['pubDate', 'published', 'dc:date', 'updated']))) || 0 };
+    return { titre: sansDatage(texte(champ(b, ['title']))), url: decoder(lien), corps: texte(champ(b, ['content:encoded', 'content']) || champ(b, ['description', 'summary'])).slice(0, 2500), pub: Date.parse(texte(champ(b, ['pubDate', 'published', 'dc:date', 'updated']))) || 0 };
   }).filter((x) => x.titre.length > 12 && /^https?:\/\//.test(x.url));
 }
 
@@ -48,7 +51,7 @@ function liensPage(html, base) {
   for (const m of String(html).matchAll(/<a\s[^>]*href="([^"#]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     let u;
     try { u = new URL(decoder(m[1]), base); } catch (_) { continue; }
-    const titre = texte(m[2]);
+    const titre = sansDatage(texte(m[2]));
     if (!u.hostname.endsWith(racine) || titre.length < 35 || u.pathname.length < 15) continue;
     if (!vus.has(u.href)) vus.set(u.href, { titre: titre.slice(0, 200), url: u.href, corps: '', pub: 0 });
   }
@@ -64,6 +67,8 @@ function lireArticle(html) {
 const plat = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'");
 const ANNONCE_RE = /\b(prevue?s?|aura lieu|auront lieu|se tiendra|se tiendront|se deroulera|a compter|a partir du|rendez-vous|programmee?s? (le|du|pour)|sera ferme|seront fermee?s|fermeture|deviation|will (be )?(held|take place|run|close)|scheduled|slated|set for|takes place|kicks off)\b/;
 const ROUTE_RE = /\b(ferme\w*|fermeture|deviation|deviee?s?|circulation|chantier|travaux|voie|road|traffic|closure|diversion)\b/;
+// Bilans et textes budgétaires : ce ne sont pas des événements.
+const BRUIT_RE = /^(synthese|compte[- ]rendu|revue de presse)\b|\b(code (general )?des impots|loi de finances|abordabilite)\b/;
 const aVenir = (d, maintenant) => !!d && d.finMs >= Math.floor(maintenant / J) * J && d.debutMs <= maintenant + HORIZON_J * J;
 
 // La date d'une phrase d'annonce de l'article entier (jamais d'une phrase au passé).
@@ -91,7 +96,7 @@ function ailleurs(titre, o) {
 function evenement(a, detecter, o, entier) {
   const maintenant = o.maintenant || Date.now();
   const pub = a.pub || maintenant;
-  if (pub < maintenant - 60 * J) return null;
+  if (pub < maintenant - 60 * J || BRUIT_RE.test(plat(a.titre))) return null;
   let type = detecter(a.titre, a.corps.slice(0, 400));
   if (!type && o.theme === 'route' && ROUTE_RE.test(plat(a.titre))) type = 'travaux';
   if (!type) return null;
