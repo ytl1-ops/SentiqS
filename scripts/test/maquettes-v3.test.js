@@ -80,3 +80,24 @@ test('une fête commune à plusieurs pays tient sur une ligne', () => {
   ]);
   assert.deepStrictEqual(r.map((e) => [e.titre, e.cys]), [['Noël', ['CI', 'GH']], ['Saint-Sylvestre', ['GN']]]);
 });
+
+test('le bloc suit l’heure', () => {
+  assert.deepStrictEqual([5, 9, 14, 20, 23, 2].map((h) => V.periode(h).titre),
+    ['Mon début de journée', 'Ma matinée', 'Mon après-midi', 'Ma soirée', 'Ma nuit', 'Ma nuit']);
+});
+
+test('autour de moi : thèmes pratiques, la localité et le carburant d’abord', () => {
+  assert.strictEqual(V.themeProche('Carburant : le prix du gasoil baisse à la pompe'), 'Carburant');
+  assert.strictEqual(V.themeProche('Coupures de courant à Cocody ce soir'), 'Électricité et eau');
+  assert.strictEqual(V.themeProche('Trafic de drogue : deux suspects arrêtés'), '');
+  assert.strictEqual(V.themeProche('L’écrivain remporte le prix Ivoire'), '');
+  const r = V.trierProches([
+    art('Grève des transporteurs à Bouaké', { level: 'mod', pubDate: 3 }),
+    art('Le prix du carburant reste inchangé', { level: 'mod', pubDate: 2 }),
+    art('Cocody : la circulation fermée sur le boulevard', { level: 'mod', pubDate: 1 }),
+    art('Un colloque sur la paix', { level: 'mod', pubDate: 4 }),
+  ], ['Cocody', 'Abidjan']);
+  assert.strictEqual(r[0].a.title.slice(0, 6), 'Cocody');
+  assert.strictEqual(r[1].theme, 'Carburant');
+  assert.strictEqual(r.length, 3);
+});

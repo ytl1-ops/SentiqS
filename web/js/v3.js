@@ -169,8 +169,64 @@
     try { localStorage.setItem(CLE_PAYS, JSON.stringify(v)); } catch (_) { /* choix non mémorisé */ }
     remplirMatinee();
   }
+  // ── Le bloc suit l'heure de l'appareil (25/12/2026, demande de YORO).
+  function periode(h) {
+    if (h >= 4 && h < 8) return { cle: 'reveil', titre: 'Mon début de journée' };
+    if (h >= 8 && h < 12) return { cle: 'matin', titre: 'Ma matinée' };
+    if (h >= 12 && h < 18) return { cle: 'apresMidi', titre: 'Mon après-midi' };
+    if (h >= 18 && h < 22) return { cle: 'soir', titre: 'Ma soirée' };
+    return { cle: 'nuit', titre: 'Ma nuit' };
+  }
+
+  // ── Autour de moi : les actus pratiques du pays où l'on se trouve.
+  const THEMES_PROCHES = [
+    ['Carburant', /carburants?|\bessence a\b|prix de l'essence|\bgasoil\b|\bgazole\b|super sans plomb|prix a la pompe|\bfuel\b|\bpetrol\b|gasoline|diesel/],
+    ['Électricité et eau', /coupures? (de courant|d'electricite|d'eau)|delestages?|electricite|penurie d'eau|eau potable|sodeci|power (cut|outage)|blackout|water (shortage|supply)|electricity/],
+    ['Transport', /circulation|embouteillage|trafic routier|transports?\b|transporteurs?|\btaxis?\b|gbaka|route (fermee|coupee|barree)|pont (ferme|coupe)|aeroport|vols? annules?|road closed|road traffic|flights? cancel/],
+    ['Grève et manifestation', /\bgreves?\b|debrayage|manifestations?|marche de protestation|\bstrikes? (by|over|at)\b|protests?/],
+    ['Prix', /prix (du|de la|de l'|des)|vie chere|cout de la vie|inflation|penurie|hausse des prix|price of|fuel price|food prices|cost of living/],
+    ['Santé', /epidemie|cholera|dengue|\bmpox\b|vaccination|outbreak|epidemic/],
+    ['Météo', /fortes pluies|pluies diluviennes|inondations?|\borages?\b|alerte meteo|\bflood(s|ing)?\b|heavy rain|\bstorm\b/],
+  ];
+  const simple = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, "'");
+  const themeProche = (titre) => { const t = simple(titre); const r = THEMES_PROCHES.find(([, re]) => re.test(t)); return r ? r[0] : ''; };
+  // Les actus qui citent la localité d'abord, puis le carburant, puis le plus récent ;
+  // deux par thème au plus, six en tout.
+  function trierProches(arts, noms) {
+    const lieux = (noms || []).map(simple).filter((n) => n.length > 3);
+    const par = {};
+    return arts.map((a) => {
+      const t = simple(a.title);
+      const ici = lieux.some((n) => t.includes(n));
+      const theme = themeProche(a.title) || (a.level === 'crit' || a.level === 'high' ? 'Sécurité' : '') || (ici ? 'Sur place' : '');
+      return { a, theme, ici };
+    }).filter((x) => x.theme)
+      .sort((x, y) => (y.ici - x.ici) || ((y.theme === 'Carburant') - (x.theme === 'Carburant')) || ((y.a.pubDate || 0) - (x.a.pubDate || 0)))
+      .filter((x) => (par[x.theme] = (par[x.theme] || 0) + 1) <= 2)
+      .slice(0, 6);
+  }
+  async function htmlProches() {
+    const tete = '<h3>Autour de moi</h3>';
+    if (!lieu) return tete + '<p class="v3-vide">' + ech(L('Touchez « Afficher ma ville » pour voir les actus autour de vous.')) + '</p>';
+    if (!PAYS_INFO[lieuPays]) return tete + '<p class="v3-vide">' + ech(L("Hors d'Afrique : pas d'actus locales ici.")) + '</p>';
+    const arts = actusModules(ALL).filter((a) => a.cy === lieuPays && a.cat !== 'sport' && a.cat !== 'culture' && !horsBulletin(a.title));
+    const uniques = regrouperEvenements(arts, (a) => titreLuPourDoublons(a) || a.title);
+    const liste = trierProches(uniques, lieu.split(', '));
+    await preTraduireRapport(liste.map((x) => x.a.title));
+    const lisibles = liste.filter((x) => actuLisible(x.a));
+    const titre = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
+    const age = typeof _majDonneesTs !== 'undefined' && _majDonneesTs ? _majDonneesTs : 0;
+    return tete + '<div class="v3-date">' + ech(PAYS_INFO[lieuPays].name) + (age ? ' · <span id="v3Age">' + ech(texteAge(age)) + '</span>' : '') + '</div>'
+      + lisibles.map((x) => '<a class="v3-fait" style="border-left-color:var(--b)" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(L(x.theme)) + '</small><strong>' + ech(titre(x.a)) + '</strong></a>').join('')
+      + (lisibles.some((x) => x.theme === 'Carburant') ? '' : '<p class="v3-vide">' + ech(L('Carburant : aucune actu publiée en ce moment.')) + '</p>');
+  }
+  const texteAge = (ts) => {
+    const min = Math.max(0, Math.round((Date.now() - ts) / 60000));
+    return (LANG === 'en' ? 'updated ' + (min < 60 ? min + ' min' : Math.round(min / 60) + ' h') + ' ago' : 'actualisé il y a ' + (min < 60 ? min + ' min' : Math.round(min / 60) + ' h'));
+  };
+
   // ── Heure et lieu : la position n'est lue qu'à la demande de l'utilisateur.
-  let lieu = '', lieuEtat = '', autoFait = false, horloge = null, tirage = 0;
+  let lieu = '', lieuPays = '', lieuEtat = '', autoFait = false, horloge = null, tirage = 0, periodeDessinee = '', lieuLu = 0;
   const CLE_LIEU = 'sentiqs_ville_ok';
   const heureLocale = () => new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date());
   const nomLieu = (d) => [d && d.locality, d && d.city].filter((x, i, t) => x && t.indexOf(x) === i).join(', ');
@@ -191,13 +247,17 @@
       // Deux décimales (environ 1 km) : assez pour la localité, rien de plus fin ne sort de l'appareil.
       const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + p.coords.latitude.toFixed(2)
         + '&longitude=' + p.coords.longitude.toFixed(2) + '&localityLanguage=' + (LANG === 'en' ? 'en' : 'fr'));
-      lieu = r.ok ? nomLieu(await r.json()) : '';
+      const d = r.ok ? await r.json() : null;
+      lieu = d ? nomLieu(d) : '';
+      lieuPays = (d && d.countryCode) || '';
+      lieuLu = Date.now();
       lieuEtat = lieu ? '' : 'echec';
       if (lieu) try { localStorage.setItem(CLE_LIEU, '1'); } catch (_) { /* redemandé la prochaine fois */ }
     } catch (e) {
       lieuEtat = e && e.code === 1 ? 'refus' : 'echec';
     }
     dessinerLieu();
+    if (lieu) await remplirMatinee();
   }
   // Déjà accordé lors d'une visite précédente : la ville revient sans rien redemander.
   async function localiserSiAccorde() {
@@ -212,11 +272,18 @@
     const el = document.getElementById('v3Matinee');
     if (!el) return;
     const moi = ++tirage;
+    const moment = periode(new Date().getHours());
+    periodeDessinee = moment.cle;
+    const tard = moment.cle === 'soir' || moment.cle === 'nuit';
     const pays = mesPays();
     const faits = pays.flatMap((cy) => faitsPays(cy).filter((a) => a.level !== 'mod' && estGrave(titreLuPourDoublons(a) || a.title)).slice(0, 3))
       .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0))).slice(0, 3);
     await preTraduireRapport(faits.map((a) => a.title));
-    const venir = fusionnerVenir((await Promise.all(pays.map((cy) => aVenirPays(cy, 7).then((l) => l.map((e) => Object.assign({ cy }, e)))))).flat()).slice(0, 3);
+    // Le soir et la nuit, ce qui arrive commence demain.
+    const aujourdhui = new Date().toISOString().slice(0, 10);
+    const venir = fusionnerVenir((await Promise.all(pays.map((cy) => aVenirPays(cy, 7).then((l) => l.map((e) => Object.assign({ cy }, e)))))).flat())
+      .filter((e) => !tard || e.date > aujourdhui).slice(0, 3);
+    const proches = await htmlProches();
     const titre = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
     const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));
@@ -228,15 +295,26 @@
     // La liste reste ouverte, au même endroit, pendant qu'on coche plusieurs pays.
     const liste = el.querySelector('.v3-choix');
     const ouverte = !!(liste && liste.open), defile = ouverte ? liste.lastElementChild.scrollTop : 0;
-    el.innerHTML = '<h2 class="v3-titre">Ma matinée</h2><div class="v3-date"><span>' + ech(date) + '</span> · <span id="v3Heure">' + heureLocale() + '</span><span id="v3Lieu">' + htmlLieu() + '</span></div>'
+    el.innerHTML = '<h2 class="v3-titre">' + ech(L(moment.titre)) + '</h2><div class="v3-date"><span>' + ech(date) + '</span> · <span id="v3Heure">' + heureLocale() + '</span><span id="v3Lieu">' + htmlLieu() + '</span></div>'
       + '<div class="v3-pays">' + niveaux.map((n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>').join('') + '</div>'
       + '<details class="v3-choix"' + (ouverte ? ' open' : '') + '><summary>Choisir mes pays (10 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
+      + proches
       + '<h3>À retenir</h3>' + (faits.length ? faits.map((a) => '<button type="button" class="v3-fait" style="border-left-color:' + COULEURS[calcAlertScore(a.cy).key][0] + '" onclick="ouvrirVuePays(\'' + a.cy + '\')"><small>' + ech(PAYS_INFO[a.cy].name) + '</small><strong>' + ech(titre(a)) + '</strong></button>').join('')
         : '<p class="v3-vide">Aucun fait grave publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
-      + (venir.length ? '<h3>À venir</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</li>').join('') + '</ul>' : '')
+      + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</li>').join('') + '</ul>' : '')
       + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
     if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
-    if (!horloge) horloge = setInterval(() => { const h = document.getElementById('v3Heure'); if (h) h.textContent = heureLocale(); }, 30000);
+    // Toutes les 30 s : l'heure et l'âge des données ; nouveau bloc quand le moment
+    // de la journée change ; position relue toutes les 10 min si elle est accordée.
+    if (!horloge) horloge = setInterval(() => {
+      if (document.hidden) return;
+      const h = document.getElementById('v3Heure');
+      if (h) h.textContent = heureLocale();
+      const age = document.getElementById('v3Age');
+      if (age && typeof _majDonneesTs !== 'undefined' && _majDonneesTs) age.textContent = texteAge(_majDonneesTs);
+      if (lieu && Date.now() - lieuLu > 600000) localiser();
+      else if (periode(new Date().getHours()).cle !== periodeDessinee) remplirMatinee();
+    }, 30000);
     localiserSiAccorde();
   }
 
@@ -302,7 +380,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { periode, themeProche, trierProches, fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
