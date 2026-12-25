@@ -14,7 +14,7 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 
     if (!fs.existsSync(f) || !fs.statSync(f).isFile()) return r.fulfill({ status: 404, body: '' });
     r.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
   });
-  await p.addInitScript(() => localStorage.setItem('sentinel_theme_choix', 'light'), localStorage.setItem('sentiqs_mes_pays', JSON.stringify(['BF', 'CI', 'GH', 'GN', 'LR', 'NE'])));
+  await p.addInitScript(() => { localStorage.setItem('sentinel_theme_choix', 'light'); localStorage.setItem('sentiqs_mes_pays', JSON.stringify(['BF', 'CI', 'GH', 'GN', 'LR', 'NE'])); });
   await p.goto('http://app.local/SentiqS_Web.html');
   await p.waitForTimeout(4000);
   await p.getByText('Passer').click({ timeout: 3000 }).catch(() => {});
