@@ -19805,7 +19805,8 @@ async function remplirVeilleMoment() {
   // cours (commencé avant aujourd'hui, pas fini) ne prend que les places
   // restantes, à la date du jour (18/12/2026 : quatre festivals en cours
   // cachaient le concert de Meiway du lendemain).
-  const aVenir = (liste || []).filter(e => e && e.status !== 'acheve')
+  // 25/12/2026 (revue des modules) : même tri que « À venir » de Ma matinée.
+  const aVenir = (liste || []).filter(e => e && e.status !== 'acheve' && (typeof SentiqV3 === 'undefined' || SentiqV3.aVenirUtile(e)))
     .map(e => { const t0 = _agendaTs(e), t1 = Math.max(t0, Number(e._finMs) || t0); return { e, ts: Math.max(t0, debut), fin: t1, enCours: t0 < debut }; })
     .filter(x => x.fin >= debut && x.ts <= fin)
     .sort((a, b) => (a.enCours - b.enCours) || (a.ts - b.ts)).slice(0, 6)
