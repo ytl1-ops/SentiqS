@@ -44,7 +44,7 @@
     c.niveaux.forEach((n) => p.push(['niveau', n.pays + ' : ' + n.niveau, '', n]));
     p.push(['rubrique', m.faits]);
     if (!c.faits.length) p.push(['petit', m.rien]);
-    c.faits.forEach((f) => p.push(['fort', f.titre], ['petit', [f.pays, f.niveau, f.date ? jour(f.date) : '', f.media].filter(Boolean).join(' · '), f.url]));
+    c.faits.forEach((f, i) => p.push(['fort', (i + 1) + '. ' + f.titre], ['petit', [f.pays, f.niveau, f.date ? jour(f.date) : '', f.media].filter(Boolean).join(' · '), f.url]));
     if (c.venir.length) { p.push(['rubrique', m.venir]); c.venir.forEach((e) => p.push(['corps', jour(e.date) + '  ' + e.titre + ' (' + e.pays + ')'])); }
     return p;
   }
