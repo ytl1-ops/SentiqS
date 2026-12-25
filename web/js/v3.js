@@ -90,7 +90,7 @@
     const debut = new Date(); debut.setHours(0, 0, 0, 0);
     const fin = debut.getTime() + (jours || 7) * JOUR;
     const vus = new Set();
-    const proches = liste.filter((e) => aVenirUtile(e) && e.status !== 'acheve' && agendaMatchesCy(e, cy))
+    const proches = liste.filter((e) => aVenirUtile(e) && e.status !== 'acheve' && ((e._pays && e._pays.includes(cy)) || agendaMatchesCy(e, cy)))
       .map((e) => ({ ts: _agendaTs(e), titre: e.title }))
       .filter((e) => e.ts >= debut.getTime() && e.ts <= fin)
       .sort((a, b) => a.ts - b.ts);
@@ -98,6 +98,16 @@
     return proches.map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre) }))
       .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)/i.test(e.titre)) return false; vus.add(c); return true; })
       .slice(0, 4);
+  }
+  // La même date et le même titre chez plusieurs pays : une seule ligne.
+  function fusionnerVenir(liste) {
+    const par = new Map();
+    liste.forEach((e) => {
+      const c = e.date + e.titre;
+      if (!par.has(c)) par.set(c, { date: e.date, titre: e.titre, cys: [] });
+      if (!par.get(c).cys.includes(e.cy)) par.get(c).cys.push(e.cy);
+    });
+    return [...par.values()].sort((a, b) => a.date.localeCompare(b.date));
   }
   const court = (t) => (t.length > 90 ? t.slice(0, 87).replace(/\s+\S*$/, '') + '…' : t);
   const jourCourt = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
@@ -206,8 +216,7 @@
     const faits = pays.flatMap((cy) => faitsPays(cy).filter((a) => a.level !== 'mod' && estGrave(titreLuPourDoublons(a) || a.title)).slice(0, 3))
       .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0))).slice(0, 3);
     await preTraduireRapport(faits.map((a) => a.title));
-    const venir = (await Promise.all(pays.map((cy) => aVenirPays(cy, 7).then((l) => l.map((e) => Object.assign({ cy }, e))))))
-      .flat().sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+    const venir = fusionnerVenir((await Promise.all(pays.map((cy) => aVenirPays(cy, 7).then((l) => l.map((e) => Object.assign({ cy }, e)))))).flat()).slice(0, 3);
     const titre = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
     const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));
@@ -224,7 +233,7 @@
       + '<details class="v3-choix"' + (ouverte ? ' open' : '') + '><summary>Choisir mes pays (10 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
       + '<h3>À retenir</h3>' + (faits.length ? faits.map((a) => '<button type="button" class="v3-fait" style="border-left-color:' + COULEURS[calcAlertScore(a.cy).key][0] + '" onclick="ouvrirVuePays(\'' + a.cy + '\')"><small>' + ech(PAYS_INFO[a.cy].name) + '</small><strong>' + ech(titre(a)) + '</strong></button>').join('')
         : '<p class="v3-vide">Aucun fait grave publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
-      + (venir.length ? '<h3>À venir</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(PAYS_INFO[e.cy].name) + '</li>').join('') + '</ul>' : '')
+      + (venir.length ? '<h3>À venir</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</li>').join('') + '</ul>' : '')
       + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
     if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
     if (!horloge) horloge = setInterval(() => { const h = document.getElementById('v3Heure'); if (h) h.textContent = heureLocale(); }, 30000);
@@ -293,7 +302,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

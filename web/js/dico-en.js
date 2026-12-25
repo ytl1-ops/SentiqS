@@ -34,6 +34,7 @@
     "Ma matinée": "My morning",
     "Choisir mes pays (10 au plus)": "Choose my countries (10 max)",
     "Afficher ma ville": "Show my city",
+    "de mes pays": "of my countries",
     "Ville introuvable, réessayer": "City not found, try again",
     "Localisation non autorisée": "Location not allowed",
     "À retenir": "To remember",

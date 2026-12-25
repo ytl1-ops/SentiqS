@@ -71,3 +71,12 @@ test('lieu : localité puis ville, sans répétition', () => {
   assert.strictEqual(V.nomLieu({ locality: 'Bouaké', city: 'Bouaké' }), 'Bouaké');
   assert.strictEqual(V.nomLieu({}), '');
 });
+
+test('une fête commune à plusieurs pays tient sur une ligne', () => {
+  const r = V.fusionnerVenir([
+    { date: '2026-12-31', titre: 'Saint-Sylvestre', cy: 'GN' },
+    { date: '2026-12-25', titre: 'Noël', cy: 'CI' },
+    { date: '2026-12-25', titre: 'Noël', cy: 'GH' },
+  ]);
+  assert.deepStrictEqual(r.map((e) => [e.titre, e.cys]), [['Noël', ['CI', 'GH']], ['Saint-Sylvestre', ['GN']]]);
+});
