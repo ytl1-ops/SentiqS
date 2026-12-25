@@ -65,6 +65,17 @@ const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charse
   await page.waitForSelector('#shareMenuGlobal[data-actid=equipe]');
   await page.screenshot({ path: path.join(OUT, 'menu-en.png') });
   dire('MENU EN\n' + await page.locator('#shareMenuGlobal').innerText());
+  await page.locator('#shareMenuGlobal .share-fmt', { hasText: /^Image$/ }).click();
+  const m = await page.evaluate(() => __envois.length);
+  await page.evaluate(() => { navigator.canShare = () => true; });
+  await page.locator('#shareMenuGlobal .share-mi', { hasText: 'Other apps' }).click();
+  await page.waitForFunction((k) => __envois.length > k, m, { timeout: 30000 }).catch(() => dire('RIEN IMAGE EN'));
+  const img = await page.evaluate(() => __envois[__envois.length - 1]);
+  if (img && img.b64) fs.writeFileSync(path.join(OUT, 'image-en.png'), Buffer.from(img.b64, 'base64'));
+  await page.evaluate(() => __envois.pop());
+  await en.scrollIntoViewIfNeeded(); await en.click();
+  await page.waitForSelector('#shareMenuGlobal[data-actid=equipe]');
+  dire('ACCUEIL EN français restant : ' + await page.evaluate(() => (document.getElementById('v3Matinee').innerText.match(/.*(translation unavailable|Tout voir|de mes pays|JAUNE|ROUGE).*/g) || []).slice(0, 8).join(' | ')));
   const n = await page.evaluate(() => __envois.length);
   await page.locator('#shareMenuGlobal .share-mi', { hasText: 'Copy' }).click();
   await page.waitForFunction((k) => __envois.length > k, n, { timeout: 30000 }).catch(() => dire('RIEN EN'));
