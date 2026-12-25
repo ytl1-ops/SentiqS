@@ -1,0 +1,32 @@
+name: Banc rendez-vous (temporaire)
+# « Demain et après » avant / après. Lecture seule, rien de publié en ligne.
+on:
+  push:
+    branches: [claude/vitesse]
+permissions:
+  contents: write
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Outils
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/outils" playwright@1
+          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Cache partagé réel
+        run: node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Captures
+        run: |
+          mkdir -p /tmp/rdv
+          git fetch -q --depth=1 origin main && git worktree add -q /tmp/avant origin/main
+          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/banc-rdv.js "$RUNNER_TEMP/cache.json" /tmp/rdv || true
+          cd /tmp/rdv && git init -q && git add -A
+          git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "rendez-vous"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/vitesse-resultats

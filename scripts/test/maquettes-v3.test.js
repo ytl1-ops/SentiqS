@@ -125,3 +125,23 @@ test('le regroupement lit chaque titre une seule fois', () => {
   V.regrouperEvenements(Array.from({ length: 200 }, (_, i) => art('Inondations à Uvira : ' + i + ' morts')), (a) => { lus++; return a.title; });
   assert.strictEqual(lus, 200);
 });
+
+// Capture du 25/12/2026 : le concert de Himra à Ebimpé figurait deux fois sous « Demain et après ».
+test('un même rendez-vous annoncé par deux articles n’est listé qu’une fois', () => {
+  const rdv = (title, type) => ({ title, type: type || 'concert', cy: 'CI', _ts: Date.UTC(2026, 11, 26) });
+  const r = V.dedoublonnerAgenda([
+    rdv('Concert d’Ebimpé : Téné Birahima Ouattara reçoit Himra et l’appelle à être un exemple'),
+    rdv('Concert de Himra à Ebimpé : Une seule catégorie de billets encore disponible à huit jours'),
+    rdv('Côte d’Ivoire-AIP/ Bondoukou : l’artiste Lamté la Merveille annonce un concert live'),
+    rdv('Concert de DJ Arafat à Abidjan'),
+    rdv('Concert de Josey à Abidjan'),
+  ]);
+  assert.strictEqual(r.length, 4);
+  assert.strictEqual(r[0].title.slice(0, 26), 'Concert de Himra à Ebimpé ');
+});
+
+test('titre court : sans la rubrique, coupé après une accroche qui dit l’essentiel', () => {
+  assert.strictEqual(V.titreCourt('Concert de Himra à Ebimpé : Une seule catégorie de billets'), 'Concert de Himra à Ebimpé');
+  assert.strictEqual(V.titreCourt('Côte d’Ivoire-AIP/ Bondoukou : l’artiste Lamté annonce un concert'), 'Bondoukou : l’artiste Lamté annonce un concert');
+  assert.strictEqual(V.titreCourt('Culture : Davido et Niska au Mother Africa Festival'), 'Davido et Niska au Mother Africa Festival');
+});

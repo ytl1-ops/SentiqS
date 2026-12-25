@@ -275,3 +275,10 @@ test('une attaque à Sydney relayée par un média ghanéen ne compte pas pour l
   // Un fait ghanéen qui cite l'Australie en passant reste au Ghana.
   assert.strictEqual(ou('Ghanaian student killed in Sydney, family demands justice in Accra', '', 'GH').cy, 'GH');
 });
+
+// Capture du 25/12/2026 : un accident à Labé (Guinée) sortait « Mali », nom d'une préfecture guinéenne.
+test('« Mali » dans un article guinéen sur Labé n’est pas le pays', () => {
+  const corps = 'Deux accidents se sont produits sur la route Labé-Mali, dans la commune rurale de Tountouroun.';
+  assert.strictEqual(detectPaysFromText('Drame à Labé : 4 morts sur la route de Tountouroun', corps, 'GN'), 'GN');
+  assert.strictEqual(detectPaysFromText('Le Mali ferme sa frontière', 'La préfecture de Labé suit la situation.', 'GN'), 'ML');
+});

@@ -111,7 +111,38 @@
     return [...par.values()].sort((a, b) => a.date.localeCompare(b.date));
   }
   const court = (t) => (t.length > 90 ? t.slice(0, 87).replace(/\s+\S*$/, '') + '…' : t);
+  // Titre d'un rendez-vous : sans la rubrique du média, et coupé aux deux-points
+  // quand l'accroche dit déjà l'essentiel (quatre mots au moins).
+  const RUBRIQUE = /^(c[oô]te d.ivoire(-aip)?|culture|soci[ée]t[ée]|musique|guin[ée]e[^:/]{0,12}|s[ée]n[ée]gal|mali|burkina( faso)?)\s*[:/]\s*/i;
+  function titreCourt(titre) {
+    const brut = String(titre || '').replace(RUBRIQUE, ''), t = brut.charAt(0).toUpperCase() + brut.slice(1);
+    const tete = t.split(/\s+:\s+/)[0];
+    return tete.split(/\s+/).length >= 4 ? tete : t;
+  }
+  // Un rendez-vous, une ligne. Même jour, même pays, et soit le même titre à
+  // peu de chose près, soit (spectacles, sport, cérémonies) au moins deux noms
+  // propres en commun : « Himra » et « Ebimpé ».
+  const LOISIRS = ['concert', 'festival', 'foire', 'sportif', 'ceremonie'];
+  const BANALS = new Set('concert festival spectacle culture cote ivoire edition grand grande journee noel soiree salon foire'.split(' '));
+  const noms = (t) => new Set(lieux(String(t || '').replace(RUBRIQUE, '')).filter((m) => !BANALS.has(m) && ![...BANALS].some((b) => b.slice(0, 6) === m)));
+  function dedoublonnerAgenda(liste) {
+    const vus = new Map(), sortie = [];
+    (liste || []).forEach((e) => {
+      if (!e || e._calendrier || e._horsAgenda) { sortie.push(e); return; }
+      const cle = Math.floor((typeof _agendaTs === 'function' ? _agendaTs(e) : e._ts) / JOUR) + '|' + e.cy;
+      const groupe = vus.get(cle) || vus.set(cle, []).get(cle);
+      const n = noms(e.title);
+      const i = groupe.findIndex((g) => (typeof articlesSontDoublons === 'function' && articlesSontDoublons({ title: g.e.title }, { title: e.title }))
+        || (LOISIRS.includes(e.type) && e.type === g.e.type && [...n].filter((m) => g.n.has(m)).length >= 2));
+      if (i < 0) { groupe.push({ e, n, place: sortie.length }); sortie.push(e); return; }
+      // Des deux titres, on garde celui qui se raccourcit le mieux.
+      const g = groupe[i];
+      if (titreCourt(g.e.title) === g.e.title && titreCourt(e.title) !== e.title) { sortie[g.place] = e; g.e = e; g.n = n; }
+    });
+    return sortie;
+  }
   const jourCourt = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+  const jourLong = (iso) => new Intl.DateTimeFormat(typeof LANG !== 'undefined' && LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
   const pastille = (cle) => '<span class="v3-niv" style="background:' + COULEURS[cle][0] + ';color:' + COULEURS[cle][1] + '">' + ech(L(NIV[cle].label)) + '</span>';
 
   // ── Carte des 54 pays : disposition schématique, une case par pays.
@@ -439,7 +470,8 @@
       + proches
       + '<h3>À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
         : '<p class="v3-vide">Aucun fait publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
-      + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</li>'), 5, (h) => '<ul class="v3-bloc">' + h + '</ul>') : '')
+      + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e, k) => (k && venir[k - 1].date === e.date ? '' : '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>')
+        + '<div class="v3-rdv"><strong>' + ech(titreCourt(e.titre)) + '</strong><small>' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</small></div>'), 5, (h) => '<div class="v3-bloc v3-venir">' + h + '</div>') : '')
       + (taux ? '<p class="v3-vide">' + ech(L('Conversions au taux indicatif du')) + ' ' + jourCourt(tauxDate) + '</p>' : '')
       + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
     if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
@@ -520,7 +552,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
