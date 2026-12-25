@@ -1,0 +1,42 @@
+name: Banc audit (temporaire)
+# Contre-audit : lecture seule (cache Firestore, site en ligne). Rien n'est publié.
+on:
+  push:
+    branches: [claude/audit-2512]
+permissions:
+  contents: write
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Navigateur
+        run: |
+          npm install playwright@1 --no-save --no-package-lock
+          npx playwright install --with-deps chromium
+      - name: Cache partagé réel
+        run: node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Mesures
+        run: |
+          mkdir -p /tmp/audit
+          for f in integrite-cdn accessibilite-interface pages-hors-appli conseils-voyageurs sources; do
+            echo "== $f"; timeout 400 node scripts/verifier-$f.js 2>&1 | tail -25; echo "sortie ${PIPESTATUS[0]}"
+          done > /tmp/audit/verifs.txt
+          node scripts/banc-tri.js "$RUNNER_TEMP/cache.json" 2>&1 | head -80 > /tmp/audit/tri.txt || true
+          node scripts/banc-audit.js "$RUNNER_TEMP/cache.json" /tmp/audit || true
+          base=https://sentiqs-235ce.web.app
+          { curl -sI $base/SentiqS_Web.html; for p in / /robots.txt /sitemap.xml /llms.txt /.well-known/security.txt; do echo "== $p $(curl -s -o /tmp/p -w '%{http_code} %{size_download} %{redirect_url}' $base$p)"; head -c 400 /tmp/p; echo; done; echo "== poids"; curl -s -H 'Accept-Encoding: br' -o /dev/null -w '%{size_download}\n' $base/SentiqS_Web.html; } > /tmp/audit/entetes.txt
+          npx -y lighthouse@12 $base/SentiqS_Web.html --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/lh.json || true
+          node -e "const r=require('/tmp/lh.json');for(const[k,c]of Object.entries(r.categories))console.log(k,Math.round(c.score*100));const ids=Object.values(r.categories).flatMap(c=>c.auditRefs.map(a=>a.id));for(const i of new Set(ids)){const a=r.audits[i];if(a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=='informative'&&a.scoreDisplayMode!=='manual')console.log('-',i,':',a.title,a.displayValue||'',(a.details&&a.details.items||[]).slice(0,3).map(x=>(x.node&&x.node.snippet)||x.url||'').join(' | ').slice(0,300))}" > /tmp/audit/lighthouse.txt || echo "lighthouse indisponible" > /tmp/audit/lighthouse.txt
+      - name: Déposer
+        if: always()
+        run: |
+          cd /tmp/audit && git init -q && git add -A
+          git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "audit"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/audit-2512-resultats
