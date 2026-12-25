@@ -9747,8 +9747,15 @@ function _decodeEntitesHTML(str) {
 // _corrigerTextesArticlesEnPlace(articles) : applique _decodeEntitesHTML au
 // titre et a l'analyse de chaque article, en place, et renvoie le nombre de
 // champs corriges.
+// Titres tout en MAJUSCULES remis en phrase normale (noyau.js) ; les noms des
+// pays et de leurs capitales gardent leur majuscule.
+function _titresEnPhrase(articles) {
+  if (typeof casserMajuscules !== 'function') return 0;
+  const graines = typeof PAYS_INFO === 'object' ? Object.values(PAYS_INFO).map(p => 'à ' + p.name + ', à ' + (p.capital || '')).join('. ') : '';
+  return casserMajuscules(articles, graines);
+}
 function _corrigerTextesArticlesEnPlace(articles) {
-  let corrections = 0;
+  let corrections = _titresEnPhrase(articles);
   (articles || []).forEach(a => {
     if (!a) return;
     const t2 = _decodeEntitesHTML(a.title);
@@ -11890,6 +11897,7 @@ function computeConfidence(a, allArts) {
 // rapport — et l'un des deux disparaissait alors du flux.
 
 function dedupliquerArticles(arts) {
+  if (typeof _titresEnPhrase === 'function') _titresEnPhrase(arts);
   const RANG_GRAVITE_DEDUP = { crit: 0, high: 1, mod: 2, ok: 3 };
   // doublonParTrace(a, b) : quand un article a déjà replié une republication
   // de sa propre source, le titre replié compte encore pour reconnaître le même
@@ -18288,6 +18296,7 @@ async function chargerActusAgent() {
   if (_actusAgent.length && typeof ALL !== 'undefined' && ALL.length) {
     const avant = ALL.length;
     ALL = fusionnerActusAgent(ALL, _actusAgent);
+    _titresEnPhrase(ALL);
     if (ALL.length > avant) { try { rehydraterParLots(ALL); } catch (_) {} synchroniserTousLesModules(); }
   }
 }
@@ -22993,7 +23002,7 @@ async function init() {
       if(saved.length){
         const fresh=saved.filter(a=>estRecentReel(a));
         if(fresh.length){
-          ALL=fresh; ALL.forEach(a=>{a.time=fmtAge(a.pubDate||0);});
+          ALL=fresh; _titresEnPhrase(ALL); ALL.forEach(a=>{a.time=fmtAge(a.pubDate||0);});
           if (typeof rehydraterParLots === 'function') rehydraterParLots(ALL);
           // Repare les articles caches depuis une session precedente, avant meme
           // le premier rendu (evite d'afficher brievement des entites HTML non
@@ -23372,6 +23381,7 @@ function _afficherArticlesProvisoires(articles, texteEtat) {
   const recents = (articles || []).filter(a => estRecentReel(a));
   if (!recents.length || ALL.length >= recents.length) return false;
   ALL = recents;
+  _titresEnPhrase(ALL);
   ALL.forEach(a => { a.time = fmtAge(a.pubDate || 0); });
   if (typeof rehydraterParLots === 'function') rehydraterParLots(ALL);
   synchroniserTousLesModules();
@@ -23682,6 +23692,7 @@ function synchroniserTousLesModules() {
 function _appliquerArticlesPartages(articles) {
   ALL = articles.filter(a => estRecentReel(a));
   if (typeof fusionnerActusAgent === 'function' && _actusAgent.length) ALL = fusionnerActusAgent(ALL, _actusAgent);
+  _titresEnPhrase(ALL);
   ALL.forEach(a => { a.time = fmtAge(a.pubDate || 0); });
   if (typeof rehydraterParLots === 'function') rehydraterParLots(ALL);
   if (typeof agentCorrigerTextesArticles === 'function') agentCorrigerTextesArticles();
@@ -24102,6 +24113,7 @@ function afficherBandeauHorsLigne() {
 function _appliquerInstantaneHorsLigne() {
   const inst = window.SENTIQ_HORS_LIGNE;
   ALL = (inst.articles || []).filter(a => a && a.id);
+  _titresEnPhrase(ALL);
   ALL.forEach(a => { a.time = fmtAge(a.pubDate || 0); });
   if (typeof rehydrateArticles === 'function') rehydrateArticles(ALL);
   if (typeof chargerHistorique === 'function') chargerHistorique();

@@ -6,6 +6,7 @@
 // respecté, un article n'est ouvert que pour y chercher sa date.
 const fs = require('node:fs');
 const path = require('node:path');
+const noyau = require('../web/js/noyau.js');
 const M = require('./lib/moisson-agenda.js');
 const { reglesRobots, cheminPermis } = require('./lib/fetch-respectueux.js');
 const { lireRegistre } = require('./lib/registre-page.js');
@@ -109,6 +110,8 @@ async function main() {
   let anciens = [];
   try { anciens = JSON.parse(fs.readFileSync(SORTIE, 'utf8')).evenements || []; } catch (_) { /* premier passage */ }
   const evenements = M.fusionner(anciens, trouves, Date.now());
+  const lexique = noyau.lexiqueCasse(evenements.map((e) => e.titre).concat(Object.values(noms).map((n) => 'à ' + n.fr)));
+  evenements.forEach((e) => { e.titre = noyau.enPhrase(e.titre, lexique); });
   if (!evenements.length) { console.log('Aucun événement : fichier laissé tel quel.'); return; }
   fs.mkdirSync(path.dirname(SORTIE), { recursive: true });
   fs.writeFileSync(SORTIE, JSON.stringify({ maj: new Date().toISOString(), evenements }) + '\n');
@@ -118,4 +121,4 @@ async function main() {
   console.log('  thèmes : ' + compte((e) => e.theme) + ' · types : ' + compte((e) => e.type));
   if (muets.size) console.log('  sources dédiées illisibles : ' + [...muets].join(' ; '));
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
