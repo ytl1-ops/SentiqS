@@ -1,5 +1,5 @@
 name: Banc rendez-vous (temporaire)
-# « Demain et après » avant / après. Lecture seule, rien de publié en ligne.
+# « Envoyer à mon équipe » : menu et fichiers. Lecture seule, rien de publié en ligne.
 on:
   push:
     branches: [claude/vitesse]
@@ -25,8 +25,7 @@ jobs:
       - name: Captures
         run: |
           mkdir -p /tmp/rdv
-          git fetch -q --depth=1 origin main && git worktree add -q /tmp/avant origin/main
-          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/banc-rdv.js "$RUNNER_TEMP/cache.json" /tmp/rdv || true
+          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/banc-envoi.js "$RUNNER_TEMP/cache.json" /tmp/rdv || true
           cd /tmp/rdv && git init -q && git add -A
           git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "rendez-vous"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/vitesse-resultats

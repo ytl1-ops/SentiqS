@@ -71,6 +71,7 @@
     "Aucun fait grave publié pour ces pays dans la fenêtre. Ce n'est pas forcément le calme.": "No serious event published for these countries in the window. That does not mean all is calm.",
     "À venir": "Coming up",
     "Envoyer à mon équipe": "Send to my team",
+    "Envoi indisponible : vérifiez la connexion.": "Sending unavailable: check your connection.",
     "Ouvrir la fiche pays": "Open the country sheet",
     "Que faire aujourd'hui": "What to do today",
     "Personnel local": "Local staff",

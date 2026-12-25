@@ -425,6 +425,13 @@
       if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') await localiser();
     } catch (_) { /* pas d'API permissions : le bouton reste */ }
   }
+  let aEnvoyer = null;
+  // Le menu d'envoi et ses formats ne sont chargés qu'au premier toucher.
+  async function envoyerEquipe(ev) {
+    ev.stopPropagation();
+    const bouton = ev.currentTarget;
+    try { (await chargerScriptLocal('js/envoi-equipe.js', 'SentiqEnvoi')).ouvrir(bouton, aEnvoyer); } catch (e) { console.error(e); _toastRapide(L('Envoi indisponible : vérifiez la connexion.'), 'ti-alert-triangle'); }
+  }
   async function remplirMatinee() {
     const el = document.getElementById('v3Matinee');
     if (!el) return;
@@ -455,8 +462,13 @@
     const proches = await htmlProches().catch((e) => { console.error(e); return ''; });
     const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));
-    const message = 'SentiqS — ' + date + '\n' + niveaux.map((n) => PAYS_INFO[n.cy].name + ' : ' + NIV[n.cle].label).join('\n')
-      + '\n\n' + lus.slice(0, 5).map((x, i) => (i + 1) + '. ' + x.pays + ' — ' + titreEcran(x.a)).join('\n');
+    // Ce que « Envoyer à mon équipe » transmet : ce que l'accueil montre.
+    aEnvoyer = {
+      lang: typeof LANG !== 'undefined' && LANG === 'en' ? 'en' : 'fr', date,
+      niveaux: niveaux.map((n) => ({ pays: PAYS_INFO[n.cy].name, niveau: L(NIV[n.cle].label), fond: COULEURS[n.cle][0] })),
+      faits: lus.slice(0, 20).map((f) => ({ pays: f.pays, niveau: L(f.a.level === 'crit' ? 'Critique' : f.a.level === 'high' ? 'Élevé' : 'À suivre'), date: f.a.pubDate ? new Date(f.a.pubDate).toISOString().slice(0, 10) : '', titre: titreEcran(f.a), media: nomMedia(f.a), url: safeUrl(articleLienDirect(f.a), f.a.title) })),
+      venir: venir.slice(0, 20).map((e) => ({ date: e.date, titre: titreCourt(e.titre), pays: e.cys.map((c) => PAYS_INFO[c].name).join(', ') })),
+    };
     if (moi !== tirage) return; // un choix plus récent est en cours de dessin
     const options = Object.keys(PAYS_INFO).sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'))
       .map((c) => '<label><input type="checkbox" value="' + c + '"' + (pays.includes(c) ? ' checked' : pays.length >= MAX_PAYS ? ' disabled' : '') + '> ' + ech(PAYS_INFO[c].name) + '</label>').join('');
@@ -473,7 +485,7 @@
       + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e, k) => (k && venir[k - 1].date === e.date ? '' : '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>')
         + '<div class="v3-rdv"><strong>' + ech(titreCourt(e.titre)) + '</strong><small>' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</small></div>'), 5, (h) => '<div class="v3-bloc v3-venir">' + h + '</div>') : '')
       + (taux ? '<p class="v3-vide">' + ech(L('Conversions au taux indicatif du')) + ' ' + jourCourt(tauxDate) + '</p>' : '')
-      + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
+      + '<button type="button" class="v3-principal" onclick="SentiqV3.envoyerEquipe(event)">Envoyer à mon équipe</button>';
     if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
     depliees.forEach((k) => { const d = el.querySelector('details.v3-plus[data-k="' + k + '"]'); if (d) d.open = true; });
     // Toutes les 30 s : l'heure et l'âge des données ; nouveau bloc quand le moment
@@ -552,7 +564,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
