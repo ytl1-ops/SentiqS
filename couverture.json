@@ -1,0 +1,1223 @@
+[
+ {
+  "cy": "AO",
+  "pays": "Angola",
+  "medias": [
+   "AllAfrica (AO)",
+   "Forbes África Lusofona",
+   "Jornal Mercado",
+   "O País (Angola)",
+   "Expansão"
+  ],
+  "speciales": [
+   {
+    "nom": "inea.gov.ao",
+    "url": "https://www.inea.gov.ao/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   },
+   {
+    "nom": "minop.gov.ao",
+    "url": "https://minop.gov.ao/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "BF",
+  "pays": "Burkina Faso",
+  "medias": [
+   "AllAfrica (BF)",
+   "Burkina24",
+   "Wakat Sera",
+   "Gouvernement de transition Burkina Faso",
+   "Sidwaya",
+   "Faso7"
+  ],
+  "speciales": [
+   {
+    "nom": "Burkina24 Musique",
+    "url": "https://burkina24.com/category/actualite/culture/musique-culture/feed/",
+    "lu": 0,
+    "raison": "HTTP 403",
+    "titre": ""
+   },
+   {
+    "nom": "Burkina24 Infrastructures",
+    "url": "https://burkina24.com/category/actualite/societe/infrastructures/feed/",
+    "lu": 6,
+    "raison": "",
+    "titre": ""
+   },
+   {
+    "nom": "infrastructures.gov.bf",
+    "url": "https://www.infrastructures.gov.bf/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 5
+ },
+ {
+  "cy": "BI",
+  "pays": "Burundi",
+  "medias": [
+   "AllAfrica (BI)",
+   "SOS Médias Burundi",
+   "burundi-agnews.org",
+   "Iwacu",
+   "ABP — Agence Burundaise de Presse"
+  ],
+  "speciales": [
+   {
+    "nom": "or.bi",
+    "url": "https://or.bi/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "BJ",
+  "pays": "Bénin",
+  "medias": [
+   "AllAfrica (BJ)",
+   "Bénin Web TV",
+   "La Nouvelle Tribune",
+   "Fraternité"
+  ],
+  "speciales": [
+   {
+    "nom": "sirb.bj",
+    "url": "https://sirb.bj/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   },
+   {
+    "nom": "cadredevie.bj",
+    "url": "https://cadredevie.bj/",
+    "lu": 0,
+    "raison": "",
+    "titre": ""
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "BW",
+  "pays": "Botswana",
+  "medias": [
+   "AllAfrica (BW)",
+   "Weekend Post",
+   "The Business Weekly & Review",
+   "The Botswana Gazette"
+  ],
+  "speciales": [
+   {
+    "nom": "gov.bw",
+    "url": "https://www.gov.bw/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "CD",
+  "pays": "RD Congo",
+  "medias": [
+   "AllAfrica (CD)",
+   "Radio Okapi (RD Congo)",
+   "Actualité.cd",
+   "Kivu Morning Post"
+  ],
+  "speciales": [
+   {
+    "nom": "officedesroutes.cd",
+    "url": "https://officedesroutes.cd/",
+    "lu": 1,
+    "raison": "",
+    "titre": "Office des Routes | Concevoir, construire et entretenir les voies routières de la R.D.Cong"
+   },
+   {
+    "nom": "foner.cd",
+    "url": "https://foner.cd/",
+    "lu": 0,
+    "raison": "",
+    "titre": "FONER – Fonds National d'Entretien Routier"
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "CF",
+  "pays": "Centrafrique",
+  "medias": [
+   "AllAfrica (CF)",
+   "Radio Ndeke Luka (RCA)",
+   "Corbeau News Centrafrique",
+   "Oubangui Médias"
+  ],
+  "speciales": [],
+  "evenements": 1
+ },
+ {
+  "cy": "CG",
+  "pays": "Congo-Brazzaville",
+  "medias": [
+   "AllAfrica (CG)",
+   "ACI — Agence Congolaise d Information (Congo-Brazzaville)",
+   "Adiac-Congo — Les Depeches de Brazzaville",
+   "Les Echos du Congo Brazzaville"
+  ],
+  "speciales": [
+   {
+    "nom": "grandstravaux.gouv.cg",
+    "url": "https://grandstravaux.gouv.cg/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 2
+ },
+ {
+  "cy": "CI",
+  "pays": "Côte d'Ivoire",
+  "medias": [
+   "AllAfrica (CI)",
+   "Linfodrome",
+   "Connection ivoirienne",
+   "Lebanco"
+  ],
+  "speciales": [
+   {
+    "nom": "Abidjan.net Showbiz",
+    "url": "https://news.abidjan.net/dossier/1863-showbiz/articles",
+    "lu": 30,
+    "raison": "",
+    "titre": "Articles du dossier: Showbiz - Abidjan.net News"
+   },
+   {
+    "nom": "Abidjan.net Culture",
+    "url": "https://news.abidjan.net/dossier/4146-activites-artistiques-et-culturelles-2026",
+    "lu": 40,
+    "raison": "",
+    "titre": "Dossier: Activités Artistiques et Culturelles 2026 - Abidjan.net News"
+   },
+   {
+    "nom": "Ministère de l’Entretien routier",
+    "url": "https://www.entretienroutier.gouv.ci/all-communiques.php",
+    "lu": 0,
+    "raison": "HTTP 404",
+    "titre": ""
+   },
+   {
+    "nom": "AIP Culture",
+    "url": "https://www.aip.ci/category/culture/feed/",
+    "lu": 0,
+    "raison": "",
+    "titre": ""
+   },
+   {
+    "nom": "AIP Société",
+    "url": "https://www.aip.ci/category/societe/feed/",
+    "lu": 10,
+    "raison": "",
+    "titre": ""
+   },
+   {
+    "nom": "Fraternité Matin Culture",
+    "url": "https://www.fratmat.info/category/culture/feed/",
+    "lu": 0,
+    "raison": "HTTP 403",
+    "titre": ""
+   },
+   {
+    "nom": "Économie Ivoirienne, agenda",
+    "url": "https://www.economie-ivoirienne.ci/agenda",
+    "lu": 9,
+    "raison": "",
+    "titre": "Agenda | Portail de l’économie ivoirienne"
+   },
+   {
+    "nom": "ageroute.ci",
+    "url": "https://www.ageroute.ci/",
+    "lu": 0,
+    "raison": "HTTP 403",
+    "titre": ""
+   },
+   {
+    "nom": "fer.ci",
+    "url": "https://www.fer.ci/",
+    "lu": 40,
+    "raison": "",
+    "titre": "FONDS D'ENTRETIEN ROUTIER - Côte d'Ivoire"
+   },
+   {
+    "nom": "entretienroutier.gouv.ci",
+    "url": "https://www.entretienroutier.gouv.ci/",
+    "lu": 25,
+    "raison": "",
+    "titre": "Ministère des Infrastructures et de l&#039;Entretien Routier :: Accueil"
+   },
+   {
+    "nom": "oser.ci",
+    "url": "https://www.oser.ci/",
+    "lu": 11,
+    "raison": "",
+    "titre": "OSER -Office de Sécurité Routière - OSER"
+   }
+  ],
+  "evenements": 2
+ },
+ {
+  "cy": "CM",
+  "pays": "Cameroun",
+  "medias": [
+   "AllAfrica (CM)",
+   "Actu Cameroun",
+   "camerounactuel.com",
+   "EcoMatin",
+   "Investir au Cameroun",
+   "Mimi Mefo Info",
+   "Le Bled Parle",
+   "Cameroon News Agency"
+  ],
+  "speciales": [
+   {
+    "nom": "mintp.cm",
+    "url": "https://www.mintp.cm/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 2
+ },
+ {
+  "cy": "CV",
+  "pays": "Cap-Vert",
+  "medias": [
+   "AllAfrica (CV)",
+   "Expresso das Ilhas",
+   "A Nação",
+   "Balai"
+  ],
+  "speciales": [
+   {
+    "nom": "icv.cv",
+    "url": "https://icv.cv/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 2
+ },
+ {
+  "cy": "DJ",
+  "pays": "Djibouti",
+  "medias": [
+   "AllAfrica (DJ)",
+   "ADI — Agence Djiboutienne d Information",
+   "La Nation (Djibouti)"
+  ],
+  "speciales": [
+   {
+    "nom": "adr.dj",
+    "url": "https://www.adr.dj/",
+    "lu": 0,
+    "raison": "TimeoutError",
+    "titre": ""
+   }
+  ],
+  "evenements": 2
+ },
+ {
+  "cy": "DZ",
+  "pays": "Algérie",
+  "medias": [
+   "AllAfrica (DZ)",
+   "tsa-algerie.com",
+   "Algerie360",
+   "DZfoot",
+   "Just-InfoDZ",
+   "Maghreb Émergent",
+   "Algérie Patriotique"
+  ],
+  "speciales": [
+   {
+    "nom": "mtp.gov.dz",
+    "url": "https://www.mtp.gov.dz/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 8
+ },
+ {
+  "cy": "EG",
+  "pays": "Égypte",
+  "medias": [
+   "AllAfrica (EG)",
+   "Egypt Independent",
+   "Egyptian Streets",
+   "Mada Masr (anglais)"
+  ],
+  "speciales": [
+   {
+    "nom": "garblt.gov.eg",
+    "url": "https://www.garblt.gov.eg/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   },
+   {
+    "nom": "mot.gov.eg",
+    "url": "https://www.mot.gov.eg/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "ER",
+  "pays": "Érythrée",
+  "medias": [
+   "AllAfrica (ER)",
+   "Shabait (ministère de l Information)"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "ET",
+  "pays": "Éthiopie",
+  "medias": [
+   "AllAfrica (ET)",
+   "Addis Fortune (Ethiopie)",
+   "The Reporter Ethiopia",
+   "Fana Broadcasting (anglais)",
+   "Ethiopia Insight"
+  ],
+  "speciales": [
+   {
+    "nom": "era.gov.et",
+    "url": "https://www.era.gov.et/",
+    "lu": 9,
+    "raison": "",
+    "titre": "Home - Ethiopian Roads Administration"
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "GA",
+  "pays": "Gabon",
+  "medias": [
+   "AllAfrica (GA)",
+   "AGP — Agence Gabonaise de Presse",
+   "fr.infosgabon.com",
+   "Gabonactu",
+   "Gabon Media Time",
+   "L Union"
+  ],
+  "speciales": [
+   {
+    "nom": "travauxpublics.gouv.ga",
+    "url": "https://www.travauxpublics.gouv.ga/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 5
+ },
+ {
+  "cy": "GH",
+  "pays": "Ghana",
+  "medias": [
+   "JoyOnline",
+   "AllAfrica (GH)",
+   "GBC Ghana Online",
+   "Ghana Business News",
+   "Ghana Football Association",
+   "Ghanaian Times",
+   "3news"
+  ],
+  "speciales": [
+   {
+    "nom": "highways.gov.gh",
+    "url": "https://www.highways.gov.gh/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   },
+   {
+    "nom": "mrh.gov.gh",
+    "url": "https://mrh.gov.gh/",
+    "lu": 0,
+    "raison": "",
+    "titre": "Ministry of Roads &amp; Highways &#8211; A Ministry of the Republic of Ghana"
+   }
+  ],
+  "evenements": 10
+ },
+ {
+  "cy": "GM",
+  "pays": "Gambie",
+  "medias": [
+   "AllAfrica (GM)",
+   "Gambia News - The Point",
+   "The Fatu Network",
+   "Kerr Fatou",
+   "The Alkamba Times"
+  ],
+  "speciales": [
+   {
+    "nom": "nra.gm",
+    "url": "https://nra.gm/",
+    "lu": 6,
+    "raison": "",
+    "titre": "National Roads Authority &#8211; NRA"
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "GN",
+  "pays": "Guinée",
+  "medias": [
+   "AllAfrica (GN)",
+   "AGP Guinée",
+   "Guineenews",
+   "Guinee114.com",
+   "Guinee7.com",
+   "Guineelive",
+   "Guineematin.com",
+   "Africaguinee",
+   "Mosaïque Guinée",
+   "Vision Guinée",
+   "Guinée360",
+   "Mediaguinee"
+  ],
+  "speciales": [
+   {
+    "nom": "Guinéenews Culture",
+    "url": "https://guineenews.org/category/culture/feed/",
+    "lu": 0,
+    "raison": "",
+    "titre": ""
+   },
+   {
+    "nom": "mtp.gov.gn",
+    "url": "https://mtp.gov.gn/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 10
+ },
+ {
+  "cy": "GQ",
+  "pays": "Guinée équatoriale",
+  "medias": [
+   "AllAfrica (GQ)",
+   "Ahora EG",
+   "Diario Rombe",
+   "Real Equatorial Guinea"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "GW",
+  "pays": "Guinée-Bissau",
+  "medias": [
+   "AllAfrica (GW)",
+   "O Democrata GB",
+   "ANG — Agencia de Noticias da Guine (Guinee-Bissau)"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "KE",
+  "pays": "Kenya",
+  "medias": [
+   "The Standard — Kenya",
+   "AllAfrica (KE)",
+   "The Kenya Times",
+   "Citizen Digital",
+   "Kenyans.co.ke",
+   "KBC"
+  ],
+  "speciales": [
+   {
+    "nom": "kenha.co.ke",
+    "url": "https://kenha.co.ke/",
+    "lu": 16,
+    "raison": "",
+    "titre": "Home - Kenya National Highways Authority"
+   },
+   {
+    "nom": "kura.go.ke",
+    "url": "https://kura.go.ke/",
+    "lu": 5,
+    "raison": "",
+    "titre": "Kenya Urban Roads Authority &#8211; KURA"
+   }
+  ],
+  "evenements": 6
+ },
+ {
+  "cy": "KM",
+  "pays": "Comores",
+  "medias": [
+   "AllAfrica (KM)",
+   "Comores Infos"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "LR",
+  "pays": "Liberia",
+  "medias": [
+   "FrontPageAfrica — Liberia",
+   "AllAfrica (LR)",
+   "Global News Network Liberia",
+   "The New Dawn",
+   "Smart News Liberia"
+  ],
+  "speciales": [
+   {
+    "nom": "mpw.gov.lr",
+    "url": "https://mpw.gov.lr/",
+    "lu": 29,
+    "raison": "",
+    "titre": "Home | The Ministry of Public Works"
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "LS",
+  "pays": "Lesotho",
+  "medias": [
+   "AllAfrica (LS)",
+   "Lesotho Times",
+   "Sunday Express",
+   "Newsday Lesotho"
+  ],
+  "speciales": [
+   {
+    "nom": "roadsdirectorate.org.ls",
+    "url": "https://www.roadsdirectorate.org.ls/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "LY",
+  "pays": "Libye",
+  "medias": [
+   "AllAfrica (LY)",
+   "Libya Herald",
+   "ar.libyaobserver.ly",
+   "Ein Libya",
+   "Libya Review",
+   "Libya Update"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "MA",
+  "pays": "Maroc",
+  "medias": [
+   "AllAfrica (MA)",
+   "Hespress (Maroc)",
+   "Hespress Français - Actualités du Maroc",
+   "Lebrief",
+   "TelQuel"
+  ],
+  "speciales": [
+   {
+    "nom": "equipement.gov.ma",
+    "url": "https://www.equipement.gov.ma/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   },
+   {
+    "nom": "adm.co.ma",
+    "url": "https://www.adm.co.ma/",
+    "lu": 9,
+    "raison": "",
+    "titre": "Autoroutes du Maroc : trafic, péage et Pass Jawaz"
+   }
+  ],
+  "evenements": 9
+ },
+ {
+  "cy": "MG",
+  "pays": "Madagascar",
+  "medias": [
+   "L Express de Madagascar",
+   "AllAfrica (MG)",
+   "La Gazette de la Grande Ile — Madagascar",
+   "2424.mg"
+  ],
+  "speciales": [
+   {
+    "nom": "arm.mg",
+    "url": "https://www.arm.mg/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "ML",
+  "pays": "Mali",
+  "medias": [
+   "AMAP — Agence Malienne Presse",
+   "AllAfrica (ML)",
+   "Malijet",
+   "Maliactu",
+   "Mali 24",
+   "Studio Tamani",
+   "Journal du Mali",
+   "Bamada",
+   "Malikile"
+  ],
+  "speciales": [],
+  "evenements": 8
+ },
+ {
+  "cy": "MR",
+  "pays": "Mauritanie",
+  "medias": [
+   "AllAfrica (MR)",
+   "fr.saharamedias.net",
+   "Points Chauds Online",
+   "Le Calame",
+   "Kassataya"
+  ],
+  "speciales": [
+   {
+    "nom": "equipement.gov.mr",
+    "url": "https://equipement.gov.mr/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 4
+ },
+ {
+  "cy": "MU",
+  "pays": "Maurice",
+  "medias": [
+   "AllAfrica (MU)",
+   "Defi Media — Maurice",
+   "ION News",
+   "News Moris"
+  ],
+  "speciales": [
+   {
+    "nom": "rda.govmu.org",
+    "url": "https://rda.govmu.org/",
+    "lu": 0,
+    "raison": "TimeoutError",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "MW",
+  "pays": "Malawi",
+  "medias": [
+   "AllAfrica (MW)",
+   "The Nation — Malawi",
+   "Malawi24",
+   "Nyasa Times",
+   "Times 360 Malawi",
+   "MBC Malawi"
+  ],
+  "speciales": [
+   {
+    "nom": "ra.org.mw",
+    "url": "https://www.ra.org.mw/",
+    "lu": 0,
+    "raison": "HTTP 500",
+    "titre": ""
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "MZ",
+  "pays": "Mozambique",
+  "medias": [
+   "AllAfrica (MZ)",
+   "AIM — Agencia de Informacao de Mocambique",
+   "O Pais Mozambique",
+   "Carta de Moçambique",
+   "Club of Mozambique",
+   "Zitamar News",
+   "Jornal Notícias"
+  ],
+  "speciales": [
+   {
+    "nom": "ane.gov.mz",
+    "url": "https://www.ane.gov.mz/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "NA",
+  "pays": "Namibie",
+  "medias": [
+   "AllAfrica (NA)",
+   "economist.com.na",
+   "Windhoek Observer",
+   "New Era",
+   "NBC",
+   "Future Media News"
+  ],
+  "speciales": [
+   {
+    "nom": "ra.org.na",
+    "url": "https://www.ra.org.na/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 1
+ },
+ {
+  "cy": "NE",
+  "pays": "Niger",
+  "medias": [
+   "ANP — Agence Nigérienne Presse",
+   "AllAfrica (NE)",
+   "Le Sahel",
+   "Studio Kalangou",
+   "Nigerinter",
+   "Aïr Info (Agadez)",
+   "Sahelien",
+   "Tamtaminfo"
+  ],
+  "speciales": [],
+  "evenements": 10
+ },
+ {
+  "cy": "NG",
+  "pays": "Nigeria",
+  "medias": [
+   "NAN — News Agency Nigeria",
+   "Premium Times",
+   "Channels TV",
+   "AllAfrica (NG)",
+   "Vanguard",
+   "Business News Nigeria",
+   "thefact.ng",
+   "The Sun Nigeria",
+   "von.gov.ng",
+   "Daily Trust",
+   "Sahara Reporters",
+   "Daily Post",
+   "Leadership",
+   "Punch Nigeria"
+  ],
+  "speciales": [
+   {
+    "nom": "ferma.gov.ng",
+    "url": "https://ferma.gov.ng/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   },
+   {
+    "nom": "works.gov.ng",
+    "url": "https://works.gov.ng/",
+    "lu": 0,
+    "raison": "TimeoutError",
+    "titre": ""
+   }
+  ],
+  "evenements": 5
+ },
+ {
+  "cy": "RW",
+  "pays": "Rwanda",
+  "medias": [
+   "AllAfrica (RW)",
+   "Taarifa Rwanda",
+   "KT Press",
+   "Rwanda Dispatch"
+  ],
+  "speciales": [
+   {
+    "nom": "rtda.gov.rw",
+    "url": "https://www.rtda.gov.rw/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "SC",
+  "pays": "Seychelles",
+  "medias": [
+   "AllAfrica (SC)"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "SD",
+  "pays": "Soudan",
+  "medias": [
+   "AllAfrica (SD)",
+   "Sudan Tribune (AR)",
+   "Ayin Network",
+   "Darfur24"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "SL",
+  "pays": "Sierra Leone",
+  "medias": [
+   "AllAfrica (SL)",
+   "The Sierra Leone Telegraph",
+   "Sierraloaded",
+   "AYV News"
+  ],
+  "speciales": [
+   {
+    "nom": "slra.gov.sl",
+    "url": "https://slra.gov.sl/",
+    "lu": 7,
+    "raison": "",
+    "titre": "Home - SLRA"
+   }
+  ],
+  "evenements": 6
+ },
+ {
+  "cy": "SN",
+  "pays": "Sénégal",
+  "medias": [
+   "APS — Agence Sénégalaise Presse",
+   "AllAfrica (SN)",
+   "Seneweb",
+   "Pressafrik",
+   "SeneNews",
+   "wiwsport",
+   "Le Soleil",
+   "Senego",
+   "Leral",
+   "Emedia",
+   "Seneplus"
+  ],
+  "speciales": [
+   {
+    "nom": "AGEROUTE Sénégal",
+    "url": "https://ageroute.sn/category/communiques",
+    "lu": 0,
+    "raison": "TimeoutError",
+    "titre": ""
+   },
+   {
+    "nom": "ageroute.sn",
+    "url": "https://ageroute.sn/",
+    "lu": 0,
+    "raison": "TimeoutError",
+    "titre": ""
+   },
+   {
+    "nom": "fera.sn",
+    "url": "https://www.fera.sn/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 26
+ },
+ {
+  "cy": "SO",
+  "pays": "Somalie",
+  "medias": [
+   "AllAfrica (SO)",
+   "Hiiraan Online — Somalie",
+   "Garowe Online",
+   "Mustaqbal Media",
+   "Somali Guardian",
+   "Somali Dispatch",
+   "Somaliland Standard"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "SS",
+  "pays": "Soudan du Sud",
+  "medias": [
+   "AllAfrica (SS)",
+   "Radio Tamazuj",
+   "Sudans Post",
+   "Eye Radio"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "ST",
+  "pays": "Sao Tomé-et-Principe",
+  "medias": [
+   "AllAfrica (ST)",
+   "Téla Nón",
+   "STP-Press — Agence de presse de Sao Tome-et-Principe"
+  ],
+  "speciales": [],
+  "evenements": 0
+ },
+ {
+  "cy": "SZ",
+  "pays": "Eswatini",
+  "medias": [
+   "AllAfrica (SZ)",
+   "Times of Eswatini",
+   "Eswatini Positive News",
+   "Eswatini Observer"
+  ],
+  "speciales": [],
+  "evenements": 2
+ },
+ {
+  "cy": "TD",
+  "pays": "Tchad",
+  "medias": [
+   "AllAfrica (TD)",
+   "ATPE — Agence Tchadienne de Presse et d Edition",
+   "Alwihda Info (Tchad)",
+   "Tchadinfos"
+  ],
+  "speciales": [],
+  "evenements": 4
+ },
+ {
+  "cy": "TG",
+  "pays": "Togo",
+  "medias": [
+   "AllAfrica (TG)",
+   "ATOP — Agence Togolaise Presse",
+   "Togoweb",
+   "24heureinfo.com",
+   "Le Nouveau Reporter",
+   "Togo-Presse",
+   "togoscoop.tg",
+   "27avril",
+   "Focus Infos",
+   "Icilome"
+  ],
+  "speciales": [
+   {
+    "nom": "travauxpublics.gouv.tg",
+    "url": "https://travauxpublics.gouv.tg/",
+    "lu": 0,
+    "raison": "",
+    "titre": "Portail Officiel du Ministère — République Togolaise"
+   },
+   {
+    "nom": "safer.tg",
+    "url": "https://safer.tg/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 6
+ },
+ {
+  "cy": "TN",
+  "pays": "Tunisie",
+  "medias": [
+   "AllAfrica (TN)",
+   "Kapitalis",
+   "Réalités",
+   "Business News",
+   "Webdo",
+   "Espace Manager",
+   "Leaders"
+  ],
+  "speciales": [
+   {
+    "nom": "equipement.tn",
+    "url": "http://www.equipement.tn/",
+    "lu": 0,
+    "raison": "TimeoutError",
+    "titre": ""
+   }
+  ],
+  "evenements": 10
+ },
+ {
+  "cy": "TZ",
+  "pays": "Tanzanie",
+  "medias": [
+   "AllAfrica (TZ)",
+   "tanzaniainvest.com",
+   "The Chanzo"
+  ],
+  "speciales": [
+   {
+    "nom": "tanroads.go.tz",
+    "url": "https://www.tanroads.go.tz/",
+    "lu": 7,
+    "raison": "",
+    "titre": "TANROADS Official Website :: Home"
+   },
+   {
+    "nom": "tarura.go.tz",
+    "url": "https://www.tarura.go.tz/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "UG",
+  "pays": "Ouganda",
+  "medias": [
+   "AllAfrica (UG)",
+   "Uganda Media Centre",
+   "SoftPower News",
+   "UG Diplomat",
+   "UPDF",
+   "Nile Post",
+   "The Observer (Ouganda)",
+   "The Independent"
+  ],
+  "speciales": [
+   {
+    "nom": "works.go.ug",
+    "url": "https://works.go.ug/",
+    "lu": 0,
+    "raison": "TimeoutError",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "ZA",
+  "pays": "Afrique du Sud",
+  "medias": [
+   "SAnews — South African Government News",
+   "AllAfrica (ZA)",
+   "News24",
+   "Daily Maverick",
+   "IOL",
+   "Mail & Guardian",
+   "GroundUp",
+   "The Citizen"
+  ],
+  "speciales": [
+   {
+    "nom": "nra.co.za",
+    "url": "https://www.nra.co.za/",
+    "lu": 0,
+    "raison": "",
+    "titre": "Sanral: Building South Africa through better roads: SanralPages"
+   },
+   {
+    "nom": "jra.org.za",
+    "url": "https://www.jra.org.za/",
+    "lu": 0,
+    "raison": "TypeError",
+    "titre": ""
+   }
+  ],
+  "evenements": 2
+ },
+ {
+  "cy": "ZM",
+  "pays": "Zambie",
+  "medias": [
+   "AllAfrica (ZM)",
+   "Lusaka Times — Zambie",
+   "News Diggers",
+   "Zambia Monitor",
+   "Zambia Daily Mail"
+  ],
+  "speciales": [
+   {
+    "nom": "rda.org.zm",
+    "url": "https://www.rda.org.zm/",
+    "lu": 0,
+    "raison": "HTTP 403",
+    "titre": ""
+   }
+  ],
+  "evenements": 0
+ },
+ {
+  "cy": "ZW",
+  "pays": "Zimbabwe",
+  "medias": [
+   "AllAfrica (ZW)",
+   "263Chat",
+   "New Ziana (Zimbabwe)",
+   "iHarare News",
+   "NewsDay",
+   "New Zimbabwe",
+   "Bulawayo24"
+  ],
+  "speciales": [
+   {
+    "nom": "zinara.co.zw",
+    "url": "https://www.zinara.co.zw/",
+    "lu": 0,
+    "raison": "",
+    "titre": "ZINARA — Zimbabwe National Road Administration"
+   }
+  ],
+  "evenements": 2
+ }
+]
