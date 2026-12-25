@@ -118,3 +118,10 @@ test('montants : lus dans la monnaie du pays, convertis en FCFA et en dollars', 
   const c = V.convertir({ valeur: 1000, code: 'NGN' }, 'NG', { ngn: 2000, xof: 600 });
   assert.deepStrictEqual(c, [['NGN', 1000], ['XOF', 300], ['USD', 0.5]]);
 });
+
+// 25/12/2026 : le Flux relisait les titres à chaque comparaison (plus d'une minute sur téléphone).
+test('le regroupement lit chaque titre une seule fois', () => {
+  let lus = 0;
+  V.regrouperEvenements(Array.from({ length: 200 }, (_, i) => art('Inondations à Uvira : ' + i + ' morts')), (a) => { lus++; return a.title; });
+  assert.strictEqual(lus, 200);
+});
