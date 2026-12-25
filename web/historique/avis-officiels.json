@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-24T12:46:38.849Z",
+ "lu": "2026-12-25T00:09:46.657Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -477,8 +477,8 @@
     "avoid_all_travel_to_parts",
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "revu": "2026-11-06T17:00:48Z",
-   "maj": "2026-11-06T17:00:48+00:00",
+   "revu": "2026-12-24T13:52:22Z",
+   "maj": "2026-12-24T13:52:22+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/kenya",
    "temoins": [
     {
@@ -707,8 +707,8 @@
     "avoid_all_travel_to_parts",
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "revu": "2026-08-20T13:50:43Z",
-   "maj": "2026-08-20T14:50:43+01:00",
+   "revu": "2026-12-24T12:59:53Z",
+   "maj": "2026-12-24T12:59:53+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/mozambique",
    "temoins": [
     {
@@ -898,8 +898,8 @@
    "statuts": [
     "avoid_all_travel_to_parts"
    ],
-   "revu": "2026-06-04T14:57:41Z",
-   "maj": "2026-06-04T15:57:41+01:00",
+   "revu": "2026-12-24T13:36:22Z",
+   "maj": "2026-12-24T13:36:22+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/somalia",
    "temoins": [
     {
@@ -1156,7 +1156,7 @@
    "source": "Canada",
    "avis": "aabe_total",
    "libelle": "voyages non essentiels déconseillés dans tout le pays",
-   "revuIlYaJ": 63
+   "revuIlYaJ": 64
   },
   {
    "code": "UG",
@@ -1164,7 +1164,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 0
+   "revuIlYaJ": 1
   }
  ]
 }
