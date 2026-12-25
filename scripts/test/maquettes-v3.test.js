@@ -86,18 +86,21 @@ test('le bloc suit l’heure', () => {
     ['Mon début de journée', 'Ma matinée', 'Mon après-midi', 'Ma soirée', 'Ma nuit', 'Ma nuit']);
 });
 
-test('autour de moi : thèmes pratiques, la localité et le carburant d’abord', () => {
+test('autour de moi : tout ce qui touche la sûreté, le plus grave d’abord', () => {
   assert.strictEqual(V.themeProche('Carburant : le prix du gasoil baisse à la pompe'), 'Carburant');
   assert.strictEqual(V.themeProche('Coupures de courant à Cocody ce soir'), 'Électricité et eau');
   assert.strictEqual(V.themeProche('Trafic de drogue : deux suspects arrêtés'), '');
   assert.strictEqual(V.themeProche('L’écrivain remporte le prix Ivoire'), '');
-  const r = V.trierProches([
-    art('Grève des transporteurs à Bouaké', { level: 'mod', pubDate: 3 }),
-    art('Le prix du carburant reste inchangé', { level: 'mod', pubDate: 2 }),
-    art('Cocody : la circulation fermée sur le boulevard', { level: 'mod', pubDate: 1 }),
-    art('Un colloque sur la paix', { level: 'mod', pubDate: 4 }),
+  const r = V.trierImpact([
+    art('Grève des transporteurs à Bouaké', { level: 'ok', pubDate: 3 }),
+    art('Le prix du carburant reste inchangé', { level: 'ok', pubDate: 2 }),
+    art('Cocody : la circulation fermée sur le boulevard', { level: 'ok', pubDate: 1 }),
+    art('Un colloque sur la paix', { level: 'ok', pubDate: 4 }),
+    art('Attaque à Korhogo : 3 morts', { level: 'crit', pubDate: 0 }),
   ], ['Cocody', 'Abidjan']);
-  assert.strictEqual(r[0].a.title.slice(0, 6), 'Cocody');
-  assert.strictEqual(r[1].theme, 'Carburant');
-  assert.strictEqual(r.length, 3);
+  assert.strictEqual(r[0].theme, 'Critique');
+  assert.strictEqual(r[1].a.title.slice(0, 6), 'Cocody');
+  assert.strictEqual(r.length, 4);
+  // Aucune limite de nombre.
+  assert.strictEqual(V.trierImpact(Array.from({ length: 30 }, (_, i) => art('Coupure de courant ' + i, { level: 'mod' })), []).length, 30);
 });

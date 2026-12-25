@@ -82,7 +82,7 @@
   const TYPES_LOISIRS = ['concert', 'festival', 'foire', 'colloque', 'seminaire', 'sportif', 'ceremonie'];
   const MOTS_LOISIRS = /concert|festival|championnat|tournoi|\bmatch\b|judo|foot(ball)?\b|\bgala\b|spectacle|arbre de no[eë]l|c[eé]l[eè]bre la naissance/i;
   function aVenirUtile(e) {
-    return !!e && (!!e._calendrier || (!TYPES_LOISIRS.includes(e.type) && !MOTS_LOISIRS.test(e.title || '')));
+    return !!e && (!!e._calendrier || e.impact === 'haut' || e.impact === 'moyen' || (!TYPES_LOISIRS.includes(e.type) && !MOTS_LOISIRS.test(e.title || '')));
   }
   async function aVenirPays(cy, jours) {
     let liste = [];
@@ -96,8 +96,7 @@
       .sort((a, b) => a.ts - b.ts);
     await preTraduireRapport(proches.map((e) => e.titre));
     return proches.map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre) }))
-      .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)/i.test(e.titre)) return false; vus.add(c); return true; })
-      .slice(0, 4);
+      .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)/i.test(e.titre)) return false; vus.add(c); return true; });
   }
   // La même date et le même titre chez plusieurs pays : une seule ligne.
   function fusionnerVenir(liste) {
@@ -190,42 +189,50 @@
   ];
   const simple = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, "'");
   const themeProche = (titre) => { const t = simple(titre); const r = THEMES_PROCHES.find(([, re]) => re.test(t)); return r ? r[0] : ''; };
-  // Les actus qui citent la localité d'abord, puis le carburant, puis le plus récent ;
-  // deux par thème au plus, six en tout.
-  function trierProches(arts, noms) {
-    const lieux = (noms || []).map(simple).filter((n) => n.length > 3);
-    const par = {};
-    return arts.map((a) => {
-      const t = simple(a.title);
-      const ici = lieux.some((n) => t.includes(n));
-      const theme = themeProche(a.title) || (a.level === 'crit' || a.level === 'high' ? 'Sécurité' : '') || (ici ? 'Sur place' : '');
-      return { a, theme, ici };
-    }).filter((x) => x.theme)
-      .sort((x, y) => (y.ici - x.ici) || ((y.theme === 'Carburant') - (x.theme === 'Carburant')) || ((y.a.pubDate || 0) - (x.a.pubDate || 0)))
-      .filter((x) => (par[x.theme] = (par[x.theme] || 0) + 1) <= 2)
-      .slice(0, 6);
+  // « Sans exception » (YORO, 25/12/2026) : tout ce qui peut toucher la sûreté du
+  // pays. Un fait à niveau, une décision à impact ou un thème pratique ; seuls le
+  // sport, les loisirs et le hors-sujet évident sortent. Aucune limite de nombre.
+  function aImpact(a) {
+    if (!a || a._estAgenda || horsBulletin(a.title)) return false;
+    if (a.cat === 'sport' || a.cat === 'culture' || a.cat === 'people') return !!(a.level in RANG && estGrave(a.title));
+    const pratique = themeProche(a.title);
+    if (pratique || (typeof impactSurete === 'function' && impactSurete(a))) return true;
+    return a.level in RANG && !(typeof horsSujetSurete === 'function' && horsSujetSurete(a));
   }
+  // Le plus grave d'abord, puis ce qui cite la localité, puis le plus récent.
+  function trierImpact(arts, noms) {
+    const lieux = (noms || []).map(simple).filter((n) => n.length > 3);
+    const rang = (a) => (a.level in RANG ? RANG[a.level] : 3);
+    return arts.filter(aImpact).map((a) => {
+      const ici = lieux.some((n) => simple(a.title).includes(n));
+      const theme = themeProche(a.title) || (a.level === 'crit' ? 'Critique' : a.level === 'high' ? 'Élevé' : 'À suivre');
+      return { a, theme, ici };
+    }).sort((x, y) => (rang(x.a) - rang(y.a)) || (y.ici - x.ici) || ((y.a.pubDate || 0) - (x.a.pubDate || 0)));
+  }
+  // Les premiers en vue, tout le reste derrière « Tout voir ».
+  const repli = (cle, items, n, emballer) => {
+    const boite = (l) => (l.length ? (emballer ? emballer(l.join('')) : l.join('')) : '');
+    return boite(items.slice(0, n)) + (items.length > n
+      ? '<details class="v3-plus" data-k="' + cle + '"><summary>' + ech(L('Tout voir')) + ' (' + items.length + ')</summary>' + boite(items.slice(n)) + '</details>' : '');
+  };
+  // La traduction ne doit pas retarder le bloc : au-delà de 8 s, on affiche ce qui est lisible.
+  const traduire = (titres) => Promise.race([preTraduireRapport(titres).catch(() => {}), new Promise((ok) => setTimeout(ok, 8000))]);
+  const titreEcran = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
+  const carteFait = (x) => '<a class="v3-fait" style="border-left-color:' + (x.a.level === 'crit' ? COULEURS.rouge[0] : x.a.level === 'high' ? COULEURS.orange[0] : 'var(--b)')
+    + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(x.pays ? x.pays + ' · ' : '') + ech(L(x.theme))
+    + (x.a.pubDate ? ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) : '') + '</small><strong>' + ech(titreEcran(x.a)) + '</strong></a>';
   async function htmlProches() {
     const tete = '<h3>Autour de moi</h3>';
     if (!lieu) return tete + '<p class="v3-vide">' + ech(L('Touchez « Afficher ma ville » pour voir les actus autour de vous.')) + '</p>';
     if (!PAYS_INFO[lieuPays]) return tete + '<p class="v3-vide">' + ech(L("Hors d'Afrique : pas d'actus locales ici.")) + '</p>';
     // Sept jours : le prix du carburant ou une coupure annoncée ne changent pas toutes les heures.
-    const arts = ALL.filter((a) => a.cy === lieuPays && !a._estAgenda && (a.pubDate || 0) > Date.now() - 7 * JOUR
-      && a.cat !== 'sport' && a.cat !== 'culture' && !horsBulletin(a.title));
-    const uniques = regrouperEvenements(arts, (a) => titreLuPourDoublons(a) || a.title);
-    const liste = trierProches(uniques, lieu.split(', '));
-    if (liste.length < 4) {
-      const deja = new Set(liste.map((x) => x.a));
-      // Le complément ne reprend ni fêtes, ni homélies, ni conseils de la maison.
-      uniques.filter((a) => !deja.has(a) && !horsSujetSurete(a) && !/no[eë]l|r[ée]veillon|f[êe]tes? de fin|hom[ée]lie|\bmesse\b|les gestes|astuces|recette/i.test(a.title)).sort((a, b) => (b.pubDate || 0) - (a.pubDate || 0))
-        .slice(0, 4 - liste.length).forEach((a) => liste.push({ a, theme: 'Actualité' }));
-    }
-    await preTraduireRapport(liste.map((x) => x.a.title));
+    const arts = ALL.filter((a) => a.cy === lieuPays && (a.pubDate || 0) > Date.now() - 7 * JOUR);
+    const liste = trierImpact(regrouperEvenements(arts, (a) => titreLuPourDoublons(a) || a.title), lieu.split(', '));
+    await traduire(liste.map((x) => x.a.title));
     const lisibles = liste.filter((x) => actuLisible(x.a));
-    const titre = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
     const age = typeof _majDonneesTs !== 'undefined' && _majDonneesTs ? _majDonneesTs : 0;
     return tete + '<div class="v3-date">' + ech(PAYS_INFO[lieuPays].name) + (age ? ' · <span id="v3Age">' + ech(texteAge(age)) + '</span>' : '') + '</div>'
-      + lisibles.map((x) => '<a class="v3-fait" style="border-left-color:var(--b)" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(L(x.theme)) + ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) + '</small><strong>' + ech(titre(x.a)) + '</strong></a>').join('')
+      + (lisibles.length ? repli('proches', lisibles.map(carteFait), 8) : '<p class="v3-vide">' + ech(L('Rien de publié sur la sûreté de ce pays en ce moment.')) + '</p>')
       + (lisibles.some((x) => x.theme === 'Carburant') ? '' : '<p class="v3-vide">' + ech(L('Carburant : aucune actu publiée en ce moment.')) + '</p>');
   }
   const texteAge = (ts) => {
@@ -292,34 +299,37 @@
     periodeDessinee = moment.cle;
     const tard = moment.cle === 'soir' || moment.cle === 'nuit';
     const pays = mesPays();
-    const faits = pays.flatMap((cy) => faitsPays(cy).filter((a) => a.level !== 'mod' && estGrave(titreLuPourDoublons(a) || a.title)).slice(0, 3))
-      .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0))).slice(0, 3);
-    await preTraduireRapport(faits.map((a) => a.title)).catch(() => {});
+    const depuis = Date.now() - FENETRE_ACTUALITE_MS;
+    const faits = trierImpact(pays.flatMap((cy) => regrouperEvenements(ALL.filter((a) => a.cy === cy && (a.pubDate || 0) > depuis), (a) => titreLuPourDoublons(a) || a.title)));
+    faits.forEach((x) => { x.pays = PAYS_INFO[x.a.cy].name; });
+    await traduire(faits.map((x) => x.a.title));
+    const lus = faits.filter((x) => actuLisible(x.a));
     // Le soir et la nuit, ce qui arrive commence demain.
     const aujourdhui = new Date().toISOString().slice(0, 10);
     const venir = fusionnerVenir((await Promise.all(pays.map((cy) => aVenirPays(cy, 7).catch(() => []).then((l) => l.map((e) => Object.assign({ cy }, e)))))).flat())
-      .filter((e) => !tard || e.date > aujourdhui).slice(0, 3);
+      .filter((e) => !tard || e.date > aujourdhui);
     const proches = await htmlProches().catch((e) => { console.error(e); return ''; });
-    const titre = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
     const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));
     const message = 'SentiqS — ' + date + '\n' + niveaux.map((n) => PAYS_INFO[n.cy].name + ' : ' + NIV[n.cle].label).join('\n')
-      + '\n\n' + faits.map((a, i) => (i + 1) + '. ' + PAYS_INFO[a.cy].name + ' — ' + titre(a)).join('\n');
+      + '\n\n' + lus.slice(0, 5).map((x, i) => (i + 1) + '. ' + x.pays + ' — ' + titreEcran(x.a)).join('\n');
     if (moi !== tirage) return; // un choix plus récent est en cours de dessin
     const options = Object.keys(PAYS_INFO).sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'))
       .map((c) => '<label><input type="checkbox" value="' + c + '"' + (pays.includes(c) ? ' checked' : pays.length >= MAX_PAYS ? ' disabled' : '') + '> ' + ech(PAYS_INFO[c].name) + '</label>').join('');
     // La liste reste ouverte, au même endroit, pendant qu'on coche plusieurs pays.
     const liste = el.querySelector('.v3-choix');
     const ouverte = !!(liste && liste.open), defile = ouverte ? liste.lastElementChild.scrollTop : 0;
+    const depliees = [...el.querySelectorAll('details.v3-plus[open]')].map((d) => d.dataset.k);
     el.innerHTML = '<h2 class="v3-titre">' + ech(L(moment.titre)) + '</h2><div class="v3-date"><span>' + ech(date) + '</span> · <span id="v3Heure">' + heureLocale() + '</span><span id="v3Lieu">' + htmlLieu() + '</span></div>'
       + '<div class="v3-pays">' + niveaux.map((n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>').join('') + '</div>'
       + '<details class="v3-choix"' + (ouverte ? ' open' : '') + '><summary>Choisir mes pays (10 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
       + proches
-      + '<h3>À retenir</h3>' + (faits.length ? faits.map((a) => '<button type="button" class="v3-fait" style="border-left-color:' + COULEURS[calcAlertScore(a.cy).key][0] + '" onclick="ouvrirVuePays(\'' + a.cy + '\')"><small>' + ech(PAYS_INFO[a.cy].name) + '</small><strong>' + ech(titre(a)) + '</strong></button>').join('')
-        : '<p class="v3-vide">Aucun fait grave publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
-      + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</li>').join('') + '</ul>' : '')
+      + '<h3>À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
+        : '<p class="v3-vide">Aucun fait publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
+      + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</li>'), 5, (h) => '<ul class="v3-bloc">' + h + '</ul>') : '')
       + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
     if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
+    depliees.forEach((k) => { const d = el.querySelector('details.v3-plus[data-k="' + k + '"]'); if (d) d.open = true; });
     // Toutes les 30 s : l'heure et l'âge des données ; nouveau bloc quand le moment
     // de la journée change ; position relue toutes les 10 min si elle est accordée.
     if (!horloge) horloge = setInterval(() => {
@@ -396,7 +406,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { periode, themeProche, trierProches, fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { periode, themeProche, aImpact, trierImpact, fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
