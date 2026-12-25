@@ -42,7 +42,7 @@ const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charse
   const envoyer = async (format, canal, identite) => {
     await ouvrir();
     await page.locator('#shareMenuGlobal .share-fmt', { hasText: new RegExp('^' + format + '$') }).click();
-    if (identite) await page.locator('#shareMenuGlobal .share-id-btn', { hasText: identite }).click();
+    if (identite) await page.locator('#shareMenuGlobal .share-id-btn[title="' + identite + '"]').click();
     await page.waitForTimeout(2500);
     const avant = await page.evaluate(() => __envois.length);
     await page.locator('#shareMenuGlobal .share-mi', { hasText: canal }).click();
