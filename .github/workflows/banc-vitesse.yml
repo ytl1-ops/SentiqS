@@ -1,0 +1,40 @@
+name: Banc vitesse (temporaire)
+# Vitesse mobile de la version en ligne (main) et de la version d'essai, mêmes conditions. Lecture seule.
+on:
+  push:
+    branches: [claude/vitesse]
+permissions:
+  contents: write
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Outils
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/outils" playwright@1 terser@5 csso@5
+          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Cache partagé réel
+        run: node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Mesures avant et après (code compacté comme en ligne)
+        run: |
+          set -x
+          export NODE_PATH="$RUNNER_TEMP/outils/node_modules"
+          mkdir -p /tmp/vitesse
+          git fetch -q --depth=1 origin main && git worktree add -q /tmp/avant origin/main
+          (cd /tmp/avant && node scripts/minifier-web.js)
+          cp -r . /tmp/apres && (cd /tmp/apres && node scripts/minifier-web.js)
+          node scripts/banc-vitesse.js /tmp/avant/web avant "$RUNNER_TEMP/cache.json" /tmp/vitesse 8751
+          node scripts/banc-vitesse.js /tmp/apres/web apres "$RUNNER_TEMP/cache.json" /tmp/vitesse 8752
+      - name: Déposer
+        if: always()
+        run: |
+          cd /tmp/vitesse && git init -q && git add -A
+          git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "vitesse"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/vitesse-resultats
