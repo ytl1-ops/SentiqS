@@ -10030,9 +10030,16 @@ const CONTRE_ATTAQUE_FIGUREE = /\bcontre[- ]?attaqu\w*/g;
 // Garde : un sujet armé garde le sens propre (« l'armée malienne frappe fort
 // contre les groupes armés » reste un signal, test de classification.test.js).
 const CONTEXTE_ARME_RE = /\b(armee|fama|fardc|soldats?|militaires?|forces?|jihadistes?|djihadistes?|terroristes?|rebelles?|groupes?\s+armes?|hommes?\s+armes?|drones?|army|troops|militants?)\b/;
+// Contre-audit du 25/12/2026 : « l’IA s’attaque aux pertes d’eau » et
+// « Exécution de 63,64 % des actions prioritaires » sortaient CRITIQUE. La
+// liste des compléments reste fermée : « s’attaquent à un village » ne bouge pas.
+const ATTAQUE_PROBLEME_FIGUREE = /\bs'attaqu\w* (?:a la |a l'|au |aux )(?:pertes?|problemes?|defis?|causes?|racines?|fleau|pauvrete|chomage|inflation|vie chere|corruption|fraude|gaspillage|cout|deficit|retards?|desinformation)\b/g;
+const EXECUTION_ADMINISTRATIVE = /\b(?:taux|rapport[^,.;:]{0,40}?) d'execution\b|\bexecution (?:de [\d.,]+\s*%|(?:des|du|d'un|d'une|de la) (?:actions?|projets?|travaux|programmes?|budgets?|plans?|marches?|contrats?|reformes?|engagements?|recommandations?)\b)/g;
 function neutraliserFrappeFiguree(t) {
-  let out = t.replace(FRAPPE_FIGUREE, '$1 qui ');
-  if (!CONTEXTE_ARME_RE.test(out)) out = out.replace(FRAPPE_FORT, ' ').replace(CONTRE_ATTAQUE_FIGUREE, ' ');
+  let out = t.replace(FRAPPE_FIGUREE, '$1 qui ').replace(ATTAQUE_PROBLEME_FIGUREE, ' ').replace(EXECUTION_ADMINISTRATIVE, ' ');
+  if (!CONTEXTE_ARME_RE.test(out)) out = out.replace(FRAPPE_FORT, ' ').replace(CONTRE_ATTAQUE_FIGUREE, ' ')
+    // « le Cameroun en embuscade » (à l'affût) ; « tombé en embuscade » reste.
+    .replace(/(?<!\b(?:tombe|tombes|tombee|tombent|pris|prise|tue|tues) )\ben embuscade\b/g, ' ');
   return out;
 }
 // « Tensions au RHDP dans le Gôh : Yssouf Diabaté attaque, la réaction d'Abel
@@ -11086,6 +11093,8 @@ function typeEvenementDetecte(texte, titre) {
   }
   const tt = normaliserAccents(String(titre).toLowerCase()).replace(/[\u2019\u2018]/g, "'");
   if (estIncidentTitre(tt)) return null;
+  // Un article qui explique n'annonce rien (« Pourquoi célèbre-t-on Noël ? »).
+  if (/^(pourquoi|why|comment|how|qu'est-ce)\b/.test(tt)) return null;
   const tn = tt.replace(EVENT_TITRE_NEUTRES, ' ');
   // Mot entier dans le titre : « concert » ne doit pas lire « concertation »
   // ni « scrutin » « scrutiny » (mesuré sur le cache du 13/11/2026).
