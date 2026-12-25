@@ -1,7 +1,7 @@
 // Inventaire : rubriques de chaque module et actus qui y reviennent deux fois.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const WEB = process.cwd() + '/essai/web', OUT = '/tmp/m';
+const WEB = process.cwd() + '/' + (process.env.DOSSIER || 'essai') + '/web', OUT = process.env.SORTIE || '/tmp/m';
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const PAYS = ['BF', 'CI', 'GH', 'GN', 'SN', 'ML'];
 (async () => {
@@ -29,7 +29,7 @@ const PAYS = ['BF', 'CI', 'GH', 'GN', 'SN', 'ML'];
     let tous = [];
     for (const { s, xml } of liste) { try { tous = tous.concat(parseRSS(xml, s).slice(0, 20)); } catch (_) {} }
     ALL = dedupliquerArticles(tous.filter((a) => estRecentReel(a)));
-    try { renderFeed(); updStats(); await SentiqV3.remplirMatinee(); if (typeof renderDashboard === 'function') await renderDashboard(); } catch (e) { return 'erreur ' + e.message; }
+    try { marquerDoublonsEntrePays(ALL); renderFeed(); updStats(); await SentiqV3.remplirMatinee(); if (typeof renderDashboard === 'function') await renderDashboard(); } catch (e) { return 'erreur ' + e.message; }
     return ALL.length;
   }, flux.filter(Boolean)));
   const bilan = {};
@@ -63,6 +63,14 @@ const PAYS = ['BF', 'CI', 'GH', 'GN', 'SN', 'ML'];
       return { rubriques: rubriques.slice(0, 40), nbItems: items.length, nbDoubles: doubles.length, paires, exemples: doubles.slice(0, 14) };
     });
   }
+  await p.evaluate(() => switchView('dashboard', document.querySelector('.ntab[data-view="dashboard"]')));
+  await p.waitForTimeout(3000);
+  for (const [nom, sel] of [['tension', '.dash-resume'], ['veille', '#veilleMoment, .veille-moment']]) {
+    const h = await p.$(sel); if (h) await h.screenshot({ path: OUT + '/bloc-' + nom + '.png' });
+  }
+  await p.evaluate(() => switchView('agenda', document.querySelector('.ntab[data-view="agenda"]')));
+  await p.waitForTimeout(3500);
+  await p.screenshot({ path: OUT + '/agenda-long.jpg', type: 'jpeg', quality: 60, clip: { x: 0, y: 0, width: 390, height: 2600 }, fullPage: true });
   fs.writeFileSync(OUT + '/inv.json', JSON.stringify(bilan, null, 1));
   console.log('fini');
   await b.close();

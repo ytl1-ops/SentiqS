@@ -14,6 +14,10 @@ jobs:
         with:
           ref: claude/sans-doublon
           path: essai
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: avant
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -23,6 +27,8 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/o" --no-save --no-package-lock playwright@1
           "$RUNNER_TEMP/o/node_modules/.bin/playwright" install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/o/node_modules" node scripts/banc/inv.js 2>&1 | tee /tmp/m/journal.txt || true
+          mkdir -p /tmp/m/avant
+          DOSSIER=avant SORTIE=/tmp/m/avant NODE_PATH="$RUNNER_TEMP/o/node_modules" node scripts/banc/inv.js 2>&1 | tee /tmp/m/avant/journal.txt || true
           cd /tmp/m && git init -q && git add -A
           git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "inventaire"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/rendu-modules
