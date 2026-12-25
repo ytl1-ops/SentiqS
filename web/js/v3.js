@@ -582,7 +582,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, aller, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, aller, mesPays, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

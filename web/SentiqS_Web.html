@@ -3507,7 +3507,6 @@ html.force-mobile .dash-resume .dr-n{font-size:var(--fs-xl);}
 .vm-imp{font-size:var(--fs-micro,10px);white-space:nowrap;justify-self:start;}
 .vm-titre{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .vm-evo{grid-template-columns:minmax(0,1fr) auto auto;}
-.vm-ag{grid-template-columns:auto auto minmax(0,1fr);}
 .vm-crans{display:inline-flex;align-items:center;gap:6px;color:var(--t2);}
 .vm-cran{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid;border-radius:4px;font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;}
 .vm-sens{font-size:var(--fs-xs);font-weight:600;color:var(--t2);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;}
@@ -19737,12 +19736,14 @@ function dernieresActusGraves(arts, max) {
     .slice().sort((x, y) => (y.pubDate || 0) - (x.pubDate || 0)).slice(0, max || 6);
 }
 // Le bloc, rendu tout de suite avec ce qui est déjà en mémoire ; le panorama
-// et l'agenda arrivent ensuite (remplirVeilleMoment).
+// arrive ensuite (remplirVeilleMoment).
 function veilleDashboard(artsActifs, couleurNiv) {
   const en = LANG === 'en';
   // Liste montrée : une actu pas encore dans la langue choisie n'y figure pas
   // (19/12/2026, comme au Flux) ; les compteurs, eux, gardent toutes les actus.
-  const graves = dernieresActusGraves(actusAffichables(artsActifs), 6);
+  // Mes pays sont déjà dans « À retenir », plus haut : ici, les autres seulement.
+  const mesPays = (typeof SentiqV3 !== 'undefined' && SentiqV3.mesPays) ? SentiqV3.mesPays() : [];
+  const graves = dernieresActusGraves(actusAffichables(artsActifs).filter(a => !mesPays.includes(a.cy)), 6);
   const lignes = graves.length ? graves.map(a => {
     const p = infoPays(a.cy), l = lp(a.level);
     return '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))" title="' + (en ? 'Open this news item' : 'Ouvrir cette actu') + '">'
@@ -19766,10 +19767,9 @@ function veilleDashboard(artsActifs, couleurNiv) {
 
   const bouton = (p, lib) => '<button type="button" class="vm-per' + (_veillePeriode === p ? ' on' : '') + '" aria-pressed="' + (_veillePeriode === p) + '" onclick="setVeillePeriode(\'' + p + '\')">' + lib + '</button>';
   return '<section class="vm" aria-label="' + (en ? 'Current watch' : 'Veille du moment') + '">'
-    + '<div class="vm-carte vm-graves"><div class="vm-hd"><h3><i class="ti ti-alert-triangle" aria-hidden="true"></i>' + (en ? 'Latest critical and high news' : 'Dernières actus critiques et élevées') + '</h3><span class="vm-lien" data-filtre="niveau:crit" role="button" tabindex="0">' + (en ? 'Open the Feed' : 'Ouvrir le Flux') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div>' + lignes + '</div>'
+    + '<div class="vm-carte vm-graves"><div class="vm-hd"><h3><i class="ti ti-alert-triangle" aria-hidden="true"></i>' + (en ? 'Elsewhere in Africa: critical and high' : 'Ailleurs en Afrique : critiques et élevées') + '</h3><span class="vm-lien" data-filtre="niveau:crit" role="button" tabindex="0">' + (en ? 'Open the Feed' : 'Ouvrir le Flux') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div>' + lignes + '</div>'
     + '<div class="vm-carte"><div class="vm-hd"><h3><i class="ti ti-chart-bar" aria-hidden="true"></i>' + (en ? 'Overview of facts' : 'Panorama des faits') + '</h3><span class="vm-pers" role="group" aria-label="' + (en ? 'Period' : 'Période') + '">' + bouton('24h', en ? '24 h' : '24 h') + bouton('7j', en ? '7 days' : '7 j') + '</span></div><div id="veillePano"><p class="vm-vide">' + (en ? 'Loading the monthly record…' : 'Lecture du relevé du mois…') + '</p></div></div>'
     + '<div class="vm-carte"><div class="vm-hd"><h3><i class="ti ti-trending-up" aria-hidden="true"></i>' + (en ? 'Changes in country levels' : 'Évolution des niveaux pays') + '</h3></div><p class="vm-leg">' + (en ? 'Daily level archive. A fall can come from a review of verified incidents, not only from the ground.' : 'Archive quotidienne des niveaux. Une baisse peut tenir à une revue du socle, pas seulement au terrain.') + '</p>' + evoHtml + '</div>'
-    + '<div class="vm-carte"><div class="vm-hd"><h3><i class="ti ti-calendar-event" aria-hidden="true"></i>' + (en ? 'Events to anticipate' : 'Événements à anticiper') + '</h3><span class="vm-lien" role="button" tabindex="0" onclick="switchView(\'agenda\',document.querySelector(\'.ntab[data-view=agenda]\'))">' + (en ? 'Open the Agenda' : 'Ouvrir l\'agenda') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div><div id="veilleAgenda"><p class="vm-vide">' + (en ? 'Reading the agenda…' : 'Lecture de l\'agenda…') + '</p></div></div>'
     + '</section>';
 }
 // « Mes sites critiques » (23/12/2026) : logique dans js/mes-sites.js.
@@ -19808,8 +19808,12 @@ async function remplirAgendaSites(sites) {
     const x = SentiqMesSites.evenementSite(site, liste, siteConcerne, Date.now(), _agendaTs);
     const hote = document.querySelector('.ms-agenda[data-site="' + i + '"]');
     if (!x || !hote) return;
-    hote.textContent = (en ? 'Upcoming: ' : 'À venir : ') + _veilleDate(x.ts, false) + ' — ' + (x.e.title || '');
-    hote.hidden = false;
+    // Une seule langue à l'écran : un titre pas encore traduit n'est pas montré.
+    preTraduireRapport([x.e.title]).then(() => {
+      if (!actuLisible({ title: x.e.title })) return;
+      hote.textContent = (en ? 'Upcoming: ' : 'À venir : ') + _veilleDate(x.ts, false) + ' — ' + L(x.e.title);
+      hote.hidden = false;
+    }).catch(() => {});
   });
 }
 function panoramaVeilleHtml(p) {
@@ -19883,31 +19887,6 @@ async function remplirVeilleMoment() {
     catch (_) { _veilleFaits = []; }
     rendreVeillePanorama();
   }
-  const hote = document.getElementById('veilleAgenda');
-  if (!hote) return;
-  const en = LANG === 'en';
-  let liste = [];
-  try { liste = await agendaComplet(); } catch (_) { liste = []; }
-  const auj = new Date(); auj.setHours(0, 0, 0, 0);
-  const debut = auj.getTime(), fin = debut + 30 * 86400000;
-  // Ce qui commence aujourd'hui ou après passe d'abord ; un événement déjà en
-  // cours (commencé avant aujourd'hui, pas fini) ne prend que les places
-  // restantes, à la date du jour (18/12/2026 : quatre festivals en cours
-  // cachaient le concert de Meiway du lendemain).
-  const aVenir = (liste || []).filter(e => e && e.status !== 'acheve')
-    .map(e => { const t0 = _agendaTs(e), t1 = Math.max(t0, Number(e._finMs) || t0); return { e, ts: Math.max(t0, debut), fin: t1, enCours: t0 < debut }; })
-    .filter(x => x.fin >= debut && x.ts <= fin)
-    .sort((a, b) => (a.enCours - b.enCours) || (a.ts - b.ts)).slice(0, 6)
-    .sort((a, b) => a.ts - b.ts);
-  const h2 = document.getElementById('veilleAgenda');
-  if (!h2) return;
-  h2.innerHTML = aVenir.length ? aVenir.map(({ e, ts }) => {
-    const code = codePaysLibre(e.cy), p = code ? infoPays(code) : null;
-    return '<div class="vm-ligne vm-ag" role="button" tabindex="0" onclick="switchView(\'agenda\',document.querySelector(\'.ntab[data-view=agenda]\'))" title="' + (en ? 'Open the Agenda' : 'Ouvrir l\'agenda') + '">'
-      + '<span class="vm-date">' + _veilleDate(ts, false) + '</span>'
-      + '<span class="vm-pays">' + (p ? (p.flag || '') + ' ' + escHtml(p.name) : escHtml(e.cy || '')) + '</span>'
-      + '<span class="vm-titre">' + escHtml(e.title || '') + '</span></div>';
-  }).join('') : '<p class="vm-vide">' + (en ? 'Nothing planned in the next 30 days.' : 'Rien d\'annoncé sur les 30 prochains jours.') + '</p>';
 }
 // Dessine la trajectoire dans #panoCourbe : deux traits sur un seul axe (même
 // unité : un nombre de pays), un repère et une bulle au survol.
