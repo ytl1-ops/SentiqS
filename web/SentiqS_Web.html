@@ -4087,6 +4087,9 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 .v3-tag{display:inline-block;padding:0 7px;margin-right:4px;border-radius:5px;border:1px solid var(--bd);font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--t)}
 .v3 h3{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;font-size:var(--fs-sm);scroll-margin-top:70px}
 .v3 h3::after{content:"";flex:1;height:1px;background:var(--bd)}
+.v3-poste-agenda{margin-bottom:10px}.v3-poste-agenda .v3-kpi{cursor:default}
+.ag-suite{display:block;width:100%;min-height:46px;margin:8px 0;border:1px solid var(--bd);border-radius:23px;background:var(--sf);color:var(--t);font-weight:700;cursor:pointer}
+@media (max-width:760px){.view button,.view select{min-height:36px}}
 .v3 .v3-venir{display:flex;flex-direction:column;padding:4px 14px}.v3 h4.v3-jour{margin:12px 0 2px;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--t2)}
 .v3-rdv{padding:8px 0;border-top:1px solid var(--bd)}.v3-rdv strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.35}.v3-rdv small{display:block;margin-top:2px;font-size:var(--fs-xs);color:var(--t2)}
 .v3-fait small{color:var(--t2);font-size:var(--fs-micro)}.v3-fait strong{font-size:var(--fs-base);line-height:1.35}
@@ -7545,6 +7548,8 @@ function setLang(lang) {
   // Même chose pour le libellé des pays synchronisés avec Google Agenda : il
   // dit le choix du compte, pas le texte par défaut du dictionnaire.
   if (typeof rendreSyncAgenda === 'function') { try { rendreSyncAgenda(); } catch(_) {} }
+  // Le bouton « Filtres et outils » est écrit par script : il restait en français.
+  if (typeof majBandes === 'function') { try { majBandes(); } catch(_) {} }
   redessinerVuesOuvertes();
 }
 // redessinerVuesOuvertes() : re-rend le contenu deja affiche. Appele par
@@ -20663,9 +20668,12 @@ async function renderAgenda() {
   }
   agEl.style.display = '';
   calEl.style.display = 'none';
+  // Plus de 200 rendez-vous d'un bloc faisaient une page de 40 000 pixels : ils
+  // s'affichent par 40, tous restent accessibles (et dans les exports).
+  _agendaSuite = { filt, SL, IC, TYP, n: AGENDA_PAS };
   const agHtml = filt.length
-    ? filt.map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('')
-    : '<div class="empty"><i class="ti ti-calendar-off"></i><p>Aucun événement pour ce filtre</p></div>';
+    ? htmlPosteAgenda(filt) + filt.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(filt.length - AGENDA_PAS)
+    : '<div class="empty"><i class="ti ti-calendar-off"></i><p>' + (LANG === 'en' ? 'No event for this filter' : 'Aucun événement pour ce filtre') + '</p></div>';
   agEl.innerHTML = '';
   requestAnimationFrame(() => { agEl.innerHTML = agHtml; });
 }
@@ -20674,6 +20682,29 @@ async function renderAgenda() {
 // extrait de renderAgenda() pour etre reutilise a l'identique par la vue
 // Calendrier (panneau "evenements du jour selectionne", voir
 // renderAgendaCalendrierHtml) sans dupliquer ce template.
+const AGENDA_PAS = 40;
+let _agendaSuite = null;
+function htmlPosteAgenda(liste) {
+  const en = LANG === 'en', fin = Date.now() + 7 * 86400000, debut = Date.now() - 86400000;
+  const n = [
+    [liste.filter(e => e.status === 'en-cours' || e.status === 'urgent').length, en ? 'Under way' : 'En cours'],
+    [liste.filter(e => { const t = _agendaTs(e); return t >= debut && t <= fin; }).length, en ? 'Next 7 days' : '7 prochains jours'],
+    [liste.filter(e => e.type === 'travaux').length, en ? 'Roadworks' : 'Travaux'],
+    [liste.length, en ? 'Events' : 'Au total'],
+  ];
+  return '<div class="v3-poste v3-poste-agenda">' + n.map(([v, nom]) => '<div class="v3-kpi"><b>' + v + '</b>' + nom + '</div>').join('') + '</div>';
+}
+function htmlSuiteAgenda(reste) {
+  return reste > 0 ? '<button type="button" class="ag-suite" onclick="suiteAgenda(this)">' + (LANG === 'en' ? 'Show more (' + reste + ')' : 'Afficher la suite (' + reste + ')') + '</button>' : '';
+}
+function suiteAgenda(btn) {
+  const s = _agendaSuite;
+  if (!s) return;
+  const lot = s.filt.slice(s.n, s.n + AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, s.n + i, s.SL, s.IC, s.TYP)).join('');
+  s.n += AGENDA_PAS;
+  btn.insertAdjacentHTML('beforebegin', lot);
+  btn.outerHTML = htmlSuiteAgenda(s.filt.length - s.n);
+}
 function ligneAgendaHtml(e, i, SL, IC, TYP) {
   const sl = SL[e.status] || SL.planifie;
   const typ = TYP[e.type || 'securite'] || TYP.securite;
