@@ -35,8 +35,9 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 
 ### Allègement du 22/12/2026 (choix de YORO, `scripts/test/allegement.test.js`)
 
-- **4 onglets** : Situation (vue d'ensemble + niveaux d'alerte + géopolitique),
-  Flux (fil + recherche), Agenda, Rapports (documents + synthèse du jour).
+- **4 onglets** : Situation (vue d'ensemble + niveaux d'alerte), Flux (fil +
+  recherche), Agenda, Rapports (documents). Géopolitique et Synthèse du jour
+  sont sorties de la navigation (25/12/2026, revue des modules).
   Les vues fusionnées s'ouvrent par les sous-onglets (`GROUPE_VUE`,
   `SOUS_ONGLETS`). Ne pas remettre un module en onglet sans demande.
 - **3 documents + 2 tableaux** : Bulletin quotidien (message, PDF, Word),

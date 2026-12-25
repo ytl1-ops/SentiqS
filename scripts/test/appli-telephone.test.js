@@ -60,7 +60,7 @@ test('la barre du bas mène aux vrais modules, et ne se montre que sur télépho
   const nav = tranche('<nav class="barre-bas" id="barreBas"', '</nav>');
   const feuille = tranche('<div class="feuille-plus" id="feuillePlus"', '<div class="stbar">');
   const vues = [...(nav + feuille).matchAll(/data-vue="([a-z]+)"/g)].map((m) => m[1]).filter((v) => v !== 'plus');
-  assert.ok(vues.length >= 8, 'modules dans la barre et la feuille : ' + vues.length);
+  assert.ok(vues.length >= 6, 'modules dans la barre et la feuille : ' + vues.length);
   for (const v of vues) assert.ok(HTML.includes('class="ntab') && HTML.includes('data-view="' + v + '"'), 'onglet absent : ' + v);
   assert.match(HTML, /\.barre-bas,\.feuille-plus\{display:none\}/, 'masquée par défaut (ordinateur, tablette)');
   assert.match(HTML, /html\.appli-tel \.barre-bas\{display:flex;position:fixed/);
