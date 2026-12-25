@@ -11,15 +11,16 @@
     en: { titre: 'Situation update', de: 'Sent by', niveaux: 'Alert levels', faits: 'Key facts', venir: 'Tomorrow and after', rien: 'No fact published for these countries in the window.', joindre: 'File saved: attach it from your downloads.', col: ['Section', 'Country', 'Date', 'Level', 'Title', 'Outlet', 'Link'] },
   };
   const jour = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+  const deux = (c) => (c.lang === 'en' ? ': ' : ' : ');
 
   // c = { lang, marque, expediteur, date, niveaux:[{pays,niveau,fond,encre}],
   //       faits:[{pays,niveau,date,titre,media,url}], venir:[{date,titre,pays}] }
   function entete(c) {
-    return [c.marque + ' — ' + MOTS[c.lang].titre, c.date].concat(c.expediteur ? [MOTS[c.lang].de + ' : ' + c.expediteur] : []);
+    return [c.marque + ' — ' + MOTS[c.lang].titre, c.date].concat(c.expediteur ? [MOTS[c.lang].de + deux(c) + c.expediteur] : []);
   }
   function texte(c, liens) {
     const m = MOTS[c.lang];
-    const l = entete(c).concat('', c.niveaux.map((n) => n.pays + ' : ' + n.niveau));
+    const l = entete(c).concat('', c.niveaux.map((n) => n.pays + deux(c) + n.niveau));
     l.push('', m.faits.toUpperCase());
     if (!c.faits.length) l.push(m.rien);
     c.faits.slice(0, 5).forEach((f, i) => { l.push((i + 1) + '. ' + f.pays + ' — ' + f.titre); if (liens && f.url) l.push(f.url); });
@@ -39,9 +40,9 @@
   function paragraphes(c) {
     const m = MOTS[c.lang];
     const p = [['titre', entete(c)[0]], ['petit', c.date]];
-    if (c.expediteur) p.push(['fort', m.de + ' : ' + c.expediteur]);
+    if (c.expediteur) p.push(['fort', m.de + deux(c) + c.expediteur]);
     p.push(['rubrique', m.niveaux]);
-    c.niveaux.forEach((n) => p.push(['niveau', n.pays + ' : ' + n.niveau, '', n]));
+    c.niveaux.forEach((n) => p.push(['niveau', n.pays + deux(c) + n.niveau, '', n]));
     p.push(['rubrique', m.faits]);
     if (!c.faits.length) p.push(['petit', m.rien]);
     c.faits.forEach((f, i) => p.push(['fort', (i + 1) + '. ' + f.titre], ['petit', [f.pays, f.niveau, f.date ? jour(f.date) : '', f.media].filter(Boolean).join(' · '), f.url]));
