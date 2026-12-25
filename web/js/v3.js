@@ -216,7 +216,8 @@
     const liste = trierProches(uniques, lieu.split(', '));
     if (liste.length < 4) {
       const deja = new Set(liste.map((x) => x.a));
-      uniques.filter((a) => !deja.has(a)).sort((a, b) => (b.pubDate || 0) - (a.pubDate || 0))
+      // Le complément ne reprend ni fêtes, ni homélies, ni conseils de la maison.
+      uniques.filter((a) => !deja.has(a) && !horsSujetSurete(a) && !/no[eë]l|r[ée]veillon|f[êe]tes? de fin|hom[ée]lie|\bmesse\b|les gestes|astuces|recette/i.test(a.title)).sort((a, b) => (b.pubDate || 0) - (a.pubDate || 0))
         .slice(0, 4 - liste.length).forEach((a) => liste.push({ a, theme: 'Actualité' }));
     }
     await preTraduireRapport(liste.map((x) => x.a.title));
