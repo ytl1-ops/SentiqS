@@ -32,6 +32,15 @@ test('marquerDoublonsEntrePays : rien n’est retiré, la version la plus grave 
   assert.strictEqual(arts.find(x => x.id === 'b')._aussiPays && arts.find(x => x.id === 'b')._aussiPays.includes('SN'), false);
 });
 
+test('même source, deux pays : repliée seulement si le titre est mot pour mot', () => {
+  const ctx = bac(tranche('function marquerDoublonsEntrePays(arts) {', '\nfunction attachConfidenceScores'));
+  const t = 'Communiqué du gouvernement à l’UA et à la Ligue arabe sur la frontière orientale';
+  const arts = [A('a', 'SD', t, { primary: 'suna' }), A('b', 'ET', t, { primary: 'suna' })];
+  assert.strictEqual(ctx.marquerDoublonsEntrePays(arts), 1);
+  assert.deepStrictEqual([...ctx.sansCopiesAutresPays(arts)].map(a => a.id), ['a']);
+  assert.deepStrictEqual([...ctx.sansCopiesAutresPays([arts[1]])].map(a => a.id), ['b'], 'seule dans la liste, elle reste');
+});
+
 test('la vue « tous pays » cache les répétitions, la vue d’un pays non ; le job les marque avant de publier', () => {
   const i = HTML.indexOf("if(fCy==='all' && fGeo==='all'){ const _vis=");
   assert.ok(i > 0 && i > HTML.indexOf("if(fCy!=='all') a=a.filter(x=>x.cy===fCy);"));

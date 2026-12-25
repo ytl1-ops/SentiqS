@@ -17,7 +17,8 @@ test('le résumé dit le niveau du pays en « Niveau N/5 » et garde les mots d\
   const f = HTML.slice(a, HTML.indexOf('\n}\n', a));
   assert.match(f, /rangAlertePays\(s\.niv\)/);
   assert.match(f, /glyphe(Niveau|Couleur)\(/);
-  assert.match(f, /data-filtre="niveau:crit"/);
+  // 25/12/2026 : pas de troisième compteur « critiques » sur la même page.
+  assert.doesNotMatch(f, /data-filtre="niveau:/);
   assert.doesNotMatch(f, /calcAlertScore/, 'le résumé ne calcule aucun niveau');
 });
 

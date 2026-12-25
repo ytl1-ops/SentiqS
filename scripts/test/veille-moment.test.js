@@ -66,7 +66,6 @@ test('l\'évolution lit l\'archive telle quelle, les changements les plus récen
   assert.deepStrictEqual(JSON.parse(JSON.stringify(e.map((x) => [x.cy, x.jour, x.de, x.a, x.hausse]))), [
     ['CI', '2026-12-10', 'orange', 'jaune', false],
     ['KE', '2026-12-06', 'vert', 'jaune', true],
-    ['CI', '2026-12-02', 'jaune', 'orange', true],
   ]);
   assert.strictEqual(c.evolutionNiveaux(null).length, 0);
 });

@@ -11226,14 +11226,8 @@ function recoAgendaAuto(agendaType) {
       ? 'Avoid the announced gathering point and axis — monitor for escalation before any movement in the area.'
       : "Éviter le point de rassemblement et l'axe annoncé — surveiller une éventuelle escalade avant tout déplacement dans la zone.";
   }
-  // Rassemblements de foule (14/11/2026) : la sûreté qu'ils engagent est
-  // celle des abords — circulation saturée, mouvements de foule, cible
-  // facile — pas l'événement lui-même. Le conseil le dit, sans alarmer.
-  if (['sportif', 'religieux', 'ceremonie', 'meeting', 'concert', 'festival'].includes(agendaType)) {
-    return LANG === 'en'
-      ? 'Large crowd expected — anticipate congestion around the venue and allow for delays on nearby routes.'
-      : "Affluence attendue — anticiper la saturation des abords du lieu et les délais sur les axes voisins.";
-  }
+  // Rassemblements de foule : plus de conseil (25/12/2026) — la même phrase
+  // se répétait sous presque chaque carte.
   return '';
 }
 
@@ -12039,7 +12033,9 @@ function marquerDoublonsEntrePays(arts) {
     compte.forEach((k, j) => {
       if (k < 4 || replie.has(j)) return;
       const b = ordre[j];
-      if (b.cy === a.cy || b.primary === a.primary) return;
+      // Une même source ne se replie d'un pays à l'autre que mot pour mot
+      // (25/12/2026 : le même communiqué SUNA sous Soudan et sous Éthiopie).
+      if (b.cy === a.cy || (b.primary === a.primary && titreNormalise(a.title) !== titreNormalise(b.title))) return;
       if (Math.abs((a.pubDate || 0) - (b.pubDate || 0)) > FENETRE) return;
       if (!memeFaitEntrePays(a, b)) return;
       replie.add(j);
@@ -12048,6 +12044,13 @@ function marquerDoublonsEntrePays(arts) {
     });
   });
   return replie.size;
+}
+
+// Dans une liste à plusieurs pays, une actu rattachée à deux pays ne paraît
+// qu'une fois (marques posées ci-dessus ; même règle que le Flux « tous pays »).
+function sansCopiesAutresPays(liste) {
+  const vis = new Set(liste.map(x => x.id));
+  return liste.filter(x => !x._repliEntrePays || !vis.has(x._repliEntrePays));
 }
 
 function attachConfidenceScores() {
@@ -19219,7 +19222,7 @@ function getArticlesATraiter(cyFiltre, zoneFiltre) {
   try { traites = JSON.parse(localStorage.getItem('sentinel_articles_traites') || '[]'); } catch(_) {}
   const traitesSet = new Set(traites);
   const LVL_ORDER = {crit:0, high:1, mod:2, ok:3};
-  return (ALL || [])
+  return sansCopiesAutresPays((ALL || [])
     .filter(a => estActuModule(a) && actuLisible(a) && !traitesSet.has(a.id)
       && (!cyFiltre || cyFiltre === 'all' || a.cy === cyFiltre)
       && (!zoneFiltre || zoneFiltre === 'all' || (typeof CY_TO_ZONE !== 'undefined' && CY_TO_ZONE[a.cy] === zoneFiltre)))
@@ -19241,7 +19244,7 @@ function getArticlesATraiter(cyFiltre, zoneFiltre) {
     // present et garde son niveau — il attend son tour.
     .sort((a, b) => ((a.cy === 'INT' ? 1 : 0) - (b.cy === 'INT' ? 1 : 0))
       || (LVL_ORDER[a.level] - LVL_ORDER[b.level])
-      || ((b.pubDate||0) - (a.pubDate||0)));
+      || ((b.pubDate||0) - (a.pubDate||0))));
 }
 
 function marquerArticleTraite(id) {
@@ -19586,9 +19589,7 @@ function resumeDashboard(scores, enTension, nbCrit, nbHigh, couleurNiv) {
     + '<div class="dr-def">' + (en ? 'Level orange, brown or red' : 'Niveau orange, marron ou rouge') + '</div>'
     + '<div class="dr-niv">' + (chips || '<span style="font-size:var(--fs-sm);color:var(--t2);">' + (en ? 'No country at Level 3/5 or above.' : 'Aucun pays au niveau 3/5 ou plus.') + '</span>') + '</div></div>'
     + '<div class="dr-liste">' + (top || '') + '</div>'
-    + '<div class="dr-faits"><span>' + (en ? 'Last ' : 'Dernières ') + libelleFenetre() + ' : </span>'
-    + '<span data-filtre="niveau:crit" role="button" tabindex="0">' + nbCrit + (en ? ' critical news' : ' actus critiques') + '</span>'
-    + '<span data-filtre="niveau:high" role="button" tabindex="0">' + nbHigh + (en ? ' high news' : ' actus élevées') + '</span>'
+    + '<div class="dr-faits">'
     + '<span data-filtre="confiance:" role="button" tabindex="0">' + scores.filter(x => x.confiance && x.confiance.cle === 'faible').length + (en ? ' countries with low confidence' : ' pays à confiance faible') + '</span></div>'
     + '</section>';
 }
@@ -19714,7 +19715,9 @@ function evolutionNiveaux(serie, max) {
       if (l[i][1] !== l[i - 1][1]) out.push({ cy, jour: l[i][0], de: l[i - 1][1], a: l[i][1], hausse: NIV[l[i][1]].f > NIV[l[i - 1][1]].f });
     }
   });
-  return out.sort((x, y) => x.jour < y.jour ? 1 : x.jour > y.jour ? -1 : x.cy.localeCompare(y.cy)).slice(0, max || 6);
+  const vus = new Set(); // une ligne par pays : son dernier changement
+  return out.sort((x, y) => x.jour < y.jour ? 1 : x.jour > y.jour ? -1 : x.cy.localeCompare(y.cy))
+    .filter(e => !vus.has(e.cy) && vus.add(e.cy)).slice(0, max || 6);
 }
 function codePaysLibre(cy) {
   if (!cy) return null;
@@ -19743,7 +19746,7 @@ function veilleDashboard(artsActifs, couleurNiv) {
   // (19/12/2026, comme au Flux) ; les compteurs, eux, gardent toutes les actus.
   // Mes pays sont déjà dans « À retenir », plus haut : ici, les autres seulement.
   const mesPays = (typeof SentiqV3 !== 'undefined' && SentiqV3.mesPays) ? SentiqV3.mesPays() : [];
-  const graves = dernieresActusGraves(actusAffichables(artsActifs).filter(a => !mesPays.includes(a.cy)), 6);
+  const graves = dernieresActusGraves(sansCopiesAutresPays(actusAffichables(artsActifs)).filter(a => !mesPays.includes(a.cy)), 6);
   const lignes = graves.length ? graves.map(a => {
     const p = infoPays(a.cy), l = lp(a.level);
     return '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))" title="' + (en ? 'Open this news item' : 'Ouvrir cette actu') + '">'
@@ -20237,7 +20240,7 @@ async function updSynthese() {
 
   const byCat={securite:[],humanitaire:[],politique:[],economique:[],divers:[]};
   const enTete = new Set(getArticlesATraiter(fSyCy !== 'all' ? fSyCy : 'all', fSyZone !== 'all' ? fSyZone : 'all').slice(0,15).map(a=>a.id));
-  actusAffichables(perimetre).filter(a=>!enTete.has(a.id)).sort((a,b)=>(b.pubDate||0)-(a.pubDate||0)).slice(0,60)
+  sansCopiesAutresPays(actusAffichables(perimetre)).filter(a=>!enTete.has(a.id)).sort((a,b)=>(b.pubDate||0)-(a.pubDate||0)).slice(0,60)
     .forEach(a=>{if(byCat[a.cat])byCat[a.cat].push(a);});
 
   const cats=[

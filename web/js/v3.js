@@ -125,19 +125,27 @@
   const LOISIRS = ['concert', 'festival', 'foire', 'sportif', 'ceremonie'];
   const BANALS = new Set('concert festival spectacle culture cote ivoire edition grand grande journee noel soiree salon foire'.split(' '));
   const noms = (t) => new Set(lieux(String(t || '').replace(RUBRIQUE, '')).filter((m) => !BANALS.has(m) && ![...BANALS].some((b) => b.slice(0, 6) === m)));
+  // Deux médias, un même rendez-vous, des titres différents : même jour, même
+  // pays, même type et au moins deux mots parlants communs (25/12/2026 :
+  // « Foire des produits forestiers », « Comrades Marathon »). Jamais pour les
+  // travaux ni les manifestations, où chaque annonce compte.
+  const PARLE = [...LOISIRS, 'religieux', 'gouvernemental'];
+  const CREUX = new Set('concert festival spectacle culture ivoire edition grande journee premiere nouvelle prochain annonce organise accueille lance lancement international internationale national nationale decembre janvier abidjan dakar conakry bamako ouagadougou artistes public centre region prefecture conseil ministre ministres president presidence republique gouvernement session'.split(' '));
+  const motsParlants = (t) => new Set(sansAccents(String(t || '').replace(RUBRIQUE, '')).split(/[^a-z]+/).filter((m) => m.length >= 6 && !CREUX.has(m)));
   function dedoublonnerAgenda(liste) {
     const vus = new Map(), sortie = [];
     (liste || []).forEach((e) => {
       if (!e || e._calendrier || e._horsAgenda) { sortie.push(e); return; }
       const cle = Math.floor((typeof _agendaTs === 'function' ? _agendaTs(e) : e._ts) / JOUR) + '|' + e.cy;
       const groupe = vus.get(cle) || vus.set(cle, []).get(cle);
-      const n = noms(e.title);
+      const n = noms(e.title), mots = motsParlants(e.title);
       const i = groupe.findIndex((g) => (typeof articlesSontDoublons === 'function' && articlesSontDoublons({ title: g.e.title }, { title: e.title }))
-        || (LOISIRS.includes(e.type) && e.type === g.e.type && [...n].filter((m) => g.n.has(m)).length >= 2));
-      if (i < 0) { groupe.push({ e, n, place: sortie.length }); sortie.push(e); return; }
+        || (LOISIRS.includes(e.type) && e.type === g.e.type && [...n].filter((m) => g.n.has(m)).length >= 2)
+        || (PARLE.includes(e.type) && e.type === g.e.type && [...mots].filter((m) => g.mots.has(m)).length >= 2));
+      if (i < 0) { groupe.push({ e, n, mots, place: sortie.length }); sortie.push(e); return; }
       // Des deux titres, on garde celui qui se raccourcit le mieux.
       const g = groupe[i];
-      if (titreCourt(g.e.title) === g.e.title && titreCourt(e.title) !== e.title) { sortie[g.place] = e; g.e = e; g.n = n; }
+      if (titreCourt(g.e.title) === g.e.title && titreCourt(e.title) !== e.title) { sortie[g.place] = e; g.e = e; g.n = n; g.mots = mots; }
     });
     return sortie;
   }
