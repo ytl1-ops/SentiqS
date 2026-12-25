@@ -104,3 +104,13 @@ test('autour de moi : tout ce qui touche la sûreté, le plus grave d’abord', 
   // Aucune limite de nombre.
   assert.strictEqual(V.trierImpact(Array.from({ length: 30 }, (_, i) => art('Coupure de courant ' + i, { level: 'mod' })), []).length, 30);
 });
+
+test('carburant : la dernière annonce reste jusqu’à la suivante', () => {
+  const a = (title, jour, cy) => ({ title, cy: cy || 'CI', url: 'https://exemple.ci/' + jour, pubDate: Date.UTC(2026, 11, jour) });
+  let m = V.majCarburant({}, [a('Prix du carburant : le super à 905 F', 1)]);
+  m = V.majCarburant(m, [a('Trafic de drogue : saisie', 20), a('Un camion de carburant prend feu', 21)]);
+  assert.strictEqual(m.CI.date, '2026-12-01');
+  m = V.majCarburant(m, [a('Carburant : le prix du gasoil baisse à la pompe', 31)]);
+  assert.strictEqual(m.CI.date, '2026-12-31');
+  assert.strictEqual(V.majCarburant(m, [a('Prix du carburant ancien', 2)]).CI.date, '2026-12-31');
+});

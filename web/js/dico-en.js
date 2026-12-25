@@ -34,6 +34,7 @@
     "Ma matinée": "My morning",
     "Choisir mes pays (10 au plus)": "Choose my countries (10 max)",
     "Afficher ma ville": "Show my city",
+    "Carburant : aucune actu connue pour ce pays.": "Fuel: no known news for this country.",
     "Tout voir": "See all",
     "À suivre": "To watch",
     "Transport": "Transport",

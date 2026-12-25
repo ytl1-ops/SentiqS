@@ -346,6 +346,21 @@ function ecrireResumeActions(md) {
         } catch (e) {
           console.warn('::warning::Première vue non notée : ' + ((e && e.message) || e));
         }
+        // Dernière annonce carburant de chaque pays (25/12/2026) : gardée jusqu'à
+        // la suivante, même quand l'actu a quitté la fenêtre du cache.
+        try {
+          const V3 = require('../web/js/v3.js');
+          const cands = fusionnes.filter((a) => a && V3.estCarburant(a.title));
+          const noms = await page.evaluate((ids) => ids.map((i) => (typeof srcName === 'function' ? srcName(i) : '')), cands.map((a) => a.primary));
+          const fichier = path.join(RACINE_HISTORIQUE, 'carburant.json');
+          const ancien = fs.existsSync(fichier) ? JSON.parse(fs.readFileSync(fichier, 'utf8')) : {};
+          const neuf = V3.majCarburant(ancien, cands.map((a, i) => Object.assign({}, a, { media: noms[i] })));
+          const texte = JSON.stringify(neuf, null, 1) + '\n';
+          if (!fs.existsSync(fichier) || fs.readFileSync(fichier, 'utf8') !== texte) fs.writeFileSync(fichier, texte);
+          console.log('Carburant : ' + Object.keys(neuf).length + ' pays avec une annonce.');
+        } catch (e) {
+          console.warn('::warning::Actus carburant non enregistrées : ' + ((e && e.message) || e));
+        }
         const pubFs = await cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch, { precedent: existant });
         console.log('Cache Firestore publié : ' + pubFs.nbArticles + ' articles, ' + pubFs.parts
           + ' morceau(x), ' + Math.round(pubFs.octets / 1024) + ' Ko (emplacement ' + pubFs.emplacement + ').');

@@ -189,6 +189,37 @@
   ];
   const simple = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, "'");
   const themeProche = (titre) => { const t = simple(titre); const r = THEMES_PROCHES.find(([, re]) => re.test(t)); return r ? r[0] : ''; };
+  // ── Carburant : la dernière annonce de prix ou de pénurie d'un pays reste
+  // affichée jusqu'à la suivante (YORO, 25/12/2026).
+  const estCarburant = (titre) => themeProche(titre) === 'Carburant'
+    && /prix|pompe|tarif|hausse|baisse|inchang|stable|augment|penurie|rupture|litre|fcfa|price|shortage|hike|cuts?\b|rise/.test(simple(titre));
+  function majCarburant(ancien, arts) {
+    const neuf = Object.assign({}, ancien);
+    (arts || []).forEach((a) => {
+      if (!a || !a.cy || a.cy === 'INT' || !/^https?:/.test(a.url || '') || !a.pubDate || !estCarburant(a.title)) return;
+      const date = new Date(a.pubDate).toISOString().slice(0, 10);
+      if (!neuf[a.cy] || date > neuf[a.cy].date) neuf[a.cy] = { titre: a.title, url: a.url, media: a.media || '', date };
+    });
+    return neuf;
+  }
+  let carburant = null, carburantLu = 0;
+  async function lireCarburant() {
+    if (carburant && Date.now() - carburantLu < 600000) return carburant;
+    try {
+      const r = await fetch('historique/carburant.json', { cache: 'no-cache' });
+      if (r.ok) { carburant = await r.json(); carburantLu = Date.now(); }
+    } catch (_) { /* hors ligne : ce qui a déjà été lu reste */ }
+    return carburant || {};
+  }
+  async function htmlCarburant(cy) {
+    const avecMedia = ALL.filter((a) => a.cy === cy).map((a) => Object.assign({}, a, { media: nomMedia(a) }));
+    const e = majCarburant(await lireCarburant(), avecMedia)[cy];
+    if (e) await traduire([e.titre]);
+    if (!e || !actuLisible({ title: e.titre })) return { url: '', html: '<p class="v3-vide">' + ech(L('Carburant : aucune actu connue pour ce pays.')) + '</p>' };
+    return { url: e.url, html: '<a class="v3-fait" style="border-left-color:' + COULEURS.jaune[0] + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(e.url) ? e.url : '#') + '"><small>'
+      + ech(L('Carburant')) + ' · ' + jourCourt(e.date) + (e.media ? ' · ' + ech(e.media) : '') + '</small><strong>' + ech(L(e.titre)) + '</strong></a>' };
+  }
+
   // « Sans exception » (YORO, 25/12/2026) : tout ce qui peut toucher la sûreté du
   // pays. Un fait à niveau, une décision à impact ou un thème pratique ; seuls le
   // sport, les loisirs et le hors-sujet évident sortent. Aucune limite de nombre.
@@ -217,10 +248,11 @@
   };
   // La traduction ne doit pas retarder le bloc : au-delà de 8 s, on affiche ce qui est lisible.
   const traduire = (titres) => Promise.race([preTraduireRapport(titres).catch(() => {}), new Promise((ok) => setTimeout(ok, 8000))]);
+  const nomMedia = (a) => (a.primary && typeof srcName === 'function' ? srcName(a.primary) : '');
   const titreEcran = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
   const carteFait = (x) => '<a class="v3-fait" style="border-left-color:' + (x.a.level === 'crit' ? COULEURS.rouge[0] : x.a.level === 'high' ? COULEURS.orange[0] : 'var(--b)')
     + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(x.a.url) ? x.a.url : '#') + '"><small>' + ech(x.pays ? x.pays + ' · ' : '') + ech(L(x.theme))
-    + (x.a.pubDate ? ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) : '') + '</small><strong>' + ech(titreEcran(x.a)) + '</strong></a>';
+    + (x.a.pubDate ? ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) : '') + (nomMedia(x.a) ? ' · ' + ech(nomMedia(x.a)) : '') + '</small><strong>' + ech(titreEcran(x.a)) + '</strong></a>';
   async function htmlProches() {
     const tete = '<h3>Autour de moi</h3>';
     if (!lieu) return tete + '<p class="v3-vide">' + ech(L('Touchez « Afficher ma ville » pour voir les actus autour de vous.')) + '</p>';
@@ -229,11 +261,12 @@
     const arts = ALL.filter((a) => a.cy === lieuPays && (a.pubDate || 0) > Date.now() - 7 * JOUR);
     const liste = trierImpact(regrouperEvenements(arts, (a) => titreLuPourDoublons(a) || a.title), lieu.split(', '));
     await traduire(liste.map((x) => x.a.title));
-    const lisibles = liste.filter((x) => actuLisible(x.a));
+    const essence = await htmlCarburant(lieuPays);
+    const lisibles = liste.filter((x) => actuLisible(x.a) && x.a.url !== essence.url);
     const age = typeof _majDonneesTs !== 'undefined' && _majDonneesTs ? _majDonneesTs : 0;
     return tete + '<div class="v3-date">' + ech(PAYS_INFO[lieuPays].name) + (age ? ' · <span id="v3Age">' + ech(texteAge(age)) + '</span>' : '') + '</div>'
-      + (lisibles.length ? repli('proches', lisibles.map(carteFait), 8) : '<p class="v3-vide">' + ech(L('Rien de publié sur la sûreté de ce pays en ce moment.')) + '</p>')
-      + (lisibles.some((x) => x.theme === 'Carburant') ? '' : '<p class="v3-vide">' + ech(L('Carburant : aucune actu publiée en ce moment.')) + '</p>');
+      + essence.html
+      + (lisibles.length ? repli('proches', lisibles.map(carteFait), 8) : '<p class="v3-vide">' + ech(L('Rien de publié sur la sûreté de ce pays en ce moment.')) + '</p>');
   }
   const texteAge = (ts) => {
     const min = Math.max(0, Math.round((Date.now() - ts) / 60000));
@@ -406,7 +439,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { periode, themeProche, aImpact, trierImpact, fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, aVenirUtile, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
