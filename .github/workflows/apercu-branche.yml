@@ -5,7 +5,7 @@ name: Aperçu de la version de travail
 # (https://<projet>.web.app) n'est PAS touché : seul un push sur main le publie.
 on:
   push:
-    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres, claude/rapport-sans-source, claude/flux-medias-cgu, claude/mobile-appli, claude/veille-legere, claude/pays-actus, claude/fluidite-2, claude/paiement, claude/agenda-envoi]
+    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres, claude/rapport-sans-source, claude/flux-medias-cgu, claude/mobile-appli, claude/veille-legere, claude/pays-actus, claude/fluidite-2, claude/paiement]
     paths: ['web/**', 'firebase.json', '.github/workflows/apercu-branche.yml']
 
 permissions:
@@ -60,7 +60,6 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "claude/pays-actus" ]; then canal=actus; fi
           if [ "$GITHUB_REF_NAME" = "claude/fluidite-2" ]; then canal=leger; fi
           if [ "$GITHUB_REF_NAME" = "claude/paiement" ]; then canal=paiement; fi
-          if [ "$GITHUB_REF_NAME" = "claude/agenda-envoi" ]; then canal=v3; fi
           npx -y firebase-tools@15.34.0 hosting:channel:deploy "$canal" \
             --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json" \
             || { echo "::error::Échec de la publication :"; cat "$RUNNER_TEMP/apercu.json"; exit 1; }
