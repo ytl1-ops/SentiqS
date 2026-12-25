@@ -80,7 +80,7 @@
   }
   async function pdf(c) {
     await chargerBibliotheque('pdf');
-    const { PDFDocument, StandardFonts, rgb, PDFString } = PDFLib;
+    const { PDFDocument, StandardFonts, rgb, PDFString, PDFName } = PDFLib;
     const doc = await PDFDocument.create();
     const normal = await doc.embedFont(StandardFonts.Helvetica), gras = await doc.embedFont(StandardFonts.HelveticaBold);
     // Les polices standard ne savent pas tout écrire : un signe inconnu est omis.
@@ -96,7 +96,12 @@
         if (y < M) { page = doc.addPage([W, H]); y = H - M - taille; }
         if (n) page.drawRectangle({ x: M, y: y - 1, width: 8, height: taille, color: teinte(n.fond) });
         page.drawText(l, { x: M + dx, y, size: taille, font: f, color: teinte(lien ? '#2C5AAE' : couleur) });
-        if (lien) page.node.addAnnot(doc.context.register(doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [M, y - 2, M + f.widthOfTextAtSize(l, taille), y + taille], Border: [0, 0, 0], A: { Type: 'Action', S: 'URI', URI: PDFString.of(lien) } })));
+        if (lien) {
+          // pdf-lib 1.4 : pas d'aide pour les liens, l'annotation est ajoutée à la page.
+          const ref = doc.context.register(doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [M, y - 2, M + f.widthOfTextAtSize(l, taille), y + taille], Border: [0, 0, 0], A: { Type: 'Action', S: 'URI', URI: PDFString.of(lien) } }));
+          const deja = page.node.Annots();
+          if (deja) deja.push(ref); else page.node.set(PDFName.of('Annots'), doc.context.obj([ref]));
+        }
       });
     });
     return new Blob([await doc.save()], { type: 'application/pdf' });
