@@ -63,11 +63,15 @@ const dire = (...a) => { console.log(...a); journal.push(a.join(' ')); };
     });
     return Object.entries(r).map(([k, v]) => k + ' ' + v.length + '\n  ' + v.slice(0, 45).join('\n  ')).join('\n');
   }));
-  // Avant : la version en ligne, sur la même collecte gardée par le navigateur.
-  racine = path.resolve('/tmp/avant/web');
-  await page.goto('http://localhost:8741/SentiqS_Web.html', { waitUntil: 'load', timeout: 60000 });
-  await page.waitForTimeout(8000);
-  dire('actus reprises : ' + await page.evaluate(() => ALL.length));
+  // Avant : les deux anciens tris rejoués sur les mêmes données, pour une comparaison à l'identique.
+  await page.evaluate(() => {
+    const TYPES = ['concert', 'festival', 'foire', 'colloque', 'seminaire', 'sportif', 'ceremonie'];
+    const MOTS = /concert|festival|championnat|tournoi|\bmatch\b|judo|foot(ball)?\b|\bgala\b|spectacle|arbre de no[eë]l|c[eé]l[eè]bre la naissance/i;
+    const tout = agendaComplet;
+    agendaComplet = async () => (await tout()).filter((e) => !(e._detecteAuto || e._agent) || !TYPES.includes(e.type) || e.impact !== 'faible');
+    window.__venir = () => { const f = agendaComplet; agendaComplet = async () => (await f()).filter((e) => e._calendrier || e.impact === 'haut' || e.impact === 'moyen' || (!TYPES.includes(e.type) && !MOTS.test(e.title || ''))); };
+  });
+  await page.evaluate(() => window.__venir());
   await mesurer('avant');
   fs.writeFileSync(path.join(SORTIE, 'journal.txt'), journal.join('\n'));
   await nav.close(); process.exit(0);
