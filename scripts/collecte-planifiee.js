@@ -617,7 +617,7 @@ function ecrireResumeActions(md) {
               const donnees = await page.evaluate(async (c) => {
                 if (typeof donneesBulletinPays !== 'function') return null;
                 const d = donneesBulletinPays(c);
-                d.aVenir = await SentiqV3.aVenirPays(c, 7).catch(() => []);
+                d.aVenir = typeof SentiqV3 === 'undefined' ? [] : await SentiqV3.aVenirPays(c, 7).catch(() => []);
                 return d;
               }, cy);
               if (!donnees) { console.warn('  Bulletin ' + cy + ' : la page ne fournit pas donneesBulletinPays.'); continue; }
