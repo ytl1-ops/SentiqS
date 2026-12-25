@@ -92,8 +92,9 @@ function dateDAnnonce(corps, pub, maintenant) {
 // Titre qui place l'événement ailleurs : un autre pays nommé (et pas le sien),
 // ou un public étranger (« son public parisien », « Expo Belgrade »).
 function ailleurs(titre, o) {
+  if (/^(france|usa|etats unis|chine)\s*:/.test(plat(titre))) return true;
   const t = ' ' + plat(titre).replace(/[^a-z0-9]+/g, ' ') + ' ';
-  if (/ (parisiens?|a paris|belgrade|assouan|rdc|coupe de france|ligue 1 francaise) /.test(t) && o.cy !== 'CD') return true;
+  if (/ (parisiens?|a paris|belgrade|assouan|rdc|coupe de france|ligue 1 francaise|hong kong|las vegas|kocaelispor|trabzonspor) /.test(t) && o.cy !== 'CD') return true;
   const noms = o.noms || {};
   const a = (cy) => noms[cy] && t.includes(' ' + plat(noms[cy].fr).replace(/[^a-z0-9]+/g, ' ') + ' ');
   return !a(o.cy) && Object.keys(noms).some((cy) => cy !== o.cy && a(cy));

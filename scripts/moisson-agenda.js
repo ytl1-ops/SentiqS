@@ -19,22 +19,31 @@ const PAYS = ['CI', 'BF', 'ML', 'GN', 'SN', 'BJ', 'TG', 'NE', 'CM'];
 const DEDIEES = [
   ['CI', 'Abidjan.net Showbiz', 'showbiz', 'https://news.abidjan.net/dossier/1863-showbiz/articles'],
   ['CI', 'Abidjan.net Culture', 'showbiz', 'https://news.abidjan.net/dossier/4146-activites-artistiques-et-culturelles-2026'],
-  ['CI', 'Ministère de l’Entretien routier', 'route', 'https://www.entretienroutier.gouv.ci/all-communiques.php'],
-  ['BF', 'Burkina24 Musique', 'showbiz', 'https://burkina24.com/category/actualite/culture/musique-culture/feed/'],
   ['BF', 'Burkina24 Infrastructures', 'route', 'https://burkina24.com/category/actualite/societe/infrastructures/feed/'],
-  ['SN', 'AGEROUTE Sénégal', 'route', 'https://ageroute.sn/category/communiques'],
   ['GN', 'Guinéenews Culture', 'showbiz', 'https://guineenews.org/category/culture/feed/'],
   ['CI', 'AIP Culture', 'showbiz', 'https://www.aip.ci/category/culture/feed/'],
   ['CI', 'AIP Société', 'presse', 'https://www.aip.ci/category/societe/feed/'],
-  ['CI', 'Fraternité Matin Culture', 'showbiz', 'https://www.fratmat.info/category/culture/feed/'],
   ['CI', 'Économie Ivoirienne, agenda', 'presse', 'https://www.economie-ivoirienne.ci/agenda'],
 ];
+// Organismes officiels des routes et ministères des travaux publics (25/12/2026,
+// YORO : « des pages qui relaient ces actus, 54 pays, fiables »). Critère : le
+// site de l'organisme lui-même, et une page lue par la machine ce jour-là.
+// ageroute.ci (403), ageroute.sn (sans réponse) et rda.org.zm (403) refusent la
+// lecture automatique : à consulter à la main.
+const OFFICIELS = {
+  CD: ['https://officedesroutes.cd/'], CI: ['https://www.fer.ci/', 'https://www.entretienroutier.gouv.ci/', 'https://www.oser.ci/'],
+  ET: ['https://www.era.gov.et/'], GM: ['https://nra.gm/'], KE: ['https://kenha.co.ke/', 'https://kura.go.ke/'], LR: ['https://mpw.gov.lr/'],
+  MA: ['https://www.adm.co.ma/'], SL: ['https://slra.gov.sl/'], TZ: ['https://www.tanroads.go.tz/'],
+};
 // Les annonces datent souvent de plusieurs semaines : les pages suivantes d'un
 // flux (WordPress) sont lues aussi, jusqu'à 45 jours en arrière.
 const PAGES_FLUX = 6;
 // Recherches sur les sites de presse qui les acceptent (flux de recherche).
 const RECHERCHES = { fr: [['concert', 'showbiz'], ['festival', 'showbiz'], ['spectacle', 'showbiz'], ['foire', 'presse'], ['forum', 'presse'], ['se tiendra', 'presse'], ['prévu le', 'presse'], ['fermeture', 'route'], ['déviation', 'route'], ['travaux route', 'route']],
-  en: [['concert', 'showbiz'], ['festival', 'showbiz'], ['conference', 'presse'], ['scheduled', 'presse'], ['road closure', 'route']] };
+  en: [['concert', 'showbiz'], ['festival', 'showbiz'], ['conference', 'presse'], ['scheduled', 'presse'], ['road closure', 'route']],
+  pt: [['concerto', 'showbiz'], ['festival', 'showbiz'], ['conferência', 'presse'], ['estrada encerrada', 'route'], ['obras', 'route']] };
+const ANGLOPHONES = ['BW', 'ER', 'ET', 'GH', 'GM', 'KE', 'LR', 'LS', 'LY', 'MU', 'MW', 'NA', 'NG', 'RW', 'SC', 'SD', 'SL', 'SO', 'SS', 'SZ', 'TZ', 'UG', 'ZA', 'ZM', 'ZW', 'EG'];
+const LUSOPHONES = ['AO', 'CV', 'GW', 'MZ', 'ST'];
 
 const robots = new Map();
 const dernier = new Map();
@@ -61,26 +70,31 @@ async function main() {
   const html = fs.readFileSync(path.join(RACINE, 'web', 'SentiqS_Web.html'), 'utf8');
   const detecter = M.detecteur(html);
   const { srcs, noms } = lireRegistre(html);
-  const registre = srcs.filter((s) => PAYS.includes(s.cy));
-  const taches = DEDIEES.map(([cy, source, theme, url]) => ({ cy, source, theme, url, dediee: true }));
+  const tous = Object.keys(noms);
+  const registre = srcs.filter((s) => tous.includes(s.cy));
+  const officiels = Object.entries(OFFICIELS).flatMap(([cy, urls]) => urls.map((url) => [cy, new URL(url).hostname.replace(/^www\./, ''), 'route', url]));
+  const taches = DEDIEES.concat(officiels).map(([cy, source, theme, url]) => ({ cy, source, theme, url, dediee: true }));
   const sites = new Map();
   for (const s of registre.filter((x) => /^https?:/.test(x.rss || '') && !/google|bing|gdelt|reliefweb/.test(x.rss)).sort((a, b) => b.score - a.score)) {
     const origine = new URL(s.rss).origin;
     taches.push({ cy: s.cy, source: s.n, theme: 'presse', url: s.rss });
-    if (!sites.has(origine) && [...sites.values()].filter((x) => x.cy === s.cy).length < (s.cy === 'CI' ? 10 : 6)) sites.set(origine, { cy: s.cy, source: s.n });
+    if (!sites.has(origine) && [...sites.values()].filter((x) => x.cy === s.cy).length < (s.cy === 'CI' ? 10 : PAYS.includes(s.cy) ? 6 : 3)) sites.set(origine, { cy: s.cy, source: s.n });
   }
   for (const [origine, s] of sites) {
-    for (const [q, theme] of RECHERCHES[['NG', 'GH', 'KE'].includes(s.cy) ? 'en' : 'fr']) taches.push({ cy: s.cy, source: s.source, theme, url: origine + '/?s=' + encodeURIComponent(q) + '&feed=rss2' });
+    for (const [q, theme] of RECHERCHES[LUSOPHONES.includes(s.cy) ? 'pt' : ANGLOPHONES.includes(s.cy) ? 'en' : 'fr']) taches.push({ cy: s.cy, source: s.source, theme, url: origine + '/?s=' + encodeURIComponent(q) + '&feed=rss2' });
   }
   taches.forEach((t) => { t.noms = noms; });
   const trouves = [], aOuvrir = new Map(), muets = new Set();
   await enParallele(taches, 24, async (t) => {
     if (refus.has(new URL(t.url).origin + '?s') && t.url.includes('?s=')) return;
+    t.essaye = true;
     const r = await lire(t.url);
-    if (!r.texte) { if (t.url.includes('?s=')) refus.set(new URL(t.url).origin + '?s', r.raison); if (t.dediee) muets.add(t.source + ' (' + r.raison + ')'); return; }
+    if (!r.texte) { if (t.url.includes('?s=')) refus.set(new URL(t.url).origin + '?s', r.raison); if (t.dediee) muets.add(t.source + ' (' + r.raison + ')'); t.raison = r.raison; return; }
     const flux = /<(rss|feed|rdf)[\s>:]/i.test(r.texte.slice(0, 1000));
     if (!flux && !t.dediee) { if (t.url.includes('?s=')) refus.set(new URL(t.url).origin + '?s', 'pas un flux'); return; }
     const articles = flux ? M.lireFlux(r.texte) : M.liensPage(r.texte, t.url).slice(0, 40);
+    t.lu = articles.length;
+    if (!flux) t.page = ((r.texte.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ').trim().slice(0, 90);
     if (flux && !t.url.includes('?s=') && /feed\/?$/.test(t.url)) {
       for (let n = 2; n <= PAGES_FLUX && articles.length; n++) {
         const p = await lire(t.url + '?paged=' + n);
@@ -97,7 +111,7 @@ async function main() {
     }
   });
   // Titre d'agenda sans date dans le résumé : la date est cherchée dans l'article.
-  const lot = [...aOuvrir.values()].sort((a, b) => (b.t.dediee ? 1 : 0) - (a.t.dediee ? 1 : 0) || (a.t.cy === 'CI' ? -1 : 0) - (b.t.cy === 'CI' ? -1 : 0) || b.pub - a.pub).slice(0, 500);
+  const lot = [...aOuvrir.values()].sort((a, b) => (b.t.dediee ? 1 : 0) - (a.t.dediee ? 1 : 0) || (a.t.cy === 'CI' ? -1 : 0) - (b.t.cy === 'CI' ? -1 : 0) || b.pub - a.pub).slice(0, 1400);
   let lus = 0;
   await enParallele(lot, 16, async (a) => {
     const r = await lire(a.url);
@@ -120,5 +134,14 @@ async function main() {
   console.log('  pays : ' + compte((e) => e.cy));
   console.log('  thèmes : ' + compte((e) => e.theme) + ' · types : ' + compte((e) => e.type));
   if (muets.size) console.log('  sources dédiées illisibles : ' + [...muets].join(' ; '));
+  // Couverture pays par pays : sources lisibles et événements retenus.
+  const couverture = Object.keys(noms).map((cy) => ({
+    cy, pays: noms[cy].fr,
+    medias: [...new Set(taches.filter((t) => t.cy === cy && !t.dediee && t.lu > 0).map((t) => t.source))],
+    speciales: taches.filter((t) => t.cy === cy && t.dediee).map((t) => ({ nom: t.source, url: t.url, lu: t.lu || 0, raison: t.raison || '', titre: t.page || '' })),
+    evenements: evenements.filter((e) => e.cy === cy).length,
+  }));
+  if (process.env.COUVERTURE) fs.writeFileSync(process.env.COUVERTURE, JSON.stringify(couverture, null, 1));
+  console.log('  pays avec au moins un média lu : ' + couverture.filter((c) => c.medias.length).length + '/' + couverture.length + ' · avec un événement : ' + couverture.filter((c) => c.evenements).length);
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
