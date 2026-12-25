@@ -112,8 +112,10 @@
     const D = docx;
     const enfants = paragraphes(c).map(([style, t, lien, n]) => {
       const [taille, fort, couleur, avant] = STYLES[style];
-      const run = (s) => new D.TextRun({ text: s, bold: fort, size: taille * 2, color: (lien ? '#2C5AAE' : n ? n.fond : couleur).slice(1) });
-      return new D.Paragraph({ spacing: { before: avant * 20 }, children: [lien ? new D.ExternalHyperlink({ link: lien, children: [run(t)] }) : run(t)] });
+      const run = (s, teinte) => new D.TextRun({ text: s, bold: fort, size: taille * 2, color: (teinte || (lien ? '#2C5AAE' : couleur)).slice(1) });
+      // La couleur du niveau va sur un carré : un texte jaune sur blanc ne se lit pas.
+      const enfants = lien ? [new D.ExternalHyperlink({ link: lien, children: [run(t)] })] : [run(t)];
+      return new D.Paragraph({ spacing: { before: avant * 20 }, children: n ? [run('■ ', n.fond)].concat(enfants) : enfants });
     });
     return D.Packer.toBlob(new D.Document({ sections: [{ children: enfants }] }));
   }
