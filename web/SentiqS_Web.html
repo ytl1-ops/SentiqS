@@ -4078,6 +4078,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 .v3-choix div{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px;max-height:220px;overflow:auto;font-size:var(--fs-sm)}
 .v3-choix label{display:flex;gap:6px;align-items:center;min-height:32px}
 .v3-vide{color:var(--t2);font-size:var(--fs-sm);margin:0}
+#alerteLegende{display:none}
 .v3-legende{display:flex;flex-wrap:wrap;gap:8px;font-size:var(--fs-micro);color:var(--t2)}
 .v3-legende b{display:inline-block;min-width:24px;padding:2px 5px;border-radius:12px;text-align:center}
 .v3-grille{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
@@ -8348,7 +8349,7 @@ function donneesBulletinPays(cy) {
       resume = tr && !texteEtranger(tr) ? (tr.length > 220 ? tr.slice(0, 217).replace(/\s+\S*$/, '') + '…' : tr) : null;
     }
     return {
-      autres: a._groupe ? a._groupe.length : 0,
+      autres: (a._groupe ? a._groupe.length : 0) + (a._versionsRepliees || 0),
       bilans: a._groupe ? SentiqV3.bilans([a, ...a._groupe].map(x => titreLuPourDoublons(x) || x.title)) : '',
       titre: titreLuPourDoublons(a) || a.title, url: a.url || null, source: srcName(a.primary), niveau: a.level, cat: a.cat || null,
       resume,
@@ -8367,6 +8368,7 @@ function donneesBulletinPays(cy) {
     niveau: sc.key, libelle: NIV[sc.key].label, sous: NIV[sc.key].sous, total100: sc.total100,
     confiance: sc.confiance, motifPlafond: sc.motifPlafond, socleEcarte: sc.socleEcarte || null,
     faits, faitsNotables: notables.length, articlesDuJour: duJour.length,
+    nonTraduits: candidats.filter(a => !actuLisible(a)).length,
     consignes: MESURES[sc.key] || null,
     socle, facteurs: (FACTEURS_SPECIAUX[cy] || []).map(f => ({ label: f.label, bonus: f.bonus, revu: f.revu || null })),
     angleMort: { muet: dans(am.muets), horsAlerte: dans(am.horsAlerte), sourceUnique: dans(am.sourceUnique), socleAncien: dans(am.socleAncien),

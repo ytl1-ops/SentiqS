@@ -350,11 +350,12 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
     + '<p class="meta">Établi le ' + esc(heureUTC(genereMs)) + ' GMT à partir de la collecte la plus récente. '
     + 'Diffusion visée : 7 h GMT ; le passage réel de la collecte peut la décaler jusqu\'à la mi-journée.</p>'
     + '<h2>1. L\'essentiel</h2>'
-    + (d.faits.length ? '<p class="une">' + esc(d.faits[0].titre) + '</p>' : '')
+    + (d.faits.length && d.faits[0].niveau !== 'mod' ? '<p class="une">' + esc(d.faits[0].titre) + '</p>' : '')
     + '<p class="bref">' + esc(phraseEnBref(d, t)) + '</p>'
     + (d.motifPlafond ? '<p class="meta">' + esc(d.motifPlafond) + '.</p>' : '')
     + blocConsignes(d.consignes)
     + '<h2>2. Faits des ' + esc(d.fenetreH) + ' dernières heures</h2>' + faits
+    + (d.nonTraduits ? '<p class="meta">' + d.nonTraduits + ' article(s) en langue étrangère en attente de traduction, non affiché(s) : voir les sources ou l\'application.</p>' : '')
     + '<p class="meta">Cotation : <strong>Confirmé</strong> = recoupé par une seconde source distincte (pas une confirmation officielle) ; '
     + '<strong>Probable</strong> = une seule source jugée fiable ; <strong>Non confirmé</strong> = une seule source, sous le seuil de fiabilité. '
     + 'La gravité est estimée automatiquement sur le titre.</p>'

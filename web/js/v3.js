@@ -11,7 +11,7 @@
   const ech = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // ── Hors sûreté vu dans les bulletins du 25/12 ; un mot d'atteinte garde le fait.
-  const HORS = /\b(arbre de noel|quand consulter|calculs? (du rein|renaux)|formes? aux?|beneficiaires formes|10 things|voici comment|ce qu il faut savoir)\b/;
+  const HORS = /\b(arbre de noel|repas de noel|journee de compassion|quand consulter|calculs? (du rein|renaux)|formes? aux?|beneficiaires formes|10 things|voici comment|ce qu il faut savoir)\b/;
   const ATTEINTE = /\b(tue[es]?|morts?|blesse|attaque|enlev|kidnap|incendi|inondation|manifest|emeute|braquage|killed|attack)/;
   const horsBulletin = (titre) => { const t = sansAccents(titre); return HORS.test(t) && !ATTEINTE.test(t); };
 
@@ -88,6 +88,7 @@
       .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)/i.test(e.titre)) return false; vus.add(c); return true; })
       .slice(0, 4);
   }
+  const court = (t) => (t.length > 90 ? t.slice(0, 87).replace(/\s+\S*$/, '') + '…' : t);
   const jourCourt = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
   const pastille = (cle) => '<span class="v3-niv" style="background:' + COULEURS[cle][0] + ';color:' + COULEURS[cle][1] + '">' + ech(L(NIV[cle].label)) + '</span>';
 
@@ -128,7 +129,7 @@
     el.innerHTML = '<div class="v3-tete"><strong>' + ech(PAYS_INFO[cy].name) + '</strong>' + pastille(s.key) + '</div><ul>'
       + '<li>' + faits.length + ' fait' + (faits.length > 1 ? 's' : '') + ' de sûreté sur ' + Math.round(FENETRE_ACTUALITE_MS / 3600000) + ' h</li>'
       + (age != null && age >= 0 ? '<li>Dernier incident vérifié : il y a ' + age + ' jours</li>' : '')
-      + (venir[0] ? '<li>À venir : ' + jourCourt(venir[0].date) + ', ' + ech(venir[0].titre) + '</li>' : '')
+      + (venir[0] ? '<li>À venir : ' + jourCourt(venir[0].date) + ', ' + ech(court(venir[0].titre)) + '</li>' : '')
       + '</ul><button type="button" class="v3-principal" onclick="ouvrirVuePays(\'' + cy + '\')">Ouvrir la fiche pays</button>';
   }
 
@@ -150,7 +151,7 @@
     const el = document.getElementById('v3Matinee');
     if (!el) return;
     const pays = mesPays();
-    const faits = pays.flatMap((cy) => faitsPays(cy).slice(0, 3))
+    const faits = pays.flatMap((cy) => faitsPays(cy).filter((a) => a.level !== 'mod').slice(0, 3))
       .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0))).slice(0, 3);
     await preTraduireRapport(faits.map((a) => a.title));
     const venir = (await Promise.all(pays.map((cy) => aVenirPays(cy, 7).then((l) => l.map((e) => Object.assign({ cy }, e))))))
@@ -166,8 +167,8 @@
       + '<div class="v3-pays">' + niveaux.map((n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>').join('') + '</div>'
       + '<details class="v3-choix"><summary>Choisir mes pays (5 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
       + '<h3>À retenir</h3>' + (faits.length ? faits.map((a) => '<button type="button" class="v3-fait" style="border-left-color:' + COULEURS[calcAlertScore(a.cy).key][0] + '" onclick="ouvrirVuePays(\'' + a.cy + '\')"><small>' + ech(PAYS_INFO[a.cy].name) + '</small><strong>' + ech(titre(a)) + '</strong></button>').join('')
-        : '<p class="v3-vide">Aucun fait de sûreté publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
-      + (venir.length ? '<h3>À venir</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(e.titre) + ' · ' + ech(PAYS_INFO[e.cy].name) + '</li>').join('') + '</ul>' : '')
+        : '<p class="v3-vide">Aucun fait grave publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
+      + (venir.length ? '<h3>À venir</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(court(e.titre)) + ' · ' + ech(PAYS_INFO[e.cy].name) + '</li>').join('') + '</ul>' : '')
       + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
   }
 
@@ -201,7 +202,7 @@
       + '<h3>Appeler</h3>' + (secours ? '<div class="v3-appels">' + secours.lignes.map((l) => '<a href="tel:' + ech(l[2][0].replace(/ /g, '')) + '"><span>' + ech(l[0]) + '</span><b>' + ech(l[2][0]) + '</b></a>').join('') + '</div>' : '<p class="v3-vide">Pas encore de numéro d\'urgence vérifié pour ce pays.</p>')
       + '<button type="button" class="v3-securite" onclick="envoyerJeSuisEnSecurite(PAYS_INFO[\'' + cy + '\'].name)">« Je suis en sécurité »</button>'
       + '<h3>Main courante</h3><textarea id="v3Note" rows="2" maxlength="500" placeholder="Qui, quoi, où"></textarea><button type="button" class="v3-principal" onclick="SentiqV3.noter(\'' + cy + '\')">Noter avec l\'heure</button>'
-      + '<ol class="v3-bloc">' + (c.notes.length ? c.notes.map((n) => '<li><b>' + heure(n.ms) + '</b> ' + ech(n.texte) + '</li>').join('') : '<li class="v3-vide">Rien de noté.</li>') + '</ol>'
+      + (c.notes.length ? '<ol class="v3-bloc">' + c.notes.map((n) => '<li><b>' + heure(n.ms) + '</b> ' + ech(n.texte) + '</li>').join('') + '</ol>' : '<p class="v3-vide">Rien de noté.</p>')
       + '<a class="v3-principal" target="_blank" rel="noopener" onclick="this.href=\'https://wa.me/?text=\'+encodeURIComponent(SentiqV3.texteCrise(\'' + cy + '\'))" href="https://wa.me/">Envoyer la main courante</a>'
       + '<button type="button" class="v3-lien" onclick="SentiqV3.effacerCrise(\'' + cy + '\')">Nouvelle crise (effacer)</button></div>';
   }

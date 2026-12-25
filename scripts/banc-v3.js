@@ -24,7 +24,8 @@ async function ouvrir(nav, port, nom) {
 async function capture(page, nom, avant) {
   try {
     if (avant) await page.evaluate(avant);
-    await page.waitForTimeout(3500);
+    await page.waitForTimeout(/flux|groupe/.test(nom) ? 30000 : 3500);
+    if (/flux/.test(nom)) dire(nom + ' : ' + await page.evaluate(() => document.querySelectorAll('#feed .art').length + ' cartes, ' + document.querySelectorAll('#feed .v3-groupe').length + ' groupes'));
     await page.screenshot({ path: path.join(SORTIE, nom + '.jpg'), type: 'jpeg', quality: 80 });
     dire('capture ' + nom);
   } catch (e) { dire('ECHEC ' + nom + ' : ' + e.message.split('\n')[0]); }

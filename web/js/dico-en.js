@@ -34,7 +34,7 @@
     "Ma matinée": "My morning",
     "Choisir mes pays (5 au plus)": "Choose my countries (5 max)",
     "À retenir": "To remember",
-    "Aucun fait de sûreté publié pour ces pays dans la fenêtre. Ce n'est pas forcément le calme.": "No safety event published for these countries in the window. That does not mean all is calm.",
+    "Aucun fait grave publié pour ces pays dans la fenêtre. Ce n'est pas forcément le calme.": "No serious event published for these countries in the window. That does not mean all is calm.",
     "À venir": "Coming up",
     "Envoyer à mon équipe": "Send to my team",
     "Ouvrir la fiche pays": "Open the country sheet",
