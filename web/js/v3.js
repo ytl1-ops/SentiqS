@@ -23,22 +23,31 @@
   const PAS_UN_LIEU = new Set(('les des une dans pour avec apres selon plus deux trois cinq inondations inondation incendie accident effondrement naufrage fortes pluies morts bilan provisoire afrique drame grave nouveau violent terrible route floods flood fire killed dead heavy rains least').split(' '));
   // Six premières lettres : « Kinshassa » et « Kinshasa » sont le même lieu.
   const lieux = (titre) => (String(titre).match(/(?<![\wÀ-ÿ])[A-ZÉÈ][a-zà-ÿ]{3,}/g) || []).map(sansAccents).filter((m) => !PAS_UN_LIEU.has(m)).map((m) => m.slice(0, 6));
-  function memeEvenement(a, b, titreLu) {
-    if (!a.cy || a.cy !== b.cy || Math.abs((a.pubDate || 0) - (b.pubDate || 0)) > 2 * JOUR) return false;
-    const ta = titreLu(a), tb = titreLu(b);
-    const fam = FAMILLES.find((f) => f.test(sansAccents(ta)));
-    if (!fam || !fam.test(sansAccents(tb))) return false;
-    const pays = sansAccents((typeof PAYS_INFO !== 'undefined' && PAYS_INFO[a.cy] && PAYS_INFO[a.cy].name) || '');
-    const lb = new Set(lieux(tb));
-    return lieux(ta).some((l) => lb.has(l) && !pays.split(' ').some((p) => p.startsWith(l)));
+  // Chaque titre est lu et analysé une fois : relire et retraduire les deux
+  // titres à chaque comparaison bloquait le téléphone plus d'une minute à
+  // l'ouverture du Flux (mesuré le 25/12/2026 sur 5 127 actus).
+  function decrire(a, titre) {
+    const n = sansAccents(titre);
+    const fam = FAMILLES.find((f) => f.test(n));
+    if (!fam) return null;
+    const pays = sansAccents((typeof PAYS_INFO !== 'undefined' && PAYS_INFO[a.cy] && PAYS_INFO[a.cy].name) || '').split(' ');
+    return { fam, n, lieux: lieux(titre).filter((l) => !pays.some((p) => p.startsWith(l))) };
   }
+  const concorde = (a, da, b, db) => !!a.cy && a.cy === b.cy && !!da && !!db && Math.abs((a.pubDate || 0) - (b.pubDate || 0)) <= 2 * JOUR
+    && da.fam.test(db.n) && da.lieux.some((l) => db.lieux.includes(l));
+  const memeEvenement = (a, b, titreLu) => concorde(a, decrire(a, titreLu(a)), b, decrire(b, titreLu(b)));
   // Le représentant garde sa place dans la liste ; les autres se rangent sous lui.
   function regrouperEvenements(arts, titreLu) {
     const lu = titreLu || ((a) => a.title);
-    const groupes = [];
+    const groupes = [], parPays = new Map(); // seuls les titres à aléa peuvent se regrouper
     (arts || []).forEach((a) => {
-      const g = groupes.find((x) => memeEvenement(x.tete, a, lu));
-      if (g) g.autres.push(a); else groupes.push({ tete: a, autres: [] });
+      const d = a.cy ? decrire(a, lu(a)) : null;
+      const tetes = d ? parPays.get(a.cy) || parPays.set(a.cy, []).get(a.cy) : null;
+      const g = tetes && tetes.find((x) => concorde(x.tete, x.d, a, d));
+      if (g) { g.autres.push(a); return; }
+      const neuf = { tete: a, autres: [], d };
+      groupes.push(neuf);
+      if (tetes) tetes.push(neuf);
     });
     return groupes.map((g) => (g.autres.length ? Object.assign({}, g.tete, { _groupe: g.autres }) : g.tete));
   }

@@ -1069,6 +1069,10 @@ body.plein-ecran-module > .stbar { display:none !important; }
   z-index:9000;display:flex;align-items:center;justify-content:center;
   overflow-y:auto;-webkit-overflow-scrolling:touch;padding:32px 16px}
 .auth-overlay.hidden{display:none}
+/* Vitesse (25/12/2026) : rien à peindre derrière l'écran de connexion, qui est
+   opaque ; et l'accueil garde sa place tant qu'il se remplit. */
+body:has(#authOverlay:not(.hidden)) main{visibility:hidden}
+#v3Matinee:empty{min-height:100vh}
 /* Firebase : l'e-mail porte un lien, pas de code a saisir (voir appliquerModeLien). */
 #otpForm.mode-lien .auth-field,#otpForm.mode-lien #otpVerifyBtn{display:none}
 /* Bouton secondaire : le theme sombre force le texte des .auth-btn en
@@ -20138,6 +20142,8 @@ const cartogramme = () => {
   };
 
   requestAnimationFrame(() => {
+    // Le bloc d'accueil déjà dessiné reste en place pendant qu'il se met à jour.
+    const accueil = document.getElementById('v3Matinee');
     el.innerHTML = `
       <div id="v3Matinee" class="v3"></div>
       ${mesSitesDashboard()}
@@ -20145,6 +20151,7 @@ const cartogramme = () => {
       <!-- Veille du moment (15/12/2026) : derniers faits graves, panorama, évolution, à anticiper -->
       ${veilleDashboard(artsActifs, k => scoreColor({key:k}))}
     `;
+    if (accueil) document.getElementById('v3Matinee').replaceWith(accueil);
     remplirVeilleMoment();
     SentiqV3.remplirMatinee();
   });
