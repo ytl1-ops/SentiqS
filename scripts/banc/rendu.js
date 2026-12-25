@@ -28,7 +28,6 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 
     ALL = dedupliquerArticles([
       f('BF', 'crit', 'Gouvernement de transition', 'SOLIDARITÉ : LE DIRECTEUR GÉNÉRAL DE LA POLICE NATIONALE AU CHEVET DES FAMILLES DES POLICIERS TOMBÉS AU COURS DES ATTAQUES TERRORISTES', 1),
       f('GN', 'crit', 'Mediaguinee', 'Gbessia Port 1 : un diplômé en droit de 37 ans retrouvé mort dans le magasin familial', 2),
-      f('CI', 'high', 'Fraternité Matin', 'Grève des transporteurs : la circulation perturbée à Abidjan', 3),
     ]);
     await SentiqV3.remplirMatinee();
   });
