@@ -97,6 +97,38 @@ async function lire(url, delai) {
   dire('  refus : ' + JSON.stringify(Object.values(etat).filter((v) => v !== 'ok').reduce((m, v) => ((m[v] = (m[v] || 0) + 1), m), {})));
   neufs.slice(0, 40).forEach((g) => dire('  ' + g.date + ' ' + g.cy + ' ' + g.titre));
   ecrire();
+  // ── 3 bis. Sites showbiz, route et ministères, pays prioritaires ──
+  const CIBLES = [
+    ['CI', 'koaci', 'https://koaci.com/feed/'], ['CI', 'abidjan.net', 'https://news.abidjan.net/rss/'], ['CI', 'abidjan.net showbiz', 'https://news.abidjan.net/dossier/1863-showbiz/articles'],
+    ['CI', 'ministère entretien routier', 'https://www.entretienroutier.gouv.ci/all-communiques.php'], ['CI', 'ministère entretien routier actus', 'https://www.entretienroutier.gouv.ci/actualites-mier.php'],
+    ['CI', 'connectionivoirienne', 'https://connectionivoirienne.net/feed/'],
+    ['BF', 'burkina24 showbiz', 'https://burkina24.com/category/showbiz-2/feed/'], ['BF', 'burkina24 infrastructures', 'https://burkina24.com/category/actualite/societe/infrastructures/feed/'], ['BF', 'burkina24 musique', 'https://burkina24.com/category/actualite/culture/musique-culture/feed/'],
+    ['SN', 'ageroute', 'https://ageroute.sn/category/communiques/feed/'],
+    ['GN', 'guineenews culture', 'https://guineenews.org/category/culture/feed/'],
+  ];
+  for (const [cy, nom, url] of CIBLES) {
+    const r = await lire(url, 20000);
+    if (!r.ok) { dire('CIBLE ' + cy + ' ' + nom + ' : ' + r.raison); continue; }
+    const flux = /<rss|<feed/i.test(r.texte.slice(0, 600));
+    const alt = (r.texte.match(/<link[^>]+type="application\/(rss|atom)\+xml"[^>]*>/gi) || []).map((l) => (l.match(/href="([^"]+)"/) || [])[1]).filter(Boolean).slice(0, 3);
+    if (!flux) {
+      const titres = [...new Set((r.texte.match(/<a[^>]*>[^<]{40,200}<\/a>|<h[2-5][^>]*>[\s\S]{20,200}?<\/h[2-5]>/g) || []).map((x) => x.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).filter((x) => x.length > 30))];
+      const dates = (r.texte.match(/\b\d{1,2}[\/ -](\d{1,2}|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)[\/ -]20\d\d\b/gi) || []).slice(0, 8);
+      dire('CIBLE ' + cy + ' ' + nom + ' : page, flux annoncé ' + JSON.stringify(alt) + ', dates vues ' + JSON.stringify(dates)); titres.slice(0, 10).forEach((t) => dire('    · ' + t.slice(0, 160)));
+      continue;
+    }
+    const blocs = (r.texte.match(/<item[\s>][\s\S]*?<\/item>|<entry[\s>][\s\S]*?<\/entry>/g) || []);
+    const res = await page.evaluate(({ l, cy }) => l.map((bloc) => {
+      let x; try { x = (parseRSS('<rss xmlns:content="x" xmlns:dc="y" xmlns:media="z"><channel>' + bloc + '</channel></rss>', SRCS.find((s) => s.cy === cy)) || [])[0]; } catch (_) {}
+      if (!x) return null;
+      const t = typeEvenementDetecte(x.title + ' ' + (x.analysis || ''), x.title);
+      const d = t && SentiqCalendrier.annonceAgenda(x.title, x.analysis || '', x.pubDate, t);
+      return { titre: x.title, t: t || '', date: d && d.finMs >= Math.floor(Date.now() / 864e5) * 864e5 ? new Date(d.debutMs).toISOString().slice(0, 10) : '', age: Math.round((Date.now() - x.pubDate) / 864e5) };
+    }).filter(Boolean), { l: blocs, cy });
+    dire('CIBLE ' + cy + ' ' + nom + ' : flux, ' + blocs.length + ' articles (' + (res.length ? Math.max(...res.map((x) => x.age)) : 0) + ' j), ' + res.filter((x) => x.t).length + ' mots d’agenda, ' + res.filter((x) => x.date).length + ' datés à venir');
+    res.slice(0, 8).forEach((x) => dire('    · [' + x.t + (x.date ? ' ' + x.date : '') + '] ' + x.titre.slice(0, 150)));
+    ecrire();
+  }
   // ── 4. Wikidata (domaine public) : élections, sommets, compétitions ──
   const q = 'SELECT ?e ?eLabel ?d ?pLabel ?tLabel WHERE { ?p wdt:P30 wd:Q15 . ?e wdt:P17 ?p ; wdt:P585|wdt:P580 ?d . FILTER(?d > NOW() && ?d < "' + new Date(Date.now() + 200 * 864e5).toISOString() + '"^^xsd:dateTime) OPTIONAL { ?e wdt:P31 ?t } SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en" } } LIMIT 300';
   try {
