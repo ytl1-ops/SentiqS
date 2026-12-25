@@ -14,18 +14,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Outils
-        run: |
-          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/outils" playwright@1
-          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Cache partagé réel
-        run: node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-      - name: Mesure
+      - name: Moisson
         run: |
           mkdir -p /tmp/m
-          NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/mesure-agenda.js "$RUNNER_TEMP/cache.json" /tmp/m || true
+          node scripts/moisson-agenda.js 2>&1 | tee /tmp/m/journal.txt || true
+          cp web/agenda/veille.json /tmp/m/ || true
           cd /tmp/m && git init -q && git add -A
-          git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "mesure agenda"
+          git -c user.name=banc -c user.email=banc@users.noreply.github.com commit -qm "moisson"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/vitesse-resultats
