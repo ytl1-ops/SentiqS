@@ -1,7 +1,7 @@
 // Rendu de chaque module sur téléphone, avec de vraies actus lues à l'instant.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const WEB = process.cwd() + '/web', OUT = '/tmp/m';
+const WEB = process.cwd() + '/essai/web', OUT = '/tmp/m';
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp4': 'video/mp4' };
 const PAYS = ['BF', 'CI', 'GH', 'GN', 'SN', 'ML'];
 (async () => {
@@ -68,6 +68,11 @@ const PAYS = ['BF', 'CI', 'GH', 'GN', 'SN', 'ML'];
   await p.evaluate(() => { SentiqV3.fermerModeCrise(); setLang('en'); });
   await p.waitForTimeout(3000); await p.evaluate(() => { switchView('dashboard'); window.scrollTo(0, 0); });
   await photo(String(i++).padStart(2, '0') + '-anglais');
+  await p.evaluate(() => { switchView('agenda', document.querySelector('.ntab[data-view="agenda"]')); window.scrollTo(0, 0); });
+  await p.waitForTimeout(2500);
+  await photo(String(i++).padStart(2, '0') + '-agenda-en');
+  const suite = await p.evaluate(() => { const b = document.querySelector('.ag-suite'); const avant = document.querySelectorAll('#agTl > *').length; if (b) b.click(); return { bouton: !!b, avant, apres: document.querySelectorAll('#agTl > *').length, titre: (document.querySelector('.ag-suite') || {}).textContent || '' }; });
+  console.log('suite', JSON.stringify(suite));
   fs.writeFileSync(OUT + '/bilan.json', JSON.stringify({ erreurs: [...new Set(erreurs)].slice(0, 30), bilan }, null, 1));
   console.log('fini', Object.keys(bilan).length);
   await b.close();
