@@ -1,0 +1,51 @@
+// Maquettes du 25/12/2026 : tri du bulletin, événements regroupés, bilans.
+const test = require('node:test');
+const assert = require('node:assert');
+const V = require('../../web/js/v3.js');
+const B = require('../lib/bulletin');
+
+const art = (title, o) => Object.assign({ title, cy: 'CD', level: 'crit', pubDate: Date.UTC(2026, 11, 25) }, o);
+
+test('hors sûreté écarté, sauf si le titre dit une atteinte', () => {
+  assert.ok(V.horsBulletin('Calculs du rein : quand consulter avant l\'urgence ?'));
+  assert.ok(V.horsBulletin('Daloa : 200 enfants de gendarmes bénéficient de l’arbre de Noël'));
+  assert.ok(!V.horsBulletin('Arbre de Noël : une attaque fait 3 morts'));
+});
+
+test('même aléa au même lieu : un seul événement, sans mêler deux villes', () => {
+  const r = V.regrouperEvenements([
+    art('Kinshasa : 81 morts et 15 disparus après de fortes pluies'),
+    art('RDC: à Kinshasa, des inondations meurtrières font plus d’une centaine de morts'),
+    art('Inondations à Uvira : 4 morts'),
+    art('Kinshasa : attaque d’un commissariat'),
+  ]);
+  assert.strictEqual(r.length, 3);
+  assert.strictEqual(r[0]._groupe.length, 1);
+});
+
+test('les bilans ne s\'affichent que s\'ils divergent', () => {
+  assert.strictEqual(V.bilans(['81 morts à Kinshasa', 'au moins 115 morts']), 'Bilans annoncés : de 81 à 115 morts');
+  assert.strictEqual(V.bilans(['81 morts', '81 morts']), '');
+});
+
+test('un fait illisible dans la langue n\'entre pas au bulletin', () => {
+  const r = V.trierFaits([art('At least 30 civilians killed'), art('Au moins 30 civils tués')], 'CD', {
+    titreLu: (a) => a.title, lisible: (a) => !/civilians/.test(a.title), horsSujet: () => false,
+  });
+  assert.deepStrictEqual(r.map((a) => a.title), ['Au moins 30 civils tués']);
+});
+
+test('la carte compte 54 pays, chacun une fois', () => {
+  const c = V.GRILLE.flat().filter((x) => x !== '..');
+  assert.strictEqual(c.length, 54);
+  assert.strictEqual(new Set(c).size, 54);
+});
+
+test('le bulletin dit les consignes du niveau, l\'agenda et le partage', () => {
+  const html = B.rendre({ cy: 'CI', nom: "Côte d'Ivoire", niveau: 'jaune', libelle: 'JAUNE', sous: 'Modéré', fenetreH: 36, faitsNotables: 0, faits: [], socle: [], facteurs: [], angleMort: {},
+    consignes: { expatries: ['Éviter les rassemblements'], locaux: [], installations: ['Contrôles habituels'], vehicules: [] },
+    aVenir: [{ date: '2027-01-01', titre: 'Jour de l\'An' }] }, { jour: '2026-12-25', genereMs: Date.now() });
+  assert.match(html, /Ce que ça change pour vous/);
+  assert.match(html, /<strong>01\/01<\/strong> Jour de l/);
+  assert.match(html, /wa\.me\/\?text=/);
+});

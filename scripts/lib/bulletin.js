@@ -291,6 +291,15 @@ const CSS_OFFRE = '.offre{margin-top:28px;padding:4px 16px 12px;border:1px solid
   + '.cta:hover{background:#7A4A12}.cta:focus-visible{outline:2px solid #7A4A12;outline-offset:2px}'
   + '@media print{.offre{display:none}}';
 
+/** « Ce que ça change pour vous » : les consignes du niveau, celles de la fiche pays. */
+function blocConsignes(m) {
+  if (!m) return '';
+  return '<div class="consignes"><strong>Ce que ça change pour vous</strong>'
+    + [['expatries', 'Expatriés'], ['locaux', 'Personnel local'], ['installations', 'Sites'], ['vehicules', 'Véhicules']]
+      .filter(([k]) => m[k] && m[k].length)
+      .map(([k, n]) => '<p><strong>' + n + ' :</strong> ' + esc(m[k][0]) + '</p>').join('') + '</div>';
+}
+
 function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
   const cfg = PAYS_BULLETIN[d.cy] || { conseils: [] };
   const t = tendanceDuJour(serie, d, jour);
@@ -303,6 +312,7 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
       // Résumé court (18/12/2026) : un extrait du chapô de la source, entre
       // guillemets, pour comprendre le fait sans ouvrir l'article.
       + (f.resume ? '<p class="resume">« ' + esc(f.resume) + ' »</p>' : '')
+      + (f.autres ? '<p class="meta">' + (f.autres + 1) + ' articles sur le même événement.' + (f.bilans ? ' ' + esc(f.bilans) + '.' : '') + '</p>' : '')
       + '<div class="meta">' + esc(f.source) + ' · ' + esc(heureUTC(f.publieMs)) + ' GMT · gravité estimée ' + esc(NIVEAU_ARTICLE[f.niveau] || f.niveau) + '</div></li>').join('') + '</ol>'
       + (d.faitsNotables > d.faits.length ? '<p class="meta">' + (d.faitsNotables - d.faits.length) + ' autre(s) fait(s) notable(s) dans l\'application.</p>' : '')
     : '<p>Aucun fait notable publié sur la fenêtre.</p>';
@@ -324,6 +334,9 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
     + 'main{max-width:760px;margin:0 auto;padding:24px 16px 40px;background:#fff}'
     + 'h1{font:700 26px/1.2 Georgia,"Source Serif 4",serif;margin:4px 0 6px}h2{font:700 18px/1.3 Georgia,serif;margin:28px 0 8px;padding-top:12px;border-top:1px solid #E5E0D8}'
     + '.tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4B5563}.meta{font-size:13px;color:#4B5563}'
+    + '.tete{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #171A2B;padding-bottom:8px}.tete h1{margin:0}'
+    + '.une{font-size:19px;font-weight:700;line-height:1.35;margin:4px 0 8px}.consignes{background:#EFE7CF;border-radius:10px;padding:10px 14px}.consignes p{margin:4px 0}'
+    + '.partage{display:block;text-align:center;padding:13px;border-radius:26px;background:#171A2B;color:#fff;font-weight:700;text-decoration:none}@media print{.partage{display:none}}'
     + '.niv{display:inline-block;padding:3px 10px;border-radius:4px;color:' + (TEXTE_SUR_NIVEAU[d.niveau] || '#fff') + ';font-weight:700;background:' + col + '}'
     + '.bref{font-size:16px;border-left:4px solid ' + col + ';padding:8px 12px;background:#FAF8F5}'
     + '.resume{margin:4px 0 3px;font-size:15px;line-height:1.5;color:#374151}ol,ul{padding-left:20px}li{margin:0 0 14px}a{color:#7A4A12}a:focus-visible{outline:2px solid #7A4A12;outline-offset:2px}'
@@ -332,24 +345,29 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
     + '@media print{body{background:#fff}main{padding:0}a{color:#1F2937}h2{break-after:avoid}li,.bref{break-inside:avoid}}'
     + CSS_OFFRE
     + '</style></head><body><main>'
-    + '<div class="tag">SentiqS · Bulletin quotidien · Responsable sûreté</div>'
-    + '<h1>' + esc(d.nom) + ' — ' + esc(dateFr(jour)) + '</h1>'
+    + '<div class="tag">SentiqS · Bulletin du ' + esc(dateFr(jour)) + '</div>'
+    + '<div class="tete"><h1>' + esc(d.nom) + '</h1><span class="niv">' + esc(d.libelle) + '</span></div>'
     + '<p class="meta">Établi le ' + esc(heureUTC(genereMs)) + ' GMT à partir de la collecte la plus récente. '
     + 'Diffusion visée : 7 h GMT ; le passage réel de la collecte peut la décaler jusqu\'à la mi-journée.</p>'
-    + '<h2>1. En bref</h2><p><span class="niv">' + esc(d.libelle) + '</span></p>'
+    + '<h2>1. L\'essentiel</h2>'
+    + (d.faits.length ? '<p class="une">' + esc(d.faits[0].titre) + '</p>' : '')
     + '<p class="bref">' + esc(phraseEnBref(d, t)) + '</p>'
     + (d.motifPlafond ? '<p class="meta">' + esc(d.motifPlafond) + '.</p>' : '')
+    + blocConsignes(d.consignes)
     + '<h2>2. Faits des ' + esc(d.fenetreH) + ' dernières heures</h2>' + faits
     + '<p class="meta">Cotation : <strong>Confirmé</strong> = recoupé par une seconde source distincte (pas une confirmation officielle) ; '
     + '<strong>Probable</strong> = une seule source jugée fiable ; <strong>Non confirmé</strong> = une seule source, sous le seuil de fiabilité. '
     + 'La gravité est estimée automatiquement sur le titre.</p>'
-    + '<h2>3. Ce qui porte le niveau</h2>'
+    + '<h2>3. À venir (7 jours)</h2>'
+    + ((d.aVenir || []).length ? '<ul>' + d.aVenir.map((e) => '<li><strong>' + esc(e.date.slice(8, 10) + '/' + e.date.slice(5, 7)) + '</strong> ' + esc(e.titre) + '</li>').join('') + '</ul>' : '<p>Rien d\'annoncé à l\'agenda.</p>')
+    + '<h2>4. Ce qui porte le niveau</h2>'
     + (socle ? '<p>Incidents vérifiés les plus récents :</p><ul>' + socle + '</ul>' : '<p>Aucun incident vérifié au socle.</p>')
     + (facteurs ? '<p>Facteurs structurels :</p><ul>' + facteurs + '</ul>' : '')
-    + '<h2>4. Limites de la veille</h2><ul>' + lignesAngleMort(am, d).map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>'
-    + '<h2>5. Conseils officiels aux voyageurs</h2>'
+    + '<h2>5. Limites de la veille</h2><ul>' + lignesAngleMort(am, d).map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>'
+    + '<h2>6. Conseils officiels aux voyageurs</h2>'
     + (cfg.conseils.length ? '<ul>' + cfg.conseils.map((c) => '<li><a href="' + esc(c.url) + '" rel="noopener">' + esc(c.nom) + '</a></li>').join('') + '</ul>'
       + '<p class="meta">Liens vers les avis en vigueur, à consulter à la source : ils ne sont pas résumés ici pour ne jamais en reproduire une version périmée.</p>' : '')
+    + '<p><a class="partage" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(d.nom + ' — niveau ' + d.libelle + ' — bulletin SentiqS du ' + dateFr(jour) + ' : ' + urlPublique(d.cy, jour)) + '">Partager sur WhatsApp</a></p>'
     + blocAbonnement()
     + '<p class="meta"><a href="' + URL_SITE + 'SentiqS_Web.html">Ouvrir SentiqS</a> · <a href="../index.html">Bulletins des 54 pays</a> · Outil d\'aide à la décision : '
     + 'il ne remplace pas l\'appréciation de situation du responsable sûreté.</p>'

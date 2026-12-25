@@ -65,6 +65,7 @@
 <script src="js/reperes-surete.js"></script>
 <script src="js/mes-sites.js"></script>
 <script src="js/securite-pays.js"></script>
+<script src="js/v3.js"></script>
 <script src="js/alertes-popup.js"></script>
 <script src="js/resume-propre.js"></script>
 <script src="js/veille-active-savoir.js"></script>
@@ -4058,6 +4059,51 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 <!-- Sélecteurs [style*=…] compilés en classes : voir web/js/styles-rapides.js (recalcul de style ÷ 10). -->
 <script src="js/styles-rapides.js"></script>
 <style>
+/* ── Maquettes du 25/12/2026 : matinée, carte, événements, mode crise ── */
+.v3{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;max-width:560px}
+.v3:empty{display:none}
+.v3-date{font-size:var(--fs-xs);color:var(--t2)}.v3-date::first-letter{text-transform:uppercase}
+.v3-titre{font-size:var(--fs-xl);font-weight:800;margin:0;color:var(--t)}
+.v3 h3{font-size:var(--fs-md);margin:6px 0 0;color:var(--t)}
+.v3-pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.v3-pays button,.v3-fait,.v3-bloc{background:var(--sf);border:1px solid var(--bd);border-radius:12px;color:var(--t);text-align:left}
+.v3-pays button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px;min-height:44px;cursor:pointer;font-size:var(--fs-xs);font-weight:700}
+.v3-fait{display:flex;flex-direction:column;gap:4px;padding:12px;border-left:5px solid;cursor:pointer}
+.v3-fait small{color:var(--t2);font-size:var(--fs-micro)}.v3-fait strong{font-size:var(--fs-base);line-height:1.35}
+.v3-bloc{padding:10px 12px;margin:0;font-size:var(--fs-sm)}ul.v3-bloc,ol.v3-bloc{padding-left:28px}
+.v3-bloc ul{margin:4px 0 0;padding-left:18px}.v3-bloc li{margin:3px 0}
+.v3-niv{display:inline-block;padding:2px 9px;border-radius:10px;font-size:var(--fs-micro);font-weight:800}
+.v3-principal{display:block;width:100%;min-height:46px;border:0;border-radius:23px;background:#ECD9A6;color:#0B1026;font-weight:800;font-size:var(--fs-base);text-align:center;line-height:46px;text-decoration:none;cursor:pointer}
+.v3-choix summary{font-size:var(--fs-xs);color:var(--t2);cursor:pointer;min-height:32px;line-height:32px}
+.v3-choix div{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px;max-height:220px;overflow:auto;font-size:var(--fs-sm)}
+.v3-choix label{display:flex;gap:6px;align-items:center;min-height:32px}
+.v3-vide{color:var(--t2);font-size:var(--fs-sm);margin:0}
+.v3-legende{display:flex;flex-wrap:wrap;gap:8px;font-size:var(--fs-micro);color:var(--t2)}
+.v3-legende b{display:inline-block;min-width:24px;padding:2px 5px;border-radius:12px;text-align:center}
+.v3-grille{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.v3-case{aspect-ratio:1;border:2px solid transparent;border-radius:7px;font-weight:800;font-size:var(--fs-micro);padding:0;cursor:pointer}
+.v3-case[aria-pressed="true"]{border-color:var(--t);outline:2px solid var(--t)}
+.v3-tete{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--fs-md)}
+.v3-groupe{flex-basis:100%;font-size:var(--fs-xs)}.v3-groupe summary{cursor:pointer;font-weight:700;min-height:28px;line-height:28px}
+.v3-groupe p{margin:2px 0;color:var(--t2)}.v3-groupe ul{margin:2px 0;padding-left:18px}.v3-groupe li{margin:4px 0}
+.v3-crise-btn{width:100%;min-height:46px;border:0;border-radius:23px;background:#B9302B;color:#fff;font-weight:800;margin-top:8px;cursor:pointer}
+.v3-crise{position:fixed;inset:0;z-index:100001;background:var(--w);color:var(--t);overflow-y:auto}
+.v3-crise-tete{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:#B9302B;color:#fff}
+.v3-crise-tete button{min-width:44px;min-height:44px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer}
+.v3-crise-corps{max-width:560px;margin:0 auto;padding:10px 14px 40px;display:flex;flex-direction:column;gap:8px}
+.v3-reflexe{display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);font-weight:600}
+.v3-reflexe input{width:26px;height:26px;flex:none;accent-color:#207A45}
+.v3-appels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.v3-appels a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;border-radius:14px;background:#fff;color:#111;text-decoration:none;border:1px solid var(--bd);text-align:center;font-size:var(--fs-xs)}
+.v3-appels b{font-size:22px;color:#B9302B}
+.v3-securite{min-height:48px;border:0;border-radius:24px;background:#207A45;color:#fff;font-weight:800;cursor:pointer}
+.v3-crise textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--t);font:inherit}
+.v3-lien{background:none;border:0;color:var(--t2);text-decoration:underline;min-height:44px;cursor:pointer}
+/* Carte du Flux allégée sur téléphone : une seule date, le niveau du pays se lit sur la carte des 54. */
+@media (max-width:760px){html:not(.force-web) #feed .art .cy-niv-pill,html:not(.force-web) #feed .art .pub-time{display:none}}
+html.force-mobile #feed .art .cy-niv-pill,html.force-mobile #feed .art .pub-time{display:none}
+</style>
+<style>
 /* ═══ UNE APPLI SUR TÉLÉPHONE — 22/12/2026 (voir CLAUDE.md) ═══
    YORO : « Le rendu mobile est mauvais et ne fait pas appli », capture à
    l'appui : le rail d'ordinateur occupait la moitié de son téléphone (format
@@ -5148,6 +5194,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
         <!-- Légende niveaux (voir renderLegendeNiveaux()) -->
         <div id="alerteLegende" style="margin-bottom:14px"></div>
         <!-- Grille pays -->
+        <div id="alerteTuiles" class="v3"></div>
         <div id="alerteGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-bottom:20px;"></div>
         <!-- Tableau récapitulatif -->
         <div style="background:var(--w);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:16px;">
@@ -8283,13 +8330,28 @@ function donneesBulletinPays(cy) {
   const maintenant = Date.now();
   const rangLevel = { crit: 0, high: 1, mod: 2 };
   const duJour = (typeof ALL === 'undefined' ? [] : ALL).filter(a => a && a.cy === cy && estRecentReel(a));
-  const notables = duJour.filter(a => a.level in rangLevel)
+  const candidats = duJour.filter(a => a.level in rangLevel)
     .sort((x, y) => (rangLevel[x.level] - rangLevel[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0)));
+  // Une seule langue, sûreté seulement, un événement = un fait (25/12/2026).
+  const notables = SentiqV3.trierFaits(candidats, cy, {
+    titreLu: a => titreLuPourDoublons(a) || a.title,
+    lisible: actuLisible,
+    horsSujet: a => horsSujetSurete(a) || !!(window.SentiqPresentation1 && window.SentiqPresentation1.horsSurete && window.SentiqPresentation1.horsSurete.estHorsSurete({ titre: titreLuPourDoublons(a) || a.title, extrait: '' }, cy)),
+    dedoublonner: l => dedoublonnerPourDocument(l, { titreLu: titreLuPourDoublons }),
+  });
   const faits = notables.slice(0, BULLETIN_FAITS_MAX).map(a => {
     const src = SRCS.find(x => x.id === a.primary);
+    let resume = resumeCourtActu(a) || null;
+    // Un extrait resté dans une autre langue : sa traduction, sinon rien.
+    if (resume && texteEtranger(resume)) {
+      const tr = TR_CACHE['fr:' + a.analysis];
+      resume = tr && !texteEtranger(tr) ? (tr.length > 220 ? tr.slice(0, 217).replace(/\s+\S*$/, '') + '…' : tr) : null;
+    }
     return {
-      titre: a.title, url: a.url || null, source: srcName(a.primary), niveau: a.level, cat: a.cat || null,
-      resume: resumeCourtActu(a) || null,
+      autres: a._groupe ? a._groupe.length : 0,
+      bilans: a._groupe ? SentiqV3.bilans([a, ...a._groupe].map(x => titreLuPourDoublons(x) || x.title)) : '',
+      titre: titreLuPourDoublons(a) || a.title, url: a.url || null, source: srcName(a.primary), niveau: a.level, cat: a.cat || null,
+      resume,
       publieMs: a.pubDate || null, cotation: cotationArticle(a, src, SEUIL_SOURCE_ALERTE),
     };
   });
@@ -8305,6 +8367,7 @@ function donneesBulletinPays(cy) {
     niveau: sc.key, libelle: NIV[sc.key].label, sous: NIV[sc.key].sous, total100: sc.total100,
     confiance: sc.confiance, motifPlafond: sc.motifPlafond, socleEcarte: sc.socleEcarte || null,
     faits, faitsNotables: notables.length, articlesDuJour: duJour.length,
+    consignes: MESURES[sc.key] || null,
     socle, facteurs: (FACTEURS_SPECIAUX[cy] || []).map(f => ({ label: f.label, bonus: f.bonus, revu: f.revu || null })),
     angleMort: { muet: dans(am.muets), horsAlerte: dans(am.horsAlerte), sourceUnique: dans(am.sourceUnique), socleAncien: dans(am.socleAncien),
                  sourcesAlerte: SRCS.filter(src => src.cy === cy && peutAlerter(src, SEUIL_SOURCE_ALERTE)).length },
@@ -18328,7 +18391,9 @@ async function renderFeed() {
   // Un filtre, un tri ou une recherche qui change repart de la premiere page.
   const _sig = fluxSignatureFiltres();
   if (_sig !== _fluxSignature) { _fluxSignature = _sig; _fluxLimite = FLUX_PAGE; }
-  const arts = artsTous.slice(0, _fluxLimite);
+  // Un événement = une carte (25/12/2026) : les autres articles se rangent sous la première.
+  const artsEvt = SentiqV3.regrouperEvenements(artsTous, a => titreLuPourDoublons(a) || a.title);
+  const arts = artsEvt.slice(0, _fluxLimite);
   const c=document.getElementById('feed');
   // Bandeau tableau de bord pays : construit tot pour s'afficher meme si
   // le pays selectionne n'a aucun article actif dans le Flux (le score
@@ -18442,6 +18507,9 @@ async function renderFeed() {
             : '')+
           '<span class="survtime'+(surv.ancien?' ancien':'')+'"><i class="ti ti-history"></i>'+surv.texte+'</span>'+
           survSuf+
+          (a._groupe ? '<details class="v3-groupe" onclick="event.stopPropagation()"><summary>'+(a._groupe.length+1)+' articles sur le même événement</summary>'+
+            (b => b ? '<p>'+b+'</p>' : '')(SentiqV3.bilans([a, ...a._groupe].map(x => titreLuPourDoublons(x) || x.title)))+
+            '<ul>'+a._groupe.map(x => '<li><a href="#" onclick="showDet(\''+x.id+'\');return false">'+escHtml(L(x.title))+'</a></li>').join('')+'</ul></details>' : '')+
           // Le même fait sous d'autres pays (23/12/2026), dans la vue « tous pays ».
           ((typeof fCy==='undefined'||fCy==='all') && Array.isArray(a._aussiPays) && a._aussiPays.length
             ? '<span class="meta-neutre aussi-pays" title="'+escHtml(a._aussiPays.map(cy=>paysR(cy).name).join(', '))+'">'+(LANG==='en'?'Also under ':'Aussi sous ')+a._aussiPays.length+(LANG==='en'?(a._aussiPays.length>1?' countries':' country'):(' pays'))+'</span>'
@@ -18671,11 +18739,11 @@ async function renderFeed() {
   c.innerHTML = '';
   requestAnimationFrame(() => {
     if (_monGen !== _renderFeedGen) return; // idem, verifie a nouveau juste avant l'ecriture DOM
-    const reste = artsTous.length - arts.length;
+    const reste = artsEvt.length - arts.length;
     const plusHtml = reste > 0
       ? '<div class="feed-plus"><button type="button" class="feed-plus-btn" onclick="fluxPlus()">'+
           (LANG==='en' ? 'Show '+Math.min(FLUX_PAGE,reste)+' more' : 'Afficher '+Math.min(FLUX_PAGE,reste)+' actus de plus')+
-          '</button><span class="feed-plus-n">'+arts.length+' / '+artsTous.length+'</span></div>'
+          '</button><span class="feed-plus-n">'+arts.length+' / '+artsEvt.length+'</span></div>'
       : '';
     c.innerHTML = dashBanner0 + noteMasquees + uneHtml + (html || '<div class="empty"><i class="ti ti-inbox"></i><p>Aucun article</p></div>') + plusHtml;
     animerEntreeCartes(c);
@@ -20045,6 +20113,7 @@ const cartogramme = () => {
 
   requestAnimationFrame(() => {
     el.innerHTML = `
+      <div id="v3Matinee" class="v3"></div>
       ${resumeDashboard(scores, enTension.slice().sort((a,b)=>b.score-a.score), nbCrit, nbHigh, k => scoreColor({key:k}))}
       <!-- Veille du moment (15/12/2026) : derniers faits graves, panorama, évolution, à anticiper -->
       ${veilleDashboard(artsActifs, k => scoreColor({key:k}))}
@@ -20074,6 +20143,7 @@ const cartogramme = () => {
     `;
     dessinerCourbePano(k => scoreColor({key:k}));
     remplirVeilleMoment();
+    SentiqV3.remplirMatinee();
   });
 }
 
@@ -27875,7 +27945,7 @@ const ALERTE_EVENTS = [
 
 const FACTEURS_SPECIAUX = {
   CD:[
-    {label:'Conflit M23/AFC actif Nord et Sud-Kivu, deux grandes villes sous controle rebelle',bonus:3},
+    {label:'Conflit M23/AFC actif Nord et Sud-Kivu, deux grandes villes sous contrôle rebelle',bonus:3},
     {label:'Frappes de drones recurrentes, brouillage GPS documente',bonus:2},
     {label:'Crimes de guerre signales (frappe Goma, enquete justice francaise)',bonus:2},
   ],
@@ -27896,8 +27966,8 @@ const FACTEURS_SPECIAUX = {
   ],
   SD:[
     {label:'Guerre civile FAS/FSR depuis 2023 — pire crise humanitaire mondiale (ONU)',bonus:3},
-    {label:'Chute El Fasher, executions ciblees et viols de masse documentes',bonus:2},
-    {label:'24,6 millions en faim aigue, risque de famine confirme',bonus:2},
+    {label:'Chute El Fasher, exécutions ciblées et viols de masse documentés',bonus:2},
+    {label:'24,6 millions en faim aiguë, risque de famine confirmé',bonus:2},
   ],
   SS:[
     {label:'Pays au bord de la guerre civile, acces humanitaire bloque',bonus:3},
@@ -27905,7 +27975,7 @@ const FACTEURS_SPECIAUX = {
   ],
   CF:[
     {label:'Conflit arme actif sur la majeure partie du territoire',bonus:3},
-    {label:'Election presidentielle contestee, tensions politiques post-electorales',bonus:1},
+    {label:'Élection présidentielle contestée, tensions politiques post-électorales',bonus:1},
   ],
   CM:[
     {label:'Boko Haram actif en Extreme-Nord depuis pres de 10 ans',bonus:2},
@@ -27916,7 +27986,7 @@ const FACTEURS_SPECIAUX = {
     {label:'Incursions armees FSR documentees avec pertes militaires tchadiennes',bonus:1},
   ],
   ZW:[
-    {label:'Verrouillage constitutionnel juin 2026 — suppression election presidentielle directe',bonus:2},
+    {label:'Verrouillage constitutionnel juin 2026 — suppression élection présidentielle directe',bonus:2},
     {label:'Repression systematique de l opposition documentee par HRW et Amnesty',bonus:1},
   ],
   GH:[
@@ -27926,7 +27996,7 @@ const FACTEURS_SPECIAUX = {
     {label:'Tensions persistantes avec le Mali malgre rechauffement avec Niger/Burkina',bonus:1},
   ],
   CG:[
-    {label:'Repression pre-electorale documentee (enlevement opposant Mbouity)',bonus:1},
+    {label:'Répression pré-électorale documentée (enlèvement opposant Mbouity)',bonus:1},
   ],
   BF:[
     {label:'Rupture diplomatique BF-France 26/06/2026',bonus:3},
@@ -27936,7 +28006,7 @@ const FACTEURS_SPECIAUX = {
   ML:[
     {label:'Offensive JNIM/FLA 25/04 — instabilite persistante capitales',bonus:3},
     {label:'Acces Menaka et Tombouctou coupes',bonus:2},
-    {label:'Retrait MINUSMA — vide securitaire nord Mali',bonus:1},
+    {label:'Retrait MINUSMA — vide sécuritaire nord Mali',bonus:1},
   ],
   NE:[
     {label:'Double attaque aeroport Niamey (EIS janv. + JNIM juin 2026)',bonus:3},
@@ -27949,7 +28019,7 @@ const FACTEURS_SPECIAUX = {
     // et les Savanes, et le parc de la Comoe — risque d'attaques et
     // d'enlevements par des groupes bases au Sahel. Le facteur « inondations
     // Abidjan 29/06 » est retire avec les incidents du meme episode.
-    {label:'Pression transfrontaliere nord (frontieres Burkina Faso et Mali, Savanes, Zanzan) — FCDO',bonus:1,revu:'2026-10'},
+    {label:'Pression transfrontalière nord (frontières Burkina Faso et Mali, Savanes, Zanzan) — FCDO',bonus:1,revu:'2026-10'},
   ],
   NG:[
     {label:'Enlevements Kaduna potentiel ressortissants etrangers',bonus:1},
@@ -28597,7 +28667,7 @@ async function renderAlertCard(score) {
       const perime = jours > DECROISSANCE_PLEIN_J;
       lignes.push('<div style="font-size:var(--fs-micro);color:' + (perime ? n.col : 'var(--lg)') + ';">'
         + '<i class="ti ti-user-check" style="font-size:var(--fs-micro);margin-right:4px;"></i>'
-        + 'Dernier incident verifie par un humain : <strong>' + quand + '</strong>'
+        + 'Dernier incident vérifié par un humain : <strong>' + quand + '</strong>'
         + (perime && !score.socleEcarte ? ' — le niveau ne baisse pas pour autant : voir la confiance' : '')
         + '</div>');
     } else {
@@ -29348,6 +29418,7 @@ async function ouvrirVuePays(cy) {
         <div class="vp-bande-lib">${LANG === 'en' ? 'Active themes · last ' : 'Thèmes actifs · dernières '}${libelleFenetre()}</div>
         <div class="vp-themes">${themesPaysHtml(cy, actusPaysTous)}</div>
         <nav class="vp-sommaire" aria-label="${LANG === 'en' ? 'Sections of the sheet' : 'Sections de la fiche'}">
+          <a href="#" onclick="return allerSectionPays('vp-quefaire-${cy}')">${LANG === 'en' ? 'What to do' : 'Que faire'}</a>
           <a href="#" onclick="return allerSectionPays('vp-briefing-${cy}')">${LANG === 'en' ? 'Briefing' : 'Briefing'}</a>
           <a href="#" onclick="return allerSectionPays('vp-urgences-${cy}')">${LANG === 'en' ? 'Emergency' : 'Urgences'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
@@ -29359,6 +29430,7 @@ async function ouvrirVuePays(cy) {
       </div>
       <div class="vp-grille">
        <div class="vp-col">
+        ${score ? section('Que faire aujourd\'hui', 'ti-list-check', '', SentiqV3.htmlQueFaire(cy, score.key), 'quefaire') : ''}
         ${section('Briefing exécutif et conformité', 'ti-briefcase', '', htmlBriefing, 'briefing')}
         ${section(LANG === 'en' ? 'Emergency and contacts' : 'Urgences et contacts', 'ti-phone', '', htmlSecuritePays(cy, pays.name, LANG === 'en'), 'urgences')}
         ${section('Chronologie 30 jours', 'ti-timeline', '', `<div id="chrono30-${cy}" class="c30"><p class="c30-vide">Chargement de la chronologie…</p></div>`, 'chrono')}
@@ -29637,6 +29709,8 @@ async function recalcAlertes(opts) {
   // produit était identique d'une ouverture à l'autre. On n'écrit dans le DOM
   // que ce qui a changé ; les fiches hors écran ne sont mises en page qu'en
   // s'en approchant (content-visibility, bloc « FLUIDITÉ » de la feuille).
+  const tuiles = document.getElementById('alerteTuiles');
+  if (tuiles) { const h = SentiqV3.htmlTuiles(scores); if (tuiles._htmlRendu !== h) { tuiles.innerHTML = h; tuiles._htmlRendu = h; } }
   const htmlGrille = (await Promise.all(scores.map(s => renderAlertCard(s)))).join('');
   if (grid._htmlRendu !== htmlGrille) { grid.innerHTML = htmlGrille; grid._htmlRendu = htmlGrille; }
   const htmlTable = await renderAlertTable(scores);

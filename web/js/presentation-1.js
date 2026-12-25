@@ -2710,5 +2710,5 @@ async function ecrireWord(racine, D, donnees) {
 module.exports = { construireWord, ecrireWord, cheminWord };
 
   });
-  racine.SentiqPresentation1 = { faits: exiger('./faits-p1'), redaction: exiger('./redaction-p1'), rapport: exiger('./rapport-p1'), word: exiger('./rapport-p1-word') };
+  racine.SentiqPresentation1 = { faits: exiger('./faits-p1'), redaction: exiger('./redaction-p1'), rapport: exiger('./rapport-p1'), word: exiger('./rapport-p1-word'), horsSurete: exiger('./hors-surete') };
 }(typeof self !== 'undefined' ? self : this));

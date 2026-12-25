@@ -55,7 +55,7 @@ function construire() {
     + '    return m.exports;\n'
     + '  }\n'
     + parties.join('')
-    + '  racine.SentiqPresentation1 = { faits: exiger(\'./faits-p1\'), redaction: exiger(\'./redaction-p1\'), rapport: exiger(\'./rapport-p1\'), word: exiger(\'./rapport-p1-word\') };\n'
+    + '  racine.SentiqPresentation1 = { faits: exiger(\'./faits-p1\'), redaction: exiger(\'./redaction-p1\'), rapport: exiger(\'./rapport-p1\'), word: exiger(\'./rapport-p1-word\'), horsSurete: exiger(\'./hors-surete\') };\n'
     + '}(typeof self !== \'undefined\' ? self : this));\n';
 }
 

@@ -304,6 +304,8 @@ function ecrireResumeActions(md) {
               if (local) local.arreter();
             }
             memoireTraductions = memoireTraductionsActus(fusionnes);
+            // La page doit connaître les traductions du passage : le bulletin n'affiche que du français.
+            await page.evaluate((arts) => { if (typeof semerTraductionsArticles === 'function') semerTraductionsArticles(arts); }, fusionnes).catch(() => {});
             console.log('Traduction des actus (FR/EN) : ' + st.repris + ' reprise(s), ' + st.traduits + ' nouvelle(s), '
               + st.echecs + ' échec(s), ' + (st.locaux || 0) + ' hors ligne' + (local ? '' : ' (traducteur hors ligne absent)') + ', '
               + st.reportes + ' reportée(s) au passage suivant, ' + st.requetes + ' requête(s), '
@@ -607,10 +609,17 @@ function ecrireResumeActions(md) {
           const serie = historique.construireSerie(historique.lireSerie(RACINE_HISTORIQUE));
           const resumesAutres = [];
           let ecrits = 0;
+          // Filtre « hors sûreté » du rapport mensuel, pour le bulletin aussi (25/12/2026).
+          await page.evaluate(() => (typeof chargerScriptLocal === 'function' ? chargerScriptLocal('js/presentation-1.js', 'SentiqPresentation1') : null)).catch(() => {});
           for (const cy of bulletin.paysAEcrire()) {
             try {
               if (!bulletin.doitEcrire(RACINE_BULLETINS, cy, jour, Date.now())) continue;
-              const donnees = await page.evaluate((c) => (typeof donneesBulletinPays === 'function') ? donneesBulletinPays(c) : null, cy);
+              const donnees = await page.evaluate(async (c) => {
+                if (typeof donneesBulletinPays !== 'function') return null;
+                const d = donneesBulletinPays(c);
+                d.aVenir = await SentiqV3.aVenirPays(c, 7).catch(() => []);
+                return d;
+              }, cy);
               if (!donnees) { console.warn('  Bulletin ' + cy + ' : la page ne fournit pas donneesBulletinPays.'); continue; }
               const genereMs = Date.now();
               bulletin.ecrire(RACINE_BULLETINS, donnees, { jour, genereMs, serie });

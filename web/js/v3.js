@@ -1,0 +1,239 @@
+// Maquettes validées par YORO le 25/12/2026 : tri du bulletin, carte des 54 pays,
+// événements regroupés, « Ma matinée », « Que faire » et mode crise.
+// Lit les globales de la page à l'appel (PAYS_INFO, MESURES, ALL, NIV…).
+'use strict';
+(function (racine) {
+  const JOUR = 86400000;
+  const COULEURS = { rouge: ['#B9302B', '#fff'], marron: ['#80451A', '#fff'], orange: ['#E0821E', '#111'], jaune: ['#E8C11C', '#111'], vert: ['#207A45', '#fff'] };
+  const RANG = { crit: 0, high: 1, mod: 2 };
+
+  const sansAccents = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ');
+  const ech = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ── Hors sûreté vu dans les bulletins du 25/12 ; un mot d'atteinte garde le fait.
+  const HORS = /\b(arbre de noel|quand consulter|calculs? (du rein|renaux)|formes? aux?|beneficiaires formes|10 things|voici comment|ce qu il faut savoir)\b/;
+  const ATTEINTE = /\b(tue[es]?|morts?|blesse|attaque|enlev|kidnap|incendi|inondation|manifest|emeute|braquage|killed|attack)/;
+  const horsBulletin = (titre) => { const t = sansAccents(titre); return HORS.test(t) && !ATTEINTE.test(t); };
+
+  // ── Un même événement : même pays, même famille d'aléa, un même lieu, 48 h.
+  const FAMILLES = [/inondation|flood|fortes pluies/, /incendie|\bfire\b|\bblaze\b/, /effondrement|collapse|eboulement/, /naufrage|chavire|capsiz/, /accident|collision|\bcrash/];
+  const PAS_UN_LIEU = new Set(('les des une dans pour avec apres selon plus deux trois cinq inondations inondation incendie accident effondrement naufrage fortes pluies morts bilan provisoire afrique drame grave nouveau violent terrible route floods flood fire killed dead heavy rains least').split(' '));
+  const lieux = (titre) => (String(titre).match(/(?<![\wÀ-ÿ])[A-ZÉÈ][a-zà-ÿ]{3,}/g) || []).map(sansAccents).filter((m) => !PAS_UN_LIEU.has(m));
+  function memeEvenement(a, b, titreLu) {
+    if (!a.cy || a.cy !== b.cy || Math.abs((a.pubDate || 0) - (b.pubDate || 0)) > 2 * JOUR) return false;
+    const ta = titreLu(a), tb = titreLu(b);
+    const fam = FAMILLES.find((f) => f.test(sansAccents(ta)));
+    if (!fam || !fam.test(sansAccents(tb))) return false;
+    const pays = sansAccents((typeof PAYS_INFO !== 'undefined' && PAYS_INFO[a.cy] && PAYS_INFO[a.cy].name) || '');
+    const lb = new Set(lieux(tb));
+    return lieux(ta).some((l) => lb.has(l) && !pays.includes(l));
+  }
+  // Le représentant garde sa place dans la liste ; les autres se rangent sous lui.
+  function regrouperEvenements(arts, titreLu) {
+    const lu = titreLu || ((a) => a.title);
+    const groupes = [];
+    (arts || []).forEach((a) => {
+      const g = groupes.find((x) => memeEvenement(x.tete, a, lu));
+      if (g) g.autres.push(a); else groupes.push({ tete: a, autres: [] });
+    });
+    return groupes.map((g) => (g.autres.length ? Object.assign({}, g.tete, { _groupe: g.autres }) : g.tete));
+  }
+  // Bilans annoncés : affichés seulement quand les titres divergent.
+  function bilans(titres) {
+    const n = [];
+    (titres || []).forEach((t) => {
+      const s = sansAccents(t);
+      const m = s.match(/(\d{1,5})\s*(?:personnes\s+)?(?:morts?|tues?|victimes?|dead|killed|deces)\b/) || s.match(/(?:killed?|kills)\s+(?:at least\s+)?(\d{1,5})\b/);
+      if (m) n.push(Number(m[1]));
+      else if (/centaine de morts/.test(s)) n.push(100);
+    });
+    if (n.length < 2 || Math.min(...n) === Math.max(...n)) return '';
+    return 'Bilans annoncés : de ' + Math.min(...n) + ' à ' + Math.max(...n) + ' morts';
+  }
+
+  // ── Ce qu'un bulletin ou « Ma matinée » retient : lisible, de sûreté, sans doublon.
+  function trierFaits(arts, cy, outils) {
+    const lu = outils.titreLu;
+    const gardes = (arts || []).filter((a) => outils.lisible(a) && !outils.horsSujet(a) && !horsBulletin(lu(a)));
+    const uniques = outils.dedoublonner ? outils.dedoublonner(gardes) : gardes;
+    return regrouperEvenements(uniques, lu);
+  }
+  function outilsPage(cy) {
+    const hs = racine.SentiqPresentation1 && racine.SentiqPresentation1.horsSurete;
+    const titreLu = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
+    return {
+      titreLu,
+      lisible: actuLisible,
+      horsSujet: (a) => horsSujetSurete(a) || !!(hs && hs.estHorsSurete({ titre: titreLu(a), extrait: '' }, cy)),
+      dedoublonner: (l) => dedoublonnerPourDocument(l, { titreLu: titreLuPourDoublons }),
+    };
+  }
+  function faitsPays(cy) {
+    const notables = ALL.filter((a) => a && a.cy === cy && estRecentReel(a) && a.level in RANG)
+      .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0)));
+    return trierFaits(notables, cy, outilsPage(cy));
+  }
+  async function aVenirPays(cy, jours) {
+    let liste = [];
+    try { liste = await agendaComplet(); } catch (_) { return []; }
+    const debut = new Date(); debut.setHours(0, 0, 0, 0);
+    const fin = debut.getTime() + (jours || 7) * JOUR;
+    const vus = new Set();
+    const proches = liste.filter((e) => e && e.status !== 'acheve' && agendaMatchesCy(e, cy))
+      .map((e) => ({ ts: _agendaTs(e), titre: e.title }))
+      .filter((e) => e.ts >= debut.getTime() && e.ts <= fin)
+      .sort((a, b) => a.ts - b.ts);
+    await preTraduireRapport(proches.map((e) => e.titre));
+    return proches.map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre) }))
+      .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)/i.test(e.titre)) return false; vus.add(c); return true; })
+      .slice(0, 4);
+  }
+  const jourCourt = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+  const pastille = (cle) => '<span class="v3-niv" style="background:' + COULEURS[cle][0] + ';color:' + COULEURS[cle][1] + '">' + ech(L(NIV[cle].label)) + '</span>';
+
+  // ── Carte des 54 pays : disposition schématique, une case par pays.
+  const GRILLE = [
+    '.. .. MA DZ TN LY EG .. ..',
+    'CV MR ML NE TD SD ER DJ ..',
+    'SN GM BF GH TG BJ SS ET SO',
+    'GW GN CI NG CM CF UG KE ..',
+    '.. SL LR GQ CG CD RW TZ SC',
+    '.. .. ST GA AO ZM BI MW KM',
+    '.. .. .. NA BW ZW MZ MG MU',
+    '.. .. .. .. ZA LS SZ .. ..',
+  ].map((l) => l.split(' '));
+  function htmlTuiles(scores) {
+    const par = {};
+    (scores || []).forEach((s) => { par[s.cy] = s; });
+    const compte = {};
+    Object.values(par).forEach((s) => { compte[s.key] = (compte[s.key] || 0) + 1; });
+    const legende = ['rouge', 'marron', 'orange', 'jaune', 'vert'].map((k) => '<span><b style="background:' + COULEURS[k][0] + ';color:' + COULEURS[k][1] + '">' + (compte[k] || 0) + '</b> ' + ech(L(NIV[k].label)) + '</span>').join('');
+    const cases = GRILLE.map((l) => l.map((cy) => {
+      const s = par[cy];
+      if (!s) return '<span></span>';
+      return '<button type="button" class="v3-case" data-cy="' + cy + '" style="background:' + COULEURS[s.key][0] + ';color:' + COULEURS[s.key][1] + '" aria-label="' + ech(PAYS_INFO[cy].name + ', niveau ' + NIV[s.key].label) + '" onclick="SentiqV3.choisirPays(\'' + cy + '\')">' + cy + '</button>';
+    }).join('')).join('');
+    return '<div class="v3-legende">' + legende + '</div><div class="v3-grille">' + cases + '</div><div id="v3Choix" class="v3-bloc" hidden></div>';
+  }
+  async function choisirPays(cy) {
+    const el = document.getElementById('v3Choix');
+    if (!el) return;
+    document.querySelectorAll('.v3-case').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cy === cy)));
+    const s = calcAlertScore(cy);
+    const faits = faitsPays(cy);
+    const dernier = dateDernierIncident(s.events);
+    const venir = await aVenirPays(cy, 7);
+    const age = dernier ? Math.floor((Date.now() - (typeof dernier === 'number' ? dernier : dateEvenementMs(dernier).ms)) / JOUR) : null;
+    el.hidden = false;
+    el.innerHTML = '<div class="v3-tete"><strong>' + ech(PAYS_INFO[cy].name) + '</strong>' + pastille(s.key) + '</div><ul>'
+      + '<li>' + faits.length + ' fait' + (faits.length > 1 ? 's' : '') + ' de sûreté sur ' + Math.round(FENETRE_ACTUALITE_MS / 3600000) + ' h</li>'
+      + (age != null && age >= 0 ? '<li>Dernier incident vérifié : il y a ' + age + ' jours</li>' : '')
+      + (venir[0] ? '<li>À venir : ' + jourCourt(venir[0].date) + ', ' + ech(venir[0].titre) + '</li>' : '')
+      + '</ul><button type="button" class="v3-principal" onclick="ouvrirVuePays(\'' + cy + '\')">Ouvrir la fiche pays</button>';
+  }
+
+  // ── Ma matinée : les pays choisis, trois faits, ce qui arrive.
+  const CLE_PAYS = 'sentiqs_mes_pays';
+  function mesPays() {
+    try {
+      const v = JSON.parse(localStorage.getItem(CLE_PAYS) || '[]').filter((c) => PAYS_INFO[c]);
+      if (v.length) return v.slice(0, 5);
+    } catch (_) { /* stockage illisible : défaut */ }
+    return ['CI', 'BF', 'ML'];
+  }
+  function choisirMesPays(cases) {
+    const v = [...cases].filter((c) => c.checked).map((c) => c.value).slice(0, 5);
+    try { localStorage.setItem(CLE_PAYS, JSON.stringify(v)); } catch (_) { /* choix non mémorisé */ }
+    remplirMatinee();
+  }
+  async function remplirMatinee() {
+    const el = document.getElementById('v3Matinee');
+    if (!el) return;
+    const pays = mesPays();
+    const faits = pays.flatMap((cy) => faitsPays(cy).slice(0, 3))
+      .sort((x, y) => (RANG[x.level] - RANG[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0))).slice(0, 3);
+    await preTraduireRapport(faits.map((a) => a.title));
+    const venir = (await Promise.all(pays.map((cy) => aVenirPays(cy, 7).then((l) => l.map((e) => Object.assign({ cy }, e))))))
+      .flat().sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+    const titre = (a) => (LANG === 'fr' ? (titreLuPourDoublons(a) || a.title) : L(a.title));
+    const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+    const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));
+    const message = 'SentiqS — ' + date + '\n' + niveaux.map((n) => PAYS_INFO[n.cy].name + ' : ' + NIV[n.cle].label).join('\n')
+      + '\n\n' + faits.map((a, i) => (i + 1) + '. ' + PAYS_INFO[a.cy].name + ' — ' + titre(a)).join('\n');
+    const options = Object.keys(PAYS_INFO).sort((a, b) => PAYS_INFO[a].name.localeCompare(PAYS_INFO[b].name, 'fr'))
+      .map((c) => '<label><input type="checkbox" value="' + c + '"' + (pays.includes(c) ? ' checked' : '') + '> ' + ech(PAYS_INFO[c].name) + '</label>').join('');
+    el.innerHTML = '<div class="v3-date">' + ech(date) + '</div><h2 class="v3-titre">Ma matinée</h2>'
+      + '<div class="v3-pays">' + niveaux.map((n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>').join('') + '</div>'
+      + '<details class="v3-choix"><summary>Choisir mes pays (5 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
+      + '<h3>À retenir</h3>' + (faits.length ? faits.map((a) => '<button type="button" class="v3-fait" style="border-left-color:' + COULEURS[calcAlertScore(a.cy).key][0] + '" onclick="ouvrirVuePays(\'' + a.cy + '\')"><small>' + ech(PAYS_INFO[a.cy].name) + '</small><strong>' + ech(titre(a)) + '</strong></button>').join('')
+        : '<p class="v3-vide">Aucun fait de sûreté publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
+      + (venir.length ? '<h3>À venir</h3><ul class="v3-bloc">' + venir.map((e) => '<li><b>' + jourCourt(e.date) + '</b> ' + ech(e.titre) + ' · ' + ech(PAYS_INFO[e.cy].name) + '</li>').join('') + '</ul>' : '')
+      + '<a class="v3-principal" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(message) + '">Envoyer à mon équipe</a>';
+  }
+
+  // ── Fiche pays : « Que faire ».
+  function htmlQueFaire(cy, cle) {
+    const m = MESURES[cle];
+    if (!m) return '';
+    const bloc = [['expatries', 'Expatriés'], ['locaux', 'Personnel local'], ['installations', 'Sites'], ['vehicules', 'Véhicules']]
+      .map(([k, n]) => '<div class="v3-bloc"><strong>' + n + '</strong><ul>' + m[k].map((x) => '<li>' + ech(L(x)) + '</li>').join('') + '</ul></div>').join('');
+    return bloc + '<button type="button" class="v3-crise-btn" onclick="SentiqV3.ouvrirModeCrise(\'' + cy + '\')"><i class="ti ti-urgent" aria-hidden="true"></i> Ouvrir le mode crise</button>';
+  }
+
+  // ── Mode crise : réflexes, appels, main courante. Tout reste sur l'appareil.
+  const REFLEXES = ['Confirmer le fait (deuxième source ou témoin)', 'Rendre compte : qui, quoi, où, quand', 'Suspendre les sorties du personnel', 'Vérifier que chacun est en sécurité', 'Fermer les accès au site', 'Fixer le prochain point de situation'];
+  const cleCrise = (cy) => 'sentiqs_crise_' + cy;
+  const lireCrise = (cy) => { try { return Object.assign({ faits: [], notes: [] }, JSON.parse(localStorage.getItem(cleCrise(cy)) || '{}')); } catch (_) { return { faits: [], notes: [] }; } };
+  const garderCrise = (cy, c) => { try { localStorage.setItem(cleCrise(cy), JSON.stringify(c)); } catch (_) { /* non mémorisé */ } };
+  const heure = (ms) => new Date(ms).toISOString().slice(11, 16) + ' UTC';
+  function texteCrise(cy) {
+    const c = lireCrise(cy);
+    return 'SentiqS — main courante, ' + PAYS_INFO[cy].name + '\n' + c.notes.map((n) => new Date(n.ms).toISOString().slice(0, 10) + ' ' + heure(n.ms) + ' — ' + n.texte).join('\n')
+      + '\nRéflexes faits : ' + (c.faits.map((i) => REFLEXES[i]).join(' ; ') || 'aucun');
+  }
+  function dessinerCrise(cy) {
+    const el = document.getElementById('v3Crise');
+    if (!el) return;
+    const c = lireCrise(cy);
+    const secours = (typeof URGENCES_PAYS !== 'undefined' && URGENCES_PAYS[cy] && URGENCES_PAYS[cy].groupes[0]) || null;
+    el.innerHTML = '<div class="v3-crise-tete"><strong>Mode crise · ' + ech(PAYS_INFO[cy].name) + '</strong><button type="button" onclick="SentiqV3.fermerModeCrise()" aria-label="Fermer">&times;</button></div><div class="v3-crise-corps">'
+      + '<h3>Réflexes</h3>' + REFLEXES.map((r, i) => '<label class="v3-reflexe"><input type="checkbox"' + (c.faits.includes(i) ? ' checked' : '') + ' onchange="SentiqV3.cocher(\'' + cy + '\',' + i + ',this.checked)"><span>' + ech(r) + '</span></label>').join('')
+      + '<h3>Appeler</h3>' + (secours ? '<div class="v3-appels">' + secours.lignes.map((l) => '<a href="tel:' + ech(l[2][0].replace(/ /g, '')) + '"><span>' + ech(l[0]) + '</span><b>' + ech(l[2][0]) + '</b></a>').join('') + '</div>' : '<p class="v3-vide">Pas encore de numéro d\'urgence vérifié pour ce pays.</p>')
+      + '<button type="button" class="v3-securite" onclick="envoyerJeSuisEnSecurite(PAYS_INFO[\'' + cy + '\'].name)">« Je suis en sécurité »</button>'
+      + '<h3>Main courante</h3><textarea id="v3Note" rows="2" maxlength="500" placeholder="Qui, quoi, où"></textarea><button type="button" class="v3-principal" onclick="SentiqV3.noter(\'' + cy + '\')">Noter avec l\'heure</button>'
+      + '<ol class="v3-bloc">' + (c.notes.length ? c.notes.map((n) => '<li><b>' + heure(n.ms) + '</b> ' + ech(n.texte) + '</li>').join('') : '<li class="v3-vide">Rien de noté.</li>') + '</ol>'
+      + '<a class="v3-principal" target="_blank" rel="noopener" onclick="this.href=\'https://wa.me/?text=\'+encodeURIComponent(SentiqV3.texteCrise(\'' + cy + '\'))" href="https://wa.me/">Envoyer la main courante</a>'
+      + '<button type="button" class="v3-lien" onclick="SentiqV3.effacerCrise(\'' + cy + '\')">Nouvelle crise (effacer)</button></div>';
+  }
+  function ouvrirModeCrise(cy) {
+    fermerModeCrise();
+    const el = document.createElement('div');
+    el.id = 'v3Crise'; el.className = 'v3-crise'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Mode crise');
+    document.body.appendChild(el);
+    dessinerCrise(cy);
+    el.querySelector('button').focus();
+  }
+  const fermerModeCrise = () => { const el = document.getElementById('v3Crise'); if (el) el.remove(); };
+  function cocher(cy, i, oui) {
+    const c = lireCrise(cy);
+    c.faits = c.faits.filter((x) => x !== i).concat(oui ? [i] : []);
+    garderCrise(cy, c);
+  }
+  function noter(cy) {
+    const t = (document.getElementById('v3Note').value || '').trim();
+    if (!t) return;
+    const c = lireCrise(cy);
+    c.notes.push({ ms: Date.now(), texte: t.slice(0, 500) });
+    garderCrise(cy, c);
+    dessinerCrise(cy);
+  }
+  function effacerCrise(cy) {
+    if (!confirm('Effacer la main courante et les réflexes cochés de ce pays ?')) return;
+    garderCrise(cy, { faits: [], notes: [] });
+    dessinerCrise(cy);
+  }
+
+  const api = { horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else racine.SentiqV3 = api;
+})(typeof window !== 'undefined' ? window : globalThis);
