@@ -38,7 +38,7 @@ const vue = (v) => `(() => { document.querySelectorAll('#vuePaysOverlay,#v3Crise
   const nav = await chromium.launch({ args: ['--no-sandbox'] });
   const apres = await ouvrir(nav, 8741, 'après');
   dire('collecte…');
-  await Promise.race([apres.evaluate(async () => { await detectProxy(); await doCollect(); }).catch((e) => dire('collecte : ' + e.message.split('\n')[0])), apres.waitForTimeout(6 * 60000)]);
+  await Promise.race([apres.evaluate(async () => { await detectProxy(); await doCollect(); }).catch((e) => dire('collecte : ' + e.message.split('\n')[0])), apres.waitForTimeout(4 * 60000)]);
   await apres.waitForTimeout(45000); // traductions
   const actus = await apres.evaluate(() => JSON.stringify(ALL));
   dire('actus : ' + JSON.parse(actus).length);
@@ -49,16 +49,18 @@ const vue = (v) => `(() => { document.querySelectorAll('#vuePaysOverlay,#v3Crise
     await capture(p, s + '-1-accueil', vue('dashboard'));
     await capture(p, s + '-2-niveaux', vue('alertes'));
     if (s === 'apres') await capture(p, s + '-2b-pays-touche', `(async () => { await SentiqV3.choisirPays('CI'); document.getElementById('v3Choix').scrollIntoView({ block: 'end' }); })()`);
+    // Flux : la traduction à la demande est coupée ici (services gratuits lents depuis un atelier).
+    await p.evaluate(() => { preTraduireRapport = async () => {}; });
     await capture(p, s + '-3-flux', vue('flux'));
-    if (s === 'apres') dire('flux : ' + await p.evaluate(async () => {
+    dire(s + ' flux : ' + await p.evaluate(async () => {
       try {
         const t = getFiltered();
-        const fini = await Promise.race([renderFeed().then(() => 'rendu'), new Promise((r) => setTimeout(() => r('toujours en cours après 90 s'), 90000))]);
-        await new Promise((r) => setTimeout(r, 2000));
-        return fini + ' ; filtrés ' + t.length + ' ; groupés ' + SentiqV3.regrouperEvenements(t, (a) => a.title).length + ' ; cartes ' + document.querySelectorAll('#feed .art').length;
+        const fini = await Promise.race([renderFeed().then(() => 'rendu'), new Promise((r) => setTimeout(() => r('toujours en cours après 60 s'), 60000))]);
+        await new Promise((r) => setTimeout(r, 3000));
+        return fini + ' ; ALL ' + ALL.length + ' ; filtrés ' + t.length + ' ; cartes ' + document.querySelectorAll('#feed .art').length + ' ; groupes ' + document.querySelectorAll('#feed .v3-groupe').length;
       } catch (e) { return 'ERREUR ' + e.message + ' ' + (e.stack || '').split('\n')[1]; }
     }));
-    if (s === 'apres') await capture(p, s + '-3c-flux-rendu', `window.scrollTo(0, 0)`);
+    await capture(p, s + '-3c-flux-rendu', `window.scrollTo(0, 0)`);
     if (s === 'apres') await capture(p, s + '-3b-groupe', `(() => { const d = document.querySelector('#feed .v3-groupe'); if (!d) throw new Error('aucun groupe'); d.open = true; d.scrollIntoView({ block: 'center' }); })()`);
     await capture(p, s + '-4-fiche', `ouvrirVuePays('CI')`);
   }
