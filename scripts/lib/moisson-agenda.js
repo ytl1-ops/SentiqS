@@ -34,6 +34,13 @@ const texte = (t) => decoder(decoder(String(t || '').replace(/<!\[CDATA\[([\s\S]
 // « Abidjan.net - 25 décembre 2026 … » : la date de parution collée au titre ne
 // doit pas passer pour la date de l'événement.
 const sansDatage = (t) => t.replace(/^abidjan\.net\s*-\s*\d{1,2}(er)?\s+\S+\s+\d{4}\s+/i, '');
+// Le datage retiré sert de date de parution (pour « ce samedi », « demain »).
+const MOIS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+function datage(t) {
+  const m = t.match(/^abidjan\.net\s*-\s*(\d{1,2})(?:er)?\s+(\S+)\s+(\d{4})\s/i);
+  const n = m ? MOIS.indexOf(m[2].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()) : -1;
+  return n < 0 ? 0 : Date.UTC(Number(m[3]), n, Number(m[1]), 12);
+}
 const champ = (bloc, noms) => { for (const n of noms) { const m = bloc.match(new RegExp('<' + n + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + n + '>', 'i')); if (m && m[1].trim()) return m[1]; } return ''; };
 
 // Flux RSS ou Atom → [{ titre, url, corps, pub }]
@@ -51,9 +58,10 @@ function liensPage(html, base) {
   for (const m of String(html).matchAll(/<a\s[^>]*href="([^"#]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     let u;
     try { u = new URL(decoder(m[1]), base); } catch (_) { continue; }
-    const titre = sansDatage(texte(m[2]));
+    const brut = texte(m[2]);
+    const titre = sansDatage(brut);
     if (!u.hostname.endsWith(racine) || titre.length < 35 || u.pathname.length < 15) continue;
-    if (!vus.has(u.href)) vus.set(u.href, { titre: titre.slice(0, 200), url: u.href, corps: '', pub: 0 });
+    if (!vus.has(u.href)) vus.set(u.href, { titre: titre.slice(0, 200), url: u.href, corps: '', pub: datage(brut) });
   }
   return [...vus.values()];
 }
@@ -65,7 +73,7 @@ function lireArticle(html) {
 }
 
 const plat = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'");
-const ANNONCE_RE = /\b(prevue?s?|aura lieu|auront lieu|se tiendra|se tiendront|se deroulera|a compter|a partir du|rendez-vous|programmee?s? (le|du|pour)|sera ferme|seront fermee?s|fermeture|deviation|will (be )?(held|take place|run|close)|scheduled|slated|set for|takes place|kicks off)\b/;
+const ANNONCE_RE = /\b(prevue?s?|aura lieu|auront lieu|se tiendra|se tiendront|se deroulera|a compter|a partir du|rendez-vous|programmee?s? (le|du|pour)|sera ferme|seront fermee?s|fermeture|deviation|will (be )?(held|take place|run|close)|se produira|sera en concert|donnera un concert|sera isolee?|ouvrira ses portes|se tient|a lieu|scheduled|slated|set for|takes place|kicks off)\b/;
 const ROUTE_RE = /\b(ferme\w*|fermeture|deviation|deviee?s?|circulation|chantier|travaux|voie|road|traffic|closure|diversion)\b/;
 // Bilans et textes budgétaires : ce ne sont pas des événements.
 const BRUIT_RE = /^(synthese|compte[- ]rendu|revue de presse)\b|\b(code (general )?des impots|loi de finances|abordabilite)\b/;
@@ -84,10 +92,10 @@ function dateDAnnonce(corps, pub, maintenant) {
 // Titre qui place l'événement ailleurs : un autre pays nommé (et pas le sien),
 // ou un public étranger (« son public parisien », « Expo Belgrade »).
 function ailleurs(titre, o) {
-  const t = ' ' + plat(titre).replace(/[^a-z0-9']+/g, ' ') + ' ';
-  if (/ (parisiens?|a paris|belgrade|assouan|rdc) /.test(t) && o.cy !== 'CD') return true;
+  const t = ' ' + plat(titre).replace(/[^a-z0-9]+/g, ' ') + ' ';
+  if (/ (parisiens?|a paris|belgrade|assouan|rdc|coupe de france|ligue 1 francaise) /.test(t) && o.cy !== 'CD') return true;
   const noms = o.noms || {};
-  const a = (cy) => noms[cy] && t.includes(' ' + plat(noms[cy].fr).replace(/[^a-z0-9']+/g, ' ') + ' ');
+  const a = (cy) => noms[cy] && t.includes(' ' + plat(noms[cy].fr).replace(/[^a-z0-9]+/g, ' ') + ' ');
   return !a(o.cy) && Object.keys(noms).some((cy) => cy !== o.cy && a(cy));
 }
 

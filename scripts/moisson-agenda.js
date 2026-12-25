@@ -98,6 +98,7 @@ async function main() {
   // Titre d'agenda sans date dans le résumé : la date est cherchée dans l'article.
   const lot = [...aOuvrir.values()].sort((a, b) => (b.t.dediee ? 1 : 0) - (a.t.dediee ? 1 : 0) || (a.t.cy === 'CI' ? -1 : 0) - (b.t.cy === 'CI' ? -1 : 0) || b.pub - a.pub).slice(0, 500);
   let lus = 0;
+  const sansDate = [];
   await enParallele(lot, 16, async (a) => {
     const r = await lire(a.url);
     if (!r.texte) return;
@@ -105,7 +106,10 @@ async function main() {
     const p = M.lireArticle(r.texte);
     const e = M.evenement({ titre: a.titre, url: a.url, corps: p.corps, pub: a.pub || p.pub }, detecter, a.t, true);
     if (e) trouves.push(e);
+    else if (a.t.cy === 'CI') sansDate.push(a.t.source.slice(0, 16) + ' | ' + (p.corps.length) + ' | ' + a.titre.slice(0, 110));
   });
+  console.log('CI ouverts non retenus : ' + sansDate.length + '\n' + sansDate.slice(0, 60).join('\n'));
+  console.log('CI à ouvrir : ' + lot.filter((x) => x.t.cy === 'CI').length + ', dédiées : ' + lot.filter((x) => x.t.cy === 'CI' && x.t.dediee).length);
   let anciens = [];
   try { anciens = JSON.parse(fs.readFileSync(SORTIE, 'utf8')).evenements || []; } catch (_) { /* premier passage */ }
   const evenements = M.fusionner(anciens, trouves, Date.now());
