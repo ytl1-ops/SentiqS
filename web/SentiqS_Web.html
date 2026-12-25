@@ -1071,7 +1071,7 @@ body.plein-ecran-module > .stbar { display:none !important; }
 .auth-overlay.hidden{display:none}
 /* Vitesse (25/12/2026) : rien à peindre derrière l'écran de connexion, qui est
    opaque ; et l'accueil garde sa place tant qu'il se remplit. */
-body:has(#authOverlay:not(.hidden)) main{visibility:hidden}
+body:has(#authOverlay:not(.hidden)) #contenuPrincipal{visibility:hidden}
 #v3Matinee:empty{display:block;min-height:100vh}
 /* Firebase : l'e-mail porte un lien, pas de code a saisir (voir appliquerModeLien). */
 #otpForm.mode-lien .auth-field,#otpForm.mode-lien #otpVerifyBtn{display:none}
