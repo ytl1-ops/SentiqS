@@ -565,6 +565,10 @@ html.force-mobile #globalCyBadge .cy-nom{display:none}
 
 /* LAYOUT */
 .layout{display:flex;flex:1;width:100%;min-height:0;overflow:hidden}
+.btn-retour{position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:960;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--bd);background:var(--w);color:var(--t);font-size:var(--fs-base);font-weight:700;box-shadow:0 6px 16px rgba(4,10,26,.28);cursor:pointer}
+.btn-retour[hidden]{display:none}
+html.appli-tel .btn-retour{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+html.appli-tel.feuille-ouverte .btn-retour,html.as-ouvert .btn-retour,html.fenetre-ouverte .btn-retour{display:none}
 
 /* LEFT */
 .lp{width:210px;flex-shrink:0;background:#2B4660;
@@ -4776,6 +4780,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
 </div>
 
 <div class="layout">
+  <button type="button" id="btnRetourVue" class="btn-retour" onclick="retourVue()" hidden><i class="ti ti-arrow-left" aria-hidden="true"></i><span data-i18n="btn_retour">Retour</span></button>
   <!-- NAV — rail vertical (refonte du 21/09/2026, voir CLAUDE.md « Les
        modules passent en rail vertical ») : deplace dans .layout pour
        devenir la colonne de gauche plutot qu'un bandeau horizontal
@@ -7165,7 +7170,7 @@ const I18N = {
     empty_filtres:"Essayez d'élargir les filtres actifs.",
     empty_actualiser:'Cliquez sur Actualiser pour lancer la collecte des flux.',
     logo_sub:"Veille sûreté sur 54 pays d'Afrique",
-    live_pret:'Collecte…', version_nouvelle:'Une nouvelle version de SentiqS est en ligne', version_recharger:'Recharger', version_plus_tard:'Plus tard', donnees_maj:'Actus de {q}', donnees_maj_titre:'Actus mises à jour à {q} (il y a {a})', btn_actualiser:'Actualiser', btn_diagnostic:'Diagnostic', btn_aller_a:'Aller à…', btn_assistant:'Veille active', btn_assistant_q:'Demander à Veille active', louis_bulle:'Veille active', btn_installer_app:'Installer l\'application', btn_hors_ligne:'Version hors ligne', hl_pas_de_collecte:'Version hors ligne : aucune collecte. Ouvrez l\'appli en ligne pour la veille en direct.', hl_reserve:'La version hors ligne est réservée aux forfaits payants.', hl_generation:'Préparation de la version hors ligne…', hl_pret:'Version hors ligne téléchargée. Ne la publiez pas : elle contient vos actus.', hl_echec:'Version hors ligne impossible pour le moment (réseau). Réessayez.', hl_depuis_fichier:'Ce fichier est déjà une version hors ligne.', btn_aller_pays:'Aller à un pays', btn_theme_sombre:'Sombre',
+    live_pret:'Collecte…', version_nouvelle:'Une nouvelle version de SentiqS est en ligne', version_recharger:'Recharger', version_plus_tard:'Plus tard', donnees_maj:'Actus de {q}', donnees_maj_titre:'Actus mises à jour à {q} (il y a {a})', btn_actualiser:'Actualiser', btn_diagnostic:'Diagnostic', btn_aller_a:'Aller à…', btn_retour:'Retour', btn_assistant:'Veille active', btn_assistant_q:'Demander à Veille active', louis_bulle:'Veille active', btn_installer_app:'Installer l\'application', btn_hors_ligne:'Version hors ligne', hl_pas_de_collecte:'Version hors ligne : aucune collecte. Ouvrez l\'appli en ligne pour la veille en direct.', hl_reserve:'La version hors ligne est réservée aux forfaits payants.', hl_generation:'Préparation de la version hors ligne…', hl_pret:'Version hors ligne téléchargée. Ne la publiez pas : elle contient vos actus.', hl_echec:'Version hors ligne impossible pour le moment (réseau). Réessayez.', hl_depuis_fichier:'Ce fichier est déjà une version hors ligne.', btn_aller_pays:'Aller à un pays', btn_theme_sombre:'Sombre',
     menu_params:'Paramètres & Administration', menu_access:'Gestion des accès', menu_logout:'Se déconnecter',
     menu_reclam:'Nous contacter', menu_paiement:'Déclarer un paiement',
     menu_mode_emploi:"Mode d'emploi (PDF)",
@@ -7329,7 +7334,7 @@ const I18N = {
     empty_filtres:'Try widening the active filters.',
     empty_actualiser:'Click Refresh to start collecting feeds.',
     logo_sub:'Security monitoring across 54 African countries',
-    live_pret:'Collecting…', version_nouvelle:'A new version of SentiqS is online', version_recharger:'Reload', version_plus_tard:'Later', donnees_maj:'News as of {q}', donnees_maj_titre:'News updated at {q} ({a} ago)', btn_actualiser:'Refresh', btn_diagnostic:'Diagnostic', btn_aller_a:'Go to…', btn_assistant:'Veille active', btn_assistant_q:'Ask Veille active', louis_bulle:'Veille active', btn_installer_app:'Install the app', btn_hors_ligne:'Offline version', hl_pas_de_collecte:'Offline version: no collection. Open the online app for live monitoring.', hl_reserve:'The offline version is reserved for paid plans.', hl_generation:'Preparing the offline version…', hl_pret:'Offline version downloaded. Do not publish it: it contains your news.', hl_echec:'Offline version unavailable right now (network). Try again.', hl_depuis_fichier:'This file is already an offline version.', btn_aller_pays:'Go to a country', btn_theme_sombre:'Dark',
+    live_pret:'Collecting…', version_nouvelle:'A new version of SentiqS is online', version_recharger:'Reload', version_plus_tard:'Later', donnees_maj:'News as of {q}', donnees_maj_titre:'News updated at {q} ({a} ago)', btn_actualiser:'Refresh', btn_diagnostic:'Diagnostic', btn_aller_a:'Go to…', btn_retour:'Back', btn_assistant:'Veille active', btn_assistant_q:'Ask Veille active', louis_bulle:'Veille active', btn_installer_app:'Install the app', btn_hors_ligne:'Offline version', hl_pas_de_collecte:'Offline version: no collection. Open the online app for live monitoring.', hl_reserve:'The offline version is reserved for paid plans.', hl_generation:'Preparing the offline version…', hl_pret:'Offline version downloaded. Do not publish it: it contains your news.', hl_echec:'Offline version unavailable right now (network). Try again.', hl_depuis_fichier:'This file is already an offline version.', btn_aller_pays:'Go to a country', btn_theme_sombre:'Dark',
     menu_params:'Settings & Administration', menu_access:'Access management', menu_logout:'Log out',
     menu_reclam:'Contact us', menu_paiement:'Declare a payment',
     menu_mode_emploi:'User guide (PDF)',
@@ -22037,6 +22042,7 @@ function accessibiliserCliquables(racine) {
 })();
 
 function switchView(name,el){
+  _noterVue(name);
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
   document.getElementById('v-'+name).classList.add('on');
   document.querySelectorAll('.ntab').forEach(t=>{
@@ -22102,7 +22108,63 @@ function switchView(name,el){
   if(name==='recherche'){ peuplerFiltresRecherche(); renderRecherche(); }
   if (typeof logTraffic === 'function') logTraffic(name);
   if (typeof majBarreBas === 'function') majBarreBas(name);
+  _majRetour();
 }
+
+// ── Retour à la vue précédente (26/12/2026, demande de YORO) ────────────────
+// Un bouton « Retour » sur chaque module, et la touche retour du téléphone fait
+// pareil : d'abord fermer la fiche ouverte, sinon revenir à la vue d'avant.
+var _vuesAvant = [];
+var _enRetour = false;
+var COUCHES_RETOUR = '#vuePaysOverlay,#detOverlay,#paysAlerteOverlay,#alertePleinEcranOverlay,#mesSitesOverlay,#profilUsageOverlay,#v3Crise';
+function _accesAffiche() { const a = document.getElementById('authOverlay'); return !!a && !a.classList.contains('hidden'); }
+function _empilerRetour() { try { history.pushState({ sentiqs: 1 }, ''); } catch (_) {} }
+function _noterVue(name) {
+  const v = document.querySelector('.view.on');
+  const avant = v && v.id.slice(2);
+  if (_enRetour || !avant || avant === name || _accesAffiche()) return;
+  _vuesAvant.push({ v: avant, y: window.scrollY });
+  if (_vuesAvant.length > 30) _vuesAvant.shift();
+  _empilerRetour();
+}
+function _majRetour() {
+  const b = document.getElementById('btnRetourVue');
+  if (b) b.hidden = !_vuesAvant.length;
+}
+function retourVue() {
+  const prec = _vuesAvant.pop();
+  if (!prec) return false;
+  _enRetour = true;
+  try {
+    ouvrirModulePleinEcran(prec.v, document.querySelector('.ntab[data-view="' + prec.v + '"]'));
+    if (!_vuesAvant.length) fermerModulePleinEcran();
+  } finally { _enRetour = false; }
+  _majRetour();
+  setTimeout(() => window.scrollTo(0, prec.y), 80);
+  return true;
+}
+function _fermerCoucheDuDessus() {
+  const f = document.getElementById('feuillePlus');
+  if (f && !f.hidden) { fermerFeuillePlus(); return true; }
+  if (document.querySelector('#assistant.on')) { fermerAssistant(); return true; }
+  const fen = fenetresOuvertes();
+  if (fen.length) return fermerFenetre(fen[fen.length - 1]);
+  const c = [...document.querySelectorAll(COUCHES_RETOUR)].pop();
+  if (!c) return false;
+  const fermer = { paysAlerteOverlay: () => fermerPaysAlerte(), alertePleinEcranOverlay: () => fermerAlertePleinEcran(),
+    mesSitesOverlay: () => fermerMesSites(), profilUsageOverlay: () => fermerChoixProfil() }[c.id];
+  if (fermer) fermer(); else c.remove();
+  return true;
+}
+window.addEventListener('popstate', (e) => {
+  if (_accesAffiche() || (!e.state && location.hash)) return; // simple ancre
+  if (_fermerCoucheDuDessus() || retourVue()) return;
+  history.back(); // plus rien à refermer : la touche retour quitte comme d'habitude
+});
+// Une fiche qui s'ouvre compte comme une vue : la touche retour la referme.
+new MutationObserver((ms) => {
+  if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && n.matches(COUCHES_RETOUR)))) _empilerRetour();
+}).observe(document.documentElement, { childList: true, subtree: true });
 
 // ── Module en plein ecran (clic sur un onglet du menu) ─────────────────────
 // Demande explicite : au clic sur un onglet (Flux, Agenda, Alertes...), le
