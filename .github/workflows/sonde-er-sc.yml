@@ -1,0 +1,16 @@
+name: Sonde Érythrée Seychelles (jetable)
+on:
+  push:
+    branches: [claude/sonde-er-sc]
+permissions:
+  contents: read
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - run: node scripts/sonde-er-sc.js
