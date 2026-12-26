@@ -379,6 +379,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 /* Telephone : filtre pays reduit au drapeau, la barre du haut reste dans l'ecran. */
 @media (max-width:600px){html:not(.force-web) #globalCyBadge .cy-nom{display:none}}
 html.force-mobile #globalCyBadge .cy-nom{display:none}
+@media (max-width:420px){body.filtre-pays .tb .logo-n{display:none !important}}
 .badge-r{background:var(--rl);border:1px solid var(--rb);
   border-radius:4px;padding:2px 8px;font-size:var(--fs-micro);font-weight:700;
   color:var(--r);letter-spacing:.06em;text-transform:uppercase}
@@ -29119,7 +29120,9 @@ function clearGlobalCountryFilter() {
 function updateGlobalFilterBadge() {
   const el = document.getElementById('globalCyBadge');
   if (!el) return;
-  if (GLOBAL_CY_FILTER === 'all' || !PAYS_INFO[GLOBAL_CY_FILTER]) { el.style.display = 'none'; return; }
+  const actif = GLOBAL_CY_FILTER !== 'all' && !!PAYS_INFO[GLOBAL_CY_FILTER];
+  document.body.classList.toggle('filtre-pays', actif);
+  if (!actif) { el.style.display = 'none'; return; }
   const p = PAYS_INFO[GLOBAL_CY_FILTER];
   el.style.display = 'flex';
   el.innerHTML = '<i class="ti ti-filter" style="font-size:var(--fs-xs)"></i><span>'+p.flag+'<span class="cy-nom"> '+p.name+'</span></span>'+
