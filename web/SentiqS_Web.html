@@ -376,6 +376,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .logo-s{font-size:var(--fs-micro);color:var(--lg);text-transform:uppercase;
   letter-spacing:.06em;margin-top:1px}
 .tb-r{display:flex;align-items:center;gap:6px}
+/* Telephone : filtre pays reduit au drapeau, la barre du haut reste dans l'ecran. */
+@media (max-width:600px){html:not(.force-web) #globalCyBadge .cy-nom{display:none}}
+html.force-mobile #globalCyBadge .cy-nom{display:none}
 .badge-r{background:var(--rl);border:1px solid var(--rb);
   border-radius:4px;padding:2px 8px;font-size:var(--fs-micro);font-weight:700;
   color:var(--r);letter-spacing:.06em;text-transform:uppercase}
@@ -4633,7 +4636,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <span class="ltxt" id="liveTxt" data-i18n="live_pret">Collecte…</span>
       <span class="maj-donnees" id="majDonnees" hidden></span>
     </div>
-    <div id="globalCyBadge" onclick="clearGlobalCountryFilter()" title="Filtre pays actif sur toute la plateforme — cliquer pour reinitialiser" style="display:none;align-items:center;gap:5px;padding:5px 10px;background:rgba(138,93,26,.25);border:1px solid rgba(138,93,26,.5);border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;"></div>
+    <div id="globalCyBadge" onclick="clearGlobalCountryFilter()" title="Filtre pays actif sur toute la plateforme — cliquer pour reinitialiser" style="display:none;align-items:center;gap:5px;padding:5px 10px;background:rgba(138,93,26,.25);border:1px solid rgba(138,93,26,.5);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;"></div>
     <div class="cy-slot-tb" id="cySlotTb"></div>
     <button type="button" class="assistant-btn" id="assistantBtn" onclick="ouvrirAssistant()" aria-haspopup="dialog" aria-label="Discuter avec Veille active, l'agent de SentiqS" title="Discuter avec Veille active, l'agent de SentiqS">
       <i class="ti ti-message-chatbot" aria-hidden="true"></i><span class="as-lib" data-i18n="btn_assistant">Assistant</span>
@@ -29119,7 +29122,7 @@ function updateGlobalFilterBadge() {
   if (GLOBAL_CY_FILTER === 'all' || !PAYS_INFO[GLOBAL_CY_FILTER]) { el.style.display = 'none'; return; }
   const p = PAYS_INFO[GLOBAL_CY_FILTER];
   el.style.display = 'flex';
-  el.innerHTML = '<i class="ti ti-filter" style="font-size:var(--fs-xs)"></i><span>'+p.flag+' '+p.name+'</span>'+
+  el.innerHTML = '<i class="ti ti-filter" style="font-size:var(--fs-xs)"></i><span>'+p.flag+'<span class="cy-nom"> '+p.name+'</span></span>'+
     '<i class="ti ti-x" onclick="event.stopPropagation();clearGlobalCountryFilter()" style="cursor:pointer;margin-left:4px;font-size:var(--fs-sm);opacity:.8;"></i>';
 }
 
