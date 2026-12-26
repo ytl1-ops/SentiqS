@@ -162,7 +162,9 @@ function indexPays(pays) {
 function indexLieux() {
   if (indexLieux._i) return indexLieux._i;
   const e = [];
-  Object.keys(LIEUX).forEach((cy) => LIEUX[cy].forEach((n) => { const k = norm(n); e.push({ cy, n: k, re: motRe(k) }); }));
+  // « Guinée-Bissau » est un pays : « Bissau » seul y désigne la ville, mais pas
+  // dans ce nom, sinon la question devenait une comparaison avec la Guinée.
+  Object.keys(LIEUX).forEach((cy) => LIEUX[cy].forEach((n) => { const k = norm(n); e.push({ cy, n: k, re: k === 'bissau' ? /(^|^(?!.*guine[ea][- ]bissau).*[^a-z0-9])bissau($|[^a-z0-9])/ : motRe(k) }); }));
   indexLieux._i = e.sort((a, b) => b.n.length - a.n.length);
   return indexLieux._i;
 }
