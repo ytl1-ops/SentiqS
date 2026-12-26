@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path');
 const WEB = process.cwd() + '/essai/web';
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
 (async () => {
+  setTimeout(() => { console.log('ARRET délai'); process.exit(0); }, 150000);
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 360, height: 720 }, isMobile: true, hasTouch: true });
   p.on('pageerror', (e) => console.log('ERREUR', e.message.slice(0, 200)));
@@ -52,8 +53,13 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 
   fs.mkdirSync('/tmp/m', { recursive: true });
   for (const w of [320, 360, 412]) {
     await sonder(w);
-    console.log(w, await p.evaluate(() => [...document.querySelector('#vuePaysOverlay .vp-entete').children].map((e) => { const c = e.getBoundingClientRect(); return e.tagName + ' ' + Math.round(c.left) + '-' + Math.round(c.right); }).join(' | ')));
-    try { await p.click('#vuePaysOverlay .vp-fermer', { timeout: 4000 }); await p.waitForTimeout(800); console.log(w, 'croix touchée :', await p.evaluate(() => document.getElementById('vuePaysOverlay') ? 'RESTE OUVERTE' : 'fiche fermée')); } catch (e) { console.log(w, 'croix !!', e.message.split('\n').filter((l) => /intercepts|outside|Timeout/.test(l)).slice(0, 2).join(' ').slice(0, 160)); }
+    console.log(w, await p.evaluate(() => {
+      const d = document.documentElement, o = document.getElementById('vuePaysOverlay'), wd = (e) => Math.round(e.getBoundingClientRect().width);
+      const larges = [...o.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > screen.width + 2 && ![...e.children].some((c) => c.getBoundingClientRect().right > screen.width + 2)).slice(0, 6).map((e) => e.tagName + '.' + e.className + ' de ' + (e.parentElement.className || e.parentElement.tagName) + ' droite ' + Math.round(e.getBoundingClientRect().right));
+      return 'écran ' + screen.width + ' innerWidth ' + innerWidth + ' clientWidth ' + d.clientWidth + ' scrollWidth ' + d.scrollWidth + ' fiche ' + wd(o) + '/' + wd(o.firstElementChild) + ' entete ' + wd(o.querySelector('.vp-entete')) + ' || ' + larges.join(' ; ');
+    }));
+    await p.evaluate(() => document.getElementById('vuePaysOverlay').remove());
+    console.log(w, 'sans la fiche :', await p.evaluate(() => 'innerWidth ' + innerWidth + ' scrollWidth ' + document.documentElement.scrollWidth));
   }
   await b.close();
 })().catch((e) => { console.log('ECHEC', e.message); process.exit(0); });
