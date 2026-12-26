@@ -43,7 +43,17 @@ setTimeout(() => { console.log('ARRET délai'); process.exit(0); }, 150000);
     }, srcsFlux);
     await p.waitForTimeout(2500);
     console.log(nom, await mesure('accueil'));
-    for (const v of ['flux', 'agenda', 'rapports']) {
+    await p.click('#v3Matinee > .v3-pays button >> nth=0'); await p.waitForTimeout(2500);
+    const tout = () => p.evaluate(() => {
+      const W = 360, o = document.getElementById('vuePaysOverlay');
+      const hors = [...document.querySelectorAll('body *')].filter((e) => { const c = e.getBoundingClientRect(); return c.width && c.right > W + 1; });
+      return 'fiche=' + !!o + ' inner ' + innerWidth + ' page ' + document.documentElement.scrollWidth + ' body ' + document.body.scrollWidth + ' || ' + hors.slice(0, 14).map((e) => e.tagName + '#' + e.id + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().left) + '+' + Math.round(e.getBoundingClientRect().width) + ' ' + getComputedStyle(e).position + ' ' + getComputedStyle(e).overflowX).join(' ; ');
+    });
+    console.log(nom, await tout());
+    await p.evaluate(() => { const o = document.getElementById('vuePaysOverlay'); if (o) o.remove(); });
+    await p.waitForTimeout(800);
+    console.log(nom, await tout());
+    for (const v of []) {
       await p.evaluate((v) => { try { fermerAssistant(true); } catch (_) {} switchView(v, document.querySelector('.ntab[data-view="' + v + '"]')); }, v);
       await p.waitForTimeout(2000);
       console.log(nom, await mesure(v));
