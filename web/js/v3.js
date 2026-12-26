@@ -93,11 +93,12 @@
     const fin = debut.getTime() + (jours || 7) * JOUR;
     const vus = new Set();
     const proches = liste.filter((e) => e && e.status !== 'acheve' && ((e._pays && e._pays.includes(cy)) || agendaMatchesCy(e, cy)))
-      .map((e) => ({ ts: _agendaTs(e), titre: e.title, type: e.type, url: e.surl || e.url }))
+      .map((e) => ({ ts: _agendaTs(e), titre: e.title, type: e.type, url: e.surl || e.url, cal: e._calendrier }))
       .filter((e) => e.ts >= debut.getTime() && e.ts <= fin)
       .sort((a, b) => a.ts - b.ts);
     await preTraduireRapport(proches.map((e) => e.titre));
-    return proches.map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre), type: e.type, url: e.url }))
+    // Comme à l'agenda : un titre pas encore dans la langue choisie ne s'affiche pas.
+    return proches.filter((e) => e.cal || actuLisible({ title: e.titre })).map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre), type: e.type, url: e.url }))
       .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)|(translation unavailable right now|traduction indisponible pour le moment)$/i.test(e.titre)) return false; vus.add(c); return true; });
   }
   // La même date et le même titre chez plusieurs pays : une seule ligne.
