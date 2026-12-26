@@ -68,6 +68,7 @@
   // le 22/11/2026). Un moteur qui interdit l'accès n'est pas contourné : le
   // contourner par un relais est un arbitrage du propriétaire, pas du code.
   var MOTEURS = [
+    { id: 'medias', nom: 'Recherche des médias suivis', etat: 'actif', note: 'flux de recherche publiés par les médias du registre, robots.txt suivi' },
     { id: 'gdelt', nom: 'GDELT (données ouvertes)', etat: 'actif', note: 'usage commercial permis, avec citation' },
     { id: 'bing', nom: 'Bing Actualités', etat: 'refuse', note: 'flux réservés à un usage personnel (retiré le 18/12/2026)' },
     { id: 'reliefweb', nom: 'ReliefWeb (OCHA)', etat: 'actif', note: 'API publique de l’ONU' },

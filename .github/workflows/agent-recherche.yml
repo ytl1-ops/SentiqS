@@ -18,6 +18,10 @@ on:
     - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
+      demandes:
+        description: "1 = ne servir que les questions en attente"
+        required: false
+        default: ''
       valider_pays:
         description: "Valider les faits en attente de ce pays (code à 2 lettres, ex. GM)"
         required: false
@@ -26,6 +30,12 @@ on:
         description: "… dont le titre contient ce mot (4 lettres au moins, ex. migrants)"
         required: false
         default: ''
+  push:
+    branches: [claude/agent-recherche-rapide]
+    paths:
+      - 'scripts/agent-recherche.js'
+      - 'scripts/lib/agent-recherche.js'
+      - '.github/workflows/agent-recherche.yml'
   pull_request:
     paths:
       - 'scripts/agent-recherche.js'
@@ -37,7 +47,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: agent-recherche-${{ github.event_name == 'pull_request' && github.head_ref || 'base' }}
+  group: agent-recherche-${{ github.event_name == 'pull_request' && github.head_ref || github.event_name == 'push' && github.ref_name || inputs.demandes == '1' && 'demandes' || 'base' }}
   cancel-in-progress: false
 
 jobs:
@@ -51,32 +61,34 @@ jobs:
           node-version: 20
       - name: Compter le travail
         id: compter
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.event_name != 'push'
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           AGENT_VALIDER_PAYS: ${{ inputs.valider_pays }}
+          AGENT_DEMANDES: ${{ inputs.demandes }}
         run: node scripts/agent-recherche.js --compter
       - name: Restaurer le navigateur Playwright
-        if: github.event_name == 'pull_request' || steps.compter.outputs.travail == '1'
+        if: github.event_name == 'pull_request' || github.event_name == 'push' || steps.compter.outputs.travail == '1'
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-v1
       - name: Installer Playwright + Chromium
-        if: github.event_name == 'pull_request' || steps.compter.outputs.travail == '1'
+        if: github.event_name == 'pull_request' || github.event_name == 'push' || steps.compter.outputs.travail == '1'
         run: |
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
       - name: Sonde des moteurs (rien n'est écrit)
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
         env:
           AGENT_SONDE: '1'
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: node scripts/agent-recherche.js
       - name: Passage de l'agent
-        if: github.event_name != 'pull_request' && steps.compter.outputs.travail == '1'
+        if: github.event_name != 'pull_request' && github.event_name != 'push' && steps.compter.outputs.travail == '1'
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           AGENT_VALIDER_PAYS: ${{ inputs.valider_pays }}
           AGENT_VALIDER_TITRE: ${{ inputs.valider_titre }}
+          AGENT_DEMANDES: ${{ inputs.demandes }}
         run: node scripts/agent-recherche.js

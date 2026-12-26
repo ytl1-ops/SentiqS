@@ -121,8 +121,16 @@ async function ouvrirBase(compte) {
   });
 }
 
+// GDELT refuse depuis des jours les adresses de GitHub : après deux échecs, on
+// ne l'appelle plus de tout le passage. Sans cela, la tournée d'agenda usait
+// 10 minutes à attendre des délais dépassés (mesuré le 26/12/2026).
+let pannesGdelt = 0;
+const GDELT_EN_PANNE = () => pannesGdelt >= 2;
 async function chercher(url) {
+  const gdelt = url.includes('api.gdeltproject.org');
+  if (gdelt && GDELT_EN_PANNE()) return { ok: false, status: 429, raison: 'GDELT injoignable à ce passage' };
   const r = await fetchRespectueux(url);
+  if (gdelt) pannesGdelt = r.ok ? 0 : pannesGdelt + 1;
   return r.ok ? r : { ok: false, bloque: !!r.bloque, status: /HTTP (\d+)/.test(r.raison || '') ? Number(RegExp.$1) : 0, raison: r.raison };
 }
 
@@ -149,6 +157,22 @@ async function principal() {
   const debut = Date.now();
   const echeance = debut + BUDGET_MS;
   const db = compte ? await ouvrirBase(compte) : null;
+  // Passage court « demandes seules » (26/12/2026) : lancé toutes les 5 minutes
+  // entre deux passages complets, il ne sert que les questions en attente. Il
+  // ne lit que les demandes et leurs réponses (quota gratuit de Firestore).
+  const demandesSeules = process.env.AGENT_DEMANDES === '1';
+  const sansReponse = async (dem) => {
+    const out = [];
+    for (const x of dem) if (!(await db.lire(C.reponses + '/' + x.id).catch(() => null))) out.push(x);
+    return out;
+  };
+
+  if (process.argv.includes('--compter') && demandesSeules) {
+    const n = db ? (await sansReponse(await db.lister(C.demandes, 600))).length : 0;
+    console.log('Demandes en attente : ' + n + '.');
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'travail=' + (n ? 1 : 0) + '\n');
+    return;
+  }
 
   if (process.argv.includes('--compter')) {
     const dem = db ? await db.lister(C.demandes, 600) : [];
@@ -176,7 +200,7 @@ async function principal() {
     const quarantaine = db ? await db.lister(C.quarantaine, 1000) : [];
     const existants = existantsDe(cache, actus, quarantaine);
     const decouvertes = new Map();
-    const ctx = { chercher, blanche, noms: page.reg.noms, analyser: page.analyser, existants };
+    const ctx = { chercher, blanche, noms: page.reg.noms, analyser: page.analyser, existants, medias: page.reg.srcs };
 
     async function traiter(d, ecrire) {
       const r = await L.servirDemande(d, ctx);
@@ -205,9 +229,10 @@ async function principal() {
 
     // ── 0. Sonde : une recherche d'essai, rien n'est écrit ──────────────────
     if (sonde) {
-      for (const q of ["Côte d'Ivoire sécurité", 'Mali attaque', 'Nigeria kidnapping']) {
-        const cy = q.startsWith('Côte') ? 'CI' : (q.startsWith('Mali') ? 'ML' : 'NG');
-        await traiter({ id: null, q, pays: [cy], jours: 7, lang: 'fr' }, false);
+      for (const [q, cy] of [["Côte d'Ivoire sécurité", 'CI'], ['Mali attaque', 'ML'], ['Nigeria kidnapping', 'NG'], ['JNIM Burkina', 'BF'], ['inondations Niger', 'NE'], ['grève Sénégal', 'SN'], ['Boko Haram', null]]) {
+        const t0 = Date.now();
+        await traiter({ id: null, q, pays: cy ? [cy] : [], jours: 7, lang: 'fr' }, false);
+        console.log('   durée : ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
       }
       // ReliefWeb a répondu « erreur » à la première sonde : la raison exacte
       // dit si c'est l'appname (à faire approuver, gratuit) ou autre chose.
@@ -230,7 +255,9 @@ async function principal() {
     // demande) et resservi aux autres demandes du passage et des 90 minutes
     // suivantes. Un résultat où aucun moteur n'a répondu n'est pas gardé.
     const dem = await db.lister(C.demandes, 600);
-    const repondues = new Set((await db.lister(C.reponses, 2000)).map((x) => x.id));
+    const repondues = demandesSeules
+      ? await sansReponse(dem).then((att) => new Set(dem.filter((x) => !att.includes(x)).map((x) => x.id)))
+      : new Set((await db.lister(C.reponses, 2000)).map((x) => x.id));
     const parCompte = new Map();
     const vus = new Map(); // cle → resultat (cache du passage)
     let servies = 0; let reprises = 0;
@@ -265,6 +292,7 @@ async function principal() {
       servies++;
     }
     console.log('Demandes servies : ' + servies + ' recherche(s) neuve(s), ' + reprises + ' reprise(s) du cache partagé.');
+    if (demandesSeules) return;
 
     // ── 2. Décisions de l'analyste sur la quarantaine ────────────────────────
     // Lancement manuel (workflow_dispatch) : l'administrateur peut valider en
@@ -395,7 +423,8 @@ async function principal() {
             if (e.cotation === 'non_confirme') { if (await db.creer(C.quarantaine, e.cle, Object.assign({ genre: 'agenda', origine: 'agent' }, champs))) attente++; }
             else if (await db.creer(C.agenda, e.cle, champs)) inseres++;
           }
-          fait[cy] = Date.now();
+          // Moteur en panne : le pays n'est pas compté comme vu.
+          if (!GDELT_EN_PANNE()) fait[cy] = Date.now();
           bilan.push({ cy, trouves: ag.evenements.length, inseres, quarantaine: attente, ecartes: ag.ecartes });
           console.log('Agenda ' + cy + ' : ' + ag.evenements.length + ' événement(s) daté(s), ' + inseres + ' inscrit(s), ' + attente + ' en attente — écartés : '
             + Object.entries(ag.ecartes).filter((x) => x[1]).map((x) => x[0] + ' ' + x[1]).join(', '));

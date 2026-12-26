@@ -472,7 +472,18 @@ jobs:
           [ "$attente" -lt 0 ] && attente=0
           [ "$attente" -gt 1680 ] && attente=1680
           echo "Passage commencé à $debut, il y a $ecoule s ; relance dans $attente s."
-          sleep "$attente"
+          # Pendant l'attente, les questions posées à Veille active sont
+          # servies toutes les 5 minutes (26/12/2026), sans attendre le
+          # passage suivant de la collecte.
+          while [ "$attente" -gt 0 ]; do
+            pas=$(( attente > 300 ? 300 : attente ))
+            sleep "$pas"
+            attente=$(( attente - pas ))
+            if [ "$attente" -gt 60 ]; then
+              gh workflow run agent-recherche.yml -R "$GITHUB_REPOSITORY" --ref main -f demandes=1 \
+                || echo "::warning::Agent (demandes) non demandé."
+            fi
+          done
           # Un passage déjà en attente (lancement manuel, par exemple la
           # Présentation 1 d'un mois demandée le 18/12/2026) n'est pas remplacé :
           # la concurrence annule le passage en attente le plus ancien, et la

@@ -135,6 +135,64 @@ function requetes(d, noms) {
   return out.slice(0, 5);
 }
 
+// ── La recherche des médias suivis (26/12/2026) ─────────────────────────────
+// Mesuré ce jour-là sur les passages GitHub : GDELT répond « erreur » ou
+// « quota » à tous les appels et ReliefWeb est fermé par son robots.txt — une
+// recherche web ne rendait donc RIEN. Les médias du registre sous WordPress
+// publient eux-mêmes un flux de recherche (…/?s=mots&feed=rss2) : on le leur
+// demande, comme on lit leur flux d'actus, robots.txt suivi (fetchRespectueux),
+// titre et extrait courts, jamais la page de l'article.
+const MEDIAS_PAR_PAYS = 6;
+const MEDIAS_MAX = 10;
+const sansAccents = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function racineRecherche(rss) {
+  try {
+    const x = new URL(rss);
+    const chemin = x.pathname.replace(/\/+$/, '');
+    if (x.searchParams.get('feed')) return x.origin + (chemin || '') + '/';
+    return /\/feed$/i.test(chemin) ? x.origin + chemin.slice(0, chemin.lastIndexOf('/') + 1) : null;
+  } catch (_) { return null; }
+}
+// motsMedias(d, noms) : les mots cherchés chez un média. Le nom du pays est
+// retiré (le média est déjà du pays) ; sans autre mot, rien à chercher : les
+// dernières actus du pays sont déjà dans la base.
+function motsMedias(d, noms) {
+  let q = ' ' + sansAccents(motsRequete(d.q)) + ' ';
+  (d.pays || []).forEach((cy) => {
+    const n = (noms && noms[cy]) || {};
+    [n.fr, n.en].filter(Boolean).forEach((v) => {
+      sansAccents(v).split(/[\s'’-]+/).filter((m) => m.length > 2).forEach((m) => { q = q.split(' ' + m + ' ').join(' '); });
+    });
+  });
+  return q.trim().split(/\s+/).filter((m) => m.length > 1).slice(0, 4);
+}
+function requetesMedias(d, noms, medias) {
+  const mots = motsMedias(d, noms);
+  if (!mots.length || !medias || !medias.length) return [];
+  const pays = (d.pays || []).length ? d.pays : ['INT'];
+  const vus = new Set();
+  const out = [];
+  pays.forEach((cy) => {
+    medias.filter((m) => m.cy === cy).map((m) => ({ m, racine: racineRecherche(m.rss) }))
+      .filter((x) => x.racine)
+      .sort((a, b) => (Number(b.m.score) || 0) - (Number(a.m.score) || 0))
+      .filter((x) => !vus.has(x.racine) && vus.add(x.racine))
+      .slice(0, MEDIAS_PAR_PAYS)
+      .forEach((x) => { if (out.length < MEDIAS_MAX) out.push({ moteur: 'medias', url: x.racine + '?s=' + encodeURIComponent(mots.join(' ')) + '&feed=rss2', mots }); });
+  });
+  return out;
+}
+// Certains sites ignorent « ?s= » et rendent leur flux habituel : un article
+// n'est gardé que si chaque mot cherché figure dans son texte.
+function parserMedias(xml, mots) {
+  const items = String(xml || '').match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
+  const bons = items.filter((it) => {
+    const t = sansAccents(decoder(decoder(it)).replace(/<link>[\s\S]*?<\/link>|<guid[\s\S]*?<\/guid>/gi, ' ').replace(/<[^>]*>/g, ' '));
+    return mots.every((m) => t.includes(m.length > 4 ? m.replace(/s$/, '') : m));
+  });
+  return parserRss(bons.join(''), 'medias');
+}
+
 // ── Lecture des réponses de moteurs ─────────────────────────────────────────
 // Expressions régulières, sans analyseur XML ni DOM : rien de ce qu'envoie un
 // moteur n'est interprété au-delà du texte de quelques balises.
@@ -276,21 +334,28 @@ async function servirDemande(d, ctx) {
   const libre = !(d.pays || []).length;
   const horsRegistre = [];
   const parDomaine = new Map();
-  for (const r of requetes(d, ctx.noms)) {
+  const appeler = async (r) => {
+    try { return await ctx.chercher(r.url); } catch (err) { return { ok: false, raison: String(err && err.message) }; }
+  };
+  const lire = (r, rep) => {
     const nom = (A.MOTEURS.find((m) => m.id === r.moteur) || {}).nom || r.moteur;
-    const e = etats.get(nom) || { nom, etat: 'ok', n: 0 };
-    let rep;
-    try { rep = await ctx.chercher(r.url); } catch (err) { rep = { ok: false, raison: String(err && err.message) }; }
+    const e = etats.get(nom) || { nom, etat: null, n: 0 };
     if (!rep || !rep.ok) {
-      if (e.n === 0) e.etat = rep && rep.bloque ? 'robots' : (rep && rep.status === 429 ? 'quota' : 'erreur');
+      if (e.etat !== 'ok') e.etat = rep && rep.bloque ? 'robots' : (rep && rep.status === 429 ? 'quota' : 'erreur');
     } else {
       e.etat = 'ok';
-      const items = r.moteur === 'reliefweb' ? parserReliefweb(rep.texte) : parserRss(rep.texte, r.moteur);
+      const items = r.moteur === 'reliefweb' ? parserReliefweb(rep.texte) : (r.moteur === 'medias' ? parserMedias(rep.texte, r.mots) : parserRss(rep.texte, r.moteur));
       e.n += items.length;
       bruts.push(...items);
     }
     etats.set(nom, e);
-  }
+  };
+  // Les médias sont des sites différents : interrogés ensemble (le délai par
+  // domaine reste tenu), pendant que les moteurs le sont l'un après l'autre.
+  const medias = requetesMedias(d, ctx.noms, ctx.medias);
+  const reponsesMedias = Promise.all(medias.map(appeler));
+  for (const r of requetes(d, ctx.noms)) lire(r, await appeler(r));
+  (await reponsesMedias).forEach((rep, i) => lire(medias[i], rep));
   // Une même adresse ne compte qu'une fois, quel que soit le moteur.
   const vus = new Set();
   const candidats = [];
@@ -634,5 +699,5 @@ function contradictions(articles) {
   return out;
 }
 
-module.exports = { motsRequete, pertinentSurete, REQUETES_AGENDA, REQUETES_AGENDA_EN, PAYS_FRANCOPHONES, couverturePays, tourneeAgenda, paysPauvres, dateAnnoncee, requetesAgenda, collecterAgenda, contradictions, HOTES_RELAIS, listeBlanche, urlGdelt, urlReliefweb, requetes, decoder, parserRss, parserReliefweb,
+module.exports = { requetesMedias, parserMedias, racineRecherche, motsRequete, pertinentSurete, REQUETES_AGENDA, REQUETES_AGENDA_EN, PAYS_FRANCOPHONES, couverturePays, tourneeAgenda, paysPauvres, dateAnnoncee, requetesAgenda, collecterAgenda, contradictions, HOTES_RELAIS, listeBlanche, urlGdelt, urlReliefweb, requetes, decoder, parserRss, parserReliefweb,
   urlReelle, memeFait, grouper, coter, cleFait, estDejaDansBase, servirDemande, qualiteBase, aRecouper, signauxFaibles, NOMS_FAMILLES };

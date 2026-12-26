@@ -306,10 +306,53 @@ const THEMES = [
   { cle: 'sante', fr: 'santé et épidémies', en: 'health and epidemics',
     q: /(sante|health|epidemi|cholera|ebola|mpox|variole|paludisme|malaria)/, re: /(epidemi|cholera|ebola|mpox|variole|paludisme|malaria|dengue|meningit|fievre|fever|outbreak|vaccin)/ },
   { cle: 'transport', fr: 'routes et déplacements', en: 'roads and travel',
-    q: /(route|axe|deplacement|transport|voyage|travel|road|corridor|frontiere|border|checkpoint)/, re: /(route|axe |road|corridor|frontiere|border|checkpoint|barrage|convoi|convoy|aeroport|airport|vol annul|flight|port de|accident)/ },
+    q: /(route|axe|deplacement|transport|voyage|travel|road|corridor|frontiere|border|checkpoint|convoi|convoy)/, re: /(route|axe |road|corridor|frontiere|border|checkpoint|barrage|convoi|convoy|aeroport|airport|vol annul|flight|port de|accident)/ },
   { cle: 'economie', fr: 'économie et finance', en: 'economy and finance',
     q: /(econom|financ|inflation|prix|carburant|fuel|penurie|shortage|banque|bank|dette|debt|monnaie|currency|investis)/, re: /(econom|financ|inflation|prix|price|carburant|fuel|penurie|shortage|banque|bank|dette|debt|monnaie|currency|fcfa|naira|cedi|investis|bourse|budget)/ },
 ];
+
+// Thème « attaques » : ce qui FILTRE une réponse est plus strict que `re`, qui
+// sert aussi au regroupement des doublons. Mesuré le 26/12/2026 : « Attaques au
+// Mali » montrait un incendie de bus, une dette entre collègues (« tue ») et les
+// retraités de l'Armée de l'air (« armée » lu comme « armé »).
+THEMES[0].filtre = /(terror|jihad|djihad|attaqu|attentat|embuscad|frappes? (aerienne|de drone)|drone|attack|militant|insurg|bandit|\barmes?\b|\barmed\b|hommes armes|gunmen|assaillant|jnim|eigs|iswap|boko|shebab|shabaab|\bm23\b|\badf\b|explosi|\bied\b|massacr|affrontement|clash|combats|milice|militia|fusillade|par balles?|shot dead|shooting|assassin|vol de betail|cattle (raid|rustl))/;
+
+// Routes et déplacements : « en route pour le sommet », « feuille de route » ne
+// disent rien d'une route.
+const TRANSPORT_RE = THEMES.find((t) => t.cle === 'transport').re;
+THEMES.find((t) => t.cle === 'transport').filtre = { test: (t) => TRANSPORT_RE.test(t.replace(/(en route|feuille de route|mise en route)/g, ' ')) };
+
+// ── Sujets précis (26/12/2026) ──────────────────────────────────────────────
+// Un thème est large : « inondations » ramenait tout l'humanitaire (expulsions,
+// irrigation), « piraterie » toute la criminalité, « JNIM » rien dès que la
+// presse écrivait GSIM. Un sujet nommé filtre sur ses synonymes, en français
+// et en anglais. `repli` : le thème montré, en le disant, quand rien ne nomme
+// le sujet.
+const SUJETS = [
+  ['inondation', 'inondations', 'floods', /\b(inondations?|crues?|floods?|flooding)\b/, /\b(inondations?|inondee?s?|crues?|floods?|flooded|flooding)\b/],
+  ['incendie', 'incendies', 'fires', /\b(incendies?|fires?)\b/, /\b(incendies?|fires?|blaze)\b/],
+  ['accident', 'accidents', 'accidents', /\b(accidents?|collisions?|crash(es)?)\b/, /(\baccident|collision|carambolage|renverse|percute|\bcrash)/],
+  ['piraterie', 'piraterie', 'piracy', /\b(pirates?|piraterie|piracy)\b/, /(\bpirates?\b|piraterie|\bpiracy\b|arraisonn|navire[^.]{0,30}attaqu|attaqu[^.]{0,30}navire|(vessel|ship)[^.]{0,30}(attack|hijack)|(attack|hijack)[^.]{0,30}(vessel|ship)\b)/],
+  ['coupeurs', 'coupeurs de route', 'highway robbery', /\b(coupeurs? de routes?|highway (robbery|robbers|bandits))\b/, /(coupeurs? de routes?|braquage[^.]{0,40}\b(route|axe)\b|highway|\bbandits?\b|attaqu[^.]{0,30}\b(car|bus)\b)/],
+  ['couvrefeu', 'couvre-feu', 'curfew', /\b(couvre[- ]feux?|curfews?)\b/, /(couvre[- ]feu|curfew)/],
+  ['orpaillage', 'orpaillage', 'illegal mining', /\b(orpaillage|orpailleurs?|illegal mining|galamsey)\b/, /(orpaill|illegal mining|illegal miners?|galamsey)/],
+  ['ebola', 'Ebola', 'Ebola', /\bebola\b/, /\bebola\b/],
+  ['cholera', 'choléra', 'cholera', /\bcholera\b/, /\bcholera\b/],
+  ['mpox', 'mpox', 'mpox', /\b(mpox|variole)\b/, /\b(mpox|variole du singe|monkeypox)\b/],
+  ['greve', 'grèves', 'strikes', /\b(greves?|strikes?|debrayages?)\b/, /(\bgreves?\b|grevistes?|debrayage|\bstrikes?\b|arret de travail)/],
+  ['jnim', 'JNIM', 'JNIM', /\b(jnim|gsim|katibas?)\b/, /(\bjnim\b|\bgsim\b|groupe de soutien a l'islam|\bkatibas?\b)/, 'terrorisme'],
+  ['eigs', 'État islamique', 'Islamic State', /(\b(eigs|issp|daech|isis)\b|etat islamique|islamic state)/, /(\b(eigs|issp|daech|isis|iswap)\b|etat islamique|islamic state)/, 'terrorisme'],
+  ['boko', 'Boko Haram', 'Boko Haram', /\b(boko haram|iswap)\b/, /\b(boko haram|iswap)\b/, 'terrorisme'],
+  ['shabaab', 'Al-Shabaab', 'Al-Shabaab', /\b(al[- ])?(shabaab|shabab|shebabs?|chebabs?)\b/, /(shabaab|shabab|shebab|chebab)/, 'terrorisme'],
+  ['m23', 'M23', 'M23', /\b(m23|afc)\b/, /\b(m23|afc)\b/, 'terrorisme'],
+  ['adf', 'ADF', 'ADF', /\badf\b/, /(\badf\b|forces democratiques alliees|allied democratic forces)/, 'terrorisme'],
+  ['wagner', 'Wagner / Africa Corps', 'Wagner / Africa Corps', /\b(wagner|africa corps)\b/, /(wagner|africa corps)/, 'terrorisme'],
+].map(([cle, fr, en, q, re, repli]) => ({ cle, fr, en, q, re, repli: repli || null }));
+function correspondSujets(f, sujets) {
+  if (!sujets || !sujets.length) return true;
+  const t = texteFait(f);
+  return sujets.every((s) => { const x = SUJETS.find((y) => y.cle === s.cle); return !x || x.re.test(t); });
+}
 
 // ── Intention ───────────────────────────────────────────────────────────────
 function lireIntention(qn, nbPays) {
@@ -402,7 +445,12 @@ function interpreterQuestion(question, ctx) {
   const nommes = pays.length;
   regions.forEach((r) => r.pays.forEach((cy) => { if (!pays.includes(cy)) pays.push(cy); }));
   let intention = lireIntention(qn, nommes + regions.length);
-  const theme = THEMES.find((t) => t.q.test(qn)) || null;
+  // Sujets précis : leurs mots ne comptent ensuite ni comme thème ni comme
+  // mot-clé littéral.
+  const sujets = SUJETS.filter((s) => s.q.test(qn));
+  const sansSujets = (t) => sujets.reduce((x, s) => x.replace(new RegExp(s.q.source, 'g'), ' '), t);
+  const qnTheme = sansSujets(qn);
+  const theme = THEMES.find((t) => t.q.test(qnTheme)) || null;
   // « Ici », « ce pays » : le pays déjà choisi dans l'appli, s'il y en a un.
   if (!pays.length && c.paysCourant && /(ici|ce pays|this country|le pays selectionne|mon pays|chez nous)/.test(qn)) pays.push(c.paysCourant);
   // Question sur l'outil : réponse immédiate. Un pays nommé l'emporte (sauf
@@ -417,11 +465,11 @@ function interpreterQuestion(question, ctx) {
   else if (!nommes && !regions.length && EVOLUTION_RE.test(qn)) intention = 'evolution';
   if (ambigu && !pays.length && intention !== 'faq') intention = 'ambigu';
   else ambigu = null;
-  const motsCles = (intention === 'faq' || intention === 'salut' || intention === 'aide' || intention === 'ambigu' || intention === 'evolution') ? [] : motsClesQuestion(reste, theme);
+  const motsCles = (intention === 'faq' || intention === 'salut' || intention === 'aide' || intention === 'ambigu' || intention === 'evolution') ? [] : motsClesQuestion(sansSujets(reste), theme);
   const periode = lirePeriode(qn, maintenant, fenetreMs, intention === 'agenda');
   return {
     question: String(question || '').trim(), pays, regions: regions.map((r) => ({ cle: r.cle, fr: r.fr, en: r.en, pays: r.pays })),
-    lieux: tl.lieux, motsCles, ambigu, maintenant,
+    lieux: tl.lieux, motsCles, sujets: sujets.map((s) => ({ cle: s.cle, fr: s.fr, en: s.en, repli: s.repli })), ambigu, maintenant,
     intention, faq: intention === 'faq' ? faq.cle : null, theme: theme ? { cle: theme.cle, fr: theme.fr, en: theme.en } : null,
     periode, niveau: lireNiveauDemande(qn), vide: !norm(question),
   };
@@ -450,7 +498,7 @@ function correspondTheme(fait, themeCle) {
   if (themeCle === 'humanitaire' && fait.cat === 'humanitaire') return true;
   if (themeCle === 'economie' && fait.cat === 'economique') return true;
   if (themeCle === 'politique' && fait.cat === 'politique') return true;
-  return t.re.test(norm((fait.titre || '') + ' ' + (fait.titreFr || '') + ' ' + (fait.texte || '')));
+  return (t.filtre || t.re).test(norm((fait.titre || '') + ' ' + (fait.titreFr || '') + ' ' + (fait.texte || '')));
 }
 
 // ── Regroupement des faits : un fait, une ligne ─────────────────────────────
@@ -629,16 +677,24 @@ function composerReponse(interp, donnees, lang) {
   const groupesDe = (cys, theme, o) => {
     const op = o || {};
     const pr = op.per || per;
+    const su = op.sujets || [];
     const f = (d.faits || []).filter((x) => cys.includes(x.cy) && (x.publieMs || 0) >= pr.depuis && (x.publieMs || 0) <= pr.jusqua + 3600000 && correspondTheme(x, theme)
-      && correspondMots(x, op.mots) && correspondLieux(x, op.lieux));
+      && correspondSujets(x, su) && correspondMots(x, op.mots) && correspondLieux(x, op.lieux));
+    // Le titre dit de quoi parle l'actu : un fait dont seul le corps cite le
+    // thème (« Noël paisible à Kaduna » pour « enlèvements ») passe après.
+    const auTitre = (x) => {
+      const t = { titre: x.titre, titreFr: x.titreFr };
+      return correspondTheme(t, theme) && correspondSujets(t, su) && correspondMots(t, op.mots) && correspondLieux(t, op.lieux) ? 0 : 1;
+    };
+    const titreDAbord = (g) => (theme || su.length || (op.mots || []).length || (op.lieux || []).length ? g.sort((a, b) => auTitre(a) - auTitre(b)) : g);
     const nomsP = {}; cys.forEach((cy) => { nomsP[cy] = nom(cy); });
     // Le regroupement compare les faits deux à deux : au-delà de
     // GROUPER_MAX faits (les plus graves puis les plus récents), le reste
     // n'est que compté. Sans cette borne, « attaques ces 30 derniers jours »
     // gelait un téléphone plusieurs secondes (18/12/2026).
-    if (f.length <= GROUPER_MAX) return regrouperFaits(f, nomsP);
-    const tries = f.slice().sort((x, y) => ((RANG_NIVEAU[x.niveau] ?? 4) - (RANG_NIVEAU[y.niveau] ?? 4)) || ((y.publieMs || 0) - (x.publieMs || 0)));
-    const g = regrouperFaits(tries.slice(0, GROUPER_MAX), nomsP);
+    if (f.length <= GROUPER_MAX) return titreDAbord(regrouperFaits(f, nomsP));
+    const tries = f.slice().sort((x, y) => (auTitre(x) - auTitre(y)) || ((RANG_NIVEAU[x.niveau] ?? 4) - (RANG_NIVEAU[y.niveau] ?? 4)) || ((y.publieMs || 0) - (x.publieMs || 0)));
+    const g = titreDAbord(regrouperFaits(tries.slice(0, GROUPER_MAX), nomsP));
     g.reste = f.length - GROUPER_MAX;
     return g;
   };
@@ -667,6 +723,9 @@ function composerReponse(interp, donnees, lang) {
   const per30 = { cle: 'jours', depuis: maintenantR - 30 * JOUR, jusqua: maintenantR, fr: 'les 30 derniers jours', en: 'the last 30 days' };
   const mots = interp.motsCles || [];
   const lieux = (interp.lieux || []).map((l) => l.nom);
+  const sujets = interp.sujets || [];
+  const libSujets = sujets.map((s) => (en ? s.en : s.fr));
+  const termes = libSujets.concat(mots);
   const guil = (l) => l.map((m) => '« ' + m + ' »').join(en ? ' and ' : ' et ');
   const nomLieu = (l) => l.map((m) => m.replace(/(^|[ -])([a-z])/g, (x, a, b) => a + b.toUpperCase())).join(', ');
 
@@ -696,23 +755,23 @@ function composerReponse(interp, donnees, lang) {
 
   // Recherche par mot-clé sans pays (« JNIM », « Boko Haram », « Wagner ») :
   // dans tous les pays, sur 30 jours si aucune période n'est donnée.
-  if (!interp.pays.length && mots.length && interp.intention !== 'classement' && interp.intention !== 'agenda' && interp.intention !== 'inconnu') {
+  if (!interp.pays.length && termes.length && interp.intention !== 'classement' && interp.intention !== 'agenda' && interp.intention !== 'inconnu') {
     const prK = per.parDefaut ? per30 : per;
     const prLib = en ? prK.en : prK.fr;
     const tous = [...new Set((d.classement || []).map((p) => p.cy).concat((d.faits || []).map((f) => f.cy)))];
-    const g = groupesDe(tous, interp.theme && interp.theme.cle, { per: prK, mots });
+    const g = groupesDe(tous, interp.theme && interp.theme.cle, { per: prK, mots, sujets });
     if (g.length) {
       const parPays = {};
       g.forEach((x) => { parPays[x.cy] = (parPays[x.cy] || 0) + 1; });
       const liste = Object.keys(parPays).sort((a, b) => parPays[b] - parPays[a]);
-      blocs.push({ t: 'texte', texte: (en ? 'Facts mentioning ' : 'Faits qui mentionnent ') + guil(mots) + (themeLib ? (en ? ' (' + themeLib + ')' : ' (' + themeLib + ')') : '') + ', ' + prLib + ' : '
+      blocs.push({ t: 'texte', texte: (en ? 'Facts mentioning ' : 'Faits qui mentionnent ') + guil(termes) + (themeLib ? (en ? ' (' + themeLib + ')' : ' (' + themeLib + ')') : '') + ', ' + prLib + ' : '
         + pluriel(g.length, en ? 'fact' : 'fait', en ? 'facts' : 'faits') + ' — ' + decompteCotations(g, lg) + '.' });
       blocs.push({ t: 'liste', titre: en ? 'By country' : 'Par pays', items: liste.slice(0, 8).map((cy) => ({ cy, texte: nom(cy) + ' — ' + parPays[cy] })) });
       blocFaits(g, '');
       sugg.push('Situation ' + dansPays(liste[0], nom(liste[0]), lg) + (en ? ' this week' : ' cette semaine'));
     } else {
-      blocs.push({ t: 'texte', texte: en ? 'No fact in the database mentions ' + guil(mots) + ' over ' + prLib + '.'
-        : 'Aucun fait de la base ne mentionne ' + guil(mots) + ' sur ' + prLib + '.' });
+      blocs.push({ t: 'texte', texte: en ? 'No fact in the database mentions ' + guil(termes) + ' over ' + prLib + '.'
+        : 'Aucun fait de la base ne mentionne ' + guil(termes) + ' sur ' + prLib + '.' });
       blocs.push({ t: 'note', texte: en ? 'Check the spelling, or name a country or a town. Veille active can also search the web for you (button below).'
         : 'Vérifiez l\'orthographe, ou précisez un pays ou une ville. Veille active peut aussi chercher sur le web (bouton ci-dessous).' });
     }
@@ -798,8 +857,12 @@ function composerReponse(interp, donnees, lang) {
   if (interp.regions.length && interp.intention !== 'comparer') {
     const items = cys.map((cy) => ({ cy, texte: nom(cy) + ' — ' + (P[cy] ? LIB[lg].niv[P[cy].niveau] : '?') }));
     blocs.push({ t: 'liste', titre: (en ? 'Alert levels — ' : 'Niveaux d\'alerte — ') + interp.regions.map((r) => (en ? r.en : r.fr)).join(', '), items });
-    const g = groupesDe(cys, interp.theme && interp.theme.cle, { mots }).filter((x) => mots.length || x.niveau === 'crit' || x.niveau === 'high');
-    if (g.length) blocFaits(g, (en ? 'Main facts' : 'Faits principaux') + (mots.length ? ' — ' + guil(mots) : '') + (themeLib ? ' — ' + themeLib : '') + ', ' + perLib);
+    const garde = (l) => l.filter((x) => termes.length || x.niveau === 'crit' || x.niveau === 'high');
+    let g = garde(groupesDe(cys, interp.theme && interp.theme.cle, { mots, sujets }));
+    let prR = perLib;
+    if (!g.length && termes.length && per.parDefaut) { g = garde(groupesDe(cys, interp.theme && interp.theme.cle, { mots, sujets, per: per30 })); prR = en ? per30.en : per30.fr; }
+    if (g.length) blocFaits(g, (en ? 'Main facts' : 'Faits principaux') + (termes.length ? ' — ' + guil(termes) : '') + (themeLib ? ' — ' + themeLib : '') + ', ' + prR);
+    else if (termes.length) blocs.push({ t: 'texte', texte: en ? 'No fact in the database mentions ' + guil(termes) + ' there over ' + prR + '.' : 'Aucun fait de la base n\'y mentionne ' + guil(termes) + ' sur ' + prR + '.' });
     else blocs.push({ t: 'texte', texte: en ? 'No critical or high fact in the database for ' + perLib + '.' : 'Aucun fait critique ou élevé dans la base pour ' + perLib + '.' });
     return fin(blocs, sugg, d, lg, interp);
   }
@@ -836,7 +899,7 @@ function composerReponse(interp, donnees, lang) {
       // Lieux et mots-clés de la question qui touchent CE pays : on cherche
       // d'abord ce qui les nomme, et on dit franchement quand rien ne les nomme.
       const lieuxCy = (interp.lieux || []).filter((l) => l.cy === cy).map((l) => l.nom);
-      const precis = lieuxCy.length || mots.length;
+      const precis = lieuxCy.length || termes.length;
       const dire = (gg, prL, quoi) => {
         const P1 = prL.charAt(0).toUpperCase() + prL.slice(1);
         blocs.push({ t: 'texte', texte: (en
@@ -846,12 +909,34 @@ function composerReponse(interp, donnees, lang) {
       };
       let fait = false;
       if (precis) {
-        const quoi = lieuxCy.length ? nomLieu(lieuxCy) + (mots.length ? ' (' + guil(mots) + ')' : '') : guil(mots);
-        let gp = groupesDe([cy], interp.theme && interp.theme.cle, { mots, lieux: lieuxCy });
-        let prP = per;
-        if (!gp.length && per.parDefaut) { gp = groupesDe([cy], interp.theme && interp.theme.cle, { mots, lieux: lieuxCy, per: per30 }); prP = per30; }
+        const quoi = lieuxCy.length ? nomLieu(lieuxCy) + (termes.length ? ' (' + guil(termes) + ')' : '') : guil(termes);
+        const th = interp.theme && interp.theme.cle;
+        // Fenêtre demandée, puis 30 jours si la question ne fixait pas de période.
+        const chercher = (theme, o) => {
+          const a = groupesDe([cy], theme, o);
+          if (a.length || !per.parDefaut) return { g: a, pr: per };
+          return { g: groupesDe([cy], theme, Object.assign({ per: per30 }, o)), pr: per30 };
+        };
+        let { g: gp, pr: prP } = chercher(th, { mots, sujets, lieux: lieuxCy });
         const prPL = en ? prP.en : prP.fr;
-        if (gp.length) { dire(gp, prPL, quoi); fait = true; }
+        const rien = () => blocs.push({ t: 'texte', texte: en ? 'Nothing in the database mentions ' + quoi + ' (period: ' + prPL + ').' : 'Rien dans la base ne mentionne ' + quoi + ' (période : ' + prPL + ').' });
+        if (gp.length) {
+          dire(gp, prPL, quoi); fait = true;
+          // Peu de résultats au lieu demandé : le sujet ailleurs dans le pays.
+          if (lieuxCy.length && sujets.length && gp.length < 3) {
+            const vus = new Set(gp.map((x) => x.url || x.titre));
+            const suite = chercher(th, { sujets }).g.filter((x) => !vus.has(x.url || x.titre));
+            if (suite.length) blocFaits(suite, (en ? 'Also ' : 'Aussi ') + dansPays(cy, p.nom, lg) + ' : ' + guil(libSujets));
+          }
+        } else if (lieuxCy.length && termes.length && chercher(th, { lieux: lieuxCy }).g.length) {
+          const l = chercher(th, { lieux: lieuxCy });
+          rien(); dire(l.g, en ? l.pr.en : l.pr.fr, nomLieu(lieuxCy)); fait = true;
+        } else if (sujets.some((s) => s.repli) && chercher(sujets.find((s) => s.repli).repli, {}).g.length) {
+          const cle = sujets.find((s) => s.repli).repli;
+          const r = chercher(cle, {});
+          const t = themeParCle(cle);
+          rien(); blocFaits(r.g, (en ? t.en + ', ' + r.pr.en : t.fr + ', ' + r.pr.fr).replace(/^./, (c) => c.toUpperCase()) + ' — ' + p.nom); fait = true;
+        }
         else blocs.push({ t: 'texte', texte: en ? 'Nothing in the database mentions ' + quoi + ' (period: ' + prPL + '). Elsewhere ' + dansPays(cy, p.nom, lg) + ':'
           : 'Rien dans la base ne mentionne ' + quoi + ' (période : ' + prPL + '). Ailleurs ' + dansPays(cy, p.nom, lg) + ' :' });
       }
