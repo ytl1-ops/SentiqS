@@ -1133,9 +1133,11 @@ const PAYS_PT_ES = [
 function titreAilleurs(titre, cys, pays) {
   const t = ' ' + norm(titre).replace(/[^a-z0-9]+/g, ' ') + ' ';
   const l = trouverLieux(t);
-  const cites = l.lieux.map((x) => x.cy).concat(trouverPays(titre, indexPays(pays.concat(PAYS_PT_ES)), l.reste));
-  if (cites.some((cy) => cys.indexOf(cy) !== -1)) return false;
-  return cites.length > 0 || AILLEURS_RE.test(t) || /(^|[^A-Za-z])(US|U\.S\.|UK|EU)($|[^A-Za-z])/.test(String(titre));
+  if (l.lieux.some((x) => cys.indexOf(x.cy) !== -1) || trouverPays(titre, indexPays(pays), l.reste).some((cy) => cys.indexOf(cy) !== -1)) return false;
+  // Pour écarter, seuls les noms de pays et de lieux comptent : un « Malien
+  // interpellé » à Abidjan reste une nouvelle de Côte d'Ivoire.
+  const autre = pays.concat(PAYS_PT_ES).some((p) => cys.indexOf(p.cy) === -1 && p.noms.some((n) => n && motRe(n).test(l.reste)));
+  return autre || l.lieux.length > 0 || AILLEURS_RE.test(t) || /(^|[^A-Za-z])(US|U\.S\.|UK|EU)($|[^A-Za-z])/.test(String(titre));
 }
 
 const API = { titreAilleurs, FAQ_ASSISTANT: FAQ, interpreterQuestion, composerReponse, regrouperFaits, correspondTheme, indexPays, exemplesAssistant: exemples, THEMES_ASSISTANT: THEMES, REGIONS_ASSISTANT: REGIONS, LIB_ASSISTANT: LIB };

@@ -13567,7 +13567,7 @@ function parseRSS(xml, src) {
         .replace(/<[^>]+>/g,'')).replace(/\s+/g,' ').trim().slice(0,140);
     }
     if (title.length < 8) continue;
-    if (estCreole(title)) continue;
+    if (typeof estCreole === 'function' && estCreole(title)) continue;
     // Source qui couvre plusieurs pays : seuls les articles qui nomment le sien.
     if (src.exige && !new RegExp(src.exige, 'i').test(title + ' ' + (item.querySelector('description,summary')?.textContent || ''))) continue;
 

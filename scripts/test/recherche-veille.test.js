@@ -116,4 +116,5 @@ test('un titre sur un autre pays n\'est pas un résultat du pays demandé', () =
   assert.ok(titreAilleurs('Attack in Syria kills five', ['EG'], pays));
   assert.ok(!titreAilleurs('Egypt condemns attack in Syria', ['EG'], pays));
   assert.ok(!titreAilleurs('Police arrest three suspects', ['CV'], pays));
+  assert.ok(!titreAilleurs('Trois Tchadiens interpellés avec des armes', ['CV'], pays));
 });
