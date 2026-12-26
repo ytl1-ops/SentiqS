@@ -239,7 +239,9 @@ function requetesMedias(d, noms, medias) {
         const terme = x && termesDe(langueMedia(x.m))[v];
         if (!terme || out.length >= MEDIAS_MAX) return;
         const url = urlRecherche(x.racine, terme);
-        if (!vus.has(url) && vus.add(url)) out.push({ moteur: 'medias', url, mots: enMots(terme) });
+        // « Sécurité » : le titre doit parler de sûreté, sinon un congrès qui
+        // cite le mot passe pour un résultat.
+        if (!vus.has(url) && vus.add(url)) out.push({ moteur: 'medias', url, mots: enMots(terme), surete: !mots.length || /^(securite|security|surete)$/.test(mots.join(' ')) });
       });
     }
   }
@@ -258,7 +260,10 @@ function requetesElargies(d, noms, medias) {
   // pour une question de sûreté sans autre mot, ce que le titre dit de sûreté.
   const surete = !mots.length || /^(securite|security|surete)$/.test(mots.join(' '));
   const variantes = VARIANTES.find(([re]) => re.test(mots.join(' ')));
-  const duFlux = surete ? { surete: true, choix: [[]] } : { choix: (variantes ? variantes[1].concat(variantes[2]) : [mots.join(' ')]).map(enMots) };
+  const formes = (variantes ? variantes[1].concat(variantes[2]) : [mots.join(' ')])
+    // Groupe armé : la presse locale écrit souvent « des terroristes ».
+    .concat(theatreDe(d.q) ? MOTS_ELARGIS.fr.concat(MOTS_ELARGIS.en) : []);
+  const duFlux = surete ? { surete: true, choix: [[]] } : { choix: formes.map(enMots) };
   const groupe = theatreDe(d.q);
   (d.pays || []).slice(0, 2).forEach((cy) => {
     const n = (noms && noms[cy]) || {};
@@ -518,7 +523,9 @@ async function servirDemande(d, ctx) {
     (await Promise.all(plus.requetes.map(appeler))).forEach((rep, i) => lire(plus.requetes[i], rep));
     await trier();
     jours = periodeUtile();
-    motsElargis = jours !== undefined && plus.mots;
+    // « Aucun média ne le nomme » ne se dit que si c'est vrai.
+    const groupe = plus.mots && THEATRES.find(([re]) => re.test(sansAccents(d.q)));
+    motsElargis = jours !== undefined && !!groupe && !dans(retenus, jours).some((c) => groupe[0].test(sansAccents(c.titre + ' ' + c.extrait)));
   }
   const retenue = jours === undefined ? recul : jours;
   const choisis = dans(retenus, retenue);
