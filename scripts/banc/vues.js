@@ -27,6 +27,9 @@ const FAUX = eval(src.slice(src.indexOf('const FAUX = ') + 13, src.indexOf("cons
       return p;
     };
     let p = await page({ viewport: { width: 360, height: 640 } }, true);
+    await p.click('#otpSendBtn').catch(() => {});
+    await p.waitForTimeout(400);
+    await p.evaluate(() => { document.getElementById('authOverlay').scrollTop = 0; });
     await p.screenshot({ path: '/tmp/m/' + nom + '-acces.png' });
     await p.close();
     p = await page({ viewport: { width: 390, height: 844 } }, false);
@@ -43,7 +46,7 @@ const FAUX = eval(src.slice(src.indexOf('const FAUX = ') + 13, src.indexOf("cons
       return ALL.length;
     }, flux.filter(Boolean)));
     await p.waitForTimeout(2500);
-    await p.click('.v3-poste .v3-kpi >> nth=0').catch((e) => console.log(e.message.slice(0, 80)));
+    await p.click('.v3-poste .v3-kpi >> nth=2').catch((e) => console.log(e.message.slice(0, 80)));
     await p.waitForTimeout(1200);
     await p.evaluate(() => { const z = document.querySelector('.v3-poste'); if (z) window.scrollTo(0, z.getBoundingClientRect().top + scrollY - 140); });
     await p.waitForTimeout(500);
