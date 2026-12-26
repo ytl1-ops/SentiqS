@@ -111,6 +111,8 @@ test('un titre sur un autre pays n\'est pas un résultat du pays demandé', () =
   const { titreAilleurs } = require('../../web/js/assistant.js');
   const pays = [{ cy: 'CV', noms: ['Cap-Vert', 'Cabo Verde'] }, { cy: 'TD', noms: ['Tchad', 'Chad'] }, { cy: 'EG', noms: ['Égypte', 'Egypt'] }];
   assert.ok(titreAilleurs('Chad army says several soldiers killed', ['CV'], pays));
+  assert.ok(titreAilleurs('Exército do Chade: 56 militares mortos em ataque do Boko Haram', ['CV'], pays));
+  assert.ok(titreAilleurs('El Consejo de Seguridad recomienda a Catherine Pollard', ['CV'], pays));
   assert.ok(titreAilleurs('Attack in Syria kills five', ['EG'], pays));
   assert.ok(!titreAilleurs('Egypt condemns attack in Syria', ['EG'], pays));
   assert.ok(!titreAilleurs('Police arrest three suspects', ['CV'], pays));

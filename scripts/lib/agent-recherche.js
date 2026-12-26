@@ -405,6 +405,8 @@ function coter(groupe, seuil) {
 // l'est seulement si son TITRE (le titre décide, comme dans classify) porte
 // un mot du domaine sûreté. Un fait non pertinent reste dans la réponse à la
 // question posée (statut « hors_theme »), mais n'est jamais proposé à la base.
+// Communiqués d'entreprise : « sécurité » y est un produit, pas un événement.
+const COMMUNIQUE_RE = /\b(revenue growth|chiffre d['’]affaires|quarterly results|financial results)\b/i;
 const PERTINENCE_SURETE_RE = new RegExp('\\b(' + [
   // forces et ordre public
   'armee', 'armees', 'army', 'military', 'militaires?', 'soldats?', 'soldiers?', 'troops?', 'navy', 'marine', 'gendarmes?', 'gendarmerie', 'police', 'policiers?', 'douane', 'customs', 'forca', 'forcas', 'policia', 'fuerzas', 'fama', 'fardc',
@@ -516,6 +518,7 @@ async function servirDemande(d, ctx) {
       if (!libre && (an.cat === 'sport' || an.cat === 'culture')) { ecartes.hors_surete++; return; }
       const voulus = (d.pays || []);
       if (voulus.length && voulus.indexOf(an.cy) === -1) { ecartes.autre_pays++; return; }
+      if (voulus.length && COMMUNIQUE_RE.test(c.titre)) { ecartes.hors_surete++; return; }
       if (voulus.length && titreAilleurs(c.titre, voulus, paysNommes)) { ecartes.autre_pays++; return; }
       retenus.push(Object.assign(c, { cy: an.cy, niveau: an.level, cat: an.cat, article: an.article }));
     });

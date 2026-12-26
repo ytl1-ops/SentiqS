@@ -1124,11 +1124,16 @@ function reponseFaq(cle, d, lg, interp) {
 
 // Vrai si ce titre parle d'un autre pays ou d'ailleurs, sans nommer aucun des
 // pays demandés : un tel article n'est pas un résultat pour ces pays.
-const AILLEURS_RE = /\b(syria|syrie|ukraine|russia|russie|gaza|israel|iran|iraq|irak|afghanistan|pakistan|london|londres|britain|royaume uni|united kingdom|united states|etats unis|washington|china|chine|europe|venezuela|mexico|security council|conseil de securite)\b/;
+const AILLEURS_RE = /\b(syria|syrie|ukraine|russia|russie|gaza|israel|iran|iraq|irak|afghanistan|pakistan|london|londres|britain|royaume uni|united kingdom|united states|etats unis|washington|china|chine|europe|venezuela|mexico|siria|ucrania|estados unidos|security council|conseil de securite|consejo de seguridad|conselho de seguranca)\b/;
+// La presse lusophone et hispanophone nomme les voisins dans sa langue.
+const PAYS_PT_ES = [
+  { cy: 'TD', noms: ['Chade'] }, { cy: 'CM', noms: ['Camarões', 'Camerún'] }, { cy: 'CD', noms: ['República Democrática do Congo', 'República Democrática del Congo'] },
+  { cy: 'ET', noms: ['Etiópia', 'Etiopía'] }, { cy: 'SD', noms: ['Sudão', 'Sudán'] }, { cy: 'LY', noms: ['Líbia', 'Libia'] }, { cy: 'MZ', noms: ['Moçambique'] }, { cy: 'ZA', noms: ['África do Sul', 'Sudáfrica'] },
+];
 function titreAilleurs(titre, cys, pays) {
   const t = ' ' + norm(titre).replace(/[^a-z0-9]+/g, ' ') + ' ';
   const l = trouverLieux(t);
-  const cites = l.lieux.map((x) => x.cy).concat(trouverPays(titre, indexPays(pays), l.reste));
+  const cites = l.lieux.map((x) => x.cy).concat(trouverPays(titre, indexPays(pays.concat(PAYS_PT_ES)), l.reste));
   if (cites.some((cy) => cys.indexOf(cy) !== -1)) return false;
   return cites.length > 0 || AILLEURS_RE.test(t) || /(^|[^A-Za-z])(US|U\.S\.|UK|EU)($|[^A-Za-z])/.test(String(titre));
 }
