@@ -672,6 +672,10 @@ function composerReponse(interp, donnees, lang) {
   const P = d.pays || {};
   const blocs = [];
   const sugg = [];
+  // `rien` : la base n'a pas ce qui est demandé ; la page lance alors d'elle-même
+  // la recherche web (26/12/2026, YORO).
+  let rien = false;
+  const rendre = (i) => Object.assign(fin(blocs, sugg, d, lg, i), { rien });
   const nom = (cy) => (P[cy] && P[cy].nom) || cy;
   const per = interp.periode || {};
   const perLib = en ? per.en : per.fr;
@@ -759,7 +763,7 @@ function composerReponse(interp, donnees, lang) {
     blocs.push({ t: 'note', texte: en ? 'Read from the daily archive of levels. A drop can come from a review of the verified base rather than from an improvement on the ground.'
       : 'Lu dans l\'archive quotidienne des niveaux. Une baisse peut tenir à une revue du socle vérifié plutôt qu\'à une amélioration sur le terrain.' });
     if (hausse[0]) sugg.push(en ? 'Why is ' + hausse[0].p.nom + ' at this level?' : 'Pourquoi ce niveau ' + dansPays(hausse[0].p.cy, hausse[0].p.nom, lg) + ' ?');
-    return fin(blocs, sugg, d, lg, interp);
+    return rendre(interp);
   }
 
   // Recherche par mot-clé sans pays (« JNIM », « Boko Haram », « Wagner ») :
@@ -779,12 +783,13 @@ function composerReponse(interp, donnees, lang) {
       blocFaits(g, '');
       sugg.push('Situation ' + dansPays(liste[0], nom(liste[0]), lg) + (en ? ' this week' : ' cette semaine'));
     } else {
+      rien = true;
       blocs.push({ t: 'texte', texte: en ? 'No fact in the database mentions ' + guil(termes) + ' over ' + prLib + '.'
         : 'Aucun fait de la base ne mentionne ' + guil(termes) + ' sur ' + prLib + '.' });
       blocs.push({ t: 'note', texte: en ? 'Check the spelling, or name a country or a town. Veille active can also search the web for you (button below).'
         : 'Vérifiez l\'orthographe, ou précisez un pays ou une ville. Veille active peut aussi chercher sur le web (bouton ci-dessous).' });
     }
-    return fin(blocs, sugg, d, lg, Object.assign({}, interp, { periode: prK }));
+    return rendre(Object.assign({}, interp, { periode: prK }));
   }
 
 
@@ -810,7 +815,7 @@ function composerReponse(interp, donnees, lang) {
       const tous = (d.classement || []).map((p) => p.cy);
       const g = groupesDe(tous, interp.theme.cle).filter((x) => x.niveau === 'crit' || x.niveau === 'high');
       if (g.length) blocFaits(g, en ? 'Most serious facts — ' + themeLib + ', ' + perLib : 'Faits les plus graves — ' + themeLib + ', ' + perLib);
-      else blocs.push({ t: 'texte', texte: en ? 'No critical or high fact on ' + themeLib + ' in the database for ' + perLib + '.' : 'Aucun fait critique ou élevé sur ' + themeLib + ' dans la base pour ' + perLib + '.' });
+      else rien = true, blocs.push({ t: 'texte', texte: en ? 'No critical or high fact on ' + themeLib + ' in the database for ' + perLib + '.' : 'Aucun fait critique ou élevé sur ' + themeLib + ' dans la base pour ' + perLib + '.' });
     } else if (interp.intention !== 'classement') {
       const tous = (d.classement || []).map((p) => p.cy);
       const g = groupesDe(tous, null).filter((x) => x.niveau === 'crit');
@@ -818,7 +823,7 @@ function composerReponse(interp, donnees, lang) {
     }
     sugg.push(en ? 'Which countries are at Red?' : 'Quels pays sont au rouge ?');
     if (filtre[0]) sugg.push((en ? 'Situation ' : 'Situation ') + dansPays(filtre[0].cy, filtre[0].nom, lg) + (en ? ' this week' : ' cette semaine'));
-    return fin(blocs, sugg, d, lg, interp);
+    return rendre(interp);
   }
 
   if (interp.intention === 'inconnu') {
@@ -837,7 +842,7 @@ function composerReponse(interp, donnees, lang) {
     if (lignes.length) blocs.push({ t: 'liste', titre: en ? 'What we do not know' : 'Ce que nous ne savons pas', items: lignes });
     else blocs.push({ t: 'texte', texte: en ? 'No blind spot recorded for this scope.' : 'Aucun angle mort relevé sur ce périmètre.' });
     blocs.push({ t: 'texte', texte: en ? 'A country listed here is not more dangerous: it is a country the tool sees poorly.' : 'Un pays listé ici n\'est pas plus dangereux : c\'est un pays que l\'outil voit mal.' });
-    return fin(blocs, sugg, d, lg, interp);
+    return rendre(interp);
   }
 
   if (interp.intention === 'agenda') {
@@ -854,11 +859,12 @@ function composerReponse(interp, donnees, lang) {
       blocs.push({ t: 'agenda', titre: (en ? 'Scheduled — ' : 'Prévu — ') + zone + ', ' + perLib, evenements: uniques.slice(0, 12), plus: Math.max(0, uniques.length - 12) });
       if (uniques.some((e) => e.estime)) blocs.push({ t: 'texte', texte: en ? 'Dates marked “estimated” follow the lunar calendar and may shift by a day depending on the country.' : 'Les dates « estimées » suivent le calendrier lunaire et peuvent varier d\'un jour selon le pays.' });
     } else {
+      rien = true;
       const ou = cys.length === 1 ? dansPays(cys[0], nom(cys[0]), lg) : (en ? 'for ' + zone : 'pour ' + zone);
       blocs.push({ t: 'texte', texte: en ? 'Nothing scheduled in the agenda ' + ou + ' over ' + perLib + '.' : 'Rien de prévu à l\'agenda ' + ou + ' sur ' + perLib + '.' });
     }
     if (cys[0]) sugg.push('Situation ' + dansPays(cys[0], nom(cys[0]), lg) + (en ? ' this week' : ' cette semaine'));
-    return fin(blocs, sugg, d, lg, interp);
+    return rendre(interp);
   }
 
   // situation / pourquoi / comparer : un paragraphe par pays.
@@ -871,9 +877,9 @@ function composerReponse(interp, donnees, lang) {
     let prR = perLib;
     if (!g.length && termes.length && per.parDefaut) { g = garde(groupesDe(cys, interp.theme && interp.theme.cle, { mots, sujets, per: per30 })); prR = en ? per30.en : per30.fr; }
     if (g.length) blocFaits(g, (en ? 'Main facts' : 'Faits principaux') + (termes.length ? ' — ' + guil(termes) : '') + (themeLib ? ' — ' + themeLib : '') + ', ' + prR);
-    else if (termes.length) blocs.push({ t: 'texte', texte: en ? 'No fact in the database mentions ' + guil(termes) + ' there over ' + prR + '.' : 'Aucun fait de la base n\'y mentionne ' + guil(termes) + ' sur ' + prR + '.' });
+    else if (termes.length) rien = true, blocs.push({ t: 'texte', texte: en ? 'No fact in the database mentions ' + guil(termes) + ' there over ' + prR + '.' : 'Aucun fait de la base n\'y mentionne ' + guil(termes) + ' sur ' + prR + '.' });
     else blocs.push({ t: 'texte', texte: en ? 'No critical or high fact in the database for ' + perLib + '.' : 'Aucun fait critique ou élevé dans la base pour ' + perLib + '.' });
-    return fin(blocs, sugg, d, lg, interp);
+    return rendre(interp);
   }
   if (interp.intention === 'comparer') {
     blocs.push({ t: 'liste', titre: en ? 'Comparison' : 'Comparaison', items: cys.map((cy) => {
@@ -884,7 +890,7 @@ function composerReponse(interp, donnees, lang) {
           : pluriel(g.length, 'fait', 'faits') + ' au-dessus du normal, dont ' + graves + ' critique' + (graves > 1 ? 's' : '') + ' ou élevé' + (graves > 1 ? 's' : '')) };
     }) });
     blocs.push({ t: 'texte', texte: en ? 'Period: ' + perLib + (themeLib ? ', theme: ' + themeLib : '') + '.' : 'Période : ' + perLib + (themeLib ? ', thème : ' + themeLib : '') + '.' });
-    return fin(blocs, sugg, d, lg, interp);
+    return rendre(interp);
   }
 
   cys.forEach((cy) => {
@@ -928,7 +934,7 @@ function composerReponse(interp, donnees, lang) {
         };
         let { g: gp, pr: prP } = chercher(th, { mots, sujets, lieux: lieuxCy });
         const prPL = en ? prP.en : prP.fr;
-        const rien = () => blocs.push({ t: 'texte', texte: en ? 'Nothing in the database mentions ' + quoi + ' (period: ' + prPL + ').' : 'Rien dans la base ne mentionne ' + quoi + ' (période : ' + prPL + ').' });
+        const absent = () => blocs.push({ t: 'texte', texte: en ? 'Nothing in the database mentions ' + quoi + ' (period: ' + prPL + ').' : 'Rien dans la base ne mentionne ' + quoi + ' (période : ' + prPL + ').' });
         if (gp.length) {
           dire(gp, prPL, quoi); fait = true;
           // Peu de résultats au lieu demandé : le sujet ailleurs dans le pays.
@@ -939,25 +945,27 @@ function composerReponse(interp, donnees, lang) {
           }
         } else if (lieuxCy.length && termes.length && chercher(th, { lieux: lieuxCy }).g.length) {
           const l = chercher(th, { lieux: lieuxCy });
-          rien(); dire(l.g, en ? l.pr.en : l.pr.fr, nomLieu(lieuxCy)); fait = true;
+          rien = true; absent(); dire(l.g, en ? l.pr.en : l.pr.fr, nomLieu(lieuxCy)); fait = true;
         } else if (sujets.some((s) => s.repli) && chercher(sujets.find((s) => s.repli).repli, {}).g.length) {
           const cle = sujets.find((s) => s.repli).repli;
           const r = chercher(cle, {});
           const t = themeParCle(cle);
-          rien(); blocFaits(r.g, (en ? t.en + ', ' + r.pr.en : t.fr + ', ' + r.pr.fr).replace(/^./, (c) => c.toUpperCase()) + ' — ' + p.nom); fait = true;
+          rien = true; absent(); blocFaits(r.g, (en ? t.en + ', ' + r.pr.en : t.fr + ', ' + r.pr.fr).replace(/^./, (c) => c.toUpperCase()) + ' — ' + p.nom); fait = true;
         }
-        else blocs.push({ t: 'texte', texte: en ? 'Nothing in the database mentions ' + quoi + ' (period: ' + prPL + '). Elsewhere ' + dansPays(cy, p.nom, lg) + ':'
+        else rien = true, blocs.push({ t: 'texte', texte: en ? 'Nothing in the database mentions ' + quoi + ' (period: ' + prPL + '). Elsewhere ' + dansPays(cy, p.nom, lg) + ':'
           : 'Rien dans la base ne mentionne ' + quoi + ' (période : ' + prPL + '). Ailleurs ' + dansPays(cy, p.nom, lg) + ' :' });
       }
       if (!fait) {
         if (g.length) dire(g, perLib, '');
         else if (per.parDefaut) {
+          if (!precis) rien = true;
           // Rien sur la fenêtre de 36 h : on remonte à 30 jours plutôt que de
           // répondre « rien » (le silence d'une fenêtre courte n'est pas un calme).
           const g30 = groupesDe([cy], interp.theme && interp.theme.cle, { per: per30 });
           blocs.push({ t: 'texte', texte: en ? 'No fact above normal' + (themeLib ? ' on ' + themeLib : '') + ' in the database over ' + perLib + '.' : 'Aucun fait au-dessus du normal' + (themeLib ? ' sur ' + themeLib : '') + ' dans la base sur ' + perLib + '.' });
           if (g30.length) dire(g30, en ? per30.en : per30.fr, '');
         } else {
+          rien = true;
           blocs.push({ t: 'texte', texte: en
             ? 'No fact above normal' + (themeLib ? ' on ' + themeLib : '') + ' in the database for ' + perLib + '.'
             : 'Aucun fait au-dessus du normal' + (themeLib ? ' sur ' + themeLib : '') + ' dans la base pour ' + perLib + '.' });
@@ -977,7 +985,7 @@ function composerReponse(interp, donnees, lang) {
   if (c0 && interp.intention !== 'pourquoi') sugg.push(en ? 'Why is ' + nom(c0) + ' at this level?' : 'Pourquoi ce niveau ' + dansPays(c0, nom(c0), lg) + ' ?');
   if (c0) sugg.push((en ? 'Upcoming events ' : 'Événements à venir ') + dansPays(c0, nom(c0), lg));
   if (c0 && !interp.theme) sugg.push((en ? 'Kidnappings ' : 'Enlèvements ') + dansPays(c0, nom(c0), lg) + (en ? ' this month' : ' ce mois-ci'));
-  return fin(blocs, sugg, d, lg, interp);
+  return rendre(interp);
 }
 
 // Pied de réponse : d'où vient la réponse, dit une fois. Et si la période

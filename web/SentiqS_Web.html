@@ -17861,6 +17861,11 @@ async function poserQuestionAssistant(q) {
   }
   entree.attente = false;
   _asRendreTout();
+  // Rien dans la base : la recherche web part d'elle-même (26/12/2026, YORO).
+  if (entree.r.rien && typeof SentiqAgent !== 'undefined' && !(typeof estHorsLigne === 'function' && estHorsLigne())) {
+    entree.auto = true;
+    chercherSurLeWeb(_asFil.indexOf(entree));
+  }
 }
 // Changement de langue : les réponses déjà données sont recomposées dans la
 // nouvelle langue, à partir des mêmes données (rien n'est relu ni traduit à
@@ -18183,9 +18188,10 @@ function _agentRendreWeb(e, i) {
     question: en ? 'The question is too short to be searched.' : 'La question est trop courte pour être cherchée.',
     session: en ? 'Sign in to search the web.' : 'Connectez-vous pour chercher sur le web.',
   };
-  if (w.etat === 'attente' || w.etat === 'envoi') return '<div class="as-web"><p class="as-note louis-cherche" role="status"><span class="louis-points" aria-hidden="true"><i></i><i></i><i></i></span> ' + _asEsc(MSG[w.etat]) + '</p></div>';
+  const auto = e.auto ? '<p class="as-note">' + _asEsc(en ? 'Not in the database: the search was extended to the web.' : 'Rien dans la base : la recherche a été étendue au web.') + '</p>' : '';
+  if (w.etat === 'attente' || w.etat === 'envoi') return auto + '<div class="as-web"><p class="as-note louis-cherche" role="status"><span class="louis-points" aria-hidden="true"><i></i><i></i><i></i></span> ' + _asEsc(MSG[w.etat]) + '</p></div>';
   if (w.etat !== 'pret') return '<div class="as-web"><p class="as-note">' + _asEsc(MSG[w.etat] || '') + '</p></div>';
-  return _agentRendreResultat(w.resultat);
+  return auto + _agentRendreResultat(w.resultat);
 }
 function _asMasquees(n) {
   if (!n) return '';
@@ -18198,8 +18204,11 @@ function _agentRendreResultat(r) {
   const hors = (r.horsRegistre || []).filter(x => actuLisible({ title: x.titre }));
   const masquees = r.faits.length + (r.horsRegistre || []).length - faits.length - hors.length;
   let h = '<h4>' + (en ? 'Veille active on the web' : 'Veille active sur le web') + '</h4>';
+  const el = r.elargi;
+  if (el && el.jours) h += '<p class="as-note">' + _asEsc(en ? 'Nothing over the last ' + el.demandes + ' days: showing the last ' + el.jours + ' days.' : 'Rien sur les ' + el.demandes + ' derniers jours : voici les ' + el.jours + ' derniers jours.') + '</p>';
+  if (el && el.mots) h += '<p class="as-note">' + _asEsc(en ? 'No outlet names it: showing attacks in the area.' : 'Aucun média ne le nomme : voici les attaques de la zone.') + '</p>';
   if (!r.faits.length && !(r.horsRegistre || []).length) {
-    h += '<p>' + (en ? 'Not found: no outlet of the registry reported this on the engines queried, for this period.' : 'Introuvable : aucun média du registre n’en a parlé sur les moteurs interrogés, pour cette période.') + '</p>';
+    h += '<p>' + (en ? 'Not found: no outlet queried reported this, even over 90 days.' : 'Introuvable : aucun média interrogé n’en a parlé, même sur 90 jours.') + '</p>';
   } else {
     h += _asMasquees(masquees) + '<ul class="as-faits">' + faits.map(f => {
       const l0 = f.liens[0];

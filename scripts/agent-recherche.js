@@ -239,9 +239,10 @@ async function principal() {
 
     // ── 0. Sonde : une recherche d'essai, rien n'est écrit ──────────────────
     if (sonde) {
-      for (const [q, cy] of [["Côte d'Ivoire sécurité", 'CI'], ['Mali attaque', 'ML'], ['Nigeria kidnapping', 'NG'], ['JNIM Burkina', 'BF'], ['inondations Niger', 'NE'], ['grève Sénégal', 'SN'], ['Boko Haram', null]]) {
+      for (const [q, cy] of [["Côte d'Ivoire sécurité", 'CI'], ['Mali attaque', 'ML'], ['Nigeria kidnapping', 'NG'], ['JNIM Burkina', 'BF'], ['inondations Niger', 'NE'], ['grève Sénégal', 'SN'], ['Boko Haram', null], ['JNIM', null], ['Bouaké', 'CI'], ['Niger', 'NE']]) {
         const t0 = Date.now();
-        await traiter({ id: null, q, pays: cy ? [cy] : [], jours: 7, lang: 'fr' }, false);
+        const r = await traiter({ id: null, q, pays: cy ? [cy] : [], jours: 7, lang: 'fr', elargir: true }, false);
+        console.log('   élargi : ' + JSON.stringify(r.resultat.elargi) + ' · hors registre : ' + r.resultat.horsRegistre.length);
         console.log('   durée : ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
       }
       // ReliefWeb a répondu « erreur » à la première sonde : la raison exacte
@@ -293,7 +294,7 @@ async function principal() {
       if (n >= DEMANDES_PAR_COMPTE) continue;
       parCompte.set(d.uid, n + 1);
       let r;
-      try { r = await traiter(d, true); } catch (e) { console.warn('::warning::Demande ' + x.id + ' non servie : ' + e.message); continue; }
+      try { r = await traiter(Object.assign({ elargir: true }, d), true); } catch (e) { console.warn('::warning::Demande ' + x.id + ' non servie : ' + e.message); continue; }
       await db.ecrire(C.reponses + '/' + x.id, { uid: d.uid, at: new Date().toISOString(), resultat: JSON.stringify(r.resultat) });
       if (cle && r.resultat.moteurs.some((m) => m.etat === 'ok')) {
         vus.set(cle, r.resultat);

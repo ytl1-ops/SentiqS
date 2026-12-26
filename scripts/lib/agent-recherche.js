@@ -142,8 +142,46 @@ function requetes(d, noms) {
 // publient eux-mêmes un flux de recherche (…/?s=mots&feed=rss2) : on le leur
 // demande, comme on lit leur flux d'actus, robots.txt suivi (fetchRespectueux),
 // titre et extrait courts, jamais la page de l'article.
-const MEDIAS_PAR_PAYS = 6;
-const MEDIAS_MAX = 10;
+const MEDIAS_PAR_PAYS = 8;
+const MEDIAS_MAX = 18;
+// Élargissements (26/12/2026, YORO : « si rien sur l'appli, étends les
+// recherches sur le web »). Une question sur un groupe armé se cherche dans les
+// médias des pays où il agit, même sans pays nommé.
+const THEATRES = [
+  [/\b(jnim|gsim)\b/, ['ML', 'BF', 'NE']], [/\b(boko haram|iswap)\b/, ['NG', 'NE', 'CM', 'TD']], [/\b(eigs|issp|etat islamique|islamic state)\b/, ['NE', 'ML', 'BF']],
+  [/(shabaab|shebab|chebab)/, ['SO', 'KE']], [/\b(m23|afc)\b/, ['CD', 'RW']], [/\badf\b/, ['CD', 'UG']],
+];
+// Voisins dont la presse parle d'un pays : second rideau quand ses médias ne
+// rendent rien (ceux de Côte d'Ivoire refusent en partie la recherche).
+const VOISINS = {
+  CI: ['BF', 'GH', 'ML', 'GN'], NE: ['BF', 'ML', 'NG', 'BJ'], BF: ['ML', 'NE', 'CI'], ML: ['BF', 'NE', 'SN'], SN: ['ML', 'GM', 'MR'],
+  BJ: ['TG', 'NG', 'NE'], TG: ['BJ', 'GH', 'BF'], GN: ['SN', 'ML', 'CI'], TD: ['CM', 'NE', 'NG'], CM: ['NG', 'TD', 'CF'],
+};
+// D'autres mots pour la même chose, en français et en anglais (chaque média est
+// interrogé dans sa langue).
+const VARIANTES = [
+  [/^(securite|security|surete)$/, ['sécurité', 'attaque'], ['security', 'attack']],
+  [/^(attaques?|attacks?|violences?)$/, ['attaque', 'hommes armés'], ['attack', 'gunmen']],
+  [/^(enlevements?|kidnap\w*|otages?)$/, ['enlèvement', 'otage'], ['kidnap', 'abducted']],
+  [/^(inondations?|floods?|crues?)$/, ['inondation', 'crue'], ['flood']],
+  [/^(greves?|strikes?)$/, ['grève'], ['strike']],
+  [/^(manifestations?|protests?)$/, ['manifestation', 'marche'], ['protest']],
+  [/^(accidents?|collisions?)$/, ['accident', 'collision'], ['accident', 'crash']],
+  [/^(jnim|gsim)$/, ['JNIM', 'GSIM'], ['JNIM']],
+  [/^(boko haram|iswap)$/, ['Boko Haram', 'ISWAP'], ['Boko Haram', 'ISWAP']],
+];
+// Pour un groupe armé que la presse ne nomme pas : « des terroristes ».
+const MOTS_ELARGIS = { fr: ['terroristes', 'attaque'], en: ['terrorists', 'attack'] };
+const PAR_DEFAUT = { fr: ['sécurité', 'attaque'], en: ['security', 'attack'] };
+function theatreDe(q) {
+  const t = sansAccents(q);
+  const x = THEATRES.find(([re]) => re.test(t));
+  return x ? x[1] : null;
+}
+function langueMedia(m) {
+  if (m.cy !== 'INT') return PAYS_FRANCOPHONES.has(m.cy) ? 'fr' : 'en';
+  return /\/\/(fr\.|www\.rfi|www\.jeuneafrique)/.test(String(m.rss)) ? 'fr' : 'en';
+}
 const sansAccents = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function racineRecherche(rss) {
   try {
@@ -166,21 +204,86 @@ function motsMedias(d, noms) {
   });
   return q.trim().split(/\s+/).filter((m) => m.length > 1).slice(0, 4);
 }
-function requetesMedias(d, noms, medias) {
-  const mots = motsMedias(d, noms);
-  if (!mots.length || !medias || !medias.length) return [];
-  const pays = (d.pays || []).length ? d.pays : ['INT'];
+// mediasDe(medias, cy) : les médias d'un pays, les mieux notés d'abord, un par
+// site. AllAfrica n'est pas interrogé (usage commercial non tranché).
+function mediasDe(medias, cy, n) {
   const vus = new Set();
+  return (medias || []).filter((m) => m.cy === cy && m.rss && !/allafrica\.com/i.test(m.rss))
+    .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
+    .filter((m) => { let h = ''; try { h = new URL(m.rss).hostname; } catch (_) { return false; } return !vus.has(h) && vus.add(h); })
+    .slice(0, n);
+}
+const urlRecherche = (racine, terme) => racine + '?s=' + encodeURIComponent(terme) + '&feed=rss2&orderby=date&order=desc';
+const enMots = (terme) => sansAccents(terme).split(/[\s'’-]+/).filter((m) => m.length > 1);
+function paysCherches(d) {
+  return (d.pays || []).length ? d.pays : (theatreDe(d.q) || ['INT']);
+}
+// Premier rideau : les médias du pays (ou du théâtre du groupe), les mots de la
+// question et leurs autres formulations.
+function requetesMedias(d, noms, medias) {
+  if (!medias || !medias.length) return [];
+  const mots = motsMedias(d, noms);
+  const variantes = VARIANTES.find(([re]) => re.test(mots.join(' ')));
+  const termesDe = (lg) => {
+    if (!mots.length) return (d.pays || []).length ? PAR_DEFAUT[lg] : [];
+    return variantes ? variantes[lg === 'fr' ? 1 : 2] : [mots.join(' ')];
+  };
+  const listes = paysCherches(d).map((cy) => mediasDe(medias, cy, MEDIAS_PAR_PAYS).map((m) => ({ m, racine: racineRecherche(m.rss) })).filter((x) => x.racine));
   const out = [];
-  pays.forEach((cy) => {
-    medias.filter((m) => m.cy === cy).map((m) => ({ m, racine: racineRecherche(m.rss) }))
-      .filter((x) => x.racine)
-      .sort((a, b) => (Number(b.m.score) || 0) - (Number(a.m.score) || 0))
-      .filter((x) => !vus.has(x.racine) && vus.add(x.racine))
-      .slice(0, MEDIAS_PAR_PAYS)
-      .forEach((x) => { if (out.length < MEDIAS_MAX) out.push({ moteur: 'medias', url: x.racine + '?s=' + encodeURIComponent(mots.join(' ')) + '&feed=rss2&orderby=date&order=desc', mots }); });
-  });
+  const vus = new Set();
+  // À tour de rôle entre les pays et les formulations, jusqu'au plafond.
+  for (let v = 0; v < 2; v++) {
+    for (let i = 0; i < MEDIAS_PAR_PAYS; i++) {
+      listes.forEach((l) => {
+        const x = l[i];
+        const terme = x && termesDe(langueMedia(x.m))[v];
+        if (!terme || out.length >= MEDIAS_MAX) return;
+        const url = urlRecherche(x.racine, terme);
+        if (!vus.has(url) && vus.add(url)) out.push({ moteur: 'medias', url, mots: enMots(terme) });
+      });
+    }
+  }
   return out;
+}
+// Second rideau, seulement quand le premier n'a rien donné : les flux des
+// médias du pays (deux pages), la presse des voisins et panafricaine avec le nom
+// du pays, et « des terroristes » pour un groupe que personne ne nomme.
+function requetesElargies(d, noms, medias) {
+  if (!medias || !medias.length) return { requetes: [], mots: false };
+  const mots = motsMedias(d, noms);
+  const out = [];
+  const vus = new Set();
+  const poser = (url, m, o) => { if (out.length < 24 && !vus.has(url) && vus.add(url)) out.push(Object.assign({ moteur: 'medias', url, mots: m }, o)); };
+  // Dans un flux, on garde ce qui nomme le sujet (ou une de ses formulations) ;
+  // pour une question de sûreté sans autre mot, ce que le titre dit de sûreté.
+  const surete = !mots.length || /^(securite|security|surete)$/.test(mots.join(' '));
+  const variantes = VARIANTES.find(([re]) => re.test(mots.join(' ')));
+  const duFlux = surete ? { surete: true, choix: [[]] } : { choix: (variantes ? variantes[1].concat(variantes[2]) : [mots.join(' ')]).map(enMots) };
+  const groupe = theatreDe(d.q);
+  (d.pays || []).slice(0, 2).forEach((cy) => {
+    const n = (noms && noms[cy]) || {};
+    mediasDe(medias, cy, 8).forEach((m) => {
+      poser(m.rss, [], duFlux);
+      poser(m.rss + (m.rss.includes('?') ? '&' : '?') + 'paged=2', [], duFlux);
+    });
+    (VOISINS[cy] || []).concat('INT').forEach((v) => {
+      mediasDe(medias, v, v === 'INT' ? 4 : 2).forEach((m) => {
+        const racine = racineRecherche(m.rss);
+        const nom = langueMedia(m) === 'fr' ? n.fr : (n.en || n.fr);
+        if (!racine || !nom) return;
+        const terme = (mots.length ? mots.join(' ') + ' ' : '') + nom;
+        poser(urlRecherche(racine, terme), enMots(terme));
+      });
+    });
+  });
+  if (groupe) {
+    const nommes = (d.pays || []).length;
+    (nommes ? d.pays : groupe).forEach((cy) => mediasDe(medias, cy, nommes ? 4 : 3).forEach((m) => {
+      const racine = racineRecherche(m.rss);
+      if (racine) MOTS_ELARGIS[langueMedia(m)].forEach((terme) => poser(urlRecherche(racine, terme), enMots(terme)));
+    }));
+  }
+  return { requetes: out, mots: !!groupe };
 }
 // Certains sites ignorent « ?s= » et rendent leur flux habituel, et la recherche
 // d'un site lit tout le corps de l'article : un article n'est gardé que si
@@ -336,8 +439,6 @@ async function servirDemande(d, ctx) {
   // bornée à un pays et les médias hors du registre sont montrés à part,
   // « non vérifiés ». Rien de cela n'entre dans la base ni dans un niveau.
   const libre = !(d.pays || []).length;
-  const horsRegistre = [];
-  const parDomaine = new Map();
   const appeler = async (r) => {
     try { return await ctx.chercher(r.url); } catch (err) { return { ok: false, raison: String(err && err.message) }; }
   };
@@ -348,73 +449,105 @@ async function servirDemande(d, ctx) {
       if (e.etat !== 'ok') e.etat = rep && rep.bloque ? 'robots' : (rep && rep.status === 429 ? 'quota' : 'erreur');
     } else {
       e.etat = 'ok';
-      const items = r.moteur === 'reliefweb' ? parserReliefweb(rep.texte) : (r.moteur === 'medias' ? parserMedias(rep.texte, r.mots) : parserRss(rep.texte, r.moteur));
+      let items = r.moteur === 'reliefweb' ? parserReliefweb(rep.texte) : (r.moteur === 'medias' ? [].concat(...(r.choix || [r.mots]).map((m) => parserMedias(rep.texte, m))) : parserRss(rep.texte, r.moteur));
+      if (r.surete) items = items.filter((c) => pertinentSurete(c.titre));
+      items = [...new Map(items.map((c) => [c.url, c])).values()];
       e.n += items.length;
       bruts.push(...items);
     }
     etats.set(nom, e);
   };
+
+  const demandes = Number(d.jours) || A.JOURS_DEFAUT;
+  // Une question d'utilisateur (`elargir`) qui ne donne rien sur la période
+  // demandée remonte à 30 puis 90 jours ; la réponse le dit.
+  const periodes = d.elargir ? [...new Set([demandes, 30, 90])].filter((j) => j >= demandes) : [demandes];
+  const recul = periodes[periodes.length - 1];
+  const vus = new Set();
+  const retenus = [];
+  const autres = []; // hors du registre, montrés à part si la recherche est libre
+  let lus = 0;
+  // La vraie page décide du pays, du niveau et de la catégorie : rien n'est
+  // réimplémenté à côté (même règle que la collecte).
+  async function trier() {
+    const candidats = [];
+    bruts.slice(lus).forEach((c) => {
+      if (vus.has(c.url)) return;
+      vus.add(c.url);
+      const domaine = A.domaineRacine(new URL(c.url).hostname);
+      const source = ctx.blanche.get(domaine);
+      const futur = c.publieMs > maintenant + 3600000;
+      const vieux = c.publieMs && c.publieMs < maintenant - recul * 86400000;
+      if (!source) {
+        ecartes.hors_liste++;
+        if (domaine && !HOTES_RELAIS.has(domaine)) {
+          decouvertes.set(domaine, (decouvertes.get(domaine) || 0) + 1);
+          if (!futur && !vieux) autres.push({ titre: c.titre, extrait: c.extrait, url: c.url, domaine, publieMs: c.publieMs || null });
+        }
+        return;
+      }
+      if (!c.publieMs) { ecartes.sans_date++; return; }
+      if (futur || vieux) { ecartes.hors_periode++; return; }
+      candidats.push(Object.assign({}, c, { domaine, source }));
+    });
+    lus = bruts.length;
+    const analyses = candidats.length ? await ctx.analyser(candidats) : [];
+    candidats.forEach((c, i) => {
+      const an = analyses[i];
+      if (!an || !an.article) { ecartes.hors_surete++; return; }
+      if (!libre && (an.cat === 'sport' || an.cat === 'culture')) { ecartes.hors_surete++; return; }
+      const voulus = (d.pays || []);
+      if (voulus.length && voulus.indexOf(an.cy) === -1) { ecartes.autre_pays++; return; }
+      retenus.push(Object.assign(c, { cy: an.cy, niveau: an.level, cat: an.cat, article: an.article }));
+    });
+  }
+  const dans = (liste, jours) => liste.filter((c) => !c.publieMs || c.publieMs >= maintenant - jours * 86400000);
+
   // Les médias sont des sites différents : interrogés ensemble (le délai par
   // domaine reste tenu), pendant que les moteurs le sont l'un après l'autre.
   const medias = requetesMedias(d, ctx.noms, ctx.medias);
   const reponsesMedias = Promise.all(medias.map(appeler));
   for (const r of requetes(d, ctx.noms)) lire(r, await appeler(r));
   (await reponsesMedias).forEach((rep, i) => lire(medias[i], rep));
-  // Une même adresse ne compte qu'une fois, quel que soit le moteur.
-  const vus = new Set();
-  const candidats = [];
-  bruts.forEach((c) => {
-    if (vus.has(c.url)) return;
-    vus.add(c.url);
-    const domaine = A.domaineRacine(new URL(c.url).hostname);
-    const source = ctx.blanche.get(domaine);
-    if (!source) {
-      ecartes.hors_liste++;
-      if (domaine && !HOTES_RELAIS.has(domaine)) {
-        decouvertes.set(domaine, (decouvertes.get(domaine) || 0) + 1);
-        const dansPeriode = !c.publieMs || (c.publieMs <= maintenant + 3600000 && c.publieMs >= maintenant - (Number(d.jours) || A.JOURS_DEFAUT) * 86400000);
-        const n = parDomaine.get(domaine) || 0;
-        if (dansPeriode && n < 2 && horsRegistre.length < 12) {
-          parDomaine.set(domaine, n + 1);
-          horsRegistre.push({ titre: c.titre, extrait: c.extrait, url: c.url, domaine, publieMs: c.publieMs || null });
-        }
-      }
-      return;
-    }
-    if (!c.publieMs) { ecartes.sans_date++; return; }
-    if (c.publieMs > maintenant + 3600000 || c.publieMs < maintenant - (Number(d.jours) || A.JOURS_DEFAUT) * 86400000) { ecartes.hors_periode++; return; }
-    candidats.push(Object.assign({}, c, { domaine, source }));
-  });
-
-  // La vraie page décide du pays, du niveau et de la catégorie : rien n'est
-  // réimplémenté à côté (même règle que la collecte).
-  const analyses = candidats.length ? await ctx.analyser(candidats) : [];
-  const retenus = [];
-  candidats.forEach((c, i) => {
-    const an = analyses[i];
-    if (!an || !an.article) { ecartes.hors_surete++; return; }
-    if (!libre && (an.cat === 'sport' || an.cat === 'culture')) { ecartes.hors_surete++; return; }
-    const voulus = (d.pays || []);
-    if (voulus.length && voulus.indexOf(an.cy) === -1) { ecartes.autre_pays++; return; }
-    retenus.push(Object.assign(c, { cy: an.cy, niveau: an.level, cat: an.cat, article: an.article }));
+  await trier();
+  const periodeUtile = () => periodes.find((j) => dans(retenus, j).length) || (libre ? periodes.find((j) => dans(autres, j).length) : undefined);
+  let jours = periodeUtile();
+  let motsElargis = false;
+  if (jours === undefined && d.elargir) {
+    const plus = requetesElargies(d, ctx.noms, ctx.medias);
+    (await Promise.all(plus.requetes.map(appeler))).forEach((rep, i) => lire(plus.requetes[i], rep));
+    await trier();
+    jours = periodeUtile();
+    motsElargis = jours !== undefined && plus.mots;
+  }
+  const retenue = jours === undefined ? recul : jours;
+  const choisis = dans(retenus, retenue);
+  ecartes.hors_periode += retenus.length - choisis.length;
+  const horsRegistre = [];
+  const parDomaine = new Map();
+  dans(autres, retenue).forEach((h) => {
+    const n = parDomaine.get(h.domaine) || 0;
+    if (libre && n < 2 && horsRegistre.length < 12) { parDomaine.set(h.domaine, n + 1); horsRegistre.push(h); }
   });
 
   const RANG = { crit: 0, high: 1, mod: 2, normal: 3 };
   const faits = [];
   const insertions = [];
   const quarantaines = [];
-  grouper(retenus).forEach((g) => {
+  grouper(choisis).forEach((g) => {
     g.sort((a, b) => (Number(b.source.score) || 0) - (Number(a.source.score) || 0));
     const tete = g[0];
     const cotation = coter(g);
     const deja = g.some((c) => estDejaDansBase(c, ctx.existants));
     const pertinent = pertinentSurete(tete.titre, tete.niveau);
     const sansPays = !tete.cy || tete.cy === 'INT' || tete.cat === 'sport' || tete.cat === 'culture';
-    const statut = deja ? 'deja' : (sansPays && libre ? 'libre' : (!pertinent ? 'hors_theme' : (cotation === 'confirme' ? 'insere' : 'quarantaine')));
+    // Plus ancien que la période demandée : montré, jamais versé à la base.
+    const ancien = !g.some((c) => c.publieMs >= maintenant - demandes * 86400000);
+    const statut = deja ? 'deja' : (ancien ? 'ancien' : (sansPays && libre ? 'libre' : (!pertinent ? 'hors_theme' : (cotation === 'confirme' ? 'insere' : 'quarantaine'))));
     const liens = g.slice(0, 6).map((c) => ({ url: c.url, source: c.source.n, moteur: c.moteur }));
     faits.push({ titre: tete.titre, extrait: tete.extrait, liens, publieMs: Math.max(...g.map((c) => c.publieMs)),
       cy: tete.cy, niveau: tete.niveau, cotation, statut });
-    if (deja || !pertinent || statut === 'libre') return;
+    if (deja || !pertinent || statut === 'libre' || statut === 'ancien') return;
     const srcs = [...new Set(g.map((c) => c.source.id))];
     const article = Object.assign({}, tete.article, {
       srcs, primary: tete.source.id, crosses: [...new Set(g.map((c) => c.source.n))],
@@ -428,7 +561,8 @@ async function servirDemande(d, ctx) {
   return {
     resultat: { q: A.nettoyerRequete(d.q), faits: faits.slice(0, 25), moteurs: [...etats.values()].concat(
       A.MOTEURS.filter((m) => m.etat === 'refuse').map((m) => ({ nom: m.nom, etat: 'robots', n: 0 }))),
-    ecartes, horsRegistre, le: new Date(maintenant).toISOString() },
+    ecartes, horsRegistre, le: new Date(maintenant).toISOString(),
+    elargi: (faits.length || horsRegistre.length) && (retenue > demandes || motsElargis) ? { jours: retenue > demandes ? retenue : 0, mots: motsElargis, demandes } : null },
     insertions, quarantaines, decouvertes,
   };
 }
@@ -703,5 +837,5 @@ function contradictions(articles) {
   return out;
 }
 
-module.exports = { requetesMedias, parserMedias, racineRecherche, motsRequete, pertinentSurete, REQUETES_AGENDA, REQUETES_AGENDA_EN, PAYS_FRANCOPHONES, couverturePays, tourneeAgenda, paysPauvres, dateAnnoncee, requetesAgenda, collecterAgenda, contradictions, HOTES_RELAIS, listeBlanche, urlGdelt, urlReliefweb, requetes, decoder, parserRss, parserReliefweb,
+module.exports = { requetesMedias, requetesElargies, theatreDe, parserMedias, racineRecherche, motsRequete, pertinentSurete, REQUETES_AGENDA, REQUETES_AGENDA_EN, PAYS_FRANCOPHONES, couverturePays, tourneeAgenda, paysPauvres, dateAnnoncee, requetesAgenda, collecterAgenda, contradictions, HOTES_RELAIS, listeBlanche, urlGdelt, urlReliefweb, requetes, decoder, parserRss, parserReliefweb,
   urlReelle, memeFait, grouper, coter, cleFait, estDejaDansBase, servirDemande, qualiteBase, aRecouper, signauxFaibles, NOMS_FAMILLES };

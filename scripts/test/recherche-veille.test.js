@@ -50,8 +50,12 @@ test('recherche chez les médias : flux de recherche publié, filtré sur les mo
   assert.strictEqual(R.racineRecherche('https://x.info/rss.xml'), null);
   const medias = [{ cy: 'BF', score: 80, rss: 'https://a.bf/feed/' }, { cy: 'BF', score: 90, rss: 'https://b.bf/feed' }, { cy: 'ML', score: 90, rss: 'https://c.ml/feed/' }];
   const req = R.requetesMedias({ q: 'JNIM Burkina', pays: ['BF'] }, { BF: { fr: 'Burkina Faso', en: 'Burkina Faso' } }, medias);
-  assert.deepStrictEqual(req.map((r) => r.url), ['https://b.bf/?s=jnim&feed=rss2&orderby=date&order=desc', 'https://a.bf/?s=jnim&feed=rss2&orderby=date&order=desc']);
-  assert.deepStrictEqual(R.requetesMedias({ q: 'Burkina', pays: ['BF'] }, { BF: { fr: 'Burkina Faso' } }, medias), []);
+  const url = (h, t) => 'https://' + h + '/?s=' + t + '&feed=rss2&orderby=date&order=desc';
+  assert.deepStrictEqual(req.map((r) => r.url), [url('b.bf', 'JNIM'), url('a.bf', 'JNIM'), url('b.bf', 'GSIM'), url('a.bf', 'GSIM')]);
+  // Question sans autre mot que le pays : la sûreté par défaut.
+  assert.ok(R.requetesMedias({ q: 'Burkina', pays: ['BF'] }, { BF: { fr: 'Burkina Faso' } }, medias).some((r) => r.url === url('b.bf', 'attaque')));
+  // Un groupe armé sans pays se cherche chez les médias de son théâtre.
+  assert.ok(R.requetesMedias({ q: 'JNIM', pays: [] }, {}, medias).some((r) => r.url === url('c.ml', 'JNIM')));
   const item = (t) => '<item><title>' + t + '</title><link>https://a.bf/' + encodeURIComponent(t) + '</link><pubDate>Fri, 25 Dec 2026 10:00:00 GMT</pubDate></item>';
   const lus = R.parserMedias(item('Le JNIM attaque Djibo') + item('Foire de Bobo'), ['jnim']);
   assert.deepStrictEqual(lus.map((c) => c.titre), ['Le JNIM attaque Djibo']);
@@ -61,4 +65,30 @@ test('deux sujets de même nature s’ajoutent, ils ne s’annulent pas', () => 
   const r = repondre('Inondations et incendies au Niger', 'NE', [fait('a', 'Niger : crue du fleuve à Niamey', 'NE'), fait('b', 'Niger : un incendie au marché de Maradi', 'NE')]);
   assert.strictEqual(r.titres.length, 2);
   assert.deepStrictEqual(q('Grèves et manifestations au Niger').sujets, []);
+});
+
+test('rien sur 7 jours : la recherche remonte à 30, le dit, et ne verse rien à la base', async () => {
+  const maintenant = Date.parse('2026-12-26T10:00:00Z');
+  const xml = '<item><title>Inondations au Niger : un pont emporté</title><link>https://a.ne/1</link><pubDate>Sat, 05 Dec 2026 10:00:00 GMT</pubDate></item>';
+  const ctx2 = {
+    maintenant, noms: { NE: { fr: 'Niger', en: 'Niger' } }, medias: [{ cy: 'NE', score: 80, rss: 'https://a.ne/feed/' }],
+    blanche: R.listeBlanche([{ id: 'a', n: 'A', score: 80, rss: 'https://a.ne/feed/' }]), existants: [],
+    chercher: async (u) => (u.includes('a.ne') ? { ok: true, texte: xml } : { ok: false }),
+    analyser: async (l) => l.map(() => ({ cy: 'NE', level: 'high', cat: 'securite', article: { title: 'x' } })),
+  };
+  const r = await R.servirDemande({ q: 'inondations Niger', pays: ['NE'], jours: 7, elargir: true }, ctx2);
+  assert.deepStrictEqual(r.resultat.elargi, { jours: 30, mots: false, demandes: 7 });
+  assert.strictEqual(r.resultat.faits[0].statut, 'ancien');
+  assert.strictEqual(r.insertions.length + r.quarantaines.length, 0);
+  // Les passages internes (veille, recoupement) n'élargissent pas.
+  const s = await R.servirDemande({ q: 'inondations Niger', pays: ['NE'], jours: 7 }, ctx2);
+  assert.strictEqual(s.resultat.faits.length, 0);
+});
+
+test('la réponse de la base dit quand elle n’a rien, pour lancer le web', () => {
+  const vide = (question, cy, faits) => A.composerReponse(q(question), { pays: { [cy]: { nom: cy, niveau: 'jaune', angleMort: {} } }, classement: [], faits, couverture: {} }, 'fr').rien;
+  assert.strictEqual(vide('Inondations au Niger', 'NE', []), true);
+  assert.strictEqual(vide('JNIM Burkina', 'BF', [fait('b', 'Burkina : une attaque contre un convoi', 'BF')]), true);
+  assert.strictEqual(vide('Attaques au Mali', 'ML', [fait('d', 'Mali : des hommes armés attaquent un village', 'ML')]), false);
+  assert.ok(!vide('Bonjour', 'ML', []));
 });
