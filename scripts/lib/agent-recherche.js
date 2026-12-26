@@ -190,7 +190,8 @@ function parserMedias(xml, mots) {
   const bons = items.filter((it) => {
     const tete = (it.match(/<(title|description|category)(\s[^>]*)?>[\s\S]*?<\/\1>/gi) || []).join(' ');
     const t = sansAccents(decoder(decoder(tete)).replace(/<[^>]*>/g, ' '));
-    return mots.every((m) => t.includes(m.length > 4 ? m.replace(/s$/, '') : m));
+    // Racine courte : « kidnapping » doit trouver « kidnapped ».
+    return mots.every((m) => t.includes(m.length > 6 ? m.slice(0, 6) : (m.length > 4 ? m.replace(/s$/, '') : m)));
   });
   return parserRss(bons.join(''), 'medias');
 }

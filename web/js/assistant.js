@@ -348,10 +348,15 @@ const SUJETS = [
   ['adf', 'ADF', 'ADF', /\badf\b/, /(\badf\b|forces democratiques alliees|allied democratic forces)/, 'terrorisme'],
   ['wagner', 'Wagner / Africa Corps', 'Wagner / Africa Corps', /\b(wagner|africa corps)\b/, /(wagner|africa corps)/, 'terrorisme'],
 ].map(([cle, fr, en, q, re, repli]) => ({ cle, fr, en, q, re, repli: repli || null }));
+// Deux sujets de même nature s'ajoutent (« inondations et incendies », « JNIM ou
+// EIGS ») ; un groupe armé et un type de fait se croisent.
 function correspondSujets(f, sujets) {
   if (!sujets || !sujets.length) return true;
   const t = texteFait(f);
-  return sujets.every((s) => { const x = SUJETS.find((y) => y.cle === s.cle); return !x || x.re.test(t); });
+  const dit = (s) => { const x = SUJETS.find((y) => y.cle === s.cle); return !x || x.re.test(t); };
+  const groupes = sujets.filter((s) => s.repli);
+  const faits = sujets.filter((s) => !s.repli);
+  return (!groupes.length || groupes.some(dit)) && (!faits.length || faits.some(dit));
 }
 
 // ── Intention ───────────────────────────────────────────────────────────────
@@ -393,6 +398,7 @@ const MOTS_VIDES = new Set(('quel quelle quels quelles est sont etait etaient ce
   + 'mon ma mes notre nos votre vos tout tous toute toutes all every plus moins tres more most less very bien autre autres other others '
   + 'cas lieu place lieux aussi also encore still deja already ici here la-bas there actuellement currently maintenant now '
   + "aujourd'hui er 1er incident incidents evenement evenements event events fait faits fact facts agenda calendrier sujet propos concernant regarding "
+  + 'this these those venir ' // « this week » était lu comme un mot cherché (26/12/2026)
   + 'liste list donnees data base y-a-t-il y-a il-y-a eu ete been has have had will sera seront'
 ).split(' '));
 
@@ -447,10 +453,13 @@ function interpreterQuestion(question, ctx) {
   let intention = lireIntention(qn, nommes + regions.length);
   // Sujets précis : leurs mots ne comptent ensuite ni comme thème ni comme
   // mot-clé littéral.
-  const sujets = SUJETS.filter((s) => s.q.test(qn));
-  const sansSujets = (t) => sujets.reduce((x, s) => x.replace(new RegExp(s.q.source, 'g'), ' '), t);
+  let sujets = SUJETS.filter((s) => s.q.test(qn));
+  const sansSujets = (t) => SUJETS.filter((s) => s.q.test(qn)).reduce((x, s) => x.replace(new RegExp(s.q.source, 'g'), ' '), t);
   const qnTheme = sansSujets(qn);
   const theme = THEMES.find((t) => t.q.test(qnTheme)) || null;
+  // « Grèves et manifestations » : le thème couvre les deux, la grève seule
+  // écarterait les manifestations.
+  if (theme && theme.cle === 'manifestation') sujets = sujets.filter((s) => s.cle !== 'greve');
   // « Ici », « ce pays » : le pays déjà choisi dans l'appli, s'il y en a un.
   if (!pays.length && c.paysCourant && /(ici|ce pays|this country|le pays selectionne|mon pays|chez nous)/.test(qn)) pays.push(c.paysCourant);
   // Question sur l'outil : réponse immédiate. Un pays nommé l'emporte (sauf

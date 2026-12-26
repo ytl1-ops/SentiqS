@@ -56,3 +56,9 @@ test('recherche chez les médias : flux de recherche publié, filtré sur les mo
   const lus = R.parserMedias(item('Le JNIM attaque Djibo') + item('Foire de Bobo'), ['jnim']);
   assert.deepStrictEqual(lus.map((c) => c.titre), ['Le JNIM attaque Djibo']);
 });
+
+test('deux sujets de même nature s’ajoutent, ils ne s’annulent pas', () => {
+  const r = repondre('Inondations et incendies au Niger', 'NE', [fait('a', 'Niger : crue du fleuve à Niamey', 'NE'), fait('b', 'Niger : un incendie au marché de Maradi', 'NE')]);
+  assert.strictEqual(r.titres.length, 2);
+  assert.deepStrictEqual(q('Grèves et manifestations au Niger').sujets, []);
+});

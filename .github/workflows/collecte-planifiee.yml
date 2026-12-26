@@ -473,13 +473,13 @@ jobs:
           [ "$attente" -gt 1680 ] && attente=1680
           echo "Passage commencé à $debut, il y a $ecoule s ; relance dans $attente s."
           # Pendant l'attente, les questions posées à Veille active sont
-          # servies toutes les 5 minutes (26/12/2026), sans attendre le
+          # servies toutes les 5 minutes environ (26/12/2026), sans attendre le
           # passage suivant de la collecte.
           while [ "$attente" -gt 0 ]; do
             pas=$(( attente > 300 ? 300 : attente ))
             sleep "$pas"
             attente=$(( attente - pas ))
-            if [ "$attente" -gt 60 ]; then
+            if [ "$pas" -ge 60 ]; then
               gh workflow run agent-recherche.yml -R "$GITHUB_REPOSITORY" --ref main -f demandes=1 \
                 || echo "::warning::Agent (demandes) non demandé."
             fi
