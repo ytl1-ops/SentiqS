@@ -46,10 +46,14 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 
     await p.evaluate(() => { const o = document.getElementById('vuePaysOverlay'); if (o) o.remove(); switchView('dashboard', document.querySelector('.ntab[data-view="dashboard"]')); });
     await p.waitForTimeout(1500);
     await p.click('#v3Matinee > .v3-pays button >> nth=0'); await p.waitForTimeout(2000);
-    console.log(w, await p.evaluate(() => { const o = document.getElementById('vuePaysOverlay'), x = o.querySelector('.vp-entete span[role=button]'), bt = o.querySelector('.vp-entete button'), r = (e) => { const c = e.getBoundingClientRect(); return [c.left, c.top, c.width, c.height].map(Math.round).join(','); }; const c = x.getBoundingClientRect(), t = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2); return 'croix ' + r(x) + ' partager ' + r(bt) + ' au centre de la croix : ' + t.tagName + ' ' + t.className + ' | ' + bt.parentElement.scrollWidth + ' ' + getComputedStyle(bt, '::after').content + ' ' + getComputedStyle(bt).margin; }));
+    console.log(w, await p.evaluate(() => { const o = document.getElementById('vuePaysOverlay'), x = o.querySelector('.vp-entete .vp-fermer'), bt = o.querySelector('.vp-entete button:not(.vp-fermer)'), r = (e) => { const c = e.getBoundingClientRect(); return [c.left, c.top, c.width, c.height].map(Math.round).join(','); }; const c = x.getBoundingClientRect(), t = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2); return 'croix ' + r(x) + ' partager ' + r(bt) + ' au centre de la croix : ' + t.tagName + ' ' + t.className + ' | ' + bt.parentElement.scrollWidth + ' ' + getComputedStyle(bt, '::after').content + ' ' + getComputedStyle(bt).margin; }));
     fs.writeFileSync('/tmp/m/fiche-' + w + '.jpg', await p.screenshot({ type: 'jpeg', quality: 70, clip: { x: 0, y: 0, width: w, height: 260 } }));
   };
   fs.mkdirSync('/tmp/m', { recursive: true });
-  for (const w of [360, 412]) await sonder(w);
+  for (const w of [320, 360, 412]) {
+    await sonder(w);
+    console.log(w, await p.evaluate(() => [...document.querySelector('#vuePaysOverlay .vp-entete').children].map((e) => { const c = e.getBoundingClientRect(); return e.tagName + ' ' + Math.round(c.left) + '-' + Math.round(c.right); }).join(' | ')));
+    try { await p.click('#vuePaysOverlay .vp-fermer', { timeout: 4000 }); await p.waitForTimeout(800); console.log(w, 'croix touchée :', await p.evaluate(() => document.getElementById('vuePaysOverlay') ? 'RESTE OUVERTE' : 'fiche fermée')); } catch (e) { console.log(w, 'croix !!', e.message.split('\n').filter((l) => /intercepts|outside|Timeout/.test(l)).slice(0, 2).join(' ').slice(0, 160)); }
+  }
   await b.close();
 })().catch((e) => { console.log('ECHEC', e.message); process.exit(0); });
