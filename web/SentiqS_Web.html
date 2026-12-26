@@ -3959,6 +3959,8 @@ html.mvt-images .vact img.img-pret{opacity:1}
 .auth-atouts li{display:flex;align-items:flex-start;gap:10px;font-size:var(--fs-base);line-height:1.45;color:var(--t)}
 .auth-atouts i{color:var(--sig);font-size:var(--fs-md);line-height:1.2;flex-shrink:0}
 .auth-stats.as-premiere,.auth-stats-sync.as-premiere{display:none}
+/* Après un toucher, le survol reste : bleu foncé sous un texte foncé, illisible. */
+.auth-btn.auth-btn-secondaire:hover,html[data-theme="dark"] .auth-btn.auth-btn-secondaire:hover{background:var(--sf);border-color:var(--b)}
 .auth-btn.auth-btn-google.auth-btn-premier{background:var(--sig);color:#FFFFFF !important;border-color:var(--sig);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 html[data-theme="dark"] .auth-btn.auth-btn-google.auth-btn-premier{background:var(--sig);color:#0A1733 !important;border-color:var(--sig);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .auth-btn.auth-btn-google.auth-btn-premier:hover,html[data-theme="dark"] .auth-btn.auth-btn-google.auth-btn-premier:hover{background:var(--sig);filter:brightness(1.06);border-color:var(--sig)}
