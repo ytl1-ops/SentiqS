@@ -178,16 +178,18 @@ function requetesMedias(d, noms, medias) {
       .sort((a, b) => (Number(b.m.score) || 0) - (Number(a.m.score) || 0))
       .filter((x) => !vus.has(x.racine) && vus.add(x.racine))
       .slice(0, MEDIAS_PAR_PAYS)
-      .forEach((x) => { if (out.length < MEDIAS_MAX) out.push({ moteur: 'medias', url: x.racine + '?s=' + encodeURIComponent(mots.join(' ')) + '&feed=rss2', mots }); });
+      .forEach((x) => { if (out.length < MEDIAS_MAX) out.push({ moteur: 'medias', url: x.racine + '?s=' + encodeURIComponent(mots.join(' ')) + '&feed=rss2&orderby=date&order=desc', mots }); });
   });
   return out;
 }
-// Certains sites ignorent « ?s= » et rendent leur flux habituel : un article
-// n'est gardé que si chaque mot cherché figure dans son texte.
+// Certains sites ignorent « ?s= » et rendent leur flux habituel, et la recherche
+// d'un site lit tout le corps de l'article : un article n'est gardé que si
+// chaque mot cherché figure dans son titre, son chapô ou ses rubriques.
 function parserMedias(xml, mots) {
   const items = String(xml || '').match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
   const bons = items.filter((it) => {
-    const t = sansAccents(decoder(decoder(it)).replace(/<link>[\s\S]*?<\/link>|<guid[\s\S]*?<\/guid>/gi, ' ').replace(/<[^>]*>/g, ' '));
+    const tete = (it.match(/<(title|description|category)(\s[^>]*)?>[\s\S]*?<\/\1>/gi) || []).join(' ');
+    const t = sansAccents(decoder(decoder(tete)).replace(/<[^>]*>/g, ' '));
     return mots.every((m) => t.includes(m.length > 4 ? m.replace(/s$/, '') : m));
   });
   return parserRss(bons.join(''), 'medias');
@@ -231,7 +233,8 @@ function parserRss(xml, moteur) {
       nomSource: A.nettoyerTexte(balise(it, 'News:Source') || balise(it, 'source'), 80),
       moteur,
     };
-  }).filter((c) => c.url && c.titre.length >= 8);
+  // « ++++A compléter +++++ » : une note de rédaction restée dans le titre.
+  }).filter((c) => c.url && c.titre.length >= 8 && !/\+{3,}/.test(c.titre));
 }
 function parserReliefweb(texte) {
   let j;

@@ -50,7 +50,7 @@ test('recherche chez les médias : flux de recherche publié, filtré sur les mo
   assert.strictEqual(R.racineRecherche('https://x.info/rss.xml'), null);
   const medias = [{ cy: 'BF', score: 80, rss: 'https://a.bf/feed/' }, { cy: 'BF', score: 90, rss: 'https://b.bf/feed' }, { cy: 'ML', score: 90, rss: 'https://c.ml/feed/' }];
   const req = R.requetesMedias({ q: 'JNIM Burkina', pays: ['BF'] }, { BF: { fr: 'Burkina Faso', en: 'Burkina Faso' } }, medias);
-  assert.deepStrictEqual(req.map((r) => r.url), ['https://b.bf/?s=jnim&feed=rss2', 'https://a.bf/?s=jnim&feed=rss2']);
+  assert.deepStrictEqual(req.map((r) => r.url), ['https://b.bf/?s=jnim&feed=rss2&orderby=date&order=desc', 'https://a.bf/?s=jnim&feed=rss2&orderby=date&order=desc']);
   assert.deepStrictEqual(R.requetesMedias({ q: 'Burkina', pays: ['BF'] }, { BF: { fr: 'Burkina Faso' } }, medias), []);
   const item = (t) => '<item><title>' + t + '</title><link>https://a.bf/' + encodeURIComponent(t) + '</link><pubDate>Fri, 25 Dec 2026 10:00:00 GMT</pubDate></item>';
   const lus = R.parserMedias(item('Le JNIM attaque Djibo') + item('Foire de Bobo'), ['jnim']);

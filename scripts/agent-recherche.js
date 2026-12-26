@@ -202,6 +202,16 @@ async function principal() {
     const decouvertes = new Map();
     const ctx = { chercher, blanche, noms: page.reg.noms, analyser: page.analyser, existants, medias: page.reg.srcs };
 
+    // À la sonde, chaque média dit ce qu'il a rendu : c'est ce qui permet de
+    // savoir lesquels répondent à une recherche.
+    if (sonde) {
+      ctx.chercher = async (url) => {
+        const rep = await chercher(url);
+        if (url.includes('feed=rss2&orderby')) console.log('   · ' + new URL(url).hostname + ' : ' + (rep.ok ? (rep.texte.match(/<item[\s>]/gi) || []).length + ' article(s)' : String(rep.raison || 'échec').slice(0, 80)));
+        return rep;
+      };
+    }
+
     async function traiter(d, ecrire) {
       const r = await L.servirDemande(d, ctx);
       r.decouvertes.forEach((n, dom) => {
