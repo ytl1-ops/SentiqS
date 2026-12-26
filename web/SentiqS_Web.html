@@ -3595,6 +3595,11 @@ html.force-mobile .vp-bande{padding:10px 12px;}
 @media (max-width:760px){html:not(.force-web) .vp-entete{flex-wrap:wrap;position:static !important;padding:12px !important;}html:not(.force-web) .vp-entete .vp-niv{order:3;flex-basis:100%;text-align:left !important;}}
 html.force-mobile .vp-entete{flex-wrap:wrap;position:static !important;padding:12px !important;}
 html.force-mobile .vp-entete .vp-niv{order:3;flex-basis:100%;text-align:left !important;}
+.vp-fermer{background:none;border:0;cursor:pointer;font-size:var(--fs-xl);line-height:1;margin-left:8px;color:var(--lg);min-width:40px;min-height:40px;}
+/* Telephone : la croix reste dans l'ecran, quel que soit le nom du pays. */
+@media (max-width:760px){html:not(.force-web) .vp-entete{position:relative !important;padding-right:56px !important;}html:not(.force-web) .vp-entete .vp-fermer{position:absolute;top:8px;right:6px;margin:0;}}
+html.force-mobile .vp-entete{position:relative !important;padding-right:56px !important;}
+html.force-mobile .vp-entete .vp-fermer{position:absolute;top:8px;right:6px;margin:0;}
 
 /* ═══ BANDES D'OUTILS RÉTRACTABLES — 15/12/2026 (voir CLAUDE.md) ═══
    Un seul bouton en tête de chaque module replie les bandes de filtres,
@@ -29507,7 +29512,7 @@ async function ouvrirVuePays(cy) {
           <div style="font-size:var(--fs-micro);color:var(--t2);margin-top:2px;">Score ${score.total100}/100</div>
         </div>` : ''}
         <button onclick="toggleShareMenuAlerte(event,'${cy}')" style="padding:7px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;margin-left:8px;"><i class="ti ti-share-2"></i>${LANG==='en'?'Share':'Partager'}</button>
-        <span onclick="document.getElementById('vuePaysOverlay').remove()" style="cursor:pointer;font-size:var(--fs-xl);line-height:1;margin-left:8px;color:var(--lg);" role="button" tabindex="0">&times;</span>
+        <button type="button" class="vp-fermer" onclick="document.getElementById('vuePaysOverlay').remove()" aria-label="${LANG === 'en' ? 'Close' : 'Fermer'}">&times;</button>
       </div>
       ${score ? (() => { const ligne = pastilleCouvertureFaible(derniereActuTsPays(cy), dateDernierIncident(score.events)); return ligne ? `<div style="padding:8px 20px 0 20px;">${ligne}</div>` : ''; })() : ''}
       <div class="vp-bande">
