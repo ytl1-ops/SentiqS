@@ -31,7 +31,7 @@ on:
         required: false
         default: ''
   push:
-    branches: [claude/agent-recherche-rapide]
+    branches: [claude/agent-recherche-rapide, claude/recherche-54]
     paths:
       - 'scripts/agent-recherche.js'
       - 'scripts/lib/agent-recherche.js'
