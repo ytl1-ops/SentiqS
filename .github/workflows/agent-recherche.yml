@@ -83,7 +83,7 @@ jobs:
         env:
           AGENT_SONDE: '1'
           AGENT_SONDE_54: ${{ github.event_name == 'push' && '1' || '' }}
-          AGENT_SONDE_PAYS: ${{ github.ref_name == 'claude/recherche-er-sc' && 'ER,SC' || '' }}
+          AGENT_SONDE_PAYS: ${{ github.ref_name == 'claude/recherche-er-sc' && 'ER,SC,CV,EG,GH,UG,GQ,ZW' || '' }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: node scripts/agent-recherche.js
       - name: Passage de l'agent
