@@ -8,7 +8,7 @@ setTimeout(() => { console.log('ARRET délai'); process.exit(0); }, 150000);
   const b = await chromium.launch();
   for (const [nom, dossier] of [['essai', '/essai/web'], ['enligne', '/avant/web']]) {
     const WEB = process.cwd() + dossier;
-    const p = await b.newPage({ viewport: { width: 360, height: 720 }, isMobile: true, hasTouch: true });
+    const p = await b.newPage({ viewport: { width: 360, height: 720 }, hasTouch: true });
     await p.route('**/*', (r) => {
       const u = new URL(r.request().url());
       if (u.hostname !== 'app.local') return r.abort();
