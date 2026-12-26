@@ -43,7 +43,10 @@ setTimeout(() => { console.log('ARRET délai'); process.exit(0); }, 150000);
     }, srcsFlux);
     await p.waitForTimeout(2500);
     console.log(nom, await mesure('accueil'));
+    const barre = (t) => p.evaluate((t) => { const e = document.getElementById('tbCloche'); let h = e; while (h.parentElement && h.parentElement !== document.body) h = h.parentElement; const d = (x) => [...x.children].filter((c) => c.getBoundingClientRect().width).map((c) => c.tagName + '#' + c.id + '.' + String(c.className).slice(0, 30) + ' ' + Math.round(c.getBoundingClientRect().left) + '+' + Math.round(c.getBoundingClientRect().width)); return t + ' barre ' + h.id + '.' + h.className + ' : ' + d(e.parentElement).join(' | ') + ' // parent ' + e.parentElement.id + '.' + e.parentElement.className + ' : ' + d(e.parentElement.parentElement).join(' | '); }, t);
+    console.log(nom, await barre('avant'));
     await p.click('#v3Matinee > .v3-pays button >> nth=0'); await p.waitForTimeout(2500);
+    console.log(nom, await barre('apres'));
     const tout = () => p.evaluate(() => {
       const W = 360, o = document.getElementById('vuePaysOverlay');
       const hors = [...document.querySelectorAll('body *')].filter((e) => { const c = e.getBoundingClientRect(); return c.width && c.right > W + 1; });
