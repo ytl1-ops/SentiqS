@@ -22,6 +22,7 @@
 
 const crypto = require('crypto');
 const noyau = require('../../web/js/noyau.js');
+const { titreAilleurs } = require('../../web/js/assistant.js');
 const A = require('../../web/js/agent-recherche.js');
 
 // Domaines qui hébergent n'importe qui, ou qui ne sont que des relais : ils
@@ -251,7 +252,7 @@ function requetesMedias(d, noms, medias) {
         const url = urlRecherche(x.racine, terme);
         // « Sécurité » : le titre doit parler de sûreté, sinon un congrès qui
         // cite le mot passe pour un résultat.
-        if (!vus.has(url) && vus.add(url)) out.push({ moteur: 'medias', url, mots: enMots(terme), surete: !mots.length || SURETE_MOTS.test(mots.join(' ')) });
+        if (!vus.has(url) && vus.add(url)) out.push({ moteur: 'medias', url, mots: enMots(terme), surete: !mots.length || SURETE_MOTS.test(mots.join(' ')), exige: x.m.exige });
       });
     }
   }
@@ -278,8 +279,8 @@ function requetesElargies(d, noms, medias) {
   (d.pays || []).slice(0, 2).forEach((cy) => {
     const n = (noms && noms[cy]) || {};
     mediasDe(medias, cy, 8).forEach((m) => {
-      poser(m.rss, [], duFlux);
-      poser(m.rss + (m.rss.includes('?') ? '&' : '?') + 'paged=2', [], duFlux);
+      poser(m.rss, [], Object.assign({ exige: m.exige }, duFlux));
+      poser(m.rss + (m.rss.includes('?') ? '&' : '?') + 'paged=2', [], Object.assign({ exige: m.exige }, duFlux));
     });
     (VOISINS[cy] || []).concat('INT').forEach((v) => {
       mediasDe(medias, v, v === 'INT' ? 4 : 2).forEach((m) => {
@@ -311,7 +312,7 @@ function parserMedias(xml, mots) {
     // Racine courte : « kidnapping » doit trouver « kidnapped ».
     return mots.every((m) => t.includes(m.length > 6 ? m.slice(0, 6) : (m.length > 4 ? m.replace(/s$/, '') : m)));
   });
-  return parserRss(bons.join(''), 'medias');
+  return parserRss(bons.join(''), 'medias').filter((c) => !noyau.estCreole(c.titre));
 }
 
 // ── Lecture des réponses de moteurs ─────────────────────────────────────────
@@ -404,6 +405,8 @@ function coter(groupe, seuil) {
 // l'est seulement si son TITRE (le titre décide, comme dans classify) porte
 // un mot du domaine sûreté. Un fait non pertinent reste dans la réponse à la
 // question posée (statut « hors_theme »), mais n'est jamais proposé à la base.
+// Communiqués d'entreprise : « sécurité » y est un produit, pas un événement.
+const COMMUNIQUE_RE = /\b(revenue growth|chiffre d['’]affaires|quarterly results|financial results)\b/i;
 const PERTINENCE_SURETE_RE = new RegExp('\\b(' + [
   // forces et ordre public
   'armee', 'armees', 'army', 'military', 'militaires?', 'soldats?', 'soldiers?', 'troops?', 'navy', 'marine', 'gendarmes?', 'gendarmerie', 'police', 'policiers?', 'douane', 'customs', 'forca', 'forcas', 'policia', 'fuerzas', 'fama', 'fardc',
@@ -454,6 +457,7 @@ async function servirDemande(d, ctx) {
   // bornée à un pays et les médias hors du registre sont montrés à part,
   // « non vérifiés ». Rien de cela n'entre dans la base ni dans un niveau.
   const libre = !(d.pays || []).length;
+  const paysNommes = Object.keys(ctx.noms || {}).map((cy) => ({ cy, noms: [ctx.noms[cy].fr, ctx.noms[cy].en].filter(Boolean) }));
   const appeler = async (r) => {
     try { return await ctx.chercher(r.url); } catch (err) { return { ok: false, raison: String(err && err.message) }; }
   };
@@ -465,6 +469,7 @@ async function servirDemande(d, ctx) {
     } else {
       e.etat = 'ok';
       let items = r.moteur === 'reliefweb' ? parserReliefweb(rep.texte) : (r.moteur === 'medias' ? [].concat(...(r.choix || [r.mots]).map((m) => parserMedias(rep.texte, m))) : parserRss(rep.texte, r.moteur));
+      if (r.exige) items = items.filter((c) => new RegExp(r.exige, 'i').test(c.titre + ' ' + c.extrait));
       if (r.surete) items = items.filter((c) => pertinentSurete(c.titre));
       items = [...new Map(items.map((c) => [c.url, c])).values()];
       e.n += items.length;
@@ -513,6 +518,8 @@ async function servirDemande(d, ctx) {
       if (!libre && (an.cat === 'sport' || an.cat === 'culture')) { ecartes.hors_surete++; return; }
       const voulus = (d.pays || []);
       if (voulus.length && voulus.indexOf(an.cy) === -1) { ecartes.autre_pays++; return; }
+      if (voulus.length && COMMUNIQUE_RE.test(c.titre)) { ecartes.hors_surete++; return; }
+      if (voulus.length && titreAilleurs(c.titre, voulus, paysNommes)) { ecartes.autre_pays++; return; }
       retenus.push(Object.assign(c, { cy: an.cy, niveau: an.level, cat: an.cat, article: an.article }));
     });
   }

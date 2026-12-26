@@ -1122,7 +1122,25 @@ function reponseFaq(cle, d, lg, interp) {
   return B;
 }
 
-const API = { FAQ_ASSISTANT: FAQ, interpreterQuestion, composerReponse, regrouperFaits, correspondTheme, indexPays, exemplesAssistant: exemples, THEMES_ASSISTANT: THEMES, REGIONS_ASSISTANT: REGIONS, LIB_ASSISTANT: LIB };
+// Vrai si ce titre parle d'un autre pays ou d'ailleurs, sans nommer aucun des
+// pays demandés : un tel article n'est pas un résultat pour ces pays.
+const AILLEURS_RE = /\b(syria|syrie|ukraine|russia|russie|gaza|israel|iran|iraq|irak|afghanistan|pakistan|london|londres|britain|royaume uni|united kingdom|united states|etats unis|washington|china|chine|europe|venezuela|mexico|siria|ucrania|estados unidos|security council|conseil de securite|consejo de seguridad|conselho de seguranca)\b/;
+// La presse lusophone et hispanophone nomme les voisins dans sa langue.
+const PAYS_PT_ES = [
+  { cy: 'TD', noms: ['Chade'] }, { cy: 'CM', noms: ['Camarões', 'Camerún'] }, { cy: 'CD', noms: ['República Democrática do Congo', 'República Democrática del Congo'] },
+  { cy: 'ET', noms: ['Etiópia', 'Etiopía'] }, { cy: 'SD', noms: ['Sudão', 'Sudán'] }, { cy: 'LY', noms: ['Líbia', 'Libia'] }, { cy: 'MZ', noms: ['Moçambique'] }, { cy: 'ZA', noms: ['África do Sul', 'Sudáfrica'] },
+];
+function titreAilleurs(titre, cys, pays) {
+  const t = ' ' + norm(titre).replace(/[^a-z0-9]+/g, ' ') + ' ';
+  const l = trouverLieux(t);
+  if (l.lieux.some((x) => cys.indexOf(x.cy) !== -1) || trouverPays(titre, indexPays(pays), l.reste).some((cy) => cys.indexOf(cy) !== -1)) return false;
+  // Pour écarter, seuls les noms de pays et de lieux comptent : un « Malien
+  // interpellé » à Abidjan reste une nouvelle de Côte d'Ivoire.
+  const autre = pays.concat(PAYS_PT_ES).some((p) => cys.indexOf(p.cy) === -1 && p.noms.some((n) => n && motRe(n).test(l.reste)));
+  return autre || l.lieux.length > 0 || AILLEURS_RE.test(t) || /(^|[^A-Za-z])(US|U\.S\.|UK|EU)($|[^A-Za-z])/.test(String(titre));
+}
+
+const API = { titreAilleurs, FAQ_ASSISTANT: FAQ, interpreterQuestion, composerReponse, regrouperFaits, correspondTheme, indexPays, exemplesAssistant: exemples, THEMES_ASSISTANT: THEMES, REGIONS_ASSISTANT: REGIONS, LIB_ASSISTANT: LIB };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else global.SentiqAssistant = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
