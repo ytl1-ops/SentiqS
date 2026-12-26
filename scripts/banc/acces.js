@@ -22,7 +22,7 @@ const FAUX = `
     signOut: () => Promise.resolve({ error: null }) } };
   window.SentiqFirebase = { actif: () => true, charger: () => Promise.resolve(), client: () => client, clientEphemere: () => client, chargerMessagerie: () => Promise.resolve(null) };
 })();`;
-const SNAP = () => JSON.stringify({ ts: Date.now() - 60000, pays: 54, actus24h: 4364, paysAlerte: 32, scores: [], top: [] });
+const SNAP = () => JSON.stringify({ ts: Date.now() - 60000, pays: 54, actus24h: 4364, paysAlerte: 32, topPays: [{ cy: 'BF', name: 'Burkina Faso', flag: '', nivKey: 'rouge', nivLabel: 'ROUGE', nivCol: '#B9302B' }], topArts: [] });
 (async () => {
   const b = await chromium.launch();
   const journal = [];
@@ -109,6 +109,13 @@ const SNAP = () => JSON.stringify({ ts: Date.now() - 60000, pays: 54, actus24h: 
     await p.evaluate(() => { try { fermerPublicPanel(); } catch (_) {} });
     await agir('EN', () => t('.auth-box [data-lang="en"]'));
     await shot('en');
+    await p.evaluate(() => { document.getElementById('authOverlay').scrollTop = 0; });
+    dire(nom + ' · haut atteignable : ' + await p.evaluate(() => { const b = document.querySelector('.auth-box [data-lang="fr"]').getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight ? 'oui' : 'NON ' + Math.round(b.top); }));
+    for (const [lib, f] of [['bulletin', 'ouvrirBulletinPublic()'], ['méthodo', 'ouvrirMethodologiePublique()']]) {
+      await p.evaluate((f) => eval(f), f); await p.waitForTimeout(700);
+      dire(nom + ' · EN panneau ' + lib + ' : ' + await p.evaluate(() => document.getElementById('publicPanel').innerText.replace(/\n+/g, ' · ').slice(0, 1500)));
+      await p.evaluate(() => fermerPublicPanel());
+    }
     for (const [lib, f] of [['accueil', 'showLoginForm()'], ['inscription', 'showRegisterForm()'], ['oubli', 'showForgotPasswordForm()']]) {
       await p.evaluate((f) => eval(f), f); await p.waitForTimeout(400);
       dire(nom + ' · EN ' + lib + ' : ' + await p.evaluate(() => document.querySelector('.auth-box').innerText.replace(/\n+/g, ' · ').slice(0, 900)));

@@ -10,6 +10,7 @@ const CIBLES = 'button,a[href],[onclick],[role=button],[data-filtre],summary,sel
   const p = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const erreurs = [];
   p.on('pageerror', (e) => erreurs.push(e.message.slice(0, 160)));
+  p.on('console', (m) => { if (/^OUVRE/.test(m.text())) console.log(m.text().slice(0, 400)); });
   p.on('dialog', (d) => d.dismiss().catch(() => {}));
   await p.route('**/*', (r) => {
     const u = new URL(r.request().url());
@@ -47,11 +48,13 @@ const CIBLES = 'button,a[href],[onclick],[role=button],[data-filtre],summary,sel
     try { marquerDoublonsEntrePays(ALL); renderFeed(); updStats(); await SentiqV3.remplirMatinee(); await renderDashboard(); } catch (e) { return 'erreur ' + e.message; }
     return ALL.length;
   }, flux.filter(Boolean));
+  await p.evaluate(() => { for (const n of ['ouvrirAssistant', 'ouvrirAccesRapide']) { const f = window[n]; window[n] = function () { console.log('OUVRE ' + n + ' ' + (new Error().stack || '').split('\n').slice(2, 5).join(' <- ')); return f.apply(this, arguments); }; } });
   console.log('actus', await charger());
+  console.log('au départ', await p.evaluate(() => JSON.stringify({ assistant: !!document.querySelector('#assistant.on'), voiles: [...document.querySelectorAll('.ar-voile,.as-voile')].map((e) => e.parentElement.id + '.' + e.parentElement.className + ' ' + getComputedStyle(e.parentElement).display) })));
+  await p.screenshot({ path: OUT + '/depart.jpg', type: 'jpeg', quality: 50 });
   const bilan = { vues: {} };
   const ouvrir = async (v) => {
-    const asst = await p.evaluate(() => { const a = document.getElementById('assistant'); if (a && a.classList.contains('on')) { fermerAssistant(true); return true; } return false; });
-    if (asst) console.log('assistant ouvert avant', v);
+    await p.evaluate(() => { try { if (document.querySelector('#assistant.on')) fermerAssistant(true); if (document.querySelector('.ar-voile') && typeof fermerAccesRapide === 'function') fermerAccesRapide(true); } catch (_) {} });
     await p.evaluate((v) => {
       // ferme tout ce qu'un bouton précédent a ouvert
       document.querySelectorAll('.modal.on,.mo.on,.overlay.on,.on.drawer,#v3Crise,.share-menu,.env-menu,[role=dialog]').forEach((e) => { if (e.id === 'v3Crise') e.remove(); else { e.classList.remove('on', 'open'); e.style.display = 'none'; } });
