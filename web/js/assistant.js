@@ -101,6 +101,7 @@ const LIEUX = {
   CM: ['yaounde', 'douala', 'bamenda', 'buea', 'maroua', 'garoua', 'extreme-nord', 'extreme nord', 'far north', 'nord-ouest', 'sud-ouest', 'ambazonia', 'kousseri', 'mokolo', 'bafoussam'],
   TD: ['n\'djamena', 'ndjamena', 'abeche', 'tibesti', 'lac tchad', 'moundou', 'sarh', 'bol', 'faya'],
   MR: ['nouakchott', 'nouadhibou', 'zouerate', 'bassikounou', 'mbera'],
+  KM: ['moroni', 'anjouan', 'moheli'], MU: ['port-louis', 'port louis', 'rodrigues'], ST: ['sao tome'], SC: ['mahe', 'praslin'],
   CF: ['bangui', 'bambari', 'birao', 'bria', 'bouar', 'berberati', 'obo', 'ndele', 'kaga-bandoro'],
   CD: ['kinshasa', 'goma', 'bukavu', 'bunia', 'butembo', 'uvira', 'kivu', 'nord-kivu', 'sud-kivu', 'north kivu', 'south kivu', 'ituri', 'kasai', 'lubumbashi', 'kisangani', 'kolwezi', 'masisi', 'rutshuru', 'walikale', 'djugu', 'fizi'],
   CG: ['brazzaville', 'pointe-noire', 'pointe noire', 'pool'],

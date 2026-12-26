@@ -151,36 +151,46 @@ const THEATRES = [
   [/\b(jnim|gsim)\b/, ['ML', 'BF', 'NE']], [/\b(boko haram|iswap)\b/, ['NG', 'NE', 'CM', 'TD']], [/\b(eigs|issp|etat islamique|islamic state)\b/, ['NE', 'ML', 'BF']],
   [/(shabaab|shebab|chebab)/, ['SO', 'KE']], [/\b(m23|afc)\b/, ['CD', 'RW']], [/\badf\b/, ['CD', 'UG']],
 ];
-// Voisins dont la presse parle d'un pays : second rideau quand ses médias ne
-// rendent rien (ceux de Côte d'Ivoire refusent en partie la recherche).
-const VOISINS = {
-  CI: ['BF', 'GH', 'ML', 'GN'], NE: ['BF', 'ML', 'NG', 'BJ'], BF: ['ML', 'NE', 'CI'], ML: ['BF', 'NE', 'SN'], SN: ['ML', 'GM', 'MR'],
-  BJ: ['TG', 'NG', 'NE'], TG: ['BJ', 'GH', 'BF'], GN: ['SN', 'ML', 'CI'], TD: ['CM', 'NE', 'NG'], CM: ['NG', 'TD', 'CF'],
-};
-// D'autres mots pour la même chose, en français et en anglais (chaque média est
-// interrogé dans sa langue).
+// Voisins dont la presse parle d'un pays, pour les 54 (26/12/2026, YORO) :
+// second rideau quand les médias du pays ne rendent rien.
+const VOISINS = Object.fromEntries(('DZ:MA,TN,ML,NE AO:CD,NA,ZM,MZ BJ:TG,NG,NE BW:ZA,ZW,NA BF:ML,NE,CI BI:RW,CD,TZ CV:SN,GW CM:NG,TD,CF,GA '
+  + 'CF:CM,TD,CD TD:CM,NE,NG KM:MG,TZ,MU CG:CD,GA,CM CD:CG,RW,UG CI:BF,GH,ML,GN DJ:ET,SO EG:LY,SD GQ:CM,GA ER:ET,SD,DJ SZ:ZA,MZ '
+  + 'ET:KE,SO,DJ,SD GA:CM,CG,GQ GM:SN GH:CI,TG,BF GN:SN,ML,CI GW:SN,GN KE:UG,TZ,ET,SO LS:ZA LR:SL,CI,GN LY:TN,EG,DZ MG:MU,KM '
+  + 'MW:MZ,ZM,TZ ML:BF,NE,SN MR:SN,ML,MA MU:MG MA:DZ,MR MZ:ZA,MW,TZ NA:ZA,BW,AO NE:BF,ML,NG,BJ NG:BJ,NE,CM,GH RW:CD,UG,BI ST:GA,AO '
+  + 'SN:ML,GM,MR SC:MU,MG,KE,TZ SL:GN,LR SO:KE,ET,DJ ZA:ZW,MZ,BW SS:SD,UG,KE SD:EG,SS,TD TZ:KE,UG,RW,MZ TG:BJ,GH,BF TN:DZ,LY '
+  + 'UG:KE,RW,TZ,SS ZM:ZW,MW,TZ ZW:ZA,ZM,MZ').split(' ').map((x) => [x.slice(0, 2), x.slice(3).split(',')]));
+// D'autres mots pour la même chose, en français, anglais et portugais (chaque
+// média est interrogé dans sa langue).
+const SURETE_MOTS = /^(securite|securitaire|security|surete|seguranca)$/;
 const VARIANTES = [
-  [/^(securite|security|surete)$/, ['sécurité', 'attaque'], ['security', 'attack']],
-  [/^(attaques?|attacks?|violences?)$/, ['attaque', 'hommes armés'], ['attack', 'gunmen']],
-  [/^(enlevements?|kidnap\w*|otages?)$/, ['enlèvement', 'otage'], ['kidnap', 'abducted']],
-  [/^(inondations?|floods?|crues?)$/, ['inondation', 'crue'], ['flood']],
-  [/^(greves?|strikes?)$/, ['grève'], ['strike']],
-  [/^(manifestations?|protests?)$/, ['manifestation', 'marche'], ['protest']],
-  [/^(accidents?|collisions?)$/, ['accident', 'collision'], ['accident', 'crash']],
-  [/^(jnim|gsim)$/, ['JNIM', 'GSIM'], ['JNIM']],
-  [/^(boko haram|iswap)$/, ['Boko Haram', 'ISWAP'], ['Boko Haram', 'ISWAP']],
+  [SURETE_MOTS, ['sécurité', 'attaque'], ['security', 'attack'], ['segurança', 'ataque']],
+  [/^(attaques?|attacks?|violences?)$/, ['attaque', 'hommes armés'], ['attack', 'gunmen'], ['ataque', 'violência']],
+  [/^(enlevements?|kidnap\w*|otages?)$/, ['enlèvement', 'otage'], ['kidnap', 'abducted'], ['sequestro', 'rapto']],
+  [/^(inondations?|floods?|crues?)$/, ['inondation', 'crue'], ['flood'], ['inundações', 'cheias']],
+  [/^(greves?|strikes?)$/, ['grève'], ['strike'], ['greve']],
+  [/^(manifestations?|protests?)$/, ['manifestation', 'marche'], ['protest'], ['protesto', 'manifestação']],
+  [/^(accidents?|collisions?)$/, ['accident', 'collision'], ['accident', 'crash'], ['acidente']],
+  [/^(jnim|gsim)$/, ['JNIM', 'GSIM'], ['JNIM'], ['JNIM']],
+  [/^(boko haram|iswap)$/, ['Boko Haram', 'ISWAP'], ['Boko Haram', 'ISWAP'], ['Boko Haram']],
 ];
+const COLONNE = { fr: 1, en: 2, pt: 3 };
 // Pour un groupe armé que la presse ne nomme pas : « des terroristes ».
-const MOTS_ELARGIS = { fr: ['terroristes', 'attaque'], en: ['terrorists', 'attack'] };
-const PAR_DEFAUT = { fr: ['sécurité', 'attaque'], en: ['security', 'attack'] };
+const MOTS_ELARGIS = { fr: ['terroristes', 'attaque'], en: ['terrorists', 'attack'], pt: ['terroristas', 'ataque'] };
+const PAR_DEFAUT = { fr: ['sécurité', 'attaque'], en: ['security', 'attack'], pt: ['segurança', 'ataque'] };
+// Flux en arabe : une recherche en français ou en anglais n'y trouve rien, et
+// un titre non traduit ne s'afficherait pas.
+const FLUX_ARABES = /(\/\/(www\.)?hespress\.com|shorouknews\.com|ar\.libyaobserver|eanlibya\.com)/i;
+const PAYS_LUSOPHONES = new Set(['AO', 'CV', 'GW', 'MZ', 'ST']);
 function theatreDe(q) {
   const t = sansAccents(q);
   const x = THEATRES.find(([re]) => re.test(t));
   return x ? x[1] : null;
 }
 function langueMedia(m) {
-  if (m.cy !== 'INT') return PAYS_FRANCOPHONES.has(m.cy) ? 'fr' : 'en';
-  return /\/\/(fr\.|www\.rfi|www\.jeuneafrique)/.test(String(m.rss)) ? 'fr' : 'en';
+  if (m.cy === 'INT') return /\/\/(fr\.|www\.rfi|www\.jeuneafrique)/.test(String(m.rss)) ? 'fr' : 'en';
+  if (PAYS_LUSOPHONES.has(m.cy)) return 'pt';
+  // Le Rwanda et les Seychelles publient surtout en anglais.
+  return PAYS_FRANCOPHONES.has(m.cy) && m.cy !== 'RW' && m.cy !== 'SC' ? 'fr' : 'en';
 }
 const sansAccents = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function racineRecherche(rss) {
@@ -208,7 +218,7 @@ function motsMedias(d, noms) {
 // site. AllAfrica n'est pas interrogé (usage commercial non tranché).
 function mediasDe(medias, cy, n) {
   const vus = new Set();
-  return (medias || []).filter((m) => m.cy === cy && m.rss && !/allafrica\.com/i.test(m.rss))
+  return (medias || []).filter((m) => m.cy === cy && m.rss && !/allafrica\.com/i.test(m.rss) && !FLUX_ARABES.test(m.rss))
     .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
     .filter((m) => { let h = ''; try { h = new URL(m.rss).hostname; } catch (_) { return false; } return !vus.has(h) && vus.add(h); })
     .slice(0, n);
@@ -226,7 +236,7 @@ function requetesMedias(d, noms, medias) {
   const variantes = VARIANTES.find(([re]) => re.test(mots.join(' ')));
   const termesDe = (lg) => {
     if (!mots.length) return (d.pays || []).length ? PAR_DEFAUT[lg] : [];
-    return variantes ? variantes[lg === 'fr' ? 1 : 2] : [mots.join(' ')];
+    return variantes ? variantes[COLONNE[lg]] : [mots.join(' ')];
   };
   const listes = paysCherches(d).map((cy) => mediasDe(medias, cy, MEDIAS_PAR_PAYS).map((m) => ({ m, racine: racineRecherche(m.rss) })).filter((x) => x.racine));
   const out = [];
@@ -241,7 +251,7 @@ function requetesMedias(d, noms, medias) {
         const url = urlRecherche(x.racine, terme);
         // « Sécurité » : le titre doit parler de sûreté, sinon un congrès qui
         // cite le mot passe pour un résultat.
-        if (!vus.has(url) && vus.add(url)) out.push({ moteur: 'medias', url, mots: enMots(terme), surete: !mots.length || /^(securite|security|surete)$/.test(mots.join(' ')) });
+        if (!vus.has(url) && vus.add(url)) out.push({ moteur: 'medias', url, mots: enMots(terme), surete: !mots.length || SURETE_MOTS.test(mots.join(' ')) });
       });
     }
   }
@@ -258,11 +268,11 @@ function requetesElargies(d, noms, medias) {
   const poser = (url, m, o) => { if (out.length < 24 && !vus.has(url) && vus.add(url)) out.push(Object.assign({ moteur: 'medias', url, mots: m }, o)); };
   // Dans un flux, on garde ce qui nomme le sujet (ou une de ses formulations) ;
   // pour une question de sûreté sans autre mot, ce que le titre dit de sûreté.
-  const surete = !mots.length || /^(securite|security|surete)$/.test(mots.join(' '));
+  const surete = !mots.length || SURETE_MOTS.test(mots.join(' '));
   const variantes = VARIANTES.find(([re]) => re.test(mots.join(' ')));
-  const formes = (variantes ? variantes[1].concat(variantes[2]) : [mots.join(' ')])
+  const formes = (variantes ? variantes[1].concat(variantes[2], variantes[3]) : [mots.join(' ')])
     // Groupe armé : la presse locale écrit souvent « des terroristes ».
-    .concat(theatreDe(d.q) ? MOTS_ELARGIS.fr.concat(MOTS_ELARGIS.en) : []);
+    .concat(theatreDe(d.q) ? MOTS_ELARGIS.fr.concat(MOTS_ELARGIS.en, MOTS_ELARGIS.pt) : []);
   const duFlux = surete ? { surete: true, choix: [[]] } : { choix: formes.map(enMots) };
   const groupe = theatreDe(d.q);
   (d.pays || []).slice(0, 2).forEach((cy) => {
@@ -404,7 +414,7 @@ const PERTINENCE_SURETE_RE = new RegExp('\\b(' + [
   // criminalité, sinistres, santé publique
   'trafi(c|quants?|cking|ckers?)', 'drogue', 'drugs?', 'cocaine', 'piraterie', 'piracy', 'pirates?', 'braquages?', 'robbery', 'crimes?', 'criminal\\w*', 'incendies?', 'fires?', 'inondations?', 'floods?', 'naufrage', 'shipwreck', 'epidemie', 'outbreak', 'cholera', 'ebola', 'mpox',
   // sûreté au sens propre
-  'securite', 'security', 'seguranca', 'seguridad', 'surete', 'evacuat\\w*', 'alerte', 'alert',
+  'securite', 'security', 'seguranca', 'seguridad', 'mortes?', 'acidentes?', 'assaltos?', 'tiroteio', 'militares', 'inundac\\w*', 'incendios?', 'greves?', 'protestos?', 'surete', 'evacuat\\w*', 'alerte', 'alert',
 ].join('|') + ')\\b');
 function pertinentSurete(titre, niveau) {
   if (niveau && niveau !== 'normal' && niveau !== 'ok') return true;
