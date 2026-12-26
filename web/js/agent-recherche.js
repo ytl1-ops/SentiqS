@@ -68,6 +68,7 @@
   // le 22/11/2026). Un moteur qui interdit l'accès n'est pas contourné : le
   // contourner par un relais est un arbitrage du propriétaire, pas du code.
   var MOTEURS = [
+    { id: 'medias', nom: 'Recherche des médias suivis', etat: 'actif', note: 'flux de recherche publiés par les médias du registre, robots.txt suivi' },
     { id: 'gdelt', nom: 'GDELT (données ouvertes)', etat: 'actif', note: 'usage commercial permis, avec citation' },
     { id: 'bing', nom: 'Bing Actualités', etat: 'refuse', note: 'flux réservés à un usage personnel (retiré le 18/12/2026)' },
     { id: 'reliefweb', nom: 'ReliefWeb (OCHA)', etat: 'actif', note: 'API publique de l’ONU' },
@@ -77,7 +78,7 @@
   ];
 
   var COTATIONS = ['confirme', 'probable', 'non_confirme'];
-  var STATUTS = ['insere', 'deja', 'quarantaine', 'hors_theme', 'libre'];
+  var STATUTS = ['insere', 'deja', 'quarantaine', 'hors_theme', 'libre', 'ancien'];
 
   function jourDe(ms) { return Math.floor(Number(ms) / JOUR_MS); }
   function idDemande(uid, jour, n) { return String(uid) + '_' + String(jour) + '_' + String(n); }
@@ -248,19 +249,20 @@
       var t = h && nettoyerTexte(h.titre, TITRE_MAX);
       return u && t && t.length >= 8 ? { titre: t, extrait: nettoyerTexte(h.extrait, EXTRAIT_MAX), url: u, domaine: domaineRacine(new URL(u).hostname), publieMs: Number(h.publieMs) || null } : null;
     }).filter(Boolean);
-    return { q: nettoyerTexte(r.q, Q_MAX), faits: faits, horsRegistre: horsRegistre, moteurs: moteurs, ecartes: ecartes, le: typeof r.le === 'string' ? r.le.slice(0, 30) : null };
+    var el = r.elargi && typeof r.elargi === 'object' ? { jours: [30, 90].indexOf(r.elargi.jours) !== -1 ? r.elargi.jours : 0, mots: r.elargi.mots === true, demandes: Math.max(1, Math.min(JOURS_MAX, Number(r.elargi.demandes) || JOURS_DEFAUT)) } : null;
+    return { elargi: el, q: nettoyerTexte(r.q, Q_MAX), faits: faits, horsRegistre: horsRegistre, moteurs: moteurs, ecartes: ecartes, le: typeof r.le === 'string' ? r.le.slice(0, 30) : null };
   }
 
   var LIB = {
     fr: {
       cot: { confirme: 'Confirmé', probable: 'Probable', non_confirme: 'Non confirmé' },
-      statut: { insere: 'Ajouté à la base', deja: 'Déjà dans la base', quarantaine: 'En attente de validation par l’analyste', hors_theme: 'Hors sûreté : non proposé à la base', libre: 'Recherche libre : non proposé à la base' },
+      statut: { insere: 'Ajouté à la base', deja: 'Déjà dans la base', quarantaine: 'En attente de validation par l’analyste', hors_theme: 'Hors sûreté : non proposé à la base', libre: 'Recherche libre : non proposé à la base', ancien: 'Plus ancien : non proposé à la base' },
       etat: { ok: 'interrogé', robots: 'refusé par son robots.txt', erreur: 'injoignable', quota: 'quota atteint', ignore: 'non interrogé' },
       ecarte: { hors_liste: 'média hors du registre', hors_periode: 'hors de la période', sans_date: 'sans date', autre_pays: 'autre pays', hors_surete: 'hors sûreté', doublon: 'déjà vu' },
     },
     en: {
       cot: { confirme: 'Confirmed', probable: 'Probable', non_confirme: 'Unconfirmed' },
-      statut: { insere: 'Added to the database', deja: 'Already in the database', quarantaine: 'Awaiting analyst validation', hors_theme: 'Not security-related: not proposed to the database', libre: 'Free search: not proposed to the database' },
+      statut: { insere: 'Added to the database', deja: 'Already in the database', quarantaine: 'Awaiting analyst validation', hors_theme: 'Not security-related: not proposed to the database', libre: 'Free search: not proposed to the database', ancien: 'Older: not proposed to the database' },
       etat: { ok: 'queried', robots: 'refused by its robots.txt', erreur: 'unreachable', quota: 'quota reached', ignore: 'not queried' },
       ecarte: { hors_liste: 'outlet not in the registry', hors_periode: 'outside the period', sans_date: 'undated', autre_pays: 'another country', hors_surete: 'not security-related', doublon: 'already seen' },
     },

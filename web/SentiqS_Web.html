@@ -17742,14 +17742,16 @@ async function donneesAssistant(interp) {
   // Une question précise (lieu, groupe armé, mot-clé) ou une période plus
   // longue que la fenêtre lit le cumul publié : Louis peut alors remonter à
   // 30 jours plutôt que de répondre « rien » sur 36 h.
-  const precise = (interp.motsCles && interp.motsCles.length) || (interp.lieux && interp.lieux.length) || (detail && per.parDefaut && scope.length <= 2);
+  const precise = (interp.motsCles && interp.motsCles.length) || (interp.sujets && interp.sujets.length) || (interp.lieux && interp.lieux.length) || (detail && per.parDefaut && scope.length <= 2);
   const depuisCumul = Math.min(per.depuis || maintenant, precise ? maintenant - 30 * 86400000 : maintenant);
   if (!sansFaits && interp.intention !== 'agenda' && depuisCumul < maintenant - FENETRE_ACTUALITE_MS) {
     const mois = [];
     for (let d = new Date(depuisCumul); d.getTime() <= maintenant; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
       mois.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
     }
-    const filtres = [...(interp.motsCles || []), ...(interp.lieux || []).map(l => l.nom)].map(m => _asNormTxt(m).replace(/s$/, ''));
+    // Un sujet se cherche par ses synonymes (Louis les applique) : pas de
+    // pré-filtre littéral, qui écarterait « GSIM » pour « JNIM ».
+    const filtres = (interp.sujets || []).length ? [] : [...(interp.motsCles || []), ...(interp.lieux || []).map(l => l.nom)].map(m => _asNormTxt(m).replace(/s$/, ''));
     const lots = await Promise.all([...new Set(mois)].slice(-3).map(m => _asFaitsCumul(m, scope, depuisCumul, filtres)));
     lots.forEach(l => l.forEach(ajouter));
   }
@@ -17788,7 +17790,10 @@ function _asRendreBloc(b) {
       '<li>' + (i.cy ? '<button type="button" class="as-lien" onclick="_asAllerPays(\'' + i.cy + '\')">' + _asEsc(i.texte) + '</button>' : _asEsc(i.texte)) + '</li>').join('') + '</ul>';
   }
   if (b.t === 'faits') {
-    return (b.titre ? '<h4>' + _asEsc(b.titre) + '</h4>' : '') + '<ul class="as-faits">' + b.faits.map(f => {
+    // Une seule langue à l'écran : une actu pas encore traduite est masquée,
+    // et revient quand sa traduction arrive (rafraichirAssistant).
+    const vus = b.faits.filter(f => (LANG === 'fr' && f.titreFr) || actuLisible({ title: f.titre }));
+    return (b.titre ? '<h4>' + _asEsc(b.titre) + '</h4>' : '') + _asMasquees(b.faits.length - vus.length) + '<ul class="as-faits">' + vus.map(f => {
       const titre = L(f.titreFr && LANG === 'fr' ? f.titreFr : f.titre);
       const enApp = f.id && typeof ALL !== 'undefined' && ALL.some(x => x.id === f.id);
       const t = f.url ? '<a href="' + _asEsc(safeUrl(f.url, f.titre)) + '" target="_blank" rel="noopener">' + _asEsc(titre) + '</a>' : _asEsc(titre);
@@ -17856,6 +17861,11 @@ async function poserQuestionAssistant(q) {
   }
   entree.attente = false;
   _asRendreTout();
+  // Rien dans la base : la recherche web part d'elle-même (26/12/2026, YORO).
+  if (entree.r.rien && typeof SentiqAgent !== 'undefined' && !(typeof estHorsLigne === 'function' && estHorsLigne())) {
+    entree.auto = true;
+    chercherSurLeWeb(_asFil.indexOf(entree));
+  }
 }
 // Changement de langue : les réponses déjà données sont recomposées dans la
 // nouvelle langue, à partir des mêmes données (rien n'est relu ni traduit à
@@ -18167,33 +18177,45 @@ function _agentRendreWeb(e, i) {
   if (!w.etat) {
     return '<div class="as-web"><button type="button" class="' + (vide ? 'fort' : '') + '" data-ag-web="' + i + '"><i class="ti ti-world-search" aria-hidden="true"></i> '
       + (en ? 'Ask Veille active to search the web' : 'Demander à Veille active de chercher sur le web') + '</button><span class="as-note">'
-      + (en ? 'Any question, any subject. Outlets of the registry first, other outlets shown apart as unverified. A question already asked in the last 90 minutes is answered instantly; a new one within about 40 minutes.' : 'Toute question, tout sujet. Médias du registre d’abord, autres médias montrés à part comme non vérifiés. Une question déjà posée depuis 90 minutes reçoit sa réponse tout de suite ; une question neuve, sous 40 minutes environ.') + '</span></div>';
+      + (en ? 'Any question, any subject. Outlets of the registry first, other outlets shown apart as unverified. A question already asked in the last 90 minutes is answered instantly; a new one usually within 10 minutes.' : 'Toute question, tout sujet. Médias du registre d’abord, autres médias montrés à part comme non vérifiés. Une question déjà posée depuis 90 minutes reçoit sa réponse tout de suite ; une question neuve, en général sous 10 minutes.') + '</span></div>';
   }
   const MSG = {
     envoi: en ? 'Sending the request…' : 'Envoi de la demande…',
-    attente: en ? 'Veille active is searching… It goes through the news engines at its next pass (about every 30 minutes); the answer will appear here, even if you close this window.' : 'Veille active cherche… Elle interroge les moteurs d’actualité à son prochain passage (toutes les 30 minutes environ) ; sa réponse apparaîtra ici, même si vous fermez cette fenêtre.',
+    attente: en ? 'Veille active is searching… It queries the news outlets at its next pass (about every 5 minutes); the answer will appear here, even if you close this window.' : 'Veille active cherche… Elle interroge les médias à son prochain passage (toutes les 5 minutes environ) ; sa réponse apparaîtra ici, même si vous fermez cette fenêtre.',
     quota: en ? 'Safety limit reached (100 new web searches today on this account). Questions already asked in the last 90 minutes are still answered instantly. Try again tomorrow.' : 'Garde-fou atteint (100 recherches web neuves aujourd’hui sur ce compte). Les questions déjà posées depuis 90 minutes restent servies instantanément. Réessayez demain.',
     refus: en ? 'The request was refused: daily limit reached, or your account does not have access.' : 'Demande refusée : limite du jour atteinte, ou compte sans accès.',
     reseau: en ? 'The request could not be sent. Try again in a moment.' : 'La demande n’a pas pu être envoyée. Réessayez dans un moment.',
     question: en ? 'The question is too short to be searched.' : 'La question est trop courte pour être cherchée.',
     session: en ? 'Sign in to search the web.' : 'Connectez-vous pour chercher sur le web.',
   };
-  if (w.etat === 'attente' || w.etat === 'envoi') return '<div class="as-web"><p class="as-note louis-cherche" role="status"><span class="louis-points" aria-hidden="true"><i></i><i></i><i></i></span> ' + _asEsc(MSG[w.etat]) + '</p></div>';
+  const auto = e.auto ? '<p class="as-note">' + _asEsc(en ? 'Not in the database: the search was extended to the web.' : 'Rien dans la base : la recherche a été étendue au web.') + '</p>' : '';
+  if (w.etat === 'attente' || w.etat === 'envoi') return auto + '<div class="as-web"><p class="as-note louis-cherche" role="status"><span class="louis-points" aria-hidden="true"><i></i><i></i><i></i></span> ' + _asEsc(MSG[w.etat]) + '</p></div>';
   if (w.etat !== 'pret') return '<div class="as-web"><p class="as-note">' + _asEsc(MSG[w.etat] || '') + '</p></div>';
-  return _agentRendreResultat(w.resultat);
+  return auto + _agentRendreResultat(w.resultat);
+}
+function _asMasquees(n) {
+  if (!n) return '';
+  return '<p class="as-note">' + _asEsc(LANG === 'en' ? n + ' item(s) hidden until translated.' : n + ' actu(s) masquée(s) tant qu’elles ne sont pas traduites.') + '</p>';
 }
 function _agentRendreResultat(r) {
   const en = LANG === 'en';
   const LIB = SentiqAgent.LIB[en ? 'en' : 'fr'];
+  const faits = r.faits.filter(f => actuLisible({ title: f.titre }));
+  const hors = (r.horsRegistre || []).filter(x => actuLisible({ title: x.titre }));
+  const masquees = r.faits.length + (r.horsRegistre || []).length - faits.length - hors.length;
   let h = '<h4>' + (en ? 'Veille active on the web' : 'Veille active sur le web') + '</h4>';
+  const el = r.elargi;
+  if (el && el.jours) h += '<p class="as-note">' + _asEsc(en ? 'Nothing over the last ' + el.demandes + ' days: showing the last ' + el.jours + ' days.' : 'Rien sur les ' + el.demandes + ' derniers jours : voici les ' + el.jours + ' derniers jours.') + '</p>';
+  if (el && el.mots) h += '<p class="as-note">' + _asEsc(en ? 'No outlet names it: showing attacks in the area.' : 'Aucun média ne le nomme : voici les attaques de la zone.') + '</p>';
   if (!r.faits.length && !(r.horsRegistre || []).length) {
-    h += '<p>' + (en ? 'Not found: no outlet of the registry reported this on the engines queried, for this period.' : 'Introuvable : aucun média du registre n’en a parlé sur les moteurs interrogés, pour cette période.') + '</p>';
+    h += '<p>' + (en ? 'Not found: no outlet queried reported this, even over 90 days.' : 'Introuvable : aucun média interrogé n’en a parlé, même sur 90 jours.') + '</p>';
   } else {
-    h += '<ul class="as-faits">' + r.faits.map(f => {
+    h += _asMasquees(masquees) + '<ul class="as-faits">' + faits.map(f => {
       const l0 = f.liens[0];
       const autres = f.liens.slice(1).map(l => '<a href="' + _asEsc(l.url) + '" target="_blank" rel="noopener">' + _asEsc(l.source || l.domaine) + '</a>').join(', ');
-      return '<li class="as-fait ' + _asEsc(f.niveau) + '"><div class="as-fait-t"><a href="' + _asEsc(l0.url) + '" target="_blank" rel="noopener">' + _asEsc(f.titre) + '</a></div>'
-        + (f.extrait ? '<p class="as-note">« ' + _asEsc(f.extrait) + ' »</p>' : '')
+      const extrait = f.extrait ? L(f.extrait, true) : '';
+      return '<li class="as-fait ' + _asEsc(f.niveau) + '"><div class="as-fait-t"><a href="' + _asEsc(l0.url) + '" target="_blank" rel="noopener">' + _asEsc(L(f.titre)) + '</a></div>'
+        + (extrait ? '<p class="as-note">« ' + _asEsc(extrait) + ' »</p>' : '')
         + '<div class="as-meta"><span class="as-cot ' + _asEsc(f.cotation) + '">' + _asEsc(LIB.cot[f.cotation] || '') + '</span>'
         + '<span class="as-statut">' + _asEsc(LIB.statut[f.statut] || '') + '</span>'
         + '<span>' + _asEsc(l0.source || l0.domaine) + '</span>'
@@ -18202,11 +18224,11 @@ function _agentRendreResultat(r) {
         + (autres ? '<span>' + (en ? 'Also: ' : 'Aussi : ') + autres + '</span>' : '') + '</div></li>';
     }).join('') + '</ul>';
   }
-  if ((r.horsRegistre || []).length) {
+  if (hors.length) {
     h += '<h4>' + (en ? 'Other outlets — unverified' : 'Autres médias — non vérifiés') + '</h4><p class="as-note">'
       + (en ? 'Not in the registry of SentiqS: no reliability rating, no cross-check, never added to the database nor to an alert level.' : 'Hors du registre de SentiqS : aucune note de fiabilité, aucun recoupement, jamais ajoutés à la base ni à un niveau d’alerte.') + '</p><ul class="as-faits">'
-      + r.horsRegistre.map(x => '<li class="as-fait"><div class="as-fait-t"><a href="' + _asEsc(x.url) + '" target="_blank" rel="noopener noreferrer">' + _asEsc(x.titre) + '</a></div>'
-        + (x.extrait ? '<p class="as-note">« ' + _asEsc(x.extrait) + ' »</p>' : '')
+      + hors.map(x => '<li class="as-fait"><div class="as-fait-t"><a href="' + _asEsc(x.url) + '" target="_blank" rel="noopener noreferrer">' + _asEsc(L(x.titre)) + '</a></div>'
+        + (x.extrait && L(x.extrait, true) ? '<p class="as-note">« ' + _asEsc(L(x.extrait, true)) + ' »</p>' : '')
         + '<div class="as-meta"><span class="as-cot non_confirme">' + (en ? 'Unverified' : 'Non vérifié') + '</span><span>' + _asEsc(x.domaine) + '</span>'
         + (x.publieMs ? '<span>' + _asEsc(_asDate(x.publieMs)) + '</span>' : '') + '</div></li>').join('') + '</ul>';
   }
