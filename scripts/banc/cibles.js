@@ -47,6 +47,9 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 
   }
   console.log('à venir', await p.evaluate(() => { const l = [...document.querySelectorAll('#v3Matinee .v3-venir .v3-rdv')].filter((e) => !e.closest('#v3Liste')); return l.length + ' lignes, ' + l.filter((e) => e.tagName === 'A').length + ' avec article'; }));
   await toucher('tuile pays', '#v3Matinee > .v3-pays button >> nth=0', async () => 'vue ' + await vue() + ', fiche ' + await p.evaluate(() => /Burkina/.test(document.querySelector('.view.on').innerText.slice(0, 3000))));
+  await p.evaluate(() => switchView('dashboard', document.querySelector('.ntab[data-view="dashboard"]')));
+  await toucher('fermer la fiche pays', '#vuePaysOverlay [aria-label*="ermer"], #vuePaysOverlay .vp-fermer >> nth=0', () => p.evaluate(() => { const o = document.getElementById('vuePaysOverlay'); return !o || getComputedStyle(o).display === 'none' || !o.classList.contains('on') ? 'fiche fermée' : 'fiche ouverte'; }));
+  await p.evaluate(() => { try { fermerVuePays(); } catch (_) {} });
   await accueil();
   await toucher('envoyer à mon équipe', '.v3-actions .v3-principal', () => p.evaluate(() => /WhatsApp/.test(document.body.innerText) ? 'menu ouvert' : 'RIEN'));
   await p.keyboard.press('Escape'); await accueil();
