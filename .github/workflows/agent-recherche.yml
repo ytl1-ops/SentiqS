@@ -31,7 +31,7 @@ on:
         required: false
         default: ''
   push:
-    branches: [claude/agent-recherche-rapide]
+    branches: [claude/agent-recherche-rapide, claude/recherche-54]
     paths:
       - 'scripts/agent-recherche.js'
       - 'scripts/lib/agent-recherche.js'
@@ -82,6 +82,7 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'push'
         env:
           AGENT_SONDE: '1'
+          AGENT_SONDE_54: ${{ github.event_name == 'push' && '1' || '' }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: node scripts/agent-recherche.js
       - name: Passage de l'agent

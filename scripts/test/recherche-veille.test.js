@@ -92,3 +92,9 @@ test('la réponse de la base dit quand elle n’a rien, pour lancer le web', () 
   assert.strictEqual(vide('Attaques au Mali', 'ML', [fait('d', 'Mali : des hommes armés attaquent un village', 'ML')]), false);
   assert.ok(!vide('Bonjour', 'ML', []));
 });
+
+test('« Guinée-Bissau » est un seul pays', () => {
+  const c = { maintenant: T, pays: [{ cy: 'GN', noms: ['Guinée', 'Guinea'] }, { cy: 'GW', noms: ['Guinée-Bissau', 'Guinea-Bissau'] }] };
+  assert.deepStrictEqual(A.interpreterQuestion('Situation en Guinée-Bissau', c).pays, ['GW']);
+  assert.deepStrictEqual(A.interpreterQuestion('Que se passe-t-il à Bissau ?', c).pays, ['GW']);
+});

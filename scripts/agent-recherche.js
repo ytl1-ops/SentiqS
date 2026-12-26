@@ -238,6 +238,34 @@ async function principal() {
     }
 
     // ── 0. Sonde : une recherche d'essai, rien n'est écrit ──────────────────
+    // Sonde des 54 pays (26/12/2026) : une question par pays, quatre de front,
+    // et pour chacun ce que ses médias ont répondu. Rien n'est écrit.
+    if (sonde && process.env.AGENT_SONDE_54 === '1') {
+      const codes = Object.keys(page.reg.noms).sort();
+      let i = 0;
+      const un = async (cy) => {
+        const vus = new Map();
+        const chercherNote = async (url) => {
+          const rep = await chercher(url);
+          if (!url.includes('gdelt') && !url.includes('reliefweb')) {
+            const h = new URL(url).hostname.replace(/^www\./, '');
+            const e = rep.ok ? String((rep.texte.match(/<(item|entry)[\s>]/gi) || []).length) : String(rep.raison || 'echec').slice(0, 22);
+            vus.set(h, rep.ok && /^\d+$/.test(vus.get(h) || '') ? String(Number(vus.get(h)) + Number(e)) : (vus.has(h) && !rep.ok ? vus.get(h) : e));
+          }
+          return rep;
+        };
+        const t0 = Date.now();
+        const nom = page.reg.noms[cy].fr;
+        const r = await L.servirDemande({ q: nom + ' sécurité', pays: [cy], jours: 7, elargir: true }, Object.assign({}, ctx, { chercher: chercherNote }));
+        const el = r.resultat.elargi;
+        console.log('P54|' + cy + '|' + nom + '|' + r.resultat.faits.length + '|' + (el && el.jours ? el.jours : 7) + '|' + Math.round((Date.now() - t0) / 1000) + '|'
+          + [...vus].map((x) => x[0] + '=' + x[1]).join(', ') + '|' + r.resultat.faits.slice(0, 3).map((f) => f.titre.slice(0, 80)).join(' // '));
+      };
+      await Promise.all([0, 1, 2, 3].map(async () => { while (i < codes.length) { const cy = codes[i++]; try { await un(cy); } catch (e) { console.log('P54|' + cy + '|erreur|0|7|0|' + e.message.slice(0, 80) + '|'); } } }));
+      console.log('Sonde des 54 pays terminée : rien n’a été écrit.');
+      return;
+    }
+
     if (sonde) {
       for (const [q, cy] of [["Côte d'Ivoire sécurité", 'CI'], ['Mali attaque', 'ML'], ['Nigeria kidnapping', 'NG'], ['JNIM Burkina', 'BF'], ['inondations Niger', 'NE'], ['grève Sénégal', 'SN'], ['Boko Haram', null], ['JNIM', null], ['Bouaké', 'CI'], ['Niger', 'NE']]) {
         const t0 = Date.now();
