@@ -19,6 +19,7 @@ const FAUX = eval(src.slice(src.indexOf('const FAUX = ') + 13, src.indexOf("cons
         r.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
       });
       await p.addInitScript(() => { localStorage.setItem('sentinel_theme_choix', 'light'); localStorage.setItem('sentiqs_mes_pays', JSON.stringify(['BF', 'CI', 'GH', 'GN', 'LR', 'NE'])); });
+      p.on('pageerror', (e) => console.log('ERR', nom, e.message.slice(0, 200)));
       await p.goto('http://app.local/SentiqS_Web.html');
       await p.waitForTimeout(3000);
       await p.getByRole('button', { name: 'Passer' }).click({ timeout: 2000 }).catch(() => {});
@@ -29,6 +30,7 @@ const FAUX = eval(src.slice(src.indexOf('const FAUX = ') + 13, src.indexOf("cons
     await p.screenshot({ path: '/tmp/m/' + nom + '-acces.png' });
     await p.close();
     p = await page({ viewport: { width: 390, height: 844 } }, false);
+    await p.waitForFunction(() => typeof SRCS !== 'undefined', null, { timeout: 30000 }).catch(async () => console.log('pas de SRCS', nom, await p.evaluate(() => location.href + ' | ' + document.scripts.length + ' | ' + document.body.innerText.slice(0, 200))));
     const srcs = await p.evaluate(() => SRCS.filter((s) => /^https:/.test(s.rss || '') && !/google|bing|gdelt|reliefweb/.test(s.rss)).sort((a, b) => b.score - a.score).slice(0, 140));
     const flux = await Promise.all(srcs.map(async (s) => { try { const r = await fetch(s.rss, { headers: { 'User-Agent': 'SentiqSBot/1.0 (+https://sentiqs-235ce.web.app; veille)' }, signal: AbortSignal.timeout(10000) }); return r.ok ? { s, xml: await r.text() } : null; } catch (_) { return null; } }));
     console.log(nom, await p.evaluate(async (liste) => {
