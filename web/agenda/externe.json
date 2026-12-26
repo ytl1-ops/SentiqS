@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-25T11:36:38.769Z",
+ "genere": "2026-12-26T00:08:03.481Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,43 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 257
+   "evenements": 255
   }
  },
  "evenements": [
-  {
-   "id": "ferie-GW-2026-12-24",
-   "date": "2026-12-24",
-   "cy": "GW",
-   "titre": "Christmas Eve",
-   "titreEn": "Christmas Eve",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/GW/2026"
-  },
-  {
-   "id": "ferie-LY-2026-12-24",
-   "date": "2026-12-24",
-   "cy": "LY",
-   "titre": "عيد الاستقلال (Independence Day)",
-   "titreEn": "Independence Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/LY/2026"
-  },
-  {
-   "id": "ferie-SS-2026-12-24",
-   "date": "2026-12-24",
-   "cy": "SS",
-   "titre": "Christmas Eve",
-   "titreEn": "Christmas Eve",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/SS/2026"
-  },
   {
    "id": "ferie-AO-2026-12-25",
    "date": "2026-12-25",
@@ -2891,6 +2858,17 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/SZ/2027"
+  },
+  {
+   "id": "ferie-NE-2027-04-24",
+   "date": "2027-04-24",
+   "cy": "NE",
+   "titre": "Concord Day",
+   "titreEn": "Concord Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/NE/2027"
   }
  ]
 }
