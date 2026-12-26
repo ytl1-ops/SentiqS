@@ -13,6 +13,18 @@
   'use strict';
   if (typeof SentiqLangue === 'undefined') return;
   SentiqLangue.ajouter({
+    // Page d'accès et bulletin public (26/12/2026)
+    "Adresse e-mail": "Email address",
+    "Adresse e-mail invalide.": "Invalid email address.",
+    "Si un compte existe avec cette adresse, un e-mail avec un lien de réinitialisation vient de vous être envoyé.": "If an account exists for this address, an email with a reset link has just been sent to you.",
+    "Service d'authentification indisponible pour le moment.": "Sign-in service unavailable for now.",
+    "Service d'authentification indisponible pour le moment. Réessayez dans un instant.": "Sign-in service unavailable for now. Try again in a moment.",
+    "Inscription indisponible pour le moment.": "Sign-up unavailable for now.",
+    "Bulletin public": "Public bulletin",
+    "Méthodologie & sources": "Methodology & sources",
+    "Copier": "Copy",
+    "Pays les plus surveillés": "Most watched countries",
+    "Incidents marquants": "Notable incidents",
     // Paiement et fin d'abonnement (24/12/2026)
     "Forfait inconnu": "Unknown plan",
     "Forfait inconnu : rien n'a été confirmé. Rejetez cette déclaration.": "Unknown plan: nothing was confirmed. Reject this declaration.",
