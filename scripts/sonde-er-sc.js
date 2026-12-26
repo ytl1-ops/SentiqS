@@ -1,15 +1,16 @@
-'use strict';
-// Sonde jetable : quels flux gratuits répondent pour l'Érythrée et les Seychelles (robots.txt suivi).
-const { fetchRespectueux } = require('./lib/fetch-respectueux');
-const U = ['https://www.statehouse.gov.sc/rss', 'https://www.police.sc/feed/', 'https://www.gov.sc/feed/', 'https://awate.com/feed/'];
+const get = async u => { try { const r = await fetch(u, { headers:{'User-Agent':'SentiqS-veille'}, signal: AbortSignal.timeout(12000) }); return [r.status, await r.text()]; } catch (e) { return [0, e.message]; } };
 (async () => {
-  for (const u of U) {
-    const r = await fetchRespectueux(u);
-    if (!r.ok) { console.log('S|' + u + '|' + r.raison); continue; }
-    const items = r.texte.match(/<(item|entry)[\s>][\s\S]*?<\/(item|entry)>/gi) || [];
-    const d = items.map((it) => Date.parse((/<(pubDate|updated|dc:date|published)>([^<]+)</i.exec(it) || [])[2] || '')).filter(Boolean).sort((a, b) => b - a);
-    const t = items.slice(0, 20).map((it) => (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(it) || [])[1] || '').join(' // ').replace(/<!\[CDATA\[|\]\]>/g, '').slice(0, 2000);
-    const liens = items.length ? '' : (r.texte.match(/href="[^"]*(rss|feed)[^"]*"/gi) || []).slice(0, 5).join(' ');
-    console.log('S|' + u + '|ok ' + items.length + ' | dernier ' + (d[0] ? new Date(d[0]).toISOString().slice(0, 10) : '?') + ' | ' + t + liens);
+  for (const u of ['https://crfimmadagascar.org/feed/','https://www.rcoc.sc/feed/','https://issafrica.org/rss','https://www.lexpress.mu/rss','https://rmifcenter.org/feed/']) {
+    const [s,t] = await get(u);
+    const it = [...t.matchAll(/<item[\s\S]*?<\/item>/g)].slice(0,8).map(m => ((m[0].match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/)||[])[1]||'') + ' @' + (((m[0].match(/<pubDate>([\s\S]*?)<\/pubDate>/)||[])[1])||'').slice(5,16));
+    console.log('F|'+u+'|'+s+'|'+it.join(' // '));
+  }
+  for (const d of ['https://www.statehouse.gov.sc','https://awate.com','https://martinplaut.com','https://eritrea-focus.org','https://www.africanews.com']) {
+    for (const p of ['/terms','/terms-of-use','/copyright','/disclaimer','/about','/']) {
+      const [s,t] = await get(d+p); if (s !== 200) continue;
+      const x = t.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+      const h = [...x.matchAll(/.{0,120}(all rights reserved|non-?commercial|personal use|creative commons|reproduc|republish|©|copyright).{0,160}/gi)].slice(0,3).map(m=>m[0]);
+      if (h.length) console.log('T|'+d+p+'|'+h.join(' ~~ '));
+    }
   }
 })();
