@@ -241,7 +241,8 @@ async function principal() {
     // Sonde des 54 pays (26/12/2026) : une question par pays, quatre de front,
     // et pour chacun ce que ses médias ont répondu. Rien n'est écrit.
     if (sonde && process.env.AGENT_SONDE_54 === '1') {
-      const codes = Object.keys(page.reg.noms).sort();
+      const choix = (process.env.AGENT_SONDE_PAYS || '').split(',').filter(Boolean);
+      const codes = Object.keys(page.reg.noms).filter((c) => !choix.length || choix.includes(c)).sort();
       let i = 0;
       const un = async (cy) => {
         const vus = new Map();

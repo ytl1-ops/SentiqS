@@ -328,6 +328,15 @@ function republicationMemeSource(a, b) {
 // mots de titre anglais n'est pas une traduction : elle ne s'affiche pas.
 const MOTS_ANGLAIS_RESIDUELS = new Set(['the', 'of', 'and', 'with', 'for', 'from', 'into', 'over', 'after', 'amid', 'against', 'between', 'says', 'said', 'sparks', 'slams', 'urges', 'warns', 'calls', 'takes', 'take', 'hits', 'set', 'sets', 'gets', 'its', 'their', 'his', 'her', 'who', 'what', 'why', 'how', 'will', 'would', 'should', 'could', 'has', 'have', 'been', 'being', 'was', 'were', 'are', 'is', 'this', 'that', 'these', 'those', 'crisis', 'drug', 'abuse', 'closure', 'victims', 'streets', 'criticism', 'floor', 'house', 'state', 'police', 'arrested', 'killed', 'shooting', 'news', 'update', 'week', 'year', 'new', 'first', 'last']);
 const MOTS_FRANCAIS_HOMONYMES = new Set(['police', 'crisis', 'centre', 'rehab', 'news']);
+// Créole seychellois : aucune traduction fiable, l'actu n'est pas gardée
+// (règle de YORO : une seule langue à l'écran). Un mot qui ne trompe pas
+// suffit ; les autres comptent à partir de deux.
+function estCreole(t) {
+  const s = String(t || '').toLowerCase();
+  if (/\b(larepiblik|seselwa|gouvernman|lapolis|lasante|zournen)\b/.test(s)) return true;
+  return new Set(s.match(/\b(sesel|prezidan|lafet|mesaz|bann|zot|ansanm|avek|pou|ganny|ek|zanfan|distrik)\b/g) || []).size >= 2;
+}
+
 function traductionInachevee(t, langue) {
   if (langue && langue !== 'fr') return false;
   const mots = String(t || '').replace(/[’']/g, ' ').split(/[^A-Za-zÀ-ÿ]+/).filter(Boolean);
@@ -2252,7 +2261,7 @@ const API = {
   alertesPushPourCompte, accesAlertesPush, messagesPush, delaiCollecte,
   MAX_LIVE_EVENTS_PAR_PAYS,
   LIEUX_AMBIGUS, nomPresentDans, lieuDuTitre,
-  montantsDuTitre, memeMontantMemeLieu, republicationMemeSource, MOTS_ANGLAIS_RESIDUELS, traductionInachevee,
+  montantsDuTitre, memeMontantMemeLieu, republicationMemeSource, MOTS_ANGLAIS_RESIDUELS, traductionInachevee, estCreole,
   traductionInfidele, texteATraduire, langueProbable, enCasseDeTitre,
   titreCrie, lexiqueCasse, enPhrase, casserMajuscules,
 };

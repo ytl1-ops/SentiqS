@@ -98,3 +98,20 @@ test('« Guinée-Bissau » est un seul pays', () => {
   assert.deepStrictEqual(A.interpreterQuestion('Situation en Guinée-Bissau', c).pays, ['GW']);
   assert.deepStrictEqual(A.interpreterQuestion('Que se passe-t-il à Bissau ?', c).pays, ['GW']);
 });
+
+test('créole écarté, anglais et français gardés', () => {
+  const { estCreole } = require('../../web/js/noyau.js');
+  assert.ok(estCreole('Mesaz Prezidan Larepiblik Dokter Patrick Herminie Alokazyon Lafet Nwel'));
+  assert.ok(estCreole('Plis ki en santenn zanfan sorti dan bann distrik in ganny kado'));
+  assert.ok(!estCreole('Fourteen New Soldiers Join Seychelles Defence Forces'));
+  assert.ok(!estCreole('Les forces de défense des Seychelles accueillent de nouveaux soldats'));
+});
+
+test('un titre sur un autre pays n\'est pas un résultat du pays demandé', () => {
+  const { titreAilleurs } = require('../../web/js/assistant.js');
+  const pays = [{ cy: 'CV', noms: ['Cap-Vert', 'Cabo Verde'] }, { cy: 'TD', noms: ['Tchad', 'Chad'] }, { cy: 'EG', noms: ['Égypte', 'Egypt'] }];
+  assert.ok(titreAilleurs('Chad army says several soldiers killed', ['CV'], pays));
+  assert.ok(titreAilleurs('Attack in Syria kills five', ['EG'], pays));
+  assert.ok(!titreAilleurs('Egypt condemns attack in Syria', ['EG'], pays));
+  assert.ok(!titreAilleurs('Police arrest three suspects', ['CV'], pays));
+});
