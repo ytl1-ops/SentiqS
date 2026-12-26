@@ -376,6 +376,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .logo-s{font-size:var(--fs-micro);color:var(--lg);text-transform:uppercase;
   letter-spacing:.06em;margin-top:1px}
 .tb-r{display:flex;align-items:center;gap:6px}
+/* Telephone : filtre pays reduit au drapeau, la barre du haut reste dans l'ecran. */
+@media (max-width:600px){html:not(.force-web) #globalCyBadge .cy-nom{display:none}}
+html.force-mobile #globalCyBadge .cy-nom{display:none}
+@media (max-width:420px){body.filtre-pays .tb .logo-n{display:none !important}}
 .badge-r{background:var(--rl);border:1px solid var(--rb);
   border-radius:4px;padding:2px 8px;font-size:var(--fs-micro);font-weight:700;
   color:var(--r);letter-spacing:.06em;text-transform:uppercase}
@@ -1066,8 +1070,10 @@ body.plein-ecran-module > .stbar { display:none !important; }
    peut depasser la hauteur visible : il faut pouvoir defiler pour
    atteindre le bouton "Se connecter" et les champs du bas. */
 .auth-overlay{position:fixed;inset:0;background:var(--sf);
-  z-index:9000;display:flex;align-items:center;justify-content:center;
+  z-index:9000;display:flex;align-items:flex-start;justify-content:center;
   overflow-y:auto;-webkit-overflow-scrolling:touch;padding:32px 16px}
+/* Marge auto : centrée s'il y a la place, sinon tout reste atteignable. */
+.auth-overlay>.auth-box{margin:auto 0}
 .auth-overlay.hidden{display:none}
 /* Vitesse (25/12/2026) : rien à peindre derrière l'écran de connexion, qui est
    opaque ; et l'accueil garde sa place tant qu'il se remplit. */
@@ -3593,6 +3599,11 @@ html.force-mobile .vp-bande{padding:10px 12px;}
 @media (max-width:760px){html:not(.force-web) .vp-entete{flex-wrap:wrap;position:static !important;padding:12px !important;}html:not(.force-web) .vp-entete .vp-niv{order:3;flex-basis:100%;text-align:left !important;}}
 html.force-mobile .vp-entete{flex-wrap:wrap;position:static !important;padding:12px !important;}
 html.force-mobile .vp-entete .vp-niv{order:3;flex-basis:100%;text-align:left !important;}
+.vp-fermer{background:none;border:0;cursor:pointer;font-size:var(--fs-xl);line-height:1;margin-left:8px;color:var(--lg);min-width:40px;min-height:40px;}
+/* Telephone : la croix reste dans l'ecran, quel que soit le nom du pays. */
+@media (max-width:760px){html:not(.force-web) .vp-entete{position:relative !important;padding-right:56px !important;}html:not(.force-web) .vp-entete .vp-fermer{position:absolute;top:8px;right:6px;margin:0;}}
+html.force-mobile .vp-entete{position:relative !important;padding-right:56px !important;}
+html.force-mobile .vp-entete .vp-fermer{position:absolute;top:8px;right:6px;margin:0;}
 
 /* ═══ BANDES D'OUTILS RÉTRACTABLES — 15/12/2026 (voir CLAUDE.md) ═══
    Un seul bouton en tête de chaque module replie les bandes de filtres,
@@ -3957,6 +3968,8 @@ html.mvt-images .vact img.img-pret{opacity:1}
 .auth-atouts li{display:flex;align-items:flex-start;gap:10px;font-size:var(--fs-base);line-height:1.45;color:var(--t)}
 .auth-atouts i{color:var(--sig);font-size:var(--fs-md);line-height:1.2;flex-shrink:0}
 .auth-stats.as-premiere,.auth-stats-sync.as-premiere{display:none}
+/* Après un toucher, le survol reste : bleu foncé sous un texte foncé, illisible. */
+.auth-btn.auth-btn-secondaire:hover,html[data-theme="dark"] .auth-btn.auth-btn-secondaire:hover{background:var(--sf);border-color:var(--b)}
 .auth-btn.auth-btn-google.auth-btn-premier{background:var(--sig);color:#FFFFFF !important;border-color:var(--sig);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 html[data-theme="dark"] .auth-btn.auth-btn-google.auth-btn-premier{background:var(--sig);color:#0A1733 !important;border-color:var(--sig);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .auth-btn.auth-btn-google.auth-btn-premier:hover,html[data-theme="dark"] .auth-btn.auth-btn-google.auth-btn-premier:hover{background:var(--sig);filter:brightness(1.06);border-color:var(--sig)}
@@ -4086,11 +4099,11 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 .v3-tag{display:inline-block;padding:0 7px;margin-right:4px;border-radius:5px;border:1px solid var(--bd);font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--t)}
 .v3 h3{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;font-size:var(--fs-sm);scroll-margin-top:70px}
 .v3 h3::after{content:"";flex:1;height:1px;background:var(--bd)}
-.v3-poste-agenda{margin-bottom:10px}.v3-poste-agenda .v3-kpi{cursor:default}
+.v3-poste-agenda{margin-bottom:10px}.v3-kpi[aria-pressed=true],.v3-kpi[aria-expanded=true]{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
 .ag-suite{display:block;width:100%;min-height:46px;margin:8px 0;border:1px solid var(--bd);border-radius:23px;background:var(--sf);color:var(--t);font-weight:700;cursor:pointer}
 @media (max-width:760px){.view button,.view select{min-height:36px}}
 .v3 .v3-venir{display:flex;flex-direction:column;padding:4px 14px}.v3 h4.v3-jour{margin:12px 0 2px;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--t2)}
-.v3-rdv{padding:8px 0;border-top:1px solid var(--bd)}.v3-rdv strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.35}.v3-rdv small{display:block;margin-top:2px;font-size:var(--fs-xs);color:var(--t2)}
+.v3-rdv{display:block;width:100%;padding:8px 0;border:0;border-top:1px solid var(--bd);background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}.v3-rdv b{color:var(--b);white-space:nowrap}.v3-liste{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.v3-liste[hidden]{display:none}.v3-rdv strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.35}.v3-rdv small{display:block;margin-top:2px;font-size:var(--fs-xs);color:var(--t2)}
 .v3-fait small{color:var(--t2);font-size:var(--fs-micro)}.v3-fait strong{font-size:var(--fs-base);line-height:1.35}
 .v3-bloc{padding:10px 12px;margin:0;font-size:var(--fs-sm)}ul.v3-bloc,ol.v3-bloc{padding-left:28px}
 .v3-bloc ul{margin:4px 0 0;padding-left:18px}.v3-bloc li{margin:3px 0}
@@ -4360,7 +4373,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
     <div class="auth-stats" id="authStats">
       <div class="as-item"><div class="as-n" id="asPays">54</div><div class="as-l" data-i18n="auth_stat_pays">Pays sous veille</div></div>
       <div class="as-item"><div class="as-n" id="asActus">—</div><div class="as-l" data-i18n="auth_stat_actus">Actus /{hc}</div></div>
-      <div class="as-item"><div class="as-n" id="asAlertes">—</div><div class="as-l" data-i18n="auth_stat_alertes">Pays en alerte</div></div>
+      <div class="as-item"><div class="as-n" id="asAlertes">—</div><div class="as-l" data-i18n="auth_stat_alertes">Pays en tension</div></div>
     </div>
     <div class="auth-stats-sync" id="authStatsSync"></div>
     <div id="loginForm">
@@ -4440,7 +4453,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <div class="auth-title">Mot de passe oublié</div>
       <div class="auth-sub">Recevez un lien de réinitialisation par e-mail.</div>
       <div class="auth-field">
-        <label for="fpEmail">Adresse e-mail</label>
+        <label for="fpEmail" data-i18n="login_email_label">Adresse e-mail</label>
         <input type="email" id="fpEmail" data-i18n-ph="ph_votre_email_com" placeholder="votre@email.com" autocomplete="email" onkeydown="if(event.key===&#39;Enter&#39;)demanderReinitialisationMdp()">
       </div>
       <button class="auth-btn" onclick="demanderReinitialisationMdp()" id="forgotPasswordBtn">
@@ -4624,7 +4637,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <span class="ltxt" id="liveTxt" data-i18n="live_pret">Collecte…</span>
       <span class="maj-donnees" id="majDonnees" hidden></span>
     </div>
-    <div id="globalCyBadge" onclick="clearGlobalCountryFilter()" title="Filtre pays actif sur toute la plateforme — cliquer pour reinitialiser" style="display:none;align-items:center;gap:5px;padding:5px 10px;background:rgba(138,93,26,.25);border:1px solid rgba(138,93,26,.5);border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;"></div>
+    <div id="globalCyBadge" onclick="clearGlobalCountryFilter()" title="Filtre pays actif sur toute la plateforme — cliquer pour reinitialiser" style="display:none;align-items:center;gap:5px;padding:5px 10px;background:rgba(138,93,26,.25);border:1px solid rgba(138,93,26,.5);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;"></div>
     <div class="cy-slot-tb" id="cySlotTb"></div>
     <button type="button" class="assistant-btn" id="assistantBtn" onclick="ouvrirAssistant()" aria-haspopup="dialog" aria-label="Discuter avec Veille active, l'agent de SentiqS" title="Discuter avec Veille active, l'agent de SentiqS">
       <i class="ti ti-message-chatbot" aria-hidden="true"></i><span class="as-lib" data-i18n="btn_assistant">Assistant</span>
@@ -7179,24 +7192,24 @@ const I18N = {
     auth_ops_flux:'Flux · Corrélations · Alertes', auth_ops_surete:'Sûreté opérationnelle',
     intro_video_skip:'Passer',
     auth_logo_sub:"Veille sûreté sur 54 pays d'Afrique",
-    auth_stat_pays:'Pays sous veille', auth_stat_actus:'Actus /{hc}', auth_stat_alertes:'Pays en alerte',
+    auth_stat_pays:'Pays sous veille', auth_stat_actus:'Actus /{hc}', auth_stat_alertes:'Pays en tension',
     auth_promesse:"Plateforme d'aide à la décision pour responsables sûreté", auth_atout_1:"Un niveau d'alerte de 1 à 5 pour chaque pays", auth_atout_2:'Des faits cotés Confirmé, Probable ou Non confirmé', auth_atout_3:'Des notes et rapports prêts en Word, PDF et PowerPoint',
     login_title:'Connexion ou inscription', login_sub:"Votre adresse e-mail suffit : nous vous envoyons un code, sans mot de passe.",
     login_options:'Options · zone prioritaire', otp_send:'Recevoir mon code par e-mail', otp_use_password:'Utiliser un mot de passe', otp_use_code:'Recevoir un code par e-mail à la place',
     otp_title:'Entrez votre code', otp_sent_to:"Un code vient d'être envoyé à", otp_code_label:'Code reçu par e-mail', otp_verify:'Valider et entrer',
     otp_help:'Le code est valable quelques minutes et peut mettre jusqu\'à deux minutes à arriver. Vérifiez vos courriers indésirables : le même e-mail contient aussi un lien de connexion.', otp_resend:'Renvoyer le code', otp_resend_in:'Renvoyer le code dans {s} s', otp_change:"Changer d'adresse",
     otp_err_code:'Code incorrect ou expiré. Vérifiez-le ou demandez-en un nouveau.', otp_err_rate:'Trop de demandes pour cette adresse. Patientez une minute puis réessayez.', otp_err_send:"L'envoi du code a échoué. Réessayez dans un instant.", otp_err_signup:"Les inscriptions par e-mail ne sont pas ouvertes pour le moment.", otp_err_smtp:"Le service d'envoi d'e-mails du serveur ne répond pas : le code ne peut pas partir pour l'instant (administrateur : voir réglages SMTP).", otp_err_net:"Connexion au serveur impossible. Vérifiez votre réseau.", otp_err_fallback:"Connectez-vous avec votre mot de passe ci-dessous.", otp_no_code:"Pas de code ? Me connecter avec un mot de passe",
-    login_google:'Continuer avec Google', login_google_err:"La connexion Google a échoué. Réessayez, ou utilisez le lien par e-mail.", login_sub_lien:'Votre adresse e-mail suffit : nous vous envoyons un lien de connexion, sans mot de passe.', otp_send_lien:'Recevoir mon lien par e-mail', otp_use_lien:'Recevoir un lien par e-mail à la place', otp_title_lien:'Ouvrez le lien reçu', otp_sent_to_lien:'Un lien de connexion vient d\'être envoyé à', otp_help_lien:"Ouvrez cet e-mail sur cet appareil et cliquez le lien : vous serez connecté directement. Il peut mettre une à deux minutes à arriver ; vérifiez vos courriers indésirables.", otp_no_lien:'Pas de lien ? Me connecter avec Google ou un mot de passe', otp_resend_lien:'Renvoyer le lien', otp_resend_lien_in:'Renvoyer le lien dans {s} s', otp_err_quota:"Limite quotidienne d'e-mails de connexion atteinte. Utilisez « Continuer avec Google » ou un mot de passe.", otp_err_lien:'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.', otp_lien_confirmer:"Lien de connexion reçu : saisissez l'adresse e-mail à laquelle il a été envoyé, puis validez.",
+    login_google:'Continuer avec Google', login_google_appli:"Google bloque la connexion dans la fenêtre d'une autre application. Ouvrez la page dans Chrome, ou recevez le lien par e-mail.", login_google_err:"La connexion Google a échoué. Réessayez, ou utilisez le lien par e-mail.", login_sub_lien:'Votre adresse e-mail suffit : nous vous envoyons un lien de connexion, sans mot de passe.', otp_send_lien:'Recevoir mon lien par e-mail', otp_use_lien:'Recevoir un lien par e-mail à la place', otp_title_lien:'Ouvrez le lien reçu', otp_sent_to_lien:'Un lien de connexion vient d\'être envoyé à', otp_help_lien:"Ouvrez cet e-mail sur cet appareil et cliquez le lien : vous serez connecté directement. Il peut mettre une à deux minutes à arriver ; vérifiez vos courriers indésirables.", otp_no_lien:'Pas de lien ? Me connecter avec Google ou un mot de passe', otp_resend_lien:'Renvoyer le lien', otp_resend_lien_in:'Renvoyer le lien dans {s} s', otp_err_quota:"Limite quotidienne d'e-mails de connexion atteinte. Utilisez « Continuer avec Google » ou un mot de passe.", otp_err_lien:'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.', otp_lien_confirmer:"Lien de connexion reçu : saisissez l'adresse e-mail à laquelle il a été envoyé, puis validez.",
     login_email_label:'Adresse e-mail', login_autre_adresse:'Utiliser une autre adresse', login_code_label:"Mot de passe", login_btn:'Se connecter',
     login_first_time:'Nouveau ? Votre e-mail suffit.', login_request_access:'Créer un compte avec mot de passe', login_reset:"Mot de passe oublié ?",
     ph_login_code:"Votre mot de passe",
     login_zone_prio_label:'Zone prioritaire (optionnel)',
     login_zone_prio_help:'La collecte démarre par les pays de cette zone (ex. Golfe de Guinée) et les couvre plus en profondeur, pour renseigner en priorité tous leurs modules (Alertes, Tableau de bord, Agenda...).',
-    register_title:"Demande d'accès", register_sub:'Accès immédiat, aucune validation requise.',
+    register_title:'Créer un compte', register_sub:'Accès immédiat, aucune validation requise.',
     register_trial_pre:'Essai gratuit valable', register_trial_hours:'72 heures',
-    register_trial_post:"à compter de l'activation. Passé ce délai, vous pourrez redemander un nouveau code gratuit avec la même adresse, ou passer à un plan payant.",
+    register_trial_post:"à compter de l'activation. Passé ce délai, un plan payant permet de continuer.",
     register_name_label:'Nom complet', register_email_label:'Adresse e-mail professionnelle', register_org_label:'Organisation / Fonction',
-    register_btn:'Envoyer la demande', register_back:'← Retour à la connexion',
+    register_btn:'Créer mon compte', register_back:'← Retour à la connexion',
     ph_reg_name:'Prénom Nom', ph_reg_org:'Ex : DSI - Entreprise XYZ',
     public_bulletin:'Bulletin public gratuit', public_methodo:'Méthodologie & sources', public_contact:'Nous contacter',
     err_fields_required:'Veuillez remplir tous les champs.', err_invalid_email:'Adresse e-mail invalide.',
@@ -7343,24 +7356,24 @@ const I18N = {
     auth_ops_flux:'Feed · Correlations · Alerts', auth_ops_surete:'Operational security',
     intro_video_skip:'Skip',
     auth_logo_sub:'Security monitoring across 54 African countries',
-    auth_stat_pays:'Countries monitored', auth_stat_actus:'News /{hc}', auth_stat_alertes:'Countries on alert',
+    auth_stat_pays:'Countries monitored', auth_stat_actus:'News /{hc}', auth_stat_alertes:'Countries under tension',
     auth_promesse:'Decision support for security managers', auth_atout_1:'An alert level from 1 to 5 for every country', auth_atout_2:'Facts rated Confirmed, Probable or Unconfirmed', auth_atout_3:'Notes and reports ready in Word, PDF and PowerPoint',
     login_title:'Log in or sign up', login_sub:'Your email address is enough: we send you a code, no password needed.',
     login_options:'Options · priority zone', otp_send:'Email me a code', otp_use_password:'Use a password', otp_use_code:'Email me a code instead',
     otp_title:'Enter your code', otp_sent_to:'A code was just sent to', otp_code_label:'Code received by email', otp_verify:'Confirm and enter',
     otp_help:'The code is valid for a few minutes and can take up to two minutes to arrive. Check your spam folder: the same e-mail also contains a sign-in link.', otp_resend:'Resend the code', otp_resend_in:'Resend the code in {s} s', otp_change:'Use another address',
     otp_err_code:'Wrong or expired code. Check it or request a new one.', otp_err_rate:'Too many requests for this address. Wait a minute and try again.', otp_err_send:'The code could not be sent. Please try again shortly.', otp_err_signup:'Email sign-ups are not open at the moment.', otp_err_smtp:"The server's e-mail service is not responding: the code cannot be sent right now (administrator: check SMTP settings).", otp_err_net:'Cannot reach the server. Check your network.', otp_err_fallback:'Sign in with your password below.', otp_no_code:'No code? Sign in with a password',
-    login_google:'Continue with Google', login_google_err:'Google sign-in failed. Try again, or use the e-mail link.', login_sub_lien:'Your e-mail address is enough: we send you a sign-in link, no password.', otp_send_lien:'Email me a sign-in link', otp_use_lien:'Email me a link instead', otp_title_lien:'Open the link we sent', otp_sent_to_lien:'A sign-in link has been sent to', otp_help_lien:'Open this e-mail on this device and click the link: you will be signed in directly. It may take a minute or two; check your spam folder.', otp_no_lien:'No link? Sign in with Google or a password', otp_resend_lien:'Resend the link', otp_resend_lien_in:'Resend the link in {s} s', otp_err_quota:'Daily sign-in e-mail limit reached. Use “Continue with Google” or a password.', otp_err_lien:'This link has expired or was already used. Request a new one.', otp_lien_confirmer:'Sign-in link received: enter the e-mail address it was sent to, then confirm.',
+    login_google:'Continue with Google', login_google_appli:'Google blocks sign-in inside another app. Open the page in Chrome, or get the link by e-mail.', login_google_err:'Google sign-in failed. Try again, or use the e-mail link.', login_sub_lien:'Your e-mail address is enough: we send you a sign-in link, no password.', otp_send_lien:'Email me a sign-in link', otp_use_lien:'Email me a link instead', otp_title_lien:'Open the link we sent', otp_sent_to_lien:'A sign-in link has been sent to', otp_help_lien:'Open this e-mail on this device and click the link: you will be signed in directly. It may take a minute or two; check your spam folder.', otp_no_lien:'No link? Sign in with Google or a password', otp_resend_lien:'Resend the link', otp_resend_lien_in:'Resend the link in {s} s', otp_err_quota:'Daily sign-in e-mail limit reached. Use “Continue with Google” or a password.', otp_err_lien:'This link has expired or was already used. Request a new one.', otp_lien_confirmer:'Sign-in link received: enter the e-mail address it was sent to, then confirm.',
     login_email_label:'Email address', login_autre_adresse:'Use another address', login_code_label:'Password', login_btn:'Log in',
     login_first_time:'New here? Your email is enough.', login_request_access:'Create an account with a password', login_reset:'Forgot password?',
     ph_login_code:'Your password',
     login_zone_prio_label:'Priority zone (optional)',
     login_zone_prio_help:'Collection starts with the countries in this zone (e.g. Gulf of Guinea) and covers them more thoroughly, to populate all their modules first (Alerts, Dashboard, Agenda...).',
-    register_title:'Access request', register_sub:'Immediate access, no approval required.',
+    register_title:'Create an account', register_sub:'Immediate access, no approval required.',
     register_trial_pre:'Free trial valid for', register_trial_hours:'72 hours',
-    register_trial_post:'from activation. After that, you can request a new free code with the same address, or switch to a paid plan.',
+    register_trial_post:'from activation. After that, a paid plan lets you continue.',
     register_name_label:'Full name', register_email_label:'Professional email address', register_org_label:'Organization / Role',
-    register_btn:'Send request', register_back:'← Back to login',
+    register_btn:'Create my account', register_back:'← Back to login',
     ph_reg_name:'First name Last name', ph_reg_org:'E.g.: CISO - Company XYZ',
     public_bulletin:'Free public bulletin', public_methodo:'Methodology & sources', public_contact:'Contact us',
     err_fields_required:'Please fill in all fields.', err_invalid_email:'Invalid email address.',
@@ -7380,11 +7393,11 @@ const I18N = {
 // hors de Google Play (règles de paiement du Store). Le site garde ses textes.
 if (typeof window !== 'undefined' && window.APPLI_ANDROID) {
   Object.assign(I18N.fr, {
-    register_trial_post: "à compter de l'activation. Passé ce délai, vous pourrez redemander un nouveau code gratuit avec la même adresse.",
+    register_trial_post: "à compter de l'activation.",
     err_trial_expired: 'Compte gratuit expiré (validité 72h).',
   });
   Object.assign(I18N.en, {
-    register_trial_post: 'from activation. After that, you can request a new free code with the same address.',
+    register_trial_post: 'from activation.',
     err_trial_expired: 'Free account expired (72h validity).',
   });
 }
@@ -20652,9 +20665,10 @@ async function renderAgenda() {
   calEl.style.display = 'none';
   // Plus de 200 rendez-vous d'un bloc faisaient une page de 40 000 pixels : ils
   // s'affichent par 40, tous restent accessibles (et dans les exports).
-  _agendaSuite = { filt, SL, IC, TYP, n: AGENDA_PAS };
+  const vus = _agPoste ? filt.filter(AG_POSTES[_agPoste][2]) : filt;
+  _agendaSuite = { filt: vus, SL, IC, TYP, n: AGENDA_PAS };
   const agHtml = filt.length
-    ? htmlPosteAgenda(filt) + filt.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(filt.length - AGENDA_PAS)
+    ? htmlPosteAgenda(filt) + vus.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(vus.length - AGENDA_PAS)
     : '<div class="empty"><i class="ti ti-calendar-off"></i><p>' + (LANG === 'en' ? 'No event for this filter' : 'Aucun événement pour ce filtre') + '</p></div>';
   agEl.innerHTML = '';
   requestAnimationFrame(() => { agEl.innerHTML = agHtml; });
@@ -20666,15 +20680,21 @@ async function renderAgenda() {
 // renderAgendaCalendrierHtml) sans dupliquer ce template.
 const AGENDA_PAS = 40;
 let _agendaSuite = null;
+// Les quatre chiffres : chacun ne montre que ce qu'il compte (25/12/2026).
+let _agPoste = '';
+const AG_POSTES = {
+  cours: ['En cours', 'Under way', e => e.status === 'en-cours' || e.status === 'urgent'],
+  sept: ['7 prochains jours', 'Next 7 days', e => { const t = _agendaTs(e); return t >= Date.now() - 86400000 && t <= Date.now() + 7 * 86400000; }],
+  travaux: ['Travaux', 'Roadworks', e => e.type === 'travaux'],
+  tous: ['Au total', 'Events', () => true],
+};
+function filtrerPosteAgenda(cle) {
+  _agPoste = (cle === 'tous' || cle === _agPoste) ? '' : cle;
+  renderAgenda();
+}
 function htmlPosteAgenda(liste) {
-  const en = LANG === 'en', fin = Date.now() + 7 * 86400000, debut = Date.now() - 86400000;
-  const n = [
-    [liste.filter(e => e.status === 'en-cours' || e.status === 'urgent').length, en ? 'Under way' : 'En cours'],
-    [liste.filter(e => { const t = _agendaTs(e); return t >= debut && t <= fin; }).length, en ? 'Next 7 days' : '7 prochains jours'],
-    [liste.filter(e => e.type === 'travaux').length, en ? 'Roadworks' : 'Travaux'],
-    [liste.length, en ? 'Events' : 'Au total'],
-  ];
-  return '<div class="v3-poste v3-poste-agenda">' + n.map(([v, nom]) => '<div class="v3-kpi"><b>' + v + '</b>' + nom + '</div>').join('') + '</div>';
+  const en = LANG === 'en';
+  return '<div class="v3-poste v3-poste-agenda">' + Object.entries(AG_POSTES).map(([cle, p]) => '<button type="button" class="v3-kpi" aria-pressed="' + (cle === _agPoste) + '" onclick="filtrerPosteAgenda(\'' + cle + '\')"><b>' + liste.filter(p[2]).length + '</b>' + (en ? p[1] : p[0]) + '</button>').join('') + '</div>';
 }
 function htmlSuiteAgenda(reste) {
   return reste > 0 ? '<button type="button" class="ag-suite" onclick="suiteAgenda(this)">' + (LANG === 'en' ? 'Show more (' + reste + ')' : 'Afficher la suite (' + reste + ')') + '</button>' : '';
@@ -24420,7 +24440,7 @@ function showForgotPasswordForm() {
   document.getElementById('setPasswordForm').style.display='none';
   document.getElementById('otpForm').style.display='none';
   document.getElementById('forgotPasswordForm').style.display='block';
-  document.getElementById('fpEmail').value='';
+  document.getElementById('fpEmail').value=document.getElementById('loginEmail').value.trim();
   document.getElementById('forgotPasswordErr').classList.remove('show');
   document.getElementById('forgotPasswordMsg').textContent='';
 }
@@ -24548,7 +24568,7 @@ function showUserChip(user) {
 function toggleUserMenu(e){if(e)e.stopPropagation();document.getElementById('userMenu').classList.toggle('open');}
 document.addEventListener('click',()=>{const m=document.getElementById('userMenu');if(m)m.classList.remove('open');});
 
-function showRegisterForm(){document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block';document.getElementById('setPasswordForm').style.display='none';document.getElementById('forgotPasswordForm').style.display='none';document.getElementById('otpForm').style.display='none';}
+function showRegisterForm(){document.getElementById('regEmail').value=document.getElementById('regEmail').value||document.getElementById('loginEmail').value.trim();document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block';document.getElementById('setPasswordForm').style.display='none';document.getElementById('forgotPasswordForm').style.display='none';document.getElementById('otpForm').style.display='none';}
 function showLoginForm(){majAdresseMemorisee();document.getElementById('loginForm').style.display='block';document.getElementById('registerForm').style.display='none';document.getElementById('setPasswordForm').style.display='none';document.getElementById('forgotPasswordForm').style.display='none';document.getElementById('otpForm').style.display='none';if(typeof remplirSelectZonePrioritaireLogin==='function')remplirSelectZonePrioritaireLogin();}
 
 
@@ -24610,8 +24630,10 @@ function otpVersMotDePasse() {
 // connexionGoogle() : sans mot de passe et sans quota d'e-mail (Firebase
 // seulement : le bouton reste masque avec Supabase). La reconnexion du jour
 // est respectee, puisque c'est une saisie faite maintenant.
+const NAVIGATEUR_INTEGRE = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\//;
 async function connexionGoogle() {
   _otpErreur('loginErr', '');
+  if (NAVIGATEUR_INTEGRE.test(navigator.userAgent)) { _otpErreur('loginErr', t('login_google_appli')); return; }
   const client = getClientFirebase();
   if (!client || !client.auth.signInWithOAuth) { _otpErreur('loginErr', t('otp_err_send')); return; }
   const btn = document.getElementById('googleBtn'); if (btn) btn.disabled = true;
@@ -29098,10 +29120,12 @@ function clearGlobalCountryFilter() {
 function updateGlobalFilterBadge() {
   const el = document.getElementById('globalCyBadge');
   if (!el) return;
-  if (GLOBAL_CY_FILTER === 'all' || !PAYS_INFO[GLOBAL_CY_FILTER]) { el.style.display = 'none'; return; }
+  const actif = GLOBAL_CY_FILTER !== 'all' && !!PAYS_INFO[GLOBAL_CY_FILTER];
+  document.body.classList.toggle('filtre-pays', actif);
+  if (!actif) { el.style.display = 'none'; return; }
   const p = PAYS_INFO[GLOBAL_CY_FILTER];
   el.style.display = 'flex';
-  el.innerHTML = '<i class="ti ti-filter" style="font-size:var(--fs-xs)"></i><span>'+p.flag+' '+p.name+'</span>'+
+  el.innerHTML = '<i class="ti ti-filter" style="font-size:var(--fs-xs)"></i><span>'+p.flag+'<span class="cy-nom"> '+p.name+'</span></span>'+
     '<i class="ti ti-x" onclick="event.stopPropagation();clearGlobalCountryFilter()" style="cursor:pointer;margin-left:4px;font-size:var(--fs-sm);opacity:.8;"></i>';
 }
 
@@ -29494,7 +29518,7 @@ async function ouvrirVuePays(cy) {
           <div style="font-size:var(--fs-micro);color:var(--t2);margin-top:2px;">Score ${score.total100}/100</div>
         </div>` : ''}
         <button onclick="toggleShareMenuAlerte(event,'${cy}')" style="padding:7px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;margin-left:8px;"><i class="ti ti-share-2"></i>${LANG==='en'?'Share':'Partager'}</button>
-        <span onclick="document.getElementById('vuePaysOverlay').remove()" style="cursor:pointer;font-size:var(--fs-xl);line-height:1;margin-left:8px;color:var(--lg);" role="button" tabindex="0">&times;</span>
+        <button type="button" class="vp-fermer" onclick="document.getElementById('vuePaysOverlay').remove()" aria-label="${LANG === 'en' ? 'Close' : 'Fermer'}">&times;</button>
       </div>
       ${score ? (() => { const ligne = pastilleCouvertureFaible(derniereActuTsPays(cy), dateDernierIncident(score.events)); return ligne ? `<div style="padding:8px 20px 0 20px;">${ligne}</div>` : ''; })() : ''}
       <div class="vp-bande">
@@ -29880,8 +29904,8 @@ function renderAuthStats() {
 
 function construireBulletinPublicHTML() {
   const snap = lireInstantanePublic();
-  const dateLbl = new Date().toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'});
-  if (!snap) {
+  const dateLbl = new Date().toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'2-digit', month:'long', year:'numeric'});
+  if (!snap || !snap.topPays || !snap.topArts) {
     return '<div style="font-size:var(--fs-micro);color:var(--b);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px;">Bulletin public · ' + dateLbl + '</div>'
       + '<div style="font-size:var(--fs-sm);color:var(--t2);line-height:1.6;">Aucune veille n\'a encore été activée sur cet appareil — le bulletin se construit automatiquement dès la première connexion. Créez un accès gratuit pour l\'amorcer.</div>';
   }

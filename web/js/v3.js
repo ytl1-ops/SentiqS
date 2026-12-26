@@ -93,11 +93,12 @@
     const fin = debut.getTime() + (jours || 7) * JOUR;
     const vus = new Set();
     const proches = liste.filter((e) => e && e.status !== 'acheve' && ((e._pays && e._pays.includes(cy)) || agendaMatchesCy(e, cy)))
-      .map((e) => ({ ts: _agendaTs(e), titre: e.title, type: e.type }))
+      .map((e) => ({ ts: _agendaTs(e), titre: e.title, type: e.type, url: e.surl || e.url, cal: e._calendrier }))
       .filter((e) => e.ts >= debut.getTime() && e.ts <= fin)
       .sort((a, b) => a.ts - b.ts);
     await preTraduireRapport(proches.map((e) => e.titre));
-    return proches.map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre), type: e.type }))
+    // Comme à l'agenda : un titre pas encore dans la langue choisie ne s'affiche pas.
+    return proches.filter((e) => e.cal || actuLisible({ title: e.titre })).map((e) => ({ date: new Date(e.ts).toISOString().slice(0, 10), titre: L(e.titre), type: e.type, url: e.url }))
       .filter((e) => { const c = e.date + e.titre; if (vus.has(c) || /^(Traduction en cours|Translating)|(translation unavailable right now|traduction indisponible pour le moment)$/i.test(e.titre)) return false; vus.add(c); return true; });
   }
   // La même date et le même titre chez plusieurs pays : une seule ligne.
@@ -105,7 +106,7 @@
     const par = new Map();
     liste.forEach((e) => {
       const c = e.date + e.titre;
-      if (!par.has(c)) par.set(c, { date: e.date, titre: e.titre, type: e.type, cys: [] });
+      if (!par.has(c)) par.set(c, { date: e.date, titre: e.titre, type: e.type, url: e.url, cys: [] });
       if (!par.get(c).cys.includes(e.cy)) par.get(c).cys.push(e.cy);
     });
     return [...par.values()].sort((a, b) => a.date.localeCompare(b.date));
@@ -437,18 +438,49 @@
   const THEME_FAIT = { 'Transport': 'routes', 'Grève et manifestation': 'manifs', 'Carburant': 'eco', 'Prix': 'eco', 'Électricité et eau': 'eco', 'Santé': 'sante', 'Météo': 'sante' };
   const themeEvenement = (type) => (type === 'travaux' ? 'routes' : type === 'manifestation' ? 'manifs' : 'evenements');
   let aEnvoyer = null;
-  // Les quatre chiffres du poste de commandement, chacun mène à sa liste.
+  // Un rendez-vous touché ouvre son article ; sans article, l'agenda.
+  function htmlRdv(e) {
+    const lien = /^https?:/.test(e.url || '');
+    const ou = e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ');
+    const dedans = '<strong>' + ech(titreCourt(e.titre)) + '</strong><small>' + ech(ou) + ' · <b>' + ech(L(lien ? 'Lire l\'article' : 'Voir à l\'agenda')) + ' ›</b></small>';
+    return lien ? '<a class="v3-rdv" target="_blank" rel="noopener noreferrer" href="' + ech(e.url) + '">' + dedans + '</a>'
+      : '<button type="button" class="v3-rdv" onclick="switchView(\'agenda\', document.querySelector(\'[data-view=agenda]\'))">' + dedans + '</button>';
+  }
+  const htmlPuce = (n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>';
+  // Les quatre chiffres du poste de commandement : toucher un chiffre déplie
+  // juste dessous ce qu'il compte, chaque ligne cliquable (YORO, 25/12/2026).
+  let postes = {}, posteOuvert = '';
   function htmlPoste(lus, niveaux, venir) {
     const dans48h = new Date(Date.now() + 2 * JOUR).toISOString().slice(0, 10);
-    const kpi = (n, nom, cible, chaud) => '<button type="button" class="v3-kpi' + (chaud && n ? ' chaud' : '') + '" onclick="SentiqV3.aller(\'' + cible + '\')"><b>' + n + '</b>' + ech(L(nom)) + '</button>';
-    return '<div class="v3-poste">'
-      + kpi(lus.filter((x) => x.a.level === 'crit').length, 'Faits critiques', 'v3Retenir', true)
-      + kpi(niveaux.filter((n) => n.cle === 'rouge' || n.cle === 'marron').length, 'Pays en alerte', 'v3Pays', true)
-      + kpi(venir.filter((e) => e.date <= dans48h).length, 'Événements 48 h', 'v3Venir')
-      + kpi(venir.filter((e) => e.type === 'travaux').length + lus.filter((x) => x.theme === 'Transport').length, 'Routes à suivre', 'v3Venir')
-      + '</div>';
+    const bloc = (h) => (h ? '<div class="v3-bloc v3-venir">' + h + '</div>' : '');
+    const critiques = lus.filter((x) => x.a.level === 'crit');
+    const alerte = niveaux.filter((n) => n.cle === 'rouge' || n.cle === 'marron');
+    const bientot = venir.filter((e) => e.date <= dans48h);
+    const travaux = venir.filter((e) => e.type === 'travaux'), transport = lus.filter((x) => x.theme === 'Transport');
+    const rdvs = (l) => bloc(l.map((e) => '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>' + htmlRdv(e)).join(''));
+    postes = {
+      crit: ['Faits critiques', critiques.length, critiques.map(carteFait).join('')],
+      alerte: ['Pays en alerte', alerte.length, alerte.length ? '<div class="v3-pays">' + alerte.map(htmlPuce).join('') + '</div>' : ''],
+      h48: ['Événements 48 h', bientot.length, rdvs(bientot)],
+      routes: ['Routes à suivre', travaux.length + transport.length, transport.map(carteFait).join('') + rdvs(travaux)],
+    };
+    const kpi = (cle, chaud) => '<button type="button" class="v3-kpi' + (chaud && postes[cle][1] ? ' chaud' : '') + '" data-poste="' + cle + '" aria-controls="v3Liste" aria-expanded="false" onclick="SentiqV3.voir(\'' + cle + '\')"><b>' + postes[cle][1] + '</b>' + ech(L(postes[cle][0])) + '</button>';
+    return '<div class="v3-poste">' + kpi('crit', true) + kpi('alerte', true) + kpi('h48') + kpi('routes') + '</div><div id="v3Liste" class="v3-liste" hidden></div>';
   }
-  const aller = (id) => { const z = document.getElementById(id); if (z) z.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  function dessinerPoste() {
+    const z = document.getElementById('v3Liste'), p = postes[posteOuvert];
+    document.querySelectorAll('[data-poste]').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.poste === posteOuvert)));
+    if (!z) return;
+    z.hidden = !p;
+    z.innerHTML = p ? '<div class="v3-tete"><strong>' + ech(L(p[0])) + ' (' + p[1] + ')</strong><button type="button" class="v3-lien" onclick="SentiqV3.voir(\'\')">' + ech(L('Fermer')) + '</button></div>'
+      + (p[2] || '<p class="v3-vide">' + ech(L('Rien à signaler pour vos pays.')) + '</p>') : '';
+  }
+  function voir(cle) {
+    posteOuvert = cle === posteOuvert ? '' : cle;
+    dessinerPoste();
+    const z = document.getElementById('v3Liste');
+    if (posteOuvert && z) z.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
   // Le menu d'envoi et ses formats ne sont chargés qu'au premier toucher.
   async function envoyerEquipe(ev) {
     ev.stopPropagation();
@@ -504,14 +536,15 @@
       + '<div class="v3-actions"><button type="button" class="v3-principal" onclick="SentiqV3.envoyerEquipe(event)">Envoyer à mon équipe</button>'
       + '<button type="button" class="v3-action" onclick="switchView(\'agenda\', document.querySelector(\'[data-view=agenda]\'))">Agenda</button>'
       + '<button type="button" class="v3-action" onclick="switchView(\'flux\', document.querySelector(\'[data-view=flux]\'))">Flux</button></div>'
-      + '<div class="v3-pays" id="v3Pays">' + niveaux.map((n) => '<button type="button" onclick="ouvrirVuePays(\'' + n.cy + '\')"><span>' + ech(PAYS_INFO[n.cy].name) + '</span>' + pastille(n.cle) + '</button>').join('') + '</div>'
+      + '<div class="v3-pays">' + niveaux.map(htmlPuce).join('') + '</div>'
       + '<details class="v3-choix"' + (ouverte ? ' open' : '') + '><summary>Choisir mes pays (10 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
       + proches
-      + '<h3 id="v3Retenir">À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
+      + '<h3>À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
         : '<p class="v3-vide">Aucun fait publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
-      + (venir.length ? '<h3 id="v3Venir">' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e, k) => (k && venir[k - 1].date === e.date ? '' : '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>')
-        + '<div class="v3-rdv"><strong>' + ech(titreCourt(e.titre)) + '</strong><small>' + ech(e.cys.length > 2 ? e.cys.length + ' ' + L('de mes pays') : e.cys.map((c) => PAYS_INFO[c].name).join(', ')) + '</small></div>'), 5, (h) => '<div class="v3-bloc v3-venir">' + h + '</div>') : '')
+      + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e, k) => (k && venir[k - 1].date === e.date ? '' : '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>')
+        + htmlRdv(e)), 5, (h) => '<div class="v3-bloc v3-venir">' + h + '</div>') : '')
       + (taux ? '<p class="v3-vide">' + ech(L('Conversions au taux indicatif du')) + ' ' + jourCourt(tauxDate) + '</p>' : '');
+    dessinerPoste();
     if (ouverte) el.querySelector('.v3-choix').lastElementChild.scrollTop = defile;
     depliees.forEach((k) => { const d = el.querySelector('details.v3-plus[data-k="' + k + '"]'); if (d) d.open = true; });
     // Toutes les 30 s : l'heure et l'âge des données ; nouveau bloc quand le moment
@@ -590,7 +623,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, aller, mesPays, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, voir, mesPays, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
