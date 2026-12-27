@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Construit web/assets/cartes/XX.json (un fond par pays) à partir de Natural
-// Earth (domaine public) : contours des régions et position des localités.
+// Earth (domaine public) : contours des régions et position des localités ;
+// les petites villes viennent de GeoNames (paquet all-the-cities, CC BY 4.0),
+// à installer dans le même dossier.
 // Usage : node scripts/construire-cartes.js <dossier contenant
 // ne_10m_admin_1_states_provinces.geojson et ne_10m_populated_places_simple.geojson>
 'use strict';
@@ -8,10 +10,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { paysAEcrire } = require('./lib/bulletin');
 const src = process.argv[2];
+const { lieuxConnus } = require('./lib/incidents-verifies');
 if (!src) throw new Error('dossier source manquant');
 const lire = (n) => JSON.parse(fs.readFileSync(path.join(src, n), 'utf8')).features;
 const regions = lire('ne_10m_admin_1_states_provinces.geojson');
 const villes = lire('ne_10m_populated_places_simple.geojson');
+const geonames = require(path.resolve(src, 'node_modules', 'all-the-cities'));
 const SORTIE = path.join(__dirname, '..', 'web', 'assets', 'cartes');
 const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -22,7 +26,10 @@ const ALIAS = {
   'Kordofan': ['North Kordufan', 'South Kordufan'], 'Niger State': ['Niger'], 'Extrême-Nord': ['Extreme-Nord', 'Far North'],
   'Lower Shabelle': ['Shabeellaha Hoose'], 'Middle Shabelle': ['Shabeellaha Dhexe'], 'Mogadiscio': ['Mogadishu'], 'Djouba': ['Juba'],
   'Lac Tchad': ['Bol'], 'Ituri': ['Bunia'], 'Tombouctou': ['Timbuktu'], "Fada N'Gourma": ["Fada Ngourma", 'Gourma'],
-  'Tillabéri': ['Tillaberi'], 'Nord-Kivu': ['Nord-Kivu'], 'Sud-Kivu': ['Sud-Kivu'], 'Kivu': ['Nord-Kivu', 'Sud-Kivu'],
+  'Tillabéri': ['Tillaberi'], 'North Kivu': ['Nord-Kivu'], 'South Kivu': ['Sud-Kivu'], 'Addis-Abeba': ['Addis Ababa'],
+  'Plateau State': ['Plateau'], 'Delta State': ['Delta'], 'Rivers State': ['Rivers'], 'FCT': ['Federal Capital Territory'], 'Nasarawa': ['Nassarawa'],
+  'Port-Soudan': ['Port Sudan'], "N'Zérékoré": ['Nzerekore'], 'Central Region': ['Central'], 'Eastern Region': ['Eastern'],
+  'Western Region': ['Western'], 'Volta Region': ['Volta'], 'Atacora': ['Atakora'], 'Nord-Kivu': ['Nord-Kivu'], 'Sud-Kivu': ['Sud-Kivu'], 'Kivu': ['Nord-Kivu', 'Sud-Kivu'],
 };
 
 function simplifier(pts, tol) {
@@ -74,6 +81,12 @@ for (const cy of paysAEcrire()) {
   for (const [nom, cibles] of Object.entries(ALIAS)) {
     const pts = cibles.map((c) => Object.keys(lieux).find((l) => norm(l) === norm(c))).filter(Boolean).map((l) => lieux[l]);
     if (pts.length && !lieux[nom]) lieux[nom] = [0, 1].map((i) => Math.round(pts.reduce((t, p) => t + p[i], 0) / pts.length));
+  }
+  // Localités des listes que Natural Earth n'a pas : GeoNames (CC BY 4.0).
+  for (const { nom } of lieuxConnus(cy).values()) {
+    if (Object.keys(lieux).some((l) => norm(l) === norm(nom))) continue;
+    const v = geonames.filter((c) => c.country === cy && norm(c.name) === norm(nom)).sort((a, b) => b.population - a.population)[0];
+    if (v) ajouter(nom, v.loc.coordinates[0], v.loc.coordinates[1]);
   }
   const json = JSON.stringify({ w: Math.round((e - o) * k * ech), h: Math.round((n - s) * ech), o, n, k, ech, regions: feats.map((f, i) => ({ n: f.properties.name, d: dRegion[i] })), lieux });
   fs.writeFileSync(path.join(SORTIE, cy + '.json'), json + '\n');

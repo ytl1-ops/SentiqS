@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-27T22:45:10.011Z",
+ "genere": "2026-12-27T22:55:45.046Z",
  "calcule": "2026-12-27",
  "pays": {
   "BF": [
@@ -2308,19 +2308,13 @@
      1
     ]
    },
-   "lieux": [
-    [
-     "Djibouti",
-     1,
-     0
-    ]
-   ],
+   "lieux": [],
    "derniers": [
     {
      "date": "17/12/2026",
      "type": "Attaques et combats",
      "titre": "Le pétrolier coule au large des côtes de Djibouti après une attaque",
-     "lieu": "Djibouti",
+     "lieu": "",
      "recoupe": false,
      "src": "Somaliland Standard",
      "url": "https://www.somalilandstandard.com/oil-tanker-sinks-off-the-coast-of-djibouti-following-an-attack/"
@@ -2976,7 +2970,7 @@
    "lieux": [
     [
      "Bissau",
-     3,
+     1,
      0
     ]
    ],
@@ -2985,7 +2979,7 @@
      "date": "25/12/2026",
      "type": "Autres violences",
      "titre": "Guinée-Bissau: le général Horta N'Tam gracie les militaires accusés de coup d'État",
-     "lieu": "Bissau",
+     "lieu": "",
      "recoupe": false,
      "src": "RFI Afrique",
      "url": "https://www.rfi.fr/fr/afrique/20261225-guin%C3%A9e-bissau-le-g%C3%A9n%C3%A9ral-horta-n-tam-gracie-les-militaires-accus%C3%A9s-de-coup-d-%C3%A9tat"
@@ -2994,7 +2988,7 @@
      "date": "11/12/2026",
      "type": "Attaques et combats",
      "titre": "Domingos Simões Pereira s'attaque à la crise politique en Guinée-Bissau lors de l'investiture du Cap-Vert PR",
-     "lieu": "Bissau",
+     "lieu": "",
      "recoupe": false,
      "src": "Forbes África Lusofona",
      "url": "https://forbesafricalusofona.com/domingos-simoes-pereira-aborda-crise-politica-na-guine-bissau-durante-investidura-do-pr-de-cabo-verde/"
@@ -4246,11 +4240,6 @@
      3
     ],
     [
-     "Mocambique",
-     5,
-     3
-    ],
-    [
      "Niassa",
      5,
      3
@@ -4353,7 +4342,7 @@
      "date": "21/12/2026",
      "type": "Enlèvements",
      "titre": "Chapo annonce l'absence d'enlèvements au Mozambique depuis octobre 2025",
-     "lieu": "Mocambique",
+     "lieu": "",
      "recoupe": false,
      "src": "O Pais Mozambique",
      "url": "https://opais.co.mz/chapo-anuncia-ausencia-de-raptos-em-mocambique-desde-outubro-de-2025/"
@@ -4641,11 +4630,6 @@
      0
     ],
     [
-     "Niger",
-     15,
-     6
-    ],
-    [
      "Zamfara",
      14,
      4
@@ -4679,6 +4663,11 @@
      "Lagos",
      9,
      0
+    ],
+    [
+     "Niger State",
+     9,
+     3
     ],
     [
      "Kano",
@@ -4769,11 +4758,6 @@
      "Kwara",
      3,
      0
-    ],
-    [
-     "Niger State",
-     3,
-     1
     ],
     [
      "Oyo",
@@ -4934,7 +4918,7 @@
      "date": "27/12/2026",
      "type": "Terrorisme",
      "titre": "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
-     "lieu": "Niger",
+     "lieu": "Niger State",
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"

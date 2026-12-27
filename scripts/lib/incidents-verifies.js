@@ -237,7 +237,7 @@ function lieuxConnus(cy) {
   const ajouter = (l, zone) => {
     const brut = l.replace(/^=/, '');
     const cle = norm(brut).replace(/[^a-z0-9]+/g, ' ').trim();
-    if (cle.length < 3) return;
+    if (cle.length < 3 || PAS_UN_LIEU.test(cle)) return;
     const nom = ALIAS_LIEUX[cle] || brut;
     zone = String(zone || '').replace(/=/g, '').replace(/\s*\(.*\)\s*$/, '');
     const deja = vus.get(cle);
@@ -252,10 +252,14 @@ function lieuxConnus(cy) {
   } catch (e) { /* pas de carte : les listes seules */ }
   return vus;
 }
+// Un nom de pays n'est pas une localité : « Niger » n'est pas l'État du Niger,
+// « Guinée-Bissau » ne situe rien à Bissau (contrôle des 54 cartes, 27/12/2026).
+const NOMS_PAYS = /\b(guinea bissau|guinee bissau|guine bissau|sierra leone|burkina faso|cote d ivoire|sud soudan|south sudan|soudan du sud)\b/gi;
+const PAS_UN_LIEU = /^(niger|mocambique|mozambique|mali|tchad|chad|soudan|sudan|benin|togo|ghana|senegal|guinee|guinea|cameroun|cameroon|gabon|congo|angola|kenya|uganda|ouganda|somalie|somalia|ethiopie|ethiopia|libye|libya|egypte|egypt|algerie|algeria|maroc|morocco|rwanda|burundi|zambie|zambia|namibie|namibia|malawi|djibouti)$/;
 // Nom propre seulement (initiale majuscule) : « mango » n'est pas Mango. Le
 // plus long d'abord : « Nord-Kivu » ne compte pas aussi pour « Kivu ».
 function lieuxCites(texte, connus) {
-  let mots = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, ' ');
+  let mots = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, ' ').replace(NOMS_PAYS, '#');
   const trouves = new Map();
   [...connus].sort((a, b) => b[0].length - a[0].length).forEach(([cle, l]) => {
     const re = new RegExp('(^| )(' + cle.replace(/ /g, '[ ]') + ')(?= |$)', 'gi');
@@ -362,4 +366,4 @@ function lireCumuls(racine) {
   return tout;
 }
 
-module.exports = { construire, signaler, mesurerActualite, recenser, lireCumuls, retenable, memeFait };
+module.exports = { construire, signaler, mesurerActualite, recenser, lireCumuls, lieuxConnus, lieuxCites, retenable, memeFait };
