@@ -22,8 +22,8 @@ const { doc, getDoc, setDoc, deleteDoc } = require('firebase/firestore');
   const jour = (dAgo) => new Date(Date.now() - dAgo * 864e5).toISOString().slice(0, 10);
   const profils = {
     essai: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(3600e3) } },
-    echu: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(6 * 864e5) } },
-    limite: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(3 * 864e5) } },
+    echu: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(10 * 864e5) } },
+    limite: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(7 * 864e5) } },
     paye: { status: 'active', role: 'user', data: { plan: 'pro', createdAt: iso(60 * 864e5) } },
     prolonge: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(60 * 864e5), accesJusquau: jour(-3) } },
     coupe: { status: 'active', role: 'user', data: { plan: 'pro', createdAt: iso(1 * 864e5), accesJusquau: jour(2) } },
@@ -48,8 +48,8 @@ const { doc, getDoc, setDoc, deleteDoc } = require('firebase/firestore');
   const res = [];
   const t = async (nom, attendu, p) => { try { await (attendu ? assertSucceeds(p) : assertFails(p)); res.push('ok   ' + nom); } catch (e) { res.push('FAIL ' + nom + ' : ' + e.message); } };
   await t('essai en cours lit le cache', true, getDoc(doc(ctx('essai'), 'collecte_partagee', 'global')));
-  await t('essai échu (6 j) ne lit pas', false, getDoc(doc(ctx('echu'), 'collecte_partagee', 'global')));
-  await t('essai de 3 j (dans la marge du jour) lit', true, getDoc(doc(ctx('limite'), 'collecte_partagee', 'global')));
+  await t('essai échu (10 j) ne lit pas', false, getDoc(doc(ctx('echu'), 'collecte_partagee', 'global')));
+  await t('essai de 7 j (dans les 7 jours annoncés) lit', true, getDoc(doc(ctx('limite'), 'collecte_partagee', 'global')));
   await t('forfait payant lit', true, getDoc(doc(ctx('paye'), 'collecte_partagee', 'global')));
   await t('accès prolongé par l admin lit', true, getDoc(doc(ctx('prolonge'), 'collecte_partagee', 'global')));
   await t('accès coupé par l admin ne lit pas', false, getDoc(doc(ctx('coupe'), 'collecte_partagee', 'global')));
