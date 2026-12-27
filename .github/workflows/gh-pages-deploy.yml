@@ -27,7 +27,7 @@ jobs:
     # GitHub Pages ne publie pas un dépôt privé sur l'offre gratuite (27/12/2026) :
     # le site est servi par Firebase, ce job ne tourne que si le dépôt redevient public.
     if: github.event.repository.private != true
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.premier-essai.outputs.page_url }}
@@ -97,7 +97,7 @@ jobs:
   # Le compte de service doit porter le rôle « Administrateur Firebase »
   # (voir FIREBASE.md, « Déployer »).
   firebase:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     concurrency:
       group: firebase-hosting
       cancel-in-progress: false

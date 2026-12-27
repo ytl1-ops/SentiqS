@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   apercu:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     concurrency:
       group: firebase-hosting
       cancel-in-progress: false

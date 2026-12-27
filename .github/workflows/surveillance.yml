@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   surveillance:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
