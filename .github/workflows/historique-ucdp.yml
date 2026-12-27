@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: historique-ucdp-${{ github.ref }}
@@ -32,5 +33,10 @@ jobs:
           git config user.name "historique-ucdp"
           git config user.email "historique-ucdp@users.noreply.github.com"
           git add web/historique/ucdp.json
-          git diff --cached --quiet || git commit -m "Historique UCDP depuis 2015"
+          git diff --cached --quiet && exit 0
+          git commit -m "Historique UCDP depuis 2015"
           git pull --rebase && git push
+          # Un push du robot ne publie pas seul : demander le déploiement.
+          if [ "$GITHUB_REF_NAME" = main ]; then gh workflow run gh-pages-deploy.yml --ref main; fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
