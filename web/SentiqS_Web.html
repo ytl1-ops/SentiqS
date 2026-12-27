@@ -1516,7 +1516,6 @@ html.appli-android .achat-externe{display:none!important}
 .paymethod-card .tgl{margin-top:2px}
 .paymethod-card .pm-detail{width:100%;padding:5px 7px;border:1px solid var(--bd);border-radius:5px;
   font-size:var(--fs-xs);font-family:inherit;color:var(--t);background:var(--w);text-align:center}
-#contactPanel{z-index:100000}
 /* Paiement en ligne : bouton principal, pleine largeur (27/12/2026). */
 #pdPaystack:not([hidden]){display:flex;justify-content:center;width:100%;box-sizing:border-box;margin:4px 0 16px;padding:13px;border-radius:8px;background:var(--b);color:var(--on-b);border:1px solid var(--b);font-size:var(--fs-md);font-weight:700;position:static;flex:none}
 /* Numéros affichés au client dans « Payer mon abonnement » (13/11/2026) */
@@ -5721,9 +5720,9 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
               </div>
             </div>
             <div class="pm-sec-body" style="padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px">
-              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('question')"><i class="ti ti-users" aria-hidden="true"></i> <span>Demander un compte pour un membre</span></button>
-              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('question')"><i class="ti ti-mail" aria-hidden="true"></i> <span>Assistance prioritaire</span></button>
-              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('facturation')"><i class="ti ti-receipt" aria-hidden="true"></i> <span>Facturation en USD ou EUR</span></button>
+              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('question')"><i class="ti ti-users" aria-hidden="true"></i> <span data-i18n="inst_membre">Demander un compte pour un membre</span></button>
+              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('question')"><i class="ti ti-mail" aria-hidden="true"></i> <span data-i18n="inst_assist">Assistance prioritaire</span></button>
+              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('facturation')"><i class="ti ti-receipt" aria-hidden="true"></i> <span data-i18n="inst_devise">Facturation en USD ou EUR</span></button>
             </div>
           </div>
 
@@ -7246,6 +7245,7 @@ const I18N = {
     logo_sub:"54 pays, une seule salle de veille",
     live_pret:'Collecte…', version_nouvelle:'Une nouvelle version de SentiqS est en ligne', version_recharger:'Recharger', version_plus_tard:'Plus tard', donnees_maj:'Actus de {q}', donnees_maj_titre:'Actus mises à jour à {q} (il y a {a})', btn_actualiser:'Actualiser', btn_diagnostic:'Diagnostic', btn_aller_a:'Aller à…', btn_retour:'Retour', btn_assistant:'Veille active', btn_assistant_q:'Demander à Veille active', louis_bulle:'Veille active', btn_installer_app:'Installer l\'application', btn_hors_ligne:'Version hors ligne', hl_pas_de_collecte:'Version hors ligne : aucune collecte. Ouvrez l\'appli en ligne pour la veille en direct.', hl_reserve:'La version hors ligne est réservée aux forfaits payants.', hl_generation:'Préparation de la version hors ligne…', hl_pret:'Version hors ligne téléchargée. Ne la publiez pas : elle contient vos actus.', hl_echec:'Version hors ligne impossible pour le moment (réseau). Réessayez.', hl_depuis_fichier:'Ce fichier est déjà une version hors ligne.', btn_aller_pays:'Aller à un pays', btn_theme_sombre:'Sombre',
     menu_params:'Paramètres & Administration', menu_access:'Gestion des accès', menu_logout:'Se déconnecter',
+    inst_membre:'Demander un compte pour un membre', inst_assist:'Assistance prioritaire', inst_devise:'Facturation en USD ou EUR',
     menu_reclam:'Nous contacter', menu_paiement:'Payer mon abonnement',
     menu_mode_emploi:"Mode d'emploi (PDF)",
     proxy_title:'Collecte RSS automatique — Cliquez Actualiser',
@@ -7411,6 +7411,7 @@ const I18N = {
     logo_sub:'54 countries, one watch room',
     live_pret:'Collecting…', version_nouvelle:'A new version of SentiqS is online', version_recharger:'Reload', version_plus_tard:'Later', donnees_maj:'News as of {q}', donnees_maj_titre:'News updated at {q} ({a} ago)', btn_actualiser:'Refresh', btn_diagnostic:'Diagnostic', btn_aller_a:'Go to…', btn_retour:'Back', btn_assistant:'Veille active', btn_assistant_q:'Ask Veille active', louis_bulle:'Veille active', btn_installer_app:'Install the app', btn_hors_ligne:'Offline version', hl_pas_de_collecte:'Offline version: no collection. Open the online app for live monitoring.', hl_reserve:'The offline version is reserved for paid plans.', hl_generation:'Preparing the offline version…', hl_pret:'Offline version downloaded. Do not publish it: it contains your news.', hl_echec:'Offline version unavailable right now (network). Try again.', hl_depuis_fichier:'This file is already an offline version.', btn_aller_pays:'Go to a country', btn_theme_sombre:'Dark',
     menu_params:'Settings & Administration', menu_access:'Access management', menu_logout:'Log out',
+    inst_membre:'Request an account for a member', inst_assist:'Priority support', inst_devise:'Billing in USD or EUR',
     menu_reclam:'Contact us', menu_paiement:'Pay my subscription',
     menu_mode_emploi:'User guide (PDF)',
     proxy_title:'Automatic RSS collection — Click Refresh',
