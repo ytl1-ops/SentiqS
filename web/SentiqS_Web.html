@@ -29088,19 +29088,19 @@ function appliquerGrille(r) {
   return r;
 }
 
-// Attaques par localité (60 jours), lieux écrits dans les incidents seulement.
+// Attaques par localité (90 jours, dont les 30 derniers), lieux écrits dans les incidents seulement.
 function tableauZones(cy) {
   const zones = (typeof ZONES_TOUCHEES !== 'undefined' && ZONES_TOUCHEES[cy]) || [];
   if (!zones.length) return '';
   const td = 'padding:2px 6px 2px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);text-align:left;';
   const th = td + 'color:var(--lg);font-weight:700;';
   return '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);overflow-x:auto;">'
-    + '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin-bottom:4px;">Attaques par localité (60 jours)</div>'
+    + '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin-bottom:4px;">Attaques par localité (90 jours)</div>'
     + '<table style="width:100%;border-collapse:collapse;color:var(--t);"><tr>'
-    + ['Localité', 'Attaques', 'Terroristes', 'Recoupées', 'Dernière'].map(h => '<th style="' + th + '">' + h + '</th>').join('') + '</tr>'
+    + ['Localité', '90 jours', '30 jours', 'Terroristes', 'Recoupées', 'Dernière'].map(h => '<th style="' + th + '">' + h + '</th>').join('') + '</tr>'
     + zones.map(z => '<tr><td style="' + td + '"><strong>' + escHtml(z.lieu) + '</strong>' + (z.zone && z.zone !== z.lieu ? '<br><span style="color:var(--lg);">' + escHtml(z.zone) + '</span>' : '') + '</td>'
-      + [z.attaques, z.terroristes, z.recoupees, escHtml(z.dernier)].map(v => '<td style="' + td + '">' + v + '</td>').join('') + '</tr>').join('')
-    + '</table></div>';
+      + [z.attaques, z.recentes, z.terroristes, z.recoupees, escHtml(z.dernier)].map(v => '<td style="' + td + '">' + v + '</td>').join('') + '</tr>').join('')
+    + '</table><div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div></div>';
 }
 
 function calcAlertScoreBrut(cy, exclus) {

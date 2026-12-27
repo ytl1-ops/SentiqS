@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-27T22:34:14.563Z",
+ "genere": "2026-12-27T22:39:08.791Z",
  "calcule": "2026-12-27",
  "pays": {
   "BF": [
@@ -1170,6 +1170,7 @@
     "lieu": "Fada N'Gourma",
     "zone": "Est",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 1,
     "dernier": "24/12/2026"
@@ -1178,6 +1179,7 @@
     "lieu": "Tougouri",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "16/12/2026"
@@ -1188,6 +1190,7 @@
     "lieu": "Cotonou",
     "zone": "Sud",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "22/12/2026"
@@ -1196,6 +1199,7 @@
     "lieu": "Mono",
     "zone": "Sud",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "04/12/2026"
@@ -1206,6 +1210,7 @@
     "lieu": "Ituri",
     "zone": "Est",
     "attaques": 11,
+    "recentes": 10,
     "terroristes": 7,
     "recoupees": 7,
     "dernier": "23/12/2026"
@@ -1214,6 +1219,7 @@
     "lieu": "Uvira",
     "zone": "Est",
     "attaques": 9,
+    "recentes": 9,
     "terroristes": 2,
     "recoupees": 5,
     "dernier": "25/12/2026"
@@ -1222,6 +1228,7 @@
     "lieu": "Sud-Kivu",
     "zone": "Est",
     "attaques": 8,
+    "recentes": 8,
     "terroristes": 0,
     "recoupees": 5,
     "dernier": "23/12/2026"
@@ -1230,6 +1237,7 @@
     "lieu": "Nord-Kivu",
     "zone": "Est",
     "attaques": 6,
+    "recentes": 6,
     "terroristes": 2,
     "recoupees": 0,
     "dernier": "21/12/2026"
@@ -1238,6 +1246,7 @@
     "lieu": "Masisi",
     "zone": "Est",
     "attaques": 5,
+    "recentes": 5,
     "terroristes": 0,
     "recoupees": 1,
     "dernier": "23/12/2026"
@@ -1246,6 +1255,7 @@
     "lieu": "Djugu",
     "zone": "Est",
     "attaques": 5,
+    "recentes": 5,
     "terroristes": 0,
     "recoupees": 3,
     "dernier": "23/12/2026"
@@ -1254,6 +1264,7 @@
     "lieu": "Beni",
     "zone": "Est",
     "attaques": 4,
+    "recentes": 4,
     "terroristes": 1,
     "recoupees": 1,
     "dernier": "19/12/2026"
@@ -1262,6 +1273,7 @@
     "lieu": "Walikale",
     "zone": "Est",
     "attaques": 4,
+    "recentes": 4,
     "terroristes": 0,
     "recoupees": 2,
     "dernier": "25/12/2026"
@@ -1270,6 +1282,7 @@
     "lieu": "Haut-Uele",
     "zone": "Nord et centre",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 1,
     "recoupees": 2,
     "dernier": "24/12/2026"
@@ -1278,6 +1291,7 @@
     "lieu": "Lubumbashi",
     "zone": "Sud-Est",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "24/12/2026"
@@ -1288,6 +1302,7 @@
     "lieu": "Bangui",
     "zone": "",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "17/12/2026"
@@ -1296,6 +1311,7 @@
     "lieu": "Birao",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "13/12/2026"
@@ -1306,6 +1322,7 @@
     "lieu": "Brazzaville",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "26/12/2026"
@@ -1316,6 +1333,7 @@
     "lieu": "Extrême-Nord",
     "zone": "Grand Nord",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "27/12/2026"
@@ -1324,6 +1342,7 @@
     "lieu": "Yaoundé",
     "zone": "Centre, Sud et Littoral",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "07/12/2026"
@@ -1334,6 +1353,7 @@
     "lieu": "Alger",
     "zone": "",
     "attaques": 3,
+    "recentes": 2,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "23/12/2026"
@@ -1344,6 +1364,7 @@
     "lieu": "Central Region",
     "zone": "Accra et côte",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "20/12/2026"
@@ -1352,6 +1373,7 @@
     "lieu": "Eastern Region",
     "zone": "Centre",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "20/12/2026"
@@ -1360,6 +1382,7 @@
     "lieu": "Accra",
     "zone": "Accra et côte",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "05/12/2026"
@@ -1368,9 +1391,19 @@
     "lieu": "Volta Region",
     "zone": "Est",
     "attaques": 1,
+    "recentes": 0,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "30/10/2026"
+   },
+   {
+    "lieu": "Tema",
+    "zone": "Accra et côte",
+    "attaques": 1,
+    "recentes": 0,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "28/10/2026"
    }
   ],
   "GN": [
@@ -1378,6 +1411,7 @@
     "lieu": "Conakry",
     "zone": "Conakry et Basse-Guinée",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "18/12/2026"
@@ -1386,6 +1420,7 @@
     "lieu": "Dixinn",
     "zone": "Conakry et Basse-Guinée",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "18/12/2026"
@@ -1394,6 +1429,7 @@
     "lieu": "Labé",
     "zone": "Moyenne-Guinée",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "16/12/2026"
@@ -1402,6 +1438,7 @@
     "lieu": "N'Zérékoré",
     "zone": "Guinée forestière",
     "attaques": 1,
+    "recentes": 0,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "26/11/2026"
@@ -1412,6 +1449,7 @@
     "lieu": "Bissau",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "11/12/2026"
@@ -1422,6 +1460,7 @@
     "lieu": "Nairobi",
     "zone": "",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "08/12/2026"
@@ -1430,9 +1469,21 @@
     "lieu": "Eldoret",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 1,
     "dernier": "21/12/2026"
+   }
+  ],
+  "LR": [
+   {
+    "lieu": "Monrovia",
+    "zone": "Monrovia et Montserrado",
+    "attaques": 1,
+    "recentes": 0,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "27/10/2026"
    }
   ],
   "LY": [
@@ -1440,6 +1491,7 @@
     "lieu": "Benghazi",
     "zone": "",
     "attaques": 4,
+    "recentes": 2,
     "terroristes": 0,
     "recoupees": 2,
     "dernier": "02/12/2026"
@@ -1448,6 +1500,7 @@
     "lieu": "Tripoli",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 1,
     "dernier": "02/12/2026"
@@ -1458,6 +1511,7 @@
     "lieu": "Toamasina",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "23/12/2026"
@@ -1468,6 +1522,7 @@
     "lieu": "Ségou",
     "zone": "Centre",
     "attaques": 4,
+    "recentes": 1,
     "terroristes": 3,
     "recoupees": 1,
     "dernier": "18/12/2026"
@@ -1476,38 +1531,43 @@
     "lieu": "Gao",
     "zone": "Nord",
     "attaques": 3,
+    "recentes": 2,
     "terroristes": 2,
     "recoupees": 1,
     "dernier": "22/12/2026"
    },
    {
-    "lieu": "Niono",
-    "zone": "Centre",
-    "attaques": 2,
-    "terroristes": 2,
-    "recoupees": 0,
-    "dernier": "25/11/2026"
-   },
-   {
     "lieu": "Ménaka",
     "zone": "Nord",
-    "attaques": 2,
-    "terroristes": 1,
+    "attaques": 3,
+    "recentes": 2,
+    "terroristes": 2,
     "recoupees": 1,
     "dernier": "16/12/2026"
    },
    {
     "lieu": "Tombouctou",
     "zone": "Nord",
-    "attaques": 2,
-    "terroristes": 1,
-    "recoupees": 1,
+    "attaques": 3,
+    "recentes": 2,
+    "terroristes": 2,
+    "recoupees": 2,
     "dernier": "05/12/2026"
+   },
+   {
+    "lieu": "Niono",
+    "zone": "Centre",
+    "attaques": 2,
+    "recentes": 0,
+    "terroristes": 2,
+    "recoupees": 0,
+    "dernier": "25/11/2026"
    },
    {
     "lieu": "San",
     "zone": "Centre",
     "attaques": 2,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "30/11/2026"
@@ -1516,6 +1576,7 @@
     "lieu": "Bourem",
     "zone": "Nord",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 1,
     "dernier": "23/12/2026"
@@ -1524,6 +1585,7 @@
     "lieu": "Kayes",
     "zone": "Sud et Ouest",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 1,
     "dernier": "13/12/2026"
@@ -1532,6 +1594,7 @@
     "lieu": "Djenné",
     "zone": "Centre",
     "attaques": 1,
+    "recentes": 0,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "29/10/2026"
@@ -1540,6 +1603,7 @@
     "lieu": "Bamako",
     "zone": "Bamako et Koulikoro",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 1,
     "dernier": "19/12/2026"
@@ -1550,6 +1614,7 @@
     "lieu": "Lilongwe",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "01/12/2026"
@@ -1560,6 +1625,7 @@
     "lieu": "Niassa",
     "zone": "Nord",
     "attaques": 4,
+    "recentes": 4,
     "terroristes": 3,
     "recoupees": 1,
     "dernier": "22/12/2026"
@@ -1568,6 +1634,7 @@
     "lieu": "Cabo Delgado",
     "zone": "Nord",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "27/12/2026"
@@ -1576,6 +1643,7 @@
     "lieu": "Macomia",
     "zone": "Nord",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "21/12/2026"
@@ -1584,6 +1652,7 @@
     "lieu": "Maputo",
     "zone": "Sud",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "04/12/2026"
@@ -1592,6 +1661,7 @@
     "lieu": "Montepuez",
     "zone": "Nord",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "30/11/2026"
@@ -1602,6 +1672,7 @@
     "lieu": "Windhoek",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "10/12/2026"
@@ -1609,9 +1680,19 @@
   ],
   "NE": [
    {
+    "lieu": "Agadez",
+    "zone": "Nord",
+    "attaques": 3,
+    "recentes": 0,
+    "terroristes": 0,
+    "recoupees": 2,
+    "dernier": "01/11/2026"
+   },
+   {
     "lieu": "Tillabéri",
     "zone": "Ouest",
     "attaques": 2,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 1,
     "dernier": "28/11/2026"
@@ -1620,6 +1701,7 @@
     "lieu": "Tahoua",
     "zone": "Ouest",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "29/11/2026"
@@ -1628,6 +1710,7 @@
     "lieu": "Dosso",
     "zone": "Ouest",
     "attaques": 1,
+    "recentes": 0,
     "terroristes": 0,
     "recoupees": 1,
     "dernier": "18/11/2026"
@@ -1636,17 +1719,37 @@
     "lieu": "Téra",
     "zone": "Ouest",
     "attaques": 1,
+    "recentes": 0,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "13/11/2026"
    },
    {
-    "lieu": "Agadez",
-    "zone": "Nord",
+    "lieu": "Niamey",
+    "zone": "Niamey",
     "attaques": 1,
+    "recentes": 0,
+    "terroristes": 0,
+    "recoupees": 1,
+    "dernier": "28/10/2026"
+   },
+   {
+    "lieu": "Maradi",
+    "zone": "Sud et Est",
+    "attaques": 1,
+    "recentes": 0,
     "terroristes": 0,
     "recoupees": 0,
-    "dernier": "01/11/2026"
+    "dernier": "23/10/2026"
+   },
+   {
+    "lieu": "Tessaoua",
+    "zone": "Sud et Est",
+    "attaques": 1,
+    "recentes": 0,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "23/10/2026"
    }
   ],
   "NG": [
@@ -1654,6 +1757,7 @@
     "lieu": "Plateau",
     "zone": "Centre",
     "attaques": 27,
+    "recentes": 27,
     "terroristes": 3,
     "recoupees": 10,
     "dernier": "27/12/2026"
@@ -1662,6 +1766,7 @@
     "lieu": "Zamfara",
     "zone": "Nord-Ouest",
     "attaques": 11,
+    "recentes": 11,
     "terroristes": 4,
     "recoupees": 7,
     "dernier": "27/12/2026"
@@ -1670,6 +1775,7 @@
     "lieu": "Borno",
     "zone": "Nord-Est",
     "attaques": 10,
+    "recentes": 10,
     "terroristes": 5,
     "recoupees": 4,
     "dernier": "24/12/2026"
@@ -1678,6 +1784,7 @@
     "lieu": "Osun",
     "zone": "Sud-Ouest",
     "attaques": 10,
+    "recentes": 10,
     "terroristes": 3,
     "recoupees": 3,
     "dernier": "26/12/2026"
@@ -1686,6 +1793,7 @@
     "lieu": "Kogi",
     "zone": "Centre",
     "attaques": 10,
+    "recentes": 10,
     "terroristes": 2,
     "recoupees": 6,
     "dernier": "27/12/2026"
@@ -1694,6 +1802,7 @@
     "lieu": "Kaduna",
     "zone": "Nord-Ouest",
     "attaques": 9,
+    "recentes": 9,
     "terroristes": 5,
     "recoupees": 6,
     "dernier": "27/12/2026"
@@ -1702,6 +1811,7 @@
     "lieu": "Lagos",
     "zone": "Sud-Ouest",
     "attaques": 8,
+    "recentes": 8,
     "terroristes": 1,
     "recoupees": 4,
     "dernier": "27/12/2026"
@@ -1710,6 +1820,7 @@
     "lieu": "Niger State",
     "zone": "Centre",
     "attaques": 7,
+    "recentes": 6,
     "terroristes": 5,
     "recoupees": 4,
     "dernier": "27/12/2026"
@@ -1718,6 +1829,7 @@
     "lieu": "Enugu",
     "zone": "Sud-Est",
     "attaques": 6,
+    "recentes": 5,
     "terroristes": 1,
     "recoupees": 3,
     "dernier": "24/12/2026"
@@ -1726,6 +1838,7 @@
     "lieu": "Benue",
     "zone": "Centre",
     "attaques": 5,
+    "recentes": 5,
     "terroristes": 3,
     "recoupees": 4,
     "dernier": "27/12/2026"
@@ -1736,6 +1849,7 @@
     "lieu": "Darfour",
     "zone": "",
     "attaques": 9,
+    "recentes": 9,
     "terroristes": 4,
     "recoupees": 7,
     "dernier": "27/12/2026"
@@ -1744,6 +1858,7 @@
     "lieu": "Nyala",
     "zone": "",
     "attaques": 4,
+    "recentes": 4,
     "terroristes": 2,
     "recoupees": 4,
     "dernier": "25/12/2026"
@@ -1752,6 +1867,7 @@
     "lieu": "Khartoum",
     "zone": "",
     "attaques": 3,
+    "recentes": 3,
     "terroristes": 2,
     "recoupees": 1,
     "dernier": "25/12/2026"
@@ -1760,6 +1876,7 @@
     "lieu": "Kordofan",
     "zone": "",
     "attaques": 3,
+    "recentes": 3,
     "terroristes": 1,
     "recoupees": 2,
     "dernier": "25/12/2026"
@@ -1770,6 +1887,7 @@
     "lieu": "Dakar",
     "zone": "Dakar et Thiès",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 0,
     "recoupees": 2,
     "dernier": "24/12/2026"
@@ -1778,6 +1896,7 @@
     "lieu": "Mbour",
     "zone": "Dakar et Thiès",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "12/12/2026"
@@ -1786,6 +1905,7 @@
     "lieu": "Thiès",
     "zone": "Dakar et Thiès",
     "attaques": 1,
+    "recentes": 0,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "23/11/2026"
@@ -1794,9 +1914,19 @@
     "lieu": "Diourbel",
     "zone": "Centre",
     "attaques": 1,
+    "recentes": 0,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "18/11/2026"
+   },
+   {
+    "lieu": "Kédougou",
+    "zone": "Sud et Est",
+    "attaques": 1,
+    "recentes": 0,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "28/10/2026"
    }
   ],
   "SO": [
@@ -1804,6 +1934,7 @@
     "lieu": "Baidoa",
     "zone": "",
     "attaques": 6,
+    "recentes": 6,
     "terroristes": 0,
     "recoupees": 2,
     "dernier": "11/12/2026"
@@ -1812,6 +1943,7 @@
     "lieu": "Mogadiscio",
     "zone": "",
     "attaques": 3,
+    "recentes": 3,
     "terroristes": 1,
     "recoupees": 2,
     "dernier": "20/12/2026"
@@ -1820,6 +1952,7 @@
     "lieu": "Beledweyne",
     "zone": "",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "20/12/2026"
@@ -1828,6 +1961,7 @@
     "lieu": "Lower Shabelle",
     "zone": "",
     "attaques": 1,
+    "recentes": 0,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "24/11/2026"
@@ -1838,6 +1972,7 @@
     "lieu": "Djouba",
     "zone": "",
     "attaques": 9,
+    "recentes": 8,
     "terroristes": 0,
     "recoupees": 2,
     "dernier": "18/12/2026"
@@ -1846,6 +1981,7 @@
     "lieu": "Jonglei",
     "zone": "",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 0,
     "recoupees": 2,
     "dernier": "18/12/2026"
@@ -1854,6 +1990,7 @@
     "lieu": "Wau",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "26/12/2026"
@@ -1862,6 +1999,7 @@
     "lieu": "Bor",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 1,
     "dernier": "18/12/2026"
@@ -1872,6 +2010,7 @@
     "lieu": "Lac Tchad",
     "zone": "Lac",
     "attaques": 2,
+    "recentes": 2,
     "terroristes": 1,
     "recoupees": 1,
     "dernier": "27/12/2026"
@@ -1880,6 +2019,7 @@
     "lieu": "Adré",
     "zone": "Est",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 1,
     "dernier": "22/12/2026"
@@ -1888,6 +2028,7 @@
     "lieu": "Tibesti",
     "zone": "Nord",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "17/12/2026"
@@ -1898,6 +2039,7 @@
     "lieu": "Kampala",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 0,
     "recoupees": 0,
     "dernier": "11/12/2026"
@@ -1908,6 +2050,7 @@
     "lieu": "Cape Town",
     "zone": "",
     "attaques": 1,
+    "recentes": 1,
     "terroristes": 1,
     "recoupees": 0,
     "dernier": "13/12/2026"

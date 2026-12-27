@@ -198,7 +198,7 @@ const ACTUALITE_JOURS = 30;
 // Acte terroriste ou d'un groupe armé, lu sur le titre.
 const TERRO_RE = /\b(terror\w*|jihad\w*|djihad\w*|jnim|gsim|eigs|iswap|boko haram|shabaab|shebab\w*|chabab|aqmi|etat islamique|daech|adf|hommes armes|assaillants?|insurg\w*|groupes? armes?|gunmen|militants?|m23|rsf|fsr|paramilitaires?)\b/;
 const TERRO_JOURS = 14;
-const ZONES_JOURS = 60;
+const ZONES_JOURS = 90; // référence ; la colonne « 30 j » donne la tendance
 const ZONES_MAX = 10;
 
 function grouper(faits) {
@@ -270,9 +270,9 @@ function situer(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteurPa
       const recoupe = verifie(g);
       const dernier = g[g.length - 1].publieMs;
       for (const [nom, lieu] of new Map(l.map((x) => [x.nom, x]))) {
-        const z = zones.get(nom) || { lieu: nom, zone: lieu.zone, attaques: 0, terroristes: 0, recoupees: 0, ms: 0 };
+        const z = zones.get(nom) || { lieu: nom, zone: lieu.zone, attaques: 0, recentes: 0, terroristes: 0, recoupees: 0, ms: 0 };
         if (!z.zone) z.zone = lieu.zone;
-        z.attaques++; if (terro) z.terroristes++; if (recoupe) z.recoupees++; if (dernier > z.ms) z.ms = dernier;
+        z.attaques++; if (maintenant - dernier <= 30 * 86400000) z.recentes++; if (terro) z.terroristes++; if (recoupe) z.recoupees++; if (dernier > z.ms) z.ms = dernier;
         zones.set(nom, z);
       }
     }
