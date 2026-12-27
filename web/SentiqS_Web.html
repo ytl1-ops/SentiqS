@@ -8461,7 +8461,7 @@ function alertesPourPush() {
       ['fr', 'en'].forEach((l) => {
         LANG = l;
         titres[l] = actuLisible(a) ? L(a.title) : null;
-        pays[l] = _nomPaysAlerte(a.cy);
+        pays[l] = a.cy === 'INT' ? paysActu(a).name : _nomPaysAlerte(a.cy);
         cotations[l] = cot ? (l === 'en' ? L(cot.libelle) : cot.libelle) : '';
       });
       LANG = avant;
@@ -8525,10 +8525,14 @@ function faitsMoisPays(cy, depuisMs) {
 // sur un fait deja verse deplacait aussi, en octobre, « Tebboune deploie l'ANP
 // au Niger » vers l'Algerie, ce qui n'est pas une correction.
 function paysDuFaitCumule(f, cy) {
-  if (!f || !f.titre || (cy !== 'NE' && cy !== 'BJ')) return cy;
+  if (!f || !f.titre) return cy;
   const src = SRCS.find(x => x.n === f.source);
   const srcCy = src ? src.cy : ((/\(([A-Z]{2})\)$/.exec(f.source || '') || [])[1] || cy);
-  return _detecterPaysCoeur(f.titre, f.resume || '', srcCy).cy === 'NG' ? 'NG' : cy;
+  const n = _detecterPaysCoeur(f.titre, f.resume || '', srcCy).cy;
+  // Hors d'Afrique, lieu nommé dans le titre (27/12/2026) : le fait sort du pays.
+  if (n === 'INT') return (paysHorsAfrique(f.titre) || {}).lieu ? 'INT' : cy;
+  if (cy !== 'NE' && cy !== 'BJ') return cy;
+  return n === 'NG' ? 'NG' : cy;
 }
 // Le chapô d'un article pour le rapport : ni le titre redit, ni le texte de
 // remplacement des flux sans description.
@@ -10261,7 +10265,7 @@ const PAYS_DETECT = {
   ST:['sao tome','são tomé','sao tomé','São Tomé and Príncipe','São Tomé e Príncipe','ساو تومي وبرينسيب'],
   SC:['seychelles','victoria','سيشل'],
   SL:['sierra leone','freetown','sierra-léonais','sierra-leonais','Serra Leoa','سيراليون'],
-  SO:['somalie','mogadiscio','somalien','al-shabaab','al shabaab','Somalia','Somália','الصومال'],
+  SO:['somalie','mogadiscio','somalien','al-shabaab','al shabaab','baidoa','golis','Somalia','Somália','الصومال'],
   ZA:['afrique du sud','pretoria','johannesburg','sud-africain','le cap','durban','South Africa','África do Sul','جنوب إفريقيا'],
   SS:['soudan du sud','sud-soudan','djouba','juba','jonglei','South Sudan','Sudão do Sul','جنوب السودان'],
   // Kordofan et monts Nuba (22/12/2026) : « 605 décès à Heiban », publié par
@@ -10626,6 +10630,26 @@ function estContenuCulturel(t) {
   return false;
 }
 
+// Ville du pays de la source nommée dans le titre (liste VILLES_COMMUNES,
+// sans les quartiers : « Plateau » désignerait aussi le plateau du Golan).
+function villeDuPaysDansTitre(titre, cy) {
+  let villes = null;
+  try { villes = VILLES_COMMUNES[cy]; } catch (e) { /* liste pas encore chargée */ }
+  if (!villes) return null;
+  return Object.keys(villes).find((v) => v.length > 3 && nomPresentDans(v, titre)) || null;
+}
+// Le titre nomme-t-il un pays ou une ville africaine, au-delà d'un gentilé ?
+const GENTILE_AFRICAIN_RE = /(ien|ienne|éen|ais|ois|wain|abè|abé|abe|ache)s?$|^(nigerian|nigérian|kenyan|kényan|ghanéen|ghaneen|sud-africain|centrafricain|marocain|mozambicain)s?$/;
+function paysAfricainNomme(titreL) {
+  for (const cy in PAYS_DETECT) {
+    for (const terme of PAYS_DETECT[cy]) {
+      if (GENTILE_AFRICAIN_RE.test(terme)) continue;
+      if (matchMot(titreL, terme)) return true;
+    }
+  }
+  return false;
+}
+
 // Retourne le code pays ou null si rien de fiable trouve.
 // _detecterPaysCoeur(titre, contenu, srcCy) : coeur de la detection,
 // renvoie {cy, confiant}. confiant=false UNIQUEMENT dans le cas ou AUCUN
@@ -10667,7 +10691,18 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
     }
     return false;
   })();
-  if (!paysAfricainDansTitre && estHorsPerimetreNational(titreL)) {
+  // Le lieu du fait prime sur le pays du média (27/12/2026, noyau :
+  // paysHorsAfrique). Une ville du pays de la source nommée dans le titre
+  // garde le fait sur place : « Kayes : un Chinois arrêté » est au Mali.
+  // Gaza est aussi une province du Mozambique.
+  const hors = (srcCy === 'MZ' && /\bgaza\b/.test(titreL) && !/bande|faixa|strip/.test(titreL)) ? null : paysHorsAfrique(titre || '');
+  const villeSource = villeDuPaysDansTitre(titre || '', srcCy);
+  if (!paysAfricainDansTitre && !villeSource && ((hors && hors.lieu) || estHorsPerimetreNational(titreL))) {
+    return { cy: 'INT', confiant: true };
+  }
+  // « Un Malien tué à Paris » : le seul indice africain est la nationalité
+  // d'une personne, le titre situe le fait hors d'Afrique.
+  if (hors && hors.locatif && !villeSource && !paysAfricainNomme(titreL)) {
     return { cy: 'INT', confiant: true };
   }
   // « Gaza » : la bande de Gaza, sauf pour la presse mozambicaine, où c'est
@@ -12512,7 +12547,7 @@ function getPostsPrioritaires(arts, max) {
         source: srcName(a.primary),
         plateforme: getPlatformKey(a),
         date: a.time || '',
-        cy: a.cy, pays: infoPays(a.cy),
+        cy: a.cy, pays: paysActu(a, infoPays(a.cy), 'fr'),
         resume: resume3lignes(a.analysis || a.title),
         titre: a.title,
         sujets: x.sujets,
@@ -13198,7 +13233,7 @@ function patchVisuelActu(id, m) {
 function carteUneHtml(a) {
   const pl = a.flagged ? lp('u') : lp(a.level);
   // Nom du pays accentue (PAYS_INFO), pas celui de CYS (« Cote d'Ivoire »).
-  const cc = paysR(a.cy || 'INT');
+  const cc = paysActu(a);
   const src = gs(a.primary);
   const cot = (typeof cotationArticle === 'function') ? cotationActu(a, src) : null;
   return '<article class="une-carte" data-id="' + escHtml(String(a.id)) + '" onclick="showDet(\'' + a.id + '\')">' +
@@ -16990,7 +17025,7 @@ function _contenuCarte(c) {
     const ps = (typeof gs === 'function') ? gs(a.primary) : null;
     const cot = (typeof cotationActu === 'function') ? cotationActu(a, ps) : null;
     return {
-      pays: _nomPaysAlerte(a.cy), heure: _heureAlerte(a.pubDate), titre: L(a.title),
+      pays: a.cy === 'INT' ? paysActu(a).name : _nomPaysAlerte(a.cy), heure: _heureAlerte(a.pubDate), titre: L(a.title),
       ligne: [(() => { const st = siteConcerne(a, sitesAlerteActuels()); return st ? (en ? 'Near: ' : 'Près de : ') + st : ''; })(),
         (ps && sourcesVisibles()) ? ps.n : ''].filter(Boolean).join(' · '), cotation: cot,
       lien: en ? 'View' : 'Voir',
@@ -17327,7 +17362,7 @@ async function majFlashInfo(force) {
     return '<span class="flashinfo-item" onclick="switchView(\'flux\',document.querySelector(\'.ntab[onclick*=flux]\'));showDet(\''+a.id+'\')" role="button" tabindex="0">'+
       '<span class="tt-niv" style="background:'+col+';color:#fff;" title="Niveau de cette actu">'+lb+'</span>'+
       // Nom accentué et dans la langue de l'écran (« Sénégal », pas « Senegal ») : 22/12/2026.
-      '<span class="tt-pays">'+c.flag+' '+((a.cy && a.cy!=='INT' && typeof paysR==='function') ? (paysR(a.cy).name || c.name) : c.name)+'</span>'+
+      '<span class="tt-pays">'+c.flag+' '+((a.cy && a.cy!=='INT' && typeof paysR==='function') ? (paysR(a.cy).name || c.name) : paysActu(a).name)+'</span>'+
       (npy ? '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)"><i class="ti ti-shield-half" style="font-size:var(--fs-micro)"></i>'+glypheNiveau(npy)+(LANG==='en'?'Country ':'Pays ')+npy.label+'</span>' : '')+
       '<span class="tt-date"><i class="ti ti-calendar"></i>'+dateTxt+'</span>'+
       '<span class="tt-heure"><i class="ti ti-clock"></i>'+heureTxt+'</span>'+
@@ -18597,7 +18632,7 @@ async function renderFeed() {
   function renderOneArt(a){
     const ps=gs(a.primary);
     const pl=a.flagged?lp('u'):lp(a.level);
-    const cc=paysR(a.cy||'INT');
+    const cc=paysActu(a);
     const scl={local:'Local',national:'National',regional:'Régional'};
     // Sources masquees pour les utilisateurs non-admin (voir sourcesVisibles) :
     // aucun nom/lien de source dans les modules de lecture, l'actu doit se
@@ -19133,7 +19168,7 @@ async function showKpiDrill(kind) {
   let title = '', icon = 'ti-list', rows = '';
 
   const rowArticle = a => {
-    const pays = infoPays(a.cy);
+    const pays = paysActu(a, infoPays(a.cy), 'fr');
     const lvlMeta = {crit:{col:'#8B1A1A',lb:'CRITIQUE'},high:{col:'#7C4A00',lb:'ÉLEVÉ'},mod:{col:'#4B5563',lb:'MODÉRÉ'},ok:{col:'#0F4F2A',lb:'STABLE'}}[a.level]||{col:'#9CA3AF',lb:'INFO'};
     const trId = 'kpitt-'+a.id;
     return `<div onclick="closeKpiDrill();showDet('${a.id}');switchView('flux',document.querySelector('.ntab[onclick*=flux]'))" style="padding:9px 0;border-bottom:.5px solid var(--bd);cursor:pointer;display:flex;gap:8px;align-items:flex-start;">
@@ -19326,7 +19361,7 @@ async function renderPanelATraiter(cyFiltre, zoneFiltre) {
     </div>
     <div style="max-height:280px;overflow-y:auto;">
       ${arts.map(a => {
-        const pays = infoPays(a.cy);
+        const pays = paysActu(a, infoPays(a.cy), 'fr');
         const surv = fmtSurvenance(a);
         // Provenance et confiance, comme dans la Synthese. Sans elles, un
         // analyste surete ne peut pas hierarchiser : une agence nationale et
@@ -19794,7 +19829,7 @@ function veilleDashboard(artsActifs, couleurNiv) {
   const mesPays = (typeof SentiqV3 !== 'undefined' && SentiqV3.mesPays) ? SentiqV3.mesPays() : [];
   const graves = dernieresActusGraves(sansCopiesAutresPays(actusAffichables(artsActifs)).filter(a => !mesPays.includes(a.cy)), 6);
   const lignes = graves.length ? graves.map(a => {
-    const p = infoPays(a.cy), l = lp(a.level);
+    const p = paysActu(a, infoPays(a.cy)), l = lp(a.level);
     return '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))" title="' + (en ? 'Open this news item' : 'Ouvrir cette actu') + '">'
       + '<span class="vm-date">' + _veilleDate(a.pubDate || 0, true) + '</span>'
       + '<span class="vm-pays">' + (p.flag || '') + ' ' + escHtml(p.name) + '</span>'
@@ -20318,7 +20353,7 @@ async function updSynthese() {
       const sc=a.score>=85?'rh':a.score>=65?'rm':'rl';
       const lc={crit:'slc',high:'slh',mod:'slm',ok:'sli'}[a.level]||'sli';
       const lt={crit:'Critique',high:'Eleve',mod:'Modere',ok:'Stable'}[a.level]||'Info';
-      const cc=CYS.find(x=>x.code===a.cy)||{flag:'🌍',name:a.cy};
+      const cc=CYS.find(x=>x.code===a.cy)||paysActu(a, null, 'fr');
       const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
       const villeTxt=geo.ville?(' · '+geo.ville+(geo.estime?' (estimé)':'')):'';
       // extraitLoyal AVANT escHtml (jamais l'inverse) : trancher un texte
@@ -31146,6 +31181,14 @@ function paysR(cy) {
   if (cy === 'INT') return { ...p, name: 'International' };
   return PAYS_EN[cy] ? { ...p, name: PAYS_EN[cy] } : p;
 }
+// Pays affiché d'une actu (27/12/2026, YORO) : hors des 54, « International »
+// suivi du pays où le fait a lieu, quand le titre le situe.
+function paysActu(a, base, langue) {
+  const p = base || paysR((a && a.cy) || 'INT');
+  if (!a || (a.cy && a.cy !== 'INT' && PAYS_INFO[a.cy])) return p;
+  const h = paysHorsAfrique(a.title || '');
+  return h ? Object.assign({}, p, { flag: '🌐', name: 'International · ' + ((langue || LANG) === 'en' ? h.en : h.fr) }) : Object.assign({}, p, { flag: '🌐', name: 'International' });
+}
 // « UTC », « UTC+1 », « UTC−5:30 » : meme forme dans les deux langues. Le
 // libelle court d'Intl donnait « UTC+0 » en francais et « GMT » en anglais, a
 // cote d'un « Il y a 19 min » : trois facons de dire l'heure dans une page.
@@ -31951,7 +31994,7 @@ function localiserHtmlRapport(html) {
 // du pays, heure de publication.
 function lignePaysArticle(a) {
   const cy = (a.cy && PAYS_INFO[a.cy]) ? a.cy : 'INT';
-  const p = paysR(cy);
+  const p = paysActu(a);
   const geo = (typeof detectGeo === 'function') ? detectGeo(a.cy, String(a.title || '') + ' ' + String(a.analysis || ''), String(a.title || '')) : {};
   const villeNom = geo && geo.ville ? ((LANG === 'en' && VILLES_EN[geo.ville]) || geo.ville) : '';
   // 22/12/2026 : « Nigeria — Abuja (estimé) » au-dessus de « les résidents
