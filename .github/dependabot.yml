@@ -7,6 +7,11 @@ updates:
     directories: ["/", "/webapp"]
     schedule:
       interval: monthly
+    # Les versions majeures cassent souvent : à décider à la main. Les
+    # correctifs de sécurité ne sont pas concernés par cette exclusion.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       mineures:
         update-types: ["minor", "patch"]
@@ -17,6 +22,9 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       actions:
         patterns: ["*"]
