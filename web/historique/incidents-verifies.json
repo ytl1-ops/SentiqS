@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-27T22:55:45.046Z",
+ "genere": "2026-12-27T23:11:56.639Z",
  "calcule": "2026-12-27",
  "pays": {
   "BF": [
@@ -1039,7 +1039,7 @@
   },
   "NG": {
    "score": 50.7,
-   "evenements": 166,
+   "evenements": 167,
    "confirmes": 55,
    "terroristes": 14,
    "terroristesConfirmes": 7
@@ -4603,8 +4603,8 @@
      44
     ],
     "Criminalité violente": [
-     12,
-     13
+     13,
+     14
     ],
     "Attaques et combats": [
      95,
@@ -4631,7 +4631,7 @@
     ],
     [
      "Zamfara",
-     14,
+     15,
      4
     ],
     [
@@ -4853,6 +4853,15 @@
    "derniers": [
     {
      "date": "27/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Les gardes de Zamfara auraient tué 16 bandits lors de multiples rencontres",
+     "lieu": "Zamfara",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/27/zamfara-guards-reportedly-kill-16-bandits-in-multiple-encounters/"
+    },
+    {
+     "date": "27/12/2026",
      "type": "Terrorisme",
      "titre": "Si vous avez le pouvoir, maudissez Boko Haram - Dr Abel Damina au pasteur David Ibiyeomie",
      "lieu": "",
@@ -4931,15 +4940,6 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/n17-93trn-spent-on-security-in-four-years-yet-killings-abductions-persist-experts-lament/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Enlèvements",
-     "titre": "Les craintes d’enlèvement, les mauvaises routes et les incertitudes forcent les Nigérians à descendre dans le ciel malgré les tarifs élevés",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Business News Nigeria",
-     "url": "https://businessday.ng/life/article/kidnapping-fears-bad-roads-uncertainties-force-nigerians-to-the-skies-despite-high-fares/"
     }
    ]
   },
@@ -5186,8 +5186,8 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     20,
-     33
+     21,
+     34
     ],
     "Autres violences": [
      8,
@@ -5218,7 +5218,7 @@
     ],
     [
      "Thiès",
-     4,
+     5,
      0
     ],
     [
@@ -5278,6 +5278,15 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Siteu et Sa Thiès attendus à la 2STV pour leur dernier rendez-vous avant le combat",
+     "lieu": "Thiès",
+     "recoupe": true,
+     "src": "Senego",
+     "url": "https://senego.com/siteu-et-sa-thies-attendus-a-la-2stv-pour-leur-dernier-rendez-vous-avant-le-combat_2039322.html"
+    },
     {
      "date": "25/12/2026",
      "type": "Criminalité violente",
@@ -5358,15 +5367,6 @@
      "recoupe": false,
      "src": "Leral",
      "url": "https://www.leral.net/Crise-institutionnelle-Abdou-Fall-preconise-le-dialogue-plutot-qu-une-nouvelle-confrontation-electorale_a413900.html"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Attaques et combats",
-     "titre": "Zarco face à Bébé Diène : un combat décisif pour retrouver le chemin de la victoire",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Leral",
-     "url": "https://www.leral.net/Zarco-face-a-Bebe-Diene-un-combat-decisif-pour-retrouver-le-chemin-de-la-victoire_a413857.html"
     }
    ]
   },
