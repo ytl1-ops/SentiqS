@@ -31,8 +31,8 @@ function normaliserAccents(t) {
 // ── Correspondance sur le mot entier ────────────────────────────
 const TERMES_AMBIGUS_MASQUES = {
   soudan:  ['soudan du sud', 'sud-soudan', 'sud soudan'],
-  guinée:  ['guinée-bissau', 'guinée équatoriale', 'bissau-guinéen', 'bissau-guinéenne'],
-  guinee:  ['guinee-bissau', 'guinee equatoriale', 'bissau-guineen', 'bissau-guineenne'],
+  guinée:  ['nouvelle-guinée', 'nouvelle-guinee', 'nouvelle guinée', 'nouvelle guinee', 'guinée-bissau', 'guinée équatoriale', 'bissau-guinéen', 'bissau-guinéenne'],
+  guinee:  ['nouvelle-guinée', 'nouvelle-guinee', 'nouvelle guinée', 'nouvelle guinee', 'guinee-bissau', 'guinee equatoriale', 'bissau-guineen', 'bissau-guineenne'],
   guinéen: ['bissau-guinéen', 'bissau-guinéenne'],
   guineen: ['bissau-guineen', 'bissau-guineenne'],
   // Memes pieges dans les autres langues de la presse africaine. Sans ces
@@ -1928,6 +1928,228 @@ function impactSurete(article) {
   return null;
 }
 
+// ── Lieu du fait hors d'Afrique (27/12/2026) ───────────────────────────────
+// YORO : « ne pas afficher Mali pour un fait rapporté par un média du Mali qui
+// a lieu dans un autre pays » ; « si pas en Afrique, indique International et
+// par la suite le pays ». Un séisme à Sulawesi relayé par Bamada sortait
+// CRITIQUE au Mali : la liste hors périmètre n'avait ni « indonésienne » ni
+// « Sulawesi ». Chaque ligne : code | nom FR | nom EN | LIEUX (le fait s'y
+// passe) | GENTILÉS (formes de base ; féminin et pluriel ajoutés).
+// Sont écartés les homonymes africains ou mots courants : Nice, Tours, Bali
+// (Cameroun), Victoria, Santiago (Cap-Vert), Tripoli, Grenade, Orange.
+const PAYS_MONDE = [
+  'FR|France|France|france,paris,marseille,lyon,toulouse,bordeaux,lille,strasbourg,nantes,mayotte,martinique,guadeloupe,nouvelle-caledonie|francais,macron,psg',
+  'BE|Belgique|Belgium|belgique,belgium,bruxelles,brussels,anvers,charleroi,bruxelas|belge,belgian',
+  'CH|Suisse|Switzerland|suisse,switzerland,geneve,geneva,zurich,lausanne,davos,suiza,suica|helvetique,swiss',
+  'DE|Allemagne|Germany|allemagne,germany,alemanha,berlin,munich,francfort,hambourg,alemania,berlim|allemand,german,alemao,aleman,merz,bayern',
+  'GB|Royaume-Uni|United Kingdom|royaume-uni,united kingdom,angleterre,england,ecosse,scotland,pays de galles,londres,london,manchester,birmingham,liverpool,wales,reino unido,inglaterra,gra-bretanha,gran bretana,escocia|britannique,british,ecossais,anglais,english,welsh,scottish,starmer,epl,premier league,arsenal,chelsea,man united,man city,tottenham,everton,fulham,brighton,aston villa,sunderland,bournemouth,leeds,west ham,king charles,roi charles',
+  'IE|Irlande|Ireland|irlande,ireland,dublin|irlandais,irish',
+  'ES|Espagne|Spain|espagne,spain,madrid,barcelone,barcelona,iles canaries,canaries,espanha,espana,madri|espagnol,spanish,espanhol,espanhola,espanol,laliga,la liga,levante,barca,atletico madrid',
+  'PT|Portugal|Portugal|portugal,lisbonne,lisbon,lisboa|portugais,portuguese',
+  'IT|Italie|Italy|italie,italy,rome,milan,naples,turin,sicile,lampedusa,venise,roma|italien,italian,juventus,inter milan',
+  'NL|Pays-Bas|Netherlands|pays-bas,netherlands,hollande,amsterdam,la haye,the hague,rotterdam,holanda,paises bajos,paises baixos|neerlandais,dutch',
+  'AT|Autriche|Austria|autriche,austria,vienne,vienna|autrichien,austrian',
+  'SE|Suède|Sweden|suede,sweden,stockholm,suecia|suedois,swedish',
+  'NO|Norvège|Norway|norvege,norway,oslo,noruega|norvegien,norwegian',
+  'DK|Danemark|Denmark|danemark,denmark,copenhague,groenland,greenland,dinamarca|danois,danish',
+  'FI|Finlande|Finland|finlande,finland,helsinki|finlandais,finnish',
+  'IS|Islande|Iceland|islande,iceland|islandais,icelandic',
+  'PL|Pologne|Poland|pologne,poland,varsovie,warsaw|polonais,polish',
+  'CZ|Tchéquie|Czechia|tchequie,czechia,prague|tcheque,czech',
+  'SK|Slovaquie|Slovakia|slovaquie,slovakia|slovaque',
+  'HU|Hongrie|Hungary|hongrie,hungary,budapest,hungria|hongrois,hungarian',
+  'RO|Roumanie|Romania|roumanie,romania,bucarest,romenia,rumania|roumain,romanian',
+  'BG|Bulgarie|Bulgaria|bulgarie,bulgaria|bulgare,bulgarian',
+  'GR|Grèce|Greece|grece,greece,athenes,athens|grec,greek,grego',
+  'HR|Croatie|Croatia|croatie,croatia,croacia|croate',
+  'RS|Serbie|Serbia|serbie,serbia,belgrade,servia|serbe,serbian',
+  'BA|Bosnie|Bosnia|bosnie,bosnia,sarajevo|bosniaque',
+  'AL|Albanie|Albania|albanie,albania,tirana|albanais',
+  'UA|Ukraine|Ukraine|ukraine,kiev,kyiv,kharkiv,odessa,donetsk,zaporijjia,crimee,ucrania|ukrainien,ukrainian,zelensky',
+  'RU|Russie|Russia|russie,russia,russian federation,moscou,moscow,saint-petersbourg,sotchi,siberie,kremlin,rusia,moscovo,moscu|russe,russian,russo,ruso,poutine,putin',
+  'BY|Biélorussie|Belarus|bielorussie,belarus,minsk|bielorusse,belarusian',
+  'CY|Chypre|Cyprus|chypre,cyprus|chypriote',
+  'MT|Malte|Malta|malte,malta|maltais',
+  'VA|Vatican|Vatican|vatican,saint-siege|',
+  'US|États-Unis|United States|etats-unis,united states,usa,washington,new york,los angeles,chicago,miami,houston,atlanta,californie,california,texas,milwaukee,maison blanche,white house,pentagone,pentagon,estados unidos,casa blanca,casa branca,nova iorque|americain,american,norte-americano,norte americano,estadounidense,trump,biden,sixers,lakers',
+  'CA|Canada|Canada|canada,ottawa,toronto,montreal,quebec,vancouver|canadien,canadian,quebecois',
+  'MX|Mexique|Mexico|mexique,mexico|mexicain,mexican',
+  'BR|Brésil|Brazil|bresil,brazil,brasil,brasilia,sao paulo,rio de janeiro|bresilien,brazilian,brasileiro,brasileno,lula',
+  'AR|Argentine|Argentina|argentine,argentina,buenos aires|argentin,argentinian',
+  'CL|Chili|Chile|chili,chile|chilien,chilean',
+  'CO|Colombie|Colombia|colombie,colombia,bogota,medellin|colombien,colombian',
+  'PE|Pérou|Peru|perou,peru|peruvien,peruvian',
+  'VE|Venezuela|Venezuela|venezuela,caracas|venezuelien,venezuelan',
+  'EC|Équateur|Ecuador|ecuador,quito,guayaquil|equatorien,ecuadorian',
+  'BO|Bolivie|Bolivia|bolivie,bolivia|bolivien',
+  'PY|Paraguay|Paraguay|paraguay|',
+  'UY|Uruguay|Uruguay|uruguay,montevideo|uruguayen',
+  'CU|Cuba|Cuba|cuba,la havane,guantanamo|cubain,cuban',
+  'HT|Haïti|Haiti|haiti,port-au-prince|haitien,haitian',
+  'DO|République dominicaine|Dominican Republic|republique dominicaine,dominican republic,republica dominicana|',
+  'JM|Jamaïque|Jamaica|jamaique,jamaica,kingston|jamaicain,jamaican',
+  'PA|Panama|Panama|panama|panameen',
+  'CR|Costa Rica|Costa Rica|costa rica|costaricain',
+  'GT|Guatemala|Guatemala|guatemala|guatemalteque',
+  'HN|Honduras|Honduras|honduras|hondurien',
+  'NI|Nicaragua|Nicaragua|nicaragua|nicaraguayen',
+  'SV|Salvador|El Salvador|salvador,el salvador|salvadorien',
+  'CN|Chine|China|chine,china,pekin,beijing,shanghai,shenzhen,guangzhou,wuhan,hong kong,hong-kong,xinjiang,tibet,pequim,pequin|chinois,chinese,xi jinping',
+  'TW|Taïwan|Taiwan|taiwan,taipei|taiwanais,taiwanese',
+  'JP|Japon|Japan|japon,japan,tokyo,osaka,fukushima,japao,toquio|japonais,japanese',
+  'KR|Corée du Sud|South Korea|coree du sud,south korea,seoul,coreia do sul,corea del sur|sud-coreen,south korean,coreen,korean',
+  'KP|Corée du Nord|North Korea|coree du nord,north korea,pyongyang,coreia do norte,corea del norte|nord-coreen,north korean',
+  'IN|Inde|India|inde,india,new delhi,delhi,mumbai,bombay,calcutta,bangalore,cachemire,kashmir|indien,indian,modi',
+  'PK|Pakistan|Pakistan|pakistan,islamabad,karachi,lahore,peshawar,baloutchistan,paquistao|pakistanais,pakistani',
+  'BD|Bangladesh|Bangladesh|bangladesh,dacca,dhaka|bangladais,bangladeshi',
+  'LK|Sri Lanka|Sri Lanka|sri lanka,colombo|sri-lankais',
+  'NP|Népal|Nepal|nepal,katmandou,kathmandu|nepalais,nepalese',
+  'AF|Afghanistan|Afghanistan|afghanistan,kaboul,kabul,kandahar,afeganistao,afganistan|afghan',
+  'IR|Iran|Iran|iran,teheran,tehran,detroit d ormuz,strait of hormuz,irao|iranien,iranian,khamenei',
+  'IQ|Irak|Iraq|irak,iraq,bagdad,baghdad,mossoul,erbil,kurdistan,iraque|irakien,iraqi',
+  'SY|Syrie|Syria|syrie,syria,damas,damascus,alep,aleppo,idlib,siria|syrien,syrian,golan',
+  'LB|Liban|Lebanon|liban,lebanon,beyrouth,beirut|libanais,lebanese,hezbollah',
+  'IL|Israël|Israel|israel,tel-aviv,tel aviv,jerusalem|israelien,israeli,netanyahu,sioniste',
+  'PS|Palestine|Palestine|palestine,gaza,cisjordanie,west bank,ramallah,rafah,khan younes|palestinien,palestinian,hamas',
+  'JO|Jordanie|Jordan|jordanie,amman|jordanien,jordanian',
+  'SA|Arabie saoudite|Saudi Arabia|arabie saoudite,saudi arabia,riyad,riyadh,djeddah,jeddah,la mecque,mecca,arabia saudita|saoudien,saudi',
+  'YE|Yémen|Yemen|yemen,sanaa,aden,iemen|yemenite,yemeni,houthi',
+  'OM|Oman|Oman|oman,mascate|omanais',
+  'AE|Émirats arabes unis|United Arab Emirates|emirats arabes unis,united arab emirates,emirats,uae,dubai,abou dhabi,abu dhabi|emirati',
+  'QA|Qatar|Qatar|qatar,doha,catar|qatari',
+  'KW|Koweït|Kuwait|koweit,kuwait|koweitien,kuwaiti',
+  'BH|Bahreïn|Bahrain|bahrein,bahrain|bahreini,bahraini',
+  'TR|Turquie|Turkey|turquie,turkey,turkiye,ankara,istanbul,antalya,turquia|turc,turkish,erdogan',
+  'ID|Indonésie|Indonesia|indonesie,indonesia,sulawesi,sumatra,ile de java,java island,kalimantan,papouasie occidentale|indonesien,indonesian',
+  'MY|Malaisie|Malaysia|malaisie,malaysia,kuala lumpur,malasia|malaisien,malaysian',
+  'SG|Singapour|Singapore|singapour,singapore|singapourien',
+  'TH|Thaïlande|Thailand|thailande,thailand,bangkok,phuket,tailandia|thailandais,thai',
+  'VN|Vietnam|Vietnam|vietnam,viet nam,hanoi,ho chi minh|vietnamien,vietnamese',
+  'KH|Cambodge|Cambodia|cambodge,cambodia,phnom penh|cambodgien,cambodian',
+  'LA|Laos|Laos|laos|laotien',
+  'MM|Birmanie|Myanmar|birmanie,myanmar,rangoun,yangon|birman',
+  'PH|Philippines|Philippines|philippines,manille,manila,mindanao|philippin,filipino',
+  'MN|Mongolie|Mongolia|mongolie,mongolia|mongol',
+  'KZ|Kazakhstan|Kazakhstan|kazakhstan,astana,cazaquistao|kazakh',
+  'UZ|Ouzbékistan|Uzbekistan|ouzbekistan,uzbekistan,tachkent|ouzbek',
+  'AZ|Azerbaïdjan|Azerbaijan|azerbaidjan,azerbaijan,bakou,baku|azerbaidjanais',
+  'AM|Arménie|Armenia|armenie,armenia,erevan|armenien',
+  'GE|Géorgie|Georgia|georgie,tbilissi,tbilisi|georgien',
+  'MD|Moldavie|Moldova|moldavie,moldova|moldave',
+  'LT|Lituanie|Lithuania|lituanie,lithuania,vilnius|lituanien',
+  'LV|Lettonie|Latvia|lettonie,latvia,riga|letton',
+  'EE|Estonie|Estonia|estonie,estonia,tallinn|estonien',
+  'AU|Australie|Australia|australie,australia,sydney,melbourne,canberra,brisbane,bondi|australien,australian',
+  'NZ|Nouvelle-Zélande|New Zealand|nouvelle-zelande,new zealand,nova zelandia,nueva zelanda|neo-zelandais',
+  'PG|Papouasie-Nouvelle-Guinée|Papua New Guinea|papouasie-nouvelle-guinee,papouasie,papua new guinea|',
+  'MV|Maldives|Maldives|maldives|',
+  'LU|Luxembourg|Luxembourg|luxembourg|luxembourgeois',
+  'MC|Monaco|Monaco|monaco|monegasque',
+  'AD|Andorre|Andorra|andorre,andorra|andorran',
+  'SI|Slovénie|Slovenia|slovenie,slovenia|slovene,slovenian',
+  'MK|Macédoine du Nord|North Macedonia|macedoine du nord,north macedonia,macedoine|macedonien',
+  'ME|Monténégro|Montenegro|montenegro|montenegrin',
+  'XK|Kosovo|Kosovo|kosovo|kosovar',
+  'BT|Bhoutan|Bhutan|bhoutan,bhutan|bhoutanais',
+  'TM|Turkménistan|Turkmenistan|turkmenistan|turkmene',
+  'KG|Kirghizistan|Kyrgyzstan|kirghizistan,kyrgyzstan|kirghize',
+  'TJ|Tadjikistan|Tajikistan|tadjikistan,tajikistan|tadjik',
+  'FJ|Fidji|Fiji|fidji,fiji|fidjien',
+  'TT|Trinité-et-Tobago|Trinidad and Tobago|trinite-et-tobago,trinidad|',
+  'BS|Bahamas|Bahamas|bahamas|',
+  'BB|Barbade|Barbados|barbade,barbados|',
+  'GY|Guyana|Guyana|guyana|',
+  'SR|Suriname|Suriname|suriname|',
+  'BN|Brunei|Brunei|brunei|',
+  'TL|Timor oriental|East Timor|timor oriental,east timor,timor-leste|',
+  'VU|Vanuatu|Vanuatu|vanuatu|',
+].map((l) => { const c = l.split('|'); return { code: c[0], fr: c[1], en: c[2], lieux: c[3].split(','), gentiles: c[4] ? c[4].split(',') : [] }; });
+
+const REGIONS_MONDE = [
+  [/\b(union europeenne|european union|uniao europeia|union europea|bruxelles et les 27)\b/, 'Union européenne', 'European Union'],
+  [/\b(europe\w*|europa|balkans)\b/, 'Europe', 'Europe'],
+  [/\b(moyen orient|proche orient|middle east|oriente medio)\b/, 'Moyen-Orient', 'Middle East'],
+  [/\b(asie\w*|asia|asian|indo pacifique|indo pacific)\b/, 'Asie', 'Asia'],
+  [/\b(amerique latine|latin america|ameriques|americas)\b/, 'Amérique latine', 'Latin America'],
+  [/\b(caraibes|caribbean)\b/, 'Caraïbes', 'Caribbean'],
+  [/\b(oceanie|oceania|pacifique sud|south pacific)\b/, 'Océanie', 'Oceania'],
+];
+function regionHorsAfrique(texte) {
+  const t = _plierLieu(texte);
+  const r = REGIONS_MONDE.find((x) => x[0].test(t));
+  return r ? { fr: r[1], en: r[2] } : null;
+}
+// Féminin et pluriel d'un gentilé masculin (« indonésien » → « indonésienne »).
+function formesGentile(g) {
+  const f = [g, g + 's'];
+  if (/(ien|een|yen)$/.test(g)) f.push(g + 'ne', g + 'nes');
+  else if (/[^aeiou]c$/.test(g)) f.push(g.slice(0, -1) + 'que', g.slice(0, -1) + 'ques');
+  else if (/grec$/.test(g)) f.push('grecque', 'grecques');
+  else if (/(ais|ois|and|ain|in|ol|an|al)$/.test(g)) { f.push(g + 'e', g + 'es'); if (/(ol|al)$/.test(g)) f.push(g + 'le', g + 'les'); }
+  return f;
+}
+// Expressions qui contiennent un de ces mots sans désigner un lieu du fait.
+const FAUX_LIEUX_RE = /\b(ocean indien|indian ocean|paris sportifs?|paris en ligne|en francais|en anglais|en chinois|langue (francaise|anglaise|chinoise)|salade russe|grippe espagnole|gris bordeaux|(ghana|nigeria|kenya|kenyan|uganda|zambia|tanzania|egyptian|ethiopian|malta guinness|rock) premier league|lille piedjou|accords? de (paris|geneve)|club de paris)\b/g;
+const _plierLieu = (s) => normaliserAccents(String(s || '')).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+let _indexMonde = null;
+function indexMonde() {
+  if (_indexMonde) return _indexMonde;
+  _indexMonde = { lieux: new Map(), gentiles: new Map(), max: 1 };
+  const poser = (m, terme, p) => {
+    const k = _plierLieu(terme);
+    if (!k || m.has(k)) return;
+    m.set(k, p);
+    _indexMonde.max = Math.max(_indexMonde.max, k.split(' ').length);
+  };
+  PAYS_MONDE.forEach((p) => {
+    p.lieux.forEach((t) => poser(_indexMonde.lieux, t, p));
+    p.gentiles.forEach((g) => formesGentile(g).forEach((t) => poser(_indexMonde.gentiles, t, p)));
+  });
+  return _indexMonde;
+}
+// « l'île indonésienne », « le parlement israélien » : le gentilé qualifie un
+// lieu ou une institution, donc le fait est là-bas. « Un Chinois arrêté » ne
+// dit rien du lieu.
+const APPUI_GENTILE_RE = /\b(ile|iles|ville|capitale|province|region|etat|gouvernement|parlement|armee|police|justice|president|presidente|city|island|government|parliament|army|capital)$/;
+const APPUI_GENTILE_EN_RE = /^(island|city|capital|government|parliament|army|police|province|region|court|president)\b/;
+const LOCATIF_RE = /\b(en|au|aux|a|dans|sur|in|at|near|pres de|au large de)( (le|la|les|l|the))?$/;
+let _memoMonde = new Map();
+// paysHorsAfrique(texte, large) : { code, fr, en, lieu, locatif } du premier
+// pays hors d'Afrique que le texte situe, sinon null. lieu=false : seul un
+// gentilé. large=true (affichage seulement) : un gentilé ou un dirigeant seul
+// suffit à nommer le pays.
+function paysHorsAfrique(texte, large) {
+  const brut = String(texte || '');
+  const cle = (large ? '+' : '-') + brut;
+  let r = _memoMonde.get(cle);
+  if (r !== undefined) return r;
+  const idx = indexMonde();
+  const t = _plierLieu(brut).replace(FAUX_LIEUX_RE, ' ').replace(/\s+/g, ' ');
+  const mots = t.split(' ');
+  let lieu = null, lieuLoc = null, gentile = null;
+  for (let i = 0; i < mots.length; i++) {
+    for (let n = Math.min(idx.max, mots.length - i); n > 0; n--) {
+      const k = mots.slice(i, i + n).join(' ');
+      const avant = mots.slice(Math.max(0, i - 3), i).join(' ');
+      const l = idx.lieux.get(k);
+      if (l) {
+        if (/\b((avec|vers)( (le|la|les|l))?|route des)$/.test(avant)) { i += n - 1; break; }
+        if (LOCATIF_RE.test(avant)) lieuLoc = lieuLoc || l; else lieu = lieu || l;
+        i += n - 1; break;
+      }
+      const g = idx.gentiles.get(k);
+      if (g) {
+        if (!gentile && (large || APPUI_GENTILE_RE.test(avant) || APPUI_GENTILE_EN_RE.test(mots.slice(i + n, i + n + 1).join(' ')))) gentile = g;
+        i += n - 1; break;
+      }
+    }
+  }
+  const p = lieuLoc || lieu || gentile;
+  r = p ? { code: p.code, fr: p.fr, en: p.en, lieu: !!(lieuLoc || lieu), locatif: !!lieuLoc } : null;
+  if (_memoMonde.size >= MEMO_TITRE_MAX) _memoMonde.clear();
+  _memoMonde.set(cle, r);
+  return r;
+}
 // ── Réglages d'alerte du compte (19/12/2026, audit des avis) ──────────────
 // YORO, 19/12 : « Met en œuvre les recommandations de l'audit ». Les avis
 // d'outils comparables reprochent les alertes « hors de ma zone »
@@ -2257,6 +2479,7 @@ const API = {
   PROFILS_COMPTE, profilCompte, vueFluxDuProfil, alerteOuvrePourProfil,
   paysAlerteOk, estMasquePourCompte, RYTHMES_ALERTE, rythmeAlertes,
   IMPACT_SURETE_REGLES, impactSurete,
+  PAYS_MONDE, paysHorsAfrique, regionHorsAfrique,
   SITES_MAX, normaliserLieu, sitesDuCompte, siteConcerne, alerteOuvrePourSites,
   alertesPushPourCompte, accesAlertesPush, messagesPush, delaiCollecte,
   MAX_LIVE_EVENTS_PAR_PAYS,

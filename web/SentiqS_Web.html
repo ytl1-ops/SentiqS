@@ -8473,7 +8473,7 @@ function alertesPourPush() {
       ['fr', 'en'].forEach((l) => {
         LANG = l;
         titres[l] = actuLisible(a) ? L(a.title) : null;
-        pays[l] = _nomPaysAlerte(a.cy);
+        pays[l] = a.cy === 'INT' ? paysActu(a).name : _nomPaysAlerte(a.cy);
         cotations[l] = cot ? (l === 'en' ? L(cot.libelle) : cot.libelle) : '';
       });
       LANG = avant;
@@ -8537,10 +8537,14 @@ function faitsMoisPays(cy, depuisMs) {
 // sur un fait deja verse deplacait aussi, en octobre, « Tebboune deploie l'ANP
 // au Niger » vers l'Algerie, ce qui n'est pas une correction.
 function paysDuFaitCumule(f, cy) {
-  if (!f || !f.titre || (cy !== 'NE' && cy !== 'BJ')) return cy;
+  if (!f || !f.titre) return cy;
   const src = SRCS.find(x => x.n === f.source);
   const srcCy = src ? src.cy : ((/\(([A-Z]{2})\)$/.exec(f.source || '') || [])[1] || cy);
-  return _detecterPaysCoeur(f.titre, f.resume || '', srcCy).cy === 'NG' ? 'NG' : cy;
+  const n = _detecterPaysCoeur(f.titre, f.resume || '', srcCy).cy;
+  // Hors d'Afrique, lieu nommé dans le titre (27/12/2026) : le fait sort du pays.
+  if (n === 'INT') return (paysHorsAfrique(f.titre) || {}).lieu ? 'INT' : cy;
+  if (cy !== 'NE' && cy !== 'BJ') return cy;
+  return n === 'NG' ? 'NG' : cy;
 }
 // Le chapô d'un article pour le rapport : ni le titre redit, ni le texte de
 // remplacement des flux sans description.
@@ -8945,7 +8949,7 @@ function groupeArticlesParPays(arts) {
     if (!groupes[cy]) { groupes[cy] = []; ordre.push(cy); }
     groupes[cy].push(a);
   });
-  return ordre.map(cy => ({ cy, pays: infoPays(cy), items: groupes[cy] }))
+  return ordre.map(cy => ({ cy, pays: cy === 'INT' ? paysGroupeInternational() : infoPays(cy), items: groupes[cy] }))
     .sort((x, y) => y.items.length - x.items.length);
 }
 
@@ -10273,7 +10277,7 @@ const PAYS_DETECT = {
   ST:['sao tome','são tomé','sao tomé','São Tomé and Príncipe','São Tomé e Príncipe','ساو تومي وبرينسيب'],
   SC:['seychelles','victoria','سيشل'],
   SL:['sierra leone','freetown','sierra-léonais','sierra-leonais','Serra Leoa','سيراليون'],
-  SO:['somalie','mogadiscio','somalien','al-shabaab','al shabaab','Somalia','Somália','الصومال'],
+  SO:['somalie','mogadiscio','somalien','al-shabaab','al shabaab','baidoa','golis','Somalia','Somália','الصومال'],
   ZA:['afrique du sud','pretoria','johannesburg','sud-africain','le cap','durban','South Africa','África do Sul','جنوب إفريقيا'],
   SS:['soudan du sud','sud-soudan','djouba','juba','jonglei','South Sudan','Sudão do Sul','جنوب السودان'],
   // Kordofan et monts Nuba (22/12/2026) : « 605 décès à Heiban », publié par
@@ -10638,6 +10642,26 @@ function estContenuCulturel(t) {
   return false;
 }
 
+// Ville du pays de la source nommée dans le titre (liste VILLES_COMMUNES,
+// sans les quartiers : « Plateau » désignerait aussi le plateau du Golan).
+function villeDuPaysDansTitre(titre, cy) {
+  let villes = null;
+  try { villes = VILLES_COMMUNES[cy]; } catch (e) { /* liste pas encore chargée */ }
+  if (!villes) return null;
+  return Object.keys(villes).find((v) => v.length > 3 && nomPresentDans(v, titre)) || null;
+}
+// Le titre nomme-t-il un pays ou une ville africaine, au-delà d'un gentilé ?
+const GENTILE_AFRICAIN_RE = /(ien|ienne|éen|ais|ois|wain|abè|abé|abe|ache)s?$|^(nigerian|nigérian|kenyan|kényan|ghanéen|ghaneen|sud-africain|centrafricain|marocain|mozambicain)s?$/;
+function paysAfricainNomme(titreL) {
+  for (const cy in PAYS_DETECT) {
+    for (const terme of PAYS_DETECT[cy]) {
+      if (GENTILE_AFRICAIN_RE.test(terme)) continue;
+      if (matchMot(titreL, terme)) return true;
+    }
+  }
+  return false;
+}
+
 // Retourne le code pays ou null si rien de fiable trouve.
 // _detecterPaysCoeur(titre, contenu, srcCy) : coeur de la detection,
 // renvoie {cy, confiant}. confiant=false UNIQUEMENT dans le cas ou AUCUN
@@ -10679,7 +10703,18 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
     }
     return false;
   })();
-  if (!paysAfricainDansTitre && estHorsPerimetreNational(titreL)) {
+  // Le lieu du fait prime sur le pays du média (27/12/2026, noyau :
+  // paysHorsAfrique). Une ville du pays de la source nommée dans le titre
+  // garde le fait sur place : « Kayes : un Chinois arrêté » est au Mali.
+  // Gaza est aussi une province du Mozambique.
+  const hors = (srcCy === 'MZ' && /\bgaza\b/.test(titreL) && !/bande|faixa|strip/.test(titreL)) ? null : paysHorsAfrique(titre || '');
+  const villeSource = villeDuPaysDansTitre(titre || '', srcCy);
+  if (!paysAfricainDansTitre && !villeSource && ((hors && hors.lieu) || estHorsPerimetreNational(titreL))) {
+    return { cy: 'INT', confiant: true };
+  }
+  // « Un Malien tué à Paris » : le seul indice africain est la nationalité
+  // d'une personne, le titre situe le fait hors d'Afrique.
+  if (hors && hors.locatif && !villeSource && !paysAfricainNomme(titreL)) {
     return { cy: 'INT', confiant: true };
   }
   // « Gaza » : la bande de Gaza, sauf pour la presse mozambicaine, où c'est
@@ -10747,6 +10782,9 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
       && /lab[eé]|tountouroun|y[ea]mb[eé]ring|pr[eé]fecture de mali/.test(t)) delete scores.ML;
   const classe = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   if (classe.length === 0) {
+    // Le nom complet de la RDC, seulement quand aucun autre pays n'est reconnu
+    // (27/12/2026) : une actu d'Ebola de France 24 restait « International ».
+    if (/r[ée]publique d[ée]mocratique du congo/.test(t)) return { cy: 'CD', confiant: true };
     // Aucun pays africain detecte dans le texte. Deux sous-cas :
     // - Si le sujet est manifestement HORS PERIMETRE (sport international,
     //   pays hors Afrique) : classer 'INT' plutot que de rattacher a tort
@@ -12524,7 +12562,7 @@ function getPostsPrioritaires(arts, max) {
         source: srcName(a.primary),
         plateforme: getPlatformKey(a),
         date: a.time || '',
-        cy: a.cy, pays: infoPays(a.cy),
+        cy: a.cy, pays: paysActu(a, infoPays(a.cy), 'fr'),
         resume: resume3lignes(a.analysis || a.title),
         titre: a.title,
         sujets: x.sujets,
@@ -13210,7 +13248,7 @@ function patchVisuelActu(id, m) {
 function carteUneHtml(a) {
   const pl = a.flagged ? lp('u') : lp(a.level);
   // Nom du pays accentue (PAYS_INFO), pas celui de CYS (« Cote d'Ivoire »).
-  const cc = paysR(a.cy || 'INT');
+  const cc = paysActu(a);
   const src = gs(a.primary);
   const cot = (typeof cotationArticle === 'function') ? cotationActu(a, src) : null;
   return '<article class="une-carte" data-id="' + escHtml(String(a.id)) + '" onclick="showDet(\'' + a.id + '\')">' +
@@ -15379,6 +15417,9 @@ function libelleNiveauPartage(level) {
 }
 // paysPartage(cy) : drapeau et nom du pays, accentue, dans la langue de
 // l'interface (CYS porte des noms sans accents : « Cote d'Ivoire »).
+function paysPartageActu(a) {
+  return (a && a.cy === 'INT') ? paysActu(a) : paysPartage(a && a.cy);
+}
 function paysPartage(cy) {
   const p = (typeof paysR === 'function') ? paysR(cy) : null;
   if (p && p.name) return { flag: p.flag || '🌍', name: p.name };
@@ -15386,7 +15427,7 @@ function paysPartage(cy) {
   return cc || { flag: '🌍', name: cy };
 }
 function construireContenuPartage(a, format) {
-  const cc = paysPartage(a.cy);
+  const cc = paysPartageActu(a);
   const niveauLbl = libelleNiveauPartage(a.level);
   const villeTxt = a._ville ? (' — ' + a._ville + (a._villeEstimee ? (LANG === 'en' ? ' (estimated)' : ' (estimé)') : '')) : '';
   const entete = nomMarqueActuelle() + ' — ' + niveauLbl + '\n' + cc.name + villeTxt;
@@ -15493,7 +15534,7 @@ async function genererImageActuBlob(a, canal) {
   const NIVEAU_COL = { crit: '#8B1A1A', high: '#7C4A00', mod: '#2C5AAE', ok: '#0F4F2A' };
   const niveauLbl = libelleNiveauPartage(a.level);
   const col = NIVEAU_COL[a.level] || '#4B5563';
-  const cc = paysPartage(a.cy);
+  const cc = paysPartageActu(a);
   // L'emetteur signe l'image, comme les rapports (emetteurRapport) : en tete
   // l'identite choisie pour CE partage, avec le logo de l'organisation ; la
   // marque ne passe en pied que si elle differe. Jusqu'au 14/11/2026 la tete
@@ -16006,7 +16047,7 @@ async function envoyerActuEmail(id, format, identiteIdx) {
   if (_verifierLimitePartage('email')) return;
   // Sujet dans la langue de l'interface (12/12/2026 : en anglais il partait
   // « MODÉRÉ », avec le nom de pays non accentué de CYS).
-  const cc = paysPartage(a.cy);
+  const cc = paysPartageActu(a);
   const niveauLbl = libelleNiveauPartage(a.level);
   const sujet = nomMarqueActuelle() + ' — ' + niveauLbl + ' — ' + cc.name;
   try {
@@ -16043,7 +16084,7 @@ async function envoyerActuEmailGroupes(id, format, identiteIdx) {
   }
   // Sujet dans la langue de l'interface (12/12/2026 : en anglais il partait
   // « MODÉRÉ », avec le nom de pays non accentué de CYS).
-  const cc = paysPartage(a.cy);
+  const cc = paysPartageActu(a);
   const niveauLbl = libelleNiveauPartage(a.level);
   const sujet = nomMarqueActuelle() + ' — ' + niveauLbl + ' — ' + cc.name;
   const destinataires = [...new Set(groupes.flatMap(g => g.emails || []))].join(',');
@@ -17028,7 +17069,7 @@ function _contenuCarte(c) {
     const ps = (typeof gs === 'function') ? gs(a.primary) : null;
     const cot = (typeof cotationActu === 'function') ? cotationActu(a, ps) : null;
     return {
-      pays: _nomPaysAlerte(a.cy), heure: _heureAlerte(a.pubDate), titre: L(a.title),
+      pays: a.cy === 'INT' ? paysActu(a).name : _nomPaysAlerte(a.cy), heure: _heureAlerte(a.pubDate), titre: L(a.title),
       ligne: [(() => { const st = siteConcerne(a, sitesAlerteActuels()); return st ? (en ? 'Near: ' : 'Près de : ') + st : ''; })(),
         (ps && sourcesVisibles()) ? ps.n : ''].filter(Boolean).join(' · '), cotation: cot,
       lien: en ? 'View' : 'Voir',
@@ -17365,7 +17406,7 @@ async function majFlashInfo(force) {
     return '<span class="flashinfo-item" onclick="switchView(\'flux\',document.querySelector(\'.ntab[onclick*=flux]\'));showDet(\''+a.id+'\')" role="button" tabindex="0">'+
       '<span class="tt-niv" style="background:'+col+';color:#fff;" title="Niveau de cette actu">'+lb+'</span>'+
       // Nom accentué et dans la langue de l'écran (« Sénégal », pas « Senegal ») : 22/12/2026.
-      '<span class="tt-pays">'+c.flag+' '+((a.cy && a.cy!=='INT' && typeof paysR==='function') ? (paysR(a.cy).name || c.name) : c.name)+'</span>'+
+      '<span class="tt-pays">'+c.flag+' '+((a.cy && a.cy!=='INT' && typeof paysR==='function') ? (paysR(a.cy).name || c.name) : paysActu(a).name)+'</span>'+
       (npy ? '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)"><i class="ti ti-shield-half" style="font-size:var(--fs-micro)"></i>'+glypheNiveau(npy)+(LANG==='en'?'Country ':'Pays ')+npy.label+'</span>' : '')+
       '<span class="tt-date"><i class="ti ti-calendar"></i>'+dateTxt+'</span>'+
       '<span class="tt-heure"><i class="ti ti-clock"></i>'+heureTxt+'</span>'+
@@ -18635,7 +18676,7 @@ async function renderFeed() {
   function renderOneArt(a){
     const ps=gs(a.primary);
     const pl=a.flagged?lp('u'):lp(a.level);
-    const cc=paysR(a.cy||'INT');
+    const cc=paysActu(a);
     const scl={local:'Local',national:'National',regional:'Régional'};
     // Sources masquees pour les utilisateurs non-admin (voir sourcesVisibles) :
     // aucun nom/lien de source dans les modules de lecture, l'actu doit se
@@ -18855,7 +18896,7 @@ async function renderFeed() {
     // En-tete pays uniquement si on est en mode "Tous les pays"
     if (fGeo === 'all') {
       // Nom accentué (« Guinée », pas « Guinee » de CYS), et anglais en anglais.
-      const cc = Object.assign({}, CYS.find(x=>x.code===cyCode) || {flag:'🌍', name:cyCode}, PAYS_INFO[cyCode] ? { name: _asNomPays(cyCode) } : {});
+      const cc = cyCode === 'INT' ? paysGroupeInternational() : Object.assign({}, CYS.find(x=>x.code===cyCode) || {flag:'🌍', name:cyCode}, PAYS_INFO[cyCode] ? { name: _asNomPays(cyCode) } : {});
       const artsCeTous = artsTous.filter(a => a.cy === cyCode);
       const totalPays = artsCeTous.length;
       // Refonte du 21/09/2026 : nom de pays en serif, meme traitement que
@@ -19171,7 +19212,7 @@ async function showKpiDrill(kind) {
   let title = '', icon = 'ti-list', rows = '';
 
   const rowArticle = a => {
-    const pays = infoPays(a.cy);
+    const pays = paysActu(a, infoPays(a.cy), 'fr');
     const lvlMeta = {crit:{col:'#8B1A1A',lb:'CRITIQUE'},high:{col:'#7C4A00',lb:'ÉLEVÉ'},mod:{col:'#4B5563',lb:'MODÉRÉ'},ok:{col:'#0F4F2A',lb:'STABLE'}}[a.level]||{col:'#9CA3AF',lb:'INFO'};
     const trId = 'kpitt-'+a.id;
     return `<div onclick="closeKpiDrill();showDet('${a.id}');switchView('flux',document.querySelector('.ntab[onclick*=flux]'))" style="padding:9px 0;border-bottom:.5px solid var(--bd);cursor:pointer;display:flex;gap:8px;align-items:flex-start;">
@@ -19364,7 +19405,7 @@ async function renderPanelATraiter(cyFiltre, zoneFiltre) {
     </div>
     <div style="max-height:280px;overflow-y:auto;">
       ${arts.map(a => {
-        const pays = infoPays(a.cy);
+        const pays = paysActu(a, infoPays(a.cy), 'fr');
         const surv = fmtSurvenance(a);
         // Provenance et confiance, comme dans la Synthese. Sans elles, un
         // analyste surete ne peut pas hierarchiser : une agence nationale et
@@ -19832,7 +19873,7 @@ function veilleDashboard(artsActifs, couleurNiv) {
   const mesPays = (typeof SentiqV3 !== 'undefined' && SentiqV3.mesPays) ? SentiqV3.mesPays() : [];
   const graves = dernieresActusGraves(sansCopiesAutresPays(actusAffichables(artsActifs)).filter(a => !mesPays.includes(a.cy)), 6);
   const lignes = graves.length ? graves.map(a => {
-    const p = infoPays(a.cy), l = lp(a.level);
+    const p = paysActu(a, infoPays(a.cy)), l = lp(a.level);
     return '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))" title="' + (en ? 'Open this news item' : 'Ouvrir cette actu') + '">'
       + '<span class="vm-date">' + _veilleDate(a.pubDate || 0, true) + '</span>'
       + '<span class="vm-pays">' + (p.flag || '') + ' ' + escHtml(p.name) + '</span>'
@@ -20356,7 +20397,7 @@ async function updSynthese() {
       const sc=a.score>=85?'rh':a.score>=65?'rm':'rl';
       const lc={crit:'slc',high:'slh',mod:'slm',ok:'sli'}[a.level]||'sli';
       const lt={crit:'Critique',high:'Eleve',mod:'Modere',ok:'Stable'}[a.level]||'Info';
-      const cc=CYS.find(x=>x.code===a.cy)||{flag:'🌍',name:a.cy};
+      const cc=CYS.find(x=>x.code===a.cy)||paysActu(a, null, 'fr');
       const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
       const villeTxt=geo.ville?(' · '+geo.ville+(geo.estime?' (estimé)':'')):'';
       // extraitLoyal AVANT escHtml (jamais l'inverse) : trancher un texte
@@ -20598,7 +20639,7 @@ async function renderRecherche() {
 function _seResultatsHtml(results, tokens) {
   return results.map(r => {
     const m = SE_TYPE_META[r.type];
-    const pys = PAYS_INFO[r.cy];
+    const pys = r.cy === 'INT' ? paysActu({ cy: 'INT', title: r.title, analysis: r.snippet }) : PAYS_INFO[r.cy];
     const lvl = r.level ? levelMeta(r.level) : null;
     const onclick = {
       flux:       `switchView('flux', document.querySelector('.ntab'));showDet('${_seEsc(r.id)}')`,
@@ -22729,13 +22770,14 @@ function notifierParSeveriteWeb(nouvelles, sev) {
   const meta = SEVERITE_META_WEB[sev];
   const en = (typeof LANG !== 'undefined' && LANG === 'en');
   const nomPays = (cy) => (typeof _nomPaysAlerte === 'function' ? _nomPaysAlerte(cy) : cy);
+  const nomPaysNouvelle = (a) => (a.cy === 'INT' ? paysActu(a).name : nomPays(a.cy));
   const base = { vibrate: meta.vibrate, renotify: true, requireInteraction: sev === 'crit', silent: false };
   if (nouvelles.length === 1) {
     const a = nouvelles[0];
     const ps = (typeof gs === 'function') ? gs(a.primary) : null;
     const cot = (typeof cotationActu === 'function') ? cotationActu(a, ps) : null;
     const pied = [ps && sourcesVisibles() ? ps.n : '', cot && cot.libelle].filter(Boolean).join(' · ');
-    notifierSysteme((en ? meta.en : meta.fr) + ' · ' + nomPays(a.cy), Object.assign({}, base, {
+    notifierSysteme((en ? meta.en : meta.fr) + ' · ' + nomPaysNouvelle(a), Object.assign({}, base, {
       body: L(a.title) + (pied ? '\n' + pied : ''),
       tag: 'sentiqs-' + a.id, timestamp: a.pubDate || Date.now(), data: { id: a.id },
     }));
@@ -29884,7 +29926,7 @@ async function renderAlerteChronologie() {
   const rows = shown.map((it,i) => {
     const day = it.ts ? new Date(it.ts).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) : (it.dateLabel||'Date inconnue');
     const lvl = levelMeta(it.level);
-    const pys = PAYS_INFO[it.cy] || {flag:'🌍',name:it.cy};
+    const pys = it.cy === 'INT' ? paysActu({ cy: 'INT', title: it.title || it.titre }) : (PAYS_INFO[it.cy] || {flag:'🌍',name:it.cy});
     const trId = 'chrtt-'+(it.id || ('i'+i));
     let header = '';
     if (day !== lastDay) {
@@ -30502,8 +30544,8 @@ function _dateRapportTexte() {
 }
 function _ligneActuRapportTexte(a, numero) {
   const en = LANG === 'en';
-  const cc = paysPartage(a.cy);
-  const lieu = (a.cy && a.cy !== 'INT' ? cc.name : (en ? 'International' : 'International')) + (a._ville ? ' — ' + a._ville : '');
+  const cc = paysPartageActu(a);
+  const lieu = cc.name + (a._ville ? ' — ' + a._ville : '');
   const titre = _texteImage(a.title);
   let t = numero + '. ' + (EMOJI_NIVEAU_PARTAGE[a.level] || '⚪') + ' ' + libelleNiveauPartage(a.level) + ' · ' + lieu + '\n' + titre;
   const an = (typeof analyseSureteActu === 'function') ? analyseSureteActu(a) : null;
@@ -31206,6 +31248,37 @@ function paysR(cy) {
   if (cy === 'INT') return { ...p, name: 'International' };
   return PAYS_EN[cy] ? { ...p, name: PAYS_EN[cy] } : p;
 }
+// Pays affiché d'une actu (27/12/2026, YORO) : hors des 54, « International »
+// TOUJOURS suivi d'un lieu (« précise le pays même si c'est en international »).
+// Titre, puis titres traduits, puis extrait ; à défaut la région, « Afrique »
+// pour une actu panafricaine, sinon « pays non précisé ».
+function lieuInternational(a) {
+  const tr = (a && a.tr) || {};
+  const titres = [a.title, tr.fr && tr.fr.t, tr.en && tr.en.t].filter(Boolean);
+  const extrait = typeof a.analysis === 'string' ? a.analysis : '';
+  const pays = (t) => paysHorsAfrique(t) || paysHorsAfrique(t, true);
+  const africain = (t) => afriqueMotsRe().test(normaliserAccents(t.toLowerCase()));
+  // Le titre d'abord : « Afrique : le G7 s'inquiète… » ne devient pas le pays cité dans l'extrait.
+  for (const t of titres) { const h = pays(t); if (h) return h; }
+  for (const t of titres) { const r = regionHorsAfrique(t); if (r) return r; }
+  if (titres.some(africain)) return { fr: 'Afrique', en: 'Africa' };
+  // Dépêche mondiale (« World: … ») : l'extrait cite un pays parmi d'autres.
+  if (/^\s*(world|monde|global|international)\s*:/i.test(a.title || '')) return { fr: 'Monde', en: 'World' };
+  const h = extrait && (pays(extrait) || regionHorsAfrique(extrait));
+  if (h) return h;
+  if (africain(extrait)) return { fr: 'Afrique', en: 'Africa' };
+  return { fr: 'pays non précisé', en: 'country not stated' };
+}
+// En-tête d'un groupe d'actus hors des 54 : chaque actu y porte son pays.
+function paysGroupeInternational() {
+  return { flag: '🌐', name: LANG === 'en' ? 'International · various countries' : 'International · divers pays', capital: '' };
+}
+function paysActu(a, base, langue) {
+  const p = base || paysR((a && a.cy) || 'INT');
+  if (!a || (a.cy && a.cy !== 'INT' && PAYS_INFO[a.cy])) return p;
+  const l = lieuInternational(a);
+  return Object.assign({}, p, { flag: '🌐', name: 'International · ' + ((langue || LANG) === 'en' ? l.en : l.fr) });
+}
 // « UTC », « UTC+1 », « UTC−5:30 » : meme forme dans les deux langues. Le
 // libelle court d'Intl donnait « UTC+0 » en francais et « GMT » en anglais, a
 // cote d'un « Il y a 19 min » : trois facons de dire l'heure dans une page.
@@ -31366,7 +31439,7 @@ function badgeValidation(a) {
 
 function _ligneValidationHtml(a) {
   const p = validationDe(a) || proposerGrille(a);
-  const cc = (typeof CYS !== 'undefined' && CYS.find(x => x.code === a.cy)) || { flag: '', name: a.cy };
+  const cc = (typeof CYS !== 'undefined' && CYS.find(x => x.code === a.cy)) || paysActu(a);
   const pl = lp(a.level);
   const id = escHtml(a.id);
   const opt = (obj, val) => Object.keys(obj).map(k => '<option value="' + k + '"' + (String(val) === k ? ' selected' : '') + '>' + k + ' — ' + escHtml(obj[k]) + '</option>').join('');
@@ -31435,7 +31508,7 @@ function afficherFileValidation() {
   if (t.lot.length) {
     h += '<div class="val-lot">' + t.lot.map(a => {
       const g = proposerGrille(a);
-      const cc = (typeof CYS !== 'undefined' && CYS.find(x => x.code === a.cy)) || { flag: '', name: a.cy };
+      const cc = (typeof CYS !== 'undefined' && CYS.find(x => x.code === a.cy)) || paysActu(a);
       return '<label class="val-lot-ligne"><input type="checkbox" class="val-lot-case" value="' + escHtml(a.id) + '" checked> '
         + '<span class="rpill ' + lp(a.level)[0] + '">' + lp(a.level)[1] + '</span> ' + cc.flag + ' ' + escHtml(a.title)
         + ' <span class="val-tete">· ' + g.source + '2 · ' + escHtml(srcName(a.primary)) + '</span></label>';
@@ -31712,7 +31785,7 @@ function groupesRubriquePays(arts, opts) {
       if (!parCy[cy]) { parCy[cy] = []; ordre.push(cy); }
       parCy[cy].push(a);
     });
-    const pays = ordre.map(cy => ({ cy, pays: paysR(cy), items: parCy[cy] })).sort((x, y) =>
+    const pays = ordre.map(cy => ({ cy, pays: cy === 'INT' ? paysGroupeInternational() : paysR(cy), items: parCy[cy] })).sort((x, y) =>
       ((x.cy === 'INT') - (y.cy === 'INT'))
       || ((rang[x.items[0].level] ?? 3) - (rang[y.items[0].level] ?? 3))
       || (y.items.length - x.items.length)
@@ -31835,7 +31908,7 @@ function syntheseRedigee(arts) {
       const incident = a => { try { const tr = a.tr && a.tr.fr; return R && R.compteDansNiveau({ titre: a.title, titreFr: tr && tr.t, cat: a.cat }) ? 0 : 1; } catch (_) { return 1; } };
       const top = gp.items.slice().sort((x, y) => incident(x) - incident(y) || (rang[x.level] ?? 3) - (rang[y.level] ?? 3) || (y.pubDate || 0) - (x.pubDate || 0))[0];
       const titreTop = top ? String(L(top.title) || '').trim() : '';
-      const nom = gp.cy === 'INT' ? (en ? 'International' : 'International') : gp.pays.name;
+      const nom = gp.pays.name;
       // « Nigeria (74 faits) : surtout 16 attaques armées, 7 opérations… » :
       // le total, puis ce qui domine ; le reste est dans les Alertes pays.
       const nb = gp.items.length;
@@ -32011,7 +32084,7 @@ function localiserHtmlRapport(html) {
 // du pays, heure de publication.
 function lignePaysArticle(a) {
   const cy = (a.cy && PAYS_INFO[a.cy]) ? a.cy : 'INT';
-  const p = paysR(cy);
+  const p = paysActu(a);
   const geo = (typeof detectGeo === 'function') ? detectGeo(a.cy, String(a.title || '') + ' ' + String(a.analysis || ''), String(a.title || '')) : {};
   const villeNom = geo && geo.ville ? ((LANG === 'en' && VILLES_EN[geo.ville]) || geo.ville) : '';
   // 22/12/2026 : « Nigeria — Abuja (estimé) » au-dessus de « les résidents
@@ -32596,7 +32669,7 @@ function noteFaitDepuisActu(a) {
   return {
     titre: a.title, titreLu: /^(Traduction en cours|Translating)/i.test(titreLu) ? '' : titreLu, resume: a.analysis || '', url: a.url || '',
     source: srcName(a.primary), nSources: new Set((a.srcs && a.srcs.length ? a.srcs : [a.primary]).filter(Boolean)).size || 1,
-    cy: a.cy, pays: (PAYS_INFO[a.cy] || {}).name || a.cy, ville: (pa.ville && !pa.villeEstimee) ? pa.ville : '', niveau: a.level, cat: a.cat, ts: a.pubDate || 0,
+    cy: a.cy, pays: a.cy === 'INT' ? paysActu(a).name : ((PAYS_INFO[a.cy] || {}).name || a.cy), ville: (pa.ville && !pa.villeEstimee) ? pa.ville : '', niveau: a.level, cat: a.cat, ts: a.pubDate || 0,
     cotation: cot ? cot.cle : 'non_confirme',
   };
 }
@@ -33083,7 +33156,7 @@ async function exportExcel(type){
         const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
         const villeTxt=geo.ville?(geo.ville+(geo.estime?' (estimé)':'')):'';
         return [
-          lvlFr(a.level), a.cy||'', villeTxt, a.sc||'',
+          lvlFr(a.level), a.cy === 'INT' ? paysActu(a).name : (a.cy||''), villeTxt, a.sc||'',
           L(a.title), L(a.analysis, true)||'',
           catFr(a.cat), a.score||'',
         ].concat(sourcesVisibles() ? [srcName(a.primary), articleLienDirect(a)] : [])
@@ -33169,7 +33242,7 @@ async function exportCSV(type){
         const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
         const villeTxt=geo.ville?(geo.ville+(geo.estime?' (estimé)':'')):'';
         return [
-          lvlFr(a.level),a.cy,villeTxt,a.sc,L(a.title),L(a.analysis, true)||'',catFr(a.cat),a.score
+          lvlFr(a.level),a.cy === 'INT' ? paysActu(a).name : a.cy,villeTxt,a.sc,L(a.title),L(a.analysis, true)||'',catFr(a.cat),a.score
         ].concat(sourcesVisibles() ? [srcName(a.primary),articleLienDirect(a)] : [])
          .concat([a.time]).map(esc).join(',');
       })
