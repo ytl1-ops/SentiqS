@@ -31,6 +31,7 @@ const { evaluerAccessibilite } = require('./lib/couverture');
 const historique = require('./lib/historique');
 const alerteSortante = require('./lib/alerte-sortante');
 const alerteCouverture = require('./lib/alerte-couverture');
+const { aVenirBorne } = require('./lib/a-venir-borne');
 const bulletin = require('./lib/bulletin');
 const rapportGrsci = require('./lib/rapport-grsci');
 const rapportGrsciWord = require('./lib/rapport-grsci-word');
@@ -626,16 +627,13 @@ function ecrireResumeActions(md) {
           let ecrits = 0;
           // Filtre « hors sûreté » du rapport mensuel, pour le bulletin aussi (25/12/2026).
           await page.evaluate(() => (typeof chargerScriptLocal === 'function' ? chargerScriptLocal('js/presentation-1.js', 'SentiqPresentation1') : null)).catch(() => {});
+          const lireAVenir = aVenirBorne();
           for (const cy of bulletin.paysAEcrire()) {
             try {
               if (!bulletin.doitEcrire(RACINE_BULLETINS, cy, jour, Date.now())) continue;
-              const donnees = await page.evaluate(async (c) => {
-                if (typeof donneesBulletinPays !== 'function') return null;
-                const d = donneesBulletinPays(c);
-                d.aVenir = typeof SentiqV3 === 'undefined' ? [] : await SentiqV3.aVenirPays(c, 7).catch(() => []);
-                return d;
-              }, cy);
+              const donnees = await page.evaluate((c) => (typeof donneesBulletinPays === 'function' ? donneesBulletinPays(c) : null), cy);
               if (!donnees) { console.warn('  Bulletin ' + cy + ' : la page ne fournit pas donneesBulletinPays.'); continue; }
+              donnees.aVenir = await lireAVenir(cy, () => page.evaluate((c) => (typeof SentiqV3 === 'undefined' ? [] : SentiqV3.aVenirPays(c, 7)), cy));
               const genereMs = Date.now();
               bulletin.ecrire(RACINE_BULLETINS, donnees, { jour, genereMs, serie });
               bulletin.mettreAJourIndex(RACINE_BULLETINS, donnees, jour, genereMs);
