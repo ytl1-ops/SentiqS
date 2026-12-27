@@ -19772,12 +19772,14 @@ function chargerAvisOfficiels() {
 // (scripts/incidents-verifies.js) ; ils rejoignent le dossier ici, et donc
 // les fiches, la chronologie, les bulletins et le niveau.
 let incidentsAutoDemande = null;
+let SIGNALEMENTS = {};
 function chargerIncidentsAuto() {
   if (incidentsAutoDemande) return incidentsAutoDemande;
   incidentsAutoDemande = fetch('historique/incidents-verifies.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!fusionnerIncidentsAuto(ALERTE_EVENTS, j)) return false;
+      SIGNALEMENTS = j.signalements || {};
       if (typeof recalcAlertes === 'function') recalcAlertes({ silencieux: true });
       if (typeof renderDashboard === 'function' && typeof moduleAffiche === 'function' && moduleAffiche('dashboard')) renderDashboard();
       return true;
@@ -29040,6 +29042,7 @@ const ASYMPTOTE_K = 12;
 // recalcule une fois. L'ecart est rendu (socleEcarte) et affiche.
 function calcAlertScore(cy) {
   const plein = calcAlertScoreBrut(cy, null);
+  if (plein.socleAvis) return plein;
   if (typeof socleContreditParAvis !== 'function' || typeof avisOfficielPays !== 'function') return plein;
   const avis = avisOfficielPays(cy);
   if (!avis) return plein;
@@ -29062,10 +29065,19 @@ function calcAlertScore(cy) {
 }
 
 function calcAlertScoreBrut(cy, exclus) {
-  const eventsVerifies = ALERTE_EVENTS.filter(e => e.cy === cy && !(exclus && exclus.has(e)));
+  // Base du niveau (27/12/2026) : avis officiels en vigueur, voir
+  // socleAvisOfficiels dans le noyau. Sans relevé récent, rien ne change.
+  const socleAvis      = (typeof socleAvisOfficiels === 'function' && typeof AVIS_OFFICIELS !== 'undefined' && AVIS_OFFICIELS)
+    ? socleAvisOfficiels((AVIS_OFFICIELS.pays || {})[cy], AVIS_OFFICIELS.lu, Date.now()) : null;
+  const tousVerifies   = ALERTE_EVENTS.filter(e => e.cy === cy && !(exclus && exclus.has(e)));
+  const eventsVerifies = socleAvis ? tousVerifies.filter(e => incidentEncoreCompte(e, Date.now())) : tousVerifies;
+  const incidentsAnciens = tousVerifies.length - eventsVerifies.length;
   const eventsLive     = getLiveAlertEvents(cy);
   const events         = [...eventsVerifies, ...eventsLive];
   const specials       = FACTEURS_SPECIAUX[cy] || [];
+  const facteurAvis    = socleAvis && socleAvis.points > 0 ? [{
+    label: 'Avis officiels aux voyageurs en vigueur (' + socleAvis.sources.join(', ') + ')', bonus: socleAvis.points, avis: true,
+  }] : [];
 
   // Chaque incident verifie est pondere par son age (voir poidsVerifie) : un
   // incident de juin ne pese plus autant en septembre. Sans cette ponderation,
@@ -29086,7 +29098,7 @@ function calcAlertScoreBrut(cy, exclus) {
   const baseScoreVerifie = eventsVerifies.reduce((s,e)=>s+(e.auto ? 0 : (e.weight||0)), 0);
   const scoreAuto        = poidsIncidentsAuto(eventsVerifies.filter(e=>e.auto), poidsVerifie, maintenant);
   const baseScoreLive    = eventsLive.reduce((s,e)=>s+(e.weight||0), 0);
-  const specialScore     = specials.reduce((s,f)=>s+(f.bonus||0), 0);
+  const specialScore     = facteurAvis.concat(specials).reduce((s,f)=>s+(f.bonus||0), 0);
 
   // Le socle verifie est un PLANCHER, jamais un plafond : il fixe le niveau
   // MINIMUM du pays — son risque structurel, que rien d'autre ne porte — et la
@@ -29156,7 +29168,7 @@ function calcAlertScoreBrut(cy, exclus) {
     : (key !== keyVerifie)
       ? 'niveau borne au marron : le point qui ferait passer au rouge n\'est ni rapporte par deux sources capables d\'alerter (note 70 ou plus), ni un critique corrobore'
       : null;
-  return {cy, events, specials, baseScore: baseScoreVerifie + scoreAuto + baseScoreLive, specialScore, total, total100, key, niv,
+  return {cy, events, specials: facteurAvis.concat(specials), socleAvis, incidentsAnciens, baseScore: baseScoreVerifie + scoreAuto + baseScoreLive, specialScore, total, total100, key, niv,
           motifPlafond, dernierVerifieMs, fraicheurVerifiee, confiance,
           debug: {verifies: baseScoreVerifie + scoreAuto, live: baseScoreLive, liveApplique: liveBonusLimite, specials: specialScore,
                   historiqueRef: nbHisto, historiqueApplique: historiqueBonus,
@@ -29329,7 +29341,14 @@ async function renderAlertCard(score) {
     } else {
       lignes.push('<div style="font-size:var(--fs-micro);color:var(--lg);">'
         + '<i class="ti ti-user-off" style="font-size:var(--fs-micro);margin-right:4px;"></i>'
-        + 'Aucun incident verifie date pour ce pays : le niveau repose sur le contexte structurel et les signaux du jour.'
+        + (score.socleAvis ? 'Aucun incident vérifié depuis 90 jours.' : 'Aucun incident vérifié daté pour ce pays : le niveau repose sur le contexte structurel et les signaux du jour.')
+        + '</div>');
+    }
+    if (score.socleAvis) {
+      lignes.push('<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">'
+        + '<i class="ti ti-world" style="font-size:var(--fs-micro);margin-right:4px;"></i>'
+        + 'Niveau fondé sur les avis officiels relevés le ' + new Date(score.socleAvis.releveMs).toLocaleDateString('fr-FR')
+        + (score.incidentsAnciens ? ' ; incidents de plus de 90 jours, non comptés : ' + score.incidentsAnciens + ' (voir la chronologie)' : '')
         + '</div>');
     }
     if (score.motifPlafond) {
@@ -29344,6 +29363,16 @@ async function renderAlertCard(score) {
     }
     return '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);">' + lignes.join('') + '</div>';
   })();
+
+  // Une seule source : montré pour l'information, sans poids dans le niveau.
+  const signales = (typeof SIGNALEMENTS !== 'undefined' && SIGNALEMENTS[score.cy]) || [];
+  const signalesHtml = signales.length
+    ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);">'
+      + '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin-bottom:4px;">Signalés par une seule source (non comptés)</div>'
+      + signales.map(s => '<div style="font-size:var(--fs-micro);color:var(--t2);line-height:1.35;padding:2px 0;">' + escHtml(s.date) + ' · ' + escHtml(L(s.title))
+        + (sourcesVisibles() ? ' <span style="color:var(--lg);">(' + escHtml(s.src) + ')</span>' : '') + '</div>').join('')
+      + '</div>'
+    : '';
 
   const spHtml = score.specials.map(f =>
     `<div style="display:flex;align-items:flex-start;gap:5px;padding:2px 0;">
@@ -29432,6 +29461,7 @@ async function renderAlertCard(score) {
           <div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;">Facteurs aggravants</div>
           ${spHtml}
         </div>`:''}
+        ${signalesHtml}
         ${provenanceHtml}
       </div>
       <!-- Colonne droite : mesures -->

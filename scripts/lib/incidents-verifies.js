@@ -23,6 +23,8 @@ const { estHorsSurete } = require('./hors-surete.js');
 const { FENETRE_JOURS } = require('../../web/js/incidents-auto.js');
 
 const PAR_PAYS_MAX = 8;
+const SIGNALEMENTS_JOURS = 30;
+const SIGNALEMENTS_MAX = 3;
 const JOURS_MEME_FAIT = 4;
 
 function norm(t) {
@@ -170,6 +172,27 @@ function construire(faitsParPays, { maintenant = Date.now(), paysDe = moteurPays
   return pays;
 }
 
+// Actes violents rapportés par UNE source capable d'alerter, dans les pays sans
+// incident vérifié depuis 30 jours. Affichés « non comptés » : jamais un poids.
+function signaler(faitsParPays, verifies, { maintenant = Date.now(), paysDe = moteurPays() } = {}) {
+  const depuis = maintenant - SIGNALEMENTS_JOURS * 86400000;
+  const iso = (d) => d.split('/').reverse().join('-');
+  const pays = {};
+  for (const cy of Object.keys(faitsParPays).sort()) {
+    if ((verifies[cy] || []).some((e) => Date.parse(iso(e.date)) >= depuis - 86400000)) continue;
+    const retenus = [];
+    const faits = faitsParPays[cy]
+      .filter((f) => f.cotation === 'probable' && titreFrDe(f) && f.publieMs >= depuis && f.publieMs <= maintenant + 3600000 && retenable(f, cy, paysDe))
+      .sort((a, b) => b.publieMs - a.publieMs || String(a.titre).localeCompare(String(b.titre)));
+    for (const f of faits) {
+      if (retenus.length >= SIGNALEMENTS_MAX) break;
+      if (!retenus.some((g) => memeFait(g, f))) retenus.push(f);
+    }
+    if (retenus.length) pays[cy] = retenus.map((f) => ({ date: jjmmaaaa(f.publieMs), title: titreFrDe(f), src: f.source, url: f.url || null }));
+  }
+  return pays;
+}
+
 function lireCumuls(racine) {
   const tout = {};
   for (const nom of fs.readdirSync(racine).filter((n) => /^faits-\d{4}-\d{2}\.json$/.test(n)).sort()) {
@@ -179,4 +202,4 @@ function lireCumuls(racine) {
   return tout;
 }
 
-module.exports = { construire, lireCumuls, retenable, memeFait };
+module.exports = { construire, signaler, lireCumuls, retenable, memeFait };

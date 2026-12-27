@@ -31,6 +31,7 @@ const { evaluerAccessibilite } = require('./lib/couverture');
 const historique = require('./lib/historique');
 const alerteSortante = require('./lib/alerte-sortante');
 const alerteCouverture = require('./lib/alerte-couverture');
+const veilleFraicheur = require('./lib/veille-fraicheur');
 const { aVenirBorne } = require('./lib/a-venir-borne');
 const bulletin = require('./lib/bulletin');
 const rapportGrsci = require('./lib/rapport-grsci');
@@ -1065,6 +1066,27 @@ function ecrireResumeActions(md) {
       // Meme raisonnement que l'archive : ce bloc ne doit jamais faire
       // tomber une collecte qui, elle, a reussi.
       console.warn('  Alerte couverture : non evaluee (' + ((e && e.message) || e) + ')');
+    }
+
+    // ── SEUILS MINIMUM DE LA VEILLE (27/12/2026) ─────────────────────────
+    try {
+      const cheminVeille = path.join(RACINE_HISTORIQUE, 'veille-signalee.json');
+      const lireJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (_) { return null; } };
+      const avis = lireJson(path.join(RACINE_HISTORIQUE, 'avis-officiels.json'));
+      const mesure = veilleFraicheur.mesurer({
+        avisLu: avis && avis.lu, pays: bulletin.paysAEcrire(),
+        faitsParPays: require('./lib/incidents-verifies').lireCumuls(path.join(RACINE_HISTORIQUE, '..', 'rapports', 'mensuel')),
+      });
+      mesure.manques.forEach((m) => console.warn('::warning::Veille sous le seuil : ' + m.texte));
+      const message = veilleFraicheur.construireMessage(mesure, lireJson(cheminVeille));
+      // L'état n'avance que si le message est parti : un seuil franchi ne se perd pas.
+      if (message) {
+        const envoi = await alerteSortante.diffuser(message, process.env);
+        console.log('  Veille : ' + (envoi.ok ? 'signalée (' + envoi.canal + ').' : 'non signalée (' + envoi.raison + ').'));
+        if (envoi.ok) fs.writeFileSync(cheminVeille, JSON.stringify({ cle: mesure.manques.map((m) => m.cle).join(',') }) + '\n');
+      }
+    } catch (e) {
+      console.warn('  Veille : seuils non évalués (' + ((e && e.message) || e) + ')');
     }
 
     // Seuil d'alerte. Il ne porte QUE sur l'accessibilité : la fraîcheur varie

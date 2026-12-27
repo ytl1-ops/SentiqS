@@ -1491,6 +1491,42 @@ function socleContreditParAvis(eventsVerifies, temoinsLus, cleNiveau, maintenant
   return incidents.length ? { temoin, incidents } : null;
 }
 
+// ── Base du niveau : les avis officiels en vigueur (27/12/2026) ─────────────
+//
+// YORO : « pas normal que les derniers incidents datent de plus d'un mois ».
+// Le dossier saisi à la main s'arrêtait à juin et portait le niveau des 54
+// pays. Le retirer sans rien mettre à la place faisait passer 36 pays au vert.
+// La base devient la MÉDIANE des avis aux voyageurs en vigueur (FCDO, Canada,
+// États-Unis), relevés chaque jour ; les incidents de plus de
+// SOCLE_INCIDENT_MAX_J jours restent en contexte et ne comptent plus.
+// Prudence : moins de deux avis, ou un relevé de plus de
+// AVIS_RELEVE_MAX_J jours, et l'ancien calcul s'applique tel quel.
+const POINTS_AVIS = { aucun: 0, prudence: 2, prudence_partie: 3, aabe_partie: 4, aat_partie: 6, aabe_total: 8, aat_total: 10 };
+const SOCLE_INCIDENT_MAX_J = 90;
+const AVIS_RELEVE_MAX_J = 7;
+
+function socleAvisOfficiels(avis, lu, maintenant) {
+  const ms = Date.parse(lu || '');
+  if (!avis || !isFinite(ms) || (maintenant - ms) > AVIS_RELEVE_MAX_J * 86400000) return null;
+  const lus = [];
+  if (Array.isArray(avis.statuts)) lus.push({ source: 'FCDO', degre: degreAvisFcdo(avis.statuts) });
+  (Array.isArray(avis.temoins) ? avis.temoins : []).forEach((t) => {
+    if (t && POINTS_AVIS[t.degre] !== undefined) lus.push({ source: String(t.source || 'avis officiel'), degre: t.degre });
+  });
+  if (lus.length < 2) return null;
+  const v = lus.map((t) => POINTS_AVIS[t.degre]).sort((a, b) => a - b);
+  const m = v.length >> 1;
+  const points = v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  return { points, sources: lus.map((t) => t.source), lus, releveMs: ms };
+}
+
+// Un incident saisi à la main reste compté s'il est daté et récent.
+function incidentEncoreCompte(e, maintenant) {
+  if (e && e.auto) return true;
+  const d = dateEvenementMs(e && e.date);
+  return d.ms !== null && d.precision !== 'annee' && (maintenant - d.ms) <= SOCLE_INCIDENT_MAX_J * 86400000;
+}
+
 function indiceConfiance(o) {
   o = o || {};
   const now = (o.maintenant === undefined) ? Date.now() : o.maintenant;
@@ -2473,6 +2509,7 @@ const API = {
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
   SOCLE_CONTREDIT_AGE_J, avisPlusCalme, socleContreditParAvis,
+  POINTS_AVIS, SOCLE_INCIDENT_MAX_J, socleAvisOfficiels, incidentEncoreCompte,
   angleMort, estRequeteGoogleNews, peutAlerter, CATEGORIES_SOURCE, categorieSource, confirmeAutomatiquement, typeSourcePays, couvertureMediatique,
   COTATION_LIBELLES, cotationArticle, estRecoupe, sourcesAlertantesDuFait, recoupeParSourcesAlerte,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,
