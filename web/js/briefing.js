@@ -35,6 +35,7 @@
 
   const MOTS = {
     fr: {
+      chiffresCles: 'Chiffres clés', indicateur: 'Indicateur', valeur: 'Valeur', baseCalcul: 'Base de calcul', motsCles: 'Mots clés (nombre de faits)', motsVerifies: 'Mots clés des incidents vérifiés, 30 jours', analyse: 'Analyse étayée', chiffresPays: (n, g) => 'Sur la période : ' + n + (n > 1 ? ' faits' : ' fait') + ', dont ' + g + (g > 1 ? ' graves' : ' grave') + '.', motsPays: ' Mots clés : ',
       retenir: 'À retenir', regions: 'Les autres incidents, région par région', surveiller7: 'À surveiller dans les 7 prochains jours',
       role: { synthese: 'Ce qui s\'est passé et ce qui arrive. Les niveaux et les consignes par pays sont dans les Alertes pays.', alertes: 'Où est le risque, pourquoi et quoi faire. L\'actualité du jour est dans le Bulletin quotidien.' },
       incidents: 'Incidents retenus', majeurs: 'Majeurs', importants: 'Importants', concernes: 'Pays concernés',
@@ -51,6 +52,7 @@
       legende: 'Carte schématique : une case par pays.',
     },
     en: {
+      chiffresCles: 'Key figures', indicateur: 'Indicator', valeur: 'Value', baseCalcul: 'Basis', motsCles: 'Keywords (number of facts)', motsVerifies: 'Keywords from verified incidents, 30 days', analyse: 'Supported analysis', chiffresPays: (n, g) => 'Over the period: ' + n + (n > 1 ? ' facts' : ' fact') + ', ' + g + ' serious.', motsPays: ' Keywords: ',
       retenir: 'Key points', regions: 'Other incidents, region by region', surveiller7: 'To watch over the next 7 days',
       role: { synthese: 'What happened and what is coming. Country levels and guidance are in Country alerts.', alertes: 'Where the risk is, why, and what to do. The day\'s news is in the Daily bulletin.' },
       incidents: 'Incidents retained', majeurs: 'Major', importants: 'Important', concernes: 'Countries affected',
@@ -184,6 +186,69 @@
     return l;
   }
 
+  const Chiffres = () => (typeof module !== 'undefined' && module.exports ? require('./chiffres-cles.js') : racine.SentiqChiffres);
+  // Indicateurs avec leur base, puis mots clés (chiffres-cles.js).
+  function blocsChiffres(A, M) {
+    const l = [{ t: 'titre', texte: M.chiffresCles }];
+    l.push({ t: 'table', cols: [[M.indicateur, 30], [M.valeur, 20], [M.baseCalcul, 50]], rangs: A.chiffres.map((k) => [{ t: k.nom, gras: true }, { t: k.valeur, gras: true, col: NAVY }, { t: k.base, col: GRIS }]) });
+    if (A.lignesMots.length) l.push({ t: 'methode', titre: A.titreMots || M.motsCles, lignes: A.lignesMots });
+    return l;
+  }
+  // Alertes pays : les chiffres parlent des NIVEAUX et des incidents vérifiés,
+  // pas de l'actualité du jour (c'est le rôle du Bulletin).
+  function analyseAlertes(d, pays, faits, C, lang) {
+    const M = MOTS[lang], en = lang === 'en', T = (fr, an) => (en ? an : fr);
+    const verif = (d.verifies30 || []).slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    const mv = d.mouvements, hausse = mv ? mv.hausse : [], baisse = mv ? mv.baisse : [];
+    const hauts = pays.filter((p) => p.niveau === 'rouge' || p.niveau === 'marron');
+    const parPays = {};
+    verif.forEach((v) => (parPays[v.cy] = parPays[v.cy] || []).push(v));
+    const touche = Object.values(parPays).sort((a, b) => b.length - a.length)[0];
+    const x = C.analyser(verif, { lang, sources: false });
+    const nomNiv = (k) => NIVEAU[k][lang].toLowerCase();
+    const date = (v) => (v.ts ? new Date(v.ts).toLocaleDateString(en ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : '');
+    const preuve = (v) => ({ date: date(v), pays: v.pays, titre: v.titre, source: T('incident vérifié', 'verified incident') });
+    const chiffres = [
+      { nom: T('Pays en rouge ou marron', 'Countries red or brown'), valeur: hauts.length + ' (' + Math.round(100 * hauts.length / (pays.length || 1)) + (en ? '%)' : ' %)'), base: T('sur ' + pays.length + ' pays du périmètre', 'out of ' + pays.length + ' countries in scope') },
+      { nom: T('Changements de niveau, 7 jours', 'Level changes, 7 days'), valeur: mv ? T(hausse.length + ' en hausse, ' + baisse.length + ' en baisse', hausse.length + ' up, ' + baisse.length + ' down') : '—', base: mv ? T('comparaison avec l’archive des niveaux', 'compared with the level archive') : M.sansArchive },
+      { nom: T('Incidents vérifiés, 30 jours', 'Verified incidents, 30 days'), valeur: String(verif.length), base: T('recoupés et datés, dans ' + Object.keys(parPays).length + ' pays', 'corroborated and dated, in ' + Object.keys(parPays).length + ' countries') },
+    ];
+    if (touche) chiffres.push({ nom: T('Pays le plus touché, 30 jours', 'Most affected country, 30 days'), valeur: touche[0].pays, base: T(touche.length + ' incidents vérifiés sur ' + verif.length, touche.length + ' of ' + verif.length + ' verified incidents') });
+    if (pays[0] && pays[0].score != null) chiffres.push({ nom: T('Score le plus élevé', 'Highest score'), valeur: virgule(pays[0].score, lang) + ' / 100', base: pays[0].nom });
+    chiffres.push({ nom: T('Faits d’actualité graves retenus', 'Serious news facts kept'), valeur: String(faits.length), base: T('sur la période du document (détail dans le Bulletin)', 'over the document period (details in the Bulletin)') });
+
+    const points = [];
+    const dernier = (cy) => (parPays[cy] || [])[0];
+    const tete = pays.slice().sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 3).filter((p) => p.score != null);
+    if (tete.length) points.push({ titre: T('Où le risque est le plus élevé', 'Where the risk is highest'),
+      texte: tete.map((p) => p.nom + ' (' + virgule(p.score, lang) + ', ' + nomNiv(p.niveau) + ')').join(', ') + T(' : les scores les plus élevés sur 100.', ': the highest scores out of 100.'),
+      preuves: tete.map((p) => dernier(p.cy)).filter(Boolean).map(preuve) });
+    const changes = hausse.concat(baisse);
+    if (changes.length) points.push({ titre: T('Ce qui a changé sur 7 jours', 'What changed in 7 days'),
+      texte: changes.map((p) => p.nom + ' : ' + nomNiv(p.de) + ' → ' + nomNiv(p.a)).join(' ; ') + '.' + (changes.some((p) => !dernier(p.cy)) ? T(' Sans incident vérifié daté des 30 derniers jours, un changement tient à d’autres facteurs du score.', ' Where no verified incident is dated in the last 30 days, the change comes from other score factors.') : ''),
+      preuves: changes.map((p) => dernier(p.cy)).filter(Boolean).slice(0, 4).map(preuve) });
+    if (touche && touche.length > 1) points.push({ titre: T('Le plus d’incidents vérifiés : ', 'Most verified incidents: ') + touche[0].pays,
+      texte: T(touche.length + ' incidents vérifiés en 30 jours, sur ' + verif.length + ' au total.', touche.length + ' verified incidents in 30 days, out of ' + verif.length + ' in total.'), preuves: touche.slice(0, 3).map(preuve) });
+    const th = x.motsCles.themes[0];
+    if (th && verif.length >= 3) points.push({ titre: T('Ce qui revient dans les incidents vérifiés : ', 'What recurs in verified incidents: ') + th.mot,
+      texte: T('« ' + th.mot + ' » dans ' + th.n + ' incidents vérifiés sur ' + verif.length + ' en 30 jours.', '“' + th.mot + '” in ' + th.n + ' of ' + verif.length + ' verified incidents over 30 days.'), preuves: [] });
+    const manques = verif.length ? [] : [T('Aucun incident vérifié daté sur les 30 derniers jours : mots clés non calculés.', 'No verified incident dated in the last 30 days: no keywords computed.')];
+    return { chiffres, lignesMots: x.lignesMots, points, manques, methode: T('Chiffres des niveaux et mots clés calculés automatiquement ; les mots clés portent sur les incidents vérifiés des 30 derniers jours, le nombre est celui des incidents qui citent le mot.', 'Level figures and keywords computed automatically; keywords cover verified incidents of the last 30 days, the number is how many incidents mention the word.') };
+  }
+
+  // Chaque affirmation calculée est suivie des faits datés qui la fondent.
+  function blocsAnalyse(A, M) {
+    const l = [{ t: 'titre', texte: M.analyse }];
+    A.points.forEach((p) => {
+      l.push({ t: 'sous', texte: p.titre });
+      l.push({ t: 'texte', texte: p.texte });
+      if (p.preuves.length) l.push({ t: 'table', sansTete: true, cols: [['', 9], ['', 15], ['', 56], ['', 20]],
+        rangs: p.preuves.map((x) => [{ t: x.date, col: BRONZE, gras: true }, { t: x.pays, gras: true }, { t: x.titre }, { t: x.source, col: GRIS }]) });
+    });
+    A.manques.forEach((t) => l.push({ t: 'vide', texte: t }));
+    return l;
+  }
+
   // d : { lang, type ('synthese'|'alertes'), titre, perimetre, periode, date,
   //   heure, emetteur, mention, maintenant, faits, pays, mouvements, agenda,
   //   consignes, limites, regions }
@@ -204,6 +269,10 @@
     const F = (k) => FAIT[k] || FAIT.ok;
     const parCy = {};
     faits.forEach((f) => { if (f.cy) (parCy[f.cy] = parCy[f.cy] || []).push(f); });
+    const C = Chiffres();
+    let A = null;
+    if (C && type === 'alertes') A = Object.assign(analyseAlertes(d, pays, faits, C, lang), { titreMots: M.motsVerifies });
+    else if (C && faits.length) A = C.analyser(faits, { lang, paysSuivis: pays.length, incidents: d.incidents, perimetre: pays.length === 1 ? 'pays' : '' });
 
     if (type === 'synthese') {
       blocs.push({ t: 'chiffres', items: [
@@ -212,6 +281,7 @@
       ].map((k) => ({ n: k[0], nom: k[1], col: k[2] })) });
       // « Comment lire » et compte par rubrique, avant les faits.
       if (faits.length) blocs.push({ t: 'methode', titre: M.lire, lignes: [M.lecture, compte(faits, lang)] });
+      if (A) blocs.push(...blocsChiffres(A, M));
       const vus = {};
       const retenir = faits.filter((f) => { const k = f.cy || f.pays; if (vus[k]) return false; vus[k] = 1; return true; }).slice(0, 6);
       blocs.push({ t: 'titre', texte: M.retenir });
@@ -220,6 +290,7 @@
       const dites = new Set();
       retenir.forEach((f) => blocs.push({ t: 'fait', id: f.id, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), col: I(f).col, niveau: I(f)[lang], titre: titreDe(f),
         texte: couper(sansSignature(f.resume), 420), lignes: f.implique && !dites.has(f.implique) && dites.add(f.implique) ? [[M.implique, f.implique]] : [], sources: f.sources }));
+      if (A) blocs.push(...blocsAnalyse(A, M));
       const deja = new Set(retenir.map((f) => f.id));
       const reste = faits.filter((f) => !deja.has(f.id));
       const regions = [];
@@ -249,6 +320,7 @@
       blocs.push({ t: 'chiffres', items: [[n('rouge'), NIVEAU.rouge[lang], NIVEAU.rouge.col], [n('marron'), NIVEAU.marron[lang], NIVEAU.marron.col], [n('orange'), NIVEAU.orange[lang], 'C2620A'], [n('jaune') + n('vert'), lang === 'en' ? 'Yellow / green' : 'Jaune / vert', NIVEAU.vert.col]].map((k) => ({ n: k[0], nom: k[1], col: k[2] })) });
       const niveauDe = {};
       pays.forEach((p) => { niveauDe[p.cy] = p.niveau; });
+      if (A) blocs.push(...blocsChiffres(A, M));
       blocs.push({ t: 'titre', texte: M.carte });
       blocs.push({ t: 'carte', niveauDe, compte: ORDRE.map((k) => ({ n: n(k), nom: NIVEAU[k][lang], col: NIVEAU[k].col, txt: NIVEAU[k].txt })), legende: M.legende });
       const mv = d.mouvements;
@@ -264,12 +336,18 @@
       blocs.push({ t: 'titre', texte: M.classement });
       blocs.push({ t: 'table', cols: [[M.colPays, 30], [M.colNiveau, 14], [M.colScore, 10], [M.colEvol, 10], [M.colFaits, 12], [M.colVerif, 24]],
         rangs: graves.map((p) => [{ t: p.nom, gras: true }, { t: NIVEAU[p.niveau][lang], fond: NIVEAU[p.niveau].col, col: NIVEAU[p.niveau].txt, gras: true }, { t: virgule(p.score, lang) }, evol(p), { t: String((parCy[p.cy] || []).length || '–') }, { t: p.dernierVerifie || '–' }]) });
+      if (A) blocs.push(...blocsAnalyse(A, M));
       const fiches = pays.filter((p) => ['rouge', 'marron'].indexOf(p.niveau) >= 0);
       if (fiches.length) blocs.push({ t: 'titre', texte: M.fiches, saut: true });
       fiches.forEach((p) => {
         const pourquoi = (p.facteurs || []).slice(0, 3).map((x) => ({ t: x }));
         pourquoi.push({ t: p.nbVerifies ? M.verifies(p.nbVerifies) + (lang === 'en' ? ', latest:' : ', dont :') : M.aucunVerif });
         (p.exemples || []).slice(0, 2).forEach((x) => pourquoi.push({ t: x.titre, meta: x.date }));
+        const ici = parCy[p.cy] || [];
+        if (C && ici.length) {
+          const x = C.analyser(ici, { lang, perimetre: 'pays' });
+          pourquoi.push({ t: M.chiffresPays(x.total, ici.filter((f) => rangFait(f) <= 1).length) + (x.motsCles.themes.length ? M.motsPays + x.motsCles.themes.slice(0, 4).map((k) => k.mot + ' (' + k.n + ')').join(', ') : '') });
+        }
         const derniers = (parCy[p.cy] || []).slice(0, 3).map((f) => ({ t: titreDe(f), meta: [I(f)[lang], f.ville, f.date].filter(Boolean).join(' · '), col: I(f).col, sources: f.sources }));
         blocs.push({ t: 'pays', nom: p.nom, niveau: p.niveau, droite: NIVEAU[p.niveau][lang].toUpperCase() + (p.score == null ? '' : '  ' + virgule(p.score, lang)),
           sections: [{ titre: M.pourquoi, lignes: pourquoi, pied: '' }, { titre: M.derniers, lignes: derniers, pied: derniers.length ? '' : M.aucunFait }] });
@@ -282,7 +360,7 @@
             .concat(['expatries', 'locaux', 'installations', 'vehicules'].map((x) => ({ t: (c[k][x] || []).join(' · ') })))) });
       }
     }
-    blocs.push({ t: 'methode', titre: M.methode, lignes: limites });
+    blocs.push({ t: 'methode', titre: M.methode, lignes: limites.concat(A ? A.methode : []) });
     return { lang, type, M, titre: net(d.titre), role: M.role[type], perimetre: net(d.perimetre), periode: [net(d.periode), net(d.signature) && net(d.signature) !== net(d.emetteur) ? (lang === 'en' ? 'Signed: ' : 'Signé : ') + net(d.signature) : ''].filter(Boolean).join('  ·  '), date: net(d.date), heure: net(d.heure), emetteur: net(d.emetteur), signature: net(d.signature) && net(d.signature) !== net(d.emetteur) ? net(d.signature) : '', mention: net(d.mention), blocs };
   }
 
@@ -435,6 +513,11 @@
         ecrire(b.texte, MG + 7, y, 10, B, NAVY);
         if (b.droite) ecrire(b.droite, W - MG - 7 - largeur(b.droite, 8), y, 8, R, GRIS);
         y -= 21;
+      } else if (b.t === 'texte') {
+        const l = lignes(b.texte, 9, R, LARG, 6);
+        place(l.length * 11.5 + 24);
+        paragraphe(l, MG, y, 9, R, ENCRE, 11.5);
+        y -= l.length * 11.5 + 6;
       } else if (b.t === 'vide') {
         const l = lignes(b.texte, 8.5, I, LARG, 3);
         place(l.length * 11 + 4);
@@ -591,6 +674,8 @@
         corps.push(new D.Paragraph({ keepNext: true, pageBreakBefore: !!b.saut, spacing: { before: 240, after: 120 }, border: { left: { style: D.BorderStyle.SINGLE, size: 24, color: OR, space: 8 } }, children: [T(b.texte, { bold: true, size: 26, color: NAVY })] }));
       } else if (b.t === 'sous') {
         corps.push(P([T(b.texte, { bold: true, size: 20, color: NAVY }), T(b.droite ? '   ' + b.droite : '', { size: 15, color: GRIS })], { keepNext: true, shading: fond(FOND), spacing: { before: 140, after: 80 } }));
+      } else if (b.t === 'texte') {
+        corps.push(P(T(b.texte, { size: 19 }), { spacing: { after: 100 } }));
       } else if (b.t === 'vide') {
         corps.push(P(T(b.texte, { italics: true, size: 16, color: GRIS })));
       } else if (b.t === 'fait' || b.t === 'ligne') {
@@ -657,6 +742,7 @@
       if (b.t === 'chiffres') h += '<div class="kpis">' + b.items.map((k) => '<div style="border-top-color:#' + k.col + '"><b style="color:#' + k.col + '">' + e(k.n) + '</b><span>' + e(k.nom) + '</span></div>').join('') + '</div>';
       else if (b.t === 'titre') h += '<h2>' + e(b.texte) + '</h2>';
       else if (b.t === 'sous') h += '<h3>' + e(b.texte) + (b.droite ? '<small>' + e(b.droite) + '</small>' : '') + '</h3>';
+      else if (b.t === 'texte') h += '<p class="texte">' + e(b.texte) + '</p>';
       else if (b.t === 'vide') h += '<p class="vide">' + e(b.texte) + '</p>';
       else if (b.t === 'fait' || b.t === 'ligne') {
         const grand = b.t === 'fait';
@@ -680,7 +766,7 @@
       + '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.kpis div{background:#F4F6F9;border-top:3px solid;padding:8px 10px}.kpis b{display:block;font-size:24px}.kpis span{font-size:10.5px;color:#6B7280}'
       + 'h2{color:#0D1B2A;font-size:17px;border-left:4px solid #E6BA6E;border-bottom:1px solid #D9DFE7;padding:2px 0 8px 10px;margin:24px 0 12px;break-after:avoid}h3{background:#F4F6F9;color:#0D1B2A;font-size:13.5px;padding:5px 10px;margin:14px 0 8px;display:flex;justify-content:space-between;break-after:avoid}h3 small{color:#6B7280;font-weight:400}'
       + 'article{display:grid;grid-template-columns:128px 1fr;gap:12px;border-left:4px solid;padding:2px 0 2px 10px;margin:0 0 12px;break-inside:avoid}article.ligne{border-bottom:1px solid #D9DFE7;padding-bottom:7px;margin-bottom:7px}article p{margin:3px 0;font-size:12.5px;color:#374151}article strong{font-size:14px}article.ligne strong{font-size:13px}.qui b{display:block;font-size:13px}.qui small{display:block;color:#6B7280;font-size:10.5px}.qui em{font-style:normal;font-weight:700;font-size:10px;text-transform:uppercase}article .imp{font-style:italic;color:#0D1B2A}article .src{font-size:10px;color:#6B7280}.srcs{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 0}a.src{color:#1B5FA8;background:#EAF1FB;border:1px solid #1B5FA8;border-radius:4px;padding:2px 7px;text-decoration:none;font-weight:700}span.src{background:#F1F2F4;border-radius:4px;padding:2px 7px}@media(max-width:520px){article{grid-template-columns:1fr;gap:2px}}'
-      + '.vide{color:#6B7280;font-size:11.5px;font-style:italic;margin:4px 0 8px}.deborde{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11.5px}th{background:#F4F6F9;color:#6B7280;text-align:left;font-size:10.5px;padding:5px 6px}td{border-bottom:1px solid #D9DFE7;padding:5px 6px;vertical-align:top}'
+      + '.texte{font-size:12.5px;margin:4px 0 8px}.vide{color:#6B7280;font-size:11.5px;font-style:italic;margin:4px 0 8px}.deborde{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11.5px}th{background:#F4F6F9;color:#6B7280;text-align:left;font-size:10.5px;padding:5px 6px}td{border-bottom:1px solid #D9DFE7;padding:5px 6px;vertical-align:top}'
       + '.carte{display:flex;gap:20px;flex-wrap:wrap}.grille{display:grid;grid-template-columns:repeat(9,34px);gap:3px}.grille i{display:flex;align-items:center;justify-content:center;height:34px;font-size:10.5px;font-weight:700;font-style:normal}@media(max-width:420px){.grille{grid-template-columns:repeat(9,1fr);width:100%}}.leg p{margin:6px 0;font-size:12px}.leg span{display:inline-block;min-width:30px;text-align:center;font-weight:700;padding:2px 4px}'
       + '.fiches{columns:2;column-gap:18px}@media(max-width:640px){.fiches{columns:1}}section{margin:0 0 14px;break-inside:avoid}h4{margin:0;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}h4 small{font-size:10px}h5{font-size:10px;text-transform:uppercase;color:#9D732E;margin:8px 0 4px}.pt{position:relative;padding-left:12px;font-size:12px;margin:0 0 5px}.pt i{position:absolute;left:0;top:5px;width:5px;height:5px}.pt small{display:block;color:#6B7280;font-size:10px}.methode{background:#F4F6F9;padding:6px 12px;margin-top:18px}.methode p{font-size:11px;color:#374151;margin:4px 0}';
     return '<!DOCTYPE html><html lang="' + m.lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(m.titre + ' — ' + m.date) + '</title><style>' + css + '</style></head><body>' + (o.barre || '') + '<div class="feuille">' + h + '</div></body></html>';

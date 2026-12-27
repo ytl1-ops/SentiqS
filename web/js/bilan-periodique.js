@@ -184,6 +184,9 @@
     const types = TYPES.map((t) => Object.assign({ faits: F.filter((f) => t.f.includes(f.famille)) }, t)).filter((t) => t.faits.length).sort((a, b) => b.faits.length - a.faits.length);
     const lieux = topN(F, region ? (f) => f.pays : (f) => f.ville, 8);
     const graves = F.filter((f) => (RANG[f.niveau] ?? 3) <= 1);
+    // Mots clés, chiffres avec leur base et analyse appuyée (chiffres-cles.js).
+    const Ch = typeof module !== 'undefined' && module.exports ? require('./chiffres-cles.js') : racine.SentiqChiffres;
+    const appui = Ch && F.length ? Ch.analyser(F, { sources: F.some((f) => f.media), perimetre: region ? '' : 'pays', paysSuivis: region ? m.paquets.length : undefined, incidents: m.incidents.length }) : null;
 
     // ── Couverture ──
     {
@@ -286,6 +289,29 @@
     };
     const parMois = (nom, l) => ({ name: nom, labels: moisListe.map(nomMois), values: moisListe.map((mm) => l.filter((f) => moisDe(f.ts) === mm).length) });
     const lecture = (l) => { const x = l.slice().sort(parGravite).find((f) => f.implique); return x ? [x.implique] : []; };
+    if (appui) {
+      {
+        const s = entete('Chiffres clés : base de calcul', 'Du ' + dateLongue(m.debut) + ' au ' + dateLongue(m.fin));
+        tableau(s, ['Indicateur', 'Valeur', 'Base de calcul'], appui.chiffres.map((k) => [{ t: k.nom, o: { bold: true } }, { t: k.valeur, o: { bold: true, color: VERT } }, { t: k.base }]), [3.4, 2.8, 6.13], 1.45, { taille: 13, rang: 0.45 });
+      }
+      {
+        const s = entete('Mots clés de la période', appui.methode);
+        const th = appui.motsCles.themes.slice(0, 10);
+        if (th.length) graphique(s, [{ name: 'Faits', labels: th.map((x) => x.mot), values: th.map((x) => x.n) }], 0.5, 1.45, 7.4, 5.45, { barDir: 'bar', catAxisOrientation: 'maxMin', chartColors: [VERT] });
+        const liste = (l) => l.map((x) => x.mot + ' : ' + pluriel(x.n, 'fait', 'faits'));
+        boite(s, 8.1, 1.45, 4.73, 2.65, 'Acteurs cités', appui.motsCles.acteurs.length ? liste(appui.motsCles.acteurs.slice(0, 5)) : ['Aucun acteur armé reconnu dans les titres.'], { taille: 12 });
+        boite(s, 8.1, 4.25, 4.73, 2.65, 'Lieux les plus cités', appui.motsCles.lieux.length ? liste(appui.motsCles.lieux.slice(0, 5)) : ['Localités non précisées.'], { taille: 12 });
+      }
+      for (let i = 0; i < appui.points.length; i += 2) {
+        const s = entete('Analyse étayée' + (i ? ' (suite)' : ''), 'Chaque constat, puis les faits datés qui le fondent');
+        appui.points.slice(i, i + 2).forEach((pt, j) => {
+          const y = 1.4 + j * 2.8;
+          s.addShape('rect', { x: 0.5, y, w: 0.08, h: 0.8, fill: { color: BRONZE } });
+          s.addText([{ text: pt.titre, options: { bold: true, fontSize: 16, color: VERT, breakLine: true } }, { text: pt.texte, options: { fontSize: 12, color: ENCRE } }], { x: 0.72, y, w: 12.1, h: 0.85, valign: 'top', fit: 'shrink' });
+          if (pt.preuves.length) tableau(s, ['Date', region ? 'Pays' : 'Lieu', 'Fait', 'Source'], pt.preuves.map((x) => [x.date, region ? x.pays : (x.ville || '—'), couper(x.titre, 130), couper(x.source || '—', 26)]), [1.1, 1.9, 7.2, 2.13], y + 0.95, { taille: 11, rang: 0.45 });
+        });
+      }
+    }
     const surveiller = (l) => [...new Set(l.slice().sort(parGravite).map((f) => f.surveiller).filter(Boolean))].slice(0, 2);
 
     const slideDomaine = (titre, liste, sous, lectureFixe) => {
@@ -350,7 +376,8 @@
       intercalaire('II', 'Situation par pays', 'Les pays les plus touchés, puis le comparatif de tous.');
       m.paquets.filter((p) => p.faits.length).slice().sort((a, b) => b.faits.length - a.faits.length).slice(0, 8).forEach((p) => {
         const dm = (cle) => p.faits.filter((f) => f.domaine === cle).sort(parGravite);
-        const s = entete(p.nom, 'Niveau d’alerte : ' + (p.niveau || '—').toUpperCase() + ' · poids dans la région : ' + trd(p.faits).nom.toLowerCase());
+        const mc = Ch ? Ch.analyser(p.faits, { sources: false, perimetre: 'pays' }).motsCles.themes.slice(0, 3).map((x) => x.mot + ' (' + x.n + ')').join(', ') : '';
+        const s = entete(p.nom, 'Niveau d’alerte : ' + (p.niveau || '—').toUpperCase() + ' · poids dans la région : ' + trd(p.faits).nom.toLowerCase() + (mc ? ' · mots clés : ' + mc : ''));
         s.addShape('rect', { x: 0.5, y: 1.45, w: 3.0, h: 5.4, fill: { color: PANNEAU }, line: { color: FILET, width: 0.75 } });
         s.addText('EN CHIFFRES', { x: 0.6, y: 1.55, w: 2.8, h: 0.35, fontSize: 11, bold: true, color: BRONZE });
         [[p.faits.length, 'faits retenus'], [p.faits.filter((f) => (RANG[f.niveau] ?? 3) <= 1).length, 'faits graves'], [m.incidents.filter((x) => x.cy === p.cy).length, 'incidents vérifiés'], [topN(p.faits, (f) => f.ville, 999).length, 'localités citées']]

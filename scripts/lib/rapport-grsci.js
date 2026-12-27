@@ -25,6 +25,7 @@ const path = require('node:path');
 const { nettoyerTitre } = require('./faits-grsci');
 const redaction = require('./redaction-grsci');
 const reglePresse = require('../../web/js/regle-presse.js');
+const chiffresCles = require('../../web/js/chiffres-cles.js');
 
 const ASSETS = path.join(__dirname, '..', 'assets', 'presentation-1');
 
@@ -803,6 +804,42 @@ function syntheseRapport(P) {
     retenir,
   };
 }
+// Chiffres clés, mots clés et analyse appuyée sur les faits (chiffres-cles.js) :
+// les mêmes en PowerPoint, Word et page imprimable.
+function appuiRapport(P, sansSource) {
+  const paquets = (P.principal ? [P.principal.d] : []).concat((P.groupe && P.groupe.pays) || []);
+  const faits = paquets.flatMap((d) => (d.faits || []).map((f) => ({ titre: ficheTexte(f, d.faits).titre, resume: f.resume, ts: f.publieMs, pays: d.nom, ville: f.ville,
+    niveau: f.niveau, sources: Array.isArray(f.sources) && f.sources.length ? f.sources : undefined, media: f.source })))
+    .filter((f) => !PAS_UN_FAIT_RE.test(f.titre));
+  return faits.length ? chiffresCles.analyser(faits, { sources: !sansSource, perimetre: paquets.length === 1 ? 'pays' : '' }) : null;
+}
+const metaPreuve = (x) => [x.date, x.pays, x.source].filter(Boolean).join(' · ');
+function pageAppui(pptx, ctx, P, sansSource) {
+  const A = appuiRapport(P, sansSource);
+  if (!A) return;
+  const s = pptx.addSlide();
+  titrePage(s, '★', '- CHIFFRES CLÉS ET MOTS CLÉS');
+  A.chiffres.forEach((k, j) => {
+    s.addText([{ text: k.nom + ' : ', options: { bold: true } }, { text: k.valeur, options: { bold: true, color: VERT } }, { text: '   ' + k.base, options: { color: LEGERE, fontSize: 11 } }],
+      { x: 0.5, y: 1.25 + j * 0.36, w: 12.35, h: 0.34, fontFace: POLICE, fontSize: 13, color: TEXTE, valign: 'middle', fit: 'shrink', margin: 0 });
+  });
+  const y = 1.5 + A.chiffres.length * 0.36;
+  s.addText(A.lignesMots.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < A.lignesMots.length - 1, paraSpaceAfter: 4 } })), { x: 0.5, y, w: 12.35, h: 6.45 - y, fontFace: POLICE, fontSize: 13, color: TEXTE, valign: 'top', fit: 'shrink' });
+  s.addText(A.methode, { x: 0.5, y: 6.5, w: 12.35, h: 0.35, fontFace: POLICE, fontSize: 9, italic: true, color: LEGERE });
+  pied(s, ctx, ctx.numero());
+  for (let i = 0; i < A.points.length; i += 3) {
+    const d = pptx.addSlide();
+    titrePage(d, '★', '- ANALYSE ÉTAYÉE' + (i ? ' (SUITE)' : ''));
+    const runs = [];
+    A.points.slice(i, i + 3).forEach((pt) => {
+      runs.push({ text: pt.titre, options: { bold: true, fontSize: 15, color: VERT, breakLine: true, paraSpaceBefore: 10 } });
+      runs.push({ text: pt.texte, options: { fontSize: 12, breakLine: true } });
+      pt.preuves.forEach((x) => runs.push({ text: x.titre + ' (' + metaPreuve(x) + ')', options: { bullet: true, fontSize: 11, breakLine: true } }));
+    });
+    d.addText(runs, { x: 0.5, y: 1.2, w: 12.35, h: 5.65, fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink' });
+    pied(d, ctx, ctx.numero());
+  }
+}
 function pageSynthese(pptx, ctx, P) {
   const y = syntheseRapport(P);
   if (!y.chiffres[0].n) return;
@@ -867,6 +904,7 @@ function construire(PptxGenJS, donnees) {
   pageCouverture(pptx, ctx);
   pageSynthese(pptx, ctx, P);
   pageSommaire(pptx, ctx, P);
+  pageAppui(pptx, ctx, P, donnees.sansSource);
   const plan = planPerimetre(P);
   if (P.principal) {
     const d = P.principal.d;
@@ -1081,7 +1119,7 @@ function majIndex(racine, chemin, jour, maintenant) {
 module.exports = {
   urlPptx,
   tagRelease, nomAsset, baseRelease, baseValide, marquerRelease,
-  PAYS_REGIONAUX, syntheseRapport, construire, planRapport, planPerimetre, perimetreModele, perimetreDe, cadresSommaire, paginerFiches, romain, utiliserRessources, ressources, enBase64, imageModele, faitsMarquants, faitsIllustres, ficheTexte, texteAnalyse, rapportsAActualiser, dernierJourMois, moisPrecedent, libellePeriode, ecrire, majIndex, reconstruireIndex, cheminRapport, rubriqueDe, RUBRIQUES,
+  PAYS_REGIONAUX, syntheseRapport, appuiRapport, construire, planRapport, planPerimetre, perimetreModele, perimetreDe, cadresSommaire, paginerFiches, romain, utiliserRessources, ressources, enBase64, imageModele, faitsMarquants, faitsIllustres, ficheTexte, texteAnalyse, rapportsAActualiser, dernierJourMois, moisPrecedent, libellePeriode, ecrire, majIndex, reconstruireIndex, cheminRapport, rubriqueDe, RUBRIQUES,
   // partagés avec la version Word (rapport-grsci-word.js)
   ASSETS, NOM_MODELE, EMETTEUR_DEFAUT, CONFIG_EMETTEUR, lireEmetteur, fixerEmetteurMois, emetteurDuMois, cheminEmetteurMois, piedTexte, cadreLogo, ratioImage, TITRE_COUVERTURE, TITRE_DOCUMENT, VERT, TEXTE, LEGERE, POLICE, POLICE_TITRE, DRAPEAUX, rectsDrapeau,
   dateLongue, dateCourte, paginer, faitTexte, ligneConfiance, COTATION, LANGUE_ORIGINE, faitsRubrique, MAX_FAITS_RUBRIQUE, FAITS_PAR_PAGE, ROMAIN, MAX_FAITS_PAYS, periode, titreDeFait, taillePastille,

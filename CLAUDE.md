@@ -75,6 +75,12 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 
 ---
 
+### Mots clés, chiffres clés et analyse (27/12/2026, `web/js/chiffres-cles.js`)
+YORO : « rendus pas suffisamment étayés ». Tout rapport passe par `SentiqChiffres.analyser` :
+rien de saisi à la main, chaque chiffre a sa base, chaque constat ses faits datés, les
+bilans cumulés (en un an, au trimestre, épidémies) sont exclus, les manques sont écrits.
+Test : `scripts/test/chiffres-cles.test.js`.
+
 ## Ce qui est réellement servi
 
 | Ce que voit l'utilisateur | Fichier | Servi par |

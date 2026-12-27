@@ -1081,6 +1081,17 @@ async function exportPDF(type) {
         { value: nbEnCoursA,     label: LANG==='en'?'Ongoing':'En cours',  color: rgb(0.106,0.373,0.659) },
         { value: nbPlanifieA,    label: LANG==='en'?'Planned':'Planifié',  color: rgb(0.059,0.310,0.165) },
       ]);
+      // Mots clés et répartition, calculés sur les événements listés.
+      try {
+        const Ch = await chargerScriptLocal('js/chiffres-cles.js', 'SentiqChiffres');
+        const A = Ch.analyser(agenda.map(e => { const cy = resolveAgendaCy(e.cy) || e.cy; return { titre: String(L(e.title)||''), resume: String(e.desc ? L(e.desc) : ''), ts: _agendaTs(e), pays: (PAYS_INFO[cy]||{}).name || '', niveau: e.status==='urgent'?'high':'mod' }; }), { lang: LANG, sources: false });
+        const top = {}; agenda.forEach(e => { const n = (PAYS_INFO[resolveAgendaCy(e.cy) || e.cy]||{}).name; if (n) top[n] = (top[n]||0)+1; });
+        const pays = Object.entries(top).sort((a,b2)=>b2[1]-a[1]).slice(0,5).map(([n,k])=>n+' ('+k+')').join(', ');
+        b.bulletinSection(LANG==='en'?'Key figures and keywords':'Chiffres et mots clés');
+        if (pays) b.para((LANG==='en'?'Countries with most events: ':'Pays avec le plus d’événements : ')+pays+'.', {size:9.5});
+        A.lignesMots.filter(t => !/^(Lieux|Places)/.test(t)).forEach(t => b.para(t, {size:9.5}));
+        b.y -= 4;
+      } catch (e) { console.warn('[export Agenda] mots clés indisponibles', e); }
       b.bulletinSection((LANG==='en'?'Security Agenda — ':'Agenda sûreté — ') + perimetre);
       const SL = {'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
       agenda.forEach(e=>{

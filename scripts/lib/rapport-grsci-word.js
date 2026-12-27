@@ -233,6 +233,21 @@ function construireWord(D, donnees) {
   const plan = g.planPerimetre(P);
   const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
   [redaction.noteRedaction(), absents].filter(Boolean).forEach((x) => corps.push(par(run(x, { italics: true, size: 18, color: g.LEGERE }), { spacing: { before: 60, after: 40 } })));
+  // — Chiffres clés, mots clés et analyse étayée, comme le PowerPoint.
+  const appui = g.appuiRapport(P, donnees.sansSource);
+  if (appui) {
+    corps.push(...entete('\u2605', '- CHIFFRES CLÉS ET MOTS CLÉS'));
+    appui.chiffres.forEach((k) => corps.push(par([run(k.nom + ' : ', { size: 20, bold: true }), run(k.valeur, { size: 20, bold: true, color: g.VERT }), run('   ' + k.base, { size: 18, color: g.LEGERE })], { spacing: { before: 40 } })));
+    appui.lignesMots.forEach((t) => corps.push(par(run(t, { size: 20 }), { spacing: { before: 100 } })));
+    corps.push(par(run(appui.methode, { italics: true, size: 16, color: g.LEGERE }), { spacing: { before: 80 } }));
+    if (appui.points.length) corps.push(par(run('Analyse étayée', { font: g.POLICE_TITRE, size: 28, color: g.VERT }), { spacing: { before: 200 }, keepNext: true }));
+    appui.points.forEach((pt) => {
+      corps.push(par(run(pt.titre, { bold: true, size: 22, color: g.VERT }), { spacing: { before: 120 }, keepNext: true }));
+      corps.push(par(run(pt.texte, { size: 20 }), { keepNext: !!pt.preuves.length }));
+      pt.preuves.forEach((x) => corps.push(par([run('\u2022  ' + x.titre, { size: 19 }), run('  (' + [x.date, x.pays, x.source].filter(Boolean).join(' \u00B7 ') + ')', { size: 17, color: g.LEGERE })], { indent: { left: 240 } })));
+    });
+  }
+
   // — Pays principal (la Côte d'Ivoire dans le modèle) : rubriques, faits
   // rédigés d'abord, puis les fiches.
   if (P.principal) {
