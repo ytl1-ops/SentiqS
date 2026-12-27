@@ -3,10 +3,10 @@
 // Le même dossier web/ est servi à trois adresses : GitHub Pages
 // (ytl1-ops.github.io/SentiqS), Firebase (sentiqs-235ce.web.app) et son alias
 // sentiqs-235ce.firebaseapp.com. Pour un moteur de recherche, ce sont trois
-// copies du même site qui se concurrencent. Le domaine retenu est
-// sentiqs-235ce.web.app : c'est une racine (robots.txt et sitemap.xml y sont
-// lus, ce que GitHub Pages ne permet pas sous /SentiqS/), il porte les
-// en-têtes HTTP de firebase.json, et l'application Android l'ouvre déjà.
+// copies du même site qui se concurrencent. Le domaine retenu est sentiqs.com
+// (27/12/2026), domaine du produit, servi par le même Firebase Hosting.
+// sentiqs-235ce.web.app n'est PAS renvoyé : l'application Android l'ouvre et
+// les comptes déjà connectés y restent.
 //
 // Chargé par les pages publiques ET, depuis le 19/12/2026, par l'application
 // et abonnement.html : les règles de GitHub Pages interdisent d'y faire
@@ -21,7 +21,7 @@
 // caches, et sans écraser une clé déjà posée chez elle.
 (function (racine) {
   'use strict';
-  var CANONIQUE = 'https://sentiqs-235ce.web.app';
+  var CANONIQUE = 'https://sentiqs.com';
 
   // Adresse canonique d'une adresse servie, ou null si elle l'est déjà ou si
   // elle n'est pas une copie connue (poste local, banc de test).

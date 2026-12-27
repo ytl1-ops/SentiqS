@@ -78,7 +78,7 @@ test('deux créneaux manqués ne partent pas en rafale : seul le dernier', () =>
 
 const INSTANTANE = { genere: '2026-11-14T06:00:00Z', pays: {
   CI: { cy: 'CI', nom: 'Côte d\'Ivoire', nomEn: 'Côte d\'Ivoire', niveau: 'jaune', confiance: 'faible', faitsNotables: 2, confirmes: 1, fenetreH: 36,
-    url: 'https://sentiqs-235ce.web.app/bulletins/CI/dernier.html',
+    url: 'https://sentiqs.com/bulletins/CI/dernier.html',
     faits: [{ titre: 'Attaque <b>signalée</b> près de Téhini', langue: 'fr', url: 'https://ex.com/a', source: 'AIP', cotation: 'confirme' },
       { titre: 'Bandits attack convoy in the north', langue: 'en', url: 'javascript:alert(1)', source: 'X', cotation: 'probable' }] } } };
 

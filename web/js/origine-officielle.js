@@ -16,7 +16,7 @@
 // gêner un usage légitime (traduction Google, poste local, bancs de test).
 (function (racine) {
   'use strict';
-  var OFFICIELLE = 'https://sentiqs-235ce.web.app/';
+  var OFFICIELLE = 'https://sentiqs.com/';
 
   // Adresses où SentiqS est chez lui. Les canaux d'aperçu Firebase
   // (sentiqs-235ce--nom-xxxx.web.app) servent les versions d'essai.
@@ -48,7 +48,7 @@
       b.appendChild(document.createTextNode('Copie non officielle de SentiqS. La version officielle est sur '));
       var a = document.createElement('a');
       a.href = OFFICIELLE;
-      a.textContent = 'sentiqs-235ce.web.app';
+      a.textContent = 'sentiqs.com';
       a.style.cssText = 'color:#fff;text-decoration:underline';
       a.rel = 'noopener';
       b.appendChild(a);

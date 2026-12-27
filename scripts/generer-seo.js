@@ -26,7 +26,7 @@ const path = require('path');
 const RACINE = path.join(__dirname, '..');
 const WEB = path.join(RACINE, 'web');
 // Domaine canonique : voir web/js/domaine-canonique.js pour la raison du choix.
-const SITE = 'https://sentiqs-235ce.web.app';
+const SITE = 'https://sentiqs.com';
 
 globalThis.SentiqLangue = require(path.join(WEB, 'js', 'langue.js'));
 require(path.join(WEB, 'js', 'dico-site-en.js'));

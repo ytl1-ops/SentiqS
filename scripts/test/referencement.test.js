@@ -12,7 +12,7 @@ const WEB = path.join(RACINE, 'web');
 const lire = (f) => fs.readFileSync(path.join(WEB, f), 'utf8');
 const SEO = require('../generer-seo.js');
 const D = require('../../web/js/domaine-canonique.js');
-const SITE = 'https://sentiqs-235ce.web.app';
+const SITE = 'https://sentiqs.com';
 
 const robots = (html) => (html.match(/<meta name="robots" content="([^"]+)"/) || [])[1] || '';
 const ldJson = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));

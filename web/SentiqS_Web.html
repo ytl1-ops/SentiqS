@@ -152,18 +152,18 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
      résultats) ; son adresse canonique est celle de Firebase, comme le reste
      du site (voir web/js/domaine-canonique.js). -->
 <meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://sentiqs-235ce.web.app/SentiqS_Web.html">
+<link rel="canonical" href="https://sentiqs.com/SentiqS_Web.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SentiqS">
 <meta property="og:title" content="SentiqS — Veille sûreté et sécurité en Afrique (54 pays)">
 <meta property="og:description" content="Veille sûreté en continu dans 54 pays d'Afrique : alertes fiables, sources vérifiées, synthèses et rapports pour anticiper les risques.">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:url" content="https://sentiqs-235ce.web.app/SentiqS_Web.html">
-<meta property="og:image" content="https://sentiqs-235ce.web.app/assets/partage-fr.png">
+<meta property="og:url" content="https://sentiqs.com/SentiqS_Web.html">
+<meta property="og:image" content="https://sentiqs.com/assets/partage-fr.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sentiqs-235ce.web.app/assets/partage-fr.png">
+<meta name="twitter:image" content="https://sentiqs.com/assets/partage-fr.png">
 <meta name="twitter:title" content="SentiqS — Veille sûreté et sécurité en Afrique (54 pays)">
 <meta name="twitter:description" content="Veille sûreté en continu dans 54 pays d'Afrique : alertes fiables, sources vérifiées, synthèses et rapports pour anticiper les risques.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net/">
@@ -8443,7 +8443,7 @@ function resumeBulletinProgramme(cy) {
     faitsNotables: d.faitsNotables,
     confirmes: d.faits.filter(f => f.cotation && f.cotation.cle === 'confirme').length,
     muet: !!(d.angleMort && d.angleMort.muet), fenetreH: d.fenetreH,
-    url: 'https://sentiqs-235ce.web.app/bulletins/' + cy + '/dernier.html',
+    url: 'https://sentiqs.com/bulletins/' + cy + '/dernier.html',
     faits: d.faits.slice(0, 5).map(f => ({
       titre: f.titre, langue: (typeof detectLangue === 'function') ? detectLangue(f.titre) : 'fr',
       url: f.url, source: f.source, cotation: f.cotation ? f.cotation.cle : null, niveau: f.niveau,
@@ -23375,7 +23375,7 @@ function estAdmin(u) {
 // messages d'un compte suspendu ou d'un essai échu, export Excel) faute
 // d'adresse professionnelle. Le formulaire « Nous contacter » la remplace
 // partout ; ce lien est celui qu'on écrit hors de la page (export Excel).
-const CONTACT_LIEN = 'https://sentiqs-235ce.web.app/SentiqS_Web.html#contact';
+const CONTACT_LIEN = 'https://sentiqs.com/SentiqS_Web.html#contact';
 // _maskEmail(email) : masque l'adresse de l'administrateur/proprietaire du
 // compte partout ou elle est affichee a l'ecran ou dans un rapport genere
 // (statut, profil, tableau des comptes, rapports) — garde les 2 premiers
