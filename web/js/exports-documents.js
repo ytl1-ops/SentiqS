@@ -879,7 +879,7 @@ async function _exportBriefingPDF(type) {
   const vignettes = new Map();
   if (type === 'synthese') {
     try {
-      const ids = new Set(m.retenir.map(f => f.id));
+      const ids = new Set(m.blocs.filter(b => b.t === 'fait').map(b => b.id));
       const imgs = await chargerImagesRapport(getExportData().filter(a => ids.has(a.id)));
       for (const [id, im] of imgs) vignettes.set(id, { octets: im.octets(), ratio: im.ratio });
     } catch (e) { console.warn('SentiqS — images des actus indisponibles pour le PDF'); }

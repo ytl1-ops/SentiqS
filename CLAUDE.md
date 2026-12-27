@@ -54,11 +54,15 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 
 ### Rapports illustrés et partage unique (27/12/2026, `scripts/test/briefing.test.js`)
 
-- Bulletin quotidien et Alertes pays : `web/js/briefing.js` construit un modèle
-  (à retenir, niveaux qui changent sur 7 jours, à suivre, carte des 54 pays,
-  graphiques, fiches pays, agenda par région) et le met en page en PDF, Word et
-  aperçu. Fond blanc (demande du 19/12). Note de risques : matrice impact ×
-  probabilité.
+- Chaque rapport a son rôle (YORO, 27/12 : « les 2 sont similaires ») :
+  Bulletin = ce qui s'est passé et ce qui arrive (ni niveaux ni consignes) ;
+  Alertes pays = où est le risque, pourquoi, quoi faire (carte, classement,
+  fiches rouge et marron, consignes ; pas l'actu du jour) ; Note de risques =
+  un pays en détail ; Présentation 1 (mensuel) = synthèse d'une page puis
+  détail. Modèle des deux premiers : `web/js/briefing.js` (PDF, Word, aperçu).
+- Hors-sujet écarté (`pertinent`, `rendezVous`, doublons) : sport, culture,
+  déclarations sans incident. Aucune ligne de confiance dans les documents.
+- Fond blanc (demande du 19/12).
 - Tout partage passe par `ouvrirMenuPartage` / `canauxPartage` : mêmes
   destinations, même ordre. Ne pas recréer un menu à part.
 - Noms de fichier : `nomFichierPartage` → `SentiqS_<Document>_<Périmètre>_<date>`.

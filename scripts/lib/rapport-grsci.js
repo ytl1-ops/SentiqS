@@ -757,6 +757,90 @@ function perimetreDe(donnees) {
   return donnees.perimetre || perimetreModele(donnees.ci, donnees.regionaux);
 }
 
+// SYNTHÈSE EN UNE PAGE (27/12/2026, YORO : « les rendus des rapports sont
+// plats et pauvres ») : quatre chiffres, deux graphiques et les cinq faits
+// les plus graves, avant le détail. Mêmes données pour le PowerPoint, le Word
+// et la version à imprimer.
+const RANG_GRAVITE = { crit: 0, high: 1, mod: 2 };
+// Rumeurs démenties, hommages, campagnes et prises de parole : ce ne sont pas
+// des faits à retenir, même classés graves par le flux.
+const PAS_UN_FAIT_RE = /\b(d[ée]ment\w*|rumeurs?|intox|infox|fake|n.est attest[ée]|prise? au s[ée]rieux|condamne|sensibilis\w*|deuil|savoure|hommage|comm[ée]mor\w*|journ[ée]e (mondiale|internationale)|salue|exhorte|appelle [àa])/i;
+function syntheseRapport(P) {
+  const paquets = (P.principal ? [P.principal.d] : []).concat((P.groupe && P.groupe.pays) || []);
+  const tous = paquets.flatMap((d) => (d.faits || []).map((f) => ({ f, d })));
+  const compter = (cle) => {
+    const n = {};
+    tous.forEach((x) => { const k = cle(x); if (k) n[k] = (n[k] || 0) + 1; });
+    return Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr')).map(([nom, nombre]) => ({ nom, nombre }));
+  };
+  const parRubrique = {};
+  tous.forEach(({ f }) => { const k = rubriqueDe(f); parRubrique[k] = (parRubrique[k] || 0) + 1; });
+  const unSeulPays = paquets.length === 1;
+  const lieux = compter(unSeulPays ? (x) => x.f.ville : (x) => x.d.nom);
+  const retenir = tous.filter((x) => !PAS_UN_FAIT_RE.test(ficheTexte(x.f, x.d.faits).titre))
+    // La sûreté d'abord, puis la gravité : sinon une statistique de santé ou
+    // un bilan de fourrière passe devant un affrontement.
+    .sort((a, b) => (rubriqueDe(a.f) === 'securite' ? 0 : 1) - (rubriqueDe(b.f) === 'securite' ? 0 : 1)
+      || (RANG_GRAVITE[a.f.niveau] ?? 3) - (RANG_GRAVITE[b.f.niveau] ?? 3)
+      || (b.f.publieMs || 0) - (a.f.publieMs || 0))
+    .slice(0, 5)
+    .map(({ f, d }) => ({
+      date: f.publieMs ? new Date(f.publieMs).getUTCDate() + ' ' + MOIS[new Date(f.publieMs).getUTCMonth()] : '',
+      lieu: [f.ville, unSeulPays ? null : d.nom].filter(Boolean).join(', '),
+      titre: ficheTexte(f, d.faits).titre,
+      grave: f.niveau === 'crit',
+    }));
+  return {
+    chiffres: [
+      { n: tous.length, nom: 'faits suivis' },
+      { n: parRubrique.securite || 0, nom: 'faits de sécurité' },
+      { n: tous.filter((x) => x.f.niveau === 'crit' || x.f.niveau === 'high').length, nom: 'faits graves' },
+      { n: lieux.length, nom: unSeulPays ? 'localités touchées' : 'pays concernés' },
+    ],
+    rubriques: RUBRIQUES.map((r) => ({ nom: r.titre.charAt(0) + r.titre.slice(1).toLowerCase(), nombre: parRubrique[r.cle] || 0 })),
+    lieux: lieux.slice(0, 6),
+    titreLieux: unSeulPays ? 'Où (localités citées)' : 'Où (pays)',
+    retenir,
+  };
+}
+function pageSynthese(pptx, ctx, P) {
+  const y = syntheseRapport(P);
+  if (!y.chiffres[0].n) return;
+  const s = pptx.addSlide();
+  titrePage(s, '★', '- L\'ESSENTIEL EN UNE PAGE');
+  y.chiffres.forEach((c, i) => {
+    const x = 0.5 + i * 3.12;
+    s.addShape('rect', { x, y: 1.25, w: 2.98, h: 1.05, fill: { color: 'F3F7F6' }, line: { color: 'F3F7F6', width: 0 } });
+    s.addShape('rect', { x, y: 1.25, w: 0.09, h: 1.05, fill: { color: VERT }, line: { color: VERT, width: 0 } });
+    s.addText(String(c.n), { x: x + 0.2, y: 1.28, w: 2.7, h: 0.6, fontFace: POLICE_TITRE, fontSize: 34, bold: true, color: VERT, valign: 'middle' });
+    s.addText(c.nom, { x: x + 0.2, y: 1.86, w: 2.7, h: 0.36, fontFace: POLICE, fontSize: 13, color: TEXTE });
+  });
+  const barres = (yHaut, titre, lignes) => {
+    s.addText(titre, { x: 0.5, y: yHaut, w: 4.6, h: 0.36, fontFace: POLICE_TITRE, fontSize: 16, color: VERT });
+    const max = Math.max(1, ...lignes.map((l) => l.nombre));
+    lignes.forEach((l, i) => {
+      const yy = yHaut + 0.42 + i * 0.3;
+      s.addText(l.nom, { x: 0.5, y: yy, w: 1.75, h: 0.28, fontFace: POLICE, fontSize: 11, color: TEXTE, valign: 'middle', fit: 'shrink' });
+      const w = 2.3 * l.nombre / max;
+      if (w > 0) s.addShape('rect', { x: 2.3, y: yy + 0.05, w, h: 0.18, fill: { color: VERT }, line: { color: VERT, width: 0 } });
+      s.addText(String(l.nombre), { x: 2.36 + w, y: yy, w: 0.6, h: 0.28, fontFace: POLICE, fontSize: 11, bold: true, color: TEXTE, valign: 'middle' });
+    });
+    return yHaut + 0.42 + lignes.length * 0.3;
+  };
+  const bas = barres(2.5, 'Par rubrique', y.rubriques);
+  if (y.lieux.length) barres(bas + 0.2, y.titreLieux, y.lieux);
+  s.addText('À retenir', { x: 5.6, y: 2.5, w: 7.2, h: 0.36, fontFace: POLICE_TITRE, fontSize: 16, color: VERT });
+  y.retenir.forEach((r, i) => {
+    const yy = 2.95 + i * 0.7;
+    s.addShape('rect', { x: 5.6, y: yy + 0.06, w: 0.07, h: 0.52, fill: { color: r.grave ? 'B91C1C' : 'D97706' }, line: { width: 0, color: r.grave ? 'B91C1C' : 'D97706' } });
+    s.addText([
+      { text: [r.date, r.lieu].filter(Boolean).join(' · '), options: { fontSize: 10, color: LEGERE, breakLine: true } },
+      { text: r.titre, options: { fontSize: 13, bold: true, color: TEXTE } },
+    ], { x: 5.75, y: yy, w: 7.1, h: 0.66, fontFace: POLICE, valign: 'middle', fit: 'shrink', margin: 0 });
+  });
+  pied(s, ctx, ctx.numero());
+}
+
 // Construit le classeur. `ci` et chaque élément de `regionaux` ont la forme
 // de `donneesBulletinPays` ; seuls leurs faits (titre, source, date, lien) sont
 // lus. Le niveau d'alerte, la confiance, le score et la cotation de l'appli
@@ -781,6 +865,7 @@ function construire(PptxGenJS, donnees) {
   const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
   ctx.noteSommaire = [redaction.noteRedaction(), absents].filter(Boolean).join('\n');
   pageCouverture(pptx, ctx);
+  pageSynthese(pptx, ctx, P);
   pageSommaire(pptx, ctx, P);
   const plan = planPerimetre(P);
   if (P.principal) {
@@ -996,7 +1081,7 @@ function majIndex(racine, chemin, jour, maintenant) {
 module.exports = {
   urlPptx,
   tagRelease, nomAsset, baseRelease, baseValide, marquerRelease,
-  PAYS_REGIONAUX, construire, planRapport, planPerimetre, perimetreModele, perimetreDe, cadresSommaire, paginerFiches, romain, utiliserRessources, ressources, enBase64, imageModele, faitsMarquants, faitsIllustres, ficheTexte, texteAnalyse, rapportsAActualiser, dernierJourMois, moisPrecedent, libellePeriode, ecrire, majIndex, reconstruireIndex, cheminRapport, rubriqueDe, RUBRIQUES,
+  PAYS_REGIONAUX, syntheseRapport, construire, planRapport, planPerimetre, perimetreModele, perimetreDe, cadresSommaire, paginerFiches, romain, utiliserRessources, ressources, enBase64, imageModele, faitsMarquants, faitsIllustres, ficheTexte, texteAnalyse, rapportsAActualiser, dernierJourMois, moisPrecedent, libellePeriode, ecrire, majIndex, reconstruireIndex, cheminRapport, rubriqueDe, RUBRIQUES,
   // partagés avec la version Word (rapport-grsci-word.js)
   ASSETS, NOM_MODELE, EMETTEUR_DEFAUT, CONFIG_EMETTEUR, lireEmetteur, fixerEmetteurMois, emetteurDuMois, cheminEmetteurMois, piedTexte, cadreLogo, ratioImage, TITRE_COUVERTURE, TITRE_DOCUMENT, VERT, TEXTE, LEGERE, POLICE, POLICE_TITRE, DRAPEAUX, rectsDrapeau,
   dateLongue, dateCourte, paginer, faitTexte, ligneConfiance, COTATION, LANGUE_ORIGINE, faitsRubrique, MAX_FAITS_RUBRIQUE, FAITS_PAR_PAGE, ROMAIN, MAX_FAITS_PAYS, periode, titreDeFait, taillePastille,
