@@ -135,6 +135,9 @@ jobs:
         # en 403 sur Service Usage avant même de toucher aux règles.
         if: steps.secret.outputs.present == 'true'
         run: node scripts/publier-regles-firestore.js
+      - name: Passer les filtres d'entreprise
+        if: steps.secret.outputs.present == 'true'
+        run: node scripts/reseau-entreprise.js
       - name: Compacter le code servi
         if: steps.secret.outputs.present == 'true'
         continue-on-error: true
