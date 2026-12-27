@@ -46,7 +46,9 @@ test('le rapport suit le plan du modèle : couverture blanche, sommaire, CI, ré
   assert.ok(t.includes('- POLITIQUE') && t.includes('- SÉCURITÉ') && t.includes('- SOCIAL'));
   assert.ok(!t.includes('MERCI'));
   assert.ok(!t.includes('DYNAMIQUES RÉGIONALES'), 'plus de page intercalaire');
-  assert.ok(p.slides[1].textes.some((x) => x.startsWith('Faits marquants :')), 'la note de rédaction est sous le sommaire');
+  // 27/12/2026 : la synthèse d'une page suit la couverture, avant le sommaire.
+  assert.ok(p.slides[1].textes.some((x) => x.includes('ESSENTIEL EN UNE PAGE')));
+  assert.ok(p.slides[2].textes.some((x) => x.startsWith('Faits marquants :')), 'la note de rédaction est sous le sommaire');
   assert.strictEqual(p.slides.filter((s) => s.textes.some((x) => x.includes('situation Fin octobre'))).length, 1);
   assert.ok(!p.slides[0].images.some((i) => String(i).endsWith('couverture-abidjan.jpg')));
   for (const s of p.slides) assert.ok(s.textes.includes(g.piedTexte(g.EMETTEUR_DEFAUT)), 'signature absente du pied');
