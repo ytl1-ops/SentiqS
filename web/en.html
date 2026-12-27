@@ -36,7 +36,7 @@ aucune pub).
 <title>SentiqS — Security and country-risk monitoring across Africa</title>
 <meta name="description" content="Continuous security monitoring for all 54 African countries: alert level per country, rated and cross-checked facts, daily bulletin. 379 sources, 7-day free trial.">
 <meta name="author" content="SentiqS">
-<link rel="preload" as="image" href="assets/capitales/abidjan.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/capitales/abidjan.webp" fetchpriority="high">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://sentiqs-235ce.web.app/en.html">
 <link rel="alternate" hreflang="fr" href="https://sentiqs-235ce.web.app/">
@@ -540,8 +540,11 @@ section p a{padding:5px 0}
     if (!introFinie || !domPret) return;
     // Animations réduites : la première capitale reste seule, immobile.
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (_) {}
-    var imgs = document.querySelectorAll('.scene img.diapo[data-src]');
-    for (var i = 0; i < imgs.length; i++) { imgs[i].src = imgs[i].getAttribute('data-src'); imgs[i].removeAttribute('data-src'); }
+    // Chaque photo n'est demandée que quelques secondes avant son tour (une
+    // toutes les 7 s) : un visiteur qui part vite n'en télécharge qu'une ou deux.
+    [].forEach.call(document.querySelectorAll('.scene img.diapo[data-src]'), function (img, i) {
+      setTimeout(function () { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }, i * 7000 + 2000);
+    });
     var scene = document.querySelector('.hero .scene');
     if (scene) scene.classList.add('en-mouvement');
   }
@@ -594,15 +597,15 @@ section p a{padding:5px 0}
        charge avec la page ; les autres attendent la fin de l'animation
        d'ouverture (data-src, voir demarrerDecor). -->
   <div class="scene" aria-hidden="true">
-      <img class="diapo" src="assets/capitales/abidjan.jpg" fetchpriority="high" alt="" decoding="async" style="animation-delay:0s">
-      <img class="diapo" data-src="assets/capitales/lagos.jpg" alt="" decoding="async" style="animation-delay:7s">
-      <img class="diapo" data-diurne data-src="assets/capitales/pont-haubans-1.jpg" alt="" decoding="async" style="animation-delay:14s">
-      <img class="diapo" data-src="assets/capitales/nairobi.jpg" alt="" decoding="async" style="animation-delay:21s">
-      <img class="diapo" data-src="assets/capitales/le-caire.jpg" alt="" decoding="async" style="animation-delay:28s">
-      <img class="diapo" data-diurne data-src="assets/capitales/pont-haubans-2.jpg" alt="" decoding="async" style="animation-delay:35s">
-      <img class="diapo" data-src="assets/capitales/johannesburg.jpg" alt="" decoding="async" style="animation-delay:42s">
-      <img class="diapo" data-src="assets/capitales/addis-abeba.jpg" alt="" decoding="async" style="animation-delay:49s">
-      <img class="diapo" data-diurne data-src="assets/capitales/pont-haubans-3.jpg" alt="" decoding="async" style="animation-delay:56s">
+      <img class="diapo" src="assets/capitales/abidjan.webp" fetchpriority="high" alt="" decoding="async" style="animation-delay:0s">
+      <img class="diapo" data-src="assets/capitales/lagos.webp" alt="" decoding="async" style="animation-delay:7s">
+      <img class="diapo" data-diurne data-src="assets/capitales/pont-haubans-1.webp" alt="" decoding="async" style="animation-delay:14s">
+      <img class="diapo" data-src="assets/capitales/nairobi.webp" alt="" decoding="async" style="animation-delay:21s">
+      <img class="diapo" data-src="assets/capitales/le-caire.webp" alt="" decoding="async" style="animation-delay:28s">
+      <img class="diapo" data-diurne data-src="assets/capitales/pont-haubans-2.webp" alt="" decoding="async" style="animation-delay:35s">
+      <img class="diapo" data-src="assets/capitales/johannesburg.webp" alt="" decoding="async" style="animation-delay:42s">
+      <img class="diapo" data-src="assets/capitales/addis-abeba.webp" alt="" decoding="async" style="animation-delay:49s">
+      <img class="diapo" data-diurne data-src="assets/capitales/pont-haubans-3.webp" alt="" decoding="async" style="animation-delay:56s">
     <div class="scene-vignette"></div>
     <div class="diapo-legendes">
       <span class="diapo-legende" style="animation-delay:0s">Abidjan, de nuit · © abdallahh, CC BY 2.0</span>
