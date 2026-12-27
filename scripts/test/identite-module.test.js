@@ -214,7 +214,7 @@ test('chaque export passe son module a dlFile (le message de partage du document
   // calendrier ou tableau, un événement en .ics).
   // + 2 le 27/12/2026 : le briefing (PDF et Word du Bulletin et des Alertes).
   // + 1 le 27/12/2026 : la fiche faite au moment du partage.
-  assert.strictEqual(sansDefinition.length, 16, 'fiche partagée, briefing ×2, Word, PDF, PowerPoint, Excel, CSV, Présentation 1 ×2, note de risques ×3, agenda ×3 : ' + sansDefinition.join(' | '));
+  assert.strictEqual(sansDefinition.length, 17, 'fiche partagée, briefing ×2, Word, PDF, PowerPoint, Excel, CSV, bilan, Présentation 1 ×2, note de risques ×3, agenda ×3 : ' + sansDefinition.join(' | '));
   for (const l of sansDefinition) {
     assert.ok(/,\s*(type|document_|'flux'|'presentation1'|'note_risques'|'agenda')\);$/.test(l), 'dlFile sans module : ' + l);
   }

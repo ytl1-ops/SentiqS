@@ -31256,7 +31256,7 @@ function libellePerimetreRapport() {
 
 // Un seul nom de fichier pour tout ce qui se télécharge ou se partage
 // (27/12/2026) : SentiqS_<Document>_<Périmètre>_<AAAA-MM-JJ>.<ext>.
-const NOMS_DOCUMENTS = { actu: 'Actu', note: 'Note-de-risques', synthese: 'Bulletin', alertes: 'Alertes-pays', flux: 'Flux', agenda: 'Agenda', sources: 'Sources', equipe: 'Point-equipe', mensuel: 'Rapport-mensuel' };
+const NOMS_DOCUMENTS = { actu: 'Actu', note: 'Note-de-risques', synthese: 'Bulletin', alertes: 'Alertes-pays', flux: 'Flux', agenda: 'Agenda', sources: 'Sources', equipe: 'Point-equipe', mensuel: 'Rapport-mensuel', bilan: 'Bilan-surete' };
 function nomFichierPartage(document_, ext, perimetre) {
   const p = String(perimetre || suffixePerimetre().slice(1) || 'Afrique').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   return 'SentiqS_' + (NOMS_DOCUMENTS[document_] || document_) + '_' + p + '_' + new Date().toISOString().slice(0, 10) + '.' + ext;
@@ -32507,6 +32507,7 @@ function p1Bornes(S, c) {
   const auj = new Date().toISOString().slice(0, 10);
   const recul = (n) => new Date(Date.parse(auj + 'T00:00:00Z') - n * 86400000).toISOString().slice(0, 10);
   const borne = (j) => (/^\d{4}-\d{2}-\d{2}$/.test(j || '') ? (j > auj ? auj : j) : null);
+  if (/^\d+m$/.test(c.periode)) return [debutBilan(auj, parseInt(c.periode, 10)), auj];
   if (c.periode === 'semaine') return [recul(6), auj];
   if (c.periode === 'quinzaine') return [recul(13), auj];
   if (c.periode === 'jour') { const j = borne(c.le) || auj; return [j, j]; }
@@ -32517,6 +32518,12 @@ function p1Bornes(S, c) {
   }
   if (!/^\d{4}-\d{2}$/.test(c.mois)) throw new Error('aucun mois disponible');
   return [c.mois + '-01', auj.slice(0, 7) === c.mois ? auj : S.rapport.dernierJourMois(c.mois)];
+}
+// Premier jour d'un bilan de N mois qui finit à « fin » (AAAA-MM-JJ).
+function debutBilan(fin, n) {
+  const d = new Date(fin + 'T00:00:00Z');
+  d.setUTCMonth(d.getUTCMonth() - n); d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
 }
 const _p1v = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
 function p1Criteres() {
@@ -32603,6 +32610,7 @@ async function p1MajApercu() {
     // Ce que le rapport montrera (plafond par rubrique ou par pays compris),
     // puis ce que les filtres ont retenu.
     const n = p1Tous(S, P).length;
+    if (/^\d+m$/.test(_p1v('p1Periode'))) { p1Etat('Bilan en PowerPoint · ' + P.total + ' actus sur la période collectée · ' + nPays + ' pays. La période réellement couverte est écrite sur la couverture.'); return; }
     p1Etat(n + ' actu' + (n > 1 ? 's' : '') + ' dans le rapport' + (P.total > n ? ' (sur ' + P.total + ' retenues)' : '') + ' · ' + nPays + ' pays'
       + (P.absents.length ? ' · sans fait : ' + P.absents.length : '') + (P.sansLieu ? ' · ' + P.sansLieu + ' sans localité précise' : '')
       + (P.nonTraduits ? ' · ' + P.nonTraduits + ' en langue étrangère, pas encore traduite' + (P.nonTraduits > 1 ? 's' : '') + ', écartée' + (P.nonTraduits > 1 ? 's' : '') : ''));
@@ -32658,7 +32666,7 @@ async function initComposerP1() {
   hote.innerHTML = '<div class="p1-tt"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Composer une Présentation 1 sur mesure</div>'
     + '<div class="p1-aide">Même mise en page que le rapport du mois, sur le périmètre de votre choix : une période (un jour, une semaine, un mois ou une plage libre), un pays ou une zone d\'un pays, une région d\'Afrique, des rubriques, une cotation. Les faits viennent de la collecte, rien n\'est produit sans votre demande.</div>'
     + '<div class="p1-grille">'
-    + champ('p1Periode', 'Période', '<select id="p1Periode">' + opt('mois', 'Un mois', true) + opt('semaine', '7 derniers jours') + opt('quinzaine', '14 derniers jours') + opt('jour', 'Un jour') + opt('plage', 'Plage libre (du … au …)') + '</select>')
+    + champ('p1Periode', 'Période', '<select id="p1Periode">' + opt('mois', 'Un mois', true) + opt('semaine', '7 derniers jours') + opt('quinzaine', '14 derniers jours') + opt('3m', 'Bilan 3 mois') + opt('6m', 'Bilan 6 mois') + opt('9m', 'Bilan 9 mois') + opt('12m', 'Bilan 12 mois') + opt('jour', 'Un jour') + opt('plage', 'Plage libre (du … au …)') + '</select>')
     + champ('p1Mois', 'Mois', '<select id="p1Mois">' + mois.map((m, i) => opt(m, nomMois(m), !i)).join('') + '</select>', ' data-p1-per="mois"')
     + champ('p1Le', 'Jour', '<input type="date" id="p1Le" min="' + premierJour + '" max="' + aujJ + '" value="' + aujJ + '">', ' data-p1-per="jour"')
     + champ('p1Du', 'Du', '<input type="date" id="p1Du" min="' + premierJour + '" max="' + aujJ + '" value="' + septJ + '">', ' data-p1-per="plage"')
@@ -32711,9 +32719,67 @@ async function initComposerP1() {
   hote.querySelectorAll('[data-p1-format]').forEach((b) => b.addEventListener('click', () => genererPresentation1(b.getAttribute('data-p1-format'), b)));
   p1MajApercu();
 }
+// Bilans de 3, 6, 9 et 12 mois (27/12/2026) : leur propre présentation,
+// en PowerPoint seulement (web/js/bilan-periodique.js).
+async function genererBilan(btn) {
+  if (btn) btn.disabled = true;
+  try {
+    const duree = parseInt(_p1v('p1Periode'), 10);
+    p1Etat('Préparation du bilan ' + duree + ' mois…');
+    await Promise.all([chargerHistorique(), chargerIncidentsAuto()]);
+    const B = await chargerScriptLocal('js/bilan-periodique.js', 'SentiqBilan');
+    const d = await donneesBilan(duree);
+    if (!d.pays.some(p => p.faits.length) && !d.incidents.length) throw new Error('aucun fait collecté sur ce périmètre');
+    const m = B.construire(d);
+    const PptxGenJS = await chargerBibliotheque('pptx');
+    const blob = await B.powerpoint(PptxGenJS, m).write({ outputType: 'blob' });
+    dlFile(blob, nomFichierPartage('bilan', 'pptx', (d.mode === 'region' ? d.libelle : d.pays[0].cy) + '_' + duree + 'mois'), 'presentation1');
+    p1Etat('Bilan prêt : ' + m.faits.length + ' faits de sûreté retenus' + (m.couverteIncomplete && m.debutActus ? ' ; actus disponibles depuis le ' + new Date(m.debutActus).toLocaleDateString('fr-FR') : '') + '.');
+  } catch (e) {
+    p1Etat('Bilan non généré : ' + ((e && e.message) || e), true);
+  } finally { if (btn) btn.disabled = false; }
+}
+async function donneesBilan(duree) {
+  const { P, jour, c } = await p1Perimetre();
+  const debutJ = debutBilan(jour, duree);
+  const fin = Date.parse(jour + 'T23:59:59Z'), debutDemande = Date.parse(debutJ + 'T00:00:00Z');
+  const paquets = (P.principal ? [P.principal.d] : []).concat((P.groupe && P.groupe.pays) || []);
+  const region = c.mode === 'region';
+  const serie = (HISTORIQUE_SERIE && HISTORIQUE_SERIE.pays) || {};
+  const pays = paquets.map(p => {
+    const niveau = calcAlertScore(p.cy).key;
+    const h = (serie[p.cy] || []).find(x => x[0] >= debutJ);
+    return { cy: p.cy, nom: p.nom, niveau, niveauDebut: h ? h[1] : null,
+      faits: (p.faits || []).map(f => {
+        const titre = String(f.titreFr || f.titre || '');
+        const famille = (typeof SentiqReperes !== 'undefined') ? SentiqReperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreFr, cat: f.cat }).cle : '';
+        const an = (typeof analyseSureteActu === 'function') ? analyseSureteActu({ title: titre, cat: f.cat, level: f.niveau, cy: p.cy }) : null;
+        return { titre, ts: f.publieMs, ville: f.ville || '', niveau: f.niveau, cat: f.cat, famille,
+          media: sourcesVisibles() ? (f.source || (f.sources || [])[0] || '') : '', sources: (f.sources || []).length || 1,
+          implique: _implicationFamille(famille) || (an && an.implique) || '', surveiller: (an && an.surveiller) || '' };
+      }).filter(f => f.ts >= debutDemande && f.ts <= fin) };
+  });
+  const cys = new Set(pays.map(p => p.cy));
+  const nomDe = Object.fromEntries(pays.map(p => [p.cy, p.nom]));
+  const incidents = ALERTE_EVENTS.filter(e => cys.has(e.cy)).map(e => ({ cy: e.cy, pays: nomDe[e.cy], ts: dateEvenementMs(e.date).ms, titre: String(L(e.title) || ''), niveau: e.level || '' }))
+    .filter(e => e.ts && e.ts >= debutDemande && e.ts <= fin);
+  const agenda = getExportAgenda().filter(e => e && e.title && actuLisible({ title: e.title })).map(e => {
+    const cy = resolveAgendaCy(e.cy) || (PAYS_INFO[e.cy] ? e.cy : null);
+    return { cy, ts: _agendaTs(e), pays: cy ? (paysR(cy).name || cy) : '', titre: String(L(e.title) || '') };
+  }).filter(e => e.cy && cys.has(e.cy));
+  const ordre = ['rouge', 'marron', 'orange', 'jaune', 'vert'];
+  const pire = pays.map(p => p.niveau).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b))[0] || 'vert';
+  const mesures = MESURES[pire] ? Object.fromEntries(Object.entries(MESURES[pire]).map(([k, l]) => [k, l.map(t => L(t))])) : {};
+  const libelle = region ? (P.libelle || 'Région') : (PAYS_INFO[c.cy] || {}).name || c.cy;
+  return { duree, fin, debutDemande, mode: region ? 'region' : 'pays', libelle, emetteur: p1Emetteur().identite, pays, incidents, agenda, mesures, niveauRecommande: pire };
+}
 async function genererPresentation1(format, btn) {
   if (refuserSurMesure()) return;
   if (limiteDeTelechargementAtteinte()) { await _verifierLimiteTelechargement(format); return; }
+  if (/^\d+m$/.test(_p1v('p1Periode'))) {
+    if (format !== 'pptx') { p1Etat('Les bilans de 3 à 12 mois sont en PowerPoint.', true); return; }
+    return genererBilan(btn);
+  }
   // La fenêtre d'impression s'ouvre tout de suite, au clic : ouverte après
   // les chargements, le navigateur la prendrait pour une fenêtre surgissante.
   const fen = format === 'pdf' ? window.open('', '_blank') : null;
