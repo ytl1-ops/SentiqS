@@ -664,6 +664,7 @@
     "Depuis le #er janvier #": "Since 1 January 2015",
     "Depuis le #er janvier # : événements / morts": "Since 1 January 2015: events / deaths",
     "Par année": "By year",
+    "# (partiel)": "# (partial)",
     "Régions les plus touchées": "Most affected regions",
     "Combats impliquant l’État": "State-based fighting",
     "Violences entre groupes armés": "Non-state violence",

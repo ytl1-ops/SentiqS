@@ -19779,7 +19779,7 @@ const FONDS_CARTE = {};
 let UCDP = null;
 let ucdpDemande = null;
 function chargerUcdp() {
-  if (!ucdpDemande) ucdpDemande = fetch('historique/ucdp.json').then(r => r.ok ? r.json() : null).then(j => { UCDP = j; return j; }).catch(() => null);
+  if (!ucdpDemande) ucdpDemande = fetch('historique/ucdp.json').then(r => r.ok ? r.json() : null).then(j => { UCDP = j; if (j) j.enCours = String(new Date().getFullYear()); return j; }).catch(() => null);
   return ucdpDemande;
 }
 function chargerIncidentsAuto() {
@@ -29118,7 +29118,7 @@ function statsUcdp(cy) {
   return titre('Depuis le 1er janvier 2015 : événements / morts')
     + ligne('Total', nb(total[0]) + ' / ' + nb(total[1]))
     + Object.entries(p.types).map(([t, v]) => ligne(NOMS[t] || t, nb(v[0]) + ' / ' + nb(v[1]))).join('')
-    + titre('Par année') + Object.entries(p.annees).sort((a, b) => b[0] - a[0]).map(([an, v]) => ligne(an, nb(v[0]) + ' / ' + nb(v[1]))).join('')
+    + titre('Par année') + Object.entries(p.annees).sort((a, b) => b[0] - a[0]).map(([an, v]) => ligne(an === UCDP.enCours ? an + ' (partiel)' : an, nb(v[0]) + ' / ' + nb(v[1]))).join('')
     + titre('Régions les plus touchées') + p.regions.map(r => ligne(escHtml(r[0]), nb(r[1]) + ' / ' + nb(r[2]))).join('')
     + source;
 }
