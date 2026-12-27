@@ -588,7 +588,7 @@
         const w = L / b.items.length;
         corps.push(table(b.items.map(() => w), [b.items.map((k) => cell([P(T(k.n, { bold: true, size: 40, color: k.col }), { spacing: { after: 0 } }), P(T(k.nom, { size: 15, color: GRIS }))], w, FOND, { top: { style: D.BorderStyle.SINGLE, size: 24, color: k.col }, left: BLANC, right: BLANC, bottom: AUCUN }))]));
       } else if (b.t === 'titre') {
-        corps.push(new D.Paragraph({ keepNext: true, pageBreakBefore: !!b.saut, spacing: { before: 240, after: 120 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET, space: 4 }, left: { style: D.BorderStyle.SINGLE, size: 24, color: OR, space: 8 } }, children: [T(b.texte, { bold: true, size: 26, color: NAVY })] }));
+        corps.push(new D.Paragraph({ keepNext: true, pageBreakBefore: !!b.saut, spacing: { before: 240, after: 120 }, border: { left: { style: D.BorderStyle.SINGLE, size: 24, color: OR, space: 8 } }, children: [T(b.texte, { bold: true, size: 26, color: NAVY })] }));
       } else if (b.t === 'sous') {
         corps.push(P([T(b.texte, { bold: true, size: 20, color: NAVY }), T(b.droite ? '   ' + b.droite : '', { size: 15, color: GRIS })], { keepNext: true, shading: fond(FOND), spacing: { before: 140, after: 80 } }));
       } else if (b.t === 'vide') {

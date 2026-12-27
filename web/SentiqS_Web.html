@@ -3939,6 +3939,7 @@ html.mvt-images .vact img.img-pret{opacity:1}
 .p1-champ{display:flex;flex-direction:column;gap:3px;font-size:var(--fs-xs);color:var(--t2);margin:0;padding:0;border:0;min-width:0}
 .p1-champ>span,.p1-champ legend{font-weight:700;color:var(--t2);padding:0}
 .p1-champ[hidden]{display:none}
+.p1-actions .btn-dl[hidden]{display:none}
 .p1-champ select{min-height:28px;padding:3px 6px;border:1px solid var(--bd);border-radius:var(--r-md,4px);background:var(--w);color:var(--t);font-size:var(--fs-sm);max-width:100%}
 .p1-mode,.p1-rubs{flex-direction:row;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .p1-mode legend,.p1-rubs legend{width:100%}
@@ -4234,6 +4235,48 @@ html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .as
     pptx:  { global: 'PptxGenJS', src: 'https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js', integrity: 'sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ' },
     pdf:   { global: 'PDFLib',    src: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.4.0/dist/pdf-lib.min.js', integrity: 'sha384-YmeCSD7/QxqSjaieqkBiGZwmsOBhVDcrd9yQwI4yzD+W2k/PgQRtEky9KiIWgDJx' },
   };
+  // Word et PowerPoint sortent des bibliothèques avec des entrées « dossier »
+  // dans l'archive : des services en ligne (OneDrive, co-édition) peuvent alors
+  // refuser le fichier (contrôle du 27/12/2026). On les retire, sans rien
+  // recompresser ; au moindre doute, le fichier d'origine est rendu.
+  async function sansDossiersZip(blob) {
+    try {
+      const o = new Uint8Array(await blob.arrayBuffer()), v = new DataView(o.buffer);
+      let f = o.length - 22;
+      while (f >= 0 && v.getUint32(f, true) !== 0x06054b50) f--;
+      if (f < 0) return blob;
+      const n = v.getUint16(f + 10, true), debutIndex = v.getUint32(f + 16, true), entrees = [];
+      for (let i = 0, p = debutIndex; i < n; i++) {
+        const nom = v.getUint16(p + 28, true), t = 46 + nom + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+        entrees.push({ idx: o.subarray(p, p + t), pos: v.getUint32(p + 42, true), dossier: o[p + 45 + nom] === 47 });
+        p += t;
+      }
+      if (!entrees.some(e => e.dossier)) return blob;
+      const bornes = entrees.map(e => e.pos).sort((a, b) => a - b).concat(debutIndex);
+      const corps = [], index = [];
+      let pos = 0;
+      entrees.filter(e => !e.dossier).forEach(e => {
+        const fin = bornes[bornes.indexOf(e.pos) + 1], idx = e.idx.slice();
+        new DataView(idx.buffer).setUint32(42, pos, true);
+        corps.push(o.subarray(e.pos, fin)); index.push(idx); pos += fin - e.pos;
+      });
+      const queue = o.slice(f), q = new DataView(queue.buffer);
+      q.setUint16(8, index.length, true); q.setUint16(10, index.length, true);
+      q.setUint32(12, index.reduce((s, x) => s + x.length, 0), true); q.setUint32(16, pos, true);
+      return new Blob([...corps, ...index, queue], { type: blob.type });
+    } catch (_) { return blob; }
+  }
+  function nettoyerBibliotheque(nom, lib) {
+    if (nom === 'docx' && lib && lib.Packer) {
+      const vers = lib.Packer.toBlob.bind(lib.Packer);
+      try { lib.Packer.toBlob = d => vers(d).then(sansDossiersZip); } catch (_) {}
+    }
+    if (nom === 'pptx' && lib && lib.prototype && lib.prototype.write) {
+      const ecrire = lib.prototype.write;
+      lib.prototype.write = function (o) { return ecrire.call(this, o).then(r => (r instanceof Blob ? sansDossiersZip(r) : r)); };
+    }
+    return lib;
+  }
   const _bibliothequesEnCours = {};
   function chargerBibliotheque(nom) {
     const b = BIBLIOTHEQUES_EXPORT[nom];
@@ -4247,7 +4290,7 @@ html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .as
       // republiee ne s'executent pas ; scripts/verifier-integrite-cdn.js la
       // confronte au fichier reellement servi, en CI.
       if (b.integrity) { el.integrity = b.integrity; el.crossOrigin = 'anonymous'; }
-      el.onload = () => resolve(window[b.global]);
+      el.onload = () => resolve(nettoyerBibliotheque(nom, window[b.global]));
       el.onerror = () => { delete _bibliothequesEnCours[nom]; reject(new Error(nom + ' non chargé — vérifiez la connexion internet')); };
       document.head.appendChild(el);
     });
@@ -32638,6 +32681,11 @@ function p1MajMode() {
   const per = _p1v('p1Periode') || 'mois';
   document.querySelectorAll('#rpP1 [data-p1-per]').forEach((el) => { el.hidden = !el.getAttribute('data-p1-per').split(' ').includes(per); });
   document.querySelectorAll('#rpP1 [data-p1-libre]').forEach((el) => { el.hidden = _p1v('p1Identite') !== '__autre'; });
+  // Un bilan de 3 à 12 mois n'existe qu'en PowerPoint et garde tous les faits.
+  const bilan = /^\d+m$/.test(per);
+  document.querySelectorAll('#rpP1 [data-p1-format]').forEach((b) => { b.hidden = bilan && b.getAttribute('data-p1-format') !== 'pptx'; });
+  const max = document.getElementById('p1Max'), champMax = max && max.closest('.p1-champ');
+  if (champMax) champMax.hidden = bilan;
 }
 async function initComposerP1() {
   const hote = document.getElementById('rpP1');
@@ -32664,7 +32712,7 @@ async function initComposerP1() {
   const ua = Per.REGIONS.filter((r) => r.type === 'ua'); const ens = Per.REGIONS.filter((r) => r.type !== 'ua');
   const champ = (id, libelle, html, attrs) => '<label class="p1-champ" for="' + id + '"' + (attrs || '') + '><span>' + libelle + '</span>' + html + '</label>';
   hote.innerHTML = '<div class="p1-tt"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Composer une Présentation 1 sur mesure</div>'
-    + '<div class="p1-aide">Même mise en page que le rapport du mois, sur le périmètre de votre choix : une période (un jour, une semaine, un mois ou une plage libre), un pays ou une zone d\'un pays, une région d\'Afrique, des rubriques, une cotation. Les faits viennent de la collecte, rien n\'est produit sans votre demande.</div>'
+    + '<div class="p1-aide">Même mise en page que le rapport du mois, sur le périmètre de votre choix : une période (un jour, une semaine, un mois ou une plage libre ; ou un bilan de 3, 6, 9 ou 12 mois, en PowerPoint), un pays ou une zone d\'un pays, une région d\'Afrique, des rubriques, une cotation. Les faits viennent de la collecte, rien n\'est produit sans votre demande.</div>'
     + '<div class="p1-grille">'
     + champ('p1Periode', 'Période', '<select id="p1Periode">' + opt('mois', 'Un mois', true) + opt('semaine', '7 derniers jours') + opt('quinzaine', '14 derniers jours') + opt('3m', 'Bilan 3 mois') + opt('6m', 'Bilan 6 mois') + opt('9m', 'Bilan 9 mois') + opt('12m', 'Bilan 12 mois') + opt('jour', 'Un jour') + opt('plage', 'Plage libre (du … au …)') + '</select>')
     + champ('p1Mois', 'Mois', '<select id="p1Mois">' + mois.map((m, i) => opt(m, nomMois(m), !i)).join('') + '</select>', ' data-p1-per="mois"')
@@ -32755,7 +32803,7 @@ async function donneesBilan(duree) {
         const famille = (typeof SentiqReperes !== 'undefined') ? SentiqReperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreFr, cat: f.cat }).cle : '';
         const an = (typeof analyseSureteActu === 'function') ? analyseSureteActu({ title: titre, cat: f.cat, level: f.niveau, cy: p.cy }) : null;
         return { titre, ts: f.publieMs, ville: f.ville || '', niveau: f.niveau, cat: f.cat, famille,
-          media: sourcesVisibles() ? (f.source || (f.sources || [])[0] || '') : '', sources: (f.sources || []).length || 1,
+          media: sourcesVisibles() && !(document.getElementById('p1SansSource') || {}).checked ? (f.source || (f.sources || [])[0] || '') : '', sources: (f.sources || []).length || 1,
           implique: _implicationFamille(famille) || (an && an.implique) || '', surveiller: (an && an.surveiller) || '' };
       }).filter(f => f.ts >= debutDemande && f.ts <= fin) };
   });
