@@ -236,9 +236,9 @@ test('l\'animation et le décor de l\'accueil restent légers, sans piste audio 
   const dossier = path.join(__dirname, '..', '..', 'web', 'assets');
   // Le décor vidéo de l'accueil (1,96 Mo) a cédé la place, le 20/10/2026,
   // aux photos de capitales de nuit : plafond sur leur poids total.
-  const capitales = fs.readdirSync(path.join(dossier, 'capitales')).filter((f) => f.endsWith('.jpg'))
+  const capitales = fs.readdirSync(path.join(dossier, 'capitales')).filter((f) => f.endsWith('.webp'))
     .reduce((t, f) => t + fs.statSync(path.join(dossier, 'capitales', f)).size, 0);
-  assert.ok(capitales <= 1.6e6, `capitales : ${(capitales / 1e6).toFixed(2)} Mo > plafond 1,6 Mo`);
+  assert.ok(capitales > 0 && capitales <= 6e5, `capitales : ${(capitales / 1e6).toFixed(2)} Mo > hors bornes (0 à 0,6 Mo)`);
   // 15/11/2026 : quatre variantes (portrait / paysage × AV1 / H.264). Un
   // navigateur n'en télécharge qu'une ; aucune ne doit dépasser l'ancienne
   // vidéo unique (0,77 Mo), et l'AV1 doit rester nettement plus léger.
@@ -258,18 +258,18 @@ test('l\'animation et le décor de l\'accueil restent légers, sans piste audio 
 
 test('page d accueil : chaque photo du diaporama est creditee, et le pont d Abidjan alterne avec les capitales', () => {
   const accueil = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'index.html'), 'utf8');
-  const fichiers = [...accueil.matchAll(/<img class="diapo"[^>]*?(?:data-)?src="assets\/capitales\/([^"]+)\.jpg"/g)].map((m) => m[1]);
+  const fichiers = [...accueil.matchAll(/<img class="diapo"[^>]*?(?:data-)?src="assets\/capitales\/([^"]+)\.webp"/g)].map((m) => m[1]);
   const legendes = [...accueil.matchAll(/<span class="diapo-legende"/g)].length;
   assert.strictEqual(legendes, fichiers.length, 'une legende par photo');
   const credits = accueil.slice(accueil.indexOf('id="credits-photos"'));
   const json = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'assets', 'capitales', 'credits.json'), 'utf8')).map((c) => c.fichier);
-  fichiers.forEach((f) => assert.ok(json.includes('assets/capitales/' + f + '.jpg'), f + ' absent de credits.json'));
+  fichiers.forEach((f) => assert.ok(json.includes('assets/capitales/' + f + '.webp'), f + ' absent de credits.json'));
   assert.strictEqual((credits.match(/image redimensionnée/g) || []).length >= fichiers.length, true, 'un credit en pied de page par photo');
   const pont = fichiers.map((f) => /^pont-haubans/.test(f));
   assert.ok(pont.filter(Boolean).length >= 3, 'le pont a haubans est dans la rotation');
   for (let i = 1; i < pont.length; i++) assert.ok(!(pont[i] && pont[i - 1]), 'deux vues du pont de suite : ' + fichiers[i]);
   // Les vues de jour sont assombries : le titre est mesure sur les pixels.
-  fichiers.forEach((f, i) => { if (pont[i]) assert.match(accueil, new RegExp('data-diurne data-src="assets/capitales/' + f + '\\.jpg"')); });
+  fichiers.forEach((f, i) => { if (pont[i]) assert.match(accueil, new RegExp('data-diurne data-src="assets/capitales/' + f + '\\.webp"')); });
 });
 
 // ── 21/10/2026 : sortie en fondu et barre de progression ─────────────────────
