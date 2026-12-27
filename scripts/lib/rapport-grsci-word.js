@@ -41,7 +41,7 @@ function construireWord(D, donnees) {
   const FILET = (c) => ({ style: BorderStyle.SINGLE, size: 6, color: c || g.TEXTE });
   const CADRE = { top: FILET(), bottom: FILET(), left: FILET(), right: FILET() };
 
-  const run = (t, o) => new TextRun(Object.assign({ text: t, font: g.POLICE, size: 24, color: g.TEXTE }, o || {}));
+  const run = (t, o) => new TextRun(Object.assign({ text: t, font: g.POLICE, size: 19, color: g.TEXTE }, o || {}));
   const par = (enfants, o) => new Paragraph(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants] }, o || {}));
   let premiere = true;
   // Chaque « diapositive » commence sur une nouvelle page, sauf la première.
@@ -86,19 +86,19 @@ function construireWord(D, donnees) {
   // source à droite avec son crédit ; sans photo, le texte prend la largeur.
   function ficheWord(f, derniere, faitsPays) {
     const c = g.ficheTexte(f, faitsPays);
-    const texte = [par(run(c.titre, { bold: true, color: g.VERT, size: 24 }), { spacing: { before: 80, after: 40 } })];
+    const texte = [par(run(c.titre, { bold: true, color: g.VERT, size: 19 }), { spacing: { before: 80, after: 40 } })];
     texte.push(c.extrait
-      ? par([run(c.extrait.source + ' : ' + c.extrait.langue, { bold: true, size: 21 }), run('« ' + c.extrait.texte + ' »', { italics: true, size: 21 })], { spacing: { after: 40 } })
-      : par(run(c.sansExtrait, { italics: true, color: g.LEGERE, size: 21 }), { spacing: { after: 40 } }));
-    if (c.extrait2) texte.push(par([run(c.extrait2.source + ' : ', { bold: true, size: 21 }), run('« ' + c.extrait2.texte + ' »', { italics: true, size: 21 })], { spacing: { after: 40 } }));
+      ? par([run(c.extrait.source + ' : ' + c.extrait.langue, { bold: true, size: 19 }), run('« ' + c.extrait.texte + ' »', { italics: true, size: 17 })], { spacing: { after: 40 } })
+      : par(run(c.sansExtrait, { italics: true, color: g.LEGERE, size: 19 }), { spacing: { after: 40 } }));
+    if (c.extrait2) texte.push(par([run(c.extrait2.source + ' : ', { bold: true, size: 19 }), run('« ' + c.extrait2.texte + ' »', { italics: true, size: 17 })], { spacing: { after: 40 } }));
     // L'analyse après chaque actu (24/11/2026), même texte que le PowerPoint,
     // sans libellé depuis le 25/11/2026 (YORO : « sans indiquer analyse »).
-    texte.push(par(run(g.texteAnalyse(c.analyse), { size: 21 }), { spacing: { before: 40, after: 40 } }));
+    texte.push(par(run(g.texteAnalyse(c.analyse), { size: 19 }), { spacing: { before: 40, after: 40 } }));
     const restants = c.sources.filter((x) => !c.liens.some((l) => l.source === x));
     texte.push(par([
       run(c.t.etiquette, { bold: true, size: 19 }),
       ...c.liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 19 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 19, underline: {} })] })]),
-      ...(c.liens.length ? [] : [run(c.t.source, { size: 19 })]),
+      ...(c.liens.length ? [] : [run(c.t.source, { size: 17 })]),
       run((restants.length && c.liens.length ? ' · ' + restants.join(' · ') : '') + (c.t.quand ? ' \u2014 ' + c.t.quand : ''), { size: 19 }),
       ...(c.t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + c.t.cotation, { size: 19, bold: true })] : []),
     ]));
@@ -137,23 +137,23 @@ function construireWord(D, donnees) {
     // PowerPoint : contexte, citations, puis ce qui les commente.
     const texte = [
       par(run(r.titre, { bold: true, color: g.VERT, size: 28, font: g.POLICE_TITRE }), { spacing: { before: 100, after: 40 } }),
-      par(run(r.contexte, { size: 21, color: g.LEGERE }), { spacing: { after: 40 } }),
+      par(run(r.contexte, { size: 19, color: g.LEGERE }), { spacing: { after: 40 } }),
       ...(r.extraits.length
-        ? r.extraits.map((e) => par([run(e.source + ' : ', { bold: true, size: 21 }), run('« ' + e.texte + ' »', { italics: true, size: 21 })], { spacing: { after: 40 } }))
-        : [par(run(r.sansExtrait, { italics: true, color: g.LEGERE, size: 21 }))]),
-      par(run([a.lecture, r.enjeux].filter(Boolean).join(' '), { size: 21 }), { spacing: { before: 60, after: 40 } }),
-      par(run(a.surveiller, { size: 21 })),
+        ? r.extraits.map((e) => par([run(e.source + ' : ', { bold: true, size: 19 }), run('« ' + e.texte + ' »', { italics: true, size: 17 })], { spacing: { after: 40 } }))
+        : [par(run(r.sansExtrait, { italics: true, color: g.LEGERE, size: 19 }))]),
+      par(run([a.lecture, r.enjeux].filter(Boolean).join(' '), { size: 19 }), { spacing: { before: 60, after: 40 } }),
+      par(run(a.surveiller, { size: 19 })),
     ];
     const liens = r.liens.slice(0, 4);
     const restants = r.sources.filter((x) => !liens.some((l) => l.source === x));
     texte.push(par([
-      run(t.etiquette, { bold: true, size: 21 }),
-      ...liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 21 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 21, underline: {} })] })]),
-      ...(liens.length ? [] : [run(t.source, { size: 21 })]),
-      run((restants.length && liens.length ? ' · ' + restants.join(' · ') : '') + (t.quand ? ' \u2014 ' + t.quand : ''), { size: 21 }),
-      ...(t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + t.cotation, { size: 21, bold: true })] : []),
+      run(t.etiquette, { bold: true, size: 19 }),
+      ...liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 19 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 19, underline: {} })] })]),
+      ...(liens.length ? [] : [run(t.source, { size: 17 })]),
+      run((restants.length && liens.length ? ' · ' + restants.join(' · ') : '') + (t.quand ? ' \u2014 ' + t.quand : ''), { size: 19 }),
+      ...(t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + t.cotation, { size: 19, bold: true })] : []),
     ], { spacing: { before: 60 } }));
-    if (r.video) texte.push(par(new ExternalHyperlink({ link: r.video, children: [run('Voir la vidéo de la source', { color: g.VERT, size: 21, underline: {} })] })));
+    if (r.video) texte.push(par(new ExternalHyperlink({ link: r.video, children: [run('Voir la vidéo de la source', { color: g.VERT, size: 19, underline: {} })] })));
     const photo = f.photo && f.photo.data && !redaction.rendu().sansSource ? f.photo : null;
     if (!photo) return texte;
     // Pixels à 96 ppp : 400 px de large au plus, 300 de haut.
@@ -183,7 +183,7 @@ function construireWord(D, donnees) {
   premiere = false;
   corps.push(par(run(g.TITRE_COUVERTURE[0] + ' ' + g.TITRE_COUVERTURE[1], { font: g.POLICE_TITRE, size: 56, color: g.VERT }), { alignment: AlignmentType.LEFT, spacing: { before: 0 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: g.VERT, space: 4 } } }));
   const logoPx = (wMax, hMax) => { const w = Math.round(Math.min(wMax, hMax * em.logoRatio)); return { width: w, height: Math.round(w / em.logoRatio) }; };
-  const ligneCouv = [run(em.identite, { font: g.POLICE_TITRE, size: 30, color: g.TEXTE, bold: true }), run('   \u00B7   ' + g.dateLongue(jour), { size: 24, color: g.TEXTE }), run('   \u00B7   ' + g.libellePeriode(jour, P.debut), { size: 22, color: g.LEGERE })];
+  const ligneCouv = [run(em.identite, { font: g.POLICE_TITRE, size: 30, color: g.TEXTE, bold: true }), run('   \u00B7   ' + g.dateLongue(jour), { size: 19, color: g.TEXTE }), run('   \u00B7   ' + g.libellePeriode(jour, P.debut), { size: 22, color: g.LEGERE })];
   if (em.logo) corps.push(par(new ImageRun({ data: logo(), transformation: logoPx(120, 50) }), { spacing: { before: 120 } }));
   corps.push(par(ligneCouv, { spacing: { before: 80 } }));
   if (P.libelle) corps.push(par(run(P.libelle, { bold: true, size: 22, color: g.VERT }), { spacing: { before: 40 } }));
@@ -233,6 +233,21 @@ function construireWord(D, donnees) {
   const plan = g.planPerimetre(P);
   const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
   [redaction.noteRedaction(), absents].filter(Boolean).forEach((x) => corps.push(par(run(x, { italics: true, size: 18, color: g.LEGERE }), { spacing: { before: 60, after: 40 } })));
+  // — Chiffres clés, mots clés et analyse étayée, comme le PowerPoint.
+  const appui = g.appuiRapport(P, donnees.sansSource);
+  if (appui) {
+    corps.push(...entete('\u2605', '- CHIFFRES CLÉS, MOTS CLÉS ET ANALYSE'));
+    appui.chiffres.forEach((k) => corps.push(par([run(k.nom + ' : ', { size: 16, bold: true }), run(k.valeur, { size: 16, bold: true, color: g.VERT }), run('   ' + k.base, { size: 14, color: g.LEGERE })], { spacing: { before: 40 } })));
+    appui.lignesMots.forEach((t) => corps.push(par(run(t, { size: 16 }), { spacing: { before: 20 } })));
+    corps.push(par(run(appui.methode, { italics: true, size: 16, color: g.LEGERE }), { spacing: { before: 80 } }));
+    if (appui.points.length) corps.push(par(run('Analyse étayée', { font: g.POLICE_TITRE, size: 22, color: g.VERT }), { spacing: { before: 80 }, keepNext: true }));
+    appui.points.forEach((pt) => {
+      corps.push(par(run(pt.titre, { bold: true, size: 18, color: g.VERT }), { spacing: { before: 60 }, keepNext: true }));
+      corps.push(par(run(pt.texte, { size: 16 }), { keepNext: !!pt.preuves.length }));
+      pt.preuves.forEach((x) => corps.push(par([run('\u2022  ' + x.titre, { size: 15 }), run('  (' + [x.date, x.pays, x.source].filter(Boolean).join(' \u00B7 ') + ')', { size: 13, color: g.LEGERE })], { indent: { left: 240 } })));
+    });
+  }
+
   // — Pays principal (la Côte d'Ivoire dans le modèle) : rubriques, faits
   // rédigés d'abord, puis les fiches.
   if (P.principal) {

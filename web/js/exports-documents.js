@@ -119,7 +119,7 @@ async function exportPPTX(type) {
       const runs = [{text:lp.nom+(lp.ville?' — '+lp.ville:''), options:{fontSize:fs,bold:true,color:INK,fontFace:ff}}];
       if (lp.niveau) runs.push({text:'  ·  '+lp.niveau.texte, options:{fontSize:fs-0.5,bold:true,color:lp.niveau.couleur,fontFace:ff}});
       if (lp.quand) runs.push({text:'  ·  '+lp.quand, options:{fontSize:fs-0.5,bold:true,color:MUTED,fontFace:ff}});
-      if (sourcesVisibles()) runs.push({text:'  ·  '+srcName(a.primary), options:{fontSize:fs-0.5,color:'1B5FA8',underline:{style:'sng'},fontFace:ff,hyperlink:{url:safeUrl(articleLienDirect(a),srcName(a.primary))}}});
+      if (sourcesDoc()) runs.push({text:'  ·  '+srcName(a.primary), options:{fontSize:fs-0.5,color:'1B5FA8',underline:{style:'sng'},fontFace:ff,hyperlink:{url:safeUrl(articleLienDirect(a),srcName(a.primary))}}});
       return runs;
     };
 
@@ -272,7 +272,7 @@ async function exportPPTX(type) {
     const incFlux   = type==='flux' && evenementsFlux.length;
     const srcsPPTX  = getExportSources();
     // Matrice des sources reservee aux administrateurs (voir sourcesVisibles)
-    const incSources = type==='sources' && srcsPPTX.length && sourcesVisibles();
+    const incSources = type==='sources' && srcsPPTX.length && sourcesDoc();
 
     // Traduction vers la langue active avant construction des diapositives —
     // aucune actu dans une autre langue que FR (ou EN) ne doit apparaitre.
@@ -564,7 +564,7 @@ async function exportPPTX(type) {
         circle(s, 0.6, y+0.08, 0.16, sentCol);
         s.addText(L(p.pays.name)+'  ·  '+p.sujets.map(x=>x.label).join(', ')+'  ·  '+p.date, {x:0.95,y:y-0.05,w:11.6,h:0.3,fontSize:10,bold:true,color:BLUE,fontFace:'Arial'});
         s.addText(L(p.resume, true) || '', {x:0.95,y:y+0.22,w:11.6,h:0.5,fontSize:10.5,color:INK,fontFace:'Arial'});
-        s.addText((sourcesVisibles() ? 'Source : '+p.source+' · ' : '')+'Fiabilité : '+p.fiabilite, {x:0.95,y:y+0.68,w:11.6,h:0.25,fontSize:8,italic:true,color:MUTED,fontFace:'Arial'});
+        s.addText((sourcesDoc() ? 'Source : '+p.source+' · ' : '')+'Fiabilité : '+p.fiabilite, {x:0.95,y:y+0.68,w:11.6,h:0.25,fontSize:8,italic:true,color:MUTED,fontFace:'Arial'});
       });
     }
 
@@ -1011,7 +1011,7 @@ async function exportPDF(type) {
         b.bulletinSection(LANG==='en'?'Social Networks':'Réseaux sociaux');
         b.sub('BUZZ — Volume & activité', TI_BLUE);
         b.para(socialArts.length+' publications — '+posP+' positives, '+negP+' négatives, '+(socialArts.length-posP-negP)+' neutres.', {size:9});
-        if (sourcesVisibles() && chainesP.length) b.para('Chaînes actives : '+chainesP.map(c=>c.nom+' ('+c.n+')').join(' · '), {size:8.5, color:rgb(0.42,0.46,0.5)});
+        if (sourcesDoc() && chainesP.length) b.para('Chaînes actives : '+chainesP.map(c=>c.nom+' ('+c.n+')').join(' · '), {size:8.5, color:rgb(0.42,0.46,0.5)});
         b.y -= 4;
 
         b.sub('TENDANCE — Thèmes émergents', TI_CYAN);
@@ -1081,14 +1081,30 @@ async function exportPDF(type) {
         { value: nbEnCoursA,     label: LANG==='en'?'Ongoing':'En cours',  color: rgb(0.106,0.373,0.659) },
         { value: nbPlanifieA,    label: LANG==='en'?'Planned':'Planifié',  color: rgb(0.059,0.310,0.165) },
       ]);
+      // Mots clés et répartition, calculés sur les événements listés.
+      try {
+        const Ch = await chargerScriptLocal('js/chiffres-cles.js', 'SentiqChiffres');
+        const A = Ch.analyser(agenda.map(e => { const cy = resolveAgendaCy(e.cy) || e.cy; return { titre: String(L(e.title)||''), resume: String(e.desc ? L(e.desc) : ''), ts: _agendaTs(e), pays: (PAYS_INFO[cy]||{}).name || '', niveau: e.status==='urgent'?'high':'mod' }; }), { lang: LANG, sources: false });
+        const top = {}; agenda.forEach(e => { const n = (PAYS_INFO[resolveAgendaCy(e.cy) || e.cy]||{}).name; if (n) top[n] = (top[n]||0)+1; });
+        const pays = Object.entries(top).sort((a,b2)=>b2[1]-a[1]).slice(0,5).map(([n,k])=>n+' ('+k+')').join(', ');
+        b.bulletinSection(LANG==='en'?'Key figures and keywords':'Chiffres et mots clés');
+        if (pays) b.para((LANG==='en'?'Countries with most events: ':'Pays avec le plus d’événements : ')+pays+'.', {size:9.5});
+        A.lignesMots.filter(t => !/^(Lieux|Places)/.test(t)).forEach(t => b.para(t, {size:9.5}));
+        b.y -= 4;
+      } catch (e) { console.warn('[export Agenda] mots clés indisponibles', e); }
       b.bulletinSection((LANG==='en'?'Security Agenda — ':'Agenda sûreté — ') + perimetre);
       const SL = {'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
+      // Mise en page resserrée (27/12/2026) : date et titre sur une ligne,
+      // description en deux lignes au plus, une même consigne dite une fois.
+      const dites = new Set();
       agenda.forEach(e=>{
-        b.sub((e.day||'')+' '+moisAgendaAff(e.month)+'  —  '+(SL[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
-        b.para(L(e.title)||'', {bold:true, size:10.5});
-        if (e.desc && descAgendaDoc(e)) b.para(descAgendaDoc(e), {size:9});
-        if (e.reco && L(e.reco, true)) b.para('Recommandation : '+L(e.reco, true), {size:8.5, color:rgb(0.42,0.46,0.5)});
-        b.y -= 4;
+        const tete = (e.day||'')+' '+moisAgendaAff(e.month)+' · '+(SL[e.status]||e.status||'').toUpperCase()+'  —  '+(L(e.title)||'');
+        b.ensure(36);
+        b.para(tete, {bold:true, size:8.8});
+        const desc = e.desc ? String(descAgendaDoc(e)||'') : '';
+        if (desc) { b.y += 2; b.para(desc.length > 210 ? desc.slice(0, 207).replace(/\s+\S*$/, '') + '…' : desc, {size:8}); }
+        const reco = e.reco ? String(L(e.reco, true)||'') : '';
+        if (reco && !dites.has(reco)) { dites.add(reco); b.y += 2; b.para('Recommandation : '+reco, {size:7.5, color:rgb(0.42,0.46,0.5)}); }
       });
       if (!agenda.length) b.empty('Aucun événement pour ce périmètre.');
     }
@@ -1333,7 +1349,7 @@ async function exportWord(type){
     // pour ne jamais dupliquer/diverger la logique primaire vs corroborante.
     // Reserve aux administrateurs (voir sourcesVisibles) : run vide sinon
     // (un ExternalHyperlink attend un tableau non vide de children).
-    const lienSourceRun=(a)=> sourcesVisibles() ? new ExternalHyperlink({
+    const lienSourceRun=(a)=> sourcesDoc() ? new ExternalHyperlink({
       link: safeUrl(articleLienDirect(a), srcName(a.primary)),
       children:[new TextRun({text:(LANG==='en'?'Source: ':'Source : ')+srcName(a.primary),size:16,italic:true,color:'1B5FA8',underline:{},font:FONT_SANS})],
     }) : new TextRun({text:''});
@@ -1392,7 +1408,7 @@ async function exportWord(type){
         new TextRun({text:L(a.title),bold:true,size:22,color:'111827',font:FONT_SANS}),
       ]}));
       out.push(...detailWord(a, avecResume));
-      if(sourcesVisibles()) out.push(new Paragraph({spacing:{after:60},children:[lienSourceRun(a)]}));
+      if(sourcesDoc()) out.push(new Paragraph({spacing:{after:60},children:[lienSourceRun(a)]}));
       return out;
     };
     // Rubrique (bandeau colore) puis pays (sous-titre), puis les actus.
@@ -1739,7 +1755,7 @@ async function exportWord(type){
         children.push(sectionBar('BUZZ — Volume & activité', TI_BLUE));
         children.push(para(socialArts.length+' publications analysées ('+(plateformesW.join(', ')||'Telegram')+') — '+posW+' positives, '+negW+' négatives, '+(socialArts.length-posW-negW)+' neutres.'));
         const chainesW = getChainesActives(socialArts, 5);
-        if(sourcesVisibles() && chainesW.length){
+        if(sourcesDoc() && chainesW.length){
           children.push(para('Chaînes les plus actives : '+chainesW.map(c=>c.nom+' ('+c.n+' publication'+(c.n>1?'s':'')+(c.crit?', dont '+c.crit+' critique/élevé':'')+')').join(' · ')+'.', {color:'374151'}));
         }
 
@@ -1762,7 +1778,7 @@ async function exportWord(type){
             if (L(p.resume, true)) children.push(para(L(p.resume, true), {color:'374151'}));
             children.push(new Paragraph({
               children:[new TextRun({
-                text:(sourcesVisibles() ? 'Source : '+p.source+' · ' : '')+p.date+'  ·  Sentiment : '+p.sentiment+'  ·  Criticité : '+p.criticite+'  ·  Fiabilité : '+p.fiabilite,
+                text:(sourcesDoc() ? 'Source : '+p.source+' · ' : '')+p.date+'  ·  Sentiment : '+p.sentiment+'  ·  Criticité : '+p.criticite+'  ·  Fiabilité : '+p.fiabilite,
                 size:17, italic:true, color:'9CA3AF'
               })], spacing:{after:20}
             }));

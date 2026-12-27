@@ -85,7 +85,14 @@ test('l\'identité d\'envoi part de celle choisie dans Paramètres (rapport et n
   assert.match(n, /p1IdentiteParametres\(\)/);
 });
 
-test('la note a une case « Ne pas nommer les sources » transmise à sa construction', () => {
-  assert.match(HTML, /id="noteSansSource"> Ne pas nommer les sources/);
-  assert.match(HTML, /sansSource: !!\(document\.getElementById\('noteSansSource'\) \|\| \{\}\)\.checked/);
+test('les sources : un seul réglage, dans le partage comme dans la note et le mensuel', () => {
+  assert.match(HTML, /rangee\('Sources', src\)/);
+  ['p1SansSource', 'noteSansSource'].forEach((id) => assert.ok(HTML.includes('id="' + id + '"\'') && HTML.includes('reglerSourcesMasquees(this.checked)')));
+  assert.match(HTML, /sansSource: sourcesMasquees\(\)/);
+  const vm = require('node:vm');
+  const ctx = { SRCS: [{ n: 'Jeune Afrique' }] };
+  vm.runInNewContext(tranche('function sansMention(t) {', '// sourcesVisibles() :') + ';this.s = sansMention;', ctx);
+  assert.strictEqual(ctx.s("Côte d'Ivoire-AIP/ Le bilan passe à trois morts"), 'Le bilan passe à trois morts');
+  assert.strictEqual(ctx.s('Abidjan, 26 déc (AIP) – Un accident'), 'Abidjan, 26 déc Un accident');
+  assert.strictEqual(ctx.s('Attaque meurtrière au Sahel - Jeune Afrique'), 'Attaque meurtrière au Sahel');
 });

@@ -153,7 +153,7 @@ test('la note a la présentation des rapports habituels', () => {
   assert.strictEqual((h.match(/<div class="kpi">(<div><b>\d+<\/b><span>[^<]+<\/span><\/div>){4}<\/div>/g) || []).length, 1);
   assert.ok(!/<b style="color:#[0-9A-F]{6}">\d+<\/b>/.test(h));
   const p = NR.plan(note);
-  assert.deepStrictEqual(p.slice(0, 2).map((s) => s.num + ' ' + s.cle), ['I resume', 'II risques']);
+  assert.deepStrictEqual(p.slice(0, 4).map((s) => s.num + ' ' + s.cle), ['I resume', 'II risques', 'III chiffres', 'IV analyse']);
   assert.strictEqual(p[p.length - 1].cle, 'sources');
   assert.strictEqual((h.match(/<span class="num">/g) || []).length, p.length);
   assert.deepStrictEqual(NR.chiffres(note).map((k) => k.val), [note.total, note.compte.crit + note.compte.high, note.nConfirmes, note.risques.length]);

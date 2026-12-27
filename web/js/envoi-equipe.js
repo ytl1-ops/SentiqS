@@ -175,7 +175,7 @@
     try { c = Object.assign({ marque: nomMarqueActuelle(), expediteur: exp || identiteEnvoiActuelle() }, donnees); } finally { _partageIdentiteChoisie = null; }
     const sig = exp ? identiteEnvoiActuelle() : '';
     if (sig && sig !== exp) c.choix = (c.choix || []).concat((c.lang === 'en' ? 'Signed: ' : 'Signé : ') + sig);
-    if (format !== 'liens' && !sources) {
+    if ((format !== 'liens' && !sources) || (typeof sourcesMasquees === 'function' && sourcesMasquees())) {
       c.sansSources = true;
       c.faits = c.faits.map((f) => Object.assign({}, f, { media: '', url: '' }));
     }

@@ -168,13 +168,9 @@
       s.addText(String(valeur), { x, y: y + 0.15, w, h: h * 0.55, fontSize: 30, bold: true, color: col || VERT, align: 'center' });
       s.addText(nom, { x: x + 0.05, y: y + h * 0.65, w: w - 0.1, h: h * 0.33, fontSize: 11, color: ENCRE, align: 'center', valign: 'top', fit: 'shrink' });
     };
-    const intercalaire = (num, titre, texte) => {
-      const s = page();
-      s.addShape('rect', { x: 0, y: 0, w: 0.45, h: 7.5, fill: { color: VERT } });
-      s.addText(num, { x: 1.2, y: 1.9, w: 3, h: 1.1, fontSize: 60, bold: true, color: BRONZE });
-      s.addText(titre, { x: 1.2, y: 3.05, w: 11, h: 0.8, fontSize: 34, bold: true, color: ENCRE, fit: 'shrink' });
-      s.addText(texte, { x: 1.2, y: 3.95, w: 11, h: 0.6, fontSize: 16, color: GRIS, fit: 'shrink' });
-    };
+    // Plus de diapo intercalaire (27/12/2026 : « réduire le nombre de pages ») :
+    // le sommaire donne déjà les chapitres.
+    const intercalaire = () => {};
 
     const F = m.faits, P = m.par, trd = (l, tous) => tendance(l, tous || F, m.debut, m.fin);
     const ORDRE = ['vert', 'jaune', 'orange', 'marron', 'rouge'];
@@ -184,6 +180,9 @@
     const types = TYPES.map((t) => Object.assign({ faits: F.filter((f) => t.f.includes(f.famille)) }, t)).filter((t) => t.faits.length).sort((a, b) => b.faits.length - a.faits.length);
     const lieux = topN(F, region ? (f) => f.pays : (f) => f.ville, 8);
     const graves = F.filter((f) => (RANG[f.niveau] ?? 3) <= 1);
+    // Mots clés, chiffres avec leur base et analyse appuyée (chiffres-cles.js).
+    const Ch = typeof module !== 'undefined' && module.exports ? require('./chiffres-cles.js') : racine.SentiqChiffres;
+    const appui = Ch && F.length ? Ch.analyser(F, { sources: F.some((f) => f.media), perimetre: region ? '' : 'pays', paysSuivis: region ? m.paquets.length : undefined, incidents: m.incidents.length }) : null;
 
     // ── Couverture ──
     {
@@ -286,13 +285,41 @@
     };
     const parMois = (nom, l) => ({ name: nom, labels: moisListe.map(nomMois), values: moisListe.map((mm) => l.filter((f) => moisDe(f.ts) === mm).length) });
     const lecture = (l) => { const x = l.slice().sort(parGravite).find((f) => f.implique); return x ? [x.implique] : []; };
+    if (appui) {
+      {
+        // Chiffres avec leur base à gauche, mots clés à droite : une diapo.
+        const s = entete('Chiffres clés et mots clés', 'Du ' + dateLongue(m.debut) + ' au ' + dateLongue(m.fin));
+        tableau(s, ['Indicateur', 'Valeur', 'Base de calcul'], appui.chiffres.map((k) => [{ t: k.nom, o: { bold: true } }, { t: k.valeur, o: { bold: true, color: VERT } }, { t: k.base }]), [2.5, 1.6, 4.1], 1.45, { taille: 11, rang: 0.45 });
+        const liste = (l, n) => l.slice(0, n).map((x) => x.mot + ' (' + x.n + ')').join(', ');
+        const x = 8.95, w = 3.88;
+        boite(s, x, 1.45, w, 2.3, 'Thèmes', appui.motsCles.themes.length ? [liste(appui.motsCles.themes, 10)] : ['Aucun mot clé reconnu dans les titres.'], { taille: 12, puces: false });
+        boite(s, x, 3.85, w, 1.45, 'Acteurs cités', appui.motsCles.acteurs.length ? [liste(appui.motsCles.acteurs, 6)] : ['Aucun acteur armé reconnu dans les titres.'], { taille: 12, puces: false });
+        boite(s, x, 5.4, w, 1.3, 'Lieux les plus cités', appui.motsCles.lieux.length ? [liste(appui.motsCles.lieux, 6)] : ['Localités non précisées.'], { taille: 12, puces: false });
+        s.addText(appui.methode, { x: 0.5, y: 6.72, w: 12.33, h: 0.3, fontSize: 9, italic: true, color: GRIS });
+      }
+      if (appui.points.length) {
+        // Tous les constats sur une diapo, en deux colonnes, chacun avec ses faits.
+        const s = entete('Analyse étayée', 'Chaque constat, puis les faits datés qui le fondent');
+        const moitie = Math.ceil(appui.points.length / 2);
+        [appui.points.slice(0, moitie), appui.points.slice(moitie)].forEach((lot, c) => {
+          const runs = [];
+          lot.forEach((pt) => {
+            runs.push({ text: pt.titre, options: { bold: true, fontSize: 13, color: VERT, breakLine: true, paraSpaceBefore: 8 } });
+            runs.push({ text: pt.texte, options: { fontSize: 11, breakLine: true } });
+            pt.preuves.forEach((x) => runs.push({ text: couper(x.titre, 130) + ' (' + [x.date, region ? x.pays : x.ville, x.source].filter(Boolean).join(' · ') + ')', options: { bullet: true, fontSize: 10, breakLine: true } }));
+          });
+          if (runs.length) s.addText(runs, { x: 0.5 + c * 6.27, y: 1.35, w: 6.06, h: 5.6, color: ENCRE, valign: 'top', fit: 'shrink', margin: 0 });
+        });
+      }
+    }
     const surveiller = (l) => [...new Set(l.slice().sort(parGravite).map((f) => f.surveiller).filter(Boolean))].slice(0, 2);
 
     const slideDomaine = (titre, liste, sous, lectureFixe) => {
       const l = liste.slice().sort(parGravite).slice(0, 7).sort(parDate);
       const s = entete(titre, sous);
       if (!l.length) { s.addText('Aucun fait retenu sur la période.', { x: 0.75, y: 1.6, w: 11, h: 0.5, fontSize: 14, italic: true, color: GRIS }); return; }
-      tableau(s, ['Date', region ? 'Pays · lieu' : 'Lieu', 'Fait', 'Source'], l.map((f) => [dateCourte(f.ts), [region ? f.pays : null, f.ville].filter(Boolean).join(' · ') || '—', couper(f.titre, 120), couper(f.media || '—', 24)]), [1.1, 2.0, 7.2, 2.03], 1.45, { rang: 0.5 });
+      const avecSrc = l.some((f) => f.media);
+      tableau(s, ['Date', region ? 'Pays · lieu' : 'Lieu', 'Fait'].concat(avecSrc ? ['Source'] : []), l.map((f) => [dateCourte(f.ts), [region ? f.pays : null, f.ville].filter(Boolean).join(' · ') || '—', couper(f.titre, avecSrc ? 120 : 150)].concat(avecSrc ? [couper(f.media || '—', 24)] : [])), avecSrc ? [1.1, 2.0, 7.2, 2.03] : [1.1, 2.0, 9.23], 1.45, { rang: 0.5 });
       const lec = lectureFixe ? [lectureFixe] : lecture(liste);
       if (lec.length) boite(s, 0.5, 5.75, 12.33, 1.15, 'Lecture : ce que ça implique', lec.map((x) => couper(x, 260)), { puces: false, taille: 11 });
     };
@@ -350,7 +377,8 @@
       intercalaire('II', 'Situation par pays', 'Les pays les plus touchés, puis le comparatif de tous.');
       m.paquets.filter((p) => p.faits.length).slice().sort((a, b) => b.faits.length - a.faits.length).slice(0, 8).forEach((p) => {
         const dm = (cle) => p.faits.filter((f) => f.domaine === cle).sort(parGravite);
-        const s = entete(p.nom, 'Niveau d’alerte : ' + (p.niveau || '—').toUpperCase() + ' · poids dans la région : ' + trd(p.faits).nom.toLowerCase());
+        const mc = Ch ? Ch.analyser(p.faits, { sources: false, perimetre: 'pays' }).motsCles.themes.slice(0, 3).map((x) => x.mot + ' (' + x.n + ')').join(', ') : '';
+        const s = entete(p.nom, 'Niveau d’alerte : ' + (p.niveau || '—').toUpperCase() + ' · poids dans la région : ' + trd(p.faits).nom.toLowerCase() + (mc ? ' · mots clés : ' + mc : ''));
         s.addShape('rect', { x: 0.5, y: 1.45, w: 3.0, h: 5.4, fill: { color: PANNEAU }, line: { color: FILET, width: 0.75 } });
         s.addText('EN CHIFFRES', { x: 0.6, y: 1.55, w: 2.8, h: 0.35, fontSize: 11, bold: true, color: BRONZE });
         [[p.faits.length, 'faits retenus'], [p.faits.filter((f) => (RANG[f.niveau] ?? 3) <= 1).length, 'faits graves'], [m.incidents.filter((x) => x.cy === p.cy).length, 'incidents vérifiés'], [topN(p.faits, (f) => f.ville, 999).length, 'localités citées']]

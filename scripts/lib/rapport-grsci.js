@@ -25,6 +25,7 @@ const path = require('node:path');
 const { nettoyerTitre } = require('./faits-grsci');
 const redaction = require('./redaction-grsci');
 const reglePresse = require('../../web/js/regle-presse.js');
+const chiffresCles = require('../../web/js/chiffres-cles.js');
 
 const ASSETS = path.join(__dirname, '..', 'assets', 'presentation-1');
 
@@ -496,11 +497,11 @@ const FICHES_ECART = 0.25;
 const hauteurFiche = (n) => (6.5 - FICHES_Y0 - FICHES_ECART * (n - 1)) / n;
 // Plus petit corps accepté pour mettre deux fiches sur une page : en dessous,
 // une fiche prend la page entière plutôt que d'être illisible projetée.
-const CORPS_MIN_DEUX_FICHES = 11;
+const CORPS_MIN_DEUX_FICHES = 10;
 const FICHES_MAX_PAGE = 3;
 // Trois fiches : 10,5 pt au moins (YORO, 19/12/2026, pages réduites au plus
 // juste). Le seuil de deux fiches reste à 11 pt.
-const CORPS_MIN_TROIS_FICHES = 10.5;
+const CORPS_MIN_TROIS_FICHES = 9.5;
 /**
  * Les fiches d'une rubrique ou d'un pays, rangées par page : deux par page
  * quand chacune tient en demi-page à CORPS_MIN_DEUX_FICHES pt au moins, sinon
@@ -803,6 +804,38 @@ function syntheseRapport(P) {
     retenir,
   };
 }
+// Chiffres clés, mots clés et analyse appuyée sur les faits (chiffres-cles.js) :
+// les mêmes en PowerPoint, Word et page imprimable.
+function appuiRapport(P, sansSource) {
+  const paquets = (P.principal ? [P.principal.d] : []).concat((P.groupe && P.groupe.pays) || []);
+  const faits = paquets.flatMap((d) => (d.faits || []).map((f) => ({ titre: ficheTexte(f, d.faits).titre, resume: f.resume, ts: f.publieMs, pays: d.nom, ville: f.ville,
+    niveau: f.niveau, sources: Array.isArray(f.sources) && f.sources.length ? f.sources : undefined, media: f.source })))
+    .filter((f) => !PAS_UN_FAIT_RE.test(f.titre));
+  return faits.length ? chiffresCles.analyser(faits, { sources: !sansSource, perimetre: paquets.length === 1 ? 'pays' : '' }) : null;
+}
+const metaPreuve = (x) => [x.date, x.pays, x.source].filter(Boolean).join(' · ');
+function pageAppui(pptx, ctx, P, sansSource) {
+  const A = appuiRapport(P, sansSource);
+  if (!A) return;
+  const s = pptx.addSlide();
+  titrePage(s, '★', '- CHIFFRES CLÉS, MOTS CLÉS ET ANALYSE');
+  // Une seule diapo (27/12/2026, pages réduites) : chiffres à gauche, analyse à droite.
+  A.chiffres.forEach((k, j) => {
+    s.addText([{ text: k.nom + ' : ', options: { bold: true } }, { text: k.valeur, options: { bold: true, color: VERT, breakLine: true } }, { text: k.base, options: { color: LEGERE, fontSize: 8 } }],
+      { x: 0.5, y: 1.18 + j * 0.46, w: 4.9, h: 0.44, fontFace: POLICE, fontSize: 11, color: TEXTE, valign: 'middle', fit: 'shrink', margin: 0 });
+  });
+  const y = 1.24 + A.chiffres.length * 0.46;
+  s.addText(A.lignesMots.concat(A.methode).map((t, i) => ({ text: t, options: { breakLine: true, fontSize: i < A.lignesMots.length ? 9.5 : 8, italic: i >= A.lignesMots.length, paraSpaceAfter: 2 } })),
+    { x: 0.5, y, w: 4.9, h: Math.max(0.6, 6.85 - y), fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
+  const runs = [];
+  A.points.forEach((pt) => {
+    runs.push({ text: pt.titre, options: { bold: true, fontSize: 12, color: VERT, breakLine: true, paraSpaceBefore: 6 } });
+    runs.push({ text: pt.texte, options: { fontSize: 10, breakLine: true } });
+    pt.preuves.forEach((x) => runs.push({ text: x.titre + ' (' + metaPreuve(x) + ')', options: { bullet: true, fontSize: 9, breakLine: true } }));
+  });
+  if (runs.length) s.addText(runs, { x: 5.75, y: 1.18, w: 7.1, h: 5.7, fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
+  pied(s, ctx, ctx.numero());
+}
 function pageSynthese(pptx, ctx, P) {
   const y = syntheseRapport(P);
   if (!y.chiffres[0].n) return;
@@ -867,6 +900,7 @@ function construire(PptxGenJS, donnees) {
   pageCouverture(pptx, ctx);
   pageSynthese(pptx, ctx, P);
   pageSommaire(pptx, ctx, P);
+  pageAppui(pptx, ctx, P, donnees.sansSource);
   const plan = planPerimetre(P);
   if (P.principal) {
     const d = P.principal.d;
@@ -1081,7 +1115,7 @@ function majIndex(racine, chemin, jour, maintenant) {
 module.exports = {
   urlPptx,
   tagRelease, nomAsset, baseRelease, baseValide, marquerRelease,
-  PAYS_REGIONAUX, syntheseRapport, construire, planRapport, planPerimetre, perimetreModele, perimetreDe, cadresSommaire, paginerFiches, romain, utiliserRessources, ressources, enBase64, imageModele, faitsMarquants, faitsIllustres, ficheTexte, texteAnalyse, rapportsAActualiser, dernierJourMois, moisPrecedent, libellePeriode, ecrire, majIndex, reconstruireIndex, cheminRapport, rubriqueDe, RUBRIQUES,
+  PAYS_REGIONAUX, syntheseRapport, appuiRapport, construire, planRapport, planPerimetre, perimetreModele, perimetreDe, cadresSommaire, paginerFiches, romain, utiliserRessources, ressources, enBase64, imageModele, faitsMarquants, faitsIllustres, ficheTexte, texteAnalyse, rapportsAActualiser, dernierJourMois, moisPrecedent, libellePeriode, ecrire, majIndex, reconstruireIndex, cheminRapport, rubriqueDe, RUBRIQUES,
   // partagés avec la version Word (rapport-grsci-word.js)
   ASSETS, NOM_MODELE, EMETTEUR_DEFAUT, CONFIG_EMETTEUR, lireEmetteur, fixerEmetteurMois, emetteurDuMois, cheminEmetteurMois, piedTexte, cadreLogo, ratioImage, TITRE_COUVERTURE, TITRE_DOCUMENT, VERT, TEXTE, LEGERE, POLICE, POLICE_TITRE, DRAPEAUX, rectsDrapeau,
   dateLongue, dateCourte, paginer, faitTexte, ligneConfiance, COTATION, LANGUE_ORIGINE, faitsRubrique, MAX_FAITS_RUBRIQUE, FAITS_PAR_PAGE, ROMAIN, MAX_FAITS_PAYS, periode, titreDeFait, taillePastille,

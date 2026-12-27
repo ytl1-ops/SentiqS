@@ -3939,6 +3939,7 @@ html.mvt-images .vact img.img-pret{opacity:1}
 .p1-champ{display:flex;flex-direction:column;gap:3px;font-size:var(--fs-xs);color:var(--t2);margin:0;padding:0;border:0;min-width:0}
 .p1-champ>span,.p1-champ legend{font-weight:700;color:var(--t2);padding:0}
 .p1-champ[hidden]{display:none}
+.p1-actions .btn-dl[hidden]{display:none}
 .p1-champ select{min-height:28px;padding:3px 6px;border:1px solid var(--bd);border-radius:var(--r-md,4px);background:var(--w);color:var(--t);font-size:var(--fs-sm);max-width:100%}
 .p1-mode,.p1-rubs{flex-direction:row;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .p1-mode legend,.p1-rubs legend{width:100%}
@@ -4234,6 +4235,48 @@ html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .as
     pptx:  { global: 'PptxGenJS', src: 'https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js', integrity: 'sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ' },
     pdf:   { global: 'PDFLib',    src: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.4.0/dist/pdf-lib.min.js', integrity: 'sha384-YmeCSD7/QxqSjaieqkBiGZwmsOBhVDcrd9yQwI4yzD+W2k/PgQRtEky9KiIWgDJx' },
   };
+  // Word et PowerPoint sortent des bibliothèques avec des entrées « dossier »
+  // dans l'archive : des services en ligne (OneDrive, co-édition) peuvent alors
+  // refuser le fichier (contrôle du 27/12/2026). On les retire, sans rien
+  // recompresser ; au moindre doute, le fichier d'origine est rendu.
+  async function sansDossiersZip(blob) {
+    try {
+      const o = new Uint8Array(await blob.arrayBuffer()), v = new DataView(o.buffer);
+      let f = o.length - 22;
+      while (f >= 0 && v.getUint32(f, true) !== 0x06054b50) f--;
+      if (f < 0) return blob;
+      const n = v.getUint16(f + 10, true), debutIndex = v.getUint32(f + 16, true), entrees = [];
+      for (let i = 0, p = debutIndex; i < n; i++) {
+        const nom = v.getUint16(p + 28, true), t = 46 + nom + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+        entrees.push({ idx: o.subarray(p, p + t), pos: v.getUint32(p + 42, true), dossier: o[p + 45 + nom] === 47 });
+        p += t;
+      }
+      if (!entrees.some(e => e.dossier)) return blob;
+      const bornes = entrees.map(e => e.pos).sort((a, b) => a - b).concat(debutIndex);
+      const corps = [], index = [];
+      let pos = 0;
+      entrees.filter(e => !e.dossier).forEach(e => {
+        const fin = bornes[bornes.indexOf(e.pos) + 1], idx = e.idx.slice();
+        new DataView(idx.buffer).setUint32(42, pos, true);
+        corps.push(o.subarray(e.pos, fin)); index.push(idx); pos += fin - e.pos;
+      });
+      const queue = o.slice(f), q = new DataView(queue.buffer);
+      q.setUint16(8, index.length, true); q.setUint16(10, index.length, true);
+      q.setUint32(12, index.reduce((s, x) => s + x.length, 0), true); q.setUint32(16, pos, true);
+      return new Blob([...corps, ...index, queue], { type: blob.type });
+    } catch (_) { return blob; }
+  }
+  function nettoyerBibliotheque(nom, lib) {
+    if (nom === 'docx' && lib && lib.Packer) {
+      const vers = lib.Packer.toBlob.bind(lib.Packer);
+      try { lib.Packer.toBlob = d => vers(d).then(sansDossiersZip); } catch (_) {}
+    }
+    if (nom === 'pptx' && lib && lib.prototype && lib.prototype.write) {
+      const ecrire = lib.prototype.write;
+      lib.prototype.write = function (o) { return ecrire.call(this, o).then(r => (r instanceof Blob ? sansDossiersZip(r) : r)); };
+    }
+    return lib;
+  }
   const _bibliothequesEnCours = {};
   function chargerBibliotheque(nom) {
     const b = BIBLIOTHEQUES_EXPORT[nom];
@@ -4247,7 +4290,7 @@ html.appli-tel .tb .actu-btn,html.appli-tel .tb .lang-btn,html.appli-tel .tb .as
       // republiee ne s'executent pas ; scripts/verifier-integrite-cdn.js la
       // confronte au fichier reellement servi, en CI.
       if (b.integrity) { el.integrity = b.integrity; el.crossOrigin = 'anonymous'; }
-      el.onload = () => resolve(window[b.global]);
+      el.onload = () => resolve(nettoyerBibliotheque(nom, window[b.global]));
       el.onerror = () => { delete _bibliothequesEnCours[nom]; reject(new Error(nom + ' non chargé — vérifiez la connexion internet')); };
       document.head.appendChild(el);
     });
@@ -8701,6 +8744,10 @@ async function traduireAvantPartage(texte) {
 // celle active (FR ou EN), quelle que soit sa langue d'origine.
 function L(texte) {
   if (!texte) return texte;
+  if (!L.brut && typeof sourcesMasquees === 'function' && typeof _docEnCours !== 'undefined' && _docEnCours > 0 && sourcesMasquees()) {
+    L.brut = true;
+    try { return sansMention(L.apply(this, arguments)); } finally { L.brut = false; }
+  }
   // L(t, true) : texte secondaire (chapô, description), omis d'un document
   // s'il n'a pas pu être traduit.
   const secondaire = arguments[1] === true;
@@ -13399,7 +13446,7 @@ function ficheSynthese(a) {
   const surv = fmtSurvenance(a);
   const cot = cotationActu(a);
   const nSrc = new Set((a.srcs && a.srcs.length ? a.srcs : [a.primary]).filter(Boolean)).size;
-  const voir = sourcesVisibles();
+  const voir = sourcesVisibles() && !(typeof sourcesMasquees === 'function' && sourcesMasquees());
   // Mêmes repères que l'analyse sûreté des rapports et des partages.
   const an = analyseSureteActu(a);
   const impact = an ? an.implique : '', surveiller = an ? an.surveiller : '';
@@ -13461,7 +13508,7 @@ function detailRapportActu(a) {
     ? SentiqResume.resumeSansTitre(resume, [titre, a.title])
     : (resume.toLowerCase() === titre.toLowerCase() ? '' : resume);
   resume = resumeCourt(resume, RESUME_RAPPORT_MAX);
-  const voir = typeof sourcesVisibles === 'function' && sourcesVisibles();
+  const voir = typeof sourcesVisibles === 'function' && sourcesVisibles() && !(typeof sourcesMasquees === 'function' && sourcesMasquees());
   const cot = typeof cotationArticle === 'function' ? cotationActu(a) : null;
   const surv = typeof fmtSurvenance === 'function' ? fmtSurvenance(a) : null;
   const infos = [];
@@ -13488,7 +13535,7 @@ function detailRapportActu(a) {
     // de fois.
     analyse: (typeof analyseSureteActu === 'function' && (a.level === 'crit' || a.level === 'high')) ? analyseSureteActu(a) : null,
     lienArticle: voir ? safeUrl(articleLienDirect(a), srcName(a.primary)) : null,
-    lienVideo: media.video ? safeUrl(lienVideoActu(a)) : null,
+    lienVideo: media.video && !(typeof sourcesMasquees === 'function' && sourcesMasquees()) ? safeUrl(lienVideoActu(a)) : null,
     libelleArticle: en ? 'Read the article' : 'Lire l\'article',
     libelleVideo: en ? 'Watch the video' : 'Voir la vidéo',
   };
@@ -15448,14 +15495,15 @@ function construireContenuPartage(a, format) {
   const niveauLbl = libelleNiveauPartage(a.level);
   const villeTxt = a._ville ? (' — ' + a._ville + (a._villeEstimee ? (LANG === 'en' ? ' (estimated)' : ' (estimé)') : '')) : '';
   const entete = nomMarqueActuelle() + ' — ' + niveauLbl + '\n' + cc.name + villeTxt;
-  const titre = _texteImage(a.title);
-  const corpsComplet = texteCompletActuSync(a, titre);
+  const masque = typeof sourcesMasquees === 'function' && sourcesMasquees();
+  const titre = masque ? sansMention(_texteImage(a.title)) : _texteImage(a.title);
+  const corpsComplet = masque ? sansMention(texteCompletActuSync(a, _texteImage(a.title))) : texteCompletActuSync(a, titre);
   // Analyse sûreté après l'actu (18/12/2026, voir analyseSureteActu) : le
   // message partagé dit aussi ce que ça implique, le niveau de risque et quoi
   // surveiller, comme le rapport.
   const an = (typeof analyseSureteActu === 'function') ? analyseSureteActu(a) : null;
   const blocTexte = titre + (corpsComplet ? '\n\n' + corpsComplet : '') + (an && an.lignes.length ? '\n\n' + an.texte : '');
-  if (format === 'texte_lien') {
+  if (format === 'texte_lien' && !masque) {
     // Requete de secours (URL invalide/absente) : titre source, pas traduit
     // — de meilleurs resultats de recherche dans la langue d'origine.
     const lien = safeUrl(articleLienDirect(a), a.title);
@@ -15532,7 +15580,7 @@ async function _traduireAvantImage(textes, delaiMs) {
 function _texteImage(texte) {
   if (!texte) return '';
   if (texteEtranger(texte) && TR_CACHE[LANG + ':' + texte] === undefined) return texteNonTraduit(texte);
-  return L(texte);
+  return typeof sourcesMasquees === 'function' && sourcesMasquees() ? sansMention(L(texte)) : L(texte);
 }
 // _chargerLogoImage(logo) : l'image du logo de l'organisation (data URL,
 // donc locale et immediate), ou null.
@@ -16346,10 +16394,18 @@ function champsPartage(menu, formats, o) {
     sig = rangee(en ? 'Sign as' : 'Signer en tant que', _boutonChoix('share-id-btn', 'event.stopPropagation()', '', en ? 'No signature' : 'Sans signature', true))
       + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en ? 'Signing with your name is part of the Professional plan.' : 'Signer à ton nom est compris dans le forfait Professionnel.') + '</div>';
   }
-  return rangee(en ? 'Sent by' : 'Envoyé par', exp) + rangee(en ? 'Send as' : 'Envoyer en', fmt) + (o.avant || '') + sig
+  const cache = sourcesMasquees();
+  const src = [[false, en ? 'Show' : 'Afficher'], [true, en ? 'Hide' : 'Masquer']]
+    .map(([v, lib]) => _boutonChoix('share-src-btn', 'event.stopPropagation();_choisirSources(this,' + v + ')', '', lib, v === cache)).join('');
+  return rangee(en ? 'Sent by' : 'Envoyé par', exp) + rangee(en ? 'Send as' : 'Envoyer en', fmt) + rangee('Sources', src) + (o.avant || '') + sig
     + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en
       ? 'WhatsApp, Telegram and email send from your own account and cannot attach a file by themselves: “Other apps” can.'
       : 'WhatsApp, Telegram et l’e-mail partent de ton propre compte et ne joignent pas un fichier tout seuls : « Autres applications » le peut.') + '</div>';
+}
+function _choisirSources(btn, masquer) {
+  reglerSourcesMasquees(masquer);
+  btn.parentNode.querySelectorAll('.share-src-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
 }
 function _choisirExpediteur(btn, i) {
   const menu = document.getElementById('shareMenuGlobal');
@@ -16480,6 +16536,11 @@ function envoyerTexteChoisi(canal, format) {
 }
 // Actu : mêmes destinations, chacune par son envoi habituel.
 function envoyerActu(canal, id, format, identite) {
+  // Le lien d'un article nomme son média : sources masquées, on envoie le texte.
+  if (format === 'lien' && sourcesMasquees()) {
+    format = 'texte';
+    _toastRapide(LANG === 'en' ? 'Sources hidden: sent as text, without the link.' : 'Sources masquées : envoi en texte, sans le lien.', 'ti-eye-off');
+  }
   if (format === 'pdf' || format === 'word' || format === 'pptx' || format === 'lien') {
     const a = (typeof ALL !== 'undefined' ? ALL : []).find(x => x.id === id);
     if (!a) return;
@@ -21167,7 +21228,7 @@ function _agendaAPartager() {
 }
 function _optsPartageAgenda() {
   return { lang: LANG, marque: nomMarqueActuelle(), zone: _agendaAffiche.zone, periode: _partageAgendaPeriode,
-    maintenant: Date.now(), sources: sourcesVisibles(), signature: signatureEnvoiActuelle('agenda') };
+    maintenant: Date.now(), sources: sourcesVisibles() && !sourcesMasquees(), signature: signatureEnvoiActuelle('agenda') };
 }
 function _majPerimetrePartageAgenda() {
   const el = document.getElementById('agPartagePerimetre');
@@ -24211,6 +24272,28 @@ function savePending(p){ _ls(()=>localStorage.setItem(PENDING_KEY,JSON.stringify
 function getSession()  { return _MEM_SESSION || {email:null, name:'Visiteur', role:'reader'}; }
 function saveSession(s){ _MEM_SESSION=s; _ls(()=>localStorage.setItem(STORE_KEY,JSON.stringify(s))); }
 function clearSession(){ _MEM_SESSION=null; _ls(()=>localStorage.removeItem(STORE_KEY)); }
+
+// SOURCES AFFICHÉES OU MASQUÉES (YORO, 27/12/2026) : un seul réglage, choisi
+// dans la fenêtre de partage, respecté par tout ce qui se partage ou
+// s'exporte (noms, liens, boutons). L'écran de lecture les nomme toujours.
+function sourcesMasquees() { try { return localStorage.getItem('sentiqs_sources_masquees') === '1'; } catch (_) { return false; } }
+function sourcesDoc() { return sourcesVisibles() && !sourcesMasquees(); }
+function reglerSourcesMasquees(v) {
+  try { localStorage.setItem('sentiqs_sources_masquees', v ? '1' : '0'); } catch (_) {}
+  document.querySelectorAll('#p1SansSource,#noteSansSource').forEach(c => { c.checked = !!v; });
+}
+// Retire le nom du média écrit dans un titre ou un résumé : « AIP/ … »,
+// « … (APS) - », « … - Nom du média ».
+function sansMention(t) {
+  const ag = 'AIP|AIB|AMAP|APS|GNA|NAN|ANP|ABP|ATOP|AGP|AMI|ACI|AIM';
+  let s = String(t == null ? '' : t)
+    .replace(new RegExp('^\\s*(?:[^/:|]{2,30}-)?(?:' + ag + ')\\s*/\\s*'), '')
+    .replace(new RegExp('\\s*\\((?:' + ag + ')\\)\\s*[-–—:]?\\s*', 'g'), ' ')
+    .replace(new RegExp('\\s*[-–—|]\\s*(?:' + ag + ')\\s*$'), '');
+  const m = s.match(/^(.{12,}?)\s+[-–—|]\s+([^-–—|]{2,40})$/);
+  if (m && typeof SRCS !== 'undefined' && SRCS.some(x => String(x.n || '').toLowerCase() === m[2].trim().toLowerCase())) s = m[1];
+  return s.trim();
+}
 
 // sourcesVisibles() : les noms/liens de source ne s'affichent nulle part
 // dans les modules de lecture (Flux, Alertes, Agenda, Synthese, Recherche,
@@ -32105,7 +32188,10 @@ function syntheseRedigee(arts) {
 // Bulletin quotidien et Alertes pays : un seul modèle (js/briefing.js), trois
 // mises en page (PDF, Word, aperçu). Ici on ne fait que rassembler les données
 // déjà lues par la page ; aucun niveau n'est recalculé autrement.
-function briefingModule() { return chargerScriptLocal('js/briefing.js', 'SentiqBriefing'); }
+// Jour exact d'un incident vérifié, ou 0 : une date réduite à l'année ou au
+// mois décrit un contexte, elle ne doit pas compter comme un fait récent.
+function _jourIncident(e) { const d = dateEvenementMs(e && e.date); return d.precision === 'jour' ? d.ms : 0; }
+function briefingModule() { return chargerScriptLocal('js/chiffres-cles.js', 'SentiqChiffres').then(() => chargerScriptLocal('js/briefing.js', 'SentiqBriefing')); }
 function _jourBriefing(ts) {
   try { return new Date(ts).toLocaleDateString(localeRapport(), { day: '2-digit', month: 'short', timeZone: 'UTC' }); } catch (_) { return ''; }
 }
@@ -32128,6 +32214,7 @@ function _mouvementsBriefing(niveaux) {
 async function donneesBriefing(type) {
   const en = LANG === 'en';
   await chargerHistorique();
+  await chargerIncidentsAuto();
   const lisibles = getExportData().filter(a => actuLisible(a) && a.level !== 'ok' && (typeof concerneAfrique !== 'function' || concerneAfrique(a)));
   const agendaBrut = getExportAgenda().filter(e => e && e.title && _agendaTs(e) >= Date.now() - 86400000);
   await preTraduireRapport([...lisibles.flatMap(a => [a.title, a.analysis]), ...agendaBrut.map(e => e.title),
@@ -32151,7 +32238,6 @@ async function donneesBriefing(type) {
     return p;
   }).filter(p => NIV[p.niveau]);
   const nomRegion = cy => { const r = cy && REGIONS_TABLEAU.find(x => x.pays.indexOf(cy) >= 0); return r ? (en ? r.en : r.fr) : ''; };
-  const sources = sourcesVisibles();
   const faits = lisibles.map(a => {
     const cy = (a.cy && PAYS_INFO[a.cy]) ? a.cy : '';
     const famille = _familleSynthese(a);
@@ -32167,8 +32253,8 @@ async function donneesBriefing(type) {
       niveau: a.level, famille, incident: !!incident, ts: a.pubDate || 0, date: a.pubDate ? _jourBriefing(a.pubDate) : '',
       titre: String(L(a.title) || '').trim(), resume: String(resumeCourtActu(a, 220) || '').trim(),
       implique: _implicationFamille(famille) || (an && an.implique) || '',
-      media: sources ? String((a.crosses && a.crosses[0]) || '') : '',
-      sources: sources ? sourcesBriefing(a) : [],
+      media: String((a.crosses && a.crosses[0]) || ''),
+      sources: sourcesBriefing(a),
     };
   });
   const agenda = agendaBrut.filter(e => actuLisible({ title: e.title })).map(e => {
@@ -32181,7 +32267,7 @@ async function donneesBriefing(type) {
   });
   const maintenant = new Date();
   return {
-    lang: LANG, type,
+    lang: LANG, type, sansSources: !sourcesDoc(),
     titre: RAPPORT_TITRES[type] || RAPPORT_TITRES.synthese,
     perimetre: libellePerimetreRapport(),
     periode: (en ? 'Items from the last ' : 'Faits des dernières ') + libelleFenetre(),
@@ -32189,6 +32275,9 @@ async function donneesBriefing(type) {
     emetteur: emetteurRapport(type), mention: mentionDiffusionActuelle(),
     signature: (typeof _partageSignature === 'string' && _partageSignature) || '',
     faits, pays: niveaux, mouvements: _mouvementsBriefing(niveaux), agenda, maintenant: Date.now(),
+    incidents: ALERTE_EVENTS.filter(e => cys.indexOf(e.cy) >= 0 && _jourIncident(e) >= Date.now() - FENETRE_ACTUALITE_MS).length,
+    verifies30: type !== 'alertes' ? [] : ALERTE_EVENTS.filter(e => cys.indexOf(e.cy) >= 0 && _jourIncident(e) >= Date.now() - 30 * 86400000)
+      .map(e => ({ cy: e.cy, pays: paysR(e.cy).name || e.cy, ts: _jourIncident(e), titre: String(L(e.title) || '').trim() })).filter(e => e.titre),
     consignes: type === 'alertes' ? Object.fromEntries(['rouge', 'marron', 'orange'].map(k => [k, Object.fromEntries(Object.entries(MESURES[k]).map(([x, l]) => [x, l.map(t => L(t))]))])) : null,
     // Ce que nous ne savons pas (pays muets ou à source unique).
     limites: (function () { const am = angleMortPerimetre(cys); return am.vide ? [] : texteAngleMort(am).concat(rl('am_note')); })(),
@@ -32656,6 +32745,11 @@ function p1MajMode() {
   const per = _p1v('p1Periode') || 'mois';
   document.querySelectorAll('#rpP1 [data-p1-per]').forEach((el) => { el.hidden = !el.getAttribute('data-p1-per').split(' ').includes(per); });
   document.querySelectorAll('#rpP1 [data-p1-libre]').forEach((el) => { el.hidden = _p1v('p1Identite') !== '__autre'; });
+  // Un bilan de 3 à 12 mois n'existe qu'en PowerPoint et garde tous les faits.
+  const bilan = /^\d+m$/.test(per);
+  document.querySelectorAll('#rpP1 [data-p1-format]').forEach((b) => { b.hidden = bilan && b.getAttribute('data-p1-format') !== 'pptx'; });
+  const max = document.getElementById('p1Max'), champMax = max && max.closest('.p1-champ');
+  if (champMax) champMax.hidden = bilan;
 }
 async function initComposerP1() {
   const hote = document.getElementById('rpP1');
@@ -32682,7 +32776,7 @@ async function initComposerP1() {
   const ua = Per.REGIONS.filter((r) => r.type === 'ua'); const ens = Per.REGIONS.filter((r) => r.type !== 'ua');
   const champ = (id, libelle, html, attrs) => '<label class="p1-champ" for="' + id + '"' + (attrs || '') + '><span>' + libelle + '</span>' + html + '</label>';
   hote.innerHTML = '<div class="p1-tt"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Composer une Présentation 1 sur mesure</div>'
-    + '<div class="p1-aide">Même mise en page que le rapport du mois, sur le périmètre de votre choix : une période (un jour, une semaine, un mois ou une plage libre), un pays ou une zone d\'un pays, une région d\'Afrique, des rubriques, une cotation. Les faits viennent de la collecte, rien n\'est produit sans votre demande.</div>'
+    + '<div class="p1-aide">Même mise en page que le rapport du mois, sur le périmètre de votre choix : une période (un jour, une semaine, un mois ou une plage libre ; ou un bilan de 3, 6, 9 ou 12 mois, en PowerPoint), un pays ou une zone d\'un pays, une région d\'Afrique, des rubriques, une cotation. Les faits viennent de la collecte, rien n\'est produit sans votre demande.</div>'
     + '<div class="p1-grille">'
     + champ('p1Periode', 'Période', '<select id="p1Periode">' + opt('mois', 'Un mois', true) + opt('semaine', '7 derniers jours') + opt('quinzaine', '14 derniers jours') + opt('3m', 'Bilan 3 mois') + opt('6m', 'Bilan 6 mois') + opt('9m', 'Bilan 9 mois') + opt('12m', 'Bilan 12 mois') + opt('jour', 'Un jour') + opt('plage', 'Plage libre (du … au …)') + '</select>')
     + champ('p1Mois', 'Mois', '<select id="p1Mois">' + mois.map((m, i) => opt(m, nomMois(m), !i)).join('') + '</select>', ' data-p1-per="mois"')
@@ -32708,7 +32802,7 @@ async function initComposerP1() {
     // Case « Photos des sources » retirée le 18/12/2026 (règle presse).
     // Option « sans source » (YORO, 19/12/2026) : ni nom de média, ni extrait
     // cité, ni lien ; l'actu est présentée puis analysée.
-    + champ('p1SansSource', 'Sources', '<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="p1SansSource"> Ne pas nommer les sources</label>')
+    + champ('p1SansSource', 'Sources', '<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="p1SansSource"' + (sourcesMasquees() ? ' checked' : '') + ' onchange="reglerSourcesMasquees(this.checked)"> Masquer les sources</label>')
     + '</div>'
     + '<div id="p1Etat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
     + '<div class="p1-actions">'
@@ -32745,6 +32839,7 @@ async function genererBilan(btn) {
     const duree = parseInt(_p1v('p1Periode'), 10);
     p1Etat('Préparation du bilan ' + duree + ' mois…');
     await Promise.all([chargerHistorique(), chargerIncidentsAuto()]);
+    await chargerScriptLocal('js/chiffres-cles.js', 'SentiqChiffres');
     const B = await chargerScriptLocal('js/bilan-periodique.js', 'SentiqBilan');
     const d = await donneesBilan(duree);
     if (!d.pays.some(p => p.faits.length) && !d.incidents.length) throw new Error('aucun fait collecté sur ce périmètre');
@@ -32758,6 +32853,7 @@ async function genererBilan(btn) {
   } finally { if (btn) btn.disabled = false; }
 }
 async function donneesBilan(duree) {
+  await chargerIncidentsAuto();
   const { P, jour, c } = await p1Perimetre();
   const debutJ = debutBilan(jour, duree);
   const fin = Date.parse(jour + 'T23:59:59Z'), debutDemande = Date.parse(debutJ + 'T00:00:00Z');
@@ -32772,14 +32868,14 @@ async function donneesBilan(duree) {
         const titre = String(f.titreFr || f.titre || '');
         const famille = (typeof SentiqReperes !== 'undefined') ? SentiqReperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreFr, cat: f.cat }).cle : '';
         const an = (typeof analyseSureteActu === 'function') ? analyseSureteActu({ title: titre, cat: f.cat, level: f.niveau, cy: p.cy }) : null;
-        return { titre, ts: f.publieMs, ville: f.ville || '', niveau: f.niveau, cat: f.cat, famille,
-          media: sourcesVisibles() ? (f.source || (f.sources || [])[0] || '') : '', sources: (f.sources || []).length || 1,
+        return { titre, resume: f.resumeFr || f.resume || '', ts: f.publieMs, ville: f.ville || '', niveau: f.niveau, cat: f.cat, famille,
+          media: sourcesDoc() ? (f.source || (f.sources || [])[0] || '') : '', medias: (f.sources || []).length ? f.sources : [f.source].filter(Boolean), sources: (f.sources || []).length || 1,
           implique: _implicationFamille(famille) || (an && an.implique) || '', surveiller: (an && an.surveiller) || '' };
       }).filter(f => f.ts >= debutDemande && f.ts <= fin) };
   });
   const cys = new Set(pays.map(p => p.cy));
   const nomDe = Object.fromEntries(pays.map(p => [p.cy, p.nom]));
-  const incidents = ALERTE_EVENTS.filter(e => cys.has(e.cy)).map(e => ({ cy: e.cy, pays: nomDe[e.cy], ts: dateEvenementMs(e.date).ms, titre: String(L(e.title) || ''), niveau: e.level || '' }))
+  const incidents = ALERTE_EVENTS.filter(e => cys.has(e.cy)).map(e => ({ cy: e.cy, pays: nomDe[e.cy], ts: _jourIncident(e), titre: String(L(e.title) || ''), niveau: e.level || '' }))
     .filter(e => e.ts && e.ts >= debutDemande && e.ts <= fin);
   const agenda = getExportAgenda().filter(e => e && e.title && actuLisible({ title: e.title })).map(e => {
     const cy = resolveAgendaCy(e.cy) || (PAYS_INFO[e.cy] ? e.cy : null);
@@ -32790,6 +32886,20 @@ async function donneesBilan(duree) {
   const mesures = MESURES[pire] ? Object.fromEntries(Object.entries(MESURES[pire]).map(([k, l]) => [k, l.map(t => L(t))])) : {};
   const libelle = region ? (P.libelle || 'Région') : (PAYS_INFO[c.cy] || {}).name || c.cy;
   return { duree, fin, debutDemande, mode: region ? 'region' : 'pays', libelle, emetteur: p1Emetteur().identite, pays, incidents, agenda, mesures, niveauRecommande: pire };
+}
+// Sources masquées : les titres et résumés du mensuel ne nomment plus le média.
+function p1SansNoms(P) {
+  let copie; try { copie = structuredClone(P); } catch (_) { copie = P; }
+  const vus = new Set();
+  (function nettoyer(o) {
+    if (!o || typeof o !== 'object' || ArrayBuffer.isView(o) || vus.has(o)) return;
+    vus.add(o);
+    Object.keys(o).forEach(k => {
+      if (typeof o[k] === 'string' && /^(titre|titreFr|resume|resumeFr|title)$/.test(k)) o[k] = sansMention(o[k]);
+      else nettoyer(o[k]);
+    });
+  })(copie);
+  return copie;
 }
 async function genererPresentation1(format, btn) {
   if (refuserSurMesure()) return;
@@ -32812,8 +32922,8 @@ async function genererPresentation1(format, btn) {
     p1Etat('Préparation du document…');
     await p1Ressources(S);
     const photos = await p1Photos(S, P);
-    const sansSourceP1 = !!(document.getElementById('p1SansSource') || {}).checked;
-    const donnees = { jour, emetteur: p1Emetteur(), perimetre: P, sansSource: sansSourceP1 };
+    const sansSourceP1 = sourcesMasquees();
+    const donnees = { jour, emetteur: p1Emetteur(), perimetre: sansSourceP1 ? p1SansNoms(P) : P, sansSource: sansSourceP1 };
     if (S.redaction && typeof S.redaction.reglerRendu === 'function') S.redaction.reglerRendu({ sansSource: sansSourceP1 });
     if (format === 'pptx') {
       const PptxGenJS = await chargerBibliotheque('pptx');
@@ -32863,12 +32973,14 @@ function htmlImpressionP1(S, donnees) {
   const page = (titre, corps, cls) => '<section class="page ' + (cls || '') + '">' + (titre ? '<header>' + titre + '</header>' : '') + '<div class="corps">' + corps + '</div><footer><span>' + e(R.piedTexte(em)) + '</span><span class="num">' + (++n) + '</span></footer></section>';
   const titrePage = (num, t) => '<span class="num-r">' + e(num) + '</span> ' + e(t);
   const pages = [];
+  const appui = R.appuiRapport(P, donnees.sansSource);
   pages.push(page('', '<p class="emet">' + e(em.identite) + '</p><h1>' + e(R.TITRE_COUVERTURE.join(' ')) + '</h1>' + (P.libelle ? '<p class="lib">' + e(P.libelle) + '</p>' : '') + '<p class="date">' + e(R.dateLongue(donnees.jour)) + '<br>' + e(R.libellePeriode(donnees.jour, P.debut)) + '</p>', 'couv'));
   const syn = R.syntheseRapport(P);
   if (syn.chiffres[0].n) {
     const barres = (titre, lignes) => { const max = Math.max(1, ...lignes.map((l) => l.nombre)); return '<h4>' + e(titre) + '</h4>' + lignes.map((l) => '<div class="sbar"><span>' + e(l.nom) + '</span><i style="width:' + Math.round(150 * l.nombre / max) + 'px"></i><b>' + l.nombre + '</b></div>').join(''); };
     pages.push(page(titrePage('★', "- L'ESSENTIEL EN UNE PAGE"), '<div class="skpis">' + syn.chiffres.map((c) => '<div><strong>' + c.n + '</strong>' + e(c.nom) + '</div>').join('') + '</div><div class="scols"><div>' + barres('Par rubrique', syn.rubriques) + (syn.lieux.length ? barres(syn.titreLieux, syn.lieux) : '') + '</div><div><h4>À retenir</h4>' + syn.retenir.map((r) => '<p class="sret' + (r.grave ? ' grave' : '') + '"><small>' + e([r.date, r.lieu].filter(Boolean).join(' · ')) + '</small><br><b>' + e(r.titre) + '</b></p>').join('') + '</div></div>'));
   }
+
   const cadres = R.cadresSommaire(P);
   // 19/12/2026 (YORO : fond blanc, pages réduites au plus juste) : plus de
   // pages intercalaires grises ni de page MERCI ; la note de rédaction et les
@@ -32876,6 +32988,11 @@ function htmlImpressionP1(S, donnees) {
   const noteSom = [(typeof Red.noteRedaction === "function") ? Red.noteRedaction() : Red.NOTE_REDACTION,
     P.groupe && P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null].filter(Boolean).join(' ');
   pages.push(page(titrePage('0', '- TABLE DES MATIÈRES'), '<div class="cadres">' + cadres.map((c) => '<div class="cadre"><h4>' + e(c.titre) + '</h4><ul>' + c.lignes.map((l) => (l.titre ? '<li class="t">' : l.puce ? '<li class="p">' : '<li>') + e(l.t) + '</li>').join('') + '</ul></div>').join('') + '</div>' + (noteSom ? '<p class="note">' + e(noteSom) + '</p>' : '')));
+  if (appui) {
+    pages.push(page(titrePage('★', '- CHIFFRES CLÉS, MOTS CLÉS ET ANALYSE'), '<div class="appui2"><div><table class="appui">' + appui.chiffres.map((k) => '<tr><td><b>' + e(k.nom) + '</b><small>' + e(k.base) + '</small></td><td><b>' + e(k.valeur) + '</b></td></tr>').join('') + '</table>'
+      + appui.lignesMots.map((x) => '<p>' + e(x) + '</p>').join('') + '<p class="leg"><i>' + e(appui.methode) + '</i></p></div><div>'
+      + appui.points.map((pt) => '<h4>' + e(pt.titre) + '</h4><p>' + e(pt.texte) + '</p>' + (pt.preuves.length ? '<ul>' + pt.preuves.map((x) => '<li>' + e(x.titre) + ' <small>(' + e([x.date, x.pays, x.source].filter(Boolean).join(' · ')) + ')</small></li>').join('') + '</ul>' : '')).join('') + '</div></div>'));
+  }
   const plan = R.planPerimetre(P);
   if (P.principal) {
     const d = P.principal.d;
@@ -32898,7 +33015,7 @@ function htmlImpressionP1(S, donnees) {
     + 'footer{position:absolute;left:.55in;right:.55in;bottom:.22in;display:flex;justify-content:center;font-size:var(--fs-sm);border-top:1px solid #0F4F2A;padding-top:4px}footer .num{position:absolute;right:0}'
     + '.couv .corps{padding-top:1.1in}.couv h1{font-size:44px;color:#1F6B5E;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid #1F6B5E}.couv .emet{font-size:var(--fs-xl);font-weight:700;color:#6B7280;margin:0 0 6px}.couv .lib{font-size:var(--fs-xl);font-weight:700;margin:0 0 6px}.couv .date{font-size:var(--fs-lg);color:#6B7280}'
     + '.note{font-style:italic;color:#6B7280;font-size:var(--fs-sm);margin:10px 0 0}'
-    + '.skpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skpis div{background:#F3F7F6;border-left:5px solid #1F6B5E;padding:8px 12px}.skpis strong{display:block;font-size:30pt;color:#1F6B5E}.scols{display:grid;grid-template-columns:2fr 3fr;gap:24px}.scols h4{color:#1F6B5E;margin:12px 0 4px}.sbar{display:flex;align-items:center;gap:6px;margin:3px 0}.sbar span{width:110px}.sbar i{height:11px;background:#1F6B5E;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sret{border-left:5px solid #D97706;padding-left:8px;margin:7px 0}.sret.grave{border-color:#B91C1C}'
+    + '.appui2{display:grid;grid-template-columns:2fr 3fr;gap:18px;font-size:8.5pt;line-height:1.25}.appui2 h4{margin:6px 0 2px;font-size:10pt}.appui2 p{margin:2px 0}.appui2 ul{margin:2px 0;padding-left:14px}.appui{width:100%;border-collapse:collapse;font-size:9pt}.appui small{display:block;color:#6B7280;font-size:7pt}.appui td{border-bottom:1px solid #D9D9D9;padding:2px 8px 2px 0}.leg small{color:#6B7280}.skpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skpis div{background:#F3F7F6;border-left:5px solid #1F6B5E;padding:8px 12px}.skpis strong{display:block;font-size:30pt;color:#1F6B5E}.scols{display:grid;grid-template-columns:2fr 3fr;gap:24px}.scols h4{color:#1F6B5E;margin:12px 0 4px}.sbar{display:flex;align-items:center;gap:6px;margin:3px 0}.sbar span{width:110px}.sbar i{height:11px;background:#1F6B5E;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sret{border-left:5px solid #D97706;padding-left:8px;margin:7px 0}.sret.grave{border-color:#B91C1C}'
     + '.cadres{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cadre{border:1px solid #1F2937;padding:8px 14px;height:4.5in;overflow:hidden}.cadre h4{color:#0F4F2A;text-align:center;margin:4px 0 8px}.cadre ul{list-style:none;padding:0;margin:0;font-size:var(--fs-sm)}.cadre li.t{color:#0F4F2A;font-weight:700;margin-top:6px}.cadre li.p::before{content:"❑ "}'
     + '.fiche{font-size:var(--fs-md);line-height:1.35;overflow:hidden}.fiche h3{color:#0F4F2A;margin:0 0 6px;font-size:var(--fs-lg)}.fiche h2.fait{color:#0F4F2A;font-size:var(--fs-xl);margin:0 0 8px}.fiche p{margin:0 0 6px}.leg{color:#6B7280}.src{font-size:var(--fs-base)}'
     + 'figure{float:right;width:3.6in;margin:0 0 8px 16px}figure img{width:100%;max-height:3.4in;object-fit:contain}figcaption{text-align:right;font-size:var(--fs-micro);color:#6B7280}hr{border:0;border-top:1px solid #D1D5DB;margin:10px 0;clear:both}a{color:#0F4F2A}'
@@ -32916,7 +33033,7 @@ function htmlImpressionP1(S, donnees) {
 // ════════════════════════════════════════════════════════════════════
 const NOTE_SUJETS = ['élection, présidentielle, scrutin', 'succession, transition, président', 'attaque, jihadiste, terroriste, embuscade', 'enlèvement, otage', 'grève, manifestation, émeute', 'coup d\'État, junte, mutinerie', 'frontière, réfugiés, déplacés', 'inondation, épidémie, choléra', 'braquage, coupeurs de route'];
 const NOTE_FAMILLES = [['', 'Tous'], ['attaque', 'Attaques armées et terrorisme'], ['enlevement', 'Enlèvements'], ['coup', 'Instabilité institutionnelle'], ['manifestation', 'Manifestations et grèves'], ['politique', 'Climat politique'], ['criminalite', 'Criminalité'], ['homicide', 'Violences criminelles'], ['naturel', 'Risques naturels et sanitaires'], ['frontiere', 'Frontières et déplacés'], ['accident', 'Accidents et incendies']];
-function noteModule() { return chargerScriptLocal('js/note-risques.js', 'SentiqNoteRisques'); }
+function noteModule() { return chargerScriptLocal('js/chiffres-cles.js', 'SentiqChiffres').then(() => chargerScriptLocal('js/note-risques.js', 'SentiqNoteRisques')); }
 const _nv = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
 function noteEtat(t, erreur) {
   const el = document.getElementById('noteEtat');
@@ -33095,8 +33212,8 @@ async function noteConstruire() {
   }).filter((p) => c.mode === 'pays' || p.niveau !== 'vert' || garde.some((f) => f.cy === p.cy));
   const note = NR.construire(garde, {
     pays: c.mode === 'afrique' ? [] : pays, sujet: c.sujet, debutMs: c.debutMs, finMs: c.finMs, signe: c.signe, mention: mentionDiffusionActuelle(),
-    agenda: noteAgenda(c), sourcesVisibles: sourcesVisibles(), libellePerimetre: c.libelle, maxFaits: c.maxFaits,
-    sansSource: !!(document.getElementById('noteSansSource') || {}).checked,
+    agenda: noteAgenda(c), sourcesVisibles: sourcesDoc(), libellePerimetre: c.libelle, maxFaits: c.maxFaits,
+    sansSource: sourcesMasquees(),
   });
   return { NR, note, c, nonTraduits };
 }
@@ -33158,7 +33275,7 @@ async function initComposerNote() {
     + champ('noteIdentite', 'Identité d\'envoi', '<select id="noteIdentite">' + opt('', 'Aucune (pas de nom)', true) + '</select>'
       + '<small style="color:var(--lg)">Choisissez une identité enregistrée ou « Autre nom » pour en saisir une.</small>')
     + champ('noteIdentiteLibre', 'Nom à afficher', '<input type="text" id="noteIdentiteLibre" maxlength="80" placeholder="ex. : Direction sûreté" autocomplete="off" style="min-height:28px;padding:3px 7px">', ' data-note-libre hidden')
-    + champ('noteSansSource', 'Sources', '<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="noteSansSource"> Ne pas nommer les sources</label>')
+    + champ('noteSansSource', 'Sources', '<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="noteSansSource"' + (sourcesMasquees() ? ' checked' : '') + ' onchange="reglerSourcesMasquees(this.checked)"> Masquer les sources</label>')
     + '</div>'
     + '<div id="noteEtat" class="p1-etat" role="status" aria-live="polite">Calcul…</div>'
     + '<div class="p1-actions">'
@@ -33527,7 +33644,7 @@ async function exportExcel(type){
       await preTraduireRapport(arts.flatMap(a=>[a.title,a.analysis]));
       // Colonnes Source/Lien reservees aux administrateurs (voir sourcesVisibles)
       const header=['Niveau','Pays','Ville','Portée','Titre','Analyse opérationnelle','Catégorie','Fiabilité (%)']
-        .concat(sourcesVisibles() ? ['Source','Lien'] : [])
+        .concat(sourcesDoc() ? ['Source','Lien'] : [])
         .concat(['Publié il y a']);
       const rows=arts.map(a=>{
         const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
@@ -33536,13 +33653,13 @@ async function exportExcel(type){
           lvlFr(a.level), a.cy === 'INT' ? paysActu(a).name : (a.cy||''), villeTxt, a.sc||'',
           L(a.title), L(a.analysis, true)||'',
           catFr(a.cat), a.score||'',
-        ].concat(sourcesVisibles() ? [srcName(a.primary), articleLienDirect(a)] : [])
+        ].concat(sourcesDoc() ? [srcName(a.primary), articleLienDirect(a)] : [])
          .concat([a.time||'']);
       });
       const ws=XLSX.utils.aoa_to_sheet([header,...rows]);
       // Largeurs colonnes
       ws['!cols']=[{wch:12},{wch:7},{wch:16},{wch:10},{wch:45},{wch:70},{wch:13},{wch:10}]
-        .concat(sourcesVisibles() ? [{wch:18},{wch:40}] : [])
+        .concat(sourcesDoc() ? [{wch:18},{wch:40}] : [])
         .concat([{wch:10}]);
       // Style en-tête
       const rng=XLSX.utils.decode_range(ws['!ref']);
@@ -33565,7 +33682,7 @@ async function exportExcel(type){
     }
 
     // Matrice des sources reservee aux administrateurs (voir sourcesVisibles)
-    if((type==='sources'||type==='rapport_complet') && sourcesVisibles()){
+    if((type==='sources'||type==='rapport_complet') && sourcesDoc()){
       const header3=['Source','Pays','Portée','Catégorie','Fiabilité','Flux RSS'];
       const rows3=getExportSources().map(s=>[s.n, s.cy, s.sc, catFr(s.cat), s.score+'%', s.rss]);
       const ws3=XLSX.utils.aoa_to_sheet([header3,...rows3]);
@@ -33588,6 +33705,16 @@ async function exportExcel(type){
       ['Contact',CONTACT_LIEN],
     ]);
     XLSX.utils.book_append_sheet(wb, wsMeta, 'Métadonnées');
+    // Chiffres et mots clés des actus exportées (chiffres-cles.js).
+    try {
+      const Ch = await chargerScriptLocal('js/chiffres-cles.js', 'SentiqChiffres');
+      const A = Ch.analyser(getExportData().filter(a => a.level !== 'ok').map(a => ({ titre: String(L(a.title) || ''), resume: a.analysis || '', ts: a.pubDate || 0,
+        pays: (PAYS_INFO[a.cy] || {}).name || '', niveau: a.level, sources: (a.srcs || []).length || 1, media: sourcesDoc() ? srcName(a.primary) : '' })), { lang: LANG, sources: sourcesDoc() });
+      const wsA = XLSX.utils.aoa_to_sheet([[LANG === 'en' ? 'Key figures' : 'Chiffres clés'], ...A.chiffres.map(k => [k.nom, k.valeur, k.base]), [''],
+        [LANG === 'en' ? 'Keywords' : 'Mots clés'], ...A.lignesMots.map(t => [t]), [''], [A.methode]]);
+      wsA['!cols'] = [{ wch: 34 }, { wch: 22 }, { wch: 80 }];
+      XLSX.utils.book_append_sheet(wb, wsA, LANG === 'en' ? 'Key figures' : 'Chiffres clés');
+    } catch (e) { console.warn('[export Excel] chiffres clés indisponibles', e); }
 
     const fname=nomFichierPartage(type,'xlsx');
     // XLSX.write (plutot que XLSX.writeFile, qui declenche le telechargement
@@ -33614,13 +33741,13 @@ async function exportCSV(type){
     // Colonnes Source/Lien reservees aux administrateurs (voir sourcesVisibles)
     const lines=[
       ['Niveau','Pays','Ville','Portée','Titre','Analyse','Catégorie','Fiabilité']
-        .concat(sourcesVisibles() ? ['Source','Lien'] : []).concat(['Age']).map(esc).join(','),
+        .concat(sourcesDoc() ? ['Source','Lien'] : []).concat(['Age']).map(esc).join(','),
       ...arts.map(a=>{
         const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
         const villeTxt=geo.ville?(geo.ville+(geo.estime?' (estimé)':'')):'';
         return [
           lvlFr(a.level),a.cy === 'INT' ? paysActu(a).name : a.cy,villeTxt,a.sc,L(a.title),L(a.analysis, true)||'',catFr(a.cat),a.score
-        ].concat(sourcesVisibles() ? [srcName(a.primary),articleLienDirect(a)] : [])
+        ].concat(sourcesDoc() ? [srcName(a.primary),articleLienDirect(a)] : [])
          .concat([a.time]).map(esc).join(',');
       })
     ];
@@ -34106,7 +34233,7 @@ function _pdfBuilder(doc, fontReg, fontBold, fontSerif, rgb) {
       // Ligne trop longue (ville + niveau + heure a cote d'une image) : l'heure
       // part, elle reste dite par « Publié le » dans le detail.
       if (fontBold.widthOfTextAtSize(paysTxt, 9) + (niveauTxt ? fontBold.widthOfTextAtSize(niveauTxt, 8) : 0) + fontBold.widthOfTextAtSize(quandTxt, 8) > textW) quandTxt = '';
-      const voirSrcPdf = sourcesVisibles() && typeof articleLienDirect==='function' && typeof safeUrl==='function' && typeof srcName==='function';
+      const voirSrcPdf = sourcesDoc() && typeof articleLienDirect==='function' && typeof safeUrl==='function' && typeof srcName==='function';
       const words = _pdfSafe(a.title).replace(/\s+/g,' ').trim().split(' ');
       const lines = []; let cur = '', max = textW - pillW - 8;
       for (const w of words) {
@@ -34407,7 +34534,7 @@ function _apSocialSection(arts) {
   let html = '<h2 style="font-family:Arial,sans-serif;font-weight:700;font-size:16px;color:#4B5563;border-bottom:2px solid #4B5563;padding-bottom:6px;margin:26px 0 14px;">E. Réseaux sociaux — Buzz, tendance, risque</h2>';
   html += bandeau('BUZZ — VOLUME & ACTIVITÉ', '#0066FF');
   html += '<div style="font-size:12.5px;color:#3A4658;line-height:1.55;margin-bottom:6px;">'+socialArts.length+' publications — '+pos+' positives, '+neg+' négatives, '+(socialArts.length-pos-neg)+' neutres.</div>';
-  if (sourcesVisibles() && chaines.length) html += '<div style="font-family:Arial,sans-serif;font-size:11px;color:#6B7280;">Chaînes actives : '+_apEsc(chaines.map(c=>c.nom+' ('+c.n+')').join(' · '))+'</div>';
+  if (sourcesDoc() && chaines.length) html += '<div style="font-family:Arial,sans-serif;font-size:11px;color:#6B7280;">Chaînes actives : '+_apEsc(chaines.map(c=>c.nom+' ('+c.n+')').join(' · '))+'</div>';
   html += bandeau('TENDANCE — THÈMES ÉMERGENTS', '#0086A0');
   html += '<div style="font-size:12.5px;color:#3A4658;line-height:1.55;">'+(termes.length ? _apEsc(termes.map(t=>t.terme).join(', ')) : 'Pas assez de volume pour dégager une tendance.')+'</div>';
   html += bandeau('RISQUE — ALERTES & MENACES', '#8B1A1A');
