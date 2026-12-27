@@ -298,6 +298,8 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
     if (!faits.length) continue;
     const stats = {};
     const lieux = new Map();
+    let courants = 0, precedents = 0;
+    const volume = (de, a) => (faitsParPays[cy] || []).filter((f) => maintenant - f.publieMs > de * 86400000 && maintenant - f.publieMs <= a * 86400000).length;
     const liste = grouper(faits).map((g) => {
       const lu = g.find((f) => titreFrDe(f)) || g[0];
       const titreLu = titreFrDe(lu) || lu.titre;
@@ -308,6 +310,9 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
       const noms = [...new Set(l.map((x) => x.nom))];
       const recent = maintenant - ms <= 30 * 86400000;
       stats[type] = stats[type] || [0, 0];
+      const age = maintenant - ms;
+      if (age > 30 * 86400000 && age <= 60 * 86400000) precedents++;
+      else if (age <= 30 * 86400000) courants++;
       if (recent) stats[type][0]++;
       stats[type][1]++;
       for (const nom of noms) {
@@ -319,6 +324,8 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
     });
     out[cy] = {
       stats,
+      // [évènements 30 j, 30 j précédents, articles collectés 30 j, précédents]
+      tendance: [courants, precedents, volume(0, 30), volume(30, 60)],
       lieux: [...lieux.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
       derniers: liste.sort((a, b) => b.ms - a.ms || a.titre.localeCompare(b.titre)).slice(0, DERNIERS_MAX).map(({ ms, ...e }) => e),
     };

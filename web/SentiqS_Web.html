@@ -29123,6 +29123,41 @@ function statsUcdp(cy) {
     + source;
 }
 
+// Tendances : mêmes mois d'une année sur l'autre (UCDP), trois mois contre les
+// trois précédents, et la presse suivie quand les deux périodes sont
+// comparables. Sous 5 événements de référence, aucun pourcentage.
+function tendancesSurete(cy, d) {
+  const lignes = [];
+  const p = UCDP && UCDP.pays[cy];
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  if (p && p.mois && UCDP.jusqua) {
+    const y = Number(UCDP.jusqua.slice(0, 4)), m = Number(UCDP.jusqua.slice(5, 7));
+    const somme = (debut, n) => { const t = [0, 0]; for (let i = 0; i < n; i++) { const x = debut + i; const k = Math.floor(x / 12) + '-' + String(x % 12 + 1).padStart(2, '0'); const v = p.mois[k]; if (v) { t[0] += v[0]; t[1] += v[1]; } } return t; };
+    const annee = somme(y * 12, m), avant = somme((y - 1) * 12, m);
+    const periode = 'janvier à ' + MOIS[m - 1] + ' ' + y + ' / ' + (y - 1);
+    lignes.push(['Événements mortels, ' + periode, annee[0], avant[0]], ['Morts, ' + periode, annee[1], avant[1]]);
+    const fin = y * 12 + m - 1, t3 = somme(fin - 2, 3), p3 = somme(fin - 5, 3);
+    lignes.push(['Événements mortels, 3 derniers mois / 3 précédents', t3[0], p3[0]]);
+  }
+  const t = d.tendance;
+  if (t && t[3] >= t[2] * 0.7) lignes.push(['Évènements relevés, 30 jours / 30 précédents', t[0], t[1]]);
+  else if (t) lignes.push(['Évènements relevés, 30 jours / 30 précédents', t[0], null]);
+  if (!lignes.length) return '';
+  const td = 'padding:3px 6px 3px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);';
+  const corps = lignes.map(([nom, cur, ref]) => {
+    let texte = 'Non comparable', couleur = 'var(--lg)';
+    if (ref !== null && ref >= 5) {
+      const pc = Math.round(100 * (cur - ref) / ref);
+      texte = (pc >= 10 ? 'Dégradation +' : pc <= -10 ? 'Amélioration ' : 'Stable ' + (pc > 0 ? '+' : '')) + pc + ' %';
+      couleur = pc >= 10 ? 'var(--r)' : pc <= -10 ? 'var(--g)' : 'var(--t)';
+    } else if (ref !== null) texte = 'Effectif trop faible';
+    return '<tr><td style="' + td + '">' + nom + '</td><td style="' + td + 'white-space:nowrap;">' + cur + ' / ' + (ref === null ? '—' : ref) + '</td><td style="' + td + 'color:' + couleur + ';font-weight:700;">' + texte + '</td></tr>';
+  }).join('');
+  return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 4px;">Tendances</div>'
+    + '<table style="width:100%;border-collapse:collapse;color:var(--t);">' + corps + '</table>'
+    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Données UCDP de l’année en cours provisoires. Seuil : variation d’au moins 10 %.</div>';
+}
+
 function carteSurete(cy, ou) {
   if (!ou) return;
   if (UCDP === null && !ou.dataset.ucdp) { ou.dataset.ucdp = '1'; ou.textContent = 'Chargement de la carte…'; chargerUcdp().then(() => carteSurete(cy, ou)); return; }
@@ -29138,17 +29173,23 @@ function carteSurete(cy, ou) {
     return;
   }
   const titre = t => '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 4px;">' + t + '</div>';
-  let svg = '';
+  const an = (UCDP && UCDP.enCours) || String(new Date().getFullYear());
+  const hist = (UCDP && UCDP.pays[cy]) || {};
+  let cartes = '';
   if (fond) {
+    const gris = (points, couleur) => (points || []).map(pt => { const x = Math.round((pt[0] - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - pt[1]) * fond.ech); return '<circle cx="' + x + '" cy="' + y + '" r="' + Math.min(34, Math.round(5 + 2 * Math.sqrt(pt[2]))) + '" fill="' + couleur + '" fill-opacity=".4"/>'; }).join('');
+    const dessin = (dedans, nom) => '<svg viewBox="-30 -30 ' + (fond.w + 60) + ' ' + (fond.h + 60) + '" role="img" aria-label="' + nom + '" style="width:100%;max-height:420px;display:block;">'
+      + fond.regions.map(r => '<path d="' + r.d + '" fill="var(--sf)" stroke="var(--bd)" stroke-width="2"><title>' + escHtml(r.n || '') + '</title></path>').join('') + dedans + '</svg>';
+    const note = t => '<div style="font-size:var(--fs-micro);color:var(--lg);">' + t + '</div>';
     const max = Math.max(1, ...d.lieux.map(l => l[1]));
     const situes = d.lieux.filter(l => fond.lieux[l[0]]);
-    svg = '<svg viewBox="-30 -30 ' + (fond.w + 60) + ' ' + (fond.h + 60) + '" role="img" aria-label="Carte des évènements de sûreté" style="width:100%;max-height:420px;display:block;">'
-      + fond.regions.map(r => '<path d="' + r.d + '" fill="var(--sf)" stroke="var(--bd)" stroke-width="2"><title>' + escHtml(r.n || '') + '</title></path>').join('')
-      + (((UCDP && UCDP.pays[cy]) || {}).points || []).map(pt => { const x = Math.round((pt[0] - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - pt[1]) * fond.ech); return '<circle cx="' + x + '" cy="' + y + '" r="' + Math.round(4 + 2 * Math.sqrt(pt[2])) + '" fill="var(--lg)" fill-opacity=".35"/>'; }).join('')
-      + situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? 'var(--r)' : 'var(--a)') + '" fill-opacity=".75" stroke="var(--w)" stroke-width="2"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
-      + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('')
-      + '</svg>'
-      + '<div style="font-size:var(--fs-micro);color:var(--lg);">Rouge : terrorisme. Orange : autres évènements (90 jours). Gris : violence mortelle depuis 2015 (UCDP). Fond Natural Earth, localités GeoNames (CC BY 4.0).</div>';
+    const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? 'var(--r)' : 'var(--a)') + '" fill-opacity=".75" stroke="var(--w)" stroke-width="2"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
+      + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
+    cartes = titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(gris(hist.points, 'var(--lg)'), 'Violence mortelle des années antérieures')
+      + note('Gris : violence mortelle organisée (UCDP).')
+      + titre('Année en cours (' + an + ')') + dessin(gris(hist.pointsAn, 'var(--t)') + recents, 'Évènements de l’année en cours')
+      + note('Rouge : terrorisme. Orange : autres évènements (presse suivie, mise à jour à chaque collecte). Blanc : violence mortelle de l’année (UCDP, mise à jour mensuelle).')
+      + note('Fond Natural Earth, localités GeoNames (CC BY 4.0).');
   }
   const types = Object.entries(d.stats).sort((a, b) => b[1][1] - a[1][1]);
   const stats = types.length
@@ -29161,7 +29202,7 @@ function carteSurete(cy, ou) {
         + '<div style="color:var(--lg);">' + escHtml(e.date) + ' · <span>' + escHtml(e.type) + '</span>' + (e.lieu ? ' · <strong>' + escHtml(e.lieu) + '</strong>' : '') + ' · <span>' + (e.recoupe ? 'Recoupé' : 'Une source') + '</span></div>'
         + escHtml(L(e.titre)) + (sourcesVisibles() ? ' <span style="color:var(--lg);">(' + escHtml(e.src) + ')</span>' : '') + '</div>').join('')
     : '';
-  ou.innerHTML = svg + statsUcdp(cy) + stats + derniers + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
+  ou.innerHTML = cartes + tendancesSurete(cy, d) + statsUcdp(cy) + stats + derniers + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
 }
 
 function calcAlertScoreBrut(cy, exclus) {

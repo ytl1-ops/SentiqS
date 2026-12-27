@@ -43,16 +43,17 @@ function lireCsv(texte, ligne) {
   if (champ || champs.length) finir();
 }
 
-function cumulateur() {
+function cumulateur(anneeEnCours = new Date().getUTCFullYear()) {
   const vus = new Set();
   const pays = {};
+  let jusqua = '';
   const ajouter = (e) => {
     const cy = PAYS[String(e.country || '').toLowerCase()];
     const an = Number(e.year);
     if (!cy || an < DEBUT || vus.has(e.id)) return;
     vus.add(e.id);
     const morts = Number(e.best) || 0;
-    const p = pays[cy] || (pays[cy] = { annees: {}, types: {}, regions: {}, points: {}, dernier: '' });
+    const p = pays[cy] || (pays[cy] = { annees: {}, types: {}, regions: {}, points: {}, pointsAn: {}, mois: {}, dernier: '' });
     const plus = (o, k) => { const v = o[k] || (o[k] = [0, 0]); v[0]++; v[1] += morts; };
     plus(p.annees, an);
     plus(p.types, e.type_of_violence);
@@ -60,17 +61,22 @@ function cumulateur() {
     const lat = Number(e.latitude), lon = Number(e.longitude);
     if (lat || lon) {
       const k = (Math.round(lon * 4) / 4) + ' ' + (Math.round(lat * 4) / 4);
-      plus(p.points, k);
+      plus(an === anneeEnCours ? p.pointsAn : p.points, k);
     }
     const d = String(e.date_start || '').slice(0, 10);
     if (d > p.dernier) p.dernier = d;
+    if (d > jusqua) jusqua = d;
+    // Détail mensuel des deux dernières années : la matière des tendances.
+    if (an >= anneeEnCours - 2) plus(p.mois, d.slice(0, 7));
   };
+  const enPoints = (o) => Object.entries(o).sort((a, b) => b[1][0] - a[1][0]).slice(0, 150).map(([k, v]) => [...k.split(' ').map(Number), v[0], v[1]]);
   const bilan = () => Object.fromEntries(Object.entries(pays).sort().map(([cy, p]) => [cy, {
-    annees: p.annees, types: p.types, dernier: p.dernier,
+    annees: p.annees, types: p.types, dernier: p.dernier, mois: p.mois,
     regions: Object.entries(p.regions).sort((a, b) => b[1][1] - a[1][1]).slice(0, 8).map(([n, v]) => [n, v[0], v[1]]),
-    points: Object.entries(p.points).sort((a, b) => b[1][0] - a[1][0]).slice(0, 150).map(([k, v]) => [...k.split(' ').map(Number), v[0], v[1]]),
+    points: enPoints(p.points),
+    pointsAn: enPoints(p.pointsAn),
   }]));
-  return { ajouter, bilan };
+  return { ajouter, bilan, jusqua: () => jusqua, anneeEnCours };
 }
 
 async function telecharger(url, vers) {
@@ -113,7 +119,7 @@ async function principal() {
   const pays = c.bilan();
   fs.writeFileSync(SORTIE, JSON.stringify({
     source: 'UCDP ' + sources.join(' et ') + ' — Université d’Uppsala, CC BY 4.0', url: 'https://ucdp.uu.se/downloads/',
-    debut: DEBUT + '-01-01', pays,
+    debut: DEBUT + '-01-01', enCours: String(c.anneeEnCours), jusqua: c.jusqua(), pays,
   }) + '\n');
   console.log('UCDP : ' + sources.join(', ') + ' ; ' + Object.keys(pays).length + ' pays');
   for (const [cy, p] of Object.entries(pays)) console.log(cy, Object.values(p.annees).reduce((s, v) => s + v[0], 0), 'événements, dernier', p.dernier);
