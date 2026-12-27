@@ -149,6 +149,18 @@ async function executer(env) {
     etat.comptes = etat.comptes || {};
     etat.plan = droits.plan; etat.limite = droits.limite; etat.raison = droits.raison;
 
+    // Les règles n'acceptent une réponse que pour un jeton inscrit ici.
+    const inscrire = async (d) => {
+      if (d.inscrit) return true;
+      try {
+        await env.firestore.ecrire('invitations_destinataires/' + d.jeton, { le: new Date(now).toISOString() });
+        d.inscrit = true;
+      } catch (e) { log('  Jeton non inscrit, nouvel essai au prochain passage (' + e.message + ')'); }
+      return !!d.inscrit;
+    };
+    // Rattrapage des jetons distribués avant cette règle.
+    for (const d of Object.values(etat.destinataires)) if (d.jeton) await inscrire(d);
+
     // ── Identifiants apportés par l'utilisateur ─────────────────────────
     // Déchiffrés ici seulement, jamais écrits ni journalisés en clair.
     const wa = sources.wa ? configs.whatsapp(sources.wa) : {};
@@ -198,12 +210,13 @@ async function executer(env) {
       for (const a of adresses) {
         const k = cleAdresse(a.email);
         const d = etat.destinataires[k] = etat.destinataires[k] || { email: a.email, jeton: aleatoire(), statut: a.titulaire ? 'titulaire' : 'non_demande' };
+        const inscrit = await inscrire(d);
         if (['accepte', 'en_attente', 'titulaire'].indexOf(d.statut) >= 0 || d.statut === 'non_demande') {
           const rep = await env.firestore.lire('reponses_destinataires/' + d.jeton).catch(() => null);
           if (rep && rep.decision === 'non') { d.statut = 'desabonne'; d.reponseLe = new Date(now).toISOString(); }
           else if (rep && rep.decision === 'oui' && d.statut === 'en_attente') { d.statut = 'accepte'; d.reponseLe = new Date(now).toISOString(); }
         }
-        if (d.statut === 'non_demande' && emailActif && droits.limite > 0) {
+        if (d.statut === 'non_demande' && emailActif && droits.limite > 0 && inscrit) {
           const dem = B.composerDemandeAccord({ langue: p.langue, signature: p.signature, titulaire, noms: donneesPays(env.instantane, p.pays).map((x) => (p.langue === 'en' ? x.nomEn || x.nom : x.nom)),
             heures: p.heures, lienOui: URL_REPONSE + '#oui=' + d.jeton, lienNon: URL_REPONSE + '#non=' + d.jeton });
           const [r] = await envoyerEmail([{ a: d.email, sujet: dem.sujet, texte: dem.texte, html: dem.html, desabonnement: URL_REPONSE + '#non=' + d.jeton }]);
