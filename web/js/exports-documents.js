@@ -1237,7 +1237,7 @@ async function exportPDF(type) {
       b.bulletinSection(LANG==='en'?'III. Security Agenda — Ongoing or Upcoming Events':'III. Agenda sûreté — événements en cours ou à venir');
       const SLC = {'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
       agendaC.forEach(e=>{
-        b.sub((e.day||'')+' '+(e.month||'')+'  —  '+(SLC[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
+        b.sub((e.day||'')+' '+moisAgendaAff(e.month)+'  —  '+(SLC[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
         b.para(L(e.title)||'', {bold:true, size:10.5});
         if (e.desc && descAgendaDoc(e)) b.para(descAgendaDoc(e), {size:9});
         if (e.reco && L(e.reco, true)) b.para('Recommandation : '+L(e.reco, true), {size:8.5, color:rgb(0.42,0.46,0.5)});

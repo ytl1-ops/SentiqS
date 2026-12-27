@@ -20559,7 +20559,7 @@ function buildRecherche(query, scope, cyFilter, catFilter) {
       const score = _seScore(tokens, e.title, e.desc, e.src, 0);
       if (!score) return;
       out.push({ type:'agenda', score, title:e.title, snippet:e.desc||'', cy, cat:e.type,
-        dateLabel: [e.day,e.month,e.year].filter(Boolean).join(' '), ts:0, id:'ag_'+idx });
+        dateLabel: [e.day,moisAgendaAff(e.month),e.year].filter(Boolean).join(' '), ts:0, id:'ag_'+idx });
     });
   }
   if (inScope('alertes')) {
@@ -20836,7 +20836,7 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
   const evId = e.id || ('agidx-' + i);
   const ttId = 'evtt-' + evId, dcId = 'evdc-' + evId, rcId = 'evrc-' + evId;
   return '<div class="ev ' + e.status + '">' +
-    '<div class="ev-dt"><div class="ev-d">' + e.day + '</div><div class="ev-m">' + e.month + '</div>' + (e.hour ? '<div class="ev-h" style="font-size:var(--fs-micro);color:var(--lg);font-weight:600;margin-top:2px;">' + e.hour + '</div>' : '') + '</div>' +
+    '<div class="ev-dt"><div class="ev-d">' + e.day + '</div><div class="ev-m">' + moisAgendaAff(e.month) + '</div>' + (e.hour ? '<div class="ev-h" style="font-size:var(--fs-micro);color:var(--lg);font-weight:600;margin-top:2px;">' + e.hour + '</div>' : '') + '</div>' +
     '<div class="ev-bd">' +
       '<div class="ev-tp"><div class="ev-tt"><span id="' + ttId + '"' + (artAg ? ' onclick="showDet(\'' + e.id + '\')" role="button" tabindex="0" title="' + (LANG === 'en' ? 'Open the news' : 'Ouvrir l\'actu') + '" style="cursor:pointer"' : '') + '>' + escHtml(e._calendrier ? e.title : L(e.title)) + '</span>' + typBadge + freshTag + autoTag + calTag + '</div><span class="ev-bg ' + sl[0] + '"' + (e.status ? attrFiltre('agstatut:' + e.status, (LANG === 'en' ? 'Show events with this status' : 'Voir les événements de ce statut')) : '') + '>' + sl[1] + '</span></div>' +
       '<div class="ev-dc" id="' + dcId + '">' + escHtml(e._calendrier ? e.desc : descAgendaDoc(e, false)) + '</div>' +
@@ -20875,7 +20875,7 @@ function descAgendaDoc(e, strict) {
 function texteEvenementAgenda(e) {
   const en = LANG === 'en';
   const lignes = [nomMarqueActuelle() + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté'),
-    '📅 ' + e.day + ' ' + e.month + (e.year ? ' ' + e.year : '') + (e.hour && e.hour !== '00:00' ? ' · ' + e.hour : '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : ''),
+    '📅 ' + e.day + ' ' + moisAgendaAff(e.month) + (e.year ? ' ' + e.year : '') + (e.hour && e.hour !== '00:00' ? ' · ' + e.hour : '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : ''),
     '', _texteImage(e.title)];
   const desc = e._calendrier ? e.desc : descAgendaDoc(e, false);
   if (desc && !/^(Traduction en cours|Translating)/i.test(desc)) lignes.push('', desc);
