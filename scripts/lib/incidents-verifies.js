@@ -80,6 +80,18 @@ function moteurPays() {
   return _ctx;
 }
 
+// Évènement de sûreté à recenser : plus large que « retenable » (un
+// enlèvement modéré compte), même exclusions.
+function evenementSurete(f, cy, paysDe) {
+  if (!f || !f.titre || !f.publieMs || !f.source || !titreFrDe(f)) return false;
+  if (f.niveau !== 'crit' && f.niveau !== 'high' && f.niveau !== 'mod') return false;
+  if (f.cat === 'sport' || f.cat === 'culture') return false;
+  const t = norm([f.titreFr, f.titre].filter(Boolean).join(' · '));
+  if (EXCLU_RE.test(t) || !compteDansNiveau({ titre: f.titre, titreFr: f.titreFr, cat: f.cat })) return false;
+  if (estHorsSurete({ titre: titreFrDe(f), resume: f.resume, cat: f.cat }, cy)) return false;
+  return !dAilleurs(titreFrDe(f), cy) && paysDe(f, cy) === cy;
+}
+
 function retenable(f, cy, paysDe) {
   if (!f || !f.titre || !f.publieMs || !f.source) return false;
   if (f.niveau !== 'crit' && f.niveau !== 'high') return false;
@@ -198,8 +210,7 @@ const ACTUALITE_JOURS = 30;
 // Acte terroriste ou d'un groupe armé, lu sur le titre.
 const TERRO_RE = /\b(terror\w*|jihad\w*|djihad\w*|jnim|gsim|eigs|iswap|boko haram|shabaab|shebab\w*|chabab|aqmi|etat islamique|daech|adf|hommes armes|assaillants?|insurg\w*|groupes? armes?|gunmen|militants?|m23|rsf|fsr|paramilitaires?)\b/;
 const TERRO_JOURS = 14;
-const ZONES_JOURS = 90; // référence ; la colonne « 30 j » donne la tendance
-const ZONES_MAX = 10;
+const LIEUX_VAGUES = /^(centre|nord|sud|est|ouest|central|centrale|northern|southern|central region|western|eastern|delta|rivers|littoral|plateaux?|savanes?|maritime|littoral|red sea|blue nile|white nile|northern cape|western cape|eastern cape)$/;
 
 function grouper(faits) {
   const grappes = [];
@@ -235,6 +246,10 @@ function lieuxConnus(cy) {
   };
   ((ZONES && ZONES[cy]) || []).forEach((z) => z.lieux.forEach((l) => ajouter(l, z.nom)));
   (LIEUX[cy] || []).forEach((l) => ajouter(titre(l), ''));
+  try {
+    const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'web', 'assets', 'cartes', cy + '.json'), 'utf8'));
+    Object.keys(carte.lieux).forEach((l) => { if (norm(l).length > 3 && !LIEUX_VAGUES.test(norm(l))) ajouter(l, ''); });
+  } catch (e) { /* pas de carte : les listes seules */ }
   return vus;
 }
 // Nom propre seulement (initiale majuscule) : « mango » n'est pas Mango. Le
@@ -252,32 +267,57 @@ function lieuxCites(texte, connus) {
   });
   return [...trouves.values()];
 }
-const ATTAQUE_RE = /\b(attaqu\w*|attentats?|assauts?|embuscade|raid|fusillade|explosion|bombe|frappes?|massacre\w*|egorge\w*|tue[es]?|tuent|enlev\w*|otages?|kidnapp\w*|combats)\b/;
-// Attaques par localité sur ZONES_JOURS : seulement les lieux écrits dans les
-// titres ou les chapôs. Une attaque sans lieu nommé ne situe rien.
-function situer(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteurPays() } = {}) {
-  const depuis = maintenant - ZONES_JOURS * 86400000;
+// Type d'évènement, lu sur le titre (le premier qui correspond).
+const TYPES_EVENEMENT = [
+  ['Terrorisme', TERRO_RE],
+  ['Enlèvements', /\b(enlev\w*|otages?|kidnapp\w*|rapts?)\b/],
+  ['Manifestations et émeutes', /\b(manifest\w*|emeutes?|heurts|protest\w*|couvre-feu)\b/],
+  ['Criminalité violente', /\b(braqu\w*|vol a main armee|cambriol\w*|coupeurs? de route|bandits?)\b/],
+  ['Attaques et combats', /\b(attaqu\w*|assauts?|embuscade|raid|fusillade|explosion|bombe|frappes?|drones?|combats?|affrontements?)\b/],
+];
+function typeEvenement(t) {
+  const x = TYPES_EVENEMENT.find(([, re]) => re.test(t));
+  return x ? x[0] : 'Autres violences';
+}
+const EVENEMENTS_JOURS = 90;
+const DERNIERS_MAX = 10;
+
+// Évènements de sûreté d'un pays sur 90 jours : comptes par type (30 et 90
+// jours), localités citées (pour la carte) et les 10 derniers. Rien n'est
+// situé sans un lieu écrit dans le titre ou le chapô.
+function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteurPays() } = {}) {
+  const depuis = maintenant - EVENEMENTS_JOURS * 86400000;
   const out = {};
   for (const cy of pays) {
     const connus = lieuxConnus(cy);
-    if (!connus.size) continue;
-    const zones = new Map();
-    for (const g of grouper((faitsParPays[cy] || []).filter((f) => f.publieMs >= depuis && f.publieMs <= maintenant + 3600000 && retenable(f, cy, paysDe)))) {
-      if (!g.some((f) => ATTAQUE_RE.test(norm(titreFrDe(f) || f.titre)))) continue;
+    const faits = (faitsParPays[cy] || []).filter((f) => f.publieMs >= depuis && f.publieMs <= maintenant + 3600000 && evenementSurete(f, cy, paysDe));
+    if (!faits.length) continue;
+    const stats = {};
+    const lieux = new Map();
+    const liste = grouper(faits).map((g) => {
+      const lu = g.find((f) => titreFrDe(f)) || g[0];
+      const titreLu = titreFrDe(lu) || lu.titre;
+      const type = typeEvenement(norm(titreLu));
+      const ms = g[g.length - 1].publieMs;
       let l = g.flatMap((f) => lieuxCites([f.titreFr, f.titre].join(' · '), connus));
       if (!l.length) l = g.flatMap((f) => lieuxCites(f.resume, connus));
-      const terro = g.some((f) => TERRO_RE.test(norm(titreFrDe(f) || f.titre)));
-      const recoupe = verifie(g);
-      const dernier = g[g.length - 1].publieMs;
-      for (const [nom, lieu] of new Map(l.map((x) => [x.nom, x]))) {
-        const z = zones.get(nom) || { lieu: nom, zone: lieu.zone, attaques: 0, recentes: 0, terroristes: 0, recoupees: 0, ms: 0 };
-        if (!z.zone) z.zone = lieu.zone;
-        z.attaques++; if (maintenant - dernier <= 30 * 86400000) z.recentes++; if (terro) z.terroristes++; if (recoupe) z.recoupees++; if (dernier > z.ms) z.ms = dernier;
-        zones.set(nom, z);
+      const noms = [...new Set(l.map((x) => x.nom))];
+      const recent = maintenant - ms <= 30 * 86400000;
+      stats[type] = stats[type] || [0, 0];
+      if (recent) stats[type][0]++;
+      stats[type][1]++;
+      for (const nom of noms) {
+        const z = lieux.get(nom) || [nom, 0, 0];
+        z[1]++; if (type === 'Terrorisme') z[2]++;
+        lieux.set(nom, z);
       }
-    }
-    const tri = [...zones.values()].sort((a, b) => b.attaques - a.attaques || b.terroristes - a.terroristes || b.ms - a.ms || a.lieu.localeCompare(b.lieu));
-    if (tri.length) out[cy] = tri.slice(0, ZONES_MAX).map(({ ms, ...z }) => Object.assign(z, { dernier: jjmmaaaa(ms) }));
+      return { ms, date: jjmmaaaa(ms), type, titre: titreLu, lieu: noms.slice(0, 2).join(', '), recoupe: verifie(g), src: lu.source, url: lu.url || null };
+    });
+    out[cy] = {
+      stats,
+      lieux: [...lieux.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
+      derniers: liste.sort((a, b) => b.ms - a.ms || a.titre.localeCompare(b.titre)).slice(0, DERNIERS_MAX).map(({ ms, ...e }) => e),
+    };
   }
   return out;
 }
@@ -322,4 +362,4 @@ function lireCumuls(racine) {
   return tout;
 }
 
-module.exports = { construire, signaler, mesurerActualite, situer, lireCumuls, retenable, memeFait };
+module.exports = { construire, signaler, mesurerActualite, recenser, lireCumuls, retenable, memeFait };

@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-27T22:39:08.791Z",
+ "genere": "2026-12-27T22:45:10.011Z",
  "calcule": "2026-12-27",
  "pays": {
   "BF": [
@@ -1164,897 +1164,5531 @@
    "terroristesConfirmes": 0
   }
  },
- "zones": {
-  "BF": [
-   {
-    "lieu": "Fada N'Gourma",
-    "zone": "Est",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 1,
-    "dernier": "24/12/2026"
-   },
-   {
-    "lieu": "Tougouri",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "16/12/2026"
-   }
-  ],
-  "BJ": [
-   {
-    "lieu": "Cotonou",
-    "zone": "Sud",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "22/12/2026"
-   },
-   {
-    "lieu": "Mono",
-    "zone": "Sud",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "04/12/2026"
-   }
-  ],
-  "CD": [
-   {
-    "lieu": "Ituri",
-    "zone": "Est",
-    "attaques": 11,
-    "recentes": 10,
-    "terroristes": 7,
-    "recoupees": 7,
-    "dernier": "23/12/2026"
-   },
-   {
-    "lieu": "Uvira",
-    "zone": "Est",
-    "attaques": 9,
-    "recentes": 9,
-    "terroristes": 2,
-    "recoupees": 5,
-    "dernier": "25/12/2026"
-   },
-   {
-    "lieu": "Sud-Kivu",
-    "zone": "Est",
-    "attaques": 8,
-    "recentes": 8,
-    "terroristes": 0,
-    "recoupees": 5,
-    "dernier": "23/12/2026"
-   },
-   {
-    "lieu": "Nord-Kivu",
-    "zone": "Est",
-    "attaques": 6,
-    "recentes": 6,
-    "terroristes": 2,
-    "recoupees": 0,
-    "dernier": "21/12/2026"
-   },
-   {
-    "lieu": "Masisi",
-    "zone": "Est",
-    "attaques": 5,
-    "recentes": 5,
-    "terroristes": 0,
-    "recoupees": 1,
-    "dernier": "23/12/2026"
-   },
-   {
-    "lieu": "Djugu",
-    "zone": "Est",
-    "attaques": 5,
-    "recentes": 5,
-    "terroristes": 0,
-    "recoupees": 3,
-    "dernier": "23/12/2026"
-   },
-   {
-    "lieu": "Beni",
-    "zone": "Est",
-    "attaques": 4,
-    "recentes": 4,
-    "terroristes": 1,
-    "recoupees": 1,
-    "dernier": "19/12/2026"
-   },
-   {
-    "lieu": "Walikale",
-    "zone": "Est",
-    "attaques": 4,
-    "recentes": 4,
-    "terroristes": 0,
-    "recoupees": 2,
-    "dernier": "25/12/2026"
-   },
-   {
-    "lieu": "Haut-Uele",
-    "zone": "Nord et centre",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 1,
-    "recoupees": 2,
-    "dernier": "24/12/2026"
-   },
-   {
-    "lieu": "Lubumbashi",
-    "zone": "Sud-Est",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "24/12/2026"
-   }
-  ],
-  "CF": [
-   {
-    "lieu": "Bangui",
-    "zone": "",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "17/12/2026"
-   },
-   {
-    "lieu": "Birao",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "13/12/2026"
-   }
-  ],
-  "CG": [
-   {
-    "lieu": "Brazzaville",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "26/12/2026"
-   }
-  ],
-  "CM": [
-   {
-    "lieu": "Extrême-Nord",
-    "zone": "Grand Nord",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Yaoundé",
-    "zone": "Centre, Sud et Littoral",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "07/12/2026"
-   }
-  ],
-  "DZ": [
-   {
-    "lieu": "Alger",
-    "zone": "",
-    "attaques": 3,
-    "recentes": 2,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "23/12/2026"
-   }
-  ],
-  "GH": [
-   {
-    "lieu": "Central Region",
-    "zone": "Accra et côte",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "20/12/2026"
-   },
-   {
-    "lieu": "Eastern Region",
-    "zone": "Centre",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "20/12/2026"
-   },
-   {
-    "lieu": "Accra",
-    "zone": "Accra et côte",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "05/12/2026"
-   },
-   {
-    "lieu": "Volta Region",
-    "zone": "Est",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "30/10/2026"
-   },
-   {
-    "lieu": "Tema",
-    "zone": "Accra et côte",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "28/10/2026"
-   }
-  ],
-  "GN": [
-   {
-    "lieu": "Conakry",
-    "zone": "Conakry et Basse-Guinée",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "18/12/2026"
-   },
-   {
-    "lieu": "Dixinn",
-    "zone": "Conakry et Basse-Guinée",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "18/12/2026"
-   },
-   {
-    "lieu": "Labé",
-    "zone": "Moyenne-Guinée",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "16/12/2026"
-   },
-   {
-    "lieu": "N'Zérékoré",
-    "zone": "Guinée forestière",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "26/11/2026"
-   }
-  ],
-  "GW": [
-   {
-    "lieu": "Bissau",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "11/12/2026"
-   }
-  ],
-  "KE": [
-   {
-    "lieu": "Nairobi",
-    "zone": "",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "08/12/2026"
-   },
-   {
-    "lieu": "Eldoret",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 1,
-    "dernier": "21/12/2026"
-   }
-  ],
-  "LR": [
-   {
-    "lieu": "Monrovia",
-    "zone": "Monrovia et Montserrado",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "27/10/2026"
-   }
-  ],
-  "LY": [
-   {
-    "lieu": "Benghazi",
-    "zone": "",
-    "attaques": 4,
-    "recentes": 2,
-    "terroristes": 0,
-    "recoupees": 2,
-    "dernier": "02/12/2026"
-   },
-   {
-    "lieu": "Tripoli",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 1,
-    "dernier": "02/12/2026"
-   }
-  ],
-  "MG": [
-   {
-    "lieu": "Toamasina",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "23/12/2026"
-   }
-  ],
-  "ML": [
-   {
-    "lieu": "Ségou",
-    "zone": "Centre",
-    "attaques": 4,
-    "recentes": 1,
-    "terroristes": 3,
-    "recoupees": 1,
-    "dernier": "18/12/2026"
-   },
-   {
-    "lieu": "Gao",
-    "zone": "Nord",
-    "attaques": 3,
-    "recentes": 2,
-    "terroristes": 2,
-    "recoupees": 1,
-    "dernier": "22/12/2026"
-   },
-   {
-    "lieu": "Ménaka",
-    "zone": "Nord",
-    "attaques": 3,
-    "recentes": 2,
-    "terroristes": 2,
-    "recoupees": 1,
-    "dernier": "16/12/2026"
-   },
-   {
-    "lieu": "Tombouctou",
-    "zone": "Nord",
-    "attaques": 3,
-    "recentes": 2,
-    "terroristes": 2,
-    "recoupees": 2,
-    "dernier": "05/12/2026"
-   },
-   {
-    "lieu": "Niono",
-    "zone": "Centre",
-    "attaques": 2,
-    "recentes": 0,
-    "terroristes": 2,
-    "recoupees": 0,
-    "dernier": "25/11/2026"
-   },
-   {
-    "lieu": "San",
-    "zone": "Centre",
-    "attaques": 2,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "30/11/2026"
-   },
-   {
-    "lieu": "Bourem",
-    "zone": "Nord",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 1,
-    "dernier": "23/12/2026"
-   },
-   {
-    "lieu": "Kayes",
-    "zone": "Sud et Ouest",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 1,
-    "dernier": "13/12/2026"
-   },
-   {
-    "lieu": "Djenné",
-    "zone": "Centre",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "29/10/2026"
-   },
-   {
-    "lieu": "Bamako",
-    "zone": "Bamako et Koulikoro",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 1,
-    "dernier": "19/12/2026"
-   }
-  ],
-  "MW": [
-   {
-    "lieu": "Lilongwe",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "01/12/2026"
-   }
-  ],
-  "MZ": [
-   {
-    "lieu": "Niassa",
-    "zone": "Nord",
-    "attaques": 4,
-    "recentes": 4,
-    "terroristes": 3,
-    "recoupees": 1,
-    "dernier": "22/12/2026"
-   },
-   {
-    "lieu": "Cabo Delgado",
-    "zone": "Nord",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Macomia",
-    "zone": "Nord",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "21/12/2026"
-   },
-   {
-    "lieu": "Maputo",
-    "zone": "Sud",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "04/12/2026"
-   },
-   {
-    "lieu": "Montepuez",
-    "zone": "Nord",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "30/11/2026"
-   }
-  ],
-  "NA": [
-   {
-    "lieu": "Windhoek",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "10/12/2026"
-   }
-  ],
-  "NE": [
-   {
-    "lieu": "Agadez",
-    "zone": "Nord",
-    "attaques": 3,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 2,
-    "dernier": "01/11/2026"
-   },
-   {
-    "lieu": "Tillabéri",
-    "zone": "Ouest",
-    "attaques": 2,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 1,
-    "dernier": "28/11/2026"
-   },
-   {
-    "lieu": "Tahoua",
-    "zone": "Ouest",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "29/11/2026"
-   },
-   {
-    "lieu": "Dosso",
-    "zone": "Ouest",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 1,
-    "dernier": "18/11/2026"
-   },
-   {
-    "lieu": "Téra",
-    "zone": "Ouest",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "13/11/2026"
-   },
-   {
-    "lieu": "Niamey",
-    "zone": "Niamey",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 1,
-    "dernier": "28/10/2026"
-   },
-   {
-    "lieu": "Maradi",
-    "zone": "Sud et Est",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "23/10/2026"
-   },
-   {
-    "lieu": "Tessaoua",
-    "zone": "Sud et Est",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "23/10/2026"
-   }
-  ],
-  "NG": [
-   {
-    "lieu": "Plateau",
-    "zone": "Centre",
-    "attaques": 27,
-    "recentes": 27,
-    "terroristes": 3,
-    "recoupees": 10,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Zamfara",
-    "zone": "Nord-Ouest",
-    "attaques": 11,
-    "recentes": 11,
-    "terroristes": 4,
-    "recoupees": 7,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Borno",
-    "zone": "Nord-Est",
-    "attaques": 10,
-    "recentes": 10,
-    "terroristes": 5,
-    "recoupees": 4,
-    "dernier": "24/12/2026"
-   },
-   {
-    "lieu": "Osun",
-    "zone": "Sud-Ouest",
-    "attaques": 10,
-    "recentes": 10,
-    "terroristes": 3,
-    "recoupees": 3,
-    "dernier": "26/12/2026"
-   },
-   {
-    "lieu": "Kogi",
-    "zone": "Centre",
-    "attaques": 10,
-    "recentes": 10,
-    "terroristes": 2,
-    "recoupees": 6,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Kaduna",
-    "zone": "Nord-Ouest",
-    "attaques": 9,
-    "recentes": 9,
-    "terroristes": 5,
-    "recoupees": 6,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Lagos",
-    "zone": "Sud-Ouest",
-    "attaques": 8,
-    "recentes": 8,
-    "terroristes": 1,
-    "recoupees": 4,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Niger State",
-    "zone": "Centre",
-    "attaques": 7,
-    "recentes": 6,
-    "terroristes": 5,
-    "recoupees": 4,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Enugu",
-    "zone": "Sud-Est",
-    "attaques": 6,
-    "recentes": 5,
-    "terroristes": 1,
-    "recoupees": 3,
-    "dernier": "24/12/2026"
-   },
-   {
-    "lieu": "Benue",
-    "zone": "Centre",
-    "attaques": 5,
-    "recentes": 5,
-    "terroristes": 3,
-    "recoupees": 4,
-    "dernier": "27/12/2026"
-   }
-  ],
-  "SD": [
-   {
-    "lieu": "Darfour",
-    "zone": "",
-    "attaques": 9,
-    "recentes": 9,
-    "terroristes": 4,
-    "recoupees": 7,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Nyala",
-    "zone": "",
-    "attaques": 4,
-    "recentes": 4,
-    "terroristes": 2,
-    "recoupees": 4,
-    "dernier": "25/12/2026"
-   },
-   {
-    "lieu": "Khartoum",
-    "zone": "",
-    "attaques": 3,
-    "recentes": 3,
-    "terroristes": 2,
-    "recoupees": 1,
-    "dernier": "25/12/2026"
-   },
-   {
-    "lieu": "Kordofan",
-    "zone": "",
-    "attaques": 3,
-    "recentes": 3,
-    "terroristes": 1,
-    "recoupees": 2,
-    "dernier": "25/12/2026"
-   }
-  ],
-  "SN": [
-   {
-    "lieu": "Dakar",
-    "zone": "Dakar et Thiès",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 0,
-    "recoupees": 2,
-    "dernier": "24/12/2026"
-   },
-   {
-    "lieu": "Mbour",
-    "zone": "Dakar et Thiès",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "12/12/2026"
-   },
-   {
-    "lieu": "Thiès",
-    "zone": "Dakar et Thiès",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "23/11/2026"
-   },
-   {
-    "lieu": "Diourbel",
-    "zone": "Centre",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "18/11/2026"
-   },
-   {
-    "lieu": "Kédougou",
-    "zone": "Sud et Est",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "28/10/2026"
-   }
-  ],
-  "SO": [
-   {
-    "lieu": "Baidoa",
-    "zone": "",
-    "attaques": 6,
-    "recentes": 6,
-    "terroristes": 0,
-    "recoupees": 2,
-    "dernier": "11/12/2026"
-   },
-   {
-    "lieu": "Mogadiscio",
-    "zone": "",
-    "attaques": 3,
-    "recentes": 3,
-    "terroristes": 1,
-    "recoupees": 2,
-    "dernier": "20/12/2026"
-   },
-   {
-    "lieu": "Beledweyne",
-    "zone": "",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "20/12/2026"
-   },
-   {
-    "lieu": "Lower Shabelle",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 0,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "24/11/2026"
-   }
-  ],
-  "SS": [
-   {
-    "lieu": "Djouba",
-    "zone": "",
-    "attaques": 9,
-    "recentes": 8,
-    "terroristes": 0,
-    "recoupees": 2,
-    "dernier": "18/12/2026"
-   },
-   {
-    "lieu": "Jonglei",
-    "zone": "",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 0,
-    "recoupees": 2,
-    "dernier": "18/12/2026"
-   },
-   {
-    "lieu": "Wau",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "26/12/2026"
-   },
-   {
-    "lieu": "Bor",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 1,
-    "dernier": "18/12/2026"
-   }
-  ],
-  "TD": [
-   {
-    "lieu": "Lac Tchad",
-    "zone": "Lac",
-    "attaques": 2,
-    "recentes": 2,
-    "terroristes": 1,
-    "recoupees": 1,
-    "dernier": "27/12/2026"
-   },
-   {
-    "lieu": "Adré",
-    "zone": "Est",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 1,
-    "dernier": "22/12/2026"
-   },
-   {
-    "lieu": "Tibesti",
-    "zone": "Nord",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "17/12/2026"
-   }
-  ],
-  "UG": [
-   {
-    "lieu": "Kampala",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 0,
-    "recoupees": 0,
-    "dernier": "11/12/2026"
-   }
-  ],
-  "ZA": [
-   {
-    "lieu": "Cape Town",
-    "zone": "",
-    "attaques": 1,
-    "recentes": 1,
-    "terroristes": 1,
-    "recoupees": 0,
-    "dernier": "13/12/2026"
-   }
-  ]
+ "carte": {
+  "CI": {
+   "stats": {
+    "Terrorisme": [
+     1,
+     2
+    ],
+    "Attaques et combats": [
+     2,
+     2
+    ],
+    "Criminalité violente": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Abidjan",
+     1,
+     1
+    ],
+    [
+     "Man",
+     1,
+     0
+    ],
+    [
+     "Zouan-Hounien",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "18/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Impression de l'ECO en France : Non, aucun affrontement entre le Ghana et la Côte d'Ivoire à Abuja n’est attesté",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/economie/128978-impression-de-l-eco-en-france-non-aucun-affrontement-entre-le-ghana-et-la-cote-d-ivoire-a-abuja-n-est-atteste"
+    },
+    {
+     "date": "12/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Man : Interpellés après le braquage d’un policier à Zouan Hounien, les présumés auteurs parlent",
+     "lieu": "Zouan-Hounien, Man",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/faits-divers/128727-man-interpelles-apres-le-braquage-d-un-policier-a-zouan-hounien-les-presumes-auteurs-parlent"
+    },
+    {
+     "date": "04/12/2026",
+     "type": "Terrorisme",
+     "titre": "Terrorisme : Abidjan et Bruxelles bétonnent leur partenariat ; ce qui attend les étudiants des filières supprimées",
+     "lieu": "Abidjan",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/societe/128370-terrorisme-abidjan-et-bruxelles-betonnent-leur-partenariat-ce-qui-attend-les-etudiants-des-filieres-supprimees"
+    },
+    {
+     "date": "02/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Kroukouamessou (Gohitafla) : Un conflit foncier tourne à l’affrontement communautaire, un mort et des blessés",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/societe/128289-kroukouamessou-gohitafla-un-conflit-foncier-tourne-a-l-affrontement-communautaire-un-mort-et-des-blesses"
+    },
+    {
+     "date": "29/10/2026",
+     "type": "Terrorisme",
+     "titre": "La Côte d’Ivoire exposée à un nouveau corridor djihadiste / les vendeuses de poisson « roulées dans la farine »",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/revue-de-presse/126999-la-cote-d-ivoire-exposee-a-un-nouveau-corridor-djihadiste-les-vendeuses-de-poisson-roulees-dans-la-farine"
+    }
+   ]
+  },
+  "AO": {
+   "stats": {
+    "Autres violences": [
+     1,
+     2
+    ],
+    "Terrorisme": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Huíla",
+     1,
+     0
+    ],
+    [
+     "Luanda",
+     1,
+     1
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "17/12/2026",
+     "type": "Autres violences",
+     "titre": "Un policier arrêté accusé d'avoir tué un citoyen lors d'un malentendu à Huíla",
+     "lieu": "Huíla",
+     "recoupe": false,
+     "src": "O País (Angola)",
+     "url": "https://opais.ao/ultima_hora/detido-agente-da-policia-acusado-de-matar-cidadao-durante-desentendimento-na-huila/"
+    },
+    {
+     "date": "16/12/2026",
+     "type": "Terrorisme",
+     "titre": "La procureure générale adjointe plaide en faveur d’une action coordonnée contre la corruption et le financement du terrorisme",
+     "lieu": "Luanda",
+     "recoupe": false,
+     "src": "Jornal Mercado",
+     "url": "https://mercado.co.ao/vice-procuradora-geral-defende-accao-articulada-contra-a-corrupcao-e-o-financiamento-do-terrorismo/"
+    },
+    {
+     "date": "27/11/2026",
+     "type": "Autres violences",
+     "titre": "L ' UPP se déclare préoccupée par le processus électoral de l ' ordre des avocats d ' Angola",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Forbes África Lusofona",
+     "url": "https://forbesafricalusofona.com/ualp-manifesta-preocupacao-com-processo-eleitoral-da-ordem-dos-advogados-de-angola/"
+    }
+   ]
+  },
+  "BF": {
+   "stats": {
+    "Autres violences": [
+     2,
+     3
+    ],
+    "Attaques et combats": [
+     2,
+     3
+    ],
+    "Terrorisme": [
+     5,
+     10
+    ],
+    "Criminalité violente": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Ouagadougou",
+     2,
+     2
+    ],
+    [
+     "Bobo-Dioulasso",
+     1,
+     1
+    ],
+    [
+     "Centre-Ouest",
+     1,
+     0
+    ],
+    [
+     "Fada N'Gourma",
+     1,
+     1
+    ],
+    [
+     "Tougouri",
+     1,
+     1
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "26/12/2026",
+     "type": "Terrorisme",
+     "titre": "Burkina : au moins 30 civils tués par des « hommes armés » dans l’est",
+     "lieu": "Fada N'Gourma, Ouagadougou",
+     "recoupe": true,
+     "src": "Dakar Actu",
+     "url": "https://www.dakaractu.com/Burkina-au-moins-30-civils-tues-par-des-hommes-armes-dans-l-est_a279643.html"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Autres violences",
+     "titre": "Burkina Faso: des dizaines de civils tués dans des villages du sud-est du pays",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261224-burkina-faso-des-dizaines-de-civils-tu%C3%A9s-dans-des-villages-du-sud-est-du-pays"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Secret Story Afrique 3 : Julio dénonce les attaques contre sa famille et ses activités professionnelles",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/societe/129148-secret-story-afrique-3-julio-denonce-les-attaques-contre-sa-famille-et-ses-activites-professionnelles"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Un braquage armé d’un site minier déjoué, quatre suspects arrêtés",
+     "lieu": "Centre-Ouest",
+     "recoupe": false,
+     "src": "Wakat Sera",
+     "url": "https://www.wakatsera.com/un-braquage-arme-dun-site-minier-dejoue-quatre-suspects-arretes/"
+    },
+    {
+     "date": "16/12/2026",
+     "type": "Terrorisme",
+     "titre": "Les habitants de la commune de Tougouri inquiets au lendemain d'une attaque terroriste",
+     "lieu": "Tougouri",
+     "recoupe": false,
+     "src": "AllAfrica (BF)",
+     "url": "https://fr.allafrica.com/stories/202612160303.html"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Autres violences",
+     "titre": "La junte Burkina Faso tourne des missiles chinois sur le ciel au-dessus du Sahel",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Africa Report",
+     "url": "https://www.theafricareport.com/439518/burkina-fasos-junta-turns-chinese-missiles-on-the-skies-above-the-sahel/"
+    },
+    {
+     "date": "10/12/2026",
+     "type": "Terrorisme",
+     "titre": "Le Ghana n'abandonnera pas le Burkina Faso malgré l'attaque terroriste contre des commerçants de tomates – Mahama",
+     "lieu": "",
+     "recoupe": false,
+     "src": "GBC Ghana Online",
+     "url": "https://www.gbcghanaonline.com/general/burkina-faso-5/2026/"
+    },
+    {
+     "date": "06/12/2026",
+     "type": "Terrorisme",
+     "titre": "Le président Traoré du Burkina Faso sollicite le soutien du Nigeria pour une guerre commune contre le terrorisme",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/burkina-fasos-traore-woos-nigeria-for-joint-war-against-terrorism/"
+    },
+    {
+     "date": "30/11/2026",
+     "type": "Terrorisme",
+     "titre": "Bobo-Dioulasso : Les insurgés de 2014 réaffirment leur adhésion à la Révolution progressiste populaire",
+     "lieu": "Bobo-Dioulasso",
+     "recoupe": false,
+     "src": "Faso7",
+     "url": "https://faso7.com/2026/11/30/bobo-dioulasso-les-insurges-de-2014-reaffirment-leur-adhesion-a-la-revolution-progressiste-populaire/"
+    },
+    {
+     "date": "29/11/2026",
+     "type": "Attaques et combats",
+     "titre": "Burkina Faso: plusieurs positions de l’armée et des VDP attaquées en une semaine",
+     "lieu": "",
+     "recoupe": true,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261129-burkina-faso-plusieurs-positions-de-l-arm%C3%A9e-et-des-vdp-attaqu%C3%A9es-en-une-semaine"
+    }
+   ]
+  },
+  "BI": {
+   "stats": {
+    "Autres violences": [
+     4,
+     4
+    ],
+    "Attaques et combats": [
+     3,
+     3
+    ],
+    "Criminalité violente": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Bujumbura",
+     1,
+     0
+    ],
+    [
+     "Gitega",
+     1,
+     0
+    ],
+    [
+     "Makamba",
+     1,
+     0
+    ],
+    [
+     "Muramvya",
+     1,
+     0
+    ],
+    [
+     "Ruyigi",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "24/12/2026",
+     "type": "Autres violences",
+     "titre": "Makamba : À Mugeni, un policier ouvre le feu sur des civils, une jeune fille tuée et trois blessés",
+     "lieu": "Makamba",
+     "recoupe": false,
+     "src": "SOS Médias Burundi",
+     "url": "https://www.sosmediasburundi.org/2026/12/24/makamba-a-mugeni-un-policier-ouvre-le-feu-sur-des-civils-une-jeune-fille-tuee-et-trois-blesses/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Autres violences",
+     "titre": "Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
+     "lieu": "Muramvya, Gitega",
+     "recoupe": false,
+     "src": "SOS Médias Burundi",
+     "url": "https://www.sosmediasburundi.org/2026/12/24/burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Burundi lié aux attaques de drones qui ont tué 12, blessés des dizaines à Minembwe",
+     "lieu": "Bujumbura",
+     "recoupe": true,
+     "src": "New Times Rwanda",
+     "url": "https://www.newtimes.co.rw/article/41350/news/africa/burundi-linked-to-drone-attacks-that-killed-12-injured-dozens-in-minembwe"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le FRN dit qu'il a abattu un drone du Burundi dans des combats renouvelés",
+     "lieu": "",
+     "recoupe": false,
+     "src": "New Times Rwanda",
+     "url": "https://www.newtimes.co.rw/article/41368/news/security/frn-says-it-shot-down-drone-from-burundi-amid-renewed-fighting"
+    },
+    {
+     "date": "14/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Kakuma (Kenya) : un réfugié burundais grièvement blessé lors d’une attaque de bandits armés",
+     "lieu": "",
+     "recoupe": false,
+     "src": "SOS Médias Burundi",
+     "url": "https://www.sosmediasburundi.org/2026/12/14/kakuma-kenya-un-refugie-burundais-grievement-blesse-lors-dune-attaque-de-bandits-armes/"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Autres violences",
+     "titre": "Les rebelles de Kabila demandent au Burundi de rester en dehors du conflit en RD du Congo",
+     "lieu": "",
+     "recoupe": true,
+     "src": "BBC Afrique",
+     "url": "https://www.bbc.com/afrique/articles/cmkg50w722n1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "date": "02/12/2026",
+     "type": "Autres violences",
+     "titre": "Des milliers de personnes fuient vers le Burundi face à l'avancée des rebelles menés par Kabila en République démocratique du Congo",
+     "lieu": "",
+     "recoupe": true,
+     "src": "BBC Afrique",
+     "url": "https://www.bbc.com/afrique/articles/cx30gjnpqr49o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "date": "02/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Burundi : les combats entre le FRN, les FARDC et leurs alliés contraignent de nouvelles familles congolaises à fuir vers Bukinanyana",
+     "lieu": "",
+     "recoupe": false,
+     "src": "SOS Médias Burundi",
+     "url": "https://www.sosmediasburundi.org/2026/12/02/burundi-les-combats-entre-le-frn-les-fardc-et-leurs-allies-contraignent-de-nouvelles-familles-congolaises-a-fuir-vers-bukinanyana/"
+    }
+   ]
+  },
+  "BJ": {
+   "stats": {
+    "Terrorisme": [
+     1,
+     3
+    ],
+    "Enlèvements": [
+     2,
+     2
+    ],
+    "Criminalité violente": [
+     4,
+     4
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1
+    ],
+    "Attaques et combats": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Alibori",
+     1,
+     0
+    ],
+    [
+     "Atacora",
+     1,
+     0
+    ],
+    [
+     "Cotonou",
+     1,
+     0
+    ],
+    [
+     "Mono",
+     1,
+     0
+    ],
+    [
+     "Porto-Novo",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Criminalité violente",
+     "titre": "3 braqueurs abandonnent motos et fusil dans leur fuite",
+     "lieu": "Atacora",
+     "recoupe": false,
+     "src": "24h Benin",
+     "url": "https://www.24haubenin.info/?3-braqueurs-abandonnent-motos-et-fusil-dans-leur-fuite"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Enlèvements",
+     "titre": "À Cotonou, les enlèvements sur la voie publique commencent par les obstacles à la circulation",
+     "lieu": "Cotonou",
+     "recoupe": false,
+     "src": "Bénin Web TV",
+     "url": "https://beninwebtv.com/cotonou-enlevements-voie-publique-circulation-decembre-2026/"
+    },
+    {
+     "date": "20/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Sinendé : une femme hospitalisée après un braquage à domicile",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bénin Web TV",
+     "url": "https://beninwebtv.com/sinende-braquage-domicile-femme-blessee-decembre-2026/"
+    },
+    {
+     "date": "20/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Bénin : Le braqueur « El Machette » interpellé à Gogounou, trois victimes sortent du silence",
+     "lieu": "Alibori",
+     "recoupe": false,
+     "src": "La Nouvelle Tribune",
+     "url": "https://lanouvelletribune.info/2026/12/benin-le-braqueur-el-machette-interpelle-a-gogounou-trois-victimes-sortent-du-silence/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Terrorisme",
+     "titre": "Bénin : routes, écoles, emplois… le pari de Bio Tchané contre le terrorisme",
+     "lieu": "",
+     "recoupe": false,
+     "src": "La Nouvelle Tribune",
+     "url": "https://lanouvelletribune.info/2026/12/benin-routes-ecoles-emplois-le-pari-de-bio-tchane-contre-le-terrorisme/"
+    },
+    {
+     "date": "13/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le procureur derrière le raid qui a tué Fred Hampton a manipulé la couverture médiatique",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Fraternité",
+     "url": "https://www.fraternitebj.info/le-procureur-derriere-le-raid-qui-a-tue-fred-hampton-a-manipule-la-couverture-mediatique/"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Bénin : Amnesty réclame une réforme des textes encadrant l’expression et les manifestations",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bénin Web TV",
+     "url": "https://beninwebtv.com/benin-amnesty-libertes-publiques-reforme-code-numerique-decembre-2026/"
+    },
+    {
+     "date": "05/12/2026",
+     "type": "Criminalité violente",
+     "titre": "La Police déjoue le braquage d'un réseau criminel",
+     "lieu": "Porto-Novo",
+     "recoupe": false,
+     "src": "24h Benin",
+     "url": "https://www.24haubenin.info/?La-Police-dejoue-le-braquage-d-un-reseau-criminel"
+    },
+    {
+     "date": "04/12/2026",
+     "type": "Enlèvements",
+     "titre": "Une tentative d'enlèvement déjouée à Bopa",
+     "lieu": "Mono",
+     "recoupe": false,
+     "src": "24h Benin",
+     "url": "https://www.24haubenin.info/?Une-tentative-d-enlevement-dejouee-a-Bopa"
+    },
+    {
+     "date": "27/11/2026",
+     "type": "Terrorisme",
+     "titre": "Le Bénin renforce ses moyens face à la menace terroriste en 2027",
+     "lieu": "",
+     "recoupe": false,
+     "src": "24h Benin",
+     "url": "https://www.24haubenin.info/?Le-Benin-renforce-ses-moyens-face-a-la-menace-terroriste-en-2027"
+    }
+   ]
+  },
+  "BW": {
+   "stats": {
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [],
+   "derniers": [
+    {
+     "date": "16/12/2026",
+     "type": "Autres violences",
+     "titre": "L’objectif de Boko de 5 millions de bovins est confronté à la réalité",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Botswana Gazette",
+     "url": "https://www.thegazette.news/business-2/bokos-5-million-cattle-target-faces-reality-check/"
+    }
+   ]
+  },
+  "CD": {
+   "stats": {
+    "Attaques et combats": [
+     52,
+     55
+    ],
+    "Autres violences": [
+     19,
+     21
+    ],
+    "Criminalité violente": [
+     4,
+     4
+    ],
+    "Terrorisme": [
+     15,
+     15
+    ],
+    "Manifestations et émeutes": [
+     5,
+     5
+    ],
+    "Enlèvements": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Ituri",
+     14,
+     8
+    ],
+    [
+     "Sud-Kivu",
+     13,
+     0
+    ],
+    [
+     "Uvira",
+     13,
+     0
+    ],
+    [
+     "Nord-Kivu",
+     8,
+     2
+    ],
+    [
+     "Djugu",
+     7,
+     0
+    ],
+    [
+     "Beni",
+     6,
+     1
+    ],
+    [
+     "Masisi",
+     6,
+     0
+    ],
+    [
+     "Walikale",
+     6,
+     0
+    ],
+    [
+     "Bunia",
+     5,
+     0
+    ],
+    [
+     "Rutshuru",
+     4,
+     1
+    ],
+    [
+     "North Kivu",
+     3,
+     0
+    ],
+    [
+     "South Kivu",
+     3,
+     0
+    ],
+    [
+     "Bukavu",
+     2,
+     0
+    ],
+    [
+     "Haut-Uele",
+     2,
+     1
+    ],
+    [
+     "Lubero",
+     2,
+     0
+    ],
+    [
+     "Lubumbashi",
+     2,
+     0
+    ],
+    [
+     "Manono",
+     2,
+     0
+    ],
+    [
+     "Fizi",
+     1,
+     0
+    ],
+    [
+     "Isiro",
+     1,
+     0
+    ],
+    [
+     "Katanga",
+     1,
+     0
+    ],
+    [
+     "Kindu",
+     1,
+     0
+    ],
+    [
+     "Kinshasa",
+     1,
+     0
+    ],
+    [
+     "Kisangani",
+     1,
+     0
+    ],
+    [
+     "Kivu",
+     1,
+     0
+    ],
+    [
+     "Lualaba",
+     1,
+     0
+    ],
+    [
+     "Minembwe",
+     1,
+     0
+    ],
+    [
+     "Mwenga",
+     1,
+     0
+    ],
+    [
+     "Tshikapa",
+     1,
+     0
+    ],
+    [
+     "Wamba",
+     1,
+     1
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Uvira : combats entre les FARDC et FRN à Malimba",
+     "lieu": "Uvira",
+     "recoupe": false,
+     "src": "Kivu Morning Post",
+     "url": "https://kivumorningpost.com/2026/12/25/uvira-combats-entre-les-fardc-et-frn-a-malimba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-combats-entre-les-fardc-et-frn-a-malimba"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
+     "lieu": "Walikale",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Autres violences",
+     "titre": "La République Démocratique du Congo compte 44 cas d’Ebola où le chiffre officiel est de 11",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/news/world/congo-ebola-rebel-held-cases-official-count"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "titre": "RDC : deux chauffeurs poids lourds tués par des hommes armés en moins d’une semaine sur la RN1",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/24/rdc-deux-chauffeurs-poids-lourds-tues-par-des-hommes-armes-en-moins-dune-semaine-sur-la"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "titre": "Haut-Uele : plus de 800 enfants otages des ADF à Wamba et Rungu, selon un député",
+     "lieu": "Haut-Uele, Wamba",
+     "recoupe": true,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2026/12/23/actualite/securite/haut-uele-plus-de-800-enfants-otages-des-adf-wamba-et-rungu-selon-un"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Autres violences",
+     "titre": "À Uvira, la menace rebelle ravive les traumatismes de 2025",
+     "lieu": "Uvira",
+     "recoupe": false,
+     "src": "AllAfrica (CD)",
+     "url": "https://fr.allafrica.com/stories/202612240179.html"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Lubumbashi : une adolescente tuée par balle lors d’un affrontement à Manono",
+     "lieu": "Lubumbashi, Manono",
+     "recoupe": false,
+     "src": "Kivu Morning Post",
+     "url": "https://kivumorningpost.com/2026/12/24/lubumbashi-une-adolescente-tuee-par-balle-lors-dun-affrontement-a-manono/?utm_source=rss&utm_medium=rss&utm_campaign=lubumbashi-une-adolescente-tuee-par-balle-lors-dun-affrontement-a-manono"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Autres violences",
+     "titre": "Sud-Kivu : les violences armées contraignent patients et soignants à fuir les hôpitaux (MSF)",
+     "lieu": "Sud-Kivu",
+     "recoupe": false,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2026/12/24/actualite/securite/sud-kivu-les-violences-armees-contraignent-patients-et-soignants-fuir"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Masisi : de nouveaux combats entre les Wazalendo et le FRN provoquent des déplacements à Mibachano",
+     "lieu": "Masisi",
+     "recoupe": false,
+     "src": "Kivu Morning Post",
+     "url": "https://kivumorningpost.com/2026/12/23/masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Autres violences",
+     "titre": "Ituri - Près de 3 000 civils trouvent refuge auprès de la MONUSCO à Gina face aux violences armées",
+     "lieu": "Ituri, Djugu",
+     "recoupe": true,
+     "src": "AllAfrica (CD)",
+     "url": "https://fr.allafrica.com/stories/202612150563.html"
+    }
+   ]
+  },
+  "CF": {
+   "stats": {
+    "Attaques et combats": [
+     3,
+     4
+    ],
+    "Enlèvements": [
+     4,
+     5
+    ],
+    "Criminalité violente": [
+     8,
+     8
+    ],
+    "Manifestations et émeutes": [
+     2,
+     2
+    ],
+    "Autres violences": [
+     2,
+     2
+    ],
+    "Terrorisme": [
+     2,
+     2
+    ]
+   },
+   "lieux": [
+    [
+     "Bangui",
+     10,
+     1
+    ],
+    [
+     "Haut-Mbomou",
+     1,
+     0
+    ],
+    [
+     "Vakaga",
+     1,
+     0
+    ],
+    [
+     "Zemio",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Enlèvements",
+     "titre": "Une armée otage politique : Le constat d’Elie Oueifio sur l’infiltration des fibres ethniques et financières dans la défense nationale",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/une-armee-otage-politique-le-constat-delie-oueifio-sur-linfiltration-des-fibres-ethniques-et-financieres-dans-la-defense-nationale/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "titre": "La subordination du pouvoir judiciaire au pouvoir exécutif, les notions d’atteinte à la sûreté de l’État, de comploteur, de terroriste, de criminel en RCA… des qualifications à géométrie variable au service du pouvoir",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/armel-sayo-justice-centrafrique/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Braquage en plein jour à Bangui : quatre mercenaires russes du groupe Wagner arrachent sa moto à un jeune homme sous les yeux de policiers impuissants",
+     "lieu": "Bangui",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/bangui-mercenaires-wagner-moto/"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Bangui : montée des vols et braquages à l’approche des fêtes de fin d’année",
+     "lieu": "Bangui",
+     "recoupe": false,
+     "src": "Radio Ndeke Luka (RCA)",
+     "url": "https://www.radiondekeluka.org/110007-bangui-montee-des-vols-et-braquages-a-lapproche-des-fetes-de-fin-dannee"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Enlèvements",
+     "titre": "Ils sont sortis pour le kidnapper ?Les ex-rebelles de 3R sortent massivement à Nana-Barya, quatre versions circulent et le député Mbaïgoto hésite à s’y rendre",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/nana-barya-ex-combattants-3r/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Terrorisme",
+     "titre": "Bangui : quatre hommes armés attaquent des policiers de la FICU devant le Haut Conseil de la communication, un blessé transporté à l’hôpital",
+     "lieu": "Bangui",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/bangui-quatre-hommes-armes-attaquent-des-policiers-de-la-ficu-devant-le-haut-conseil-de-la-communication-un-blesse-transporte-a-lhopital/"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Bangui : une jeune maman et son bébé de 6 mois tués dans un braquage",
+     "lieu": "Bangui",
+     "recoupe": false,
+     "src": "Radio Ndeke Luka (RCA)",
+     "url": "https://www.radiondekeluka.org/109849-bangui-une-jeune-maman-et-son-bebe-de-6-mois-tues-dans-un-braquage"
+    },
+    {
+     "date": "13/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Vakaga : plusieurs mois après les attaques d’Amdafock, les déplacés d’Amkourmaï attendent toujours de l’aide",
+     "lieu": "Vakaga",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/vakaga-plusieurs-mois-apres-les-attaques-damdafock-les-deplaces-damkourmai-attendent-toujours-de-laide/"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Élection, constitution, dialogue : les trois étapes d’un braquage électoral . Comment le clan Touadera prévoit de régner jusqu’en 2052",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/election-constitution-dialogue-les-trois-etapes-dun-hold-up-democratique-comment-le-clan-touadera-prevoit-de-regner-jusquen-2052/"
+    },
+    {
+     "date": "10/12/2026",
+     "type": "Autres violences",
+     "titre": "Centrafrique : deux caporaux des FACA de retour d’Ouganda pris en flagrant délit de vol de moto et violemment lynchés à Bangui",
+     "lieu": "Bangui",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/centrafrique-deux-caporaux-des-faca-de-retour-douganda-pris-en-flagrant-delit-de-vol-de-moto-et-violemment-lynches-a-bangui/"
+    }
+   ]
+  },
+  "CG": {
+   "stats": {
+    "Terrorisme": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Brazzaville",
+     1,
+     1
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "26/12/2026",
+     "type": "Terrorisme",
+     "titre": "56 militaires tués lors d'une attaque de Boko Haram",
+     "lieu": "Brazzaville",
+     "recoupe": false,
+     "src": "AllAfrica (TD)",
+     "url": "https://fr.allafrica.com/stories/202612260109.html"
+    }
+   ]
+  },
+  "CM": {
+   "stats": {
+    "Enlèvements": [
+     2,
+     3
+    ],
+    "Attaques et combats": [
+     8,
+     8
+    ],
+    "Terrorisme": [
+     2,
+     2
+    ],
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Extrême-Nord",
+     4,
+     2
+    ],
+    [
+     "Yaoundé",
+     3,
+     0
+    ],
+    [
+     "Douala",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Cameroun : huit soldats auraient été tués dans une attaque à Darak",
+     "lieu": "Extrême-Nord",
+     "recoupe": false,
+     "src": "Malijet",
+     "url": "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Autres violences",
+     "titre": "Bousculade meurtrière au stade militaire de Yaoundé : Issa Tchiroma Bakary réclame des sanctions",
+     "lieu": "Yaoundé",
+     "recoupe": true,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/27/bousculade-meurtriere-au-stade-militaire-de-yaounde-issa-tchiroma-bakary-reclame-des-sanctions/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
+     "lieu": "Extrême-Nord",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "titre": "Extrême-Nord du Cameroun: comment les victimes de Boko Haram sont soutenues par le gouvernement et ses partenaires",
+     "lieu": "Extrême-Nord",
+     "recoupe": false,
+     "src": "Le360",
+     "url": "https://fr.le360.ma/monde/extreme-nord-du-cameroun-comment-les-victimes-de-boko-haram-sont-soutenues-par-le-gouvernement-et_Z26MJRLAQNC63CIASR32BR3QKQ/"
+    },
+    {
+     "date": "16/12/2026",
+     "type": "Attaques et combats",
+     "titre": "« Il faut parfois avoir honte » : Jean de Dieu Momo charge le Rdpc après l’attaque de la liste du Paddec",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/16/il-faut-parfois-avoir-honte-jean-de-dieu-momo-charge-le-rdpc-apres-lattaque-de-la-liste-du-paddec/"
+    },
+    {
+     "date": "16/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Martin Bakole félicité par Francis Ngannou : le Predator ferme définitivement la porte à un combat entre eux",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/16/martin-bakole-felicite-par-francis-ngannou-le-predator-ferme-definitivement-la-porte-a-un-combat-entre-eux/"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Enlèvements",
+     "titre": "Douala–Yaoundé : deux faux gendarmes arrêtés après le rapt et l’extorsion de 20 millions de FCFA",
+     "lieu": "Yaoundé, Douala",
+     "recoupe": false,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/15/douala-yaounde-deux-faux-gendarmes-arretes-apres-le-rapt-et-lextorsion-de-20-millions-de-fcfa/"
+    },
+    {
+     "date": "13/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Contentieux des législatives 2027 : le RDPC, le MINAT et le PDC attaquent quatre listes du MRC",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/12/contentieux-des-legislatives-2027-le-rdpc-le-minat-et-le-pdc-attaquent-quatre-listes-du-mrc/"
+    },
+    {
+     "date": "12/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Tir de Naseri Clovis : Nkonda Titus relie l'attaque à la menace de mort de Noël contre Sky-B",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Mimi Mefo Info",
+     "url": "https://mimimefoinfos.com/naseri-clovis-shooting-sky-b-christmas-threat/"
+    },
+    {
+     "date": "07/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Yaoundé II : Désaveu total des autorités traditionnelles face aux attaques tribales",
+     "lieu": "Yaoundé",
+     "recoupe": false,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/07/yaounde-ii-desaveu-total-des-autorites-traditionnelles-face-aux-attaques-tribales/"
+    }
+   ]
+  },
+  "CV": {
+   "stats": {
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [],
+   "derniers": [
+    {
+     "date": "17/12/2026",
+     "type": "Autres violences",
+     "titre": "L'ASFIC-PJ exprime sa préoccupation au sujet des déclarations faites par le Premier ministre au Parlement au sujet d'un fonctionnaire du PJ",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Balai",
+     "url": "https://www.balai.cv/noticias/asfic-pj-manifesta-preocupacao-com-declaracoes-proferidas-pelo-pm-no-parlamento-sobre-funcionario-da-pj/?utm_source=rss&utm_medium=rss&utm_campaign=asfic-pj-manifesta-preocupacao-com-declaracoes-proferidas-pelo-pm-no-parlamento-sobre-funcionario-da-pj"
+    }
+   ]
+  },
+  "DJ": {
+   "stats": {
+    "Attaques et combats": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Djibouti",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "17/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le pétrolier coule au large des côtes de Djibouti après une attaque",
+     "lieu": "Djibouti",
+     "recoupe": false,
+     "src": "Somaliland Standard",
+     "url": "https://www.somalilandstandard.com/oil-tanker-sinks-off-the-coast-of-djibouti-following-an-attack/"
+    }
+   ]
+  },
+  "DZ": {
+   "stats": {
+    "Attaques et combats": [
+     6,
+     7
+    ],
+    "Terrorisme": [
+     1,
+     1
+    ],
+    "Enlèvements": [
+     3,
+     3
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Alger",
+     3,
+     0
+    ],
+    [
+     "Tizi-Ouzou",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "RN5 : un automobiliste attaqué et dépouillé de plus de 7 milliards de centimes",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Algerie360",
+     "url": "https://www.algerie360.com/rn5-chelghoum-laid-vol-gendarmerie-mila/"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Tizi-Ouzou : l’enfant attaqué par un loup doré est « indemne »",
+     "lieu": "Tizi-Ouzou",
+     "recoupe": false,
+     "src": "tsa-algerie.com",
+     "url": "https://www.tsa-algerie.com/tizi-ouzou-lenfant-attaque-par-un-loup-dore-est-indemne/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Israël « attaque» l’Algérie : les déclarations provocatrices de Yaïr Lapid",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Just-InfoDZ",
+     "url": "https://just-infodz.com/israel-algerie-yair-lapid-accusations-maroc-sahara-occidental/"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Attaques contre les Franco-Algériens: une double banalisation qui inquiète",
+     "lieu": "",
+     "recoupe": false,
+     "src": "tsa-algerie.com",
+     "url": "https://www.tsa-algerie.com/attaques-contre-les-franco-algeriens-une-double-banalisation-qui-inquiete/"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Enlèvements",
+     "titre": "L’Algérie remet à l’ambassade de Chine à Alger six otages chinois retenus au Mali",
+     "lieu": "Alger",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/lalgerie-remet-a-lambassade-de-chine-a-alger-six-otages-chinois-retenus-au-mali"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Mourad Atmimou suspend sa grève de la faim après huit jours de protestation",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Maghreb Émergent",
+     "url": "https://maghrebemergent.news/fr/mourad-atmimou-suspend-sa-greve-de-la-faim-apres-huit-jours-de-protestation/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Enlèvements",
+     "titre": "L'Algérie dit que six Chinois libérés après l'enlèvement du Mali",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Africanews",
+     "url": "http://www.africanews.com/2026/12/22/algeria-says-six-chinese-nationals-freed-after-mali-kidnapping/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Enlèvements",
+     "titre": "Enlevés au Mali il y a plus d’un an, six ressortissants chinois remis à l’Algérie",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Tunisie Numérique",
+     "url": "https://www.tunisienumerique.com/mali-six-otages-chinois-remis-algerie/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "UE : Elle s’attaque au gaz algérien après la frappe contre le Maroc, pas un mot sur le « poison » de Trump",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Tunisie Numérique",
+     "url": "https://www.tunisienumerique.com/ue-elle-sattaque-au-gaz-algerien-apres-la-frappe-contre-le-maroc-pas-un-mot-sur-le-poison-de-trump/"
+    },
+    {
+     "date": "04/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Alger : la police s’attaque aux véhicules abandonnés, devenus repaires de délinquants",
+     "lieu": "Alger",
+     "recoupe": false,
+     "src": "tsa-algerie.com",
+     "url": "https://www.tsa-algerie.com/alger-la-police-sattaque-aux-vehicules-abandonnes-devenus-repaires-de-delinquants/"
+    }
+   ]
+  },
+  "EG": {
+   "stats": {
+    "Attaques et combats": [
+     1,
+     1
+    ]
+   },
+   "lieux": [],
+   "derniers": [
+    {
+     "date": "26/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Des marins égyptiens rentrent chez eux après une attaque de drone contre un pétrolier",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Egypt Independent",
+     "url": "https://www.egyptindependent.com/video-egyptian-sailors-return-home-following-drone-attack-on-oil-tanker/"
+    }
+   ]
+  },
+  "ET": {
+   "stats": {
+    "Terrorisme": [
+     1,
+     1
+    ],
+    "Attaques et combats": [
+     3,
+     3
+    ]
+   },
+   "lieux": [
+    [
+     "Addis-Abeba",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Trois morts dans des affrontements à la frontière entre le Soudan et Addis Abeba",
+     "lieu": "Addis-Abeba",
+     "recoupe": false,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/vid%C3%A9o/20261225-trois-morts-dans-des-affrontements-%C3%A0-la-fronti%C3%A8re-entre-le-soudan-et-addis-abeba"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Soudan / Éthiopie : L’armée repousse une attaque à Gedaref",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Maliactu",
+     "url": "https://maliactu.net/soudan-ethiopie-larmee-repousse-une-attaque-a-gedaref/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Egypt Independent",
+     "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Terrorisme",
+     "titre": "Des hommes armés dans le sud de l'Éthiopie ont enlevé 22 femmes pour rançon",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Africanews",
+     "url": "http://www.africanews.com/2026/12/17/gunmen-in-southern-ethiopia-abduct-22-women-for-ransom/"
+    }
+   ]
+  },
+  "GA": {
+   "stats": {
+    "Autres violences": [
+     1,
+     1
+    ],
+    "Enlèvements": [
+     1,
+     1
+    ]
+   },
+   "lieux": [],
+   "derniers": [
+    {
+     "date": "15/12/2026",
+     "type": "Enlèvements",
+     "titre": "Une gabonaise de 19 ans retrouvée morte après un enlèvement et une demande de rançon",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Gabonactu",
+     "url": "https://gabonactu.com/blog/2026/12/15/une-gabonaise-de-19-ans-retrouvee-morte-apres-un-enlevement-et-une-demande-de-rancon/"
+    },
+    {
+     "date": "14/12/2026",
+     "type": "Autres violences",
+     "titre": "Droit de grève : la FOIEE menace de paralyser les secteurs stratégiques",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Gabonactu",
+     "url": "https://gabonactu.com/blog/2026/12/14/droit-de-greve-la-foiee-menace-de-paralyser-les-secteurs-strategiques/"
+    }
+   ]
+  },
+  "GH": {
+   "stats": {
+    "Attaques et combats": [
+     14,
+     20
+    ],
+    "Terrorisme": [
+     0,
+     2
+    ],
+    "Manifestations et émeutes": [
+     9,
+     13
+    ],
+    "Autres violences": [
+     7,
+     10
+    ],
+    "Enlèvements": [
+     1,
+     1
+    ],
+    "Criminalité violente": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Accra",
+     3,
+     0
+    ],
+    [
+     "Central Region",
+     2,
+     0
+    ],
+    [
+     "Eastern Region",
+     2,
+     0
+    ],
+    [
+     "Obuasi",
+     2,
+     0
+    ],
+    [
+     "Volta",
+     2,
+     0
+    ],
+    [
+     "Ashanti",
+     1,
+     0
+    ],
+    [
+     "Bono",
+     1,
+     1
+    ],
+    [
+     "Nkwanta",
+     1,
+     0
+    ],
+    [
+     "Tema",
+     1,
+     0
+    ],
+    [
+     "Volta Region",
+     1,
+     0
+    ],
+    [
+     "Western Region",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "L’abus de drogues et les armes à feu illicites alimentent les affrontements entre les galamseyers et les forces de sécurité",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Citi Newsroom",
+     "url": "https://www.citinewsroom.com/2026/12/drug-abuse-illicit-firearms-fuelling-clashes-between-galamseyers-and-security-forces-peace-council/"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "La police suspend les arrestations à Sangban après trois meurtres, craignant une nouvelle attaque en représailles",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/news/sangban-police-hold-off-arrests-reprisal"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Circonscription d'Akim Swedru: les habitants d'Aduasa protestent contre la mauvaise qualité des routes et la négligence des infrastructures",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/news/akim-swedru-constituency-aduasa-residents-protest-poor-roads"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Apple corrige une faille de l'iPhone qui, selon lui, pourrait avoir été exploitée dans des attaques ciblées",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/tech/apple-ios-27-3-1-zero-day-update"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "CSA alerte le public aux attaques en cours de Microsoft serveur",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Citi Newsroom",
+     "url": "https://www.citinewsroom.com/2026/12/csa-alerts-public-to-ongoing-microsoft-server-attacks/"
+    },
+    {
+     "date": "20/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Ghana : la police déjoue un braquage armé visant le site minier de Kunche, quatre suspects aux arrêts",
+     "lieu": "Central Region, Eastern Region",
+     "recoupe": true,
+     "src": "Mali 24",
+     "url": "https://mali24.info/ghana-la-police-dejoue-un-braquage-arme-visant-le-site-minier-de-kunche-quatre-suspects-aux-arrets/"
+    },
+    {
+     "date": "20/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Jordan pend trois hommes sur l'attaque de l'église Karak qui a tué neuf",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/news/world/jordan-executions-karak-church-attack"
+    },
+    {
+     "date": "19/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un jeune irrate aurait attaqué le convoi du député de la NPP pour Akyem Swedru",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/news/crime/irate-youth-allegedly-attack-convoy-npp-mp-akyem"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "VRA, les travailleurs de la NEDCo organisent une manifestation nationale contre le plan de participation du secteur privé",
+     "lieu": "Volta",
+     "recoupe": true,
+     "src": "JoyOnline",
+     "url": "https://www.myjoyonline.com/vra-nedco-workers-stage-nationwide-protest-against-private-sector-participation-plan/"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "La direction de Korle Bu engage le dialogue avec les auxiliaires médicaux au sujet de la manifestation prévue",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Citi Newsroom",
+     "url": "https://www.citinewsroom.com/2026/12/korle-bu-management-engages-allied-health-workers-over-planned-protest/"
+    }
+   ]
+  },
+  "GM": {
+   "stats": {
+    "Attaques et combats": [
+     3,
+     3
+    ],
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Brikama",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "24/12/2026",
+     "type": "Attaques et combats",
+     "titre": "L’ancien attaché de presse de Statehouse défend Peter Gomez contre l’attaque du gouvernement",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Standard",
+     "url": "https://standard.gm/former-statehouse-press-officer-defends-peter-gomez-against-govts-attack/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Gambie dévoile Medsafety App to Combat Fake Drugs",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Standard",
+     "url": "https://standard.gm/gambia-unveils-medsafety-app-to-combat-fake-drugs/"
+    },
+    {
+     "date": "04/12/2026",
+     "type": "Autres violences",
+     "titre": "Isatou Touray dit des clashs politiques besoin de plus d'une femme président",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Kerr Fatou",
+     "url": "https://www.kerrfatou.com/isatou-touray-says-political-clashes-underscore-need-for-a-woman-president/"
+    },
+    {
+     "date": "01/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Darboe tient l'IGP pour responsable de la conduite de la police lors des affrontements de Brikama",
+     "lieu": "Brikama",
+     "recoupe": false,
+     "src": "Kerr Fatou",
+     "url": "https://www.kerrfatou.com/darboe-holds-igp-responsible-for-police-conduct-during-brikama-clashes/"
+    }
+   ]
+  },
+  "GN": {
+   "stats": {
+    "Criminalité violente": [
+     1,
+     2
+    ],
+    "Autres violences": [
+     2,
+     3
+    ],
+    "Terrorisme": [
+     0,
+     3
+    ],
+    "Attaques et combats": [
+     1,
+     3
+    ],
+    "Manifestations et émeutes": [
+     3,
+     4
+    ],
+    "Enlèvements": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Dixinn",
+     2,
+     0
+    ],
+    [
+     "Kankan",
+     2,
+     0
+    ],
+    [
+     "Labé",
+     2,
+     0
+    ],
+    [
+     "Siguiri",
+     2,
+     1
+    ],
+    [
+     "Conakry",
+     1,
+     0
+    ],
+    [
+     "Kaloum",
+     1,
+     0
+    ],
+    [
+     "Kindia",
+     1,
+     0
+    ],
+    [
+     "Kouroussa",
+     1,
+     0
+    ],
+    [
+     "N'Zérékoré",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "25/12/2026",
+     "type": "Autres violences",
+     "titre": "Guinée Bissau: Le général Horta N'Tam gracie les militaires accusés de coup d'État",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica francais",
+     "url": "https://fr.allafrica.com/stories/202612250009.html"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Tentative de vol à main armée : six ans de prison pour Mamadou Yéro Sow au TPI de Dixinn",
+     "lieu": "Dixinn",
+     "recoupe": false,
+     "src": "Guinee7.com",
+     "url": "https://www.guinee7.com/2026/12/17/tentative-de-vol-a-main-armee-six-ans-de-prison-pour-mamadou-yero-sow-au-tpi-de-dixinn/"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Enlèvements",
+     "titre": "Un jeune risque un an de prison pour avoir volé trois rétroviseurs : « Je les ai enlevés en tirant »",
+     "lieu": "Conakry, Dixinn",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/12/18/un-jeune-risque-un-an-de-prison-pour-avoir-vole-trois-retroviseurs-je-les-ai-enleves-en-tirant/?utm_source=rss&utm_medium=rss&utm_campaign=un-jeune-risque-un-an-de-prison-pour-avoir-vole-trois-retroviseurs-je-les-ai-enleves-en-tirant"
+    },
+    {
+     "date": "16/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Labé : trois enfants blessés lors d’une attaque de chimpanzés à Tountouroun",
+     "lieu": "Labé",
+     "recoupe": false,
+     "src": "Guinee7.com",
+     "url": "https://www.guinee7.com/2026/12/16/labe-trois-enfants-blesses-lors-dune-attaque-de-chimpanzes-a-tountouroun/"
+    },
+    {
+     "date": "09/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Kindia : un conducteur de taxi-moto retrouvé mort à Samoreyah, ses collègues manifestent contre l’insécurité",
+     "lieu": "Kindia",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/12/09/kindia-un-conducteur-de-taxi-moto-retrouve-mort-a-samoreyah-ses-collegues-manifestent-contre-linsecurite/?utm_source=rss&utm_medium=rss&utm_campaign=kindia-un-conducteur-de-taxi-moto-retrouve-mort-a-samoreyah-ses-collegues-manifestent-contre-linsecurite"
+    },
+    {
+     "date": "09/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Kankan : 20 personnes interpellées après une manifestation de conducteurs de taxi-motos",
+     "lieu": "Kankan",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/12/09/kankan-20-personnes-interpellees-apres-une-manifestation-de-conducteurs-de-taxi-motos/?utm_source=rss&utm_medium=rss&utm_campaign=kankan-20-personnes-interpellees-apres-une-manifestation-de-conducteurs-de-taxi-motos"
+    },
+    {
+     "date": "04/12/2026",
+     "type": "Autres violences",
+     "titre": "« Je ne suis pas fou pour parler d’un coup d’État dans un restaurant », se défend un accusé d’atteinte à la sûreté de l’État",
+     "lieu": "Kaloum",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/12/04/je-ne-suis-pas-fou-pour-parler-dun-coup-detat-dans-un-restaurant-se-defend-un-accuse-datteinte-a-la-surete-de-letat/?utm_source=rss&utm_medium=rss&utm_campaign=je-ne-suis-pas-fou-pour-parler-dun-coup-detat-dans-un-restaurant-se-defend-un-accuse-datteinte-a-la-surete-de-letat"
+    },
+    {
+     "date": "02/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Kouroussa : des élèves du lycée Amical Cabral manifestent contre la mutation de leur censeur",
+     "lieu": "Kouroussa, Kankan",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/11/30/kouroussa-des-eleves-du-lycee-amical-cabral-manifestent-contre-la-mutation-de-leur-censeur/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-des-eleves-du-lycee-amical-cabral-manifestent-contre-la-mutation-de-leur-censeur"
+    },
+    {
+     "date": "26/11/2026",
+     "type": "Attaques et combats",
+     "titre": "Attaque armée contre un cambiste à N’Zérékoré : plus de 15 millions GNF emportés par les malfaiteurs",
+     "lieu": "N'Zérékoré",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/11/26/attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs/?utm_source=rss&utm_medium=rss&utm_campaign=attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs"
+    },
+    {
+     "date": "24/11/2026",
+     "type": "Terrorisme",
+     "titre": "Sécurité / Afrique de l’Ouest : les jihadistes misent sur les failles de l’Etat",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Le Nouveau Reporter",
+     "url": "https://lenouveaureporter.com/securite-afrique-de-louest-les-jihadistes-misent-sur-les-failles-de-letat/"
+    }
+   ]
+  },
+  "GW": {
+   "stats": {
+    "Autres violences": [
+     1,
+     2
+    ],
+    "Attaques et combats": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Bissau",
+     3,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "25/12/2026",
+     "type": "Autres violences",
+     "titre": "Guinée-Bissau: le général Horta N'Tam gracie les militaires accusés de coup d'État",
+     "lieu": "Bissau",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261225-guin%C3%A9e-bissau-le-g%C3%A9n%C3%A9ral-horta-n-tam-gracie-les-militaires-accus%C3%A9s-de-coup-d-%C3%A9tat"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Domingos Simões Pereira s'attaque à la crise politique en Guinée-Bissau lors de l'investiture du Cap-Vert PR",
+     "lieu": "Bissau",
+     "recoupe": false,
+     "src": "Forbes África Lusofona",
+     "url": "https://forbesafricalusofona.com/domingos-simoes-pereira-aborda-crise-politica-na-guine-bissau-durante-investidura-do-pr-de-cabo-verde/"
+    },
+    {
+     "date": "26/11/2026",
+     "type": "Autres violences",
+     "titre": "Guinée-Bissau : La junte militaire prolonge la transition de 3 ans et reporte les élections",
+     "lieu": "Bissau",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/international/128089-guinee-bissau-la-junte-militaire-prolonge-la-transition-de-3-ans-et-reporte-les-elections"
+    }
+   ]
+  },
+  "KE": {
+   "stats": {
+    "Attaques et combats": [
+     6,
+     7
+    ],
+    "Terrorisme": [
+     4,
+     4
+    ],
+    "Manifestations et émeutes": [
+     6,
+     6
+    ],
+    "Autres violences": [
+     5,
+     5
+    ],
+    "Enlèvements": [
+     3,
+     3
+    ]
+   },
+   "lieux": [
+    [
+     "Nairobi",
+     3,
+     1
+    ],
+    [
+     "Bungoma",
+     1,
+     0
+    ],
+    [
+     "Eldoret",
+     1,
+     0
+    ],
+    [
+     "Machakos",
+     1,
+     0
+    ],
+    [
+     "Meru",
+     1,
+     0
+    ],
+    [
+     "Mombasa",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le président du Kenya meurt après une attaque à son domicile",
+     "lieu": "Machakos",
+     "recoupe": false,
+     "src": "The Kenya Times",
+     "url": "https://thekenyatimes.com/orbituaries/presidents-award-kenya-chairman-dies-after-attack-at-his-home/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Autres violences",
+     "titre": "Ruto brise le silence après la menace de l'IEBC de Gachagua",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Kenyans.co.ke",
+     "url": "https://www.kenyans.co.ke/news/130548-ruto-warns-politicians-against-interfering-iebcs-management-2027-elections"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Gachagua se félicite du dialogue avec l'IEBC au milieu des plans de protestation",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Citizen Digital",
+     "url": "https://citizen.digital/article/gachagua-welcomes-dialogue-with-iebc-amid-protest-plans-n396133"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Une femme kényane basée aux États-Unis survit à une attaque par un gardien lors de sa visite de Noël",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Standard — Kenya",
+     "url": "https://www.standardmedia.co.ke/article/2001564781/us-based-kenyan-woman-survives-attack-by-caretaker-during-christmas-visit"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Terrorisme",
+     "titre": "Le KHRC demande l'arrestation d'assaillants de Sifuna, des financiers démasqués",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Citizen Digital",
+     "url": "https://citizen.digital/article/khrc-demands-sifuna-rally-attackers-arrested-financiers-unmasked-n395957"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Autres violences",
+     "titre": "Ruto rompt le silence sur Gachagua.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Kenya Times",
+     "url": "https://thekenyatimes.com/latest-kenya-times-news/ruto-breaks-silence-on-gachaguas-planned-january-protests-makes-fresh-promise/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Montre-moi où j'ai ordonné la fusillade des manifestants du Gen Z, Ruto ose les critiques",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Citizen Digital",
+     "url": "https://citizen.digital/article/show-me-where-i-ordered-shooting-of-gen-z-protesters-ruto-dares-critics-n395953"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Linda Mwananchi Leaders Recount Échapper Attaques, Coups de feu dans Eldoret Rallye",
+     "lieu": "Eldoret",
+     "recoupe": true,
+     "src": "Kenyans.co.ke",
+     "url": "https://www.kenyans.co.ke/news/130453-linda-mwananchi-leaders-recount-vehicle-attacks-gunshots-and-teargas-during-eldoret"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Autres violences",
+     "titre": "Les inspecteurs arrêtent les suspects avec de fausses cartes d'identité militaires dans le détournement de voiture",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Kenyans.co.ke",
+     "url": "https://www.kenyans.co.ke/news/130395-detectives-arrest-suspected-carjackers-fake-military-id-nakuru"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "L'autoroute Nairobi-Mombasa bloquée en tant que résidents en colère Étape manifestations",
+     "lieu": "Nairobi, Mombasa",
+     "recoupe": false,
+     "src": "Kenyans.co.ke",
+     "url": "https://www.kenyans.co.ke/news/130396-traffic-disruption-along-nairobi-mombasa-highway-residents-protest-lukenya"
+    }
+   ]
+  },
+  "KM": {
+   "stats": {
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [],
+   "derniers": [
+    {
+     "date": "22/12/2026",
+     "type": "Autres violences",
+     "titre": "Comores: l'université publique paralysée par une grève des étudiants et des professeurs",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261222-comores-l-universit%C3%A9-publique-paralys%C3%A9e-par-une-gr%C3%A8ve-des-%C3%A9tudiants-et-des-professeurs"
+    }
+   ]
+  },
+  "LR": {
+   "stats": {
+    "Autres violences": [
+     1,
+     3
+    ],
+    "Manifestations et émeutes": [
+     2,
+     4
+    ],
+    "Attaques et combats": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Monrovia",
+     4,
+     0
+    ],
+    [
+     "Bomi",
+     1,
+     0
+    ],
+    [
+     "Nimba",
+     1,
+     0
+    ],
+    [
+     "Paynesville",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "18/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "STAND menace toute la nation de protester contre le marché de Bea Mountain, Accuse la Législature de trahir le Libéria",
+     "lieu": "Monrovia",
+     "recoupe": false,
+     "src": "FrontPageAfrica — Liberia",
+     "url": "https://frontpageafricaonline.com/stand-threatens-nationwide-protest-over-bea-mountain-deal-accuses-legislature-of-betraying-liberia/"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Autres violences",
+     "titre": "Libéria : WHI forme 50 parties prenantes à Bomi pour lutter contre la maltraitance des enfants et la traite des êtres humains",
+     "lieu": "Bomi",
+     "recoupe": false,
+     "src": "FrontPageAfrica — Liberia",
+     "url": "https://frontpageafricaonline.com/liberia-whi-trains-50-stakeholders-in-bomi-to-combat-child-abuse-human-trafficking/"
+    },
+    {
+     "date": "14/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Le Libéria fait face à une fermeture des transports à l'échelle nationale alors que le syndicat proteste contre les points de contrôle de la police et les pratiques de contravention",
+     "lieu": "Monrovia",
+     "recoupe": false,
+     "src": "FrontPageAfrica — Liberia",
+     "url": "https://frontpageafricaonline.com/liberia-faces-nationwide-transport-shutdown-as-union-protests-police-checkpoints-ticketing-practices/"
+    },
+    {
+     "date": "07/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Les attaques politiques contre le vice-président Fallah soulèvent des questions concernant son parcours public",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Global News Network Liberia",
+     "url": "https://gnnliberia.com/deputy-speaker-fallah-political-attacks-raise-questions-over-his-public-record/"
+    },
+    {
+     "date": "26/11/2026",
+     "type": "Autres violences",
+     "titre": "Liberia: «La réglementation ne doit pas devenir une restriction» — Le président du PUL affronte la LTA sur les règles de la radio",
+     "lieu": "Paynesville",
+     "recoupe": false,
+     "src": "FrontPageAfrica — Liberia",
+     "url": "https://frontpageafricaonline.com/liberia-regulation-must-not-become-restriction-pul-president-confronts-lta-over-radio-rules/"
+    },
+    {
+     "date": "12/11/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Libéria : l'Université de Nimba suspend des étudiants dirigeants après une manifestation contre le sénateur Twayen",
+     "lieu": "Nimba",
+     "recoupe": false,
+     "src": "FrontPageAfrica — Liberia",
+     "url": "https://frontpageafricaonline.com/liberia-nimba-university-suspends-student-leaders-after-protest-against-senator-twayen/"
+    },
+    {
+     "date": "06/11/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Libéria : NPA dévoile des mesures pour réduire la congestion portuaire alors que les importateurs protestent contre les retards et la hausse des frais",
+     "lieu": "Monrovia",
+     "recoupe": false,
+     "src": "FrontPageAfrica — Liberia",
+     "url": "https://frontpageafricaonline.com/liberia-npa-unveils-measures-to-ease-port-congestion-as-importers-protest-delays-rising-fees/"
+    },
+    {
+     "date": "27/10/2026",
+     "type": "Autres violences",
+     "titre": "Libéria : Un dauphin tué et massacré avant l'arrivée de l'équipe de secours de la NaFAA",
+     "lieu": "Monrovia",
+     "recoupe": false,
+     "src": "FrontPageAfrica — Liberia",
+     "url": "https://frontpageafricaonline.com/liberia-dolphin-killed-butchered-before-nafaa-rescue-team-arrived/"
+    }
+   ]
+  },
+  "LS": {
+   "stats": {
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [],
+   "derniers": [
+    {
+     "date": "06/12/2026",
+     "type": "Autres violences",
+     "titre": "UN HOMME ARRÊTÉ APRÈS UN PROJET DE VOL TRANSFRONTALIER DE 51 000 €",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Eswatini Positive News",
+     "url": "https://eswatinipositivenews.online/man-arrested-after-e51-000-cross-border-robbery-plot/"
+    }
+   ]
+  },
+  "LY": {
+   "stats": {
+    "Attaques et combats": [
+     3,
+     6
+    ],
+    "Manifestations et émeutes": [
+     2,
+     2
+    ]
+   },
+   "lieux": [
+    [
+     "Benghazi",
+     5,
+     0
+    ],
+    [
+     "Tripoli",
+     2,
+     0
+    ],
+    [
+     "Gharyan",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "17/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Trois tués dans une attaque contre un véhicule de la police judiciaire en Libye occidentale",
+     "lieu": "Gharyan",
+     "recoupe": false,
+     "src": "Libya Review",
+     "url": "https://libyareview.com/70439/three-killed-in-attack-on-judicial-police-vehicle-in-west-libya/"
+    },
+    {
+     "date": "16/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Le syndicat annonce un retour à l'école après trois mois de protestation",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Libya Review",
+     "url": "https://libyareview.com/70426/libyan-teachers-union-announces-return-to-schools-after-three-month-protest/"
+    },
+    {
+     "date": "12/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Des manifestants libyens à Tripoli réclament l'expulsion des migrants",
+     "lieu": "Tripoli",
+     "recoupe": false,
+     "src": "Libya Review",
+     "url": "https://libyareview.com/70360/libyan-protesters-in-tripoli-call-for-deportation-of-migrants/"
+    },
+    {
+     "date": "02/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Attaque à Benghazi : Tripoli convoque son ambassadeur en Ukraine, l’Est réclame des indemnisations",
+     "lieu": "Benghazi, Tripoli",
+     "recoupe": true,
+     "src": "Maghreb Émergent",
+     "url": "https://maghrebemergent.news/fr/attaque-a-benghazi-tripoli-convoque-son-ambassadeur-en-ukraine-lest-reclame-des-indemnisations/"
+    },
+    {
+     "date": "29/11/2026",
+     "type": "Attaques et combats",
+     "titre": "Attaque de Benghazi : le camp Haftar veut faire payer Kiev",
+     "lieu": "Benghazi",
+     "recoupe": false,
+     "src": "Maghreb Émergent",
+     "url": "https://maghrebemergent.news/fr/attaque-de-benghazi-le-camp-haftar-veut-faire-payer-kiev/"
+    },
+    {
+     "date": "27/11/2026",
+     "type": "Attaques et combats",
+     "titre": "L'Italien Meloni concerné après l'attaque de l'Ukraine sur un navire russe en Libye",
+     "lieu": "Benghazi",
+     "recoupe": true,
+     "src": "Africanews",
+     "url": "http://www.africanews.com/2026/11/26/italys-meloni-concerned-after-ukraine-attack-on-russian-ship-in-libya/"
+    },
+    {
+     "date": "27/11/2026",
+     "type": "Attaques et combats",
+     "titre": "Est du pays - Deux navires, dont un russe, attaqués près de Benghazi",
+     "lieu": "Benghazi",
+     "recoupe": true,
+     "src": "AllAfrica (LY)",
+     "url": "https://fr.allafrica.com/stories/202611230190.html"
+    },
+    {
+     "date": "24/11/2026",
+     "type": "Attaques et combats",
+     "titre": "L'attaque ukrainienne au large de Benghazi ravive la tension entre les belligérants libyens",
+     "lieu": "Benghazi",
+     "recoupe": false,
+     "src": "AllAfrica (LY)",
+     "url": "https://fr.allafrica.com/stories/202611240290.html"
+    }
+   ]
+  },
+  "MA": {
+   "stats": {
+    "Attaques et combats": [
+     5,
+     5
+    ],
+    "Manifestations et émeutes": [
+     6,
+     6
+    ],
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Casablanca",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "25/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Casablanca : manifestation empêchée devant le CHU Ibn Rochd en soutien à Cherkab et Seddar",
+     "lieu": "Casablanca",
+     "recoupe": false,
+     "src": "Yabiladi.com",
+     "url": "https://www.yabiladi.com/articles/details/211609/casablanca-manifestation-empechee-devant-rochd.html?utm_source=rss_yabiladi"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Maroc : manifestations dans plusieurs villes contre la normalisation avec Israël",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Yabiladi.com",
+     "url": "https://www.yabiladi.com/articles/details/211391/maroc-manifestations-dans-plusieurs-villes.html?utm_source=rss_yabiladi"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Apple corrige une faille critique sur iPhone, potentiellement exploitée dans des attaques ciblées",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Hespress Français - Actualités du Maroc",
+     "url": "https://fr.hespress.com/501495-apple-corrige-une-faille-critique-sur-iphone-potentiellement-exploitee-dans-des-attaques-ciblees.html"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Autres violences",
+     "titre": "Eau : environ 909 millions de personnes confrontées à l’insécurité hydrique",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Lebrief",
+     "url": "https://www.lebrief.ma/100177691-linsecurite-hydrique/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Taounate : des manifestants marchent pour réclamer un meilleur accès à neuf villages enclavés",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Yabiladi.com",
+     "url": "https://www.yabiladi.com/articles/details/211346/taounate-manifestants-marchent-pour-reclamer.html?utm_source=rss_yabiladi"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Tindouf : les milices du Polisario dispersent par la force une manifestation",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Yabiladi.com",
+     "url": "https://www.yabiladi.com/articles/details/211253/tindouf-milices-polisario-dispersent-force.html?utm_source=rss_yabiladi"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Avions de combat : le Maroc s'intéresse au chasseur sud-coréen compatible avec ses F-16",
+     "lieu": "",
+     "recoupe": false,
+     "src": "La Nouvelle Tribune",
+     "url": "https://lanouvelletribune.info/2026/12/avions-de-combat-le-maroc-sinteresse-au-chasseur-sud-coreen-compatible-avec-ses-f-16/"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Manifestation à Tunis, affrontements au Soudan du Sud, rejet du recours marocain par le TAS : l'hebdo Afrique",
+     "lieu": "",
+     "recoupe": false,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/afrique/20261218-manifestation-%C3%A0-tunis-affrontements-au-soudan-du-sud-rejet-du-recours-marocain-par-le-tas-l-hebdo-afrique"
+    },
+    {
+     "date": "10/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un fossile révèle que le spinosaure du Maroc livrait de féroces combats",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Yabiladi.com",
+     "url": "https://www.yabiladi.com/articles/details/210196/fossile-revele-spinosaure-maroc-livrait.html?utm_source=rss_yabiladi"
+    },
+    {
+     "date": "06/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Souk Sebt Oulad Nemma : un mort et trois blessés dans une attaque à coups de pierres",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Yabiladi.com",
+     "url": "https://www.yabiladi.com/articles/details/209828/souk-sebt-oulad-nemma-mort.html?utm_source=rss_yabiladi"
+    }
+   ]
+  },
+  "MG": {
+   "stats": {
+    "Attaques et combats": [
+     6,
+     6
+    ],
+    "Criminalité violente": [
+     4,
+     4
+    ],
+    "Autres violences": [
+     1,
+     1
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Antananarivo",
+     1,
+     0
+    ],
+    [
+     "Antsirabe",
+     1,
+     0
+    ],
+    [
+     "Toamasina",
+     1,
+     0
+    ],
+    [
+     "Toliara",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "23/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Antananarivo ville - Un cambrioleur et un voleur à l'arraché écroués à Antanimora",
+     "lieu": "Antananarivo",
+     "recoupe": false,
+     "src": "AllAfrica (MG)",
+     "url": "https://fr.allafrica.com/stories/202612230462.html"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "TOAMASINA - Un homme tué lors d’un affrontement avec la police",
+     "lieu": "Toamasina",
+     "recoupe": false,
+     "src": "L Express de Madagascar",
+     "url": "https://www.lexpress.mg/2026/12/toamasina-un-homme-tue-lors-dun.html"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Criminalité violente",
+     "titre": "ANTSIRABE - Un présumé bandit tué par balle après l’alerte des riverains",
+     "lieu": "Antsirabe",
+     "recoupe": false,
+     "src": "L Express de Madagascar",
+     "url": "https://www.lexpress.mg/2026/12/antsirabe-un-presume-bandit-tue-par.html"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Grève à l'ACM : le directeur général menace de sanctionner les manifestants",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Madagascar Tribune",
+     "url": "https://www.madagascar-tribune.com/Greve-a-l-ACM-le-directeur-general-menace-de-sanctionner-les-manifestants.html"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "INSÉCURITÉ À TOLIARA - Quarante individus attaquent une famille à Betsingilo",
+     "lieu": "Toliara",
+     "recoupe": false,
+     "src": "L Express de Madagascar",
+     "url": "https://www.lexpress.mg/2026/12/insecurite-toliara-quarante-individus.html"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Autres violences",
+     "titre": "Coup d'État de Madagascar : Andry Rajoelina dénonce une \"ingérence étrangère\"",
+     "lieu": "",
+     "recoupe": false,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/%C3%A9missions/en-t%C3%AAte-%C3%A0-t%C3%AAte/20261217-coup-d-%C3%A9tat-de-madagascar-andry-rajoelina-d%C3%A9nonce-une-ing%C3%A9rence-%C3%A9trang%C3%A8re"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Criminalité violente",
+     "titre": "INSÉCURITÉ - Un présumé bandit tué par balle au bord de l’Ikopa",
+     "lieu": "",
+     "recoupe": false,
+     "src": "L Express de Madagascar",
+     "url": "https://www.lexpress.mg/2026/12/insecurite-un-presume-bandit-tue-par.html"
+    },
+    {
+     "date": "13/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Vol de zébus - Les attaques armées reprennent dans le Sud",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MG)",
+     "url": "https://fr.allafrica.com/stories/202612130006.html"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Attaques et combats",
+     "titre": "« Mitohy ny tolona » - Une compilation, plusieurs voix pour un même combat",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MG)",
+     "url": "https://fr.allafrica.com/stories/202612110710.html"
+    },
+    {
+     "date": "10/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Ambohidratrimo - Un réseau de cambrioleurs démantelé par les gendarmes",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MG)",
+     "url": "https://fr.allafrica.com/stories/202612100668.html"
+    }
+   ]
+  },
+  "ML": {
+   "stats": {
+    "Terrorisme": [
+     23,
+     53
+    ],
+    "Attaques et combats": [
+     8,
+     15
+    ],
+    "Autres violences": [
+     6,
+     7
+    ],
+    "Enlèvements": [
+     2,
+     4
+    ],
+    "Criminalité violente": [
+     5,
+     12
+    ]
+   },
+   "lieux": [
+    [
+     "Tombouctou",
+     10,
+     8
+    ],
+    [
+     "Bamako",
+     6,
+     2
+    ],
+    [
+     "Kidal",
+     6,
+     2
+    ],
+    [
+     "Niono",
+     6,
+     4
+    ],
+    [
+     "Ségou",
+     6,
+     5
+    ],
+    [
+     "Gao",
+     4,
+     3
+    ],
+    [
+     "Ménaka",
+     4,
+     3
+    ],
+    [
+     "Léré",
+     3,
+     3
+    ],
+    [
+     "San",
+     3,
+     2
+    ],
+    [
+     "Sévaré",
+     3,
+     0
+    ],
+    [
+     "Djenné",
+     2,
+     2
+    ],
+    [
+     "Douentza",
+     2,
+     1
+    ],
+    [
+     "Kayes",
+     2,
+     1
+    ],
+    [
+     "Kéniéba",
+     2,
+     0
+    ],
+    [
+     "Koulikoro",
+     2,
+     1
+    ],
+    [
+     "Koutiala",
+     2,
+     1
+    ],
+    [
+     "Mopti",
+     2,
+     2
+    ],
+    [
+     "Sikasso",
+     2,
+     1
+    ],
+    [
+     "Tessalit",
+     2,
+     2
+    ],
+    [
+     "Azawad",
+     1,
+     0
+    ],
+    [
+     "Bafoulabé",
+     1,
+     1
+    ],
+    [
+     "Bourem",
+     1,
+     1
+    ],
+    [
+     "Diéma",
+     1,
+     0
+    ],
+    [
+     "Goundam",
+     1,
+     0
+    ],
+    [
+     "Koro",
+     1,
+     1
+    ],
+    [
+     "Nioro du Sahel",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
+     "lieu": "Nioro du Sahel, Sikasso",
+     "recoupe": true,
+     "src": "Malijet",
+     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "titre": "Opération Dougoukoloko : les FAMa frappent deux importantes bases terroristes près de Nampala",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/operation-dougoukoloko-les-fama-frappent-deux-importantes-bases-terroristes-pres-de-nampala"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Terrorisme",
+     "titre": "Bourem : un directeur d’école enlevé par des hommes armés",
+     "lieu": "Bourem",
+     "recoupe": true,
+     "src": "Studio Tamani",
+     "url": "https://www.studiotamani.org/211895-bourem-un-directeur-decole-enleve-par-des-hommes-armes"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Enlèvements",
+     "titre": "Vu de Chine : comment le sauvetage des six otages au Mali confirme la puissance de l’ANP",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Algérie Patriotique",
+     "url": "https://algeriepatriotique.com/2026/12/22/vu-de-chine-comment-le-sauvetage-des-six-otages-au-mali-confirme-la-puissance-de-lanp/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Attaque contre des forains à Gao",
+     "lieu": "Gao",
+     "recoupe": true,
+     "src": "Studio Tamani",
+     "url": "https://www.studiotamani.org/211825-attaque-contre-des-forains-a-gao"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Autres violences",
+     "titre": "Mali : le soutien présumé de l’Ukraine aux rebelles de l’Azawad inquiète les alliés occidentaux de Kiev",
+     "lieu": "Azawad",
+     "recoupe": false,
+     "src": "Emedia",
+     "url": "https://emedia.sn/mali-le-soutien-presume-de-lukraine-aux-rebelles-de-lazawad-inquiete-les-allies-occidentaux-de-kiev/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Criminalité violente",
+     "titre": "YANFOLILA : Deux redoutables braqueurs arrêtés par les éléments de la BMI",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/yanfolila-deux-redoutables-braqueurs-arretes-par-les-elements-de-la-bmi"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Mali: dix civils d'une même famille tués par un drone, l'armée et Africa Corps mis en cause",
+     "lieu": "",
+     "recoupe": true,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261220-mali-dix-civils-d-une-m%C3%AAme-famille-tu%C3%A9s-par-un-drone-l-arm%C3%A9e-et-africa-corps-mis-en-cause"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Autres violences",
+     "titre": "Mali : 10 civils, dont des enfants, tués dans le nord du pays",
+     "lieu": "",
+     "recoupe": true,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/vid%C3%A9o/20261221-mali-10-civils-dont-des-enfants-tu%C3%A9s-dans-le-nord-du-pays"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Terrorisme",
+     "titre": "Mali : l'armée annonce au moins sept « terroristes » neutralisés près de Dogofri et de Tonka",
+     "lieu": "Bamako",
+     "recoupe": true,
+     "src": "Malijet",
+     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313335-mali-larmee-annonce-au-moins-sept-terroristes-neutral.html"
+    }
+   ]
+  },
+  "MR": {
+   "stats": {
+    "Attaques et combats": [
+     2,
+     3
+    ],
+    "Autres violences": [
+     2,
+     2
+    ],
+    "Terrorisme": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Nouakchott",
+     1,
+     1
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "15/12/2026",
+     "type": "Terrorisme",
+     "titre": "Mauritanie: la police disperse une manifestation contre «l’arrestation arbitraire» de militants",
+     "lieu": "Nouakchott",
+     "recoupe": true,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261215-mauritanie-la-police-disperse-une-manifestation-contre-l-arrestation-arbitraire-de-militants"
+    },
+    {
+     "date": "14/12/2026",
+     "type": "Autres violences",
+     "titre": "Les syndicats de l’enseignement menacent d’un arrêt de travail jeudi et d’un sit-in devant la primature pour réclamer certains droits",
+     "lieu": "",
+     "recoupe": false,
+     "src": "fr.saharamedias.net",
+     "url": "https://fr.saharamedias.net/les-syndicats-de-lenseignement-menacent-dun-arret-de-travail-jeudi-et-dun-sit-in-devant-la-primature-pour-reclamer-certains-droits/"
+    },
+    {
+     "date": "09/12/2026",
+     "type": "Attaques et combats",
+     "titre": "La Mauritanie solidaire avec le Qatar après l’attaque dont a été victime son méthanier dans la région du Golfe",
+     "lieu": "",
+     "recoupe": false,
+     "src": "fr.saharamedias.net",
+     "url": "https://fr.saharamedias.net/la-mauritanie-solidaire-avec-le-qatar-apres-lattaque-dont-a-ete-victime-son-methanier-dans-la-region-du-golfe/"
+    },
+    {
+     "date": "01/12/2026",
+     "type": "Attaques et combats",
+     "titre": "PIKINE : Le présumé meurtrier de Saliou Faye, tué au cours d'un affrontement entre deux gangs, intercepté à Kébémer sur la route de la Mauritanie",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Dakar Actu",
+     "url": "https://www.dakaractu.com/PIKINE-Le-presume-meurtrier-de-Saliou-Faye-tue-au-cours-d-un-affrontement-entre-deux-gangs-intercepte-a-Kebemer-sur-la_a278743.html"
+    },
+    {
+     "date": "28/11/2026",
+     "type": "Autres violences",
+     "titre": "Inal (Mauritanie): l'histoire d'un massacre qui refuse de tomber dans l'oubli",
+     "lieu": "",
+     "recoupe": false,
+     "src": "BBC Afrique",
+     "url": "https://www.bbc.com/afrique/articles/c623k0ggjmgo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "date": "10/11/2026",
+     "type": "Attaques et combats",
+     "titre": "Biram Dah Abeid démissionne et déplace son combat hors du Parlement",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MR)",
+     "url": "https://fr.allafrica.com/stories/202611100749.html"
+    }
+   ]
+  },
+  "MU": {
+   "stats": {
+    "Enlèvements": [
+     2,
+     2
+    ],
+    "Attaques et combats": [
+     7,
+     7
+    ],
+    "Autres violences": [
+     2,
+     2
+    ],
+    "Manifestations et émeutes": [
+     5,
+     5
+    ]
+   },
+   "lieux": [
+    [
+     "Curepipe",
+     1,
+     0
+    ],
+    [
+     "Port-Louis",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "26/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un touriste indien, 33 ans, quitte l'île Maurice le 25 décembre après l'attaque de Cheetah",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News Moris",
+     "url": "https://newsmoris.com/indian-tourist-33-leaves-mauritius-on-25-december-after-cheetah-attack/"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Les employés manifestent devant le Bureau du travail",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MU)",
+     "url": "https://fr.allafrica.com/stories/202612230548.html"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Plus de 90 000 roupies ont été élevées pour les travailleurs du monde entier avant la manifestation devant le ministère du Travail",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News Moris",
+     "url": "https://newsmoris.com/more-than-rs-90000-raised-for-world-knits-workers-ahead-of-protest-outside-labour-ministry/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "World Knits : plus de Rs 90 000 recueillies en cinq jours pour le fonds de solidarité, une manifestation prévue ce mercredi",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Defi Media — Maurice",
+     "url": "https://defimedia.info/world-knits-plus-de-rs-90-000-recueillies-en-cinq-jours-pour-le-fonds-de-solidarite-une"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Tourist Sues après 19 jours en clinique après l'attaque violente de Cheetah de l'île Maurice",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News Moris",
+     "url": "https://newsmoris.com/tourist-sues-after-19-days-in-clinic-following-violent-mauritius-cheetah-attack/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "NCE 2026 : malgré des révisions perturbées par les émeutes, Dylan décroche une place au RCPL",
+     "lieu": "Port-Louis",
+     "recoupe": false,
+     "src": "Defi Media — Maurice",
+     "url": "https://defimedia.info/nce-2026-malgre-des-revisions-perturbees-par-les-emeutes-dylan-decroche-une-place-au-rcpl"
+    },
+    {
+     "date": "12/12/2026",
+     "type": "Enlèvements",
+     "titre": "Mort de Chiranjeevi Ramadu : son oncle évoque un enlèvement présumé en mars",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Defi Media — Maurice",
+     "url": "https://defimedia.info/mort-de-chiranjeevi-ramadu-son-oncle-evoque-un-enlevement-presume-en-mars"
+    },
+    {
+     "date": "09/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Le syndicat annonce des manifestations",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MU)",
+     "url": "https://fr.allafrica.com/stories/202612090617.html"
+    },
+    {
+     "date": "08/12/2026",
+     "type": "Attaques et combats",
+     "titre": "L’Escalier : un singe attaque un garçonnet de quatre ans",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Defi Media — Maurice",
+     "url": "https://defimedia.info/lescalier-un-singe-attaque-un-garconnet-de-quatre-ans"
+    },
+    {
+     "date": "08/12/2026",
+     "type": "Autres violences",
+     "titre": "Bambous : une mère et son fils de deux ans séquestrés",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Defi Media — Maurice",
+     "url": "https://defimedia.info/bambous-une-mere-et-son-fils-de-deux-ans-sequestres"
+    }
+   ]
+  },
+  "MW": {
+   "stats": {
+    "Attaques et combats": [
+     4,
+     4
+    ],
+    "Autres violences": [
+     2,
+     2
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Lilongwe",
+     1,
+     0
+    ],
+    [
+     "Ntchisi",
+     1,
+     0
+    ],
+    [
+     "Zomba",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "22/12/2026",
+     "type": "Autres violences",
+     "titre": "Combattre le meurtre des femmes",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Nation — Malawi",
+     "url": "https://mwnation.com/fighting-the-killing-of-women/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Le gouverneur du DPP Chikwanje menace Zomba DC des protestations de DRHC, et les critiques crient mal",
+     "lieu": "Zomba",
+     "recoupe": false,
+     "src": "Nyasa Times",
+     "url": "https://www.nyasatimes.com/dpp-governor-chikwanje-threatens-zomba-dc-over-hrdc-protests-and-critics-cry-foul/?utm_source=rss&utm_medium=rss&utm_campaign=dpp-governor-chikwanje-threatens-zomba-dc-over-hrdc-protests-and-critics-cry-foul"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Homme retenu sur l'attaque de marteau adolescent",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Malawi24",
+     "url": "https://malawi24.com/2026/12/17/man-held-over-teenager-hammer-attack/"
+    },
+    {
+     "date": "16/12/2026",
+     "type": "Autres violences",
+     "titre": "A massacre is a massacre: Why Nanjing must never be forgotten",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Malawi24",
+     "url": "https://malawi24.com/2026/12/16/a-massacre-is-a-massacre-why-nanjing-must-never-be-forgotten/"
+    },
+    {
+     "date": "07/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un officier de l'agriculture tué dans l'attaque de Ntchisi",
+     "lieu": "Ntchisi",
+     "recoupe": false,
+     "src": "Malawi24",
+     "url": "https://malawi24.com/2026/12/07/agriculture-officer-killed-in-ntchisi-attack/"
+    },
+    {
+     "date": "01/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Les attaques contre les albinos reprennent alors que la police retient un voisin en lien avec les restes d'un enfant",
+     "lieu": "Lilongwe",
+     "recoupe": false,
+     "src": "Nyasa Times",
+     "url": "https://www.nyasatimes.com/albinism-attacks-return-as-police-hold-neighbour-over-childs-remains/?utm_source=rss&utm_medium=rss&utm_campaign=albinism-attacks-return-as-police-hold-neighbour-over-childs-remains"
+    },
+    {
+     "date": "30/11/2026",
+     "type": "Attaques et combats",
+     "titre": "La plate-forme de dialogue constructif dit que l'appel du PAC n'est pas une attaque contre le président.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Nyasa Times",
+     "url": "https://www.nyasatimes.com/constructive-dialogue-platform-says-pacs-call-is-not-an-attack-on-the-president/?utm_source=rss&utm_medium=rss&utm_campaign=constructive-dialogue-platform-says-pacs-call-is-not-an-attack-on-the-president"
+    }
+   ]
+  },
+  "MZ": {
+   "stats": {
+    "Manifestations et émeutes": [
+     7,
+     8
+    ],
+    "Terrorisme": [
+     17,
+     17
+    ],
+    "Autres violences": [
+     5,
+     5
+    ],
+    "Attaques et combats": [
+     1,
+     1
+    ],
+    "Enlèvements": [
+     2,
+     2
+    ]
+   },
+   "lieux": [
+    [
+     "Cabo Delgado",
+     7,
+     4
+    ],
+    [
+     "Maputo",
+     7,
+     3
+    ],
+    [
+     "Mocambique",
+     5,
+     3
+    ],
+    [
+     "Niassa",
+     5,
+     3
+    ],
+    [
+     "Macomia",
+     3,
+     3
+    ],
+    [
+     "Montepuez",
+     1,
+     1
+    ],
+    [
+     "Nampula",
+     1,
+     0
+    ],
+    [
+     "Pemba",
+     1,
+     1
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "titre": "168 étudiants affectés par des attaques terroristes à Cabo Delgado passeront des examens en janvier",
+     "lieu": "Cabo Delgado",
+     "recoupe": false,
+     "src": "AIM — Agencia de Informacao de Mocambique",
+     "url": "https://aimnews.org/2026/12/27/168-students-affected-by-terrorist-attacks-in-cabo-delgado-to-sit-exams-in-january/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Autres violences",
+     "titre": "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
+     "lieu": "Niassa",
+     "recoupe": false,
+     "src": "O Pais Mozambique",
+     "url": "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Terrorisme",
+     "titre": "Terrorisme: l'Etat islamique revendique la mort de dix soldats à Macomia",
+     "lieu": "Macomia",
+     "recoupe": false,
+     "src": "Carta de Moçambique",
+     "url": "https://cartamz.com/sociedade/55967/terrorismo-estado-islamico-reivindica-a-morte-de-dez-soldados-em-macomia/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Enlèvements",
+     "titre": "Au moins 12 morts après les enlèvements de l'église de Niassa",
+     "lieu": "Niassa",
+     "recoupe": false,
+     "src": "Zitamar News",
+     "url": "https://www.zitamar.com/at-least-12-found-dead-after-niassa-church-abductions/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Terrorisme",
+     "titre": "Les terroristes attaquent de nouveau le district de Nipepe à Niassa",
+     "lieu": "Niassa",
+     "recoupe": true,
+     "src": "Jornal Notícias",
+     "url": "https://www.jornalnoticias.co.mz/destaque/terroristas-voltam-a-atacar-distrito-de-nipepe-no-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Mondlane dit qu'il va appeler plus de protestations en cas de fraude au Mozambique , les élections de 2029",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Club of Mozambique",
+     "url": "https://clubofmozambique.com/news/mondlane-says-he-will-call-more-protests-in-the-event-of-fraud-in-mozambiques-2029-elections/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Terrorisme",
+     "titre": "Des insurgés enlèvent des dizaines de fidèles de l'église Niassa",
+     "lieu": "Niassa",
+     "recoupe": false,
+     "src": "Zitamar News",
+     "url": "https://www.zitamar.com/insurgents-abduct-dozens-of-worshippers-from-niassa-church/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Terrorisme",
+     "titre": "Le député demande une peine maximale de 24 ans de prison pour le terrorisme",
+     "lieu": "",
+     "recoupe": false,
+     "src": "O Pais Mozambique",
+     "url": "https://opais.co.mz/mp-pede-pena-maxima-de-24-anos-de-prisao-para-venancio-mondlane-por-terrorismo/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Enlèvements",
+     "titre": "Chapo annonce l'absence d'enlèvements au Mozambique depuis octobre 2025",
+     "lieu": "Mocambique",
+     "recoupe": false,
+     "src": "O Pais Mozambique",
+     "url": "https://opais.co.mz/chapo-anuncia-ausencia-de-raptos-em-mocambique-desde-outubro-de-2025/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Terrorisme",
+     "titre": "Terrorisme : Les insurgés tuent et kidnappent à Meluco et Macomia",
+     "lieu": "Macomia",
+     "recoupe": false,
+     "src": "Carta de Moçambique",
+     "url": "https://cartamz.com/destaque/55926/terrorismo-insurgentes-matam-e-raptam-em-meluco-e-macomia/"
+    }
+   ]
+  },
+  "NA": {
+   "stats": {
+    "Criminalité violente": [
+     1,
+     1
+    ],
+    "Attaques et combats": [
+     1,
+     1
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1
+    ],
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Swakopmund",
+     1,
+     0
+    ],
+    [
+     "Windhoek",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "20/12/2026",
+     "type": "Autres violences",
+     "titre": "ZAMBEZI POLICE INTENSIFIER LES OPÉRATIONS FESIVES DE SAISON POUR LUTTER CONTRE LA CRIME",
+     "lieu": "",
+     "recoupe": false,
+     "src": "NBC",
+     "url": "https://nbcnews.na/node/120582"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Le différend tarifaire entre la BCE et le mois de janvier menace de protestation",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Windhoek Observer",
+     "url": "https://observer24.com.na/tariff-dispute-heads-to-ecb-as-january-protest-threat-looms/"
+    },
+    {
+     "date": "10/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le jour où les paiements du Ghana ont échoué, ce qui doit changer avant la prochaine attaque",
+     "lieu": "Windhoek",
+     "recoupe": false,
+     "src": "JoyOnline",
+     "url": "https://www.myjoyonline.com/the-day-ghanas-payments-faltered-what-must-change-before-the-next-attack/"
+    },
+    {
+     "date": "07/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Les cambrioleurs jettent une ombre sur le tourisme de fin d'année",
+     "lieu": "Swakopmund",
+     "recoupe": false,
+     "src": "The Namibian",
+     "url": "https://www.namibian.com.na/robbers-cast-shadow-over-festive-tourism/"
+    }
+   ]
+  },
+  "NE": {
+   "stats": {
+    "Attaques et combats": [
+     1,
+     8
+    ],
+    "Criminalité violente": [
+     1,
+     2
+    ],
+    "Terrorisme": [
+     7,
+     9
+    ],
+    "Autres violences": [
+     1,
+     2
+    ],
+    "Manifestations et émeutes": [
+     2,
+     2
+    ]
+   },
+   "lieux": [
+    [
+     "Agadez",
+     3,
+     0
+    ],
+    [
+     "Diffa",
+     2,
+     1
+    ],
+    [
+     "Dosso",
+     2,
+     1
+    ],
+    [
+     "Niamey",
+     2,
+     0
+    ],
+    [
+     "Tillabéri",
+     2,
+     1
+    ],
+    [
+     "Maradi",
+     1,
+     0
+    ],
+    [
+     "Tahoua",
+     1,
+     0
+    ],
+    [
+     "Téra",
+     1,
+     0
+    ],
+    [
+     "Tessaoua",
+     1,
+     0
+    ],
+    [
+     "Torodi",
+     1,
+     1
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "titre": "Le président tchadien Deby affirme que les militants de Boko Haram qui ont tué 56 personnes ont fui au Niger",
+     "lieu": "",
+     "recoupe": false,
+     "src": "JoyOnline",
+     "url": "https://www.myjoyonline.com/chad-president-deby-says-boko-haram-militants-who-killed-56-fled-to-niger/"
+    },
+    {
+     "date": "26/12/2026",
+     "type": "Autres violences",
+     "titre": "Mahamid : Rein dans la junte nigérienne",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/mahamid-rein-in-niger-junta/"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Terrorisme",
+     "titre": "Attaque de Boko Haram : l’Armée livre un bilan",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Tchadinfos",
+     "url": "https://tchadinfos.com/2026/12/26/attaque-de-boko-haram-larmee-livre-un-bilan/"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Terrorisme",
+     "titre": "FG atténue les craintes à l'égard des réfugiés nigériens, dit aucun identifié comme terroriste",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/fg-allays-fears-over-niger-refugees-says-none-identified-as-terrorists/"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Ménaka : des forains pris pour cible dans une attaque",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Sahelien",
+     "url": "https://sahelien.com/menaka-des-forains-pris-pour-cible-dans-une-attaque/"
+    },
+    {
+     "date": "14/12/2026",
+     "type": "Terrorisme",
+     "titre": "Niger : un ex-gouverneur et chef traditionnel enlevé par des hommes armés à Dosso",
+     "lieu": "Dosso",
+     "recoupe": false,
+     "src": "SeneNews",
+     "url": "https://www.senenews.com/actualites/societe/niger-un-chef-traditionnel-et-ex-gouverneur-enleve-par-des-hommes-armes-dans-le-sud-ouest-sources-locales_609555.html"
+    },
+    {
+     "date": "09/12/2026",
+     "type": "Terrorisme",
+     "titre": "Niger: «Les autorités soupçonnent une sorte de collusion des Mahamid avec Boko Haram»",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20261209-niger-les-autorit%C3%A9s-soup%C3%A7onnent-une-sorte-de-collusion-des-mahamid-avec-boko-haram"
+    },
+    {
+     "date": "02/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Travaux de la deuxième session ordinaire du CCR : Echanges sur le projet d’ordonnance relatifs aux manifestations publiques",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Le Sahel",
+     "url": "https://www.lesahel.org/travaux-de-la-deuxieme-session-ordinaire-du-ccr-echanges-sur-le-projet-dordonnance-relatifs-aux-manifestations-publiques/"
+    },
+    {
+     "date": "01/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Le Niger veut renforcer le cadre juridique encadrant les manifestations et réunions",
+     "lieu": "Niamey",
+     "recoupe": false,
+     "src": "ANP — Agence Nigérienne Presse",
+     "url": "https://anp.ne/le-niger-veut-renforcer-le-cadre-juridique-encadrant-les-manifestations-et-reunions/"
+    },
+    {
+     "date": "01/12/2026",
+     "type": "Terrorisme",
+     "titre": "Niger : des dizaines de soldats tués dans des attaques djihadistes",
+     "lieu": "",
+     "recoupe": false,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/vid%C3%A9o/20261201-niger-des-dizaines-de-soldats-tu%C3%A9s-dans-des-attaques-djihadistes"
+    }
+   ]
+  },
+  "NG": {
+   "stats": {
+    "Enlèvements": [
+     42,
+     44
+    ],
+    "Criminalité violente": [
+     12,
+     13
+    ],
+    "Attaques et combats": [
+     95,
+     100
+    ],
+    "Terrorisme": [
+     45,
+     47
+    ],
+    "Manifestations et émeutes": [
+     18,
+     19
+    ],
+    "Autres violences": [
+     38,
+     39
+    ]
+   },
+   "lieux": [
+    [
+     "Plateau",
+     35,
+     0
+    ],
+    [
+     "Niger",
+     15,
+     6
+    ],
+    [
+     "Zamfara",
+     14,
+     4
+    ],
+    [
+     "Osun",
+     13,
+     2
+    ],
+    [
+     "Borno",
+     12,
+     7
+    ],
+    [
+     "Enugu",
+     10,
+     2
+    ],
+    [
+     "Kaduna",
+     10,
+     4
+    ],
+    [
+     "Kogi",
+     10,
+     1
+    ],
+    [
+     "Lagos",
+     9,
+     0
+    ],
+    [
+     "Kano",
+     8,
+     1
+    ],
+    [
+     "Rivers",
+     8,
+     1
+    ],
+    [
+     "Abuja",
+     7,
+     0
+    ],
+    [
+     "Ondo",
+     7,
+     1
+    ],
+    [
+     "Abia",
+     6,
+     1
+    ],
+    [
+     "Adamawa",
+     6,
+     3
+    ],
+    [
+     "Benue",
+     6,
+     0
+    ],
+    [
+     "Delta State",
+     6,
+     0
+    ],
+    [
+     "Bauchi",
+     4,
+     1
+    ],
+    [
+     "Ebonyi",
+     4,
+     0
+    ],
+    [
+     "Edo",
+     4,
+     0
+    ],
+    [
+     "Katsina",
+     4,
+     2
+    ],
+    [
+     "Ogun",
+     4,
+     0
+    ],
+    [
+     "Plateau State",
+     4,
+     0
+    ],
+    [
+     "Yobe",
+     4,
+     2
+    ],
+    [
+     "Jigawa",
+     3,
+     1
+    ],
+    [
+     "Jos",
+     3,
+     0
+    ],
+    [
+     "Kwara",
+     3,
+     0
+    ],
+    [
+     "Niger State",
+     3,
+     1
+    ],
+    [
+     "Oyo",
+     3,
+     0
+    ],
+    [
+     "Sokoto",
+     3,
+     1
+    ],
+    [
+     "Anambra",
+     2,
+     0
+    ],
+    [
+     "Cross River",
+     2,
+     0
+    ],
+    [
+     "FCT",
+     2,
+     1
+    ],
+    [
+     "Imo",
+     2,
+     0
+    ],
+    [
+     "Kebbi",
+     2,
+     1
+    ],
+    [
+     "Nasarawa",
+     2,
+     0
+    ],
+    [
+     "Rivers State",
+     2,
+     0
+    ],
+    [
+     "Aba",
+     1,
+     0
+    ],
+    [
+     "Abeokuta",
+     1,
+     0
+    ],
+    [
+     "Ekiti",
+     1,
+     0
+    ],
+    [
+     "Ibadan",
+     1,
+     0
+    ],
+    [
+     "Maiduguri",
+     1,
+     0
+    ],
+    [
+     "Port Harcourt",
+     1,
+     0
+    ],
+    [
+     "Sapele",
+     1,
+     0
+    ],
+    [
+     "Umuahia",
+     1,
+     1
+    ],
+    [
+     "Warri",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "titre": "Si vous avez le pouvoir, maudissez Boko Haram - Dr Abel Damina au pasteur David Ibiyeomie",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/27/if-you-have-power-curse-boko-haram-dr-abel-damina-to-pastor-david-ibiyeomie/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Enlèvements",
+     "titre": "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
+     "lieu": "Kogi",
+     "recoupe": false,
+     "src": "Business News Nigeria",
+     "url": "https://businessday.ng/news-2/article/police-joint-security-forces-rescue-four-abducted-women-in-kogi/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Autres violences",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Autres violences",
+     "titre": "Nouveau mouvement de foule meurtrier au Nigeria, 12 morts",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Dakar Actu",
+     "url": "https://www.dakaractu.com/Nouveau-mouvement-de-foule-meurtrier-au-Nigeria-12-morts_a279730.html"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Enlèvements",
+     "titre": "HURIWA salue le sauvetage de quatre filles enlevées à Kogi",
+     "lieu": "Kogi",
+     "recoupe": false,
+     "src": "Realnews Magazine",
+     "url": "https://realnewsmagazine.net/huriwa-commends-rescue-of-four-abducted-girls-in-kogi/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Autres violences",
+     "titre": "12 morts pendant la bousculade alors que les habitants d'Ebonyi luttent pour le riz de Noël",
+     "lieu": "Ebonyi",
+     "recoupe": true,
+     "src": "Premium Times",
+     "url": "https://www.premiumtimesng.com/news/headlines/935099-12-killed-during-stampede-as-ebonyi-residents-struggle-for-christmas-rice.html"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Les soldats arrêtent d'autres suspects liés à l'attaque du Plateau",
+     "lieu": "Plateau",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/soldiers-arrest-more-suspects-linked-to-plateau-attack/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "titre": "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
+     "lieu": "Niger",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Enlèvements",
+     "titre": "N17.93trn ont passé sur la sécurité en quatre ans, mais les meurtres, les enlèvements persistent – les experts déplorent",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/n17-93trn-spent-on-security-in-four-years-yet-killings-abductions-persist-experts-lament/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Enlèvements",
+     "titre": "Les craintes d’enlèvement, les mauvaises routes et les incertitudes forcent les Nigérians à descendre dans le ciel malgré les tarifs élevés",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Business News Nigeria",
+     "url": "https://businessday.ng/life/article/kidnapping-fears-bad-roads-uncertainties-force-nigerians-to-the-skies-despite-high-fares/"
+    }
+   ]
+  },
+  "RW": {
+   "stats": {
+    "Attaques et combats": [
+     1,
+     1
+    ],
+    "Terrorisme": [
+     1,
+     1
+    ],
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Kigali",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "11/12/2026",
+     "type": "Autres violences",
+     "titre": "Les rebelles du FRN évitent temporairement la menace contre Minembwe",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Taarifa Rwanda",
+     "url": "https://taarifa.rw/2026/12/11/frn-rebels-temporarily-avert-threat-to-minembwe/"
+    },
+    {
+     "date": "10/12/2026",
+     "type": "Terrorisme",
+     "titre": "Voici la révérende Christine Coleman, prophétesse de malheur et du génocide, révisionniste et financière du terrorisme !",
+     "lieu": "",
+     "recoupe": false,
+     "src": "KT Press",
+     "url": "https://www.ktpress.rw/2026/12/meet-rev-christine-coleman-a-prophet-of-doom-cum-genocide-rlrevisionist-and-terrorism-financier/"
+    },
+    {
+     "date": "03/12/2026",
+     "type": "Attaques et combats",
+     "titre": "MMA : Le ministre Adjé Silas réaffirme son soutien au Kommander Samo Samo avant son combat à Kigali",
+     "lieu": "Kigali",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/sport/128328-mma-le-ministre-adje-silas-reaffirme-son-soutien-au-kommander-samo-samo-avant-son-combat-a-kigali"
+    }
+   ]
+  },
+  "SD": {
+   "stats": {
+    "Enlèvements": [
+     0,
+     1
+    ],
+    "Attaques et combats": [
+     20,
+     21
+    ],
+    "Manifestations et émeutes": [
+     2,
+     2
+    ],
+    "Autres violences": [
+     2,
+     2
+    ],
+    "Terrorisme": [
+     8,
+     8
+    ]
+   },
+   "lieux": [
+    [
+     "Darfour",
+     10,
+     3
+    ],
+    [
+     "Gedaref",
+     4,
+     2
+    ],
+    [
+     "Khartoum",
+     4,
+     1
+    ],
+    [
+     "Nyala",
+     4,
+     0
+    ],
+    [
+     "Kordofan",
+     3,
+     0
+    ],
+    [
+     "Central Darfur",
+     1,
+     1
+    ],
+    [
+     "North Darfur",
+     1,
+     0
+    ],
+    [
+     "Port Sudan",
+     1,
+     0
+    ],
+    [
+     "Port-Soudan",
+     1,
+     0
+    ],
+    [
+     "River Nile",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Soudan : des milliers de civils fuient les combats dans l’Est",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Hespress Français - Actualités du Maroc",
+     "url": "https://fr.hespress.com/502020-soudan-des-milliers-de-civils-fuient-les-combats-dans-lest.html"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "titre": "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
+     "lieu": "Gedaref, Central Darfur",
+     "recoupe": true,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Terrorisme",
+     "titre": "FAS repousse une attaque de FSR dans l'État de Gedaref lancée depuis le territoire éthiopien",
+     "lieu": "Gedaref",
+     "recoupe": true,
+     "src": "AllAfrica (SD)",
+     "url": "https://fr.allafrica.com/stories/202612250187.html"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
+     "lieu": "Kordofan, Darfour",
+     "recoupe": true,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Guerre au Soudan: les frappes de drones endommagent le centre de la jeunesse du Nil Bleu et le club de sport historique",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-war-drone-strikes-damage-blue-nile-youth-centre-and-historic-sports-club"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un drone en tue trois et en blesse 15 à Zalingei",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Darfur24",
+     "url": "https://darfur24.com/en/2026/12/23/drone-strike-kills-three-injures-15-in-zalingei/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Soudan : 13 morts dans une frappe de l’armée sur un camp de déplacés (ONG)",
+     "lieu": "Darfour, Nyala",
+     "recoupe": true,
+     "src": "AGP Guinée",
+     "url": "https://agpguinee.com/soudan-13-morts-dans-une-frappe-de-larmee-sur-un-camp-de-deplaces-ong/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Terrorisme",
+     "titre": "4 mineurs auraient été enlevés par RSF à N. Darfour",
+     "lieu": "Darfour",
+     "recoupe": false,
+     "src": "Radio Tamazuj",
+     "url": "https://www.radiotamazuj.org/en/news/article/4-miners-allegedly-abducted-by-rsf-in-n-darfur"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Soudan : les attaques contre les humanitaires aggravent les difficultés d’accès aux secours",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bénin Web TV",
+     "url": "https://beninwebtv.com/soudan-les-attaques-contre-les-humanitaires-aggravent-les-difficultes-dacces-aux-secours/"
+    },
+    {
+     "date": "20/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Gedaref rassure les résidents après la grève des drones",
+     "lieu": "Gedaref",
+     "recoupe": true,
+     "src": "Darfur24",
+     "url": "https://darfur24.com/en/2026/12/18/gedaref-reassures-residents-following-drone-strike/"
+    }
+   ]
+  },
+  "SL": {
+   "stats": {
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [],
+   "derniers": [
+    {
+     "date": "24/12/2026",
+     "type": "Autres violences",
+     "titre": "L'Hôpital Connaught lance un programme d'intendance des antimicrobiens pour lutter contre la sécurité des patients",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Sierraloaded",
+     "url": "https://sierraloaded.sl/local/connaught-hospital-launch-antimicrobial/"
+    }
+   ]
+  },
+  "SN": {
+   "stats": {
+    "Attaques et combats": [
+     20,
+     33
+    ],
+    "Autres violences": [
+     8,
+     12
+    ],
+    "Enlèvements": [
+     1,
+     4
+    ],
+    "Terrorisme": [
+     2,
+     6
+    ],
+    "Criminalité violente": [
+     4,
+     7
+    ],
+    "Manifestations et émeutes": [
+     13,
+     14
+    ]
+   },
+   "lieux": [
+    [
+     "Dakar",
+     5,
+     2
+    ],
+    [
+     "Thiès",
+     4,
+     0
+    ],
+    [
+     "Diourbel",
+     2,
+     0
+    ],
+    [
+     "Kédougou",
+     2,
+     1
+    ],
+    [
+     "Sédhiou",
+     2,
+     0
+    ],
+    [
+     "Ziguinchor",
+     2,
+     0
+    ],
+    [
+     "Guédiawaye",
+     1,
+     0
+    ],
+    [
+     "Louga",
+     1,
+     0
+    ],
+    [
+     "Mbacké",
+     1,
+     0
+    ],
+    [
+     "Mbour",
+     1,
+     0
+    ],
+    [
+     "Pikine",
+     1,
+     0
+    ],
+    [
+     "Saraya",
+     1,
+     0
+    ],
+    [
+     "Touba",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "25/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Cambriolage à Nord Foire : deux suspects arrêtés avec des objets volés par la police de la Médina",
+     "lieu": "",
+     "recoupe": true,
+     "src": "SeneNews",
+     "url": "https://www.senenews.com/actualites/cambriolage-a-nord-foire-deux-individus-interpelles-par-le-commissariat-de-la-medina_610560.html"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Balla Gaye 2 reprend l’entraînement sans faire de pause après ses combats",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Senego",
+     "url": "https://senego.com/balla-gaye-2-reprend-lentrainement-sans-faire-de-pause-apres-ses-combats_2038601.html"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Autres violences",
+     "titre": "Indice Mo Ibrahim 2026 : 10 ans de gouvernance, recul dans 8 pays sur 10 après un coup d’État",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Pressafrik",
+     "url": "https://www.pressafrik.com/​Indice-Mo-Ibrahim-2026-10-ans-de-gouvernance-recul-dans-8-pays-sur-10-apres-un-coup-d-Etat_a316636.html"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Saint-Pierre des Baobabs : Des prêtres ligotés pendant le cambriolage",
+     "lieu": "Dakar",
+     "recoupe": true,
+     "src": "Senego",
+     "url": "https://senego.com/saint-pierre-des-baobabs-des-pretres-ligotes-pendant-le-cambriolage_2038142.html"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Autres violences",
+     "titre": "Assemblée nationale : Samba Dang évoque une possible confrontation entre Sonko et Diomaye",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Politique/assemblee-nationale-samba-dang-evoque-une-possible-confrontation-entre-sonko-et-diomaye_n_999007270.html"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Ousmane Sonko attaque frontalement Diomaye Faye : « Nous avons un président complètement égaré »",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Politique/ousmane-sonko-attaque-frontalement-diomaye-faye-nous-avons-un-president-completement-egare_n_999007181.html"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Ils ont réussi les jeux, on les attaque pour des salaires qu'ils ne paient : l'ingratitude a t-elle un visage? (Mbaye Jacques DIOP)",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Contribution/ils-ont-reussi-les-jeux-on-les-attaque-pour-des-salaires-quils-ne-paient-lingratitude-a-t-elle-un-visage-mbaye-jacques-diop_n_999007164.html"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "🔴Direct : « Kaddu Lamb » décortique le combat Petit Lo -Thiatou Daouda Fall et revient sur la victoire de Zarko",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Pressafrik",
+     "url": "https://www.pressafrik.com/🔴Direct-Kaddu-Lamb-decortique-le-combat-Petit-Lo-Thiatou-Daouda-Fall-et-revient-sur-la-victoire-de-Zarko_a316469.html"
+    },
+    {
+     "date": "20/12/2026",
+     "type": "Autres violences",
+     "titre": "Crise institutionnelle : Abdou Fall préconise le dialogue plutôt qu’une nouvelle confrontation électorale",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Leral",
+     "url": "https://www.leral.net/Crise-institutionnelle-Abdou-Fall-preconise-le-dialogue-plutot-qu-une-nouvelle-confrontation-electorale_a413900.html"
+    },
+    {
+     "date": "20/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Zarco face à Bébé Diène : un combat décisif pour retrouver le chemin de la victoire",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Leral",
+     "url": "https://www.leral.net/Zarco-face-a-Bebe-Diene-un-combat-decisif-pour-retrouver-le-chemin-de-la-victoire_a413857.html"
+    }
+   ]
+  },
+  "SO": {
+   "stats": {
+    "Terrorisme": [
+     16,
+     17
+    ],
+    "Autres violences": [
+     5,
+     6
+    ],
+    "Attaques et combats": [
+     18,
+     18
+    ]
+   },
+   "lieux": [
+    [
+     "Baidoa",
+     9,
+     0
+    ],
+    [
+     "Mogadiscio",
+     5,
+     3
+    ],
+    [
+     "Lower Shabelle",
+     4,
+     4
+    ],
+    [
+     "Hiiraan",
+     3,
+     2
+    ],
+    [
+     "Middle Shabelle",
+     3,
+     1
+    ],
+    [
+     "Bakool",
+     2,
+     0
+    ],
+    [
+     "Beledweyne",
+     2,
+     0
+    ],
+    [
+     "Gedo",
+     2,
+     0
+    ],
+    [
+     "Puntland",
+     2,
+     2
+    ],
+    [
+     "Buurhakaba",
+     1,
+     0
+    ],
+    [
+     "Hudur",
+     1,
+     0
+    ],
+    [
+     "Marka",
+     1,
+     0
+    ],
+    [
+     "Mudug",
+     1,
+     1
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "titre": "Al-Shabaab reprend Mubaarak et Awdheegle après le retrait des forces somaliennes du Bas-Shabelle",
+     "lieu": "Lower Shabelle",
+     "recoupe": false,
+     "src": "Somali Dispatch",
+     "url": "https://www.somalidispatch.com/latest-news/al-shabaab-retakes-mubaarak-and-awdheegle-after-somali-forces-withdraw-from-lower-shabelle/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Xudur placé en état d'alerte au milieu des craintes d'une attaque par les forces de Laftagareen.",
+     "lieu": "Bakool, Hudur",
+     "recoupe": false,
+     "src": "Somaliland Standard",
+     "url": "https://www.somalilandstandard.com/xudur-placed-on-high-alert-amid-fears-of-an-attack-by-laftagareens-forces/"
+    },
+    {
+     "date": "26/12/2026",
+     "type": "Terrorisme",
+     "titre": "L’ancien ambassadeur américain Larry André dit qu’Al-Shabaab est plus organisé et plus fiable que le gouvernement somalien",
+     "lieu": "Mogadiscio",
+     "recoupe": false,
+     "src": "Somali Guardian",
+     "url": "https://www.somaliguardian.com/news/somalia-news/larry-andre-al-shabab-more-organized-than-somali-government/"
+    },
+    {
+     "date": "26/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Une mère et sa fille tuées dans une attaque aérienne présumée près d'Elwak dans la région de Gedo",
+     "lieu": "Gedo",
+     "recoupe": false,
+     "src": "Hiiraan Online — Somalie",
+     "url": "https://www.hiiraan.com/security4/2026/Dec/207097/mother_and_daughter_killed_in_suspected_airstrike_near_elwak_in_gedo_region.aspx"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Somalie: deux femmes tuées dans une frappe aérienne près d'El-Wak à Gedo",
+     "lieu": "Gedo",
+     "recoupe": false,
+     "src": "Garowe Online",
+     "url": "https://www.garoweonline.com/en/news/somalia/somalia-two-women-killed-in-airstrike-near-el-wak-in-gedo"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Terrorisme",
+     "titre": "L'ONU accuse le commandant Abdi Madobe d'avoir des liens avec le groupe Al-Shabaab",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Somaliland Standard",
+     "url": "https://www.somalilandstandard.com/the-united-nations-accuses-commander-abdi-madobe-of-having-ties-to-the-al-shabaab-group/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Somalie : Affrontement près de l'aéroport de Mogadiscio après la démolition du domicile de l'ex-chef de la NISA",
+     "lieu": "Mogadiscio",
+     "recoupe": false,
+     "src": "Garowe Online",
+     "url": "https://www.garoweonline.com/en/news/somalia/somalia-clash-near-mogadishu-airport-over-demolition-of-ex-nisa-chiefs-home"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Terrorisme",
+     "titre": "Les forces de Danab détruisent les bases tenues par Al-Shabaab dans le bas-Chabelle.",
+     "lieu": "Lower Shabelle",
+     "recoupe": false,
+     "src": "Somaliland Standard",
+     "url": "https://www.somalilandstandard.com/the-danab-forces-destroy-bases-held-by-al-shabaab-in-lower-shabelle/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Autres violences",
+     "titre": "Les autorités de Baidoa disent 71 corps comptés dans la ville de Somalie après avoir combattu",
+     "lieu": "Baidoa",
+     "recoupe": true,
+     "src": "Garowe Online",
+     "url": "https://www.garoweonline.com/en/news/somalia/baidoa-authorities-say-71-bodies-counted-in-somalia-city-after-fighting"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Des affrontements éclatent entre la police d'Hirshabelle et la milice locale près de Mahaday",
+     "lieu": "Middle Shabelle",
+     "recoupe": false,
+     "src": "Garowe Online",
+     "url": "https://www.garoweonline.com/en/news/somalia/clashes-erupt-between-hirshabelle-police-and-local-militia-near-mahaday"
+    }
+   ]
+  },
+  "SS": {
+   "stats": {
+    "Autres violences": [
+     6,
+     7
+    ],
+    "Enlèvements": [
+     6,
+     7
+    ],
+    "Attaques et combats": [
+     19,
+     21
+    ]
+   },
+   "lieux": [
+    [
+     "Djouba",
+     9,
+     0
+    ],
+    [
+     "Eastern Equatoria",
+     2,
+     0
+    ],
+    [
+     "Jonglei",
+     2,
+     0
+    ],
+    [
+     "Nasir",
+     2,
+     0
+    ],
+    [
+     "Warrap",
+     2,
+     0
+    ],
+    [
+     "Western Equatoria",
+     2,
+     0
+    ],
+    [
+     "Bor",
+     1,
+     0
+    ],
+    [
+     "Kapoeta",
+     1,
+     0
+    ],
+    [
+     "Lakes",
+     1,
+     0
+    ],
+    [
+     "Maridi",
+     1,
+     0
+    ],
+    [
+     "Rumbek",
+     1,
+     0
+    ],
+    [
+     "Unity",
+     1,
+     0
+    ],
+    [
+     "Wau",
+     1,
+     0
+    ],
+    [
+     "Yambio",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Enlèvements",
+     "titre": "Des filles violées et des jeunes enlevés par l ' APLS-IO à Nagero",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Radio Tamazuj",
+     "url": "https://www.radiotamazuj.org/en/news/article/girls-raped-youths-allegedly-abducted-by-spla-io-in-nagero"
+    },
+    {
+     "date": "26/12/2026",
+     "type": "Attaques et combats",
+     "titre": "7 morts dans une embuscade à Wau-Raja Road",
+     "lieu": "Wau",
+     "recoupe": false,
+     "src": "Radio Tamazuj",
+     "url": "https://www.radiotamazuj.org/en/news/article/7-killed-in-wau-raja-road-ambush"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Une nouvelle attaque tue six personnes à Twic East",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Radio Tamazuj",
+     "url": "https://www.radiotamazuj.org/en/news/article/fresh-attack-kills-six-in-twic-east"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le commissaire Tonj North blessé après avoir été pris dans des affrontements intercommunautaires",
+     "lieu": "Warrap",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes/?utm_source=rss&utm_medium=rss&utm_campaign=tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Soudan du Sud : au moins 25 morts dans des affrontements communautaires",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Africa Radio — Actualite Afrique",
+     "url": "https://www.africaradio.com/actualite-117961-soudan-du-sud-au-moins-25-morts-dans-des-affrontements-communautaires"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Enlèvements",
+     "titre": "La deuxième tentative d ' enlèvement d ' enfants en décembre",
+     "lieu": "Djouba",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/al-sabah-hospital-foils-second-child-abduction-attempt-in-december/?utm_source=rss&utm_medium=rss&utm_campaign=al-sabah-hospital-foils-second-child-abduction-attempt-in-december"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Enlèvements",
+     "titre": "Enfant enlevé de retour après une attaque mortelle dans l'Equatoria Est",
+     "lieu": "Eastern Equatoria",
+     "recoupe": false,
+     "src": "Sudans Post",
+     "url": "https://www.sudanspost.com/abducted-child-returned-after-deadly-attack-in-eastern-equatoria/?utm_source=rss&utm_medium=rss&utm_campaign=abducted-child-returned-after-deadly-attack-in-eastern-equatoria"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le directeur du scrutin du comté de Duk, deux autres tués dans une embuscade ambulatoire",
+     "lieu": "Jonglei, Bor",
+     "recoupe": true,
+     "src": "Sudans Post",
+     "url": "https://www.sudanspost.com/duk-county-returning-officer-two-others-killed-in-ambulance-ambush/?utm_source=rss&utm_medium=rss&utm_campaign=duk-county-returning-officer-two-others-killed-in-ambulance-ambush"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Les affrontements de Kenana laissent un mort dans le nord de Rosseires",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Radio Tamazuj",
+     "url": "https://www.radiotamazuj.org/en/news/article/hausa-kenana-clashes-leave-one-dead-in-northern-rosseires"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Enlèvements",
+     "titre": "Les jeunes Kapoeta reçoivent du tabac pour avoir aidé les enfants enlevés à se libérer",
+     "lieu": "Kapoeta",
+     "recoupe": false,
+     "src": "Sudans Post",
+     "url": "https://www.sudanspost.com/kapoeta-youth-receive-tobacco-for-helping-secure-abducted-childs-release/?utm_source=rss&utm_medium=rss&utm_campaign=kapoeta-youth-receive-tobacco-for-helping-secure-abducted-childs-release"
+    }
+   ]
+  },
+  "SZ": {
+   "stats": {
+    "Autres violences": [
+     1,
+     1
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1
+    ],
+    "Terrorisme": [
+     2,
+     2
+    ]
+   },
+   "lieux": [
+    [
+     "Mbabane",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "19/12/2026",
+     "type": "Terrorisme",
+     "titre": "La police d'Eswatini tue le jeune militant politique Thembinkhosi Matse après l'avoir déclaré suspecté de vol à main armée.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Swaziland News",
+     "url": "https://swazilandnews.co.za/articles/41999"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Terrorisme",
+     "titre": "Des hommes armés tirent sur le propriétaire d'un bar et sur un gardien à Ngwenya",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Times of Eswatini",
+     "url": "https://times.co.sz/50557/news/gunmen-shoot-bar-owner-guard-at-ngwenya/"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Eswatini veut protester contre la défaite finale de boxe aux Jeux de la Région V",
+     "lieu": "Mbabane",
+     "recoupe": false,
+     "src": "Times of Eswatini",
+     "url": "https://times.co.sz/50361/sports/eswatini-wants-to-protest-boxing-final-defeat-at-region-v-games/"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Autres violences",
+     "titre": "Six-zling chaud Mamba run riot",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Times of Eswatini",
+     "url": "https://times.co.sz/50311/sports/six-zling-hot-mamba-run-riot/"
+    }
+   ]
+  },
+  "TD": {
+   "stats": {
+    "Criminalité violente": [
+     3,
+     3
+    ],
+    "Terrorisme": [
+     8,
+     8
+    ],
+    "Attaques et combats": [
+     5,
+     5
+    ],
+    "Autres violences": [
+     2,
+     2
+    ]
+   },
+   "lieux": [
+    [
+     "Lac Tchad",
+     4,
+     3
+    ],
+    [
+     "Salamat",
+     2,
+     2
+    ],
+    [
+     "Adré",
+     1,
+     0
+    ],
+    [
+     "Am Timan",
+     1,
+     0
+    ],
+    [
+     "N'Djamena",
+     1,
+     0
+    ],
+    [
+     "Tibesti",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Le Koweït exprime sa solidarité au Tchad après une attaque",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/le-koweit-exprime-sa-solidarite-au-tchad-apres-une-attaque/"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "titre": "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
+     "lieu": "Lac Tchad",
+     "recoupe": true,
+     "src": "La Nouvelle Tribune",
+     "url": "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
+    },
+    {
+     "date": "26/12/2026",
+     "type": "Autres violences",
+     "titre": "56 soldats tués par les islamistes",
+     "lieu": "",
+     "recoupe": true,
+     "src": "AllAfrica (TD)",
+     "url": "https://fr.allafrica.com/stories/202612260083.html"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Attaque au Tchad : la France réaffirme son soutien aux côtés du peuple tchadien",
+     "lieu": "Lac Tchad",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/attaque-au-tchad-la-france-reaffirme-son-soutien-aux-cotes-du-peuple-tchadien/"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Terrorisme",
+     "titre": "Lac Tchad : accrochage de cinq heures entre l'armée et Boko Haram, plusieurs victimes",
+     "lieu": "Lac Tchad",
+     "recoupe": true,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/lac-tchad-accrochage-de-cinq-heures-entre-larmee-et-boko-haram-plusieurs-victimes/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "titre": "Lac Tchad : des militaires tués dans des combats avec Boko Haram",
+     "lieu": "Lac Tchad",
+     "recoupe": false,
+     "src": "Tchadinfos",
+     "url": "https://tchadinfos.com/2026/12/24/lac-tchad-des-militaires-tues-dans-des-combats-avec-boko-haram/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "titre": "Opération Dougoukoloko : les FAMa annoncent la neutralisation de plusieurs terroristes à Tinzaouatène et Konna",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/operation-dougoukoloko-les-fama-annoncent-la-neutralisation-de-plusieurs-terroristes-a-tinzaouatene-et-konna/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Autres violences",
+     "titre": "Mère soudanaise, fille tuée au camp de réfugiés du Tchad",
+     "lieu": "Adré",
+     "recoupe": true,
+     "src": "Darfur24",
+     "url": "https://darfur24.com/en/2026/12/22/sudanese-mother-daughter-killed-in-chad-refugee-camp/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Tchad : une frappe de drone fait trois morts dans le Tibesti, selon une milice",
+     "lieu": "Tibesti",
+     "recoupe": false,
+     "src": "Africa Radio — Actualite Afrique",
+     "url": "https://www.africaradio.com/actualite-117903-tchad-une-frappe-de-drone-fait-trois-morts-dans-le-tibesti-selon-une-milice"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Tchad : au moins dix morts dans une attaque contre des commerçants dans le centre du pays",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Africa Radio — Actualite Afrique",
+     "url": "https://www.africaradio.com/actualite-117811-tchad-au-moins-dix-morts-dans-une-attaque-contre-des-commercants-dans-le-centre-du-pays"
+    }
+   ]
+  },
+  "TG": {
+   "stats": {
+    "Autres violences": [
+     0,
+     1
+    ],
+    "Terrorisme": [
+     0,
+     1
+    ],
+    "Attaques et combats": [
+     2,
+     2
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Lomé",
+     2,
+     1
+    ],
+    [
+     "Tsévié",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "17/12/2026",
+     "type": "Attaques et combats",
+     "titre": "FOVI KATAKOU : Un homme debout, une conscience indomptable, un combat qui ne mourra pas !",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Togo Actualite",
+     "url": "https://togoactualite.com/fovi-katakou-un-homme-debout-une-conscience-indomptable-un-combat-qui-ne-mourra-pas/"
+    },
+    {
+     "date": "14/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "21ème Foire internationale de Lomé : « Préservons la dimension festive, mais restons fidèle à la vocation économique de la manifestation » (De Souza)",
+     "lieu": "Lomé",
+     "recoupe": false,
+     "src": "ATOP — Agence Togolaise Presse",
+     "url": "https://atop.tg/21eme-foire-internationale-de-lome-preservons-la-dimension-festive-mais-restons-fidele-a-la-vocation-economique-de-la-manifestation-de-souza/"
+    },
+    {
+     "date": "01/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Malgré la désillusion, les FDR veulent continuer le combat",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (TG)",
+     "url": "https://fr.allafrica.com/stories/202612010453.html"
+    },
+    {
+     "date": "10/11/2026",
+     "type": "Terrorisme",
+     "titre": "Combler les lacunes juridiques et renforcer la sécurité nucléaire face aux risques de trafic illicite et de terrorisme",
+     "lieu": "Lomé",
+     "recoupe": false,
+     "src": "Togo-Presse",
+     "url": "https://togopresse.tg/combler-les-lacunes-juridiques-et-renforcer-la-securite-nucleaire-face-aux-risques-de-trafic-illicite-et-de-terrorisme/"
+    },
+    {
+     "date": "09/11/2026",
+     "type": "Autres violences",
+     "titre": "Prof. Wolou Komi :« Dans un pays qui se respecte, les auteurs de ce coup d’État doivent répondre de leurs actes devant la justice »",
+     "lieu": "Tsévié",
+     "recoupe": false,
+     "src": "togoscoop.tg",
+     "url": "https://togoscoop.tg/prof-wolou-komi-au-meeting-de-tsevie/"
+    }
+   ]
+  },
+  "TN": {
+   "stats": {
+    "Manifestations et émeutes": [
+     3,
+     3
+    ],
+    "Attaques et combats": [
+     3,
+     3
+    ],
+    "Enlèvements": [
+     1,
+     1
+    ],
+    "Criminalité violente": [
+     1,
+     1
+    ],
+    "Autres violences": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Jendouba",
+     1,
+     0
+    ],
+    [
+     "Sfax",
+     1,
+     0
+    ],
+    [
+     "Tunis",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "19/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Sejnane : un mort et trois blessés dans une attaque au couteau, un suspect arrêté",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Réalités",
+     "url": "https://realites.com.tn/fr/sejnane-un-mort-et-trois-blesses-dans-une-attaque-au-couteau-un-suspect-arrete/"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Ormuz : l’AFP recense au moins 200 attaques contre des navires depuis le début de la guerre",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Tunisie Numérique",
+     "url": "https://www.tunisienumerique.com/ormuz-bilan-afp-200-attaques-navires/"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Tunisie : des manifestations à Tunis à l'occasion des 16 ans de la révolution",
+     "lieu": "Tunis",
+     "recoupe": false,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/vid%C3%A9o/20261218-tunisie-des-manifestations-%C3%A0-tunis-%C3%A0-l-occasion-des-16-ans-de-la-r%C3%A9volution"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Autres violences",
+     "titre": "Menzel Habib : une grève générale et une ville paralysée pour un marché hebdomadaire",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Business News",
+     "url": "https://businessnews.com.tn/2026/12/18/menzel-habib-une-greve-generale-et-une-ville-paralysee-pour-un-marche-hebdomadaire/1434543/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Des milliers de manifestants en Tunisie contre les restrictions aux libertés individuelles",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Africanews",
+     "url": "http://www.africanews.com/2026/12/17/thousands-protest-in-tunisia-against-restrictions-on-personal-freedoms/"
+    },
+    {
+     "date": "14/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Il voulait financer une migration clandestine - Le braqueur d'un bureau de change arrêté avec un butin de 25 mille dinars",
+     "lieu": "Jendouba",
+     "recoupe": true,
+     "src": "AllAfrica (TN)",
+     "url": "https://fr.allafrica.com/stories/202612140650.html"
+    },
+    {
+     "date": "09/12/2026",
+     "type": "Enlèvements",
+     "titre": "Dans ‘‘Otage du Silence’’, Nawfel Saidi raconte ses neuf mois de détention arbitraire",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Kapitalis",
+     "url": "https://kapitalis.com/tunisie/2026/12/09/dans-otage-du-silence-nawfel-saidi-raconte-ses-neuf-mois-de-detention-arbitraire/"
+    },
+    {
+     "date": "05/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Club Africain – Young Africans : le onze clubiste est connu, place au combat !",
+     "lieu": "",
+     "recoupe": false,
+     "src": "La Presse de Tunisie",
+     "url": "https://www.lapresse.tn/2026/12/05/club-africain-young-africans-le-onze-clubiste-est-connu-place-au-combat/"
+    },
+    {
+     "date": "30/11/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Des centaines de Tunisiens manifestent à Sfax pour protester contre le coût de la vie et la réduction des libertés",
+     "lieu": "Sfax",
+     "recoupe": false,
+     "src": "Africanews",
+     "url": "http://www.africanews.com/2026/11/30/hundreds-of-tunisians-rally-in-sfax-over-cost-of-living-shrinking-freedoms/"
+    }
+   ]
+  },
+  "TZ": {
+   "stats": {
+    "Enlèvements": [
+     1,
+     1
+    ]
+   },
+   "lieux": [],
+   "derniers": [
+    {
+     "date": "24/12/2026",
+     "type": "Enlèvements",
+     "titre": "La police sauve un bambin kidnappé et tue un suspect dans l'opération Dar",
+     "lieu": "",
+     "recoupe": false,
+     "src": "therespondents.co.tz",
+     "url": "https://www.therespondents.co.tz/feeds/5955324015684573431/comments/default"
+    }
+   ]
+  },
+  "UG": {
+   "stats": {
+    "Terrorisme": [
+     3,
+     3
+    ],
+    "Autres violences": [
+     3,
+     3
+    ],
+    "Enlèvements": [
+     1,
+     1
+    ],
+    "Manifestations et émeutes": [
+     2,
+     2
+    ],
+    "Attaques et combats": [
+     2,
+     2
+    ]
+   },
+   "lieux": [
+    [
+     "Ibanda",
+     1,
+     0
+    ],
+    [
+     "Kabale",
+     1,
+     1
+    ],
+    [
+     "Kampala",
+     1,
+     0
+    ],
+    [
+     "Kasese",
+     1,
+     1
+    ],
+    [
+     "Kiryandongo",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Namere fait face à une poursuite en diffamation pour des attaques présumées sur les médias sociaux contre Natif",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Observer (Ouganda)",
+     "url": "https://observer.ug/news/76196/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Attaques et combats",
+     "titre": "La police chasse les suspects après la veuve, les enfants agressés dans Makerere-Kivulu nuit Raid",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Nile Post",
+     "url": "https://nilepost.co.ug/crime/395621/police-hunt-suspects-after-widow-children-attacked-in-makerere-kivulu-night-raid"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Les étudiants sud-soudanais protestent contre les frais plus élevés en Ouganda",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Sudans Post",
+     "url": "https://www.sudanspost.com/south-sudanese-students-protest-higher-fees-in-uganda/?utm_source=rss&utm_medium=rss&utm_campaign=south-sudanese-students-protest-higher-fees-in-uganda"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Les chauffeurs de taxi d'Ibanda protestent contre un litige concernant une station de taxis privés",
+     "lieu": "Ibanda",
+     "recoupe": false,
+     "src": "Nile Post",
+     "url": "https://nilepost.co.ug/news/395042/ibanda-taxi-operators-protest-over-private-taxi-park-dispute"
+    },
+    {
+     "date": "13/12/2026",
+     "type": "Terrorisme",
+     "titre": "Une femme de Kasese est devenue critique après que des assaillants ont pris d'assaut sa maison",
+     "lieu": "Kasese",
+     "recoupe": false,
+     "src": "Nile Post",
+     "url": "https://nilepost.co.ug/crime/394636/kasese-woman-left-critical-after-attackers-storm-her-home"
+    },
+    {
+     "date": "11/12/2026",
+     "type": "Enlèvements",
+     "titre": "Le religieux musulman Cheikh Kiti « enlevé »",
+     "lieu": "Kampala",
+     "recoupe": false,
+     "src": "The Observer (Ouganda)",
+     "url": "https://observer.ug/news/muslim-cleric-sheikh-kiti-abducted/"
+    },
+    {
+     "date": "09/12/2026",
+     "type": "Autres violences",
+     "titre": "Des réfugiés soudanais réclament une protection après l'agression d'une famille dans un camp en Ouganda",
+     "lieu": "Kiryandongo",
+     "recoupe": false,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/sudanese-refugees-demand-protection-after-family-attacked-in-uganda-camp"
+    },
+    {
+     "date": "30/11/2026",
+     "type": "Autres violences",
+     "titre": "La FAEA confrontée à la réforme, adopte la technologie pour contrer les menaces régionales",
+     "lieu": "",
+     "recoupe": false,
+     "src": "UPDF",
+     "url": "https://www.updf.go.ug/eastern-africa-standby-force/easf-challenged-on-reform-embrace-technology-to-counter-regional-threats/"
+    },
+    {
+     "date": "29/11/2026",
+     "type": "Autres violences",
+     "titre": "Accès aux soins et aux traitements contre le VIH, selon l'ONU",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Daily Monitor — Ouganda",
+     "url": "https://www.monitor.co.ug/uganda/news/world/access-to-hiv-care-and-treatment-under-attack-un-says-5688732"
+    },
+    {
+     "date": "29/11/2026",
+     "type": "Terrorisme",
+     "titre": "La police traque les assaillants après l'enlèvement et le vol dont a été victime la vice-présidente du NRM de Kabale",
+     "lieu": "Kabale",
+     "recoupe": false,
+     "src": "Daily Monitor — Ouganda",
+     "url": "https://www.monitor.co.ug/uganda/news/national/police-hunt-assailants-after-kabale-nrm-vice-chairperson-is-kidnapped-robbed-5688376"
+    }
+   ]
+  },
+  "ZA": {
+   "stats": {
+    "Autres violences": [
+     6,
+     7
+    ],
+    "Attaques et combats": [
+     10,
+     10
+    ],
+    "Enlèvements": [
+     5,
+     5
+    ],
+    "Terrorisme": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Cape Town",
+     2,
+     1
+    ],
+    [
+     "Gauteng",
+     2,
+     0
+    ],
+    [
+     "Johannesburg",
+     2,
+     0
+    ],
+    [
+     "Beaufort West",
+     1,
+     0
+    ],
+    [
+     "North West",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Autres violences",
+     "titre": "Un gang armé envahit la sous-station de Tshwane et plonge le Laudium dans l'obscurité",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Citizen",
+     "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un homme du Cap perd son emploi après avoir fait des remarques selon lesquelles il avait dressé son chien pour attaquer les Noirs",
+     "lieu": "Cape Town",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/news/crime-and-courts/2026-12-25-cape-town-man-loses-job-after-making-remarks-that-he-trained-his-dog-to-attack-black-people/"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Entendre épargné, le cœur plein: le premier Noël de Donovan Marx depuis l'attaque brutale de la ferme",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/southafrica/news/hearing-spared-heart-full-donovan-marxs-first-christmas-since-brutal-farm-attack-20261225/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Attaques et combats",
+     "titre": "«Je n'ai pas peur de la mort»: la première vue de 74 ans de l'embuscade mortelle de zama zama",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/southafrica/news/i-am-not-afraid-of-death-74-year-olds-front-row-view-of-zama-zamas-deadly-ambush-20261224/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Neuf corps retrouvés dans le RAS après des affrontements présumés liés à l'exploitation minière illégale",
+     "lieu": "",
+     "recoupe": false,
+     "src": "O Pais Mozambique",
+     "url": "https://opais.co.mz/nove-corpos-encontrados-na-ras-apos-alegados-confrontos-ligados-a-mineracao-ilegal/"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Tir mortel de Randfontein: plusieurs corps retrouvés dans une attaque présumée de Zama-Zama",
+     "lieu": "Gauteng",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/news/crime-and-courts/2026-12-23-deadly-randfontein-shooting-several-bodies-found-in-suspected-zama-zama-attack/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Enlèvements",
+     "titre": "Hawks nab trois suspects après KuGompo City homme enlevé pour rançon",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/news/crime-and-courts/2026-12-22-hawks-nab-three-suspects-after-kugompo-city-man-kidnapped-for-ransom/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Sous attaque: La liste croissante des sociétés SA touchées par les pirates",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/business/tech/under-attack-the-growing-list-of-sa-companies-hit-by-hackers-20261222/"
+    },
+    {
+     "date": "22/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Avoir une attaque de panique de piratage? Pause et suivre ces conseils pour protéger votre argent",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/business/money/having-a-hacking-panic-attack-pause-and-follow-these-top-tips-to-protect-your-money-20261222/"
+    }
+   ]
+  },
+  "ZM": {
+   "stats": {
+    "Manifestations et émeutes": [
+     2,
+     3
+    ],
+    "Autres violences": [
+     4,
+     4
+    ],
+    "Attaques et combats": [
+     2,
+     2
+    ],
+    "Enlèvements": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Lusaka",
+     4,
+     0
+    ],
+    [
+     "Kaoma",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "27/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Tendances des médias sociaux: les Zambiens protestent lors du «dimanche noir» contre les complots présidentiels",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Zambia Monitor",
+     "url": "https://www.zambiamonitor.com/social-media-trends-zambians-in-black-sunday-protests-over-presidential-term-limit-plots/"
+    },
+    {
+     "date": "26/12/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Des pirates informatiques détournent des sites Web du gouvernement lors d’une manifestation à durée limitée",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News Diggers",
+     "url": "https://diggers.news/local/2026/12/26/hackers-hijack-govt-websites-in-term-limit-protest/"
+    },
+    {
+     "date": "26/12/2026",
+     "type": "Enlèvements",
+     "titre": "2 suspects de trahison ont été transférés de Mukobeko, pas enlevés – Gouvernement",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News Diggers",
+     "url": "https://diggers.news/local/2026/12/26/2-treason-suspects-were-transferred-from-mukobeko-not-abducted-govt/"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Amnesty International tire la sonnette d’alarme sur la sécurité des détenus après une attaque contre Findlay",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Zambia Monitor",
+     "url": "https://www.zambiamonitor.com/amnesty-int-raises-the-alarm-over-detainees-safety-after-reported-attack-on-findlay/"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Tendances des médias sociaux: les internautes tendent une embuscade au président Hichilema",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Zambia Monitor",
+     "url": "https://www.zambiamonitor.com/social-media-trends-netizens-ambush-president-hichilema-over-term-limits/"
+    },
+    {
+     "date": "17/12/2026",
+     "type": "Autres violences",
+     "titre": "La police chasse les suspects après une agression à Avondale",
+     "lieu": "Lusaka",
+     "recoupe": false,
+     "src": "Zambia Monitor",
+     "url": "https://www.zambiamonitor.com/police-hunt-suspects-after-fuel-attendant-assaulted-in-avondale-robbery/"
+    },
+    {
+     "date": "15/12/2026",
+     "type": "Autres violences",
+     "titre": "Un député demande l'arrestation des cadres de l'UPND qui ont agressé Mwila",
+     "lieu": "Lusaka",
+     "recoupe": true,
+     "src": "News Diggers",
+     "url": "https://diggers.news/local/2026/12/12/mp-demands-arrest-of-upnd-cadres-who-attacked-mwila/"
+    },
+    {
+     "date": "12/12/2026",
+     "type": "Autres violences",
+     "titre": "Oxfam et le YWCA s’associent pour lutter contre la violence basée sur le genre à Kaoma",
+     "lieu": "Kaoma",
+     "recoupe": false,
+     "src": "Lusaka Times — Zambie",
+     "url": "https://www.lusakatimes.com/2026/12/12/oxfam-ywca-team-up-to-combat-gbv-in-kaoma/"
+    },
+    {
+     "date": "08/12/2026",
+     "type": "Autres violences",
+     "titre": "Zambie : Évasion spectaculaire de 29 détenus près de Lusaka, un policier mis aux arrêts pour négligence",
+     "lieu": "Lusaka",
+     "recoupe": false,
+     "src": "Maliactu",
+     "url": "https://maliactu.net/zambie-evasion-spectaculaire-de-29-detenus-pres-de-lusaka-un-policier-mis-aux-arrets-pour-negligence/"
+    },
+    {
+     "date": "26/11/2026",
+     "type": "Manifestations et émeutes",
+     "titre": "Des manifestations annulées sur fond de crainte d'un troisième mandat d'Hichilema",
+     "lieu": "Lusaka",
+     "recoupe": false,
+     "src": "AllAfrica (ZM)",
+     "url": "https://fr.allafrica.com/stories/202611260189.html"
+    }
+   ]
+  },
+  "ZW": {
+   "stats": {
+    "Autres violences": [
+     3,
+     3
+    ],
+    "Attaques et combats": [
+     4,
+     4
+    ],
+    "Criminalité violente": [
+     1,
+     1
+    ],
+    "Terrorisme": [
+     1,
+     1
+    ]
+   },
+   "lieux": [
+    [
+     "Beitbridge",
+     1,
+     0
+    ],
+    [
+     "Masvingo",
+     1,
+     0
+    ]
+   ],
+   "derniers": [
+    {
+     "date": "25/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Des voleurs armés attaquent la boîte de nuit de Nkayi et volent 5 000 et 20 000 roupies",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bulawayo24",
+     "url": "https://bulawayo24.com/index-id-news-sc-national-byo-268472.html"
+    },
+    {
+     "date": "23/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Les camionneurs bloqués à Beitbridge font face à des vols, des attaques mortelles et de mauvaises conditions",
+     "lieu": "Beitbridge",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/southafrica/news/truck-drivers-stranded-at-beitbridge-face-robberies-deadly-attacks-and-poor-conditions-20261223/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Autres violences",
+     "titre": "Zimbabwe: Plus de 2m d'habitants ruraux sont confrontés à l'insécurité alimentaire – Gov.",
+     "lieu": "Masvingo",
+     "recoupe": true,
+     "src": "Daily Trust",
+     "url": "https://dailytrust.com/zimbabwe-over-2m-rural-dwellers-face-food-insecurity-govt/"
+    },
+    {
+     "date": "21/12/2026",
+     "type": "Terrorisme",
+     "titre": "Un homme de Ntabazinduna meurt après avoir été attaqué par des assaillants non identifiés",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bulawayo24",
+     "url": "https://bulawayo24.com/index-id-news-sc-national-byo-268416.html"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un homme tué dans une attaque de gang à l'enceinte de la mine Inyathi",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bulawayo24",
+     "url": "https://bulawayo24.com/index-id-news-sc-national-byo-268362.html"
+    },
+    {
+     "date": "18/12/2026",
+     "type": "Criminalité violente",
+     "titre": "Des cambrioleurs armés attaquent le magasin Smart Khums et volent 2 969 dollars américains",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bulawayo24",
+     "url": "https://bulawayo24.com/index-id-news-sc-national-byo-268360.html"
+    },
+    {
+     "date": "14/12/2026",
+     "type": "Autres violences",
+     "titre": "Deux personnes tuées dans des tirs après la foule envahit la mine Jena à Silobela",
+     "lieu": "",
+     "recoupe": false,
+     "src": "iHarare News",
+     "url": "https://iharare.com/two-people-killed-in-shooting-after-crowd-invades-jena-mine-in-silobela/"
+    },
+    {
+     "date": "06/12/2026",
+     "type": "Attaques et combats",
+     "titre": "Un évadé de la prison de Mutimurefu s'introduit dans une maison de Mwenezi et attaque un homme de 42 ans",
+     "lieu": "",
+     "recoupe": false,
+     "src": "iHarare News",
+     "url": "https://iharare.com/mutimurefu-prison-escapee-breaks-into-mwenezi-home-attacks-42-year-old-man/"
+    },
+    {
+     "date": "01/12/2026",
+     "type": "Autres violences",
+     "titre": "Gabriel Nyoni intervient alors que le président des Highlanders, Zenzo Moyo, se dispute avec les joueurs",
+     "lieu": "",
+     "recoupe": false,
+     "src": "iHarare News",
+     "url": "https://iharare.com/gabriel-nyoni-weighs-in-as-highlanders-chairman-zenzo-moyo-clashes-with-players/"
+    }
+   ]
+  }
  }
 }

@@ -63,9 +63,12 @@ test('activité terroriste soutenue : rouge, mais jamais sans l’international'
   assert.notStrictEqual(g({ ...a, terroristes: 1 }, 10), 'rouge');
 });
 
-test('les zones ne viennent que des lieux écrits', () => {
-  const { situer } = require('../lib/incidents-verifies.js');
-  const f = (titre) => ({ titre, langue: 'fr', source: 'X', niveau: 'crit', cat: 'securite', cotation: 'probable', publieMs: NOW - 86400000 });
-  const z = situer({ BF: [f('Burkina : des civils tués dans une attaque armée à Djibo'), f('Attaque armée : trois villageois tués')] }, ['BF'], { maintenant: NOW, paysDe: () => 'BF' });
-  assert.deepStrictEqual(z.BF.map((x) => [x.lieu, x.attaques, x.terroristes]), [['Djibo', 1, 0]]);
+test('la carte : lieux écrits seulement, comptes par type, 10 derniers', () => {
+  const { recenser } = require('../lib/incidents-verifies.js');
+  const f = (titre, j) => ({ titre, langue: 'fr', source: 'X', niveau: 'crit', cat: 'securite', cotation: 'probable', publieMs: NOW - j * 86400000 });
+  const r = recenser({ BF: [f('Burkina : des civils tués dans une attaque de jihadistes à Djibo', 1), f('Attaque armée : trois villageois tués', 40)] }, ['BF'], { maintenant: NOW, paysDe: () => 'BF' }).BF;
+  assert.deepStrictEqual(r.lieux, [['Djibo', 1, 1]]);
+  assert.deepStrictEqual(r.stats.Terrorisme, [1, 1]);
+  assert.strictEqual(r.derniers.length, 2);
+  assert.strictEqual(r.derniers[1].lieu, '');
 });
