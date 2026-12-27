@@ -74,6 +74,12 @@ function client(projectId, jeton, fetchFn) {
       } while (page && out.length < (max || 5000));
       return out;
     },
+    /** Supprime un document. */
+    async supprimer(chemin) {
+      const r = await f(racine + '/' + chemin, { method: 'DELETE', headers: entetes });
+      if (!r.ok && r.status !== 404) throw await erreur(r, 'suppression de ' + chemin);
+      return true;
+    },
     /** Remplace le document entier (création comprise). */
     async ecrire(chemin, objet) {
       const fields = versFirestore(objet).mapValue.fields;

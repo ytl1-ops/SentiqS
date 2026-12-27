@@ -143,8 +143,8 @@ try {
 <script>
 try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttribute('lang', 'en'); SentiqLangue.activer('en'); } } catch (e) {}
 </script>
-<title>SentiqS — Veille sûreté et sécurité en Afrique (54 pays) en temps réel</title>
-<meta name="description" content="SentiqS assure une veille sûreté et sécurité en temps réel dans 54 pays d'Afrique : alertes fiables, sources RSS vérifiées et corroborées, synthèses et rapports pour anticiper les risques.">
+<title>SentiqS — Veille sûreté et sécurité en Afrique (54 pays) en continu</title>
+<meta name="description" content="SentiqS assure une veille sûreté et sécurité en continu dans 54 pays d'Afrique : alertes fiables, sources RSS vérifiées et corroborées, synthèses et rapports pour anticiper les risques.">
 <meta name="keywords" content="SentiqS, veille sûreté Afrique, sécurité Afrique, alertes sécurité temps réel, intelligence risques, veille géopolitique, RSS sûreté, sûreté entreprise Afrique">
 <meta name="author" content="SentiqS">
 <!-- Référencement (14/11/2026) : l'application est un espace connecté. Elle
@@ -156,7 +156,7 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SentiqS">
 <meta property="og:title" content="SentiqS — Veille sûreté et sécurité en Afrique (54 pays)">
-<meta property="og:description" content="Veille sûreté en temps réel dans 54 pays d'Afrique : alertes fiables, sources vérifiées, synthèses et rapports pour anticiper les risques.">
+<meta property="og:description" content="Veille sûreté en continu dans 54 pays d'Afrique : alertes fiables, sources vérifiées, synthèses et rapports pour anticiper les risques.">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://sentiqs-235ce.web.app/SentiqS_Web.html">
 <meta property="og:image" content="https://sentiqs-235ce.web.app/assets/partage-fr.png">
@@ -165,7 +165,7 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sentiqs-235ce.web.app/assets/partage-fr.png">
 <meta name="twitter:title" content="SentiqS — Veille sûreté et sécurité en Afrique (54 pays)">
-<meta name="twitter:description" content="Veille sûreté en temps réel dans 54 pays d'Afrique : alertes fiables, sources vérifiées, synthèses et rapports pour anticiper les risques.">
+<meta name="twitter:description" content="Veille sûreté en continu dans 54 pays d'Afrique : alertes fiables, sources vérifiées, synthèses et rapports pour anticiper les risques.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net/">
 <!-- Icônes (18/12/2026) : sous-ensemble des icônes Tabler réellement utilisées,
      servi avec la page (7 Ko de CSS et 33 Ko de police au lieu de 220 Ko et
@@ -1231,6 +1231,8 @@ html.force-mobile .ops-label{display:none}
 .auth-options>summary::before{content:'+ ';color:var(--sig)}
 .auth-options[open]>summary::before{content:'\2212 '}
 .auth-options select{width:100%;padding:10px 13px;background:var(--w);color:var(--t);border:1px solid var(--bd);border-radius:7px;font-size:var(--fs-base);font-family:inherit}
+.auth-conditions{font-size:var(--fs-micro);color:var(--lg);line-height:1.5;text-align:center;margin-top:10px}
+.auth-conditions a{color:var(--b);text-decoration:underline}
 .auth-alt{text-align:center;margin-top:12px;font-size:var(--fs-sm);color:var(--lg)}
 .auth-alt [role=button]{color:var(--b);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .auth-alt [aria-disabled=true]{color:var(--lg);cursor:default;text-decoration:none}
@@ -4342,7 +4344,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
   <div class="ops-scan"></div>
   <div class="ops-vignette"></div>
   <div class="ops-label tl"><span class="ops-dot"></span><span data-i18n="auth_ops_veille">Veille active · 54 pays</span></div>
-  <div class="ops-label tr"><span data-i18n="auth_ops_reseau1">Réseau de surveillance</span><br><span data-i18n="auth_ops_reseau2">Afrique · temps réel</span></div>
+  <div class="ops-label tr"><span data-i18n="auth_ops_reseau1">Réseau de surveillance</span><br><span data-i18n="auth_ops_reseau2">Afrique · en continu</span></div>
   <div class="ops-label bl" data-i18n="auth_ops_flux">Flux · Corrélations · Alertes</div>
   <div class="ops-label br" data-i18n="auth_ops_surete">Sûreté opérationnelle</div>
 </div>
@@ -4412,6 +4414,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
         <i class="ti ti-login"></i> <span data-i18n="login_btn">Se connecter</span>
       </button>
       <div class="auth-err" id="loginErr"></div>
+      <div class="auth-conditions"><span data-i18n="cond_avant">En vous connectant ou en créant un compte, vous acceptez les</span> <a href="legal/cgu.html" target="_blank" rel="noopener" data-i18n="cond_cgu">Conditions d'utilisation</a> <span data-i18n="cond_et">et reconnaissez avoir lu la</span> <a href="legal/confidentialite.html" target="_blank" rel="noopener" data-i18n="cond_conf">Politique de confidentialité</a>.</div>
       <div class="auth-alt"><span onclick="basculerModeConnexion()" id="modeConnexionLien" role="button" tabindex="0" data-i18n="otp_use_password">Utiliser un mot de passe</span></div>
       <div class="auth-links">
         <div class="auth-link"><span class="auth-hint" data-i18n="login_first_time">Nouveau ? Votre e-mail suffit.</span> <span onclick="showRegisterForm()" data-i18n="login_request_access" role="button" tabindex="0">Créer un compte avec mot de passe</span></div>
@@ -4500,6 +4503,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <button class="auth-btn" onclick="doRegister()" id="registerBtn">
         <i class="ti ti-send"></i> <span data-i18n="register_btn">Envoyer la demande</span>
       </button>
+      <div class="auth-conditions"><span data-i18n="cond_avant">En vous connectant ou en créant un compte, vous acceptez les</span> <a href="legal/cgu.html" target="_blank" rel="noopener" data-i18n="cond_cgu">Conditions d'utilisation</a> <span data-i18n="cond_et">et reconnaissez avoir lu la</span> <a href="legal/confidentialite.html" target="_blank" rel="noopener" data-i18n="cond_conf">Politique de confidentialité</a>.</div>
       <div class="auth-err" id="registerErr"></div>
       <div class="auth-link"><span onclick="showLoginForm()" data-i18n="register_back" role="button" tabindex="0">← Retour a la connexion</span></div>
     </div>
@@ -5282,7 +5286,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
           </div>
           <div style="flex:1;">
             <div style="font-size:var(--fs-sm);font-weight:800;color:var(--t);letter-spacing:.04em;">TABLEAU DE BORD</div>
-            <div style="font-size:var(--fs-micro);color:var(--lg);">Vision temps réel — 54 pays africains — Score de risque 0-100</div>
+            <div style="font-size:var(--fs-micro);color:var(--lg);">Vue d'ensemble — 54 pays africains — Score de risque 0-100</div>
           </div>
           <button onclick="renderDashboard()" style="padding:4px 10px;background:var(--bl);border:1px solid var(--bb);border-radius:6px;color:var(--b);font-size:var(--fs-micro);font-weight:700;cursor:pointer;"><i class="ti ti-refresh"></i> <span data-i18n="btn_actualiser">Actualiser</span></button>
         </div>
@@ -5334,7 +5338,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
 
 
     </div>
-      <div class="view-note"><i class="ti ti-info-circle"></i><span data-i18n="note_dashboard">Tableau de bord : vision d'ensemble en temps réel des 54 pays d'Afrique, scores de risque et zones de tension.</span></div>
+      <div class="view-note"><i class="ti ti-info-circle"></i><span data-i18n="note_dashboard">Tableau de bord : vue d'ensemble des 54 pays d'Afrique, scores de risque et zones de tension.</span></div>
     </div>
 
     <!-- ═══════════════════ RECHERCHE ═══════════════════ -->
@@ -5882,9 +5886,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
             <div class="pm-sec-body" style="padding:14px 16px">
               <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:12px;line-height:1.6">
                 Grille indicative à ajuster librement, y compris le forfait Institution / International (plus de
-                palier "sur devis" : un montant FCFA modifiable, comme les autres abonnements). La version gratuite
-                reste financée par les publicités affichées dans l'application ; les offres payantes les retirent
-                et débloquent les modules avancés.
+                palier "sur devis" : un montant FCFA modifiable, comme les autres abonnements). Les offres payantes débloquent les modules avancés.
               </div>
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:7px">
                 <i class="ti ti-currency-euro" style="color:var(--b);font-size:var(--fs-md)"></i>
@@ -7193,10 +7195,10 @@ const I18N = {
     note_geopolitique:'Géopolitique : analyses générées à partir des développements diplomatiques, militaires et régionaux détectés dans le flux, avec leur impact estimé sur la sûreté du pays — jamais générées par une IA externe, uniquement à partir des données collectées.',
     note_rapports:'Rapports : génère des documents Word, PDF, PowerPoint, Excel et CSV à partir des données collectées, filtrés par périmètre.',
     note_alertes:'Alertes : niveau de risque calculé automatiquement par pays, consultable en grille ou en chronologie des incidents.',
-    note_dashboard:'Tableau de bord : vision d\'ensemble en temps réel des 54 pays d\'Afrique, scores de risque et zones de tension.',
+    note_dashboard:'Tableau de bord : vue d\'ensemble des 54 pays d\'Afrique, scores de risque et zones de tension.',
     note_params:'Paramètres : gestion des accès, des droits de téléchargement et de la configuration de la plateforme.',
     // ── Écran de connexion / inscription ──
-    auth_ops_veille:'Veille active · 54 pays', auth_ops_reseau1:'Réseau de surveillance', auth_ops_reseau2:'Afrique · temps réel',
+    auth_ops_veille:'Veille active · 54 pays', auth_ops_reseau1:'Réseau de surveillance', auth_ops_reseau2:'Afrique · en continu',
     auth_ops_flux:'Flux · Corrélations · Alertes', auth_ops_surete:'Sûreté opérationnelle',
     intro_video_skip:'Passer',
     auth_logo_sub:"Veille sûreté sur 54 pays d'Afrique",
@@ -7209,6 +7211,7 @@ const I18N = {
     otp_err_code:'Code incorrect ou expiré. Vérifiez-le ou demandez-en un nouveau.', otp_err_rate:'Trop de demandes pour cette adresse. Patientez une minute puis réessayez.', otp_err_send:"L'envoi du code a échoué. Réessayez dans un instant.", otp_err_signup:"Les inscriptions par e-mail ne sont pas ouvertes pour le moment.", otp_err_smtp:"Le service d'envoi d'e-mails du serveur ne répond pas : le code ne peut pas partir pour l'instant (administrateur : voir réglages SMTP).", otp_err_net:"Connexion au serveur impossible. Vérifiez votre réseau.", otp_err_fallback:"Connectez-vous avec votre mot de passe ci-dessous.", otp_no_code:"Pas de code ? Me connecter avec un mot de passe",
     login_google:'Continuer avec Google', login_google_appli:"Google bloque la connexion dans la fenêtre d'une autre application. Ouvrez la page dans Chrome, ou recevez le lien par e-mail.", login_google_err:"La connexion Google a échoué. Réessayez, ou utilisez le lien par e-mail.", login_sub_lien:'Votre adresse e-mail suffit : nous vous envoyons un lien de connexion, sans mot de passe.', otp_send_lien:'Recevoir mon lien par e-mail', otp_use_lien:'Recevoir un lien par e-mail à la place', otp_title_lien:'Ouvrez le lien reçu', otp_sent_to_lien:'Un lien de connexion vient d\'être envoyé à', otp_help_lien:"Ouvrez cet e-mail sur cet appareil et cliquez le lien : vous serez connecté directement. Il peut mettre une à deux minutes à arriver ; vérifiez vos courriers indésirables.", otp_no_lien:'Pas de lien ? Me connecter avec Google ou un mot de passe', otp_resend_lien:'Renvoyer le lien', otp_resend_lien_in:'Renvoyer le lien dans {s} s', otp_err_quota:"Limite quotidienne d'e-mails de connexion atteinte. Utilisez « Continuer avec Google » ou un mot de passe.", otp_err_lien:'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.', otp_lien_confirmer:"Lien de connexion reçu : saisissez l'adresse e-mail à laquelle il a été envoyé, puis validez.",
     login_email_label:'Adresse e-mail', login_autre_adresse:'Utiliser une autre adresse', login_code_label:"Mot de passe", login_btn:'Se connecter',
+    cond_avant:'En vous connectant ou en créant un compte, vous acceptez les', cond_cgu:'Conditions d\'utilisation', cond_et:'et reconnaissez avoir lu la', cond_conf:'Politique de confidentialité',
     login_first_time:'Nouveau ? Votre e-mail suffit.', login_request_access:'Créer un compte avec mot de passe', login_reset:"Mot de passe oublié ?",
     ph_login_code:"Votre mot de passe",
     login_zone_prio_label:'Zone prioritaire (optionnel)',
@@ -7357,10 +7360,10 @@ const I18N = {
     note_geopolitique:'Geopolitics: analyses generated from diplomatic, military and regional developments detected in the feed, with their estimated impact on country safety — never generated by external AI, only from collected data.',
     note_rapports:'Reports: generate Word, PDF, PowerPoint, Excel and CSV documents from collected data, filtered by scope.',
     note_alertes:'Alerts: risk level automatically computed per country, viewable as a grid or as an incident timeline.',
-    note_dashboard:'Dashboard: real-time overview of all 54 African countries, risk scores and tension zones.',
+    note_dashboard:'Dashboard: overview of all 54 African countries, risk scores and tension zones.',
     note_params:'Settings: manage access, download rights and platform configuration.',
     // ── Login / registration screen ──
-    auth_ops_veille:'Active monitoring · 54 countries', auth_ops_reseau1:'Surveillance network', auth_ops_reseau2:'Africa · real-time',
+    auth_ops_veille:'Active monitoring · 54 countries', auth_ops_reseau1:'Surveillance network', auth_ops_reseau2:'Africa · continuous',
     auth_ops_flux:'Feed · Correlations · Alerts', auth_ops_surete:'Operational security',
     intro_video_skip:'Skip',
     auth_logo_sub:'Security monitoring across 54 African countries',
@@ -7373,6 +7376,7 @@ const I18N = {
     otp_err_code:'Wrong or expired code. Check it or request a new one.', otp_err_rate:'Too many requests for this address. Wait a minute and try again.', otp_err_send:'The code could not be sent. Please try again shortly.', otp_err_signup:'Email sign-ups are not open at the moment.', otp_err_smtp:"The server's e-mail service is not responding: the code cannot be sent right now (administrator: check SMTP settings).", otp_err_net:'Cannot reach the server. Check your network.', otp_err_fallback:'Sign in with your password below.', otp_no_code:'No code? Sign in with a password',
     login_google:'Continue with Google', login_google_appli:'Google blocks sign-in inside another app. Open the page in Chrome, or get the link by e-mail.', login_google_err:'Google sign-in failed. Try again, or use the e-mail link.', login_sub_lien:'Your e-mail address is enough: we send you a sign-in link, no password.', otp_send_lien:'Email me a sign-in link', otp_use_lien:'Email me a link instead', otp_title_lien:'Open the link we sent', otp_sent_to_lien:'A sign-in link has been sent to', otp_help_lien:'Open this e-mail on this device and click the link: you will be signed in directly. It may take a minute or two; check your spam folder.', otp_no_lien:'No link? Sign in with Google or a password', otp_resend_lien:'Resend the link', otp_resend_lien_in:'Resend the link in {s} s', otp_err_quota:'Daily sign-in e-mail limit reached. Use “Continue with Google” or a password.', otp_err_lien:'This link has expired or was already used. Request a new one.', otp_lien_confirmer:'Sign-in link received: enter the e-mail address it was sent to, then confirm.',
     login_email_label:'Email address', login_autre_adresse:'Use another address', login_code_label:'Password', login_btn:'Log in',
+    cond_avant:'By signing in or creating an account, you accept the', cond_cgu:'Terms of use', cond_et:'and confirm you have read the', cond_conf:'Privacy policy',
     login_first_time:'New here? Your email is enough.', login_request_access:'Create an account with a password', login_reset:'Forgot password?',
     ph_login_code:'Your password',
     login_zone_prio_label:'Priority zone (optional)',
@@ -8346,6 +8350,13 @@ const BULLETIN_FAITS_MAX = 12;
 // caractères au plus, avec le nom du média et le lien). Vide si la source
 // n'a pas donné de texte utile.
 const RESUME_COURT_MAX = 200;
+// Résumé écrit par une IA (a.ria) : signalé à l'écran (27/12/2026).
+function marqueResumeIA(a) {
+  if (!(a && a.ria && a.ria.s === a.analysis)) return '';
+  const en = typeof LANG !== 'undefined' && LANG === 'en';
+  if (!String(a.ria[en ? 'en' : 'fr'] || '').trim()) return '';
+  return ' <span class="resume-ia" style="font-size:10px;opacity:.7;white-space:nowrap">' + (en ? 'AI summary' : 'Résumé IA') + '</span>';
+}
 function resumeCourtActu(a, max) {
   max = max || RESUME_COURT_MAX;
   // Résumé rédigé (scripts/resumer-cache.js) s'il a été écrit pour ce chapô,
@@ -13206,7 +13217,7 @@ function carteUneHtml(a) {
     '<div class="une-corps">' +
       '<div class="une-kick"><span class="rpill ' + pl[0] + '"' + attrFiltreNiveau(a) + '>' + pl[1] + '</span><span' + (a.cy && a.cy !== 'INT' ? attrFiltre('pays:' + a.cy, (LANG === 'en' ? 'Open the country view' : 'Ouvrir la fiche du pays')) : '') + '>' + cc.flag + ' ' + escHtml(cc.name) + '</span></div>' +
       '<div class="une-tit" role="button" tabindex="0">' + escHtml(L(a.title)) + '</div>' +
-      ((r => r ? '<p class="une-sum">' + escHtml(r) + '</p>' : '')(resumeCourtActu(a))) +
+      ((r => r ? '<p class="une-sum">' + escHtml(r) + marqueResumeIA(a) + '</p>' : '')(resumeCourtActu(a))) +
       '<div class="une-meta"><span>' + fmtAge(a.pubDate) + '</span>' + (cot ? '<span class="une-cot une-cot-' + cot.cle + '">' + cot.libelle + '</span>' : '') + '</div>' +
     '</div>' +
   '</article>';
@@ -19800,7 +19811,7 @@ function veilleDashboard(artsActifs, couleurNiv) {
       + '<span class="vm-pays">' + (p.flag || '') + ' ' + escHtml(p.name) + '</span>'
       + '<span class="rtag ' + l[0] + ' vm-imp">' + (en ? ({ crit: 'Critical', high: 'High' })[a.level] : ({ crit: 'Critique', high: 'Élevée' })[a.level]) + '</span>'
       + '<span class="vm-titre">' + escHtml(L(a.title)) + '</span>'
-      + ((r => r ? '<span class="vm-sum">' + escHtml(r) + '</span>' : '')(resumeCourtActu(a))) + '</div>';
+      + ((r => r ? '<span class="vm-sum">' + escHtml(r) + marqueResumeIA(a) + '</span>' : '')(resumeCourtActu(a))) + '</div>';
   }).join('') : '<p class="vm-vide">' + (en ? 'No critical or high news in the last ' : 'Aucune actu critique ou élevée sur les dernières ') + libelleFenetre() + '.</p>';
 
   const evo = evolutionNiveaux(typeof HISTORIQUE_SERIE !== 'undefined' ? HISTORIQUE_SERIE : null, 6);
@@ -24331,7 +24342,7 @@ async function _ouvrirSessionDepuisCompte(authUser) {
     // status sont de toute facon toujours redetermines cote serveur
     // (trigger before insert, voir migration profiles_auth).
     const { data: cree, error: errCreation } = await client.from('profiles')
-      .insert({ id: authUser.id, email: authUser.email, data: Object.assign(profilInscriptionEnAttente(authUser.email), { plan: 'gratuit', createdAt: new Date().toISOString() }) })
+      .insert({ id: authUser.id, email: authUser.email, data: Object.assign(profilInscriptionEnAttente(authUser.email), { plan: 'gratuit', createdAt: new Date().toISOString(), conditionsAcceptees: conditionsDuJour() }) })
       .select('*').maybeSingle();
     if (errCreation) {
       if (errEl) { errEl.textContent = 'Erreur de creation du profil : ' + errCreation.message; errEl.classList.add('show'); }
@@ -24394,12 +24405,15 @@ async function _ouvrirSessionDepuisCompte(authUser) {
 // l'accueil les laisse donc sur l'appareil (sentiq_profil_inscription) et ils
 // sont repris une seule fois, a la creation du profil, si l'adresse concorde.
 // Le plan et la date d'essai ne viennent jamais de la : ils sont poses ici.
+// Version des conditions affichées sous la connexion, gardée avec le profil
+// comme preuve de l'acceptation (27/12/2026).
+function conditionsDuJour() { return { version: '2026-12-20', le: new Date().toISOString() }; }
 function profilInscriptionEnAttente(email) {
   let p = null;
   try { p = JSON.parse(localStorage.getItem('sentiq_profil_inscription') || 'null'); localStorage.removeItem('sentiq_profil_inscription'); } catch (_) { p = null; }
   if (!p || !p.profil || String(p.email || '').toLowerCase() !== String(email || '').toLowerCase()) return {};
-  const { name, organisation, zonePrioritaire, planSouhaite } = p.profil;
-  return JSON.parse(JSON.stringify({ name, organisation, zonePrioritaire, planSouhaite }));
+  const { name, organisation, zonePrioritaire, planSouhaite, conditionsAcceptees } = p.profil;
+  return JSON.parse(JSON.stringify({ name, organisation, zonePrioritaire, planSouhaite, conditionsAcceptees }));
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -24863,7 +24877,7 @@ async function doRegister() {
 
     const { error: errProfil } = await client.from('profiles').insert({
       id: data.user.id, email,
-      data: { name, organisation: org, plan: 'gratuit', createdAt: new Date().toISOString() },
+      data: { name, organisation: org, plan: 'gratuit', createdAt: new Date().toISOString(), conditionsAcceptees: conditionsDuJour() },
     });
     if (errProfil) console.warn('SentiqS — creation du profil a l\'inscription a echoue :', errProfil.message);
 
