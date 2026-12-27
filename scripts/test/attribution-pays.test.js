@@ -309,3 +309,18 @@ test('hors d’Afrique, le pays se nomme même sur un gentilé, une ville ou un 
   assert.strictEqual(nom('Moscovo confirma o ataque'), 'Russie');
   assert.strictEqual(noyau.regionHorsAfrique('Canicule en Europe').fr, 'Europe');
 });
+
+test('un média lusophone qui parle d\'un autre pays ne garde pas le fait chez lui', () => {
+  assert.strictEqual(ou('Exército do Chade: 56 militares mortos em ataque do Boko Haram', '', 'CV').cy, 'TD');
+  assert.strictEqual(ou('Sudão: dezenas de mortos em ataque de drones', '', 'CV').cy, 'SD');
+  assert.strictEqual(ou('Sudão do Sul: confrontos fazem dez mortos', '', 'CV').cy, 'SS');
+  assert.strictEqual(ou('Níger: ataque armado mata 20 civis', '', 'CV').cy, 'NE');
+  assert.strictEqual(ou('28 mortos por inundações no Paraguai', '', 'CV').cy, 'INT');
+});
+
+test('« Chadian army » nomme le pays du fait, pas celui du média', () => {
+  assert.strictEqual(ou('Chadian army says 56 soldiers killed by Boko Haram', '', 'NG').cy, 'TD');
+  assert.strictEqual(ou('Malian army kills 30 jihadists', '', 'SN').cy, 'ML');
+  // Des réfugiés restent au pays qui les reçoit tant que rien ne dit le contraire.
+  assert.strictEqual(ou('Sudanese refugees flee fresh fighting', '', 'UG').cy, 'UG');
+});
