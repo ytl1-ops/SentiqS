@@ -73,14 +73,14 @@ service cloud.firestore {
     }
 
     // Forfait et essai contrôlés côté serveur (audit du 15/11/2026, A1) : le
-    // navigateur décidait seul si l'essai de 72 h était échu
+    // navigateur décidait seul si l'essai de 7 jours était échu
     // (compteGratuitExpire, falsifiable en vidant le stockage local). Même
     // règle ici, lue dans le profil, pour ce qui a de la valeur : le cache
     // d'actus et l'agenda partagés. Dans l'ordre de compteGratuitExpire :
     //   · « Accès valide jusqu'au » posé par l'admin : jusqu'à la fin du jour ;
     //   · forfait payant : accès ;
-    //   · forfait gratuit : 72 h, comptées ici au jour près (minuit du jour
-    //     de création + 4 jours, soit 72 à 96 h) — les règles ne lisent pas
+    //   · forfait gratuit : 7 jours, comptées ici au jour près (minuit du jour
+    //     de création + 8 jours, soit 7 à 8 jours) — les règles ne lisent pas
     //     l'heure d'une date écrite en texte, et couper un essai trop tôt
     //     serait pire que le laisser courir quelques heures de plus ;
     //   · profil ancien sans date de création : accès, comme dans la page.
@@ -97,12 +97,12 @@ service cloud.firestore {
         || (jusquau is string && request.time < jourDe(jusquau) + duration.value(1, 'd'))
         || (!(jusquau is string) && (
               d.get('plan', 'gratuit') in ['standard', 'pro', 'entreprise']
-              || (cree is string && request.time < jourDe(cree) + duration.value(4, 'd'))
+              || (cree is string && request.time < jourDe(cree) + duration.value(8, 'd'))
               // Profil ancien sans date : l'essai de son adresse fait foi ;
               // sans essai connu, pas d'accès (avant le 20/11/2026 : accès
               // illimité, c'était la faille).
               || (!(cree is string) && adresseCompte() != '' && exists(cheminEssai())
-                  && request.time < jourDe(get(cheminEssai()).data.debut) + duration.value(4, 'd'))));
+                  && request.time < jourDe(get(cheminEssai()).data.debut) + duration.value(8, 'd'))));
     }
     function jourServeur() {
       return timestamp.date(request.time.year(), request.time.month(), request.time.day());

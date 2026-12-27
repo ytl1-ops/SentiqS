@@ -10,11 +10,19 @@ export const TARIFS = {
   entreprise: { nom: 'Institution / International', prix: 250000 },
 };
 
-export function finAbonnement(data, forfait, maintenant) {
+// Comme la page : l'année se paie 10 mois, Particulier et Professionnel seuls.
+export function montant(forfait, periode) {
+  const t = Object.hasOwn(TARIFS, forfait) ? TARIFS[forfait] : null;
+  if (!t) return null;
+  if (periode === 'an') return forfait === 'entreprise' ? null : t.prix * 10;
+  return periode === 'mois' || !periode ? t.prix : null;
+}
+
+export function finAbonnement(data, forfait, maintenant, mois = 1) {
   const iso = (d) => d.toISOString().slice(0, 10);
   let base = new Date(maintenant);
   if (data && data.accesJusquau && data.plan === forfait && data.accesJusquau >= iso(base)) base = new Date(data.accesJusquau + 'T12:00:00Z');
-  const fin = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 1, 12));
+  const fin = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + mois, 1, 12));
   fin.setUTCDate(Math.min(base.getUTCDate(), new Date(Date.UTC(fin.getUTCFullYear(), fin.getUTCMonth() + 1, 0)).getUTCDate()));
   return iso(fin);
 }
@@ -83,15 +91,15 @@ const enEssai = (env) => !String(env.PAYSTACK_SECRET_KEY || '').startsWith('sk_l
 const autorise = (env, email) => !enEssai(env)
   || String(env.EMAILS_ESSAI || '').toLowerCase().split(/[,\s]+/).includes(email);
 
-export async function demarrer({ utilisateur, forfait, env, fetchFn }) {
-  const tarif = Object.hasOwn(TARIFS, forfait) ? TARIFS[forfait] : null;
-  if (!tarif) return { code: 400, erreur: 'forfait' };
+export async function demarrer({ utilisateur, forfait, periode, env, fetchFn }) {
+  const prix = montant(forfait, periode);
+  if (!prix) return { code: 400, erreur: 'forfait' };
   if (!autorise(env, utilisateur.email)) return { code: 403, erreur: 'essai' };
   const reference = 'sq-' + crypto.randomUUID();
   const d = await paystack('/transaction/initialize', env, fetchFn, {
-    email: utilisateur.email, amount: tarif.prix * 100, currency: 'XOF', reference,
+    email: utilisateur.email, amount: prix * 100, currency: 'XOF', reference,
     channels: ['mobile_money', 'card'], callback_url: env.SITE + '/SentiqS_Web.html',
-    metadata: { uid: utilisateur.uid, forfait },
+    metadata: { uid: utilisateur.uid, forfait, periode: periode === 'an' ? 'an' : 'mois' },
   });
   return { code: 200, url: d.authorization_url, reference };
 }
@@ -143,7 +151,8 @@ export async function confirmer({ reference, env, fetchFn, maintenant, uidAttend
     const data = { plan: f.plan && f.plan.stringValue, accesJusquau: f.accesJusquau && f.accesJusquau.stringValue };
     const email = String((profil && profil.fields.email && profil.fields.email.stringValue) || (tx.customer && tx.customer.email) || '').toLowerCase();
     const tarif = Object.hasOwn(TARIFS, meta.forfait) ? TARIFS[meta.forfait] : null;
-    const conforme = tarif && tx.currency === 'XOF' && tx.amount === tarif.prix * 100 && tx.reference === reference
+    const prix = montant(meta.forfait, meta.periode);
+    const conforme = prix && tx.currency === 'XOF' && tx.amount === prix * 100 && tx.reference === reference
       && tx.domain === (enEssai(env) ? 'test' : 'live') && profil && profil.fields.status.stringValue === 'active' && autorise(env, email);
     const iso = new Date(maintenant).toISOString();
     const writes = [{
@@ -156,7 +165,7 @@ export async function confirmer({ reference, env, fetchFn, maintenant, uidAttend
       currentDocument: { exists: false },
     }];
     if (conforme) {
-      const fin = finAbonnement(data, meta.forfait, maintenant);
+      const fin = finAbonnement(data, meta.forfait, maintenant, meta.periode === 'an' ? 12 : 1);
       const [a, m, j] = fin.split('-');
       writes.push({
         update: { name: racine + '/profiles/' + meta.uid, fields: { data: { mapValue: { fields: {

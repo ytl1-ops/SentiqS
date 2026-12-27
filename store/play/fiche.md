@@ -27,7 +27,7 @@ Pensé pour les responsables sûreté, les directions des risques et les analyst
 
 SentiqS ne suit aucune personne : pas de localisation, pas de réseaux sociaux personnels, pas de profilage. Les articles restent chez leurs éditeurs ; SentiqS en donne le titre, un court extrait et le lien vers la source.
 
-Un compte SentiqS est nécessaire. Essai gratuit de 72 heures.
+Un compte SentiqS est nécessaire. Essai gratuit de 7 jours.
 ```
 
 **Catégorie** : Actualités et magazines

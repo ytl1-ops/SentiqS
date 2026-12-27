@@ -35,8 +35,9 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 
 ### Allègement du 22/12/2026 (choix de YORO, `scripts/test/allegement.test.js`)
 
-- **4 onglets** : Situation (vue d'ensemble + niveaux d'alerte + géopolitique),
-  Flux (fil + recherche), Agenda, Rapports (documents + synthèse du jour).
+- **4 onglets** : Situation (vue d'ensemble + niveaux d'alerte), Flux (fil +
+  recherche), Agenda, Rapports (documents). Géopolitique et Synthèse du jour
+  sont sorties de la navigation (25/12/2026, revue des modules).
   Les vues fusionnées s'ouvrent par les sous-onglets (`GROUPE_VUE`,
   `SOUS_ONGLETS`). Ne pas remettre un module en onglet sans demande.
 - **3 documents + 2 tableaux** : Bulletin quotidien (message, PDF, Word),
@@ -6753,9 +6754,9 @@ Partager, plus aperçus, Note de risques et Présentation 1, lus page par page.
   « régionale » (le 4e fait d'un pays sortait sous son voisin) ; la ligne
   « Niveau de risque » n'est plus imprimée sous chaque fait d'un document
   (elle reste à l'écran et dans les messages).
-- **Agenda exporté** : `agendaUtileSurete` écarte les événements DÉTECTÉS de
-  type concert, festival, foire, colloque, séminaire, sport ou cérémonie
-  d'impact faible ; l'agenda saisi à la main reste. Mois en français
+- **Agenda** : tous les événements planifiés sont gardés, à l'écran comme à
+  l'export, loisirs compris (demande du 25/12/2026 : « tout spectacle doit être
+  inséré ») ; ne pas réintroduire de tri par type. Mois en français
   (`moisAgendaAff`).
 - **Finitions** : « Confirmé (source officielle) » au lieu de « (source
   unique) », score « 88,5 » (`fmtScore100`), pluriels écrits, socle ancien

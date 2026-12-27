@@ -1,5 +1,5 @@
 // Petit serveur de paiement (Cloudflare Workers, offre gratuite).
-//   POST /payer     { forfait }    client connecté → page de paiement Paystack
+//   POST /payer     { forfait, periode }    client connecté → page de paiement Paystack
 //   POST /verifier  { reference }  au retour du paiement
 //   POST /webhook                  appel signé de Paystack
 import { verifierJeton, signatureValide, demarrer, confirmer } from './coeur.mjs';
@@ -25,7 +25,7 @@ export async function traiter(req, env, fetchFn = fetch, maintenant = Date.now()
     const u = await verifierJeton((req.headers.get('authorization') || '').replace(/^Bearer /, ''), env.PROJET, fetchFn, maintenant);
     if (!u) return dire(401, { erreur: 'session' });
     if (chemin === '/payer') {
-      const r = await demarrer({ utilisateur: u, forfait: corps.forfait, env, fetchFn });
+      const r = await demarrer({ utilisateur: u, forfait: corps.forfait, periode: corps.periode, env, fetchFn });
       return dire(r.code, r);
     }
     if (chemin === '/verifier') return dire(200, await confirmer({ reference: corps.reference, env, fetchFn, maintenant, uidAttendu: u.uid }));

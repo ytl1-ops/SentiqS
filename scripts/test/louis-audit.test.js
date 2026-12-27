@@ -43,7 +43,7 @@ test('une ville ou une région administrative désigne son pays et filtre les fa
 
 test('un groupe armé se cherche par mot-clé dans tous les pays', () => {
   const i = q('Que fait le JNIM ?');
-  assert.deepStrictEqual(i.motsCles, ['jnim']);
+  assert.deepStrictEqual(i.sujets.map((s) => s.cle), ['jnim']); // sujet précis depuis le 26/12/2026 (synonymes GSIM)
   const d = {
     pays: {}, classement: [],
     faits: [

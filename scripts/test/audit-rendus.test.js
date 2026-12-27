@@ -28,13 +28,8 @@ test('le score composite s’écrit avec une virgule en français', () => {
   assert.strictEqual(outils.fmtScore100(63), '63');
 });
 
-const ag = exposer(bac(tranche('const AGENDA_TYPES_HORS_SURETE', 'function getExportAgenda() {')), 'agendaUtileSurete');
-test('l’Agenda sûreté exporté écarte les loisirs détectés sans enjeu, garde le reste', () => {
-  assert.strictEqual(ag.agendaUtileSurete({ _detecteAuto: true, type: 'sportif', impact: 'faible' }), false);
-  assert.strictEqual(ag.agendaUtileSurete({ _detecteAuto: true, type: 'ceremonie', impact: 'faible' }), false);
-  assert.strictEqual(ag.agendaUtileSurete({ _detecteAuto: true, type: 'concert', impact: 'moyen' }), true);
-  assert.strictEqual(ag.agendaUtileSurete({ _detecteAuto: true, type: 'election', impact: 'faible' }), true);
-  assert.strictEqual(ag.agendaUtileSurete({ type: 'festival', impact: 'faible' }), true); // saisi à la main
+test('aucun événement planifié n\'est écarté, loisirs compris', () => {
+  assert.ok(!HTML.includes('agendaUtileSurete'));
 });
 
 const mois = exposer(bac('let LANG = "fr";\n' + tranche('// Mois écrit dans un document ou un message', 'function _agendaTs(e)')), 'moisAgendaAff');

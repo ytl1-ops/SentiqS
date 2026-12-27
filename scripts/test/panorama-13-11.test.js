@@ -79,9 +79,7 @@ test('pas de trajectoire avant deux relevés', () => {
   assert.match(h, /à partir de deux relevés/);
 });
 
-test('le panorama est câblé dans le tableau de bord, et les sections portent un sur-titre', () => {
-  assert.match(HTML, /\$\{panoramaDashboard\(scores, artsActifs, k => scoreColor\(\{key:k\}\)\)\}/);
-  assert.match(HTML, /dessinerCourbePano\(k => scoreColor\(\{key:k\}\)\);/);
+test('le clic sur un niveau ouvre le module Alertes (panorama retiré le 25/12/2026)', () => {
   // Le clic sur un niveau ouvre d'abord le module Alertes.
   assert.match(HTML, /function allerNiveauAlerte\(k, essai\)[\s\S]{0,300}\.ntab\[data-view="alertes"\]/);
 });

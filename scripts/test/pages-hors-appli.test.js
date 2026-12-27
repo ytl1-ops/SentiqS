@@ -142,7 +142,7 @@ test('pages légales : repère principal, mode sombre lisible, tableaux empilés
 });
 
 test('contenu légal complet (22/11/2026) : éditeur et responsable nommés, contact par formulaire, aucune adresse e-mail', () => {
-  const attendus = { 'cgu.html': null, 'suppression-compte.html': null, 'cgv.html': null, 'confidentialite.html': null, 'mentions-legales.html': null };
+  const attendus = { 'cgu.html': null, 'suppression-compte.html': null, 'cgv.html': null, 'confidentialite.html': null, 'mentions-legales.html': null, 'licences.html': null };
   for (const n of legales) {
     assert.ok(n in attendus, 'page légale inattendue : ' + n);
     const t = lire('web', 'legal', n);

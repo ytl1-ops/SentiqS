@@ -19,6 +19,7 @@ const { bac, exposer, tranche } = require('./_bac.js');
 function construireBac({ payant = true, marque = {} } = {}) {
   const mocks = `
     function fonctionnalitePayante() { return ${JSON.stringify(payant)}; }
+    function offrePro() { return ${JSON.stringify(payant)}; }
     function getMarquePerso() { return ${JSON.stringify(marque)}; }
   `;
   const ctx = bac(mocks, tranche('function identitesMarquePerso', 'AGENT DE PARTAGE'));

@@ -15,7 +15,7 @@ const PNG = 'data:image/png;base64,iVBORw0KGgo=';
 
 function bacLogo(payant, marque) {
   const ctx = bac(tranche("const LOGO_MARQUE_MAX_PX", '// identitesMarquePerso(m)'));
-  Object.assign(ctx, { fonctionnalitePayante: () => payant, getMarquePerso: () => marque });
+  Object.assign(ctx, { fonctionnalitePayante: () => payant, offrePro: () => payant, getMarquePerso: () => marque });
   return ctx;
 }
 
@@ -39,6 +39,7 @@ test('enregistrer la personnalisation garde le logo deja enregistre', () => {
   Object.assign(ctx, {
     LANG: 'fr',
     fonctionnalitePayante: () => true,
+    offrePro: () => true,
     getMarquePerso: () => ({ nomMarque: 'Groupe', identite1: 'DS', logoMarque: PNG, logoMarqueRatio: 1.5 }),
     saveMarquePerso: (m) => { enregistre = m; },
     logoMarqueValide: (l) => l === PNG,

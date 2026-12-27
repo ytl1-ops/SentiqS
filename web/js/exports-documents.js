@@ -468,7 +468,7 @@ async function exportPPTX(type) {
         const i = iTot % 3;
         if (i === 0) { s = newSlide('FFFFFF'); sectionHead(s, 'Incidents marquants', iTot===0 ? (periode.label+' — '+perimetre) : (perimetre+' (suite)'), iTot > 0); }
         const y = 1.55 + i*1.85;
-        const pays = paysR(a.cy);
+        const pays = paysActu(a);
         const col = LVL_COL[a.level] || '9CA3AF';
         circle(s, 0.6, y+0.06, 0.16, col);
         s.addText(ligneRunsPptx(a, 10), {x:0.95,y:y-0.08,w:11.6,h:0.3});
@@ -515,7 +515,7 @@ async function exportPPTX(type) {
           sectionHead(s, cd.lettre+'. '+cd.lb, ci===0 ? (periode.label+' — '+perimetre) : (perimetre+' (suite)'), ci > 0);
           chunk.forEach((a,i)=>{
             const y = 1.55 + i*1.85;
-            const pays = paysR(a.cy);
+            const pays = paysActu(a);
             const col = LVL_COL[a.level] || '9CA3AF';
             s.addText(ligneRunsPptx(a, 10), {x:0.6,y:y-0.12,w:12,h:0.28});
             s.addText(lvlFr(a.level), {x:0.6,y:y+0.24,w:1.05,h:0.28,fontSize:10,bold:true,color:col,valign:'middle',fontFace:'Arial'});
@@ -545,7 +545,7 @@ async function exportPPTX(type) {
           s.addShape(pres.shapes.RECTANGLE, {x:0.6,y:y-0.1,w:12.13,h:1.3,fill:{color:PAPER},line:{color:LINE,width:0.5}});
           s.addShape(pres.shapes.RECTANGLE, {x:0.6,y:y-0.1,w:0.07,h:1.3,fill:{color:LVL_COL[a.level]||'9CA3AF'},line:{type:'none'}});
           if (imF) { try { s.addImage({data: imF.dataUrl.replace(/^data:/, ''), x:12.73-0.1-iwF, y:y-0.03, w:iwF, h:ihF}); } catch (_) {} }
-          const pays = paysR(a.cy);
+          const pays = paysActu(a);
           const col = LVL_COL[a.level] || '9CA3AF';
           s.addText(ligneRunsPptx(a, 8.5, true), {x:0.85,y:y-0.04,w:twF,h:0.22});
           s.addText(L(a.title)||'', {x:0.85,y:y+0.17,w:twF,h:0.3,fontSize:11.5,bold:true,color:INK,fontFace:'Arial'});
@@ -1237,7 +1237,7 @@ async function exportPDF(type) {
       b.bulletinSection(LANG==='en'?'III. Security Agenda — Ongoing or Upcoming Events':'III. Agenda sûreté — événements en cours ou à venir');
       const SLC = {'en-cours':'EN COURS','urgent':'URGENT','planifie':'PLANIFIÉ','surveillance':'SURVEILLANCE','acheve':'ACHEVÉ'};
       agendaC.forEach(e=>{
-        b.sub((e.day||'')+' '+(e.month||'')+'  —  '+(SLC[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
+        b.sub((e.day||'')+' '+moisAgendaAff(e.month)+'  —  '+(SLC[e.status]||e.status||'').toUpperCase(), rgb(0.114,0.373,0.659));
         b.para(L(e.title)||'', {bold:true, size:10.5});
         if (e.desc && descAgendaDoc(e)) b.para(descAgendaDoc(e), {size:9});
         if (e.reco && L(e.reco, true)) b.para('Recommandation : '+L(e.reco, true), {size:8.5, color:rgb(0.42,0.46,0.5)});

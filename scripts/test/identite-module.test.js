@@ -25,6 +25,7 @@ function construireBac({ payant = true, marque = {} } = {}) {
     let _magasin = ${JSON.stringify(marque)};
     let _ecritures = 0;
     function fonctionnalitePayante() { return ${JSON.stringify(payant)}; }
+    function offrePro() { return ${JSON.stringify(payant)}; }
     function getMarquePerso() { return JSON.parse(JSON.stringify(_magasin)); }
     function saveMarquePerso(m) { _magasin = JSON.parse(JSON.stringify(m)); _ecritures++; }
     function _lireMagasin() { return _magasin; }

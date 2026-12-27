@@ -66,7 +66,6 @@ test('l\'évolution lit l\'archive telle quelle, les changements les plus récen
   assert.deepStrictEqual(JSON.parse(JSON.stringify(e.map((x) => [x.cy, x.jour, x.de, x.a, x.hausse]))), [
     ['CI', '2026-12-10', 'orange', 'jaune', false],
     ['KE', '2026-12-06', 'vert', 'jaune', true],
-    ['CI', '2026-12-02', 'jaune', 'orange', true],
   ]);
   assert.strictEqual(c.evolutionNiveaux(null).length, 0);
 });
@@ -75,8 +74,7 @@ test('le bloc est placé juste après le résumé et rempli après le rendu', ()
   const i = HTML.indexOf('${resumeDashboard(scores');
   const j = HTML.indexOf('${veilleDashboard(artsActifs', i);
   assert.ok(j > i && j - i < 400, 'la veille suit le résumé');
-  assert.ok(j < HTML.indexOf('<!-- KPI globaux -->', i));
-  assert.match(HTML, /dessinerCourbePano\(k => scoreColor\(\{key:k\}\)\);\n\s*remplirVeilleMoment\(\);/);
+  assert.match(HTML, /remplirVeilleMoment\(\);\n\s*SentiqV3\.remplirMatinee\(\);/);
 });
 
 test('le niveau d\'alerte et les documents exportés n\'en dépendent pas', () => {

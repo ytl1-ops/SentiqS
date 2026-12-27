@@ -125,3 +125,24 @@ test("la page : bouton absent tant que rien n'est configuré, et jamais d'écrit
   assert.strictEqual(C.referenceRetour('?reference=<script>'), '');
   if (C.CONFIG.url) assert.ok(PAGE.match(/connect-src ([^;]*)/)[1].includes(C.CONFIG.url));
 });
+
+test("à l'année : dix mois payés, douze ouverts, et jamais pour un montant qui ne colle pas", async () => {
+  const { traiter } = await serveur(); const m = monde({ tx: { amount: 39000000, metadata: { uid: 'u1', forfait: 'pro', periode: 'an' } } });
+  const r = await traiter(appel('/payer', { forfait: 'pro', periode: 'an' }, { authorization: 'Bearer ' + jeton() }), env(), m.fetchFn, T0);
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(m.envois[0].amount, 39000000);
+  assert.strictEqual(m.envois[0].metadata.periode, 'an');
+  await traiter(appel('/webhook', EVT, signe(EVT)), env(), m.fetchFn, T0);
+  assert.strictEqual(m.data().accesJusquau, '2027-12-24');
+  assert.strictEqual((await traiter(appel('/payer', { forfait: 'entreprise', periode: 'an' }, { authorization: 'Bearer ' + jeton() }), env(), m.fetchFn, T0)).status, 400);
+  const faux = monde({ tx: { metadata: { uid: 'u1', forfait: 'pro', periode: 'an' } } });
+  await traiter(appel('/webhook', EVT, signe(EVT)), env(), faux.fetchFn, T0);
+  assert.strictEqual(faux.data().plan, 'gratuit');
+});
+
+test("le prix à l'année du serveur est celui de la page", async () => {
+  const { montant } = await import('../../serveur/paiement/coeur.mjs');
+  assert.ok(PAGE.includes("p.key === 'standard' || p.key === 'pro') ? p.prix * 10 : null"));
+  assert.strictEqual(montant('standard', 'an'), 90000);
+  assert.strictEqual(montant('entreprise', 'an'), null);
+});

@@ -175,6 +175,6 @@ test('motsSignificatifs ecarte les mots vides et les mots courts', () => {
 
 test('le tableau de bord compte les pays à confiance faible et en détaille la liste', () => {
   const { HTML } = require('./_bac.js');
-  assert.ok(/kpiCard\([^\n]*'Confiance faible'[^\n]*'confiance'/.test(HTML), 'carte KPI absente');
+  assert.ok(HTML.includes('data-filtre="confiance:"') && HTML.includes("k === 'confiance') return showKpiDrill('confiance')"), 'accès au détail absent');
   assert.ok(HTML.includes("kind==='confiance'"), 'détail de la carte absent');
 });

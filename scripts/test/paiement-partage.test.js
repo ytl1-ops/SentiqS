@@ -72,6 +72,7 @@ function page({ base, session, users, local = {} }) {
   const ctx = bac(
     tranche('function escHtml(str) {', '// ── Anti-404'),
     'var SUPPORT_CONTACT_EMAIL = "support@exemple.test";',
+    tranche('// L\'année se paie 10 mois', 'function getPricing()'),
     tranche('const PAYMETHODS_KEY', '// ── GESTION CLIENTÈLE'),
     tranche('const PAIEMENTS_KEY', 'function openReclamation() {'),
   );

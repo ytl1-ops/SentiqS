@@ -304,6 +304,8 @@ function ecrireResumeActions(md) {
               if (local) local.arreter();
             }
             memoireTraductions = memoireTraductionsActus(fusionnes);
+            // La page doit connaître les traductions du passage : le bulletin n'affiche que du français.
+            await page.evaluate((arts) => { if (typeof semerTraductionsArticles === 'function') semerTraductionsArticles(arts); }, fusionnes).catch(() => {});
             console.log('Traduction des actus (FR/EN) : ' + st.repris + ' reprise(s), ' + st.traduits + ' nouvelle(s), '
               + st.echecs + ' échec(s), ' + (st.locaux || 0) + ' hors ligne' + (local ? '' : ' (traducteur hors ligne absent)') + ', '
               + st.reportes + ' reportée(s) au passage suivant, ' + st.requetes + ' requête(s), '
@@ -343,6 +345,21 @@ function ecrireResumeActions(md) {
           console.log('Première vue notée : ' + nv + ' actu(s) neuve(s)' + (d ? ' ; délai médian publication → SentiqS sur 24 h : ' + d.medianeMin + ' min (' + d.n + ' actus)' : '') + '.');
         } catch (e) {
           console.warn('::warning::Première vue non notée : ' + ((e && e.message) || e));
+        }
+        // Dernière annonce carburant de chaque pays (25/12/2026) : gardée jusqu'à
+        // la suivante, même quand l'actu a quitté la fenêtre du cache.
+        try {
+          const V3 = require('../web/js/v3.js');
+          const cands = fusionnes.filter((a) => a && V3.estCarburant(a.title));
+          const noms = await page.evaluate((ids) => ids.map((i) => (typeof srcName === 'function' ? srcName(i) : '')), cands.map((a) => a.primary));
+          const fichier = path.join(RACINE_HISTORIQUE, 'carburant.json');
+          const ancien = fs.existsSync(fichier) ? JSON.parse(fs.readFileSync(fichier, 'utf8')) : {};
+          const neuf = V3.majCarburant(ancien, cands.map((a, i) => Object.assign({}, a, { media: noms[i] })));
+          const texte = JSON.stringify(neuf, null, 1) + '\n';
+          if (!fs.existsSync(fichier) || fs.readFileSync(fichier, 'utf8') !== texte) fs.writeFileSync(fichier, texte);
+          console.log('Carburant : ' + Object.keys(neuf).length + ' pays avec une annonce.');
+        } catch (e) {
+          console.warn('::warning::Actus carburant non enregistrées : ' + ((e && e.message) || e));
         }
         const pubFs = await cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch, { precedent: existant });
         console.log('Cache Firestore publié : ' + pubFs.nbArticles + ' articles, ' + pubFs.parts
@@ -607,10 +624,17 @@ function ecrireResumeActions(md) {
           const serie = historique.construireSerie(historique.lireSerie(RACINE_HISTORIQUE));
           const resumesAutres = [];
           let ecrits = 0;
+          // Filtre « hors sûreté » du rapport mensuel, pour le bulletin aussi (25/12/2026).
+          await page.evaluate(() => (typeof chargerScriptLocal === 'function' ? chargerScriptLocal('js/presentation-1.js', 'SentiqPresentation1') : null)).catch(() => {});
           for (const cy of bulletin.paysAEcrire()) {
             try {
               if (!bulletin.doitEcrire(RACINE_BULLETINS, cy, jour, Date.now())) continue;
-              const donnees = await page.evaluate((c) => (typeof donneesBulletinPays === 'function') ? donneesBulletinPays(c) : null, cy);
+              const donnees = await page.evaluate(async (c) => {
+                if (typeof donneesBulletinPays !== 'function') return null;
+                const d = donneesBulletinPays(c);
+                d.aVenir = typeof SentiqV3 === 'undefined' ? [] : await SentiqV3.aVenirPays(c, 7).catch(() => []);
+                return d;
+              }, cy);
               if (!donnees) { console.warn('  Bulletin ' + cy + ' : la page ne fournit pas donneesBulletinPays.'); continue; }
               const genereMs = Date.now();
               bulletin.ecrire(RACINE_BULLETINS, donnees, { jour, genereMs, serie });
