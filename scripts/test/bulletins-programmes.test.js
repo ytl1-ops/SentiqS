@@ -56,6 +56,24 @@ test('les règles Firestore portent les mêmes limites que la page', () => {
   assert.match(REGLES, /match \/bulletins_etat\/\{id\}[\s\S]*?allow write: if false;/);
 });
 
+test('une réponse anonyme exige un jeton distribué par le job, et un refus reste définitif', () => {
+  const bloc = REGLES.match(/match \/reponses_destinataires\/\{jeton\}[\s\S]*?allow read, delete: if false;/)[0];
+  assert.match(bloc, /allow create: if[\s\S]*?exists\([^;]*invitations_destinataires\/\$\(jeton\)\);/);
+  assert.match(bloc, /allow update: if[\s\S]*?decision == 'non'/);
+  assert.doesNotMatch(bloc, /allow (write|create, update):/);
+  assert.match(REGLES, /match \/invitations_destinataires\/\{jeton\} \{\s*allow read, write: if false;/);
+});
+
+test('chaque jeton envoyé par e-mail est inscrit, les anciens sont rattrapés', async () => {
+  const ancien = 'b'.repeat(40);
+  const b = banc({ programmations: [prog({ canaux: { titulaire: true, emails: ['tiers@exemple.org'] } })],
+    docs: { 'bulletins_etat/uidTest1234567': { destinataires: { x: { email: 'parti@exemple.org', jeton: ancien, statut: 'accepte' } } } } });
+  await coeur.executer(b.env);
+  const d = Object.values(b.ecrits['bulletins_etat/uidTest1234567'].destinataires);
+  assert.strictEqual(d.length, 3);
+  for (const x of d) assert.ok(b.ecrits['invitations_destinataires/' + x.jeton], 'jeton non inscrit : ' + x.statut);
+});
+
 test('créneau : heure locale du fuseau, jamais celle du serveur', () => {
   const p = B.normaliserProgrammation(prog({ fuseau: 'Africa/Nairobi', heures: ['07:00'] }), PAYS).prog; // UTC+3
   const t = Date.parse('2026-11-14T04:20:00Z');

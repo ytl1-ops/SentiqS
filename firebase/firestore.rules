@@ -438,13 +438,25 @@ service cloud.firestore {
     // Réponse d'un destinataire e-mail tiers (« J'accepte » / « Je refuse »,
     // lien reçu par e-mail, page web/abonnement.html, sans compte). Le jeton
     // de 40 caractères n'existe que dans la boîte du destinataire : le
-    // connaître prouve qu'on la lit. Écriture seule, une décision et sa date ;
+    // connaître prouve qu'on la lit. Le job inscrit chaque jeton qu'il
+    // distribue (invitations_destinataires) : un jeton inventé n'écrit rien,
+    // sinon n'importe qui pourrait épuiser le quota gratuit d'écritures.
+    // Écriture seule, une décision et sa date ; un refus est définitif ;
     // personne ne relit ces documents hors du job.
+    match /invitations_destinataires/{jeton} {
+      allow read, write: if false;
+    }
     match /reponses_destinataires/{jeton} {
-      allow create, update: if jeton.matches('^[a-f0-9]{40}$')
-        && request.resource.data.keys().hasOnly(['decision', 'le'])
-        && request.resource.data.decision in ['oui', 'non']
-        && request.resource.data.le is string && request.resource.data.le.size() <= 40;
+      function reponseBienFormee() {
+        return request.resource.data.keys().hasOnly(['decision', 'le'])
+          && request.resource.data.decision in ['oui', 'non']
+          && request.resource.data.le is string && request.resource.data.le.size() <= 40;
+      }
+      allow create: if reponseBienFormee()
+        && exists(/databases/$(database)/documents/invitations_destinataires/$(jeton));
+      allow update: if reponseBienFormee()
+        && (request.resource.data.decision == 'non'
+            || request.resource.data.decision == resource.data.decision);
       allow read, delete: if false;
     }
 
