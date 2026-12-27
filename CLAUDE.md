@@ -63,6 +63,12 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 - Hors-sujet écarté (`pertinent`, `rendezVous`, doublons) : sport, culture,
   déclarations sans incident. Aucune ligne de confiance dans les documents.
 - Fond blanc (demande du 19/12).
+- D'après « Les Dépêches » (YORO, 27/12) : importance par fait (règle fixe,
+  dite dans « Comment lire »), [RUMEUR]/[OPINION]/[DÉMENTI], un bouton par
+  média vers SON article, compte par rubrique. Pas de citations coupées.
+- Chaque partage demande expéditeur, format et signature (`champsPartage`,
+  `lancerPartage`) ; format impossible = grisé avec la raison. Seule
+  exception : « Je suis en sécurité », qui part d'un geste (urgence).
 - Tout partage passe par `ouvrirMenuPartage` / `canauxPartage` : mêmes
   destinations, même ordre. Ne pas recréer un menu à part.
 - Noms de fichier : `nomFichierPartage` → `SentiqS_<Document>_<Périmètre>_<date>`.

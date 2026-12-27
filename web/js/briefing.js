@@ -37,7 +37,8 @@
     fr: {
       retenir: 'À retenir', regions: 'Les autres incidents, région par région', surveiller7: 'À surveiller dans les 7 prochains jours',
       role: { synthese: 'Ce qui s\'est passé et ce qui arrive. Les niveaux et les consignes par pays sont dans les Alertes pays.', alertes: 'Où est le risque, pourquoi et quoi faire. L\'actualité du jour est dans le Bulletin quotidien.' },
-      incidents: 'Incidents retenus', crit: 'Critiques', eleves: 'Élevés', concernes: 'Pays concernés',
+      incidents: 'Incidents retenus', majeurs: 'Majeurs', importants: 'Importants', concernes: 'Pays concernés',
+      lire: 'Comment lire', lecture: 'Majeur : coup d\'État, ou fait critique d\'au moins 10 victimes. Important : autre fait critique. Notable : fait élevé. [RUMEUR], [OPINION], [DÉMENTI] disent la nature. Chaque bouton ouvre l\'article d\'un média.',
       carte: 'Niveau d\'alerte des 54 pays', mouvements: 'Ce qui a changé sur 7 jours', stable: 'Aucun pays n\'a changé de niveau.', sansArchive: 'Historique indisponible : évolution non mesurée.',
       classement: 'Pays en orange ou plus', colPays: 'Pays', colNiveau: 'Niveau', colScore: 'Score', colEvol: '7 jours', colFaits: 'Faits 36 h', colVerif: 'Dernier incident vérifié',
       fiches: 'Fiches pays : rouge et marron', pourquoi: 'Pourquoi ce niveau', derniers: 'Faits des dernières 36 h', aucunFait: 'Aucun incident publié sur la période : le niveau repose sur les éléments ci-dessus.',
@@ -52,7 +53,8 @@
     en: {
       retenir: 'Key points', regions: 'Other incidents, region by region', surveiller7: 'To watch over the next 7 days',
       role: { synthese: 'What happened and what is coming. Country levels and guidance are in Country alerts.', alertes: 'Where the risk is, why, and what to do. The day\'s news is in the Daily bulletin.' },
-      incidents: 'Incidents retained', crit: 'Critical', eleves: 'High', concernes: 'Countries affected',
+      incidents: 'Incidents retained', majeurs: 'Major', importants: 'Important', concernes: 'Countries affected',
+      lire: 'How to read', lecture: 'Major: coup, or critical item with at least 10 casualties. Important: other critical item. Notable: high item. [RUMOUR], [OPINION], [DENIED] tell its nature. Each button opens one outlet\'s article.',
       carte: 'Alert level of the 54 countries', mouvements: 'What changed over 7 days', stable: 'No country changed level.', sansArchive: 'History unavailable: change not measured.',
       classement: 'Countries orange or above', colPays: 'Country', colNiveau: 'Level', colScore: 'Score', colEvol: '7 days', colFaits: 'Items 36 h', colVerif: 'Latest verified incident',
       fiches: 'Country sheets: red and brown', pourquoi: 'Why this level', derniers: 'Items from the last 36 h', aucunFait: 'No incident published over the period: the level rests on the elements above.',
@@ -112,12 +114,75 @@
     return nombre && partages >= 3;
   }
   function sansDoublon(liste) {
-    const vus = [];
-    return liste.filter((f) => { const s = signature(f); if (vus.some((v) => memeFait(v, s))) return false; vus.push(s); return true; });
+    const vus = [], gardes = [];
+    liste.forEach((f) => {
+      const s = signature(f);
+      const i = vus.findIndex((v) => memeFait(v, s));
+      if (i < 0) { vus.push(s); gardes.push(Object.assign({}, f, { sources: sourcesDe(f) })); } else gardes[i].sources = unirSources(gardes[i].sources, sourcesDe(f));
+    });
+    return gardes;
   }
   // Signature et ligne de date d'agence en tête d'un résumé : sans intérêt ici.
   const sansSignature = (t) => net(t).replace(/^(Par|By) [^,]{3,40},\s*/, '').replace(/^[^–—]{0,60}\((AIM|AFP|APS|ACP|MAP|AIP|ANP)\)\s*[–—-]\s*/i, '').replace(/^./, (c) => c.toUpperCase());
   const virgule = (n, lang) => (n == null ? '' : String(n).replace('.', lang === 'fr' ? ',' : '.'));
+
+  // ─── Importance, nature et sources (27/12/2026, d'après « Les Dépêches ») ──
+  // Règle FIXE, dite au lecteur : coup d'État ou fait critique d'au moins dix
+  // victimes = Majeur ; autre fait critique = Important ; élevé = Notable ;
+  // le reste = Information. Une rumeur, une opinion ou un démenti ne dépasse
+  // jamais Notable.
+  const IMPORTANCE = {
+    majeur: { r: 0, col: 'B91C1C', fr: 'Majeur', en: 'Major' },
+    important: { r: 1, col: 'C2620A', fr: 'Important', en: 'Important' },
+    notable: { r: 2, col: '8A7400', fr: 'Notable', en: 'Notable' },
+    information: { r: 3, col: '6B7280', fr: 'Information', en: 'Information' },
+  };
+  const MARQUES = { dementi: { fr: 'DÉMENTI', en: 'DENIED' }, rumeur: { fr: 'RUMEUR', en: 'RUMOUR' }, opinion: { fr: 'OPINION', en: 'OPINION' } };
+  const VICTIMES = '(?:morts?|tue(?:e?s)?|victimes|enleve(?:e?s)?|kidnappe(?:e?s)?|otages|blesse(?:e?s)?|disparus?|dead|killed|abducted|kidnapped|injured|missing)';
+  const BILAN = [new RegExp('(\\d{1,3}(?:[ .,]\\d{3})*|\\d+)\\s+(?:[a-z\']+\\s+){0,2}?' + VICTIMES + '\\b', 'g'),
+    /\b(?:tue|tuent|enleve|enlevent|kills?|abducts?|kidnaps?)\s+(?:au moins\s+|pres de\s+|plus de\s+|at least\s+)?(\d+)/g];
+  function bilan(f) {
+    const s = sansAccents(f.titre + ' ' + (f.resume || '')).toLowerCase();
+    let max = 0;
+    BILAN.forEach((re) => { re.lastIndex = 0; let m; while ((m = re.exec(s))) { const n = Number(m[1].replace(/\D/g, '')); if (n > max && !(n >= 1900 && n <= 2100)) max = n; } });
+    return max;
+  }
+  function marque(f) {
+    const s = sansAccents(f.titre).toLowerCase().replace(/’/g, "'");
+    if (/\b(dement|dementi|infirme|intox|infox|fake news|fact.?check|debunk\w*|denies|denied)\b|fausse (information|rumeur|alerte)|n'est pas atteste|n'est atteste/.test(s)) return 'dementi';
+    if (/\b(rumeurs?|rumou?rs?|non confirme\w*|unconfirmed)\b/.test(s)) return 'rumeur';
+    if (/^(tribune|opinion|edito(rial)?|chronique|point de vue|lettre ouverte|op-?ed|analyse|analysis)\b|\btribune\s*:|\[(tribune|opinion)\]/.test(s)) return 'opinion';
+    return '';
+  }
+  function importance(f) {
+    const m = marque(f);
+    const b = bilan(f);
+    let k = rangFait(f) === 0 ? (f.famille === 'coup' || b >= 10 ? 'majeur' : 'important') : rangFait(f) === 1 ? (b >= 10 ? 'important' : 'notable') : 'information';
+    if (m === 'dementi' || m === 'opinion') k = 'information';
+    else if (m === 'rumeur' && IMPORTANCE[k].r < 2) k = 'notable';
+    return k;
+  }
+  // Familles regroupées pour le compte en tête du document.
+  const RUBRIQUES = [
+    { fr: 'Attaques et combats', en: 'Attacks and fighting', f: ['attaque', 'violence_politique', 'operation'] },
+    { fr: 'Enlèvements', en: 'Kidnappings', f: ['enlevement', 'liberation'] },
+    { fr: 'Manifestations', en: 'Protests', f: ['manifestation'] },
+    { fr: 'Criminalité', en: 'Crime', f: ['criminalite', 'homicide'] },
+    { fr: 'Accidents et catastrophes', en: 'Accidents and disasters', f: ['accident', 'naturel'] },
+  ];
+  function compte(faits, lang) {
+    const n = RUBRIQUES.map(() => 0).concat(0);
+    faits.forEach((f) => { const i = RUBRIQUES.findIndex((x) => x.f.indexOf(f.famille) >= 0); n[i < 0 ? RUBRIQUES.length : i]++; });
+    return RUBRIQUES.map((x) => x[lang]).concat(lang === 'en' ? 'Other' : 'Autres').map((nom, i) => (n[i] ? nom + ' : ' + n[i] : '')).filter(Boolean).join('  ·  ').replace(/ : /g, lang === 'en' ? ': ' : ' : ');
+  }
+  // Seules les adresses web deviennent des boutons.
+  const urlWeb = (u) => (/^https?:\/\/[^\s"<>]+$/i.test(String(u || '')) ? String(u) : '');
+  const sourcesDe = (f) => (f.sources || (f.media ? [{ nom: f.media, url: '' }] : [])).filter((x) => x && net(x.nom));
+  function unirSources(a, b) {
+    const l = a.map((x) => Object.assign({}, x));
+    b.forEach((x) => { const y = l.find((z) => z.nom === x.nom); if (!y) l.push(Object.assign({}, x)); else if (!y.url) y.url = x.url; });
+    return l;
+  }
 
   // d : { lang, type ('synthese'|'alertes'), titre, perimetre, periode, date,
   //   heure, emetteur, mention, maintenant, faits, pays, mouvements, agenda,
@@ -129,6 +194,10 @@
     const M = MOTS[lang];
     const type = d.type === 'alertes' ? 'alertes' : 'synthese';
     const faits = sansDoublon((d.faits || []).filter(pertinent).sort(ordreFaits));
+    faits.forEach((f) => { f.imp = importance(f); f.marque = marque(f); });
+    faits.sort((a, b) => IMPORTANCE[a.imp].r - IMPORTANCE[b.imp].r || ordreFaits(a, b));
+    const I = (f) => IMPORTANCE[f.imp];
+    const titreDe = (f) => (f.marque ? '[' + MARQUES[f.marque][lang] + '] ' : '') + f.titre;
     const pays = (d.pays || []).slice().sort((a, b) => rangPays(a.niveau) - rangPays(b.niveau) || (b.score || 0) - (a.score || 0) || net(a.nom).localeCompare(net(b.nom), lang));
     const blocs = [];
     const limites = [type === 'alertes' ? M.noteAlertes : M.noteBulletin].concat((type === 'alertes' && d.limites) || []).map(net).filter(Boolean);
@@ -138,17 +207,19 @@
 
     if (type === 'synthese') {
       blocs.push({ t: 'chiffres', items: [
-        [faits.length, M.incidents, NAVY], [faits.filter((f) => f.niveau === 'crit').length, M.crit, FAIT.crit.col],
-        [faits.filter((f) => f.niveau === 'high').length, M.eleves, FAIT.high.col], [Object.keys(parCy).length, M.concernes, '1B5FA8'],
+        [faits.length, M.incidents, NAVY], [faits.filter((f) => f.imp === 'majeur').length, M.majeurs, IMPORTANCE.majeur.col],
+        [faits.filter((f) => f.imp === 'important').length, M.importants, IMPORTANCE.important.col], [Object.keys(parCy).length, M.concernes, '1B5FA8'],
       ].map((k) => ({ n: k[0], nom: k[1], col: k[2] })) });
+      // « Comment lire » et compte par rubrique, avant les faits.
+      if (faits.length) blocs.push({ t: 'methode', titre: M.lire, lignes: [M.lecture, compte(faits, lang)] });
       const vus = {};
       const retenir = faits.filter((f) => { const k = f.cy || f.pays; if (vus[k]) return false; vus[k] = 1; return true; }).slice(0, 6);
       blocs.push({ t: 'titre', texte: M.retenir });
       if (!retenir.length) blocs.push({ t: 'vide', texte: M.rien });
       // La même consigne ne se répète pas d'un fait à l'autre.
       const dites = new Set();
-      retenir.forEach((f) => blocs.push({ t: 'fait', id: f.id, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), col: F(f.niveau).col, niveau: F(f.niveau)[lang], titre: f.titre,
-        texte: couper(sansSignature(f.resume), 420), lignes: f.implique && !dites.has(f.implique) && dites.add(f.implique) ? [[M.implique, f.implique]] : [], meta: f.media ? M.source + (lang === 'fr' ? ' : ' : ': ') + f.media : '' }));
+      retenir.forEach((f) => blocs.push({ t: 'fait', id: f.id, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), col: I(f).col, niveau: I(f)[lang], titre: titreDe(f),
+        texte: couper(sansSignature(f.resume), 420), lignes: f.implique && !dites.has(f.implique) && dites.add(f.implique) ? [[M.implique, f.implique]] : [], sources: f.sources }));
       const deja = new Set(retenir.map((f) => f.id));
       const reste = faits.filter((f) => !deja.has(f.id));
       const regions = [];
@@ -164,7 +235,7 @@
         // Deux faits au plus par pays, pour que la région ne soit pas un seul pays.
         const n = {}, montres = r.faits.filter((f) => { n[f.cy] = (n[f.cy] || 0) + 1; return n[f.cy] <= 2; }).slice(0, 5);
         blocs.push({ t: 'sous', texte: r.nom, droite: r.faits.length + ' ' + (lang === 'en' ? 'incidents' : (r.faits.length > 1 ? 'incidents' : 'incident')) });
-        montres.forEach((f) => blocs.push({ t: 'ligne', col: F(f.niveau).col, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), titre: f.titre, texte: couper(sansSignature(f.resume), 200), meta: f.media || '' }));
+        montres.forEach((f) => blocs.push({ t: 'ligne', col: I(f).col, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), niveau: I(f)[lang], titre: titreDe(f), texte: couper(sansSignature(f.resume), 200), sources: f.sources }));
         if (r.faits.length > montres.length) blocs.push({ t: 'vide', texte: M.autres(r.faits.length - montres.length) });
       });
       const limite = (d.maintenant || Date.now()) + 7 * 86400000;
@@ -199,7 +270,7 @@
         const pourquoi = (p.facteurs || []).slice(0, 3).map((x) => ({ t: x }));
         pourquoi.push({ t: p.nbVerifies ? M.verifies(p.nbVerifies) + (lang === 'en' ? ', latest:' : ', dont :') : M.aucunVerif });
         (p.exemples || []).slice(0, 2).forEach((x) => pourquoi.push({ t: x.titre, meta: x.date }));
-        const derniers = (parCy[p.cy] || []).slice(0, 3).map((f) => ({ t: f.titre, meta: [f.ville, f.date, F(f.niveau)[lang]].filter(Boolean).join(' · '), col: F(f.niveau).col }));
+        const derniers = (parCy[p.cy] || []).slice(0, 3).map((f) => ({ t: titreDe(f), meta: [I(f)[lang], f.ville, f.date].filter(Boolean).join(' · '), col: I(f).col, sources: f.sources }));
         blocs.push({ t: 'pays', nom: p.nom, niveau: p.niveau, droite: NIVEAU[p.niveau][lang].toUpperCase() + (p.score == null ? '' : '  ' + virgule(p.score, lang)),
           sections: [{ titre: M.pourquoi, lignes: pourquoi, pied: '' }, { titre: M.derniers, lignes: derniers, pied: derniers.length ? '' : M.aucunFait }] });
       });
@@ -212,7 +283,7 @@
       }
     }
     blocs.push({ t: 'methode', titre: M.methode, lignes: limites });
-    return { lang, type, M, titre: net(d.titre), role: M.role[type], perimetre: net(d.perimetre), periode: net(d.periode), date: net(d.date), heure: net(d.heure), emetteur: net(d.emetteur), mention: net(d.mention), blocs };
+    return { lang, type, M, titre: net(d.titre), role: M.role[type], perimetre: net(d.perimetre), periode: [net(d.periode), net(d.signature) && net(d.signature) !== net(d.emetteur) ? (lang === 'en' ? 'Signed: ' : 'Signé : ') + net(d.signature) : ''].filter(Boolean).join('  ·  '), date: net(d.date), heure: net(d.heure), emetteur: net(d.emetteur), signature: net(d.signature) && net(d.signature) !== net(d.emetteur) ? net(d.signature) : '', mention: net(d.mention), blocs };
   }
 
   // Grille de la carte : les cases présentes, avec leur niveau (ou rien).
@@ -240,6 +311,33 @@
       }
     };
     let page = null, y = 0;
+    // Un bouton par média ; il ouvre l'article quand son adresse est connue.
+    // pdf-lib 1.4 n'a pas d'aide pour les liens : l'annotation est posée à la main.
+    const { PDFName, PDFString } = PDFLib;
+    const lien = (x, yy, w, h, url) => {
+      let annots = page.node.Annots();
+      if (!annots) { annots = doc.context.obj([]); page.node.set(PDFName.of('Annots'), annots); }
+      annots.push(doc.context.register(doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [x, yy, x + w, yy + h], Border: [0, 0, 0], A: { Type: 'Action', S: 'URI', URI: PDFString.of(url.replace(/[^\x21-\x7e]+/g, encodeURIComponent).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\\/g, '%5C')) } })));
+    };
+    // Rangées de boutons : rend leur disposition ; dessinée ensuite à (x, yy).
+    const boutons = (sources, w) => {
+      const l = [];
+      let x = 0, rang = 0;
+      (sources || []).slice(0, 5).forEach((s) => {
+        const url = urlWeb(s.url), txt = lignes(s.nom, 6.6, B, 110, 1)[0] + (url ? ' ›' : '');
+        const lw = largeur(txt, 6.6, B) + 10;
+        if (x && x + lw > w) { x = 0; rang++; }
+        l.push({ x, rang, w: lw, txt, url });
+        x += lw + 4;
+      });
+      return { l, h: l.length ? (rang + 1) * 13 : 0 };
+    };
+    const poser = (b, x, yy) => b.l.forEach((s) => {
+      const bx = x + s.x, by = yy - 3 - s.rang * 13;
+      page.drawRectangle({ x: bx, y: by, width: s.w, height: 11, color: c(s.url ? 'EAF1FB' : 'F1F2F4'), borderColor: c(s.url ? '1B5FA8' : 'D1D5DB'), borderWidth: 0.5 });
+      ecrire(s.txt, bx + 5, by + 3, 6.6, B, s.url ? '1B5FA8' : GRIS);
+      if (s.url) lien(bx, by, s.w, 11, s.url);
+    });
     const rect = (x, yy, w, h, col) => page.drawRectangle({ x, y: yy, width: w, height: h, color: c(col) });
     const trait = (yy, x1, x2, col, ep) => page.drawLine({ start: { x: x1, y: yy }, end: { x: x2, y: yy }, thickness: ep || 0.4, color: c(col || FILET) });
     const ecrire = (s, x, yy, size, f, col) => page.drawText(sur(s), { x, y: yy, size, font: f || R, color: c(col || ENCRE) });
@@ -347,7 +445,8 @@
         const wt = LARG - 108 - (vig ? 68 : 0);
         const lt = lignes(b.titre, 10.5, B, wt, 3), lr = b.texte ? lignes(b.texte, 8.8, R, wt, 6) : [];
         const li = b.lignes.map(([k, v]) => lignes(k + (m.lang === 'fr' ? ' : ' : ': ') + v, 8.3, I, wt, 4));
-        const h = Math.max(lt.length * 13 + lr.length * 11 + li.reduce((s, x) => s + x.length * 10.5 + 3, 0) + (b.meta ? 11 : 0) + 8, 44);
+        const bt = boutons(b.sources, wt);
+        const h = Math.max(lt.length * 13 + lr.length * 11 + li.reduce((s, x) => s + x.length * 10.5 + 3, 0) + bt.h + 8, 44);
         place(h);
         const haut = y;
         rect(MG, haut - h + 12, 3, h - 6, b.col);
@@ -358,19 +457,22 @@
         paragraphe(lt, MG + 108, k, 10.5, B, ENCRE, 13); k -= lt.length * 13;
         paragraphe(lr, MG + 108, k, 8.8, R, '374151', 11); k -= lr.length * 11 + 2;
         li.forEach((l) => { paragraphe(l, MG + 108, k, 8.3, I, NAVY, 10.5); k -= l.length * 10.5 + 3; });
-        if (b.meta) ecrire(b.meta, MG + 108, k, 7, R, GRIS);
+        poser(bt, MG + 108, k);
         if (vig) { try { const img = await doc.embedJpg(vig.octets); page.drawImage(img, { x: W - MG - Math.min(60, 40 * vig.ratio), y: haut - 34, width: Math.min(60, 40 * vig.ratio), height: 40 }); } catch (_) { /* image refusée */ } }
         y -= h + 4;
       } else if (b.t === 'ligne') {
         const wt = LARG - 108;
         const lt = lignes(b.titre, 9.2, B, wt, 2), lr = b.texte ? lignes(b.texte, 8.3, R, wt, 3) : [];
-        const h = lt.length * 11.5 + lr.length * 10.3 + 9;
+        const bt = boutons(b.sources, wt);
+        const h = Math.max(lt.length * 11.5 + lr.length * 10.3 + bt.h + 9, 30);
         place(h);
         rect(MG, y - 1, 5, 8, b.col);
         ecrire(lignes(b.pays, 8.8, B, 92, 1)[0] || '', MG + 10, y, 8.8, B, NAVY);
-        ecrire(lignes([b.lieu, b.meta].filter(Boolean).join(' · '), 7, R, 92, 2)[0] || '', MG + 10, y - 10, 7, R, GRIS);
+        ecrire(lignes(b.lieu, 7, R, 92, 1)[0] || '', MG + 10, y - 10, 7, R, GRIS);
+        ecrire(String(b.niveau || '').toUpperCase(), MG + 10, y - 19, 6.6, B, b.col);
         paragraphe(lt, MG + 108, y, 9.2, B, ENCRE, 11.5);
         paragraphe(lr, MG + 108, y - lt.length * 11.5, 8.3, R, '4B5563', 10.3);
+        poser(bt, MG + 108, y - lt.length * 11.5 - lr.length * 10.3);
         y -= h;
         trait(y + 8, MG + 108, W - MG);
       } else if (b.t === 'table') {
@@ -404,7 +506,8 @@
           el.push({ h: 12, d: (x, yy) => ecrire(s.titre.toUpperCase(), x + 2, yy, 7, B, BRONZE) });
           s.lignes.forEach((a) => {
             const lt = lignes(a.t, 8.3, R, g - 14, 3), meta = a.meta || '';
-            el.push({ h: lt.length * 10.2 + (meta ? 9 : 0) + 3, d: (x, yy) => { rect(x + 3, yy + 1, 3.5, 3.5, a.col || GRIS); paragraphe(lt, x + 12, yy, 8.3, R, ENCRE, 10.2); if (meta) ecrire(meta, x + 12, yy - lt.length * 10.2 + 1, 6.8, R, GRIS); } });
+            const bt = boutons(a.sources, g - 14);
+            el.push({ h: lt.length * 10.2 + (meta ? 9 : 0) + bt.h + 3, d: (x, yy) => { rect(x + 3, yy + 1, 3.5, 3.5, a.col || GRIS); paragraphe(lt, x + 12, yy, 8.3, R, ENCRE, 10.2); if (meta) ecrire(meta, x + 12, yy - lt.length * 10.2 + 1, 6.8, R, GRIS); poser(bt, x + 12, yy - lt.length * 10.2 - (meta ? 9 : 0)); } });
           });
           if (s.pied) { const l = lignes(s.pied, 7.2, I, g - 6, 3); el.push({ h: l.length * 9 + 4, d: (x, yy) => paragraphe(l, x + 2, yy, 7.2, I, GRIS, 9) }); }
         });
@@ -462,6 +565,15 @@
       P(T([m.perimetre, m.date + (m.heure ? ' ' + m.heure : ''), m.periode].filter(Boolean).join('  ·  '), { size: 17, color: GRIS })),
       P(T(m.role, { italics: true, size: 18, color: NAVY })));
     corps.push(P(T(m.mention.toUpperCase(), { bold: true, size: 14, color: '8B1A1A' }), { border: { bottom: { style: D.BorderStyle.SINGLE, size: 12, color: OR, space: 6 } }, spacing: { after: 160 } }));
+    // Boutons des médias : un lien chacun quand l'article est connu.
+    const liens = (sources, taille) => {
+      const e = [];
+      (sources || []).slice(0, 5).forEach((s) => {
+        const url = urlWeb(s.url), style = { size: taille || 14, bold: true, color: url ? '1B5FA8' : GRIS, shading: fond(url ? 'EAF1FB' : 'F1F2F4') };
+        e.push(url && D.ExternalHyperlink ? new D.ExternalHyperlink({ link: url, children: [T(' ' + s.nom + ' › ', style)] }) : T(' ' + s.nom + ' ', style), T('  ', { size: taille || 14 }));
+      });
+      return e;
+    };
     let paires = [];
     const vider = () => {
       if (!paires.length) return;
@@ -483,12 +595,12 @@
         corps.push(P(T(b.texte, { italics: true, size: 16, color: GRIS })));
       } else if (b.t === 'fait' || b.t === 'ligne') {
         const grand = b.t === 'fait';
-        const g = [P(T(b.pays, { bold: true, size: grand ? 19 : 17, color: NAVY }), { spacing: { after: 0 } }), P(T([b.lieu, grand ? '' : b.meta].filter(Boolean).join(' · '), { size: 13, color: GRIS }), { spacing: { after: 0 } })];
-        if (grand) g.push(P(T(b.niveau.toUpperCase(), { bold: true, size: 13, color: b.col })));
+        const g = [P(T(b.pays, { bold: true, size: grand ? 19 : 17, color: NAVY }), { spacing: { after: 0 } }), P(T(b.lieu || '', { size: 13, color: GRIS }), { spacing: { after: 0 } })];
+        g.push(P(T(String(b.niveau || '').toUpperCase(), { bold: true, size: 13, color: b.col }), { spacing: { after: 0 } }));
         const d = [P(T(b.titre, { bold: true, size: grand ? 21 : 18 }))];
         if (b.texte) d.push(P(T(b.texte, { size: grand ? 18 : 16, color: '374151' })));
         (b.lignes || []).forEach(([k, v]) => d.push(P([T(k + (m.lang === 'fr' ? ' : ' : ': '), { bold: true, italics: true, size: 16, color: NAVY }), T(v, { italics: true, size: 16, color: NAVY })])));
-        if (grand && b.meta) d.push(P(T(b.meta, { size: 13, color: GRIS })));
+        if ((b.sources || []).length) d.push(P(liens(b.sources)));
         corps.push(table([2100, L - 2100], [[cell(g, 2100, null, { top: AUCUN, right: AUCUN, bottom: grand ? AUCUN : FIN, left: { style: D.BorderStyle.SINGLE, size: 24, color: b.col } }), cell(d, L - 2100, null, { top: AUCUN, right: AUCUN, left: AUCUN, bottom: grand ? AUCUN : FIN })]]));
         if (grand) corps.push(P(T(''), { spacing: { after: 40 } }));
       } else if (b.t === 'table') {
@@ -510,7 +622,7 @@
         const c = [P([T(b.nom + '   ', { bold: true, size: 21, color: n.txt }), T(b.droite, { bold: true, size: 15, color: n.txt })], { shading: fond(n.col), keepNext: true })];
         b.sections.forEach((s) => {
           c.push(P(T(s.titre.toUpperCase(), { bold: true, size: 13, color: BRONZE }), { keepNext: true }));
-          s.lignes.forEach((a) => c.push(P([T('▪ ', { size: 16, color: a.col || GRIS }), T(a.t, { size: 16 }), T(a.meta ? '  ' + a.meta : '', { size: 12, color: GRIS })], { spacing: { after: 30 } })));
+          s.lignes.forEach((a) => { c.push(P([T('▪ ', { size: 16, color: a.col || GRIS }), T(a.t, { size: 16 }), T(a.meta ? '  ' + a.meta : '', { size: 12, color: GRIS })], { spacing: { after: 30 } })); if ((a.sources || []).length) c.push(P(liens(a.sources, 12))); });
           if (s.pied) c.push(P(T(s.pied, { italics: true, size: 13, color: GRIS })));
         });
         paires.push(c);
@@ -533,6 +645,10 @@
   function html(m, o) {
     o = o || {};
     const e = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const boutonsHtml = (sources) => {
+      const l = (sources || []).slice(0, 5).map((s) => { const url = urlWeb(s.url); return url ? '<a class="src" href="' + e(url) + '" target="_blank" rel="noopener noreferrer">' + e(s.nom) + ' ›</a>' : '<span class="src">' + e(s.nom) + '</span>'; });
+      return l.length ? '<p class="srcs">' + l.join('') + '</p>' : '';
+    };
     let h = '<header style="border-top-color:#' + (m.type === 'alertes' ? NIVEAU.rouge.col : NAVY) + '">' + (o.logo || '') + '<p class="sur">' + e(m.emetteur) + '</p><h1>' + e(m.titre) + '</h1><p class="d">' + e([m.perimetre, m.date + (m.heure ? ' ' + m.heure : ''), m.periode].filter(Boolean).join('  ·  ')) + '</p><p class="role">' + e(m.role) + '</p>' + (m.mention ? '<p class="mention">' + e(m.mention) + '</p>' : '') + '</header>';
     let fiches = '';
     const vider = () => { if (fiches) { h += '<div class="fiches">' + fiches + '</div>'; fiches = ''; } };
@@ -544,8 +660,8 @@
       else if (b.t === 'vide') h += '<p class="vide">' + e(b.texte) + '</p>';
       else if (b.t === 'fait' || b.t === 'ligne') {
         const grand = b.t === 'fait';
-        h += '<article class="' + b.t + '" style="border-left-color:#' + b.col + '"><div class="qui"><b>' + e(b.pays) + '</b><small>' + e([b.lieu, grand ? '' : b.meta].filter(Boolean).join(' · ')) + '</small>' + (grand ? '<em style="color:#' + b.col + '">' + e(b.niveau) + '</em>' : '') + '</div><div><strong>' + e(b.titre) + '</strong>' + (b.texte ? '<p>' + e(b.texte) + '</p>' : '')
-          + (b.lignes || []).map(([k, v]) => '<p class="imp"><b>' + e(k) + (m.lang === 'fr' ? ' : ' : ': ') + '</b>' + e(v) + '</p>').join('') + (grand && b.meta ? '<p class="src">' + e(b.meta) + '</p>' : '') + '</div></article>';
+        h += '<article class="' + b.t + '" style="border-left-color:#' + b.col + '"><div class="qui"><b>' + e(b.pays) + '</b><small>' + e(b.lieu || '') + '</small><em style="color:#' + b.col + '">' + e(b.niveau || '') + '</em></div><div><strong>' + e(b.titre) + '</strong>' + (b.texte ? '<p>' + e(b.texte) + '</p>' : '')
+          + (b.lignes || []).map(([k, v]) => '<p class="imp"><b>' + e(k) + (m.lang === 'fr' ? ' : ' : ': ') + '</b>' + e(v) + '</p>').join('') + boutonsHtml(b.sources) + '</div></article>';
       } else if (b.t === 'table') {
         h += '<div class="deborde"><table>' + (b.sansTete ? '' : '<tr>' + b.cols.map((c) => '<th>' + e(c[0]) + '</th>').join('') + '</tr>')
           + b.rangs.map((r) => '<tr>' + r.map((k) => '<td style="' + (k.fond ? 'background:#' + k.fond + ';' : '') + (k.col ? 'color:#' + k.col + ';' : '') + (k.gras ? 'font-weight:700' : '') + '">' + e(k.t) + '</td>').join('') + '</tr>').join('') + '</table></div>';
@@ -554,7 +670,7 @@
       } else if (b.t === 'pays') {
         const n = NIVEAU[b.niveau] || NIVEAU.vert;
         fiches += '<section><h4 style="background:#' + n.col + ';color:#' + n.txt + '">' + e(b.nom) + '<small>' + e(b.droite) + '</small></h4>'
-          + b.sections.map((s) => '<h5>' + e(s.titre) + '</h5>' + s.lignes.map((a) => '<p class="pt"><i style="background:#' + (a.col || GRIS) + '"></i>' + e(a.t) + (a.meta ? '<small>' + e(a.meta) + '</small>' : '') + '</p>').join('') + (s.pied ? '<p class="vide">' + e(s.pied) + '</p>' : '')).join('') + '</section>';
+          + b.sections.map((s) => '<h5>' + e(s.titre) + '</h5>' + s.lignes.map((a) => '<p class="pt"><i style="background:#' + (a.col || GRIS) + '"></i>' + e(a.t) + (a.meta ? '<small>' + e(a.meta) + '</small>' : '') + '</p>' + boutonsHtml(a.sources)).join('') + (s.pied ? '<p class="vide">' + e(s.pied) + '</p>' : '')).join('') + '</section>';
       } else if (b.t === 'methode') h += '<div class="methode"><h5>' + e(b.titre) + '</h5>' + b.lignes.map((t) => '<p>' + e(t) + '</p>').join('') + '</div>';
     });
     vider();
@@ -563,7 +679,7 @@
       + 'header{border-top:5px solid;border-bottom:2px solid #E6BA6E;padding:12px 0}header p{margin:4px 0}header h1{color:#0D1B2A;font-size:28px;margin:6px 0}.sur{color:#9D732E;font-weight:700;text-transform:uppercase;font-size:11px}.d{font-size:11.5px;color:#6B7280}.role{font-size:12.5px;font-style:italic;color:#0D1B2A}.mention{color:#8B1A1A;font-weight:700;text-transform:uppercase;font-size:10px}'
       + '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.kpis div{background:#F4F6F9;border-top:3px solid;padding:8px 10px}.kpis b{display:block;font-size:24px}.kpis span{font-size:10.5px;color:#6B7280}'
       + 'h2{color:#0D1B2A;font-size:17px;border-left:4px solid #E6BA6E;border-bottom:1px solid #D9DFE7;padding:2px 0 8px 10px;margin:24px 0 12px;break-after:avoid}h3{background:#F4F6F9;color:#0D1B2A;font-size:13.5px;padding:5px 10px;margin:14px 0 8px;display:flex;justify-content:space-between;break-after:avoid}h3 small{color:#6B7280;font-weight:400}'
-      + 'article{display:grid;grid-template-columns:128px 1fr;gap:12px;border-left:4px solid;padding:2px 0 2px 10px;margin:0 0 12px;break-inside:avoid}article.ligne{border-bottom:1px solid #D9DFE7;padding-bottom:7px;margin-bottom:7px}article p{margin:3px 0;font-size:12.5px;color:#374151}article strong{font-size:14px}article.ligne strong{font-size:13px}.qui b{display:block;font-size:13px}.qui small{display:block;color:#6B7280;font-size:10.5px}.qui em{font-style:normal;font-weight:700;font-size:10px;text-transform:uppercase}article .imp{font-style:italic;color:#0D1B2A}article .src{font-size:10px;color:#6B7280}@media(max-width:520px){article{grid-template-columns:1fr;gap:2px}}'
+      + 'article{display:grid;grid-template-columns:128px 1fr;gap:12px;border-left:4px solid;padding:2px 0 2px 10px;margin:0 0 12px;break-inside:avoid}article.ligne{border-bottom:1px solid #D9DFE7;padding-bottom:7px;margin-bottom:7px}article p{margin:3px 0;font-size:12.5px;color:#374151}article strong{font-size:14px}article.ligne strong{font-size:13px}.qui b{display:block;font-size:13px}.qui small{display:block;color:#6B7280;font-size:10.5px}.qui em{font-style:normal;font-weight:700;font-size:10px;text-transform:uppercase}article .imp{font-style:italic;color:#0D1B2A}article .src{font-size:10px;color:#6B7280}.srcs{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 0}a.src{color:#1B5FA8;background:#EAF1FB;border:1px solid #1B5FA8;border-radius:4px;padding:2px 7px;text-decoration:none;font-weight:700}span.src{background:#F1F2F4;border-radius:4px;padding:2px 7px}@media(max-width:520px){article{grid-template-columns:1fr;gap:2px}}'
       + '.vide{color:#6B7280;font-size:11.5px;font-style:italic;margin:4px 0 8px}.deborde{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11.5px}th{background:#F4F6F9;color:#6B7280;text-align:left;font-size:10.5px;padding:5px 6px}td{border-bottom:1px solid #D9DFE7;padding:5px 6px;vertical-align:top}'
       + '.carte{display:flex;gap:20px;flex-wrap:wrap}.grille{display:grid;grid-template-columns:repeat(9,34px);gap:3px}.grille i{display:flex;align-items:center;justify-content:center;height:34px;font-size:10.5px;font-weight:700;font-style:normal}@media(max-width:420px){.grille{grid-template-columns:repeat(9,1fr);width:100%}}.leg p{margin:6px 0;font-size:12px}.leg span{display:inline-block;min-width:30px;text-align:center;font-weight:700;padding:2px 4px}'
       + '.fiches{columns:2;column-gap:18px}@media(max-width:640px){.fiches{columns:1}}section{margin:0 0 14px;break-inside:avoid}h4{margin:0;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}h4 small{font-size:10px}h5{font-size:10px;text-transform:uppercase;color:#9D732E;margin:8px 0 4px}.pt{position:relative;padding-left:12px;font-size:12px;margin:0 0 5px}.pt i{position:absolute;left:0;top:5px;width:5px;height:5px}.pt small{display:block;color:#6B7280;font-size:10px}.methode{background:#F4F6F9;padding:6px 12px;margin-top:18px}.methode p{font-size:11px;color:#374151;margin:4px 0}';

@@ -15091,6 +15091,9 @@ function identitesMarquePerso(m) {
 // fonction d'envoi a chaque appel — ne "fuit" jamais vers un partage suivant
 // qui ne precise pas d'identite (bulletin, alerte pays...).
 let _partageIdentiteChoisie = null;
+// Expéditeur et signature choisis dans la fenêtre de partage (27/12/2026),
+// le temps de CET envoi seulement (voir lancerPartage).
+let _partageExpediteur = null, _partageSignature = null;
 // identiteEnvoiActuelle() : le NOM SEUL de l'identite active pour CE partage
 // (voir _partageIdentiteChoisie), sans mise en forme — chaine vide si aucune
 // identite n'est configuree ou si le plan ne l'autorise pas.
@@ -15157,6 +15160,7 @@ function definirIdentiteModule(module, idx) {
   return true;
 }
 function identiteEnvoiActuelle(module) {
+  if (typeof _partageSignature === 'string') return _partageSignature;
   if (!offrePro()) return '';
   const m = getMarquePerso();
   const { identite1, identite2, identite3, active } = identitesMarquePerso(m);
@@ -15186,6 +15190,12 @@ function _saisirIdentiteLibre(btn) {
   btn.textContent = nom;
 }
 function signatureEnvoiActuelle(module) {
+  if (typeof _partageSignature === 'string') {
+    const l = [];
+    if (_partageExpediteur && _partageExpediteur !== _partageSignature && _partageExpediteur !== nomMarqueActuelle()) l.push((LANG === 'en' ? 'Sent by: ' : 'Envoyé par : ') + _partageExpediteur);
+    if (_partageSignature) l.push('— ' + _partageSignature);
+    return l.length ? '\n\n' + l.join('\n') : '';
+  }
   const identite = identiteEnvoiActuelle(module);
   if (!identite) return '';
   // Nom/pseudo uniquement (demande explicite) : jamais de coordonnee
@@ -16251,7 +16261,7 @@ function canauxPartage(action, opts) {
   const quota = c => (opts && opts.quota && c && !fonctionnalitePayante())
     ? '<span style="margin-left:auto;font-size:var(--fs-micro);font-weight:700;color:' + (limiteDePartageAtteinte(c) ? '#8B1A1A' : 'var(--gr)') + '">' + partagesRestants(c) + '/' + PARTAGE_LIMITE_GRATUIT + '</span>' : '';
   return _ordreCanauxPartage().map(([canal, icone, coul, lib, q]) =>
-    '<div class="share-mi" role="button" tabindex="0" data-canal="' + canal + '" onclick="' + action(canal) + ';closeShareMenu()"><i class="ti ' + icone + '" style="color:' + coul + '"></i>' + lib + quota(q) + '</div>').join('');
+    '<div class="share-mi" role="button" tabindex="0" data-canal="' + canal + '" onclick="lancerPartage(function(){return ' + action(canal) + '});closeShareMenu()"><i class="ti ' + icone + '" style="color:' + coul + '"></i>' + lib + quota(q) + '</div>').join('');
 }
 function titreMenuPartage(quoi) {
   return '<div class="share-id-lbl" style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">' + (LANG === 'en' ? 'Share' : 'Partager') + ' · ' + _apEsc(quoi) + '</div>';
@@ -16271,6 +16281,134 @@ function signaturePartage(menu, defaut) {
     dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn' + (idx === choisi ? ' on' : '') + '" onclick="_choisirIdentitePartage(this,' + idx + ')" title="' + _apEsc(val) + '">' + _apEsc(_nomIdentiteBouton(val, dispo.length)) + '</button>').join('') +
     boutonAutreNom() + '</div>';
 }
+// CHAQUE ENVOI DEMANDE (YORO, 27/12/2026 : « toujours demander l'identité
+// d'envoi, le format d'envoi et l'identité de signature ») : les derniers
+// choix sont proposés, toujours affichés. Un format impossible reste visible,
+// grisé, et dit pourquoi.
+const FORMATS_PARTAGE = ['lien', 'texte_lien', 'texte', 'liens', 'image', 'pdf', 'word', 'pptx', 'excel', 'xlsx', 'csv', 'ics'];
+const FORMATS_TOUJOURS = ['lien', 'texte', 'image', 'pdf', 'word', 'pptx'];
+const FORMATS_FICHE = ['image', 'pdf', 'word', 'pptx'];
+function _libFormat(f) {
+  const en = LANG === 'en';
+  return { lien: en ? 'Link' : 'Lien', texte_lien: en ? 'Text+link' : 'Texte+lien', texte: en ? 'Text' : 'Texte', liens: en ? 'Text+links' : 'Texte+liens',
+    image: 'Image', pdf: 'PDF', word: 'Word', pptx: 'PowerPoint', excel: 'Excel', xlsx: 'Excel', csv: 'CSV', ics: en ? 'Google Calendar / Outlook' : 'Google Agenda / Outlook' }[f] || f;
+}
+function _dernierPartage() { try { return JSON.parse(localStorage.getItem('sentiqs_partage_dernier') || '{}') || {}; } catch (_) { return {}; } }
+function expediteurLibre() { try { return (localStorage.getItem('sentiqs_expediteur_libre') || '').trim().slice(0, 60); } catch (_) { return ''; } }
+// Indice → nom : 0 = l'organisation, 1 à 3 = les identités des Paramètres,
+// 4 = « Autre nom… ». Sans le forfait Professionnel, l'envoi reste « SentiqS ».
+function _nomsPartage() {
+  if (!offrePro()) return { exp: { 0: 'SentiqS' }, sig: { 0: '' } };
+  const { identite1, identite2, identite3 } = identitesMarquePerso(getMarquePerso());
+  return { exp: { 0: nomMarqueActuelle(), 1: identite1, 2: identite2, 3: identite3, 4: expediteurLibre() },
+    sig: { 0: '', 1: identite1 || nomMarqueActuelle(), 2: identite2, 3: identite3, 4: identiteLibre() } };
+}
+function _boutonChoix(classes, clic, titre, lib, on) {
+  return '<button type="button" class="share-fmt ' + classes + (on ? ' on' : '') + '" style="flex:0 1 auto;min-height:32px;padding:5px 10px" onclick="' + clic + '"' + (titre ? ' title="' + _apEsc(titre) + '"' : '') + '>' + lib + '</button>';
+}
+// formats : ceux que ce partage sait produire. o : { defaut, module, raisons }.
+function champsPartage(menu, formats, o) {
+  o = o || {};
+  const en = LANG === 'en', d = _dernierPartage(), noms = _nomsPartage(), pro = offrePro();
+  const rangee = (titre, boutons) => '<div class="share-id-lbl">' + titre + '</div><div class="share-fmt-row" style="flex-wrap:wrap">' + boutons + '</div>';
+  // Expéditeur
+  const env = pro && noms.exp[d.envoi] ? Number(d.envoi) : 0;
+  menu.dataset.envoi = env;
+  let exp = Object.keys(noms.exp).filter(i => i !== '4' && noms.exp[i]).filter((i, k, l) => l.findIndex(j => noms.exp[j] === noms.exp[i]) === k)
+    .map(i => _boutonChoix('share-id-btn share-env-btn', 'event.stopPropagation();_choisirExpediteur(this,' + i + ')', noms.exp[i], _apEsc(_nomIdentiteBouton(noms.exp[i], 1)), Number(i) === env)).join('');
+  if (pro) exp += _boutonChoix('share-id-btn share-env-btn', 'event.stopPropagation();_saisirExpediteurLibre(this)', expediteurLibre(), env === 4 ? _apEsc(expediteurLibre()) : (en ? 'Other name…' : 'Autre nom…'), env === 4);
+  // Format
+  const dispo = f => formats.indexOf(f) >= 0;
+  const verrou = f => typeof formatReserveAuPro === 'function' && formatReserveAuPro(f);
+  const liste = FORMATS_PARTAGE.filter(f => dispo(f) || (FORMATS_TOUJOURS.indexOf(f) >= 0 && !(f === 'texte' && (dispo('texte_lien') || dispo('liens')) && !dispo('texte'))));
+  const choisi = [d.format, o.defaut, formats[0]].find(f => f && dispo(f) && !verrou(f)) || formats.find(f => !verrou(f)) || formats[0];
+  menu.dataset.format = choisi;
+  const fmt = liste.map(f => {
+    let raison = '';
+    if (!dispo(f)) raison = (o.raisons && o.raisons[f]) || (f === 'lien' ? (en ? 'No web link exists for this content.' : 'Ce contenu n’a pas de lien web.') : (en ? _libFormat(f) + ' is not available for this document.' : 'Pas de format ' + _libFormat(f) + ' pour ce document.'));
+    else if (verrou(f)) raison = en ? _libFormat(f) + ' files are part of the Professional plan.' : 'Les fichiers ' + _libFormat(f) + ' sont compris dans le forfait Professionnel.';
+    if (raison) return '<button type="button" class="share-fmt share-indispo" style="flex:0 1 auto;min-height:32px;padding:5px 10px;opacity:.45" data-raison="' + _apEsc(raison) + '" onclick="event.stopPropagation();_toastRapide(this.dataset.raison,\'ti-lock\')" title="' + _apEsc(raison) + '">' + (verrou(f) && dispo(f) ? '<i class="ti ti-lock"></i> ' : '') + _libFormat(f) + '</button>';
+    return _boutonChoix('share-format-btn', 'event.stopPropagation();_choisirFormatPartage(this,\'' + f + '\')' + (o.apresFormat ? ';' + o.apresFormat + '(\'' + f + '\')' : ''), '', _libFormat(f), f === choisi);
+  }).join('');
+  // Signature
+  const sigDefaut = d.identite != null && (Number(d.identite) === 0 || noms.sig[d.identite]) ? Number(d.identite) : (o.module && pro ? identiteParDefautModule(o.module, getMarquePerso()) : null);
+  let sig;
+  if (pro) {
+    sig = signaturePartage(menu, sigDefaut || undefined);
+    if (sigDefaut === 0) menu.dataset.identite = 0;
+    const aucune = _boutonChoix('share-id-btn', 'event.stopPropagation();_choisirIdentitePartage(this,0)', '', en ? 'No signature' : 'Sans signature', sigDefaut === 0);
+    if (sigDefaut === 0) sig = sig.replace(/ on"/g, '"');
+    sig = sig.replace(/<\/div>$/, aucune + '</div>');
+  } else {
+    menu.dataset.identite = 0;
+    sig = rangee(en ? 'Sign as' : 'Signer en tant que', _boutonChoix('share-id-btn', 'event.stopPropagation()', '', en ? 'No signature' : 'Sans signature', true))
+      + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en ? 'Signing with your name is part of the Professional plan.' : 'Signer à ton nom est compris dans le forfait Professionnel.') + '</div>';
+  }
+  return rangee(en ? 'Sent by' : 'Envoyé par', exp) + rangee(en ? 'Send as' : 'Envoyer en', fmt) + (o.avant || '') + sig
+    + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en
+      ? 'WhatsApp, Telegram and email send from your own account and cannot attach a file by themselves: “Other apps” can.'
+      : 'WhatsApp, Telegram et l’e-mail partent de ton propre compte et ne joignent pas un fichier tout seuls : « Autres applications » le peut.') + '</div>';
+}
+function _choisirExpediteur(btn, i) {
+  const menu = document.getElementById('shareMenuGlobal');
+  if (!menu) return;
+  menu.dataset.envoi = i;
+  menu.querySelectorAll('.share-env-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+function _saisirExpediteurLibre(btn) {
+  const saisi = prompt(LANG === 'en' ? 'Send on behalf of:' : 'Envoyé par :', expediteurLibre());
+  const nom = String(saisi || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!nom) return;
+  try { localStorage.setItem('sentiqs_expediteur_libre', nom); } catch (_) { return; }
+  _choisirExpediteur(btn, 4);
+  btn.textContent = nom;
+}
+// Lit les trois choix au moment du clic sur une destination, les garde pour la
+// prochaine fois et les applique le temps de cet envoi.
+function lancerPartage(action) {
+  const menu = document.getElementById('shareMenuGlobal');
+  if (menu && menu.dataset.envoi != null) {
+    const env = Number(menu.dataset.envoi || 0), sig = Number(menu.dataset.identite || 0), noms = _nomsPartage();
+    _partageExpediteur = noms.exp[env] || noms.exp[0];
+    _partageSignature = sig ? (noms.sig[sig] || '') : '';
+    try { localStorage.setItem('sentiqs_partage_dernier', JSON.stringify({ envoi: env, identite: sig, format: menu.dataset.format })); } catch (_) {}
+  }
+  const fin = () => { _partageExpediteur = null; _partageSignature = null; };
+  let r;
+  try { r = action(); } catch (e) { fin(); throw e; }
+  return Promise.resolve(r).finally(fin);
+}
+// Fichier fait à la volée (image, PDF, Word, PowerPoint) à partir d'un message.
+async function envoyerFiche(canal, format, titre, texte, document_, perimetre) {
+  const en = LANG === 'en';
+  if (canal !== 'telecharger' && _verifierLimitePartage(canal.replace('_groupe', ''))) return;
+  if (format !== 'image' && await _verifierLimiteTelechargement(format)) return;
+  const d = { lang: LANG, titre, texte, expediteur: _partageExpediteur || nomMarqueActuelle() };
+  const libs = { charger: chargerBibliotheque };
+  let blob;
+  try {
+    const F = await chargerScriptLocal('js/fiche-partage.js', 'SentiqFiche');
+    blob = await F.creer(format, d, libs);
+  } catch (e) { console.error('[fiche]', e); _toastRapide(en ? 'The file could not be created. Check your connection.' : 'Le fichier n’a pas pu être créé. Vérifie ta connexion.', 'ti-alert-triangle'); return; }
+  const nom = nomFichierPartage(document_, F_EXT[format], perimetre);
+  if (canal === 'telecharger') { telechargerPartage(blob, nom, F_EXT[format]); return; }
+  const sujet = d.expediteur + ' — ' + titre;
+  if (canal === 'copier' && format === 'image') {
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); _toastRapide(en ? 'Image copied' : 'Image copiée', 'ti-check'); return; } catch (_) {}
+  }
+  const fichier = new File([blob], nom, { type: blob.type });
+  if (canal !== 'copier' && navigator.canShare && navigator.canShare({ files: [fichier] })) {
+    try { await navigator.share({ title: sujet, text: sujet, files: [fichier] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  // Sinon : le fichier est enregistré (limites du forfait), à joindre à la main.
+  _suppressAfficherPartage = true;
+  try { dlFile(blob, nom, document_); } finally { _suppressAfficherPartage = false; }
+  const joindre = en ? 'Attach the downloaded file: ' + nom : 'Joins le fichier enregistré : ' + nom;
+  _toastRapide(joindre, 'ti-download');
+  if (canal !== 'natif' && canal !== 'copier') envoyerTextePartage(canal, sujet + '\n' + joindre, sujet, nom);
+}
+const F_EXT = { image: 'png', pdf: 'pdf', word: 'docx', pptx: 'pptx' };
 // Ouvre le menu sous le bouton ; un second clic sur le même bouton le ferme.
 function ouvrirMenuPartage(btn, id, contenu) {
   const existant = document.getElementById('shareMenuGlobal');
@@ -16329,11 +16467,26 @@ async function telechargerPartage(blob, nom, format) {
 let _texteAPartager = null;
 function menuPartageTexte(btn, quoi, texte, document_) {
   _texteAPartager = { texte, sujet: nomMarqueActuelle() + ' — ' + quoi, nom: nomFichierPartage(document_, 'txt') };
-  ouvrirMenuPartage(btn, 'texte-' + document_, () => titreMenuPartage(quoi) + formatsPartage([['texte', 'Message']]) +
-    canauxPartage(c => 'envoyerTextePartage(\'' + c + '\',_texteAPartager.texte,_texteAPartager.sujet,_texteAPartager.nom)'));
+  _texteAPartager.quoi = quoi; _texteAPartager.doc = document_;
+  ouvrirMenuPartage(btn, 'texte-' + document_, m => titreMenuPartage(quoi) + champsPartage(m, ['texte'].concat(FORMATS_FICHE)) +
+    canauxPartage(c => 'envoyerTexteChoisi(\'' + c + '\',shareFormatCourant())'));
+}
+function envoyerTexteChoisi(canal, format) {
+  const x = _texteAPartager, texte = x.texte + signatureEnvoiActuelle();
+  if (FORMATS_FICHE.indexOf(format) >= 0) return envoyerFiche(canal, format, x.quoi, texte, x.doc);
+  return envoyerTextePartage(canal, texte, x.sujet, x.nom);
 }
 // Actu : mêmes destinations, chacune par son envoi habituel.
 function envoyerActu(canal, id, format, identite) {
+  if (format === 'pdf' || format === 'word' || format === 'pptx' || format === 'lien') {
+    const a = (typeof ALL !== 'undefined' ? ALL : []).find(x => x.id === id);
+    if (!a) return;
+    if (format === 'lien') {
+      if (canal !== 'telecharger' && _verifierLimitePartage(canal.replace('_groupe', ''))) return;
+      return envoyerTextePartage(canal, safeUrl(articleLienDirect(a), a.title) + signatureEnvoiActuelle(), nomMarqueActuelle(), nomFichierPartage('actu', 'txt', a.cy));
+    }
+    return envoyerFiche(canal, format, _texteImage(a.title), construireContenuPartage(a, 'texte_lien'), 'actu', a.cy);
+  }
   const fn = { whatsapp: envoyerActuWhatsapp, whatsapp_groupe: envoyerActuWhatsappGroupes, telegram: envoyerActuTelegram, telegram_groupe: envoyerActuTelegramGroupes,
     email: envoyerActuEmail, email_groupe: envoyerActuEmailGroupes, copier: copierActuTexte, natif: partagerActuNatif }[canal];
   if (fn) return fn(id, format, identite);
@@ -16352,18 +16505,17 @@ async function telechargerActu(id, format, identite) {
 const ENVOIS_ALERTE = () => ({ whatsapp: envoyerAlerteWhatsapp, whatsapp_groupe: envoyerAlerteWhatsappGroupes, telegram: envoyerAlerteTelegram, telegram_groupe: envoyerAlerteTelegramGroupes,
   email: envoyerAlerteEmail, email_groupe: envoyerAlerteEmailGroupes, copier: copierAlerteTexte, natif: partagerAlerteNatif,
   telecharger: async cy => envoyerTextePartage('telecharger', await construireContenuPartageAlerte(cy), '', nomFichierPartage('alertes', 'txt', cy)) });
-async function envoyerAlerte(canal, cy, identite) {
+async function envoyerAlerte(canal, cy, identite, format) {
+  if (FORMATS_FICHE.indexOf(format) >= 0) return envoyerFiche(canal, format, (LANG === 'en' ? 'Country alert' : 'Alerte pays') + ' · ' + ((PAYS_INFO[cy] || {}).name || cy), await construireContenuPartageAlerte(cy), 'alertes', cy);
   _partageIdentiteChoisie = identite || null;
   try { await ENVOIS_ALERTE()[canal](cy); } finally { _partageIdentiteChoisie = null; }
 }
 function toggleShareMenu(ev, id) {
   ev.stopPropagation();
   const menu = ouvrirMenuPartage(ev.currentTarget, id, m => titreMenuPartage(LANG === 'en' ? 'News item' : 'Actu') +
-    formatsPartage([['texte_lien', LANG === 'en' ? 'Text+link' : 'Texte+lien'], ['texte', LANG === 'en' ? 'Text only' : 'Texte seul'], ['image', 'Image']]) +
-    signaturePartage(m) +
+    champsPartage(m, ['lien', 'texte_lien', 'texte'].concat(FORMATS_FICHE), { defaut: 'texte_lien' }) +
     canauxPartage(c => 'envoyerActu(\'' + c + '\',\'' + id + '\',shareFormatCourant(),shareIdentiteCourante())', { quota: true }));
   if (!menu) return;
-  menu.dataset.format = 'texte_lien';
   // La traduction part dès l'ouverture du menu, pas au clic sur un canal : le
   // canal doit s'ouvrir sans délai (geste de l'utilisateur), et le temps de
   // choisir format, identité et canal suffit le plus souvent à la recevoir.
@@ -16381,7 +16533,7 @@ function _choisirFormatPartage(btn, fmt) {
   const menu = document.getElementById('shareMenuGlobal');
   if (!menu) return;
   menu.dataset.format = fmt;
-  menu.querySelectorAll('.share-fmt:not(.share-id-btn)').forEach(b => b.classList.remove('on'));
+  btn.parentNode.querySelectorAll('.share-fmt:not(.share-id-btn)').forEach(b => b.classList.remove('on'));
   btn.classList.add('on');
 }
 function shareFormatCourant() {
@@ -16401,7 +16553,7 @@ function _choisirIdentitePartage(btn, idx) {
   const menu = document.getElementById('shareMenuGlobal');
   if (!menu) return;
   menu.dataset.identite = idx;
-  menu.querySelectorAll('.share-id-btn').forEach(b => b.classList.remove('on'));
+  menu.querySelectorAll('.share-id-btn:not(.share-env-btn)').forEach(b => b.classList.remove('on'));
   btn.classList.add('on');
 }
 function shareIdentiteCourante() {
@@ -16576,9 +16728,8 @@ function enregistrerAlertePartagee(cy, canal) {
 function toggleShareMenuAlerte(ev, cy) {
   ev.stopPropagation();
   const menu = ouvrirMenuPartage(ev.currentTarget, 'alerte-' + cy, m => titreMenuPartage((LANG === 'en' ? 'Country alert' : 'Alerte pays') + ' · ' + ((PAYS_INFO[cy] || {}).name || cy)) +
-    formatsPartage([['texte', 'Message']]) + signaturePartage(m) +
-    canauxPartage(c => 'envoyerAlerte(\'' + c + '\',\'' + cy + '\',shareIdentiteCourante())', { quota: true }));
-  if (menu) menu.dataset.format = 'texte';
+    champsPartage(m, ['texte'].concat(FORMATS_FICHE)) +
+    canauxPartage(c => 'envoyerAlerte(\'' + c + '\',\'' + cy + '\',shareIdentiteCourante(),shareFormatCourant())', { quota: true }));
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -20914,7 +21065,7 @@ function ligneAgendaHtml(e, i, SL, IC, TYP) {
       // Partage d'un événement (18/12/2026) : l'agenda était le seul endroit
       // sans bouton Partager. Un événement tiré d'une actu se partage comme
       // l'actu (menu complet) ; les autres en message texte.
-      '<div style="margin-top:6px;"><button class="share-trigger" onclick="' + (artAg ? 'toggleShareMenu(event,\'' + e.id + '\')' : 'partagerEvenementAgenda(\'' + _enregistrerEvenementPartage(e, evId) + '\')') + '" title="' + (LANG === 'en' ? 'Share' : 'Partager') + '"><i class="ti ti-share-2"></i>' + (LANG === 'en' ? 'Share' : 'Partager') + '</button>' +
+      '<div style="margin-top:6px;"><button class="share-trigger" onclick="' + (artAg ? 'toggleShareMenu(event,\'' + e.id + '\')' : 'partagerEvenementAgenda(\'' + _enregistrerEvenementPartage(e, evId) + '\',this)') + '" title="' + (LANG === 'en' ? 'Share' : 'Partager') + '"><i class="ti ti-share-2"></i>' + (LANG === 'en' ? 'Share' : 'Partager') + '</button>' +
         ' <button class="share-trigger" onclick="toggleMenuAjoutAgenda(event,\'' + _enregistrerEvenementPartage(e, evId) + '\')" title="' + (LANG === 'en' ? 'Add to my calendar' : 'Ajouter à mon agenda') + '"><i class="ti ti-calendar-event"></i>' + (LANG === 'en' ? 'Add to calendar' : 'Ajouter à mon agenda') + '</button></div>' +
     '</div>' +
   '</div>';
@@ -20946,16 +21097,14 @@ function texteEvenementAgenda(e) {
   if (reco && !/^(Traduction en cours|Translating)/i.test(reco)) lignes.push((en ? 'Recommendation: ' : 'Recommandation : ') + reco);
   return lignes.join('\n') + signatureEnvoiActuelle('agenda');
 }
-function partagerEvenementAgenda(cle) {
+function partagerEvenementAgenda(cle, btn) {
   const e = _EVENEMENTS_PARTAGE.get(cle);
   if (!e) return;
+  if (window.event && window.event.stopPropagation) window.event.stopPropagation();
+  const sauve = _partageSignature; _partageSignature = '';
   const texte = texteEvenementAgenda(e);
-  const copier = () => {
-    try { navigator.clipboard.writeText(texte).then(() => _toastRapide(LANG === 'en' ? 'Copied to clipboard' : 'Copié dans le presse-papiers', 'ti-check')).catch(() => {}); } catch (_) {}
-  };
-  if (navigator.share) {
-    navigator.share({ title: nomMarqueActuelle(), text: texte }).catch(err => { if (!(err && err.name === 'AbortError')) copier(); });
-  } else copier();
+  _partageSignature = sauve;
+  return menuPartageTexte(btn, LANG === 'en' ? 'Agenda event' : 'Rendez-vous', texte, 'agenda');
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -21037,18 +21186,12 @@ function toggleShareMenuAgenda(ev) {
   const btn = ev.currentTarget;
   const periodes = SentiqPartageAgenda.PERIODES.map(p => '<button type="button" class="share-fmt share-per-btn' + (p.k === _partageAgendaPeriode ? ' on' : '') + '" onclick="_choisirPeriodePartageAgenda(this,\'' + p.k + '\')">' + (en ? p.en : p.fr) + '</button>').join('');
   // YORO, 18/12/2026 : « Google agenda, Excel et autres ».
-  const formats = [['texte', 'Message', ''], ['xlsx', 'Excel', en ? 'Excel workbook (.xlsx)' : 'Classeur Excel (.xlsx)'],
-    ['ics', en ? 'Google Calendar / Outlook' : 'Google Agenda / Outlook', en ? 'Calendar file (.ics): Google Calendar, Outlook, iPhone' : 'Fichier calendrier (.ics) : Google Agenda, Outlook, iPhone'],
-    ['csv', 'CSV', en ? 'Plain table (.csv)' : 'Tableau simple (.csv)']]
-    .map(([f, l, t], i) => '<button type="button" class="share-fmt' + (i === 0 ? ' on' : '') + '"' + (t ? ' title="' + t + '"' : '') + ' onclick="_choisirFormatPartage(this,\'' + f + '\')">' + l + '</button>').join('');
+  const formatsAgenda = ['texte', 'xlsx', 'ics', 'csv'].concat(FORMATS_FICHE);
   const menu = ouvrirMenuPartage(btn, 'agenda-vue', m => titreMenuPartage(en ? 'Security agenda' : 'Agenda sûreté') +
     '<div class="share-id-lbl">' + (en ? 'Period' : 'Période') + '</div><div class="share-fmt-row">' + periodes + '</div>' +
-    '<div class="share-id-lbl">' + (en ? 'Send as' : 'Envoyer en') + '</div><div class="share-fmt-row">' + formats + '</div>' +
-    '<div id="agPartagePerimetre" style="font-size:var(--fs-micro);color:var(--lg);padding:0 4px 6px;max-width:260px;"></div>' +
-    signaturePartage(m, offrePro() ? identiteParDefautModule('agenda', getMarquePerso()) : null) +
+    champsPartage(m, formatsAgenda, { module: 'agenda', avant: '<div id="agPartagePerimetre" style="font-size:var(--fs-micro);color:var(--lg);padding:0 4px 6px;max-width:300px;"></div>' }) +
     canauxPartage(c => 'envoyerAgendaCanal(\'' + c + '\')'));
   if (!menu) return;
-  menu.dataset.format = 'texte';
   _majPerimetrePartageAgenda();
 }
 // Fichier de l'agenda partagé (.xlsx, .ics ou .csv), construit sur la liste du moment.
@@ -21089,10 +21232,10 @@ function envoyerAgendaCanal(canal) {
   const en = LANG === 'en';
   const format = shareFormatCourant();
   const titre = nomMarqueActuelle() + ' — ' + (en ? 'Security agenda' : 'Agenda sûreté');
+  if (FORMATS_FICHE.indexOf(format) >= 0) return envoyerFiche(canal, format, en ? 'Security agenda' : 'Agenda sûreté', SentiqPartageAgenda.message(_agendaAPartager(), _optsPartageAgenda()), 'agenda');
   if (format !== 'ics' && format !== 'csv' && format !== 'xlsx') {
     if (canal === 'telecharger') {
-      _envoyerMessageAgendaFichier();
-      return;
+      return _envoyerMessageAgendaFichier();
     }
     if (_verifierLimitePartage(canal.replace('_groupe', ''))) return;
     const texte = SentiqPartageAgenda.message(_agendaAPartager(), _optsPartageAgenda());
@@ -21120,7 +21263,7 @@ function envoyerAgendaCanal(canal) {
     copier(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers');
     return;
   }
-  _envoyerFichierAgenda(format, canal, titre);
+  return _envoyerFichierAgenda(format, canal, titre);
 }
 // Le message téléchargé compte comme un téléchargement (limites du forfait).
 async function _envoyerMessageAgendaFichier() {
@@ -22387,7 +22530,7 @@ function ouvrirModulePleinEcran(name, el) {
       '<div id="modulePleinEcranHdr">' +
         '<span onclick="fermerModulePleinEcran()" style="cursor:pointer;font-size:var(--fs-xl);line-height:1;color:var(--t2);padding:2px 6px;" title="Fermer (Echap)" role="button" tabindex="0"><i class="ti ti-x"></i></span>' +
         '<div style="flex:1;font-size:var(--fs-base);font-weight:700;color:var(--t);" id="modulePleinEcranTitre"></div>' +
-        '<button onclick="partagerModulePleinEcran()" style="padding:6px 13px;background:var(--b);border:none;border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;"><i class="ti ti-share-2"></i> Partager</button>' +
+        '<button onclick="partagerModulePleinEcran(this)" style="padding:6px 13px;background:var(--b);border:none;border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;"><i class="ti ti-share-2"></i> Partager</button>' +
       '</div>' +
       '<div id="modulePleinEcranCorps"></div>';
     document.body.appendChild(overlay);
@@ -22414,13 +22557,12 @@ function fermerModulePleinEcran() {
   _modulePleinEcranCourant = null;
 }
 function _fermerModulePleinEcranEscape(e) { if (e.key === 'Escape') fermerModulePleinEcran(); }
-function partagerModulePleinEcran() {
-  const titre = 'SentiqS — ' + (MODULE_PLEIN_ECRAN_NOMS[_modulePleinEcranCourant] || '');
-  const url = location.href.split('#')[0];
-  if (navigator.share) { navigator.share({ title: titre, url: url }).catch(() => {}); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(() => { if (typeof _toastRapide === 'function') _toastRapide('Lien copié dans le presse-papiers', 'ti-check'); }).catch(() => {});
-  }
+function partagerModulePleinEcran(btn) {
+  if (window.event && window.event.stopPropagation) window.event.stopPropagation();
+  const nomModule = MODULE_PLEIN_ECRAN_NOMS[_modulePleinEcranCourant] || 'SentiqS';
+  _texteAPartager = { texte: location.href.split('#')[0], sujet: 'SentiqS — ' + nomModule, nom: nomFichierPartage('module', 'txt'), quoi: nomModule, doc: 'module' };
+  return ouvrirMenuPartage(btn, 'module', m => titreMenuPartage(nomModule) + champsPartage(m, ['lien'], { raisons: {} }) +
+    canauxPartage(c => 'envoyerTexteChoisi(\'' + c + '\',shareFormatCourant())'));
 }
 
 // navScrollModule(dir) : passe au module precedent (dir=-1) ou suivant
@@ -22943,7 +23085,7 @@ function afficherRappelWhatsappProgramme(hhmm, numero) {
     // (le rappel envoie la Synthese analytique en PDF) ; a defaut, l'identite
     // active, puis la marque si aucune identite n'est renseignee.
     '<div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:8px;">Vers +' + _apEsc(numero) + ' — identité ' + _apEsc(identiteEnvoiActuelle('synthese') || nomMarqueActuelle()) + '</div>'+
-    '<button class="share-trigger" style="width:100%;justify-content:center;" onclick="envoyerRappelWhatsappProgramme(\''+numero+'\',\''+id+'\')"><i class="ti ti-send"></i>Envoyer maintenant</button>';
+    '<button class="share-trigger" style="width:100%;justify-content:center;" onclick="ouvrirPartageRappel(this,\''+numero+'\',\''+id+'\')"><i class="ti ti-send"></i>Envoyer maintenant</button>';
   container.appendChild(el);
   requestAnimationFrame(() => { el.style.transform='translateX(0)'; el.style.opacity='1'; });
 }
@@ -22962,6 +23104,11 @@ function afficherRappelWhatsappProgramme(hhmm, numero) {
 // en repli (desktop, ou partage de fichiers non supporte par le navigateur) —
 // c'est une limite reelle de ce protocole, qui ne permet jamais de joindre un
 // fichier via un simple lien.
+function ouvrirPartageRappel(btn, numero, toastId) {
+  if (window.event && window.event.stopPropagation) window.event.stopPropagation();
+  ouvrirMenuPartage(btn, 'rappel', m => titreMenuPartage(RAPPORT_TITRES.synthese) + champsPartage(m, ['pdf'], { module: 'synthese' }) +
+    '<div class="share-mi" role="button" tabindex="0" onclick="lancerPartage(function(){return envoyerRappelWhatsappProgramme(\'' + numero + '\',\'' + toastId + '\')});closeShareMenu()"><i class="ti ti-brand-whatsapp" style="color:#0F4F2A"></i>WhatsApp · ' + _apEsc(numero) + '</div>');
+}
 async function envoyerRappelWhatsappProgramme(numero, toastId) {
   const btn = event ? event.target.closest('button') : null;
   if (btn && typeof btnSpin === 'function') btnSpin(btn);
@@ -30461,18 +30608,7 @@ function afficherPartageDocument(name) {
 }
 async function partagerDernierDocument(ev) {
   if (!_dernierDocGenere) return;
-  const { blob, name } = _dernierDocGenere;
-  if (navigator.share && navigator.canShare) {
-    try {
-      const file = new File([blob], name, { type: blob.type });
-      if (navigator.canShare({ files: [file] })) {
-        await navigator.share({ title: nomMarqueActuelle(), text: name, files: [file] });
-        return;
-      }
-    } catch (e) {
-      if (e && e.name === 'AbortError') return;
-    }
-  }
+  if (ev && ev.stopPropagation) ev.stopPropagation();
   toggleShareMenuDocument(ev);
 }
 // toggleShareMenuDocument(ev) : repli quand le partage natif de fichiers
@@ -30514,8 +30650,10 @@ function toggleShareMenuDocument(ev) {
   if (!_dernierDocGenere) return;
   const btn = (ev && ev.currentTarget) || document.activeElement || document.body;
   const ext = String(_dernierDocGenere.name).split('.').pop().toUpperCase();
-  ouvrirMenuPartage(btn, 'doc', () => titreMenuPartage(_dernierDocGenere.name) +
-    formatsPartage([['fichier', ext]]) +
+  const f = { PDF: 'pdf', DOCX: 'word', PPTX: 'pptx', PNG: 'image', XLSX: 'excel', CSV: 'csv', ICS: 'ics' }[ext] || 'texte';
+  const deja = LANG === 'en' ? 'This file is already made as ' + ext + '. Start again from the module for another format.' : 'Ce fichier est déjà créé en ' + ext + '. Repars du module pour un autre format.';
+  ouvrirMenuPartage(btn, 'doc', m => titreMenuPartage(_dernierDocGenere.name) +
+    champsPartage(m, [f], { raisons: Object.fromEntries(FORMATS_TOUJOURS.map(x => [x, deja])) }) +
     canauxPartage(c => '_docCanal(\'' + c + '\')'));
 }
 function _docCanal(canal) {
@@ -30891,10 +31029,8 @@ function toggleShareMenuRapport(ev, type) {
   if (!cfg) return;
   // Identité désignée pour ce module, modifiable pour cet envoi seulement.
   const menu = ouvrirMenuPartage(ev.currentTarget, 'rapport-' + type, m => titreMenuPartage(RAPPORT_TITRES[type] || type) +
-    formatsPartage(cfg.formats.map(f => [f, RAPPORT_FORMAT_LABELS[f]])) +
-    signaturePartage(m, offrePro() ? identiteParDefautModule(type, getMarquePerso()) : null) +
+    champsPartage(m, cfg.formats, { module: type }) +
     canauxPartage(c => 'envoyerRapportCanal(\'' + type + '\',\'' + c + '\',shareFormatCourant(),shareIdentiteCourante())'));
-  if (menu) menu.dataset.format = cfg.formats[0];
 }
 
 // envoyerRapportCanal(type, canal, format, identiteIdx) : genere le document
@@ -30925,7 +31061,7 @@ async function _envoyerRapportCanalInterne(type, canal, format, identiteIdx) {
   const cfg = RAPPORT_TYPES[type];
   if (!cfg) return;
   format = cfg.formats.includes(format) ? format : cfg.formats[0];
-  if (format === 'texte') { _envoyerRapportTexte(type, canal); return; }
+  if (format === 'texte') { await _envoyerRapportTexte(type, canal); return; }
 
   // Format "image" : carte-image de synthese (voir genererImageRapportBlob),
   // pas un fichier bureautique — traite a part car aucun exportXxx() ne s'y
@@ -31755,6 +31891,7 @@ function libelleSurvenanceR(label) {
 // l'en-tete et le pied de page, partout. Plan gratuit : identiteEnvoiActuelle
 // renvoie '' et la marque reste.
 function emetteurRapport(module) {
+  if (typeof _partageExpediteur === 'string' && _partageExpediteur) return _partageExpediteur;
   const id = (typeof identiteEnvoiActuelle === 'function') ? identiteEnvoiActuelle(module) : '';
   return id || nomMarqueActuelle();
 }
@@ -32013,6 +32150,7 @@ async function donneesBriefing(type) {
       titre: String(L(a.title) || '').trim(), resume: String(resumeCourtActu(a, 220) || '').trim(),
       implique: _implicationFamille(famille) || (an && an.implique) || '',
       media: sources ? String((a.crosses && a.crosses[0]) || '') : '',
+      sources: sources ? sourcesBriefing(a) : [],
     };
   });
   const agenda = agendaBrut.filter(e => actuLisible({ title: e.title })).map(e => {
@@ -32031,11 +32169,29 @@ async function donneesBriefing(type) {
     periode: (en ? 'Items from the last ' : 'Faits des dernières ') + libelleFenetre(),
     date: fmtDateLongueRapport(maintenant), heure: libelleFuseau(maintenant),
     emetteur: emetteurRapport(type), mention: mentionDiffusionActuelle(),
+    signature: (typeof _partageSignature === 'string' && _partageSignature) || '',
     faits, pays: niveaux, mouvements: _mouvementsBriefing(niveaux), agenda, maintenant: Date.now(),
     consignes: type === 'alertes' ? Object.fromEntries(['rouge', 'marron', 'orange'].map(k => [k, Object.fromEntries(Object.entries(MESURES[k]).map(([x, l]) => [x, l.map(t => L(t))]))])) : null,
     // Ce que nous ne savons pas (pays muets ou à source unique).
     limites: (function () { const am = angleMortPerimetre(cys); return am.vide ? [] : texteAngleMort(am).concat(rl('am_note')); })(),
   };
+}
+// Les médias d'un fait, avec l'adresse de LEUR article quand elle est connue :
+// la source principale, puis les versions regroupées avec elle. Un média sans
+// article connu est nommé sans lien (jamais la page d'accueil pour preuve).
+function sourcesBriefing(a) {
+  const l = [];
+  const ajouter = (sid, url) => {
+    const s = sid ? gs(sid) : null;
+    if (!s || !s.n) return;
+    const u = url && url !== '#' && url !== s.url ? url : '';
+    const x = l.find(y => y.nom === s.n);
+    if (!x) l.push({ nom: s.n, url: u }); else if (!x.url) x.url = u;
+  };
+  ajouter(a.primary, articleLienDirect(a));
+  (a._fusionnes || []).forEach(f => ajouter(f.primary, f.url));
+  (a.srcs || []).forEach(sid => ajouter(sid, ''));
+  return l.sort((x, y) => (y.url ? 1 : 0) - (x.url ? 1 : 0));
 }
 async function modeleBriefing(type) {
   const B = await briefingModule();

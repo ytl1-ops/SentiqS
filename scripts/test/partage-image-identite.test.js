@@ -57,7 +57,9 @@ test('« Signer en tant que » est propose au forfait Professionnel et plus, des
   assert.doesNotMatch(corps, /dispo\.length >= 2/);
   assert.match(corps, /identite1 \|\| nomMarqueActuelle\(\)/);
   assert.match(corps, /if \(!offrePro\(\)\) return '';/);
-  assert.match(corpsDe('function toggleShareMenu(ev, id)', 'function _nomIdentiteBouton'), /signaturePartage\(m\)/);
+  // La fenêtre unique (expéditeur, format, signature) appelle signaturePartage.
+  assert.match(corpsDe('function toggleShareMenu(ev, id)', 'function _nomIdentiteBouton'), /champsPartage\(m, /);
+  assert.match(corpsDe('function champsPartage(menu, formats, o)', 'function _choisirExpediteur'), /signaturePartage\(menu, /);
 });
 
 test('une identite seule se lit en entier sur son bouton', () => {
