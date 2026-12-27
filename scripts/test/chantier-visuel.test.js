@@ -69,6 +69,7 @@ test('grille des forfaits : aucune promesse fausse sur l\'offre gratuite', () =>
     const m = src.match(/\{key:'gratuit',[\s\S]*?feats:\[([^\]]*)\]/);
     assert.ok(m, 'offre gratuite introuvable : ' + nom);
     assert.ok(!/Flux 12h|Publicit/.test(m[1]), nom + ' : ' + m[1]);
-    assert.ok(m[1].includes("'1 pays suivi'"), nom + ' : le reste de la ligne doit rester');
+    // 27/12/2026 : « 1 pays suivi » n'était appliqué nulle part, la ligne a été retirée.
+    assert.ok(!m[1].includes("'1 pays suivi'"), nom + ' : limite à un pays non appliquée');
   }
 });

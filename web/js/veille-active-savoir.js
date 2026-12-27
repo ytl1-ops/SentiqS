@@ -53,12 +53,12 @@ const FICHES = [
     q: /(delai|combien de temps|sous combien|quand (vais|est-ce que je vais|aurai)|en combien de temps|temps de (reponse|traitement)|reponse sous|how long|how soon|response time|turnaround)/,
     fr: [
       'Code de connexion : il arrive en deux minutes au plus et reste valable quelques minutes (pensez aux courriers indésirables).',
-      'Forfait payant : il devient actif à votre prochaine connexion, une fois le paiement vérifié par l\'éditeur ; chaque paiement vérifié ouvre un mois d\'accès.',
+      'Forfait payant : il devient actif à votre prochaine connexion, une fois le paiement vérifié par l\'éditeur ; chaque paiement vérifié ouvre un mois d\'accès, ou douze pour un paiement annuel.',
       'Demandes sur vos données (accès, rectification, copie, opposition…) : réponse sous un mois.',
       'Suppression de compte demandée par le formulaire : faite sous trente jours au plus. Le journal des connexions est effacé sous trente jours après la suppression.',
       'Retrait des contenus d\'un éditeur de presse : traité sous trente jours au plus ; la source est retirée de la collecte dès la demande confirmée.',
       'Litige : trente jours de recherche d\'une solution amiable, par écrit, avant les juridictions d\'Abidjan.',
-      'Interruption de plus de 72 heures consécutives imputable à l\'éditeur : prolongation du forfait d\'une durée égale, sur demande.',
+      'Interruption de plus de 7 jours consécutives imputable à l\'éditeur : prolongation du forfait d\'une durée égale, sur demande.',
       'Le site n\'annonce pas de délai pour une simple question envoyée par le formulaire.',
     ],
     en: [
@@ -165,12 +165,12 @@ const FICHES = [
     fr: [
       'Votre adresse e-mail suffit : SentiqS vous envoie un code (et un lien de connexion dans le même e-mail). Vous pouvez aussi continuer avec Google, ou vous connecter avec un mot de passe.',
       'Le code peut mettre jusqu\'à deux minutes à arriver et reste valable quelques minutes ; pensez aux courriers indésirables.',
-      'La création d\'un compte ouvre un essai gratuit de 72 heures, sans carte bancaire. Un compte est personnel : ses identifiants ne se partagent pas.',
+      'La création d\'un compte ouvre un essai gratuit de 7 jours, sans carte bancaire. Un compte est personnel : ses identifiants ne se partagent pas.',
     ],
     en: [
       'Your e-mail address is enough: SentiqS sends you a code (and a sign-in link in the same e-mail). You can also continue with Google, or sign in with a password.',
       'The code can take up to two minutes to arrive and stays valid for a few minutes; check your spam folder.',
-      'Creating an account opens a 72-hour free trial, with no bank card. An account is personal: its credentials are not shared.',
+      'Creating an account opens a 7-day free trial, with no bank card. An account is personal: its credentials are not shared.',
     ],
   },
   {
@@ -290,7 +290,7 @@ function trouverFiche(question) {
 // Le prompt système de l'agent génératif (côté serveur, jamais dans la page).
 // forfaits : [{nom, prix, periode}] tels que la page Tarifs les affiche.
 function promptSysteme(forfaits) {
-  const lignesForfaits = (forfaits || []).map((p) => '- ' + p.nom + ' : ' + (p.prix ? p.prix.toLocaleString('fr-FR').replace(/\u202f/g, ' ') + ' FCFA' + (p.periode || '') : 'gratuit, 72 heures') + (p.feats && p.feats.length ? ' (' + p.feats.join(' ; ') + ')' : ''));
+  const lignesForfaits = (forfaits || []).map((p) => '- ' + p.nom + ' : ' + (p.prix ? p.prix.toLocaleString('fr-FR').replace(/\u202f/g, ' ') + ' FCFA' + (p.periode || '') : 'gratuit, 7 jours') + (p.feats && p.feats.length ? ' (' + p.feats.join(' ; ') + ')' : ''));
   return [
     '# Prompt système — agent « ' + NOM + ' » de SentiqS',
     '',
@@ -316,7 +316,7 @@ function promptSysteme(forfaits) {
     '### Tarifs (page Tarifs de l\'accueil)',
     '',
     lignesForfaits.length ? lignesForfaits.join('\n') : '- Voir la page Tarifs.',
-    '- Essai gratuit de 72 heures sur tous les modules, avec l\'adresse e-mail seule, sans carte bancaire ; il s\'arrête de lui-même, sans prélèvement.',
+    '- Essai gratuit de 7 jours sur tous les modules, avec l\'adresse e-mail seule, sans carte bancaire ; il s\'arrête de lui-même, sans prélèvement.',
     '- Les prix affichés sur la page Tarifs au moment de la souscription font foi.',
     '',
     '### Bulletins, cotation, niveaux, sources',

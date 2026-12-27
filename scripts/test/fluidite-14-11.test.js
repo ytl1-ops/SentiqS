@@ -83,7 +83,7 @@ test("accueil : aucune preuve sociale inventée, et les exemples se disent exemp
 test('accueil : fiabilité, diffusion et questions fréquentes sont traduites en anglais', () => {
   for (const id of ['fiabilite', 'diffusion', 'faq']) assert.match(ACCUEIL, new RegExp('<section id="' + id + '"'));
   const dico = fs.readFileSync(path.join(__dirname, '../../web/js/dico-site-en.js'), 'utf8');
-  for (const fr of ['Chaque fait est coté', 'Questions fréquentes', 'Que se passe-t-il après les 72 heures d\'essai ?', 'Voir le bulletin du jour']) {
+  for (const fr of ['Chaque fait est coté', 'Questions fréquentes', 'Que se passe-t-il après les 7 jours d\'essai ?', 'Voir le bulletin du jour']) {
     assert.ok(dico.includes(JSON.stringify(fr)) || dico.includes("'" + fr + "'"), 'traduction absente : ' + fr);
   }
 });

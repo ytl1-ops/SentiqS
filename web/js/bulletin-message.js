@@ -21,7 +21,7 @@
 
   // ── Limites ─────────────────────────────────────────────────────────────
   // Par forfait : nombre de programmations. Le forfait Découverte n'en a pas
-  // (un envoi automatique est un service continu, l'essai dure 72 h) ; les
+  // (un envoi automatique est un service continu, l'essai dure 7 jours) ; les
   // règles Firestore portent les mêmes nombres et le job les revérifie avec le
   // profil réel, qu'un navigateur ne peut pas réécrire.
   var LIMITES_FORFAIT = { gratuit: 0, standard: 1, pro: 5, entreprise: 20 };

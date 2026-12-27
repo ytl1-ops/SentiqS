@@ -282,7 +282,7 @@ function blocAbonnement() {
   return '<aside class="offre" aria-labelledby="offre-t"><h2 id="offre-t">Ce bulletin est gratuit. Pour aller plus loin</h2>'
     + '<p class="meta">Le bulletin quotidien reste gratuit et complet : niveau, faits cotés, ce qui porte le niveau, angles morts, avis officiels. L\'abonnement ajoute :</p><ul>'
     + OFFRE_ABONNEMENT.map(([t, d]) => '<li><strong>' + esc(t) + '</strong> : ' + esc(d) + '</li>').join('')
-    + '</ul><p><a class="cta" href="' + SITE_CANONIQUE + 'index.html#tarifs">Essai gratuit 72 h — votre e-mail suffit</a></p>'
+    + '</ul><p><a class="cta" href="' + SITE_CANONIQUE + 'index.html#tarifs">Essai gratuit 7 jours — votre e-mail suffit</a></p>'
     + '<p class="meta">Sans carte bancaire ; l\'essai s\'arrête de lui-même.</p></aside>';
 }
 const CSS_OFFRE = '.offre{margin-top:28px;padding:4px 16px 12px;border:1px solid #D9CBB4;border-left:4px solid #7A4A12;background:#FAF8F5}'

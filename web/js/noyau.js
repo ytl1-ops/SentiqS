@@ -2036,7 +2036,7 @@ function alertesPushPourCompte(alertes, reglages) {
 // Le compte peut-il recevoir des alertes ? Même règle que l'accès au cache
 // partagé (firestore.rules, accesEnCours) : compte actif ; « accès valide
 // jusqu'au » posé par l'admin ; forfait payant ; essai gratuit compté au jour
-// près (jour de création + 4 jours). Un essai échu ne reçoit plus rien.
+// près (jour de création + 8 jours). Un essai échu ne reçoit plus rien.
 function accesAlertesPush(profilDoc, maintenantMs) {
   const p = profilDoc || {};
   const d = p.data || {};
@@ -2047,7 +2047,7 @@ function accesAlertesPush(profilDoc, maintenantMs) {
   if (typeof d.accesJusquau === 'string') { const j = jour(d.accesJusquau); return !isNaN(j) && now < j + 86400000; }
   if (['standard', 'pro', 'entreprise'].indexOf(d.plan) >= 0) return true;
   const c = jour(d.createdAt);
-  return !isNaN(c) && now < c + 4 * 86400000;
+  return !isNaN(c) && now < c + 8 * 86400000;
 }
 // Messages à pousser pour une langue : un fait = une notification
 // (« FLASH · Pays », le titre, la cotation) ; plusieurs du même type = une

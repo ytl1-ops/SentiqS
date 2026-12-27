@@ -1101,11 +1101,11 @@ function reponseFaq(cle, d, lg, interp) {
     (interp.pays || []).slice(0, 3).forEach((cy) => B.push({ t: 'lien', texte: (en ? 'Free daily bulletin — ' : 'Bulletin quotidien gratuit — ') + ((d.pays && d.pays[cy] && d.pays[cy].nom) || cy), url: (d.bulletinsBase || 'bulletins/') + cy + '/dernier.html' }));
   } else if (cle === 'forfaits') {
     const f = d.forfaits || [];
-    if (f.length) B.push({ t: 'liste', titre: en ? 'Plans' : 'Forfaits', items: f.map((x) => ({ texte: x.nom + ' — ' + (x.prix ? x.prix.toLocaleString(en ? 'en-GB' : 'fr-FR') + ' FCFA' + (x.periode || '') : (en ? 'free, 72 hours' : 'gratuit, 72 heures')) })) });
+    if (f.length) B.push({ t: 'liste', titre: en ? 'Plans' : 'Forfaits', items: f.map((x) => ({ texte: x.nom + ' — ' + (x.prix ? x.prix.toLocaleString(en ? 'en-GB' : 'fr-FR') + ' FCFA' + (x.periode || '') : (en ? 'free, 7 days' : 'gratuit, 7 jours')) })) });
     t('Paiement par Orange Money, Wave ou virement ; le forfait est actif à votre prochaine connexion, après vérification du paiement.', 'Payment by Orange Money, Wave or bank transfer; the plan is active at your next sign-in, once the payment is checked.');
   } else if (cle === 'essai') {
-    t('L\'essai gratuit dure 72 heures ; votre adresse e-mail suffit, aucune carte bancaire n\'est demandée. Il s\'arrête de lui-même, sans prélèvement.',
-      'The free trial lasts 72 hours; your e-mail address is enough, no bank card is asked. It stops by itself, with no charge.');
+    t('L\'essai gratuit dure 7 jours ; votre adresse e-mail suffit, aucune carte bancaire n\'est demandée. Il s\'arrête de lui-même, sans prélèvement.',
+      'The free trial lasts 7 days; your e-mail address is enough, no bank card is asked. It stops by itself, with no charge.');
   } else if (cle === 'sources') {
     t((d.nbSources ? d.nbSources + ' sources suivies' : 'Les sources suivies') + ' : presse nationale, agences de presse, institutions et organisations régionales, collectées plusieurs fois par jour. Chaque source a une note de fiabilité ; seules les mieux notées peuvent faire monter un niveau.',
       (d.nbSources ? d.nbSources + ' sources monitored' : 'Sources monitored') + ': national press, news agencies, institutions and regional organisations, collected several times a day. Each source has a reliability score; only the best-rated can raise a level.');

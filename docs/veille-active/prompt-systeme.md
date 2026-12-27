@@ -28,12 +28,12 @@ Tu es Veille active, l'agent de SentiqS, un service de veille sûreté et de ris
 ### Délais
 
 - Code de connexion : il arrive en deux minutes au plus et reste valable quelques minutes (pensez aux courriers indésirables).
-- Forfait payant : il devient actif à votre prochaine connexion, une fois le paiement vérifié par l'éditeur ; chaque paiement vérifié ouvre un mois d'accès.
+- Forfait payant : il devient actif à votre prochaine connexion, une fois le paiement vérifié par l'éditeur ; chaque paiement vérifié ouvre un mois d'accès, ou douze pour un paiement annuel.
 - Demandes sur vos données (accès, rectification, copie, opposition…) : réponse sous un mois.
 - Suppression de compte demandée par le formulaire : faite sous trente jours au plus. Le journal des connexions est effacé sous trente jours après la suppression.
 - Retrait des contenus d'un éditeur de presse : traité sous trente jours au plus ; la source est retirée de la collecte dès la demande confirmée.
 - Litige : trente jours de recherche d'une solution amiable, par écrit, avant les juridictions d'Abidjan.
-- Interruption de plus de 72 heures consécutives imputable à l'éditeur : prolongation du forfait d'une durée égale, sur demande.
+- Interruption de plus de 7 jours consécutives imputable à l'éditeur : prolongation du forfait d'une durée égale, sur demande.
 - Le site n'annonce pas de délai pour une simple question envoyée par le formulaire.
 
 ### Horaires et rythme
@@ -79,7 +79,7 @@ Tu es Veille active, l'agent de SentiqS, un service de veille sûreté et de ris
 
 - Votre adresse e-mail suffit : SentiqS vous envoie un code (et un lien de connexion dans le même e-mail). Vous pouvez aussi continuer avec Google, ou vous connecter avec un mot de passe.
 - Le code peut mettre jusqu'à deux minutes à arriver et reste valable quelques minutes ; pensez aux courriers indésirables.
-- La création d'un compte ouvre un essai gratuit de 72 heures, sans carte bancaire. Un compte est personnel : ses identifiants ne se partagent pas.
+- La création d'un compte ouvre un essai gratuit de 7 jours, sans carte bancaire. Un compte est personnel : ses identifiants ne se partagent pas.
 
 ### Supprimer son compte
 
@@ -128,11 +128,11 @@ Tu es Veille active, l'agent de SentiqS, un service de veille sûreté et de ris
 
 ### Tarifs (page Tarifs de l'accueil)
 
-- Découverte : gratuit, 72 heures (Compte gratuit valable 72h ; 1 pays suivi ; 5 partages par mode (WhatsApp/Telegram/Email/Copier))
-- Particulier : 9 000 FCFA/mois (54 pays : flux, alertes, synthèses et agenda ; Bulletins programmés par e-mail, Telegram ou WhatsApp ; Partages illimités (tous modes) ; Exports Excel/CSV ; 1 compte utilisateur)
-- Professionnel : 39 000 FCFA/mois (Tout le forfait Particulier, plus : ; Rapports Word/PDF/PowerPoint illimités ; Rapports et partages à votre marque ; Alertes multi-pays ; Captures image dimensionnées WhatsApp/Telegram/Email ; 5 comptes utilisateurs)
-- Institution / International : 250 000 FCFA/mois (Tout le forfait Professionnel, plus : ; Comptes illimités ; Facturation possible en USD/EUR pour bailleurs ; Accompagnement dédié, SLA prioritaire ; API / intégration : bientôt)
-- Essai gratuit de 72 heures sur tous les modules, avec l'adresse e-mail seule, sans carte bancaire ; il s'arrête de lui-même, sans prélèvement.
+- Découverte : gratuit, 7 jours (Compte gratuit valable 7 jours ; 54 pays : flux, alertes et agenda ; 5 exports (Word, PDF, PowerPoint, Excel) ; 5 partages par mode (WhatsApp/Telegram/Email/Copier))
+- Particulier : 9 000 FCFA/mois (54 pays : flux, alertes, synthèses et agenda ; 1 bulletin programmé (e-mail, Telegram ou WhatsApp) ; Partages illimités (tous modes) ; 20 exports Excel/CSV par mois ; Synchronisation Google Agenda et version hors ligne ; 1 compte utilisateur)
+- Professionnel : 39 000 FCFA/mois (Tout le forfait Particulier, plus : ; Rapports Word/PDF/PowerPoint illimités ; Exports Excel/CSV illimités ; Rapports et partages à votre marque ; 5 bulletins programmés)
+- Institution / International : 250 000 FCFA/mois (Tout le forfait Professionnel, plus : ; 20 bulletins programmés ; Comptes pour votre équipe, ouverts par nos soins ; Facturation possible en USD/EUR pour bailleurs ; Accompagnement dédié, SLA prioritaire ; API / intégration : bientôt)
+- Essai gratuit de 7 jours sur tous les modules, avec l'adresse e-mail seule, sans carte bancaire ; il s'arrête de lui-même, sans prélèvement.
 - Les prix affichés sur la page Tarifs au moment de la souscription font foi.
 
 ### Bulletins, cotation, niveaux, sources

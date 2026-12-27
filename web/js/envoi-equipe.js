@@ -223,7 +223,7 @@
     const menu = document.createElement('div');
     menu.id = 'shareMenuGlobal'; menu.className = 'share-menu'; menu.dataset.actid = 'equipe'; menu.dataset.format = 'texte';
     let qui = '<div class="share-id-lbl">' + (en ? 'Sent by' : 'Expéditeur') + '</div>';
-    if (fonctionnalitePayante()) {
+    if (offrePro()) {
       const { identite1, identite2, identite3, active } = identitesMarquePerso(getMarquePerso());
       const dispo = [[1, identite1 || nomMarqueActuelle()], [2, identite2], [3, identite3]].filter(([, v]) => v);
       menu.dataset.identite = active;

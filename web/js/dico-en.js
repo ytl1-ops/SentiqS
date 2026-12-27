@@ -690,7 +690,7 @@
     "À jour": "Up to date",
     "En attente": "Pending",
     "En retard": "Overdue",
-    "Essai gratuit (72h à compter de la création du compte)": "Free trial (#h from account creation)",
+    "Essai gratuit (7 jours à compter de la création du compte)": "Free trial (#h from account creation)",
     "utilisés / quota": "used / quota",
     "5 téléchargement(s) restant(s) sur la période en cours.": "# download(s) left in the current period.",
     "Aucune connexion enregistrée.": "No login recorded.",
