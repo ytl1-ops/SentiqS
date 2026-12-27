@@ -46,3 +46,8 @@ test('la fusion remplace les anciens incidents automatiques sans toucher au doss
   auto.fusionnerIncidentsAuto(liste, { pays: { ML: [{ cy: 'ML', title: 'neuf' }] } });
   assert.deepStrictEqual(liste.map((e) => e.title), ['saisi', 'neuf']);
 });
+
+test('le job de collecte lit les incidents automatiques (il ne passe pas par init)', () => {
+  const job = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'collecte-planifiee.js'), 'utf8');
+  assert.match(job, /page\.evaluate\(\(\) => \(typeof chargerIncidentsAuto === 'function'/);
+});

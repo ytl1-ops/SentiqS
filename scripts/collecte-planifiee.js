@@ -175,6 +175,12 @@ function ecrireResumeActions(md) {
     );
     console.log('Session collecteur établie.');
 
+    // Le collecteur ne passe pas par init() : sans cet appel, niveaux
+    // archivés, bulletins et alertes ignoraient les incidents vérifiés
+    // automatiques que l'écran, lui, compte (27/12/2026).
+    const incidentsLus = await page.evaluate(() => (typeof chargerIncidentsAuto === 'function' ? chargerIncidentsAuto() : null)).catch(() => null);
+    console.log('Incidents vérifiés ' + (incidentsLus ? 'pris en compte.' : 'non lus : niveaux sur le seul dossier saisi.'));
+
     // ── CADENCE RÉELLE ───────────────────────────────────────────────────
     // Le cron demande une collecte toutes les 30 min ; GitHub déprioritise
     // et jette une grande partie des déclenchements infra-horaires, et rien
