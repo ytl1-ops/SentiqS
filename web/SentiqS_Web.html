@@ -1516,6 +1516,7 @@ html.appli-android .achat-externe{display:none!important}
 .paymethod-card .tgl{margin-top:2px}
 .paymethod-card .pm-detail{width:100%;padding:5px 7px;border:1px solid var(--bd);border-radius:5px;
   font-size:var(--fs-xs);font-family:inherit;color:var(--t);background:var(--w);text-align:center}
+#contactPanel{z-index:100000}
 /* Paiement en ligne : bouton principal, pleine largeur (27/12/2026). */
 #pdPaystack:not([hidden]){display:flex;justify-content:center;width:100%;box-sizing:border-box;margin:4px 0 16px;padding:13px;border-radius:8px;background:var(--b);color:var(--on-b);border:1px solid var(--b);font-size:var(--fs-md);font-weight:700;position:static;flex:none}
 /* Numéros affichés au client dans « Payer mon abonnement » (13/11/2026) */
@@ -5711,6 +5712,21 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
 
 
           <div class="pm-sous-hd" id="pmCompte"><div class="pm-sous-titre">Abonnement et compte</div><div class="pm-sous-sub">Votre forfait, votre historique, votre compte</div></div>
+          <!-- Mon institution : ce que le forfait ajoute au Professionnel (27/12/2026). -->
+          <div class="pm-section" id="pmInstitution" hidden>
+            <div class="pm-sec-hd">
+              <div class="pm-sec-hd-l"><i class="ti ti-users-group"></i>
+                <div><div class="pm-sec-title">Mon institution</div>
+                <div class="pm-sec-sub">Un compte par membre, 20 bulletins programmés par compte, assistance prioritaire</div></div>
+              </div>
+            </div>
+            <div class="pm-sec-body" style="padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('question')"><i class="ti ti-users" aria-hidden="true"></i> <span>Demander un compte pour un membre</span></button>
+              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('question')"><i class="ti ti-mail" aria-hidden="true"></i> <span>Assistance prioritaire</span></button>
+              <button type="button" class="pm-somm-btn" onclick="ouvrirContact('facturation')"><i class="ti ti-receipt" aria-hidden="true"></i> <span>Facturation en USD ou EUR</span></button>
+            </div>
+          </div>
+
           <!-- Mon abonnement -->
           <div class="pm-section">
             <div class="pm-sec-hd">
@@ -26624,7 +26640,8 @@ function sectionsParams(plan, admin) {
     pmBulletins: pro || plan === 'standard',
     pmMarque: pro,
     pmRappels: pro,
-    pmTelechargements: pro || plan === 'gratuit'
+    pmTelechargements: pro || plan === 'gratuit',
+    pmInstitution: admin || plan === 'entreprise'
   };
 }
 function adapterSectionsParams(isAdmin) {
@@ -26638,7 +26655,7 @@ function renderSommaireParams() {
   const nav = document.getElementById('pmSommaire');
   if (!nav) return;
   const cibles = [['pmAffichage', 'Affichage'], ['pmBulletins', 'Bulletins programmés'], ['pmMarque', 'Marque'],
-    ['pmCanaux', 'Canaux de partage'], ['pmCompte', 'Abonnement et compte']];
+    ['pmCanaux', 'Canaux de partage'], ['pmInstitution', 'Institution'], ['pmCompte', 'Abonnement et compte']];
   nav.innerHTML = cibles.filter(c => { const el = document.getElementById(c[0]); return el && !el.hidden; })
     .map(c => '<button type="button" class="pm-somm-btn" onclick="document.getElementById(\'' + c[0] + '\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">' + c[1] + '</button>').join('');
 }
@@ -26707,7 +26724,9 @@ function adapterHeroParams(isAdmin) {
   const sub   = document.getElementById('pmHeroSub');
   if (title) title.innerHTML = '<i class="ti ti-settings"></i>' + (isAdmin ? 'Paramètres &amp; Administration' : 'Mes paramètres');
   if (badge) badge.style.display = isAdmin ? 'flex' : 'none';
-  if (sub) sub.textContent = isAdmin
+  if (sub) sub.textContent = !isAdmin && planUtilisateurActuel() === 'entreprise'
+    ? 'Affichage, bulletins programmés, marque, canaux d\'envoi, institution et abonnement'
+    : isAdmin
     ? 'Gestion des accès, droits de téléchargement et configuration de la plateforme'
     : (offrePro() ? 'Affichage, bulletins programmés, marque, canaux d\'envoi et abonnement'
       : 'Affichage, canaux d\'envoi et abonnement');
@@ -27732,6 +27751,16 @@ async function majPaystack() {
   const lien = document.getElementById('pdPaystack'), sel = document.getElementById('pdForfait');
   if (!lien || !sel) return;
   const per = document.getElementById('pdPeriode');
+  const en = typeof LANG !== 'undefined' && LANG === 'en', devis = sel.value === 'entreprise';
+  // Institution : sur devis, ni paiement en ligne ni numéros (27/12/2026).
+  lien.onclick = devis ? (e) => { e.preventDefault(); ouvrirContact('facturation'); } : null;
+  if (devis) {
+    lien.hidden = false; lien.removeAttribute('href'); lien.setAttribute('href', '#');
+    lien.textContent = en ? 'Institution: request a quote' : 'Institution : demander un devis';
+    const m = document.getElementById('pdManuel');
+    if (m) m.hidden = true;
+    return;
+  }
   const url = PAYSTACK_PAGES[sel.value + '-' + (per && per.value === 'an' ? 'an' : 'mois')];
   const c = url ? _clientPaiement() : null;
   const moi = c ? await _utilisateurPaiement(c) : null;
