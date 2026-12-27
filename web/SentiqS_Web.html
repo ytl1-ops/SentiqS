@@ -10234,7 +10234,7 @@ const MOD_BASE_CY  = new Set(['NG','GN','TD','ZW','RW','ET','CG','TN','DZ','SL',
 const PAYS_DETECT = {
   BF:['burkina','ouagadougou','bobo-dioulasso','burkinabè','burkinabé','burkinabe','Burkina Faso','Burquina Fasso','بوركينا فاسو'],
   ML:['mali','bamako','malien','gao','tombouctou','kidal','mopti','sikasso','مالي'],
-  NE:['niger','niamey','nigerien','nigérien','tillaberi','tillabéri','agadez','diffa','maradi','النيجر'],
+  NE:['niger','Níger','niamey','nigerien','nigérien','tillaberi','tillabéri','agadez','diffa','maradi','النيجر'],
   GN:['guinée','guinee','conakry','guinéen','guineen','nzérékoré','kankan','Guinea','Guiné','غينيا'],
   GW:['guinée-bissau','guinee-bissau','bissau','bissau-guinéen','bissau-guineen','bissau-guinéenne','Guinea-Bissau','Guiné-Bissau','غينيا بيساو'],
   CI:['ivoire','abidjan','ivoirien','yamoussoukro','bouaké','korhogo','san-pedro','Ivory Coast','Costa do Marfim','ساحل العاج'],
@@ -10252,7 +10252,7 @@ const PAYS_DETECT = {
   CM:['cameroun','yaoundé','yaounde','camerounais','douala','maroua','bamenda','extrême-nord','Cameroon','Camarões','الكاميرون'],
   CV:['cap-vert','cabo verde','praia','capverdien','Cape Verde','الرأس الأخضر'],
   CF:['centrafrique','centrafricain','bangui','rca','Central African Republic','República Centro-Africana','جمهورية إفريقيا الوسطى'],
-  TD:['tchad','ndjamena','n\'djamena','tchadien','abéché','tine','Chad','تشاد'],
+  TD:['tchad','ndjamena','n\'djamena','tchadien','abéché','tine','Chad','Chade','تشاد'],
   KM:['comores','moroni','comorien','Comoros','جزر القمر'],
   CG:['congo-brazzaville','brazzaville','pointe-noire','Republic of the Congo','República do Congo','جمهورية الكونغو'],
   CD:['rdc','rd congo','kinshasa','congo-kinshasa','goma','bukavu','kivu','ituri','uvira','lubumbashi','Democratic Republic of the Congo','República Democrática do Congo','جمهورية الكونغو الديمقراطية','DR Congo','DRC'],
@@ -10282,7 +10282,7 @@ const PAYS_DETECT = {
   SS:['soudan du sud','sud-soudan','djouba','juba','jonglei','South Sudan','Sudão do Sul','جنوب السودان'],
   // Kordofan et monts Nuba (22/12/2026) : « 605 décès à Heiban », publié par
   // une radio du Soudan du Sud, partait au Soudan du Sud.
-  SD:['soudan','khartoum','soudanais','darfour','darfur','el fasher','el-fasher','fsr','kordofan','monts nuba','montagnes de nuba','nuba mountains','heiban','kadugli','dilling','el obeid','omdurman','Sudan','السودان'],
+  SD:['soudan','khartoum','soudanais','darfour','darfur','el fasher','el-fasher','fsr','kordofan','monts nuba','montagnes de nuba','nuba mountains','heiban','kadugli','dilling','el obeid','omdurman','Sudan','Sudão','السودان'],
   TZ:['tanzanie','dodoma','dar es salaam','tanzanien','zanzibar','Tanzania','Tanzânia','تنزانيا'],
   TN:['tunisie','tunis','tunisien','sfax','Tunisia','Tunísia','تونس'],
   UG:['ouganda','kampala','ougandais','Uganda','Uganda','أوغندا'],
@@ -10681,6 +10681,11 @@ const HOMONYME_NIGERIAN_PAYS_RE = {
   NE: /\b(niamey|nigerien|nigérien|tiani|junta|junte|niger republic|republic of niger|république du niger|republique du niger|agadez|tillab[eé]ri|diffa|maradi|zinder|tahoua|dosso|aes|sahel states)\b/i,
   BJ: /\b(cotonou|porto-novo|parakou|beninese|béninois|beninois|benin republic|republic of benin|république du bénin|republique du benin|talon|wadagni)\b/i,
 };
+// « Chadian army says… » (27/12/2026) : en anglais, l'adjectif d'une armée ou
+// d'un gouvernement nomme le pays du fait. Lu seulement quand aucun pays n'est
+// nommé, sinon le fait restait au pays du média.
+const FORCES_EN_RE = /\b(chadian|malian|sudanese|somali|nigerien|cameroonian|congolese|ugandan|rwandan|burundian|ethiopian|eritrean|egyptian|libyan|algerian|moroccan|tunisian|mauritanian|senegalese|ivorian|ghanaian|togolese|beninese|burkinabe|guinean|liberian|mozambican|zimbabwean|zambian|malawian|tanzanian|kenyan|angolan|namibian)\s+(army|forces|troops|military|soldiers|police|government|junta|air force)\b/;
+const FORCES_EN_CY = { chadian: 'TD', malian: 'ML', sudanese: 'SD', somali: 'SO', nigerien: 'NE', cameroonian: 'CM', congolese: 'CD', ugandan: 'UG', rwandan: 'RW', burundian: 'BI', ethiopian: 'ET', eritrean: 'ER', egyptian: 'EG', libyan: 'LY', algerian: 'DZ', moroccan: 'MA', tunisian: 'TN', mauritanian: 'MR', senegalese: 'SN', ivorian: 'CI', ghanaian: 'GH', togolese: 'TG', beninese: 'BJ', burkinabe: 'BF', guinean: 'GN', liberian: 'LR', mozambican: 'MZ', zimbabwean: 'ZW', zambian: 'ZM', malawian: 'MW', tanzanian: 'TZ', kenyan: 'KE', angolan: 'AO', namibian: 'NA' };
 function _detecterPaysCoeur(titre, contenu, srcCy) {
   const titreL = (titre || '').toLowerCase();
   const contenuL = (contenu || '').toLowerCase();
@@ -10785,6 +10790,8 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
     // Le nom complet de la RDC, seulement quand aucun autre pays n'est reconnu
     // (27/12/2026) : une actu d'Ebola de France 24 restait « International ».
     if (/r[ée]publique d[ée]mocratique du congo/.test(t)) return { cy: 'CD', confiant: true };
+    const forces = FORCES_EN_RE.exec(titreL);
+    if (forces) return { cy: FORCES_EN_CY[forces[1]], confiant: true };
     // Aucun pays africain detecte dans le texte. Deux sous-cas :
     // - Si le sujet est manifestement HORS PERIMETRE (sport international,
     //   pays hors Afrique) : classer 'INT' plutot que de rattacher a tort
