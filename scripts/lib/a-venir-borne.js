@@ -11,16 +11,20 @@ function aVenirBorne({ delaiMs = 20000, budgetMs = 3 * 60 * 1000, maintenant = D
     if (depense >= budgetMs) return [];
     const debut = maintenant();
     let minuterie;
-    const delai = new Promise((resolve) => { minuterie = setTimeout(resolve, Math.min(delaiMs, budgetMs - depense), null); });
+    let coupe = 0; // délai accordé, compté en entier s'il est épuisé
+    const accorde = Math.min(delaiMs, budgetMs - depense);
+    const delai = new Promise((resolve) => { minuterie = setTimeout(resolve, accorde, null); });
     try {
       const liste = await Promise.race([Promise.resolve().then(appel), delai]);
+      if (liste === null) coupe = accorde;
       if (liste === null) avertir('  Bulletin ' + pays + ' : « À venir » trop long, bulletin écrit sans.');
       return Array.isArray(liste) ? liste : [];
     } catch (_) {
       return [];
     } finally {
       clearTimeout(minuterie);
-      depense += maintenant() - debut;
+      // Une minuterie peut sonner 1 ms tôt : le budget restait ouvert.
+      depense += Math.max(maintenant() - debut, coupe);
     }
   };
 }
