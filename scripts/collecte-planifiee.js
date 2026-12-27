@@ -133,7 +133,7 @@ function ecrireResumeActions(md) {
   // User-Agent identifiable pour CE job (voir scripts/lib/fetch-respectueux.js)
   // — le chargement de la page elle-même s'identifie donc aussi clairement,
   // cohérent avec l'esprit "respectueux" de l'ensemble du job.
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, userAgent: USER_AGENT });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, userAgent: USER_AGENT, bypassCSP: true });
   const erreursPage = [];
   page.on('pageerror', e => erreursPage.push(e.message));
   page.on('console', msg => { if (msg.type() === 'warning' || msg.type() === 'error') console.log('  [page]', msg.text()); });
