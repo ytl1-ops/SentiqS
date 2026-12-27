@@ -469,7 +469,9 @@
         let x = MG; b.cols.forEach((col, i) => { ecrire(col[0], x + 4, y, 7.5, B, GRIS); x += ws[i]; });
         y -= 17;
       };
-      if (!b.sansTete) { place(40); tete(); }
+      // L'en-tête reste avec sa première ligne.
+      const haut = (r) => Math.max.apply(null, r.map((k, i) => lignes(k.t, 8.5, k.gras ? B : R, ws[i] - 8, 8).length)) * 10.5 + 5;
+      if (!b.sansTete) { place(Math.max(40, 17 + (b.rangs[0] ? haut(b.rangs[0]) : 0))); tete(); }
       b.rangs.forEach((r) => {
         const cel = r.map((k, i) => lignes(k.t, 8.5, k.gras ? B : R, ws[i] - 8, 8));
         const h = Math.max.apply(null, cel.map((l) => l.length)) * 10.5 + 5;
@@ -502,7 +504,8 @@
         });
         y -= 58;
       } else if (b.t === 'titre') {
-        if (b.saut && y < H - 80) nouvelle(); else place(90);
+        // Nouvelle page seulement s'il reste moins de la moitié : pas de page presque vide.
+        if (b.saut && y < H * 0.45) nouvelle(); else place(90);
         rect(MG, y - 3, 4, 15, OR);
         ecrire(b.texte, MG + 11, y, 13, B, NAVY);
         trait(y - 9, MG, W - MG);
