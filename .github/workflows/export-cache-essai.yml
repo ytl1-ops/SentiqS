@@ -1,0 +1,25 @@
+name: Export du cache pour essai des rapports (temporaire)
+# Lecture seule du cache partagé ; dépose cache.json sur cette branche d'essai.
+on:
+  push:
+    branches: [claude/rapports-briefing-banc]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Déposer
+        run: |
+          mkdir depot && cp "$RUNNER_TEMP/cache.json" depot/ && cd depot
+          git init -q -b d && git config user.name export && git config user.email export@sentiqs.invalid
+          git add cache.json && git commit -q -m "cache du jour"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" d:claude/rapports-briefing-donnees
