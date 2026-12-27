@@ -4651,6 +4651,8 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       </div>
       <!-- Paystack : visible seulement quand les pages de paiement sont renseignées (PAYSTACK_PAGES). -->
       <a id="pdPaystack" class="btn-action btn-rest" target="_blank" rel="noopener" hidden></a>
+      <!-- Transfert manuel (numéros, référence) : masqué quand le paiement en ligne est proposé (27/12/2026) ; secours sinon. -->
+      <div id="pdManuel" hidden>
       <div style="border-top:1px solid var(--bd);padding-top:10px;margin-bottom:6px;font-size:var(--fs-sm);font-weight:700;color:var(--t)">Paiement par transfert (vérification manuelle)</div>
       <div style="font-size:var(--fs-xs);color:var(--t2);margin-bottom:10px;line-height:1.6">
         Transférez d'abord le montant vers l'un des numéros ci-dessous, puis renseignez ici la référence de
@@ -4663,6 +4665,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
         <input type="text" id="pdReference" data-i18n-ph="ph_reference_de_transaction_sms_de_confirma" placeholder="Référence de transaction (SMS de confirmation)">
         <textarea id="pdNote" data-i18n-ph="ph_note_complementaire_optionnel" placeholder="Note complémentaire (optionnel)" rows="2" style="padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--w);color:var(--t);font-size:var(--fs-base);font-family:inherit;resize:vertical"></textarea>
         <button id="pdEnvoyer" onclick="submitPaiementDeclare()"><i class="ti ti-send"></i> <span data-i18n="btn_declarer_le_paiement">Déclarer le paiement</span></button>
+      </div>
       </div>
       <div class="admin-msg" id="pdMsg"></div>
       <div id="pdMesPaiements"></div>
@@ -5556,7 +5559,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
                Necessite l'onglet SentiqS ouvert au moment du rappel (meme
                limite que les autres notifications web de l'app, voir
                demanderPermissionNotifWeb). -->
-          <div class="pm-section">
+          <div class="pm-section" id="pmRappels">
             <div class="pm-sec-hd">
               <div class="pm-sec-hd-l"><i class="ti ti-brand-whatsapp"></i>
                 <div><div class="pm-sec-title">Rappels WhatsApp en un clic</div>
@@ -5720,7 +5723,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
           </div>
 
           <!-- Mes telechargements -->
-          <div class="pm-section">
+          <div class="pm-section" id="pmTelechargements">
             <div class="pm-sec-hd">
               <div class="pm-sec-hd-l"><i class="ti ti-download"></i>
                 <div><div class="pm-sec-title">Mes téléchargements</div>
@@ -26612,6 +26615,23 @@ async function bpRelierTelegram() {
   window.open('https://t.me/' + encodeURIComponent(robot) + '?start=' + code, '_blank', 'noopener');
 }
 
+// Paramètres selon le compte (demande de YORO, 27/12/2026) : on ne montre que
+// les réglages que les droits permettent d'utiliser. L'administration reste
+// réservée à l'administrateur (applyRoleMenus).
+function sectionsParams(plan, admin) {
+  const pro = admin || plan === 'pro' || plan === 'entreprise';
+  return {
+    pmBulletins: pro || plan === 'standard',
+    pmMarque: pro,
+    pmRappels: pro,
+    pmTelechargements: pro || plan === 'gratuit'
+  };
+}
+function adapterSectionsParams(isAdmin) {
+  const voir = sectionsParams(planUtilisateurActuel(), isAdmin);
+  Object.keys(voir).forEach(id => { const el = document.getElementById(id); if (el) el.hidden = !voir[id]; });
+}
+
 // Sommaire de Paramètres (14/11/2026, revue des réglages) : la page est
 // longue, surtout sur téléphone ; un sommaire en tête mène à chaque groupe.
 function renderSommaireParams() {
@@ -26619,7 +26639,7 @@ function renderSommaireParams() {
   if (!nav) return;
   const cibles = [['pmAffichage', 'Affichage'], ['pmBulletins', 'Bulletins programmés'], ['pmMarque', 'Marque'],
     ['pmCanaux', 'Canaux de partage'], ['pmCompte', 'Abonnement et compte']];
-  nav.innerHTML = cibles.filter(c => document.getElementById(c[0]))
+  nav.innerHTML = cibles.filter(c => { const el = document.getElementById(c[0]); return el && !el.hidden; })
     .map(c => '<button type="button" class="pm-somm-btn" onclick="document.getElementById(\'' + c[0] + '\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">' + c[1] + '</button>').join('');
 }
 
@@ -26634,7 +26654,8 @@ function loadParamsModule() {
   const session = (typeof getSession === 'function') ? getSession() : {};
   const isAdmin = session.role === 'admin';
   adapterHeroParams(isAdmin);
-  // "Mon espace" — commun a tous les roles
+  // "Mon espace" — selon les droits du compte
+  adapterSectionsParams(isAdmin);
   renderSommaireParams();
   _BP.charge = false; _BP.edition = null;
   renderBulletinsProgrammes();
@@ -26688,7 +26709,8 @@ function adapterHeroParams(isAdmin) {
   if (badge) badge.style.display = isAdmin ? 'flex' : 'none';
   if (sub) sub.textContent = isAdmin
     ? 'Gestion des accès, droits de téléchargement et configuration de la plateforme'
-    : 'Affichage, bulletins programmés, marque, canaux d\'envoi et abonnement';
+    : (offrePro() ? 'Affichage, bulletins programmés, marque, canaux d\'envoi et abonnement'
+      : 'Affichage, canaux d\'envoi et abonnement');
 }
 
 // renderMonAbonnement() : forfait actif + date de validite des droits
@@ -27714,6 +27736,8 @@ async function majPaystack() {
   const c = url ? _clientPaiement() : null;
   const moi = c ? await _utilisateurPaiement(c) : null;
   lien.hidden = !moi;
+  const manuel = document.getElementById('pdManuel');
+  if (manuel) manuel.hidden = !!moi;
   if (!moi) return;
   lien.href = url + '?email=' + encodeURIComponent(moi.email) + '&readonly=email';
   lien.textContent = (typeof LANG !== 'undefined' && LANG === 'en') ? 'Pay online (Paystack)' : 'Payer en ligne (Paystack)';

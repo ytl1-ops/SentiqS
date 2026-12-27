@@ -208,6 +208,7 @@
     "Signaler un problème": "Report an issue",
     "Décrivez votre problème ou votre réclamation — un administrateur la traitera depuis Paramètres & Administration.": "Describe your issue or complaint — an administrator will handle it from Settings & Administration.",
     "Payer mon abonnement": "Pay my subscription",
+    "Affichage, canaux d'envoi et abonnement": "Display, sending channels and subscription",
     "Paiement par transfert (vérification manuelle)": "Payment by transfer (checked manually)",
     "Transférez d'abord le montant vers l'un des numéros ci-dessous, puis renseignez ici la référence de transaction fournie par l'opérateur (SMS de confirmation). Un administrateur vérifiera le paiement avant d'activer votre abonnement.": "First transfer the amount to one of the numbers below, then enter here the transaction reference provided by the operator (confirmation SMS). An administrator will verify the payment before activating your subscription.",
     "Plus": "More",
