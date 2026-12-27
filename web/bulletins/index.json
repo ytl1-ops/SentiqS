@@ -8,19 +8,19 @@
    "faitsNotables": 3,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.446Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.405Z"
   },
   "AO": {
    "nom": "Angola",
    "niveau": "jaune",
    "libelle": "JAUNE",
    "sous": "Modéré",
-   "faitsNotables": 4,
+   "faitsNotables": 2,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.462Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.427Z"
   },
   "BF": {
    "nom": "Burkina Faso",
@@ -30,19 +30,19 @@
    "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.478Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.447Z"
   },
   "BI": {
    "nom": "Burundi",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 0,
+   "faitsNotables": 1,
    "confirmes": 0,
-   "muet": true,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.491Z"
+   "muet": false,
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.466Z"
   },
   "BJ": {
    "nom": "Bénin",
@@ -52,8 +52,8 @@
    "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.503Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.484Z"
   },
   "BW": {
    "nom": "Botswana",
@@ -63,52 +63,52 @@
    "faitsNotables": 0,
    "confirmes": 0,
    "muet": true,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.517Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.503Z"
   },
   "CD": {
    "nom": "RD Congo",
    "niveau": "rouge",
    "libelle": "ROUGE",
    "sous": "Grave",
-   "faitsNotables": 9,
-   "confirmes": 3,
+   "faitsNotables": 7,
+   "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.532Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.524Z"
   },
   "CF": {
    "nom": "Centrafrique",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 2,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.546Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.543Z"
   },
   "CG": {
    "nom": "Congo-Brazzaville",
    "niveau": "orange",
    "libelle": "ORANGE",
    "sous": "Élevé",
-   "faitsNotables": 2,
+   "faitsNotables": 0,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.559Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.560Z"
   },
   "CM": {
    "nom": "Cameroun",
    "niveau": "marron",
    "libelle": "MARRON",
    "sous": "Critique",
-   "faitsNotables": 2,
+   "faitsNotables": 1,
    "confirmes": 0,
    "muet": false,
-   "jour": "2026-12-26",
-   "genere": "2026-12-26T06:10:14.572Z"
+   "jour": "2026-12-27",
+   "genere": "2026-12-27T06:07:34.579Z"
   },
   "CV": {
    "nom": "Cap-Vert",
@@ -595,5 +595,5 @@
    "genere": "2026-12-25T06:08:43.067Z"
   }
  },
- "genere": "2026-12-26T06:10:14.667Z"
+ "genere": "2026-12-27T06:07:34.579Z"
 }
