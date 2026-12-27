@@ -650,7 +650,7 @@ async function exportPPTX(type) {
     // comme les autres formats pour beneficier du bouton de partage
     // post-enregistrement.
     const pptxBlob = await pres.write('blob');
-    dlFile(pptxBlob, 'SentiqS_'+titrePPTX.replace(/\s+/g,'_')+'_'+periode.label.replace(/\s+/g,'_')+suffixePerimetre()+'_'+new Date().toISOString().slice(0,10)+'.pptx', type);
+    dlFile(pptxBlob, nomFichierPartage(type, 'pptx'), type);
   } catch(e) {
     alert('Erreur PowerPoint: '+e.message);
   } finally {
@@ -871,12 +871,34 @@ async function genererModeEmploiPDF() {
   }
 }
 
+// Bulletin quotidien et Alertes pays (27/12/2026) : mis en page par
+// js/briefing.js à partir du modèle unique (modeleBriefing).
+async function _exportBriefingPDF(type) {
+  const m = await modeleBriefing(type);
+  const logo = (typeof logoMarqueActuelle === 'function') ? logoMarqueActuelle() : null;
+  const vignettes = new Map();
+  if (type === 'synthese') {
+    try {
+      const ids = new Set(m.blocs.filter(b => b.t === 'fait').map(b => b.id));
+      const imgs = await chargerImagesRapport(getExportData().filter(a => ids.has(a.id)));
+      for (const [id, im] of imgs) vignettes.set(id, { octets: im.octets(), ratio: im.ratio });
+    } catch (e) { console.warn('SentiqS — images des actus indisponibles pour le PDF'); }
+  }
+  const octets = await window.SentiqBriefing.pdf(PDFLib, m, {
+    net: _pdfSafe, vignettes,
+    logo: logo ? { png: logo.png, octets: logoMarqueOctets(logo) } : null,
+  });
+  dlFile(new Blob([octets], { type: 'application/pdf' }), nomFichierPartage(type, 'pdf'), type);
+}
+
 async function exportPDF(type) {
   if (await _verifierLimiteTelechargement('pdf')) return;
   const btn = event?.target; btnSpin(btn);
   try {
     try { await chargerBibliotheque('pdf'); } catch (_) {}
     if (typeof PDFLib === 'undefined') throw new Error('pdf-lib non chargé — verifiez la connexion internet');
+    if (type === 'synthese' || type === 'alertes') { await _exportBriefingPDF(type); return; }
+
     const { PDFDocument, StandardFonts, rgb, PDFName, PDFString } = PDFLib;
 
     const doc = await PDFDocument.create();
@@ -1275,7 +1297,7 @@ async function exportPDF(type) {
 
     const bytes = await doc.save();
     const blob = new Blob([bytes], {type:'application/pdf'});
-    dlFile(blob, 'SentiqS_'+titre.replace(/\s+/g,'_')+suffixePerimetre()+'_'+new Date().toISOString().slice(0,10)+'.pdf', type);
+    dlFile(blob, nomFichierPartage(type, 'pdf'), type);
   } catch(e) {
     console.error('SentiqS — Erreur export PDF ('+type+') :', e);
     alert('Erreur PDF ('+type+'): '+e.message+(e.stack?'\n\n'+e.stack.split('\n').slice(0,4).join('\n'):''));
@@ -1284,12 +1306,20 @@ async function exportPDF(type) {
   }
 }
 
+async function _exportBriefingWord(type) {
+  const m = await modeleBriefing(type);
+  const logo = (typeof logoMarqueActuelle === 'function') ? logoMarqueActuelle() : null;
+  const d = window.SentiqBriefing.word(docx, m, { logo: logo ? { data: logoMarqueOctets(logo), ratio: logo.ratio } : null });
+  dlFile(await docx.Packer.toBlob(d), nomFichierPartage(type, 'docx'), type);
+}
+
 async function exportWord(type){
   if (await _verifierLimiteTelechargement('docx')) return;
   const btn=event?.target;btnSpin(btn);
   try{
     try { await chargerBibliotheque('docx'); } catch (_) {}
     if(typeof docx==='undefined') throw new Error('docx.js non chargé');
+    if (type === 'synthese' || type === 'alertes') { await _exportBriefingWord(type); return; }
     const {Document,Paragraph,TextRun:TextRunDocx,HeadingLevel,Table,TableRow,TableCell,
            WidthType,AlignmentType,BorderStyle,ShadingType,Packer,
            Header,Footer,PageNumber,ExternalHyperlink,ImageRun,VerticalAlign}=docx;
@@ -1940,8 +1970,7 @@ async function exportWord(type){
     }]});
 
     const blob=await Packer.toBlob(doc);
-    const tname={flux:'Flux',synthese:'Synthese',agenda:'Agenda',rapport_complet:'Rapport_Complet',alertes:'Alertes_Pays',sources:'Matrice_Sources'}[type]||type;
-    dlFile(blob,'SentiqS_'+tname+suffixePerimetre()+'_'+new Date().toISOString().slice(0,10)+'.docx', type);
+    dlFile(blob, nomFichierPartage(type, 'docx'), type);
 
   }catch(e){
     console.error(e);

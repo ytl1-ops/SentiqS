@@ -4865,8 +4865,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
 
       <!-- Barre DL Flux -->
       <div class="dl-toolbar" id="dlBarFlux">
-        <span class="dl-toolbar-label"><i class="ti ti-download"></i>Exporter</span>
-        <button class="btn-dl btn-dl-excel" onclick="exportExcel(&#39;flux&#39;)"><i class="ti ti-table"></i>Excel</button>
+        <button class="btn-dl btn-dl-partage" onclick="toggleShareMenuRapport(event,&#39;flux&#39;)"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
         <div class="dl-sep"></div>
         <label class="idmod-inline" data-id-module-wrap="flux"><span class="dl-toolbar-label"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="flux" onchange="changerIdentiteModule(this)"></select></label>
         <div class="dl-sep"></div>
@@ -4949,9 +4948,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <!-- Sous-vue Synthèse -->
       <div id="ana-synthese" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
         <div class="dl-toolbar" id="dlBarSynthese">
-          <span class="dl-toolbar-label"><i class="ti ti-download"></i>Exporter</span>
-          <button class="btn-dl btn-dl-word" onclick="exportWord(&#39;synthese&#39;)"><i class="ti ti-file-text"></i><span data-i18n="btn_rapport_word">Rapport Word</span></button>
-          <button class="btn-dl btn-dl-pdf" onclick="exportPDF(&#39;synthese&#39;)"><i class="ti ti-file-type-pdf"></i>PDF</button>
+          <button class="btn-dl btn-dl-partage" onclick="toggleShareMenuRapport(event,&#39;synthese&#39;)"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
           <button class="btn-dl btn-dl-apercu" onclick="apercuSynthese()"><i class="ti ti-printer"></i><span data-i18n="btn_apercu_impression">Aperçu impression</span></button>
           <div class="dl-sep"></div>
           <label class="idmod-inline" data-id-module-wrap="synthese"><span class="dl-toolbar-label"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="synthese" onchange="changerIdentiteModule(this)"></select></label>
@@ -4995,7 +4992,7 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
     <div class="view" id="v-agenda">
       <div class="dl-toolbar" id="dlBarAgenda">
         <span class="dl-toolbar-label"><i class="ti ti-download"></i>Exporter</span>
-        <button class="btn-dl btn-dl-excel" onclick="exportExcel(&#39;agenda&#39;)"><i class="ti ti-table"></i>Excel</button>
+        <button class="btn-dl btn-dl-partage" onclick="toggleShareMenuAgenda(event)"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
         <div class="dl-sep"></div>
         <label class="idmod-inline" data-id-module-wrap="agenda"><span class="dl-toolbar-label"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="agenda" onchange="changerIdentiteModule(this)"></select></label>
         <div class="dl-sep"></div>
@@ -16230,81 +16227,148 @@ function placerMenuPartage(menu, btn) {
   menu.style.left = Math.max(8, left) + 'px';
   menu.style.top = Math.max(8, top) + 'px';
 }
-function toggleShareMenu(ev, id) {
-  ev.stopPropagation();
-  const menuExistant = document.getElementById('shareMenuGlobal');
-  const dejaOuvertPourCetId = menuExistant && menuExistant.dataset.actid === id;
+// ── PARTAGE UNIQUE (27/12/2026, YORO : « uniformise le mode de partage ») ──
+// Tout ce qui se partage (actu, alerte, rapport, agenda, document enregistré,
+// point d'équipe, note, bulletin public) ouvre le même menu : un titre, le
+// format, la signature, puis les mêmes destinations dans le même ordre.
+function _ordreCanauxPartage() {
+  const en = LANG === 'en';
+  const groupesWa = getWhatsappContacts().some(c => c.type === 'groupe');
+  return [
+    ['whatsapp', 'ti-brand-whatsapp', '#0F4F2A', 'WhatsApp', 'whatsapp'],
+    groupesWa && ['whatsapp_groupe', 'ti-users', '#0F4F2A', en ? 'WhatsApp group' : 'Groupe WhatsApp'],
+    ['telegram', 'ti-brand-telegram', 'var(--b)', 'Telegram', 'telegram'],
+    getTelegramGroupes().length > 0 && ['telegram_groupe', 'ti-users', 'var(--b)', en ? 'Telegram group' : 'Groupe Telegram'],
+    ['email', 'ti-mail', 'var(--b)', 'Email', 'email'],
+    getEmailGroupes().length > 0 && ['email_groupe', 'ti-users', 'var(--b)', en ? 'Email group' : 'Groupe Email'],
+    ['copier', 'ti-copy', 'var(--gr)', en ? 'Copy' : 'Copier', 'copier'],
+    ['natif', 'ti-share-2', 'var(--gr)', en ? 'Other apps…' : 'Autres applications…', 'natif'],
+    ['telecharger', 'ti-download', 'var(--gr)', en ? 'Download' : 'Télécharger'],
+  ].filter(Boolean);
+}
+// action(canal) rend le code du clic ; quota : libellé X/5 du plan gratuit.
+function canauxPartage(action, opts) {
+  const quota = c => (opts && opts.quota && c && !fonctionnalitePayante())
+    ? '<span style="margin-left:auto;font-size:var(--fs-micro);font-weight:700;color:' + (limiteDePartageAtteinte(c) ? '#8B1A1A' : 'var(--gr)') + '">' + partagesRestants(c) + '/' + PARTAGE_LIMITE_GRATUIT + '</span>' : '';
+  return _ordreCanauxPartage().map(([canal, icone, coul, lib, q]) =>
+    '<div class="share-mi" role="button" tabindex="0" data-canal="' + canal + '" onclick="' + action(canal) + ';closeShareMenu()"><i class="ti ' + icone + '" style="color:' + coul + '"></i>' + lib + quota(q) + '</div>').join('');
+}
+function titreMenuPartage(quoi) {
+  return '<div class="share-id-lbl" style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">' + (LANG === 'en' ? 'Share' : 'Partager') + ' · ' + _apEsc(quoi) + '</div>';
+}
+function formatsPartage(formats) {
+  return '<div class="share-id-lbl">' + (LANG === 'en' ? 'Send as' : 'Envoyer en') + '</div><div class="share-fmt-row">' +
+    formats.map(([f, lib], i) => '<button type="button" class="share-fmt' + (i ? '' : ' on') + '" onclick="_choisirFormatPartage(this,\'' + f + '\')">' + lib + '</button>').join('') + '</div>';
+}
+function signaturePartage(menu, defaut) {
+  if (!offrePro()) return '';
+  const m = getMarquePerso();
+  const { identite1, identite2, identite3, active } = identitesMarquePerso(m);
+  const dispo = [[1, identite1 || nomMarqueActuelle()], [2, identite2], [3, identite3]].filter(([, v]) => v);
+  const choisi = defaut || active;
+  menu.dataset.identite = choisi;
+  return '<div class="share-id-lbl">' + (LANG === 'en' ? 'Sign as' : 'Signer en tant que') + '</div><div class="share-fmt-row">' +
+    dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn' + (idx === choisi ? ' on' : '') + '" onclick="_choisirIdentitePartage(this,' + idx + ')" title="' + _apEsc(val) + '">' + _apEsc(_nomIdentiteBouton(val, dispo.length)) + '</button>').join('') +
+    boutonAutreNom() + '</div>';
+}
+// Ouvre le menu sous le bouton ; un second clic sur le même bouton le ferme.
+function ouvrirMenuPartage(btn, id, contenu) {
+  const existant = document.getElementById('shareMenuGlobal');
+  const dejaOuvert = existant && existant.dataset.actid === id;
   closeShareMenu();
-  if (dejaOuvertPourCetId) return; // reclic sur le meme bouton -> fermer seulement
-
-  const btn = ev.currentTarget;
+  if (dejaOuvert) return null;
   const menu = document.createElement('div');
   menu.id = 'shareMenuGlobal';
   menu.className = 'share-menu';
   menu.dataset.actid = id;
-  menu.dataset.format = 'texte_lien';
-  // Sur le plan gratuit, chaque libelle de canal affiche le quota restant
-  // (X/5) — les plans payants ne voient aucune mention, partage illimite.
-  const quotaTag = canal => fonctionnalitePayante() ? '' :
-    '<span style="margin-left:auto;font-size:var(--fs-micro);font-weight:700;color:'+(limiteDePartageAtteinte(canal)?'#8B1A1A':'var(--gr)')+'">'+partagesRestants(canal)+'/'+PARTAGE_LIMITE_GRATUIT+'</span>';
-  // Options "groupe" affichees uniquement si au moins un groupe est
-  // enregistre pour le canal concerne — sinon le menu resterait encombre
-  // d'options inutilisables pour la grande majorite des utilisateurs qui
-  // n'en configurent aucun.
-  const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
-  const hasTgGroupes = getTelegramGroupes().length > 0;
-  const hasEmGroupes = getEmailGroupes().length > 0;
-  // Choix de l'identite d'envoi POUR CE PARTAGE (voir _partageIdentiteChoisie/
-  // signatureEnvoiActuelle) : mieux calibre que le seul reglage "actif" fixe
-  // de Parametres. Il n'apparaissait qu'a partir de deux identites.
-  // Demande du 14/11/2026 : le choix est TOUJOURS propose, comme dans le
-  // menu des rapports, meme avec une seule identite (l'utilisateur voit au
-  // nom de qui part l'actu). Sans identite renseignee, la marque.
-  let identiteRow = '';
-  // Plan gratuit : aucune identité n'est signée (identiteEnvoiActuelle), le
-  // choix ne doit donc pas être proposé — il affichait les trois identités
-  // institutionnelles par défaut, que le message ignorait ensuite sans le dire.
-  if (offrePro()) {
-    const { identite1, identite2, identite3, active } = identitesMarquePerso(getMarquePerso());
-    const dispo = [[1, identite1 || nomMarqueActuelle()], [2, identite2], [3, identite3]].filter(([, v]) => v);
-    menu.dataset.identite = active;
-    identiteRow = '<div class="share-id-lbl">'+(LANG==='en'?'Sign as':'Signer en tant que')+'</div><div class="share-fmt-row">'+
-      dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn'+(idx===active?' on':'')+'" onclick="_choisirIdentitePartage(this,'+idx+')" title="'+_apEsc(val)+'">'+_apEsc(_nomIdentiteBouton(val, dispo.length))+'</button>').join('')+
-    boutonAutreNom()+'</div>';
-  }
-  menu.innerHTML =
-    '<div class="share-fmt-row">'+
-      '<button type="button" class="share-fmt on" onclick="_choisirFormatPartage(this,\'texte_lien\')">'+(LANG==='en'?'Text+link':'Texte+lien')+'</button>'+
-      '<button type="button" class="share-fmt" onclick="_choisirFormatPartage(this,\'texte\')">'+(LANG==='en'?'Text only':'Texte seul')+'</button>'+
-      '<button type="button" class="share-fmt" onclick="_choisirFormatPartage(this,\'image\')">'+(LANG==='en'?'Image':'Image')+'</button>'+
-    '</div>'+
-    identiteRow+
-    '<div class="share-mi" onclick="envoyerActuWhatsapp(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-brand-whatsapp" style="color:#0F4F2A"></i>WhatsApp'+quotaTag('whatsapp')+'</div>'+
-    (hasWaGroupes ? '<div class="share-mi" onclick="envoyerActuWhatsappGroupes(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-users" style="color:#0F4F2A"></i>'+(LANG==='en'?'WhatsApp group':'Groupe WhatsApp')+'</div>' : '')+
-    '<div class="share-mi" onclick="envoyerActuTelegram(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-brand-telegram" style="color:var(--b)"></i>Telegram'+quotaTag('telegram')+'</div>'+
-    (hasTgGroupes ? '<div class="share-mi" onclick="envoyerActuTelegramGroupes(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-users" style="color:var(--b)"></i>'+(LANG==='en'?'Telegram group':'Groupe Telegram')+'</div>' : '')+
-    '<div class="share-mi" onclick="envoyerActuEmail(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-mail" style="color:var(--b)"></i>Email'+quotaTag('email')+'</div>'+
-    (hasEmGroupes ? '<div class="share-mi" onclick="envoyerActuEmailGroupes(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-users" style="color:var(--b)"></i>'+(LANG==='en'?'Email group':'Groupe Email')+'</div>' : '')+
-    '<div class="share-mi" onclick="copierActuTexte(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-copy" style="color:var(--gr)"></i>'+(LANG==='en'?'Copy':'Copier')+quotaTag('copier')+'</div>'+
-    '<div class="share-mi" onclick="partagerActuNatif(\''+id+'\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-share-2" style="color:var(--gr)"></i>'+(LANG==='en'?'Other apps…':'Autres applications…')+quotaTag('natif')+'</div>';
+  menu.style.maxHeight = '80vh';
+  menu.style.overflowY = 'auto';
+  menu.innerHTML = contenu(menu);
   document.body.appendChild(menu);
-  // La traduction part dès l'ouverture du menu, pas au clic sur un canal : le
-  // canal doit s'ouvrir sans délai (geste de l'utilisateur), et le temps de
-  // choisir format, identité et canal suffit le plus souvent à la recevoir.
-  {
-    const aP = (typeof ALL !== 'undefined' ? ALL : []).find(x => x.id === id);
-    if (aP) _traduireAvantImage([aP.title, aP.analysis], 15000).catch(() => {});
-  }
-
-  // Positionnement sous le bouton (position:fixed -> coordonnees viewport,
-  // pas besoin d'ajouter le scroll), ajuste pour ne jamais deborder de l'ecran.
   placerMenuPartage(menu, btn);
-
-  btn.classList.add('on');
+  if (btn && btn.classList) btn.classList.add('on');
   setTimeout(() => {
     document.addEventListener('click', _closeShareMenuOnOutsideClick);
     document.addEventListener('keydown', _closeShareMenuOnEscape);
   }, 0);
+  return menu;
+}
+// Destinations « groupe » : le message est copié puis les groupes s'ouvrent ;
+// pour le courriel, tous les destinataires sont préremplis.
+function ouvrirGroupesPartage(canal, texte, sujet) {
+  const en = LANG === 'en';
+  if (canal === 'email_groupe') {
+    const a = [...new Set(getEmailGroupes().flatMap(g => g.emails || []))].join(',');
+    window.location.href = 'mailto:' + encodeURIComponent(a).replace(/%2C/g, ',') + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(texte);
+    return;
+  }
+  try { navigator.clipboard.writeText(texte).then(() => _toastRapide(en ? 'Message copied: paste it in the group' : 'Message copié : collez-le dans le groupe', 'ti-copy')).catch(() => {}); } catch (_) {}
+  const groupes = canal === 'telegram_groupe' ? getTelegramGroupes() : getWhatsappContacts().filter(c => c.type === 'groupe');
+  groupes.forEach(g => { if (g.lien) window.open(g.lien, '_blank', 'noopener'); });
+}
+// Un message déjà rédigé vers la destination choisie.
+function envoyerTextePartage(canal, texte, sujet, nomFichier) {
+  const en = LANG === 'en';
+  const copier = () => { try { navigator.clipboard.writeText(texte).then(() => _toastRapide(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers', 'ti-check')).catch(() => {}); } catch (_) {} };
+  if (canal === 'telecharger') { telechargerPartage(new Blob([texte], { type: 'text/plain;charset=utf-8' }), nomFichier, 'txt'); return; }
+  if (canal === 'whatsapp') { window.open('https://wa.me/?text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+  if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+  if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(texte); return; }
+  if (canal === 'whatsapp_groupe' || canal === 'telegram_groupe' || canal === 'email_groupe') { ouvrirGroupesPartage(canal, texte, sujet); return; }
+  if (canal === 'natif' && navigator.share) { navigator.share({ title: sujet, text: texte }).catch(e => { if (!(e && e.name === 'AbortError')) copier(); }); return; }
+  copier();
+}
+// Un fichier créé depuis le menu suit les limites de l'offre, comme tout export.
+async function telechargerPartage(blob, nom, format) {
+  if (await _verifierLimiteTelechargement(format, nom)) return;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = nom; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  if (typeof enregistrerTelechargement === 'function') enregistrerTelechargement(nom);
+}
+let _texteAPartager = null;
+function menuPartageTexte(btn, quoi, texte, document_) {
+  _texteAPartager = { texte, sujet: nomMarqueActuelle() + ' — ' + quoi, nom: nomFichierPartage(document_, 'txt') };
+  ouvrirMenuPartage(btn, 'texte-' + document_, () => titreMenuPartage(quoi) + formatsPartage([['texte', 'Message']]) +
+    canauxPartage(c => 'envoyerTextePartage(\'' + c + '\',_texteAPartager.texte,_texteAPartager.sujet,_texteAPartager.nom)'));
+}
+// Actu : mêmes destinations, chacune par son envoi habituel.
+function envoyerActu(canal, id, format, identite) {
+  const fn = { whatsapp: envoyerActuWhatsapp, whatsapp_groupe: envoyerActuWhatsappGroupes, telegram: envoyerActuTelegram, telegram_groupe: envoyerActuTelegramGroupes,
+    email: envoyerActuEmail, email_groupe: envoyerActuEmailGroupes, copier: copierActuTexte, natif: partagerActuNatif }[canal];
+  if (fn) return fn(id, format, identite);
+  return telechargerActu(id, format, identite);
+}
+async function telechargerActu(id, format, identite) {
+  const a = (typeof ALL !== 'undefined' ? ALL : []).find(x => x.id === id);
+  if (!a) return;
+  _partageIdentiteChoisie = identite || null;
+  try {
+    if (format === 'image') { await telechargerPartage(await genererImageActuBlob(a, 'natif'), nomFichierPartage('actu', 'png', a.cy), 'png'); return; }
+    await preTraduireRapport([a.title, a.analysis]);
+    envoyerTextePartage('telecharger', construireContenuPartage(a, format) || '', '', nomFichierPartage('actu', 'txt', a.cy));
+  } finally { _partageIdentiteChoisie = null; }
+}
+const ENVOIS_ALERTE = () => ({ whatsapp: envoyerAlerteWhatsapp, whatsapp_groupe: envoyerAlerteWhatsappGroupes, telegram: envoyerAlerteTelegram, telegram_groupe: envoyerAlerteTelegramGroupes,
+  email: envoyerAlerteEmail, email_groupe: envoyerAlerteEmailGroupes, copier: copierAlerteTexte, natif: partagerAlerteNatif,
+  telecharger: async cy => envoyerTextePartage('telecharger', await construireContenuPartageAlerte(cy), '', nomFichierPartage('alertes', 'txt', cy)) });
+async function envoyerAlerte(canal, cy, identite) {
+  _partageIdentiteChoisie = identite || null;
+  try { await ENVOIS_ALERTE()[canal](cy); } finally { _partageIdentiteChoisie = null; }
+}
+function toggleShareMenu(ev, id) {
+  ev.stopPropagation();
+  const menu = ouvrirMenuPartage(ev.currentTarget, id, m => titreMenuPartage(LANG === 'en' ? 'News item' : 'Actu') +
+    formatsPartage([['texte_lien', LANG === 'en' ? 'Text+link' : 'Texte+lien'], ['texte', LANG === 'en' ? 'Text only' : 'Texte seul'], ['image', 'Image']]) +
+    signaturePartage(m) +
+    canauxPartage(c => 'envoyerActu(\'' + c + '\',\'' + id + '\',shareFormatCourant(),shareIdentiteCourante())', { quota: true }));
+  if (!menu) return;
+  menu.dataset.format = 'texte_lien';
+  // La traduction part dès l'ouverture du menu, pas au clic sur un canal : le
+  // canal doit s'ouvrir sans délai (geste de l'utilisateur), et le temps de
+  // choisir format, identité et canal suffit le plus souvent à la recevoir.
+  const aP = (typeof ALL !== 'undefined' ? ALL : []).find(x => x.id === id);
+  if (aP) _traduireAvantImage([aP.title, aP.analysis], 15000).catch(() => {});
 }
 // _choisirFormatPartage(btn, fmt) : change le format actif SANS fermer le
 // menu — seule la selection d'un canal (WhatsApp/Telegram/Email/Copier/
@@ -16511,39 +16575,10 @@ function enregistrerAlertePartagee(cy, canal) {
 // sans la ligne de choix de format (une fiche pays n'a pas de variante image).
 function toggleShareMenuAlerte(ev, cy) {
   ev.stopPropagation();
-  const menuExistant = document.getElementById('shareMenuGlobal');
-  const dejaOuvertPourCetId = menuExistant && menuExistant.dataset.actid === 'alerte-' + cy;
-  closeShareMenu();
-  if (dejaOuvertPourCetId) return;
-
-  const btn = ev.currentTarget;
-  const menu = document.createElement('div');
-  menu.id = 'shareMenuGlobal';
-  menu.className = 'share-menu';
-  menu.dataset.actid = 'alerte-' + cy;
-  const quotaTag = canal => fonctionnalitePayante() ? '' :
-    '<span style="margin-left:auto;font-size:var(--fs-micro);font-weight:700;color:'+(limiteDePartageAtteinte(canal)?'#8B1A1A':'var(--gr)')+'">'+partagesRestants(canal)+'/'+PARTAGE_LIMITE_GRATUIT+'</span>';
-  const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
-  const hasTgGroupes = getTelegramGroupes().length > 0;
-  const hasEmGroupes = getEmailGroupes().length > 0;
-  menu.innerHTML =
-    '<div class="share-mi" onclick="envoyerAlerteWhatsapp(\''+cy+'\');closeShareMenu()"><i class="ti ti-brand-whatsapp" style="color:#0F4F2A"></i>WhatsApp'+quotaTag('whatsapp')+'</div>'+
-    (hasWaGroupes ? '<div class="share-mi" onclick="envoyerAlerteWhatsappGroupes(\''+cy+'\');closeShareMenu()"><i class="ti ti-users" style="color:#0F4F2A"></i>'+(LANG==='en'?'WhatsApp group':'Groupe WhatsApp')+'</div>' : '')+
-    '<div class="share-mi" onclick="envoyerAlerteTelegram(\''+cy+'\');closeShareMenu()"><i class="ti ti-brand-telegram" style="color:var(--b)"></i>Telegram'+quotaTag('telegram')+'</div>'+
-    (hasTgGroupes ? '<div class="share-mi" onclick="envoyerAlerteTelegramGroupes(\''+cy+'\');closeShareMenu()"><i class="ti ti-users" style="color:var(--b)"></i>'+(LANG==='en'?'Telegram group':'Groupe Telegram')+'</div>' : '')+
-    '<div class="share-mi" onclick="envoyerAlerteEmail(\''+cy+'\');closeShareMenu()"><i class="ti ti-mail" style="color:var(--b)"></i>Email'+quotaTag('email')+'</div>'+
-    (hasEmGroupes ? '<div class="share-mi" onclick="envoyerAlerteEmailGroupes(\''+cy+'\');closeShareMenu()"><i class="ti ti-users" style="color:var(--b)"></i>'+(LANG==='en'?'Email group':'Groupe Email')+'</div>' : '')+
-    '<div class="share-mi" onclick="copierAlerteTexte(\''+cy+'\');closeShareMenu()"><i class="ti ti-copy" style="color:var(--gr)"></i>'+(LANG==='en'?'Copy':'Copier')+quotaTag('copier')+'</div>'+
-    '<div class="share-mi" onclick="partagerAlerteNatif(\''+cy+'\');closeShareMenu()"><i class="ti ti-share-2" style="color:var(--gr)"></i>'+(LANG==='en'?'Other apps…':'Autres applications…')+quotaTag('natif')+'</div>';
-  document.body.appendChild(menu);
-
-  placerMenuPartage(menu, btn);
-
-  btn.classList.add('on');
-  setTimeout(() => {
-    document.addEventListener('click', _closeShareMenuOnOutsideClick);
-    document.addEventListener('keydown', _closeShareMenuOnEscape);
-  }, 0);
+  const menu = ouvrirMenuPartage(ev.currentTarget, 'alerte-' + cy, m => titreMenuPartage((LANG === 'en' ? 'Country alert' : 'Alerte pays') + ' · ' + ((PAYS_INFO[cy] || {}).name || cy)) +
+    formatsPartage([['texte', 'Message']]) + signaturePartage(m) +
+    canauxPartage(c => 'envoyerAlerte(\'' + c + '\',\'' + cy + '\',shareIdentiteCourante())', { quota: true }));
+  if (menu) menu.dataset.format = 'texte';
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -20998,44 +21033,23 @@ function _choisirPeriodePartageAgenda(btn, k) {
 function toggleShareMenuAgenda(ev) {
   ev.stopPropagation();
   if (typeof SentiqPartageAgenda === 'undefined') return;
-  const menuExistant = document.getElementById('shareMenuGlobal');
-  const dejaOuvert = menuExistant && menuExistant.dataset.actid === 'agenda-vue';
-  closeShareMenu();
-  if (dejaOuvert) return;
   const en = LANG === 'en';
   const btn = ev.currentTarget;
-  const menu = document.createElement('div');
-  menu.id = 'shareMenuGlobal';
-  menu.className = 'share-menu';
-  menu.dataset.actid = 'agenda-vue';
-  menu.dataset.format = 'texte';
   const periodes = SentiqPartageAgenda.PERIODES.map(p => '<button type="button" class="share-fmt share-per-btn' + (p.k === _partageAgendaPeriode ? ' on' : '') + '" onclick="_choisirPeriodePartageAgenda(this,\'' + p.k + '\')">' + (en ? p.en : p.fr) + '</button>').join('');
   // YORO, 18/12/2026 : « Google agenda, Excel et autres ».
   const formats = [['texte', 'Message', ''], ['xlsx', 'Excel', en ? 'Excel workbook (.xlsx)' : 'Classeur Excel (.xlsx)'],
     ['ics', en ? 'Google Calendar / Outlook' : 'Google Agenda / Outlook', en ? 'Calendar file (.ics): Google Calendar, Outlook, iPhone' : 'Fichier calendrier (.ics) : Google Agenda, Outlook, iPhone'],
     ['csv', 'CSV', en ? 'Plain table (.csv)' : 'Tableau simple (.csv)']]
     .map(([f, l, t], i) => '<button type="button" class="share-fmt' + (i === 0 ? ' on' : '') + '"' + (t ? ' title="' + t + '"' : '') + ' onclick="_choisirFormatPartage(this,\'' + f + '\')">' + l + '</button>').join('');
-  const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
-  const mi = (canal, icone, coul, lib) => '<div class="share-mi" onclick="envoyerAgendaCanal(\'' + canal + '\');closeShareMenu()"><i class="ti ' + icone + '" style="color:' + coul + '"></i>' + lib + '</div>';
-  menu.innerHTML =
+  const menu = ouvrirMenuPartage(btn, 'agenda-vue', m => titreMenuPartage(en ? 'Security agenda' : 'Agenda sûreté') +
     '<div class="share-id-lbl">' + (en ? 'Period' : 'Période') + '</div><div class="share-fmt-row">' + periodes + '</div>' +
     '<div class="share-id-lbl">' + (en ? 'Send as' : 'Envoyer en') + '</div><div class="share-fmt-row">' + formats + '</div>' +
     '<div id="agPartagePerimetre" style="font-size:var(--fs-micro);color:var(--lg);padding:0 4px 6px;max-width:260px;"></div>' +
-    mi('whatsapp', 'ti-brand-whatsapp', '#0F4F2A', 'WhatsApp') +
-    (hasWaGroupes ? mi('whatsapp_groupe', 'ti-users', '#0F4F2A', en ? 'WhatsApp group' : 'Groupe WhatsApp') : '') +
-    mi('telegram', 'ti-brand-telegram', 'var(--b)', 'Telegram') +
-    mi('email', 'ti-mail', 'var(--b)', 'Email') +
-    mi('copier', 'ti-copy', 'var(--gr)', en ? 'Copy message' : 'Copier le message') +
-    mi('natif', 'ti-share-2', 'var(--gr)', en ? 'Other apps…' : 'Autres applications…') +
-    mi('telecharger', 'ti-download', 'var(--gr)', en ? 'Download the file' : 'Télécharger le fichier');
-  document.body.appendChild(menu);
+    signaturePartage(m, offrePro() ? identiteParDefautModule('agenda', getMarquePerso()) : null) +
+    canauxPartage(c => 'envoyerAgendaCanal(\'' + c + '\')'));
+  if (!menu) return;
+  menu.dataset.format = 'texte';
   _majPerimetrePartageAgenda();
-  placerMenuPartage(menu, btn);
-  btn.classList.add('on');
-  setTimeout(() => {
-    document.addEventListener('click', _closeShareMenuOnOutsideClick);
-    document.addEventListener('keydown', _closeShareMenuOnEscape);
-  }, 0);
 }
 // Fichier de l'agenda partagé (.xlsx, .ics ou .csv), construit sur la liste du moment.
 async function _fichierPartageAgenda(format) {
@@ -21080,7 +21094,7 @@ function envoyerAgendaCanal(canal) {
       _envoyerMessageAgendaFichier();
       return;
     }
-    if (_verifierLimitePartage(canal === 'whatsapp_groupe' ? 'whatsapp' : canal)) return;
+    if (_verifierLimitePartage(canal.replace('_groupe', ''))) return;
     const texte = SentiqPartageAgenda.message(_agendaAPartager(), _optsPartageAgenda());
     const copier = msgOk => { try { navigator.clipboard.writeText(texte).then(() => _toastRapide(msgOk, 'ti-check')).catch(() => {}); } catch (_) {} };
     if (canal === 'whatsapp') {
@@ -21096,6 +21110,7 @@ function envoyerAgendaCanal(canal) {
       return;
     }
     if (canal === 'whatsapp_groupe') { copier(en ? 'Message copied: paste it in the group' : 'Message copié : collez-le dans le groupe'); _docWhatsappGroupes(); return; }
+    if (canal === 'telegram_groupe' || canal === 'email_groupe') { ouvrirGroupesPartage(canal, texte, titre); return; }
     if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
     if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent(texte); return; }
     if (canal === 'natif' && navigator.share) {
@@ -21144,6 +21159,7 @@ async function _envoyerFichierAgenda(format, canal, titre) {
   else if (canal === 'whatsapp_groupe') _docWhatsappGroupes();
   else if (canal === 'telegram') _docTelegram();
   else if (canal === 'email') _docEmail();
+  else if (canal === 'telegram_groupe' || canal === 'email_groupe') _docCanal(canal);
   else _docCopier();
 }
 // « Ajouter à mon agenda » sur un événement : Google Agenda (lien) ou
@@ -30167,9 +30183,7 @@ function ouvrirBulletinPublic() {
   document.getElementById('publicPanelTitle').innerHTML = '<i class="ti ti-news"></i>Bulletin public';
   document.getElementById('publicPanelBody').innerHTML = construireBulletinPublicHTML();
   document.getElementById('publicPanelShare').innerHTML =
-    '<button class="auth-btn" style="width:auto;flex:1;background:#0F4F2A;margin:0" onclick="partagerBulletinWhatsapp()"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>'
-    + '<button class="auth-btn" style="width:auto;flex:1;background:var(--b);margin:0" onclick="partagerBulletinTelegram()"><i class="ti ti-brand-telegram"></i> Telegram</button>'
-    + '<button class="auth-btn" style="width:auto;flex:1;margin:0" onclick="copierBulletinTexte()"><i class="ti ti-copy"></i> Copier</button>';
+    '<button class="auth-btn" style="width:auto;flex:1;margin:0" onclick="event.stopPropagation();menuPartageTexte(this,\'Bulletin public\',_bulletinTexteDigest(),\'synthese\')"><i class="ti ti-share-2"></i> Partager</button>';
   document.getElementById('publicPanel').classList.remove('hidden');
 }
 
@@ -30498,31 +30512,38 @@ function _docCopier() {
 }
 function toggleShareMenuDocument(ev) {
   if (!_dernierDocGenere) return;
-  const menuExistant = document.getElementById('shareMenuGlobal');
-  const dejaOuvertPourCetId = menuExistant && menuExistant.dataset.actid === 'doc';
-  closeShareMenu();
-  if (dejaOuvertPourCetId) return;
-
   const btn = (ev && ev.currentTarget) || document.activeElement || document.body;
-  const menu = document.createElement('div');
-  menu.id = 'shareMenuGlobal';
-  menu.className = 'share-menu';
-  menu.dataset.actid = 'doc';
-  const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
-  menu.innerHTML =
-    '<div class="share-mi" onclick="_docWhatsappContacts();closeShareMenu()"><i class="ti ti-brand-whatsapp" style="color:#0F4F2A"></i>WhatsApp</div>'+
-    (hasWaGroupes ? '<div class="share-mi" onclick="_docWhatsappGroupes();closeShareMenu()"><i class="ti ti-users" style="color:#0F4F2A"></i>'+(LANG==='en'?'WhatsApp group':'Groupe WhatsApp')+'</div>' : '')+
-    '<div class="share-mi" onclick="_docTelegram();closeShareMenu()"><i class="ti ti-brand-telegram" style="color:var(--b)"></i>Telegram</div>'+
-    '<div class="share-mi" onclick="_docEmail();closeShareMenu()"><i class="ti ti-mail" style="color:var(--b)"></i>Email</div>'+
-    '<div class="share-mi" onclick="_docCopier();closeShareMenu()"><i class="ti ti-copy" style="color:var(--gr)"></i>'+(LANG==='en'?'Copy message':'Copier le message')+'</div>';
-  document.body.appendChild(menu);
-
-  placerMenuPartage(menu, btn);
-
-  setTimeout(() => {
-    document.addEventListener('click', _closeShareMenuOnOutsideClick);
-    document.addEventListener('keydown', _closeShareMenuOnEscape);
-  }, 0);
+  const ext = String(_dernierDocGenere.name).split('.').pop().toUpperCase();
+  ouvrirMenuPartage(btn, 'doc', () => titreMenuPartage(_dernierDocGenere.name) +
+    formatsPartage([['fichier', ext]]) +
+    canauxPartage(c => '_docCanal(\'' + c + '\')'));
+}
+function _docCanal(canal) {
+  if (!_dernierDocGenere) return;
+  const { blob, name } = _dernierDocGenere;
+  const sujet = nomMarqueActuelle() + ' — ' + name;
+  if (canal === 'telecharger') {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return;
+  }
+  if (canal === 'natif') {
+    try {
+      const file = new File([blob], name, { type: blob.type });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ title: sujet, text: name, files: [file] }).catch(e => { if (!(e && e.name === 'AbortError')) _docCopier(); });
+        return;
+      }
+    } catch (_) {}
+    _docCopier();
+    return;
+  }
+  if (canal === 'whatsapp') { if (getWhatsappContacts().some(c => c.type !== 'groupe')) _docWhatsappContacts(); else envoyerTextePartage('whatsapp', _docShareMessage(), sujet); return; }
+  if (canal === 'telegram') { _docTelegram(); return; }
+  if (canal === 'email') { _docEmail(); return; }
+  if (canal === 'copier') { _docCopier(); return; }
+  ouvrirGroupesPartage(canal, _docShareMessage(), sujet);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -30670,7 +30691,7 @@ function texteRapportPartage(type) {
 // _envoyerRapportTexte : achemine le message texte du rapport vers le canal.
 // Tout ce qui ouvre une fenêtre reste synchrone (geste de l'utilisateur).
 function _envoyerRapportTexte(type, canal) {
-  if (_verifierLimitePartage(canal === 'whatsapp_groupe' ? 'whatsapp' : canal)) return;
+  if (canal !== 'telecharger' && _verifierLimitePartage(canal.replace('_groupe', ''))) return;
   const texte = texteRapportPartage(type);
   const en = LANG === 'en';
   const copier = (msgOk) => {
@@ -30698,6 +30719,10 @@ function _envoyerRapportTexte(type, canal) {
     return;
   }
   if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+  if (canal === 'telegram_groupe' || canal === 'email_groupe' || canal === 'telecharger') {
+    envoyerTextePartage(canal, texte, nomMarqueActuelle() + ' — ' + (RAPPORT_TITRES[type] || type), nomFichierPartage(type, 'txt'));
+    return;
+  }
   if (canal === 'email') {
     window.location.href = 'mailto:?subject=' + encodeURIComponent(nomMarqueActuelle() + ' — ' + (RAPPORT_TITRES[type] || type)) + '&body=' + encodeURIComponent(texte);
     return;
@@ -30864,63 +30889,12 @@ function toggleShareMenuRapport(ev, type) {
   ev.stopPropagation();
   const cfg = RAPPORT_TYPES[type];
   if (!cfg) return;
-  const menuExistant = document.getElementById('shareMenuGlobal');
-  const dejaOuvertPourCetId = menuExistant && menuExistant.dataset.actid === 'rapport-'+type;
-  closeShareMenu();
-  if (dejaOuvertPourCetId) return;
-
-  const btn = ev.currentTarget;
-  const menu = document.createElement('div');
-  menu.id = 'shareMenuGlobal';
-  menu.className = 'share-menu';
-  menu.dataset.actid = 'rapport-'+type;
-  menu.dataset.format = cfg.formats[0];
-
-  const formatRow = '<div class="share-id-lbl">'+(LANG==='en'?'Send as':'Envoyer en')+'</div><div class="share-fmt-row">'+
-    cfg.formats.map((f,i) => '<button type="button" class="share-fmt'+(i===0?' on':'')+'" onclick="_choisirFormatPartage(this,\''+f+'\')">'+RAPPORT_FORMAT_LABELS[f]+'</button>').join('') +
-  '</div>';
-
-  // Ligne d'identite d'envoi : TOUJOURS presente dans le menu Rapports
-  // (demande explicite), contrairement au partage d'une actu qui la masque
-  // tant que moins de 2 identites sont configurees — un rapport partage au
-  // nom d'une organisation doit toujours pouvoir preciser qui l'envoie,
-  // meme avec une seule identite configuree (repli sur le nom de marque
-  // actuel si aucune n'est encore renseignee, pour ne jamais afficher une
-  // ligne vide).
-  let identiteRow = '';
-  // Plan gratuit : le rapport sort sous SentiqS, aucune identité n'est signée.
-  if (offrePro()) {
-    const m = getMarquePerso();
-    const { identite1, identite2, identite3 } = identitesMarquePerso(m);
-    const dispo = [[1, identite1 || nomMarqueActuelle()], [2, identite2], [3, identite3]].filter(([, v]) => v);
-    // Pre-selectionnee : l'identite DESIGNEE pour ce module (voir
-    // identiteParDefautModule), a defaut l'identite active globale. Le choix
-    // reste modifiable pour CET envoi seulement — la designation du module,
-    // elle, ne change que depuis sa carte ou Parametres.
-    const defaut = identiteParDefautModule(type, m);
-    menu.dataset.identite = defaut;
-    identiteRow = '<div class="share-id-lbl">'+(LANG==='en'?'Sign as':'Signer en tant que')+'</div><div class="share-fmt-row">'+
-      dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn'+(idx===defaut?' on':'')+'" onclick="_choisirIdentitePartage(this,'+idx+')" title="'+_apEsc(val)+'">'+_apEsc(_nomIdentiteBouton(val, dispo.length))+'</button>').join('')+
-    boutonAutreNom()+'</div>';
-  }
-
-  const hasWaGroupes = getWhatsappContacts().some(c => c.type === 'groupe');
-  menu.innerHTML = formatRow + identiteRow +
-    '<div class="share-mi" onclick="envoyerRapportCanal(\''+type+'\',\'whatsapp\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-brand-whatsapp" style="color:#0F4F2A"></i>WhatsApp</div>'+
-    (hasWaGroupes ? '<div class="share-mi" onclick="envoyerRapportCanal(\''+type+'\',\'whatsapp_groupe\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-users" style="color:#0F4F2A"></i>'+(LANG==='en'?'WhatsApp group':'Groupe WhatsApp')+'</div>' : '')+
-    '<div class="share-mi" onclick="envoyerRapportCanal(\''+type+'\',\'telegram\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-brand-telegram" style="color:var(--b)"></i>Telegram</div>'+
-    '<div class="share-mi" onclick="envoyerRapportCanal(\''+type+'\',\'email\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-mail" style="color:var(--b)"></i>Email</div>'+
-    '<div class="share-mi" onclick="envoyerRapportCanal(\''+type+'\',\'copier\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-copy" style="color:var(--gr)"></i>'+(LANG==='en'?'Copy message':'Copier le message')+'</div>'+
-    '<div class="share-mi" onclick="envoyerRapportCanal(\''+type+'\',\'natif\',shareFormatCourant(),shareIdentiteCourante());closeShareMenu()"><i class="ti ti-share-2" style="color:var(--gr)"></i>'+(LANG==='en'?'Other apps…':'Autres applications…')+'</div>';
-  document.body.appendChild(menu);
-
-  placerMenuPartage(menu, btn);
-
-  btn.classList.add('on');
-  setTimeout(() => {
-    document.addEventListener('click', _closeShareMenuOnOutsideClick);
-    document.addEventListener('keydown', _closeShareMenuOnEscape);
-  }, 0);
+  // Identité désignée pour ce module, modifiable pour cet envoi seulement.
+  const menu = ouvrirMenuPartage(ev.currentTarget, 'rapport-' + type, m => titreMenuPartage(RAPPORT_TITRES[type] || type) +
+    formatsPartage(cfg.formats.map(f => [f, RAPPORT_FORMAT_LABELS[f]])) +
+    signaturePartage(m, offrePro() ? identiteParDefautModule(type, getMarquePerso()) : null) +
+    canauxPartage(c => 'envoyerRapportCanal(\'' + type + '\',\'' + c + '\',shareFormatCourant(),shareIdentiteCourante())'));
+  if (menu) menu.dataset.format = cfg.formats[0];
 }
 
 // envoyerRapportCanal(type, canal, format, identiteIdx) : genere le document
@@ -31024,7 +30998,9 @@ async function _envoyerRapportCanalInterne(type, canal, format, identiteIdx) {
   else if (canal === 'whatsapp_groupe') _docWhatsappGroupes();
   else if (canal === 'telegram') _docTelegram();
   else if (canal === 'email') _docEmail();
+  else if (canal === 'telegram_groupe' || canal === 'email_groupe') _docCanal(canal);
   else if (canal === 'copier') _docCopier();
+  else if (canal === 'telecharger') _toastRapide((LANG === 'en' ? 'Downloaded: ' : 'Téléchargé : ') + _apEsc(_dernierDocGenere.name), 'ti-download');
 }
 
 function btnSpin(btn){ if(btn){btn._txt=btn.innerHTML; btn.innerHTML='<i class="ti ti-loader dl-spin"></i>';btn.disabled=true;} }
@@ -31142,6 +31118,13 @@ function libellePerimetreRapport() {
   return LANG === 'en' ? 'All zones — Africa' : 'Toutes zones — Afrique';
 }
 
+// Un seul nom de fichier pour tout ce qui se télécharge ou se partage
+// (27/12/2026) : SentiqS_<Document>_<Périmètre>_<AAAA-MM-JJ>.<ext>.
+const NOMS_DOCUMENTS = { actu: 'Actu', note: 'Note-de-risques', synthese: 'Bulletin', alertes: 'Alertes-pays', flux: 'Flux', agenda: 'Agenda', sources: 'Sources', equipe: 'Point-equipe', mensuel: 'Rapport-mensuel' };
+function nomFichierPartage(document_, ext, perimetre) {
+  const p = String(perimetre || suffixePerimetre().slice(1) || 'Afrique').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return 'SentiqS_' + (NOMS_DOCUMENTS[document_] || document_) + '_' + p + '_' + new Date().toISOString().slice(0, 10) + '.' + ext;
+}
 function suffixePerimetre() {
   if (fRapportCy !== 'all') return '_' + fRapportCy;
   if (fRapportZone !== 'all') return '_' + fRapportZone;
@@ -31963,6 +31946,105 @@ function syntheseRedigee(arts) {
     return { rub: g.rub, libelle: g.libelle, nb: items.length, ouverture, pays, aFaire };
   });
 }
+// ── BRIEFING (27/12/2026, YORO : rapports « plats et pauvres ») ──────────
+// Bulletin quotidien et Alertes pays : un seul modèle (js/briefing.js), trois
+// mises en page (PDF, Word, aperçu). Ici on ne fait que rassembler les données
+// déjà lues par la page ; aucun niveau n'est recalculé autrement.
+function briefingModule() { return chargerScriptLocal('js/briefing.js', 'SentiqBriefing'); }
+function _jourBriefing(ts) {
+  try { return new Date(ts).toLocaleDateString(localeRapport(), { day: '2-digit', month: 'short', timeZone: 'UTC' }); } catch (_) { return ''; }
+}
+// Niveaux qui ont changé depuis 7 jours, lus dans l'archive quotidienne.
+function _mouvementsBriefing(niveaux) {
+  const serie = (typeof HISTORIQUE_SERIE !== 'undefined' && HISTORIQUE_SERIE && HISTORIQUE_SERIE.pays) || null;
+  if (!serie) return null;
+  const limite = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const hausse = [], baisse = [];
+  let lus = 0;
+  niveaux.forEach(p => {
+    const avant = (serie[p.cy] || []).filter(x => x[0] <= limite).pop();
+    if (!avant || !NIV[avant[1]]) return;
+    lus++;
+    if (avant[1] === p.niveau) return;
+    (NIV[p.niveau].f > NIV[avant[1]].f ? hausse : baisse).push({ cy: p.cy, nom: p.nom, de: avant[1], a: p.niveau });
+  });
+  return lus ? { jours: 7, hausse, baisse } : null;
+}
+async function donneesBriefing(type) {
+  const en = LANG === 'en';
+  await chargerHistorique();
+  const lisibles = getExportData().filter(a => actuLisible(a) && a.level !== 'ok' && (typeof concerneAfrique !== 'function' || concerneAfrique(a)));
+  const agendaBrut = getExportAgenda().filter(e => e && e.title && _agendaTs(e) >= Date.now() - 86400000);
+  await preTraduireRapport([...lisibles.flatMap(a => [a.title, a.analysis]), ...agendaBrut.map(e => e.title),
+    // Ce qui fonde les niveaux (Alertes pays) : facteurs et incidents vérifiés.
+    ...(type === 'alertes' ? [...Object.values(FACTEURS_SPECIAUX).flatMap(l => l.map(x => x.label)), ...ALERTE_EVENTS.map(e => e.title)] : [])]);
+  const cys = fRapportCy !== 'all' ? [fRapportCy]
+    : Object.keys(PAYS_INFO).filter(cy => !fRapportZone || fRapportZone === 'all' || CY_TO_ZONE[cy] === fRapportZone);
+  // « 29/06/2026 07h00 » → « 29/06/2026 » ; « Décembre 2026 » reste entier.
+  const jour = d => { const s = String(d || ''); const m = s.match(/^\d{2}\/\d{2}\/\d{4}/); return m ? m[0] : s; };
+  const niveaux = cys.map(cy => {
+    const sc = calcAlertScore(cy);
+    const p = { cy, nom: paysR(cy).name || cy, niveau: sc.key, score: sc.total100 };
+    if (type === 'alertes') {
+      const verifies = (sc.events || []).filter(e => ALERTE_EVENTS.indexOf(e) >= 0)
+        .sort((a, b) => (dateEvenementMs(b.date).ms || 0) - (dateEvenementMs(a.date).ms || 0));
+      p.facteurs = (sc.specials || []).map(x => String(L(x.label) || '').trim());
+      p.nbVerifies = verifies.length;
+      p.exemples = verifies.slice(0, 2).map(e => ({ titre: String(L(e.title) || '').trim(), date: jour(e.date) }));
+      p.dernierVerifie = verifies.length ? jour(verifies[0].date) : '';
+    }
+    return p;
+  }).filter(p => NIV[p.niveau]);
+  const nomRegion = cy => { const r = cy && REGIONS_TABLEAU.find(x => x.pays.indexOf(cy) >= 0); return r ? (en ? r.en : r.fr) : ''; };
+  const sources = sourcesVisibles();
+  const faits = lisibles.map(a => {
+    const cy = (a.cy && PAYS_INFO[a.cy]) ? a.cy : '';
+    const famille = _familleSynthese(a);
+    const an = analyseSureteActu(a);
+    // À la une : d'abord les incidents qui comptent dans un niveau, puis les
+    // faits rapportés par plusieurs médias.
+    let incident = 0;
+    try { const tr = a.tr && a.tr.fr; incident = typeof SentiqReperes !== 'undefined' && SentiqReperes.compteDansNiveau({ titre: a.title, titreFr: tr && tr.t, cat: a.cat }) ? 1 : 0; } catch (_) {}
+    const poids = incident * 3 + (rubriqueRapport(a) === 'securite' ? 1 : 0) + Math.min(2, Math.max(0, (a.crosses ? a.crosses.length : 1) - 1));
+    return {
+      poids,
+      id: a.id, cy, pays: cy ? (paysR(cy).name || cy) : paysGroupeInternational().name, region: nomRegion(cy), ville: cy ? _lieuLu(a) : '',
+      niveau: a.level, famille, incident: !!incident, ts: a.pubDate || 0, date: a.pubDate ? _jourBriefing(a.pubDate) : '',
+      titre: String(L(a.title) || '').trim(), resume: String(resumeCourtActu(a, 220) || '').trim(),
+      implique: _implicationFamille(famille) || (an && an.implique) || '',
+      media: sources ? String((a.crosses && a.crosses[0]) || '') : '',
+    };
+  });
+  const agenda = agendaBrut.filter(e => actuLisible({ title: e.title })).map(e => {
+    const cy = resolveAgendaCy(e.cy) || (PAYS_INFO[e.cy] ? e.cy : null);
+    const ts = _agendaTs(e);
+    return {
+      ts, jour: _jourBriefing(ts), cy: cy || '', pays: cy ? (paysR(cy).name || cy) : String(L(e.cy || '') || ''),
+      titre: String(L(e.title) || '').trim(), urgent: e.status === 'urgent',
+    };
+  });
+  const maintenant = new Date();
+  return {
+    lang: LANG, type,
+    titre: RAPPORT_TITRES[type] || RAPPORT_TITRES.synthese,
+    perimetre: libellePerimetreRapport(),
+    periode: (en ? 'Items from the last ' : 'Faits des dernières ') + libelleFenetre(),
+    date: fmtDateLongueRapport(maintenant), heure: libelleFuseau(maintenant),
+    emetteur: emetteurRapport(type), mention: mentionDiffusionActuelle(),
+    faits, pays: niveaux, mouvements: _mouvementsBriefing(niveaux), agenda, maintenant: Date.now(),
+    consignes: type === 'alertes' ? Object.fromEntries(['rouge', 'marron', 'orange'].map(k => [k, Object.fromEntries(Object.entries(MESURES[k]).map(([x, l]) => [x, l.map(t => L(t))]))])) : null,
+    // Ce que nous ne savons pas (pays muets ou à source unique).
+    limites: (function () { const am = angleMortPerimetre(cys); return am.vide ? [] : texteAngleMort(am).concat(rl('am_note')); })(),
+  };
+}
+async function modeleBriefing(type) {
+  const B = await briefingModule();
+  return B.construire(await donneesBriefing(type));
+}
+async function apercuBriefing(type) {
+  const m = await modeleBriefing(type);
+  return window.SentiqBriefing.html(m, { barre: _apToolbar(type), logo: logoMarqueHtml(48) });
+}
 // ── Libelles fixes des rapports, dits dans la langue choisie ──────────────
 // Les generateurs ecrivent encore beaucoup de libelles en francais (titres de
 // section, intitules, phrases a trous). Plutot que de ternariser cent
@@ -32352,7 +32434,7 @@ async function p1Photos(S, P) {
 }
 function p1NomFichier(P, mois, ext) {
   const s = String(P.libelle || 'filtre').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-  return 'Presentation-1-' + mois + '-' + s + '.' + ext;
+  return 'SentiqS_Rapport-mensuel_' + s + '_' + mois + '.' + ext;
 }
 function p1Etat(t, erreur) {
   const el = document.getElementById('p1Etat');
@@ -32540,6 +32622,11 @@ function htmlImpressionP1(S, donnees) {
   const titrePage = (num, t) => '<span class="num-r">' + e(num) + '</span> ' + e(t);
   const pages = [];
   pages.push(page('', '<p class="emet">' + e(em.identite) + '</p><h1>' + e(R.TITRE_COUVERTURE.join(' ')) + '</h1>' + (P.libelle ? '<p class="lib">' + e(P.libelle) + '</p>' : '') + '<p class="date">' + e(R.dateLongue(donnees.jour)) + '<br>' + e(R.libellePeriode(donnees.jour, P.debut)) + '</p>', 'couv'));
+  const syn = R.syntheseRapport(P);
+  if (syn.chiffres[0].n) {
+    const barres = (titre, lignes) => { const max = Math.max(1, ...lignes.map((l) => l.nombre)); return '<h4>' + e(titre) + '</h4>' + lignes.map((l) => '<div class="sbar"><span>' + e(l.nom) + '</span><i style="width:' + Math.round(150 * l.nombre / max) + 'px"></i><b>' + l.nombre + '</b></div>').join(''); };
+    pages.push(page(titrePage('★', "- L'ESSENTIEL EN UNE PAGE"), '<div class="skpis">' + syn.chiffres.map((c) => '<div><strong>' + c.n + '</strong>' + e(c.nom) + '</div>').join('') + '</div><div class="scols"><div>' + barres('Par rubrique', syn.rubriques) + (syn.lieux.length ? barres(syn.titreLieux, syn.lieux) : '') + '</div><div><h4>À retenir</h4>' + syn.retenir.map((r) => '<p class="sret' + (r.grave ? ' grave' : '') + '"><small>' + e([r.date, r.lieu].filter(Boolean).join(' · ')) + '</small><br><b>' + e(r.titre) + '</b></p>').join('') + '</div></div>'));
+  }
   const cadres = R.cadresSommaire(P);
   // 19/12/2026 (YORO : fond blanc, pages réduites au plus juste) : plus de
   // pages intercalaires grises ni de page MERCI ; la note de rédaction et les
@@ -32569,6 +32656,7 @@ function htmlImpressionP1(S, donnees) {
     + 'footer{position:absolute;left:.55in;right:.55in;bottom:.22in;display:flex;justify-content:center;font-size:var(--fs-sm);border-top:1px solid #0F4F2A;padding-top:4px}footer .num{position:absolute;right:0}'
     + '.couv .corps{padding-top:1.1in}.couv h1{font-size:44px;color:#1F6B5E;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid #1F6B5E}.couv .emet{font-size:var(--fs-xl);font-weight:700;color:#6B7280;margin:0 0 6px}.couv .lib{font-size:var(--fs-xl);font-weight:700;margin:0 0 6px}.couv .date{font-size:var(--fs-lg);color:#6B7280}'
     + '.note{font-style:italic;color:#6B7280;font-size:var(--fs-sm);margin:10px 0 0}'
+    + '.skpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skpis div{background:#F3F7F6;border-left:5px solid #1F6B5E;padding:8px 12px}.skpis strong{display:block;font-size:30pt;color:#1F6B5E}.scols{display:grid;grid-template-columns:2fr 3fr;gap:24px}.scols h4{color:#1F6B5E;margin:12px 0 4px}.sbar{display:flex;align-items:center;gap:6px;margin:3px 0}.sbar span{width:110px}.sbar i{height:11px;background:#1F6B5E;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sret{border-left:5px solid #D97706;padding-left:8px;margin:7px 0}.sret.grave{border-color:#B91C1C}'
     + '.cadres{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cadre{border:1px solid #1F2937;padding:8px 14px;height:4.5in;overflow:hidden}.cadre h4{color:#0F4F2A;text-align:center;margin:4px 0 8px}.cadre ul{list-style:none;padding:0;margin:0;font-size:var(--fs-sm)}.cadre li.t{color:#0F4F2A;font-weight:700;margin-top:6px}.cadre li.p::before{content:"❑ "}'
     + '.fiche{font-size:var(--fs-md);line-height:1.35;overflow:hidden}.fiche h3{color:#0F4F2A;margin:0 0 6px;font-size:var(--fs-lg)}.fiche h2.fait{color:#0F4F2A;font-size:var(--fs-xl);margin:0 0 8px}.fiche p{margin:0 0 6px}.leg{color:#6B7280}.src{font-size:var(--fs-base)}'
     + 'figure{float:right;width:3.6in;margin:0 0 8px 16px}figure img{width:100%;max-height:3.4in;object-fit:contain}figcaption{text-align:right;font-size:var(--fs-micro);color:#6B7280}hr{border:0;border-top:1px solid #D1D5DB;margin:10px 0;clear:both}a{color:#0F4F2A}'
@@ -32918,10 +33006,23 @@ async function notePdfOctets(NR, note, logo) {
   b.heading(titres.resume);
   b.box('SYNTHÈSE DE LA PÉRIODE', note.resume);
   if (note.risques.length) {
+    b.ensure(170);
     b.heading(titres.risques);
-    note.risques.forEach((r) => {
+    // Matrice impact × probabilité, les risques désignés par leur numéro.
+    NR.matrice(note).forEach((l) => {
+      b.page.drawText('Impact ' + l.impact.toLowerCase(), { x: M, y: b.y - 15, size: 8, font: fontBold, color: INK });
+      l.cases.forEach((k, i) => {
+        const x = M + 74 + i * 96, t = k.numeros.join(' - ');
+        b.page.drawRectangle({ x, y: b.y - 25, width: 93, height: 27, color: hex(k.fond) });
+        if (t) b.page.drawText(t, { x: x + (93 - fontBold.widthOfTextAtSize(t, 10)) / 2, y: b.y - 15, size: 10, font: fontBold, color: INK });
+      });
+      b.y -= 30;
+    });
+    ['faible', 'moyenne', 'élevée'].forEach((p, i) => b.page.drawText(_pdfSafe('Probabilité ' + p), { x: M + 74 + i * 96 + 12, y: b.y - 6, size: 7.5, font: fontReg, color: MUTED }));
+    b.y -= 24;
+    note.risques.forEach((r, iRisque) => {
       const larg = W - 2 * M - 14, size = 9.5;
-      const scen = b.wrap(r.scenario, 10.5, fontBold, larg);
+      const scen = b.wrap((iRisque + 1) + '. ' + r.scenario, 10.5, fontBold, larg);
       const effets = lignesMixtes([{ t: 'Effets possibles : ', font: fontBold, color: INK }, { t: r.effets, font: fontReg, color: INK }], size, larg);
       const leg = b.wrap(NR.legendeRisque(r), 8, fontItal, larg);
       // Probabilité et impact en toutes lettres, la valeur à sa couleur
@@ -33020,8 +33121,7 @@ async function genererNoteRisques(format, btn) {
       dlFile(await D.Packer.toBlob(NR.word(D, note, logo ? { logo: { data: logoMarqueOctets(logo), ratio: logo.ratio } } : {})), NR.nomFichier(note, 'docx'), 'note_risques');
     } else if (format === 'texte') {
       const t = NR.texte(note, TEXTE_RAPPORT_MAX) + (note.signe ? '\n\n— ' + note.signe : '');
-      if (navigator.share) { try { await navigator.share({ title: note.titre, text: t }); } catch (e) { if (e && e.name === 'AbortError') return; throw e; } }
-      else { await navigator.clipboard.writeText(t); if (typeof _toastRapide === 'function') _toastRapide('Note copiée : collez-la dans WhatsApp, Telegram ou un courriel.', 'ti-copy'); }
+      menuPartageTexte(btn, 'Note de risques', t, 'note');
     } else {
       const octets = await notePdfOctets(NR, note, logo);
       dlFile(new Blob([octets], { type: 'application/pdf' }), NR.nomFichier(note, 'pdf'), 'note_risques');
@@ -33247,7 +33347,7 @@ async function exportExcel(type){
     ]);
     XLSX.utils.book_append_sheet(wb, wsMeta, 'Métadonnées');
 
-    const fname='SentiqS_Export_'+type+suffixePerimetre()+'_'+new Date().toISOString().slice(0,10)+'.xlsx';
+    const fname=nomFichierPartage(type,'xlsx');
     // XLSX.write (plutot que XLSX.writeFile, qui declenche le telechargement
     // directement sans exposer de Blob) : passe par dlFile comme les autres
     // formats pour beneficier du bouton de partage post-enregistrement.
@@ -33283,7 +33383,7 @@ async function exportCSV(type){
       })
     ];
     const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
-    dlFile(blob,'SentiqS_Flux'+suffixePerimetre()+'_'+new Date().toISOString().slice(0,10)+'.csv','flux');
+    dlFile(blob, nomFichierPartage('flux','csv'), 'flux');
   }catch(e){alert('Erreur CSV: '+e.message);}
   finally{setTimeout(()=>btnReset(btn),600);}
 }
@@ -34133,7 +34233,7 @@ function _apToolbar(type) {
     + '<button onclick="window.print()" style="display:flex;align-items:center;gap:5px;padding:7px 14px;background:#3A4452;border:1px solid #4B5563;border-radius:6px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">'+(LANG==='en'?'Print':'Imprimer')+'</button>'
     + '<button onclick="'+appel('exportWord')+'" style="padding:7px 14px;background:#8A5D1A;border:none;border-radius:6px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">Word</button>'
     + '<button onclick="'+appel('exportPDF')+'" style="padding:7px 14px;background:#8B1A1A;border:none;border-radius:6px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">PDF</button>'
-    + '<button onclick="'+appel('exportPPTX')+'" style="padding:7px 14px;background:#0F4F2A;border:none;border-radius:6px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">PowerPoint</button>'
+    + (type === 'synthese' || type === 'alertes' ? '' : '<button onclick="'+appel('exportPPTX')+'" style="padding:7px 14px;background:#0F4F2A;border:none;border-radius:6px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">PowerPoint</button>')
     + '</div>'
     + '<style>@media print{.sentinel-toolbar{display:none !important}}</style>';
 }
@@ -34287,11 +34387,7 @@ async function apercuRapport(type) {
     let html;
     if (type === 'flux') html = await _buildRapportFluxHTML(arts);
     else if (type === 'agenda') html = await _buildRapportAgendaHTML(getExportAgenda());
-    else if (type === 'alertes') {
-      const cysA = fRapportCy !== 'all' ? [fRapportCy] : Object.keys(PAYS_INFO).filter(cy => !fRapportZone || fRapportZone==='all' || CY_TO_ZONE[cy]===fRapportZone);
-      const scoresA = cysA.map(cy => { const sc = calcAlertScore(cy); return {cy, pays:paysR(cy), niv:sc.niv, total100:sc.total100, baseScore:sc.baseScore, specialScore:sc.specialScore, confiance:sc.confiance}; }).sort((a,b)=>b.total100-a.total100);
-      html = await _buildRapportAlertesHTML(scoresA);
-    }
+    else if (type === 'alertes') html = await apercuBriefing('alertes');
     else if (type === 'rapport_complet') html = await _buildRapportCompletHTML(arts, getExportAgenda());
     else { alert('Aperçu non disponible pour ce type de rapport.'); return; }
 
@@ -34409,17 +34505,7 @@ function _buildRapportSyntheseHTMLBrut(arts) {
 async function apercuSynthese() {
   const btn = event?.target; btnSpin(btn);
   try {
-    const arts = getExportData();
-    const textesATraduire = arts.flatMap(a => [a.title, a.analysis]);
-    const socialArts = arts.filter(a => a._isSocial);
-    let postsPrev = [];
-    if (socialArts.length) {
-      postsPrev = getPostsPrioritaires(socialArts, 6);
-      textesATraduire.push(...postsPrev.map(p => p.resume));
-    }
-    await preTraduireRapport(textesATraduire);
-
-    const html = _buildRapportSyntheseHTML(arts);
+    const html = await apercuBriefing('synthese');
     const w = window.open('', '_blank');
     if (!w) { alert("Fenêtre bloquée par le navigateur — autorisez les popups pour SentiqS puis réessayez."); return; }
     w.document.open();

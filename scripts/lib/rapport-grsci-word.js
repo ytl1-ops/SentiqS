@@ -188,6 +188,26 @@ function construireWord(D, donnees) {
   corps.push(par(ligneCouv, { spacing: { before: 80 } }));
   if (P.libelle) corps.push(par(run(P.libelle, { bold: true, size: 22, color: g.VERT }), { spacing: { before: 40 } }));
 
+  // — L'essentiel en une page (27/12/2026), mêmes chiffres que le PowerPoint.
+  const syn = g.syntheseRapport(P);
+  if (syn.chiffres[0].n) {
+    corps.push(...entete('\u2605', "- L'ESSENTIEL EN UNE PAGE"));
+    const quart = Math.floor(UTILE / 4);
+    corps.push(new Table({ width: { size: quart * 4, type: WidthType.DXA }, columnWidths: [quart, quart, quart, quart], rows: [new TableRow({ children: syn.chiffres.map((c) => new TableCell({
+      borders: SANS_BORDURE, width: { size: quart, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: 'F3F7F6', color: 'auto' }, margins: { top: 80, bottom: 80, left: 120 },
+      children: [par(run(String(c.n), { font: g.POLICE_TITRE, size: 56, bold: true, color: g.VERT })), par(run(c.nom, { size: 20 }))],
+    })) })] }));
+    const barres = (titre, lignes) => {
+      const max = Math.max(1, ...lignes.map((l) => l.nombre));
+      corps.push(par(run(titre, { font: g.POLICE_TITRE, size: 28, color: g.VERT }), { spacing: { before: 160, after: 40 }, keepNext: true }));
+      lignes.forEach((l) => corps.push(par([run(l.nom + '\t', { size: 20 }), run('\u2588'.repeat(Math.round(24 * l.nombre / max)) + ' ', { size: 16, color: g.VERT }), run(String(l.nombre), { size: 20, bold: true })], { tabStops: [{ type: 'left', position: 2600 }] })));
+    };
+    barres('Par rubrique', syn.rubriques);
+    if (syn.lieux.length) barres(syn.titreLieux, syn.lieux);
+    corps.push(par(run('\u00C0 retenir', { font: g.POLICE_TITRE, size: 28, color: g.VERT }), { spacing: { before: 160 }, keepNext: true }));
+    syn.retenir.forEach((r) => corps.push(par([run([r.date, r.lieu].filter(Boolean).join(' \u00B7 ') + '  ', { size: 18, color: g.LEGERE }), run(r.titre, { size: 22, bold: true })], { spacing: { before: 60 }, border: { left: { style: BorderStyle.SINGLE, size: 24, color: r.grave ? 'B91C1C' : 'D97706', space: 8 } } })));
+  }
+
   // — Table des matières : deux cadres, comme le modèle.
   corps.push(...entete('0', '- TABLE DES MATIÈRES'));
   {

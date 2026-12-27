@@ -52,12 +52,12 @@ test('l image est signee en tete par l emetteur, avec le logo de l organisation'
 // 12/12/2026 : proposé à tout forfait payant, même avec une seule identité ;
 // plus au plan gratuit, qui ne signe rien (le choix était ignoré sans le dire).
 test('« Signer en tant que » est propose au forfait Professionnel et plus, des une identite', () => {
-  const corps = corpsDe('function toggleShareMenu(ev, id)', 'function _nomIdentiteBouton');
+  // Depuis le 27/12/2026, tous les menus de partage signent par la même fonction.
+  const corps = corpsDe('function signaturePartage(menu, defaut)', 'function ouvrirMenuPartage');
   assert.doesNotMatch(corps, /dispo\.length >= 2/);
   assert.match(corps, /identite1 \|\| nomMarqueActuelle\(\)/);
-  const i = corps.indexOf("let identiteRow = '';");
-  assert.ok(i > 0);
-  assert.match(corps.slice(i, i + 400), /if \(offrePro\(\)\)/);
+  assert.match(corps, /if \(!offrePro\(\)\) return '';/);
+  assert.match(corpsDe('function toggleShareMenu(ev, id)', 'function _nomIdentiteBouton'), /signaturePartage\(m\)/);
 });
 
 test('une identite seule se lit en entier sur son bouton', () => {

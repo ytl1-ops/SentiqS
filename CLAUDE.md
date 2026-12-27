@@ -52,6 +52,21 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 - **Tests avant publication** : `gh-pages-deploy.yml` lance `npm test` à
   chaque push ; un test rouge bloque la mise en ligne du code.
 
+### Rapports illustrés et partage unique (27/12/2026, `scripts/test/briefing.test.js`)
+
+- Chaque rapport a son rôle (YORO, 27/12 : « les 2 sont similaires ») :
+  Bulletin = ce qui s'est passé et ce qui arrive (ni niveaux ni consignes) ;
+  Alertes pays = où est le risque, pourquoi, quoi faire (carte, classement,
+  fiches rouge et marron, consignes ; pas l'actu du jour) ; Note de risques =
+  un pays en détail ; Présentation 1 (mensuel) = synthèse d'une page puis
+  détail. Modèle des deux premiers : `web/js/briefing.js` (PDF, Word, aperçu).
+- Hors-sujet écarté (`pertinent`, `rendezVous`, doublons) : sport, culture,
+  déclarations sans incident. Aucune ligne de confiance dans les documents.
+- Fond blanc (demande du 19/12).
+- Tout partage passe par `ouvrirMenuPartage` / `canauxPartage` : mêmes
+  destinations, même ordre. Ne pas recréer un menu à part.
+- Noms de fichier : `nomFichierPartage` → `SentiqS_<Document>_<Périmètre>_<date>`.
+
 ---
 
 ## Ce qui est réellement servi
