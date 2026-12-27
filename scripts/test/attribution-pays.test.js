@@ -299,3 +299,13 @@ test('le lieu du fait prime sur le pays du média', () => {
   assert.strictEqual(ou('Accords avec Kiev : une députée met en garde', '', 'SN').cy, 'SN');
   assert.strictEqual(ou('Souveraineté : le départ de l’armée française regretté', '', 'SN').cy, 'SN');
 });
+
+// 27/12/2026 (YORO) : « précise le pays même si c'est en international ».
+test('hors d’Afrique, le pays se nomme même sur un gentilé, une ville ou un dirigeant', () => {
+  const nom = (t) => (noyau.paysHorsAfrique(t) || noyau.paysHorsAfrique(t, true) || {}).fr;
+  assert.strictEqual(nom('Trump annonce de nouveaux droits de douane'), 'États-Unis');
+  assert.strictEqual(nom('Un Chinois arrêté avec de faux billets'), 'Chine');
+  assert.strictEqual(nom('Inondations au Luxembourg'), 'Luxembourg');
+  assert.strictEqual(nom('Moscovo confirma o ataque'), 'Russie');
+  assert.strictEqual(noyau.regionHorsAfrique('Canicule en Europe').fr, 'Europe');
+});
