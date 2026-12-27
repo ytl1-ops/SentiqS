@@ -1938,15 +1938,15 @@ function impactSurete(article) {
 // Sont écartés les homonymes africains ou mots courants : Nice, Tours, Bali
 // (Cameroun), Victoria, Santiago (Cap-Vert), Tripoli, Grenade, Orange.
 const PAYS_MONDE = [
-  'FR|France|France|france,paris,marseille,lyon,toulouse,bordeaux,lille,strasbourg,nantes,mayotte,martinique,guadeloupe,nouvelle-caledonie|francais,macron',
+  'FR|France|France|france,paris,marseille,lyon,toulouse,bordeaux,lille,strasbourg,nantes,mayotte,martinique,guadeloupe,nouvelle-caledonie|francais,macron,psg',
   'BE|Belgique|Belgium|belgique,belgium,bruxelles,brussels,anvers,charleroi,bruxelas|belge,belgian',
   'CH|Suisse|Switzerland|suisse,switzerland,geneve,geneva,zurich,lausanne,davos,suiza,suica|helvetique,swiss',
-  'DE|Allemagne|Germany|allemagne,germany,alemanha,berlin,munich,francfort,hambourg,alemania,berlim|allemand,german,alemao,aleman,merz',
-  'GB|Royaume-Uni|United Kingdom|royaume-uni,united kingdom,angleterre,england,ecosse,scotland,pays de galles,londres,london,manchester,birmingham,liverpool,wales,reino unido,inglaterra,gra-bretanha,gran bretana,escocia|britannique,british,ecossais,anglais,english,welsh,scottish,starmer',
+  'DE|Allemagne|Germany|allemagne,germany,alemanha,berlin,munich,francfort,hambourg,alemania,berlim|allemand,german,alemao,aleman,merz,bayern',
+  'GB|Royaume-Uni|United Kingdom|royaume-uni,united kingdom,angleterre,england,ecosse,scotland,pays de galles,londres,london,manchester,birmingham,liverpool,wales,reino unido,inglaterra,gra-bretanha,gran bretana,escocia|britannique,british,ecossais,anglais,english,welsh,scottish,starmer,epl,premier league,arsenal,chelsea,man united,man city,tottenham,everton,fulham,brighton,aston villa,sunderland,bournemouth,leeds,west ham,king charles,roi charles',
   'IE|Irlande|Ireland|irlande,ireland,dublin|irlandais,irish',
-  'ES|Espagne|Spain|espagne,spain,madrid,barcelone,barcelona,iles canaries,canaries,espanha,espana,madri|espagnol,spanish,espanhol,espanhola,espanol',
+  'ES|Espagne|Spain|espagne,spain,madrid,barcelone,barcelona,iles canaries,canaries,espanha,espana,madri|espagnol,spanish,espanhol,espanhola,espanol,laliga,la liga,levante,barca,atletico madrid',
   'PT|Portugal|Portugal|portugal,lisbonne,lisbon,lisboa|portugais,portuguese',
-  'IT|Italie|Italy|italie,italy,rome,milan,naples,turin,sicile,lampedusa,venise,roma|italien,italian',
+  'IT|Italie|Italy|italie,italy,rome,milan,naples,turin,sicile,lampedusa,venise,roma|italien,italian,juventus,inter milan',
   'NL|Pays-Bas|Netherlands|pays-bas,netherlands,hollande,amsterdam,la haye,the hague,rotterdam,holanda,paises bajos,paises baixos|neerlandais,dutch',
   'AT|Autriche|Austria|autriche,austria,vienne,vienna|autrichien,austrian',
   'SE|Suède|Sweden|suede,sweden,stockholm,suecia|suedois,swedish',
@@ -1971,7 +1971,7 @@ const PAYS_MONDE = [
   'CY|Chypre|Cyprus|chypre,cyprus|chypriote',
   'MT|Malte|Malta|malte,malta|maltais',
   'VA|Vatican|Vatican|vatican,saint-siege|',
-  'US|États-Unis|United States|etats-unis,united states,usa,washington,new york,los angeles,chicago,miami,houston,atlanta,californie,california,texas,milwaukee,maison blanche,white house,pentagone,pentagon,estados unidos,casa blanca,casa branca,nova iorque|americain,american,norte-americano,norte americano,estadounidense,trump,biden',
+  'US|États-Unis|United States|etats-unis,united states,usa,washington,new york,los angeles,chicago,miami,houston,atlanta,californie,california,texas,milwaukee,maison blanche,white house,pentagone,pentagon,estados unidos,casa blanca,casa branca,nova iorque|americain,american,norte-americano,norte americano,estadounidense,trump,biden,sixers,lakers',
   'CA|Canada|Canada|canada,ottawa,toronto,montreal,quebec,vancouver|canadien,canadian,quebecois',
   'MX|Mexique|Mexico|mexique,mexico|mexicain,mexican',
   'BR|Brésil|Brazil|bresil,brazil,brasil,brasilia,sao paulo,rio de janeiro|bresilien,brazilian,brasileiro,brasileno,lula',
@@ -1987,7 +1987,7 @@ const PAYS_MONDE = [
   'CU|Cuba|Cuba|cuba,la havane,guantanamo|cubain,cuban',
   'HT|Haïti|Haiti|haiti,port-au-prince|haitien,haitian',
   'DO|République dominicaine|Dominican Republic|republique dominicaine,dominican republic,republica dominicana|',
-  'JM|Jamaïque|Jamaica|jamaique,jamaica,kingston|jamaicain',
+  'JM|Jamaïque|Jamaica|jamaique,jamaica,kingston|jamaicain,jamaican',
   'PA|Panama|Panama|panama|panameen',
   'CR|Costa Rica|Costa Rica|costa rica|costaricain',
   'GT|Guatemala|Guatemala|guatemala|guatemalteque',
@@ -2089,7 +2089,7 @@ function formesGentile(g) {
   return f;
 }
 // Expressions qui contiennent un de ces mots sans désigner un lieu du fait.
-const FAUX_LIEUX_RE = /\b(ocean indien|indian ocean|paris sportifs?|paris en ligne|en francais|en anglais|en chinois|langue (francaise|anglaise|chinoise)|salade russe|grippe espagnole|gris bordeaux|lille piedjou|accords? de (paris|geneve)|club de paris)\b/g;
+const FAUX_LIEUX_RE = /\b(ocean indien|indian ocean|paris sportifs?|paris en ligne|en francais|en anglais|en chinois|langue (francaise|anglaise|chinoise)|salade russe|grippe espagnole|gris bordeaux|(ghana|nigeria|kenya|kenyan|uganda|zambia|tanzania|egyptian|ethiopian|malta guinness|rock) premier league|lille piedjou|accords? de (paris|geneve)|club de paris)\b/g;
 const _plierLieu = (s) => normaliserAccents(String(s || '')).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 let _indexMonde = null;
 function indexMonde() {

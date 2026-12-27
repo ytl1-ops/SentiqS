@@ -10770,6 +10770,9 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
       && /lab[eé]|tountouroun|y[ea]mb[eé]ring|pr[eé]fecture de mali/.test(t)) delete scores.ML;
   const classe = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   if (classe.length === 0) {
+    // Le nom complet de la RDC, seulement quand aucun autre pays n'est reconnu
+    // (27/12/2026) : une actu d'Ebola de France 24 restait « International ».
+    if (/r[ée]publique d[ée]mocratique du congo/.test(t)) return { cy: 'CD', confiant: true };
     // Aucun pays africain detecte dans le texte. Deux sous-cas :
     // - Si le sujet est manifestement HORS PERIMETRE (sport international,
     //   pays hors Afrique) : classer 'INT' plutot que de rattacher a tort
