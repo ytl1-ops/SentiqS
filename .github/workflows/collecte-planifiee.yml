@@ -347,6 +347,8 @@ jobs:
           fi
           git config user.name  "collecte-planifiee[bot]"
           git config user.email "collecte-planifiee@users.noreply.github.com"
+          # Incidents recoupés des 54 pays, tirés du cumul (27/12/2026).
+          node scripts/incidents-verifies.js || echo "::warning::Incidents vérifiés non écrits"
           git add web/historique
           # Faits, agenda et validations de l'agent, en fichiers statiques.
           [ -d web/agent ] && git add web/agent

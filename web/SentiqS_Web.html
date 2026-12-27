@@ -62,6 +62,7 @@
 <script src="js/origine-officielle.js"></script>
 <script src="js/hors-ligne.js"></script>
 <script src="js/noyau.js"></script>
+<script src="js/incidents-auto.js"></script>
 <script src="js/reperes-surete.js"></script>
 <script src="js/mes-sites.js"></script>
 <script src="js/securite-pays.js"></script>
@@ -19490,6 +19491,25 @@ function chargerAvisOfficiels() {
     .catch(function () { return false; });
   return avisOfficielsDemande;
 }
+// ── INCIDENTS VÉRIFIÉS AUTOMATIQUEMENT (27/12/2026) ────────────────────────
+// Le dossier ALERTE_EVENTS est saisi à la main et s'arrêtait à juin 2026.
+// La collecte tire désormais de ses propres relevés les incidents recoupés
+// (scripts/incidents-verifies.js) ; ils rejoignent le dossier ici, et donc
+// les fiches, la chronologie, les bulletins et le niveau.
+let incidentsAutoDemande = null;
+function chargerIncidentsAuto() {
+  if (incidentsAutoDemande) return incidentsAutoDemande;
+  incidentsAutoDemande = fetch('historique/incidents-verifies.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!fusionnerIncidentsAuto(ALERTE_EVENTS, j)) return false;
+      if (typeof recalcAlertes === 'function') recalcAlertes({ silencieux: true });
+      if (typeof renderDashboard === 'function' && typeof moduleAffiche === 'function' && moduleAffiche('dashboard')) renderDashboard();
+      return true;
+    })
+    .catch(function () { return false; });
+  return incidentsAutoDemande;
+}
 function avisOfficielPays(cy) {
   return (AVIS_OFFICIELS && AVIS_OFFICIELS.pays && AVIS_OFFICIELS.pays[cy]) || null;
 }
@@ -23208,6 +23228,7 @@ async function init() {
       await initDB();
       if (typeof chargerHistorique === 'function') chargerHistorique();
       if (typeof chargerAvisOfficiels === 'function') chargerAvisOfficiels();
+      if (typeof chargerIncidentsAuto === 'function') chargerIncidentsAuto();
       const saved=await dbAll();
       if(saved.length){
         const fresh=saved.filter(a=>estRecentReel(a));
@@ -24328,6 +24349,7 @@ function _appliquerInstantaneHorsLigne() {
   if (typeof rehydrateArticles === 'function') rehydrateArticles(ALL);
   if (typeof chargerHistorique === 'function') chargerHistorique();
   if (typeof chargerAvisOfficiels === 'function') chargerAvisOfficiels();
+  if (typeof chargerIncidentsAuto === 'function') chargerIncidentsAuto();
   renderFeed(); updStats(); updSynthese();
   if (typeof majFlashInfo === 'function') majFlashInfo();
   if (typeof recalcAlertes === 'function') recalcAlertes({ silencieux: true });
@@ -28735,7 +28757,10 @@ function calcAlertScoreBrut(cy, exclus) {
   // incidents figes portent aussi, de fait, le risque STRUCTUREL d'un pays,
   // que rien d'autre ne porte aujourd'hui. La fraicheur ne sert donc qu'a
   // servir de plancher et a dater la provenance, jamais a retrancher.
-  const baseScoreVerifie = eventsVerifies.reduce((s,e)=>s+(e.weight||0), 0);
+  // Deux parts : le dossier saisi à la main (poids plein) et les incidents
+  // recoupés automatiquement (poids dégressif et plafonné, incidents-auto.js).
+  const baseScoreVerifie = eventsVerifies.reduce((s,e)=>s+(e.auto ? 0 : (e.weight||0)), 0);
+  const scoreAuto        = poidsIncidentsAuto(eventsVerifies.filter(e=>e.auto), poidsVerifie, maintenant);
   const baseScoreLive    = eventsLive.reduce((s,e)=>s+(e.weight||0), 0);
   const specialScore     = specials.reduce((s,f)=>s+(f.bonus||0), 0);
 
@@ -28746,7 +28771,7 @@ function calcAlertScoreBrut(cy, exclus) {
   // (scripts/tableau-niveaux.js) a montre que cela rendait un pays verifie
   // MOINS reactif qu'un pays sur lequel personne n'avait rien ecrit. Voir le
   // commentaire de borneRougeVerifie dans web/js/noyau.js.
-  const totalSansLive = baseScoreVerifie + specialScore;
+  const totalSansLive = baseScoreVerifie + scoreAuto + specialScore;
   const dernierVerifieMs  = detailVerifies.reduce((mx,d)=>(d.ms && d.ms > mx) ? d.ms : mx, 0) || null;
   const fraicheurVerifiee = detailVerifies.reduce((mx,d)=>Math.max(mx, d.fraicheur), 0);
 
@@ -28781,7 +28806,9 @@ function calcAlertScoreBrut(cy, exclus) {
   // Seule borne restante : le ROUGE automatique exige que le socle verifie
   // place deja le pays au MARRON. Un saut du jaune au rouge sur la seule
   // collecte est refuse — c'est ce qu'une rafale mal dedoublonnee produirait.
-  const keyPlancher = getNivKey(totalSansLive);
+  // Le verrou du rouge ne lit que le dossier saisi : l'automatique n'ouvre
+  // pas le rouge à lui seul.
+  const keyPlancher = getNivKey(baseScoreVerifie + specialScore);
   const keyBrut     = getNivKey(total);
   const keyVerifie  = borneRougeVerifie(keyBrut, keyPlancher);
   // Seconde borne (07/09/2026) : le point qui fait franchir le rouge ne peut
@@ -28805,14 +28832,14 @@ function calcAlertScoreBrut(cy, exclus) {
     : (key !== keyVerifie)
       ? 'niveau borne au marron : le point qui ferait passer au rouge n\'est ni rapporte par deux sources capables d\'alerter (note 70 ou plus), ni un critique corrobore'
       : null;
-  return {cy, events, specials, baseScore: baseScoreVerifie + baseScoreLive, specialScore, total, total100, key, niv,
+  return {cy, events, specials, baseScore: baseScoreVerifie + scoreAuto + baseScoreLive, specialScore, total, total100, key, niv,
           motifPlafond, dernierVerifieMs, fraicheurVerifiee, confiance,
-          debug: {verifies: baseScoreVerifie, live: baseScoreLive, liveApplique: liveBonusLimite, specials: specialScore,
+          debug: {verifies: baseScoreVerifie + scoreAuto, live: baseScoreLive, liveApplique: liveBonusLimite, specials: specialScore,
                   historiqueRef: nbHisto, historiqueApplique: historiqueBonus,
                   plancher: totalSansLive, keyPlancher, keyBrut,
                   maxLiveParPays: (typeof MAX_LIVE_EVENTS_PAR_PAYS === 'number') ? MAX_LIVE_EVENTS_PAR_PAYS : 5,
                   fraicheurVerifiee, dernierVerifieMs,
-                  verifiesBruts: eventsVerifies.reduce((s,e)=>s+(e.weight||0), 0)}};
+                  verifiesBruts: eventsVerifies.reduce((s,e)=>s+(e.weight||0), 0), saisis: baseScoreVerifie, automatiques: scoreAuto}};
 }
 
 function mkDot(level) {
@@ -28939,7 +28966,7 @@ async function renderAlertCard(score) {
       : '';
     const liveTag = e.live
       ? '<span style="font-size:var(--fs-micro);font-weight:700;color:#7A5D00;background:#FEF9C3;border:1px solid #A3890044;padding:2px var(--sp-2);border-radius:var(--r-sm);margin-left:var(--sp-1);" title="Signal RSS non verifie manuellement">Signal RSS</span>'
-      : '<span style="font-size:var(--fs-micro);font-weight:700;color:#15803D;background:#DCFCE7;border:1px solid #15803D44;padding:2px var(--sp-2);border-radius:var(--r-sm);margin-left:var(--sp-1);">Vérifié</span>';
+      : '<span style="font-size:var(--fs-micro);font-weight:700;color:#15803D;background:#DCFCE7;border:1px solid #15803D44;padding:2px var(--sp-2);border-radius:var(--r-sm);margin-left:var(--sp-1);">' + (e.auto ? 'Recoupé' : 'Vérifié') + '</span>';
     // Un signal du jour est une actu du Flux : la ligne l'ouvre (13/11/2026).
     // Un incident verifie n'a pas d'actu derriere lui : sa ligne reste inerte.
     const ouvreActu = e.live && e.id && (ALL || []).some(x => x.id === e.id);
@@ -28971,7 +28998,8 @@ async function renderAlertCard(score) {
       const perime = jours > DECROISSANCE_PLEIN_J;
       lignes.push('<div style="font-size:var(--fs-micro);color:' + (perime ? n.col : 'var(--lg)') + ';">'
         + '<i class="ti ti-user-check" style="font-size:var(--fs-micro);margin-right:4px;"></i>'
-        + 'Dernier incident vérifié par un humain : <strong>' + quand + '</strong>'
+        + (score.events.some(e => e.auto && dateEvenementMs(e.date).ms === score.dernierVerifieMs)
+            ? 'Dernier incident vérifié (recoupé automatiquement) : <strong>' : 'Dernier incident vérifié par un humain : <strong>') + quand + '</strong>'
         + (perime && !score.socleEcarte ? ' — le niveau ne baisse pas pour autant : voir la confiance' : '')
         + '</div>');
     } else {
