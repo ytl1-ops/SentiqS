@@ -32,15 +32,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.premier-essai.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
       # Sitemap aux dates des bulletins du jour (le job de collecte les
       # commite sans le régénérer) : voir scripts/generer-seo.js.
       - name: Sitemap à jour
         run: node scripts/generer-seo.js
       # Signature du code servi (27/11/2026) : la page ouverte la compare à la
       # sienne et propose de recharger (scripts/ecrire-version.js).
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # Garde-fou (22/12/2026, allègement) : un changement de code ne part plus
@@ -69,7 +69,7 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: node scripts/flux-agenda.js web
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web
       # Les 20/11 et 21/11/2026, deux publications sur trois jours ont échoué en
@@ -79,13 +79,13 @@ jobs:
       # collecte suivante (3 à 5 h) pour republier.
       - id: premier-essai
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Attendre avant le second essai
         if: steps.premier-essai.outcome == 'failure'
         run: sleep 60
       - id: deployment
         if: steps.premier-essai.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # ── Firebase Hosting + règles Firestore (01/11/2026) ─────────────────────
   # Le même dossier web/ est aussi publié sur Firebase Hosting
@@ -104,8 +104,8 @@ jobs:
     env:
       FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # Garde-fou (22/12/2026, allègement) : un changement de code ne part plus

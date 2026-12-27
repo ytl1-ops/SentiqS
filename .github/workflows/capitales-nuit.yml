@@ -18,7 +18,7 @@ jobs:
   candidats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Cherche et telecharge
         run: |
           sudo apt-get install -y -qq imagemagick >/dev/null
