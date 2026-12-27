@@ -35,7 +35,7 @@ function norm(t) {
 // Un titre retenu dit un acte violent ou une atteinte à l'ordre public…
 const ACTE_RE = new RegExp([
   "\\b(tue[es]?|tuent|tuant|abattu[es]?|massacre\\w*|egorge\\w*)\\b", "\\bmorts?\\b.*\\b(attaque|combats?|frappes?|violences?|affrontements?|manifestations?|explosion)",
-  "\\b(attaque|attentat|assaut|raid|embuscade|fusillade|explosion|bombe)\\b", "\\battaques? (de|du|des|d'|contre|meurtriere|armee|terroriste|jihadiste)",
+  "\\b(attaque(e|s|es)?|attentat|assaut|raid|embuscade|fusillade|explosion|bombe)\\b", "\\battaques? (de|du|des|d'|contre|meurtriere|armee|terroriste|jihadiste)",
   "\\b(attaquent|attaques par)\\b", "\\benlev", "\\botages?\\b", "\\bkidnapp", "\\brapt\\b",
   "\\b(combats|affrontements|heurts|emeutes?|violences (armees|intercommunautaires|electorales|post-?electorales|politiques))\\b",
   "\\bfrappes? (de drones?|aeriennes?|de l'armee|militaires?)", "\\bdrones?\\b.*\\b(tue|frappe|attaque|mort)",
@@ -193,6 +193,126 @@ function signaler(faitsParPays, verifies, { maintenant = Date.now(), paysDe = mo
   return pays;
 }
 
+// Actualité des 30 jours d'un pays : la matière de la note A de la grille.
+const ACTUALITE_JOURS = 30;
+// Acte terroriste ou d'un groupe armé, lu sur le titre.
+const TERRO_RE = /\b(terror\w*|jihad\w*|djihad\w*|jnim|gsim|eigs|iswap|boko haram|shabaab|shebab\w*|chabab|aqmi|etat islamique|daech|adf|hommes armes|assaillants?|insurg\w*|groupes? armes?|gunmen|militants?|m23|rsf|fsr|paramilitaires?)\b/;
+const TERRO_JOURS = 14;
+const ZONES_JOURS = 60;
+const ZONES_MAX = 10;
+
+function grouper(faits) {
+  const grappes = [];
+  faits.sort((a, b) => a.publieMs - b.publieMs || String(a.titre).localeCompare(String(b.titre)))
+    .forEach((f) => {
+      const g = grappes.find((x) => x.some((y) => memeFait(y, f)));
+      if (g) g.push(f); else grappes.push([f]);
+    });
+  return grappes;
+}
+
+// Lieux connus d'un pays : ceux de la Présentation 1 (avec leur zone) et de
+// l'assistant. Deux graphies d'un même lieu comptent pour une.
+const ALIAS_LIEUX = {
+  darfur: 'Darfour', mogadishu: 'Mogadiscio', 'far north': 'Extrême-Nord', fada: "Fada N'Gourma", gourma: "Fada N'Gourma",
+  'fada ngourma': "Fada N'Gourma", lac: 'Lac Tchad', 'lac tchad': 'Lac Tchad', timbuktu: 'Tombouctou', juba: 'Djouba',
+};
+// Ville principale de la zone quand la liste de l'assistant la nomme seule.
+function lieuxConnus(cy) {
+  const { ZONES } = require('../../web/js/presentation-perimetre.js');
+  const { LIEUX } = require('../../web/js/assistant.js');
+  const titre = (l) => l.replace(/(^|[\s'-])([a-z])/g, (_, a, b) => a + b.toUpperCase());
+  const vus = new Map();
+  const ajouter = (l, zone) => {
+    const brut = l.replace(/^=/, '');
+    const cle = norm(brut).replace(/[^a-z0-9]+/g, ' ').trim();
+    if (cle.length < 3) return;
+    const nom = ALIAS_LIEUX[cle] || brut;
+    zone = String(zone || '').replace(/=/g, '').replace(/\s*\(.*\)\s*$/, '');
+    const deja = vus.get(cle);
+    if (!deja) vus.set(cle, { nom, zone: zone || '' });
+    else if (!deja.zone && zone) deja.zone = zone;
+  };
+  ((ZONES && ZONES[cy]) || []).forEach((z) => z.lieux.forEach((l) => ajouter(l, z.nom)));
+  (LIEUX[cy] || []).forEach((l) => ajouter(titre(l), ''));
+  return vus;
+}
+// Nom propre seulement (initiale majuscule) : « mango » n'est pas Mango. Le
+// plus long d'abord : « Nord-Kivu » ne compte pas aussi pour « Kivu ».
+function lieuxCites(texte, connus) {
+  let mots = String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, ' ');
+  const trouves = new Map();
+  [...connus].sort((a, b) => b[0].length - a[0].length).forEach(([cle, l]) => {
+    const re = new RegExp('(^| )(' + cle.replace(/ /g, '[ ]') + ')(?= |$)', 'gi');
+    mots = mots.replace(re, (tout, avant, m) => {
+      if (!/^[A-Z]/.test(m)) return tout;
+      trouves.set(l.nom, l);
+      return avant + '#';
+    });
+  });
+  return [...trouves.values()];
+}
+const ATTAQUE_RE = /\b(attaqu\w*|attentats?|assauts?|embuscade|raid|fusillade|explosion|bombe|frappes?|massacre\w*|egorge\w*|tue[es]?|tuent|enlev\w*|otages?|kidnapp\w*|combats)\b/;
+// Attaques par localité sur ZONES_JOURS : seulement les lieux écrits dans les
+// titres ou les chapôs. Une attaque sans lieu nommé ne situe rien.
+function situer(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteurPays() } = {}) {
+  const depuis = maintenant - ZONES_JOURS * 86400000;
+  const out = {};
+  for (const cy of pays) {
+    const connus = lieuxConnus(cy);
+    if (!connus.size) continue;
+    const zones = new Map();
+    for (const g of grouper((faitsParPays[cy] || []).filter((f) => f.publieMs >= depuis && f.publieMs <= maintenant + 3600000 && retenable(f, cy, paysDe)))) {
+      if (!g.some((f) => ATTAQUE_RE.test(norm(titreFrDe(f) || f.titre)))) continue;
+      let l = g.flatMap((f) => lieuxCites([f.titreFr, f.titre].join(' · '), connus));
+      if (!l.length) l = g.flatMap((f) => lieuxCites(f.resume, connus));
+      const terro = g.some((f) => TERRO_RE.test(norm(titreFrDe(f) || f.titre)));
+      const recoupe = verifie(g);
+      const dernier = g[g.length - 1].publieMs;
+      for (const [nom, lieu] of new Map(l.map((x) => [x.nom, x]))) {
+        const z = zones.get(nom) || { lieu: nom, zone: lieu.zone, attaques: 0, terroristes: 0, recoupees: 0, ms: 0 };
+        if (!z.zone) z.zone = lieu.zone;
+        z.attaques++; if (terro) z.terroristes++; if (recoupe) z.recoupees++; if (dernier > z.ms) z.ms = dernier;
+        zones.set(nom, z);
+      }
+    }
+    const tri = [...zones.values()].sort((a, b) => b.attaques - a.attaques || b.terroristes - a.terroristes || b.ms - a.ms || a.lieu.localeCompare(b.lieu));
+    if (tri.length) out[cy] = tri.slice(0, ZONES_MAX).map(({ ms, ...z }) => Object.assign(z, { dernier: jjmmaaaa(ms) }));
+  }
+  return out;
+}
+
+// Morts rapportés par un titre (0 si aucun).
+function bilan(t) {
+  const m = /(\d+)\s+(?:[a-z']+\s+){0,2}(?:morts?|tue[es]*|victimes)\b|\b(?:tue[es]*|tuent|massacre\w*)\s+(?:au moins\s+)?(\d+)/.exec(t);
+  return m ? Number(m[1] || m[2]) : (MORTS_RE.test(t) ? 1 : 0);
+}
+function mesurerActualite(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteurPays() } = {}) {
+  const depuis = maintenant - ACTUALITE_JOURS * 86400000;
+  const out = {};
+  for (const cy of pays) {
+    const grappes = grouper((faitsParPays[cy] || [])
+      .filter((f) => f.publieMs >= depuis && f.publieMs <= maintenant + 3600000 && retenable(f, cy, paysDe)));
+    const jours = {};
+    let confirmes = 0;
+    for (const g of grappes) {
+      const ok = verifie(g);
+      if (ok) confirmes++;
+      const morts = Math.max(...g.map((f) => bilan(norm(titreFrDe(f) || f.titre))));
+      const poids = (ok ? 1 : 0.3) * (morts >= 10 ? 3 : morts >= 1 ? 1.5 : 1);
+      const j = Math.max(0, Math.floor((maintenant - g[g.length - 1].publieMs) / 86400000));
+      jours[j] = (jours[j] || 0) + poids;
+    }
+    // Plafond par jour : un même événement mal replié ne gonfle pas la note.
+    const score = Object.entries(jours).reduce((s, [j, p]) => s + Math.min(p, 4) * Math.pow(0.5, j / 15), 0);
+    const terro = grappes.filter((g) => maintenant - g[g.length - 1].publieMs <= TERRO_JOURS * 86400000
+      && g.some((f) => TERRO_RE.test(norm(titreFrDe(f) || f.titre))));
+    out[cy] = { score: Math.round(score * 10) / 10, evenements: grappes.length, confirmes,
+      terroristes: terro.length, terroristesConfirmes: terro.filter(verifie).length };
+  }
+  return out;
+}
+
 function lireCumuls(racine) {
   const tout = {};
   for (const nom of fs.readdirSync(racine).filter((n) => /^faits-\d{4}-\d{2}\.json$/.test(n)).sort()) {
@@ -202,4 +322,4 @@ function lireCumuls(racine) {
   return tout;
 }
 
-module.exports = { construire, signaler, lireCumuls, retenable, memeFait };
+module.exports = { construire, signaler, mesurerActualite, situer, lireCumuls, retenable, memeFait };

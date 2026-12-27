@@ -233,11 +233,17 @@ const CRIME_VIOLENT_RE = /\b(braqu\w*|robbery|robbers|vol a main armee|armed rob
 // dans la Ruzizi : des milliers de déplacés » tombait dans « frontière »).
 const COMBAT_RE = /\b(combats?(?! (contre|pour|de |du |des |politique|judiciaire|juridique|syndical|quotidien))|affrontements?|clashes|fighting|heurts|evasion|jailbreak|vague de violences?|violences (armees|intercommunautaires|communautaires|post-?electorales)|frappes? (de l.armee|militaires?|aeriennes?)|l.armee (frappe|annonce des frappes)|(mob|gunmen|bandits|terrorists|militants|attackers|insurgents|herders|jihadists) (kill|attack|abduct|storm|burn)\w*)\b/;
 const SPORT_ANIMAL_RE = /\b(match|supporters?|taekwondo|football|championnat|coupe d|tournoi|sacre|elephants?|guepard|lion|buffles?|faune|karites?)\b/;
+// Des civils tués en nombre sont un fait de sûreté même quand le titre ne
+// nomme pas l'auteur (27/12/2026 : « au moins 30 civils tués à Madéni » ne
+// comptait pas). Un accident, une noyade ou une épidémie restent dehors.
+const TUERIE_RE = /\b(civils|villageois|habitants|paysans|fideles|eleveurs|commercants|refugies|civilians|villagers|worshippers)\b.{0,60}\b(tue(s|es)?|massacre(s|es)?|egorge(s|es)?|killed|massacred|slain)\b|\b(massacres?|tuerie) (de|d.|of) /;
+const PAS_TUERIE_RE = /\b(accident|collision|crash|naufrage|chavir\w*|noyad\w*|noye\w*|incendie|effondrement|eboulement|inondation|epidemie|cholera|foudre|flood|fire|capsiz\w*|outbreak)\b/;
 function compteDansNiveau(f) {
   const titre = sansFigure(sansAccents([f.titreFr, f.titre].filter(Boolean).join(' ')));
   if (!titre.trim()) return false;
   if (HORS_INCIDENT_RE.test(titre) || SPORT_ANIMAL_RE.test(titre)) return false;
   if (COMBAT_RE.test(titre)) return true;
+  if (TUERIE_RE.test(titre) && !PAS_TUERIE_RE.test(titre)) return true;
   // Les familles du 22/12/2026 (libération, opération des forces, violence
   // politique) ne changent que le texte de l'analyse : le niveau d'alerte se
   // lit sur les familles d'avant, pour qu'il ne bouge pas.

@@ -19773,6 +19773,8 @@ function chargerAvisOfficiels() {
 // les fiches, la chronologie, les bulletins et le niveau.
 let incidentsAutoDemande = null;
 let SIGNALEMENTS = {};
+let ACTUALITE = null;
+let ZONES_TOUCHEES = {};
 function chargerIncidentsAuto() {
   if (incidentsAutoDemande) return incidentsAutoDemande;
   incidentsAutoDemande = fetch('historique/incidents-verifies.json', { cache: 'no-cache' })
@@ -19780,6 +19782,8 @@ function chargerIncidentsAuto() {
     .then(function (j) {
       if (!fusionnerIncidentsAuto(ALERTE_EVENTS, j)) return false;
       SIGNALEMENTS = j.signalements || {};
+      ZONES_TOUCHEES = j.zones || {};
+      ACTUALITE = j.actualite ? { calcule: j.calcule, pays: j.actualite } : null;
       if (typeof recalcAlertes === 'function') recalcAlertes({ silencieux: true });
       if (typeof renderDashboard === 'function' && typeof moduleAffiche === 'function' && moduleAffiche('dashboard')) renderDashboard();
       return true;
@@ -29042,7 +29046,7 @@ const ASYMPTOTE_K = 12;
 // recalcule une fois. L'ecart est rendu (socleEcarte) et affiche.
 function calcAlertScore(cy) {
   const plein = calcAlertScoreBrut(cy, null);
-  if (plein.socleAvis) return plein;
+  if (plein.socleAvis) return appliquerGrille(plein);
   if (typeof socleContreditParAvis !== 'function' || typeof avisOfficielPays !== 'function') return plein;
   const avis = avisOfficielPays(cy);
   if (!avis) return plein;
@@ -29062,6 +29066,41 @@ function calcAlertScore(cy) {
       + ', l\'avis ' + t.source + ' revu il y a ' + t.ageJ + ' j indique « ' + (AVIS_LIBELLES[t.degre] || t.degre) + ' »',
   };
   return r;
+}
+
+// Grille actualité × évaluation internationale (27/12/2026, noyau). Quand les
+// deux mesures sont à jour, c'est elle qui donne le niveau ; les facteurs
+// saisis et les incidents anciens ne comptent plus.
+function appliquerGrille(r) {
+  if (typeof grilleNiveau !== 'function' || typeof ACTUALITE === 'undefined' || !ACTUALITE) return r;
+  const g = grilleNiveau(ACTUALITE.pays[r.cy], ACTUALITE.calcule, r.socleAvis, Date.now());
+  if (!g) return r;
+  r.grille = g;
+  r.key = g.key;
+  r.niv = NIV[g.key];
+  r.total = g.total;
+  r.total100 = Math.min(99.9, Math.round(1000 * (1 - Math.exp(-g.total / ASYMPTOTE_K))) / 10);
+  r.specialScore = 0;
+  r.specials = (g.terrorisme ? [{ label: g.motifTerrorisme }] : []).concat([{ label: g.motifActualite }, { label: g.motifInternational }]);
+  r.motifPlafond = null;
+  r.confiance = Object.assign({}, r.confiance, { cle: g.confiance, libelle: CONFIANCE_LIBELLES[g.confiance],
+    motif: g.motifActualite + ' ; ' + g.motifInternational });
+  return r;
+}
+
+// Attaques par localité (60 jours), lieux écrits dans les incidents seulement.
+function tableauZones(cy) {
+  const zones = (typeof ZONES_TOUCHEES !== 'undefined' && ZONES_TOUCHEES[cy]) || [];
+  if (!zones.length) return '';
+  const td = 'padding:2px 6px 2px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);text-align:left;';
+  const th = td + 'color:var(--lg);font-weight:700;';
+  return '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);overflow-x:auto;">'
+    + '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin-bottom:4px;">Attaques par localité (60 jours)</div>'
+    + '<table style="width:100%;border-collapse:collapse;color:var(--t);"><tr>'
+    + ['Localité', 'Attaques', 'Terroristes', 'Recoupées', 'Dernière'].map(h => '<th style="' + th + '">' + h + '</th>').join('') + '</tr>'
+    + zones.map(z => '<tr><td style="' + td + '"><strong>' + escHtml(z.lieu) + '</strong>' + (z.zone && z.zone !== z.lieu ? '<br><span style="color:var(--lg);">' + escHtml(z.zone) + '</span>' : '') + '</td>'
+      + [z.attaques, z.terroristes, z.recoupees, escHtml(z.dernier)].map(v => '<td style="' + td + '">' + v + '</td>').join('') + '</tr>').join('')
+    + '</table></div>';
 }
 
 function calcAlertScoreBrut(cy, exclus) {
@@ -29344,7 +29383,7 @@ async function renderAlertCard(score) {
         + (score.socleAvis ? 'Aucun incident vérifié depuis 90 jours.' : 'Aucun incident vérifié daté pour ce pays : le niveau repose sur le contexte structurel et les signaux du jour.')
         + '</div>');
     }
-    if (score.socleAvis) {
+    if (score.socleAvis && !score.grille) {
       lignes.push('<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">'
         + '<i class="ti ti-world" style="font-size:var(--fs-micro);margin-right:4px;"></i>'
         + 'Niveau fondé sur les avis officiels relevés le ' + new Date(score.socleAvis.releveMs).toLocaleDateString('fr-FR')
@@ -29374,10 +29413,12 @@ async function renderAlertCard(score) {
       + '</div>'
     : '';
 
+  const zonesHtml = tableauZones(score.cy);
+
   const spHtml = score.specials.map(f =>
     `<div style="display:flex;align-items:flex-start;gap:5px;padding:2px 0;">
       <i class="ti ti-alert-triangle" style="font-size:var(--fs-micro);color:${n.col};flex-shrink:0;margin-top:1px;"></i>
-      <span style="font-size:var(--fs-micro);color:${n.txt}">${f.label} <strong>(+${f.bonus})</strong></span>
+      <span style="font-size:var(--fs-micro);color:${n.txt}">${f.label}${f.bonus != null ? ' <strong>(+' + f.bonus + ')</strong>' : ''}</span>
     </div>`).join('');
 
   function mesureBlock(titre, icone, items, catKey) {
@@ -29444,7 +29485,7 @@ async function renderAlertCard(score) {
     <!-- SCORES DÉTAIL -->
     <div style="padding:6px 12px;display:flex;gap:14px;background:var(--sf);border-bottom:1px solid var(--bd);">
       <div class="al-chiffre" data-filtre="alinc:${score.cy}" role="button" tabindex="0" title="${LANG==='en'?'See this country\'s incident timeline':'Voir la chronologie des incidents de ce pays'}" style="font-size:var(--fs-micro);color:var(--lg);">Incidents : <strong style="color:var(--t);">${score.baseScore}</strong></div>
-      <div class="al-chiffre" data-filtre="pays:${score.cy}" role="button" tabindex="0" title="${LANG==='en'?'Open the country sheet':'Ouvrir la fiche du pays'}" style="font-size:var(--fs-micro);color:var(--lg);">Aggravants : <strong style="color:${n.col};">${score.specialScore}</strong></div>
+      ${score.grille ? `<div class="al-chiffre" data-filtre="pays:${score.cy}" role="button" tabindex="0" title="${LANG==='en'?'Open the country sheet':'Ouvrir la fiche du pays'}" style="font-size:var(--fs-micro);color:var(--lg);">Actu ${score.grille.a}/4 · Intl ${score.grille.i}/4</div>` : `<div class="al-chiffre" data-filtre="pays:${score.cy}" role="button" tabindex="0" title="${LANG==='en'?'Open the country sheet':'Ouvrir la fiche du pays'}" style="font-size:var(--fs-micro);color:var(--lg);">Aggravants : <strong style="color:${n.col};">${score.specialScore}</strong></div>`}
       <div class="al-chiffre" data-filtre="pays:${score.cy}" role="button" tabindex="0" title="${LANG==='en'?'Open the country sheet':'Ouvrir la fiche du pays'}" style="font-size:var(--fs-micro);color:var(--lg);">Total : <strong style="color:${n.col};">${score.total100}/100</strong></div>
       <div style="font-size:var(--fs-micro);color:var(--lg);">${marqueConfiance(score.confiance, true)}</div>
     </div>
@@ -29458,9 +29499,10 @@ async function renderAlertCard(score) {
         ${evHtml}
         ${score.events.length>5?`<div style="font-size:var(--fs-micro);color:${n.col};margin-top:4px;">+ ${score.events.length-5} incidents supplémentaires</div>`:''}
         ${score.specials.length>0?`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);">
-          <div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;">Facteurs aggravants</div>
+          <div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;">${score.grille ? 'Évaluation du niveau' : 'Facteurs aggravants'}</div>
           ${spHtml}
         </div>`:''}
+        ${zonesHtml}
         ${signalesHtml}
         ${provenanceHtml}
       </div>
@@ -29973,7 +30015,10 @@ async function ouvrirVuePays(cy) {
     .sort((a, b) => a._age - b._age);
   const incidents = _incTous.filter(e => e._age <= INCIDENTS_FICHE_RECENTS_J * _JOUR_MS);
   const incidentsAnciens = _incTous.filter(e => e._age > INCIDENTS_FICHE_RECENTS_J * _JOUR_MS);
-  const facteurs = (typeof FACTEURS_SPECIAUX !== 'undefined' ? FACTEURS_SPECIAUX[cy] : null) || [];
+  // Quand la grille donne le niveau, la fiche montre ce qui le fonde, pas les
+  // anciens facteurs saisis.
+  const facteurs = (score && score.grille) ? score.specials
+    : ((typeof FACTEURS_SPECIAUX !== 'undefined' ? FACTEURS_SPECIAUX[cy] : null) || []);
 
   // Agenda à venir du pays, lu dans la même liste que le module Agenda et
   // Louis (statuts suivis à la date) : la fiche montrait des entrées passées
@@ -30066,7 +30111,7 @@ async function ouvrirVuePays(cy) {
   const htmlFacteurs = facteurs.length ? facteurs.map(f => `
     <div style="display:flex;gap:6px;padding:3px 0;">
       <i class="ti ti-alert-triangle" style="font-size:var(--fs-xs);color:var(--a);flex-shrink:0;margin-top:2px;"></i>
-      <span style="font-size:var(--fs-micro);color:var(--t2);">${f.label} <strong>(+${f.bonus})</strong>${marqueRevue(f)}</span>
+      <span style="font-size:var(--fs-micro);color:var(--t2);">${f.label}${f.bonus != null ? ' <strong>(+' + f.bonus + ')</strong>' + marqueRevue(f) : ''}</span>
     </div>`).join('') : '';
 
   const htmlAgenda = evenementsAgenda.length ? evenementsAgenda.map((e,i) => {
@@ -30084,6 +30129,8 @@ async function ouvrirVuePays(cy) {
       <div style="font-size:var(--fs-micro);color:var(--t2);margin-top:2px;">${z.desc}</div>
     </div>`).join('') : '';
 
+  const htmlLocalites = tableauZones(cy);
+  const nbZones = zones.length + ((typeof ZONES_TOUCHEES !== 'undefined' && ZONES_TOUCHEES[cy]) || []).length;
   overlay.innerHTML = `
     <div style="background:var(--w);width:100%;height:100%;max-width:none;max-height:none;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4);">
       <div class="vp-entete" style="background:var(--w);color:var(--t);border-bottom:1px solid var(--bd);padding:16px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2;">
@@ -30111,7 +30158,7 @@ async function ouvrirVuePays(cy) {
           <a href="#" onclick="return allerSectionPays('vp-urgences-${cy}')">${LANG === 'en' ? 'Emergency' : 'Urgences'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
           ${incidents.length || incidentsAnciens.length || facteurs.length ? `<a href="#" onclick="return allerSectionPays('vp-incidents-${cy}')">${LANG === 'en' ? 'Incidents' : 'Incidents'}</a>` : ''}
-          ${zones.length ? `<a href="#" onclick="return allerSectionPays('vp-zones-${cy}')">${LANG === 'en' ? 'Risk areas' : 'Zones à risque'}</a>` : ''}
+          ${nbZones ? `<a href="#" onclick="return allerSectionPays('vp-zones-${cy}')">${LANG === 'en' ? 'Risk areas' : 'Zones à risque'}</a>` : ''}
           <a href="#" onclick="return allerSectionPays('vp-actus-${cy}')">${LANG === 'en' ? 'Latest news' : 'Dernières actus'}</a>
           ${evenementsAgenda.length ? `<a href="#" onclick="return allerSectionPays('vp-agenda-${cy}')">${LANG === 'en' ? 'Agenda' : 'Agenda'}</a>` : ''}
         </nav>
@@ -30123,7 +30170,7 @@ async function ouvrirVuePays(cy) {
         ${section(LANG === 'en' ? 'Emergency and contacts' : 'Urgences et contacts', 'ti-phone', '', htmlSecuritePays(cy, pays.name, LANG === 'en'), 'urgences')}
         ${section('Chronologie 30 jours', 'ti-timeline', '', `<div id="chrono30-${cy}" class="c30"><p class="c30-vide">Chargement de la chronologie…</p></div>`, 'chrono')}
         ${section('Incidents et alertes sûreté', 'ti-shield-exclamation', incidents.length, htmlIncidents + htmlFacteurs, 'incidents')}
-        ${section('Zones à risque cartographiées', 'ti-map-2', zones.length, htmlZones, 'zones')}
+        ${section('Zones à risque cartographiées', 'ti-map-2', nbZones, htmlLocalites + htmlZones, 'zones')}
         ${section('Veille régionale', 'ti-map-pin', regionaux.length, htmlRegio)}
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
           <button onclick="document.getElementById('vuePaysOverlay').remove();afficherAlerteCartePleinEcran('${cy}')" style="flex:1;min-width:160px;padding:9px;background:var(--b);border:none;border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;">

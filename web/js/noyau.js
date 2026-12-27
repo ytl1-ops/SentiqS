@@ -1514,9 +1514,9 @@ function socleAvisOfficiels(avis, lu, maintenant) {
     if (t && POINTS_AVIS[t.degre] !== undefined) lus.push({ source: String(t.source || 'avis officiel'), degre: t.degre });
   });
   if (lus.length < 2) return null;
-  const v = lus.map((t) => POINTS_AVIS[t.degre]).sort((a, b) => a - b);
-  const m = v.length >> 1;
-  const points = v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  // Moyenne des avis : chacun pèse, un avis sévère n'est pas effacé par deux
+  // avis mesurés (la médiane le faisait pour l'Éthiopie et l'Ouganda).
+  const points = Math.round(10 * lus.reduce((s, t) => s + POINTS_AVIS[t.degre], 0) / lus.length) / 10;
   return { points, sources: lus.map((t) => t.source), lus, releveMs: ms };
 }
 
@@ -1525,6 +1525,60 @@ function incidentEncoreCompte(e, maintenant) {
   if (e && e.auto) return true;
   const d = dateEvenementMs(e && e.date);
   return d.ms !== null && d.precision !== 'annee' && (maintenant - d.ms) <= SOCLE_INCIDENT_MAX_J * 86400000;
+}
+
+// ── Grille de niveau : actualité × évaluation internationale (27/12/2026) ──
+//
+// YORO : « le niveau rouge doit être atteint après croisement des données des
+// actus et pondéré des données internationales ». Deux notes de 0 à 4 :
+//  A, l'actualité des 30 jours (scripts/lib/incidents-verifies.js) : incidents
+//     violents, poids selon le recoupement et les morts, plafonnés par jour,
+//     divisés par deux tous les 15 jours ;
+//  I, la moyenne des avis aux voyageurs en vigueur.
+// Le rouge exige I ≥ 3 ET A ≥ 3 : aucune des deux sources ne le donne seule.
+// Les incidents anciens et les facteurs saisis n'entrent pas dans la grille.
+const GRILLE_NIVEAUX = [
+  // A : 0      1         2         3         4
+  ['vert',   'vert',   'jaune',  'jaune',  'orange'], // I = 0
+  ['vert',   'jaune',  'jaune',  'orange', 'orange'],
+  ['jaune',  'jaune',  'orange', 'orange', 'marron'],
+  ['orange', 'orange', 'marron', 'rouge',  'rouge'],
+  ['orange', 'marron', 'marron', 'rouge',  'rouge'],  // I = 4
+];
+const ACTUALITE_MAX_J = 3;
+const BANDES_NIVEAU = { vert: [0, 2], jaune: [2, 5], orange: [5, 8], marron: [8, 14], rouge: [14, 20] };
+
+// Les paliers 3 et 4 exigent des événements recoupés, pas seulement du volume.
+function noteActualite(a) {
+  const s = Number(a && a.score) || 0;
+  const c = Number(a && a.confirmes) || 0;
+  return s >= 15 && c >= 5 ? 4 : s >= 7 && c >= 2 ? 3 : s >= 2.5 ? 2 : s >= 0.6 ? 1 : 0;
+}
+function noteInternationale(points) {
+  return points >= 7.5 ? 4 : points >= 5 ? 3 : points >= 3 ? 2 : points >= 1 ? 1 : 0;
+}
+
+// null sans les deux mesures à jour : l'appelant garde alors son calcul.
+function grilleNiveau(actu, calculeLe, socleAvis, maintenant) {
+  const ms = Date.parse(calculeLe || '');
+  if (!actu || !socleAvis || !isFinite(ms) || (maintenant - ms) > ACTUALITE_MAX_J * 86400000) return null;
+  const a = noteActualite(actu);
+  const i = noteInternationale(socleAvis.points);
+  // Activité terroriste soutenue (YORO : « la recrudescence d'actes
+  // terroristes relève du rouge »), toujours croisée avec l'international :
+  // 3 actes en 14 jours (2 si les avis déconseillent tout le pays), dont au
+  // moins un recoupé.
+  const t = Number(actu.terroristes) || 0;
+  const terrorisme = (Number(actu.terroristesConfirmes) || 0) >= 1 && ((i >= 2 && t >= 3) || (i >= 4 && t >= 2));
+  const key = terrorisme ? 'rouge' : GRILLE_NIVEAUX[i][a];
+  const [bas, haut] = BANDES_NIVEAU[key];
+  const total = Math.round(10 * (bas + (haut - bas) * (a + i) / 9)) / 10;
+  const cle = (a === 0 && i >= 3) ? 'faible' : (Number(actu.confirmes) >= 2 ? 'elevee' : 'moyenne');
+  const n = (x, mot) => x + ' ' + mot + (x > 1 ? 's' : '');
+  return { a, i, key, total, confiance: cle, terrorisme,
+    motifTerrorisme: terrorisme ? 'Activité terroriste soutenue : ' + n(t, 'acte') + ' en 14 jours' : null,
+    motifActualite: 'Actualité des 30 jours : ' + a + '/4 (' + n(Number(actu.evenements) || 0, 'incident') + ', ' + n(Number(actu.confirmes) || 0, 'recoupé') + ')',
+    motifInternational: 'Évaluation internationale : ' + i + '/4 (' + socleAvis.sources.join(', ') + ')' };
 }
 
 function indiceConfiance(o) {
@@ -2509,6 +2563,7 @@ const API = {
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
   SOCLE_CONTREDIT_AGE_J, avisPlusCalme, socleContreditParAvis,
+  GRILLE_NIVEAUX, grilleNiveau, noteActualite, noteInternationale,
   POINTS_AVIS, SOCLE_INCIDENT_MAX_J, socleAvisOfficiels, incidentEncoreCompte,
   angleMort, estRequeteGoogleNews, peutAlerter, CATEGORIES_SOURCE, categorieSource, confirmeAutomatiquement, typeSourcePays, couvertureMediatique,
   COTATION_LIBELLES, cotationArticle, estRecoupe, sourcesAlertantesDuFait, recoupeParSourcesAlerte,

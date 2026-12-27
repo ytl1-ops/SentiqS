@@ -1,5 +1,6 @@
 {
- "genere": "2026-12-27T22:10:01.070Z",
+ "genere": "2026-12-27T22:34:14.563Z",
+ "calcule": "2026-12-27",
  "pays": {
   "BF": [
    {
@@ -8,8 +9,17 @@
     "title": "Burkina : au moins 30 civils tués par des « hommes armés » dans l’est",
     "level": "rouge",
     "weight": 2,
-    "src": "Dakar Actu · Africanews",
+    "src": "Dakar Actu · Points Chauds Online · Africanews",
     "url": "https://www.dakaractu.com/Burkina-au-moins-30-civils-tues-par-des-hommes-armes-dans-l-est_a279643.html"
+   },
+   {
+    "cy": "BF",
+    "date": "29/11/2026",
+    "title": "Burkina Faso: plusieurs positions de l’armée et des VDP attaquées en une semaine",
+    "level": "marron",
+    "weight": 1,
+    "src": "RFI Afrique · Pressafrik",
+    "url": "https://www.rfi.fr/fr/afrique/20261129-burkina-faso-plusieurs-positions-de-l-arm%C3%A9e-et-des-vdp-attaqu%C3%A9es-en-une-semaine"
    }
   ],
   "BI": [
@@ -108,6 +118,17 @@
     "url": "https://www.rfi.fr/fr/afrique/20261112-guin%C3%A9e-des-affrontements-entre-forces-de-l-ordre-et-orpailleurs-font-plusieurs-morts-dans-une-localit%C3%A9-du-nord-est"
    }
   ],
+  "KE": [
+   {
+    "cy": "KE",
+    "date": "21/12/2026",
+    "title": "Linda Mwananchi Leaders Recount Échapper Attaques, Coups de feu dans Eldoret Rallye",
+    "level": "marron",
+    "weight": 1,
+    "src": "Kenyans.co.ke",
+    "url": "https://www.kenyans.co.ke/news/130453-linda-mwananchi-leaders-recount-vehicle-attacks-gunshots-and-teargas-during-eldoret"
+   }
+  ],
   "LY": [
    {
     "cy": "LY",
@@ -120,12 +141,12 @@
    },
    {
     "cy": "LY",
-    "date": "25/11/2026",
-    "title": "Deux militaires libyens morts des suites des attaques ukrainiennes contre des navires russes à Benghazi",
+    "date": "23/11/2026",
+    "title": "Est du pays - Deux navires, dont un russe, attaqués près de Benghazi",
     "level": "rouge",
     "weight": 2,
     "src": "AllAfrica (LY) · Africanews — Chaine panafricaine",
-    "url": "https://fr.allafrica.com/stories/202611250213.html"
+    "url": "https://fr.allafrica.com/stories/202611230190.html"
    }
   ],
   "ML": [
@@ -146,6 +167,24 @@
     "weight": 1,
     "src": "Studio Tamani · Bamada",
     "url": "https://www.studiotamani.org/211825-attaque-contre-des-forains-a-gao"
+   },
+   {
+    "cy": "ML",
+    "date": "21/12/2026",
+    "title": "Mali : 10 civils, dont des enfants, tués dans le nord du pays",
+    "level": "rouge",
+    "weight": 2,
+    "src": "France 24",
+    "url": "https://www.france24.com/fr/vid%C3%A9o/20261221-mali-10-civils-dont-des-enfants-tu%C3%A9s-dans-le-nord-du-pays"
+   },
+   {
+    "cy": "ML",
+    "date": "20/12/2026",
+    "title": "Mali: dix civils d'une même famille tués par un drone, l'armée et Africa Corps mis en cause",
+    "level": "rouge",
+    "weight": 2,
+    "src": "RFI Afrique · Kassataya",
+    "url": "https://www.rfi.fr/fr/afrique/20261220-mali-dix-civils-d-une-m%C3%AAme-famille-tu%C3%A9s-par-un-drone-l-arm%C3%A9e-et-africa-corps-mis-en-cause"
    },
    {
     "cy": "ML",
@@ -182,24 +221,6 @@
     "weight": 2,
     "src": "Malijet · fr.saharamedias.net",
     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313247-frappes-aeriennes-larmee-annonce-au-moins-30-terroristes.html"
-   },
-   {
-    "cy": "ML",
-    "date": "04/12/2026",
-    "title": "Mali: à Tonka sous blocus jihadiste, au moins 19 civils tués par le Jnim et par l'armée",
-    "level": "rouge",
-    "weight": 2,
-    "src": "RFI Afrique · Pressafrik",
-    "url": "https://www.rfi.fr/fr/afrique/20261204-mali-%C3%A0-tonka-sous-blocus-jihadiste-au-moins-19-civils-tu%C3%A9s-par-le-jnim-et-par-l-arm%C3%A9e"
-   },
-   {
-    "cy": "ML",
-    "date": "22/11/2026",
-    "title": "Mali: des jihadistes du JNIM attaquent l’armée et ses supplétifs dans la région de Ségou",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique",
-    "url": "https://www.rfi.fr/fr/afrique/20261122-mali-des-jihadistes-du-jnim-attaquent-l-arm%C3%A9e-et-ses-suppl%C3%A9tifs-dans-la-r%C3%A9gion-de-s%C3%A9gou"
    }
   ],
   "MR": [
@@ -311,11 +332,11 @@
    {
     "cy": "NG",
     "date": "23/12/2026",
-    "title": "Attaques contre les campagnes du NDC: Dickson mènera la marche de protestation à IGP, INEC",
+    "title": "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
     "level": "marron",
     "weight": 1,
-    "src": "Daily Post · Vanguard",
-    "url": "https://dailypost.ng/2026/12/23/attacks-on-ndc-campaigns-dickson-to-lead-protest-march-to-igp-inec/"
+    "src": "Vanguard · Daily Post",
+    "url": "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
    },
    {
     "cy": "NG",
@@ -390,6 +411,15 @@
     "weight": 2,
     "src": "Points Chauds Online · GBC Ghana Online",
     "url": "https://pointschauds.info/soudan-au-moins-160-morts-dans-des-frappes-de-drones-contre-un-camp-des-fsr-pres-de-nyala-au-darfour/"
+   },
+   {
+    "cy": "SD",
+    "date": "09/12/2026",
+    "title": "20 civils tués par un drone des SAF au Nord Darfour",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Radio Tamazuj · Dabanga (anglais)",
+    "url": "https://www.radiotamazuj.org/en/news/article/20-civilians-killed-by-saf-drone-in-north-darfur"
    },
    {
     "cy": "SD",
@@ -487,15 +517,24 @@
    },
    {
     "cy": "SO",
-    "date": "02/12/2026",
-    "title": "Somalie: des frappes de drone «fantômes» dans les montagnes Golis, les Émirats soupçonnés",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique · AllAfrica (SO)",
-    "url": "https://www.rfi.fr/fr/afrique/20261202-somalie-des-frappes-de-drone-fant%C3%B4mes-dans-les-montagnes-golis-les-%C3%A9mirats-soup%C3%A7onn%C3%A9s"
+    "date": "30/11/2026",
+    "title": "Des civils auraient été tués lors d'une vague de frappes secrètes menées par les Émirats arabes unis et les États-Unis en Somalie",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Hiiraan Online — Somalie · RFI Afrique · AllAfrica (SO)",
+    "url": "https://www.hiiraan.com/security4/2026/Nov/206889/civilians_reportedly_killed_in_wave_of_covert_uaeus_strikes_in_somalia.aspx"
    }
   ],
   "SS": [
+   {
+    "cy": "SS",
+    "date": "17/12/2026",
+    "title": "La MINUSS enregistre 515 civils tués au troisième trimestre de 2026",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Sudans Post",
+    "url": "https://www.sudanspost.com/unmiss-records-515-civilians-killed-in-third-quarter-of-2026/?utm_source=rss&utm_medium=rss&utm_campaign=unmiss-records-515-civilians-killed-in-third-quarter-of-2026"
+   },
    {
     "cy": "SS",
     "date": "11/12/2026",
@@ -542,6 +581,15 @@
     "weight": 2,
     "src": "Tchadinfos · Malijet · Points Chauds Online",
     "url": "https://tchadinfos.com/2026/12/24/lac-tchad-des-militaires-tues-dans-des-combats-avec-boko-haram/"
+   },
+   {
+    "cy": "TD",
+    "date": "22/12/2026",
+    "title": "Mère soudanaise, fille tuée au camp de réfugiés du Tchad",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Darfur24 · Dabanga (anglais)",
+    "url": "https://darfur24.com/en/2026/12/22/sudanese-mother-daughter-killed-in-chad-refugee-camp/"
    },
    {
     "cy": "TD",
@@ -663,26 +711,6 @@
     "url": "https://www.rfi.fr/fr/afrique/20261225-guin%C3%A9e-bissau-le-g%C3%A9n%C3%A9ral-horta-n-tam-gracie-les-militaires-accus%C3%A9s-de-coup-d-%C3%A9tat"
    }
   ],
-  "KE": [
-   {
-    "date": "23/12/2026",
-    "title": "Une femme kényane basée aux États-Unis survit à une attaque par un gardien lors de sa visite de Noël",
-    "src": "The Standard — Kenya",
-    "url": "https://www.standardmedia.co.ke/article/2001564781/us-based-kenyan-woman-survives-attack-by-caretaker-during-christmas-visit"
-   },
-   {
-    "date": "15/12/2026",
-    "title": "Culpabilité: IG Kanja, chef de DCI Amin sur place pour enlèvements et tortures",
-    "src": "The Standard — Kenya",
-    "url": "https://www.standardmedia.co.ke/article/2001564275/guilty-ig-kanja-dci-boss-amin-in-the-spot-over-abductions-and-torture"
-   },
-   {
-    "date": "12/12/2026",
-    "title": "Régime des enlèvements : l'indignation de l'opinion publique face à la terreur que le Kenya Kwanza fait régner sur ses citoyens",
-    "src": "The Standard — Kenya",
-    "url": "https://www.standardmedia.co.ke/article/2001564104/abduction-regime-public-outrage-as-kenya-kwanza-terrorises-its-citizens"
-   }
-  ],
   "MA": [
    {
     "date": "18/12/2026",
@@ -745,6 +773,1144 @@
     "title": "La police traque les assaillants après l'enlèvement et le vol dont a été victime la vice-présidente du NRM de Kabale",
     "src": "Daily Monitor — Ouganda",
     "url": "https://www.monitor.co.ug/uganda/news/national/police-hunt-assailants-after-kabale-nrm-vice-chairperson-is-kidnapped-robbed-5688376"
+   }
+  ],
+  "ZA": [
+   {
+    "date": "09/12/2026",
+    "title": "Afrique du Sud travaillant avec le Pakistan pour rapatrier les corps des victimes d ' attaques antimines",
+    "src": "Africanews",
+    "url": "http://www.africanews.com/2026/12/09/south-africa-working-with-pakistan-to-repatriate-bodies-of-mine-attack-victims/"
+   }
+  ]
+ },
+ "actualite": {
+  "CI": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "AO": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "BF": {
+   "score": 3.8,
+   "evenements": 6,
+   "confirmes": 2,
+   "terroristes": 2,
+   "terroristesConfirmes": 1
+  },
+  "BI": {
+   "score": 3.3,
+   "evenements": 6,
+   "confirmes": 1,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "BJ": {
+   "score": 0.6,
+   "evenements": 3,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "BW": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "CD": {
+   "score": 28.3,
+   "evenements": 76,
+   "confirmes": 27,
+   "terroristes": 6,
+   "terroristesConfirmes": 2
+  },
+  "CF": {
+   "score": 1.6,
+   "evenements": 9,
+   "confirmes": 0,
+   "terroristes": 1,
+   "terroristesConfirmes": 0
+  },
+  "CG": {
+   "score": 0.9,
+   "evenements": 1,
+   "confirmes": 0,
+   "terroristes": 1,
+   "terroristesConfirmes": 0
+  },
+  "CM": {
+   "score": 1.9,
+   "evenements": 8,
+   "confirmes": 0,
+   "terroristes": 1,
+   "terroristesConfirmes": 0
+  },
+  "CV": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "DJ": {
+   "score": 0.2,
+   "evenements": 1,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "DZ": {
+   "score": 2.2,
+   "evenements": 10,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "EG": {
+   "score": 0.3,
+   "evenements": 1,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "ER": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "ET": {
+   "score": 1.1,
+   "evenements": 4,
+   "confirmes": 0,
+   "terroristes": 1,
+   "terroristesConfirmes": 0
+  },
+  "GA": {
+   "score": 0.2,
+   "evenements": 1,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "GH": {
+   "score": 2.5,
+   "evenements": 13,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "GM": {
+   "score": 0.4,
+   "evenements": 2,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "GN": {
+   "score": 0.8,
+   "evenements": 4,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "GQ": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "GW": {
+   "score": 0.4,
+   "evenements": 2,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "KE": {
+   "score": 2.6,
+   "evenements": 12,
+   "confirmes": 1,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "KM": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "LR": {
+   "score": 0.1,
+   "evenements": 1,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "LS": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "LY": {
+   "score": 0.7,
+   "evenements": 3,
+   "confirmes": 1,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "MA": {
+   "score": 0.6,
+   "evenements": 4,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "MG": {
+   "score": 2.4,
+   "evenements": 11,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "ML": {
+   "score": 9.3,
+   "evenements": 17,
+   "confirmes": 9,
+   "terroristes": 4,
+   "terroristesConfirmes": 3
+  },
+  "MR": {
+   "score": 1,
+   "evenements": 4,
+   "confirmes": 1,
+   "terroristes": 1,
+   "terroristesConfirmes": 1
+  },
+  "MU": {
+   "score": 1.3,
+   "evenements": 8,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "MW": {
+   "score": 0.8,
+   "evenements": 5,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "MZ": {
+   "score": 5.2,
+   "evenements": 14,
+   "confirmes": 2,
+   "terroristes": 7,
+   "terroristesConfirmes": 2
+  },
+  "NA": {
+   "score": 0.1,
+   "evenements": 1,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "NE": {
+   "score": 1.8,
+   "evenements": 6,
+   "confirmes": 0,
+   "terroristes": 2,
+   "terroristesConfirmes": 0
+  },
+  "NG": {
+   "score": 50.7,
+   "evenements": 166,
+   "confirmes": 55,
+   "terroristes": 14,
+   "terroristesConfirmes": 7
+  },
+  "RW": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "SC": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "SD": {
+   "score": 16,
+   "evenements": 25,
+   "confirmes": 8,
+   "terroristes": 8,
+   "terroristesConfirmes": 4
+  },
+  "SL": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "SN": {
+   "score": 3.8,
+   "evenements": 14,
+   "confirmes": 3,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "SO": {
+   "score": 8.9,
+   "evenements": 25,
+   "confirmes": 6,
+   "terroristes": 4,
+   "terroristesConfirmes": 1
+  },
+  "SS": {
+   "score": 10.5,
+   "evenements": 26,
+   "confirmes": 4,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "ST": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "SZ": {
+   "score": 0.3,
+   "evenements": 1,
+   "confirmes": 0,
+   "terroristes": 1,
+   "terroristesConfirmes": 0
+  },
+  "TD": {
+   "score": 9.9,
+   "evenements": 11,
+   "confirmes": 4,
+   "terroristes": 1,
+   "terroristesConfirmes": 1
+  },
+  "TG": {
+   "score": 0,
+   "evenements": 0,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "TN": {
+   "score": 0.5,
+   "evenements": 2,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "TZ": {
+   "score": 0.4,
+   "evenements": 1,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "UG": {
+   "score": 0.7,
+   "evenements": 4,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "ZA": {
+   "score": 3.4,
+   "evenements": 15,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "ZM": {
+   "score": 0.5,
+   "evenements": 2,
+   "confirmes": 0,
+   "terroristes": 0,
+   "terroristesConfirmes": 0
+  },
+  "ZW": {
+   "score": 0.9,
+   "evenements": 4,
+   "confirmes": 0,
+   "terroristes": 1,
+   "terroristesConfirmes": 0
+  }
+ },
+ "zones": {
+  "BF": [
+   {
+    "lieu": "Fada N'Gourma",
+    "zone": "Est",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 1,
+    "dernier": "24/12/2026"
+   },
+   {
+    "lieu": "Tougouri",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "16/12/2026"
+   }
+  ],
+  "BJ": [
+   {
+    "lieu": "Cotonou",
+    "zone": "Sud",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "22/12/2026"
+   },
+   {
+    "lieu": "Mono",
+    "zone": "Sud",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "04/12/2026"
+   }
+  ],
+  "CD": [
+   {
+    "lieu": "Ituri",
+    "zone": "Est",
+    "attaques": 11,
+    "terroristes": 7,
+    "recoupees": 7,
+    "dernier": "23/12/2026"
+   },
+   {
+    "lieu": "Uvira",
+    "zone": "Est",
+    "attaques": 9,
+    "terroristes": 2,
+    "recoupees": 5,
+    "dernier": "25/12/2026"
+   },
+   {
+    "lieu": "Sud-Kivu",
+    "zone": "Est",
+    "attaques": 8,
+    "terroristes": 0,
+    "recoupees": 5,
+    "dernier": "23/12/2026"
+   },
+   {
+    "lieu": "Nord-Kivu",
+    "zone": "Est",
+    "attaques": 6,
+    "terroristes": 2,
+    "recoupees": 0,
+    "dernier": "21/12/2026"
+   },
+   {
+    "lieu": "Masisi",
+    "zone": "Est",
+    "attaques": 5,
+    "terroristes": 0,
+    "recoupees": 1,
+    "dernier": "23/12/2026"
+   },
+   {
+    "lieu": "Djugu",
+    "zone": "Est",
+    "attaques": 5,
+    "terroristes": 0,
+    "recoupees": 3,
+    "dernier": "23/12/2026"
+   },
+   {
+    "lieu": "Beni",
+    "zone": "Est",
+    "attaques": 4,
+    "terroristes": 1,
+    "recoupees": 1,
+    "dernier": "19/12/2026"
+   },
+   {
+    "lieu": "Walikale",
+    "zone": "Est",
+    "attaques": 4,
+    "terroristes": 0,
+    "recoupees": 2,
+    "dernier": "25/12/2026"
+   },
+   {
+    "lieu": "Haut-Uele",
+    "zone": "Nord et centre",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 2,
+    "dernier": "24/12/2026"
+   },
+   {
+    "lieu": "Lubumbashi",
+    "zone": "Sud-Est",
+    "attaques": 2,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "24/12/2026"
+   }
+  ],
+  "CF": [
+   {
+    "lieu": "Bangui",
+    "zone": "",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "17/12/2026"
+   },
+   {
+    "lieu": "Birao",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "13/12/2026"
+   }
+  ],
+  "CG": [
+   {
+    "lieu": "Brazzaville",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "26/12/2026"
+   }
+  ],
+  "CM": [
+   {
+    "lieu": "Extrême-Nord",
+    "zone": "Grand Nord",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Yaoundé",
+    "zone": "Centre, Sud et Littoral",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "07/12/2026"
+   }
+  ],
+  "DZ": [
+   {
+    "lieu": "Alger",
+    "zone": "",
+    "attaques": 3,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "23/12/2026"
+   }
+  ],
+  "GH": [
+   {
+    "lieu": "Central Region",
+    "zone": "Accra et côte",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "20/12/2026"
+   },
+   {
+    "lieu": "Eastern Region",
+    "zone": "Centre",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "20/12/2026"
+   },
+   {
+    "lieu": "Accra",
+    "zone": "Accra et côte",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "05/12/2026"
+   },
+   {
+    "lieu": "Volta Region",
+    "zone": "Est",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "30/10/2026"
+   }
+  ],
+  "GN": [
+   {
+    "lieu": "Conakry",
+    "zone": "Conakry et Basse-Guinée",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "18/12/2026"
+   },
+   {
+    "lieu": "Dixinn",
+    "zone": "Conakry et Basse-Guinée",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "18/12/2026"
+   },
+   {
+    "lieu": "Labé",
+    "zone": "Moyenne-Guinée",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "16/12/2026"
+   },
+   {
+    "lieu": "N'Zérékoré",
+    "zone": "Guinée forestière",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "26/11/2026"
+   }
+  ],
+  "GW": [
+   {
+    "lieu": "Bissau",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "11/12/2026"
+   }
+  ],
+  "KE": [
+   {
+    "lieu": "Nairobi",
+    "zone": "",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "08/12/2026"
+   },
+   {
+    "lieu": "Eldoret",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 1,
+    "dernier": "21/12/2026"
+   }
+  ],
+  "LY": [
+   {
+    "lieu": "Benghazi",
+    "zone": "",
+    "attaques": 4,
+    "terroristes": 0,
+    "recoupees": 2,
+    "dernier": "02/12/2026"
+   },
+   {
+    "lieu": "Tripoli",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 1,
+    "dernier": "02/12/2026"
+   }
+  ],
+  "MG": [
+   {
+    "lieu": "Toamasina",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "23/12/2026"
+   }
+  ],
+  "ML": [
+   {
+    "lieu": "Ségou",
+    "zone": "Centre",
+    "attaques": 4,
+    "terroristes": 3,
+    "recoupees": 1,
+    "dernier": "18/12/2026"
+   },
+   {
+    "lieu": "Gao",
+    "zone": "Nord",
+    "attaques": 3,
+    "terroristes": 2,
+    "recoupees": 1,
+    "dernier": "22/12/2026"
+   },
+   {
+    "lieu": "Niono",
+    "zone": "Centre",
+    "attaques": 2,
+    "terroristes": 2,
+    "recoupees": 0,
+    "dernier": "25/11/2026"
+   },
+   {
+    "lieu": "Ménaka",
+    "zone": "Nord",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 1,
+    "dernier": "16/12/2026"
+   },
+   {
+    "lieu": "Tombouctou",
+    "zone": "Nord",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 1,
+    "dernier": "05/12/2026"
+   },
+   {
+    "lieu": "San",
+    "zone": "Centre",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "30/11/2026"
+   },
+   {
+    "lieu": "Bourem",
+    "zone": "Nord",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 1,
+    "dernier": "23/12/2026"
+   },
+   {
+    "lieu": "Kayes",
+    "zone": "Sud et Ouest",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 1,
+    "dernier": "13/12/2026"
+   },
+   {
+    "lieu": "Djenné",
+    "zone": "Centre",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "29/10/2026"
+   },
+   {
+    "lieu": "Bamako",
+    "zone": "Bamako et Koulikoro",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 1,
+    "dernier": "19/12/2026"
+   }
+  ],
+  "MW": [
+   {
+    "lieu": "Lilongwe",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "01/12/2026"
+   }
+  ],
+  "MZ": [
+   {
+    "lieu": "Niassa",
+    "zone": "Nord",
+    "attaques": 4,
+    "terroristes": 3,
+    "recoupees": 1,
+    "dernier": "22/12/2026"
+   },
+   {
+    "lieu": "Cabo Delgado",
+    "zone": "Nord",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Macomia",
+    "zone": "Nord",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "21/12/2026"
+   },
+   {
+    "lieu": "Maputo",
+    "zone": "Sud",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "04/12/2026"
+   },
+   {
+    "lieu": "Montepuez",
+    "zone": "Nord",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "30/11/2026"
+   }
+  ],
+  "NA": [
+   {
+    "lieu": "Windhoek",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "10/12/2026"
+   }
+  ],
+  "NE": [
+   {
+    "lieu": "Tillabéri",
+    "zone": "Ouest",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 1,
+    "dernier": "28/11/2026"
+   },
+   {
+    "lieu": "Tahoua",
+    "zone": "Ouest",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "29/11/2026"
+   },
+   {
+    "lieu": "Dosso",
+    "zone": "Ouest",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 1,
+    "dernier": "18/11/2026"
+   },
+   {
+    "lieu": "Téra",
+    "zone": "Ouest",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "13/11/2026"
+   },
+   {
+    "lieu": "Agadez",
+    "zone": "Nord",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "01/11/2026"
+   }
+  ],
+  "NG": [
+   {
+    "lieu": "Plateau",
+    "zone": "Centre",
+    "attaques": 27,
+    "terroristes": 3,
+    "recoupees": 10,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Zamfara",
+    "zone": "Nord-Ouest",
+    "attaques": 11,
+    "terroristes": 4,
+    "recoupees": 7,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Borno",
+    "zone": "Nord-Est",
+    "attaques": 10,
+    "terroristes": 5,
+    "recoupees": 4,
+    "dernier": "24/12/2026"
+   },
+   {
+    "lieu": "Osun",
+    "zone": "Sud-Ouest",
+    "attaques": 10,
+    "terroristes": 3,
+    "recoupees": 3,
+    "dernier": "26/12/2026"
+   },
+   {
+    "lieu": "Kogi",
+    "zone": "Centre",
+    "attaques": 10,
+    "terroristes": 2,
+    "recoupees": 6,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Kaduna",
+    "zone": "Nord-Ouest",
+    "attaques": 9,
+    "terroristes": 5,
+    "recoupees": 6,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Lagos",
+    "zone": "Sud-Ouest",
+    "attaques": 8,
+    "terroristes": 1,
+    "recoupees": 4,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Niger State",
+    "zone": "Centre",
+    "attaques": 7,
+    "terroristes": 5,
+    "recoupees": 4,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Enugu",
+    "zone": "Sud-Est",
+    "attaques": 6,
+    "terroristes": 1,
+    "recoupees": 3,
+    "dernier": "24/12/2026"
+   },
+   {
+    "lieu": "Benue",
+    "zone": "Centre",
+    "attaques": 5,
+    "terroristes": 3,
+    "recoupees": 4,
+    "dernier": "27/12/2026"
+   }
+  ],
+  "SD": [
+   {
+    "lieu": "Darfour",
+    "zone": "",
+    "attaques": 9,
+    "terroristes": 4,
+    "recoupees": 7,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Nyala",
+    "zone": "",
+    "attaques": 4,
+    "terroristes": 2,
+    "recoupees": 4,
+    "dernier": "25/12/2026"
+   },
+   {
+    "lieu": "Khartoum",
+    "zone": "",
+    "attaques": 3,
+    "terroristes": 2,
+    "recoupees": 1,
+    "dernier": "25/12/2026"
+   },
+   {
+    "lieu": "Kordofan",
+    "zone": "",
+    "attaques": 3,
+    "terroristes": 1,
+    "recoupees": 2,
+    "dernier": "25/12/2026"
+   }
+  ],
+  "SN": [
+   {
+    "lieu": "Dakar",
+    "zone": "Dakar et Thiès",
+    "attaques": 2,
+    "terroristes": 0,
+    "recoupees": 2,
+    "dernier": "24/12/2026"
+   },
+   {
+    "lieu": "Mbour",
+    "zone": "Dakar et Thiès",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "12/12/2026"
+   },
+   {
+    "lieu": "Thiès",
+    "zone": "Dakar et Thiès",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "23/11/2026"
+   },
+   {
+    "lieu": "Diourbel",
+    "zone": "Centre",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "18/11/2026"
+   }
+  ],
+  "SO": [
+   {
+    "lieu": "Baidoa",
+    "zone": "",
+    "attaques": 6,
+    "terroristes": 0,
+    "recoupees": 2,
+    "dernier": "11/12/2026"
+   },
+   {
+    "lieu": "Mogadiscio",
+    "zone": "",
+    "attaques": 3,
+    "terroristes": 1,
+    "recoupees": 2,
+    "dernier": "20/12/2026"
+   },
+   {
+    "lieu": "Beledweyne",
+    "zone": "",
+    "attaques": 2,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "20/12/2026"
+   },
+   {
+    "lieu": "Lower Shabelle",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "24/11/2026"
+   }
+  ],
+  "SS": [
+   {
+    "lieu": "Djouba",
+    "zone": "",
+    "attaques": 9,
+    "terroristes": 0,
+    "recoupees": 2,
+    "dernier": "18/12/2026"
+   },
+   {
+    "lieu": "Jonglei",
+    "zone": "",
+    "attaques": 2,
+    "terroristes": 0,
+    "recoupees": 2,
+    "dernier": "18/12/2026"
+   },
+   {
+    "lieu": "Wau",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "26/12/2026"
+   },
+   {
+    "lieu": "Bor",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 1,
+    "dernier": "18/12/2026"
+   }
+  ],
+  "TD": [
+   {
+    "lieu": "Lac Tchad",
+    "zone": "Lac",
+    "attaques": 2,
+    "terroristes": 1,
+    "recoupees": 1,
+    "dernier": "27/12/2026"
+   },
+   {
+    "lieu": "Adré",
+    "zone": "Est",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 1,
+    "dernier": "22/12/2026"
+   },
+   {
+    "lieu": "Tibesti",
+    "zone": "Nord",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "17/12/2026"
+   }
+  ],
+  "UG": [
+   {
+    "lieu": "Kampala",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 0,
+    "recoupees": 0,
+    "dernier": "11/12/2026"
+   }
+  ],
+  "ZA": [
+   {
+    "lieu": "Cape Town",
+    "zone": "",
+    "attaques": 1,
+    "terroristes": 1,
+    "recoupees": 0,
+    "dernier": "13/12/2026"
    }
   ]
  }
