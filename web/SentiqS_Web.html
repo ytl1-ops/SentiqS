@@ -4599,6 +4599,8 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
       <!-- Google Pay (15/11/2026) : rempli par majGooglePay() seulement si
            l'appareil sait payer ; masqué sinon. -->
       <div id="pdGooglePay" class="pd-gpay" hidden></div>
+      <!-- Paystack : visible seulement quand les pages de paiement sont renseignées (PAYSTACK_PAGES). -->
+      <a id="pdPaystack" class="btn-action btn-rest" target="_blank" rel="noopener" style="justify-content:center;margin-bottom:10px;text-decoration:none" hidden></a>
       <div style="font-size:var(--fs-xs);color:var(--t2);margin-bottom:10px;line-height:1.6">
         Transférez d'abord le montant vers l'un des numéros ci-dessous, puis renseignez ici la référence de
         transaction fournie par l'opérateur (SMS de confirmation). Un administrateur vérifiera le paiement avant
@@ -27612,7 +27614,23 @@ function htmlMoyensPaiementClient(moyens, plan) {
     '<li><i class="ti ' + escHtml(m.icon) + '" aria-hidden="true"></i><span class="pd-moyen-nom">' + escHtml(m.nom) + '</span>' +
     '<span class="pd-moyen-num" translate="no">' + escHtml(m.detail) + '</span></li>').join('') + '</ul>';
 }
+// Adresses des pages de paiement Paystack (publiques, sans clé). Vide = pas de
+// bouton. L'accès est ouvert par le serveur paiement/worker.mjs, jamais ici.
+const PAYSTACK_PAGES = { 'standard-mois':'', 'standard-an':'', 'pro-mois':'', 'pro-an':'' };
+async function majPaystack() {
+  const lien = document.getElementById('pdPaystack'), sel = document.getElementById('pdForfait');
+  if (!lien || !sel) return;
+  const per = document.getElementById('pdPeriode');
+  const url = PAYSTACK_PAGES[sel.value + '-' + (per && per.value === 'an' ? 'an' : 'mois')];
+  const c = url ? _clientPaiement() : null;
+  const moi = c ? await _utilisateurPaiement(c) : null;
+  lien.hidden = !moi;
+  if (!moi) return;
+  lien.href = url + '?email=' + encodeURIComponent(moi.email) + '&readonly=email';
+  lien.textContent = (typeof LANG !== 'undefined' && LANG === 'en') ? 'Pay online (Paystack)' : 'Payer en ligne (Paystack)';
+}
 function majMoyensPaiementClient() {
+  majPaystack();
   const box = document.getElementById('pdMoyens');
   if (!box) return;
   const sel = document.getElementById('pdForfait');
