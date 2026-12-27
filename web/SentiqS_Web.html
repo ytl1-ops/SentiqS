@@ -29135,7 +29135,7 @@ function tendancesSurete(cy, d) {
     const somme = (debut, n) => { const t = [0, 0]; for (let i = 0; i < n; i++) { const x = debut + i; const k = Math.floor(x / 12) + '-' + String(x % 12 + 1).padStart(2, '0'); const v = p.mois[k]; if (v) { t[0] += v[0]; t[1] += v[1]; } } return t; };
     const annee = somme(y * 12, m), avant = somme((y - 1) * 12, m);
     const periode = 'janvier à ' + MOIS[m - 1] + ' ' + y + ' / ' + (y - 1);
-    lignes.push(['Événements mortels, ' + periode, annee[0], avant[0]], ['Morts, ' + periode, annee[1], avant[1]]);
+    lignes.push(['Événements mortels, ' + periode, annee[0], avant[0], true], ['Morts, ' + periode, annee[1], avant[1], true]);
     const fin = y * 12 + m - 1, t3 = somme(fin - 2, 3), p3 = somme(fin - 5, 3);
     lignes.push(['Événements mortels, 3 derniers mois / 3 précédents', t3[0], p3[0]]);
   }
@@ -29144,14 +29144,16 @@ function tendancesSurete(cy, d) {
   else if (t) lignes.push(['Évènements relevés, 30 jours / 30 précédents', t[0], null]);
   if (!lignes.length) return '';
   const td = 'padding:3px 6px 3px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);';
-  const corps = lignes.map(([nom, cur, ref]) => {
+  const corps = lignes.map(([nom, cur, ref, provisoire]) => {
     let texte = 'Non comparable', couleur = 'var(--lg)';
     if (ref !== null && ref >= 5) {
       const pc = Math.round(100 * (cur - ref) / ref);
       texte = (pc >= 10 ? 'Dégradation +' : pc <= -10 ? 'Amélioration ' : 'Stable ' + (pc > 0 ? '+' : '')) + pc + ' %';
       couleur = pc >= 10 ? 'var(--r)' : pc <= -10 ? 'var(--g)' : 'var(--t)';
     } else if (ref !== null) texte = 'Effectif trop faible';
-    return '<tr><td style="' + td + '">' + nom + '</td><td style="' + td + 'white-space:nowrap;">' + cur + ' / ' + (ref === null ? '—' : ref) + '</td><td style="' + td + 'color:' + couleur + ';font-weight:700;">' + texte + '</td></tr>';
+    // Année en cours provisoire contre année close : une baisse est à confirmer.
+    const reserve = provisoire && ref !== null && ref >= 5 && cur < ref * 0.9 ? '<div style="font-weight:400;color:var(--lg);">à confirmer (provisoire)</div>' : '';
+    return '<tr><td style="' + td + '">' + nom + '</td><td style="' + td + 'white-space:nowrap;">' + cur + ' / ' + (ref === null ? '—' : ref) + '</td><td style="' + td + 'color:' + couleur + ';font-weight:700;">' + texte + reserve + '</td></tr>';
   }).join('');
   return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 4px;">Tendances</div>'
     + '<table style="width:100%;border-collapse:collapse;color:var(--t);">' + corps + '</table>'

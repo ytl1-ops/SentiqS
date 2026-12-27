@@ -667,6 +667,7 @@
     "Rouge : terrorisme. Orange : autres évènements (presse suivie, mise à jour à chaque collecte). Blanc : violence mortelle de l’année (UCDP, mise à jour mensuelle).": "Red: terrorism. Orange: other events (monitored press, updated at each collection). White: deadly violence this year (UCDP, updated monthly).",
     "Tendances": "Trends",
     "Non comparable": "Not comparable",
+    "à confirmer (provisoire)": "to be confirmed (provisional)",
     "Effectif trop faible": "Too few events",
     "Dégradation +# %": "Worsening +#%",
     "Amélioration -# %": "Improving -#%",
