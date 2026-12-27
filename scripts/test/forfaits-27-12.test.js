@@ -9,6 +9,7 @@ function contexte(plan) {
   const ctx = { planUtilisateurActuel: () => plan, LANG: 'fr', _toastRapide: () => {},
     _forfaitPayant: (k) => ({ standard: { key: 'standard', prix: 9000 }, pro: { key: 'pro', prix: 39000 }, entreprise: { key: 'entreprise', prix: 250000 } })[k] || null };
   vm.createContext(ctx);
+  vm.runInContext(HTML.match(/const FICHIER_RAPPORT = .*;/)[0].replace('const', 'var'), ctx);
   for (const n of ['prixAnnuel', 'moisPayes', 'offrePro', 'formatReserveAuPro', 'refuserFormat', 'finAbonnement']) {
     const i = HTML.indexOf('function ' + n + '(');
     assert.ok(i >= 0, n);
@@ -18,12 +19,14 @@ function contexte(plan) {
   return ctx;
 }
 
-test('Word, PowerPoint et Excel au Professionnel ; PDF dès l\'essai', () => {
-  for (const plan of ['gratuit', 'standard']) {
-    for (const f of ['docx', 'word', 'pptx', 'xlsx', 'excel', 'csv']) assert.strictEqual(contexte(plan).refuserFormat(f), true, plan + ' ' + f);
-    for (const f of ['pdf', 'txt', 'image']) assert.strictEqual(contexte(plan).refuserFormat(f), false, plan + ' ' + f);
+test('fichiers de rapport : aucun au Particulier, un PDF à l\'essai, tous au Professionnel', () => {
+  for (const f of ['docx', 'word', 'pdf', 'pptx', 'xlsx', 'excel', 'csv']) {
+    assert.strictEqual(contexte('standard').refuserFormat(f), true, 'standard ' + f);
+    assert.strictEqual(contexte('gratuit').refuserFormat(f), f !== 'pdf', 'gratuit ' + f);
+    for (const plan of ['pro', 'entreprise']) assert.strictEqual(contexte(plan).refuserFormat(f), false, plan + ' ' + f);
   }
-  for (const f of ['docx', 'pptx', 'xlsx', 'pdf']) for (const plan of ['pro', 'entreprise']) assert.strictEqual(contexte(plan).refuserFormat(f), false, plan + ' ' + f);
+  for (const f of ['txt', 'image', 'ics']) assert.strictEqual(contexte('standard').refuserFormat(f), false, f);
+  assert.match(HTML, /const DL_QUOTA_DEFAUT = \{ gratuit: 1, standard: 0, pro: null, entreprise: null \};/);
 });
 
 test('la marque est au Professionnel et à l\'Institution', () => {
