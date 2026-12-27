@@ -32778,6 +32778,8 @@ async function genererPresentation1(format, btn) {
   if (limiteDeTelechargementAtteinte()) { await _verifierLimiteTelechargement(format); return; }
   if (/^\d+m$/.test(_p1v('p1Periode'))) {
     if (format !== 'pptx') { p1Etat('Les bilans de 3 à 12 mois sont en PowerPoint.', true); return; }
+    // Une seule langue par document : le bilan n'existe qu'en français.
+    if (LANG === 'en') { p1Etat('The 3 to 12 month reviews are only available in French for now. Switch the app to French to create one.', true); return; }
     return genererBilan(btn);
   }
   // La fenêtre d'impression s'ouvre tout de suite, au clic : ouverte après

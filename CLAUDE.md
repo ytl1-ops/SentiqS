@@ -6895,3 +6895,9 @@ erreur JS, débordements identiques (le carrousel « À la une » défile en
 largeur, c'est voulu). Niveaux, chiffres, sources et rapports inchangés.
 `scripts/test/appli-telephone.test.js` (4, vus échouer sur main).
 
+
+## Bilans 3, 6, 9 et 12 mois (27/12/2026)
+- PowerPoint seulement, depuis le compositeur de présentation (période « Bilan N mois ») : `web/js/bilan-periodique.js`, données par `donneesBilan` dans la page.
+- Français seulement (refus explicite si l'appli est en anglais). Offre Professionnel.
+- La couverture écrit la période réellement couverte (actus collectées depuis octobre 2026) ; rien n'est extrapolé. Les tendances comparent des parts, pas des volumes.
+- Les modèles fournis par YORO sont d'un tiers : ne jamais les mettre dans le dépôt, ni reprendre leurs textes, logos ou charte.
