@@ -450,6 +450,16 @@
     ];
   }
   function chapeau(n) { return n.periode + '. Niveau de veille proposé : ' + n.veille.toLowerCase() + '.'; }
+  // Matrice des risques : l'impact en lignes, la probabilité en colonnes, chaque
+  // risque désigné par son numéro dans la liste classée.
+  const PROBAS = ['Faible', 'Moyenne', 'Élevée'], IMPACTS = ['Fort', 'Moyen', 'Faible'];
+  function matrice(n) {
+    return IMPACTS.map((im, y) => ({ impact: im, cases: PROBAS.map((p, x) => {
+      const poids = (3 - y) * (x + 1);
+      return { proba: p, fond: poids >= 6 ? 'F5C6C6' : poids >= 3 ? 'FBE3B5' : 'D5ECDA',
+        numeros: n.risques.map((r, i) => (r.probabilite === p && r.impact === im ? i + 1 : 0)).filter(Boolean) };
+    }) }));
+  }
   function legendeRisque(r) { return pluriel(r.n, 'fait relevé', 'faits relevés') + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '.'; }
   function metaFait(m) { return [m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · '); }
   function listeSources(n, max) { if (n.sansSource) return ''; return n.sources.length ? n.sources.slice(0, max).join(' · ') + (n.sources.length > max ? ' · …' : '') : 'Aucune source pour ce périmètre.'; }
@@ -511,7 +521,9 @@
     h += '<div class="kpi">' + chiffres(n).map((k) => '<div><b>' + k.val + '</b><span>' + esc(k.lib.charAt(0).toUpperCase() + k.lib.slice(1).toLowerCase()) + '</span></div>').join('') + '</div>';
     h += sect('resume') + '<div class="boite">' + n.resume.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
     if (n.risques.length) {
-      h += sect('risques') + n.risques.map((r) => '<div class="risque"><div class="s">' + esc(r.scenario) + '</div>'
+      h += sect('risques') + '<table style="border-collapse:separate;border-spacing:3px;margin:4px 0 12px;font-size:11px;text-align:center">' + matrice(n).map((l) => '<tr><th style="font-weight:700;text-align:right;padding-right:6px">Impact ' + esc(l.impact.toLowerCase()) + '</th>' + l.cases.map((k) => '<td style="width:92px;height:34px;background:#' + k.fond + ';font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact">' + k.numeros.join(' · ') + '</td>').join('') + '</tr>').join('')
+        + '<tr><th></th>' + PROBAS.map((p) => '<td style="color:#6B7280">Probabilité ' + p.toLowerCase() + '</td>').join('') + '</tr></table>'
+        + n.risques.map((r, i) => '<div class="risque"><div class="s">' + (i + 1) + '. ' + esc(r.scenario) + '</div>'
         + '<div>' + tag('Probabilité', r.probabilite.toLowerCase(), COUL_PROBA[r.probabilite]) + tag('Impact', r.impact.toLowerCase(), COUL_IMPACT[r.impact]) + '</div>'
         + '<div><b>Effets possibles :</b> ' + esc(r.effets) + '</div><div class="leg">' + esc(legendeRisque(r)) + '</div></div>').join('')
         + '<p class="leg">' + esc(n.noteProbabilite) + '</p>';
@@ -585,8 +597,12 @@
     if (n.risques.length) {
       corps.push(H('risques'));
       const entete = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => cell(P(T(t, { bold: true, color: NAVY, size: 18 })), { borders: { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 10, color: NAVY } } }));
-      const lignes = n.risques.map((r) => new D.TableRow({ cantSplit: true, children: [
-        cell([P(T(r.scenario, { bold: true, size: 19 })), P(T(legendeRisque(r), { italics: true, color: GRIS, size: 16 }))]),
+      const blanc = { style: D.BorderStyle.SINGLE, size: 16, color: 'FFFFFF' };
+      const casier = (t, fond, larg, x) => cell(P(T(t, Object.assign({ size: 16 }, x || {})), { alignment: D.AlignmentType.CENTER, spacing: { before: 40, after: 40 } }), { width: { size: larg, type: D.WidthType.DXA }, shading: fond ? { type: D.ShadingType.CLEAR, fill: fond, color: 'auto' } : undefined, borders: { top: blanc, bottom: blanc, left: blanc, right: blanc } });
+      corps.push(new D.Table({ columnWidths: [1500, 1700, 1700, 1700], width: { size: 6600, type: D.WidthType.DXA }, borders: SANS_BORD, rows: matrice(n).map((l) => new D.TableRow({ children: [casier('Impact ' + l.impact.toLowerCase(), '', 1500, { bold: true })].concat(l.cases.map((k) => casier(k.numeros.join(' · '), k.fond, 1700, { bold: true, size: 20 }))) }))
+        .concat(new D.TableRow({ children: [casier('', '', 1500)].concat(PROBAS.map((p) => casier('Probabilité ' + p.toLowerCase(), '', 1700, { color: GRIS }))) })) }), P(T('')));
+      const lignes = n.risques.map((r, i) => new D.TableRow({ cantSplit: true, children: [
+        cell([P(T((i + 1) + '. ' + r.scenario, { bold: true, size: 19 })), P(T(legendeRisque(r), { italics: true, color: GRIS, size: 16 }))]),
         cell(P(T(r.probabilite, { bold: true, color: COUL_PROBA[r.probabilite], size: 19 }))),
         cell(P(T(r.impact, { bold: true, color: COUL_IMPACT[r.impact], size: 19 }))),
         cell(P(T(r.effets, { size: 18 }))),
@@ -789,8 +805,8 @@
 
   function nomFichier(n, ext) {
     const s = sansAccents((n.sujet ? n.sujet + '-' : '') + n.perimetre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
-    return 'Note-risques-' + (s || 'surete') + '-' + new Date().toISOString().slice(0, 10) + '.' + ext;
+    return 'SentiqS_Note-de-risques_' + (s || 'surete') + '_' + new Date().toISOString().slice(0, 10) + '.' + ext;
   }
 
-  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, nomFichier, familleDe, probabilite, controler };
+  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, matrice, nomFichier, familleDe, probabilite, controler };
 });
