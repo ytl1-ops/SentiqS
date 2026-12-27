@@ -1,0 +1,18 @@
+name: Relier sentiqs.com
+# Passage unique demandé par le propriétaire (27/12/2026).
+on:
+  push:
+    branches: [claude/relier-domaine]
+permissions:
+  contents: read
+jobs:
+  relier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/relier-domaine.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
