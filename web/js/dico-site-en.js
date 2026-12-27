@@ -237,7 +237,7 @@
     "nous contacter": "contact us",
     "Prêt à voir venir, avant tout le monde ?": "Ready to see it coming, before everyone else?",
     "Créez votre compte gratuit et accédez à la veille en moins d'une minute.": "Create your free account and access the monitoring in under a minute.",
-    "Veille sûreté · 54 pays d'Afrique": "Security monitoring · # African countries",
+    "54 pays, une seule salle de veille": "# countries, one watch room",
     "Fonctionnalités": "Features",
     "Compte": "Account",
     "Contact": "Contact",
