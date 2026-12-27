@@ -4311,6 +4311,39 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
 /* Petits téléphones (320px) : la cloche sortait de l'écran (23/12/2026). */
 @media (max-width:360px){.tb{padding-left:6px!important;padding-right:6px!important}.tb .tb-r{gap:2px!important}.tb .logo{gap:6px!important}.tb .tb-r .actu-btn,.tb .tb-r .tb-more,.tb .tb-r .tb-more>summary{width:34px!important;min-width:34px!important}}
 </style>
+<style id="css-fiche-pays">
+.vp-large{padding:16px 20px 0;}
+.cs-cartes,.cs-colonnes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start;}
+.cs-cartes>div,.cs-colonnes>div{min-width:0;}
+.vp-imprimer{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;}
+@media print{
+  @page{size:A4;margin:10mm;}
+  html.impression-fiche,html.impression-fiche body{height:auto !important;overflow:visible !important;background:#fff !important;}
+  html.impression-fiche body>*:not(#vuePaysOverlay){display:none !important;}
+  html.impression-fiche #vuePaysOverlay{position:static !important;display:block !important;background:#fff !important;padding:0 !important;
+    --w:#fff;--sf:#f2f4f7;--bd:#c3c9d4;--t:#111827;--t2:#1f2937;--lg:#4b5563;--r:#b3261e;--a:#a85d00;--g:#166534;--sig:#6b4a0e;--b:#14285c;color:#111827;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html.impression-fiche #vuePaysOverlay>div{height:auto !important;max-height:none !important;overflow:visible !important;box-shadow:none !important;}
+  html.impression-fiche .vp-entete{position:static !important;}
+  html.impression-fiche .vp-bande,html.impression-fiche .vp-fermer,html.impression-fiche .vp-imprimer,html.impression-fiche #vuePaysOverlay button,html.impression-fiche .carte-lieu:empty{display:none !important;}
+  html.impression-fiche .vp-large{padding:8px 0 0;}
+  html.impression-fiche .vp-grille{display:block !important;padding:8px 0 !important;}
+  html.impression-fiche .vp-col{display:block !important;}
+  html.impression-fiche .vp-sec{margin-bottom:8px;}
+  html.impression-fiche .cs-cartes,html.impression-fiche .cs-colonnes{grid-template-columns:1fr 1fr !important;gap:10px;}
+  html.impression-fiche .cs-cartes>div,html.impression-fiche .cs-cartes svg,html.impression-fiche tr{break-inside:avoid;}
+  html.impression-fiche .cs-cartes svg{max-height:95mm !important;}
+  html.impression-fiche summary{break-after:avoid;}
+}
+.cs-legende{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0;font-size:var(--fs-micro);color:var(--t);}
+.cs-legende span{display:inline-flex;align-items:center;gap:5px;}
+.cs-legende i{width:11px;height:11px;border-radius:50%;display:inline-block;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.cs-legende i.carre{border-radius:2px;}
+.cs-voisins{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}
+.cs-voisins button{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--bd);border-radius:6px;background:var(--sf);color:var(--t);font-size:var(--fs-micro);cursor:pointer;}
+@media print{html.impression-fiche #vuePaysOverlay .cs-voisins button{display:inline-flex !important;}}
+@media print{html.impression-fiche #vuePaysOverlay a,html.impression-fiche #vuePaysOverlay .c30 a{color:#1f2937 !important;}}
+</style>
 </head>
 <body>
 
@@ -29173,12 +29206,25 @@ function detailLieuCarte(cible) {
     + faits.map(e => '<div style="margin-top:3px;">' + escHtml(e.date) + ' · ' + escHtml(L(e.titre)) + '</div>').join('') + '</div>';
 }
 document.addEventListener('click', function (ev) {
+  const v = ev.target && ev.target.closest && ev.target.closest('[data-voisin]');
+  if (v) { const cy = v.getAttribute('data-voisin'); const o = document.getElementById('vuePaysOverlay'); if (o) o.remove(); ouvrirVuePays(cy); return; }
   const c = ev.target && ev.target.closest && ev.target.closest('[data-lieu]');
   if (c && c.closest('svg')) detailLieuCarte(c);
 });
 document.addEventListener('keydown', function (ev) {
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('circle[data-lieu]')) { ev.preventDefault(); detailLieuCarte(ev.target); }
 });
+
+// Impression de la fiche seule, sections dépliées, sur fond blanc.
+function preparerImpressionFiche() {
+  const o = document.getElementById('vuePaysOverlay');
+  if (!o) return;
+  o.querySelectorAll('details').forEach(d => { d.open = true; });
+  document.documentElement.classList.add('impression-fiche');
+}
+function imprimerFiche() { preparerImpressionFiche(); window.print(); }
+window.addEventListener('beforeprint', preparerImpressionFiche);
+window.addEventListener('afterprint', function () { document.documentElement.classList.remove('impression-fiche'); });
 
 function carteSurete(cy, ou) {
   if (!ou) return;
@@ -29200,18 +29246,38 @@ function carteSurete(cy, ou) {
   let cartes = '';
   if (fond) {
     const gris = (points, couleur) => (points || []).map(pt => { const x = Math.round((pt[0] - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - pt[1]) * fond.ech); return '<circle cx="' + x + '" cy="' + y + '" r="' + Math.min(34, Math.round(5 + 2 * Math.sqrt(pt[2]))) + '" fill="' + couleur + '" fill-opacity=".4"/>'; }).join('');
-    const dessin = (dedans, nom) => '<svg viewBox="-30 -30 ' + (fond.w + 60) + ' ' + (fond.h + 60) + '" role="img" aria-label="' + nom + '" style="width:100%;max-height:420px;display:block;">'
-      + fond.regions.map(r => '<path d="' + r.d + '" fill="var(--sf)" stroke="var(--bd)" stroke-width="2"><title>' + escHtml(r.n || '') + '</title></path>').join('') + dedans + '</svg>';
+    // Pays limitrophes, teintés selon leur niveau d'alerte.
+    const voisins = (fond.voisins || []).map(v => Object.assign({ n: (PAYS_INFO[v.cy] || {}).name || v.cy, s: calcAlertScore(v.cy) }, v));
+    const autour = voisins.map(v => '<path d="' + v.d + '" fill="' + NIV[v.s.key].col + '" fill-opacity=".38" stroke="' + NIV[v.s.key].col + '" stroke-opacity=".38" stroke-width="1"><title>' + escHtml(v.n) + ' : ' + NIV[v.s.key].label + '</title></path>').join('');
+    const nomsAutour = voisins.map(v => '<text x="' + v.x + '" y="' + v.y + '" text-anchor="middle" style="font-size:30px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(v.n) + '</text>').join('');
+    const marge = voisins.length ? 190 : 30;
+    // Violences recensées chez les voisins, à leur emplacement réel (les points
+    // hors du cadre ne sont pas dessinés) : le risque aux frontières.
+    const grisVoisins = (champ, couleur) => voisins.map(v => gris((((UCDP && UCDP.pays[v.cy]) || {})[champ] || []).filter(pt => {
+      const x = (pt[0] - fond.o) * fond.k * fond.ech, y = (fond.n - pt[1]) * fond.ech;
+      return x > -marge && x < fond.w + marge && y > -marge && y < fond.h + marge;
+    }), couleur)).join('');
+    const dessin = (dedans, nom) => '<svg viewBox="' + (-marge) + ' ' + (-marge) + ' ' + (fond.w + 2 * marge) + ' ' + (fond.h + 2 * marge) + '" role="img" aria-label="' + nom + '" style="width:100%;max-height:420px;display:block;">'
+      + autour
+      + fond.regions.map(r => '<path d="' + r.d + '" fill="var(--sf)" stroke="var(--t2)" stroke-width="2"><title>' + escHtml(r.n || '') + '</title></path>').join('') + dedans + nomsAutour + '</svg>';
+    const pastille = (couleur, texte, carre) => '<span><i' + (carre ? ' class="carre"' : '') + ' style="background:' + couleur + ';"></i>' + texte + '</span>';
+    const legende = items => '<div class="cs-legende">' + items.join('') + '</div>';
     const note = t => '<div style="font-size:var(--fs-micro);color:var(--lg);">' + t + '</div>';
     const max = Math.max(1, ...d.lieux.map(l => l[1]));
     const situes = d.lieux.filter(l => fond.lieux[l[0]]);
     const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? 'var(--r)' : 'var(--a)') + '" fill-opacity=".75" stroke="var(--w)" stroke-width="2" data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
       + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="cursor:pointer;font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
-    cartes = titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(gris(hist.points, 'var(--lg)'), 'Violence mortelle des années antérieures')
-      + note('Gris : violence mortelle organisée (UCDP).')
-      + titre('Année en cours (' + an + ')') + dessin(gris(hist.pointsAn, 'var(--t)') + recents, 'Évènements de l’année en cours')
+    cartes = '<div class="cs-cartes"><div>' + titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(grisVoisins('points', '#8b5cf6') + gris(hist.points, '#8b5cf6'), 'Violence mortelle des années antérieures')
+      + legende([pastille('#8b5cf6', 'Violence mortelle (UCDP)')]) + '</div><div>'
+      + titre('Année en cours (' + an + ')') + dessin(grisVoisins('pointsAn', '#38bdf8') + gris(hist.pointsAn, '#38bdf8') + recents, 'Évènements de l’année en cours')
       + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point rouge ou orange pour voir la localité.</div>'
-      + note('Rouge : terrorisme. Orange : autres évènements (presse suivie, mise à jour à chaque collecte). Blanc : violence mortelle de l’année (UCDP, mise à jour mensuelle).')
+      + legende([pastille('var(--r)', 'Terrorisme'), pastille('var(--a)', 'Autres évènements'), pastille('#38bdf8', 'Violence mortelle de l’année (UCDP)')])
+      + '</div></div>'
+      + (voisins.length
+        ? titre('Pays limitrophes et niveau d’alerte')
+          + '<div class="cs-voisins">' + voisins.slice().sort((a, b) => b.s.total - a.s.total).map(v => '<button type="button" data-voisin="' + v.cy + '"><i style="width:10px;height:10px;border-radius:2px;background:' + NIV[v.s.key].col + ';display:inline-block;"></i><strong>' + escHtml(v.n) + '</strong> <span>' + NIV[v.s.key].label + '</span></button>').join('') + '</div>'
+          + legende(['vert', 'jaune', 'orange', 'marron', 'rouge'].map(k => pastille(NIV[k].col, NIV[k].label, true)))
+        : '')
       + note('Fond Natural Earth, localités GeoNames (CC BY 4.0).');
   }
   const types = Object.entries(d.stats).sort((a, b) => b[1][1] - a[1][1]);
@@ -29225,7 +29291,7 @@ function carteSurete(cy, ou) {
         + '<div style="color:var(--lg);">' + escHtml(e.date) + ' · <span>' + escHtml(e.type) + '</span>' + (e.lieu ? ' · <strong>' + escHtml(e.lieu) + '</strong>' : '') + ' · <span>' + (e.recoupe ? 'Recoupé' : 'Une source') + '</span></div>'
         + escHtml(L(e.titre)) + (sourcesVisibles() ? ' <span style="color:var(--lg);">(' + escHtml(e.src) + ')</span>' : '') + '</div>').join('')
     : '';
-  ou.innerHTML = cartes + tendancesSurete(cy, d) + statsUcdp(cy) + stats + derniers + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
+  ou.innerHTML = cartes + '<div class="cs-colonnes"><div>' + tendancesSurete(cy, d) + stats + '</div><div>' + statsUcdp(cy) + '</div></div>' + derniers + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
 }
 
 function calcAlertScoreBrut(cy, exclus) {
@@ -30271,6 +30337,7 @@ async function ouvrirVuePays(cy) {
           <div style="font-size:var(--fs-micro);color:var(--t2);margin-top:2px;">Score ${score.total100}/100</div>
         </div>` : ''}
         <button onclick="toggleShareMenuAlerte(event,'${cy}')" style="padding:7px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;margin-left:8px;"><i class="ti ti-share-2"></i>${LANG==='en'?'Share':'Partager'}</button>
+        <button type="button" class="vp-imprimer" onclick="imprimerFiche()"><i class="ti ti-printer" aria-hidden="true"></i>${LANG === 'en' ? 'Print' : 'Imprimer'}</button>
         <button type="button" class="vp-fermer" onclick="document.getElementById('vuePaysOverlay').remove()" aria-label="${LANG === 'en' ? 'Close' : 'Fermer'}">&times;</button>
       </div>
       ${score ? (() => { const ligne = pastilleCouvertureFaible(derniereActuTsPays(cy), dateDernierIncident(score.events)); return ligne ? `<div style="padding:8px 20px 0 20px;">${ligne}</div>` : ''; })() : ''}
@@ -30288,6 +30355,9 @@ async function ouvrirVuePays(cy) {
           ${evenementsAgenda.length ? `<a href="#" onclick="return allerSectionPays('vp-agenda-${cy}')">${LANG === 'en' ? 'Agenda' : 'Agenda'}</a>` : ''}
         </nav>
       </div>
+      <div class="vp-large">
+        ${section('Carte des évènements sûreté', 'ti-map-2', nbZones || zones.length, htmlLocalites + htmlZones, 'zones')}
+      </div>
       <div class="vp-grille">
        <div class="vp-col">
         ${score ? section('Que faire aujourd\'hui', 'ti-list-check', '', SentiqV3.htmlQueFaire(cy, score.key), 'quefaire') : ''}
@@ -30295,7 +30365,6 @@ async function ouvrirVuePays(cy) {
         ${section(LANG === 'en' ? 'Emergency and contacts' : 'Urgences et contacts', 'ti-phone', '', htmlSecuritePays(cy, pays.name, LANG === 'en'), 'urgences')}
         ${section('Chronologie 30 jours', 'ti-timeline', '', `<div id="chrono30-${cy}" class="c30"><p class="c30-vide">Chargement de la chronologie…</p></div>`, 'chrono')}
         ${section('Incidents et alertes sûreté', 'ti-shield-exclamation', incidents.length, htmlIncidents + htmlFacteurs, 'incidents')}
-        ${section('Carte des évènements sûreté', 'ti-map-2', nbZones || zones.length, htmlLocalites + htmlZones, 'zones')}
         ${section('Veille régionale', 'ti-map-pin', regionaux.length, htmlRegio)}
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
           <button onclick="document.getElementById('vuePaysOverlay').remove();afficherAlerteCartePleinEcran('${cy}')" style="flex:1;min-width:160px;padding:9px;background:var(--b);border:none;border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;">

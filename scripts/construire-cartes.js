@@ -51,6 +51,17 @@ function simplifier(pts, tol) {
 }
 
 fs.mkdirSync(SORTIE, { recursive: true });
+const MARGE = 190; // place des pays limitrophes autour du pays (sur 1000)
+const duPays = (cy) => regions.filter((f) => f.properties.iso_a2 === cy || (cy === 'SO' && f.properties.adm0_a3 === 'SOL'));
+const anneauxDe = (f) => { const g = f.geometry; return (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((p) => p[0]); };
+// Deux pays sont limitrophes quand leurs contours ont au moins deux sommets communs.
+const sommets = new Map(paysAEcrire().map((cy) => [cy, new Set(duPays(cy).flatMap(anneauxDe).flat().map((p) => p[0].toFixed(2) + ' ' + p[1].toFixed(2)))]));
+const limitrophes = (cy) => [...sommets.keys()].filter((v) => {
+  if (v === cy) return false;
+  let n = 0;
+  for (const s of sommets.get(cy)) if (sommets.get(v).has(s) && ++n >= 2) return true;
+  return false;
+});
 let total = 0;
 for (const cy of paysAEcrire()) {
   const feats = regions.filter((f) => f.properties.iso_a2 === cy || (cy === 'SO' && f.properties.adm0_a3 === 'SOL'));
@@ -88,7 +99,17 @@ for (const cy of paysAEcrire()) {
     const v = geonames.filter((c) => c.country === cy && norm(c.name) === norm(nom)).sort((a, b) => b.population - a.population)[0];
     if (v) ajouter(nom, v.loc.coordinates[0], v.loc.coordinates[1]);
   }
-  const json = JSON.stringify({ w: Math.round((e - o) * k * ech), h: Math.round((n - s) * ech), o, n, k, ech, regions: feats.map((f, i) => ({ n: f.properties.name, d: dRegion[i] })), lieux });
+  const l = Math.round((e - o) * k * ech), hh = Math.round((n - s) * ech);
+  const voisins = limitrophes(cy).map((v) => {
+    const rings = duPays(v).flatMap(anneauxDe).map((r) => r.map(proj))
+      .filter((r) => r.some(([x, y]) => x > -MARGE && x < l + MARGE && y > -MARGE && y < hh + MARGE));
+    // Étiquette au milieu de la partie visible, hors du pays représenté.
+    const vus = rings.flat().filter(([x, y]) => x > -MARGE && x < l + MARGE && y > -MARGE && y < hh + MARGE);
+    const moy = (i) => Math.round(vus.reduce((t, p) => t + p[i], 0) / (vus.length || 1));
+    return { cy: v, d: rings.map((r) => 'M' + simplifier(r, 5).map((p) => p.join(' ')).join('L') + 'Z').join(''),
+      x: Math.max(-MARGE + 60, Math.min(l + MARGE - 60, moy(0))), y: Math.max(-MARGE + 30, Math.min(hh + MARGE - 20, moy(1))) };
+  });
+  const json = JSON.stringify({ w: Math.round((e - o) * k * ech), h: Math.round((n - s) * ech), o, n, k, ech, voisins, regions: feats.map((f, i) => ({ n: f.properties.name, d: dRegion[i] })), lieux });
   fs.writeFileSync(path.join(SORTIE, cy + '.json'), json + '\n');
   total += json.length;
 }
