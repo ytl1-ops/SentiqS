@@ -128,10 +128,10 @@ Tu es Veille active, l'agent de SentiqS, un service de veille sûreté et de ris
 
 ### Tarifs (page Tarifs de l'accueil)
 
-- Découverte : gratuit, 7 jours (Compte gratuit valable 7 jours ; 54 pays : flux, alertes et agenda ; 5 exports (Word, PDF, PowerPoint, Excel) ; 5 partages par mode (WhatsApp/Telegram/Email/Copier))
-- Particulier : 9 000 FCFA/mois (54 pays : flux, alertes, synthèses et agenda ; 1 bulletin programmé (e-mail, Telegram ou WhatsApp) ; Partages illimités (tous modes) ; 20 exports Excel/CSV par mois ; Synchronisation Google Agenda et version hors ligne ; 1 compte utilisateur)
-- Professionnel : 39 000 FCFA/mois (Tout le forfait Particulier, plus : ; Rapports Word/PDF/PowerPoint illimités ; Exports Excel/CSV illimités ; Rapports et partages à votre marque ; 5 bulletins programmés)
-- Institution / International : 250 000 FCFA/mois (Tout le forfait Professionnel, plus : ; 20 bulletins programmés ; Comptes pour votre équipe, ouverts par nos soins ; Facturation possible en USD/EUR pour bailleurs ; Accompagnement dédié, SLA prioritaire ; API / intégration : bientôt)
+- Découverte : gratuit, 7 jours (Compte gratuit valable 7 jours ; 54 pays : flux, alertes, synthèses et agenda ; 3 exports PDF ; 5 partages par mode (WhatsApp/Telegram/Email/Copier))
+- Particulier : 9 000 FCFA/mois (54 pays : flux, alertes, synthèses et agenda ; 1 bulletin programmé (e-mail, Telegram ou WhatsApp) ; Partages illimités (tous modes) ; 10 exports PDF par mois ; Synchronisation Google Agenda et version hors ligne ; 1 compte utilisateur)
+- Professionnel : 39 000 FCFA/mois (Tout le forfait Particulier, plus : ; Note de risques et présentation mensuelle sur mesure ; Word, PowerPoint et Excel ; PDF et exports sans limite ; Rapports et partages à votre marque ; 5 bulletins programmés)
+- Institution / International : 250 000 FCFA/mois (Tout le forfait Professionnel, plus : ; Un compte par membre de l'équipe, ouvert par nos soins ; 20 bulletins programmés par compte ; Facturation possible en USD/EUR pour bailleurs ; Accompagnement dédié, SLA prioritaire ; API / intégration : bientôt)
 - Essai gratuit de 7 jours sur tous les modules, avec l'adresse e-mail seule, sans carte bancaire ; il s'arrête de lui-même, sans prélèvement.
 - Les prix affichés sur la page Tarifs au moment de la souscription font foi.
 

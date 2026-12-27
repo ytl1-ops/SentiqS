@@ -14537,11 +14537,18 @@ function planUtilisateurActuel() {
 }
 // offrePro() : la marque (nom, logo, signatures) est comprise à partir du forfait Professionnel.
 function offrePro() { const p = planUtilisateurActuel(); return p === 'pro' || p === 'entreprise'; }
-// Particulier : Excel/CSV et messages. L'essai gratuit garde tous les formats, pour juger sur pièces.
-function formatReserveAuPro(format) { return /^(docx|word|pdf|pptx)$/i.test(String(format || '')) && planUtilisateurActuel() === 'standard'; }
+// Essai et Particulier s'informent : PDF et messages. Produire (Word, PowerPoint, Excel, Note de risques,
+// présentation sur mesure) est au Professionnel.
+function formatReserveAuPro(format) { return /^(docx|word|pptx|xlsx|excel|csv)$/i.test(String(format || '')) && ['gratuit', 'standard'].includes(planUtilisateurActuel()); }
 function refuserFormat(format) {
   if (!formatReserveAuPro(format)) return false;
-  _toastRapide(LANG === 'en' ? 'Word, PDF and PowerPoint are part of the Professional plan.' : 'Word, PDF et PowerPoint sont compris dans le forfait Professionnel.', 'ti-lock');
+  _toastRapide(LANG === 'en' ? 'Word, PowerPoint and Excel are part of the Professional plan.' : 'Word, PowerPoint et Excel sont compris dans le forfait Professionnel.', 'ti-lock');
+  return true;
+}
+// Note de risques et présentation sur mesure : Professionnel et plus, quel que soit le format.
+function refuserSurMesure() {
+  if (offrePro()) return false;
+  _toastRapide(LANG === 'en' ? 'Risk notes and custom presentations are part of the Professional plan.' : 'La note de risques et la présentation sur mesure sont comprises dans le forfait Professionnel.', 'ti-lock');
   return true;
 }
 // fonctionnalitePayante() : vrai si le plan actuel autorise la
@@ -15214,7 +15221,7 @@ function statsPartageAgregees() {
 const DL_QUOTA_KEY = 'sentinel_dl_quota_v1';
 // Valeurs par defaut : null = illimite. Alignees sur l'esprit de la grille
 // tarifaire (PRICING_DEFAUT) sans y etre couplees en dur.
-const DL_QUOTA_DEFAUT = { gratuit: 5, standard: 20, pro: null, entreprise: null };
+const DL_QUOTA_DEFAUT = { gratuit: 3, standard: 10, pro: null, entreprise: null };
 function getDLQuotas() { return _ls(() => JSON.parse(localStorage.getItem(DL_QUOTA_KEY) || 'null'), null) || DL_QUOTA_DEFAUT; }
 function saveDLQuotas(q) { _ls(() => localStorage.setItem(DL_QUOTA_KEY, JSON.stringify(q))); }
 const DL_STATS_KEY = 'sentinel_dl_stats';
@@ -26494,13 +26501,13 @@ const PRICING_KEY = 'sentinel_pricing_v1';
 // affichees changent.
 const PRICING_DEFAUT = [
   {key:'gratuit',   nom:'Découverte',              prix:0,     periode:'/mois', featured:false,
-    feats:['Compte gratuit valable 7 jours','54 pays : flux, alertes et agenda','5 exports (Word, PDF, PowerPoint, Excel)','5 partages par mode (WhatsApp/Telegram/Email/Copier)']},
+    feats:['Compte gratuit valable 7 jours','54 pays : flux, alertes, synthèses et agenda','3 exports PDF','5 partages par mode (WhatsApp/Telegram/Email/Copier)']},
   {key:'standard',  nom:'Particulier',              prix:9000,  periode:'/mois', featured:false,
-    feats:['54 pays : flux, alertes, synthèses et agenda','1 bulletin programmé (e-mail, Telegram ou WhatsApp)','Partages illimités (tous modes)','20 exports Excel/CSV par mois','Synchronisation Google Agenda et version hors ligne','1 compte utilisateur']},
+    feats:['54 pays : flux, alertes, synthèses et agenda','1 bulletin programmé (e-mail, Telegram ou WhatsApp)','Partages illimités (tous modes)','10 exports PDF par mois','Synchronisation Google Agenda et version hors ligne','1 compte utilisateur']},
   {key:'pro',       nom:'Professionnel',            prix:39000, periode:'/mois', featured:true,
-    feats:['Tout le forfait Particulier, plus :','Rapports Word/PDF/PowerPoint illimités','Exports Excel/CSV illimités','Rapports et partages à votre marque','5 bulletins programmés']},
+    feats:['Tout le forfait Particulier, plus :','Note de risques et présentation mensuelle sur mesure','Word, PowerPoint et Excel','PDF et exports sans limite','Rapports et partages à votre marque','5 bulletins programmés']},
   {key:'entreprise',nom:'Institution / International', prix:250000, periode:'/mois', featured:false,
-    feats:['Tout le forfait Professionnel, plus :','20 bulletins programmés','Comptes pour votre équipe, ouverts par nos soins','Facturation possible en USD/EUR pour bailleurs','Accompagnement dédié, SLA prioritaire','API / intégration : bientôt']},
+    feats:['Tout le forfait Professionnel, plus :','Un compte par membre de l\'équipe, ouvert par nos soins','20 bulletins programmés par compte','Facturation possible en USD/EUR pour bailleurs','Accompagnement dédié, SLA prioritaire','API / intégration : bientôt']},
 ];
 // L'année se paie 10 mois (27/12/2026), Particulier et Professionnel seulement.
 function prixAnnuel(p) { return p && (p.key === 'standard' || p.key === 'pro') ? p.prix * 10 : null; }
@@ -32349,7 +32356,7 @@ async function initComposerP1() {
   p1MajApercu();
 }
 async function genererPresentation1(format, btn) {
-  if (refuserFormat(format)) return;
+  if (refuserSurMesure()) return;
   if (limiteDeTelechargementAtteinte()) { await _verifierLimiteTelechargement(format); return; }
   // La fenêtre d'impression s'ouvre tout de suite, au clic : ouverte après
   // les chargements, le navigateur la prendrait pour une fenêtre surgissante.
@@ -32878,6 +32885,7 @@ async function notePdfOctets(NR, note, logo) {
   return doc.save();
 }
 async function genererNoteRisques(format, btn) {
+  if (refuserSurMesure()) return;
   if (format !== 'message' && format !== 'txt' && await _verifierLimiteTelechargement(format)) return;
   if (btn) btn.disabled = true;
   try {

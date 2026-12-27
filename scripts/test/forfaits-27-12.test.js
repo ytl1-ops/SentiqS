@@ -18,12 +18,12 @@ function contexte(plan) {
   return ctx;
 }
 
-test('Word, PDF, PowerPoint : refusés au Particulier, ouverts à l\'essai et au Professionnel', () => {
-  for (const f of ['docx', 'word', 'pdf', 'pptx']) {
-    assert.strictEqual(contexte('standard').refuserFormat(f), true, f);
-    for (const plan of ['gratuit', 'pro', 'entreprise']) assert.strictEqual(contexte(plan).refuserFormat(f), false, plan + ' ' + f);
+test('Word, PowerPoint et Excel au Professionnel ; PDF dès l\'essai', () => {
+  for (const plan of ['gratuit', 'standard']) {
+    for (const f of ['docx', 'word', 'pptx', 'xlsx', 'excel', 'csv']) assert.strictEqual(contexte(plan).refuserFormat(f), true, plan + ' ' + f);
+    for (const f of ['pdf', 'txt', 'image']) assert.strictEqual(contexte(plan).refuserFormat(f), false, plan + ' ' + f);
   }
-  for (const f of ['xlsx', 'excel', 'csv', 'txt', 'image']) assert.strictEqual(contexte('standard').refuserFormat(f), false, f);
+  for (const f of ['docx', 'pptx', 'xlsx', 'pdf']) for (const plan of ['pro', 'entreprise']) assert.strictEqual(contexte(plan).refuserFormat(f), false, plan + ' ' + f);
 });
 
 test('la marque est au Professionnel et à l\'Institution', () => {
@@ -43,6 +43,6 @@ test('paiement annuel : dix mensualités ouvrent douze mois', () => {
 test('Présentation 1 et Note de risques passent par le contrôle du forfait', () => {
   for (const n of ['genererPresentation1', 'genererNoteRisques']) {
     const i = HTML.indexOf('async function ' + n + '(');
-    assert.match(HTML.slice(i, i + 260), /_verifierLimiteTelechargement|refuserFormat/, n);
+    assert.match(HTML.slice(i, i + 260), /refuserSurMesure/, n);
   }
 });
