@@ -29160,6 +29160,26 @@ function tendancesSurete(cy, d) {
     + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Données UCDP de l’année en cours provisoires. Seuil : variation d’au moins 10 %.</div>';
 }
 
+// Un point de la carte ouvre le détail de sa localité.
+function detailLieuCarte(cible) {
+  const cy = cible.getAttribute('data-cy'), lieu = cible.getAttribute('data-lieu');
+  const boite = cible.closest('svg').parentElement.querySelector('.carte-lieu');
+  const d = CARTE_SURETE[cy];
+  if (!boite || !d) return;
+  const l = d.lieux.find(x => x[0] === lieu) || [lieu, 0, 0];
+  const faits = d.derniers.filter(e => e.lieu.split(', ').includes(lieu));
+  boite.innerHTML = '<div style="border:1px solid var(--bd);border-radius:6px;padding:6px 8px;margin-top:4px;"><strong>' + escHtml(lieu) + '</strong>'
+    + ' · <span>Évènements (90 jours) : ' + l[1] + '</span> · <span>Terrorisme : ' + l[2] + '</span>'
+    + faits.map(e => '<div style="margin-top:3px;">' + escHtml(e.date) + ' · ' + escHtml(L(e.titre)) + '</div>').join('') + '</div>';
+}
+document.addEventListener('click', function (ev) {
+  const c = ev.target && ev.target.closest && ev.target.closest('[data-lieu]');
+  if (c && c.closest('svg')) detailLieuCarte(c);
+});
+document.addEventListener('keydown', function (ev) {
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('circle[data-lieu]')) { ev.preventDefault(); detailLieuCarte(ev.target); }
+});
+
 function carteSurete(cy, ou) {
   if (!ou) return;
   if (UCDP === null && !ou.dataset.ucdp) { ou.dataset.ucdp = '1'; ou.textContent = 'Chargement de la carte…'; chargerUcdp().then(() => carteSurete(cy, ou)); return; }
@@ -29185,11 +29205,12 @@ function carteSurete(cy, ou) {
     const note = t => '<div style="font-size:var(--fs-micro);color:var(--lg);">' + t + '</div>';
     const max = Math.max(1, ...d.lieux.map(l => l[1]));
     const situes = d.lieux.filter(l => fond.lieux[l[0]]);
-    const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? 'var(--r)' : 'var(--a)') + '" fill-opacity=".75" stroke="var(--w)" stroke-width="2"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
-      + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
+    const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? 'var(--r)' : 'var(--a)') + '" fill-opacity=".75" stroke="var(--w)" stroke-width="2" data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
+      + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="cursor:pointer;font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
     cartes = titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(gris(hist.points, 'var(--lg)'), 'Violence mortelle des années antérieures')
       + note('Gris : violence mortelle organisée (UCDP).')
       + titre('Année en cours (' + an + ')') + dessin(gris(hist.pointsAn, 'var(--t)') + recents, 'Évènements de l’année en cours')
+      + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point rouge ou orange pour voir la localité.</div>'
       + note('Rouge : terrorisme. Orange : autres évènements (presse suivie, mise à jour à chaque collecte). Blanc : violence mortelle de l’année (UCDP, mise à jour mensuelle).')
       + note('Fond Natural Earth, localités GeoNames (CC BY 4.0).');
   }
@@ -30297,6 +30318,7 @@ async function ouvrirVuePays(cy) {
 
   document.body.appendChild(overlay);
   remplirChronologiePays(cy);
+  carteSurete(cy, document.getElementById('carteFiche-' + cy));
 
      fetchFCDOAdvice(cy).then(async data => {
        const box = document.getElementById('fcdoBox-' + cy);

@@ -661,6 +661,8 @@
     "Attaques par localité (# jours)": "Attacks by locality (# days)",
     "Localité": "Locality",
     "Carte des évènements sûreté": "Security events map",
+    "Touchez un point rouge ou orange pour voir la localité.": "Tap a red or orange dot to see the locality.",
+    "Évènements (# jours) : #": "Events (# days): #",
     "Années antérieures (# à #)": "Previous years (# to #)",
     "Année en cours (#)": "Current year (#)",
     "Gris : violence mortelle organisée (UCDP).": "Grey: deadly organised violence (UCDP).",

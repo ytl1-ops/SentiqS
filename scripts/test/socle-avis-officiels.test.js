@@ -72,3 +72,8 @@ test('la carte : lieux écrits seulement, comptes par type, 10 derniers', () => 
   assert.strictEqual(r.derniers.length, 2);
   assert.strictEqual(r.derniers[1].lieu, '');
 });
+
+test('la fiche pays dessine sa carte à l’ouverture', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
+  assert.match(html, /carteSurete\(cy, document\.getElementById\('carteFiche-' \+ cy\)\);/);
+});
