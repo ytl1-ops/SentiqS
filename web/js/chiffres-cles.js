@@ -87,7 +87,7 @@
   const MOIS = { fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
   const jourDe = (ts, lang) => { if (!ts) return ''; const d = new Date(ts); return d.getUTCDate() + ' ' + MOIS[lang][d.getUTCMonth()]; };
   const pc = (n, total, lang) => (total ? Math.round(100 * n / total) : 0) + (lang === 'en' ? '%' : ' %');
-  const nomsDe = (f) => (Array.isArray(f.sources) ? f.sources.map((x) => net(x && (x.nom || x.source || x))) : [net(f.media || f.source)]).filter(Boolean);
+  const nomsDe = (f) => (Array.isArray(f.medias) && f.medias.length ? f.medias.map(net) : Array.isArray(f.sources) ? f.sources.map((x) => net(x && (x.nom || x.source || x))) : [net(f.media || f.source)]).filter(Boolean);
   const nbDe = (f) => (typeof f.sources === 'number' ? f.sources : Math.max(nomsDe(f).length, 0));
   const grave = (f) => (RANG[f.niveau] ?? 3) <= 1;
   const ordre = (a, b) => (RANG[a.niveau] ?? 3) - (RANG[b.niveau] ?? 3) || nbDe(b) - nbDe(a) || (b.ts || 0) - (a.ts || 0);

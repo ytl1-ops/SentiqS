@@ -190,7 +190,7 @@
   // Indicateurs avec leur base, puis mots clés (chiffres-cles.js).
   function blocsChiffres(A, M) {
     const l = [{ t: 'titre', texte: M.chiffresCles }];
-    l.push({ t: 'table', cols: [[M.indicateur, 30], [M.valeur, 20], [M.baseCalcul, 50]], rangs: A.chiffres.map((k) => [{ t: k.nom, gras: true }, { t: k.valeur, gras: true, col: NAVY }, { t: k.base, col: GRIS }]) });
+    l.push({ t: 'table', grille: true, cols: [[M.indicateur, 30], [M.valeur, 20], [M.baseCalcul, 50]], rangs: A.chiffres.map((k) => [{ t: k.nom, gras: true }, { t: k.valeur, gras: true, col: NAVY }, { t: k.base, col: GRIS }]) });
     if (A.lignesMots.length) l.push({ t: 'methode', titre: A.titreMots || M.motsCles, lignes: A.lignesMots });
     return l;
   }
@@ -242,8 +242,9 @@
     A.points.forEach((p) => {
       l.push({ t: 'sous', texte: p.titre });
       l.push({ t: 'texte', texte: p.texte });
-      if (p.preuves.length) l.push({ t: 'table', sansTete: true, cols: [['', 9], ['', 15], ['', 56], ['', 20]],
-        rangs: p.preuves.map((x) => [{ t: x.date, col: BRONZE, gras: true }, { t: x.pays, gras: true }, { t: x.titre }, { t: x.source, col: GRIS }]) });
+      const avec = p.preuves.some((x) => x.source);
+      if (p.preuves.length) l.push({ t: 'table', sansTete: true, petit: true, cols: avec ? [['', 9], ['', 15], ['', 56], ['', 20]] : [['', 9], ['', 17], ['', 74]],
+        rangs: p.preuves.map((x) => [{ t: x.date, col: BRONZE, gras: true }, { t: x.pays, gras: true }, { t: x.titre }].concat(avec ? [{ t: x.source, col: GRIS }] : [])) });
     });
     A.manques.forEach((t) => l.push({ t: 'vide', texte: t }));
     return l;
@@ -272,7 +273,7 @@
     const C = Chiffres();
     let A = null;
     if (C && type === 'alertes') A = Object.assign(analyseAlertes(d, pays, faits, C, lang), { titreMots: M.motsVerifies });
-    else if (C && faits.length) A = C.analyser(faits, { lang, paysSuivis: pays.length, incidents: d.incidents, perimetre: pays.length === 1 ? 'pays' : '' });
+    else if (C && faits.length) A = C.analyser(faits, { lang, sources: !d.sansSources, paysSuivis: pays.length, incidents: d.incidents, perimetre: pays.length === 1 ? 'pays' : '' });
 
     if (type === 'synthese') {
       blocs.push({ t: 'chiffres', items: [
@@ -334,7 +335,7 @@
       const graves = pays.filter((p) => ['rouge', 'marron', 'orange'].indexOf(p.niveau) >= 0);
       const evol = (p) => (!mv ? { t: '' } : change[p.cy] ? { t: change[p.cy].sens > 0 ? (lang === 'en' ? 'up' : 'hausse') : (lang === 'en' ? 'down' : 'baisse'), col: change[p.cy].sens > 0 ? 'B91C1C' : '15803D', gras: true } : { t: M.egal, col: GRIS });
       blocs.push({ t: 'titre', texte: M.classement });
-      blocs.push({ t: 'table', cols: [[M.colPays, 30], [M.colNiveau, 14], [M.colScore, 10], [M.colEvol, 10], [M.colFaits, 12], [M.colVerif, 24]],
+      blocs.push({ t: 'table', petit: true, cols: [[M.colPays, 30], [M.colNiveau, 14], [M.colScore, 10], [M.colEvol, 10], [M.colFaits, 12], [M.colVerif, 24]],
         rangs: graves.map((p) => [{ t: p.nom, gras: true }, { t: NIVEAU[p.niveau][lang], fond: NIVEAU[p.niveau].col, col: NIVEAU[p.niveau].txt, gras: true }, { t: virgule(p.score, lang) }, evol(p), { t: String((parCy[p.cy] || []).length || '–') }, { t: p.dernierVerifie || '–' }]) });
       if (A) blocs.push(...blocsAnalyse(A, M));
       const fiches = pays.filter((p) => ['rouge', 'marron'].indexOf(p.niveau) >= 0);
@@ -361,6 +362,11 @@
       }
     }
     blocs.push({ t: 'methode', titre: M.methode, lignes: limites.concat(A ? A.methode : []) });
+    // Sources masquées : ni bouton ni nom de média ; les comptes restent.
+    if (d.sansSources) blocs.forEach((b) => {
+      if (b.sources) b.sources = [];
+      (b.sections || []).forEach((s) => s.lignes.forEach((l) => { if (l.sources) l.sources = []; }));
+    });
     return { lang, type, M, titre: net(d.titre), role: M.role[type], perimetre: net(d.perimetre), periode: [net(d.periode), net(d.signature) && net(d.signature) !== net(d.emetteur) ? (lang === 'en' ? 'Signed: ' : 'Signé : ') + net(d.signature) : ''].filter(Boolean).join('  ·  '), date: net(d.date), heure: net(d.heure), emetteur: net(d.emetteur), signature: net(d.signature) && net(d.signature) !== net(d.emetteur) ? net(d.signature) : '', mention: net(d.mention), blocs };
   }
 
@@ -462,7 +468,28 @@
     y = H - 146;
 
     // Table : largeurs en pour cent, cellules sur plusieurs lignes.
+    // Chiffres clés : quatre par rangée (valeur, nom, base de calcul).
+    const grille = (b) => {
+      const kw = (LARG - 3 * 7) / 4;
+      for (let i = 0; i < b.rangs.length; i += 4) {
+        const cases4 = b.rangs.slice(i, i + 4).map(([nom, val, base]) => ({ v: lignes(val.t, 11.5, B, kw - 12, 2), n: lignes(nom.t, 7.4, B, kw - 12, 2), b: lignes(base.t, 6.6, R, kw - 12, 3) }));
+        const h = Math.max(...cases4.map((k) => k.v.length * 13 + k.n.length * 9 + k.b.length * 8)) + 8;
+        place(h + 5);
+        cases4.forEach((k, j) => {
+          const x = MG + j * (kw + 7);
+          rect(x, y - h + 11, kw, h, FOND);
+          let yy = y - 1;
+          paragraphe(k.v, x + 6, yy, 11.5, B, NAVY, 13); yy -= k.v.length * 13 - 2;
+          paragraphe(k.n, x + 6, yy, 7.4, B, ENCRE, 9); yy -= k.n.length * 9;
+          paragraphe(k.b, x + 6, yy, 6.6, R, GRIS, 8);
+        });
+        y -= h + 5;
+      }
+      y -= 4;
+    };
     const table = (b) => {
+      if (b.grille) return grille(b);
+      const corps = b.petit ? 7.8 : 8.3, pas = b.petit ? 9.3 : 10;
       const tot = b.cols.reduce((s, x) => s + x[1], 0), ws = b.cols.map((x) => LARG * x[1] / tot);
       const tete = () => {
         rect(MG, y - 4, LARG, 14, FOND);
@@ -470,16 +497,16 @@
         y -= 17;
       };
       // L'en-tête reste avec sa première ligne.
-      const haut = (r) => Math.max.apply(null, r.map((k, i) => lignes(k.t, 8.5, k.gras ? B : R, ws[i] - 8, 8).length)) * 10.5 + 5;
+      const haut = (r) => Math.max.apply(null, r.map((k, i) => lignes(k.t, corps, k.gras ? B : R, ws[i] - 8, 8).length)) * pas + 4;
       if (!b.sansTete) { place(Math.max(40, 17 + (b.rangs[0] ? haut(b.rangs[0]) : 0))); tete(); }
       b.rangs.forEach((r) => {
-        const cel = r.map((k, i) => lignes(k.t, 8.5, k.gras ? B : R, ws[i] - 8, 8));
-        const h = Math.max.apply(null, cel.map((l) => l.length)) * 10.5 + 5;
+        const cel = r.map((k, i) => lignes(k.t, corps, k.gras ? B : R, ws[i] - 8, 8));
+        const h = Math.max.apply(null, cel.map((l) => l.length)) * pas + 4;
         if (place(h) && !b.sansTete) tete();
         let x = MG;
         r.forEach((k, i) => {
           if (k.fond) rect(x + 1, y - h + 10, ws[i] - 3, h - 2, k.fond);
-          paragraphe(cel[i], x + 4, y, 8.5, k.gras ? B : R, k.col, 10.5);
+          paragraphe(cel[i], x + 4, y, corps, k.gras ? B : R, k.col, pas);
           x += ws[i];
         });
         y -= h;
@@ -488,8 +515,8 @@
       y -= 8;
     };
 
-    let colonnes = null; // fiches pays sur deux colonnes
-    const finColonnes = () => { if (colonnes) { y = colonnes.col === 0 ? Math.min(colonnes.y, colonnes.bas) : colonnes.bas; colonnes = null; y -= 4; } };
+    let colonnes = null; // fiches pays sur trois colonnes
+    const finColonnes = () => { if (colonnes) { y = colonnes.bas; colonnes = null; y -= 4; } };
     for (let i = 0; i < m.blocs.length; i++) {
       const b = m.blocs[i];
       if (b.t !== 'pays') finColonnes();
@@ -509,18 +536,18 @@
         rect(MG, y - 3, 4, 15, OR);
         ecrire(b.texte, MG + 11, y, 13, B, NAVY);
         trait(y - 9, MG, W - MG);
-        y -= 27;
+        y -= 23;
       } else if (b.t === 'sous') {
         place(70);
         rect(MG, y - 4, LARG, 15, FOND);
         ecrire(b.texte, MG + 7, y, 10, B, NAVY);
         if (b.droite) ecrire(b.droite, W - MG - 7 - largeur(b.droite, 8), y, 8, R, GRIS);
-        y -= 21;
+        y -= 18;
       } else if (b.t === 'texte') {
-        const l = lignes(b.texte, 9, R, LARG, 6);
-        place(l.length * 11.5 + 24);
-        paragraphe(l, MG, y, 9, R, ENCRE, 11.5);
-        y -= l.length * 11.5 + 6;
+        const l = lignes(b.texte, 8.4, R, LARG, 6);
+        place(l.length * 10.4 + 22);
+        paragraphe(l, MG, y, 8.4, R, ENCRE, 10.4);
+        y -= l.length * 10.4 + 4;
       } else if (b.t === 'vide') {
         const l = lignes(b.texte, 8.5, I, LARG, 3);
         place(l.length * 11 + 4);
@@ -529,10 +556,10 @@
       } else if (b.t === 'fait') {
         const vig = o.vignettes && o.vignettes.get(b.id);
         const wt = LARG - 108 - (vig ? 68 : 0);
-        const lt = lignes(b.titre, 10.5, B, wt, 3), lr = b.texte ? lignes(b.texte, 8.8, R, wt, 6) : [];
-        const li = b.lignes.map(([k, v]) => lignes(k + (m.lang === 'fr' ? ' : ' : ': ') + v, 8.3, I, wt, 4));
+        const lt = lignes(b.titre, 9.8, B, wt, 3), lr = b.texte ? lignes(b.texte, 8.2, R, wt, 6) : [];
+        const li = b.lignes.map(([k, v]) => lignes(k + (m.lang === 'fr' ? ' : ' : ': ') + v, 7.8, I, wt, 4));
         const bt = boutons(b.sources, wt);
-        const h = Math.max(lt.length * 13 + lr.length * 11 + li.reduce((s, x) => s + x.length * 10.5 + 3, 0) + bt.h + 8, 44);
+        const h = Math.max(lt.length * 12 + lr.length * 10 + li.reduce((s, x) => s + x.length * 9.6 + 2, 0) + bt.h + 6, 40);
         place(h);
         const haut = y;
         rect(MG, haut - h + 12, 3, h - 6, b.col);
@@ -540,27 +567,35 @@
         ecrire(lignes(b.lieu, 7.5, R, 92, 1)[0] || '', MG + 10, haut - 11, 7.5, R, GRIS);
         ecrire(b.niveau.toUpperCase(), MG + 10, haut - 23, 7, B, b.col);
         let k = haut;
-        paragraphe(lt, MG + 108, k, 10.5, B, ENCRE, 13); k -= lt.length * 13;
-        paragraphe(lr, MG + 108, k, 8.8, R, '374151', 11); k -= lr.length * 11 + 2;
-        li.forEach((l) => { paragraphe(l, MG + 108, k, 8.3, I, NAVY, 10.5); k -= l.length * 10.5 + 3; });
+        paragraphe(lt, MG + 108, k, 9.8, B, ENCRE, 12); k -= lt.length * 12;
+        paragraphe(lr, MG + 108, k, 8.2, R, '374151', 10); k -= lr.length * 10 + 1;
+        li.forEach((l) => { paragraphe(l, MG + 108, k, 7.8, I, NAVY, 9.6); k -= l.length * 9.6 + 2; });
         poser(bt, MG + 108, k);
         if (vig) { try { const img = await doc.embedJpg(vig.octets); page.drawImage(img, { x: W - MG - Math.min(60, 40 * vig.ratio), y: haut - 34, width: Math.min(60, 40 * vig.ratio), height: 40 }); } catch (_) { /* image refusée */ } }
-        y -= h + 4;
+        y -= h + 2;
       } else if (b.t === 'ligne') {
-        const wt = LARG - 108;
-        const lt = lignes(b.titre, 9.2, B, wt, 2), lr = b.texte ? lignes(b.texte, 8.3, R, wt, 3) : [];
-        const bt = boutons(b.sources, wt);
-        const h = Math.max(lt.length * 11.5 + lr.length * 10.3 + bt.h + 9, 30);
+        // Deux faits côte à côte : même contenu, moitié moins de pages.
+        const g = (LARG - 14) / 2, wt = g - 10;
+        const paire = [b];
+        if (m.blocs[i + 1] && m.blocs[i + 1].t === 'ligne') paire.push(m.blocs[++i]);
+        const cel = paire.map((f) => {
+          const lt = lignes(f.titre, 8.8, B, wt, 3), lr = f.texte ? lignes(f.texte, 7.7, R, wt, 5) : [], bt = boutons(f.sources, wt);
+          return { f, lt, lr, bt, h: 10 + lt.length * 10.6 + lr.length * 9.3 + bt.h + 6 };
+        });
+        const h = Math.max(...cel.map((x) => x.h));
         place(h);
-        rect(MG, y - 1, 5, 8, b.col);
-        ecrire(lignes(b.pays, 8.8, B, 92, 1)[0] || '', MG + 10, y, 8.8, B, NAVY);
-        ecrire(lignes(b.lieu, 7, R, 92, 1)[0] || '', MG + 10, y - 10, 7, R, GRIS);
-        ecrire(String(b.niveau || '').toUpperCase(), MG + 10, y - 19, 6.6, B, b.col);
-        paragraphe(lt, MG + 108, y, 9.2, B, ENCRE, 11.5);
-        paragraphe(lr, MG + 108, y - lt.length * 11.5, 8.3, R, '4B5563', 10.3);
-        poser(bt, MG + 108, y - lt.length * 11.5 - lr.length * 10.3);
+        cel.forEach(({ f, lt, lr, bt }, k) => {
+          const x = MG + k * (g + 14);
+          rect(x, y - 1, 4, 7, f.col);
+          const niv = String(f.niveau || '').toUpperCase();
+          ecrire(lignes([f.pays, f.lieu].filter(Boolean).join(' · '), 7.4, B, wt - largeur(niv, 6.4, B) - 8, 1)[0] || '', x + 9, y, 7.4, B, NAVY);
+          ecrire(niv, x + g - largeur(niv, 6.4, B), y, 6.4, B, f.col);
+          paragraphe(lt, x + 9, y - 11, 8.8, B, ENCRE, 10.6);
+          paragraphe(lr, x + 9, y - 11 - lt.length * 10.6, 7.7, R, '4B5563', 9.3);
+          poser(bt, x + 9, y - 11 - lt.length * 10.6 - lr.length * 9.3);
+        });
         y -= h;
-        trait(y + 8, MG + 108, W - MG);
+        trait(y + 7, MG, W - MG);
       } else if (b.t === 'table') {
         table(b);
       } else if (b.t === 'carte') {
@@ -584,35 +619,35 @@
         paragraphe(lignes(b.legende, 7.5, I, W - MG - xl, 3), xl, yl, 7.5, I, GRIS, 10);
         y = y0 - 8 * pas - 22;
       } else if (b.t === 'pays') {
-        const g = (LARG - 16) / 2;
+        const g = (LARG - 2 * 10) / 3;
         const n = NIVEAU[b.niveau] || NIVEAU.vert;
         const el = [];
-        el.push({ h: 24, d: (x, yy) => { rect(x, yy - 7, g, 19, n.col); ecrire(lignes(b.nom, 11, B, g - 90, 1)[0], x + 7, yy - 1, 11, B, n.txt); ecrire(b.droite, x + g - 7 - largeur(b.droite, 8, B), yy, 8, B, n.txt); } });
+        el.push({ h: 22, d: (x, yy) => { rect(x, yy - 6, g, 17, n.col); ecrire(lignes(b.nom, 9.5, B, g - 62, 1)[0], x + 5, yy - 1, 9.5, B, n.txt); ecrire(b.droite, x + g - 5 - largeur(b.droite, 6.4, B), yy, 6.4, B, n.txt); } });
         b.sections.forEach((s) => {
           el.push({ h: 12, d: (x, yy) => ecrire(s.titre.toUpperCase(), x + 2, yy, 7, B, BRONZE) });
           s.lignes.forEach((a) => {
-            const lt = lignes(a.t, 8.3, R, g - 14, 3), meta = a.meta || '';
+            const lt = lignes(a.t, 7.5, R, g - 14, 4), meta = a.meta ? lignes(a.meta, 6.2, R, g - 14, 1)[0] : '';
             const bt = boutons(a.sources, g - 14);
-            el.push({ h: lt.length * 10.2 + (meta ? 9 : 0) + bt.h + 3, d: (x, yy) => { rect(x + 3, yy + 1, 3.5, 3.5, a.col || GRIS); paragraphe(lt, x + 12, yy, 8.3, R, ENCRE, 10.2); if (meta) ecrire(meta, x + 12, yy - lt.length * 10.2 + 1, 6.8, R, GRIS); poser(bt, x + 12, yy - lt.length * 10.2 - (meta ? 9 : 0)); } });
+            el.push({ h: lt.length * 9 + (meta ? 8 : 0) + bt.h + 2, d: (x, yy) => { rect(x + 3, yy + 1, 3.5, 3.5, a.col || GRIS); paragraphe(lt, x + 10, yy, 7.5, R, ENCRE, 9); if (meta) ecrire(meta, x + 10, yy - lt.length * 9 + 1, 6.2, R, GRIS); poser(bt, x + 10, yy - lt.length * 9 - (meta ? 8 : 0)); } });
           });
           if (s.pied) { const l = lignes(s.pied, 7.2, I, g - 6, 3); el.push({ h: l.length * 9 + 4, d: (x, yy) => paragraphe(l, x + 2, yy, 7.2, I, GRIS, 9) }); }
         });
         const total = el.reduce((s, x) => s + x.h, 0) + 10;
-        if (!colonnes) colonnes = { col: 0, haut: y, y, bas: y };
-        if (colonnes.y - total < BAS) {
-          if (colonnes.col === 0 && colonnes.haut - total >= BAS) { colonnes.col = 1; colonnes.y = colonnes.haut; }
-          else { nouvelle(); colonnes = { col: 0, haut: y, y, bas: y }; }
-        }
-        el.forEach((e) => { e.d(MG + colonnes.col * (g + 16), colonnes.y); colonnes.y -= e.h; });
-        colonnes.y -= 10;
-        colonnes.bas = Math.min(colonnes.bas, colonnes.y);
+        // Chaque fiche va dans la colonne la moins remplie : colonnes
+        // équilibrées, pas de page presque vide avant les consignes.
+        if (!colonnes) colonnes = { ys: [y, y, y], bas: y };
+        let k = colonnes.ys.indexOf(Math.max(...colonnes.ys));
+        if (colonnes.ys[k] - total < BAS) { nouvelle(); colonnes = { ys: [y, y, y], bas: y }; k = 0; }
+        el.forEach((e) => { e.d(MG + k * (g + 10), colonnes.ys[k]); colonnes.ys[k] -= e.h; });
+        colonnes.ys[k] -= 10;
+        colonnes.bas = Math.min(colonnes.bas, colonnes.ys[k]);
       } else if (b.t === 'methode') {
-        const l = [].concat(...b.lignes.map((t) => lignes(t, 7.8, R, LARG - 20)));
-        place(l.length * 10.5 + 34);
-        rect(MG, y - l.length * 10.5 - 14, LARG, l.length * 10.5 + 28, FOND);
-        ecrire(b.titre.toUpperCase(), MG + 10, y, 7.5, B, BRONZE);
-        paragraphe(l, MG + 10, y - 13, 7.8, R, '374151', 10.5);
-        y -= l.length * 10.5 + 34;
+        const l = [].concat(...b.lignes.map((t) => lignes(t, 7.2, R, LARG - 20)));
+        place(l.length * 9 + 30);
+        rect(MG, y - l.length * 9 - 11, LARG, l.length * 9 + 23, FOND);
+        ecrire(b.titre.toUpperCase(), MG + 10, y, 7.2, B, BRONZE);
+        paragraphe(l, MG + 10, y - 11, 7.2, R, '374151', 9);
+        y -= l.length * 9 + 29;
       }
     }
 
@@ -660,16 +695,17 @@
       });
       return e;
     };
-    let paires = [];
+    // Fiches pays sur trois colonnes, incidents des régions sur deux.
+    let paires = [], nCol = 3;
     const vider = () => {
       if (!paires.length) return;
-      const w = L / 2, rangs = [];
-      for (let i = 0; i < paires.length; i += 2) rangs.push([0, 1].map((j) => cell(paires[i + j] || [P(T(''))], w)));
-      corps.push(table([w, w], rangs));
+      const w = L / nCol, rangs = [];
+      for (let i = 0; i < paires.length; i += nCol) rangs.push(Array.from({ length: nCol }, (_, j) => cell(paires[i + j] || [P(T(''))], w)));
+      corps.push(table(Array(nCol).fill(w), rangs));
       paires = [];
     };
     m.blocs.forEach((b) => {
-      if (b.t !== 'pays') vider();
+      if (b.t !== 'pays' && b.t !== 'ligne') vider();
       if (b.t === 'chiffres') {
         const w = L / b.items.length;
         corps.push(table(b.items.map(() => w), [b.items.map((k) => cell([P(T(k.n, { bold: true, size: 40, color: k.col }), { spacing: { after: 0 } }), P(T(k.nom, { size: 15, color: GRIS }))], w, FOND, { top: { style: D.BorderStyle.SINGLE, size: 24, color: k.col }, left: BLANC, right: BLANC, bottom: AUCUN }))]));
@@ -681,8 +717,15 @@
         corps.push(P(T(b.texte, { size: 19 }), { spacing: { after: 100 } }));
       } else if (b.t === 'vide') {
         corps.push(P(T(b.texte, { italics: true, size: 16, color: GRIS })));
-      } else if (b.t === 'fait' || b.t === 'ligne') {
-        const grand = b.t === 'fait';
+      } else if (b.t === 'ligne') {
+        nCol = 2;
+        const c = [P([T(String(b.niveau || '').toUpperCase() + '  ', { bold: true, size: 13, color: b.col }), T([b.pays, b.lieu].filter(Boolean).join(' · '), { bold: true, size: 14, color: NAVY })], { spacing: { after: 0 } }),
+          P(T(b.titre, { bold: true, size: 16 }), { spacing: { after: 0 } })];
+        if (b.texte) c.push(P(T(b.texte, { size: 14, color: '374151' }), { spacing: { after: 0 } }));
+        if ((b.sources || []).length) c.push(P(liens(b.sources, 12)));
+        paires.push(c);
+      } else if (b.t === 'fait') {
+        const grand = true;
         const g = [P(T(b.pays, { bold: true, size: grand ? 19 : 17, color: NAVY }), { spacing: { after: 0 } }), P(T(b.lieu || '', { size: 13, color: GRIS }), { spacing: { after: 0 } })];
         g.push(P(T(String(b.niveau || '').toUpperCase(), { bold: true, size: 13, color: b.col }), { spacing: { after: 0 } }));
         const d = [P(T(b.titre, { bold: true, size: grand ? 21 : 18 }))];
@@ -691,10 +734,17 @@
         if ((b.sources || []).length) d.push(P(liens(b.sources)));
         corps.push(table([2100, L - 2100], [[cell(g, 2100, null, { top: AUCUN, right: AUCUN, bottom: grand ? AUCUN : FIN, left: { style: D.BorderStyle.SINGLE, size: 24, color: b.col } }), cell(d, L - 2100, null, { top: AUCUN, right: AUCUN, left: AUCUN, bottom: grand ? AUCUN : FIN })]]));
         if (grand) corps.push(P(T(''), { spacing: { after: 40 } }));
+      } else if (b.t === 'table' && b.grille) {
+        const w = L / 4, rangs = [];
+        for (let i = 0; i < b.rangs.length; i += 4) rangs.push([0, 1, 2, 3].map((j) => {
+          const r = b.rangs[i + j];
+          return cell(r ? [P(T(r[1].t, { bold: true, size: 22, color: NAVY }), { spacing: { after: 0 } }), P(T(r[0].t, { bold: true, size: 14 }), { spacing: { after: 0 } }), P(T(r[2].t, { size: 12, color: GRIS }), { spacing: { after: 0 } })] : [P(T(''))], w, r ? FOND : null, { top: BLANC, bottom: BLANC, left: BLANC, right: BLANC });
+        }));
+        corps.push(table(Array(4).fill(w), rangs));
       } else if (b.t === 'table') {
         const tot = b.cols.reduce((s, x) => s + x[1], 0), ws = b.cols.map((x) => L * x[1] / tot);
         const bas = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: FIN };
-        const rangs = b.rangs.map((r) => r.map((k, i) => cell(P(T(k.t, { bold: !!k.gras, size: 16, color: k.col || ENCRE }), { spacing: { after: 0 } }), ws[i], k.fond, bas)));
+        const rangs = b.rangs.map((r) => r.map((k, i) => cell(P(T(k.t, { bold: !!k.gras, size: b.petit ? 14 : 15, color: k.col || ENCRE }), { spacing: { after: 0 } }), ws[i], k.fond, bas)));
         if (!b.sansTete) rangs.unshift(b.cols.map((col, i) => cell(P(T(col[0], { bold: true, size: 15, color: GRIS }), { spacing: { after: 0 } }), ws[i], FOND, bas)));
         corps.push(table(ws, rangs, { tete: !b.sansTete }));
       } else if (b.t === 'carte') {
@@ -706,11 +756,12 @@
         }))));
         corps.push(P([].concat(...b.compte.map((k) => [T(' ' + k.n + ' ', { bold: true, size: 17, color: k.txt, shading: fond(k.col) }), T(' ' + k.nom + '    ', { size: 17 })])), { spacing: { before: 100 } }), P(T(b.legende, { italics: true, size: 14, color: GRIS })));
       } else if (b.t === 'pays') {
+        nCol = 3;
         const n = NIVEAU[b.niveau] || NIVEAU.vert;
         const c = [P([T(b.nom + '   ', { bold: true, size: 21, color: n.txt }), T(b.droite, { bold: true, size: 15, color: n.txt })], { shading: fond(n.col), keepNext: true })];
         b.sections.forEach((s) => {
           c.push(P(T(s.titre.toUpperCase(), { bold: true, size: 13, color: BRONZE }), { keepNext: true }));
-          s.lignes.forEach((a) => { c.push(P([T('▪ ', { size: 16, color: a.col || GRIS }), T(a.t, { size: 16 }), T(a.meta ? '  ' + a.meta : '', { size: 12, color: GRIS })], { spacing: { after: 30 } })); if ((a.sources || []).length) c.push(P(liens(a.sources, 12))); });
+          s.lignes.forEach((a) => { c.push(P([T('▪ ', { size: 14, color: a.col || GRIS }), T(a.t, { size: 14 }), T(a.meta ? '  ' + a.meta : '', { size: 11, color: GRIS })], { spacing: { after: 10 } })); if ((a.sources || []).length) c.push(P(liens(a.sources, 11))); });
           if (s.pied) c.push(P(T(s.pied, { italics: true, size: 13, color: GRIS })));
         });
         paires.push(c);
@@ -738,10 +789,12 @@
       return l.length ? '<p class="srcs">' + l.join('') + '</p>' : '';
     };
     let h = '<header style="border-top-color:#' + (m.type === 'alertes' ? NIVEAU.rouge.col : NAVY) + '">' + (o.logo || '') + '<p class="sur">' + e(m.emetteur) + '</p><h1>' + e(m.titre) + '</h1><p class="d">' + e([m.perimetre, m.date + (m.heure ? ' ' + m.heure : ''), m.periode].filter(Boolean).join('  ·  ')) + '</p><p class="role">' + e(m.role) + '</p>' + (m.mention ? '<p class="mention">' + e(m.mention) + '</p>' : '') + '</header>';
-    let fiches = '';
+    let fiches = '', lignes2 = '';
     const vider = () => { if (fiches) { h += '<div class="fiches">' + fiches + '</div>'; fiches = ''; } };
+    const viderLignes = () => { if (lignes2) { h += '<div class="lignes">' + lignes2 + '</div>'; lignes2 = ''; } };
     m.blocs.forEach((b) => {
       if (b.t !== 'pays') vider();
+      if (b.t !== 'ligne') viderLignes();
       if (b.t === 'chiffres') h += '<div class="kpis">' + b.items.map((k) => '<div style="border-top-color:#' + k.col + '"><b style="color:#' + k.col + '">' + e(k.n) + '</b><span>' + e(k.nom) + '</span></div>').join('') + '</div>';
       else if (b.t === 'titre') h += '<h2>' + e(b.texte) + '</h2>';
       else if (b.t === 'sous') h += '<h3>' + e(b.texte) + (b.droite ? '<small>' + e(b.droite) + '</small>' : '') + '</h3>';
@@ -749,8 +802,11 @@
       else if (b.t === 'vide') h += '<p class="vide">' + e(b.texte) + '</p>';
       else if (b.t === 'fait' || b.t === 'ligne') {
         const grand = b.t === 'fait';
-        h += '<article class="' + b.t + '" style="border-left-color:#' + b.col + '"><div class="qui"><b>' + e(b.pays) + '</b><small>' + e(b.lieu || '') + '</small><em style="color:#' + b.col + '">' + e(b.niveau || '') + '</em></div><div><strong>' + e(b.titre) + '</strong>' + (b.texte ? '<p>' + e(b.texte) + '</p>' : '')
+        const art = '<article class="' + b.t + '" style="border-left-color:#' + b.col + '"><div class="qui"><b>' + e(b.pays) + '</b><small>' + e(b.lieu || '') + '</small><em style="color:#' + b.col + '">' + e(b.niveau || '') + '</em></div><div><strong>' + e(b.titre) + '</strong>' + (b.texte ? '<p>' + e(b.texte) + '</p>' : '')
           + (b.lignes || []).map(([k, v]) => '<p class="imp"><b>' + e(k) + (m.lang === 'fr' ? ' : ' : ': ') + '</b>' + e(v) + '</p>').join('') + boutonsHtml(b.sources) + '</div></article>';
+        if (b.t === 'ligne') lignes2 += art; else h += art;
+      } else if (b.t === 'table' && b.grille) {
+        h += '<div class="grille4">' + b.rangs.map((r) => '<div><b>' + e(r[1].t) + '</b><em>' + e(r[0].t) + '</em><small>' + e(r[2].t) + '</small></div>').join('') + '</div>';
       } else if (b.t === 'table') {
         h += '<div class="deborde"><table>' + (b.sansTete ? '' : '<tr>' + b.cols.map((c) => '<th>' + e(c[0]) + '</th>').join('') + '</tr>')
           + b.rangs.map((r) => '<tr>' + r.map((k) => '<td style="' + (k.fond ? 'background:#' + k.fond + ';' : '') + (k.col ? 'color:#' + k.col + ';' : '') + (k.gras ? 'font-weight:700' : '') + '">' + e(k.t) + '</td>').join('') + '</tr>').join('') + '</table></div>';
@@ -762,8 +818,10 @@
           + b.sections.map((s) => '<h5>' + e(s.titre) + '</h5>' + s.lignes.map((a) => '<p class="pt"><i style="background:#' + (a.col || GRIS) + '"></i>' + e(a.t) + (a.meta ? '<small>' + e(a.meta) + '</small>' : '') + '</p>' + boutonsHtml(a.sources)).join('') + (s.pied ? '<p class="vide">' + e(s.pied) + '</p>' : '')).join('') + '</section>';
       } else if (b.t === 'methode') h += '<div class="methode"><h5>' + e(b.titre) + '</h5>' + b.lignes.map((t) => '<p>' + e(t) + '</p>').join('') + '</div>';
     });
-    vider();
-    const css = '@page{size:A4;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;background:#E7EBEF;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#0B1621}'
+    vider(); viderLignes();
+    const css = '.grille4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grille4 div{background:#F4F6F9;padding:6px 8px}.grille4 b{display:block;font-size:15px;color:#0D1B2A}.grille4 em{display:block;font-style:normal;font-weight:700;font-size:11px}.grille4 small{color:#6B7280;font-size:10px}'
+      + '.lignes{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.lignes article.ligne{grid-template-columns:1fr;gap:2px}@media(max-width:640px){.lignes,.grille4{grid-template-columns:1fr}}@media print{.lignes{grid-template-columns:1fr 1fr!important}.grille4{grid-template-columns:repeat(4,1fr)!important}}'
+      + '@page{size:A4;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;background:#E7EBEF;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#0B1621}'
       + '.feuille{max-width:820px;margin:16px auto;background:#fff;padding:28px;box-shadow:0 2px 14px rgba(0,0,0,.12)}@media(max-width:640px){.feuille{margin:0;padding:14px}}@media print{html,body{background:#fff}.feuille{box-shadow:none;max-width:none;margin:0;padding:0}.sentinel-toolbar{display:none!important}}'
       + 'header{border-top:5px solid;border-bottom:2px solid #E6BA6E;padding:12px 0}header p{margin:4px 0}header h1{color:#0D1B2A;font-size:28px;margin:6px 0}.sur{color:#9D732E;font-weight:700;text-transform:uppercase;font-size:11px}.d{font-size:11.5px;color:#6B7280}.role{font-size:12.5px;font-style:italic;color:#0D1B2A}.mention{color:#8B1A1A;font-weight:700;text-transform:uppercase;font-size:10px}'
       + '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.kpis div{background:#F4F6F9;border-top:3px solid;padding:8px 10px}.kpis b{display:block;font-size:24px}.kpis span{font-size:10.5px;color:#6B7280}'
@@ -771,7 +829,7 @@
       + 'article{display:grid;grid-template-columns:128px 1fr;gap:12px;border-left:4px solid;padding:2px 0 2px 10px;margin:0 0 12px;break-inside:avoid}article.ligne{border-bottom:1px solid #D9DFE7;padding-bottom:7px;margin-bottom:7px}article p{margin:3px 0;font-size:12.5px;color:#374151}article strong{font-size:14px}article.ligne strong{font-size:13px}.qui b{display:block;font-size:13px}.qui small{display:block;color:#6B7280;font-size:10.5px}.qui em{font-style:normal;font-weight:700;font-size:10px;text-transform:uppercase}article .imp{font-style:italic;color:#0D1B2A}article .src{font-size:10px;color:#6B7280}.srcs{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 0}a.src{color:#1B5FA8;background:#EAF1FB;border:1px solid #1B5FA8;border-radius:4px;padding:2px 7px;text-decoration:none;font-weight:700}span.src{background:#F1F2F4;border-radius:4px;padding:2px 7px}@media(max-width:520px){article{grid-template-columns:1fr;gap:2px}}'
       + '.texte{font-size:12.5px;margin:4px 0 8px}.vide{color:#6B7280;font-size:11.5px;font-style:italic;margin:4px 0 8px}.deborde{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11.5px}th{background:#F4F6F9;color:#6B7280;text-align:left;font-size:10.5px;padding:5px 6px}td{border-bottom:1px solid #D9DFE7;padding:5px 6px;vertical-align:top}'
       + '.carte{display:flex;gap:20px;flex-wrap:wrap}.grille{display:grid;grid-template-columns:repeat(9,34px);gap:3px}.grille i{display:flex;align-items:center;justify-content:center;height:34px;font-size:10.5px;font-weight:700;font-style:normal}@media(max-width:420px){.grille{grid-template-columns:repeat(9,1fr);width:100%}}.leg p{margin:6px 0;font-size:12px}.leg span{display:inline-block;min-width:30px;text-align:center;font-weight:700;padding:2px 4px}'
-      + '.fiches{columns:2;column-gap:18px}@media(max-width:640px){.fiches{columns:1}}section{margin:0 0 14px;break-inside:avoid}h4{margin:0;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}h4 small{font-size:10px}h5{font-size:10px;text-transform:uppercase;color:#9D732E;margin:8px 0 4px}.pt{position:relative;padding-left:12px;font-size:12px;margin:0 0 5px}.pt i{position:absolute;left:0;top:5px;width:5px;height:5px}.pt small{display:block;color:#6B7280;font-size:10px}.methode{background:#F4F6F9;padding:6px 12px;margin-top:18px}.methode p{font-size:11px;color:#374151;margin:4px 0}';
+      + '.fiches{columns:3;column-gap:14px;font-size:11px}@media(max-width:640px){.fiches{columns:1}}section{margin:0 0 14px;break-inside:avoid}h4{margin:0;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}h4 small{font-size:10px}h5{font-size:10px;text-transform:uppercase;color:#9D732E;margin:8px 0 4px}.pt{position:relative;padding-left:12px;font-size:12px;margin:0 0 5px}.pt i{position:absolute;left:0;top:5px;width:5px;height:5px}.pt small{display:block;color:#6B7280;font-size:10px}.methode{background:#F4F6F9;padding:6px 12px;margin-top:18px}.methode p{font-size:11px;color:#374151;margin:4px 0}';
     return '<!DOCTYPE html><html lang="' + m.lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(m.titre + ' — ' + m.date) + '</title><style>' + css + '</style></head><body>' + (o.barre || '') + '<div class="feuille">' + h + '</div></body></html>';
   }
 

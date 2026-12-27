@@ -497,11 +497,11 @@ const FICHES_ECART = 0.25;
 const hauteurFiche = (n) => (6.5 - FICHES_Y0 - FICHES_ECART * (n - 1)) / n;
 // Plus petit corps accepté pour mettre deux fiches sur une page : en dessous,
 // une fiche prend la page entière plutôt que d'être illisible projetée.
-const CORPS_MIN_DEUX_FICHES = 11;
+const CORPS_MIN_DEUX_FICHES = 10;
 const FICHES_MAX_PAGE = 3;
 // Trois fiches : 10,5 pt au moins (YORO, 19/12/2026, pages réduites au plus
 // juste). Le seuil de deux fiches reste à 11 pt.
-const CORPS_MIN_TROIS_FICHES = 10.5;
+const CORPS_MIN_TROIS_FICHES = 9.5;
 /**
  * Les fiches d'une rubrique ou d'un pays, rangées par page : deux par page
  * quand chacune tient en demi-page à CORPS_MIN_DEUX_FICHES pt au moins, sinon
@@ -818,27 +818,23 @@ function pageAppui(pptx, ctx, P, sansSource) {
   const A = appuiRapport(P, sansSource);
   if (!A) return;
   const s = pptx.addSlide();
-  titrePage(s, '★', '- CHIFFRES CLÉS ET MOTS CLÉS');
+  titrePage(s, '★', '- CHIFFRES CLÉS, MOTS CLÉS ET ANALYSE');
+  // Une seule diapo (27/12/2026, pages réduites) : chiffres à gauche, analyse à droite.
   A.chiffres.forEach((k, j) => {
-    s.addText([{ text: k.nom + ' : ', options: { bold: true } }, { text: k.valeur, options: { bold: true, color: VERT } }, { text: '   ' + k.base, options: { color: LEGERE, fontSize: 11 } }],
-      { x: 0.5, y: 1.25 + j * 0.36, w: 12.35, h: 0.34, fontFace: POLICE, fontSize: 13, color: TEXTE, valign: 'middle', fit: 'shrink', margin: 0 });
+    s.addText([{ text: k.nom + ' : ', options: { bold: true } }, { text: k.valeur, options: { bold: true, color: VERT, breakLine: true } }, { text: k.base, options: { color: LEGERE, fontSize: 8 } }],
+      { x: 0.5, y: 1.18 + j * 0.46, w: 4.9, h: 0.44, fontFace: POLICE, fontSize: 11, color: TEXTE, valign: 'middle', fit: 'shrink', margin: 0 });
   });
-  const y = 1.5 + A.chiffres.length * 0.36;
-  s.addText(A.lignesMots.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < A.lignesMots.length - 1, paraSpaceAfter: 4 } })), { x: 0.5, y, w: 12.35, h: 6.45 - y, fontFace: POLICE, fontSize: 13, color: TEXTE, valign: 'top', fit: 'shrink' });
-  s.addText(A.methode, { x: 0.5, y: 6.5, w: 12.35, h: 0.35, fontFace: POLICE, fontSize: 9, italic: true, color: LEGERE });
+  const y = 1.24 + A.chiffres.length * 0.46;
+  s.addText(A.lignesMots.concat(A.methode).map((t, i) => ({ text: t, options: { breakLine: true, fontSize: i < A.lignesMots.length ? 9.5 : 8, italic: i >= A.lignesMots.length, paraSpaceAfter: 2 } })),
+    { x: 0.5, y, w: 4.9, h: Math.max(0.6, 6.85 - y), fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
+  const runs = [];
+  A.points.forEach((pt) => {
+    runs.push({ text: pt.titre, options: { bold: true, fontSize: 12, color: VERT, breakLine: true, paraSpaceBefore: 6 } });
+    runs.push({ text: pt.texte, options: { fontSize: 10, breakLine: true } });
+    pt.preuves.forEach((x) => runs.push({ text: x.titre + ' (' + metaPreuve(x) + ')', options: { bullet: true, fontSize: 9, breakLine: true } }));
+  });
+  if (runs.length) s.addText(runs, { x: 5.75, y: 1.18, w: 7.1, h: 5.7, fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
   pied(s, ctx, ctx.numero());
-  for (let i = 0; i < A.points.length; i += 3) {
-    const d = pptx.addSlide();
-    titrePage(d, '★', '- ANALYSE ÉTAYÉE' + (i ? ' (SUITE)' : ''));
-    const runs = [];
-    A.points.slice(i, i + 3).forEach((pt) => {
-      runs.push({ text: pt.titre, options: { bold: true, fontSize: 15, color: VERT, breakLine: true, paraSpaceBefore: 10 } });
-      runs.push({ text: pt.texte, options: { fontSize: 12, breakLine: true } });
-      pt.preuves.forEach((x) => runs.push({ text: x.titre + ' (' + metaPreuve(x) + ')', options: { bullet: true, fontSize: 11, breakLine: true } }));
-    });
-    d.addText(runs, { x: 0.5, y: 1.2, w: 12.35, h: 5.65, fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink' });
-    pied(d, ctx, ctx.numero());
-  }
 }
 function pageSynthese(pptx, ctx, P) {
   const y = syntheseRapport(P);
