@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T16:55:51.733Z",
+ "genere": "2026-12-28T17:08:46.636Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -872,7 +872,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.1,
+   "score": 28.9,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -886,7 +886,7 @@
    "terroristesConfirmes": 0
   },
   "CG": {
-   "score": 0.9,
+   "score": 0.8,
    "evenements": 1,
    "confirmes": 0,
    "terroristes": 1,
@@ -1026,14 +1026,14 @@
    "terroristesConfirmes": 0
   },
   "MG": {
-   "score": 2.6,
+   "score": 3.3,
    "evenements": 12,
-   "confirmes": 0,
+   "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9,
+   "score": 8.9,
    "evenements": 17,
    "confirmes": 9,
    "terroristes": 3,
@@ -1082,7 +1082,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.4,
+   "score": 52.8,
    "evenements": 165,
    "confirmes": 57,
    "terroristes": 8,
@@ -1132,7 +1132,7 @@
   },
   "SS": {
    "score": 14.7,
-   "evenements": 28,
+   "evenements": 29,
    "confirmes": 7,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -3045,7 +3045,7 @@
    "tendance": [
     99,
     5,
-    1042,
+    1047,
     44
    ],
    "lieux": [
@@ -5342,8 +5342,8 @@
    "tendance": [
     4,
     0,
-    99,
-    4
+    98,
+    5
    ],
    "lieux": [
     [
@@ -7543,7 +7543,7 @@
    "tendance": [
     4,
     3,
-    64,
+    67,
     30
    ],
    "lieux": [
@@ -8081,7 +8081,7 @@
    "tendance": [
     11,
     1,
-    361,
+    364,
     27
    ],
    "lieux": [
@@ -8394,7 +8394,7 @@
    "tendance": [
     12,
     0,
-    195,
+    196,
     18
    ],
    "lieux": [
@@ -11675,8 +11675,8 @@
    "tendance": [
     247,
     18,
-    2515,
-    108
+    2512,
+    111
    ],
    "lieux": [
     [
@@ -14109,7 +14109,7 @@
    "tendance": [
     41,
     17,
-    1424,
+    1425,
     645
    ],
    "lieux": [
@@ -14931,8 +14931,8 @@
   "SS": {
    "stats": {
     "Autres violences": [
-     7,
      8,
+     9,
      1
     ],
     "Enlèvements": [
@@ -15075,9 +15075,9 @@
     }
    ],
    "tendance": [
-    33,
+    34,
     4,
-    254,
+    255,
     18
    ],
    "lieux": [
@@ -15226,6 +15226,19 @@
      ]
     ],
     [
+     "Aweil",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Un serveur de bar tué par une balle perdue dans le conflit entre le renseignement militaire et Aweil East",
+       "Sudans Post",
+       "https://www.sudanspost.com/bar-waiter-killed-by-stray-bullet-in-aweil-east-military-intelligence-dispute/?utm_source=rss&utm_medium=rss&utm_campaign=bar-waiter-killed-by-stray-bullet-in-aweil-east-military-intelligence-dispute"
+      ]
+     ]
+    ],
+    [
      "Bor",
      1,
      0,
@@ -15333,6 +15346,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Un serveur de bar tué par une balle perdue dans le conflit entre le renseignement militaire et Aweil East",
+     "extrait": "",
+     "lieu": "Aweil",
+     "recoupe": false,
+     "src": "Sudans Post",
+     "url": "https://www.sudanspost.com/bar-waiter-killed-by-stray-bullet-in-aweil-east-military-intelligence-dispute/?utm_source=rss&utm_medium=rss&utm_campaign=bar-waiter-killed-by-stray-bullet-in-aweil-east-military-intelligence-dispute"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Soudan du Sud : MSF arrête toutes ses activités à Pieri, dans l’État de Jonglei, en raison de l’insécurité et de la menace d’affrontements",
@@ -15429,17 +15453,6 @@
      "recoupe": false,
      "src": "Sudans Post",
      "url": "https://www.sudanspost.com/abducted-child-returned-after-deadly-attack-in-eastern-equatoria/?utm_source=rss&utm_medium=rss&utm_campaign=abducted-child-returned-after-deadly-attack-in-eastern-equatoria"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Le directeur du scrutin du comté de Duk, deux autres tués dans une embuscade ambulatoire",
-     "extrait": "",
-     "lieu": "Jonglei, Bor",
-     "recoupe": true,
-     "src": "Sudans Post",
-     "url": "https://www.sudanspost.com/duk-county-returning-officer-two-others-killed-in-ambulance-ambush/?utm_source=rss&utm_medium=rss&utm_campaign=duk-county-returning-officer-two-others-killed-in-ambulance-ambush"
     }
    ]
   },
@@ -16149,7 +16162,7 @@
    "tendance": [
     3,
     2,
-    191,
+    192,
     187
    ],
    "lieux": [
@@ -16476,7 +16489,7 @@
    "tendance": [
     10,
     0,
-    382,
+    386,
     6
    ],
    "lieux": [
@@ -17001,7 +17014,7 @@
    "tendance": [
     10,
     1,
-    184,
+    185,
     39
    ],
    "lieux": [
@@ -17192,8 +17205,8 @@
      1
     ],
     "Attaques et combats": [
-     11,
-     11,
+     12,
+     12,
      0
     ],
     "Enlèvements": [
@@ -17342,9 +17355,9 @@
     }
    ],
    "tendance": [
-    23,
+    24,
     1,
-    308,
+    309,
     13
    ],
    "lieux": [
@@ -17406,6 +17419,25 @@
      ]
     ],
     [
+     "Pretoria",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "L'Afrique du Sud exprime sa solidarité avec Cuba après les frappes aériennes américaines à La Havane",
+       "Africanews",
+       "http://www.africanews.com/2026/12/28/south-africa-expresses-solidarity-with-cuba-after-us-airstrikes-on-havana/"
+      ],
+      [
+       "28/12/2026",
+       "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
+       "Seneweb",
+       "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
+      ]
+     ]
+    ],
+    [
      "Beaufort West",
      1,
      0,
@@ -17456,22 +17488,20 @@
        "https://www.news24.com/southafrica/crime-and-courts/stuart-scharnick-arrested-again-charged-with-kidnapping-assault-intimidation-20261214/"
       ]
      ]
-    ],
-    [
-     "Pretoria",
-     1,
-     0,
-     [
-      [
-       "28/12/2026",
-       "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
-       "Seneweb",
-       "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
-      ]
-     ]
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "mod",
+     "titre": "L'Afrique du Sud exprime sa solidarité avec Cuba après les frappes aériennes américaines à La Havane",
+     "extrait": "",
+     "lieu": "Pretoria",
+     "recoupe": false,
+     "src": "Africanews",
+     "url": "http://www.africanews.com/2026/12/28/south-africa-expresses-solidarity-with-cuba-after-us-airstrikes-on-havana/"
+    },
     {
      "date": "28/12/2026",
      "type": "Attaques et combats",
@@ -17570,17 +17600,6 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/news/crime-and-courts/2026-12-23-deadly-randfontein-shooting-several-bodies-found-in-suspected-zama-zama-attack/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Enlèvements",
-     "niveau": "high",
-     "titre": "Hawks nab trois suspects après KuGompo City homme enlevé pour rançon",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/news/crime-and-courts/2026-12-22-hawks-nab-three-suspects-after-kugompo-city-man-kidnapped-for-ransom/"
     }
    ]
   },
