@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T09:36:04.793Z",
+ "genere": "2026-12-28T10:08:05.878Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -851,8 +851,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.3,
-   "evenements": 76,
+   "score": 28.1,
+   "evenements": 77,
    "confirmes": 27,
    "terroristes": 3,
    "terroristesConfirmes": 1
@@ -1040,10 +1040,10 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 5,
-   "evenements": 14,
+   "score": 5.8,
+   "evenements": 16,
    "confirmes": 2,
-   "terroristes": 4,
+   "terroristes": 6,
    "terroristesConfirmes": 1
   },
   "NA": {
@@ -1061,7 +1061,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.1,
+   "score": 51.8,
    "evenements": 166,
    "confirmes": 57,
    "terroristes": 8,
@@ -1103,14 +1103,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.4,
-   "evenements": 25,
+   "score": 8.3,
+   "evenements": 26,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 12,
+   "score": 11.1,
    "evenements": 27,
    "confirmes": 5,
    "terroristes": 0,
@@ -1333,8 +1333,8 @@
    "tendance": [
     10,
     5,
-    301,
-    200
+    300,
+    201
    ],
    "lieux": [
     [
@@ -1941,8 +1941,8 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     52,
-     55
+     53,
+     56
     ],
     "Autres violences": [
      22,
@@ -1966,9 +1966,9 @@
     ]
    },
    "tendance": [
-    96,
+    97,
     5,
-    1015,
+    1019,
     39
    ],
    "lieux": [
@@ -2158,6 +2158,43 @@
      ]
     ],
     [
+     "Walikale",
+     7,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+      ],
+      [
+       "25/12/2026",
+       "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
+      ],
+      [
+       "17/12/2026",
+       "Combats Wazalendo-FRN : des centaines de nouveaux déplacés enregistrés à Walikale",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2026/12/15/actualite/securite/combats-wazalendo-frn-des-centaines-de-nouveaux-deplaces-enregistres"
+      ],
+      [
+       "17/12/2026",
+       "Walikale : nouvelles frappes de drones attribuées au FRN à Mpety et Mera, deux civils tués",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/17/walikale-nouvelles-frappes-de-drones-attribuees-au-frn-mpety-et-mera-deux-civils-tues"
+      ],
+      [
+       "16/12/2026",
+       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
+      ]
+     ]
+    ],
+    [
      "Beni",
      6,
      1,
@@ -2228,43 +2265,6 @@
        "Violents combats entre les Wazalendo et les rebelles du FRN à Masisi",
        "Radio Okapi (RD Congo)",
        "https://www.radiookapi.net/2026/12/12/actualite/securite/violents-combats-entre-les-wazalendo-et-les-rebelles-du-frn-masisi"
-      ]
-     ]
-    ],
-    [
-     "Walikale",
-     6,
-     0,
-     [
-      [
-       "25/12/2026",
-       "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
-      ],
-      [
-       "17/12/2026",
-       "Combats Wazalendo-FRN : des centaines de nouveaux déplacés enregistrés à Walikale",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/12/15/actualite/securite/combats-wazalendo-frn-des-centaines-de-nouveaux-deplaces-enregistres"
-      ],
-      [
-       "17/12/2026",
-       "Walikale : nouvelles frappes de drones attribuées au FRN à Mpety et Mera, deux civils tués",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/17/walikale-nouvelles-frappes-de-drones-attribuees-au-frn-mpety-et-mera-deux-civils-tues"
-      ],
-      [
-       "16/12/2026",
-       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
-      ],
-      [
-       "13/12/2026",
-       "Walikale : le FRN prend le contrôle de la colline Machumbi après des affrontements avec les wazalendo",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/13/walikale-le-frn-prend-le-controle-de-la-colline-machumbi-apres-des-affrontements-avec"
       ]
      ]
     ],
@@ -2640,6 +2640,17 @@
    ],
    "derniers": [
     {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+     "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
+     "lieu": "Walikale",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+    },
+    {
      "date": "25/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
@@ -2737,17 +2748,6 @@
      "recoupe": false,
      "src": "Kivu Morning Post",
      "url": "https://kivumorningpost.com/2026/12/23/masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Ituri - Près de 3 000 civils trouvent refuge auprès de la MONUSCO à Gina face aux violences armées",
-     "extrait": "[Radio Okapi] Plusieurs milliers de civils ont trouvé refuge aux abords de la base de la MONUSCO à Gina, dans le territoire de Djugu, en province de l'Ituri, pour fuir les violences armées.",
-     "lieu": "Ituri, Djugu",
-     "recoupe": true,
-     "src": "AllAfrica (CD)",
-     "url": "https://fr.allafrica.com/stories/202612150563.html"
     }
    ]
   },
@@ -3045,7 +3045,7 @@
    "tendance": [
     13,
     1,
-    221,
+    222,
     20
    ],
    "lieux": [
@@ -3534,7 +3534,7 @@
    "tendance": [
     4,
     0,
-    86,
+    87,
     4
    ],
    "lieux": [
@@ -4649,7 +4649,7 @@
    "tendance": [
     1,
     0,
-    14,
+    15,
     5
    ],
    "lieux": [],
@@ -4686,7 +4686,7 @@
     4,
     3,
     62,
-    31
+    30
    ],
    "lieux": [
     [
@@ -5076,7 +5076,7 @@
    "tendance": [
     12,
     0,
-    354,
+    355,
     24
    ],
    "lieux": [
@@ -5425,7 +5425,7 @@
    "tendance": [
     45,
     41,
-    432,
+    433,
     316
    ],
    "lieux": [
@@ -6260,7 +6260,7 @@
    "tendance": [
     16,
     0,
-    356,
+    358,
     23
    ],
    "lieux": [
@@ -6422,7 +6422,7 @@
    "tendance": [
     7,
     0,
-    100,
+    101,
     2
    ],
    "lieux": [
@@ -6553,8 +6553,8 @@
      7
     ],
     "Terrorisme": [
-     16,
-     17
+     18,
+     19
     ],
     "Autres violences": [
      5,
@@ -6570,9 +6570,9 @@
     ]
    },
    "tendance": [
-    30,
+    32,
     2,
-    208,
+    210,
     8
    ],
    "lieux": [
@@ -6713,6 +6713,25 @@
      ]
     ],
     [
+     "Nampula",
+     2,
+     1,
+     [
+      [
+       "28/12/2026",
+       "Terrorisme: l'archevêque de Nampula parle du massacre de 32 personnes à Nipepe",
+       "Carta de Moçambique",
+       "https://cartamz.com/destaque/56019/terrorismo-arcebispo-de-nampula-fala-em-chacina-de-32-pessoas-em-nipepe/"
+      ],
+      [
+       "27/11/2026",
+       "Industrie extractive : la PRM tue trois personnes à Topuito lors d’une manifestation pour obtenir des indemnités",
+       "Carta de Moçambique",
+       "https://cartamz.com/sociedade/55430/industria-extractiva-prm-baleia-tres-pessoas-em-topuito-num-protesto-por-indemnizacoes/"
+      ]
+     ]
+    ],
+    [
      "Montepuez",
      1,
      1,
@@ -6726,15 +6745,15 @@
      ]
     ],
     [
-     "Nampula",
+     "Muidumbe",
      1,
-     0,
+     1,
      [
       [
-       "27/11/2026",
-       "Industrie extractive : la PRM tue trois personnes à Topuito lors d’une manifestation pour obtenir des indemnités",
+       "28/12/2026",
+       "Terrorisme: six personnes tuées dans une nouvelle attaque à Muidumbe",
        "Carta de Moçambique",
-       "https://cartamz.com/sociedade/55430/industria-extractiva-prm-baleia-tres-pessoas-em-topuito-num-protesto-por-indemnizacoes/"
+       "https://cartamz.com/destaque/56021/terrorismo-insurgentes-matam-seis-pessoas-em-novo-ataque-em-muidumbe/"
       ]
      ]
     ],
@@ -6753,6 +6772,28 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Terrorisme: six personnes tuées dans une nouvelle attaque à Muidumbe",
+     "extrait": "",
+     "lieu": "Muidumbe",
+     "recoupe": false,
+     "src": "Carta de Moçambique",
+     "url": "https://cartamz.com/destaque/56021/terrorismo-insurgentes-matam-seis-pessoas-em-novo-ataque-em-muidumbe/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Terrorisme: l'archevêque de Nampula parle du massacre de 32 personnes à Nipepe",
+     "extrait": "",
+     "lieu": "Nampula",
+     "recoupe": false,
+     "src": "Carta de Moçambique",
+     "url": "https://cartamz.com/destaque/56019/terrorismo-arcebispo-de-nampula-fala-em-chacina-de-32-pessoas-em-nipepe/"
+    },
     {
      "date": "27/12/2026",
      "type": "Terrorisme",
@@ -6840,28 +6881,6 @@
      "recoupe": false,
      "src": "O Pais Mozambique",
      "url": "https://opais.co.mz/mp-pede-pena-maxima-de-24-anos-de-prisao-para-venancio-mondlane-por-terrorismo/"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Enlèvements",
-     "niveau": "mod",
-     "titre": "Chapo annonce l'absence d'enlèvements au Mozambique depuis octobre 2025",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "O Pais Mozambique",
-     "url": "https://opais.co.mz/chapo-anuncia-ausencia-de-raptos-em-mocambique-desde-outubro-de-2025/"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "Terrorisme : Les insurgés tuent et kidnappent à Meluco et Macomia",
-     "extrait": "",
-     "lieu": "Macomia",
-     "recoupe": false,
-     "src": "Carta de Moçambique",
-     "url": "https://cartamz.com/destaque/55926/terrorismo-insurgentes-matam-e-raptam-em-meluco-e-macomia/"
     }
    ]
   },
@@ -7003,7 +7022,7 @@
     11,
     7,
     215,
-    150
+    149
    ],
    "lieux": [
     [
@@ -7316,8 +7335,8 @@
    "tendance": [
     244,
     17,
-    2499,
-    85
+    2498,
+    88
    ],
    "lieux": [
     [
@@ -9181,8 +9200,8 @@
    "tendance": [
     49,
     19,
-    1408,
-    644
+    1413,
+    646
    ],
    "lieux": [
     [
@@ -9545,14 +9564,14 @@
      6
     ],
     "Attaques et combats": [
-     18,
-     18
+     19,
+     19
     ]
    },
    "tendance": [
-    39,
+    40,
     2,
-    256,
+    257,
     12
    ],
    "lieux": [
@@ -9769,6 +9788,25 @@
      ]
     ],
     [
+     "Marka",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Le chef de l'armée somalienne et le directeur de la NISA arrivent à Marka après les affrontements",
+       "Mustaqbal Media",
+       "https://mustaqbalmedia.net/en/somali-army-chief-and-nisa-director-arrive-in-marka-following-clashes/"
+      ],
+      [
+       "16/12/2026",
+       "Marka Administration dit que les Forces fédérales ont le contrôle total de la ville après les affrontements",
+       "Mustaqbal Media",
+       "https://mustaqbalmedia.net/en/marka-administration-says-federal-forces-have-full-control-of-city-after-clashes/"
+      ]
+     ]
+    ],
+    [
      "Puntland",
      2,
      2,
@@ -9814,19 +9852,6 @@
      ]
     ],
     [
-     "Marka",
-     1,
-     0,
-     [
-      [
-       "16/12/2026",
-       "Marka Administration dit que les Forces fédérales ont le contrôle total de la ville après les affrontements",
-       "Mustaqbal Media",
-       "https://mustaqbalmedia.net/en/marka-administration-says-federal-forces-have-full-control-of-city-after-clashes/"
-      ]
-     ]
-    ],
-    [
      "Mudug",
      1,
      1,
@@ -9841,6 +9866,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Le chef de l'armée somalienne et le directeur de la NISA arrivent à Marka après les affrontements",
+     "extrait": "",
+     "lieu": "Marka",
+     "recoupe": false,
+     "src": "Mustaqbal Media",
+     "url": "https://mustaqbalmedia.net/en/somali-army-chief-and-nisa-director-arrive-in-marka-following-clashes/"
+    },
     {
      "date": "27/12/2026",
      "type": "Terrorisme",
@@ -9939,17 +9975,6 @@
      "recoupe": true,
      "src": "Garowe Online",
      "url": "https://www.garoweonline.com/en/news/somalia/baidoa-authorities-say-71-bodies-counted-in-somalia-city-after-fighting"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Des affrontements éclatent entre la police d'Hirshabelle et la milice locale près de Mahaday",
-     "extrait": "",
-     "lieu": "Middle Shabelle",
-     "recoupe": false,
-     "src": "Garowe Online",
-     "url": "https://www.garoweonline.com/en/news/somalia/clashes-erupt-between-hirshabelle-police-and-local-militia-near-mahaday"
     }
    ]
   },
@@ -9971,7 +9996,7 @@
    "tendance": [
     32,
     4,
-    244,
+    245,
     17
    ],
    "lieux": [
@@ -10436,7 +10461,7 @@
    "tendance": [
     18,
     0,
-    238,
+    239,
     7
    ],
    "lieux": [
@@ -10678,7 +10703,7 @@
    "tendance": [
     3,
     2,
-    189,
+    190,
     190
    ],
    "lieux": [
@@ -10799,7 +10824,7 @@
    "tendance": [
     9,
     0,
-    373,
+    374,
     6
    ],
    "lieux": [
@@ -10955,7 +10980,7 @@
    "tendance": [
     1,
     0,
-    92,
+    93,
     4
    ],
    "lieux": [],
@@ -11200,7 +11225,7 @@
    "tendance": [
     22,
     1,
-    296,
+    297,
     12
    ],
    "lieux": [
