@@ -5,11 +5,11 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (sur la branche `essai/niveaux`, pas en ligne)
 
-- sentiqs.com déclaré comme adresse officielle (référencement, filtres web).
-- Fiche pays : « Statistiques » et « Tendances » retirées ; « Niveau d'alerte et récurrence » ; zones d'accidents sur la carte ; évènements récents sous la carte de l'année ; carte filtrable et zoomable ; « Dernières actus » recentrées sûreté.
+- Rien.
 
 ## En ligne (main)
 
+- 28/12 (16 h) : sentiqs.com adresse officielle ; fiche pays refaite (« Statistiques » et « Tendances » retirées, niveau expliqué et récurrence, zones d'accidents, évènements récents sous la carte de l'année, carte filtrable et zoomable).
 - 28/12 : fiches pays gardées sur l'appareil ; « Mes pays » lié au compte ; code d'erreur affiché si Google échoue.
 
 ## À suivre
