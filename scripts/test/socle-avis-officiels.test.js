@@ -77,3 +77,11 @@ test('la fiche pays dessine sa carte à l’ouverture', () => {
   const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
   assert.match(html, /carteSurete\(cy, document\.getElementById\('carteFiche-' \+ cy\)\);/);
 });
+
+test('importance : la grille des Dépêches, pour l’écran comme pour les bulletins', () => {
+  const { importance } = require('../../web/js/importance.js');
+  assert.strictEqual(importance({ titre: 'Attaque : 12 civils tués', niveau: 'crit', famille: 'attaque' }), 'majeur');
+  assert.strictEqual(importance({ titre: 'Attaque à Gao', niveau: 'crit', famille: 'attaque' }), 'important');
+  assert.strictEqual(importance({ titre: 'Manifestation à Dakar', niveau: 'high', famille: 'manifestation' }), 'notable');
+  assert.strictEqual(importance({ titre: 'Tribune : la sécurité', niveau: 'crit', famille: 'attaque' }), 'information');
+});

@@ -21,6 +21,7 @@ const noyau = require('../../web/js/noyau.js');
 const { compteDansNiveau } = require('../../web/js/reperes-surete.js');
 const { estHorsSurete } = require('./hors-surete.js');
 const { FENETRE_JOURS } = require('../../web/js/incidents-auto.js');
+const { extraitPresse } = require('../../web/js/regle-presse.js');
 
 const PAR_PAYS_MAX = 8;
 const SIGNALEMENTS_JOURS = 30;
@@ -320,7 +321,10 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
         z[1]++; if (type === 'Terrorisme') z[2]++;
         lieux.set(nom, z);
       }
-      return { ms, date: jjmmaaaa(ms), type, titre: titreLu, lieu: noms.slice(0, 2).join(', '), recoupe: verifie(g), src: lu.source, url: lu.url || null };
+      const niveau = ['crit', 'high', 'mod'].find((n) => g.some((f) => f.niveau === n)) || 'mod';
+      // Extrait court du média (règle presse), en français seulement.
+      const extrait = extraitPresse(lu.resumeFr || (lu.langue === 'fr' ? lu.resume : '') || '');
+      return { ms, date: jjmmaaaa(ms), type, niveau, titre: titreLu, extrait, lieu: noms.slice(0, 2).join(', '), recoupe: verifie(g), src: lu.source, url: lu.url || null };
     });
     out[cy] = {
       stats,

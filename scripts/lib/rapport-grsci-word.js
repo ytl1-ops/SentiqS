@@ -213,7 +213,7 @@ function construireWord(D, donnees) {
   {
     // Mêmes cadres que le sommaire du PowerPoint (g.cadresSommaire).
     const lignes = (l) => l.map((x) => (x.titre ? par(run(x.t, { bold: true, color: g.VERT, size: 20 }), { spacing: { before: 100 } })
-      : x.puce ? par([run('\u2751  ', { size: 18 }), run(x.t, { size: 18 })], { indent: { left: 240 } })
+      : x.puce ? par([run('\u25C6  ', { size: 16, color: '9D732E' }), run(x.t, { size: 18 })], { indent: { left: 240 } })
         : par(run(x.t, { italics: !!x.vide, size: 18 }))));
     const [cg, cd] = g.cadresSommaire(P);
     const bloc = (titre, enfants) => new TableCell({

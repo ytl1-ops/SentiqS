@@ -2370,7 +2370,7 @@ function pageSommaire(pptx, ctx, P) {
     s.addText(lignes, { x: x + 0.2, y: 1.8, w: 5.65, h: h - 0.65, fontFace: POLICE, fontSize: 10, color: TEXTE, valign: 'top', paraSpaceAfter: 2, fit: 'shrink' });
   };
   const runs = (lignes) => lignes.map((l) => (l.titre ? { text: l.t, options: { bold: true, color: VERT, breakLine: true, paraSpaceBefore: 6 } }
-    : l.puce ? { text: l.t, options: { bullet: { code: '2751' }, breakLine: true } }
+    : l.puce ? { text: l.t, options: { bullet: { code: '25C6' }, breakLine: true } }
       : { text: l.t, options: { italic: !!l.vide, breakLine: true } }));
   const [g, d] = cadresSommaire(P);
   bloc(0.5, g.titre, runs(g.lignes));
@@ -2991,7 +2991,7 @@ function construireWord(D, donnees) {
   {
     // Mêmes cadres que le sommaire du PowerPoint (g.cadresSommaire).
     const lignes = (l) => l.map((x) => (x.titre ? par(run(x.t, { bold: true, color: g.VERT, size: 20 }), { spacing: { before: 100 } })
-      : x.puce ? par([run('\u2751  ', { size: 18 }), run(x.t, { size: 18 })], { indent: { left: 240 } })
+      : x.puce ? par([run('\u25C6  ', { size: 16, color: '9D732E' }), run(x.t, { size: 18 })], { indent: { left: 240 } })
         : par(run(x.t, { italics: !!x.vide, size: 18 }))));
     const [cg, cd] = g.cadresSommaire(P);
     const bloc = (titre, enfants) => new TableCell({
