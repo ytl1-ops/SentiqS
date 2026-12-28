@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T04:53:25.732Z",
+ "genere": "2026-12-28T05:07:44.842Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -848,7 +848,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.2,
+   "score": 27.9,
    "evenements": 76,
    "confirmes": 27,
    "terroristes": 3,
@@ -1009,7 +1009,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.3,
+   "score": 9.2,
    "evenements": 17,
    "confirmes": 9,
    "terroristes": 4,
@@ -1058,7 +1058,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.8,
+   "score": 53.2,
    "evenements": 167,
    "confirmes": 55,
    "terroristes": 8,
@@ -2767,8 +2767,8 @@
      2
     ],
     "Autres violences": [
-     2,
-     2
+     3,
+     3
     ],
     "Terrorisme": [
      1,
@@ -2776,10 +2776,10 @@
     ]
    },
    "tendance": [
-    21,
+    22,
     2,
-    170,
-    14
+    169,
+    16
    ],
    "lieux": [
     [
@@ -2820,6 +2820,25 @@
      ]
     ],
     [
+     "Vakaga",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Ouanda-Djallé : trois chasseurs capturés, ligotés aux arbres et violemment tabassés par des hommes armés dans la brousse",
+       "Corbeau News Centrafrique",
+       "https://corbeaunews-centrafrique.org/chasseurs-ouanda-djalle-attaque-brousse/"
+      ],
+      [
+       "13/12/2026",
+       "Vakaga : plusieurs mois après les attaques d’Amdafock, les déplacés d’Amkourmaï attendent toujours de l’aide",
+       "Corbeau News Centrafrique",
+       "https://corbeaunews-centrafrique.org/vakaga-plusieurs-mois-apres-les-attaques-damdafock-les-deplaces-damkourmai-attendent-toujours-de-laide/"
+      ]
+     ]
+    ],
+    [
      "Haut-Mbomou",
      1,
      0,
@@ -2829,19 +2848,6 @@
        "Haut-Mbomou : La population surnomme les mercenaires russes “les rebelles de la ville",
        "Corbeau News Centrafrique",
        "https://corbeaunews-centrafrique.org/haut-mbomou-la-population-surnomme-les-mercenaires-russes-les-rebelles-de-la-ville/"
-      ]
-     ]
-    ],
-    [
-     "Vakaga",
-     1,
-     0,
-     [
-      [
-       "13/12/2026",
-       "Vakaga : plusieurs mois après les attaques d’Amdafock, les déplacés d’Amkourmaï attendent toujours de l’aide",
-       "Corbeau News Centrafrique",
-       "https://corbeaunews-centrafrique.org/vakaga-plusieurs-mois-apres-les-attaques-damdafock-les-deplaces-damkourmai-attendent-toujours-de-laide/"
       ]
      ]
     ],
@@ -2860,6 +2866,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "high",
+     "titre": "Ouanda-Djallé : trois chasseurs capturés, ligotés aux arbres et violemment tabassés par des hommes armés dans la brousse",
+     "extrait": "Écouter l’articleTélécharger Des chasseurs ont été attaqués mercredi 23 décembre 2026 par des hommes armés non identifiés dans les environs de Ouanda-Djallé, dans la préfecture de la Vakaga.",
+     "lieu": "Vakaga",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/chasseurs-ouanda-djalle-attaque-brousse/"
+    },
     {
      "date": "27/12/2026",
      "type": "Enlèvements",
@@ -2958,17 +2975,6 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/election-constitution-dialogue-les-trois-etapes-dun-hold-up-democratique-comment-le-clan-touadera-prevoit-de-regner-jusquen-2052/"
-    },
-    {
-     "date": "10/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Centrafrique : deux caporaux des FACA de retour d’Ouganda pris en flagrant délit de vol de moto et violemment lynchés à Bangui",
-     "extrait": "Deux caporaux des Forces armées centrafricaines (FACA), récemment revenus d’une formation militaire en Ouganda, ont été violemment tabassés par une foule de conducteurs de taxi-moto, mardi 8 décembre…",
-     "lieu": "Bangui",
-     "recoupe": false,
-     "src": "Corbeau News Centrafrique",
-     "url": "https://corbeaunews-centrafrique.org/centrafrique-deux-caporaux-des-faca-de-retour-douganda-pris-en-flagrant-delit-de-vol-de-moto-et-violemment-lynches-a-bangui/"
     }
    ]
   },
@@ -3036,7 +3042,7 @@
    "tendance": [
     13,
     1,
-    210,
+    211,
     18
    ],
    "lieux": [
