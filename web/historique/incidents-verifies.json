@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T09:06:20.735Z",
+ "genere": "2026-12-28T09:24:16.156Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -851,7 +851,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.2,
+   "score": 28.5,
    "evenements": 76,
    "confirmes": 27,
    "terroristes": 3,
@@ -879,8 +879,8 @@
    "terroristesConfirmes": 0
   },
   "CV": {
-   "score": 0,
-   "evenements": 0,
+   "score": 0.3,
+   "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1969,7 +1969,7 @@
     96,
     5,
     1015,
-    38
+    39
    ],
    "lieux": [
     [
@@ -3045,7 +3045,7 @@
    "tendance": [
     13,
     1,
-    220,
+    221,
     20
    ],
    "lieux": [
@@ -3237,16 +3237,31 @@
     "Autres violences": [
      1,
      1
+    ],
+    "Attaques et combats": [
+     1,
+     1
     ]
    },
    "tendance": [
-    1,
+    2,
     0,
-    47,
+    48,
     0
    ],
    "lieux": [],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Personne n'est trop petit pour être attaqué.",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Expresso das Ilhas",
+     "url": "https://expressodasilhas.cv/opiniao/2026/12/28/ja-ninguem-e-pequeno-demais-para-ser-atacado/106121"
+    },
     {
      "date": "17/12/2026",
      "type": "Autres violences",
@@ -3321,7 +3336,7 @@
    "tendance": [
     11,
     1,
-    309,
+    310,
     28
    ],
    "lieux": [
@@ -3598,8 +3613,8 @@
    "tendance": [
     2,
     0,
-    255,
-    8
+    254,
+    9
    ],
    "lieux": [],
    "derniers": [
@@ -4416,8 +4431,8 @@
    "tendance": [
     24,
     1,
-    175,
-    16
+    174,
+    17
    ],
    "lieux": [
     [
@@ -5061,8 +5076,8 @@
    "tendance": [
     12,
     0,
-    355,
-    23
+    354,
+    24
    ],
    "lieux": [
     [
@@ -6557,7 +6572,7 @@
    "tendance": [
     30,
     2,
-    207,
+    208,
     8
    ],
    "lieux": [
@@ -7301,7 +7316,7 @@
    "tendance": [
     244,
     17,
-    2495,
+    2498,
     85
    ],
    "lieux": [
@@ -9160,7 +9175,7 @@
    "tendance": [
     49,
     19,
-    1407,
+    1409,
     642
    ],
    "lieux": [
@@ -9950,8 +9965,8 @@
    "tendance": [
     32,
     4,
-    245,
-    16
+    244,
+    17
    ],
    "lieux": [
     [
@@ -10415,7 +10430,7 @@
    "tendance": [
     18,
     0,
-    237,
+    238,
     7
    ],
    "lieux": [
@@ -10658,7 +10673,7 @@
     3,
     2,
     188,
-    191
+    190
    ],
    "lieux": [
     [
@@ -10978,8 +10993,8 @@
    "tendance": [
     11,
     0,
-    193,
-    29
+    191,
+    31
    ],
    "lieux": [
     [
