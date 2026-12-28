@@ -149,6 +149,7 @@ test('authDomain suit le domaine Firebase Hosting, pas GitHub Pages', () => {
   // DOMAINE_AUTH_HOSTING repasse à true, web.app doit suivre son domaine.
   const actif = /var DOMAINE_AUTH_HOSTING = true;/.test(src);
   assert.equal(domaine('sentiqs-235ce.web.app'), actif ? 'sentiqs-235ce.web.app' : 'sentiqs-235ce.firebaseapp.com');
+  assert.equal(domaine('sentiqs.com'), actif ? 'sentiqs.com' : 'sentiqs-235ce.firebaseapp.com');
   assert.equal(domaine('ytl1-ops.github.io'), 'sentiqs-235ce.firebaseapp.com');
   assert.equal(domaine('autre-projet.web.app'), 'sentiqs-235ce.firebaseapp.com');
 });

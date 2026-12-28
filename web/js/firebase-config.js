@@ -41,9 +41,12 @@ window.SENTIQ_FIREBASE_CONFIG = {
 // firebaseapp.com : la fenêtre Google (signInWithPopup) fonctionne, seul le
 // repli par redirection, quand le navigateur bloque la fenêtre, peut revenir
 // sans session. L'URI ajoutée, passer DOMAINE_AUTH_HOSTING à true.
+// Vérifié le 28/12/2026 : l'URI web.app est toujours refusée. Il en faut une par
+// adresse de HOTES_AUTH_HOSTING, sentiqs.com compris.
 var DOMAINE_AUTH_HOSTING = false;
+var HOTES_AUTH_HOSTING = ['sentiqs-235ce.web.app', 'sentiqs-235ce.firebaseapp.com', 'sentiqs.com', 'www.sentiqs.com'];
 (function () {
   var c = window.SENTIQ_FIREBASE_CONFIG;
   var h = typeof location !== 'undefined' ? String(location.hostname || '') : '';
-  if (DOMAINE_AUTH_HOSTING && c && (h === c.projectId + '.web.app' || h === c.projectId + '.firebaseapp.com')) c.authDomain = h;
+  if (DOMAINE_AUTH_HOSTING && c && HOTES_AUTH_HOSTING.indexOf(h) !== -1) c.authDomain = h;
 })();
