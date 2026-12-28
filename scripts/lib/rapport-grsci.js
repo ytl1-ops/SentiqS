@@ -656,14 +656,13 @@ function pageMarquant(pptx, ctx, titreNum, titre, f, pays, nomPays, confiance, f
 
 
 const LIGNES_SOMMAIRE = 24;
-// Une entrée = une ligne. En capitales et coupées à 84 caractères, elles
-// prenaient deux lignes et la colonne de droite débordait du cadre sur le
-// pied de page (rapport de novembre, 14/11/2026). Casse de phrase, coupe au
-// mot à 72 caractères, et au plus LIGNES_SOMMAIRE lignes par cadre.
+// Casse de phrase et titre entier (28/12/2026 : plus rien de coupé). Un titre
+// long prend deux ou trois lignes : on met alors moins d'entrées, pour ne pas
+// dépasser LIGNES_SOMMAIRE lignes par cadre (débordement de novembre).
 function entreeSommaire(f) {
   const marque = !f.titreFr && LANGUE_ORIGINE[f.langue] ? '(' + LANGUE_ORIGINE[f.langue] + ') ' : '';
   const t = marque + redaction.phraseDe(f);
-  return t.length > 72 ? t.slice(0, 71).replace(/\s+\S*$/, '') + ' …' : t;
+  return t;
 }
 /**
  * Les deux cadres de la table des matières, partagés par le PowerPoint et le
@@ -686,7 +685,12 @@ function cadresSommaire(P) {
       const faits = faitsRubrique(d, r, P.max);
       if (!faits.length) continue;
       gauche.push({ t: r.titre, titre: true });
-      faits.slice(0, parRubrique).forEach((f) => gauche.push({ t: entreeSommaire(f), puce: true }));
+      let lignes = 0;
+      faits.slice(0, parRubrique).forEach((f, i) => {
+        const t = entreeSommaire(f);
+        lignes += Math.ceil(t.length / 68);
+        if (!i || lignes <= parRubrique) gauche.push({ t, puce: true });
+      });
     }
     cadres.push({ titre: principal.sommaire, lignes: gauche });
     if (P.groupe && P.groupe.pays.length) cadres.push({ titre: P.groupe.sommaire, lignes: lignesPays(P.groupe.pays) });

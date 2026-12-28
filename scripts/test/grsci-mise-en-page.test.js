@@ -23,9 +23,10 @@ test('un titre tout en capitales est ramené en casse de phrase, noms propres et
   assert.strictEqual(redaction.phraseDe({ titre: 'Le Mali et la CEDEAO', resume: '' }), 'Le Mali et la CEDEAO');
 });
 
-test('le sommaire est en casse de phrase, coupé au mot, et borné en lignes', () => {
+test('le sommaire est en casse de phrase, titres entiers, et borné en lignes', () => {
   assert.match(src, /const LIGNES_SOMMAIRE = \d+/);
-  assert.match(src, /const t = marque \+ redaction\.phraseDe\(f\);\n\s+return t\.length > 72/);
+  assert.match(src, /const t = marque \+ redaction\.phraseDe\(f\);\n\s+return t;/);
+  assert.match(src, /lignes \+= Math\.ceil\(t\.length \/ 68\)/);
   // Le Word lit les mêmes cadres que le PowerPoint depuis le 25/11/2026.
   assert.match(srcWord, /g\.cadresSommaire\(P\)/);
   assert.doesNotMatch(srcWord, /court\(g\.titreDeFait\(f\)\)/);

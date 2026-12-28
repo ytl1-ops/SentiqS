@@ -22,7 +22,7 @@
   const FAMILLES = [/inondation|flood|pluies/, /incendie|\bfire\b|\bblaze\b/, /effondrement|collapse|eboulement/, /naufrage|chavire|capsiz/, /accident|collision|\bcrash/];
   const PAS_UN_LIEU = new Set(('les des une dans pour avec apres selon plus deux trois cinq inondations inondation incendie accident effondrement naufrage fortes pluies morts bilan provisoire afrique drame grave nouveau violent terrible route floods flood fire killed dead heavy rains least').split(' '));
   // Six premières lettres : « Kinshassa » et « Kinshasa » sont le même lieu.
-  const lieux = (titre) => (String(titre).match(/(?<![\wÀ-ÿ])[A-ZÉÈ][a-zà-ÿ]{3,}/g) || []).map(sansAccents).filter((m) => !PAS_UN_LIEU.has(m)).map((m) => m.slice(0, 6));
+  const lieux = (titre) => (String(titre).match(/(?:^|[^\wÀ-ÿ])[A-ZÉÈ][a-zà-ÿ]{3,}/g) || []).map((m) => m.replace(/^[^A-ZÉÈ]+/, '')).map(sansAccents).filter((m) => !PAS_UN_LIEU.has(m)).map((m) => m.slice(0, 6));
   // Chaque titre est lu et analysé une fois : relire et retraduire les deux
   // titres à chaque comparaison bloquait le téléphone plus d'une minute à
   // l'ouverture du Flux (mesuré le 25/12/2026 sur 5 127 actus).
@@ -282,7 +282,7 @@
   const MULT = '(?:\\s*(milliards?|billion|bn|millions?))?';
   const MOTS = 'f ?cfa|francs? cfa|francs?|f|nairas?|cedis?|shillings?|rands?|dinars?|dirhams?|birrs?|us ?\\$|usd|\\$(?: us)?|dollars?';
   const APRES = new RegExp(NB + MULT + '\\s*(?:de |d[\'’] ?)?(' + MOTS + ')(?![a-zà-ÿ])', 'gi');
-  const AVANT = new RegExp('(?<![a-zà-ÿ0-9])(us\\$|usd|\\$|₦|gh[₵¢]|ksh|tsh|ugx|r(?=\\d)|n(?=\\d))\\s?' + NB + MULT, 'gi');
+  const AVANT = new RegExp('(us\\$|usd|\\$|₦|gh[₵¢]|ksh|tsh|ugx|r(?=\\d)|n(?=\\d))\\s?' + NB + MULT, 'gi');
   const PRODUIT = /gasoil|gazole|diesel|super|sans plomb|essence|petrol|kerosene|p[ée]trole lampant|butane/gi;
   function nombre(t, code) {
     let s = t.replace(/[\s\u00a0\u202f]/g, '');
@@ -301,7 +301,12 @@
       if (valeur > 0) lus.push({ i, produit: produit && produit[0].toUpperCase() + produit.slice(1).toLowerCase(), valeur, code });
     };
     for (const m of t.matchAll(APRES)) lire(m[1], m[2], m[3], m.index);
-    for (const m of t.matchAll(AVANT)) lire(m[2], m[3], m[1], m.index);
+    // Devise au début d'un mot seulement (sans « lookbehind »).
+    let m; AVANT.lastIndex = 0;
+    while ((m = AVANT.exec(t))) {
+      if (/[a-zà-ÿ0-9]/i.test(t.charAt(m.index - 1) || ' ')) { AVANT.lastIndex = m.index + 1; continue; }
+      lire(m[2], m[3], m[1], m.index);
+    }
     const vus = new Set();
     return lus.sort((a, b) => a.i - b.i).filter((x) => { const c = x.code + x.valeur + x.produit; if (vus.has(c)) return false; vus.add(c); return true; }).slice(0, 3);
   }

@@ -139,9 +139,17 @@
     const boite = (s, x, y, w, h, titre, lignes, o) => {
       o = o || {};
       s.addShape('rect', { x, y, w, h, fill: { color: o.fond || PANNEAU }, line: { color: o.bord || FILET, width: 0.75 } });
+      // Le texte entre en entier : le corps se réduit quand il dépasse la boîte.
+      let taille = o.taille || 12;
+      const hauteur = (c) => {
+        const parLigne = Math.max(10, Math.floor((w - 0.45) * 72 / (c * 0.52)));
+        const n = (lignes || []).reduce((s2, l) => s2 + Math.ceil(String(l && l.text != null ? l.text : l).length / parLigne || 1), 0);
+        return (n * c * 1.2 + (lignes || []).length * 4 + (titre ? (c + 2) * 1.4 * Math.ceil(String(titre).length / parLigne || 1) : 0)) / 72 + 0.16;
+      };
+      while (taille > 8 && hauteur(taille) > h) taille -= 0.5;
       const runs = [];
-      if (titre) runs.push({ text: titre, options: { bold: true, fontSize: o.taille ? o.taille + 2 : 15, color: o.couleurTitre || VERT, breakLine: true } });
-      (lignes || []).forEach((l, i) => runs.push({ text: l, options: { fontSize: o.taille || 12, color: ENCRE, breakLine: i < lignes.length - 1, bullet: o.puces === false ? false : true, paraSpaceBefore: 4 } }));
+      if (titre) runs.push({ text: titre, options: { bold: true, fontSize: taille < (o.taille || 12) ? taille + 2 : (o.taille ? o.taille + 2 : 15), color: o.couleurTitre || VERT, breakLine: true } });
+      (lignes || []).forEach((l, i) => runs.push({ text: l, options: { fontSize: taille, color: ENCRE, breakLine: i < lignes.length - 1, bullet: o.puces === false ? false : true, paraSpaceBefore: 4 } }));
       if (runs.length) s.addText(runs, { x: x + 0.12, y: y + 0.08, w: w - 0.24, h: h - 0.16, valign: 'top', fit: 'shrink' });
     };
     const tableau = (s, tete, lignes, largeurs, y, o) => {
@@ -158,7 +166,7 @@
         const x = 0.5 + i * w;
         s.addText(dateCourte(f.ts), { x, y, w: w - 0.08, h: 0.4, fontSize: 13, bold: true, color: BRONZE });
         s.addShape('ellipse', { x: x + 0.02, y: y + 0.53, w: 0.18, h: 0.18, fill: { color: (RANG[f.niveau] ?? 3) === 0 ? 'B91C1C' : VERT }, line: { color: 'FFFFFF', width: 1 } });
-        s.addText([{ text: couper(f.titre, 120), options: { breakLine: true } }, { text: [f.ville, region ? f.pays : null].filter(Boolean).join(' · '), options: { color: GRIS, fontSize: 10 } }],
+        s.addText([{ text: couper(f.titre, 300), options: { breakLine: true } }, { text: [f.ville, region ? f.pays : null].filter(Boolean).join(' · '), options: { color: GRIS, fontSize: 10 } }],
           { x, y: y + 0.85, w: w - 0.1, h: 1.9, fontSize: 11, color: ENCRE, valign: 'top', fit: 'shrink' });
       });
     };
@@ -258,7 +266,7 @@
       const lignes = DOMAINES.map((dm) => {
         const l = P(dm.cle), niv = NIVEAUX[niveauDomaine(l, dm.cle, niveauPays)], t = trd(l), top = l.slice().sort(parGravite)[0];
         return [{ t: dm.nom, o: { bold: true } }, { t: niv.nom, o: { bold: true, color: 'FFFFFF', fill: { color: niv.col }, align: 'center' } }, { t: t.signe + ' ' + t.nom, o: { color: t.col, bold: true } },
-          { t: l.length ? l.length + ' faits. Le plus grave : ' + couper(top.titre, 130) : 'Aucun fait retenu sur la période.' }];
+          { t: l.length ? l.length + ' faits. Le plus grave : ' + couper(top.titre, 300) : 'Aucun fait retenu sur la période.' }];
       });
       tableau(s, ['Domaine', 'Niveau', 'Tendance', 'Justification'], lignes, [2.0, 1.4, 1.9, 7.03], 1.45, { taille: 12, rang: 0.9 });
     }
@@ -274,7 +282,7 @@
       const s = entete('Introduction', 'Les quatre lignes de force de la période');
       DOMAINES.forEach((dm, i) => {
         const l = P(dm.cle).slice().sort(parGravite);
-        boite(s, 0.5 + (i % 2) * 6.25, 1.45 + Math.floor(i / 2) * 2.72, 6.08, 2.57, dm.nom + ' : ' + l.length + ' faits, ' + trd(l).nom.toLowerCase(), l.slice(0, 3).map((f) => couper(f.titre, 110)));
+        boite(s, 0.5 + (i % 2) * 6.25, 1.45 + Math.floor(i / 2) * 2.72, 6.08, 2.57, dm.nom + ' : ' + l.length + ' faits, ' + trd(l).nom.toLowerCase(), l.slice(0, 3).map((f) => couper(f.titre, 300)));
       });
     }
 
@@ -306,7 +314,7 @@
           lot.forEach((pt) => {
             runs.push({ text: pt.titre, options: { bold: true, fontSize: 13, color: VERT, breakLine: true, paraSpaceBefore: 8 } });
             runs.push({ text: pt.texte, options: { fontSize: 11, breakLine: true } });
-            pt.preuves.forEach((x) => runs.push({ text: couper(x.titre, 130) + ' (' + [x.date, region ? x.pays : x.ville, x.source].filter(Boolean).join(' · ') + ')', options: { bullet: true, fontSize: 10, breakLine: true } }));
+            pt.preuves.forEach((x) => runs.push({ text: couper(x.titre, 300) + ' (' + [x.date, region ? x.pays : x.ville, x.source].filter(Boolean).join(' · ') + ')', options: { bullet: true, fontSize: 10, breakLine: true } }));
           });
           if (runs.length) s.addText(runs, { x: 0.5 + c * 6.27, y: 1.35, w: 6.06, h: 5.6, color: ENCRE, valign: 'top', fit: 'shrink', margin: 0 });
         });
@@ -319,9 +327,9 @@
       const s = entete(titre, sous);
       if (!l.length) { s.addText('Aucun fait retenu sur la période.', { x: 0.75, y: 1.6, w: 11, h: 0.5, fontSize: 14, italic: true, color: GRIS }); return; }
       const avecSrc = l.some((f) => f.media);
-      tableau(s, ['Date', region ? 'Pays · lieu' : 'Lieu', 'Fait'].concat(avecSrc ? ['Source'] : []), l.map((f) => [dateCourte(f.ts), [region ? f.pays : null, f.ville].filter(Boolean).join(' · ') || '—', couper(f.titre, avecSrc ? 120 : 150)].concat(avecSrc ? [couper(f.media || '—', 24)] : [])), avecSrc ? [1.1, 2.0, 7.2, 2.03] : [1.1, 2.0, 9.23], 1.45, { rang: 0.5 });
+      tableau(s, ['Date', region ? 'Pays · lieu' : 'Lieu', 'Fait'].concat(avecSrc ? ['Source'] : []), l.map((f) => [dateCourte(f.ts), [region ? f.pays : null, f.ville].filter(Boolean).join(' · ') || '—', couper(f.titre, 300)].concat(avecSrc ? [couper(String(f.media || '—').split(/\s+[-–—|]\s+|\s*:\s+/)[0], 40)] : [])), avecSrc ? [1.1, 2.0, 7.2, 2.03] : [1.1, 2.0, 9.23], 1.45, { rang: 0.5 });
       const lec = lectureFixe ? [lectureFixe] : lecture(liste);
-      if (lec.length) boite(s, 0.5, 5.75, 12.33, 1.15, 'Lecture : ce que ça implique', lec.map((x) => couper(x, 260)), { puces: false, taille: 11 });
+      if (lec.length) boite(s, 0.5, 5.75, 12.33, 1.15, 'Lecture : ce que ça implique', lec.map((x) => couper(x, 600)), { puces: false, taille: 11 });
     };
 
     if (!region) {
@@ -359,9 +367,9 @@
       types.slice(0, 4).forEach((t) => {
         const l = t.faits.slice().sort(parGravite);
         const s = entete(t.nom, t.faits.length + ' faits · ' + trd(t.faits).nom.toLowerCase());
-        l.slice(0, 4).sort(parDate).forEach((f, i) => boite(s, 0.5 + (i % 2) * 4.2, 1.45 + Math.floor(i / 2) * 2.35, 4.05, 2.2, dateCourte(f.ts) + (f.ville ? ' · ' + f.ville : ''), [couper(f.titre, 130), f.media ? 'Source : ' + f.media : ''].filter(Boolean), { puces: false, taille: 11 }));
-        boite(s, 9.0, 1.45, 3.83, 2.2, 'Ce que ça implique', lecture(l).map((x) => couper(x, 240)), { puces: false, taille: 11 });
-        boite(s, 9.0, 3.8, 3.83, 2.2, 'À surveiller', surveiller(l).map((x) => couper(x, 130)), { taille: 11 });
+        l.slice(0, 4).sort(parDate).forEach((f, i) => boite(s, 0.5 + (i % 2) * 4.2, 1.45 + Math.floor(i / 2) * 2.35, 4.05, 2.2, dateCourte(f.ts) + (f.ville ? ' · ' + f.ville : ''), [couper(f.titre, 300), f.media ? 'Source : ' + f.media : ''].filter(Boolean), { puces: false, taille: 11 }));
+        boite(s, 9.0, 1.45, 3.83, 2.2, 'Ce que ça implique', lecture(l).map((x) => couper(x, 600)), { puces: false, taille: 11 });
+        boite(s, 9.0, 3.8, 3.83, 2.2, 'À surveiller', surveiller(l).map((x) => couper(x, 400)), { taille: 11 });
       });
     } else {
       const s = entete('Les faits les plus lourds de la période', 'Dans l’ordre');
@@ -369,7 +377,7 @@
     }
     if (m.incidents.length) {
       const s = entete('Chronologie des incidents vérifiés', 'Recoupés ; les plus récents');
-      tableau(s, ['Date', region ? 'Pays' : 'Niveau', 'Incident'], m.incidents.slice(-11).map((x) => [dateCourte(x.ts) + ' ' + new Date(x.ts).getUTCFullYear(), region ? x.pays : x.niveau.toUpperCase(), couper(x.titre, 140)]), [1.6, 2.0, 8.73], 1.45, { rang: 0.42 });
+      tableau(s, ['Date', region ? 'Pays' : 'Niveau', 'Incident'], m.incidents.slice(-11).map((x) => [dateCourte(x.ts) + ' ' + new Date(x.ts).getUTCFullYear(), region ? x.pays : x.niveau.toUpperCase(), couper(x.titre, 300)]), [1.6, 2.0, 8.73], 1.45, { rang: 0.42 });
     }
 
     // ── Pays (région) ──
@@ -385,12 +393,12 @@
           .forEach(([v, nom], i) => s.addText([{ text: String(v), options: { fontSize: 30, bold: true, color: VERT, breakLine: true } }, { text: nom, options: { fontSize: 11, color: ENCRE } }], { x: 0.6, y: 1.95 + i * 1.18, w: 2.8, h: 1.1 }));
         [['politique', 'Politique'], ['securite', 'Sécurité'], ['social', 'Social']].forEach(([cle, nom], i) => {
           const l = dm(cle);
-          boite(s, 3.7, 1.45 + i * 1.82, 9.13, 1.7, nom + ' · ' + l.length + ' faits', l.length ? l.slice(0, 3).map((f) => dateCourte(f.ts) + ' : ' + couper(f.titre, 120)) : ['Aucun fait retenu.'], { taille: 11 });
+          boite(s, 3.7, 1.45 + i * 1.82, 9.13, 1.7, nom + ' · ' + l.length + ' faits', l.length ? l.slice(0, 3).map((f) => dateCourte(f.ts) + ' : ' + couper(f.titre, 300)) : ['Aucun fait retenu.'], { taille: 11 });
         });
         const s2 = entete(p.nom + ' : chronologie et lecture', 'Faits marquants de la période');
         chronologie(s2, p.faits.slice().sort(parGravite).slice(0, 5).sort(parDate), 1.5);
-        boite(s2, 0.5, 4.55, 6.08, 2.35, 'Ce que ça implique', lecture(p.faits.slice().sort(parGravite)).map((x) => couper(x, 300)), { puces: false });
-        boite(s2, 6.75, 4.55, 6.08, 2.35, 'Points d’attention', surveiller(p.faits).map((x) => couper(x, 160)));
+        boite(s2, 0.5, 4.55, 6.08, 2.35, 'Ce que ça implique', lecture(p.faits.slice().sort(parGravite)).map((x) => couper(x, 600)), { puces: false });
+        boite(s2, 6.75, 4.55, 6.08, 2.35, 'Points d’attention', surveiller(p.faits).map((x) => couper(x, 400)));
       });
       intercalaire('III', 'Enjeux transversaux', 'Évolution comparée et tendances communes.');
       {
@@ -421,7 +429,7 @@
       [['politique', 'Sociopolitique'], ['securite', 'Sécurité'], ['economie', 'Économie']].forEach(([cle, nom], i) => {
         const l = cle === 'politique' ? P('politique').concat(P('social')) : P(cle), t = trd(l), x = 0.5 + i * 4.16;
         s.addShape('ellipse', { x: x + 1.7, y: 1.5, w: 0.55, h: 0.55, fill: { color: NIVEAUX[niveauDomaine(l, cle, niveauPays)].col } });
-        boite(s, x, 2.2, 4.0, 4.5, nom + ' : ' + t.nom.toLowerCase(), l.slice().sort(parGravite).slice(0, 4).map((f) => couper(f.titre, 100)), { taille: 12 });
+        boite(s, x, 2.2, 4.0, 4.5, nom + ' : ' + t.nom.toLowerCase(), l.slice().sort(parGravite).slice(0, 4).map((f) => couper(f.titre, 300)), { taille: 12 });
       });
     }
     if (agenda.length) {
@@ -429,7 +437,7 @@
       const jours = (e) => (e.ts - m.fin) / 86400000;
       [['Dans les 30 jours', (e) => jours(e) <= 30], ['De 1 à 3 mois', (e) => jours(e) > 30 && jours(e) <= 90], ['Au-delà', (e) => jours(e) > 90]].forEach(([t, garder], i) => {
         const l = agenda.filter(garder).sort(parDate).slice(0, 7);
-        boite(s, 0.5 + i * 4.16, 1.45, 4.0, 5.45, t, l.length ? l.map((e) => dateCourte(e.ts) + (region ? ' · ' + e.pays : '') + ' : ' + couper(e.titre, 90)) : ['Aucun rendez-vous annoncé à ce jour.'], { taille: 11 });
+        boite(s, 0.5 + i * 4.16, 1.45, 4.0, 5.45, t, l.length ? l.map((e) => dateCourte(e.ts) + (region ? ' · ' + e.pays : '') + ' : ' + couper(e.titre, 300)) : ['Aucun rendez-vous annoncé à ce jour.'], { taille: 11 });
       });
     }
     {
@@ -455,18 +463,18 @@
       const s = entete('Recommandations', region ? 'Selon le niveau le plus élevé de la zone : ' + String(m.niveauRecommande || '').toUpperCase() : 'Consignes du niveau ' + String(m.niveauRecommande || '').toUpperCase() + ', à adapter à vos sites');
       const c = m.mesures || {};
       [['Expatriés', c.expatries], ['Personnel local', c.locaux], ['Sites', c.installations], ['Véhicules et déplacements', c.vehicules]].forEach(([t, l], i) => {
-        boite(s, 0.5 + (i % 2) * 6.25, 1.45 + Math.floor(i / 2) * 2.72, 6.08, 2.57, t, (l && l.length ? l : ['Vigilance habituelle.']).map((x) => couper(x, 150)), { taille: 13 });
+        boite(s, 0.5 + (i % 2) * 6.25, 1.45 + Math.floor(i / 2) * 2.72, 6.08, 2.57, t, (l && l.length ? l : ['Vigilance habituelle.']).map((x) => couper(x, 400)), { taille: 13 });
       });
     }
     {
       const signaux = [types[0] && (types[0].nom + ' : ' + (surveiller(types[0].faits)[0] || 'suites des autorités.')),
         lieux[0] && ((region ? 'Pays ' : 'Localité ') + lieux[0].nom + ' : ' + lieux[0].nombre + ' faits sur la période, à suivre en premier.'),
-        agenda.slice().sort(parDate)[0] && ('Prochaine échéance, le ' + dateCourte(agenda.slice().sort(parDate)[0].ts) + ' : ' + couper(agenda.slice().sort(parDate)[0].titre, 140))].filter(Boolean);
+        agenda.slice().sort(parDate)[0] && ('Prochaine échéance, le ' + dateCourte(agenda.slice().sort(parDate)[0].ts) + ' : ' + couper(agenda.slice().sort(parDate)[0].titre, 300))].filter(Boolean);
       const s = entete(signaux.length === 3 ? 'Trois signaux à suivre en priorité' : 'Signaux à suivre en priorité', m.libelle);
       (signaux.length ? signaux : ['Aucun signal dégagé des faits de la période.']).forEach((t, i) => {
         const y = 1.6 + i * 1.6;
         s.addText(String(i + 1), { x: 0.75, y, w: 0.9, h: 1.2, fontSize: 48, bold: true, color: BRONZE });
-        s.addText(couper(t, 240), { x: 1.9, y: y + 0.1, w: 10.8, h: 1.1, fontSize: 18, color: ENCRE, valign: 'middle', fit: 'shrink' });
+        s.addText(couper(t, 600), { x: 1.9, y: y + 0.1, w: 10.8, h: 1.1, fontSize: 18, color: ENCRE, valign: 'middle', fit: 'shrink' });
       });
     }
     return pptx;

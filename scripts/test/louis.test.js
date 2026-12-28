@@ -17,7 +17,9 @@ test('une bulle flottante ouvre l\'assistant, nommée Louis, traduisible et masq
   assert.match(b[0], /data-i18n="louis_bulle"/);
   assert.match(HTML, /louis_bulle:'Veille active'[\s\S]*louis_bulle:'Veille active'/, 'clé louis_bulle en FR et en EN');
   // Jamais sur l'écran de connexion, ni par-dessus une fenêtre, ni imprimée.
-  assert.match(HTML, /body:has\(#authOverlay:not\(\.hidden\)\) \.louis-bulle,html\.as-ouvert \.louis-bulle,html\.fenetre-ouverte \.louis-bulle\{display:none\}/);
+  // Deux règles : un navigateur sans :has ne doit pas perdre la seconde.
+  assert.match(HTML, /body:has\(#authOverlay:not\(\.hidden\)\) \.louis-bulle\{display:none\}/);
+  assert.match(HTML, /\nhtml\.as-ouvert \.louis-bulle,html\.fenetre-ouverte \.louis-bulle\{display:none\}/);
   assert.match(HTML, /@media print\{\.louis-bulle\{display:none !important\}\}/);
 });
 

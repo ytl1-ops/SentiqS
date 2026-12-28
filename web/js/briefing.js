@@ -72,6 +72,10 @@
 
   const net = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
   const couper = (s, n) => { s = net(s); if (s.length <= n) return s; const c = s.slice(0, n - 1); return (c.lastIndexOf(' ') > n * 0.6 ? c.slice(0, c.lastIndexOf(' ')) : c).replace(/[,;:.\s]+$/, '') + '…'; };
+  // Jamais de phrase coupée dans un rapport : extraits entiers, noms de média courts.
+  const entier = typeof module !== 'undefined' && module.exports ? require('./resume-propre.js').extraitEntier : racine.SentiqResume.extraitEntier;
+  const extrait = (s) => { const t = entier(s); return t.length <= 420 ? t : entier(couper(t, 420)); };
+  const nomCourt = (n) => net(n).split(/\s+[-–—|]\s+|\s*:\s+/)[0] || net(n);
   const rangFait = (f) => (FAIT[f.niveau] || FAIT.ok).r;
   const ordreFaits = (a, b) => rangFait(a) - rangFait(b) || (b.poids || 0) - (a.poids || 0) || (b.ts || 0) - (a.ts || 0);
   // Dans l'agenda, ce qui peut toucher la sûreté passe avant le reste.
@@ -146,7 +150,7 @@
   }
   // Seules les adresses web deviennent des boutons.
   const urlWeb = (u) => (/^https?:\/\/[^\s"<>]+$/i.test(String(u || '')) ? String(u) : '');
-  const sourcesDe = (f) => (f.sources || (f.media ? [{ nom: f.media, url: '' }] : [])).filter((x) => x && net(x.nom));
+  const sourcesDe = (f) => (f.sources || (f.media ? [{ nom: f.media, url: '' }] : [])).filter((x) => x && net(x.nom)).map((x) => Object.assign({}, x, { nom: nomCourt(x.nom) }));
   function unirSources(a, b) {
     const l = a.map((x) => Object.assign({}, x));
     b.forEach((x) => { const y = l.find((z) => z.nom === x.nom); if (!y) l.push(Object.assign({}, x)); else if (!y.url) y.url = x.url; });
@@ -257,7 +261,7 @@
       // La même consigne ne se répète pas d'un fait à l'autre.
       const dites = new Set();
       retenir.forEach((f) => blocs.push({ t: 'fait', id: f.id, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), col: I(f).col, niveau: I(f)[lang], titre: titreDe(f),
-        texte: couper(sansSignature(f.resume), 420), lignes: f.implique && !dites.has(f.implique) && dites.add(f.implique) ? [[M.implique, f.implique]] : [], sources: f.sources }));
+        texte: extrait(sansSignature(f.resume)), lignes: f.implique && !dites.has(f.implique) && dites.add(f.implique) ? [[M.implique, f.implique]] : [], sources: f.sources }));
       if (A) blocs.push(...blocsAnalyse(A, M));
       const deja = new Set(retenir.map((f) => f.id));
       const reste = faits.filter((f) => !deja.has(f.id));
@@ -274,7 +278,7 @@
         // Deux faits au plus par pays, pour que la région ne soit pas un seul pays.
         const n = {}, montres = r.faits.filter((f) => { n[f.cy] = (n[f.cy] || 0) + 1; return n[f.cy] <= 2; }).slice(0, 5);
         blocs.push({ t: 'sous', texte: r.nom, droite: r.faits.length + ' ' + (lang === 'en' ? 'incidents' : (r.faits.length > 1 ? 'incidents' : 'incident')) });
-        montres.forEach((f) => blocs.push({ t: 'ligne', col: I(f).col, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), niveau: I(f)[lang], titre: titreDe(f), texte: couper(sansSignature(f.resume), 200), sources: f.sources }));
+        montres.forEach((f) => blocs.push({ t: 'ligne', col: I(f).col, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), niveau: I(f)[lang], titre: titreDe(f), texte: extrait(sansSignature(f.resume)), sources: f.sources }));
         if (r.faits.length > montres.length) blocs.push({ t: 'vide', texte: M.autres(r.faits.length - montres.length) });
       });
       const limite = (d.maintenant || Date.now()) + 7 * 86400000;
@@ -511,20 +515,20 @@
         if (b.droite) ecrire(b.droite, W - MG - 7 - largeur(b.droite, 8), y, 8, R, GRIS);
         y -= 18;
       } else if (b.t === 'texte') {
-        const l = lignes(b.texte, 8.4, R, LARG, 6);
+        const l = lignes(b.texte, 8.4, R, LARG, 24);
         place(l.length * 10.4 + 22);
         paragraphe(l, MG, y, 8.4, R, ENCRE, 10.4);
         y -= l.length * 10.4 + 4;
       } else if (b.t === 'vide') {
-        const l = lignes(b.texte, 8.5, I, LARG, 3);
+        const l = lignes(b.texte, 8.5, I, LARG, 12);
         place(l.length * 11 + 4);
         paragraphe(l, MG, y, 8.5, I, GRIS, 11);
         y -= l.length * 11 + 6;
       } else if (b.t === 'fait') {
         const vig = o.vignettes && o.vignettes.get(b.id);
         const wt = LARG - 108 - (vig ? 68 : 0);
-        const lt = lignes(b.titre, 9.8, B, wt, 3), lr = b.texte ? lignes(b.texte, 8.2, R, wt, 6) : [];
-        const li = b.lignes.map(([k, v]) => lignes(k + (m.lang === 'fr' ? ' : ' : ': ') + v, 7.8, I, wt, 4));
+        const lt = lignes(b.titre, 9.8, B, wt, 8), lr = b.texte ? lignes(b.texte, 8.2, R, wt, 20) : [];
+        const li = b.lignes.map(([k, v]) => lignes(k + (m.lang === 'fr' ? ' : ' : ': ') + v, 7.8, I, wt, 12));
         const bt = boutons(b.sources, wt);
         const h = Math.max(lt.length * 12 + lr.length * 10 + li.reduce((s, x) => s + x.length * 9.6 + 2, 0) + bt.h + 6, 40);
         place(h);
@@ -546,7 +550,7 @@
         const paire = [b];
         if (m.blocs[i + 1] && m.blocs[i + 1].t === 'ligne') paire.push(m.blocs[++i]);
         const cel = paire.map((f) => {
-          const lt = lignes(f.titre, 8.8, B, wt, 3), lr = f.texte ? lignes(f.texte, 7.7, R, wt, 5) : [], bt = boutons(f.sources, wt);
+          const lt = lignes(f.titre, 8.8, B, wt, 8), lr = f.texte ? lignes(f.texte, 7.7, R, wt, 20) : [], bt = boutons(f.sources, wt);
           return { f, lt, lr, bt, h: 10 + lt.length * 10.6 + lr.length * 9.3 + bt.h + 6 };
         });
         const h = Math.max(...cel.map((x) => x.h));
@@ -593,11 +597,11 @@
         b.sections.forEach((s) => {
           el.push({ h: 12, d: (x, yy) => ecrire(s.titre.toUpperCase(), x + 2, yy, 7, B, BRONZE) });
           s.lignes.forEach((a) => {
-            const lt = lignes(a.t, 7.5, R, g - 14, 4), meta = a.meta ? lignes(a.meta, 6.2, R, g - 14, 1)[0] : '';
+            const lt = lignes(a.t, 7.5, R, g - 14, 16), meta = a.meta ? lignes(a.meta, 6.2, R, g - 14, 1)[0] : '';
             const bt = boutons(a.sources, g - 14);
             el.push({ h: lt.length * 9 + (meta ? 8 : 0) + bt.h + 2, d: (x, yy) => { rect(x + 3, yy + 1, 3.5, 3.5, a.col || GRIS); paragraphe(lt, x + 10, yy, 7.5, R, ENCRE, 9); if (meta) ecrire(meta, x + 10, yy - lt.length * 9 + 1, 6.2, R, GRIS); poser(bt, x + 10, yy - lt.length * 9 - (meta ? 8 : 0)); } });
           });
-          if (s.pied) { const l = lignes(s.pied, 7.2, I, g - 6, 3); el.push({ h: l.length * 9 + 4, d: (x, yy) => paragraphe(l, x + 2, yy, 7.2, I, GRIS, 9) }); }
+          if (s.pied) { const l = lignes(s.pied, 7.2, I, g - 6, 10); el.push({ h: l.length * 9 + 4, d: (x, yy) => paragraphe(l, x + 2, yy, 7.2, I, GRIS, 9) }); }
         });
         const total = el.reduce((s, x) => s + x.h, 0) + 10;
         // Chaque fiche va dans la colonne la moins remplie : colonnes
