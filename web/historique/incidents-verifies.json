@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T06:53:59.852Z",
+ "genere": "2026-12-28T07:11:44.944Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -539,6 +539,15 @@
   "SS": [
    {
     "cy": "SS",
+    "date": "27/12/2026",
+    "title": "Des filles violées et des jeunes enlevés par l ' APLS-IO à Nagero",
+    "level": "marron",
+    "weight": 1,
+    "src": "Radio Tamazuj",
+    "url": "https://www.radiotamazuj.org/en/news/article/girls-raped-youths-allegedly-abducted-by-spla-io-in-nagero"
+   },
+   {
+    "cy": "SS",
     "date": "17/12/2026",
     "title": "La MINUSS enregistre 515 civils tués au troisième trimestre de 2026",
     "level": "rouge",
@@ -1061,7 +1070,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.3,
+   "score": 51.5,
    "evenements": 166,
    "confirmes": 55,
    "terroristes": 8,
@@ -1110,9 +1119,9 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 10.5,
+   "score": 11.2,
    "evenements": 26,
-   "confirmes": 4,
+   "confirmes": 5,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1333,7 +1342,7 @@
    "tendance": [
     10,
     5,
-    298,
+    299,
     200
    ],
    "lieux": [
@@ -3045,7 +3054,7 @@
    "tendance": [
     13,
     1,
-    215,
+    216,
     19
    ],
    "lieux": [
@@ -3310,8 +3319,8 @@
    "tendance": [
     11,
     1,
-    307,
-    27
+    306,
+    28
    ],
    "lieux": [
     [
@@ -4053,7 +4062,7 @@
     8,
     7,
     289,
-    180
+    179
    ],
    "lieux": [
     [
@@ -4660,7 +4669,7 @@
     4,
     3,
     62,
-    32
+    31
    ],
    "lieux": [
     [
@@ -7273,8 +7282,8 @@
    "tendance": [
     243,
     15,
-    2484,
-    74
+    2485,
+    76
    ],
    "lieux": [
     [
@@ -8723,7 +8732,7 @@
    "tendance": [
     32,
     2,
-    232,
+    233,
     16
    ],
    "lieux": [
@@ -10158,7 +10167,7 @@
      "titre": "Des filles violées et des jeunes enlevés par l ' APLS-IO à Nagero",
      "extrait": "",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Radio Tamazuj",
      "url": "https://www.radiotamazuj.org/en/news/article/girls-raped-youths-allegedly-abducted-by-spla-io-in-nagero"
     },
@@ -10931,8 +10940,8 @@
    "tendance": [
     11,
     0,
-    195,
-    27
+    194,
+    28
    ],
    "lieux": [
     [
@@ -11355,7 +11364,7 @@
    "tendance": [
     9,
     1,
-    82,
+    83,
     6
    ],
    "lieux": [
