@@ -16,10 +16,10 @@ const { bac, exposer, tranche, HTML: html } = require('./_bac.js');
 const corpsDe = (debut, fin) => { const i = html.indexOf(debut); assert.ok(i >= 0, debut); const j = html.indexOf(fin, i + debut.length); assert.ok(j > i, fin); return html.slice(i, j); };
 
 test('le niveau partage suit la langue de l interface', () => {
-  for (const [lang, attendu] of [['fr', 'MODÉRÉ'], ['en', 'MODERATE']]) {
+  for (const [lang, attendu] of [['fr', 'INFORMATION'], ['en', 'INFORMATION']]) {
     const ctx = exposer(bac('var LANG = ' + JSON.stringify(lang) + ';', tranche('function libelleNiveauPartage', 'function paysPartage')), 'libelleNiveauPartage');
     assert.strictEqual(ctx.libelleNiveauPartage('mod'), attendu);
-    assert.strictEqual(ctx.libelleNiveauPartage('crit'), lang === 'en' ? 'CRITICAL' : 'CRITIQUE');
+    assert.strictEqual(ctx.libelleNiveauPartage('crit'), 'IMPORTANT');
   }
 });
 
@@ -51,13 +51,15 @@ test('l image est signee en tete par l emetteur, avec le logo de l organisation'
 
 // 12/12/2026 : proposé à tout forfait payant, même avec une seule identité ;
 // plus au plan gratuit, qui ne signe rien (le choix était ignoré sans le dire).
-test('« Signer en tant que » est propose a tout forfait payant, des une identite', () => {
-  const corps = corpsDe('function toggleShareMenu(ev, id)', 'function _nomIdentiteBouton');
+test('« Signer en tant que » est propose au forfait Professionnel et plus, des une identite', () => {
+  // Depuis le 27/12/2026, tous les menus de partage signent par la même fonction.
+  const corps = corpsDe('function signaturePartage(menu, defaut)', 'function ouvrirMenuPartage');
   assert.doesNotMatch(corps, /dispo\.length >= 2/);
   assert.match(corps, /identite1 \|\| nomMarqueActuelle\(\)/);
-  const i = corps.indexOf("let identiteRow = '';");
-  assert.ok(i > 0);
-  assert.match(corps.slice(i, i + 400), /if \(fonctionnalitePayante\(\)\)/);
+  assert.match(corps, /if \(!offrePro\(\)\) return '';/);
+  // La fenêtre unique (expéditeur, format, signature) appelle signaturePartage.
+  assert.match(corpsDe('function toggleShareMenu(ev, id)', 'function _nomIdentiteBouton'), /champsPartage\(m, /);
+  assert.match(corpsDe('function champsPartage(menu, formats, o)', 'function _choisirExpediteur'), /signaturePartage\(menu, /);
 });
 
 test('une identite seule se lit en entier sur son bouton', () => {

@@ -57,7 +57,7 @@ test('le tableau de bord ouvre la barre des modules, suivi des Alertes', () => {
   const nav = tranche('<div class="nav" id="navTabs"', '<button class="nav-arrow nav-arrow-r"');
   const vues = [...nav.matchAll(/data-view="([a-z]+)"/g)].map((m) => m[1]);
   assert.deepStrictEqual(vues.slice(0, 2), ['dashboard', 'alertes']);
-  for (const v of ['flux', 'recherche', 'analyse', 'agenda', 'geopolitique', 'rapports', 'params']) assert.ok(vues.includes(v), v);
+  for (const v of ['flux', 'recherche', 'agenda', 'rapports', 'params']) assert.ok(vues.includes(v), v);
 });
 
 test('la connexion porte l\'or de la marque et ne montre plus de tirets à un premier visiteur', () => {

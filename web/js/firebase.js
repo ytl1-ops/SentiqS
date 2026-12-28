@@ -9,7 +9,7 @@
 //  Le choix de conception : cet adaptateur expose la PETITE partie de l'API
 //  de l’ancien client Supabase que la page utilise réellement (auth.* et from(table)), mais
 //  servie par Firebase Authentication et Firestore. La page garde donc toute
-//  sa logique (essai de 72 h, compte suspendu, reconnexion du jour, droits),
+//  sa logique (essai de 7 jours, compte suspendu, reconnexion du jour, droits),
 //  Supabase est retiré depuis le 15/11/2026 : Firebase est le seul
 //  fournisseur. Si web/js/firebase-config.js vaut null, la page dit
 //  « service indisponible » (getClientFirebase() rend null).

@@ -94,7 +94,7 @@ test('message court, page imprimable complète et échappée', () => {
   const h = NR.html(NR.construire(g, { maintenantMs: NOW, sujet: 'test', maxFaits: 2 }));
   ['Risques classés', 'Autres faits relevés', 'Signaux faibles à surveiller', 'Recommandations pour le responsable sûreté', 'Sources'].forEach((s) => assert.ok(h.includes(s), s));
   assert.ok(!h.includes('<script>alert'));
-  assert.match(NR.nomFichier(note, 'docx'), /^Note-risques-test-afrique-\d{4}-\d{2}-\d{2}\.docx$/);
+  assert.match(NR.nomFichier(note, 'docx'), /^SentiqS_Note-de-risques_test-afrique_\d{4}-\d{2}-\d{2}\.docx$/);
 });
 
 test('la page propose la note dans les Rapports, en PDF, Word et message (allègement 22/12/2026)', () => {
@@ -153,7 +153,7 @@ test('la note a la présentation des rapports habituels', () => {
   assert.strictEqual((h.match(/<div class="kpi">(<div><b>\d+<\/b><span>[^<]+<\/span><\/div>){4}<\/div>/g) || []).length, 1);
   assert.ok(!/<b style="color:#[0-9A-F]{6}">\d+<\/b>/.test(h));
   const p = NR.plan(note);
-  assert.deepStrictEqual(p.slice(0, 2).map((s) => s.num + ' ' + s.cle), ['I resume', 'II risques']);
+  assert.deepStrictEqual(p.slice(0, 4).map((s) => s.num + ' ' + s.cle), ['I resume', 'II risques', 'III chiffres', 'IV analyse']);
   assert.strictEqual(p[p.length - 1].cle, 'sources');
   assert.strictEqual((h.match(/<span class="num">/g) || []).length, p.length);
   assert.deepStrictEqual(NR.chiffres(note).map((k) => k.val), [note.total, note.compte.crit + note.compte.high, note.nConfirmes, note.risques.length]);

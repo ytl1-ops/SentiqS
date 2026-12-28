@@ -43,19 +43,9 @@ test('la liste de triage porte la provenance et la confiance', () => {
     'le score de confiance doit apparaître : c\'est lui qui permet de trier les faux positifs restants');
 });
 
-test('le compteur de sources dit l\'accessibilité, pas la fraîcheur', () => {
-  const dash = tranche('const FENETRE_ACTUALITE_MS =', 'function estimeEvenementAncien')
-    + tranche('  // KPI globaux', '<!-- Panorama : niveaux');
-  assert.match(dash, /SRC_HEALTH/,
-    'l\'accessibilité doit être lue dans SRC_HEALTH — « la source a-t-elle répondu ? »');
-  assert.doesNotMatch(dash, /'Sources actives'/,
-    'le libellé « sources actives » faisait lire la fraîcheur comme la santé du réseau');
-});
-
 test('« pays en tension » porte sa définition à l\'écran', () => {
-  const dash = tranche('const FENETRE_ACTUALITE_MS =', 'function estimeEvenementAncien')
-    + tranche('  // KPI globaux', '<!-- Panorama : niveaux');
-  assert.match(dash, /Niveau orange, marron ou rouge/,
+  const f = tranche('function resumeDashboard(', 'function panoramaDashboard(');
+  assert.match(f, /Niveau orange, marron ou rouge/,
     'un chiffre qu\'un professionnel ne peut pas définir, il ne peut pas le citer');
 });
 

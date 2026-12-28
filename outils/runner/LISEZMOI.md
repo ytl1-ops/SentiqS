@@ -10,7 +10,7 @@ Ordre :
    Vérifier un passage complet de la collecte, de la traduction et de l'agent.
 3. Publier `outils/redirection-github-io/` dans un dépôt public
    `ytl1-ops.github.io` (garde les anciens liens).
-4. Passer SentiqS en privé, puis variable `DEPOT_PRIVE` = `oui`.
+4. Passer SentiqS en privé (le job GitHub Pages se saute déjà de lui-même sur main).
 
-Retour arrière : supprimer les deux variables et repasser le dépôt en public.
+Retour arrière : supprimer la variable `RUNNER` et repasser le dépôt en public.
 `android.yml` reste sur les machines GitHub (outils Android absents sur ARM).

@@ -35,8 +35,9 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 
 ### Allègement du 22/12/2026 (choix de YORO, `scripts/test/allegement.test.js`)
 
-- **4 onglets** : Situation (vue d'ensemble + niveaux d'alerte + géopolitique),
-  Flux (fil + recherche), Agenda, Rapports (documents + synthèse du jour).
+- **4 onglets** : Situation (vue d'ensemble + niveaux d'alerte), Flux (fil +
+  recherche), Agenda, Rapports (documents). Géopolitique et Synthèse du jour
+  sont sorties de la navigation (25/12/2026, revue des modules).
   Les vues fusionnées s'ouvrent par les sous-onglets (`GROUPE_VUE`,
   `SOUS_ONGLETS`). Ne pas remettre un module en onglet sans demande.
 - **3 documents + 2 tableaux** : Bulletin quotidien (message, PDF, Word),
@@ -51,7 +52,34 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 - **Tests avant publication** : `gh-pages-deploy.yml` lance `npm test` à
   chaque push ; un test rouge bloque la mise en ligne du code.
 
+### Rapports illustrés et partage unique (27/12/2026, `scripts/test/briefing.test.js`)
+
+- Chaque rapport a son rôle (YORO, 27/12 : « les 2 sont similaires ») :
+  Bulletin = ce qui s'est passé et ce qui arrive (ni niveaux ni consignes) ;
+  Alertes pays = où est le risque, pourquoi, quoi faire (carte, classement,
+  fiches rouge et marron, consignes ; pas l'actu du jour) ; Note de risques =
+  un pays en détail ; Présentation 1 (mensuel) = synthèse d'une page puis
+  détail. Modèle des deux premiers : `web/js/briefing.js` (PDF, Word, aperçu).
+- Hors-sujet écarté (`pertinent`, `rendezVous`, doublons) : sport, culture,
+  déclarations sans incident. Aucune ligne de confiance dans les documents.
+- Fond blanc (demande du 19/12).
+- D'après « Les Dépêches » (YORO, 27/12) : importance par fait (règle fixe,
+  dite dans « Comment lire »), [RUMEUR]/[OPINION]/[DÉMENTI], un bouton par
+  média vers SON article, compte par rubrique. Pas de citations coupées.
+- Chaque partage demande expéditeur, format et signature (`champsPartage`,
+  `lancerPartage`) ; format impossible = grisé avec la raison. Seule
+  exception : « Je suis en sécurité », qui part d'un geste (urgence).
+- Tout partage passe par `ouvrirMenuPartage` / `canauxPartage` : mêmes
+  destinations, même ordre. Ne pas recréer un menu à part.
+- Noms de fichier : `nomFichierPartage` → `SentiqS_<Document>_<Périmètre>_<date>`.
+
 ---
+
+### Mots clés, chiffres clés et analyse (27/12/2026, `web/js/chiffres-cles.js`)
+YORO : « rendus pas suffisamment étayés ». Tout rapport passe par `SentiqChiffres.analyser` :
+rien de saisi à la main, chaque chiffre a sa base, chaque constat ses faits datés, les
+bilans cumulés (en un an, au trimestre, épidémies) sont exclus, les manques sont écrits.
+Test : `scripts/test/chiffres-cles.test.js`.
 
 ## Ce qui est réellement servi
 
@@ -6753,9 +6781,9 @@ Partager, plus aperçus, Note de risques et Présentation 1, lus page par page.
   « régionale » (le 4e fait d'un pays sortait sous son voisin) ; la ligne
   « Niveau de risque » n'est plus imprimée sous chaque fait d'un document
   (elle reste à l'écran et dans les messages).
-- **Agenda exporté** : `agendaUtileSurete` écarte les événements DÉTECTÉS de
-  type concert, festival, foire, colloque, séminaire, sport ou cérémonie
-  d'impact faible ; l'agenda saisi à la main reste. Mois en français
+- **Agenda** : tous les événements planifiés sont gardés, à l'écran comme à
+  l'export, loisirs compris (demande du 25/12/2026 : « tout spectacle doit être
+  inséré ») ; ne pas réintroduire de tri par type. Mois en français
   (`moisAgendaAff`).
 - **Finitions** : « Confirmé (source officielle) » au lieu de « (source
   unique) », score « 88,5 » (`fmtScore100`), pluriels écrits, socle ancien
@@ -6873,3 +6901,9 @@ erreur JS, débordements identiques (le carrousel « À la une » défile en
 largeur, c'est voulu). Niveaux, chiffres, sources et rapports inchangés.
 `scripts/test/appli-telephone.test.js` (4, vus échouer sur main).
 
+
+## Bilans 3, 6, 9 et 12 mois (27/12/2026)
+- PowerPoint seulement, depuis le compositeur de présentation (période « Bilan N mois ») : `web/js/bilan-periodique.js`, données par `donneesBilan` dans la page.
+- Français seulement (refus explicite si l'appli est en anglais). Offre Professionnel.
+- La couverture écrit la période réellement couverte (actus collectées depuis octobre 2026) ; rien n'est extrapolé. Les tendances comparent des parts, pas des volumes.
+- Les modèles fournis par YORO sont d'un tiers : ne jamais les mettre dans le dépôt, ni reprendre leurs textes, logos ou charte.

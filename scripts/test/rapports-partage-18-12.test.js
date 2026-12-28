@@ -77,7 +77,7 @@ test('chaque rapport partageable propose un message texte, sauf la matrice des s
     else assert.strictEqual(cfg.formats[0], 'texte', type);
   }
   assert.strictEqual(ctx.RAPPORT_FORMAT_LABELS.texte, 'Message');
-  assert.match(HTML, /if \(format === 'texte'\) \{ _envoyerRapportTexte\(type, canal\); return; \}/);
+  assert.match(HTML, /if \(format === 'texte'\) \{ await _envoyerRapportTexte\(type, canal\); return; \}/);
 });
 
 test('le message texte d’un rapport est construit sans attente', () => {

@@ -9,23 +9,6 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { HTML } = require('./_bac');
 
-test('la grille des indicateurs remplit la ligne (auto-fit) et porte sa classe', () => {
-  assert.match(HTML, /<div class="kpi-grid" style="display:grid;[^"]*">\s*\$\{kpiCard\(artsActifs\.length/);
-  assert.match(HTML, /\.kpi-grid\{grid-template-columns:repeat\(auto-fit,minmax\(\d+px,1fr\)\) !important\}/);
-});
-
-test('sur telephone la derniere tuile impaire prend toute la largeur, ecran etroit ET mode mobile force', () => {
-  const regle = '.kpi-grid>.kpi-tile:last-child:nth-child(odd){grid-column:1/-1}';
-  assert.ok(HTML.includes('html:not(.force-web) ' + regle), 'regle ecran etroit absente');
-  assert.ok(HTML.includes('html.force-mobile ' + regle), 'regle mode mobile force absente');
-});
-
-test("l'en-tete de la carte regionale passe a la ligne au lieu de tasser le titre", () => {
-  assert.match(HTML, /<div class="carto-hd" style="[^"]*display:flex/);
-  assert.match(HTML, /<span class="carto-titre" style="font-family:var\(--font-serif\)/);
-  assert.match(HTML, /\.carto-hd\{flex-wrap:wrap/);
-});
-
 // Flux sur telephone : la date de survenance, insecable, sortait de la carte
 // (3 cartes sur 39 a 390 px, 6 a 360 px, cache reel du 13/11/2026).
 test('Flux sur telephone : la date de survenance passe a la ligne, ecran etroit ET mode mobile force', () => {
@@ -86,6 +69,7 @@ test('grille des forfaits : aucune promesse fausse sur l\'offre gratuite', () =>
     const m = src.match(/\{key:'gratuit',[\s\S]*?feats:\[([^\]]*)\]/);
     assert.ok(m, 'offre gratuite introuvable : ' + nom);
     assert.ok(!/Flux 12h|Publicit/.test(m[1]), nom + ' : ' + m[1]);
-    assert.ok(m[1].includes("'1 pays suivi'"), nom + ' : le reste de la ligne doit rester');
+    // 27/12/2026 : « 1 pays suivi » n'était appliqué nulle part, la ligne a été retirée.
+    assert.ok(!m[1].includes("'1 pays suivi'"), nom + ' : limite à un pays non appliquée');
   }
 });

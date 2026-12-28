@@ -11,9 +11,9 @@ test('le bloc existe et ne définit aucune couleur de gravité en dur', () => {
   for (const v of ['#B91C1C', '#CA8A04', '#D9A85C']) assert.ok(!CSS.includes(v), v);
   assert.match(CSS, /--vact-niv:var\(--r\)/);
 });
-test('le réglage propose les trois présentations, éditorial par défaut', () => {
-  assert.match(HTML, /valeurs: \['editorial', 'veille', 'grille', 'compacte', 'magazine'\], defaut: 'editorial'/);
-  for (const v of ['editorial', 'veille', 'grille']) assert.ok(HTML.includes('data-aff-presentation="' + v + '"'), v);
+test('le réglage propose les présentations, « Dépêches » par défaut (28/12/2026)', () => {
+  assert.match(HTML, /valeurs: \['depeches', 'editorial', 'veille', 'grille', 'compacte', 'magazine'\], defaut: 'depeches'/);
+  for (const v of ['depeches', 'editorial', 'veille', 'grille']) assert.ok(HTML.includes('data-aff-presentation="' + v + '"'), v);
 });
 test('niveau et cotation sont dans chaque carte, masqués hors de ces présentations', () => {
   assert.match(HTML, /class="rpill var-niv /);

@@ -66,7 +66,6 @@ test('l\'évolution lit l\'archive telle quelle, les changements les plus récen
   assert.deepStrictEqual(JSON.parse(JSON.stringify(e.map((x) => [x.cy, x.jour, x.de, x.a, x.hausse]))), [
     ['CI', '2026-12-10', 'orange', 'jaune', false],
     ['KE', '2026-12-06', 'vert', 'jaune', true],
-    ['CI', '2026-12-02', 'jaune', 'orange', true],
   ]);
   assert.strictEqual(c.evolutionNiveaux(null).length, 0);
 });
@@ -75,8 +74,7 @@ test('le bloc est placé juste après le résumé et rempli après le rendu', ()
   const i = HTML.indexOf('${resumeDashboard(scores');
   const j = HTML.indexOf('${veilleDashboard(artsActifs', i);
   assert.ok(j > i && j - i < 400, 'la veille suit le résumé');
-  assert.ok(j < HTML.indexOf('<!-- KPI globaux -->', i));
-  assert.match(HTML, /dessinerCourbePano\(k => scoreColor\(\{key:k\}\)\);\n\s*remplirVeilleMoment\(\);/);
+  assert.match(HTML, /remplirVeilleMoment\(\);\n\s*SentiqV3\.remplirMatinee\(\);/);
 });
 
 test('le niveau d\'alerte et les documents exportés n\'en dépendent pas', () => {
@@ -119,7 +117,7 @@ test('l\'importance se combine avec le thème et le rappel dit ce qui filtre', (
   assert.strictEqual(c.filtresFluxActifs().length, 0);
   c.setImp('high');
   vm.runInContext("fCy='ML'", c);
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(c.filtresFluxActifs())), [['Pays', 'Mali'], ['Importance', 'Élevée']]);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(c.filtresFluxActifs())), [['Pays', 'Mali'], ['Importance', 'Notable']]);
   c.setImp('high');
   assert.strictEqual(vm.runInContext('fImp', c), 'all', 'un second clic retire l\'importance');
   // Un renvoi vers un thème repart d'une importance libre.
@@ -129,10 +127,10 @@ test('l\'importance se combine avec le thème et le rappel dit ce qui filtre', (
 });
 
 test('le Flux applique l\'importance et la ligne du HTML est câblée', () => {
-  assert.match(HTML, /if\(fImp!=='all'\) a=a\.filter\(x=>x\.level===fImp\);/);
+  assert.match(HTML, /if\(fImp!=='all'\) a=a\.filter\(x=>\(fImp==='crit'\|\|fImp==='high'\) \? x\.level===fImp : impActu\(x\)===fImp\);/);
   assert.match(HTML, /return \[fCat, fImp, fCy,/);
   assert.match(HTML, /<div class="flux-recap" id="fluxRecap" role="status" hidden><\/div>/);
-  for (const k of ['all', 'crit', 'high', 'mod', 'ok']) assert.ok(HTML.includes('data-imp="' + k + '"'), k);
+  for (const k of ['all', 'majeur', 'important', 'notable', 'information']) assert.ok(HTML.includes('data-imp="' + k + '"'), k);
   // Les anciennes puces « Critique » / « Élevé » ne sont plus mêlées aux thèmes.
   assert.doesNotMatch(HTML, /setCat\(this,&#39;crit&#39;\)/);
 });

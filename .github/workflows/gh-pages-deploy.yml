@@ -24,10 +24,12 @@ concurrency:
 
 jobs:
   deploy:
-    # Dépôt privé : GitHub Pages n'existe plus sur l'offre gratuite. La variable
-    # DEPOT_PRIVE=oui saute ce job ; Firebase (ci-dessous) reste la mise en ligne.
-    if: vars.DEPOT_PRIVE != 'oui'
-    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    # GitHub Pages ne publie pas un dépôt privé sur l'offre gratuite (27/12/2026) :
+    # le site est servi par Firebase. Pages a été désactivé : sans la variable de
+    # dépôt PUBLIER_PAGES = oui, le job ne tourne pas (il échouait en « Not Found »
+    # dès que le dépôt redevenait public).
+    if: github.event.repository.private != true && vars.PUBLIER_PAGES == 'oui'
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.premier-essai.outputs.page_url }}
@@ -138,6 +140,9 @@ jobs:
         # en 403 sur Service Usage avant même de toucher aux règles.
         if: steps.secret.outputs.present == 'true'
         run: node scripts/publier-regles-firestore.js
+      - name: Passer les filtres d'entreprise
+        if: steps.secret.outputs.present == 'true'
+        run: node scripts/reseau-entreprise.js
       - name: Compacter le code servi
         if: steps.secret.outputs.present == 'true'
         continue-on-error: true

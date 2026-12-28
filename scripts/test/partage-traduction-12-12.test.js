@@ -42,7 +42,7 @@ test('le partage n envoie jamais « Traduction en cours… » comme corps', () =
 test('le sujet de l e-mail suit la langue de l interface', () => {
   const corps = corpsDe('async function envoyerActuEmail(', 'try {');
   assert.match(corps, /libelleNiveauPartage\(a\.level\)/);
-  assert.match(corps, /paysPartage\(a\.cy\)/);
+  assert.match(corps, /paysPartageActu\(a\)/);
 });
 
 test('le bouche-trou de parseRSS ne sort jamais dans un document', () => {

@@ -250,3 +250,8 @@ test('« le premier salon méditerranéen du livre … ouvre ses portes » entre
   const agenda = monterDetection();
   assert.strictEqual(agenda('Sfax : le premier salon méditerranéen du livre et de l’édition ouvre ses portes [Vidéo]', ''), true);
 });
+
+test('un article qui explique (« Pourquoi célèbre-t-on Noël ? ») n’entre pas à l’agenda', () => {
+  const agenda = monterDetection();
+  assert.strictEqual(agenda('Pourquoi célèbre-t-on Noël ?', 'La fête est célébrée ce 25 décembre 2026.'), false);
+});

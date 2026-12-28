@@ -31,6 +31,8 @@ const { evaluerAccessibilite } = require('./lib/couverture');
 const historique = require('./lib/historique');
 const alerteSortante = require('./lib/alerte-sortante');
 const alerteCouverture = require('./lib/alerte-couverture');
+const veilleFraicheur = require('./lib/veille-fraicheur');
+const { aVenirBorne } = require('./lib/a-venir-borne');
 const bulletin = require('./lib/bulletin');
 const rapportGrsci = require('./lib/rapport-grsci');
 const rapportGrsciWord = require('./lib/rapport-grsci-word');
@@ -132,7 +134,7 @@ function ecrireResumeActions(md) {
   // User-Agent identifiable pour CE job (voir scripts/lib/fetch-respectueux.js)
   // — le chargement de la page elle-même s'identifie donc aussi clairement,
   // cohérent avec l'esprit "respectueux" de l'ensemble du job.
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, userAgent: USER_AGENT });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, userAgent: USER_AGENT, bypassCSP: true });
   const erreursPage = [];
   page.on('pageerror', e => erreursPage.push(e.message));
   page.on('console', msg => { if (msg.type() === 'warning' || msg.type() === 'error') console.log('  [page]', msg.text()); });
@@ -173,6 +175,12 @@ function ecrireResumeActions(md) {
       { timeout: 15000 }
     );
     console.log('Session collecteur établie.');
+
+    // Le collecteur ne passe pas par init() : sans cet appel, niveaux
+    // archivés, bulletins et alertes ignoraient les incidents vérifiés
+    // automatiques que l'écran, lui, compte (27/12/2026).
+    const incidentsLus = await page.evaluate(() => (typeof chargerIncidentsAuto === 'function' ? chargerIncidentsAuto() : null)).catch(() => null);
+    console.log('Incidents vérifiés ' + (incidentsLus ? 'pris en compte.' : 'non lus : niveaux sur le seul dossier saisi.'));
 
     // ── CADENCE RÉELLE ───────────────────────────────────────────────────
     // Le cron demande une collecte toutes les 30 min ; GitHub déprioritise
@@ -304,6 +312,8 @@ function ecrireResumeActions(md) {
               if (local) local.arreter();
             }
             memoireTraductions = memoireTraductionsActus(fusionnes);
+            // La page doit connaître les traductions du passage : le bulletin n'affiche que du français.
+            await page.evaluate((arts) => { if (typeof semerTraductionsArticles === 'function') semerTraductionsArticles(arts); }, fusionnes).catch(() => {});
             console.log('Traduction des actus (FR/EN) : ' + st.repris + ' reprise(s), ' + st.traduits + ' nouvelle(s), '
               + st.echecs + ' échec(s), ' + (st.locaux || 0) + ' hors ligne' + (local ? '' : ' (traducteur hors ligne absent)') + ', '
               + st.reportes + ' reportée(s) au passage suivant, ' + st.requetes + ' requête(s), '
@@ -343,6 +353,21 @@ function ecrireResumeActions(md) {
           console.log('Première vue notée : ' + nv + ' actu(s) neuve(s)' + (d ? ' ; délai médian publication → SentiqS sur 24 h : ' + d.medianeMin + ' min (' + d.n + ' actus)' : '') + '.');
         } catch (e) {
           console.warn('::warning::Première vue non notée : ' + ((e && e.message) || e));
+        }
+        // Dernière annonce carburant de chaque pays (25/12/2026) : gardée jusqu'à
+        // la suivante, même quand l'actu a quitté la fenêtre du cache.
+        try {
+          const V3 = require('../web/js/v3.js');
+          const cands = fusionnes.filter((a) => a && V3.estCarburant(a.title));
+          const noms = await page.evaluate((ids) => ids.map((i) => (typeof srcName === 'function' ? srcName(i) : '')), cands.map((a) => a.primary));
+          const fichier = path.join(RACINE_HISTORIQUE, 'carburant.json');
+          const ancien = fs.existsSync(fichier) ? JSON.parse(fs.readFileSync(fichier, 'utf8')) : {};
+          const neuf = V3.majCarburant(ancien, cands.map((a, i) => Object.assign({}, a, { media: noms[i] })));
+          const texte = JSON.stringify(neuf, null, 1) + '\n';
+          if (!fs.existsSync(fichier) || fs.readFileSync(fichier, 'utf8') !== texte) fs.writeFileSync(fichier, texte);
+          console.log('Carburant : ' + Object.keys(neuf).length + ' pays avec une annonce.');
+        } catch (e) {
+          console.warn('::warning::Actus carburant non enregistrées : ' + ((e && e.message) || e));
         }
         const pubFs = await cacheFirestore.ecrireCache(compteFirebase, fusionnes, fetch, { precedent: existant });
         console.log('Cache Firestore publié : ' + pubFs.nbArticles + ' articles, ' + pubFs.parts
@@ -607,11 +632,15 @@ function ecrireResumeActions(md) {
           const serie = historique.construireSerie(historique.lireSerie(RACINE_HISTORIQUE));
           const resumesAutres = [];
           let ecrits = 0;
+          // Filtre « hors sûreté » du rapport mensuel, pour le bulletin aussi (25/12/2026).
+          await page.evaluate(() => (typeof chargerScriptLocal === 'function' ? chargerScriptLocal('js/presentation-1.js', 'SentiqPresentation1') : null)).catch(() => {});
+          const lireAVenir = aVenirBorne();
           for (const cy of bulletin.paysAEcrire()) {
             try {
               if (!bulletin.doitEcrire(RACINE_BULLETINS, cy, jour, Date.now())) continue;
-              const donnees = await page.evaluate((c) => (typeof donneesBulletinPays === 'function') ? donneesBulletinPays(c) : null, cy);
+              const donnees = await page.evaluate((c) => (typeof donneesBulletinPays === 'function' ? donneesBulletinPays(c) : null), cy);
               if (!donnees) { console.warn('  Bulletin ' + cy + ' : la page ne fournit pas donneesBulletinPays.'); continue; }
+              donnees.aVenir = await lireAVenir(cy, () => page.evaluate((c) => (typeof SentiqV3 === 'undefined' ? [] : SentiqV3.aVenirPays(c, 7)), cy));
               const genereMs = Date.now();
               bulletin.ecrire(RACINE_BULLETINS, donnees, { jour, genereMs, serie });
               bulletin.mettreAJourIndex(RACINE_BULLETINS, donnees, jour, genereMs);
@@ -1037,6 +1066,27 @@ function ecrireResumeActions(md) {
       // Meme raisonnement que l'archive : ce bloc ne doit jamais faire
       // tomber une collecte qui, elle, a reussi.
       console.warn('  Alerte couverture : non evaluee (' + ((e && e.message) || e) + ')');
+    }
+
+    // ── SEUILS MINIMUM DE LA VEILLE (27/12/2026) ─────────────────────────
+    try {
+      const cheminVeille = path.join(RACINE_HISTORIQUE, 'veille-signalee.json');
+      const lireJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (_) { return null; } };
+      const avis = lireJson(path.join(RACINE_HISTORIQUE, 'avis-officiels.json'));
+      const mesure = veilleFraicheur.mesurer({
+        avisLu: avis && avis.lu, pays: bulletin.paysAEcrire(),
+        faitsParPays: require('./lib/incidents-verifies').lireCumuls(path.join(RACINE_HISTORIQUE, '..', 'rapports', 'mensuel')),
+      });
+      mesure.manques.forEach((m) => console.warn('::warning::Veille sous le seuil : ' + m.texte));
+      const message = veilleFraicheur.construireMessage(mesure, lireJson(cheminVeille));
+      // L'état n'avance que si le message est parti : un seuil franchi ne se perd pas.
+      if (message) {
+        const envoi = await alerteSortante.diffuser(message, process.env);
+        console.log('  Veille : ' + (envoi.ok ? 'signalée (' + envoi.canal + ').' : 'non signalée (' + envoi.raison + ').'));
+        if (envoi.ok) fs.writeFileSync(cheminVeille, JSON.stringify({ cle: mesure.manques.map((m) => m.cle).join(',') }) + '\n');
+      }
+    } catch (e) {
+      console.warn('  Veille : seuils non évalués (' + ((e && e.message) || e) + ')');
     }
 
     // Seuil d'alerte. Il ne porte QUE sur l'accessibilité : la fraîcheur varie

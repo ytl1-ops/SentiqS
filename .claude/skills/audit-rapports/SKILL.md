@@ -47,7 +47,9 @@ Connu, non bloquant : Note de risques et Présentation 1 existent en français s
   contre nouveau sur le cache (`exporter-cache.js`), lister chaque fait qui
   change, ne garder que des baisses justifiées.
 - Un test neuf doit échouer sur l'ancien code (`scripts/test/audit-rendus.test.js`).
-- Les rapports se changent dans `web/SentiqS_Web.html` (exportPDF, exportWord,
+- Bulletin quotidien et Alertes pays : `web/js/briefing.js` (un modèle, PDF,
+  Word et aperçu) ; les données viennent de `donneesBriefing` dans la page.
+- Les autres rapports se changent dans `web/SentiqS_Web.html` (exportPDF, exportWord,
   exportPPTX, apercus) ; la Présentation 1 dans `scripts/lib/` puis
   `node scripts/construire-presentation-web.js`.
 

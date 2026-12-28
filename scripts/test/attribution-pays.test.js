@@ -7,7 +7,7 @@
 // est la plus exposée du moteur et n'avait aucun test.
 const test = require('node:test');
 const assert = require('node:assert');
-const { tranche, bac, exposer } = require('./_bac.js');
+const { tranche, bac, exposer, noyau } = require('./_bac.js');
 
 const contexte = exposer(
   bac(tranche('const PAYS_DETECT', 'function classify')),
@@ -261,10 +261,13 @@ test('le cumul du mois : seuls les homonymes nigérians changent de pays', () =>
   assert.deepStrictEqual(d.map((x) => x.de + '>' + x.vers), ['NE>NG']);
   assert.strictEqual(c.pays.NE.length, 1);
   assert.strictEqual(c.pays.NG.length, 1);
-  assert.deepStrictEqual(g.reattribuer(c, () => 'INT'), [], 'jamais vers INT');
+  // 27/12/2026 : un fait situé hors d'Afrique sort du pays (YORO).
+  const s = { pays: { ML: [{ titre: 'Un séisme frappe l’île indonésienne de Sulawesi', source: 'Bamada' }] } };
+  assert.deepStrictEqual(g.reattribuer(s, () => 'INT').map((x) => x.de + '>' + x.vers), ['ML>INT']);
+  assert.strictEqual(s.pays.ML.length, 0);
   const page = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
   const f = page.slice(page.indexOf('function paysDuFaitCumule'), page.indexOf('// Le chapô d\'un article pour le rapport'));
-  assert.match(f, /cy !== 'NE' && cy !== 'BJ'\)\) return cy/, 'limité aux homonymes');
+  assert.match(f, /cy !== 'NE' && cy !== 'BJ'\) return cy/, 'entre pays africains : limité aux homonymes');
 });
 
 test('une attaque à Sydney relayée par un média ghanéen ne compte pas pour le Ghana', () => {
@@ -274,4 +277,50 @@ test('une attaque à Sydney relayée par un média ghanéen ne compte pas pour l
   assert.strictEqual(ou('Armed police start patrols in Sydney after Bondi Beach attack', '', 'GH').cy, 'INT');
   // Un fait ghanéen qui cite l'Australie en passant reste au Ghana.
   assert.strictEqual(ou('Ghanaian student killed in Sydney, family demands justice in Accra', '', 'GH').cy, 'GH');
+});
+
+// Capture du 25/12/2026 : un accident à Labé (Guinée) sortait « Mali », nom d'une préfecture guinéenne.
+test('« Mali » dans un article guinéen sur Labé n’est pas le pays', () => {
+  const corps = 'Deux accidents se sont produits sur la route Labé-Mali, dans la commune rurale de Tountouroun.';
+  assert.strictEqual(detectPaysFromText('Drame à Labé : 4 morts sur la route de Tountouroun', corps, 'GN'), 'GN');
+  assert.strictEqual(detectPaysFromText('Le Mali ferme sa frontière', 'La préfecture de Labé suit la situation.', 'GN'), 'ML');
+});
+
+// Capture du 27/12/2026 (YORO) : le fait porte le pays où il a lieu, pas celui du média.
+test('le lieu du fait prime sur le pays du média', () => {
+  const titre = 'Un séisme de magnitude 5,5 frappe l’île indonésienne de Sulawesi';
+  assert.strictEqual(ou(titre, '', 'ML').cy, 'INT');
+  assert.strictEqual(noyau.paysHorsAfrique(titre).fr, 'Indonésie');
+  assert.strictEqual(ou('Un Marocain de 20 ans poignardé à mort lors d’une rixe en Italie', '', 'MA').cy, 'INT');
+  // Faits locaux qui citent un mot étranger : ils restent au pays.
+  assert.strictEqual(ou('Kayes N’Di : un ouvrier arrêté pour le meurtre de son collègue', '', 'ML').cy, 'ML');
+  assert.strictEqual(ou('Tambacounda : un mort dans un carambolage de motos Jakarta', '', 'SN').cy, 'SN');
+  assert.strictEqual(ou('Lutte : Diop 2 enfonce davantage Gris Bordeaux', '', 'SN').cy, 'SN');
+  assert.strictEqual(ou('Accords avec Kiev : une députée met en garde', '', 'SN').cy, 'SN');
+  assert.strictEqual(ou('Souveraineté : le départ de l’armée française regretté', '', 'SN').cy, 'SN');
+});
+
+// 27/12/2026 (YORO) : « précise le pays même si c'est en international ».
+test('hors d’Afrique, le pays se nomme même sur un gentilé, une ville ou un dirigeant', () => {
+  const nom = (t) => (noyau.paysHorsAfrique(t) || noyau.paysHorsAfrique(t, true) || {}).fr;
+  assert.strictEqual(nom('Trump annonce de nouveaux droits de douane'), 'États-Unis');
+  assert.strictEqual(nom('Un Chinois arrêté avec de faux billets'), 'Chine');
+  assert.strictEqual(nom('Inondations au Luxembourg'), 'Luxembourg');
+  assert.strictEqual(nom('Moscovo confirma o ataque'), 'Russie');
+  assert.strictEqual(noyau.regionHorsAfrique('Canicule en Europe').fr, 'Europe');
+});
+
+test('un média lusophone qui parle d\'un autre pays ne garde pas le fait chez lui', () => {
+  assert.strictEqual(ou('Exército do Chade: 56 militares mortos em ataque do Boko Haram', '', 'CV').cy, 'TD');
+  assert.strictEqual(ou('Sudão: dezenas de mortos em ataque de drones', '', 'CV').cy, 'SD');
+  assert.strictEqual(ou('Sudão do Sul: confrontos fazem dez mortos', '', 'CV').cy, 'SS');
+  assert.strictEqual(ou('Níger: ataque armado mata 20 civis', '', 'CV').cy, 'NE');
+  assert.strictEqual(ou('28 mortos por inundações no Paraguai', '', 'CV').cy, 'INT');
+});
+
+test('« Chadian army » nomme le pays du fait, pas celui du média', () => {
+  assert.strictEqual(ou('Chadian army says 56 soldiers killed by Boko Haram', '', 'NG').cy, 'TD');
+  assert.strictEqual(ou('Malian army kills 30 jihadists', '', 'SN').cy, 'ML');
+  // Des réfugiés restent au pays qui les reçoit tant que rien ne dit le contraire.
+  assert.strictEqual(ou('Sudanese refugees flee fresh fighting', '', 'UG').cy, 'UG');
 });

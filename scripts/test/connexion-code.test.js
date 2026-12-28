@@ -50,7 +50,7 @@ test('le premier passage cree un profil gratuit date (sinon l\'essai de 72 h ne 
   const f = tranche('async function _ouvrirSessionDepuisCompte', 'const user = _profilVersUtilisateur(row)');
   // Le plan et la date viennent EN DERNIER dans Object.assign : rien de ce que
   // l'accueil a laisse sur l'appareil (profilInscriptionEnAttente) ne les ecrase.
-  assert.match(f, /data: Object\.assign\(profilInscriptionEnAttente\(authUser\.email\), \{ plan: 'gratuit', createdAt: new Date\(\)\.toISOString\(\) \}\)/);
+  assert.match(f, /data: Object\.assign\(profilInscriptionEnAttente\(authUser\.email\), \{ plan: 'gratuit', createdAt: new Date\(\)\.toISOString\(\), conditionsAcceptees: conditionsDuJour\(\) \}\)/);
 });
 
 test('la connexion par mot de passe reste disponible', () => {

@@ -96,16 +96,18 @@ function cumuler(racine, mois, parPays) {
 }
 
 // reattribuer(cumul, paysDe) : déplace les faits que la règle courante
-// rattache à un autre pays (paysDe(fait, cy) rend le code). Jamais vers
-// « INT » : un fait ne sort pas du rapport par cette voie. Rend la liste des
-// déplacements, pour le journal du job.
+// rattache à un autre pays (paysDe(fait, cy) rend le code). « INT » (lieu hors
+// d'Afrique nommé dans le titre, 27/12/2026) retire le fait du pays. Rend la
+// liste des déplacements, pour le journal du job.
 function reattribuer(c, paysDe) {
   const deplaces = [];
   for (const cy of Object.keys(c.pays || {})) {
     const garde = [];
     for (const f of c.pays[cy]) {
       const n = paysDe(f, cy);
-      if (n && n !== cy && n !== 'INT' && /^[A-Z]{2}$/.test(n)) {
+      if (n === 'INT' && cy !== 'INT') {
+        deplaces.push({ de: cy, vers: n, titre: f.titre });
+      } else if (n && n !== cy && /^[A-Z]{2}$/.test(n)) {
         const cible = c.pays[n] = c.pays[n] || [];
         if (!cible.some((x) => cleFait(x) === cleFait(f))) cible.push(f);
         deplaces.push({ de: cy, vers: n, titre: f.titre });

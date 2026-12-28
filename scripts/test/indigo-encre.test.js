@@ -7,9 +7,9 @@ const html = fs.readFileSync(__dirname + '/../../web/SentiqS_Web.html', 'utf8');
 const sombre = html.slice(html.indexOf('html[data-theme="dark"]{\n  --bleu-txt'), html.indexOf('*{box-sizing:border-box'));
 const bloc = html.slice(html.indexOf('INDIGO ENCRE ET LUEUR'), html.indexOf('FENÊTRES ET NOTIFICATIONS — 15/11/2026'));
 
-test('le theme sombre porte le fond indigo et le champagne', () => {
-  assert.match(sombre, /--page-bg:#0A0E27/);
-  assert.match(sombre, /--w:#161E4D/);
+test('le theme sombre porte le fond indigo eclairci (28/12/2026) et le champagne', () => {
+  assert.match(sombre, /--page-bg:#171F3D/);
+  assert.match(sombre, /--w:#242F58/);
   assert.match(sombre, /--sig:#EBD9A8/);
   assert.doesNotMatch(sombre, /#E6BA6E/, "l'ancien or ne doit plus etre dans le sombre");
 });

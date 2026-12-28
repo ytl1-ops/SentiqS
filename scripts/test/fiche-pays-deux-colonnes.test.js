@@ -54,7 +54,7 @@ test('niveau du pays dit « Niveau N/5 », sections repliables, actus dépliable
   assert.match(VUE, /rangAlertePays\(niv\)/);
   assert.match(VUE, /echelleNiveauPays\(niv\)/);
   assert.match(VUE, /<details class="vp-sec" open/);
-  assert.match(BLOC, /<details class="vp-actu">/);
+  assert.match(BLOC, /<details class="vp-actu dep-/);
   assert.match(VUE, /<aside class="vp-col"/);
 });
 

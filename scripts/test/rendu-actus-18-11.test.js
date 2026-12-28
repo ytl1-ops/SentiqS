@@ -6,13 +6,13 @@ const { HTML, tranche, bac } = require('./_bac');
 
 test('les libellés de gravité affichés sont accentués', () => {
   const corps = tranche('function lp(l)', '\n');
-  for (const mot of ["'ÉLEVÉ'", "'MODÉRÉ'", "'NON CONFIRMÉ'"]) assert.ok(corps.includes(mot), mot);
+  for (const mot of ["'IMPORTANT'", "'NOTABLE'", "'NON CONFIRMÉ'"]) assert.ok(corps.includes(mot), mot);
   assert.ok(!/'ELEVE'|'MODERE'|'NON CONF'/.test(corps));
 });
 
 test('les cartes du Flux et « À la une » prennent le nom accentué du pays', () => {
-  assert.match(tranche('function carteUneHtml(a)', 'visuelActu(a'), /const cc = paysR\(a\.cy \|\| 'INT'\)/);
-  assert.match(tranche('function renderOneArt(a){', 'const scl='), /const cc=paysR\(a\.cy\|\|'INT'\)/);
+  assert.match(tranche('function carteUneHtml(a)', 'visuelActu(a'), /const cc = paysActu\(a\)/);
+  assert.match(tranche('function renderOneArt(a){', 'const scl='), /const cc=paysActu\(a\)/);
   assert.ok(!HTML.includes("(scl[a.sc]||'Regional')"));
 });
 

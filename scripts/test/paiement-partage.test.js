@@ -72,6 +72,7 @@ function page({ base, session, users, local = {} }) {
   const ctx = bac(
     tranche('function escHtml(str) {', '// ── Anti-404'),
     'var SUPPORT_CONTACT_EMAIL = "support@exemple.test";',
+    tranche('// L\'année se paie 10 mois', 'function getPricing()'),
     tranche('const PAYMETHODS_KEY', '// ── GESTION CLIENTÈLE'),
     tranche('const PAIEMENTS_KEY', 'function openReclamation() {'),
   );
@@ -87,10 +88,13 @@ function page({ base, session, users, local = {} }) {
     estAdmin: (u) => !!u && u.role === 'admin',
     refreshUsersDepuisServeur: async () => users,
     activations: [],
-    activerAbonnementEtEnvoyerCode(email, plan) { ctx.activations.push([email, plan]); },
+    
     pmMsg(txt, type) { ctx.dernierMsg = [type, txt]; },
     renderPaymethods() {}, setTimeout() {},
   });
+  // L'activation réelle écrit le profil : ici on note seulement l'appel.
+  ctx.activationReelle = ctx.activerAbonnementEtEnvoyerCode;
+  ctx.activerAbonnementEtEnvoyerCode = async (email, plan) => { ctx.activations.push([email, plan]); return '2027-01-24'; };
   exposer(ctx, 'PAYMETHODS_DEFAUT', 'NUMERO_ENCAISSEMENT');
   return { ctx, doc, store };
 }
@@ -200,4 +204,45 @@ test('règles : le client déclare à son nom, ne lit que les siennes, seul l\'a
   const m = bloc('moyens_paiement');
   assert.match(m, /allow read: if connecte\(\)/);
   assert.match(m, /allow write: if estAdmin\(\) && id == 'courant'/);
+});
+
+test("un paiement confirmé ouvre un mois, pas un accès sans fin", () => {
+  const { ctx } = page({ base: null, session: {}, users: [] });
+  const le = (u, plan, j) => ctx.finAbonnement(u, plan, new Date(j + 'T12:00:00'));
+  assert.strictEqual(le({}, 'pro', '2026-12-24'), '2027-01-24');
+  assert.strictEqual(le({}, 'pro', '2027-01-31'), '2027-02-28');
+  // Renouvellement anticipé du même forfait : rien n'est perdu.
+  assert.strictEqual(le({ plan: 'pro', accesJusquau: '2027-01-24' }, 'pro', '2027-01-20'), '2027-02-24');
+  // Abonnement échu, ou autre forfait : le mois part d'aujourd'hui.
+  assert.strictEqual(le({ plan: 'pro', accesJusquau: '2027-01-24' }, 'pro', '2027-03-02'), '2027-04-02');
+  assert.strictEqual(le({ plan: 'standard', accesJusquau: '2027-01-24' }, 'pro', '2027-01-20'), '2027-02-20');
+});
+
+test("l'activation écrit la date de fin, une seule fois par déclaration, et jamais « activé » si l'écriture échoue", async () => {
+  const base = fausseBase(null);
+  base.tables('profiles').set('u1', { data: {} });
+  const users = [{ id: 'u1', email: 'c@x', role: 'user', status: 'active', plan: 'gratuit' }];
+  const { ctx } = page({ base, session: { role: 'admin' }, users });
+  Object.assign(ctx, { _utilisateurVersProfil: ({ id, email, role, status, ...data }) => ({ id, email, role, status, data }), USERS_KEY: 'k', renderClientele() {} });
+  const fin = await ctx.activationReelle('c@x', 'pro', 'm', 'p1');
+  assert.strictEqual(base.tables('profiles').get('u1').data.accesJusquau, fin);
+  assert.strictEqual(await ctx.activationReelle('c@x', 'pro', 'm', 'p1'), fin, 'pas de second mois');
+  ctx.getClientFirebase = () => ({ from: () => ({ update: () => ({ eq: async () => ({ error: { message: 'refus' } }) }) }) });
+  assert.strictEqual(await ctx.activationReelle('c@x', 'pro', 'm', 'p2'), null);
+});
+
+test("l'administrateur voit le forfait qui sera activé, pas le libellé envoyé par le client", async () => {
+  const base = fausseBase(null);
+  base.tables('paiements_declares').set('p1', { uid: 'u', email: 'c@x', plan: 'Particulier', planKey: 'entreprise', montant: 9000,
+    moyen: 'Wave', reference: 'R', note: '', statut: 'a_verifier', date: '2026-12-24T10:00:00Z' });
+  const { ctx, doc } = page({ base, session: { email: 'a@x', role: 'admin' }, users: [{ email: 'c@x' }] });
+  ctx.getPricing = () => [...PLANS, { key: 'entreprise', nom: 'Institution', prix: 250000 }];
+  await ctx.renderPaiementsAdmin();
+  const html = doc.els.paiementsBody.innerHTML;
+  assert.match(html, /Institution/);
+  assert.doesNotMatch(html, /Particulier/);
+  assert.match(html, /Tarif officiel/);
+  base.tables('paiements_declares').get('p1').planKey = 'inconnu';
+  await ctx.renderPaiementsAdmin();
+  assert.strictEqual(await ctx.pmConfirmerPaiement('p1'), false);
 });

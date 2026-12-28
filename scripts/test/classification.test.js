@@ -216,3 +216,18 @@ test("« frappe » au sens figuré n'est pas une frappe armée", () => {
     assert.strictEqual(classify(t, src('ML'), t).lvl, 'crit', `« ${t} » doit rester critique`);
   }
 });
+
+// Contre-audit du 25/12/2026 : trois titres réels sortaient CRITIQUE sur un sens figuré ou administratif.
+test('« s’attaque à un problème », « en embuscade » et « exécution » d’un plan ne sont pas des violences', () => {
+  for (const [t, cy] of [['Agriculture : comment l’IA s’attaque aux pertes d’eau au Maroc', 'MA'],
+    ['Nouvelle diplomatie canadienne : le Cameroun en embuscade', 'CM'],
+    ['Assises Nationales de Refondation : Exécution de 63,64 % des actions prioritaires', 'ML'],
+    ['Agadez : Début des travaux de validation du Rapport régional annuel d’Exécution du PRAA', 'NE']]) {
+    assert.ok(!['crit', 'high'].includes(classify(t, src(cy)).lvl), t + ' -> ' + classify(t, src(cy)).lvl);
+  }
+  // Le sens propre reste un signal.
+  assert.strictEqual(classify('Des hommes armés s’attaquent à un village', src('BF')).lvl, 'crit');
+  assert.strictEqual(classify('Trois soldats tués en embuscade', src('ML')).lvl, 'crit');
+  assert.strictEqual(classify('Un convoi tombe en embuscade près de Gao', src('ML')).lvl, 'crit');
+  assert.strictEqual(classify('Exécution sommaire de douze civils au Soudan', src('SD')).lvl, 'crit');
+});

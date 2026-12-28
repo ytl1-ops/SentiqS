@@ -22,8 +22,8 @@ const { doc, getDoc, setDoc, deleteDoc } = require('firebase/firestore');
   const jour = (dAgo) => new Date(Date.now() - dAgo * 864e5).toISOString().slice(0, 10);
   const profils = {
     essai: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(3600e3) } },
-    echu: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(6 * 864e5) } },
-    limite: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(3 * 864e5) } },
+    echu: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(10 * 864e5) } },
+    limite: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(7 * 864e5) } },
     paye: { status: 'active', role: 'user', data: { plan: 'pro', createdAt: iso(60 * 864e5) } },
     prolonge: { status: 'active', role: 'user', data: { plan: 'gratuit', createdAt: iso(60 * 864e5), accesJusquau: jour(-3) } },
     coupe: { status: 'active', role: 'user', data: { plan: 'pro', createdAt: iso(1 * 864e5), accesJusquau: jour(2) } },
@@ -48,8 +48,8 @@ const { doc, getDoc, setDoc, deleteDoc } = require('firebase/firestore');
   const res = [];
   const t = async (nom, attendu, p) => { try { await (attendu ? assertSucceeds(p) : assertFails(p)); res.push('ok   ' + nom); } catch (e) { res.push('FAIL ' + nom + ' : ' + e.message); } };
   await t('essai en cours lit le cache', true, getDoc(doc(ctx('essai'), 'collecte_partagee', 'global')));
-  await t('essai échu (6 j) ne lit pas', false, getDoc(doc(ctx('echu'), 'collecte_partagee', 'global')));
-  await t('essai de 3 j (dans la marge du jour) lit', true, getDoc(doc(ctx('limite'), 'collecte_partagee', 'global')));
+  await t('essai échu (10 j) ne lit pas', false, getDoc(doc(ctx('echu'), 'collecte_partagee', 'global')));
+  await t('essai de 7 j (dans les 7 jours annoncés) lit', true, getDoc(doc(ctx('limite'), 'collecte_partagee', 'global')));
   await t('forfait payant lit', true, getDoc(doc(ctx('paye'), 'collecte_partagee', 'global')));
   await t('accès prolongé par l admin lit', true, getDoc(doc(ctx('prolonge'), 'collecte_partagee', 'global')));
   await t('accès coupé par l admin ne lit pas', false, getDoc(doc(ctx('coupe'), 'collecte_partagee', 'global')));
@@ -203,6 +203,17 @@ const { doc, getDoc, setDoc, deleteDoc } = require('firebase/firestore');
   await t('alertes push : titulaire retire son inscription', true, deleteDoc(doc(ctx('paye'), 'alertes_push', 'paye')));
   await t('alertes push : état jamais lu par un navigateur', false, getDoc(doc(ctx('paye'), 'alertes_push_etat', '_envoyes')));
   await t('alertes push : état jamais écrit par un navigateur', false, setDoc(doc(ctx('admin'), 'alertes_push_etat', '_envoyes'), { ids: [] }));
+  // Réponses des destinataires e-mail (sans compte) : jeton inscrit par le job.
+  const jetonOk = 'c'.repeat(40);
+  await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'invitations_destinataires', jetonOk), { le: iso(0) }); });
+  const anonyme = env.unauthenticatedContext().firestore();
+  const rep = (decision) => ({ decision, le: iso(0) });
+  await t('destinataire : jeton inventé refusé', false, setDoc(doc(anonyme, 'reponses_destinataires', 'd'.repeat(40)), rep('oui')));
+  await t('destinataire : jeton distribué accepté', true, setDoc(doc(anonyme, 'reponses_destinataires', jetonOk), rep('oui')));
+  await t('destinataire : second clic identique accepté', true, setDoc(doc(anonyme, 'reponses_destinataires', jetonOk), rep('oui')));
+  await t('destinataire : désabonnement accepté', true, setDoc(doc(anonyme, 'reponses_destinataires', jetonOk), rep('non')));
+  await t('destinataire : un refus reste définitif', false, setDoc(doc(anonyme, 'reponses_destinataires', jetonOk), rep('oui')));
+  await t('destinataire : invitation jamais lue', false, getDoc(doc(anonyme, 'invitations_destinataires', jetonOk)));
   console.log(res.join('\n'));
   await env.cleanup();
   process.exit(res.some((r) => r.startsWith('FAIL')) ? 1 : 0);

@@ -61,14 +61,14 @@ const TEXTES = (n) => ({
     titre: 'SentiqS — Veille sûreté et risque pays sur les 54 pays d\'Afrique',
     // Titres sous 70 caractères et descriptions sous 160 (19/12/2026) : Google
     // coupe au-delà, et la fin coupée était justement l'essai gratuit.
-    description: 'Veille sûreté en temps réel sur les 54 pays d\'Afrique : niveau d\'alerte par pays, faits cotés et recoupés, bulletin quotidien. ' + n + ' sources, essai gratuit 72 h.',
+    description: 'Veille sûreté en continu sur les 54 pays d\'Afrique : niveau d\'alerte par pays, faits cotés et recoupés, bulletin quotidien. ' + n + ' sources, essai gratuit 7 jours.',
     partage: 'Niveaux d\'alerte, faits cotés et recoupés, bulletin quotidien : la veille sûreté des responsables qui opèrent en Afrique.',
     alt: 'SentiqS — veille sûreté sur les 54 pays d\'Afrique',
     locale: 'fr_FR', autre: 'en_GB', adresse: SITE + '/', image: SITE + '/assets/partage-fr.png',
   },
   en: {
     titre: 'SentiqS — Security and country-risk monitoring across Africa',
-    description: 'Real-time security monitoring for all 54 African countries: alert level per country, rated and cross-checked facts, daily bulletin. ' + n + ' sources, 72-hour free trial.',
+    description: 'Continuous security monitoring for all 54 African countries: alert level per country, rated and cross-checked facts, daily bulletin. ' + n + ' sources, 7-day free trial.',
     partage: 'Alert levels, rated and cross-checked facts, a daily bulletin: security monitoring for managers operating in Africa.',
     alt: 'SentiqS — security monitoring across all 54 African countries',
     locale: 'en_GB', autre: 'fr_FR', adresse: SITE + '/en.html', image: SITE + '/assets/partage-en.png',
@@ -102,7 +102,7 @@ function blocSeo(lang, t, faq) {
     // Core Web Vitals : la première photo du décor est le plus grand élément
     // affiché (LCP) ; sans cette annonce, le navigateur ne la découvre
     // qu'après toute la feuille de style de la page.
-    '<link rel="preload" as="image" href="assets/capitales/abidjan.jpg" fetchpriority="high">',
+    '<link rel="preload" as="image" href="assets/capitales/abidjan.webp" fetchpriority="high">',
     '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     '<link rel="canonical" href="' + t.adresse + '">',
     '<link rel="alternate" hreflang="fr" href="' + SITE + '/">',

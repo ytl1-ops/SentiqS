@@ -6,11 +6,10 @@ const fs = require('fs');
 const path = require('path');
 const HTML = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'SentiqS_Web.html'), 'utf8');
 
-test('le résumé précède les indicateurs et les graphiques', () => {
+test('le résumé précède la veille du moment', () => {
   const i = HTML.indexOf('${resumeDashboard(scores');
   assert.ok(i > 0, 'appel absent');
-  assert.ok(i < HTML.indexOf('<!-- KPI globaux -->', i - 10) + 1);
-  assert.ok(HTML.indexOf('<!-- KPI globaux -->', i) - i < 300, 'le résumé doit être juste avant les indicateurs');
+  assert.ok(HTML.indexOf('${veilleDashboard(', i) - i < 400, 'la veille suit le résumé');
 });
 
 test('le résumé dit le niveau du pays en « Niveau N/5 » et garde les mots d\'actu pour les actus', () => {
@@ -18,7 +17,8 @@ test('le résumé dit le niveau du pays en « Niveau N/5 » et garde les mots d\
   const f = HTML.slice(a, HTML.indexOf('\n}\n', a));
   assert.match(f, /rangAlertePays\(s\.niv\)/);
   assert.match(f, /glyphe(Niveau|Couleur)\(/);
-  assert.match(f, /data-filtre="niveau:crit"/);
+  // 25/12/2026 : pas de troisième compteur « critiques » sur la même page.
+  assert.doesNotMatch(f, /data-filtre="niveau:/);
   assert.doesNotMatch(f, /calcAlertScore/, 'le résumé ne calcule aucun niveau');
 });
 

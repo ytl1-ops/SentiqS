@@ -16,6 +16,8 @@ test('les en-têtes de sécurité sont posés sur tout le site', () => {
   assert.strictEqual(v('X-Frame-Options'), 'SAMEORIGIN');
   assert.match(v('Content-Security-Policy'), /^frame-ancestors 'self'$/);
   assert.match(v('Permissions-Policy'), /camera=\(\)/);
+  // « Ma matinée » peut afficher la ville, à la demande : la page seule, jamais un cadre tiers.
+  assert.match(v('Permissions-Policy'), /geolocation=\(self\)/);
   // Google Pay s'ouvre dans un cadre : la permission « payment » ne doit pas être retirée.
   assert.doesNotMatch(v('Permissions-Policy'), /payment/);
 });

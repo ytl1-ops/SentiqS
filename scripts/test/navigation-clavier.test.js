@@ -28,8 +28,8 @@ const { HTML, tranche } = require('./_bac');
 const nav = tranche('<div class="nav" id="navTabs"', '<button class="nav-arrow nav-arrow-r"');
 const onglets = [...nav.matchAll(/<div class="ntab[^"]*"([^>]*)>/g)].map((m) => m[1]);
 
-test('les huit modules sont annonces comme des onglets', () => {
-  assert.ok(onglets.length >= 8, 'au moins huit onglets attendus, vus : ' + onglets.length);
+test('les modules sont annonces comme des onglets', () => {
+  assert.ok(onglets.length >= 7, 'au moins sept onglets attendus, vus : ' + onglets.length);
   assert.match(HTML, /id="navTabs"[^>]*role="tablist"/, 'la barre doit etre une liste d\'onglets');
   for (const attrs of onglets) {
     assert.match(attrs, /role="tab"/, 'onglet sans role="tab" : ' + attrs.slice(0, 70));
