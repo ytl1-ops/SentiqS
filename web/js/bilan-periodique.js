@@ -282,7 +282,7 @@
       const s = entete('Introduction', 'Les quatre lignes de force de la période');
       DOMAINES.forEach((dm, i) => {
         const l = P(dm.cle).slice().sort(parGravite);
-        boite(s, 0.5 + (i % 2) * 6.25, 1.45 + Math.floor(i / 2) * 2.72, 6.08, 2.57, dm.nom + ' : ' + l.length + ' faits, ' + trd(l).nom.toLowerCase(), l.slice(0, 3).map((f) => couper(f.titre, 110)));
+        boite(s, 0.5 + (i % 2) * 6.25, 1.45 + Math.floor(i / 2) * 2.72, 6.08, 2.57, dm.nom + ' : ' + l.length + ' faits, ' + trd(l).nom.toLowerCase(), l.slice(0, 3).map((f) => couper(f.titre, 300)));
       });
     }
 
@@ -367,7 +367,7 @@
       types.slice(0, 4).forEach((t) => {
         const l = t.faits.slice().sort(parGravite);
         const s = entete(t.nom, t.faits.length + ' faits · ' + trd(t.faits).nom.toLowerCase());
-        l.slice(0, 4).sort(parDate).forEach((f, i) => boite(s, 0.5 + (i % 2) * 4.2, 1.45 + Math.floor(i / 2) * 2.35, 4.05, 2.2, dateCourte(f.ts) + (f.ville ? ' · ' + f.ville : ''), [couper(f.titre, 130), f.media ? 'Source : ' + f.media : ''].filter(Boolean), { puces: false, taille: 11 }));
+        l.slice(0, 4).sort(parDate).forEach((f, i) => boite(s, 0.5 + (i % 2) * 4.2, 1.45 + Math.floor(i / 2) * 2.35, 4.05, 2.2, dateCourte(f.ts) + (f.ville ? ' · ' + f.ville : ''), [couper(f.titre, 300), f.media ? 'Source : ' + f.media : ''].filter(Boolean), { puces: false, taille: 11 }));
         boite(s, 9.0, 1.45, 3.83, 2.2, 'Ce que ça implique', lecture(l).map((x) => couper(x, 600)), { puces: false, taille: 11 });
         boite(s, 9.0, 3.8, 3.83, 2.2, 'À surveiller', surveiller(l).map((x) => couper(x, 400)), { taille: 11 });
       });
@@ -377,7 +377,7 @@
     }
     if (m.incidents.length) {
       const s = entete('Chronologie des incidents vérifiés', 'Recoupés ; les plus récents');
-      tableau(s, ['Date', region ? 'Pays' : 'Niveau', 'Incident'], m.incidents.slice(-11).map((x) => [dateCourte(x.ts) + ' ' + new Date(x.ts).getUTCFullYear(), region ? x.pays : x.niveau.toUpperCase(), couper(x.titre, 140)]), [1.6, 2.0, 8.73], 1.45, { rang: 0.42 });
+      tableau(s, ['Date', region ? 'Pays' : 'Niveau', 'Incident'], m.incidents.slice(-11).map((x) => [dateCourte(x.ts) + ' ' + new Date(x.ts).getUTCFullYear(), region ? x.pays : x.niveau.toUpperCase(), couper(x.titre, 300)]), [1.6, 2.0, 8.73], 1.45, { rang: 0.42 });
     }
 
     // ── Pays (région) ──
@@ -469,7 +469,7 @@
     {
       const signaux = [types[0] && (types[0].nom + ' : ' + (surveiller(types[0].faits)[0] || 'suites des autorités.')),
         lieux[0] && ((region ? 'Pays ' : 'Localité ') + lieux[0].nom + ' : ' + lieux[0].nombre + ' faits sur la période, à suivre en premier.'),
-        agenda.slice().sort(parDate)[0] && ('Prochaine échéance, le ' + dateCourte(agenda.slice().sort(parDate)[0].ts) + ' : ' + couper(agenda.slice().sort(parDate)[0].titre, 140))].filter(Boolean);
+        agenda.slice().sort(parDate)[0] && ('Prochaine échéance, le ' + dateCourte(agenda.slice().sort(parDate)[0].ts) + ' : ' + couper(agenda.slice().sort(parDate)[0].titre, 300))].filter(Boolean);
       const s = entete(signaux.length === 3 ? 'Trois signaux à suivre en priorité' : 'Signaux à suivre en priorité', m.libelle);
       (signaux.length ? signaux : ['Aucun signal dégagé des faits de la période.']).forEach((t, i) => {
         const y = 1.6 + i * 1.6;
