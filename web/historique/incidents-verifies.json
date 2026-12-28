@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T15:59:34.076Z",
+ "genere": "2026-12-28T16:14:11.109Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -548,6 +548,15 @@
    }
   ],
   "SS": [
+   {
+    "cy": "SS",
+    "date": "28/12/2026",
+    "title": "Soudan du Sud : MSF arrête toutes ses activités à Pieri, dans l’État de Jonglei, en raison de l’insécurité et de la menace d’affrontements",
+    "level": "marron",
+    "weight": 1,
+    "src": "ReliefWeb",
+    "url": "https://reliefweb.int/report/south-sudan/msf-halts-all-activities-pieri-jonglei-state-due-insecurity-and-threat-clashes"
+   },
    {
     "cy": "SS",
     "date": "28/12/2026",
@@ -1122,9 +1131,9 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 13.7,
-   "evenements": 27,
-   "confirmes": 6,
+   "score": 14.7,
+   "evenements": 28,
+   "confirmes": 7,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1456,7 +1465,7 @@
     2,
     0,
     202,
-    114
+    113
    ],
    "lieux": [
     [
@@ -1526,8 +1535,8 @@
      0
     ],
     "Accidents de la route": [
-     6,
-     6,
+     7,
+     7,
      0
     ],
     "Inondations et intempéries": [
@@ -1596,9 +1605,32 @@
        "https://opais.ao/ultima_hora/acidentes-de-viacao-fazem-duas-mortes-na-huila-durante-o-natal/"
       ]
      ]
+    ],
+    [
+     "Malanje",
+     1,
+     [
+      [
+       "28/12/2026",
+       "Une collision entre une voiture et une moto fait une mort et six blessés à Malanje",
+       "O País (Angola)",
+       "https://opais.ao/sociedade/colisao-entre-automovel-e-motorizada-causa-uma-morte-e-seis-feridos-em-malanje/"
+      ]
+     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "28/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Une collision entre une voiture et une moto fait une mort et six blessés à Malanje",
+     "extrait": "",
+     "lieu": "Malanje",
+     "recoupe": false,
+     "src": "O País (Angola)",
+     "url": "https://opais.ao/sociedade/colisao-entre-automovel-e-motorizada-causa-uma-morte-e-seis-feridos-em-malanje/"
+    },
     {
      "date": "28/12/2026",
      "type": "Accidents de la route",
@@ -1702,7 +1734,7 @@
    "tendance": [
     1,
     1,
-    127,
+    129,
     5
    ],
    "lieux": [
@@ -1883,8 +1915,8 @@
    "tendance": [
     10,
     5,
-    306,
-    198
+    307,
+    197
    ],
    "lieux": [
     [
@@ -2147,7 +2179,7 @@
    "tendance": [
     8,
     0,
-    76,
+    77,
     10
    ],
    "lieux": [
@@ -2721,8 +2753,8 @@
      0
     ],
     "Manifestations et émeutes": [
-     5,
-     5,
+     6,
+     6,
      0
     ],
     "Enlèvements": [
@@ -2842,7 +2874,7 @@
      1,
      [
       [
-       "25/12/2026",
+       "28/12/2026",
        "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
        "Actualité.cd",
        "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
@@ -2899,6 +2931,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "28/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
+     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
+     "lieu": "Kinshasa",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
+    },
     {
      "date": "28/12/2026",
      "type": "Épidémies",
@@ -2997,23 +3040,12 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/27/rdc-un-bus-calcine-des-marchandises-et-bagages-des-passagers-partis-en-fumee-dans-un"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "RDC : 7 000 morts sur près de 14 000 cas, causés par la fièvre Ebola",
-     "extrait": "Bamako, 27 décembre (AMAP) L’épidémie d’Ebola en République démocratique du Congo (RDC) a fait 7 021 morts sur 13 946 cas confirmés, soit un taux de létalité d’environ 50 %, selon les dernières…",
-     "lieu": "",
-     "recoupe": true,
-     "src": "AMAP — Agence Malienne Presse",
-     "url": "https://amap.ml/2026/12/27/rdc-7-000-morts-sur-pres-de-14-000-cas-causes-par-la-fievre-ebola/"
     }
    ],
    "tendance": [
-    98,
+    99,
     5,
-    1036,
+    1040,
     44
    ],
    "lieux": [
@@ -3470,6 +3502,25 @@
      ]
     ],
     [
+     "Kinshasa",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Manifestations prévues pour le 17 janvier à Kinshasa",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/28/demonstrations-scheduled-for-january-17th-in-kinshasa/"
+      ],
+      [
+       "01/12/2026",
+       "Affrontements entre jeunes et agents du Service national à Kinshasa: 62 suspects aux arrêts",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2026/12/01/actualite/justice/affrontements-entre-jeunes-et-agents-du-service-national-kinshasa-62"
+      ]
+     ]
+    ],
+    [
      "Lubero",
      2,
      0,
@@ -3579,19 +3630,6 @@
      ]
     ],
     [
-     "Kinshasa",
-     1,
-     0,
-     [
-      [
-       "01/12/2026",
-       "Affrontements entre jeunes et agents du Service national à Kinshasa: 62 suspects aux arrêts",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/12/01/actualite/justice/affrontements-entre-jeunes-et-agents-du-service-national-kinshasa-62"
-      ]
-     ]
-    ],
-    [
      "Kisangani",
      1,
      0,
@@ -3684,6 +3722,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "mod",
+     "titre": "Manifestations prévues pour le 17 janvier à Kinshasa",
+     "extrait": "",
+     "lieu": "Kinshasa",
+     "recoupe": false,
+     "src": "Taarifa Rwanda",
+     "url": "https://taarifa.rw/2026/12/28/demonstrations-scheduled-for-january-17th-in-kinshasa/"
+    },
     {
      "date": "28/12/2026",
      "type": "Attaques et combats",
@@ -3782,17 +3831,6 @@
      "recoupe": false,
      "src": "Kivu Morning Post",
      "url": "https://kivumorningpost.com/2026/12/24/lubumbashi-une-adolescente-tuee-par-balle-lors-dun-affrontement-a-manono/?utm_source=rss&utm_medium=rss&utm_campaign=lubumbashi-une-adolescente-tuee-par-balle-lors-dun-affrontement-a-manono"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "Sud-Kivu : les violences armées contraignent patients et soignants à fuir les hôpitaux (MSF)",
-     "extrait": "Les affrontements armés et les attaques contre les structures sanitaires perturbent gravement l’accès aux soins dans plusieurs zones du Sud-Kivu.",
-     "lieu": "Sud-Kivu",
-     "recoupe": false,
-     "src": "Radio Okapi (RD Congo)",
-     "url": "https://www.radiookapi.net/2026/12/24/actualite/securite/sud-kivu-les-violences-armees-contraignent-patients-et-soignants-fuir"
     }
    ]
   },
@@ -3958,7 +3996,7 @@
    "tendance": [
     24,
     2,
-    178,
+    179,
     16
    ],
    "lieux": [
@@ -4516,7 +4554,7 @@
    "tendance": [
     13,
     1,
-    231,
+    233,
     22
    ],
    "lieux": [
@@ -4722,7 +4760,7 @@
    "tendance": [
     2,
     0,
-    50,
+    51,
     0
    ],
    "lieux": [],
@@ -5036,7 +5074,7 @@
    "tendance": [
     11,
     1,
-    311,
+    312,
     32
    ],
    "lieux": [
@@ -5304,7 +5342,7 @@
    "tendance": [
     4,
     0,
-    96,
+    97,
     4
    ],
    "lieux": [
@@ -5557,7 +5595,7 @@
    "tendance": [
     2,
     0,
-    256,
+    259,
     12
    ],
    "lieux": [],
@@ -5599,8 +5637,8 @@
      2
     ],
     "Manifestations et émeutes": [
-     9,
-     12,
+     10,
+     13,
      2
     ],
     "Terrorisme": [
@@ -5773,9 +5811,9 @@
     }
    ],
    "tendance": [
-    32,
+    33,
     10,
-    440,
+    442,
     163
    ],
    "lieux": [
@@ -5961,6 +5999,17 @@
    ],
    "derniers": [
     {
+     "date": "28/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Les douanes saisissent 6 000 gallons d'huile de cuisson de contrebande alors que les agriculteurs menacent de protester",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": true,
+     "src": "3news",
+     "url": "https://3news.com/news/crime/customs-seizes-6000-gallons-smuggled-cooking-oil"
+    },
+    {
      "date": "27/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
@@ -6058,17 +6107,6 @@
      "recoupe": true,
      "src": "JoyOnline",
      "url": "https://www.myjoyonline.com/vra-nedco-workers-stage-nationwide-protest-against-private-sector-participation-plan/"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "La direction de Korle Bu engage le dialogue avec les auxiliaires médicaux au sujet de la manifestation prévue",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Citi Newsroom",
-     "url": "https://www.citinewsroom.com/2026/12/korle-bu-management-engages-allied-health-workers-over-planned-protest/"
     }
    ]
   },
@@ -6615,7 +6653,7 @@
    "tendance": [
     10,
     7,
-    293,
+    296,
     182
    ],
    "lieux": [
@@ -8807,7 +8845,7 @@
    "tendance": [
     45,
     41,
-    439,
+    441,
     311
    ],
    "lieux": [
@@ -9758,9 +9796,9 @@
      1
     ],
     "Attaques et combats": [
+     7,
      8,
-     8,
-     0
+     1
     ],
     "Autres violences": [
      2,
@@ -9935,10 +9973,10 @@
     }
    ],
    "tendance": [
-    16,
-    1,
-    360,
-    25
+    15,
+    2,
+    359,
+    26
    ],
    "lieux": [
     [
@@ -11637,8 +11675,8 @@
    "tendance": [
     246,
     18,
-    2505,
-    106
+    2511,
+    107
    ],
    "lieux": [
     [
@@ -13224,7 +13262,7 @@
    "tendance": [
     35,
     2,
-    242,
+    243,
     16
    ],
    "lieux": [
@@ -14071,7 +14109,7 @@
    "tendance": [
     41,
     17,
-    1419,
+    1424,
     643
    ],
    "lieux": [
@@ -14903,8 +14941,8 @@
      1
     ],
     "Attaques et combats": [
-     19,
-     21,
+     20,
+     22,
      2
     ]
    },
@@ -15037,9 +15075,9 @@
     }
    ],
    "tendance": [
-    32,
+    33,
     4,
-    250,
+    252,
     18
    ],
    "lieux": [
@@ -15071,6 +15109,31 @@
        "Le dirigeant rebelle du Soudan du Sud exige justice pour les victimes du massacre de Djouba en 2013",
        "Sudans Post",
        "https://www.sudanspost.com/south-sudan-rebel-leader-demands-justice-for-2013-juba-massacre-victims/?utm_source=rss&utm_medium=rss&utm_campaign=south-sudan-rebel-leader-demands-justice-for-2013-juba-massacre-victims"
+      ],
+      [
+       "15/12/2026",
+       "Au moins 36 tués et 25 blessés dans des violences communautaires au Soudan du Sud",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/11/at-least-36-killed-25-injured-in-communal-violence-in-south-sudan/"
+      ]
+     ]
+    ],
+    [
+     "Jonglei",
+     3,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Soudan du Sud : MSF arrête toutes ses activités à Pieri, dans l’État de Jonglei, en raison de l’insécurité et de la menace d’affrontements",
+       "ReliefWeb",
+       "https://reliefweb.int/report/south-sudan/msf-halts-all-activities-pieri-jonglei-state-due-insecurity-and-threat-clashes"
+      ],
+      [
+       "18/12/2026",
+       "Le directeur du scrutin du comté de Duk, deux autres tués dans une embuscade ambulatoire",
+       "Sudans Post",
+       "https://www.sudanspost.com/duk-county-returning-officer-two-others-killed-in-ambulance-ambush/?utm_source=rss&utm_medium=rss&utm_campaign=duk-county-returning-officer-two-others-killed-in-ambulance-ambush"
       ],
       [
        "15/12/2026",
@@ -15121,25 +15184,6 @@
        "Des voyageurs ligotés et dévalisés lors d'une embuscade sur une route de l'Équatoria oriental",
        "Radio Tamazuj",
        "https://www.radiotamazuj.org/en/news/article/travellers-tied-up-robbed-in-eastern-equatoria-road-ambush"
-      ]
-     ]
-    ],
-    [
-     "Jonglei",
-     2,
-     0,
-     [
-      [
-       "18/12/2026",
-       "Le directeur du scrutin du comté de Duk, deux autres tués dans une embuscade ambulatoire",
-       "Sudans Post",
-       "https://www.sudanspost.com/duk-county-returning-officer-two-others-killed-in-ambulance-ambush/?utm_source=rss&utm_medium=rss&utm_campaign=duk-county-returning-officer-two-others-killed-in-ambulance-ambush"
-      ],
-      [
-       "15/12/2026",
-       "Au moins 36 tués et 25 blessés dans des violences communautaires au Soudan du Sud",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/11/at-least-36-killed-25-injured-in-communal-violence-in-south-sudan/"
       ]
      ]
     ],
@@ -15289,6 +15333,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Soudan du Sud : MSF arrête toutes ses activités à Pieri, dans l’État de Jonglei, en raison de l’insécurité et de la menace d’affrontements",
+     "extrait": "",
+     "lieu": "Jonglei",
+     "recoupe": true,
+     "src": "ReliefWeb",
+     "url": "https://reliefweb.int/report/south-sudan/msf-halts-all-activities-pieri-jonglei-state-due-insecurity-and-threat-clashes"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "120 morts en quatre jours de violences intercommunautaires à Tonj-Nord, selon le ministre",
@@ -15385,17 +15440,6 @@
      "recoupe": true,
      "src": "Sudans Post",
      "url": "https://www.sudanspost.com/duk-county-returning-officer-two-others-killed-in-ambulance-ambush/?utm_source=rss&utm_medium=rss&utm_campaign=duk-county-returning-officer-two-others-killed-in-ambulance-ambush"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Les affrontements de Kenana laissent un mort dans le nord de Rosseires",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Radio Tamazuj",
-     "url": "https://www.radiotamazuj.org/en/news/article/hausa-kenana-clashes-leave-one-dead-in-northern-rosseires"
     }
    ]
   },
@@ -15700,7 +15744,7 @@
    "tendance": [
     18,
     0,
-    242,
+    245,
     7
    ],
    "lieux": [
@@ -17300,7 +17344,7 @@
    "tendance": [
     23,
     1,
-    307,
+    308,
     13
    ],
    "lieux": [
