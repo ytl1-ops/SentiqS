@@ -6,7 +6,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 ## Attend le oui de YORO (sur la branche `essai/niveaux`, pas en ligne)
 
 - sentiqs.com déclaré comme adresse officielle (référencement, filtres web).
-- Fiche pays : « Statistiques » retirée ; « Niveau d'alerte et récurrence » (pourquoi ce niveau, ce qui le ferait changer, incidents et accidents 30/90 j) ; « Dernières actus » recentrées sûreté.
+- Fiche pays : « Statistiques » et « Tendances » retirées ; « Niveau d'alerte et récurrence » ; zones d'accidents sur la carte ; évènements récents sous la carte de l'année ; carte filtrable et zoomable ; « Dernières actus » recentrées sûreté.
 
 ## En ligne (main)
 
