@@ -25,8 +25,8 @@ const path = require('path');
 
 const RACINE = path.join(__dirname, '..');
 const WEB = path.join(RACINE, 'web');
-// Domaine canonique : voir web/js/domaine-canonique.js pour la raison du choix.
-const SITE = 'https://sentiqs-235ce.web.app';
+// Adresse officielle pour les moteurs et les filtres web : sentiqs.com (28/12/2026).
+const SITE = 'https://sentiqs.com';
 
 globalThis.SentiqLangue = require(path.join(WEB, 'js', 'langue.js'));
 require(path.join(WEB, 'js', 'dico-site-en.js'));

@@ -26,7 +26,7 @@ test('le fichier de preuve a la forme que Google attend, et refuse un jeton susp
   for (const mauvais of ['../index.html', 'google12.html/../x', 'evil.html', 'googleXYZ.html']) {
     assert.throws(() => SC.fichierVerification(mauvais), /inattendu/);
   }
-  assert.equal(SC.ADRESSE, 'https://sentiqs-235ce.web.app/');
+  assert.equal(SC.ADRESSE, 'https://sentiqs.com/');
 });
 
 test('le déploiement prépare le fichier avant de publier, et vérifie après', () => {

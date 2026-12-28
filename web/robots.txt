@@ -1,4 +1,4 @@
-# Référencement (14/11/2026). Domaine canonique : https://sentiqs-235ce.web.app
+# Référencement (14/11/2026). Domaine canonique : https://sentiqs.com
 # Les pages à ne pas indexer (application connectée, rapports, archives,
 # pages légales incomplètes) le disent par la balise ou l'en-tête « noindex » :
 # un robot doit pouvoir les lire pour le voir, elles ne sont donc pas
@@ -8,4 +8,4 @@ Allow: /
 Disallow: /__/
 Disallow: /agenda/flux/
 
-Sitemap: https://sentiqs-235ce.web.app/sitemap.xml
+Sitemap: https://sentiqs.com/sitemap.xml

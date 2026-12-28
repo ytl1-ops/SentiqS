@@ -41,7 +41,7 @@ const URL_SITE = 'https://sentiqs-235ce.web.app/';
 // Adresse canonique des pages publiques pour les moteurs de recherche
 // (14/11/2026, voir web/js/domaine-canonique.js). Les liens des messages
 // gardent URL_SITE : la page y renvoie d'elle-même vers ce domaine.
-const SITE_CANONIQUE = 'https://sentiqs-235ce.web.app/';
+const SITE_CANONIQUE = 'https://sentiqs.com/';
 
 /**
  * Tête de référencement d'un bulletin. Seul « dernier.html » (et l'index des

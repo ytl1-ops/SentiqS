@@ -12,7 +12,7 @@ const WEB = path.join(RACINE, 'web');
 const lire = (f) => fs.readFileSync(path.join(WEB, f), 'utf8');
 const SEO = require('../generer-seo.js');
 const D = require('../../web/js/domaine-canonique.js');
-const SITE = 'https://sentiqs-235ce.web.app';
+const SITE = 'https://sentiqs.com';
 
 const robots = (html) => (html.match(/<meta name="robots" content="([^"]+)"/) || [])[1] || '';
 const ldJson = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -21,14 +21,15 @@ test('accueil FR/EN et sitemap sont à jour du générateur', () => {
   execFileSync(process.execPath, [path.join(RACINE, 'scripts', 'generer-seo.js'), '--verifier'], { stdio: 'pipe' });
 });
 
+const APPLI = 'https://sentiqs-235ce.web.app'; // cible des redirections, inchangée
 test('domaine canonique : GitHub Pages et firebaseapp.com renvoient vers web.app, rien d\'autre ne bouge', () => {
   const l = (href) => { const u = new URL(href); return { hostname: u.hostname, pathname: u.pathname, search: u.search, hash: u.hash }; };
-  assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/SentiqS/')), SITE + '/');
-  assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/SentiqS')), SITE + '/');
-  assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/SentiqS/en.html#tarifs')), SITE + '/en.html#tarifs');
-  assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/SentiqS/bulletins/ML/dernier.html?x=1')), SITE + '/bulletins/ML/dernier.html?x=1');
-  assert.equal(D.adresseCanonique(l('https://sentiqs-235ce.firebaseapp.com/pays/mali.html')), SITE + '/pays/mali.html');
-  assert.equal(D.adresseCanonique(l(SITE + '/')), null, 'déjà canonique : pas de boucle');
+  assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/SentiqS/')), APPLI + '/');
+  assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/SentiqS')), APPLI + '/');
+  assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/SentiqS/en.html#tarifs')), APPLI + '/en.html#tarifs');
+  assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/SentiqS/bulletins/ML/dernier.html?x=1')), APPLI + '/bulletins/ML/dernier.html?x=1');
+  assert.equal(D.adresseCanonique(l('https://sentiqs-235ce.firebaseapp.com/pays/mali.html')), APPLI + '/pays/mali.html');
+  assert.equal(D.adresseCanonique(l(APPLI + '/')), null, 'déjà canonique : pas de boucle');
   assert.equal(D.adresseCanonique(l('http://localhost:8080/index.html')), null, 'bancs de test');
   assert.equal(D.adresseCanonique(l('https://ytl1-ops.github.io/autre-depot/')), null);
   assert.equal(D.adresseCanonique(l('https://sentiqs-235ce.firebaseapp.com/__/auth/handler')), null, 'Firebase Auth');
