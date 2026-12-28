@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T03:06:50.448Z",
+ "genere": "2026-12-28T03:19:08.016Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -6381,7 +6381,7 @@
    "tendance": [
     7,
     0,
-    99,
+    100,
     2
    ],
    "lieux": [
@@ -7257,14 +7257,14 @@
      19
     ],
     "Autres violences": [
-     38,
-     39
+     39,
+     40
     ]
    },
    "tendance": [
-    243,
+    244,
     13,
-    2470,
+    2471,
     71
    ],
    "lieux": [
@@ -7274,7 +7274,7 @@
      0,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -7311,16 +7311,16 @@
      4,
      [
       [
+       "28/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
        "27/12/2026",
        "Les gardes de Zamfara auraient tué 16 bandits lors de multiples rencontres",
        "Daily Post",
        "https://dailypost.ng/2026/12/27/zamfara-guards-reportedly-kill-16-bandits-in-multiple-encounters/"
-      ],
-      [
-       "27/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "25/12/2026",
@@ -7459,7 +7459,7 @@
      3,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -7570,7 +7570,7 @@
      3,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -7644,7 +7644,7 @@
      0,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -7718,7 +7718,7 @@
      0,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -7755,7 +7755,7 @@
      1,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -7792,7 +7792,7 @@
      2,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -7829,7 +7829,7 @@
      0,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -8378,7 +8378,7 @@
      0,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -8492,6 +8492,28 @@
    ],
    "derniers": [
     {
+     "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Comment le Nigeria a fait face à la menace Ebola, débloqué 2,8 milliards de dollars d’aide à la santé et attiré des investissements pharmaceutiques",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Business News Nigeria",
+     "url": "https://businessday.ng/health/article/review-how-nigeria-confronted-ebola-threat-unlocked-2-8bn-in-health-aid-attracted-pharma-investments/"
+    },
+    {
      "date": "27/12/2026",
      "type": "Criminalité violente",
      "niveau": "crit",
@@ -8523,17 +8545,6 @@
      "recoupe": false,
      "src": "Business News Nigeria",
      "url": "https://businessday.ng/news-2/article/police-joint-security-forces-rescue-four-abducted-women-in-kogi/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
     },
     {
      "date": "27/12/2026",
@@ -8589,17 +8600,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Enlèvements",
-     "niveau": "high",
-     "titre": "N17.93trn ont passé sur la sécurité en quatre ans, mais les meurtres, les enlèvements persistent – les experts déplorent",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/n17-93trn-spent-on-security-in-four-years-yet-killings-abductions-persist-experts-lament/"
     }
    ]
   },
