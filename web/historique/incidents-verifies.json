@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T13:23:57.974Z",
+ "genere": "2026-12-28T14:38:10.047Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -857,7 +857,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.7,
+   "score": 28.3,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -1068,7 +1068,7 @@
   },
   "NG": {
    "score": 53.3,
-   "evenements": 165,
+   "evenements": 164,
    "confirmes": 57,
    "terroristes": 8,
    "terroristesConfirmes": 6
@@ -1109,7 +1109,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.2,
+   "score": 8.8,
    "evenements": 26,
    "confirmes": 6,
    "terroristes": 4,
@@ -1137,7 +1137,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.7,
+   "score": 9.6,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1339,7 +1339,7 @@
    "tendance": [
     10,
     5,
-    304,
+    305,
     198
    ],
    "lieux": [
@@ -1722,8 +1722,8 @@
      4
     ],
     "Manifestations et émeutes": [
-     1,
-     1
+     2,
+     2
     ],
     "Attaques et combats": [
      1,
@@ -1731,12 +1731,31 @@
     ]
    },
    "tendance": [
-    9,
+    10,
     2,
-    136,
+    137,
     36
    ],
    "lieux": [
+    [
+     "Cotonou",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Cotonou : les autorités discutent d’une reprise encadrée des manifestations Egungun",
+       "Bénin Web TV",
+       "https://beninwebtv.com/cotonou-discussions-reprise-manifestations-egungun/"
+      ],
+      [
+       "22/12/2026",
+       "À Cotonou, les enlèvements sur la voie publique commencent par les obstacles à la circulation",
+       "Bénin Web TV",
+       "https://beninwebtv.com/cotonou-enlevements-voie-publique-circulation-decembre-2026/"
+      ]
+     ]
+    ],
     [
      "Alibori",
      1,
@@ -1760,19 +1779,6 @@
        "3 braqueurs abandonnent motos et fusil dans leur fuite",
        "24h Benin",
        "https://www.24haubenin.info/?3-braqueurs-abandonnent-motos-et-fusil-dans-leur-fuite"
-      ]
-     ]
-    ],
-    [
-     "Cotonou",
-     1,
-     0,
-     [
-      [
-       "22/12/2026",
-       "À Cotonou, les enlèvements sur la voie publique commencent par les obstacles à la circulation",
-       "Bénin Web TV",
-       "https://beninwebtv.com/cotonou-enlevements-voie-publique-circulation-decembre-2026/"
       ]
      ]
     ],
@@ -1804,6 +1810,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Cotonou : les autorités discutent d’une reprise encadrée des manifestations Egungun",
+     "extrait": "La préfecture du Littoral et la mairie ont rencontré les responsables du culte pour examiner les conditions d’une reprise des cérémonies publiques bruyantes, suspendues provisoirement.",
+     "lieu": "Cotonou",
+     "recoupe": false,
+     "src": "Bénin Web TV",
+     "url": "https://beninwebtv.com/cotonou-discussions-reprise-manifestations-egungun/"
+    },
     {
      "date": "27/12/2026",
      "type": "Criminalité violente",
@@ -1902,17 +1919,6 @@
      "recoupe": false,
      "src": "24h Benin",
      "url": "https://www.24haubenin.info/?Une-tentative-d-enlevement-dejouee-a-Bopa"
-    },
-    {
-     "date": "27/11/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "Le Bénin renforce ses moyens face à la menace terroriste en 2027",
-     "extrait": "Le projet de budget 2027 du ministère de la Défense nationale est annoncé en hausse par rapport à 2026.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "24h Benin",
-     "url": "https://www.24haubenin.info/?Le-Benin-renforce-ses-moyens-face-a-la-menace-terroriste-en-2027"
     }
    ]
   },
@@ -1974,7 +1980,7 @@
    "tendance": [
     98,
     5,
-    1030,
+    1031,
     44
    ],
    "lieux": [
@@ -3348,8 +3354,8 @@
    "tendance": [
     11,
     1,
-    312,
-    31
+    311,
+    32
    ],
    "lieux": [
     [
@@ -3546,7 +3552,7 @@
    "tendance": [
     4,
     0,
-    93,
+    94,
     4
    ],
    "lieux": [
@@ -3631,8 +3637,8 @@
    "tendance": [
     2,
     0,
-    259,
-    9
+    257,
+    11
    ],
    "lieux": [],
    "derniers": [
@@ -4081,8 +4087,8 @@
      4
     ],
     "Manifestations et émeutes": [
-     3,
-     4
+     4,
+     5
     ],
     "Terrorisme": [
      0,
@@ -4094,9 +4100,9 @@
     ]
    },
    "tendance": [
-    9,
+    10,
     7,
-    288,
+    292,
     181
    ],
    "lieux": [
@@ -4190,6 +4196,19 @@
      ]
     ],
     [
+     "Dubréka",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Dubréka : une case et son contenu réduits en cendres lors d’une manifestation nocturne à Koubia",
+       "AGP Guinée",
+       "https://agpguinee.com/dubreka-une-case-et-son-contenu-reduits-en-cendres-lors-dune-manifestation-nocturne-a-koubia/"
+      ]
+     ]
+    ],
+    [
      "Kaloum",
      1,
      0,
@@ -4212,6 +4231,19 @@
        "Kindia : un conducteur de taxi-moto retrouvé mort à Samoreyah, ses collègues manifestent contre l’insécurité",
        "Guineematin.com",
        "https://guineematin.com/2026/12/09/kindia-un-conducteur-de-taxi-moto-retrouve-mort-a-samoreyah-ses-collegues-manifestent-contre-linsecurite/?utm_source=rss&utm_medium=rss&utm_campaign=kindia-un-conducteur-de-taxi-moto-retrouve-mort-a-samoreyah-ses-collegues-manifestent-contre-linsecurite"
+      ]
+     ]
+    ],
+    [
+     "Koubia",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Dubréka : une case et son contenu réduits en cendres lors d’une manifestation nocturne à Koubia",
+       "AGP Guinée",
+       "https://agpguinee.com/dubreka-une-case-et-son-contenu-reduits-en-cendres-lors-dune-manifestation-nocturne-a-koubia/"
       ]
      ]
     ],
@@ -4243,6 +4275,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Dubréka : une case et son contenu réduits en cendres lors d’une manifestation nocturne à Koubia",
+     "extrait": "Dubréka, 28 déc. (AGP)–Une case et son contenu ont été entièrement consumés par un incendie survenu dans la nuit du dimanche 27 décembre 2026, à Koubia, un district relevant de la commune rurale de…",
+     "lieu": "Dubréka, Koubia",
+     "recoupe": false,
+     "src": "AGP Guinée",
+     "url": "https://agpguinee.com/dubreka-une-case-et-son-contenu-reduits-en-cendres-lors-dune-manifestation-nocturne-a-koubia/"
+    },
     {
      "date": "28/12/2026",
      "type": "Attaques et combats",
@@ -4341,17 +4384,6 @@
      "recoupe": false,
      "src": "Guineematin.com",
      "url": "https://guineematin.com/2026/11/30/kouroussa-des-eleves-du-lycee-amical-cabral-manifestent-contre-la-mutation-de-leur-censeur/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-des-eleves-du-lycee-amical-cabral-manifestent-contre-la-mutation-de-leur-censeur"
-    },
-    {
-     "date": "26/11/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Attaque armée contre un cambiste à N’Zérékoré : plus de 15 millions GNF emportés par les malfaiteurs",
-     "extrait": "Un cambiste a été victime d’une attaque à main armée mercredi, 25 novembre 2026, au quartier Boma, dans la commune urbaine de N’Zérékoré.",
-     "lieu": "N'Zérékoré",
-     "recoupe": false,
-     "src": "Guineematin.com",
-     "url": "https://guineematin.com/2026/11/26/attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs/?utm_source=rss&utm_medium=rss&utm_campaign=attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs"
     }
    ]
   },
@@ -5443,8 +5475,8 @@
    "tendance": [
     45,
     41,
-    438,
-    316
+    439,
+    315
    ],
    "lieux": [
     [
@@ -6169,8 +6201,8 @@
    "tendance": [
     5,
     1,
-    129,
-    10
+    128,
+    11
    ],
    "lieux": [
     [
@@ -6278,8 +6310,8 @@
    "tendance": [
     16,
     1,
-    361,
-    24
+    360,
+    25
    ],
    "lieux": [
     [
@@ -6603,7 +6635,7 @@
    "tendance": [
     32,
     2,
-    210,
+    211,
     10
    ],
    "lieux": [
@@ -7052,7 +7084,7 @@
    "tendance": [
     11,
     7,
-    218,
+    219,
     148
    ],
    "lieux": [
@@ -7366,8 +7398,8 @@
    "tendance": [
     246,
     18,
-    2510,
-    97
+    2507,
+    101
    ],
    "lieux": [
     [
@@ -9260,8 +9292,8 @@
    "tendance": [
     48,
     19,
-    1417,
-    648
+    1418,
+    644
    ],
    "lieux": [
     [
@@ -9616,8 +9648,8 @@
   "SO": {
    "stats": {
     "Terrorisme": [
-     16,
-     17
+     17,
+     18
     ],
     "Autres violences": [
      5,
@@ -9629,10 +9661,10 @@
     ]
    },
    "tendance": [
-    40,
+    41,
     2,
     258,
-    12
+    13
    ],
    "lieux": [
     [
@@ -9912,6 +9944,32 @@
      ]
     ],
     [
+     "Jamaame",
+     1,
+     1,
+     [
+      [
+       "28/12/2026",
+       "Somalie: les forces du Jubaland lancent une opération contre Al-Shabaab près de Jamaame",
+       "Garowe Online",
+       "https://www.garoweonline.com/en/news/somalia/security/somalia-jubaland-forces-launch-operation-against-al-shabaab-near-jamaame"
+      ]
+     ]
+    ],
+    [
+     "Jubaland",
+     1,
+     1,
+     [
+      [
+       "28/12/2026",
+       "Somalie: les forces du Jubaland lancent une opération contre Al-Shabaab près de Jamaame",
+       "Garowe Online",
+       "https://www.garoweonline.com/en/news/somalia/security/somalia-jubaland-forces-launch-operation-against-al-shabaab-near-jamaame"
+      ]
+     ]
+    ],
+    [
      "Mudug",
      1,
      1,
@@ -9926,6 +9984,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Somalie: les forces du Jubaland lancent une opération contre Al-Shabaab près de Jamaame",
+     "extrait": "",
+     "lieu": "Jubaland, Jamaame",
+     "recoupe": false,
+     "src": "Garowe Online",
+     "url": "https://www.garoweonline.com/en/news/somalia/security/somalia-jubaland-forces-launch-operation-against-al-shabaab-near-jamaame"
+    },
     {
      "date": "28/12/2026",
      "type": "Attaques et combats",
@@ -10024,17 +10093,6 @@
      "recoupe": false,
      "src": "Somaliland Standard",
      "url": "https://www.somalilandstandard.com/the-danab-forces-destroy-bases-held-by-al-shabaab-in-lower-shabelle/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "Les autorités de Baidoa disent 71 corps comptés dans la ville de Somalie après avoir combattu",
-     "extrait": "",
-     "lieu": "Baidoa",
-     "recoupe": true,
-     "src": "Garowe Online",
-     "url": "https://www.garoweonline.com/en/news/somalia/baidoa-authorities-say-71-bodies-counted-in-somalia-city-after-fighting"
     }
    ]
   },
@@ -10763,8 +10821,8 @@
    "tendance": [
     3,
     2,
-    193,
-    190
+    192,
+    189
    ],
    "lieux": [
     [
@@ -10884,7 +10942,7 @@
    "tendance": [
     9,
     0,
-    377,
+    378,
     6
    ],
    "lieux": [
@@ -11084,8 +11142,8 @@
    "tendance": [
     10,
     1,
-    187,
-    35
+    184,
+    38
    ],
    "lieux": [
     [
@@ -11534,7 +11592,7 @@
    "tendance": [
     9,
     1,
-    82,
+    84,
     8
    ],
    "lieux": [
