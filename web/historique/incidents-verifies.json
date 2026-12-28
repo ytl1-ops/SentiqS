@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T12:44:11.700Z",
+ "genere": "2026-12-28T12:52:40.076Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -800,6 +800,12 @@
   ],
   "ZA": [
    {
+    "date": "28/12/2026",
+    "title": "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
+    "src": "Seneweb",
+    "url": "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
+   },
+   {
     "date": "09/12/2026",
     "title": "Afrique du Sud travaillant avec le Pakistan pour rapatrier les corps des victimes d ' attaques antimines",
     "src": "Africanews",
@@ -851,8 +857,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.2,
-   "evenements": 77,
+   "score": 27.5,
+   "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
    "terroristesConfirmes": 1
@@ -1061,7 +1067,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.2,
+   "score": 53.4,
    "evenements": 165,
    "confirmes": 57,
    "terroristes": 8,
@@ -1103,7 +1109,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.3,
+   "score": 8.2,
    "evenements": 26,
    "confirmes": 6,
    "terroristes": 4,
@@ -1166,8 +1172,8 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 3.6,
-   "evenements": 16,
+   "score": 3.9,
+   "evenements": 17,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1268,7 +1274,7 @@
    "tendance": [
     1,
     1,
-    126,
+    127,
     5
    ],
    "lieux": [
@@ -1333,7 +1339,7 @@
    "tendance": [
     10,
     5,
-    304,
+    305,
     197
    ],
    "lieux": [
@@ -1727,7 +1733,7 @@
    "tendance": [
     9,
     2,
-    135,
+    136,
     36
    ],
    "lieux": [
@@ -1941,8 +1947,8 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     53,
-     56
+     54,
+     57
     ],
     "Autres violences": [
      22,
@@ -1966,9 +1972,9 @@
     ]
    },
    "tendance": [
-    97,
+    98,
     5,
-    1021,
+    1029,
     43
    ],
    "lieux": [
@@ -2084,6 +2090,43 @@
      ]
     ],
     [
+     "Masisi",
+     8,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+      ],
+      [
+       "28/12/2026",
+       "Masisi : calme précaire à Nzanganano après deux jours des combats entre le FRN et les forces gouvernementales",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/28/masisi-calme-precaire-nzanganano-apres-deux-jours-des-combats-entre-le-frn-et-les-forces"
+      ],
+      [
+       "23/12/2026",
+       "Masisi : de nouveaux combats entre les Wazalendo et le FRN provoquent des déplacements à Mibachano",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/23/masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano"
+      ],
+      [
+       "20/12/2026",
+       "Masisi : Une attaque des Wazalendo contre une position des combattants de FRN signalée à Kahira",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/20/masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira"
+      ],
+      [
+       "16/12/2026",
+       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
+      ]
+     ]
+    ],
+    [
      "Nord-Kivu",
      8,
      2,
@@ -2154,43 +2197,6 @@
        "Affrontements armés à Djugu : 76 000 déplacés confrontés à de nouvelles difficultés d'accès aux soins sur le site de Plaine Savo",
        "Actualité.cd",
        "https://actualite.cd/2026/12/14/affrontements-armes-djugu-76-000-deplaces-confrontes-de-nouvelles-difficultes-dacces-aux"
-      ]
-     ]
-    ],
-    [
-     "Masisi",
-     7,
-     0,
-     [
-      [
-       "28/12/2026",
-       "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
-      ],
-      [
-       "23/12/2026",
-       "Masisi : de nouveaux combats entre les Wazalendo et le FRN provoquent des déplacements à Mibachano",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/23/masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano"
-      ],
-      [
-       "20/12/2026",
-       "Masisi : Une attaque des Wazalendo contre une position des combattants de FRN signalée à Kahira",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/20/masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira"
-      ],
-      [
-       "16/12/2026",
-       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
-      ],
-      [
-       "15/12/2026",
-       "Nord-Kivu : un enfant grièvement blessé dans une attaque des Wazalendo à Masisi-Centre",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/15/nord-kivu-un-enfant-grievement-blesse-dans-une-attaque-des-wazalendo-a-masisi-centre/?utm_source=rss&utm_medium=rss&utm_campaign=nord-kivu-un-enfant-grievement-blesse-dans-une-attaque-des-wazalendo-a-masisi-centre"
       ]
      ]
     ],
@@ -2651,6 +2657,17 @@
      "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
     },
     {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Masisi : calme précaire à Nzanganano après deux jours des combats entre le FRN et les forces gouvernementales",
+     "extrait": "Masisi : calme précaire à Nzanganano après deux jours des combats entre le FRN et les forces gouvernementales Image media PMaki lun 28/12/2026 - 11:07 Sécurité Un calme précaire est observé depuis ce…",
+     "lieu": "Masisi",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/28/masisi-calme-precaire-nzanganano-apres-deux-jours-des-combats-entre-le-frn-et-les-forces"
+    },
+    {
      "date": "25/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
@@ -2737,17 +2754,6 @@
      "recoupe": false,
      "src": "Radio Okapi (RD Congo)",
      "url": "https://www.radiookapi.net/2026/12/24/actualite/securite/sud-kivu-les-violences-armees-contraignent-patients-et-soignants-fuir"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Masisi : de nouveaux combats entre les Wazalendo et le FRN provoquent des déplacements à Mibachano",
-     "extrait": "Masisi : de nouveaux combats entre les Wazalendo et le FRN provoquent des déplacements à Mibachano L’article Masisi : de nouveaux combats entre les Wazalendo et le FRN provoquent des déplacements à…",
-     "lieu": "Masisi",
-     "recoupe": false,
-     "src": "Kivu Morning Post",
-     "url": "https://kivumorningpost.com/2026/12/23/masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano"
     }
    ]
   },
@@ -2781,7 +2787,7 @@
    "tendance": [
     23,
     2,
-    176,
+    177,
     16
    ],
    "lieux": [
@@ -3045,7 +3051,7 @@
    "tendance": [
     13,
     1,
-    224,
+    225,
     22
    ],
    "lieux": [
@@ -3285,7 +3291,7 @@
    "tendance": [
     2,
     0,
-    34,
+    35,
     6
    ],
    "lieux": [],
@@ -3502,7 +3508,7 @@
    "tendance": [
     1,
     0,
-    49,
+    50,
     11
    ],
    "lieux": [],
@@ -3534,7 +3540,7 @@
    "tendance": [
     4,
     0,
-    92,
+    93,
     4
    ],
    "lieux": [
@@ -4437,7 +4443,7 @@
    "tendance": [
     26,
     1,
-    175,
+    176,
     20
    ],
    "lieux": [
@@ -5082,7 +5088,7 @@
    "tendance": [
     12,
     0,
-    359,
+    360,
     24
    ],
    "lieux": [
@@ -5431,7 +5437,7 @@
    "tendance": [
     45,
     41,
-    435,
+    437,
     316
    ],
    "lieux": [
@@ -6591,7 +6597,7 @@
    "tendance": [
     32,
     2,
-    209,
+    210,
     10
    ],
    "lieux": [
@@ -7354,7 +7360,7 @@
    "tendance": [
     245,
     18,
-    2502,
+    2503,
     97
    ],
    "lieux": [
@@ -8840,7 +8846,7 @@
    "tendance": [
     33,
     2,
-    237,
+    238,
     16
    ],
    "lieux": [
@@ -9248,7 +9254,7 @@
    "tendance": [
     48,
     19,
-    1416,
+    1417,
     649
    ],
    "lieux": [
@@ -10044,7 +10050,7 @@
    "tendance": [
     32,
     4,
-    247,
+    248,
     18
    ],
    "lieux": [
@@ -11262,8 +11268,8 @@
      8
     ],
     "Attaques et combats": [
-     10,
-     10
+     11,
+     11
     ],
     "Enlèvements": [
      5,
@@ -11271,9 +11277,9 @@
     ]
    },
    "tendance": [
-    22,
+    23,
     1,
-    301,
+    304,
     13
    ],
    "lieux": [
@@ -11348,6 +11354,19 @@
      ]
     ],
     [
+     "Kwazulu-Natal",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
+       "IOL",
+       "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
+      ]
+     ]
+    ],
+    [
      "Mpumalanga",
      1,
      0,
@@ -11377,6 +11396,28 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
+     "extrait": "L'Afrique du Sud a qualifié lundi \"d'acte d'agression\" les frappes lancées par les Etats-Unis contre Cuba, exprimant \"sa solidarité avec le peuple cubain\".\"Il semble que l'administration américaine…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
+     "extrait": "",
+     "lieu": "Kwazulu-Natal",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "La police de Mpumalanga recherche un bébé de deux mois enlevé le jour de Noël",
@@ -11385,17 +11426,6 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-mpumalanga-police-search-for-two-month-old-infant-abducted-on-christmas-day/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
     },
     {
      "date": "27/12/2026",
@@ -11473,17 +11503,6 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/news/crime-and-courts/2026-12-22-hawks-nab-three-suspects-after-kugompo-city-man-kidnapped-for-ransom/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Sous attaque: La liste croissante des sociétés SA touchées par les pirates",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "News24",
-     "url": "https://www.news24.com/business/tech/under-attack-the-growing-list-of-sa-companies-hit-by-hackers-20261222/"
     }
    ]
   },
