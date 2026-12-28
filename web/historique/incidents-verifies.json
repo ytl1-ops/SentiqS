@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T14:38:10.047Z",
+ "genere": "2026-12-28T14:53:23.704Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -934,7 +934,7 @@
    "terroristesConfirmes": 0
   },
   "GH": {
-   "score": 2.5,
+   "score": 2.4,
    "evenements": 13,
    "confirmes": 0,
    "terroristes": 0,
@@ -1067,7 +1067,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.3,
+   "score": 53,
    "evenements": 164,
    "confirmes": 57,
    "terroristes": 8,
@@ -1103,7 +1103,7 @@
   },
   "SN": {
    "score": 3.6,
-   "evenements": 14,
+   "evenements": 13,
    "confirmes": 3,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1116,7 +1116,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 11.7,
+   "score": 11.6,
    "evenements": 27,
    "confirmes": 5,
    "terroristes": 0,
@@ -1339,7 +1339,7 @@
    "tendance": [
     10,
     5,
-    305,
+    306,
     198
    ],
    "lieux": [
@@ -1980,7 +1980,7 @@
    "tendance": [
     98,
     5,
-    1031,
+    1032,
     44
    ],
    "lieux": [
@@ -3697,7 +3697,7 @@
     32,
     10,
     439,
-    164
+    163
    ],
    "lieux": [
     [
@@ -5476,7 +5476,7 @@
     45,
     41,
     439,
-    315
+    314
    ],
    "lieux": [
     [
@@ -6635,7 +6635,7 @@
    "tendance": [
     32,
     2,
-    211,
+    212,
     10
    ],
    "lieux": [
@@ -6969,7 +6969,7 @@
    "tendance": [
     5,
     0,
-    104,
+    105,
     4
    ],
    "lieux": [
@@ -7398,8 +7398,8 @@
    "tendance": [
     246,
     18,
-    2507,
-    101
+    2505,
+    103
    ],
    "lieux": [
     [
@@ -9265,7 +9265,7 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     20,
+     19,
      35
     ],
     "Autres violences": [
@@ -9290,10 +9290,10 @@
     ]
    },
    "tendance": [
-    48,
-    19,
-    1418,
-    644
+    47,
+    20,
+    1417,
+    645
    ],
    "lieux": [
     [
@@ -10579,7 +10579,7 @@
    "tendance": [
     18,
     0,
-    241,
+    242,
     7
    ],
    "lieux": [
@@ -10931,8 +10931,8 @@
      1
     ],
     "Criminalité violente": [
-     1,
-     1
+     2,
+     2
     ],
     "Autres violences": [
      1,
@@ -10940,9 +10940,9 @@
     ]
    },
    "tendance": [
-    9,
+    10,
     0,
-    378,
+    380,
     6
    ],
    "lieux": [
@@ -10956,6 +10956,19 @@
        "Il voulait financer une migration clandestine - Le braqueur d'un bureau de change arrêté avec un butin de 25 mille dinars",
        "AllAfrica (TN)",
        "https://fr.allafrica.com/stories/202612140650.html"
+      ]
+     ]
+    ],
+    [
+     "Kairouan",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Kairouan : un suspect de quatre braquages en une heure arrêté",
+       "Réalités",
+       "https://realites.com.tn/fr/kairouan-un-suspect-de-quatre-braquages-en-une-heure-arrete/"
       ]
      ]
     ],
@@ -10987,6 +11000,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "high",
+     "titre": "Kairouan : un suspect de quatre braquages en une heure arrêté",
+     "extrait": "La brigade de police judiciaire et le poste de la sûreté nationale de la médina de Kairouan ont arrêté, ce lundi , un homme soupçonné d’une série de vols commis… The post Kairouan : un suspect de…",
+     "lieu": "Kairouan",
+     "recoupe": false,
+     "src": "Réalités",
+     "url": "https://realites.com.tn/fr/kairouan-un-suspect-de-quatre-braquages-en-une-heure-arrete/"
+    },
     {
      "date": "19/12/2026",
      "type": "Attaques et combats",
