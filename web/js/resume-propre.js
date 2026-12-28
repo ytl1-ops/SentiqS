@@ -141,5 +141,19 @@
     return s;
   }
 
-  return { sansMentionsDeFlux, resumeSansTitre, cleTexte: cle };
+  // Dans une analyse pays, un texte ne s'arrête jamais au milieu d'une phrase
+  // (28/12/2026, YORO) : un extrait coupé revient à sa dernière phrase entière ;
+  // sans phrase entière, rien, le titre et le lien suffisent.
+  function extraitEntier(texte) {
+    let t = String(texte || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const coupe = /\s*(\[\s*)?(…|\.{3,})(\s*\])?\s*["»”]?$/;
+    if (!coupe.test(t)) return t;
+    t = t.replace(coupe, '').trim();
+    const re = /[.!?]["'»”)]*(?=\s|$)/g;
+    let fin = 0, m;
+    while ((m = re.exec(t))) fin = m.index + m[0].length;
+    return fin >= 40 ? t.slice(0, fin) : '';
+  }
+
+  return { sansMentionsDeFlux, resumeSansTitre, cleTexte: cle, extraitEntier };
 });

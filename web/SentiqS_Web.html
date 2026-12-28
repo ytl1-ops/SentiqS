@@ -1277,9 +1277,9 @@ html.force-mobile .ops-label{display:none}
   margin:-14px 0 20px}
 .auth-public-links{display:flex;gap:14px;justify-content:center;margin-top:16px;
   flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--bd)}
-.auth-public-links span{font-size:var(--fs-xs);color:var(--t2);cursor:pointer;
+.auth-public-links span,.auth-public-links a{font-size:var(--fs-xs);color:var(--t2);cursor:pointer;text-decoration:none;
   display:inline-flex;align-items:center;gap:4px}
-.auth-public-links span:hover{color:var(--b)}
+.auth-public-links span:hover,.auth-public-links a:hover{color:var(--b)}
 #publicPanel{z-index:9500}
 
 /* ── ADMIN PANEL ─────────────────────────────────────────────────── */
@@ -3454,7 +3454,8 @@ html.force-mobile .as-boite{margin:0;width:100%;height:100%;border-radius:0;bord
 .louis-bulle-etat:empty{display:none}
 .louis-pastille{position:absolute;top:2px;left:38px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#EBD9A8;color:#0A0E27;font-size:var(--fs-xs);font-weight:800;display:grid;place-items:center;border:2px solid #0A0E27}
 .louis-pastille[hidden]{display:none}
-body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,html.fenetre-ouverte .louis-bulle{display:none}
+body:has(#authOverlay:not(.hidden)) .louis-bulle{display:none}
+html.as-ouvert .louis-bulle,html.fenetre-ouverte .louis-bulle{display:none}
 @media (prefers-reduced-motion:reduce){.louis-points i{animation:none}.louis-bulle{transition:none}}
 @media print{.louis-bulle{display:none !important}}
 @media (max-width:760px){
@@ -4171,7 +4172,8 @@ html.appli-tel .nav-wrap{display:none !important}
 html.appli-tel .barre-bas{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;
   height:calc(62px + env(safe-area-inset-bottom,0px));padding:0 calc(4px + env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) calc(4px + env(safe-area-inset-left,0px));
   background:var(--ink,#0A1733);border-top:1px solid var(--ink-line,#16305E)}
-html.appli-tel body:has(#authOverlay:not(.hidden)) .barre-bas,
+/* Règles séparées : un navigateur ancien qui ignore :has ne doit pas perdre la seconde. */
+html.appli-tel body:has(#authOverlay:not(.hidden)) .barre-bas{display:none}
 html.appli-tel body.plein-ecran-module .barre-bas{display:none}
 .barre-bas button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   margin:0;padding:6px 2px 4px;background:none;border:0;border-radius:0;color:var(--ink-mute,#9AA6BD);font:inherit;cursor:pointer;touch-action:manipulation}
@@ -4638,6 +4640,7 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
       <span onclick="ouvrirBulletinPublic()" role="button" tabindex="0"><i class="ti ti-news"></i><span data-i18n="public_bulletin">Bulletin public gratuit</span></span>
       <span onclick="ouvrirMethodologiePublique()" role="button" tabindex="0"><i class="ti ti-shield-check"></i><span data-i18n="public_methodo">Méthodologie &amp; sources</span></span>
       <span onclick="ouvrirContact()" role="button" tabindex="0"><i class="ti ti-mail"></i><span data-i18n="public_contact">Nous contacter</span></span>
+      <a href="securite-reseau.html" target="_blank" rel="noopener"><i class="ti ti-shield-lock"></i><span data-i18n="fiche_reseau">Fiche réseau (service informatique)</span></a>
     </div>
   </div>
 </div>
@@ -7359,7 +7362,7 @@ const I18N = {
     otp_title:'Entrez votre code', otp_sent_to:"Un code vient d'être envoyé à", otp_code_label:'Code reçu par e-mail', otp_verify:'Valider et entrer',
     otp_help:'Le code est valable quelques minutes et peut mettre jusqu\'à deux minutes à arriver. Vérifiez vos courriers indésirables : le même e-mail contient aussi un lien de connexion.', otp_resend:'Renvoyer le code', otp_resend_in:'Renvoyer le code dans {s} s', otp_change:"Changer d'adresse",
     otp_err_code:'Code incorrect ou expiré. Vérifiez-le ou demandez-en un nouveau.', otp_err_rate:'Trop de demandes pour cette adresse. Patientez une minute puis réessayez.', otp_err_send:"L'envoi du code a échoué. Réessayez dans un instant.", otp_err_signup:"Les inscriptions par e-mail ne sont pas ouvertes pour le moment.", otp_err_smtp:"Le service d'envoi d'e-mails du serveur ne répond pas : le code ne peut pas partir pour l'instant (administrateur : voir réglages SMTP).", otp_err_net:"Connexion au serveur impossible. Vérifiez votre réseau.", otp_err_fallback:"Connectez-vous avec votre mot de passe ci-dessous.", otp_no_code:"Pas de code ? Me connecter avec un mot de passe",
-    login_google:'Continuer avec Google', login_google_appli:"Google bloque la connexion dans la fenêtre d'une autre application. Ouvrez la page dans Chrome, ou recevez le lien par e-mail.", login_google_err:"La connexion Google a échoué. Réessayez, ou utilisez le lien par e-mail.", login_sub_lien:'Votre adresse e-mail suffit : nous vous envoyons un lien de connexion, sans mot de passe.', otp_send_lien:'Recevoir mon lien par e-mail', otp_use_lien:'Recevoir un lien par e-mail à la place', otp_title_lien:'Ouvrez le lien reçu', otp_sent_to_lien:'Un lien de connexion vient d\'être envoyé à', otp_help_lien:"Ouvrez cet e-mail sur cet appareil et cliquez le lien : vous serez connecté directement. Il peut mettre une à deux minutes à arriver ; vérifiez vos courriers indésirables.", otp_no_lien:'Pas de lien ? Me connecter avec Google ou un mot de passe', otp_resend_lien:'Renvoyer le lien', otp_resend_lien_in:'Renvoyer le lien dans {s} s', otp_err_quota:"Limite quotidienne d'e-mails de connexion atteinte. Utilisez « Continuer avec Google » ou un mot de passe.", otp_err_lien:'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.', otp_lien_confirmer:"Lien de connexion reçu : saisissez l'adresse e-mail à laquelle il a été envoyé, puis validez.",
+    login_google:'Continuer avec Google', login_google_appli:"Google bloque la connexion dans la fenêtre d'une autre application. Ouvrez la page dans Chrome, ou recevez le lien par e-mail.", login_google_err:"La connexion Google a échoué. Réessayez, ou utilisez le lien par e-mail.", google_ferme:"Fenêtre Google fermée. Si elle affichait un blocage, utilisez le lien par e-mail ou un mot de passe.", err_reseau:"Votre réseau bloque le service de connexion. Transmettez à votre service informatique la « Fiche réseau » (en bas de cet écran). Les bulletins publics par pays restent consultables sur sentiqs.com/bulletins/", fiche_reseau:'Fiche réseau (service informatique)', login_sub_lien:'Votre adresse e-mail suffit : nous vous envoyons un lien de connexion, sans mot de passe.', otp_send_lien:'Recevoir mon lien par e-mail', otp_use_lien:'Recevoir un lien par e-mail à la place', otp_title_lien:'Ouvrez le lien reçu', otp_sent_to_lien:'Un lien de connexion vient d\'être envoyé à', otp_help_lien:"Ouvrez cet e-mail sur cet appareil et cliquez le lien : vous serez connecté directement. Il peut mettre une à deux minutes à arriver ; vérifiez vos courriers indésirables.", otp_no_lien:'Pas de lien ? Me connecter avec Google ou un mot de passe', otp_resend_lien:'Renvoyer le lien', otp_resend_lien_in:'Renvoyer le lien dans {s} s', otp_err_quota:"Limite quotidienne d'e-mails de connexion atteinte. Utilisez « Continuer avec Google » ou un mot de passe.", otp_err_lien:'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.', otp_lien_confirmer:"Lien de connexion reçu : saisissez l'adresse e-mail à laquelle il a été envoyé, puis validez.",
     login_email_label:'Adresse e-mail', login_autre_adresse:'Utiliser une autre adresse', login_code_label:"Mot de passe", login_btn:'Se connecter',
     cond_avant:'En vous connectant ou en créant un compte, vous acceptez les', cond_cgu:'Conditions d\'utilisation', cond_et:'et reconnaissez avoir lu la', cond_conf:'Politique de confidentialité',
     login_first_time:'Nouveau ? Votre e-mail suffit.', login_request_access:'Créer un compte avec mot de passe', login_reset:"Mot de passe oublié ?",
@@ -7525,7 +7528,7 @@ const I18N = {
     otp_title:'Enter your code', otp_sent_to:'A code was just sent to', otp_code_label:'Code received by email', otp_verify:'Confirm and enter',
     otp_help:'The code is valid for a few minutes and can take up to two minutes to arrive. Check your spam folder: the same e-mail also contains a sign-in link.', otp_resend:'Resend the code', otp_resend_in:'Resend the code in {s} s', otp_change:'Use another address',
     otp_err_code:'Wrong or expired code. Check it or request a new one.', otp_err_rate:'Too many requests for this address. Wait a minute and try again.', otp_err_send:'The code could not be sent. Please try again shortly.', otp_err_signup:'Email sign-ups are not open at the moment.', otp_err_smtp:"The server's e-mail service is not responding: the code cannot be sent right now (administrator: check SMTP settings).", otp_err_net:'Cannot reach the server. Check your network.', otp_err_fallback:'Sign in with your password below.', otp_no_code:'No code? Sign in with a password',
-    login_google:'Continue with Google', login_google_appli:'Google blocks sign-in inside another app. Open the page in Chrome, or get the link by e-mail.', login_google_err:'Google sign-in failed. Try again, or use the e-mail link.', login_sub_lien:'Your e-mail address is enough: we send you a sign-in link, no password.', otp_send_lien:'Email me a sign-in link', otp_use_lien:'Email me a link instead', otp_title_lien:'Open the link we sent', otp_sent_to_lien:'A sign-in link has been sent to', otp_help_lien:'Open this e-mail on this device and click the link: you will be signed in directly. It may take a minute or two; check your spam folder.', otp_no_lien:'No link? Sign in with Google or a password', otp_resend_lien:'Resend the link', otp_resend_lien_in:'Resend the link in {s} s', otp_err_quota:'Daily sign-in e-mail limit reached. Use “Continue with Google” or a password.', otp_err_lien:'This link has expired or was already used. Request a new one.', otp_lien_confirmer:'Sign-in link received: enter the e-mail address it was sent to, then confirm.',
+    login_google:'Continue with Google', login_google_appli:'Google blocks sign-in inside another app. Open the page in Chrome, or get the link by e-mail.', google_ferme:'Google window closed. If it showed a block page, use the e-mail link or a password.', err_reseau:'Your network blocks the sign-in service. Send the “Network sheet” (bottom of this screen) to your IT team. Public country bulletins remain available at sentiqs.com/bulletins/', fiche_reseau:'Network sheet (IT team)', login_google_err:'Google sign-in failed. Try again, or use the e-mail link.', login_sub_lien:'Your e-mail address is enough: we send you a sign-in link, no password.', otp_send_lien:'Email me a sign-in link', otp_use_lien:'Email me a link instead', otp_title_lien:'Open the link we sent', otp_sent_to_lien:'A sign-in link has been sent to', otp_help_lien:'Open this e-mail on this device and click the link: you will be signed in directly. It may take a minute or two; check your spam folder.', otp_no_lien:'No link? Sign in with Google or a password', otp_resend_lien:'Resend the link', otp_resend_lien_in:'Resend the link in {s} s', otp_err_quota:'Daily sign-in e-mail limit reached. Use “Continue with Google” or a password.', otp_err_lien:'This link has expired or was already used. Request a new one.', otp_lien_confirmer:'Sign-in link received: enter the e-mail address it was sent to, then confirm.',
     login_email_label:'Email address', login_autre_adresse:'Use another address', login_code_label:'Password', login_btn:'Log in',
     cond_avant:'By signing in or creating an account, you accept the', cond_cgu:'Terms of use', cond_et:'and confirm you have read the', cond_conf:'Privacy policy',
     login_first_time:'New here? Your email is enough.', login_request_access:'Create an account with a password', login_reset:'Forgot password?',
@@ -10257,7 +10260,7 @@ function neutraliserFrappeFiguree(t) {
   let out = t.replace(FRAPPE_FIGUREE, '$1 qui ').replace(ATTAQUE_PROBLEME_FIGUREE, ' ').replace(EXECUTION_ADMINISTRATIVE, ' ');
   if (!CONTEXTE_ARME_RE.test(out)) out = out.replace(FRAPPE_FORT, ' ').replace(CONTRE_ATTAQUE_FIGUREE, ' ')
     // « le Cameroun en embuscade » (à l'affût) ; « tombé en embuscade » reste.
-    .replace(/(?<!\b(?:tombe|tombes|tombee|tombent|pris|prise|tue|tues) )\ben embuscade\b/g, ' ');
+    .replace(/(\b(?:tombe|tombes|tombee|tombent|pris|prise|tue|tues) )?\ben embuscade\b/g, (m, avant) => (avant ? m : ' '));
   return out;
 }
 // « Tensions au RHDP dans le Gôh : Yssouf Diabaté attaque, la réaction d'Abel
@@ -11583,13 +11586,15 @@ function estSuiteJudiciaire(tTitre) { const t = tTitre.trim(); return SUITE_JUDI
 // reste VISIBLE — un autocar a vingt-cinq morts doit se voir, plafond
 // ELEVE — mais ne peut plus atteindre CRITIQUE ; le bilan routier
 // periodique, lui, redescend a MODERE.
-const ACCIDENT_RE = /\b(marche arriere|(?:tue|tuee|tues|heurte|heurtee|percute|percutee|fauche|fauchee|renverse|renversee|ecrase|ecrasee)e?s? par (?:un|une|le|la) (?:camion|vehicule|voiture|bus|car|minicar|gbaka|taxi|moto|tricycle|remorque|citerne|semi-remorque|poids lourd)|accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka)|(?:trucks?|lorry|lorries|tankers?|trailers?|buses|bus|cars?|vehicles?|okada|keke|minibus\w*)\s+(?:\S+\s+){0,3}?(?:crush\w*|rams?|rammed|plunge\w*|somersault\w*|overturn\w*|veers?|skid\w*|runs? over|ran over|knock\w* down)|(?:crushed|run over|knocked down|mowed down) by (?:a|an) (?:truck|lorry|bus|vehicle|car|tanker|trailer)|road (?:mishap|crash)|(?:killed|die[sd]?|dead|injured|perish(?:ed)?) in (?:a |an |the )?(?:\w+ )?crash|(?:fatal|deadly|tragic|horror|ghastly) crash|(?<!market |stock |price |currency )crash (?:kills?|claims?)|motor accident|auto crash|(?:reckless|drunk|dangerous) driving|speeding|(?:shaft|mine|pit|building|bridge|wall|roof|well) collapse|collapse of|effondrement (?:d[eu']|des)\s*\S*\s*(?:puits|mine|immeuble|batiment|pont|mur|toit|galerie))\b/;
+const ACCIDENT_RE = /\b(marche arriere|(?:tue|tuee|tues|heurte|heurtee|percute|percutee|fauche|fauchee|renverse|renversee|ecrase|ecrasee)e?s? par (?:un|une|le|la) (?:camion|vehicule|voiture|bus|car|minicar|gbaka|taxi|moto|tricycle|remorque|citerne|semi-remorque|poids lourd)|accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka)|(?:trucks?|lorry|lorries|tankers?|trailers?|buses|bus|cars?|vehicles?|okada|keke|minibus\w*)\s+(?:\S+\s+){0,3}?(?:crush\w*|rams?|rammed|plunge\w*|somersault\w*|overturn\w*|veers?|skid\w*|runs? over|ran over|knock\w* down)|(?:crushed|run over|knocked down|mowed down) by (?:a|an) (?:truck|lorry|bus|vehicle|car|tanker|trailer)|road (?:mishap|crash)|(?:killed|die[sd]?|dead|injured|perish(?:ed)?) in (?:a |an |the )?(?:\w+ )?crash|(?:fatal|deadly|tragic|horror|ghastly) crash|crash (?:kills?|claims?)|motor accident|auto crash|(?:reckless|drunk|dangerous) driving|speeding|(?:shaft|mine|pit|building|bridge|wall|roof|well) collapse|collapse of|effondrement (?:d[eu']|des)\s*\S*\s*(?:puits|mine|immeuble|batiment|pont|mur|toit|galerie))\b/;
 const BILAN_ROUTIER_RE = /\b(bilan routier|la route tue|morts sur (?:les|la|nos) routes?|tues sur (?:les|la|nos) routes?|road deaths|road toll|securite routiere)\b/;
 // Une attaque contre un vehicule reste une attaque : le plafond ne
 // s'applique jamais si le titre porte du vocabulaire d'agression. Sans
 // cette garde, « bus attaque par des hommes armes » serait plafonne.
 const AGRESSION_RE = /\b(attaque|attaques|attentat|attack|attacks|attacked|ambush|embuscade|gunmen|armed|armes|explosion|bombe|bomb|bombing|terroriste|terrorist|jihad|djihad|militants|assaillants|braquage|kidnap|enlevement|abduction|shooting|tirs)\b/;
-function estAccident(tTitre) { return !AGRESSION_RE.test(tTitre) && ACCIDENT_RE.test(tTitre); }
+// « market crash » n'est pas un accident. Sans « lookbehind » : Safari avant
+// 16.4 (iOS 15) ne lit pas cette écriture et refuse toute la page.
+function estAccident(tTitre) { return !AGRESSION_RE.test(tTitre) && ACCIDENT_RE.test(String(tTitre).replace(/\b((?:market|stock|price|currency) )crash/g, '$1krach')); }
 // Drame familial (22/12/2026) : « Limpopo massacre: Man kills girlfriend, sister
 // and two kids, then himself » sortait CRITIQUE avec le repère « menace armée
 // sur les axes ». Un meurtre dans le cercle familial est une violence
@@ -24835,7 +24840,7 @@ async function doLogin() {
   try {
     const { data, error } = await client.auth.signInWithPassword({ email, password: pass });
     if (error) {
-      errEl.textContent = /invalid/i.test(error.message || '') ? t('err_wrong_code') : (error.message || t('err_wrong_code'));
+      errEl.textContent = estErreurReseau(error) ? t('err_reseau') : /invalid/i.test(error.message || '') ? t('err_wrong_code') : (error.message || t('err_wrong_code'));
       errEl.classList.add('show');
       return;
     }
@@ -24858,7 +24863,7 @@ async function _ouvrirSessionDepuisCompte(authUser) {
   const errEl = document.getElementById('loginErr');
   let { data: row, error } = await client.from('profiles').select('*').eq('id', authUser.id).maybeSingle();
   if (error) {
-    if (errEl) { errEl.textContent = 'Erreur de chargement du profil : ' + error.message; errEl.classList.add('show'); }
+    if (errEl) { errEl.textContent = estErreurReseau(error) ? t('err_reseau') : 'Erreur de chargement du profil : ' + error.message; errEl.classList.add('show'); }
     return false;
   }
   if (!row) {
@@ -25217,6 +25222,10 @@ function normaliserCodeOtp(v) {
   const c = String(v || '').replace(/[\s-]/g, '');
   return /^\d{6,10}$/.test(c) ? c : null;
 }
+// Réseau d'entreprise qui coupe Firebase : à dire clairement (28/12/2026).
+function estErreurReseau(e) {
+  return /network|fetch|offline|unavailable|failed to load|timeout/i.test(String((e && e.code) || '') + ' ' + String((e && e.message) || ''));
+}
 function messageErreurOtp(err, envoi) {
   const m = String((err && (err.message || err.code)) || '');
   if (/quota/i.test(m)) return t('otp_err_quota');
@@ -25226,7 +25235,8 @@ function messageErreurOtp(err, envoi) {
   // Envoi impossible cote serveur (SMTP absent ou refuse, modele d'e-mail casse) :
   // ce n'est pas une panne passagere, reessayer ne sert a rien — on le dit.
   if (envoi && /error sending|sending .*email|smtp|unexpected_failure|hook|50[0-9]/i.test(m)) return t('otp_err_smtp');
-  if (envoi && /fetch|network|failed to load|timeout/i.test(m)) return t('otp_err_net');
+  if (/fetch|network|offline|failed to load|timeout/i.test(m)) return t(typeof estErreurReseau === 'function' ? 'err_reseau' : 'otp_err_net');
+  if (envoi && /unavailable/i.test(m)) return t('otp_err_net');
   return envoi ? t('otp_err_send') : t('otp_err_code');
 }
 function _otpErreur(id, msg) { const e = document.getElementById(id); if (!e) return; e.textContent = msg || ''; e.classList.toggle('show', !!msg); }
@@ -25270,7 +25280,7 @@ async function connexionGoogle() {
   try {
     const { data, error } = await client.auth.signInWithOAuth({ provider: 'google' });
     // La cause est dite entre parenthèses : sans elle, un échec signalé ne se diagnostique pas.
-    if (error) { if (!/popup closed/i.test(error.message || '')) _otpErreur('loginErr', t('login_google_err') + ' (' + (error.code || 'inconnu') + ')'); return; }
+    if (error) { _otpErreur('loginErr', /popup closed/i.test(error.message || '') ? t('google_ferme') : estErreurReseau(error) ? t('err_reseau') : t('login_google_err') + ' (' + (error.code || 'inconnu') + ')'); return; }
     if (data && data.user) await _ouvrirSessionDepuisCompte(data.user);
   } catch (e) { _otpErreur('loginErr', t('login_google_err') + ' (' + ((e && (e.code || e.message)) || 'inconnu') + ')'); }
   finally { if (btn) btn.disabled = false; }
@@ -25320,8 +25330,9 @@ async function envoyerCodeEmail(renvoi) {
       if (renvoi) { _otpErreur('otpErr', msg); return; }
       // Premiere demande refusee : on montre l'erreur ET le mot de passe, pour
       // que l'utilisateur ne reste pas bloque devant un code qui ne viendra pas.
-      afficherModeMotDePasse();
-      _otpErreur('loginErr', msg + ' ' + t('otp_err_fallback'));
+      // Réseau bloqué : le mot de passe passe par le même service, on ne le promet pas.
+      if (!estErreurReseau(error)) afficherModeMotDePasse();
+      _otpErreur('loginErr', estErreurReseau(error) ? msg : msg + ' ' + t('otp_err_fallback'));
       return;
     }
     _otpEmail = email; _otpProchainEnvoi = Date.now() + OTP_RENVOI_MS;
@@ -29402,7 +29413,7 @@ function depecheEvenement(cy, e) {
     + '<span class="vm-date">' + escHtml([e.date, e.lieu || pays].join(' · ')) + '</span>'
     + '<span class="vp-tag">' + escHtml(e.type) + '</span><span class="vp-tag">' + (e.recoupe ? 'Recoupé' : 'Une source') + '</span></div>'
     + '<div class="vp-actu-titre">' + escHtml(L(e.titre)) + '</div>'
-    + (e.extrait && !en ? '<div class="dep-extrait">' + (media ? '<strong>Selon ' + escHtml(media) + ' : </strong>' : '') + escHtml(e.extrait) + '</div>' : '')
+    + (e.extrait && !en && SentiqResume.extraitEntier(e.extrait) ? '<div class="dep-extrait">' + (media ? '<strong>Selon ' + escHtml(media) + ' : </strong>' : '') + escHtml(SentiqResume.extraitEntier(e.extrait)) + '</div>' : '')
     + lien + '</div>';
 }
 
@@ -30403,6 +30414,7 @@ function actuPaysHtml(a) {
   const l = pastilleActu(a);
   let resume = L(a.analysis || '', true);
   if (typeof SentiqResume !== 'undefined' && SentiqResume.resumeSansTitre) resume = SentiqResume.resumeSansTitre(resume, [L(a.title), a.title]);
+  if (typeof SentiqResume !== 'undefined') resume = SentiqResume.extraitEntier(resume);
   const s = fmtSurvenance(a);
   const surv = s.inconnue ? (en ? 'Occurred: ' : 'Survenance : ') + s.texte + (en ? ' (to be checked)' : ' (à vérifier)')
     : (en ? 'Occurred: ' : 'Survenance : ') + s.texte + (s.ancien ? (en ? ' (older than ' : ' (plus de ') + libelleFenetreCourt() + ')' : '');

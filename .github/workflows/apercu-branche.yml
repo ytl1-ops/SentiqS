@@ -5,7 +5,7 @@ name: Aperçu de la version de travail
 # (https://<projet>.web.app) n'est PAS touché : seul un push sur main le publie.
 on:
   push:
-    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres, claude/rapport-sans-source, claude/flux-medias-cgu, claude/mobile-appli, claude/veille-legere, claude/pays-actus, claude/fluidite-2, claude/paiement, claude/agent-recherche-rapide, claude/recherche-54, claude/recherche-er-sc, claude/tarifs, claude/accueil-leger, claude/rapports-briefing, claude/rapports-etiquettes, claude/rapports-chiffres, essai/niveaux]
+    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres, claude/rapport-sans-source, claude/flux-medias-cgu, claude/mobile-appli, claude/veille-legere, claude/pays-actus, claude/fluidite-2, claude/paiement, claude/agent-recherche-rapide, claude/recherche-54, claude/recherche-er-sc, claude/tarifs, claude/accueil-leger, claude/rapports-briefing, claude/rapports-etiquettes, claude/rapports-chiffres, essai/niveaux, claude/tendances-fiches]
     paths: ['web/**', 'firebase.json', '.github/workflows/apercu-branche.yml']
 
 permissions:
@@ -37,6 +37,17 @@ jobs:
         run: |
           "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/test-fumee.js
+      # Autres moteurs (Firefox, et WebKit qui est celui de Safari) : information, sans bloquer l'aperçu.
+      - name: La page se charge aussi sous Firefox et WebKit
+        continue-on-error: true
+        run: |
+          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps firefox webkit
+          echec=0
+          for n in firefox webkit; do
+            echo "== $n"
+            NAVIGATEUR=$n NODE_PATH="$RUNNER_TEMP/outils/node_modules" node scripts/test-fumee.js || { echo "::warning::échec sous $n"; echec=1; }
+          done
+          exit $echec
       - name: Version de la page
         run: node scripts/ecrire-version.js
       - name: Publier sur le canal d'aperçu
@@ -71,6 +82,7 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "claude/rapports-etiquettes" ]; then canal=etiquettes; fi
           if [ "$GITHUB_REF_NAME" = "claude/rapports-chiffres" ]; then canal=chiffres; fi
           if [ "$GITHUB_REF_NAME" = "essai/niveaux" ]; then canal=niveaux; fi
+          if [ "$GITHUB_REF_NAME" = "claude/tendances-fiches" ]; then canal=tendances; fi
           npx -y firebase-tools@15.34.0 hosting:channel:deploy "$canal" \
             --project "$projet" --expires 7d --non-interactive --json > "$RUNNER_TEMP/apercu.json" \
             || { echo "::error::Échec de la publication :"; cat "$RUNNER_TEMP/apercu.json"; exit 1; }
