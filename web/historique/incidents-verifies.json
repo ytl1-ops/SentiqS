@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T18:25:37.930Z",
+ "genere": "2026-12-28T21:26:21.308Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -116,6 +116,17 @@
     "weight": 2,
     "src": "Malijet · Actu Cameroun",
     "url": "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
+   }
+  ],
+  "DJ": [
+   {
+    "cy": "DJ",
+    "date": "28/12/2026",
+    "title": "Djibouti exprime sa solidarité avec l’Arabie saoudite après l’attaque de Riyad",
+    "level": "marron",
+    "weight": 1,
+    "src": "La Nation (Djibouti) · ADI — Agence Djiboutienne d Information",
+    "url": "https://www.lanation.dj/djibouti-exprime-sa-solidarite-avec-larabie-saoudite-apres-lattaque-de-riyad/"
    }
   ],
   "ET": [
@@ -317,6 +328,15 @@
   "NG": [
    {
     "cy": "NG",
+    "date": "28/12/2026",
+    "title": "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
+    "level": "marron",
+    "weight": 1,
+    "src": "Premium Times",
+    "url": "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
+   },
+   {
+    "cy": "NG",
     "date": "27/12/2026",
     "title": "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
     "level": "marron",
@@ -377,15 +397,6 @@
     "weight": 1,
     "src": "Vanguard · Daily Post",
     "url": "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
-   },
-   {
-    "cy": "NG",
-    "date": "23/12/2026",
-    "title": "Les troupes sauvent 25 commerçants enlevés au Niger",
-    "level": "marron",
-    "weight": 1,
-    "src": "Daily Post · Vanguard",
-    "url": "https://dailypost.ng/2026/12/23/troops-rescue-25-abducted-traders-in-niger/"
    }
   ],
   "SD": [
@@ -801,6 +812,12 @@
   ],
   "NE": [
    {
+    "date": "28/12/2026",
+    "title": "Tebboune révèle un projet d’attaque au Niger : « Tiguentourine ne se répétera pas »",
+    "src": "tsa-algerie.com",
+    "url": "https://www.tsa-algerie.com/tebboune-revele-un-projet-dattaque-au-niger-tiguentourine-ne-se-repetera-pas/"
+   },
+   {
     "date": "27/12/2026",
     "title": "Le président tchadien Deby affirme que les militants de Boko Haram qui ont tué 56 personnes ont fui au Niger",
     "src": "JoyOnline",
@@ -811,12 +828,6 @@
     "title": "Niger : des dizaines de soldats tués dans des attaques djihadistes",
     "src": "France 24",
     "url": "https://www.france24.com/fr/vid%C3%A9o/20261201-niger-des-dizaines-de-soldats-tu%C3%A9s-dans-des-attaques-djihadistes"
-   },
-   {
-    "date": "29/11/2026",
-    "title": "Tahoua : Arrestation d’un présumé bandit armé impliqué dans plusieurs attaques à main armée dans le département de Keita",
-    "src": "ANP — Agence Nigérienne Presse",
-    "url": "https://anp.ne/tahoua-arrestation-dun-presume-bandit-arme-implique-dans-plusieurs-attaques-a-main-armee-dans-le-departement-de-keita/"
    }
   ],
   "UG": [
@@ -844,15 +855,15 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 3.8,
+   "score": 3.7,
    "evenements": 6,
    "confirmes": 2,
    "terroristes": 2,
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.1,
-   "evenements": 6,
+   "score": 3.4,
+   "evenements": 7,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -872,7 +883,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.8,
+   "score": 28.4,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -907,15 +918,15 @@
    "terroristesConfirmes": 0
   },
   "DJ": {
-   "score": 0.5,
+   "score": 1.2,
    "evenements": 2,
-   "confirmes": 0,
+   "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 2.1,
-   "evenements": 9,
+   "score": 2.3,
+   "evenements": 10,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1012,15 +1023,15 @@
    "terroristesConfirmes": 0
   },
   "LY": {
-   "score": 0.7,
+   "score": 0.6,
    "evenements": 3,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "MA": {
-   "score": 0.5,
-   "evenements": 3,
+   "score": 0.8,
+   "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1075,15 +1086,15 @@
    "terroristesConfirmes": 0
   },
   "NE": {
-   "score": 1.5,
-   "evenements": 5,
+   "score": 1.8,
+   "evenements": 6,
    "confirmes": 0,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52,
-   "evenements": 164,
+   "score": 51.5,
+   "evenements": 165,
    "confirmes": 57,
    "terroristes": 8,
    "terroristesConfirmes": 6
@@ -1103,7 +1114,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.4,
+   "score": 15.8,
    "evenements": 27,
    "confirmes": 8,
    "terroristes": 0,
@@ -1152,7 +1163,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.6,
+   "score": 9.5,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1187,8 +1198,8 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 4.5,
-   "evenements": 17,
+   "score": 4.8,
+   "evenements": 18,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1201,7 +1212,7 @@
    "terroristesConfirmes": 0
   },
   "ZW": {
-   "score": 0.9,
+   "score": 0.8,
    "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
@@ -1464,7 +1475,7 @@
    "tendance": [
     2,
     0,
-    202,
+    201,
     114
    ],
    "lieux": [
@@ -1734,7 +1745,7 @@
    "tendance": [
     1,
     1,
-    127,
+    129,
     9
    ],
    "lieux": [
@@ -1915,7 +1926,7 @@
    "tendance": [
     10,
     5,
-    307,
+    309,
     197
    ],
    "lieux": [
@@ -2107,13 +2118,13 @@
   "BI": {
    "stats": {
     "Autres violences": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Attaques et combats": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Criminalité violente": [
@@ -2177,12 +2188,69 @@
     }
    ],
    "tendance": [
-    8,
+    10,
     0,
-    77,
+    81,
     10
    ],
    "lieux": [
+    [
+     "Gitega",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Photo de la semaine – Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
+       "SOS Médias Burundi",
+       "https://www.sosmediasburundi.org/2026/12/28/photo-de-la-semaine-burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
+      ],
+      [
+       "24/12/2026",
+       "Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
+       "SOS Médias Burundi",
+       "https://www.sosmediasburundi.org/2026/12/24/burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
+      ]
+     ]
+    ],
+    [
+     "Muramvya",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Photo de la semaine – Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
+       "SOS Médias Burundi",
+       "https://www.sosmediasburundi.org/2026/12/28/photo-de-la-semaine-burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
+      ],
+      [
+       "24/12/2026",
+       "Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
+       "SOS Médias Burundi",
+       "https://www.sosmediasburundi.org/2026/12/24/burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
+      ]
+     ]
+    ],
+    [
+     "Ruyigi",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Photo de la semaine – Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
+       "SOS Médias Burundi",
+       "https://www.sosmediasburundi.org/2026/12/28/photo-de-la-semaine-burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
+      ],
+      [
+       "24/12/2026",
+       "Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
+       "SOS Médias Burundi",
+       "https://www.sosmediasburundi.org/2026/12/24/burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
+      ]
+     ]
+    ],
     [
      "Bujumbura",
      1,
@@ -2193,19 +2261,6 @@
        "Burundi lié aux attaques de drones qui ont tué 12, blessés des dizaines à Minembwe",
        "New Times Rwanda",
        "https://www.newtimes.co.rw/article/41350/news/africa/burundi-linked-to-drone-attacks-that-killed-12-injured-dozens-in-minembwe"
-      ]
-     ]
-    ],
-    [
-     "Gitega",
-     1,
-     0,
-     [
-      [
-       "24/12/2026",
-       "Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
-       "SOS Médias Burundi",
-       "https://www.sosmediasburundi.org/2026/12/24/burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
       ]
      ]
     ],
@@ -2221,35 +2276,31 @@
        "https://www.sosmediasburundi.org/2026/12/24/makamba-a-mugeni-un-policier-ouvre-le-feu-sur-des-civils-une-jeune-fille-tuee-et-trois-blesses/"
       ]
      ]
-    ],
-    [
-     "Muramvya",
-     1,
-     0,
-     [
-      [
-       "24/12/2026",
-       "Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
-       "SOS Médias Burundi",
-       "https://www.sosmediasburundi.org/2026/12/24/burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
-      ]
-     ]
-    ],
-    [
-     "Ruyigi",
-     1,
-     0,
-     [
-      [
-       "24/12/2026",
-       "Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
-       "SOS Médias Burundi",
-       "https://www.sosmediasburundi.org/2026/12/24/burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
-      ]
-     ]
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Photo de la semaine – Burundi : 857 détenus libérés, les prisons restent confrontées à la surpopulation et à la malnutrition",
+     "extrait": "Au moins 857 détenus, dont 104 femmes et 753 hommes, ont été libérés des prisons centrales de Ruyigi, Muramvya et Gitega, dans le cadre de mesures de clémence et de",
+     "lieu": "Muramvya, Gitega",
+     "recoupe": false,
+     "src": "SOS Médias Burundi",
+     "url": "https://www.sosmediasburundi.org/2026/12/28/photo-de-la-semaine-burundi-857-detenus-liberes-les-prisons-restent-confrontees-a-la-surpopulation-et-a-la-malnutrition/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Masisi : le FRN revendique la prise de Katoyi-centre après de violents combats",
+     "extrait": "SOS Médias Burundi Goma, 28 décembre 2026 – Le Front pour la refondation de la nation (FRN), dirigé par l’ancien président congolais Joseph Kabila, affirme avoir pris le contrôle de",
+     "lieu": "",
+     "recoupe": false,
+     "src": "SOS Médias Burundi",
+     "url": "https://www.sosmediasburundi.org/2026/12/28/masisi-le-frn-revendique-la-prise-de-katoyi-centre-apres-de-violents-combats/"
+    },
     {
      "date": "24/12/2026",
      "type": "Autres violences",
@@ -2509,7 +2560,7 @@
    "tendance": [
     10,
     2,
-    138,
+    140,
     36
    ],
    "lieux": [
@@ -2738,8 +2789,8 @@
      3
     ],
     "Autres violences": [
-     22,
-     24,
+     23,
+     25,
      2
     ],
     "Criminalité violente": [
@@ -2933,6 +2984,17 @@
    "derniersAccidents": [
     {
      "date": "28/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "La République démocratique du Congo n'a retrouvé que 27 % des 750 000 contacts présumés avec des cas d'Ebola",
+     "extrait": "",
+     "lieu": "Kinshasa",
+     "recoupe": true,
+     "src": "KT Press",
+     "url": "https://www.ktpress.rw/2026/12/dr-congo-has-traced-only-27-of-750000-suspected-ebola-contacts/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
      "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
@@ -2963,17 +3025,6 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/28/ebola-en-rdc-le-decalage-entre-les-financements-annonces-et-les-besoins-sur-le-terrain"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "La République démocratique du Congo n'a retrouvé que 27 % des 750 000 contacts présumés avec des cas d'Ebola",
-     "extrait": "",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "KT Press",
-     "url": "https://www.ktpress.rw/2026/12/dr-congo-has-traced-only-27-of-750000-suspected-ebola-contacts/"
     },
     {
      "date": "28/12/2026",
@@ -3043,9 +3094,9 @@
     }
    ],
    "tendance": [
-    99,
+    100,
     5,
-    1050,
+    1052,
     44
    ],
    "lieux": [
@@ -3162,9 +3213,15 @@
     ],
     [
      "Masisi",
-     8,
+     9,
      0,
      [
+      [
+       "28/12/2026",
+       "Masisi : une dizaine de vaches emportées par des hommes armés à Butare",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/28/masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare"
+      ],
       [
        "28/12/2026",
        "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
@@ -3188,12 +3245,6 @@
        "Masisi : Une attaque des Wazalendo contre une position des combattants de FRN signalée à Kahira",
        "Kivu Morning Post",
        "https://kivumorningpost.com/2026/12/20/masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira"
-      ],
-      [
-       "16/12/2026",
-       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
       ]
      ]
     ],
@@ -3724,6 +3775,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "high",
+     "titre": "Masisi : une dizaine de vaches emportées par des hommes armés à Butare",
+     "extrait": "Masisi : une dizaine de vaches emportées par des hommes armés à Butare L’article Masisi : une dizaine de vaches emportées par des hommes armés à Butare est apparu en premier sur Kivu Morning Post.",
+     "lieu": "Masisi",
+     "recoupe": false,
+     "src": "Kivu Morning Post",
+     "url": "https://kivumorningpost.com/2026/12/28/masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "mod",
      "titre": "Manifestations prévues pour le 17 janvier à Kinshasa",
@@ -3820,17 +3882,6 @@
      "recoupe": false,
      "src": "AllAfrica (CD)",
      "url": "https://fr.allafrica.com/stories/202612240179.html"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Lubumbashi : une adolescente tuée par balle lors d’un affrontement à Manono",
-     "extrait": "Lubumbashi : une adolescente tuée par balle lors d’un affrontement à Manono L’article Lubumbashi : une adolescente tuée par balle lors d’un affrontement à Manono est apparu en premier sur Kivu…",
-     "lieu": "Lubumbashi, Manono",
-     "recoupe": false,
-     "src": "Kivu Morning Post",
-     "url": "https://kivumorningpost.com/2026/12/24/lubumbashi-une-adolescente-tuee-par-balle-lors-dun-affrontement-a-manono/?utm_source=rss&utm_medium=rss&utm_campaign=lubumbashi-une-adolescente-tuee-par-balle-lors-dun-affrontement-a-manono"
     }
    ]
   },
@@ -4554,8 +4605,8 @@
    "tendance": [
     13,
     1,
-    235,
-    22
+    237,
+    23
    ],
    "lieux": [
     [
@@ -4832,7 +4883,7 @@
    "tendance": [
     2,
     0,
-    35,
+    36,
     6
    ],
    "lieux": [],
@@ -4844,7 +4895,7 @@
      "titre": "Djibouti exprime sa solidarité avec l’Arabie saoudite après l’attaque de Riyad",
      "extrait": "La République de Djibouti a condamné fermement l’attaque ayant visé Riyad, capitale du Royaume d’Arabie saoudite, et réaffirmé son soutien à ce pays frère.",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "La Nation (Djibouti)",
      "url": "https://www.lanation.dj/djibouti-exprime-sa-solidarite-avec-larabie-saoudite-apres-lattaque-de-riyad/"
     },
@@ -4874,8 +4925,8 @@
      1
     ],
     "Enlèvements": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Manifestations et émeutes": [
@@ -5072,10 +5123,10 @@
     }
    ],
    "tendance": [
-    10,
+    11,
     2,
-    310,
-    34
+    313,
+    35
    ],
    "lieux": [
     [
@@ -5118,6 +5169,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Algérie : devant le Parlement, Tebboune annonce avoir déjoué l’enlèvement de cadres de Sonatrach au Niger",
+     "extrait": "Dans son discours à la Nation devant les deux chambres réunies, le président algérien a affirmé qu'un projet d'enlèvement visant le personnel de Sonatrach sur le champ de Kafra, au Niger, avait été…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Points Chauds Online",
+     "url": "https://pointschauds.info/algerie-devant-le-parlement-tebboune-annonce-avoir-dejoue-lenlevement-de-cadres-de-sonatrach-au-niger/"
+    },
     {
      "date": "27/12/2026",
      "type": "Attaques et combats",
@@ -5216,17 +5278,6 @@
      "recoupe": false,
      "src": "Tunisie Numérique",
      "url": "https://www.tunisienumerique.com/ue-elle-sattaque-au-gaz-algerien-apres-la-frappe-contre-le-maroc-pas-un-mot-sur-le-poison-de-trump/"
-    },
-    {
-     "date": "04/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Alger : la police s’attaque aux véhicules abandonnés, devenus repaires de délinquants",
-     "extrait": "La police d’Alger vient de lancer une initiative qui va soulager les habitants de plusieurs quartiers de la capitale.",
-     "lieu": "Alger",
-     "recoupe": false,
-     "src": "tsa-algerie.com",
-     "url": "https://www.tsa-algerie.com/alger-la-police-sattaque-aux-vehicules-abandonnes-devenus-repaires-de-delinquants/"
     }
    ]
   },
@@ -5342,7 +5393,7 @@
    "tendance": [
     4,
     0,
-    98,
+    99,
     5
    ],
    "lieux": [
@@ -5595,8 +5646,8 @@
    "tendance": [
     2,
     0,
-    259,
-    12
+    257,
+    14
    ],
    "lieux": [],
    "derniers": [
@@ -5813,8 +5864,8 @@
    "tendance": [
     33,
     10,
-    444,
-    163
+    448,
+    162
    ],
    "lieux": [
     [
@@ -6163,7 +6214,7 @@
    "tendance": [
     4,
     0,
-    73,
+    74,
     10
    ],
    "lieux": [
@@ -6557,7 +6608,7 @@
      "titre": "Forécariah : plus de 130 hectares de riz ravagés par un incendie à Lakhanfiyah",
      "extrait": "Forécariah, 25 déc (AGP)-Un incendie d’origine suspecte a ravagé plus de 130 hectares de riz au stade de la récolte, mercredi 23 décembre 2026, dans les bas-fonds de Baliwondy, district de…",
      "lieu": "Forécariah",
-     "recoupe": false,
+     "recoupe": true,
      "src": "AGP Guinée",
      "url": "https://agpguinee.com/forecariah-plus-de-130-hectares-de-riz-ravages-par-un-incendie-a-lakhanfiyah/"
     },
@@ -6653,7 +6704,7 @@
    "tendance": [
     10,
     7,
-    300,
+    302,
     182
    ],
    "lieux": [
@@ -7005,7 +7056,7 @@
    "tendance": [
     0,
     0,
-    19,
+    20,
     3
    ],
    "lieux": [],
@@ -7030,8 +7081,8 @@
    "tendance": [
     2,
     1,
-    67,
-    17
+    66,
+    18
    ],
    "lieux": [
     [
@@ -7232,7 +7283,7 @@
    "tendance": [
     26,
     1,
-    178,
+    179,
     20
    ],
    "lieux": [
@@ -7796,7 +7847,7 @@
    "tendance": [
     5,
     3,
-    102,
+    103,
     13
    ],
    "lieux": [
@@ -7969,8 +8020,8 @@
      1
     ],
     "Manifestations et émeutes": [
-     6,
-     6,
+     7,
+     7,
      0
     ],
     "Autres violences": [
@@ -8079,9 +8130,9 @@
     }
    ],
    "tendance": [
-    11,
+    12,
     1,
-    363,
+    366,
     28
    ],
    "lieux": [
@@ -8100,6 +8151,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Émeutes «Gen Z» à Skhirat: vingt ans de prison ferme cumulés pour douze accusés",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Le360",
+     "url": "https://fr.le360.ma/societe/emeutes-gen-z-a-skhirat-vingt-ans-de-prison-ferme-cumules-pour-douze-accuses_W2ITOAZ6MZEGVO45UDWRRFAYTI/"
+    },
     {
      "date": "25/12/2026",
      "type": "Manifestations et émeutes",
@@ -8198,17 +8260,6 @@
      "recoupe": false,
      "src": "Yabiladi.com",
      "url": "https://www.yabiladi.com/articles/details/210196/fossile-revele-spinosaure-maroc-livrait.html?utm_source=rss_yabiladi"
-    },
-    {
-     "date": "06/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Souk Sebt Oulad Nemma : un mort et trois blessés dans une attaque à coups de pierres",
-     "extrait": "Un homme d’une quarantaine d’années est mort et trois personnes ont été grièvement blessées, dimanche 6 décembre 2026, dans une attaque à coups de pierres à Souk Sebt Oulad Nemma, dans la province de…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Yabiladi.com",
-     "url": "https://www.yabiladi.com/articles/details/209828/souk-sebt-oulad-nemma-mort.html?utm_source=rss_yabiladi"
     }
    ]
   },
@@ -8394,8 +8445,8 @@
    "tendance": [
     12,
     0,
-    196,
-    18
+    198,
+    19
    ],
    "lieux": [
     [
@@ -8569,7 +8620,7 @@
     "Terrorisme": [
      23,
      53,
-     27
+     26
     ],
     "Attaques et combats": [
      8,
@@ -8844,9 +8895,9 @@
    ],
    "tendance": [
     45,
-    41,
-    440,
-    312
+    40,
+    441,
+    310
    ],
    "lieux": [
     [
@@ -9701,8 +9752,8 @@
    "tendance": [
     4,
     2,
-    127,
-    12
+    123,
+    16
    ],
    "lieux": [
     [
@@ -10947,8 +10998,8 @@
   "NE": {
    "stats": {
     "Attaques et combats": [
-     1,
-     7,
+     2,
+     8,
      3
     ],
     "Criminalité violente": [
@@ -10969,6 +11020,11 @@
     "Manifestations et émeutes": [
      2,
      2,
+     0
+    ],
+    "Enlèvements": [
+     1,
+     1,
      0
     ]
    },
@@ -11062,9 +11118,9 @@
     }
    ],
    "tendance": [
-    10,
+    12,
     8,
-    218,
+    220,
     148
    ],
    "lieux": [
@@ -11237,6 +11293,28 @@
    ],
    "derniers": [
     {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Tebboune révèle un projet d’attaque au Niger : « Tiguentourine ne se répétera pas »",
+     "extrait": "Le président de la République, Abdelmadjid Tebboune, a dit ses quatre vérités concernant la situation au Sahel, révélé un projet d’attaque terroriste contre les intérêts algériens au Niger et adressé…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "tsa-algerie.com",
+     "url": "https://www.tsa-algerie.com/tebboune-revele-un-projet-dattaque-au-niger-tiguentourine-ne-se-repetera-pas/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Enlèvements",
+     "niveau": "mod",
+     "titre": "L’ANP met en échec une tentative de rapt visant des travailleurs de Sonatrach au Niger",
+     "extrait": "Par Mohamed K. – Nos services de sécurité ont déjoué un plan terroriste visant à saboter les investissements algériens au Niger et à enlever des cadres de la société nationale Sonatrach.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Algérie Patriotique",
+     "url": "https://algeriepatriotique.com/2026/12/28/lanp-met-en-echec-une-tentative-de-rapt-visant-des-travailleurs-de-sonatrach-au-niger/"
+    },
+    {
      "date": "27/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
@@ -11323,28 +11401,6 @@
      "recoupe": false,
      "src": "ANP — Agence Nigérienne Presse",
      "url": "https://anp.ne/le-niger-veut-renforcer-le-cadre-juridique-encadrant-les-manifestations-et-reunions/"
-    },
-    {
-     "date": "01/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Niger : des dizaines de soldats tués dans des attaques djihadistes",
-     "extrait": "🇳🇪 L’armée nigérienne endeuillée après la mort de dizaines de soldats ces derniers jours.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261201-niger-des-dizaines-de-soldats-tu%C3%A9s-dans-des-attaques-djihadistes"
-    },
-    {
-     "date": "29/11/2026",
-     "type": "Criminalité violente",
-     "niveau": "crit",
-     "titre": "Tahoua : Arrestation d’un présumé bandit armé impliqué dans plusieurs attaques à main armée dans le département de Keita",
-     "extrait": "Tahoua, 29 Novembre (ANP) – Une mission mixte comprenant la Gendarmerie Nationale, la Garde Nationale du Niger et la Police Nationale a mis la main, le mardi 25 novembre 2026 aux environs de 13…",
-     "lieu": "Tahoua",
-     "recoupe": false,
-     "src": "ANP — Agence Nigérienne Presse",
-     "url": "https://anp.ne/tahoua-arrestation-dun-presume-bandit-arme-implique-dans-plusieurs-attaques-a-main-armee-dans-le-departement-de-keita/"
     }
    ]
   },
@@ -11361,8 +11417,8 @@
      2
     ],
     "Attaques et combats": [
-     95,
-     102,
+     96,
+     103,
      7
     ],
     "Terrorisme": [
@@ -11565,6 +11621,17 @@
      "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
+     "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
+     "extrait": "",
+     "lieu": "Abuja, Nasarawa",
+     "recoupe": true,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
      "titre": "Ebola : 7 070 morts et 14 032 cas",
      "extrait": "",
      "lieu": "",
@@ -11582,17 +11649,6 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
-     "extrait": "",
-     "lieu": "Abuja, Nasarawa",
-     "recoupe": true,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
     },
     {
      "date": "25/12/2026",
@@ -11673,10 +11729,10 @@
     }
    ],
    "tendance": [
-    246,
+    247,
     19,
-    2517,
-    114
+    2522,
+    121
    ],
    "lieux": [
     [
@@ -11718,7 +11774,7 @@
     ],
     [
      "Zamfara",
-     15,
+     16,
      4,
      [
       [
@@ -11726,6 +11782,12 @@
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "28/12/2026",
+       "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
+       "Premium Times",
+       "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
       ],
       [
        "27/12/2026",
@@ -11744,12 +11806,6 @@
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "25/12/2026",
-       "Des troupes tuent quatre terroristes à Kaduna, Zampara",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
       ]
      ]
     ],
@@ -12557,6 +12613,37 @@
      ]
     ],
     [
+     "Sokoto",
+     4,
+     1,
+     [
+      [
+       "28/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "27/12/2026",
+       "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
+      ],
+      [
+       "25/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "22/12/2026",
+       "Cinq bandits tués comme résidents repoussent l'attaque à Sokoto",
+       "Daily Trust",
+       "https://dailytrust.com/five-bandits-killed-as-residents-repel-attack-in-sokoto/"
+      ]
+     ]
+    ],
+    [
      "Yobe",
      4,
      2,
@@ -12634,31 +12721,6 @@
        "Attaques sur le plateau : l'IGP arrive à Jos et se rend dans la zone troublée de Barkin Ladi",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/plateau-attacks-igp-arrives-jos-heads-to-troubled-barkin-ladi/"
-      ]
-     ]
-    ],
-    [
-     "Sokoto",
-     3,
-     1,
-     [
-      [
-       "27/12/2026",
-       "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
-      ],
-      [
-       "25/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "22/12/2026",
-       "Cinq bandits tués comme résidents repoussent l'attaque à Sokoto",
-       "Daily Trust",
-       "https://dailytrust.com/five-bandits-killed-as-residents-repel-attack-in-sokoto/"
       ]
      ]
     ],
@@ -12835,6 +12897,19 @@
      ]
     ],
     [
+     "Gusau",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
+       "Premium Times",
+       "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
+      ]
+     ]
+    ],
+    [
      "Ibadan",
      1,
      0,
@@ -12942,6 +13017,28 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
+     "extrait": "",
+     "lieu": "Zamfara, Gusau",
+     "recoupe": true,
+     "src": "Premium Times",
+     "url": "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "La police d’État mettra fin à l’insécurité, au banditisme et aux enlèvements – Akpabio",
@@ -12961,17 +13058,6 @@
      "recoupe": false,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/boko-haram-ituc-africa-demands-decisive-action-against-terrorism/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
     },
     {
      "date": "28/12/2026",
@@ -13038,17 +13124,6 @@
      "recoupe": true,
      "src": "Daily Trust",
      "url": "https://dailytrust.com/gunmen-behead-herder-in-kaduna-community/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Comment le Nigeria a fait face à la menace Ebola, débloqué 2,8 milliards de dollars d’aide à la santé et attiré des investissements pharmaceutiques",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Business News Nigeria",
-     "url": "https://businessday.ng/health/article/review-how-nigeria-confronted-ebola-threat-unlocked-2-8bn-in-health-aid-attracted-pharma-investments/"
     }
    ]
   },
@@ -13262,8 +13337,8 @@
    "tendance": [
     35,
     2,
-    244,
-    16
+    243,
+    17
    ],
    "lieux": [
     [
@@ -13644,7 +13719,7 @@
    "tendance": [
     1,
     0,
-    21,
+    22,
     2
    ],
    "lieux": [],
@@ -14109,8 +14184,8 @@
    "tendance": [
     41,
     17,
-    1425,
-    644
+    1429,
+    641
    ],
    "lieux": [
     [
@@ -14496,7 +14571,7 @@
     41,
     2,
     258,
-    13
+    14
    ],
    "lieux": [
     [
@@ -16002,9 +16077,9 @@
    },
    "accidents": {
     "Épidémies": [
-     1,
+     0,
      4,
-     1
+     2
     ],
     "Effondrements et naufrages": [
      0,
@@ -16162,8 +16237,8 @@
    "tendance": [
     3,
     2,
-    192,
-    187
+    193,
+    188
    ],
    "lieux": [
     [
@@ -16489,7 +16564,7 @@
    "tendance": [
     10,
     0,
-    388,
+    390,
     6
    ],
    "lieux": [
@@ -17014,7 +17089,7 @@
    "tendance": [
     10,
     1,
-    185,
+    186,
     39
    ],
    "lieux": [
@@ -17210,8 +17285,8 @@
      0
     ],
     "Enlèvements": [
-     5,
-     5,
+     6,
+     6,
      0
     ]
    },
@@ -17355,9 +17430,9 @@
     }
    ],
    "tendance": [
-    24,
+    25,
     1,
-    311,
+    312,
     13
    ],
    "lieux": [
@@ -17419,6 +17494,25 @@
      ]
     ],
     [
+     "Mpumalanga",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Une fillette de Mpumalanga de 2 mois retrouvée disparue, une femme de 19 ans arrêtée pour enlèvement",
+       "News24",
+       "https://www.news24.com/southafrica/crime-and-courts/missing-2-month-old-mpumalanga-girl-found-19-year-old-woman-arrested-for-kidnapping-20261228/"
+      ],
+      [
+       "28/12/2026",
+       "La police de Mpumalanga recherche un bébé de deux mois enlevé le jour de Noël",
+       "IOL",
+       "https://iol.co.za/news/crime-and-courts/2026-12-28-mpumalanga-police-search-for-two-month-old-infant-abducted-on-christmas-day/"
+      ]
+     ]
+    ],
+    [
      "Pretoria",
      2,
      0,
@@ -17464,19 +17558,6 @@
      ]
     ],
     [
-     "Mpumalanga",
-     1,
-     0,
-     [
-      [
-       "28/12/2026",
-       "La police de Mpumalanga recherche un bébé de deux mois enlevé le jour de Noël",
-       "IOL",
-       "https://iol.co.za/news/crime-and-courts/2026-12-28-mpumalanga-police-search-for-two-month-old-infant-abducted-on-christmas-day/"
-      ]
-     ]
-    ],
-    [
      "North West",
      1,
      0,
@@ -17491,6 +17572,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Une fillette de Mpumalanga de 2 mois retrouvée disparue, une femme de 19 ans arrêtée pour enlèvement",
+     "extrait": "",
+     "lieu": "Mpumalanga",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/southafrica/crime-and-courts/missing-2-month-old-mpumalanga-girl-found-19-year-old-woman-arrested-for-kidnapping-20261228/"
+    },
     {
      "date": "28/12/2026",
      "type": "Attaques et combats",
@@ -17589,17 +17681,6 @@
      "recoupe": false,
      "src": "O Pais Mozambique",
      "url": "https://opais.co.mz/nove-corpos-encontrados-na-ras-apos-alegados-confrontos-ligados-a-mineracao-ilegal/"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Tir mortel de Randfontein: plusieurs corps retrouvés dans une attaque présumée de Zama-Zama",
-     "extrait": "",
-     "lieu": "Gauteng",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/news/crime-and-courts/2026-12-23-deadly-randfontein-shooting-several-bodies-found-in-suspected-zama-zama-attack/"
     }
    ]
   },
