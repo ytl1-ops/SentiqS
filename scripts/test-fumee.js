@@ -170,7 +170,7 @@ const serveur = http.createServer((req, res) => {
   }
 
   // Le reseau est volontairement coupe : ces echecs-la sont attendus.
-  const bloquantes = erreurs.filter((e) => !/Failed to fetch|net::ERR|ERR_FAILED|Load failed|ERR_BLOCKED/i.test(e));
+  const bloquantes = erreurs.filter((e) => !/Failed to fetch|net::ERR|ERR_FAILED|Load failed|ERR_BLOCKED|Cross-Origin Request Blocked|NS_ERROR_|NetworkError when attempting/i.test(e));
 
   console.log('Fonctions du noyau presentes dans la page : ' + (7 - sonde.manquants.length) + '/7');
   console.log('Sources chargees : ' + sonde.nbSources);
