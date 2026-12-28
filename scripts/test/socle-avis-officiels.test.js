@@ -67,7 +67,8 @@ test('la carte : lieux écrits seulement, comptes par type, 10 derniers', () => 
   const { recenser } = require('../lib/incidents-verifies.js');
   const f = (titre, j) => ({ titre, langue: 'fr', source: 'X', niveau: 'crit', cat: 'securite', cotation: 'probable', publieMs: NOW - j * 86400000 });
   const r = recenser({ BF: [f('Burkina : des civils tués dans une attaque de jihadistes à Djibo', 1), f('Attaque armée : trois villageois tués', 40)] }, ['BF'], { maintenant: NOW, paysDe: () => 'BF' }).BF;
-  assert.deepStrictEqual(r.lieux, [['Djibo', 1, 1]]);
+  assert.deepStrictEqual(r.lieux.map((l) => l.slice(0, 3)), [['Djibo', 1, 1]]);
+  assert.strictEqual(r.lieux[0][3][0][2], 'X');
   assert.deepStrictEqual(r.stats.Terrorisme, [1, 1]);
   assert.strictEqual(r.derniers.length, 2);
   assert.strictEqual(r.derniers[1].lieu, '');
@@ -84,4 +85,12 @@ test('importance : la grille des Dépêches, pour l’écran comme pour les bull
   assert.strictEqual(importance({ titre: 'Attaque à Gao', niveau: 'crit', famille: 'attaque' }), 'important');
   assert.strictEqual(importance({ titre: 'Manifestation à Dakar', niveau: 'high', famille: 'manifestation' }), 'notable');
   assert.strictEqual(importance({ titre: 'Tribune : la sécurité', niveau: 'crit', famille: 'attaque' }), 'information');
+});
+
+test('Côte d’Ivoire : partenariat, analyse et démenti ne sont pas du terrorisme', () => {
+  const { recenser } = require('../lib/incidents-verifies.js');
+  const f = (titre) => ({ titre, langue: 'fr', source: 'X', niveau: 'high', cat: 'securite', cotation: 'probable', publieMs: NOW - 86400000 });
+  const r = recenser({ CI: [f('Terrorisme : Abidjan et Bruxelles bétonnent leur partenariat'), f('La Côte d’Ivoire exposée à un nouveau corridor djihadiste'), f('Non, aucun affrontement entre le Ghana et la Côte d’Ivoire à Abuja n’est attesté'), f('Abidjan : des hommes armés braquent une banque')] }, ['CI'], { maintenant: NOW, paysDe: () => 'CI' }).CI;
+  assert.ok(!r || !r.stats.Terrorisme);
+  assert.ok(!r || r.derniers.length <= 1);
 });

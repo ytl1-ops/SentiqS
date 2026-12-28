@@ -29327,7 +29327,7 @@ function carteSurete(cy, ou) {
   const hist = (UCDP && UCDP.pays[cy]) || {};
   let cartes = '';
   if (fond) {
-    const gris = (points, couleur) => (points || []).map(pt => { const x = Math.round((pt[0] - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - pt[1]) * fond.ech); return '<circle cx="' + x + '" cy="' + y + '" r="' + Math.min(34, Math.round(5 + 2 * Math.sqrt(pt[2]))) + '" fill="' + couleur + '" fill-opacity=".4"/>'; }).join('');
+    const gris = (points, couleur, pays) => (points || []).map(pt => { const x = Math.round((pt[0] - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - pt[1]) * fond.ech); return '<circle' + pointCliquable({ titre: 'Violence mortelle (UCDP) : ' + pt[2] + ' événements, ' + pt[3] + ' morts', faits: (pt[4] || []).map(f => faitUcdp(f, pays || cy)) }) + ' cx="' + x + '" cy="' + y + '" r="' + Math.min(34, Math.round(5 + 2 * Math.sqrt(pt[2]))) + '" fill="' + couleur + '" fill-opacity=".4"/>'; }).join('');
     // Pays limitrophes, teintés selon leur niveau d'alerte.
     const voisins = (fond.voisins || []).map(v => Object.assign({ n: (PAYS_INFO[v.cy] || {}).name || v.cy, s: calcAlertScore(v.cy) }, v));
     const autour = voisins.map(v => '<path d="' + v.d + '" fill="' + NIV[v.s.key].col + '" fill-opacity=".5" stroke="' + NIV[v.s.key].col + '" stroke-opacity=".5" stroke-width="1"><title>' + escHtml(v.n) + ' : ' + NIV[v.s.key].label + '</title></path>').join('');
@@ -29345,12 +29345,18 @@ function carteSurete(cy, ou) {
     const pastille = (couleur, texte, carre) => '<span><i' + (carre ? ' class="carre"' : '') + ' style="background:' + couleur + ';"></i>' + texte + '</span>';
     const legende = items => '<div class="cs-legende">' + items.join('') + '</div>';
     const note = t => '<div style="font-size:var(--fs-micro);color:var(--lg);">' + t + '</div>';
+    // Attaques jihadistes des années closes, nommées sur la carte.
+    const passe = (hist.jihad || []).filter(j => j[0].slice(0, 4) < an);
+    const marquesJihad = l => l.map((j, i) => { const x = Math.round((j[4] - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - j[3]) * fond.ech);
+      return '<circle' + pointCliquable({ titre: j[1] + ' ' + j[0].slice(0, 4), faits: [faitUcdp(j[5], cy)] }) + ' cx="' + x + '" cy="' + y + '" r="16" fill="#ef2b2b" fill-opacity=".85" stroke="var(--w)" stroke-width="3"><title>' + escHtml(j[0] + ' · ' + j[1] + ' : ' + j[2]) + '</title></circle>'
+        + (i < 6 && !l.slice(0, i).some(k => k[1] === j[1]) ? '<text x="' + (x + (x > fond.w * 0.7 ? -20 : 20)) + '" y="' + (y + 10) + '" text-anchor="' + (x > fond.w * 0.7 ? 'end' : 'start') + '" style="font-size:30px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(j[1] + ' ' + j[0].slice(0, 4)) + '</text>' : ''); }).join('');
+    const listeJihad = l => l.length ? '<div style="font-size:var(--fs-micro);color:var(--t);margin-top:4px;">' + l.slice(0, 8).map(j => '<div style="border-bottom:1px solid var(--bd);padding:2px 0;">' + escHtml(j[0].split('-').reverse().join('/')) + ' · <strong>' + escHtml(j[1]) + '</strong> · <span>Morts : ' + j[2] + '</span></div>').join('') + '</div>' : '';
     const max = Math.max(1, ...d.lieux.map(l => l[1]));
     const situes = d.lieux.filter(l => fond.lieux[l[0]]);
     const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? '#ef2b2b' : '#ff9800') + '" fill-opacity=".85" stroke="var(--w)" stroke-width="2" data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
       + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="cursor:pointer;font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
-    cartes = '<div class="cs-cartes"><div>' + titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(grisVoisins('points', '#8b5cf6') + gris(hist.points, '#8b5cf6'), 'Violence mortelle des années antérieures')
-      + legende([pastille('#8b5cf6', 'Violence mortelle (UCDP)')]) + '</div><div>'
+    cartes = '<div class="cs-cartes"><div>' + titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(grisVoisins('points', '#8b5cf6') + gris(hist.points, '#8b5cf6') + marquesJihad(passe), 'Violence mortelle des années antérieures')
+      + legende([pastille('#8b5cf6', 'Violence mortelle (UCDP)'), pastille('#ef2b2b', 'Attaques jihadistes (UCDP)')]) + listeJihad(passe) + '</div><div>'
       + titre('Année en cours (' + an + ')') + dessin(grisVoisins('pointsAn', '#38bdf8') + gris(hist.pointsAn, '#38bdf8') + recents, 'Évènements de l’année en cours')
       + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point rouge ou orange pour voir la localité.</div>'
       + legende([pastille('#ef2b2b', 'Terrorisme'), pastille('#ff9800', 'Autres évènements'), pastille('#38bdf8', 'Violence mortelle de l’année (UCDP)')])

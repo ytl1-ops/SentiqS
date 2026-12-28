@@ -661,6 +661,8 @@
     "Attaques par localité (# jours)": "Attacks by locality (# days)",
     "Localité": "Locality",
     "Carte des évènements sûreté": "Security events map",
+    "Attaques jihadistes (UCDP)": "Jihadist attacks (UCDP)",
+    "Morts : #": "Deaths: #",
     "Majeur": "Major",
     "Important": "Important",
     "Notable": "Notable",

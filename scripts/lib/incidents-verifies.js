@@ -88,7 +88,7 @@ function evenementSurete(f, cy, paysDe) {
   if (f.niveau !== 'crit' && f.niveau !== 'high' && f.niveau !== 'mod') return false;
   if (f.cat === 'sport' || f.cat === 'culture') return false;
   const t = norm([f.titreFr, f.titre].filter(Boolean).join(' · '));
-  if (EXCLU_RE.test(t) || !compteDansNiveau({ titre: f.titre, titreFr: f.titreFr, cat: f.cat })) return false;
+  if (EXCLU_RE.test(t) || PAS_UN_ACTE_RE.test(t) || !compteDansNiveau({ titre: f.titre, titreFr: f.titreFr, cat: f.cat })) return false;
   if (estHorsSurete({ titre: titreFrDe(f), resume: f.resume, cat: f.cat }, cy)) return false;
   return !dAilleurs(titreFrDe(f), cy) && paysDe(f, cy) === cy;
 }
@@ -208,8 +208,18 @@ function signaler(faitsParPays, verifies, { maintenant = Date.now(), paysDe = mo
 
 // Actualité des 30 jours d'un pays : la matière de la note A de la grille.
 const ACTUALITE_JOURS = 30;
-// Acte terroriste ou d'un groupe armé, lu sur le titre.
-const TERRO_RE = /\b(terror\w*|jihad\w*|djihad\w*|jnim|gsim|eigs|iswap|boko haram|shabaab|shebab\w*|chabab|aqmi|etat islamique|daech|adf|hommes armes|assaillants?|insurg\w*|groupes? armes?|gunmen|militants?|m23|rsf|fsr|paramilitaires?)\b/;
+// Terrorisme : un acteur ou un mot terroriste nommé. « Hommes armés » seul ne
+// suffit que là où une insurrection jihadiste est établie (un braquage à
+// Abidjan n'est pas un attentat). « Lutte antiterroriste », partenariats et
+// démentis ne sont pas des actes (erreurs relevées en Côte d'Ivoire, 28/12/2026).
+const TERRO_NOMME_RE = /\b(terroris\w*|terrorists?|jihad\w*|djihad\w*|jnim|gsim|eigs|iswap|is-?wap|boko haram|shabaab|shebab\w*|chabab|aqmi|etat islamique|daech|adf)\b/;
+const HOMMES_ARMES_RE = /\b(hommes armes|assaillants?|insurg\w*|groupes? armes?|gunmen|militants?)\b/;
+const PAYS_JIHADISTES = ['BF', 'ML', 'NE', 'SO', 'MZ', 'TD'];
+const PAS_UN_ACTE_RE = /\b(anti-?terroris\w*|lutte (contre|anti)\w*( le)? ?terroris\w*|contre-terrorisme|financement du terrorisme|partenariat|cooperation|corridor|exposee?s?|aucune?|n'est (pas )?atteste\w*|dement\w*|infox|intox|prevention|sensibilisation|formation|exercice|sommet|conference|seminaire)\b/;
+function estTerroriste(t, cy) {
+  if (PAS_UN_ACTE_RE.test(t)) return false;
+  return TERRO_NOMME_RE.test(t) || (PAYS_JIHADISTES.includes(cy) && HOMMES_ARMES_RE.test(t));
+}
 const TERRO_JOURS = 14;
 const LIEUX_VAGUES = /^(centre|nord|sud|est|ouest|central|centrale|northern|southern|central region|western|eastern|delta|rivers|littoral|plateaux?|savanes?|maritime|littoral|red sea|blue nile|white nile|northern cape|western cape|eastern cape)$/;
 
@@ -274,13 +284,13 @@ function lieuxCites(texte, connus) {
 }
 // Type d'évènement, lu sur le titre (le premier qui correspond).
 const TYPES_EVENEMENT = [
-  ['Terrorisme', TERRO_RE],
   ['Enlèvements', /\b(enlev\w*|otages?|kidnapp\w*|rapts?)\b/],
   ['Manifestations et émeutes', /\b(manifest\w*|emeutes?|heurts|protest\w*|couvre-feu)\b/],
   ['Criminalité violente', /\b(braqu\w*|vol a main armee|cambriol\w*|coupeurs? de route|bandits?)\b/],
   ['Attaques et combats', /\b(attaqu\w*|assauts?|embuscade|raid|fusillade|explosion|bombe|frappes?|drones?|combats?|affrontements?)\b/],
 ];
-function typeEvenement(t) {
+function typeEvenement(t, cy) {
+  if (estTerroriste(t, cy)) return 'Terrorisme';
   const x = TYPES_EVENEMENT.find(([, re]) => re.test(t));
   return x ? x[0] : 'Autres violences';
 }
@@ -304,7 +314,7 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
     const liste = grouper(faits).map((g) => {
       const lu = g.find((f) => titreFrDe(f)) || g[0];
       const titreLu = titreFrDe(lu) || lu.titre;
-      const type = typeEvenement(norm(titreLu));
+      const type = typeEvenement(norm(titreLu), cy);
       const ms = g[g.length - 1].publieMs;
       let l = g.flatMap((f) => lieuxCites([f.titreFr, f.titre].join(' · '), connus));
       if (!l.length) l = g.flatMap((f) => lieuxCites(f.resume, connus));
@@ -317,7 +327,8 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
       if (recent) stats[type][0]++;
       stats[type][1]++;
       for (const nom of noms) {
-        const z = lieux.get(nom) || [nom, 0, 0];
+        const z = lieux.get(nom) || [nom, 0, 0, []];
+        z[3].push([ms, jjmmaaaa(ms), titreLu, lu.source, lu.url || null]);
         z[1]++; if (type === 'Terrorisme') z[2]++;
         lieux.set(nom, z);
       }
@@ -330,7 +341,8 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
       stats,
       // [évènements 30 j, 30 j précédents, articles collectés 30 j, précédents]
       tendance: [courants, precedents, volume(0, 30), volume(30, 60)],
-      lieux: [...lieux.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
+      lieux: [...lieux.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([nom, n, t, faits]) => [nom, n, t, faits.sort((a, b) => b[0] - a[0]).slice(0, 5).map((f) => f.slice(1))]),
       derniers: liste.sort((a, b) => b.ms - a.ms || a.titre.localeCompare(b.titre)).slice(0, DERNIERS_MAX).map(({ ms, ...e }) => e),
     };
   }
@@ -361,7 +373,7 @@ function mesurerActualite(faitsParPays, pays, { maintenant = Date.now(), paysDe 
     // Plafond par jour : un même événement mal replié ne gonfle pas la note.
     const score = Object.entries(jours).reduce((s, [j, p]) => s + Math.min(p, 4) * Math.pow(0.5, j / 15), 0);
     const terro = grappes.filter((g) => maintenant - g[g.length - 1].publieMs <= TERRO_JOURS * 86400000
-      && g.some((f) => TERRO_RE.test(norm(titreFrDe(f) || f.titre))));
+      && g.some((f) => estTerroriste(norm(titreFrDe(f) || f.titre), cy)));
     out[cy] = { score: Math.round(score * 10) / 10, evenements: grappes.length, confirmes,
       terroristes: terro.length, terroristesConfirmes: terro.filter(verifie).length };
   }

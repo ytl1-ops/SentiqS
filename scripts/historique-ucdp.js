@@ -11,6 +11,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const DEBUT = 2015;
+const JIHADISTES_RE = /\b(AQIM|JNIM|IS|Islamic State|Al-Shabaab|Jama'atu|Boko Haram|ISWAP|ADF|Ansar|Ansarul|MUJAO|al-Murabitun|Katiba|FLM)\b/;
 const BASE = 'https://ucdp.uu.se/downloads';
 const SORTIE = path.join(__dirname, '..', 'web', 'historique', 'ucdp.json');
 const PAYS = {
@@ -43,6 +44,12 @@ function lireCsv(texte, ligne) {
   if (champ || champs.length) finir();
 }
 
+// Un événement UCDP tel qu'on le cite : date, camps, morts, source d'origine.
+function detail(e, morts) {
+  const court = (t, n) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+  return [String(e.date_start || '').slice(0, 10), court([e.side_a, e.side_b].filter(Boolean).join(' / '), 70), morts, court(e.source_article || e.source_office, 90)];
+}
+
 function cumulateur(anneeEnCours = new Date().getUTCFullYear()) {
   const vus = new Set();
   const pays = {};
@@ -53,26 +60,41 @@ function cumulateur(anneeEnCours = new Date().getUTCFullYear()) {
     if (!cy || an < DEBUT || vus.has(e.id)) return;
     vus.add(e.id);
     const morts = Number(e.best) || 0;
-    const p = pays[cy] || (pays[cy] = { annees: {}, types: {}, regions: {}, points: {}, pointsAn: {}, mois: {}, dernier: '' });
+    const p = pays[cy] || (pays[cy] = { annees: {}, types: {}, regions: {}, points: {}, pointsAn: {}, mois: {}, jihad: [], dernier: '' });
     const plus = (o, k) => { const v = o[k] || (o[k] = [0, 0]); v[0]++; v[1] += morts; };
     plus(p.annees, an);
     plus(p.types, e.type_of_violence);
     if (e.adm_1) plus(p.regions, e.adm_1.replace(/ (state|region|province|district|governorate|wilayah)$/i, ''));
+    const d = String(e.date_start || '').slice(0, 10);
+    if (e.country_id) p.id = Number(e.country_id);
     const lat = Number(e.latitude), lon = Number(e.longitude);
     if (lat || lon) {
       const k = (Math.round(lon * 4) / 4) + ' ' + (Math.round(lat * 4) / 4);
-      plus(an === anneeEnCours ? p.pointsAn : p.points, k);
+      const o = an === anneeEnCours ? p.pointsAn : p.points;
+      plus(o, k);
+      (o[k][2] || (o[k][2] = [])).push(detail(e, morts));
     }
-    const d = String(e.date_start || '').slice(0, 10);
     if (d > p.dernier) p.dernier = d;
+    // Attaques de groupes jihadistes, nommées (acteur codé par l'UCDP).
+    if (JIHADISTES_RE.test(String(e.side_a || '') + ' / ' + String(e.side_b || ''))) {
+      const lieu = String(e.where_coordinates || e.adm_2 || e.adm_1 || '').replace(/ (town|city|village|district|department|sub-prefecture|state|region|province)$/i, '');
+      p.jihad.push([d, lieu, morts, lat, lon, detail(e, morts)]);
+    }
     if (d > jusqua) jusqua = d;
     // Détail mensuel des deux dernières années : la matière des tendances.
     if (an >= anneeEnCours - 2) plus(p.mois, d.slice(0, 7));
   };
-  const enPoints = (o) => Object.entries(o).sort((a, b) => b[1][0] - a[1][0]).slice(0, 150).map(([k, v]) => [...k.split(' ').map(Number), v[0], v[1]]);
+  const enPoints = (o) => Object.entries(o).sort((a, b) => b[1][0] - a[1][0]).slice(0, 120).map(([k, v]) => [...k.split(' ').map(Number), v[0], v[1], (v[2] || []).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 2)]);
+  // Les plus récentes et les plus meurtrières, sans doublon.
+  const choisir = (l) => {
+    const recentes = l.slice().sort((a, b) => b[0].localeCompare(a[0])).slice(0, 10);
+    const lourdes = l.slice().sort((a, b) => b[2] - a[2]).slice(0, 8);
+    return [...new Set([...recentes, ...lourdes])].sort((a, b) => b[0].localeCompare(a[0]));
+  };
   const bilan = () => Object.fromEntries(Object.entries(pays).sort().map(([cy, p]) => [cy, {
-    annees: p.annees, types: p.types, dernier: p.dernier, mois: p.mois,
+    id: p.id || null, annees: p.annees, types: p.types, dernier: p.dernier, mois: p.mois,
     regions: Object.entries(p.regions).sort((a, b) => b[1][1] - a[1][1]).slice(0, 8).map(([n, v]) => [n, v[0], v[1]]),
+    jihad: choisir(p.jihad),
     points: enPoints(p.points),
     pointsAn: enPoints(p.pointsAn),
   }]));
