@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T04:46:08.222Z",
+ "genere": "2026-12-28T04:53:25.732Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -1058,7 +1058,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.9,
+   "score": 52.8,
    "evenements": 167,
    "confirmes": 55,
    "terroristes": 8,
@@ -7249,8 +7249,8 @@
      101
     ],
     "Terrorisme": [
-     33,
-     36
+     34,
+     37
     ],
     "Manifestations et émeutes": [
      18,
@@ -7262,9 +7262,9 @@
     ]
    },
    "tendance": [
-    243,
+    244,
     14,
-    2472,
+    2475,
     73
    ],
    "lieux": [
@@ -8514,6 +8514,17 @@
      "url": "https://businessday.ng/health/article/review-how-nigeria-confronted-ebola-threat-unlocked-2-8bn-in-health-aid-attracted-pharma-investments/"
     },
     {
+     "date": "28/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Buratai veut restructurer la MNJTF pour une dissuasion collective contre les terroristes",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Realnews Magazine",
+     "url": "https://realnewsmagazine.net/buratai-wants-mnjtf-restructured-for-collective-deterrence-against-terrorists/"
+    },
+    {
      "date": "27/12/2026",
      "type": "Criminalité violente",
      "niveau": "crit",
@@ -8589,17 +8600,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/soldiers-arrest-more-suspects-linked-to-plateau-attack/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
-     "extrait": "",
-     "lieu": "Niger State",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -9468,7 +9468,7 @@
    "tendance": [
     39,
     2,
-    254,
+    255,
     11
    ],
    "lieux": [
@@ -10346,7 +10346,7 @@
    "tendance": [
     18,
     0,
-    237,
+    236,
     7
    ],
    "lieux": [
