@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T02:08:40.239Z",
+ "genere": "2026-12-28T13:05:03.735Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,7 +61,7 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 203
+   "evenements": 206
   }
  },
  "evenements": [
@@ -2297,6 +2297,39 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/TZ/2027"
+  },
+  {
+   "id": "ferie-SL-2027-04-27",
+   "date": "2027-04-27",
+   "cy": "SL",
+   "titre": "Independence Day",
+   "titreEn": "Independence Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SL/2027"
+  },
+  {
+   "id": "ferie-TG-2027-04-27",
+   "date": "2027-04-27",
+   "cy": "TG",
+   "titre": "Independence Day",
+   "titreEn": "Independence Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TG/2027"
+  },
+  {
+   "id": "ferie-ZA-2027-04-27",
+   "date": "2027-04-27",
+   "cy": "ZA",
+   "titre": "Freedom Day",
+   "titreEn": "Freedom Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ZA/2027"
   }
  ]
 }
