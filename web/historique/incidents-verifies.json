@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T06:41:40.206Z",
+ "genere": "2026-12-28T06:53:59.852Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -105,6 +105,17 @@
     "weight": 1,
     "src": "Actualité.cd · Radio Okapi (RD Congo) · AllAfrica (CD)",
     "url": "https://actualite.cd/2026/12/18/deux-ecoles-kisangani-suspendent-les-cours-apres-des-affrontements-entre-eleves-ayant"
+   }
+  ],
+  "CM": [
+   {
+    "cy": "CM",
+    "date": "27/12/2026",
+    "title": "Cameroun : huit soldats auraient été tués dans une attaque à Darak",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Malijet · Actu Cameroun",
+    "url": "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
    }
   ],
   "GN": [
@@ -627,14 +638,6 @@
     "url": "https://fr.allafrica.com/stories/202612260109.html"
    }
   ],
-  "CM": [
-   {
-    "date": "27/12/2026",
-    "title": "Cameroun : huit soldats auraient été tués dans une attaque à Darak",
-    "src": "Malijet",
-    "url": "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
-   }
-  ],
   "DZ": [
    {
     "date": "25/12/2026",
@@ -869,9 +872,9 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 1.9,
+   "score": 2.9,
    "evenements": 8,
-   "confirmes": 0,
+   "confirmes": 1,
    "terroristes": 1,
    "terroristesConfirmes": 0
   },
@@ -1058,7 +1061,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.5,
+   "score": 51.3,
    "evenements": 166,
    "confirmes": 55,
    "terroristes": 8,
@@ -1965,7 +1968,7 @@
    "tendance": [
     96,
     5,
-    1014,
+    1015,
     38
    ],
    "lieux": [
@@ -3042,7 +3045,7 @@
    "tendance": [
     13,
     1,
-    213,
+    215,
     19
    ],
    "lieux": [
@@ -7270,7 +7273,7 @@
    "tendance": [
     243,
     15,
-    2482,
+    2484,
     74
    ],
    "lieux": [
@@ -8470,6 +8473,19 @@
      ]
     ],
     [
+     "Taraba",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ]
+     ]
+    ],
+    [
      "Umuahia",
      1,
      1,
@@ -9474,7 +9490,7 @@
    "tendance": [
     39,
     2,
-    255,
+    256,
     11
    ],
    "lieux": [
@@ -10915,8 +10931,8 @@
    "tendance": [
     11,
     0,
-    196,
-    26
+    195,
+    27
    ],
    "lieux": [
     [
@@ -11339,7 +11355,7 @@
    "tendance": [
     9,
     1,
-    81,
+    82,
     6
    ],
    "lieux": [
