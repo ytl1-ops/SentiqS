@@ -102,7 +102,7 @@ function blocSeo(lang, t, faq) {
     // Core Web Vitals : la première photo du décor est le plus grand élément
     // affiché (LCP) ; sans cette annonce, le navigateur ne la découvre
     // qu'après toute la feuille de style de la page.
-    '<link rel="preload" as="image" href="assets/capitales/abidjan.jpg" fetchpriority="high">',
+    '<link rel="preload" as="image" href="assets/capitales/abidjan.webp" fetchpriority="high">',
     '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     '<link rel="canonical" href="' + t.adresse + '">',
     '<link rel="alternate" hreflang="fr" href="' + SITE + '/">',

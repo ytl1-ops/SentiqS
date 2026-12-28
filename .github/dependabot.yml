@@ -1,0 +1,30 @@
+# Mises à jour des dépendances, regroupées pour ne pas noyer le propriétaire
+# sous les demandes de fusion. Les correctifs de sécurité de Dependabot
+# arrivent en plus, dès qu'une faille est publiée. Rien n'est fusionné seul.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/", "/webapp"]
+    schedule:
+      interval: monthly
+    # Les versions majeures cassent souvent : à décider à la main. Les
+    # correctifs de sécurité ne sont pas concernés par cette exclusion.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      mineures:
+        update-types: ["minor", "patch"]
+      securite:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      actions:
+        patterns: ["*"]

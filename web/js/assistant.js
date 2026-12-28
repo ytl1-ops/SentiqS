@@ -1140,7 +1140,7 @@ function titreAilleurs(titre, cys, pays) {
   return autre || l.lieux.length > 0 || AILLEURS_RE.test(t) || /(^|[^A-Za-z])(US|U\.S\.|UK|EU)($|[^A-Za-z])/.test(String(titre));
 }
 
-const API = { titreAilleurs, FAQ_ASSISTANT: FAQ, interpreterQuestion, composerReponse, regrouperFaits, correspondTheme, indexPays, exemplesAssistant: exemples, THEMES_ASSISTANT: THEMES, REGIONS_ASSISTANT: REGIONS, LIB_ASSISTANT: LIB };
+const API = { LIEUX, titreAilleurs, FAQ_ASSISTANT: FAQ, interpreterQuestion, composerReponse, regrouperFaits, correspondTheme, indexPays, exemplesAssistant: exemples, THEMES_ASSISTANT: THEMES, REGIONS_ASSISTANT: REGIONS, LIB_ASSISTANT: LIB };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else global.SentiqAssistant = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

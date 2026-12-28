@@ -40,6 +40,7 @@ const TERMES_AMBIGUS_MASQUES = {
   // PAYS_DETECT : un article sur le Soudan du Sud aurait fait gagner des
   // points au Soudan, exactement comme en francais.
   sudan:   ['south sudan', 'sudão do sul', 'sudao do sul'],
+  sudão:   ['sudão do sul'],
   // « guinea ecuatorial » : ordre des mots espagnol. Sans ce masque, les
   // articles de Diario Rombe et d'Ahora EG (07/09/2026) etaient rattaches a
   // la Guinee (GN) — le seul pays hispanophone suivi perdait sa propre presse.
@@ -1490,6 +1491,98 @@ function socleContreditParAvis(eventsVerifies, temoinsLus, cleNiveau, maintenant
   return incidents.length ? { temoin, incidents } : null;
 }
 
+// ── Base du niveau : les avis officiels en vigueur (27/12/2026) ─────────────
+//
+// YORO : « pas normal que les derniers incidents datent de plus d'un mois ».
+// Le dossier saisi à la main s'arrêtait à juin et portait le niveau des 54
+// pays. Le retirer sans rien mettre à la place faisait passer 36 pays au vert.
+// La base devient la MÉDIANE des avis aux voyageurs en vigueur (FCDO, Canada,
+// États-Unis), relevés chaque jour ; les incidents de plus de
+// SOCLE_INCIDENT_MAX_J jours restent en contexte et ne comptent plus.
+// Prudence : moins de deux avis, ou un relevé de plus de
+// AVIS_RELEVE_MAX_J jours, et l'ancien calcul s'applique tel quel.
+const POINTS_AVIS = { aucun: 0, prudence: 2, prudence_partie: 3, aabe_partie: 4, aat_partie: 6, aabe_total: 8, aat_total: 10 };
+const SOCLE_INCIDENT_MAX_J = 90;
+const AVIS_RELEVE_MAX_J = 7;
+
+function socleAvisOfficiels(avis, lu, maintenant) {
+  const ms = Date.parse(lu || '');
+  if (!avis || !isFinite(ms) || (maintenant - ms) > AVIS_RELEVE_MAX_J * 86400000) return null;
+  const lus = [];
+  if (Array.isArray(avis.statuts)) lus.push({ source: 'FCDO', degre: degreAvisFcdo(avis.statuts) });
+  (Array.isArray(avis.temoins) ? avis.temoins : []).forEach((t) => {
+    if (t && POINTS_AVIS[t.degre] !== undefined) lus.push({ source: String(t.source || 'avis officiel'), degre: t.degre });
+  });
+  if (lus.length < 2) return null;
+  // Moyenne des avis : chacun pèse, un avis sévère n'est pas effacé par deux
+  // avis mesurés (la médiane le faisait pour l'Éthiopie et l'Ouganda).
+  const points = Math.round(10 * lus.reduce((s, t) => s + POINTS_AVIS[t.degre], 0) / lus.length) / 10;
+  return { points, sources: lus.map((t) => t.source), lus, releveMs: ms };
+}
+
+// Un incident saisi à la main reste compté s'il est daté et récent.
+function incidentEncoreCompte(e, maintenant) {
+  if (e && e.auto) return true;
+  const d = dateEvenementMs(e && e.date);
+  return d.ms !== null && d.precision !== 'annee' && (maintenant - d.ms) <= SOCLE_INCIDENT_MAX_J * 86400000;
+}
+
+// ── Grille de niveau : actualité × évaluation internationale (27/12/2026) ──
+//
+// YORO : « le niveau rouge doit être atteint après croisement des données des
+// actus et pondéré des données internationales ». Deux notes de 0 à 4 :
+//  A, l'actualité des 30 jours (scripts/lib/incidents-verifies.js) : incidents
+//     violents, poids selon le recoupement et les morts, plafonnés par jour,
+//     divisés par deux tous les 15 jours ;
+//  I, la moyenne des avis aux voyageurs en vigueur.
+// Le rouge exige I ≥ 3 ET A ≥ 3 : aucune des deux sources ne le donne seule.
+// Les incidents anciens et les facteurs saisis n'entrent pas dans la grille.
+const GRILLE_NIVEAUX = [
+  // A : 0      1         2         3         4
+  ['vert',   'vert',   'jaune',  'jaune',  'orange'], // I = 0
+  // « Vert » réservé aux pays sans appel officiel à la prudence : un avis de
+  // prudence (Liberia, Sierra Leone) interdit de les dire stables (28/12/2026).
+  ['jaune',  'jaune',  'jaune',  'orange', 'orange'],
+  ['jaune',  'jaune',  'orange', 'orange', 'marron'],
+  ['orange', 'orange', 'marron', 'rouge',  'rouge'],
+  ['orange', 'marron', 'marron', 'rouge',  'rouge'],  // I = 4
+];
+const ACTUALITE_MAX_J = 3;
+const BANDES_NIVEAU = { vert: [0, 2], jaune: [2, 5], orange: [5, 8], marron: [8, 14], rouge: [14, 20] };
+
+// Les paliers 3 et 4 exigent des événements recoupés, pas seulement du volume.
+function noteActualite(a) {
+  const s = Number(a && a.score) || 0;
+  const c = Number(a && a.confirmes) || 0;
+  return s >= 15 && c >= 5 ? 4 : s >= 7 && c >= 2 ? 3 : s >= 2.5 ? 2 : s >= 0.6 ? 1 : 0;
+}
+function noteInternationale(points) {
+  return points >= 7.5 ? 4 : points >= 5 ? 3 : points >= 3 ? 2 : points >= 1 ? 1 : 0;
+}
+
+// null sans les deux mesures à jour : l'appelant garde alors son calcul.
+function grilleNiveau(actu, calculeLe, socleAvis, maintenant) {
+  const ms = Date.parse(calculeLe || '');
+  if (!actu || !socleAvis || !isFinite(ms) || (maintenant - ms) > ACTUALITE_MAX_J * 86400000) return null;
+  const a = noteActualite(actu);
+  const i = noteInternationale(socleAvis.points);
+  // Activité terroriste soutenue (YORO : « la recrudescence d'actes
+  // terroristes relève du rouge »), toujours croisée avec l'international :
+  // 3 actes en 14 jours (2 si les avis déconseillent tout le pays), dont au
+  // moins un recoupé.
+  const t = Number(actu.terroristes) || 0;
+  const terrorisme = (Number(actu.terroristesConfirmes) || 0) >= 1 && ((i >= 2 && t >= 3) || (i >= 4 && t >= 2));
+  const key = terrorisme ? 'rouge' : GRILLE_NIVEAUX[i][a];
+  const [bas, haut] = BANDES_NIVEAU[key];
+  const total = Math.round(10 * (bas + (haut - bas) * (a + i) / 9)) / 10;
+  const cle = (a === 0 && i >= 3) ? 'faible' : (Number(actu.confirmes) >= 2 ? 'elevee' : 'moyenne');
+  const n = (x, mot) => x + ' ' + mot + (x > 1 ? 's' : '');
+  return { a, i, key, total, confiance: cle, terrorisme,
+    motifTerrorisme: terrorisme ? 'Activité terroriste soutenue : ' + n(t, 'acte') + ' en 14 jours' : null,
+    motifActualite: 'Actualité des 30 jours : ' + a + '/4 (' + n(Number(actu.evenements) || 0, 'incident') + ', ' + n(Number(actu.confirmes) || 0, 'recoupé') + ')',
+    motifInternational: 'Évaluation internationale : ' + i + '/4 (' + socleAvis.sources.join(', ') + ')' };
+}
+
 function indiceConfiance(o) {
   o = o || {};
   const now = (o.maintenant === undefined) ? Date.now() : o.maintenant;
@@ -1938,8 +2031,8 @@ function impactSurete(article) {
 // Sont écartés les homonymes africains ou mots courants : Nice, Tours, Bali
 // (Cameroun), Victoria, Santiago (Cap-Vert), Tripoli, Grenade, Orange.
 const PAYS_MONDE = [
-  'FR|France|France|france,paris,marseille,lyon,toulouse,bordeaux,lille,strasbourg,nantes,mayotte,martinique,guadeloupe,nouvelle-caledonie|francais,macron,psg',
-  'BE|Belgique|Belgium|belgique,belgium,bruxelles,brussels,anvers,charleroi,bruxelas|belge,belgian',
+  'FR|France|France|france,paris,marseille,lyon,toulouse,bordeaux,lille,strasbourg,nantes,mayotte,martinique,guadeloupe,nouvelle-caledonie,franca|francais,macron,psg',
+  'BE|Belgique|Belgium|belgique,belgium,bruxelles,brussels,anvers,charleroi,bruxelas,belgica|belge,belgian',
   'CH|Suisse|Switzerland|suisse,switzerland,geneve,geneva,zurich,lausanne,davos,suiza,suica|helvetique,swiss',
   'DE|Allemagne|Germany|allemagne,germany,alemanha,berlin,munich,francfort,hambourg,alemania,berlim|allemand,german,alemao,aleman,merz,bayern',
   'GB|Royaume-Uni|United Kingdom|royaume-uni,united kingdom,angleterre,england,ecosse,scotland,pays de galles,londres,london,manchester,birmingham,liverpool,wales,reino unido,inglaterra,gra-bretanha,gran bretana,escocia|britannique,british,ecossais,anglais,english,welsh,scottish,starmer,epl,premier league,arsenal,chelsea,man united,man city,tottenham,everton,fulham,brighton,aston villa,sunderland,bournemouth,leeds,west ham,king charles,roi charles',
@@ -1952,15 +2045,15 @@ const PAYS_MONDE = [
   'SE|Suède|Sweden|suede,sweden,stockholm,suecia|suedois,swedish',
   'NO|Norvège|Norway|norvege,norway,oslo,noruega|norvegien,norwegian',
   'DK|Danemark|Denmark|danemark,denmark,copenhague,groenland,greenland,dinamarca|danois,danish',
-  'FI|Finlande|Finland|finlande,finland,helsinki|finlandais,finnish',
+  'FI|Finlande|Finland|finlande,finland,helsinki,finlandia|finlandais,finnish',
   'IS|Islande|Iceland|islande,iceland|islandais,icelandic',
-  'PL|Pologne|Poland|pologne,poland,varsovie,warsaw|polonais,polish',
+  'PL|Pologne|Poland|pologne,poland,varsovie,warsaw,polonia|polonais,polish',
   'CZ|Tchéquie|Czechia|tchequie,czechia,prague|tcheque,czech',
   'SK|Slovaquie|Slovakia|slovaquie,slovakia|slovaque',
   'HU|Hongrie|Hungary|hongrie,hungary,budapest,hungria|hongrois,hungarian',
   'RO|Roumanie|Romania|roumanie,romania,bucarest,romenia,rumania|roumain,romanian',
   'BG|Bulgarie|Bulgaria|bulgarie,bulgaria|bulgare,bulgarian',
-  'GR|Grèce|Greece|grece,greece,athenes,athens|grec,greek,grego',
+  'GR|Grèce|Greece|grece,greece,athenes,athens,grecia|grec,greek,grego',
   'HR|Croatie|Croatia|croatie,croatia,croacia|croate',
   'RS|Serbie|Serbia|serbie,serbia,belgrade,servia|serbe,serbian',
   'BA|Bosnie|Bosnia|bosnie,bosnia,sarajevo|bosniaque',
@@ -1968,7 +2061,7 @@ const PAYS_MONDE = [
   'UA|Ukraine|Ukraine|ukraine,kiev,kyiv,kharkiv,odessa,donetsk,zaporijjia,crimee,ucrania|ukrainien,ukrainian,zelensky',
   'RU|Russie|Russia|russie,russia,russian federation,moscou,moscow,saint-petersbourg,sotchi,siberie,kremlin,rusia,moscovo,moscu|russe,russian,russo,ruso,poutine,putin',
   'BY|Biélorussie|Belarus|bielorussie,belarus,minsk|bielorusse,belarusian',
-  'CY|Chypre|Cyprus|chypre,cyprus|chypriote',
+  'CY|Chypre|Cyprus|chypre,cyprus,chipre|chypriote',
   'MT|Malte|Malta|malte,malta|maltais',
   'VA|Vatican|Vatican|vatican,saint-siege|',
   'US|États-Unis|United States|etats-unis,united states,usa,washington,new york,los angeles,chicago,miami,houston,atlanta,californie,california,texas,milwaukee,maison blanche,white house,pentagone,pentagon,estados unidos,casa blanca,casa branca,nova iorque|americain,american,norte-americano,norte americano,estadounidense,trump,biden,sixers,lakers',
@@ -1980,10 +2073,10 @@ const PAYS_MONDE = [
   'CO|Colombie|Colombia|colombie,colombia,bogota,medellin|colombien,colombian',
   'PE|Pérou|Peru|perou,peru|peruvien,peruvian',
   'VE|Venezuela|Venezuela|venezuela,caracas|venezuelien,venezuelan',
-  'EC|Équateur|Ecuador|ecuador,quito,guayaquil|equatorien,ecuadorian',
+  'EC|Équateur|Ecuador|ecuador,quito,guayaquil,equador|equatorien,ecuadorian',
   'BO|Bolivie|Bolivia|bolivie,bolivia|bolivien',
-  'PY|Paraguay|Paraguay|paraguay|',
-  'UY|Uruguay|Uruguay|uruguay,montevideo|uruguayen',
+  'PY|Paraguay|Paraguay|paraguay,paraguai|',
+  'UY|Uruguay|Uruguay|uruguay,montevideo,uruguai|uruguayen',
   'CU|Cuba|Cuba|cuba,la havane,guantanamo|cubain,cuban',
   'HT|Haïti|Haiti|haiti,port-au-prince|haitien,haitian',
   'DO|République dominicaine|Dominican Republic|republique dominicaine,dominican republic,republica dominicana|',
@@ -2008,10 +2101,10 @@ const PAYS_MONDE = [
   'IR|Iran|Iran|iran,teheran,tehran,detroit d ormuz,strait of hormuz,irao|iranien,iranian,khamenei',
   'IQ|Irak|Iraq|irak,iraq,bagdad,baghdad,mossoul,erbil,kurdistan,iraque|irakien,iraqi',
   'SY|Syrie|Syria|syrie,syria,damas,damascus,alep,aleppo,idlib,siria|syrien,syrian,golan',
-  'LB|Liban|Lebanon|liban,lebanon,beyrouth,beirut|libanais,lebanese,hezbollah',
+  'LB|Liban|Lebanon|liban,lebanon,beyrouth,beirut,libano|libanais,lebanese,hezbollah',
   'IL|Israël|Israel|israel,tel-aviv,tel aviv,jerusalem|israelien,israeli,netanyahu,sioniste',
   'PS|Palestine|Palestine|palestine,gaza,cisjordanie,west bank,ramallah,rafah,khan younes|palestinien,palestinian,hamas',
-  'JO|Jordanie|Jordan|jordanie,amman|jordanien,jordanian',
+  'JO|Jordanie|Jordan|jordanie,amman,jordania|jordanien,jordanian',
   'SA|Arabie saoudite|Saudi Arabia|arabie saoudite,saudi arabia,riyad,riyadh,djeddah,jeddah,la mecque,mecca,arabia saudita|saoudien,saudi',
   'YE|Yémen|Yemen|yemen,sanaa,aden,iemen|yemenite,yemeni,houthi',
   'OM|Oman|Oman|oman,mascate|omanais',
@@ -2024,11 +2117,11 @@ const PAYS_MONDE = [
   'MY|Malaisie|Malaysia|malaisie,malaysia,kuala lumpur,malasia|malaisien,malaysian',
   'SG|Singapour|Singapore|singapour,singapore|singapourien',
   'TH|Thaïlande|Thailand|thailande,thailand,bangkok,phuket,tailandia|thailandais,thai',
-  'VN|Vietnam|Vietnam|vietnam,viet nam,hanoi,ho chi minh|vietnamien,vietnamese',
+  'VN|Vietnam|Vietnam|vietnam,viet nam,hanoi,ho chi minh,vietname|vietnamien,vietnamese',
   'KH|Cambodge|Cambodia|cambodge,cambodia,phnom penh|cambodgien,cambodian',
   'LA|Laos|Laos|laos|laotien',
-  'MM|Birmanie|Myanmar|birmanie,myanmar,rangoun,yangon|birman',
-  'PH|Philippines|Philippines|philippines,manille,manila,mindanao|philippin,filipino',
+  'MM|Birmanie|Myanmar|birmanie,myanmar,rangoun,yangon,birmania|birman',
+  'PH|Philippines|Philippines|philippines,manille,manila,mindanao,filipinas|philippin,filipino',
   'MN|Mongolie|Mongolia|mongolie,mongolia|mongol',
   'KZ|Kazakhstan|Kazakhstan|kazakhstan,astana,cazaquistao|kazakh',
   'UZ|Ouzbékistan|Uzbekistan|ouzbekistan,uzbekistan,tachkent|ouzbek',
@@ -2472,6 +2565,8 @@ const API = {
   CONFIANCE_SOCLE_RECENT_J, CONFIANCE_SOCLE_ANCIEN_J, CONFIANCE_LIBELLES, indiceConfiance,
   DEGRES_AVIS_FCDO, AVIS_COMPATIBLE, AVIS_LIBELLES, degreAvisFcdo, lectureAvisOfficiel, lectureTemoinsOfficiels,
   SOCLE_CONTREDIT_AGE_J, avisPlusCalme, socleContreditParAvis,
+  GRILLE_NIVEAUX, grilleNiveau, noteActualite, noteInternationale,
+  POINTS_AVIS, SOCLE_INCIDENT_MAX_J, socleAvisOfficiels, incidentEncoreCompte,
   angleMort, estRequeteGoogleNews, peutAlerter, CATEGORIES_SOURCE, categorieSource, confirmeAutomatiquement, typeSourcePays, couvertureMediatique,
   COTATION_LIBELLES, cotationArticle, estRecoupe, sourcesAlertantesDuFait, recoupeParSourcesAlerte,
   GRILLE_SOURCE, GRILLE_INFO, INFO_PAR_DECISION, VALIDATION_NOTE_MAX, cleValidation, validationValide,

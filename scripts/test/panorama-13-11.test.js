@@ -69,7 +69,7 @@ test('un niveau est écrit en toutes lettres à côté de sa couleur', () => {
 test('chaque graphique dit sa source, et le thème suit le pays choisi', () => {
   const h = contexte(serie, 'CI').panoramaDashboard(scores, arts, (k) => '#000');
   assert.strictEqual((h.match(/class="pano-src"/g) || []).length, 4);
-  assert.match(h, /Sécurité<span class="niv">0 critiques ou élevées<\/span><\/span><span class="piste"><span class="barre" style="width:100%"><\/span><\/span><span class="val">1</);
+  assert.match(h, /Sécurité<span class="niv">0 majeures à notables<\/span><\/span><span class="piste"><span class="barre" style="width:100%"><\/span><\/span><span class="val">1</);
 });
 
 test('pas de trajectoire avant deux relevés', () => {

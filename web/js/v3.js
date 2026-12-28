@@ -208,6 +208,8 @@
   function choisirMesPays(cases) {
     const v = [...cases].filter((c) => c.checked).map((c) => c.value).slice(0, MAX_PAYS);
     try { localStorage.setItem(CLE_PAYS, JSON.stringify(v)); } catch (_) { /* choix non mémorisé */ }
+    // Le choix suit le compte, pas seulement ce navigateur.
+    if (typeof _persoModifie === 'function') _persoModifie(CLE_PAYS);
     remplirMatinee();
   }
   // ── Le bloc suit l'heure de l'appareil (25/12/2026, demande de YORO).

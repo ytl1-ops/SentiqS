@@ -158,6 +158,7 @@
   // ── Envoi ──
   function ouvrirCanal(canal, msg, sujet) {
     const en = LANG === 'en';
+    if (canal === 'telecharger' || canal.indexOf('_groupe') > 0) { envoyerTextePartage(canal, msg, sujet, nomFichierPartage('equipe', 'txt')); return; }
     const copier = () => navigator.clipboard.writeText(msg).then(() => _toastRapide(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers', 'ti-check')).catch(() => {});
     if (canal === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     else if (canal === 'telegram') window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(msg), '_blank', 'noopener');
@@ -170,45 +171,49 @@
   function contenu(donnees, format, identite, sources) {
     let c;
     _partageIdentiteChoisie = identite || null;
-    try { c = Object.assign({ marque: nomMarqueActuelle(), expediteur: identiteEnvoiActuelle() }, donnees); } finally { _partageIdentiteChoisie = null; }
-    if (format !== 'liens' && !sources) {
+    const exp = typeof _partageExpediteur === 'string' ? _partageExpediteur : '';
+    try { c = Object.assign({ marque: nomMarqueActuelle(), expediteur: exp || identiteEnvoiActuelle() }, donnees); } finally { _partageIdentiteChoisie = null; }
+    const sig = exp ? identiteEnvoiActuelle() : '';
+    if (sig && sig !== exp) c.choix = (c.choix || []).concat((c.lang === 'en' ? 'Signed: ' : 'Signé : ') + sig);
+    if ((format !== 'liens' && !sources) || (typeof sourcesMasquees === 'function' && sourcesMasquees())) {
       c.sansSources = true;
       c.faits = c.faits.map((f) => Object.assign({}, f, { media: '', url: '' }));
     }
     return c;
   }
   async function envoyer(donnees, format, canal, identite) {
-    if (_verifierLimitePartage(canal)) return;
+    if (canal !== 'telecharger' && _verifierLimitePartage(canal.replace('_groupe', ''))) return;
     const c = contenu(donnees, format, identite, sourcesVisibles());
     const sujet = c.marque + ' — ' + MOTS[c.lang].titre + ' — ' + c.date;
     const compter = () => enregistrerPartage({ id: 'equipe' }, canal, format);
     // Aucun « await » avant l'ouverture : le téléphone refuse sinon la messagerie.
     if (format === 'texte' || format === 'liens') { compter(); ouvrirCanal(canal, texte(c, format === 'liens'), sujet); return; }
+    if (format === 'pptx') return envoyerFiche(canal, format, MOTS[c.lang].titre, texte(c, true), 'equipe');
     if (await _verifierLimiteTelechargement(format)) return;
     let blob;
     try { blob = await FICHIERS[format][0](c); } catch (e) { console.error('[envoi équipe]', e); _toastRapide(c.lang === 'en' ? 'The file could not be created. Check your connection.' : 'Le fichier n’a pas pu être créé. Vérifiez la connexion.', 'ti-alert-triangle'); return; }
     compter();
-    const nom = 'SentiqS_point_' + new Date().toISOString().slice(0, 10) + '.' + FICHIERS[format][1];
+    const nom = 'SentiqS_Point-equipe_Afrique_' + new Date().toISOString().slice(0, 10) + '.' + FICHIERS[format][1];
     const message = sujet + (c.expediteur ? '\n— ' + c.expediteur : '');
     if (canal === 'copier' && format === 'image') {
       try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); _toastRapide(c.lang === 'en' ? 'Image copied to clipboard' : 'Image copiée dans le presse-papiers', 'ti-check'); return; } catch (_) { /* enregistrée ci-dessous */ }
     }
     // La feuille de partage du téléphone est la seule à joindre le fichier.
     const fichier = new File([blob], nom, { type: blob.type });
-    if (canal !== 'copier' && navigator.canShare && navigator.canShare({ files: [fichier] })) {
+    if (canal !== 'copier' && canal !== 'telecharger' && navigator.canShare && navigator.canShare({ files: [fichier] })) {
       try { await navigator.share({ title: sujet, text: message, files: [fichier] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
     // Sinon : fichier enregistré, message prêt, à joindre à la main.
     _suppressAfficherPartage = true;
     try { dlFile(blob, nom); } finally { _suppressAfficherPartage = false; }
     _toastRapide(MOTS[c.lang].joindre, 'ti-download');
-    if (canal !== 'natif' && canal !== 'copier') ouvrirCanal(canal, message + '\n' + MOTS[c.lang].joindre, sujet);
+    if (canal !== 'natif' && canal !== 'copier' && canal !== 'telecharger') ouvrirCanal(canal, message + '\n' + MOTS[c.lang].joindre, sujet);
   }
 
   // La bibliothèque d'un format est chargée dès qu'on le choisit : au moment
   // d'envoyer, le fichier est prêt assez vite pour la feuille de partage.
   function preparer(format) {
-    const nom = { pdf: 'pdf', word: 'docx', excel: 'xlsx' }[format];
+    const nom = { pdf: 'pdf', word: 'docx', excel: 'xlsx', pptx: 'pptx' }[format];
     if (nom) chargerBibliotheque(nom).catch(() => {});
   }
 
@@ -222,23 +227,14 @@
     const en = LANG === 'en';
     const menu = document.createElement('div');
     menu.id = 'shareMenuGlobal'; menu.className = 'share-menu'; menu.dataset.actid = 'equipe'; menu.dataset.format = 'texte';
-    let qui = '<div class="share-id-lbl">' + (en ? 'Sent by' : 'Expéditeur') + '</div>';
-    if (offrePro()) {
-      const { identite1, identite2, identite3, active } = identitesMarquePerso(getMarquePerso());
-      const dispo = [[1, identite1 || nomMarqueActuelle()], [2, identite2], [3, identite3]].filter(([, v]) => v);
-      menu.dataset.identite = active;
-      qui += '<div class="share-fmt-row" style="flex-wrap:wrap">' + dispo.map(([i, v]) => '<button type="button" class="share-fmt share-id-btn' + (i === active ? ' on' : '') + '" onclick="_choisirIdentitePartage(this,' + i + ')" title="' + _apEsc(v) + '">' + _apEsc(_nomIdentiteBouton(v, dispo.length)) + '</button>').join('') + boutonAutreNom() + '</div>';
-    } else qui += '<div class="share-id-lbl">SentiqS</div>';
     // Pays et thématiques : « Tous » tant que rien n'est coché.
     const puces = (groupe, titre, liste) => '<div class="share-id-lbl">' + titre + '</div><div class="share-fmt-row" data-groupe="' + groupe + '">'
       + [['', en ? 'All' : 'Tous']].concat(liste).map(([v, nom]) => '<button type="button" class="share-fmt' + (v ? '' : ' on') + '" style="min-height:32px;flex:0 1 auto;padding:4px 9px" data-v="' + _apEsc(v) + '" aria-pressed="' + !v + '" onclick="SentiqEnvoi.cocher(this)">' + _apEsc(nom) + '</button>').join('') + '</div>';
     menu.style.maxWidth = 'min(340px,94vw)';
-    menu.innerHTML = puces('pays', en ? 'Countries' : 'Pays', (donnees.niveaux || []).map((n) => [n.cy, n.pays]))
+    menu.innerHTML = (typeof titreMenuPartage === 'function' ? titreMenuPartage(en ? 'Team update' : 'Point d’équipe') : '') + puces('pays', en ? 'Countries' : 'Pays', (donnees.niveaux || []).map((n) => [n.cy, n.pays]))
       + puces('themes', en ? 'Topics' : 'Thématiques', THEMES.map((t) => [t[0], t[en ? 2 : 1]]))
-      + '<div class="share-id-lbl">' + (en ? 'Send as' : 'Envoyer en') + '</div><div class="share-fmt-row" style="flex-wrap:wrap">'
-      + FORMATS.map(([f, nom], i) => '<button type="button" class="share-fmt' + (i ? '' : ' on') + '" onclick="_choisirFormatPartage(this,\'' + f + '\');SentiqEnvoi.preparer(\'' + f + '\')">' + (en ? nom.replace('liens', 'links') : nom) + '</button>').join('') + '</div>'
-      + qui
-      + CANAUX.map(([canal, icone, nom]) => '<button type="button" class="share-mi" style="border:0;background:none;width:100%;color:inherit;font:inherit;min-height:40px" onclick="SentiqEnvoi.choisir(\'' + canal + '\')"><i class="ti ' + icone + '" aria-hidden="true"></i>' + (en ? { copier: 'Copy', natif: 'Other apps…' }[canal] || nom : nom) + '</button>').join('');
+      + (typeof champsPartage === 'function' ? champsPartage(menu, FORMATS.map((f) => f[0]).concat('pptx'), { apresFormat: 'SentiqEnvoi.preparer' }) : '')
+      + (typeof canauxPartage === 'function' ? canauxPartage((c) => 'SentiqEnvoi.choisir(\'' + c + '\')') : CANAUX.map(([canal, icone, nom]) => '<button type="button" class="share-mi" style="border:0;background:none;width:100%;color:inherit;font:inherit;min-height:40px" onclick="SentiqEnvoi.choisir(\'' + canal + '\')"><i class="ti ' + icone + '" aria-hidden="true"></i>' + (en ? { copier: 'Copy', natif: 'Other apps…' }[canal] || nom : nom) + '</button>').join(''));
     menu.addEventListener('click', (ev) => ev.stopPropagation());
     document.body.appendChild(menu);
     placerMenuPartage(menu, btn);
@@ -258,7 +254,7 @@
     const format = shareFormatCourant(), identite = shareIdentiteCourante();
     const choix = { pays: coches('pays'), themes: coches('themes') };
     closeShareMenu();
-    envoyer(filtrer(courant, choix), format, canal, identite);
+    return envoyer(filtrer(courant, choix), format, canal, identite);
   }
 
   const api = { THEMES, filtrer, texte, lignesTableau, paragraphes, contenu, ouvrir, cocher, choisir, preparer };

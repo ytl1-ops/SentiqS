@@ -15,8 +15,8 @@ const assert = require('node:assert');
 const vm = require('node:vm');
 const { tranche, bac, exposer } = require('./_bac');
 
-test('le theme sombre est le defaut, seul un choix explicite du clair le garde', () => {
-  const script = tranche("document.documentElement.setAttribute('data-theme', 'dark');", '</script>');
+test('le theme clair est le defaut (28/12/2026), seul un choix explicite du sombre le garde', () => {
+  const script = tranche("document.documentElement.setAttribute('data-theme', 'light');", '</script>');
   const lancer = (stocke) => {
     const attrs = {};
     const ctx = {
@@ -26,10 +26,10 @@ test('le theme sombre est le defaut, seul un choix explicite du clair le garde',
     vm.runInNewContext(script, ctx);
     return attrs['data-theme'];
   };
-  assert.strictEqual(lancer({}), 'dark');
+  assert.strictEqual(lancer({}), 'light');
   // L'ancienne cle, reecrite a chaque chargement, ne dit rien d'un choix.
-  assert.strictEqual(lancer({ sentinel_theme: 'light' }), 'dark');
-  assert.strictEqual(lancer({ sentinel_theme_choix: 'light' }), 'light');
+  assert.strictEqual(lancer({ sentinel_theme: 'dark' }), 'light');
+  assert.strictEqual(lancer({ sentinel_theme_choix: 'dark' }), 'dark');
 });
 
 test('la synchronisation au chargement n enregistre aucun choix', () => {

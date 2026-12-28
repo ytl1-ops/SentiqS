@@ -157,7 +157,8 @@ test('Excel et CSV partagent les mêmes colonnes et les mêmes lignes', () => {
 
 test('le menu de partage de l\'Agenda propose Message, Excel, Google Agenda / Outlook et CSV', () => {
   const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
-  for (const f of ["['xlsx', 'Excel'", "'Google Agenda / Outlook'", "['csv', 'CSV'", "['texte', 'Message'"]) assert.ok(html.includes(f), f);
+  // Depuis le 27/12/2026, la liste passe par la fenêtre de partage unique.
+  for (const f of ["const formatsAgenda = ['texte', 'xlsx', 'ics', 'csv']", "xlsx: 'Excel'", "'Google Agenda / Outlook'", "csv: 'CSV'"]) assert.ok(html.includes(f), f);
   assert.ok(/chargerBibliotheque\('xlsx'\)[\s\S]{0,400}P\.lignesTableau\(liste, o\)/.test(html), 'le classeur Excel part des mêmes lignes que le CSV');
 });
 

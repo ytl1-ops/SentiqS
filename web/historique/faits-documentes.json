@@ -1,0 +1,32 @@
+{
+ "note": "Attaques passées documentées à la main (sources publiques citées), pour ce que l'UCDP ne retient pas. Position : chef-lieu du département quand le village n'est pas géolocalisé.",
+ "CI": [
+  {
+   "date": "2021-06-07",
+   "lieu": "Tougbo (dép. de Téhini)",
+   "lat": 9.605,
+   "lon": -3.658,
+   "titre": "Attaque jihadiste à Tougbo",
+   "source": "Global Initiative",
+   "url": "https://riskbulletins.globalinitiative.net/wea-obs-001/01-northern-cote-d-ivoire-jihadist-threats-criminal-networks.html"
+  },
+  {
+   "date": "2021-03-29",
+   "lieu": "Kafolo (dép. de Kong) et Kolobougou (dép. de Téhini)",
+   "lat": 9.14943,
+   "lon": -4.60982,
+   "titre": "Deux positions de l'armée attaquées ; 2 soldats et 3 assaillants tués à Kafolo",
+   "source": "Connectionivoirienne",
+   "url": "https://connectionivoirienne.net/2021/03/29/kafolo-cote-divoire-une-heure-de-combat-intense-contre-les-assaillants-venus-du-burkina-faso-etat-major/"
+  },
+  {
+   "date": "2020-06-11",
+   "lieu": "Kafolo (dép. de Kong)",
+   "lat": 9.14943,
+   "lon": -4.60982,
+   "titre": "Attaque d'un poste frontière, environ 14 soldats tués (bilans variables)",
+   "source": "Wikipedia (sources citées)",
+   "url": "https://en.wikipedia.org/wiki/Kafolo_attack"
+  }
+ ]
+}

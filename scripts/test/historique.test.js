@@ -225,7 +225,7 @@ test('la page ne lit la serie qu a une adresse relative a web/', () => {
   // Si quelqu un deplace l archive sous data/, Pages ne la sert plus et la
   // trajectoire disparait sans bruit : le fetch echouerait en silence.
   const { HTML } = require('./_bac.js');
-  assert.match(HTML, /fetch\('historique\/serie\.json'/,
+  assert.match(HTML, /lireDonnees\('historique\/serie\.json'/,
     "l'archive doit rester servie a cote de la page");
 });
 

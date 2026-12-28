@@ -14,9 +14,9 @@
 // rend la note et ses trois sorties (page imprimable, Word, PowerPoint) et
 // le message texte. Testé en Node (scripts/test/note-risques.test.js).
 (function (racine, fabrique) {
-  if (typeof module === 'object' && module.exports) module.exports = fabrique(require('./reperes-surete.js'));
-  else racine.SentiqNoteRisques = fabrique(racine.SentiqReperes);
-})(typeof self !== 'undefined' ? self : this, function (Reperes) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrique(require('./reperes-surete.js'), require('./chiffres-cles.js'));
+  else racine.SentiqNoteRisques = fabrique(racine.SentiqReperes, racine.SentiqChiffres);
+})(typeof self !== 'undefined' ? self : this, function (Reperes, Chiffres) {
   'use strict';
 
   const JOUR = 86400000;
@@ -386,7 +386,18 @@
     if (!sansSource) tries.forEach((f) => { if (f.source) parSource[f.source] = (parSource[f.source] || 0) + 1; });
     const sources = Object.keys(parSource).sort((a, b) => parSource[b] - parSource[a]).map((s) => s + ' (' + parSource[s] + ')');
 
+    // Chiffres, mots clés et analyse appuyée sur les faits (chiffres-cles.js).
+    const appui = Chiffres && tries.length ? Chiffres.analyser(tries.map((f) => ({ titre: libelleFait(f), resume: f.resume, ts: f.ts, pays: f.pays, ville: f.ville, niveau: f.niveau,
+      sources: f.nSources || 1, media: f.source, marque: f.cotation === 'infirme' ? 'dementi' : '' })), { sources: !sansSource, perimetre: (opts.pays || []).length === 1 ? 'pays' : '' }) : null;
+
+    // Un fait n'est écrit qu'une fois : la preuve renvoie à sa section.
+    if (appui) appui.points.forEach((pt) => pt.preuves.forEach((x) => {
+      if (marquants.some((m) => m.titre === x.titre)) x.titre = 'Détail dans « Faits marquants »';
+      else if (etat.some((e) => e.fait === x.titre)) x.titre = 'Détail dans « Autres faits relevés »';
+    }));
+
     return {
+      appui,
       titre, sujet, perimetre: perim,
       // Identité d'envoi : vide par défaut (YORO, 18/12 : « sans afficher mon
       // nom ») ; la note est alors signée du seul nom de l'outil.
@@ -432,6 +443,8 @@
   function plan(n) {
     const s = [{ cle: 'resume', titre: 'L\'essentiel' }];
     if (n.risques.length) s.push({ cle: 'risques', titre: 'Risques classés' });
+    if (n.appui) s.push({ cle: 'chiffres', titre: 'Chiffres et mots clés' });
+    if (n.appui && n.appui.points.length) s.push({ cle: 'analyse', titre: 'Analyse étayée' });
     if (n.etat.length) s.push({ cle: 'etat', titre: 'Autres faits relevés au ' + n.date });
     if (n.signaux.length) s.push({ cle: 'signaux', titre: 'Signaux faibles à surveiller' });
     s.push({ cle: 'reco', titre: 'Recommandations pour le responsable sûreté' });
@@ -450,6 +463,16 @@
     ];
   }
   function chapeau(n) { return n.periode + '. Niveau de veille proposé : ' + n.veille.toLowerCase() + '.'; }
+  // Matrice des risques : l'impact en lignes, la probabilité en colonnes, chaque
+  // risque désigné par son numéro dans la liste classée.
+  const PROBAS = ['Faible', 'Moyenne', 'Élevée'], IMPACTS = ['Fort', 'Moyen', 'Faible'];
+  function matrice(n) {
+    return IMPACTS.map((im, y) => ({ impact: im, cases: PROBAS.map((p, x) => {
+      const poids = (3 - y) * (x + 1);
+      return { proba: p, fond: poids >= 6 ? 'F5C6C6' : poids >= 3 ? 'FBE3B5' : 'D5ECDA',
+        numeros: n.risques.map((r, i) => (r.probabilite === p && r.impact === im ? i + 1 : 0)).filter(Boolean) };
+    }) }));
+  }
   function legendeRisque(r) { return pluriel(r.n, 'fait relevé', 'faits relevés') + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '.'; }
   function metaFait(m) { return [m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · '); }
   function listeSources(n, max) { if (n.sansSource) return ''; return n.sources.length ? n.sources.slice(0, max).join(' · ') + (n.sources.length > max ? ' · …' : '') : 'Aucune source pour ce périmètre.'; }
@@ -510,11 +533,23 @@
     h += '<div class="corps"><p class="chap">' + esc(chapeau(n)) + '</p>';
     h += '<div class="kpi">' + chiffres(n).map((k) => '<div><b>' + k.val + '</b><span>' + esc(k.lib.charAt(0).toUpperCase() + k.lib.slice(1).toLowerCase()) + '</span></div>').join('') + '</div>';
     h += sect('resume') + '<div class="boite">' + n.resume.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+    const A = n.appui;
+    const meta = (x) => [x.date, x.pays, x.source].filter(Boolean).join(' · ');
     if (n.risques.length) {
-      h += sect('risques') + n.risques.map((r) => '<div class="risque"><div class="s">' + esc(r.scenario) + '</div>'
+      h += sect('risques') + '<table style="border-collapse:separate;border-spacing:3px;margin:4px 0 12px;font-size:11px;text-align:center">' + matrice(n).map((l) => '<tr><th style="font-weight:700;text-align:right;padding-right:6px">Impact ' + esc(l.impact.toLowerCase()) + '</th>' + l.cases.map((k) => '<td style="width:92px;height:34px;background:#' + k.fond + ';font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact">' + k.numeros.join(' · ') + '</td>').join('') + '</tr>').join('')
+        + '<tr><th></th>' + PROBAS.map((p) => '<td style="color:#6B7280">Probabilité ' + p.toLowerCase() + '</td>').join('') + '</tr></table>'
+        + n.risques.map((r, i) => '<div class="risque"><div class="s">' + (i + 1) + '. ' + esc(r.scenario) + '</div>'
         + '<div>' + tag('Probabilité', r.probabilite.toLowerCase(), COUL_PROBA[r.probabilite]) + tag('Impact', r.impact.toLowerCase(), COUL_IMPACT[r.impact]) + '</div>'
         + '<div><b>Effets possibles :</b> ' + esc(r.effets) + '</div><div class="leg">' + esc(legendeRisque(r)) + '</div></div>').join('')
         + '<p class="leg">' + esc(n.noteProbabilite) + '</p>';
+    }
+    if (A) {
+      h += sect('chiffres') + '<table style="width:100%;border-collapse:collapse;font-size:9.5pt">' + A.chiffres.map((k) => '<tr><td style="border-bottom:1px solid #' + FILET + ';padding:3px 6px 3px 0;font-weight:700">' + esc(k.nom) + '</td><td style="border-bottom:1px solid #' + FILET + ';padding:3px 6px;font-weight:700;color:#' + NAVY + '">' + esc(k.valeur) + '</td><td style="border-bottom:1px solid #' + FILET + ';padding:3px 0;color:#' + GRIS + '">' + esc(k.base) + '</td></tr>').join('') + '</table>'
+        + A.lignesMots.map((t) => '<p style="margin:5px 0">' + esc(t) + '</p>').join('') + '<p class="leg">' + esc(A.methode) + '</p>';
+    }
+    if (A && A.points.length) {
+      h += sect('analyse') + A.points.map((pt) => '<h3>' + esc(pt.titre) + '</h3><p style="margin:2px 0 4px">' + esc(pt.texte) + '</p>' + (pt.preuves.length ? '<ul>' + pt.preuves.map((x) => '<li>' + esc(x.titre) + ' <span class="leg">(' + esc(meta(x)) + ')</span></li>').join('') + '</ul>' : '')).join('')
+        + A.manques.map((t) => '<p class="leg">' + esc(t) + '</p>').join('');
     }
     if (n.etat.length) {
       h += sect('etat');
@@ -542,7 +577,8 @@
   // o.logo : { data: Uint8Array, ratio } (facultatif).
   function word(D, n, o) {
     o = o || {};
-    const T = (t, x) => new D.TextRun(Object.assign({ text: String(t == null ? '' : t), font: SANS }, x || {}));
+    // Corps un peu plus petit (27/12/2026, pages réduites) : 92 % des tailles voulues.
+    const T = (t, x) => new D.TextRun(Object.assign({ text: String(t == null ? '' : t), font: SANS }, x || {}, x && x.size ? { size: Math.round(x.size * 0.92) } : { size: 19 }));
     const P = (enfants, x) => new D.Paragraph(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], spacing: { after: 60 } }, x || {}));
     const AUCUN = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
     const SANS_BORD = { top: AUCUN, bottom: AUCUN, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: AUCUN };
@@ -582,11 +618,16 @@
     // I. L'essentiel, dans un encadré.
     corps.push(H('resume'));
     n.resume.forEach((p) => corps.push(P(T(p, { size: 20 }), { border: { left: { style: D.BorderStyle.SINGLE, size: 18, color: OR, space: 8 } }, indent: { left: 160 }, spacing: { after: 60 } })));
+    const A = n.appui;
     if (n.risques.length) {
       corps.push(H('risques'));
       const entete = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => cell(P(T(t, { bold: true, color: NAVY, size: 18 })), { borders: { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 10, color: NAVY } } }));
-      const lignes = n.risques.map((r) => new D.TableRow({ cantSplit: true, children: [
-        cell([P(T(r.scenario, { bold: true, size: 19 })), P(T(legendeRisque(r), { italics: true, color: GRIS, size: 16 }))]),
+      const blanc = { style: D.BorderStyle.SINGLE, size: 16, color: 'FFFFFF' };
+      const casier = (t, fond, larg, x) => cell(P(T(t, Object.assign({ size: 16 }, x || {})), { alignment: D.AlignmentType.CENTER, spacing: { before: 40, after: 40 } }), { width: { size: larg, type: D.WidthType.DXA }, shading: fond ? { type: D.ShadingType.CLEAR, fill: fond, color: 'auto' } : undefined, borders: { top: blanc, bottom: blanc, left: blanc, right: blanc } });
+      corps.push(new D.Table({ columnWidths: [1500, 1700, 1700, 1700], width: { size: 6600, type: D.WidthType.DXA }, borders: SANS_BORD, rows: matrice(n).map((l) => new D.TableRow({ children: [casier('Impact ' + l.impact.toLowerCase(), '', 1500, { bold: true })].concat(l.cases.map((k) => casier(k.numeros.join(' · '), k.fond, 1700, { bold: true, size: 20 }))) }))
+        .concat(new D.TableRow({ children: [casier('', '', 1500)].concat(PROBAS.map((p) => casier('Probabilité ' + p.toLowerCase(), '', 1700, { color: GRIS }))) })) }), P(T('')));
+      const lignes = n.risques.map((r, i) => new D.TableRow({ cantSplit: true, children: [
+        cell([P(T((i + 1) + '. ' + r.scenario, { bold: true, size: 19 })), P(T(legendeRisque(r), { italics: true, color: GRIS, size: 16 }))]),
         cell(P(T(r.probabilite, { bold: true, color: COUL_PROBA[r.probabilite], size: 19 }))),
         cell(P(T(r.impact, { bold: true, color: COUL_IMPACT[r.impact], size: 19 }))),
         cell(P(T(r.effets, { size: 18 }))),
@@ -594,6 +635,25 @@
       const bordT = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, insideHorizontal: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, insideVertical: AUCUN };
       corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, columnWidths: [3000, 1300, 1300, 3800], borders: bordT, rows: [new D.TableRow({ tableHeader: true, children: entete })].concat(lignes) }));
       corps.push(P(T(n.noteProbabilite, { italics: true, color: GRIS, size: 16 }), { spacing: { before: 80, after: 100 } }));
+    }
+    if (A) {
+      corps.push(H('chiffres'));
+      const bas = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET } };
+      const moitie = Math.ceil(A.chiffres.length / 2);
+      const paire = (k) => (k ? [cell([P(T(k.nom, { bold: true, size: 15 }), { spacing: { after: 0 } }), P(T(k.base, { color: GRIS, size: 12 }), { spacing: { after: 0 } })], { borders: bas }), cell(P(T(k.valeur, { bold: true, color: NAVY, size: 18 }), { spacing: { after: 0 } }), { borders: bas })]
+        : [cell(P(T('')), { borders: bas }), cell(P(T('')), { borders: bas })]);
+      corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, columnWidths: [3100, 1600, 3100, 1600], borders: SANS_BORD, rows: Array.from({ length: moitie }, (_, i) => new D.TableRow({ cantSplit: true, children: paire(A.chiffres[i]).concat(paire(A.chiffres[i + moitie])) })) }));
+      A.lignesMots.forEach((t) => corps.push(P(T(t, { size: 17 }), { spacing: { before: 40, after: 0 } })));
+      corps.push(P(T(A.methode, { italics: true, color: GRIS, size: 16 }), { spacing: { before: 80 } }));
+    }
+    if (A && A.points.length) {
+      corps.push(H('analyse'));
+      A.points.forEach((pt) => {
+        corps.push(P(T(pt.titre, { bold: true, color: NAVY, size: 18 }), { keepNext: true, spacing: { before: 60, after: 0 } }));
+        corps.push(P(T(pt.texte, { size: 16 }), { keepNext: !!pt.preuves.length, spacing: { after: 0 } }));
+        pt.preuves.forEach((x) => corps.push(P([T(x.titre, { size: 15 }), T(' (' + [x.date, x.pays, x.source].filter(Boolean).join(' · ') + ')', { color: GRIS, size: 13 })], { bullet: { level: 0 }, spacing: { after: 0 } })));
+      });
+      A.manques.forEach((t) => corps.push(P(T(t, { italics: true, color: GRIS, size: 16 }))));
     }
     if (n.etat.length) {
       corps.push(H('etat'));
@@ -663,7 +723,7 @@
       const x = sections.find((y) => y.cle === cle);
       const s = pptx.addSlide();
       s.background = { color: 'FFFFFF' };
-      s.addText(x.num + '.', { x: M, y: 0.38, w: 0.7, h: 0.6, fontSize: 22, bold: true, color: BRONZE, valign: 'middle', fontFace: SANS });
+      s.addText(x.num + '.', { x: M, y: 0.38, w: 0.75, margin: 0, h: 0.6, fontSize: 20, bold: true, color: BRONZE, valign: 'middle', fontFace: SANS });
       s.addText(x.titre + (suite || ''), { x: M + 0.7, y: 0.38, w: W - 2 * M - 0.7, h: 0.6, fontSize: 24, bold: true, color: ENCRE, valign: 'middle', fontFace: SANS, fit: 'shrink' });
       s.addShape(FORME('line'), { x: M, y: 1.08, w: W - 2 * M, h: 0, line: { color: FILET, width: 1 } });
       ruban(s);
@@ -727,6 +787,28 @@
         s.addText(n.noteProbabilite, { x: M, y: 6.72, w: W - 2 * M, h: 0.38, fontSize: 8, italic: true, color: GRIS, fontFace: SANS });
       }
     }
+    if (n.appui) {
+      // Chiffres et mots clés à gauche, analyse étayée à droite : une diapo.
+      const A = n.appui;
+      const s = diapo('chiffres');
+      const g = A.points.length ? 5.2 : W - 2 * M;
+      s.addTable(A.chiffres.map((k) => [{ text: [{ text: k.nom, options: { bold: true, breakLine: true } }, { text: k.base, options: { color: GRIS, fontSize: 7.5 } }] }, { text: k.valeur, options: { bold: true, color: NAVY, fontSize: 12 } }]),
+        { x: M, y: 1.25, w: g, colW: [g - 1.5, 1.5], fontSize: 9.5, fontFace: SANS, color: ENCRE, border: { type: 'solid', pt: 0.5, color: FILET }, valign: 'middle', rowH: 0.42, margin: 0.03, autoPage: false });
+      const y = 1.4 + A.chiffres.length * 0.46;
+      s.addText(A.lignesMots.concat(A.methode).map((t, i) => ({ text: t, options: { breakLine: true, fontSize: i < A.lignesMots.length ? 10 : 8, italic: i >= A.lignesMots.length, color: i < A.lignesMots.length ? ENCRE : GRIS, paraSpaceAfter: 3 } })),
+        { x: M, y, w: g, h: Math.max(0.6, 7.02 - y), valign: 'top', fontFace: SANS, fit: 'shrink', margin: 0 });
+      if (A.points.length) {
+        const x = M + g + 0.3, w = W - M - x;
+        sousTitre(s, 'analyse', x, 1.2, w);
+        const runs = [];
+        A.points.forEach((pt) => {
+          runs.push({ text: pt.titre, options: { bold: true, fontSize: 11.5, color: NAVY, breakLine: true, paraSpaceBefore: 6 } });
+          runs.push({ text: pt.texte, options: { fontSize: 10, breakLine: true } });
+          pt.preuves.forEach((v) => runs.push({ text: v.titre + ' (' + [v.date, v.pays, v.source].filter(Boolean).join(' · ') + ')', options: { bullet: true, fontSize: 9, color: ENCRE, breakLine: true } }));
+        });
+        s.addText(runs, { x, y: 1.7, w, h: 5.3, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 0 });
+      }
+    }
     // Ce qui est confirmé (à gauche) et signaux faibles (à droite).
     const lignesEtat = n.etat.slice(0, 8).reduce((acc, e) => acc.concat([
       { text: e.statut + ' : ', options: { bold: true, color: COUL_STATUT[e.statut], bullet: true } },
@@ -751,34 +833,30 @@
         puces(s, n.agenda.map((a) => a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : '')), { x: xa, y: 1.7, w: wa, h: 5.25, fontSize: 11, paraSpaceAfter: 3 });
       } else puces(s, reco, { fontSize: 15, paraSpaceAfter: 6 });
     }
-    // Faits marquants : quatre par diapo.
-    const nbM = Math.min(n.marquants.length, 6), PAR = 4, HB = 1.36;
-    let derniere = null, placeLibre = 0;
-    for (let i = 0; i < nbM; i += PAR) {
-      const s = diapo('marquants', nbM > PAR ? ' (' + (i / PAR + 1) + '/' + Math.ceil(nbM / PAR) + ')' : '');
-      const lot = n.marquants.slice(i, Math.min(i + PAR, nbM));
-      lot.forEach((m, j) => {
-        const y = 1.22 + j * (HB + 0.08);
-        if (j) s.addShape(FORME('line'), { x: M, y: y - 0.04, w: W - 2 * M, h: 0, line: { color: FILET, width: 0.75 } });
+    // Faits marquants : six sur une diapo, en deux colonnes.
+    const nbM = Math.min(n.marquants.length, 6), HB = 1.6, LM = (W - 2 * M - 0.3) / 2;
+    let derniere = null;
+    if (nbM) {
+      const s = diapo('marquants');
+      n.marquants.slice(0, nbM).forEach((m, j) => {
+        const x = M + (j % 2) * (LM + 0.3), y = 1.22 + Math.floor(j / 2) * (HB + 0.07);
+        if (j > 1) s.addShape(FORME('line'), { x, y: y - 0.04, w: LM, h: 0, line: { color: FILET, width: 0.75 } });
         s.addText([
-          { text: m.titre, options: { bold: true, color: NAVY, fontSize: 12.5, breakLine: true } },
-          { text: metaFait(m), options: { color: GRIS, fontSize: 9.5, breakLine: true } },
-          m.implication ? { text: 'Ce que ça implique : ', options: { bold: true, fontSize: 10.5 } } : null,
-          m.implication ? { text: m.implication, options: { fontSize: 10.5, breakLine: true } } : null,
-          m.surveiller ? { text: 'À surveiller : ', options: { bold: true, fontSize: 10.5 } } : null,
-          m.surveiller ? { text: m.surveiller, options: { fontSize: 10.5, breakLine: true } } : null,
-          m.url ? { text: m.source || 'Source', options: { fontSize: 9.5, color: BLEU, hyperlink: { url: m.url } } } : (m.source ? { text: 'Source : ' + m.source, options: { fontSize: 9.5, color: GRIS } } : null),
-        ].filter(Boolean), { x: M + 0.2, y, w: W - 2 * M - 0.2, h: HB, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 3 });
+          { text: m.titre, options: { bold: true, color: NAVY, fontSize: 11, breakLine: true } },
+          { text: metaFait(m), options: { color: GRIS, fontSize: 8.5, breakLine: true } },
+          m.implication ? { text: 'Ce que ça implique : ', options: { bold: true, fontSize: 9 } } : null,
+          m.implication ? { text: m.implication, options: { fontSize: 9, breakLine: true } } : null,
+          m.surveiller ? { text: 'À surveiller : ', options: { bold: true, fontSize: 9 } } : null,
+          m.surveiller ? { text: m.surveiller, options: { fontSize: 9, breakLine: true } } : null,
+          m.url ? { text: m.source || 'Source', options: { fontSize: 8.5, color: BLEU, hyperlink: { url: m.url } } } : (m.source ? { text: 'Source : ' + m.source, options: { fontSize: 8.5, color: GRIS } } : null),
+        ].filter(Boolean), { x, y, w: LM, h: HB, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 3 });
       });
-      derniere = s; placeLibre = PAR - lot.length;
+      derniere = s;
     }
-    // Sources et méthode : sous le dernier fait marquant s'il reste une place,
-    // sinon sur une diapo à part.
-    if (derniere && placeLibre >= 1) {
-      const y0 = 1.22 + (PAR - placeLibre) * (HB + 0.08) + 0.1;
-      sousTitre(derniere, 'sources', M, y0, W - 2 * M);
-      if (!n.sansSource) derniere.addText(listeSources(n, 30), { x: M, y: y0 + 0.5, w: W - 2 * M, h: 6.95 - y0 - 1.15, fontSize: 10, color: ENCRE, valign: 'top', fontFace: SANS, fit: 'shrink' });
-      derniere.addText(n.methode, { x: M, y: 6.4, w: W - 2 * M, h: 0.6, fontSize: 9, italic: true, color: GRIS, valign: 'top', fontFace: SANS, fit: 'shrink' });
+    // Sources et méthode : au pied de la diapo des faits marquants, ou à part.
+    if (derniere) {
+      derniere.addText([n.sansSource ? null : { text: 'Sources : ' + listeSources(n, 30), options: { color: ENCRE, breakLine: true } }, { text: n.methode, options: { italic: true } }].filter(Boolean),
+        { x: M, y: 6.28, w: W - 2 * M, h: 0.76, fontSize: 8, color: GRIS, valign: 'top', fontFace: SANS, fit: 'shrink', margin: 0 });
     } else {
       const s = diapo('sources');
       if (!n.sansSource) s.addText(listeSources(n, 30), { x: M, y: 1.25, w: W - 2 * M, h: 3.8, fontSize: 13, color: ENCRE, valign: 'top', fontFace: SANS, fit: 'shrink' });
@@ -789,8 +867,8 @@
 
   function nomFichier(n, ext) {
     const s = sansAccents((n.sujet ? n.sujet + '-' : '') + n.perimetre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
-    return 'Note-risques-' + (s || 'surete') + '-' + new Date().toISOString().slice(0, 10) + '.' + ext;
+    return 'SentiqS_Note-de-risques_' + (s || 'surete') + '_' + new Date().toISOString().slice(0, 10) + '.' + ext;
   }
 
-  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, nomFichier, familleDe, probabilite, controler };
+  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, matrice, nomFichier, familleDe, probabilite, controler };
 });

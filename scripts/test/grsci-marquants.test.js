@@ -128,7 +128,7 @@ test('PowerPoint : une page rédigée par fait marquant, la photo seulement si e
   const p = g.construire(FauxPptx, { jour: '2026-10-23', ci, regionaux: [] });
   // Le sommaire écrit les titres en casse de phrase depuis le 14/11/2026 : on
   // cherche la page du fait, pas sa ligne de sommaire.
-  const page = (t) => p.slides.find((s) => s.textes.some((x) => x.includes(t)) && !s.textes.some((x) => x.includes('TABLE DES MATIÈRES')));
+  const page = (t) => p.slides.find((s) => s.textes.some((x) => x.includes(t)) && !s.textes.some((x) => x.includes('TABLE DES MATIÈRES') || x.includes('ESSENTIEL EN UNE PAGE')));
   const pa = page('Attaque contre un poste de gendarmerie');
   // Depuis le 25/11/2026 le texte coule sans intertitre ni libellé « Analyse »
   // (YORO) : la citation, puis le paragraphe qui la commente.

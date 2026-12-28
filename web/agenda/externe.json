@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-27T11:09:36.857Z",
+ "genere": "2026-12-28T02:08:40.239Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,153 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 214
+   "evenements": 203
   }
  },
  "evenements": [
-  {
-   "id": "ferie-BW-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "BW",
-   "titre": "Boxing Day (St. Stephen's Day)",
-   "titreEn": "St. Stephen's Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/BW/2026"
-  },
-  {
-   "id": "ferie-GH-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "GH",
-   "titre": "Boxing Day",
-   "titreEn": "Boxing Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/GH/2026"
-  },
-  {
-   "id": "ferie-KE-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "KE",
-   "titre": "Boxing Day",
-   "titreEn": "Boxing Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/KE/2026"
-  },
-  {
-   "id": "ferie-LS-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "LS",
-   "titre": "St. Stephen's Day (Boxing Day)",
-   "titreEn": "Boxing Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/LS/2026"
-  },
-  {
-   "id": "ferie-NA-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "NA",
-   "titre": "St. Stephen's Day (Day of Goodwill)",
-   "titreEn": "Day of Goodwill",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/NA/2026"
-  },
-  {
-   "id": "ferie-RW-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "RW",
-   "titre": "Boxing Day (St. Stephen's Day)",
-   "titreEn": "St. Stephen's Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/RW/2026"
-  },
-  {
-   "id": "ferie-SL-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "SL",
-   "titre": "Boxing Day (St. Stephen's Day)",
-   "titreEn": "St. Stephen's Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/SL/2026"
-  },
-  {
-   "id": "ferie-SS-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "SS",
-   "titre": "Second Day of Christmas (St. Stephen's Day)",
-   "titreEn": "St. Stephen's Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/SS/2026"
-  },
-  {
-   "id": "ferie-SZ-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "SZ",
-   "titre": "Boxing Day (St. Stephen's Day)",
-   "titreEn": "St. Stephen's Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/SZ/2026"
-  },
-  {
-   "id": "ferie-TZ-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "TZ",
-   "titre": "Siku ya kufungua Zawadi (St. Stephen's Day)",
-   "titreEn": "St. Stephen's Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/TZ/2026"
-  },
-  {
-   "id": "ferie-UG-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "UG",
-   "titre": "Boxing Day",
-   "titreEn": "Boxing Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/UG/2026"
-  },
-  {
-   "id": "ferie-ZA-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "ZA",
-   "titre": "St. Stephen's Day (Day of Goodwill)",
-   "titreEn": "Day of Goodwill",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/ZA/2026"
-  },
-  {
-   "id": "ferie-ZW-2026-12-26",
-   "date": "2026-12-26",
-   "cy": "ZW",
-   "titre": "Boxing Day (St. Stephen's Day)",
-   "titreEn": "St. Stephen's Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/ZW/2026"
-  },
   {
    "id": "ferie-MW-2026-12-28",
    "date": "2026-12-28",
@@ -2418,6 +2275,28 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/EG/2027"
+  },
+  {
+   "id": "ferie-SZ-2027-04-26",
+   "date": "2027-04-26",
+   "cy": "SZ",
+   "titre": "National Flag Day",
+   "titreEn": "National Flag Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SZ/2027"
+  },
+  {
+   "id": "ferie-TZ-2027-04-26",
+   "date": "2027-04-26",
+   "cy": "TZ",
+   "titre": "Sikukuu ya Muungano (Union Day)",
+   "titreEn": "Union Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TZ/2027"
   }
  ]
 }

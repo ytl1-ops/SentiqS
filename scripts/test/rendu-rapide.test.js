@@ -57,5 +57,7 @@ test('les polices ne bloquent plus le premier affichage', () => {
   // 19/12/2026 : plus aucune police Google ; Arial, police du système, sur
   // l'écran comme dans les documents.
   assert.doesNotMatch(HTML, /<link[^>]+fonts\.googleapis\.com/);
-  assert.match(HTML, /--font-body:Arial,/);
+  assert.match(HTML, /--font-body:"SentiqS Inter",Arial,/);
+  // 28/12/2026 : Inter hébergée avec la page, jamais chez un tiers.
+  assert.match(HTML, /url\(assets\/polices\/inter-latin-wght-normal\.woff2\)/);
 });

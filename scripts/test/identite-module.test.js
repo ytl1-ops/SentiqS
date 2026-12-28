@@ -212,15 +212,19 @@ test('chaque export passe son module a dlFile (le message de partage du document
   // + 3 depuis le 18/12/2026 : la note de risques (PowerPoint, Word, PDF).
   // + 3 depuis le 18/12/2026 : le partage de l'Agenda (message, fichier
   // calendrier ou tableau, un événement en .ics).
-  assert.strictEqual(sansDefinition.length, 13, 'Word, PDF, PowerPoint, Excel, CSV, Présentation 1 ×2, note de risques ×3, agenda ×3 : ' + sansDefinition.join(' | '));
+  // + 2 le 27/12/2026 : le briefing (PDF et Word du Bulletin et des Alertes).
+  // + 1 le 27/12/2026 : la fiche faite au moment du partage.
+  assert.strictEqual(sansDefinition.length, 17, 'fiche partagée, briefing ×2, Word, PDF, PowerPoint, Excel, CSV, bilan, Présentation 1 ×2, note de risques ×3, agenda ×3 : ' + sansDefinition.join(' | '));
   for (const l of sansDefinition) {
-    assert.ok(/,\s*(type|'flux'|'presentation1'|'note_risques'|'agenda')\);$/.test(l), 'dlFile sans module : ' + l);
+    assert.ok(/,\s*(type|document_|'flux'|'presentation1'|'note_risques'|'agenda')\);$/.test(l), 'dlFile sans module : ' + l);
   }
 });
 
 test('le menu de partage Rapports pre-selectionne l identite du module', () => {
   const t = genere('function toggleShareMenuRapport', 'async function envoyerRapportCanal');
-  assert.ok(t.includes('identiteParDefautModule(type'), 'la ligne « Signer en tant que » doit partir de l identite du module');
+  // La fenêtre unique reçoit le module et pré-coche son identité désignée.
+  assert.ok(t.includes('champsPartage(m, cfg.formats, { module: type })'), 'la ligne « Signer en tant que » doit partir de l identite du module');
+  assert.ok(HTML.includes('identiteParDefautModule(o.module, getMarquePerso())'));
   assert.ok(!/idx===active/.test(t), 'l ancienne pre-selection (identite active globale) ne doit plus exister');
 });
 
