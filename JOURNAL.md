@@ -6,6 +6,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
 - 28/12 (20 h), `claude/entreprises` : usage en entreprises et institutions (en-têtes, security.txt, polices et bibliothèques hébergées, fiche réseau, message si Google est bloqué), anciens iPhone/Mac, analyses et titres jamais coupés.
+- 28/12 (20 h 15), même branche : bouton « Continuer avec Microsoft » caché (CONNEXION_MICROSOFT=false). Avant de l'activer : app Entra, fournisseur Microsoft dans Firebase (secret jamais dans le dépôt ni le chat), Microsoft ajouté à la page confidentialité.
 
 ## En ligne (main)
 

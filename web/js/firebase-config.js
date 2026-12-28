@@ -41,6 +41,11 @@ window.SENTIQ_FIREBASE_CONFIG = {
 // firebaseapp.com : la fenêtre Google (signInWithPopup) fonctionne, seul le
 // repli par redirection, quand le navigateur bloque la fenêtre, peut revenir
 // sans session. L'URI ajoutée, passer DOMAINE_AUTH_HOSTING à true.
+// « Continuer avec Microsoft » (28/12/2026) : bouton caché tant que le
+// fournisseur Microsoft n'est pas activé dans la console Firebase (avec
+// l'identifiant et le secret de l'application inscrite chez Microsoft Entra,
+// jamais dans ce dépôt). Une fois activé et essayé, passer à true.
+var CONNEXION_MICROSOFT = false;
 var DOMAINE_AUTH_HOSTING = false;
 (function () {
   var c = window.SENTIQ_FIREBASE_CONFIG;
