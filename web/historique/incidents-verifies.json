@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T12:52:40.076Z",
+ "genere": "2026-12-28T13:23:57.974Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -857,15 +857,15 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.5,
+   "score": 27.7,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
    "terroristesConfirmes": 1
   },
   "CF": {
-   "score": 1.8,
-   "evenements": 10,
+   "score": 2.1,
+   "evenements": 11,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1067,7 +1067,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.4,
+   "score": 53.3,
    "evenements": 165,
    "confirmes": 57,
    "terroristes": 8,
@@ -1088,7 +1088,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.1,
+   "score": 15,
    "evenements": 26,
    "confirmes": 8,
    "terroristes": 0,
@@ -1102,7 +1102,7 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 3.7,
+   "score": 3.6,
    "evenements": 14,
    "confirmes": 3,
    "terroristes": 0,
@@ -1137,7 +1137,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.8,
+   "score": 9.7,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1209,7 +1209,7 @@
     2,
     0,
     204,
-    113
+    112
    ],
    "lieux": [
     [
@@ -1339,8 +1339,8 @@
    "tendance": [
     10,
     5,
-    305,
-    197
+    304,
+    198
    ],
    "lieux": [
     [
@@ -1974,8 +1974,8 @@
    "tendance": [
     98,
     5,
-    1029,
-    43
+    1030,
+    44
    ],
    "lieux": [
     [
@@ -2207,15 +2207,15 @@
      [
       [
        "28/12/2026",
-       "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
-      ],
-      [
-       "25/12/2026",
        "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
        "Actualité.cd",
        "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
+      ],
+      [
+       "28/12/2026",
+       "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
       ],
       [
        "17/12/2026",
@@ -2649,6 +2649,17 @@
      "date": "28/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
+     "titre": "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
+     "extrait": "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje Image media PMaki ven 25/12/2026 - 13:05 Sécurité Les positions des Forces armées de la…",
+     "lieu": "Walikale",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
      "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
      "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
      "lieu": "Walikale, Masisi",
@@ -2677,17 +2688,6 @@
      "recoupe": false,
      "src": "Kivu Morning Post",
      "url": "https://kivumorningpost.com/2026/12/25/uvira-combats-entre-les-fardc-et-frn-a-malimba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-combats-entre-les-fardc-et-frn-a-malimba"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
-     "extrait": "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje Image media PMaki ven 25/12/2026 - 13:05 Sécurité Les positions des Forces armées de la…",
-     "lieu": "Walikale",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
     },
     {
      "date": "25/12/2026",
@@ -2760,8 +2760,8 @@
   "CF": {
    "stats": {
     "Attaques et combats": [
-     4,
-     5
+     5,
+     6
     ],
     "Enlèvements": [
      5,
@@ -2785,9 +2785,9 @@
     ]
    },
    "tendance": [
-    23,
+    24,
     2,
-    177,
+    178,
     16
    ],
    "lieux": [
@@ -2830,9 +2830,15 @@
     ],
     [
      "Vakaga",
-     2,
+     3,
      0,
      [
+      [
+       "28/12/2026",
+       "Flash info : Violents combats en cours entre les mercenaires russes du groupe Wagner et les éléments des coalitions FPRC-PRNC- MDRPC près du village Aouk, non loin de Boromata, dans la Vakaga",
+       "Corbeau News Centrafrique",
+       "https://corbeaunews-centrafrique.org/combats-wagner-fprc-prnc-mdrpc/"
+      ],
       [
        "28/12/2026",
        "Ouanda-Djallé : trois chasseurs capturés, ligotés aux arbres et violemment tabassés par des hommes armés dans la brousse",
@@ -2875,6 +2881,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Flash info : Violents combats en cours entre les mercenaires russes du groupe Wagner et les éléments des coalitions FPRC-PRNC- MDRPC près du village Aouk, non loin de Boromata, dans la Vakaga",
+     "extrait": "Écouter l'articleTélécharger De violents combats opposent depuis 6 heures du matin ce lundi les mercenaires russes du groupe Wagner, appuyés par leurs supplétifs centrafricains, aux éléments des…",
+     "lieu": "Vakaga",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/combats-wagner-fprc-prnc-mdrpc/"
+    },
     {
      "date": "28/12/2026",
      "type": "Enlèvements",
@@ -2973,17 +2990,6 @@
      "recoupe": false,
      "src": "Radio Ndeke Luka (RCA)",
      "url": "https://www.radiondekeluka.org/109849-bangui-une-jeune-maman-et-son-bebe-de-6-mois-tues-dans-un-braquage"
-    },
-    {
-     "date": "13/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Vakaga : plusieurs mois après les attaques d’Amdafock, les déplacés d’Amkourmaï attendent toujours de l’aide",
-     "extrait": "Birao, préfecture de la Vakaga. Près de 2000 personnes déplacées internes vivent toujours sur le site d'Amkourmaï, à Birao.",
-     "lieu": "Vakaga",
-     "recoupe": false,
-     "src": "Corbeau News Centrafrique",
-     "url": "https://corbeaunews-centrafrique.org/vakaga-plusieurs-mois-apres-les-attaques-damdafock-les-deplaces-damkourmai-attendent-toujours-de-laide/"
     }
    ]
   },
@@ -3051,7 +3057,7 @@
    "tendance": [
     13,
     1,
-    225,
+    227,
     22
    ],
    "lieux": [
@@ -3252,7 +3258,7 @@
    "tendance": [
     2,
     0,
-    48,
+    50,
     0
    ],
    "lieux": [],
@@ -3625,7 +3631,7 @@
    "tendance": [
     2,
     0,
-    258,
+    259,
     9
    ],
    "lieux": [],
@@ -3684,7 +3690,7 @@
    "tendance": [
     32,
     10,
-    438,
+    439,
     164
    ],
    "lieux": [
@@ -4090,8 +4096,8 @@
    "tendance": [
     9,
     7,
-    289,
-    180
+    288,
+    181
    ],
    "lieux": [
     [
@@ -4443,7 +4449,7 @@
    "tendance": [
     26,
     1,
-    176,
+    177,
     20
    ],
    "lieux": [
@@ -5088,7 +5094,7 @@
    "tendance": [
     12,
     0,
-    360,
+    361,
     24
    ],
    "lieux": [
@@ -5437,7 +5443,7 @@
    "tendance": [
     45,
     41,
-    437,
+    438,
     316
    ],
    "lieux": [
@@ -7345,8 +7351,8 @@
      102
     ],
     "Terrorisme": [
-     33,
-     37
+     34,
+     38
     ],
     "Manifestations et émeutes": [
      19,
@@ -7358,9 +7364,9 @@
     ]
    },
    "tendance": [
-    245,
+    246,
     18,
-    2503,
+    2510,
     97
    ],
    "lieux": [
@@ -8627,6 +8633,28 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Boko Haram : la CSI-Afrique exige une action décisive contre le terrorisme",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/boko-haram-ituc-africa-demands-decisive-action-against-terrorism/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Criminalité violente",
      "niveau": "crit",
      "titre": "Le monarque kwara cherche des opérations de sécurité soutenues sur les bandits",
@@ -8646,17 +8674,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/28/mob-burns-trailer-after-it-hits-child-electricity-pole-in-oyo/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
     },
     {
      "date": "28/12/2026",
@@ -8723,17 +8740,6 @@
      "recoupe": false,
      "src": "Realnews Magazine",
      "url": "https://realnewsmagazine.net/buratai-wants-mnjtf-restructured-for-collective-deterrence-against-terrorists/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "crit",
-     "titre": "Les gardes de Zamfara auraient tué 16 bandits lors de multiples rencontres",
-     "extrait": "",
-     "lieu": "Zamfara",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/27/zamfara-guards-reportedly-kill-16-bandits-in-multiple-encounters/"
     }
    ]
   },
@@ -8831,8 +8837,8 @@
      26
     ],
     "Manifestations et émeutes": [
-     2,
-     2
+     3,
+     3
     ],
     "Autres violences": [
      3,
@@ -8844,9 +8850,9 @@
     ]
    },
    "tendance": [
-    33,
+    34,
     2,
-    238,
+    239,
     16
    ],
    "lieux": [
@@ -9086,6 +9092,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "mod",
+     "titre": "Kiir lance le manifeste du SPLM et souligne les six piliers de la candidature présidentielle de 2027",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/kiir-launches-splm-manifesto-outlines-six-pillars-for-2027-presidential-bid/?utm_source=rss&utm_medium=rss&utm_campaign=kiir-launches-splm-manifesto-outlines-six-pillars-for-2027-presidential-bid"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
@@ -9182,17 +9199,6 @@
      "recoupe": false,
      "src": "Radio Tamazuj",
      "url": "https://www.radiotamazuj.org/en/news/article/4-miners-allegedly-abducted-by-rsf-in-n-darfur"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Soudan : les attaques contre les humanitaires aggravent les difficultés d’accès aux secours",
-     "extrait": "Le sous-secrétaire général de l’ONU aux affaires humanitaires a appelé lundi le Conseil de sécurité à protéger les équipes de secours, exposées à des violences croissantes.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Bénin Web TV",
-     "url": "https://beninwebtv.com/soudan-les-attaques-contre-les-humanitaires-aggravent-les-difficultes-dacces-aux-secours/"
     }
    ]
   },
@@ -9255,7 +9261,7 @@
     48,
     19,
     1417,
-    649
+    648
    ],
    "lieux": [
     [
@@ -10757,8 +10763,8 @@
    "tendance": [
     3,
     2,
-    192,
-    189
+    193,
+    190
    ],
    "lieux": [
     [
@@ -11078,8 +11084,8 @@
    "tendance": [
     10,
     1,
-    189,
-    33
+    187,
+    35
    ],
    "lieux": [
     [
@@ -11279,7 +11285,7 @@
    "tendance": [
     23,
     1,
-    304,
+    305,
     13
    ],
    "lieux": [
