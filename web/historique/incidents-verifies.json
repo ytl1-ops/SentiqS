@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T11:08:11.580Z",
+ "genere": "2026-12-28T11:41:10.156Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -935,7 +935,7 @@
    "terroristesConfirmes": 0
   },
   "GM": {
-   "score": 0.4,
+   "score": 0.3,
    "evenements": 2,
    "confirmes": 0,
    "terroristes": 0,
@@ -1012,7 +1012,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.2,
+   "score": 9.1,
    "evenements": 17,
    "confirmes": 9,
    "terroristes": 4,
@@ -1040,7 +1040,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 5.8,
+   "score": 5.7,
    "evenements": 16,
    "confirmes": 2,
    "terroristes": 6,
@@ -1061,8 +1061,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.6,
-   "evenements": 166,
+   "score": 53.1,
+   "evenements": 165,
    "confirmes": 57,
    "terroristes": 8,
    "terroristesConfirmes": 6
@@ -1268,7 +1268,7 @@
    "tendance": [
     1,
     1,
-    123,
+    126,
     5
    ],
    "lieux": [
@@ -1334,7 +1334,7 @@
     10,
     5,
     300,
-    201
+    200
    ],
    "lieux": [
     [
@@ -2991,7 +2991,7 @@
    "tendance": [
     1,
     0,
-    42,
+    43,
     5
    ],
    "lieux": [
@@ -3046,7 +3046,7 @@
     13,
     1,
     223,
-    21
+    22
    ],
    "lieux": [
     [
@@ -5076,7 +5076,7 @@
    "tendance": [
     12,
     0,
-    355,
+    356,
     24
    ],
    "lieux": [
@@ -5425,8 +5425,8 @@
    "tendance": [
     45,
     41,
-    432,
-    317
+    431,
+    318
    ],
    "lieux": [
     [
@@ -6260,7 +6260,7 @@
    "tendance": [
     16,
     0,
-    358,
+    359,
     23
    ],
    "lieux": [
@@ -6572,8 +6572,8 @@
    "tendance": [
     32,
     2,
-    210,
-    9
+    209,
+    10
    ],
    "lieux": [
     [
@@ -6906,7 +6906,7 @@
    "tendance": [
     5,
     0,
-    103,
+    104,
     4
    ],
    "lieux": [
@@ -7316,7 +7316,7 @@
      15
     ],
     "Attaques et combats": [
-     95,
+     94,
      101
     ],
     "Terrorisme": [
@@ -7333,10 +7333,10 @@
     ]
    },
    "tendance": [
-    245,
-    17,
-    2500,
-    92
+    244,
+    18,
+    2499,
+    94
    ],
    "lieux": [
     [
@@ -9206,8 +9206,8 @@
    "tendance": [
     48,
     20,
-    1412,
-    651
+    1413,
+    650
    ],
    "lieux": [
     [
@@ -10380,8 +10380,8 @@
    "tendance": [
     4,
     0,
-    57,
-    6
+    56,
+    7
    ],
    "lieux": [
     [
@@ -11007,7 +11007,7 @@
   "UG": {
    "stats": {
     "Terrorisme": [
-     1,
+     0,
      1
     ],
     "Enlèvements": [
@@ -11028,10 +11028,10 @@
     ]
    },
    "tendance": [
-    11,
-    0,
-    190,
-    32
+    10,
+    1,
+    189,
+    33
    ],
    "lieux": [
     [
@@ -11231,7 +11231,7 @@
    "tendance": [
     22,
     1,
-    296,
+    297,
     13
    ],
    "lieux": [
