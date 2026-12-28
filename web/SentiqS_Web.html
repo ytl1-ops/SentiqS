@@ -5008,7 +5008,7 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
            toujours deplier ce bandeau d'un clic. -->
       <div class="sstrip collapsed" id="fluxSstrip">
         <div class="ss"><div class="sn" id="stTot">0</div><div class="sl">-36h</div></div>
-        <div class="ss"><div class="sn" style="color:var(--r)" id="stCrit">0</div><div class="sl" data-i18n="lbl_critiques">Critiques</div></div>
+        <div class="ss"><div class="sn" style="color:var(--r)" id="stCrit">0</div><div class="sl" data-i18n="lbl_critiques">Majeurs / importants</div></div>
         <div class="ss"><div class="sn" style="color:#7C4A00" id="stHigh">0</div><div class="sl" data-i18n="lbl_eleves">Eleves</div></div>
         <div class="ss" title="Articles rapportes par au moins deux sources distinctes"><div class="sn" style="color:var(--g)" id="stVer">0</div><div class="sl" data-i18n="lbl_recoupes">Recoupes</div></div>
         <div class="ss" title="Sources corroborees par au moins une autre source"><div class="sn" style="color:#15803D" id="stConfVer">0</div><div class="sl">✓ Conf.</div></div>
@@ -5102,8 +5102,8 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
               <div class="sy-tt" id="syTitreZone">Synthèse sécuritaire — Toutes zones</div>
               <div class="sy-sb" id="syDate">Actualisez pour generer la synthese automatique depuis les flux RSS</div>
               <div class="sy-bg">
-                <span class="sbg sbg-r" id="syCrit" data-filtre="niveau:crit" role="button" tabindex="0" title="Voir les actus critiques">— critiques</span>
-                <span class="sbg sbg-a" id="syHigh" data-filtre="niveau:high" role="button" tabindex="0" title="Voir les actus élevées">— elevees</span>
+                <span class="sbg sbg-r" id="syCrit" data-filtre="niveau:crit" role="button" tabindex="0" title="Voir les actus majeures et importantes">— majeurs</span>
+                <span class="sbg sbg-a" id="syHigh" data-filtre="niveau:high" role="button" tabindex="0" title="Voir les actus notables">— notables</span>
                 <span class="sbg sbg-b" id="sySrc" data-filtre="kpi:sources" role="button" tabindex="0" title="Voir les sources">— sources</span>
               </div>
             </div>
@@ -7305,7 +7305,7 @@ const I18N = {
     ph_confirmer:'Confirmer',
     ph_cle_publique_emailjs:'Clé publique EmailJS',
     lbl_tableau_de_bord:'Tableau de bord',
-    lbl_critiques:'Critiques',
+    lbl_critiques:'Majeurs / importants',
     lbl_eleves:'Eleves',
     lbl_recoupes:'Recoupes',
     lbl_non_ver:'? Non ver.',
@@ -7327,7 +7327,7 @@ const I18N = {
     bb_tableau:'Tableau', bb_plus:'Plus', bb_plus_titre:'Raccourcis', so_niveaux:'Niveaux d\'alerte', so_synthese_jour:'Synthèse du jour', bb_params:'Paramètres',
     nav_situation:'Situation', nav_flux:'Flux', nav_analyse:'Synthèse', nav_agenda:'Agenda', nav_geopolitique:'Géopolitique', nav_rapports:'Rapports',
     nav_alertes:'Alertes', nav_recherche:'Recherche',
-    chip_tout:'Tout', chip_critique:'Critique', chip_eleve:'Élevé', chip_securite:'Sécurité',
+    chip_tout:'Tout', chip_critique:'Majeur / important', chip_eleve:'Notable', chip_securite:'Sécurité',
     ph_recherche:'Rechercher...',
     flashinfo_lbl:'Flash info',
     sb_geo:'Filtrer par pays / agence de presse', sb_agences:'Agences nationales',
@@ -7471,7 +7471,7 @@ const I18N = {
     ph_confirmer:'Confirm',
     ph_cle_publique_emailjs:'EmailJS public key',
     lbl_tableau_de_bord:'Dashboard',
-    lbl_critiques:'Critical',
+    lbl_critiques:'Major / important',
     lbl_eleves:'High',
     lbl_recoupes:'Cross-checked',
     lbl_non_ver:'? Unverified',
@@ -7493,7 +7493,7 @@ const I18N = {
     bb_tableau:'Dashboard', bb_plus:'More', bb_plus_titre:'Shortcuts', so_niveaux:'Alert levels', so_synthese_jour:'Daily summary', bb_params:'Settings',
     nav_situation:'Situation', nav_flux:'Feed', nav_analyse:'Synthesis', nav_agenda:'Agenda', nav_geopolitique:'Geopolitics', nav_rapports:'Reports',
     nav_alertes:'Alerts', nav_recherche:'Search',
-    chip_tout:'All', chip_critique:'Critical', chip_eleve:'High', chip_securite:'Security',
+    chip_tout:'All', chip_critique:'Major / important', chip_eleve:'Notable', chip_securite:'Security',
     ph_recherche:'Search...',
     flashinfo_lbl:'Breaking news',
     sb_geo:'Filter by country / press agency', sb_agences:'National agencies',
@@ -15575,8 +15575,8 @@ function texteCompletActuSync(a, titreAff) {
 // anglais (14/11/2026) : la table de traduction ne voit que le DOM, jamais
 // un texte envoye ou dessine sur un canevas.
 function libelleNiveauPartage(level) {
-  const fr = { crit: 'CRITIQUE', high: 'ÉLEVÉ', mod: 'MODÉRÉ', ok: 'STABLE' };
-  const en = { crit: 'CRITICAL', high: 'HIGH', mod: 'MODERATE', ok: 'STABLE' };
+  const fr = { crit: 'IMPORTANT', high: 'NOTABLE', mod: 'INFORMATION', ok: 'INFORMATION' };
+  const en = { crit: 'IMPORTANT', high: 'NOTABLE', mod: 'INFORMATION', ok: 'INFORMATION' };
   return (LANG === 'en' ? en : fr)[level] || 'INFO';
 }
 // paysPartage(cy) : drapeau et nom du pays, accentue, dans la langue de
@@ -17044,7 +17044,7 @@ function pastilleActu(a) {
   const k = impActu(a);
   return ['imp-' + k, SentiqImportance.IMPORTANCE[k][LANG === 'en' ? 'en' : 'fr'].toUpperCase()];
 }
-function lp(l){return {crit:['rc2','CRITIQUE'],high:['rh2','ÉLEVÉ'],mod:['rm2','MODÉRÉ'],ok:['ro2','STABLE'],u:['ru2','NON CONFIRMÉ']}[l]||['rm2','MODÉRÉ'];}
+function lp(l){return {crit:['rc2','IMPORTANT'],high:['rh2','NOTABLE'],mod:['rm2','INFORMATION'],ok:['ro2','INFORMATION'],u:['ru2','NON CONFIRMÉ']}[l]||['rm2','INFORMATION'];}
 function lbg(l){return {crit:'#8B1A1A',high:'#7C4A00',mod:'#4B5563',ok:'#0F4F2A'}[l]||'#4B5563';}
 function lic(l){return l==='crit'?'ti-alert-triangle':l==='high'?'ti-alert-circle':'ti-info-circle';}
 
@@ -17196,10 +17196,10 @@ let toastShowing = false;
 
 function levelMeta(level) {
   return {
-    crit: { col:'#8B1A1A', bg:'var(--rl)', label:'CRITIQUE', icon:'ti-alert-triangle' },
-    high: { col:'#7C4A00', bg:'var(--al)', label:'ÉLEVÉ',    icon:'ti-alert-circle' },
-    mod:  { col:'#4B5563', bg:'var(--bl)', label:'MODÉRÉ',   icon:'ti-info-circle' },
-    ok:   { col:'#0F4F2A', bg:'var(--gl)', label:'STABLE',   icon:'ti-circle-check' },
+    crit: { col:'#8B1A1A', bg:'var(--rl)', label:'IMPORTANT', icon:'ti-alert-triangle' },
+    high: { col:'#7C4A00', bg:'var(--al)', label:'NOTABLE',  icon:'ti-alert-circle' },
+    mod:  { col:'#4B5563', bg:'var(--bl)', label:'INFORMATION', icon:'ti-info-circle' },
+    ok:   { col:'#0F4F2A', bg:'var(--gl)', label:'INFORMATION', icon:'ti-circle-check' },
   }[level] || { col:'#4A5568', bg:'var(--sf)', label:'INFO', icon:'ti-bell' };
 }
 
@@ -17714,7 +17714,7 @@ document.addEventListener('click', ev => {
 // lien vers l'actualite concernee (ouvre le Flux + le detail de l'article)
 // et affiche pays, date et heure de publication.
 const TT_NIV_COL = {crit:'#8B1A1A',high:'#7C4A00',mod:'#4B5563',ok:'#0F4F2A'};
-const TT_NIV_LB  = {crit:'CRITIQUE',high:'ÉLEVÉ',mod:'MODÉRÉ',ok:'STABLE'};
+const TT_NIV_LB  = {crit:'IMPORTANT',high:'NOTABLE',mod:'INFORMATION',ok:'INFORMATION'};
 const FLASH_INFO_INTERVAL = 3*60*60*1000; // 3 heures
 let FLASH_INFO_LAST_GEN = 0;
 
@@ -19291,8 +19291,8 @@ async function renderFeed() {
       const nCrit = artsCeTous.filter(a => a.level === 'crit').length;
       const nHigh = artsCeTous.filter(a => a.level === 'high').length;
       const en = LANG === 'en';
-      const niv = (nCrit ? '<span class="rpill rc2">'+nCrit+' '+(en?'critical':'critique'+(nCrit>1?'s':''))+'</span>' : '')+
-                  (nHigh ? '<span class="rpill rh2">'+nHigh+' '+(en?'high':'élevée'+(nHigh>1?'s':''))+'</span>' : '');
+      const niv = (nCrit ? '<span class="rpill rc2">'+nCrit+' '+(en?'major/important':'majeur'+(nCrit>1?'s':'')+'/important'+(nCrit>1?'s':''))+'</span>' : '')+
+                  (nHigh ? '<span class="rpill rh2">'+nHigh+' '+(en?'notable':'notable'+(nHigh>1?'s':''))+'</span>' : '');
       html += '<div class="feed-pays-bloc">'+
         '<div class="feed-pays-hd" role="button" tabindex="0" onclick="ouvrirVuePays(\''+cyCode+'\')" title="'+(en?'Open the country file':'Ouvrir la fiche du pays')+'">'+
           '<span class="feed-pays-flag">'+cc.flag+'</span>'+
@@ -19593,7 +19593,8 @@ async function showKpiDrill(kind) {
 
   const rowArticle = a => {
     const pays = paysActu(a, infoPays(a.cy), 'fr');
-    const lvlMeta = {crit:{col:'#8B1A1A',lb:'CRITIQUE'},high:{col:'#7C4A00',lb:'ÉLEVÉ'},mod:{col:'#4B5563',lb:'MODÉRÉ'},ok:{col:'#0F4F2A',lb:'STABLE'}}[a.level]||{col:'#9CA3AF',lb:'INFO'};
+    const imp = SentiqImportance.IMPORTANCE[impActu(a)];
+    const lvlMeta = {col:'#'+imp.col, lb:imp[LANG==='en'?'en':'fr'].toUpperCase()};
     const trId = 'kpitt-'+a.id;
     return `<div onclick="closeKpiDrill();showDet('${a.id}');switchView('flux',document.querySelector('.ntab[onclick*=flux]'))" style="padding:9px 0;border-bottom:.5px solid var(--bd);cursor:pointer;display:flex;gap:8px;align-items:flex-start;">
       <span style="width:6px;height:6px;border-radius:50%;background:${lvlMeta.col};flex-shrink:0;margin-top:5px;"></span>
@@ -19607,8 +19608,8 @@ async function showKpiDrill(kind) {
 
   if (kind==='articles' || kind==='crit' || kind==='high') {
     let list = artsActifs;
-    if (kind==='crit') { list = list.filter(a=>a.level==='crit'); title='Articles critiques (moins de '+libelleFenetre()+')'; icon='ti-alert-triangle'; }
-    else if (kind==='high') { list = list.filter(a=>a.level==='high'); title='Articles à niveau élevé (moins de '+libelleFenetre()+')'; icon='ti-alert-circle'; }
+    if (kind==='crit') { list = list.filter(a=>a.level==='crit'); title='Articles majeurs et importants (moins de '+libelleFenetre()+')'; icon='ti-alert-triangle'; }
+    else if (kind==='high') { list = list.filter(a=>a.level==='high'); title='Articles notables (moins de '+libelleFenetre()+')'; icon='ti-alert-circle'; }
     else { title='Articles actifs (moins de '+libelleFenetre()+')'; icon='ti-file-text'; }
     list = list.slice().sort((a,b)=>(b.pubDate||0)-(a.pubDate||0));
     await preTraduireRapport(list.map(a => a.title));
@@ -19769,7 +19770,7 @@ function marquerArticleTraite(id) {
 async function renderPanelATraiter(cyFiltre, zoneFiltre) {
   const arts = getArticlesATraiter(cyFiltre, zoneFiltre).slice(0, 15);
   const LVL_COL = {crit:'#8B1A1A', high:'#7C4A00', mod:'#4B5563', ok:'#0F4F2A'};
-  const LVL_LB  = {crit:'CRITIQUE', high:'ÉLEVÉ', mod:'MODÉRÉ', ok:'STABLE'};
+  const LVL_LB  = {crit:'IMPORTANT', high:'NOTABLE', mod:'INFORMATION', ok:'INFORMATION'};
   await preTraduireRapport(arts.map(a => a.title));
   if (!arts.length) {
     return `<div style="background:var(--w);border:1px solid var(--bd);border-radius:9px;padding:16px;margin-bottom:12px;text-align:center;color:var(--lg);font-size:var(--fs-xs);">
@@ -20147,7 +20148,7 @@ function panoramaDashboard(scores, artsActifs, couleurNiv) {
   const maxT = Math.max(1, ...parTheme.map(x => x.n));
   const themes = parTheme.map(x =>
     '<div class="pano-ligne" data-filtre="cat:' + x.t + '" role="button" tabindex="0" title="' + (en ? 'Open the Feed on this theme' : 'Ouvrir le Flux sur ce thème') + '">' +
-      '<span class="nom">' + libelleThemePano(x.t) + '<span class="niv">' + x.graves + (en ? ' critical or high' : ' critiques ou élevées') + '</span></span>' +
+      '<span class="nom">' + libelleThemePano(x.t) + '<span class="niv">' + x.graves + (en ? ' major to notable' : ' majeures à notables') + '</span></span>' +
       '<span class="piste"><span class="barre" style="width:' + Math.round(100 * x.n / maxT) + '%"></span></span>' +
       '<span class="val">' + x.n + '</span></div>').join('');
 
@@ -20289,10 +20290,10 @@ function veilleDashboard(artsActifs, couleurNiv) {
     return '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))" title="' + (en ? 'Open this news item' : 'Ouvrir cette actu') + '">'
       + '<span class="vm-date">' + _veilleDate(a.pubDate || 0, true) + '</span>'
       + '<span class="vm-pays">' + (p.flag || '') + ' ' + escHtml(p.name) + '</span>'
-      + '<span class="rtag ' + l[0] + ' vm-imp">' + (en ? ({ crit: 'Critical', high: 'High' })[a.level] : ({ crit: 'Critique', high: 'Élevée' })[a.level]) + '</span>'
+      + '<span class="rtag ' + l[0] + ' vm-imp">' + l[1] + '</span>'
       + '<span class="vm-titre">' + escHtml(L(a.title)) + '</span>'
       + ((r => r ? '<span class="vm-sum">' + escHtml(r) + marqueResumeIA(a) + '</span>' : '')(resumeCourtActu(a))) + '</div>';
-  }).join('') : '<p class="vm-vide">' + (en ? 'No critical or high news in the last ' : 'Aucune actu critique ou élevée sur les dernières ') + libelleFenetre() + '.</p>';
+  }).join('') : '<p class="vm-vide">' + (en ? 'No major, important or notable news in the last ' : 'Aucune actu majeure, importante ou notable sur les dernières ') + libelleFenetre() + '.</p>';
 
   const evo = evolutionNiveaux(typeof HISTORIQUE_SERIE !== 'undefined' ? HISTORIQUE_SERIE : null, 6);
   const fmtJ = j => { try { return new Date(j + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (_) { return j; } };
@@ -20370,7 +20371,7 @@ function panoramaVeilleHtml(p) {
     : '<em>' + (en ? 'No fact in this region over the period.' : 'Aucun fait dans cette région sur la période.') + '</em>') + '</div>' : '';
   return '<div class="vm-totaux"><div class="vm-total"><b>' + p.n + '</b><span>' + (en ? 'facts above normal' : 'faits au-dessus du normal') + '</span>' + ecart(p.n, p.nPrec) + '</div>'
     + '<div class="vm-total"><b>' + p.pays + '</b><span>' + (en ? 'countries / 54' : 'pays / 54') + '</span>' + ecart(p.pays, p.paysPrec) + '</div></div>'
-    + '<div class="vm-tuiles">' + tuile('crit', en ? 'Critical' : 'Critiques') + tuile('high', en ? 'High' : 'Élevées') + tuile('mod', en ? 'Moderate' : 'Modérées') + '</div>'
+    + '<div class="vm-tuiles">' + tuile('crit', en ? 'Major / important' : 'Majeurs / importants') + tuile('high', 'Notable' + (en ? '' : 's')) + tuile('mod', 'Information' + (en ? '' : 's')) + '</div>'
     + '<p class="vm-leg">' + (en ? 'By region (click to list its countries)' : 'Par région (un clic liste ses pays)') + '</p><div class="vm-regions">' + regions + '</div>' + detail
     + '<p class="vm-leg">' + (en ? 'Source: monthly record of facts, all 54 countries.' : 'Source : relevé mensuel des faits, 54 pays.') + (p.nPrec === null ? (en ? ' No comparison: the record does not cover the previous period yet.' : ' Pas de comparaison : le relevé ne couvre pas encore la période précédente.') : '') + '</p>';
 }
@@ -20771,8 +20772,8 @@ async function updSynthese() {
   // par CET appareil : un client qui lit le cache partagé voyait « 0 sources
   // actives » (18/12/2026), comme le libellé du tableau de bord.
   const okSrc=new Set(perimetre.map(a=>a.primary).filter(Boolean)).size;
-  document.getElementById('syCrit').innerHTML='<i class="ti ti-alert-triangle" style="font-size:var(--fs-micro);vertical-align:-1px"></i> '+crit+' critique'+(crit>1?'s':'');
-  document.getElementById('syHigh').innerHTML='<i class="ti ti-alert-circle" style="font-size:var(--fs-micro);vertical-align:-1px"></i> '+high+' élevé'+(high>1?'s':'');
+  document.getElementById('syCrit').innerHTML='<i class="ti ti-alert-triangle" style="font-size:var(--fs-micro);vertical-align:-1px"></i> '+crit+' majeur'+(crit>1?'s':'')+' ou important'+(crit>1?'s':'');
+  document.getElementById('syHigh').innerHTML='<i class="ti ti-alert-circle" style="font-size:var(--fs-micro);vertical-align:-1px"></i> '+high+' notable'+(high>1?'s':'');
   document.getElementById('sySrc').innerHTML='<i class="ti ti-database" style="font-size:var(--fs-micro);vertical-align:-1px"></i> '+okSrc+' source'+(okSrc>1?'s':'')+' ayant publié';
 
   const byCat={securite:[],humanitaire:[],politique:[],economique:[],divers:[]};
@@ -20808,7 +20809,7 @@ async function updSynthese() {
       const ps=gs(a.primary);
       const sc=a.score>=85?'rh':a.score>=65?'rm':'rl';
       const lc={crit:'slc',high:'slh',mod:'slm',ok:'sli'}[a.level]||'sli';
-      const lt={crit:'Critique',high:'Eleve',mod:'Modere',ok:'Stable'}[a.level]||'Info';
+      const lt=SentiqImportance.IMPORTANCE[impActu(a)].fr;
       const cc=CYS.find(x=>x.code===a.cy)||paysActu(a, null, 'fr');
       const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
       const villeTxt=geo.ville?(' · '+geo.ville+(geo.estime?' (estimé)':'')):'';
@@ -30154,7 +30155,7 @@ function chronologie30JoursHtml(c) {
       const titre = (!en && f.titreFr) ? f.titreFr : L(f.titre);
       const cot = (typeof COTATION_LIBELLES !== 'undefined') ? libelleCotationR({ cle: f.cotation, libelle: COTATION_LIBELLES[f.cotation] || '' }) : '';
       const lien = (sourcesVisibles() && f.url && /^https:\/\//.test(f.url)) ? ` <a href="${escHtml(f.url)}" target="_blank" rel="noopener">${escHtml(f.source || (en ? 'source' : 'source'))}</a>` : '';
-      items.push(`<li><span class="c30-niv">${f.niveau === 'crit' ? (en ? 'Critical' : 'Critique') : (en ? 'High' : 'Élevé')}</span> ${escHtml(titre)}<span class="c30-meta">${cot ? ' · ' + escHtml(cot) : ''}${lien}</span></li>`);
+      items.push(`<li><span class="c30-niv">${SentiqImportance.IMPORTANCE[SentiqImportance.importance({ titre: f.titreFr || f.titre, resume: f.resume || '', niveau: f.niveau, famille: (typeof SentiqReperes !== 'undefined') ? SentiqReperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreFr }).cle : '' })][en ? 'en' : 'fr']}</span> ${escHtml(titre)}<span class="c30-meta">${cot ? ' · ' + escHtml(cot) : ''}${lien}</span></li>`);
     });
     return items.length ? `<div class="c30-jour"><div class="c30-date">${fmtJour(j.jour)}</div><ul>${items.join('')}</ul></div>` : '';
   }).join('');
@@ -30200,7 +30201,7 @@ function themesActifsPays(arts) {
 }
 function libelleImportance(k) {
   const en = LANG === 'en';
-  return (en ? { crit: 'Critical', high: 'High', mod: 'Moderate', ok: 'Stable' } : { crit: 'Critique', high: 'Élevée', mod: 'Modérée', ok: 'Stable' })[k] || '';
+  return (en ? { crit: 'Important', high: 'Notable', mod: 'Information', ok: 'Information' } : { crit: 'Important', high: 'Notable', mod: 'Information', ok: 'Information' })[k] || '';
 }
 // Échelle 1-5 : les cinq niveaux dans l'ordre, celui du pays plein. Les
 // couleurs sont celles de NIV ; le glyphe et « Niveau N/5 » doublent la couleur.
@@ -31342,7 +31343,7 @@ function texteRapportPartage(type) {
     const nbPays = new Set(arts.filter(a => a.cy && a.cy !== 'INT').map(a => a.cy)).size;
     blocs.push(en
       ? arts.length + ' items · ' + nbCrit + ' critical · ' + nbHigh + ' high · ' + nbPays + ' countries'
-      : arts.length + ' actus · ' + nbCrit + ' critique' + (nbCrit > 1 ? 's' : '') + ' · ' + nbHigh + ' élevée' + (nbHigh > 1 ? 's' : '') + ' · ' + nbPays + ' pays');
+      : arts.length + ' actus · ' + nbCrit + ' majeure' + (nbCrit > 1 ? 's' : '') + ' ou importante' + (nbCrit > 1 ? 's' : '') + ' · ' + nbHigh + ' notable' + (nbHigh > 1 ? 's' : '') + ' · ' + nbPays + ' pays');
     let taille = entete.length + blocs[0].length;
     let n = 0;
     for (const a of choisis) {

@@ -16,10 +16,10 @@ const { bac, exposer, tranche, HTML: html } = require('./_bac.js');
 const corpsDe = (debut, fin) => { const i = html.indexOf(debut); assert.ok(i >= 0, debut); const j = html.indexOf(fin, i + debut.length); assert.ok(j > i, fin); return html.slice(i, j); };
 
 test('le niveau partage suit la langue de l interface', () => {
-  for (const [lang, attendu] of [['fr', 'MODÉRÉ'], ['en', 'MODERATE']]) {
+  for (const [lang, attendu] of [['fr', 'INFORMATION'], ['en', 'INFORMATION']]) {
     const ctx = exposer(bac('var LANG = ' + JSON.stringify(lang) + ';', tranche('function libelleNiveauPartage', 'function paysPartage')), 'libelleNiveauPartage');
     assert.strictEqual(ctx.libelleNiveauPartage('mod'), attendu);
-    assert.strictEqual(ctx.libelleNiveauPartage('crit'), lang === 'en' ? 'CRITICAL' : 'CRITIQUE');
+    assert.strictEqual(ctx.libelleNiveauPartage('crit'), 'IMPORTANT');
   }
 });
 

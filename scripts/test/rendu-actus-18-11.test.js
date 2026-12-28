@@ -6,7 +6,7 @@ const { HTML, tranche, bac } = require('./_bac');
 
 test('les libellés de gravité affichés sont accentués', () => {
   const corps = tranche('function lp(l)', '\n');
-  for (const mot of ["'ÉLEVÉ'", "'MODÉRÉ'", "'NON CONFIRMÉ'"]) assert.ok(corps.includes(mot), mot);
+  for (const mot of ["'IMPORTANT'", "'NOTABLE'", "'NON CONFIRMÉ'"]) assert.ok(corps.includes(mot), mot);
   assert.ok(!/'ELEVE'|'MODERE'|'NON CONF'/.test(corps));
 });
 
