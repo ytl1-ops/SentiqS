@@ -108,13 +108,12 @@ try {
      un utilisateur ayant deja choisi le sombre. Voir appliquerTheme()/
      toggleTheme() plus bas pour la logique complete (bouton, libelle). -->
 <script>
-// 20/10/2026 : le bleu nuit devient le theme par defaut (decision de
-// l'editeur). Seul un choix EXPLICITE du clair (bouton, cle
-// sentinel_theme_choix) le garde : l'ancienne cle sentinel_theme etait
-// reecrite a chaque chargement, elle ne dit pas ce que l'utilisateur a choisi.
-document.documentElement.setAttribute('data-theme', 'dark');
+// 28/12/2026 (YORO) : l'affichage clair est le theme par defaut. Seul un choix
+// EXPLICITE du sombre (bouton, cle sentinel_theme_choix) le garde : l'ancienne
+// cle sentinel_theme etait reecrite a chaque chargement.
+document.documentElement.setAttribute('data-theme', 'light');
 try {
-  if (localStorage.getItem('sentinel_theme_choix') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  if (localStorage.getItem('sentinel_theme_choix') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
 } catch (e) {}
 </script>
 <script>
@@ -298,15 +297,15 @@ html[data-theme="dark"]{
   --rl:rgba(139,26,26,.22);--rb:rgba(248,113,113,.4);--r:#F87171;
   --al:rgba(124,74,0,.22);--ab:rgba(243,171,61,.4);--a:#F3AB3D;
   --gl:rgba(15,79,42,.24);--gb:rgba(74,222,128,.4);--g:#4ADE80;--m:#D9A85C;--j:#FDE047;--j-txt:#FDE047;
-  --gr:#AFBDD6;--lg:#9FB0CC;--bd:#2A3573;
-  --sf:#0F1538;--w:#161E4D;--t:#EEF3FB;--t2:#C5D1E6;
+  --gr:#AFBDD6;--lg:#9FB0CC;--bd:#43528A;
+  --sf:#1D2749;--w:#242F58;--t:#EEF3FB;--t2:#C5D1E6;
   --voile:rgba(3,9,24,.74);--fenetre-ombre:0 24px 64px rgba(0,0,0,.5);
-  --ink:#0F1538;--ink-2:#1B2560;--ink-line:#2A3573;--ink-txt:#EEF3FB;--ink-mute:#A9B8D2;
-  --nav-bg:#0F1538;--nav-border:#2A3573;--nav-active:#EBD9A8;
+  --ink:#1D2749;--ink-2:#2E3A6B;--ink-line:#43528A;--ink-txt:#EEF3FB;--ink-mute:#A9B8D2;
+  --nav-bg:#1D2749;--nav-border:#43528A;--nav-active:#EBD9A8;
   --sigl:rgba(235,217,168,.16);--sigb:rgba(235,217,168,.42);--sig:#EBD9A8;
   --card-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -18px rgba(0,0,0,.7);
   --card-shadow-hover:0 0 0 1px rgba(235,217,168,.45),0 14px 34px -16px rgba(0,0,0,.75);
-  --page-bg:#0A0E27;
+  --page-bg:#171F3D;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 /* width:100% + overflow-x:hidden explicites (pas seulement le comportement
@@ -2814,34 +2813,34 @@ html[data-theme="dark"] body{
   background-image:
     radial-gradient(1100px 620px at -5% -10%,rgba(64,72,196,.32),transparent 62%),
     radial-gradient(900px 560px at 105% 0%,rgba(124,82,196,.18),transparent 60%),
-    linear-gradient(180deg,#0F1538 0%,#0A0E27 55%,#0F1538 100%);
+    linear-gradient(180deg,#1D2749 0%,#171F3D 55%,#1D2749 100%);
   background-attachment:fixed;
 }
-html[data-theme="dark"] .tb{background:linear-gradient(90deg,#080B20 0%,#141C54 55%,#0F1538 100%) !important;
+html[data-theme="dark"] .tb{background:linear-gradient(90deg,#1A2342 0%,#2A3670 55%,#1D2749 100%) !important;
   border-bottom:1px solid rgba(235,217,168,.55) !important;box-shadow:0 8px 24px -16px rgba(0,0,0,.8)}
 html[data-theme="dark"] .tb,html[data-theme="dark"] .nav-wrap{--t2:#C5D1E6;--b:var(--sig);--bl:rgba(235,217,168,.14);--bb:rgba(235,217,168,.42);--on-b:#0A1733}
 html[data-theme="dark"] .tb .logo-ico{border-color:var(--sig) !important;background:rgba(235,217,168,.10) !important;border-radius:8px}
 html[data-theme="dark"] .tb .logo-n{font-family:var(--font-serif) !important;text-transform:none;letter-spacing:.01em !important;font-size:var(--fs-lg) !important}
 html[data-theme="dark"] .tb .actu-btn,html[data-theme="dark"] .tb .disp-switch{border-color:rgba(235,217,168,.35) !important;border-radius:999px}
 html[data-theme="dark"] .tb .actu-btn:hover:not(:disabled){background:rgba(235,217,168,.14) !important;color:#fff}
-html[data-theme="dark"] .nav-wrap,html[data-theme="dark"] .nav-wrap .nav{background:linear-gradient(180deg,#081633 0%,#06112A 100%) !important}
-html[data-theme="dark"] .nav-wrap{border-right-color:#16305E !important}
+html[data-theme="dark"] .nav-wrap,html[data-theme="dark"] .nav-wrap .nav{background:linear-gradient(180deg,#1D2749 0%,#1A2342 100%) !important}
+html[data-theme="dark"] .nav-wrap{border-right-color:#43528A !important}
 html[data-theme="dark"] .nav-wrap .ntab{letter-spacing:.06em !important;border-radius:0 10px 10px 0 !important}
 html[data-theme="dark"] .nav-wrap .ntab.on{background:linear-gradient(90deg,rgba(235,217,168,.18),rgba(235,217,168,.04)) !important;color:#fff !important}
 html[data-theme="dark"] .main,html[data-theme="dark"] .layout{background:transparent}
 html[data-theme="dark"] .art{background:var(--w);border:1px solid var(--bd);border-left-width:3px;border-radius:12px;margin:0 var(--sp-3) var(--sp-2);box-shadow:var(--card-shadow)}
-html[data-theme="dark"] .art:hover{background:#132B5C;box-shadow:var(--card-shadow-hover)}
+html[data-theme="dark"] .art:hover{background:#2D3A6C;box-shadow:var(--card-shadow-hover)}
 html[data-theme="dark"] .art.lc2{border-left-color:var(--r)}html[data-theme="dark"] .art.lh2{border-left-color:var(--a)}
 html[data-theme="dark"] .art.lm2{border-left-color:var(--j)}html[data-theme="dark"] .art.lo2{border-left-color:var(--g)}
-html[data-theme="dark"] .art.new-art{background:#1D2866}
+html[data-theme="dark"] .art.new-art{background:#313E78}
 html[data-theme="dark"] .auth-btn:hover,html[data-theme="dark"] .dbt.p:hover,
 html[data-theme="dark"] .dlp:hover,html[data-theme="dark"] .user-form button:hover{background:#F0CB8A}
 html[data-theme="dark"] .cbar-fill{background:linear-gradient(90deg,#B9A36A,#EBD9A8) !important}
 html[data-theme="dark"] .acard,html[data-theme="dark"] .si-card,html[data-theme="dark"] .rp-card{box-shadow:var(--card-shadow)}
-html[data-theme="dark"] .kpi-tile{background:linear-gradient(160deg,#1D2866 0%,#161E4D 70%) !important;border-color:#34408A !important}
+html[data-theme="dark"] .kpi-tile{background:linear-gradient(160deg,#313E78 0%,#242F58 70%) !important;border-color:#34408A !important}
 html[data-theme="dark"] .kpi-tile:hover{box-shadow:var(--card-shadow-hover)}
 html[data-theme="dark"] .kpi-tile .kpi-v{font-family:var(--font-serif);font-weight:700 !important}
-html[data-theme="dark"] .auth-overlay,html[data-theme="dark"] .skyline-scene{background:radial-gradient(1000px 600px at 20% 10%,#17336F 0%,transparent 60%),linear-gradient(180deg,#0F1538,#050D24) !important}
+html[data-theme="dark"] .auth-overlay,html[data-theme="dark"] .skyline-scene{background:radial-gradient(1000px 600px at 20% 10%,#17336F 0%,transparent 60%),linear-gradient(180deg,#1D2749,#171F3D) !important}
 html[data-theme="dark"] .ops-vignette{background:radial-gradient(ellipse 75% 65% at 50% 42%,rgba(7,20,49,0) 0%,rgba(7,20,49,.55) 68%,rgba(5,13,36,.92) 100%)}
 html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#34408A}
 html[data-theme="dark"] .feed-pays-hd{background:rgba(7,20,49,.92);backdrop-filter:blur(6px)}
@@ -3635,7 +3634,7 @@ html.bandes-repliees [data-bande]{display:none !important}
    n'est jamais recolorée au survol. */
 html[data-theme="dark"]{--r-sm:4px;--r-md:6px;--r-lg:8px;--card-radius:6px}
 html[data-theme="dark"] body{background-image:none !important;background-color:var(--page-bg)}
-html[data-theme="dark"] .tb{background:#0A0E27 !important;border-bottom:1px solid rgba(235,217,168,.35) !important;box-shadow:none !important}
+html[data-theme="dark"] .tb{background:#1D2749 !important;border-bottom:1px solid rgba(235,217,168,.35) !important;box-shadow:none !important}
 html[data-theme="dark"] .tb .actu-btn,html[data-theme="dark"] .tb .disp-switch{border-radius:6px}
 html[data-theme="dark"] .nav-wrap,html[data-theme="dark"] .nav-wrap .nav{background:#0C1233 !important}
 html[data-theme="dark"] .nav-wrap .ntab{border-radius:0 !important}
@@ -3661,7 +3660,7 @@ html:is(.actus-editorial,.actus-veille,.actus-grille) body #v-flux .art{backgrou
 html body .une-carte{border-radius:6px}
 html body .une-carte .vact-une{border-radius:6px 6px 0 0}
 /* Fond de l'écran de connexion : aplat, sans halo. */
-html[data-theme="dark"] body .auth-overlay,html[data-theme="dark"] body .skyline-scene{background:#0A0E27 !important}
+html[data-theme="dark"] body .auth-overlay,html[data-theme="dark"] body .skyline-scene{background:#171F3D !important}
 /* Écran de connexion : les étiquettes décoratives des quatre coins
    (« Réseau de surveillance · temps réel »…) ne disaient rien d'utile. */
 .ops-label{display:none !important}
@@ -29264,7 +29263,7 @@ function carteSurete(cy, ou) {
     const gris = (points, couleur) => (points || []).map(pt => { const x = Math.round((pt[0] - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - pt[1]) * fond.ech); return '<circle cx="' + x + '" cy="' + y + '" r="' + Math.min(34, Math.round(5 + 2 * Math.sqrt(pt[2]))) + '" fill="' + couleur + '" fill-opacity=".4"/>'; }).join('');
     // Pays limitrophes, teintés selon leur niveau d'alerte.
     const voisins = (fond.voisins || []).map(v => Object.assign({ n: (PAYS_INFO[v.cy] || {}).name || v.cy, s: calcAlertScore(v.cy) }, v));
-    const autour = voisins.map(v => '<path d="' + v.d + '" fill="' + NIV[v.s.key].col + '" fill-opacity=".38" stroke="' + NIV[v.s.key].col + '" stroke-opacity=".38" stroke-width="1"><title>' + escHtml(v.n) + ' : ' + NIV[v.s.key].label + '</title></path>').join('');
+    const autour = voisins.map(v => '<path d="' + v.d + '" fill="' + NIV[v.s.key].col + '" fill-opacity=".5" stroke="' + NIV[v.s.key].col + '" stroke-opacity=".5" stroke-width="1"><title>' + escHtml(v.n) + ' : ' + NIV[v.s.key].label + '</title></path>').join('');
     const nomsAutour = voisins.map(v => '<text x="' + v.x + '" y="' + v.y + '" text-anchor="middle" style="font-size:30px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(v.n) + '</text>').join('');
     const marge = voisins.length ? 190 : 30;
     // Violences recensées chez les voisins, à leur emplacement réel (les points
@@ -29281,13 +29280,13 @@ function carteSurete(cy, ou) {
     const note = t => '<div style="font-size:var(--fs-micro);color:var(--lg);">' + t + '</div>';
     const max = Math.max(1, ...d.lieux.map(l => l[1]));
     const situes = d.lieux.filter(l => fond.lieux[l[0]]);
-    const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? 'var(--r)' : 'var(--a)') + '" fill-opacity=".75" stroke="var(--w)" stroke-width="2" data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
+    const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? '#ef2b2b' : '#ff9800') + '" fill-opacity=".85" stroke="var(--w)" stroke-width="2" data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
       + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="cursor:pointer;font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
     cartes = '<div class="cs-cartes"><div>' + titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(grisVoisins('points', '#8b5cf6') + gris(hist.points, '#8b5cf6'), 'Violence mortelle des années antérieures')
       + legende([pastille('#8b5cf6', 'Violence mortelle (UCDP)')]) + '</div><div>'
       + titre('Année en cours (' + an + ')') + dessin(grisVoisins('pointsAn', '#38bdf8') + gris(hist.pointsAn, '#38bdf8') + recents, 'Évènements de l’année en cours')
       + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point rouge ou orange pour voir la localité.</div>'
-      + legende([pastille('var(--r)', 'Terrorisme'), pastille('var(--a)', 'Autres évènements'), pastille('#38bdf8', 'Violence mortelle de l’année (UCDP)')])
+      + legende([pastille('#ef2b2b', 'Terrorisme'), pastille('#ff9800', 'Autres évènements'), pastille('#38bdf8', 'Violence mortelle de l’année (UCDP)')])
       + '</div></div>'
       + (voisins.length
         ? titre('Pays limitrophes et niveau d’alerte')
