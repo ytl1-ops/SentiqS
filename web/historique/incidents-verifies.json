@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T08:43:33.142Z",
+ "genere": "2026-12-28T08:54:30.685Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -830,7 +830,7 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.3,
+   "score": 3.2,
    "evenements": 6,
    "confirmes": 1,
    "terroristes": 0,
@@ -1061,7 +1061,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.3,
+   "score": 50.9,
    "evenements": 166,
    "confirmes": 57,
    "terroristes": 8,
@@ -3045,7 +3045,7 @@
    "tendance": [
     13,
     1,
-    219,
+    220,
     20
    ],
    "lieux": [
@@ -5061,8 +5061,8 @@
    "tendance": [
     12,
     0,
-    356,
-    22
+    355,
+    23
    ],
    "lieux": [
     [
@@ -5403,15 +5403,15 @@
      4
     ],
     "Criminalité violente": [
-     5,
-     12
+     6,
+     13
     ]
    },
    "tendance": [
-    44,
+    45,
     41,
-    429,
-    317
+    431,
+    316
    ],
    "lieux": [
     [
@@ -5737,6 +5737,31 @@
      ]
     ],
     [
+     "Sikasso",
+     3,
+     1,
+     [
+      [
+       "28/12/2026",
+       "Insécurité à Sikasso : le 2e arrondissement met la main sur un membre présumé d’un réseau de braqueurs",
+       "Bamada",
+       "https://bamada.net/insecurite-a-sikasso-le-2e-arrondissement-met-la-main-sur-un-membre-presume-dun-reseau-de-braqueurs"
+      ],
+      [
+       "27/12/2026",
+       "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
+      ],
+      [
+       "12/11/2026",
+       "Opération Dougoukoloko : les FAMa frappent des positions terroristes à Niono, Tessalit et Gourma-Rharous",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/312657-operation-dougoukoloko-les-fama-frappent-des-positions-ter-3.html"
+      ]
+     ]
+    ],
+    [
      "Djenné",
      2,
      2,
@@ -5870,25 +5895,6 @@
      ]
     ],
     [
-     "Sikasso",
-     2,
-     1,
-     [
-      [
-       "27/12/2026",
-       "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
-      ],
-      [
-       "12/11/2026",
-       "Opération Dougoukoloko : les FAMa frappent des positions terroristes à Niono, Tessalit et Gourma-Rharous",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/312657-operation-dougoukoloko-les-fama-frappent-des-positions-ter-3.html"
-      ]
-     ]
-    ],
-    [
      "Tessalit",
      2,
      2,
@@ -6001,6 +6007,17 @@
    ],
    "derniers": [
     {
+     "date": "28/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "high",
+     "titre": "Insécurité à Sikasso : le 2e arrondissement met la main sur un membre présumé d’un réseau de braqueurs",
+     "extrait": "Dans le cadre du renforcement des actions de lutte contre la criminalité et la délinquance, engagées par le Directeur Régional de la Police Nationale de Sikasso, le Contrôleur Principal de Police…",
+     "lieu": "Sikasso",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/insecurite-a-sikasso-le-2e-arrondissement-met-la-main-sur-un-membre-presume-dun-reseau-de-braqueurs"
+    },
+    {
      "date": "27/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
@@ -6098,17 +6115,6 @@
      "recoupe": true,
      "src": "France 24",
      "url": "https://www.france24.com/fr/vid%C3%A9o/20261221-mali-10-civils-dont-des-enfants-tu%C3%A9s-dans-le-nord-du-pays"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "Mali : l'armée annonce au moins sept « terroristes » neutralisés près de Dogofri et de Tonka",
-     "extrait": "Les Forces armées maliennes (FAMa) affirment avoir neutralisé au moins sept « terroristes » lors de deux opérations menées jeudi et vendredi.",
-     "lieu": "Bamako",
-     "recoupe": true,
-     "src": "Malijet",
-     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313335-mali-larmee-annonce-au-moins-sept-terroristes-neutral.html"
     }
    ]
   },
@@ -6551,7 +6557,7 @@
    "tendance": [
     30,
     2,
-    206,
+    207,
     8
    ],
    "lieux": [
@@ -6982,7 +6988,7 @@
     11,
     7,
     214,
-    152
+    151
    ],
    "lieux": [
     [
@@ -7295,7 +7301,7 @@
    "tendance": [
     244,
     17,
-    2492,
+    2494,
     85
    ],
    "lieux": [
@@ -9155,7 +9161,7 @@
     49,
     19,
     1406,
-    641
+    642
    ],
    "lieux": [
     [
@@ -11173,7 +11179,7 @@
    "tendance": [
     22,
     1,
-    294,
+    295,
     12
    ],
    "lieux": [
@@ -11277,6 +11283,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "La police de Mpumalanga recherche un bébé de deux mois enlevé le jour de Noël",
@@ -11296,17 +11313,6 @@
      "recoupe": false,
      "src": "The Citizen",
      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
     },
     {
      "date": "25/12/2026",
@@ -11589,7 +11595,7 @@
    "tendance": [
     9,
     0,
-    94,
+    95,
     4
    ],
    "lieux": [
