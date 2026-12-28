@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T23:10:42.328Z",
+ "genere": "2026-12-28T23:57:22.566Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -1082,7 +1082,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.9,
+   "score": 50.2,
    "evenements": 165,
    "confirmes": 57,
    "terroristes": 7,
@@ -1622,6 +1622,17 @@
    "derniersAccidents": [
     {
      "date": "28/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Angola: huit mois après les inondations, l'impatience grandit chez les sinistrés de Benguela",
+     "extrait": "En Angola, à 500 kilomètres au sud de Luanda, la ville de Benguela porte encore les stigmates des inondations d'avril 2026.",
+     "lieu": "Benguela",
+     "recoupe": true,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261228-angola-huit-mois-apr%C3%A8s-les-inondations-l-impatience-grandit-chez-les-sinistr%C3%A9s-de-benguela"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Une collision entre une voiture et une moto fait une mort et six blessés à Malanje",
@@ -1641,17 +1652,6 @@
      "recoupe": false,
      "src": "O País (Angola)",
      "url": "https://opais.ao/ultima_hora/acidentes-de-viacao-matam-cinco-pessoas-e-deixam-27-feridos-em-luanda/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Angola: huit mois après les inondations, l'impatience grandit chez les sinistrés de Benguela",
-     "extrait": "En Angola, à 500 kilomètres au sud de Luanda, la ville de Benguela porte encore les stigmates des inondations d'avril 2026.",
-     "lieu": "Benguela",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261228-angola-huit-mois-apr%C3%A8s-les-inondations-l-impatience-grandit-chez-les-sinistr%C3%A9s-de-benguela"
     },
     {
      "date": "26/12/2026",
@@ -1734,7 +1734,7 @@
    "tendance": [
     1,
     1,
-    129,
+    130,
     9
    ],
    "lieux": [
@@ -4594,7 +4594,7 @@
    "tendance": [
     13,
     1,
-    237,
+    238,
     23
    ],
    "lieux": [
@@ -5853,7 +5853,7 @@
    "tendance": [
     33,
     10,
-    449,
+    450,
     162
    ],
    "lieux": [
@@ -6694,7 +6694,7 @@
     10,
     7,
     301,
-    181
+    180
    ],
    "lieux": [
     [
@@ -11411,8 +11411,8 @@
      7
     ],
     "Terrorisme": [
-     34,
-     38,
+     35,
+     39,
      4
     ],
     "Manifestations et émeutes": [
@@ -11608,6 +11608,17 @@
    "derniersAccidents": [
     {
      "date": "28/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
+     "extrait": "",
+     "lieu": "Ogun, Plateau",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
@@ -11627,17 +11638,6 @@
      "recoupe": true,
      "src": "Business News Nigeria",
      "url": "https://businessday.ng/health/article/ebola-toll-rises-to-7070-deaths-14032-cases/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
-     "extrait": "",
-     "lieu": "Ogun, Plateau",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
     },
     {
      "date": "25/12/2026",
@@ -11718,9 +11718,9 @@
     }
    ],
    "tendance": [
-    246,
+    247,
     20,
-    2528,
+    2531,
     123
    ],
    "lieux": [
@@ -13083,6 +13083,17 @@
     },
     {
      "date": "28/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "EXCLUSIF: Des soldats nigérians combattent Boko Haram et l'ISWAP se plaint de salaires impayés et à moitié payés à Noël; l'armée suggère des problèmes bancaires",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Sahara Reporters",
+     "url": "https://saharareporters.com/2026/12/28/exclusive-nigerian-soldiers-fighting-boko-haram-iswap-complain-unpaid-half-paid-salaries"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
@@ -13102,17 +13113,6 @@
      "recoupe": true,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "La NDC annule une manifestation prévue à Kano",
-     "extrait": "",
-     "lieu": "Kano",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
     }
    ]
   },
@@ -14174,7 +14174,7 @@
     41,
     16,
     1431,
-    640
+    642
    ],
    "lieux": [
     [
