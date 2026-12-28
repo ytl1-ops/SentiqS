@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche sécurité réseau — SentiqS</title>
+<meta name="description" content="Domaines à autoriser et mesures de sécurité de SentiqS, pour les services informatiques.">
+<meta name="robots" content="noindex,follow">
+<style>
+  :root { color-scheme: light dark; --gris: #475569; --lien: #1d4ed8; --bord: #cbd5e1; }
+  @media (prefers-color-scheme: dark) { :root { --gris: #a8b5c8; --lien: #8ab4f8; --bord: #334155; } }
+  body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 2rem; }
+  a { color: var(--lien); } li { margin: .3rem 0; overflow-wrap: anywhere; } code { font-size: .92em; }
+  .note { color: var(--gris); font-size: .9rem; }
+  @media print { body { padding: 0; font-size: 12px; } }
+</style>
+</head>
+<body>
+<h1>SentiqS : fiche pour le service informatique</h1>
+<p>SentiqS est une application web de veille de sûreté sur les pays d'Afrique. Elle ne s'installe pas : elle s'ouvre dans le navigateur, en HTTPS (port 443) uniquement.</p>
+
+<h2>Domaines à autoriser</h2>
+<p><strong>Indispensables (application)</strong></p>
+<ul>
+  <li><code>sentiqs.com</code> et <code>www.sentiqs.com</code></li>
+  <li><code>sentiqs-235ce.web.app</code> (même application, hébergement Google Firebase)</li>
+</ul>
+<p><strong>Indispensables pour se connecter</strong></p>
+<ul>
+  <li><code>identitytoolkit.googleapis.com</code>, <code>securetoken.googleapis.com</code> (comptes)</li>
+  <li><code>firestore.googleapis.com</code> (profil et actualités partagées)</li>
+</ul>
+<p><strong>Selon les fonctions utilisées</strong></p>
+<ul>
+  <li>Bouton « Continuer avec Google » : <code>accounts.google.com</code>, <code>apis.google.com</code>, <code>sentiqs-235ce.firebaseapp.com</code></li>
+  <li>Notifications : <code>firebaseinstallations.googleapis.com</code>, <code>fcmregistrations.googleapis.com</code></li>
+  <li>Paiement : <code>paystack.shop</code>, <code>pay.google.com</code></li>
+  <li>« Autour de moi » : <code>api.bigdatacloud.net</code> ; taux de change : <code>cdn.jsdelivr.net</code></li>
+</ul>
+<p class="note">Les images d'illustration viennent des sites des médias cités. Les bloquer n'empêche pas l'application de fonctionner.</p>
+
+<h2>Mesures en place</h2>
+<ul>
+  <li>HTTPS imposé (HSTS, avec sous-domaines).</li>
+  <li>En-têtes : politique de contenu (CSP), affichage dans un cadre limité au site, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code> (caméra et micro interdits).</li>
+  <li>Les bibliothèques de génération des documents et de connexion sont servies depuis le site, après contrôle de leur empreinte.</li>
+  <li>Aucun module à installer, aucune extension.</li>
+</ul>
+
+<h2>Navigateurs</h2>
+<p>Versions récentes de Chrome, Edge, Firefox et Safari. Internet Explorer n'est pas pris en charge.</p>
+
+<h2>Classement par les filtres web</h2>
+<p>Catégorie attendue : information ou actualités, ou services aux entreprises (sécurité). Le domaine n'est pas un domaine stationné. Si votre filtre le classe ainsi, merci de demander son reclassement à l'éditeur du filtre et de vider le cache DNS.</p>
+
+<h2>Sans compte</h2>
+<p>Les <a href="bulletins/">bulletins publics par pays</a> se lisent sans connexion.</p>
+
+<h2>Données et contact</h2>
+<p><a href="legal/confidentialite.html">Politique de confidentialité</a> · <a href="legal/mentions-legales.html">Mentions légales</a> · <a href="SentiqS_Web.html#contact">Nous contacter</a></p>
+</body>
+</html>
