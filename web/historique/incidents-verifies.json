@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T21:55:15.503Z",
+ "genere": "2026-12-28T22:13:01.778Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -40,7 +40,7 @@
     "title": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
     "level": "marron",
     "weight": 1,
-    "src": "Actualité.cd · Radio Okapi (RD Congo)",
+    "src": "Actualité.cd · Radio Okapi (RD Congo) · AllAfrica (CD)",
     "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
    },
    {
@@ -1093,7 +1093,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.9,
+   "score": 50.9,
    "evenements": 165,
    "confirmes": 57,
    "terroristes": 7,
@@ -2763,8 +2763,8 @@
    "tendance": [
     1,
     0,
-    22,
-    4
+    21,
+    5
    ],
    "lieux": [],
    "derniers": [
@@ -3096,7 +3096,7 @@
    "tendance": [
     100,
     5,
-    1056,
+    1057,
     44
    ],
    "lieux": [
@@ -3329,15 +3329,15 @@
      [
       [
        "28/12/2026",
-       "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
-      ],
-      [
-       "28/12/2026",
        "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
        "Actualité.cd",
        "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+      ],
+      [
+       "28/12/2026",
+       "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
       ],
       [
        "17/12/2026",
@@ -3786,6 +3786,17 @@
     },
     {
      "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+     "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
+     "lieu": "Walikale, Masisi",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "mod",
      "titre": "Manifestations prévues pour le 17 janvier à Kinshasa",
@@ -3805,17 +3816,6 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
-     "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
-     "lieu": "Walikale, Masisi",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
     },
     {
      "date": "28/12/2026",
@@ -6705,7 +6705,7 @@
     10,
     7,
     301,
-    183
+    182
    ],
    "lieux": [
     [
@@ -7847,7 +7847,7 @@
    "tendance": [
     5,
     3,
-    105,
+    106,
     13
    ],
    "lieux": [
@@ -11121,7 +11121,7 @@
     12,
     8,
     221,
-    148
+    146
    ],
    "lieux": [
     [
@@ -11731,7 +11731,7 @@
    "tendance": [
     247,
     19,
-    2525,
+    2527,
     122
    ],
    "lieux": [
@@ -11779,6 +11779,12 @@
      [
       [
        "28/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -11800,12 +11806,6 @@
        "Des bandits ont coupé la main de mon fils avant de tuer 17 villageois — cultivateur du plateau",
        "Punch Nigeria",
        "https://punchng.com/bandits-cut-off-my-sons-hand-before-killing-17-villagers-plateau-farmer/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "25/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ]
      ]
     ],
@@ -11814,6 +11814,12 @@
      13,
      1,
      [
+      [
+       "28/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
       [
        "26/12/2026",
        "L'armée débarrasse des soldats d'un passager tué à Osun",
@@ -11825,12 +11831,6 @@
        "Les kidnappeurs nous battent tous les jours, nous nourrissent de garri la nuit – Osun victime",
        "Punch Nigeria",
        "https://punchng.com/kidnappers-beat-us-daily-fed-us-garri-at-night-osun-victim/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "25/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "25/12/2026",
@@ -11852,7 +11852,7 @@
      7,
      [
       [
-       "25/12/2026",
+       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -11890,6 +11890,12 @@
      [
       [
        "28/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -11899,12 +11905,6 @@
        "Des hommes armés décapitent un éleveur dans la communauté de Kaduna",
        "Daily Trust",
        "https://dailytrust.com/gunmen-behead-herder-in-kaduna-community/"
-      ],
-      [
-       "25/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "25/12/2026",
@@ -11926,7 +11926,7 @@
      1,
      [
       [
-       "25/12/2026",
+       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12001,15 +12001,15 @@
      [
       [
        "28/12/2026",
-       "La NDC annule une manifestation prévue à Kano",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
-      ],
-      [
-       "25/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
+       "La NDC annule une manifestation prévue à Kano",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
       ],
       [
        "24/12/2026",
@@ -12075,15 +12075,15 @@
      [
       [
        "28/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "25/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "23/12/2026",
@@ -12260,15 +12260,15 @@
      [
       [
        "28/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "25/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "21/12/2026",
@@ -12370,16 +12370,16 @@
      1,
      [
       [
+       "28/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
        "27/12/2026",
        "C’Rivers, Bauchi bouscule: la police lit l’acte d’émeute comme des décès près de 40",
        "Punch Nigeria",
        "https://punchng.com/crivers-bauchi-stampedes-police-read-riot-act-as-deaths-near-40/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "25/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "21/12/2026",
@@ -12463,7 +12463,7 @@
      2,
      [
       [
-       "25/12/2026",
+       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12619,6 +12619,12 @@
      [
       [
        "28/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12628,12 +12634,6 @@
        "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
-      ],
-      [
-       "25/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "22/12/2026",
@@ -12768,7 +12768,7 @@
      1,
      [
       [
-       "25/12/2026",
+       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13017,6 +13017,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+     "extrait": "",
+     "lieu": "Katsina, Borno",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13113,17 +13124,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des hommes armés décapitent un éleveur dans la communauté de Kaduna",
-     "extrait": "",
-     "lieu": "Kaduna",
-     "recoupe": true,
-     "src": "Daily Trust",
-     "url": "https://dailytrust.com/gunmen-behead-herder-in-kaduna-community/"
     }
    ]
   },
@@ -13762,7 +13762,7 @@
     "Criminalité violente": [
      4,
      7,
-     2
+     1
     ],
     "Manifestations et émeutes": [
      13,
@@ -14183,9 +14183,9 @@
    ],
    "tendance": [
     41,
-    17,
-    1426,
-    644
+    16,
+    1428,
+    643
    ],
    "lieux": [
     [
@@ -16097,8 +16097,8 @@
      1
     ],
     "Accidents de la route": [
-     2,
-     2,
+     3,
+     3,
      0
     ]
    },
@@ -16123,6 +16123,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "28/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "RN1 : une collision fait 3 morts à Agbatitoè",
+     "extrait": "La route nationale N°1 (RN1) a été le théâtre d’un grave accident de circulation, ce lundi 28 décembre 2026.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Le Nouveau Reporter",
+     "url": "https://lenouveaureporter.com/rn1-une-collision-fait-3-morts-a-agbatitoe/"
+    },
     {
      "date": "22/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -16221,23 +16232,12 @@
      "recoupe": false,
      "src": "Icilome",
      "url": "https://icilome.com/2026/11/togo-colloque-scientifique-sur-le-diabete-medecins-et-patients-font-front-commun-contre-lepidemie/"
-    },
-    {
-     "date": "26/11/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Togo / Inondation : 20,5 km de caniveaux prévus sur la période 2027-2028",
-     "extrait": "Le gouvernement togolais envisage d'accélérer la construction de caniveaux afin d'améliorer l'évacuation des eaux pluviales et de limiter les risques d'inondation.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Le Nouveau Reporter",
-     "url": "https://lenouveaureporter.com/togo-inondation-205-km-de-caniveaux-prevus-sur-la-periode-2027-2028/"
     }
    ],
    "tendance": [
     3,
     2,
-    193,
+    194,
     188
    ],
    "lieux": [
