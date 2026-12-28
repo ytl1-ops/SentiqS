@@ -19877,7 +19877,9 @@ const FONDS_CARTE = {};
 let UCDP = null;
 let ucdpDemande = null;
 function chargerUcdp() {
-  if (!ucdpDemande) ucdpDemande = fetch('historique/ucdp.json').then(r => r.ok ? r.json() : null).then(j => { UCDP = j; if (j) j.enCours = String(new Date().getFullYear()); return j; }).catch(() => null);
+  const lire = f => fetch('historique/' + f).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!ucdpDemande) ucdpDemande = Promise.all([lire('ucdp.json'), lire('faits-documentes.json')]).then(([j, docs]) => {
+    UCDP = j; if (j) { j.enCours = String(new Date().getFullYear()); j.documentes = docs || {}; } return j; });
   return ucdpDemande;
 }
 function chargerIncidentsAuto() {
@@ -29258,26 +29260,45 @@ function tendancesSurete(cy, d) {
     + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Données UCDP de l’année en cours provisoires. Seuil : variation d’au moins 10 %.</div>';
 }
 
-// Un point de la carte ouvre le détail de sa localité.
-function detailLieuCarte(cible) {
-  const cy = cible.getAttribute('data-cy'), lieu = cible.getAttribute('data-lieu');
+// Chaque point de la carte ouvre ses faits, avec leur source (28/12/2026).
+const POINTS_CARTE = [];
+function pointCliquable(info) {
+  POINTS_CARTE.push(info);
+  return ' data-pt="' + (POINTS_CARTE.length - 1) + '" role="button" tabindex="0" style="cursor:pointer;"';
+}
+const lienSource = (url, nom) => /^https?:\/\//.test(url || '') ? '<a href="' + escHtml(url) + '" target="_blank" rel="noopener" style="color:var(--b);font-weight:700;">' + escHtml(nom) + '</a>' : escHtml(nom);
+// Fait UCDP : [date, camps, morts, source d'origine].
+function faitUcdp(f, cy) {
+  if (!f) return null;
+  const p = UCDP && UCDP.pays[cy];
+  return { date: String(f[0]).split('-').reverse().join('/'), titre: f[1] + ' — morts : ' + f[2], origine: f[3],
+    lien: p && p.id ? 'https://ucdp.uu.se/country/' + p.id : (UCDP && UCDP.url), media: 'UCDP' };
+}
+function detailPointCarte(cible) {
   const boite = cible.closest('svg').parentElement.querySelector('.carte-lieu');
-  const d = CARTE_SURETE[cy];
-  if (!boite || !d) return;
-  const l = d.lieux.find(x => x[0] === lieu) || [lieu, 0, 0];
-  const faits = d.derniers.filter(e => e.lieu.split(', ').includes(lieu));
-  boite.innerHTML = '<div style="border:1px solid var(--bd);border-radius:6px;padding:6px 8px;margin-top:4px;"><strong>' + escHtml(lieu) + '</strong>'
-    + ' · <span>Évènements (90 jours) : ' + l[1] + '</span> · <span>Terrorisme : ' + l[2] + '</span>'
-    + faits.map(e => '<div style="margin-top:3px;">' + escHtml(e.date) + ' · ' + escHtml(L(e.titre)) + '</div>').join('') + '</div>';
+  if (!boite) return;
+  let info = POINTS_CARTE[Number(cible.getAttribute('data-pt'))];
+  if (cible.hasAttribute('data-lieu')) {
+    const cy = cible.getAttribute('data-cy'), lieu = cible.getAttribute('data-lieu');
+    const l = ((CARTE_SURETE[cy] || {}).lieux || []).find(x => x[0] === lieu);
+    if (!l) return;
+    info = { titre: lieu + ' — évènements (90 jours) : ' + l[1] + ', terrorisme : ' + l[2],
+      faits: (l[3] || []).map(f => ({ date: f[0], titre: L(f[1]), media: sourcesVisibles() ? f[2] : '', lien: f[3] })) };
+  }
+  if (!info) return;
+  boite.innerHTML = '<div style="border:1px solid var(--bd);border-radius:6px;padding:6px 8px;margin-top:4px;"><strong>' + escHtml(info.titre) + '</strong>'
+    + info.faits.filter(Boolean).map(f => '<div style="margin-top:5px;">' + escHtml(f.date) + ' · ' + escHtml(f.titre)
+      + (f.media ? ' · ' + (f.media === 'UCDP' ? lienSource(f.lien, 'Voir sur UCDP') : lienSource(f.lien, 'Lire sur ' + f.media)) : '')
+      + (f.origine ? '<div style="color:var(--lg);">Source d’origine : ' + escHtml(f.origine) + '</div>' : '') + '</div>').join('') + '</div>';
 }
 document.addEventListener('click', function (ev) {
   const v = ev.target && ev.target.closest && ev.target.closest('[data-voisin]');
   if (v) { const cy = v.getAttribute('data-voisin'); const o = document.getElementById('vuePaysOverlay'); if (o) o.remove(); ouvrirVuePays(cy); return; }
-  const c = ev.target && ev.target.closest && ev.target.closest('[data-lieu]');
-  if (c && c.closest('svg')) detailLieuCarte(c);
+  const c = ev.target && ev.target.closest && ev.target.closest('[data-lieu],[data-pt]');
+  if (c && c.closest('svg')) detailPointCarte(c);
 });
 document.addEventListener('keydown', function (ev) {
-  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('circle[data-lieu]')) { ev.preventDefault(); detailLieuCarte(ev.target); }
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('circle[data-lieu],circle[data-pt],rect[data-pt]')) { ev.preventDefault(); detailPointCarte(ev.target); }
 });
 
 // Impression de la fiche seule, sections dépliées, sur fond blanc.
@@ -29338,7 +29359,7 @@ function carteSurete(cy, ou) {
     const grisVoisins = (champ, couleur) => voisins.map(v => gris((((UCDP && UCDP.pays[v.cy]) || {})[champ] || []).filter(pt => {
       const x = (pt[0] - fond.o) * fond.k * fond.ech, y = (fond.n - pt[1]) * fond.ech;
       return x > -marge && x < fond.w + marge && y > -marge && y < fond.h + marge;
-    }), couleur)).join('');
+    }), couleur, v.cy)).join('');
     const dessin = (dedans, nom) => '<svg viewBox="' + (-marge) + ' ' + (-marge) + ' ' + (fond.w + 2 * marge) + ' ' + (fond.h + 2 * marge) + '" role="img" aria-label="' + nom + '" style="width:100%;max-height:420px;display:block;">'
       + autour
       + fond.regions.map(r => '<path d="' + r.d + '" fill="var(--sf)" stroke="var(--t2)" stroke-width="2"><title>' + escHtml(r.n || '') + '</title></path>').join('') + dedans + nomsAutour + '</svg>';
@@ -29350,15 +29371,22 @@ function carteSurete(cy, ou) {
     const marquesJihad = l => l.map((j, i) => { const x = Math.round((j[4] - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - j[3]) * fond.ech);
       return '<circle' + pointCliquable({ titre: j[1] + ' ' + j[0].slice(0, 4), faits: [faitUcdp(j[5], cy)] }) + ' cx="' + x + '" cy="' + y + '" r="16" fill="#ef2b2b" fill-opacity=".85" stroke="var(--w)" stroke-width="3"><title>' + escHtml(j[0] + ' · ' + j[1] + ' : ' + j[2]) + '</title></circle>'
         + (i < 6 && !l.slice(0, i).some(k => k[1] === j[1]) ? '<text x="' + (x + (x > fond.w * 0.7 ? -20 : 20)) + '" y="' + (y + 10) + '" text-anchor="' + (x > fond.w * 0.7 ? 'end' : 'start') + '" style="font-size:30px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(j[1] + ' ' + j[0].slice(0, 4)) + '</text>' : ''); }).join('');
-    const listeJihad = l => l.length ? '<div style="font-size:var(--fs-micro);color:var(--t);margin-top:4px;">' + l.slice(0, 8).map(j => '<div style="border-bottom:1px solid var(--bd);padding:2px 0;">' + escHtml(j[0].split('-').reverse().join('/')) + ' · <strong>' + escHtml(j[1]) + '</strong> · <span>Morts : ' + j[2] + '</span></div>').join('') + '</div>' : '';
+    const listeJihad = l => l.length ? '<div style="font-size:var(--fs-micro);color:var(--t);margin-top:4px;">' + l.slice(0, 8).map(j => '<div style="border-bottom:1px solid var(--bd);padding:2px 0;">' + escHtml(j[0].split('-').reverse().join('/')) + ' · <strong>' + escHtml(j[1]) + '</strong> · <span>Morts : ' + j[2] + '</span> · ' + lienSource(hist.id ? 'https://ucdp.uu.se/country/' + hist.id : (UCDP || {}).url, 'UCDP') + '</div>').join('') + '</div>' : '';
+    // Attaques documentées à la main (sources citées), que l'UCDP ne retient pas.
+    const docs = (((UCDP && UCDP.documentes) || {})[cy] || []).filter(x => x.date.slice(0, 4) < an);
+    const marquesDocs = docs.map((f, i) => { const x = Math.round((f.lon - fond.o) * fond.k * fond.ech), y = Math.round((fond.n - f.lat) * fond.ech);
+      return '<rect' + pointCliquable({ titre: f.lieu, faits: [{ date: f.date.split('-').reverse().join('/'), titre: f.titre, media: f.source, lien: f.url }] }) + ' x="' + (x - 16) + '" y="' + (y - 16) + '" width="32" height="32" transform="rotate(45 ' + x + ' ' + y + ')" fill="#ef2b2b" stroke="var(--w)" stroke-width="3"/>'
+        + (i === 0 || !docs.slice(0, i).some(k => k.lon === f.lon && k.lat === f.lat) ? '<text x="' + (x + (x > fond.w * 0.6 ? -24 : 24)) + '" y="' + (y + 10) + '" text-anchor="' + (x > fond.w * 0.6 ? 'end' : 'start') + '" style="font-size:30px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(f.lieu.split(' (')[0] + ' ' + f.date.slice(0, 4)) + '</text>' : ''); }).join('');
+    const listeDocs = docs.length ? '<div style="font-size:var(--fs-micro);color:var(--t);margin-top:4px;">' + docs.map(f => '<div style="border-bottom:1px solid var(--bd);padding:2px 0;">' + escHtml(f.date.split('-').reverse().join('/')) + ' · <strong>' + escHtml(f.lieu) + '</strong> · <span>' + escHtml(f.titre) + '</span> · ' + lienSource(f.url, f.source) + '</div>').join('') + '</div>' : '';
     const max = Math.max(1, ...d.lieux.map(l => l[1]));
     const situes = d.lieux.filter(l => fond.lieux[l[0]]);
     const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? '#ef2b2b' : '#ff9800') + '" fill-opacity=".85" stroke="var(--w)" stroke-width="2" data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
       + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="cursor:pointer;font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
-    cartes = '<div class="cs-cartes"><div>' + titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(grisVoisins('points', '#8b5cf6') + gris(hist.points, '#8b5cf6') + marquesJihad(passe), 'Violence mortelle des années antérieures')
-      + legende([pastille('#8b5cf6', 'Violence mortelle (UCDP)'), pastille('#ef2b2b', 'Attaques jihadistes (UCDP)')]) + listeJihad(passe) + '</div><div>'
+    cartes = '<div class="cs-cartes"><div>' + titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(grisVoisins('points', '#8b5cf6') + gris(hist.points, '#8b5cf6') + marquesJihad(passe) + marquesDocs, 'Violence mortelle des années antérieures')
+      + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point pour voir les faits et leur source.</div>'
+      + legende([pastille('#8b5cf6', 'Violence mortelle (UCDP)'), pastille('#ef2b2b', 'Attaques jihadistes (UCDP ; losange : autres sources citées)')]) + listeJihad(passe) + listeDocs + '</div><div>'
       + titre('Année en cours (' + an + ')') + dessin(grisVoisins('pointsAn', '#38bdf8') + gris(hist.pointsAn, '#38bdf8') + recents, 'Évènements de l’année en cours')
-      + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point rouge ou orange pour voir la localité.</div>'
+      + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point pour voir les faits et leur source.</div>'
       + legende([pastille('#ef2b2b', 'Terrorisme'), pastille('#ff9800', 'Autres évènements'), pastille('#38bdf8', 'Violence mortelle de l’année (UCDP)')])
       + '</div></div>'
       + (voisins.length

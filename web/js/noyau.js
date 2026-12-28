@@ -1540,7 +1540,9 @@ function incidentEncoreCompte(e, maintenant) {
 const GRILLE_NIVEAUX = [
   // A : 0      1         2         3         4
   ['vert',   'vert',   'jaune',  'jaune',  'orange'], // I = 0
-  ['vert',   'jaune',  'jaune',  'orange', 'orange'],
+  // « Vert » réservé aux pays sans appel officiel à la prudence : un avis de
+  // prudence (Liberia, Sierra Leone) interdit de les dire stables (28/12/2026).
+  ['jaune',  'jaune',  'jaune',  'orange', 'orange'],
   ['jaune',  'jaune',  'orange', 'orange', 'marron'],
   ['orange', 'orange', 'marron', 'rouge',  'rouge'],
   ['orange', 'marron', 'marron', 'rouge',  'rouge'],  // I = 4
