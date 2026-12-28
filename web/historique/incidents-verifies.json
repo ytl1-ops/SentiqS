@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T10:24:43.703Z",
+ "genere": "2026-12-28T10:39:18.258Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -1202,8 +1202,8 @@
    "tendance": [
     2,
     0,
-    205,
-    114
+    204,
+    115
    ],
    "lieux": [
     [
@@ -1727,7 +1727,7 @@
    "tendance": [
     9,
     2,
-    134,
+    135,
     36
    ],
    "lieux": [
@@ -1968,7 +1968,7 @@
    "tendance": [
     97,
     5,
-    1018,
+    1019,
     40
    ],
    "lieux": [
@@ -3336,7 +3336,7 @@
    "tendance": [
     11,
     1,
-    312,
+    313,
     28
    ],
    "lieux": [
@@ -4412,8 +4412,8 @@
      8
     ],
     "Manifestations et émeutes": [
-     6,
-     6
+     7,
+     7
     ],
     "Autres violences": [
      6,
@@ -4429,10 +4429,10 @@
     ]
    },
    "tendance": [
-    24,
+    25,
     1,
     173,
-    18
+    19
    ],
    "lieux": [
     [
@@ -4527,6 +4527,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Ruto soutient l'IEBC alors que l'opposition menace de protester contre la technologie électorale",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Standard — Kenya",
+     "url": "https://www.standardmedia.co.ke/article/2001565012/ruto-backs-iebc-as-opposition-threatens-protests-over-election-technology"
+    },
     {
      "date": "27/12/2026",
      "type": "Attaques et combats",
@@ -4625,17 +4636,6 @@
      "recoupe": false,
      "src": "Kenyans.co.ke",
      "url": "https://www.kenyans.co.ke/news/130395-detectives-arrest-suspected-carjackers-fake-military-id-nakuru"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "L'autoroute Nairobi-Mombasa bloquée en tant que résidents en colère Étape manifestations",
-     "extrait": "",
-     "lieu": "Nairobi, Mombasa",
-     "recoupe": false,
-     "src": "Kenyans.co.ke",
-     "url": "https://www.kenyans.co.ke/news/130396-traffic-disruption-along-nairobi-mombasa-highway-residents-protest-lukenya"
     }
    ]
   },
@@ -5425,8 +5425,8 @@
    "tendance": [
     45,
     41,
-    433,
-    316
+    432,
+    317
    ],
    "lieux": [
     [
@@ -6572,8 +6572,8 @@
    "tendance": [
     32,
     2,
-    211,
-    8
+    210,
+    9
    ],
    "lieux": [
     [
@@ -7336,7 +7336,7 @@
     244,
     17,
     2498,
-    88
+    89
    ],
    "lieux": [
     [
@@ -9200,8 +9200,8 @@
    "tendance": [
     49,
     19,
-    1414,
-    646
+    1413,
+    647
    ],
    "lieux": [
     [
@@ -9997,7 +9997,7 @@
     32,
     4,
     245,
-    17
+    18
    ],
    "lieux": [
     [
