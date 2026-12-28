@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T22:57:07.861Z",
+ "genere": "2026-12-28T23:10:42.328Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -288,6 +288,15 @@
    }
   ],
   "NE": [
+   {
+    "cy": "NE",
+    "date": "28/12/2026",
+    "title": "Tebboune révèle un projet d’attaque au Niger : « Tiguentourine ne se répétera pas »",
+    "level": "marron",
+    "weight": 1,
+    "src": "tsa-algerie.com",
+    "url": "https://www.tsa-algerie.com/tebboune-revele-un-projet-dattaque-au-niger-tiguentourine-ne-se-repetera-pas/"
+   },
    {
     "cy": "NE",
     "date": "27/11/2026",
@@ -810,26 +819,6 @@
     "url": "https://www.myjoyonline.com/the-day-ghanas-payments-faltered-what-must-change-before-the-next-attack/"
    }
   ],
-  "NE": [
-   {
-    "date": "28/12/2026",
-    "title": "Tebboune révèle un projet d’attaque au Niger : « Tiguentourine ne se répétera pas »",
-    "src": "tsa-algerie.com",
-    "url": "https://www.tsa-algerie.com/tebboune-revele-un-projet-dattaque-au-niger-tiguentourine-ne-se-repetera-pas/"
-   },
-   {
-    "date": "27/12/2026",
-    "title": "Le président tchadien Deby affirme que les militants de Boko Haram qui ont tué 56 personnes ont fui au Niger",
-    "src": "JoyOnline",
-    "url": "https://www.myjoyonline.com/chad-president-deby-says-boko-haram-militants-who-killed-56-fled-to-niger/"
-   },
-   {
-    "date": "01/12/2026",
-    "title": "Niger : des dizaines de soldats tués dans des attaques djihadistes",
-    "src": "France 24",
-    "url": "https://www.france24.com/fr/vid%C3%A9o/20261201-niger-des-dizaines-de-soldats-tu%C3%A9s-dans-des-attaques-djihadistes"
-   }
-  ],
   "UG": [
    {
     "date": "29/11/2026",
@@ -1086,9 +1075,9 @@
    "terroristesConfirmes": 0
   },
   "NE": {
-   "score": 1.8,
+   "score": 2.5,
    "evenements": 6,
-   "confirmes": 0,
+   "confirmes": 1,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
@@ -1242,7 +1231,7 @@
     "Épidémies": [
      0,
      1,
-     1
+     0
     ],
     "Incendies et explosions accidentelles": [
      2,
@@ -1476,7 +1465,7 @@
     2,
     0,
     201,
-    114
+    113
    ],
    "lieux": [
     [
@@ -4811,7 +4800,7 @@
    "tendance": [
     2,
     0,
-    51,
+    52,
     0
    ],
    "lieux": [],
@@ -11121,7 +11110,7 @@
     12,
     8,
     221,
-    146
+    145
    ],
    "lieux": [
     [
@@ -11299,7 +11288,7 @@
      "titre": "Tebboune révèle un projet d’attaque au Niger : « Tiguentourine ne se répétera pas »",
      "extrait": "Le président de la République, Abdelmadjid Tebboune, a dit ses quatre vérités concernant la situation au Sahel, révélé un projet d’attaque terroriste contre les intérêts algériens au Niger et adressé…",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "tsa-algerie.com",
      "url": "https://www.tsa-algerie.com/tebboune-revele-un-projet-dattaque-au-niger-tiguentourine-ne-se-repetera-pas/"
     },
@@ -11731,7 +11720,7 @@
    "tendance": [
     246,
     20,
-    2527,
+    2528,
     123
    ],
    "lieux": [
@@ -14184,7 +14173,7 @@
    "tendance": [
     41,
     16,
-    1430,
+    1431,
     640
    ],
    "lieux": [
@@ -16564,7 +16553,7 @@
    "tendance": [
     10,
     0,
-    390,
+    391,
     6
    ],
    "lieux": [
