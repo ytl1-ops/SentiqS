@@ -88,6 +88,8 @@ function evenementSurete(f, cy, paysDe) {
   if (f.niveau !== 'crit' && f.niveau !== 'high' && f.niveau !== 'mod') return false;
   if (f.cat === 'sport' || f.cat === 'culture') return false;
   const t = norm([f.titreFr, f.titre].filter(Boolean).join(' · '));
+  // Un combat de lutte sénégalaise n'est pas un affrontement (28/12/2026).
+  if (/\b(arene|lutteurs?|avant le combat)\b/.test(norm([t, f.resumeFr || f.resume || ''].join(' ')))) return false;
   if (EXCLU_RE.test(t) || PAS_UN_ACTE_RE.test(t) || !compteDansNiveau({ titre: f.titre, titreFr: f.titreFr, cat: f.cat })) return false;
   if (estHorsSurete({ titre: titreFrDe(f), resume: f.resume, cat: f.cat }, cy)) return false;
   return !dAilleurs(titreFrDe(f), cy) && paysDe(f, cy) === cy;
@@ -304,7 +306,7 @@ const TYPES_ACCIDENT = [
   ['Épidémies', /\b(epidemie|cholera|ebola|mpox|dengue|flambee de)\b/],
 ];
 // Ni prévention, ni procès, ni souvenir, ni bilan annuel.
-const PAS_UN_ACCIDENT_RE = /\b(prevention|sensibilisation|assurance|proces|tribunal|condamn\w*|commemor\w*|anniversaire|hommage|il y a \d+ (ans|mois)|bilan (annuel|de l'annee)|statistiques?|formation|exercice|simulation|lutte contre|campagne|numeros d'urgence|exigences sanitaires|declaration sanitaire|fausses alertes|gestion des risques|voici|face (a|au|aux))\b/;
+const PAS_UN_ACCIDENT_RE = /\b(prevention|sensibilisation|assurance|proces|tribunal|condamn\w*|commemor\w*|anniversaire|hommage|il y a \d+ (ans|mois)|bilan (annuel|de l'annee)|statistiques?|formation|exercice|simulation|lutte contre|campagne|numeros d'urgence|exigences sanitaires|declaration sanitaire|fausses alertes|gestion des risques|voici|face (a|au|aux)|expert|portrait|en premiere ligne)\b/;
 function typeAccident(t) {
   if (PAS_UN_ACCIDENT_RE.test(t)) return null;
   const x = TYPES_ACCIDENT.find(([, re]) => re.test(t));
@@ -323,9 +325,19 @@ function accidentsPays(faits, cy, depuis, maintenant, paysDe) {
     const type = typeAccident(norm(titreFrDe(g[0])));
     const lieux = g.flatMap((f) => lieuxCites([f.titreFr, f.titre].join(' · '), connus)).map((l) => l.nom);
     const fin = g[g.length - 1].publieMs;
+    const lu = g.find((f) => titreFrDe(f)) || g[0];
     const suite = vus.find((v) => v.type === type && g[0].publieMs - v.fin <= JOURS_MEME_FAIT * 86400000 && lieux.some((l) => v.lieux.includes(l)));
     if (suite) { suite.fin = Math.max(suite.fin, fin); suite.lieux.push(...lieux); continue; }
-    vus.push({ type, lieux, fin, debut: g[0].publieMs });
+    vus.push({ type, lieux, fin, lu, recoupe: verifie(g) });
+  }
+  // Zones accidentogènes (localités écrites) et les derniers accidents.
+  const zones = new Map();
+  for (const v of vus.filter((x) => x.type !== 'Épidémies')) {
+    for (const nom of [...new Set(v.lieux)]) {
+      const z = zones.get(nom) || [nom, 0, []];
+      z[1]++; z[2].push([v.fin, jjmmaaaa(v.fin), titreFrDe(v.lu), v.lu.source, v.lu.url || null]);
+      zones.set(nom, z);
+    }
   }
   for (const v of vus) {
     out[v.type] = out[v.type] || [0, 0, 0];
@@ -334,7 +346,15 @@ function accidentsPays(faits, cy, depuis, maintenant, paysDe) {
     else if (age <= 60 * 86400000) out[v.type][2]++;
     out[v.type][1]++;
   }
-  return out;
+  return {
+    stats: out,
+    zones: [...zones.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([nom, n, l]) => [nom, n, l.sort((a, b) => b[0] - a[0]).slice(0, 5).map((f) => f.slice(1))]),
+    derniers: vus.sort((a, b) => b.fin - a.fin).slice(0, DERNIERS_MAX).map((v) => ({
+      date: jjmmaaaa(v.fin), type: v.type, niveau: 'mod', titre: titreFrDe(v.lu),
+      extrait: extraitPresse(v.lu.resumeFr || (v.lu.langue === 'fr' ? v.lu.resume : '') || ''),
+      lieu: [...new Set(v.lieux)].slice(0, 2).join(', '), recoupe: v.recoupe, src: v.lu.source, url: v.lu.url || null })),
+  };
 }
 
 const EVENEMENTS_JOURS = 90;
@@ -350,7 +370,7 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
     const connus = lieuxConnus(cy);
     const faits = (faitsParPays[cy] || []).filter((f) => f.publieMs >= depuis && f.publieMs <= maintenant + 3600000 && evenementSurete(f, cy, paysDe));
     const accidents = accidentsPays(faitsParPays[cy] || [], cy, depuis, maintenant, paysDe);
-    if (!faits.length && !Object.keys(accidents).length) continue;
+    if (!faits.length && !Object.keys(accidents.stats).length) continue;
     const stats = {};
     const lieux = new Map();
     let courants = 0, precedents = 0;
@@ -383,7 +403,9 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
     });
     out[cy] = {
       stats,
-      accidents,
+      accidents: accidents.stats,
+      zonesAccidents: accidents.zones,
+      derniersAccidents: accidents.derniers,
       // [évènements 30 j, 30 j précédents, articles collectés 30 j, précédents]
       tendance: [courants, precedents, volume(0, 30), volume(30, 60)],
       lieux: [...lieux.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))

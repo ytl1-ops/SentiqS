@@ -4353,7 +4353,13 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
 <style id="css-fiche-pays">
 .vp-large{padding:16px 20px 0;}
 .vp-tete-decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding:16px 20px 0;align-items:start;}
-[id^="derFiche-"]>div:first-child{display:none;}
+.ev-carte{cursor:pointer;border-radius:6px;}.ev-carte.ev-actif{outline:2px solid var(--b);}
+.ev-liste{max-height:520px;overflow-y:auto;}
+.cs-outils{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0;}.cs-outils button{font-size:var(--fs-micro);font-weight:700;border:1px solid var(--bd);border-radius:14px;background:var(--w);color:var(--t);padding:5px 10px;cursor:pointer;min-height:30px;}
+.cs-outils button[aria-pressed="false"]{opacity:.45;text-decoration:line-through;}
+.cs-zoome{cursor:grab;touch-action:none;}
+.pt-actif{stroke:var(--t)!important;stroke-width:9px!important;}
+@media print{.cs-outils{display:none!important}.ev-liste{max-height:none;overflow:visible}}
 .cs-cartes,.cs-colonnes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start;}
 .cs-cartes>div,.cs-colonnes>div{min-width:0;}
 .vp-imprimer{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;}
@@ -29289,67 +29295,23 @@ const DEBUT_RELEVES_MS = Date.UTC(2026, 9, 1);
 function recurrenceSurete(d) {
   const en = LANG === 'en', tx = (f, a) => (en ? a : f);
   const jours = Math.max(30, Math.min(90, Math.round((Date.now() - DEBUT_RELEVES_MS) / 86400000)));
-  const t = d.tendance;
-  // Sans couverture comparable d'une période à l'autre, aucune évolution n'est dite.
-  const comparable = !!t && t[3] >= t[2] * 0.7;
   const td = 'padding:3px 6px 3px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);';
   const ligne = ([nom, v]) => {
     const tous = v[1] > 1 ? Math.round(jours / v[1]) : 0;
     const rythme = tous ? (tous <= 1 ? tx('chaque jour ou presque', 'almost daily') : tx('1 tous les ' + tous + ' j', '1 every ' + tous + ' d')) : tx('isolé', 'isolated');
-    const avant = v[2] || 0; // les 30 jours précédents, à couverture comparable
-    let evo = '—', couleur = 'var(--lg)';
-    if (comparable && jours >= 60 && v.length > 2 && v[0] + avant >= 5) {
-      if (v[0] > avant * 1.3 + 1) { evo = tx('▲ en hausse', '▲ rising'); couleur = 'var(--r)'; }
-      else if (v[0] < avant * 0.7 - 1) { evo = tx('▼ en baisse', '▼ falling'); couleur = 'var(--g)'; }
-      else { evo = tx('● stable', '● stable'); couleur = 'var(--t)'; }
-    }
-    return '<tr><td style="' + td + '">' + escHtml(en ? TYPES_EN[nom] || nom : nom) + '</td><td style="' + td + 'text-align:right;font-weight:700;">' + v[0] + '</td><td style="' + td + 'text-align:right;">' + v[1] + '</td><td style="' + td + 'white-space:nowrap;">' + rythme + '</td><td style="' + td + 'white-space:nowrap;color:' + couleur + ';font-weight:700;">' + evo + '</td></tr>';
+    return '<tr><td style="' + td + '">' + escHtml(en ? TYPES_EN[nom] || nom : nom) + '</td><td style="' + td + 'text-align:right;font-weight:700;">' + v[0] + '</td><td style="' + td + 'text-align:right;">' + v[1] + '</td><td style="' + td + 'white-space:nowrap;">' + rythme + '</td></tr>';
   };
   const tri = o => Object.entries(o || {}).sort((a, b) => b[1][1] - a[1][1]);
   const bloc = (titre, o) => {
     const l = tri(o);
-    const tete = '<tr><th style="' + td + 'text-align:left;">' + titre + '</th><th style="' + td + '">' + tx('30 j', '30 d') + '</th><th style="' + td + '">' + jours + tx(' j', ' d') + '</th><th style="' + td + 'text-align:left;">' + tx('Rythme', 'Frequency') + '</th><th style="' + td + 'text-align:left;">' + tx('Évolution', 'Change') + '</th></tr>';
+    const tete = '<tr><th style="' + td + 'text-align:left;">' + titre + '</th><th style="' + td + '">' + tx('30 j', '30 d') + '</th><th style="' + td + '">' + jours + tx(' j', ' d') + '</th><th style="' + td + 'text-align:left;">' + tx('Rythme', 'Frequency') + '</th></tr>';
     return '<table style="width:100%;border-collapse:collapse;color:var(--t);margin-top:8px;">' + tete
-      + (l.length ? l.map(ligne).join('') : '<tr><td style="' + td + '" colspan="5">' + tx('Aucun relevé.', 'None recorded.') + '</td></tr>') + '</table>';
+      + (l.length ? l.map(ligne).join('') : '<tr><td style="' + td + '" colspan="4">' + tx('Aucun relevé.', 'None recorded.') + '</td></tr>') + '</table>';
   };
   return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:10px 0 0;">' + tx('Récurrence dans la presse suivie', 'Recurrence in monitored media') + '</div>'
     + bloc(tx('Incidents de sûreté', 'Security incidents'), d.stats)
     + (d.accidents ? bloc(tx('Accidents et sinistres', 'Accidents and disasters'), d.accidents) : '')
-    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">' + tx('Les accidents orientent la vigilance (routes, sites, météo) et n’entrent pas dans le calcul du niveau. Évolution : 30 derniers jours contre les 30 précédents ; « — » : pas assez de faits ou de recul pour comparer. Un pays peu couvert paraît plus calme qu’il ne l’est.', 'Accidents guide vigilance (roads, sites, weather) and do not count in the level. Change: last 30 days against the previous 30; “—”: not enough facts or history to compare. A poorly covered country looks calmer than it is.') + '</div>';
-}
-
-// Tendances : mêmes mois d'une année sur l'autre (UCDP), trois mois contre les
-// trois précédents, et la presse suivie quand les deux périodes sont
-// comparables. Sous 5 événements de référence, aucun pourcentage.
-function tendancesSurete(cy, d) {
-  const lignes = [];
-  const p = UCDP && UCDP.pays[cy];
-  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-  if (p && p.mois && UCDP.jusqua) {
-    const y = Number(UCDP.jusqua.slice(0, 4)), m = Number(UCDP.jusqua.slice(5, 7));
-    const somme = (debut, n) => { const t = [0, 0]; for (let i = 0; i < n; i++) { const x = debut + i; const k = Math.floor(x / 12) + '-' + String(x % 12 + 1).padStart(2, '0'); const v = p.mois[k]; if (v) { t[0] += v[0]; t[1] += v[1]; } } return t; };
-    const annee = somme(y * 12, m), avant = somme((y - 1) * 12, m);
-    const periode = 'janvier à ' + MOIS[m - 1] + ' ' + y + ' / ' + (y - 1);
-    lignes.push(['Événements mortels, ' + periode, annee[0], avant[0], true], ['Morts, ' + periode, annee[1], avant[1], true]);
-    const fin = y * 12 + m - 1, t3 = somme(fin - 2, 3), p3 = somme(fin - 5, 3);
-    lignes.push(['Événements mortels, 3 derniers mois / 3 précédents', t3[0], p3[0]]);
-  }
-  if (!lignes.length) return '';
-  const td = 'padding:3px 6px 3px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);';
-  const corps = lignes.map(([nom, cur, ref, provisoire]) => {
-    let texte = 'Non comparable', couleur = 'var(--lg)';
-    if (ref !== null && ref >= 5) {
-      const pc = Math.round(100 * (cur - ref) / ref);
-      texte = (pc >= 10 ? 'Dégradation +' : pc <= -10 ? 'Amélioration ' : 'Stable ' + (pc > 0 ? '+' : '')) + pc + ' %';
-      couleur = pc >= 10 ? 'var(--r)' : pc <= -10 ? 'var(--g)' : 'var(--t)';
-    } else if (ref !== null) texte = 'Effectif trop faible';
-    // Année en cours provisoire contre année close : une baisse est à confirmer.
-    const reserve = provisoire && ref !== null && ref >= 5 && cur < ref * 0.9 ? '<div style="font-weight:400;color:var(--lg);">à confirmer (provisoire)</div>' : '';
-    return '<tr><td style="' + td + '">' + nom + '</td><td style="' + td + 'white-space:nowrap;">' + cur + ' / ' + (ref === null ? '—' : ref) + '</td><td style="' + td + 'color:' + couleur + ';font-weight:700;">' + texte + reserve + '</td></tr>';
-  }).join('');
-  return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:10px 0 4px;">Violence mortelle d’une année sur l’autre (UCDP)</div>'
-    + '<table style="width:100%;border-collapse:collapse;color:var(--t);">' + corps + '</table>'
-    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Données UCDP de l’année en cours provisoires. Seuil : variation d’au moins 10 %.</div>';
+    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">' + tx('Les accidents orientent la vigilance (routes, sites, météo) et n’entrent pas dans le calcul du niveau. Un pays peu couvert paraît plus calme qu’il ne l’est.', 'Accidents guide vigilance (roads, sites, weather) and do not count in the level. A poorly covered country looks calmer than it is.') + '</div>';
 }
 
 // Chaque point de la carte ouvre ses faits, avec leur source (28/12/2026).
@@ -29377,6 +29339,13 @@ function detailPointCarte(cible) {
     info = { titre: lieu + ' — évènements (90 jours) : ' + l[1] + ', terrorisme : ' + l[2],
       faits: (l[3] || []).map(f => ({ date: f[0], titre: L(f[1]), media: sourcesVisibles() ? f[2] : '', lien: f[3] })) };
   }
+  if (cible.hasAttribute('data-acc')) {
+    const cy = cible.getAttribute('data-cy'), lieu = cible.getAttribute('data-acc');
+    const z = ((CARTE_SURETE[cy] || {}).zonesAccidents || []).find(x => x[0] === lieu);
+    if (!z) return;
+    info = { titre: lieu + ' — zone d’accidents (90 jours) : ' + z[1],
+      faits: (z[2] || []).map(f => ({ date: f[0], titre: L(f[1]), media: sourcesVisibles() ? f[2] : '', lien: f[3] })) };
+  }
   if (!info) return;
   boite.innerHTML = '<div style="border:1px solid var(--bd);border-radius:6px;padding:6px 8px;margin-top:4px;"><strong>' + escHtml(info.titre) + '</strong>'
     + info.faits.filter(Boolean).map(f => '<div style="margin-top:5px;">' + escHtml(f.date) + ' · ' + escHtml(f.titre)
@@ -29386,11 +29355,27 @@ function detailPointCarte(cible) {
 document.addEventListener('click', function (ev) {
   const v = ev.target && ev.target.closest && ev.target.closest('[data-voisin]');
   if (v) { const cy = v.getAttribute('data-voisin'); const o = document.getElementById('vuePaysOverlay'); if (o) o.remove(); ouvrirVuePays(cy); return; }
-  const c = ev.target && ev.target.closest && ev.target.closest('[data-lieu],[data-pt]');
+  const t = ev.target && ev.target.closest ? ev.target : null;
+  if (!t) return;
+  if (_aGlisse) { _aGlisse = false; return; }
+  const filtre = t.closest('[data-couche-btn]');
+  if (filtre) {
+    const actif = filtre.getAttribute('aria-pressed') !== 'true', nom = filtre.getAttribute('data-couche-btn');
+    filtre.setAttribute('aria-pressed', actif);
+    const colonne = filtre.closest('.cs-cartes > div');
+    colonne.querySelectorAll('[data-couche="' + nom + '"],[data-ev="' + nom + '"]').forEach(e => { e.style.display = actif ? '' : 'none'; });
+    return;
+  }
+  const zoom = t.closest('[data-zoom]');
+  if (zoom) { cadrerCarte(zoom.closest('.cs-cartes > div').querySelector('svg'), Number(zoom.getAttribute('data-zoom'))); return; }
+  const evc = t.closest('.ev-carte');
+  if (evc && !t.closest('a')) { choisirEvenement(evc); return; }
+  const c = t.closest('[data-lieu],[data-pt],[data-acc]');
   if (c && c.closest('svg')) detailPointCarte(c);
 });
 document.addEventListener('keydown', function (ev) {
-  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('circle[data-lieu],circle[data-pt],rect[data-pt]')) { ev.preventDefault(); detailPointCarte(ev.target); }
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('circle[data-lieu],circle[data-pt],rect[data-pt],g[data-acc]')) { ev.preventDefault(); detailPointCarte(ev.target); }
+  else if (ev.key === 'Enter' && ev.target && ev.target.matches && ev.target.matches('.ev-carte')) choisirEvenement(ev.target);
 });
 
 // Impression de la fiche seule, sections dépliées, sur fond blanc.
@@ -29420,6 +29405,68 @@ function depecheEvenement(cy, e) {
     + (e.extrait && !en ? '<div class="dep-extrait">' + (media ? '<strong>Selon ' + escHtml(media) + ' : </strong>' : '') + escHtml(e.extrait) + '</div>' : '')
     + lien + '</div>';
 }
+
+// Sous la carte de l'année : incidents et accidents récents, liés à la carte.
+function evenementsRecents(cy, d, an) {
+  const ms = e => String(e.date).split('/').reverse().join('');
+  const acc = e => /Accidents|Incendies|Inondations|Effondrements|Épidémies/.test(e.type);
+  const tous = d.derniers.concat(d.derniersAccidents || []).filter(e => String(e.date).endsWith(String(an))).sort((a, b) => ms(b).localeCompare(ms(a)));
+  const corps = tous.map(e => '<div class="ev-carte" tabindex="0" data-ev="' + (acc(e) ? 'acc' : e.type === 'Terrorisme' ? 'terro' : 'autre') + '" data-ou="' + escHtml(String(e.lieu || '').split(', ')[0]) + '">' + depecheEvenement(cy, e) + '</div>').join('');
+  return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:10px 0 4px;">Évènements récents (' + an + ') : ' + tous.length + '</div>'
+    + (corps ? '<div class="ev-liste">' + corps + '</div>' : '<div style="font-size:var(--fs-xs);color:var(--lg);">Aucun évènement relevé depuis 90 jours. Ce n’est pas un signe de calme.</div>')
+    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
+}
+
+// Zoom et déplacement d'une carte : le cadre (viewBox) seul change.
+function cadrerCarte(svg, facteur, x, y) {
+  if (!svg.dataset.vb) svg.dataset.vb = svg.getAttribute('viewBox');
+  const base = svg.dataset.vb.split(' ').map(Number);
+  let [vx, vy, w, h] = svg.getAttribute('viewBox').split(' ').map(Number);
+  if (!facteur) [vx, vy, w, h] = base;
+  else {
+    const cx = x === undefined ? vx + w / 2 : x, cy = y === undefined ? vy + h / 2 : y;
+    w = Math.min(base[2], Math.max(base[2] / 6, w / facteur)); h = w * base[3] / base[2];
+    vx = Math.min(base[0] + base[2] - w, Math.max(base[0], cx - w / 2)); vy = Math.min(base[1] + base[3] - h, Math.max(base[1], cy - h / 2));
+  }
+  svg.setAttribute('viewBox', [vx, vy, w, h].join(' '));
+  svg.classList.toggle('cs-zoome', w < base[2] - 1);
+}
+function choisirEvenement(ev) {
+  const colonne = ev.parentElement.closest('.cs-cartes > div');
+  const svg = colonne && colonne.querySelector('svg');
+  if (!svg) return;
+  colonne.querySelectorAll('.ev-actif').forEach(e => e.classList.remove('ev-actif'));
+  colonne.querySelectorAll('.pt-actif').forEach(e => e.classList.remove('pt-actif'));
+  ev.classList.add('ev-actif');
+  const lieu = ev.getAttribute('data-ou'), boite = colonne.querySelector('.carte-lieu');
+  const attr = ev.getAttribute('data-ev') === 'acc' ? 'data-acc' : 'data-lieu';
+  const point = lieu && [...svg.querySelectorAll('[' + attr + ']')].find(p => p.getAttribute(attr) === lieu && p.tagName !== 'text');
+  if (!point) { if (boite) boite.textContent = 'Lieu non précisé : cet évènement n’est pas placé sur la carte.'; return; }
+  const forme = point.tagName === 'g' ? point.querySelector('path') : point;
+  forme.classList.add('pt-actif');
+  const b = forme.getBBox();
+  cadrerCarte(svg, 0); cadrerCarte(svg, 2.2, b.x + b.width / 2, b.y + b.height / 2);
+  detailPointCarte(point);
+  svg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+let _glisse = null, _aGlisse = false;
+document.addEventListener('pointerdown', function (ev) {
+  const svg = ev.target && ev.target.closest && ev.target.closest('svg.cs-zoome');
+  _aGlisse = false;
+  if (svg) _glisse = { svg, x: ev.clientX, y: ev.clientY };
+});
+document.addEventListener('pointermove', function (ev) {
+  if (!_glisse) return;
+  const dx = ev.clientX - _glisse.x, dy = ev.clientY - _glisse.y;
+  if (!_aGlisse && Math.abs(dx) + Math.abs(dy) < 6) return;
+  _aGlisse = true;
+  const [vx, vy, w, h] = _glisse.svg.getAttribute('viewBox').split(' ').map(Number);
+  const k = w / _glisse.svg.clientWidth;
+  cadrerCarte(_glisse.svg, 1, vx + w / 2 - dx * k, vy + h / 2 - dy * k);
+  _glisse.x = ev.clientX; _glisse.y = ev.clientY;
+});
+document.addEventListener('pointerup', function () { _glisse = null; });
+document.addEventListener('pointercancel', function () { _glisse = null; });
 
 function carteSurete(cy, ou) {
   if (!ou) return;
@@ -29472,14 +29519,28 @@ function carteSurete(cy, ou) {
     const listeDocs = docs.length ? '<div style="font-size:var(--fs-micro);color:var(--t);margin-top:4px;">' + docs.map(f => '<div style="border-bottom:1px solid var(--bd);padding:2px 0;">' + escHtml(f.date.split('-').reverse().join('/')) + ' · <strong>' + escHtml(f.lieu) + '</strong> · <span>' + escHtml(f.titre) + '</span> · ' + lienSource(f.url, f.source) + '</div>').join('') + '</div>' : '';
     const max = Math.max(1, ...d.lieux.map(l => l[1]));
     const situes = d.lieux.filter(l => fond.lieux[l[0]]);
-    const recents = situes.map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? '#ef2b2b' : '#ff9800') + '" fill-opacity=".85" stroke="var(--w)" stroke-width="2" data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('')
-      + situes.slice(0, 6).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="cursor:pointer;font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
+    const couche = (nom, contenu) => '<g data-couche="' + nom + '">' + contenu + '</g>';
+    const cercles = terro => situes.filter(l => !!l[2] === terro).map(l => { const p = fond.lieux[l[0]]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.round(12 + 30 * Math.sqrt(l[1] / max)) + '" fill="' + (l[2] ? '#ef2b2b' : '#ff9800') + '" fill-opacity=".85" stroke="var(--w)" stroke-width="2" data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><title>' + escHtml(l[0]) + ' : ' + l[1] + '</title></circle>'; }).join('');
+    const noms = terro => situes.slice(0, 6).filter(l => !!l[2] === terro).map(l => { const p = fond.lieux[l[0]]; const fin = p[0] > fond.w * 0.7; return '<text data-lieu="' + escHtml(l[0]) + '" data-cy="' + cy + '" x="' + (p[0] + (fin ? -18 : 18)) + '" y="' + (p[1] + 10) + '" text-anchor="' + (fin ? 'end' : 'start') + '" style="cursor:pointer;font-size:32px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(l[0]) + ' (' + l[1] + ')</text>'; }).join('');
+    // Zones accidentogènes : triangle d'alerte, à côté du point des incidents.
+    const zonesAcc = (d.zonesAccidents || []).filter(z => fond.lieux[z[0]]);
+    const maxAcc = Math.max(1, ...zonesAcc.map(z => z[1]));
+    const triangles = zonesAcc.map((z, i) => { const p = fond.lieux[z[0]]; const t = Math.round(13 + 16 * Math.sqrt(z[1] / maxAcc)); const x = p[0] + 26, y = p[1] - 26;
+      return '<g data-acc="' + escHtml(z[0]) + '" data-cy="' + cy + '" role="button" tabindex="0" style="cursor:pointer;"><path d="M' + x + ' ' + (y - t) + 'L' + (x + t) + ' ' + (y + t * .8) + 'L' + (x - t) + ' ' + (y + t * .8) + 'Z" fill="#facc15" stroke="#111827" stroke-width="3"/><text x="' + x + '" y="' + (y + t * .55) + '" text-anchor="middle" style="font-size:' + Math.round(t * 1.1) + 'px;font-weight:800;fill:#111827;">!</text><title>' + escHtml(z[0]) + ' — accidents : ' + z[1] + '</title></g>'
+        + (i < 4 && !situes.slice(0, 6).some(l => l[0] === z[0]) ? '<text x="' + (x + t + 6) + '" y="' + (y + 8) + '" style="font-size:28px;font-weight:700;fill:var(--t);paint-order:stroke;stroke:var(--w);stroke-width:6px;">' + escHtml(z[0]) + ' (' + z[1] + ')</text>' : ''); }).join('');
+    const annee = couche('ucdp', grisVoisins('pointsAn', '#38bdf8') + gris(hist.pointsAn, '#38bdf8'))
+      + couche('autre', cercles(false) + noms(false)) + couche('terro', cercles(true) + noms(true)) + couche('acc', triangles);
+    const nbT = d.lieux.filter(l => l[2]).length;
+    const bouton = (c, couleur, texte) => '<button type="button" data-couche-btn="' + c + '" aria-pressed="true"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + couleur + ';margin-right:5px;"></span>' + texte + '</button>';
+    const outils = '<div class="cs-outils">' + bouton('terro', '#ef2b2b', 'Terrorisme') + bouton('autre', '#ff9800', 'Autres incidents') + bouton('acc', '#facc15', 'Accidents') + bouton('ucdp', '#38bdf8', 'Violence mortelle')
+      + '<button type="button" data-zoom="1.6" aria-label="Zoomer">＋</button><button type="button" data-zoom="0.625" aria-label="Dézoomer">−</button><button type="button" data-zoom="0">Recadrer</button></div>';
     cartes = '<div class="cs-cartes"><div>' + titre('Années antérieures (2015 à ' + (an - 1) + ')') + dessin(grisVoisins('points', '#8b5cf6') + gris(hist.points, '#8b5cf6') + marquesJihad(passe) + marquesDocs, 'Violence mortelle des années antérieures')
       + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point pour voir les faits et leur source.</div>'
       + legende([pastille('#8b5cf6', 'Violence mortelle (UCDP)'), pastille('#ef2b2b', 'Attaques jihadistes (UCDP ; losange : autres sources citées)')]) + listeJihad(passe) + listeDocs + '</div><div>'
-      + titre('Année en cours (' + an + ')') + dessin(grisVoisins('pointsAn', '#38bdf8') + gris(hist.pointsAn, '#38bdf8') + recents, 'Évènements de l’année en cours')
-      + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point pour voir les faits et leur source.</div>'
-      + legende([pastille('#ef2b2b', 'Terrorisme'), pastille('#ff9800', 'Autres évènements'), pastille('#38bdf8', 'Violence mortelle de l’année (UCDP)')])
+      + titre('Année en cours (' + an + ')') + outils + dessin(annee, 'Évènements de l’année en cours')
+      + '<div class="carte-lieu" aria-live="polite" style="font-size:var(--fs-micro);color:var(--t);">Touchez un point, un triangle ou un évènement de la liste.</div>'
+      + note('Ronds : incidents de sûreté (rouge : terrorisme). Triangles jaunes : zones d’accidents. Bleu : violence mortelle (UCDP).')
+      + evenementsRecents(cy, d, an)
       + '</div></div>'
       + (voisins.length
         ? titre('Pays limitrophes et niveau d’alerte')
@@ -29488,19 +29549,14 @@ function carteSurete(cy, ou) {
         : '')
       + note('Fond Natural Earth, localités GeoNames (CC BY 4.0).');
   }
-  const derniers = d.derniers.length
-    ? titre('10 derniers évènements') + d.derniers.map(e => depecheEvenement(cy, e)).join('')
-    : '';
-  const depuis = '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
   // Sur la fiche pays, tendances, statistiques et évènements ont leur place.
   if (ou.id === 'carteFiche-' + cy) {
     const poser = (id, html, sinon) => { const e = document.getElementById(id + '-' + cy); if (e) e.innerHTML = html || '<div style="font-size:var(--fs-xs);color:var(--lg);">' + sinon + '</div>'; };
     ou.innerHTML = cartes;
-    poser('tendFiche', pourquoiNiveau(cy) + recurrenceSurete(d) + tendancesSurete(cy, d), 'Pas encore de tendance calculable.');
-    poser('derFiche', derniers ? derniers + depuis : '', 'Aucun évènement de sûreté relevé depuis 90 jours.');
+    poser('tendFiche', pourquoiNiveau(cy) + recurrenceSurete(d), 'Niveau non calculable.');
     return;
   }
-  ou.innerHTML = cartes + '<div class="cs-colonnes"><div>' + pourquoiNiveau(cy) + '</div><div>' + recurrenceSurete(d) + tendancesSurete(cy, d) + '</div></div>' + derniers + depuis;
+  ou.innerHTML = cartes + '<div class="cs-colonnes"><div>' + pourquoiNiveau(cy) + '</div><div>' + recurrenceSurete(d) + '</div></div>';
 }
 
 function calcAlertScoreBrut(cy, exclus) {
@@ -30561,9 +30617,8 @@ async function ouvrirVuePays(cy) {
         <div class="vp-themes">${themesPaysHtml(cy, actusPaysTous)}</div>
         <nav class="vp-sommaire" aria-label="${LANG === 'en' ? 'Sections of the sheet' : 'Sections de la fiche'}">
           <a href="#" onclick="return allerSectionPays('vp-quefaire-${cy}')">${LANG === 'en' ? 'What to do' : 'Que faire'}</a>
-          <a href="#" onclick="return allerSectionPays('vp-tendances-${cy}')">${LANG === 'en' ? 'Level and trends' : 'Niveau et tendances'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-tendances-${cy}')">${LANG === 'en' ? 'Alert level' : 'Niveau d\'alerte'}</a>
           <a href="#" onclick="return allerSectionPays('vp-zones-${cy}')">${LANG === 'en' ? 'Map' : 'Carte'}</a>
-          <a href="#" onclick="return allerSectionPays('vp-derniers-${cy}')">${LANG === 'en' ? 'Latest events' : 'Derniers évènements'}</a>
           <a href="#" onclick="return allerSectionPays('vp-actus-${cy}')">${LANG === 'en' ? 'Latest news' : 'Dernières actus'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
           ${incidents.length || incidentsAnciens.length || facteurs.length ? `<a href="#" onclick="return allerSectionPays('vp-incidents-${cy}')">${LANG === 'en' ? 'Incidents' : 'Incidents'}</a>` : ''}
@@ -30581,7 +30636,6 @@ async function ouvrirVuePays(cy) {
       </div>
       <div class="vp-grille">
        <div class="vp-col">
-        ${section('10 derniers évènements', 'ti-news', '', '<div id="derFiche-' + cy + '"></div>', 'derniers')}
         ${section('Dernières actus du pays', 'ti-news', actusPays.length, htmlActus, 'actus')}
         ${section('Chronologie 30 jours', 'ti-timeline', '', `<div id="chrono30-${cy}" class="c30"><p class="c30-vide">Chargement de la chronologie…</p></div>`, 'chrono')}
         ${section('Incidents et alertes sûreté', 'ti-shield-exclamation', incidents.length, htmlIncidents + htmlFacteurs, 'incidents')}
