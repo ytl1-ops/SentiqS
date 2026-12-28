@@ -25257,9 +25257,10 @@ async function connexionGoogle() {
   const btn = document.getElementById('googleBtn'); if (btn) btn.disabled = true;
   try {
     const { data, error } = await client.auth.signInWithOAuth({ provider: 'google' });
-    if (error) { if (!/popup closed/i.test(error.message || '')) _otpErreur('loginErr', t('login_google_err')); return; }
+    // La cause est dite entre parenthèses : sans elle, un échec signalé ne se diagnostique pas.
+    if (error) { if (!/popup closed/i.test(error.message || '')) _otpErreur('loginErr', t('login_google_err') + ' (' + (error.code || 'inconnu') + ')'); return; }
     if (data && data.user) await _ouvrirSessionDepuisCompte(data.user);
-  } catch (e) { _otpErreur('loginErr', t('login_google_err')); }
+  } catch (e) { _otpErreur('loginErr', t('login_google_err') + ' (' + ((e && (e.code || e.message)) || 'inconnu') + ')'); }
   finally { if (btn) btn.disabled = false; }
 }
 // appliquerModeLien() : avec Firebase, l'e-mail porte un LIEN, pas un code.
