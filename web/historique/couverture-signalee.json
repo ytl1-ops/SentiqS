@@ -1,8 +1,31 @@
 {
- "cle": "ER,SC,ST",
+ "cle": "AO,BI,BW,CG,CV,DZ,ER,GM,GN,GQ,GW,KM,LS,LY,MA,MR,NA,RW,SC,SD,SL,ST,SZ,TN,TZ,UG",
  "pays": [
+  "AO",
+  "BI",
+  "BW",
+  "CG",
+  "CV",
+  "DZ",
   "ER",
+  "GM",
+  "GN",
+  "GQ",
+  "GW",
+  "KM",
+  "LS",
+  "LY",
+  "MA",
+  "MR",
+  "NA",
+  "RW",
   "SC",
-  "ST"
+  "SD",
+  "SL",
+  "ST",
+  "SZ",
+  "TN",
+  "TZ",
+  "UG"
  ]
 }
