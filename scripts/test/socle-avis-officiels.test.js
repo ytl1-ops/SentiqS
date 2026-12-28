@@ -94,3 +94,9 @@ test('Côte d’Ivoire : partenariat, analyse et démenti ne sont pas du terrori
   assert.ok(!r || !r.stats.Terrorisme);
   assert.ok(!r || r.derniers.length <= 1);
 });
+
+test('« mes pays » suit le compte, pas seulement le navigateur', () => {
+  const lire = (p) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', p), 'utf8');
+  assert.match(lire('web/SentiqS_Web.html'), /function _clesPerso\(\) \{[^}]*'sentiqs_mes_pays'/);
+  assert.match(lire('web/js/v3.js'), /_persoModifie\(CLE_PAYS\)/);
+});

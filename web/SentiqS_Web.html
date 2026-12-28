@@ -24914,7 +24914,8 @@ const PERSO_CACHE = 'sentiq_perso';            // copie par adresse : sentiq_per
 const PERSO_PROPRIO = 'sentiq_perso_proprio';  // à qui sont les clés de l'appareil
 function _clesPerso() {
   return [MARQUE_PERSO_KEY, WHATSAPP_CONTACTS_KEY, TELEGRAM_GROUPES_KEY, EMAIL_GROUPES_KEY,
-    RAPPEL_WA_KEY, NOTE_SUJETS_PERSO_CLE, NOTE_IDENTITE_CLE, MENTION_DIFFUSION_CLE];
+    RAPPEL_WA_KEY, NOTE_SUJETS_PERSO_CLE, NOTE_IDENTITE_CLE, MENTION_DIFFUSION_CLE,
+    'sentiqs_mes_pays']; // « Choisir mes pays » (v3.js) suit aussi le compte (28/12/2026)
 }
 function _persoModifie(cle) {
   _ls(() => {
