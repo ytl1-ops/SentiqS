@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T21:26:21.308Z",
+ "genere": "2026-12-28T21:41:58.875Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -1072,8 +1072,8 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 5.7,
-   "evenements": 16,
+   "score": 6.6,
+   "evenements": 17,
    "confirmes": 2,
    "terroristes": 6,
    "terroristesConfirmes": 1
@@ -1093,11 +1093,11 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.5,
+   "score": 51.1,
    "evenements": 165,
    "confirmes": 57,
-   "terroristes": 8,
-   "terroristesConfirmes": 6
+   "terroristes": 7,
+   "terroristesConfirmes": 5
   },
   "RW": {
    "score": 0.3,
@@ -1926,7 +1926,7 @@
    "tendance": [
     10,
     5,
-    309,
+    310,
     197
    ],
    "lieux": [
@@ -2995,17 +2995,6 @@
     },
     {
      "date": "28/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
-     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
-    },
-    {
-     "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
@@ -3014,6 +3003,28 @@
      "recoupe": true,
      "src": "France 24",
      "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Bayengo Mufunza dénonce les difficultés de prise en charge des équipes de riposte contre Ebola",
+     "extrait": "L'ancien député et maire de Beni, Bayengo Mufunza, dénonce les mauvaises conditions de prise en charge du personnel soignant engagé dans la riposte contre Ebola dans les régions de Beni, Butembo et…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2026/12/28/actualite/sante/bayengo-mufunza-denonce-les-difficultes-de-prise-en-charge-des-equipes-de"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
+     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
+     "lieu": "Kinshasa",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
     },
     {
      "date": "28/12/2026",
@@ -3036,17 +3047,6 @@
      "recoupe": false,
      "src": "Africanews",
      "url": "http://www.africanews.com/2026/12/28/ebola-resurfaces-on-dr-congo-island-as-30-deaths-reported-in-a-month/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Bayengo Mufunza dénonce les difficultés de prise en charge des équipes de riposte contre Ebola",
-     "extrait": "L'ancien député et maire de Beni, Bayengo Mufunza, dénonce les mauvaises conditions de prise en charge du personnel soignant engagé dans la riposte contre Ebola dans les régions de Beni, Butembo et…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Radio Okapi (RD Congo)",
-     "url": "https://www.radiookapi.net/2026/12/28/actualite/sante/bayengo-mufunza-denonce-les-difficultes-de-prise-en-charge-des-equipes-de"
     },
     {
      "date": "28/12/2026",
@@ -3096,7 +3096,7 @@
    "tendance": [
     100,
     5,
-    1052,
+    1055,
     44
    ],
    "lieux": [
@@ -5125,7 +5125,7 @@
    "tendance": [
     11,
     2,
-    313,
+    314,
     35
    ],
    "lieux": [
@@ -5393,7 +5393,7 @@
    "tendance": [
     4,
     0,
-    99,
+    100,
     5
    ],
    "lieux": [
@@ -6704,8 +6704,8 @@
    "tendance": [
     10,
     7,
-    302,
-    182
+    301,
+    183
    ],
    "lieux": [
     [
@@ -7847,7 +7847,7 @@
    "tendance": [
     5,
     3,
-    103,
+    105,
     13
    ],
    "lieux": [
@@ -8618,9 +8618,9 @@
   "ML": {
    "stats": {
     "Terrorisme": [
-     23,
+     22,
      53,
-     26
+     27
     ],
     "Attaques et combats": [
      8,
@@ -8894,10 +8894,10 @@
     }
    ],
    "tendance": [
-    45,
-    40,
-    441,
-    310
+    44,
+    41,
+    440,
+    311
    ],
    "lieux": [
     [
@@ -10423,8 +10423,8 @@
      0
     ],
     "Attaques et combats": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Enlèvements": [
@@ -10516,17 +10516,23 @@
     }
    ],
    "tendance": [
-    32,
+    33,
     2,
-    213,
+    215,
     10
    ],
    "lieux": [
     [
      "Cabo Delgado",
-     7,
+     8,
      4,
      [
+      [
+       "28/12/2026",
+       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+       "Africanews — Chaine panafricaine",
+       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+      ],
       [
        "27/12/2026",
        "168 étudiants affectés par des attaques terroristes à Cabo Delgado passeront des examens en janvier",
@@ -10550,12 +10556,6 @@
        "La FADM admet la mort lors d'une confrontation avec des napamas à Cabo Delgado",
        "O Pais Mozambique",
        "https://opais.co.mz/fadm-admitem-mortos-em-confronto-com-naparamas-em-cabo-delgado/"
-      ],
-      [
-       "10/12/2026",
-       "Mozambique: Vague de violences à Cabo Delgado - Des chiffres contradictoires sur l'ampleur de cette nouvelle crise humanitaire",
-       "AllAfrica francais",
-       "https://fr.allafrica.com/stories/202612100221.html"
       ]
      ]
     ],
@@ -10720,6 +10720,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+     "extrait": "Au moins huit personnes, dont quatre membres des forces de sécurité, ont été tuées le jour de Noël lors d’une attaque armée contre un marché de Cabo Delgado.",
+     "lieu": "Cabo Delgado",
+     "recoupe": false,
+     "src": "Africanews — Chaine panafricaine",
+     "url": "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Terrorisme: six personnes tuées dans une nouvelle attaque à Muidumbe",
@@ -10816,17 +10827,6 @@
      "recoupe": false,
      "src": "Zitamar News",
      "url": "https://www.zitamar.com/insurgents-abduct-dozens-of-worshippers-from-niassa-church/"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Le député demande une peine maximale de 24 ans de prison pour le terrorisme",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "O Pais Mozambique",
-     "url": "https://opais.co.mz/mp-pede-pena-maxima-de-24-anos-de-prisao-para-venancio-mondlane-por-terrorismo/"
     }
    ]
   },
@@ -11120,7 +11120,7 @@
    "tendance": [
     12,
     8,
-    220,
+    221,
     148
    ],
    "lieux": [
@@ -11635,7 +11635,7 @@
      "titre": "Ebola : 7 070 morts et 14 032 cas",
      "extrait": "",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Business News Nigeria",
      "url": "https://businessday.ng/health/article/ebola-toll-rises-to-7070-deaths-14032-cases/"
     },
@@ -11731,8 +11731,8 @@
    "tendance": [
     247,
     19,
-    2522,
-    121
+    2524,
+    122
    ],
    "lieux": [
     [
@@ -14184,8 +14184,8 @@
    "tendance": [
     41,
     17,
-    1429,
-    641
+    1426,
+    644
    ],
    "lieux": [
     [
@@ -15832,7 +15832,7 @@
    "tendance": [
     18,
     0,
-    248,
+    249,
     7
    ],
    "lieux": [
