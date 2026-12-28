@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T08:12:02.397Z",
+ "genere": "2026-12-28T08:25:15.119Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -1043,12 +1043,12 @@
    "score": 5.1,
    "evenements": 14,
    "confirmes": 2,
-   "terroristes": 5,
+   "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "NA": {
-   "score": 0.1,
-   "evenements": 1,
+   "score": 0.4,
+   "evenements": 2,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1061,7 +1061,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.9,
+   "score": 51.2,
    "evenements": 166,
    "confirmes": 57,
    "terroristes": 8,
@@ -1110,8 +1110,8 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 11.2,
-   "evenements": 26,
+   "score": 12.1,
+   "evenements": 27,
    "confirmes": 5,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -3045,8 +3045,8 @@
    "tendance": [
     13,
     1,
-    218,
-    19
+    219,
+    20
    ],
    "lieux": [
     [
@@ -5061,7 +5061,7 @@
    "tendance": [
     12,
     0,
-    355,
+    356,
     22
    ],
    "lieux": [
@@ -6851,8 +6851,8 @@
      1
     ],
     "Attaques et combats": [
-     1,
-     1
+     2,
+     2
     ],
     "Manifestations et émeutes": [
      1,
@@ -6864,9 +6864,9 @@
     ]
    },
    "tendance": [
-    4,
+    5,
     0,
-    101,
+    102,
     4
    ],
    "lieux": [
@@ -6898,6 +6898,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "La Namibie soutient la diplomatie cubaine alors que les États-Unis attaquent",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Future Media News",
+     "url": "https://futuremedianews.com.na/2026/12/28/namibia-backs-cuba-diplomacy-as-us-pressures-mount/"
+    },
     {
      "date": "20/12/2026",
      "type": "Autres violences",
@@ -7284,7 +7295,7 @@
    "tendance": [
     245,
     16,
-    2492,
+    2496,
     81
    ],
    "lieux": [
@@ -9918,8 +9929,8 @@
   "SS": {
    "stats": {
     "Autres violences": [
-     6,
-     7
+     7,
+     8
     ],
     "Enlèvements": [
      6,
@@ -9931,9 +9942,9 @@
     ]
    },
    "tendance": [
-    31,
+    32,
     4,
-    244,
+    245,
     16
    ],
    "lieux": [
@@ -9971,6 +9982,31 @@
        "Au moins 36 tués et 25 blessés dans des violences communautaires au Soudan du Sud",
        "Channels TV",
        "https://www.channelstv.com/2026/12/11/at-least-36-killed-25-injured-in-communal-violence-in-south-sudan/"
+      ]
+     ]
+    ],
+    [
+     "Warrap",
+     3,
+     0,
+     [
+      [
+       "28/12/2026",
+       "120 morts en quatre jours de violences intercommunautaires à Tonj-Nord, selon le ministre",
+       "Eye Radio",
+       "https://eyeradio.org/120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says/?utm_source=rss&utm_medium=rss&utm_campaign=120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says"
+      ],
+      [
+       "23/12/2026",
+       "Le commissaire Tonj North blessé après avoir été pris dans des affrontements intercommunautaires",
+       "Eye Radio",
+       "https://eyeradio.org/tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes/?utm_source=rss&utm_medium=rss&utm_campaign=tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes"
+      ],
+      [
+       "08/12/2026",
+       "Trois policiers arrêtés pour enlèvement et meurtre à Tonj North",
+       "Sudans Post",
+       "https://www.sudanspost.com/three-police-officers-arrested-over-cattle-dealers-abduction-and-killing-in-tonj-north/?utm_source=rss&utm_medium=rss&utm_campaign=three-police-officers-arrested-over-cattle-dealers-abduction-and-killing-in-tonj-north"
       ]
      ]
     ],
@@ -10028,25 +10064,6 @@
        "Machar déclare que les bombardements des hélicoptères de combat ougandais ont exacerbé les tensions à Nasir",
        "Sudans Post",
        "https://www.sudanspost.com/machar-says-bombardments-by-ugandan-gunship-heightened-tensions-in-nasir/?utm_source=rss&utm_medium=rss&utm_campaign=machar-says-bombardments-by-ugandan-gunship-heightened-tensions-in-nasir"
-      ]
-     ]
-    ],
-    [
-     "Warrap",
-     2,
-     0,
-     [
-      [
-       "23/12/2026",
-       "Le commissaire Tonj North blessé après avoir été pris dans des affrontements intercommunautaires",
-       "Eye Radio",
-       "https://eyeradio.org/tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes/?utm_source=rss&utm_medium=rss&utm_campaign=tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes"
-      ],
-      [
-       "08/12/2026",
-       "Trois policiers arrêtés pour enlèvement et meurtre à Tonj North",
-       "Sudans Post",
-       "https://www.sudanspost.com/three-police-officers-arrested-over-cattle-dealers-abduction-and-killing-in-tonj-north/?utm_source=rss&utm_medium=rss&utm_campaign=three-police-officers-arrested-over-cattle-dealers-abduction-and-killing-in-tonj-north"
       ]
      ]
     ],
@@ -10176,6 +10193,17 @@
    ],
    "derniers": [
     {
+     "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "120 morts en quatre jours de violences intercommunautaires à Tonj-Nord, selon le ministre",
+     "extrait": "",
+     "lieu": "Warrap",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says/?utm_source=rss&utm_medium=rss&utm_campaign=120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says"
+    },
+    {
      "date": "27/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
@@ -10273,17 +10301,6 @@
      "recoupe": false,
      "src": "Radio Tamazuj",
      "url": "https://www.radiotamazuj.org/en/news/article/hausa-kenana-clashes-leave-one-dead-in-northern-rosseires"
-    },
-    {
-     "date": "17/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Les jeunes Kapoeta reçoivent du tabac pour avoir aidé les enfants enlevés à se libérer",
-     "extrait": "",
-     "lieu": "Kapoeta",
-     "recoupe": false,
-     "src": "Sudans Post",
-     "url": "https://www.sudanspost.com/kapoeta-youth-receive-tobacco-for-helping-secure-abducted-childs-release/?utm_source=rss&utm_medium=rss&utm_campaign=kapoeta-youth-receive-tobacco-for-helping-secure-abducted-childs-release"
     }
    ]
   },
@@ -11156,8 +11173,8 @@
    "tendance": [
     22,
     1,
-    294,
-    11
+    293,
+    12
    ],
    "lieux": [
     [
