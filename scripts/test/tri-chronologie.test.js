@@ -132,5 +132,5 @@ test('la fiche pays porte la chronologie et la remplit après affichage', () => 
   assert.ok(corps.includes('id="chrono30-${cy}"'));
   assert.ok(corps.indexOf('remplirChronologiePays(cy);') > corps.indexOf('document.body.appendChild(overlay);'));
   // L'archive se charge à la demande : chargerHistorique rend sa promesse.
-  assert.match(HTML, /if \(historiqueDemande\) return historiqueDemande;\n  historiqueDemande = fetch\('historique\/serie\.json'/);
+  assert.match(HTML, /if \(historiqueDemande\) return historiqueDemande;\n  historiqueDemande = lireDonnees\('historique\/serie\.json'/);
 });

@@ -63,6 +63,7 @@
 <script src="js/hors-ligne.js"></script>
 <script src="js/noyau.js"></script>
 <script src="js/incidents-auto.js"></script>
+<script src="js/garde-donnees.js"></script>
 <script src="js/reperes-surete.js"></script>
 <script src="js/importance.js"></script>
 <script src="js/mes-sites.js"></script>
@@ -18004,12 +18005,38 @@ function ouvrirAccesRapide() {
 const _cumulsMois = new Map();
 function chargerCumulMois(cle) {
   if (!_cumulsMois.has(cle)) {
-    _cumulsMois.set(cle, fetch('rapports/mensuel/faits-' + cle + '.json', { cache: 'no-cache' })
+    _cumulsMois.set(cle, lireDonnees('rapports/mensuel/faits-' + cle + '.json', () => _cumulsMois.delete(cle))
       .then(async r => ({ statut: r.status, data: r.ok ? await r.json() : null }))
       .catch(() => ({ statut: 0, data: null }))
       .then(x => { if (!x.data && x.statut !== 404) _cumulsMois.delete(cle); return x; }));
   }
   return _cumulsMois.get(cle);
+}
+// Données des fiches pays : gardées sur l'appareil (js/garde-donnees.js).
+function lireDonnees(url, surChangement) {
+  if (typeof lireGarde !== 'function' || (typeof estHorsLigne === 'function' && estHorsLigne())) return fetch(url, { cache: 'no-cache' });
+  return lireGarde(url, () => { if (surChangement) surChangement(); redessinerFicheOuverte(); });
+}
+// Une version plus récente est arrivée : la fiche à l'écran se redessine.
+let _redessinFiche = null;
+function redessinerFicheOuverte() {
+  clearTimeout(_redessinFiche);
+  _redessinFiche = setTimeout(() => {
+    const boite = document.querySelector('[id^="chrono30-"]');
+    if (!boite) return;
+    const cy = boite.id.slice(9);
+    remplirChronologiePays(cy);
+    const carte = document.getElementById('carteFiche-' + cy);
+    if (carte) carteSurete(cy, carte);
+  }, 400);
+}
+// Après l'ouverture, à tête reposée : ce qu'une fiche pays lira est déjà là.
+function garderDonneesFiches() {
+  if (typeof estHorsLigne === 'function' && estHorsLigne()) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  chargerUcdp();
+  const mois = ms => new Date(ms).toISOString().slice(0, 7);
+  [...new Set([mois(Date.now()), mois(Date.now() - 30 * 24 * 3600 * 1000)])].forEach(chargerCumulMois);
 }
 async function _asCumulMois(cle) {
   return (await chargerCumulMois(cle)).data;
@@ -19830,7 +19857,7 @@ let historiqueDemande = false;
 function chargerHistorique() {
   // Rend la promesse (27/11/2026) : la chronologie de la fiche pays l'attend.
   if (historiqueDemande) return historiqueDemande;
-  historiqueDemande = fetch('historique/serie.json', { cache: 'no-cache' })
+  historiqueDemande = lireDonnees('historique/serie.json', () => { historiqueDemande = false; chargerHistorique(); })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j || !j.pays) return;
@@ -19852,7 +19879,7 @@ let AVIS_OFFICIELS = null;
 let avisOfficielsDemande = null;
 function chargerAvisOfficiels() {
   if (avisOfficielsDemande) return avisOfficielsDemande;
-  avisOfficielsDemande = fetch('historique/avis-officiels.json', { cache: 'no-cache' })
+  avisOfficielsDemande = lireDonnees('historique/avis-officiels.json', () => { avisOfficielsDemande = null; chargerAvisOfficiels(); })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j || !j.pays) return false;
@@ -19877,14 +19904,14 @@ const FONDS_CARTE = {};
 let UCDP = null;
 let ucdpDemande = null;
 function chargerUcdp() {
-  const lire = f => fetch('historique/' + f).then(r => r.ok ? r.json() : null).catch(() => null);
+  const lire = f => lireDonnees('historique/' + f, () => { ucdpDemande = null; chargerUcdp(); }).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!ucdpDemande) ucdpDemande = Promise.all([lire('ucdp.json'), lire('faits-documentes.json')]).then(([j, docs]) => {
     UCDP = j; if (j) { j.enCours = String(new Date().getFullYear()); j.documentes = docs || {}; } return j; });
   return ucdpDemande;
 }
 function chargerIncidentsAuto() {
   if (incidentsAutoDemande) return incidentsAutoDemande;
-  incidentsAutoDemande = fetch('historique/incidents-verifies.json', { cache: 'no-cache' })
+  incidentsAutoDemande = lireDonnees('historique/incidents-verifies.json', () => { incidentsAutoDemande = null; chargerIncidentsAuto(); })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!fusionnerIncidentsAuto(ALERTE_EVENTS, j)) return false;
@@ -23594,6 +23621,7 @@ async function init() {
       if (typeof chargerHistorique === 'function') chargerHistorique();
       if (typeof chargerAvisOfficiels === 'function') chargerAvisOfficiels();
       if (typeof chargerIncidentsAuto === 'function') chargerIncidentsAuto();
+      setTimeout(garderDonneesFiches, 15000);
       const saved=await dbAll();
       if(saved.length){
         const fresh=saved.filter(a=>estRecentReel(a));
@@ -29336,7 +29364,7 @@ function carteSurete(cy, ou) {
   const d = CARTE_SURETE[cy] || { stats: {}, lieux: [], derniers: [] };
   const fond = FONDS_CARTE[cy];
   if (fond === undefined) {
-    FONDS_CARTE[cy] = fetch('assets/cartes/' + cy + '.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    FONDS_CARTE[cy] = lireDonnees('assets/cartes/' + cy + '.json', () => { delete FONDS_CARTE[cy]; }).then(r => r.ok ? r.json() : null).catch(() => null)
       .then(j => { FONDS_CARTE[cy] = j; return j; });
   }
   if (fond === undefined || (fond && typeof fond.then === 'function')) {
