@@ -44,7 +44,8 @@
 <ul>
   <li>HTTPS imposé (HSTS, avec sous-domaines).</li>
   <li>En-têtes : politique de contenu (CSP), affichage dans un cadre limité au site, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code> (caméra et micro interdits).</li>
-  <li>Les bibliothèques de génération des documents et de connexion sont servies depuis le site, après contrôle de leur empreinte.</li>
+  <li>Les bibliothèques de génération des documents et de connexion (après contrôle de leur empreinte) et les polices de caractères sont servies depuis le site.</li>
+  <li>Signalement d’une faille : <a href=".well-known/security.txt">security.txt</a>.</li>
   <li>Aucun module à installer, aucune extension.</li>
   <li>Cookies : SentiqS n’en dépose aucun et n’a pas de traceur publicitaire ou d’audience. La session est gardée dans le stockage local du navigateur. Google peut déposer ses propres cookies avec « Continuer avec Google » ou Google Pay.</li>
 </ul>
