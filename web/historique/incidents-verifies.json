@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T14:53:23.704Z",
+ "genere": "2026-12-28T15:09:09.133Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -550,6 +550,15 @@
   "SS": [
    {
     "cy": "SS",
+    "date": "28/12/2026",
+    "title": "120 morts en quatre jours de violences intercommunautaires à Tonj-Nord, selon le ministre",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Eye Radio · Points Chauds Online",
+    "url": "https://eyeradio.org/120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says/?utm_source=rss&utm_medium=rss&utm_campaign=120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says"
+   },
+   {
+    "cy": "SS",
     "date": "27/12/2026",
     "title": "Des filles violées et des jeunes enlevés par l ' APLS-IO à Nagero",
     "level": "marron",
@@ -630,6 +639,17 @@
     "weight": 2,
     "src": "Africa Radio — Actualite Afrique · Dakar Actu",
     "url": "https://www.africaradio.com/actualite-117811-tchad-au-moins-dix-morts-dans-une-attaque-contre-des-commercants-dans-le-centre-du-pays"
+   }
+  ],
+  "ZA": [
+   {
+    "cy": "ZA",
+    "date": "28/12/2026",
+    "title": "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
+    "level": "marron",
+    "weight": 1,
+    "src": "Seneweb · Jeune Afrique",
+    "url": "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
    }
   ]
  },
@@ -796,20 +816,6 @@
     "title": "La police traque les assaillants après l'enlèvement et le vol dont a été victime la vice-présidente du NRM de Kabale",
     "src": "Daily Monitor — Ouganda",
     "url": "https://www.monitor.co.ug/uganda/news/national/police-hunt-assailants-after-kabale-nrm-vice-chairperson-is-kidnapped-robbed-5688376"
-   }
-  ],
-  "ZA": [
-   {
-    "date": "28/12/2026",
-    "title": "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
-    "src": "Seneweb",
-    "url": "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
-   },
-   {
-    "date": "09/12/2026",
-    "title": "Afrique du Sud travaillant avec le Pakistan pour rapatrier les corps des victimes d ' attaques antimines",
-    "src": "Africanews",
-    "url": "http://www.africanews.com/2026/12/09/south-africa-working-with-pakistan-to-repatriate-bodies-of-mine-attack-victims/"
    }
   ]
  },
@@ -1025,8 +1031,8 @@
    "terroristesConfirmes": 3
   },
   "MR": {
-   "score": 0.9,
-   "evenements": 4,
+   "score": 0.8,
+   "evenements": 3,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1088,8 +1094,8 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15,
-   "evenements": 26,
+   "score": 15.3,
+   "evenements": 27,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1116,9 +1122,9 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 11.6,
+   "score": 13.7,
    "evenements": 27,
-   "confirmes": 5,
+   "confirmes": 6,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1172,9 +1178,9 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 3.9,
+   "score": 4.6,
    "evenements": 17,
-   "confirmes": 0,
+   "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1980,7 +1986,7 @@
    "tendance": [
     98,
     5,
-    1032,
+    1036,
     44
    ],
    "lieux": [
@@ -3063,7 +3069,7 @@
    "tendance": [
     13,
     1,
-    227,
+    231,
     22
    ],
    "lieux": [
@@ -3552,7 +3558,7 @@
    "tendance": [
     4,
     0,
-    94,
+    96,
     4
    ],
    "lieux": [
@@ -3696,7 +3702,7 @@
    "tendance": [
     32,
     10,
-    439,
+    440,
     163
    ],
    "lieux": [
@@ -4007,7 +4013,7 @@
    "tendance": [
     4,
     0,
-    72,
+    73,
     10
    ],
    "lieux": [
@@ -4102,7 +4108,7 @@
    "tendance": [
     10,
     7,
-    292,
+    294,
     181
    ],
    "lieux": [
@@ -5127,7 +5133,7 @@
     12,
     0,
     361,
-    24
+    25
    ],
    "lieux": [
     [
@@ -5279,8 +5285,8 @@
    "tendance": [
     12,
     0,
-    198,
-    15
+    195,
+    18
    ],
    "lieux": [
     [
@@ -6190,7 +6196,7 @@
      3
     ],
     "Autres violences": [
-     2,
+     1,
      2
     ],
     "Manifestations et émeutes": [
@@ -6199,10 +6205,10 @@
     ]
    },
    "tendance": [
-    5,
-    1,
-    128,
-    11
+    4,
+    2,
+    127,
+    12
    ],
    "lieux": [
     [
@@ -7398,8 +7404,8 @@
    "tendance": [
     246,
     18,
-    2505,
-    103
+    2507,
+    104
    ],
    "lieux": [
     [
@@ -8793,8 +8799,8 @@
    "tendance": [
     4,
     0,
-    69,
-    3
+    68,
+    4
    ],
    "lieux": [
     [
@@ -8865,8 +8871,8 @@
      2
     ],
     "Attaques et combats": [
-     25,
-     26
+     26,
+     27
     ],
     "Manifestations et émeutes": [
      3,
@@ -8882,9 +8888,9 @@
     ]
    },
    "tendance": [
-    34,
+    35,
     2,
-    239,
+    242,
     16
    ],
    "lieux": [
@@ -9178,6 +9184,17 @@
      "url": "https://fr.hespress.com/502020-soudan-des-milliers-de-civils-fuient-les-combats-dans-lest.html"
     },
     {
+     "date": "27/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Un hôpital éthiopien soigne plus de 150 blessés, y compris des combattants de RSF, après les affrontements à la frontière soudanaise",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/ethiopian-hospital-treats-150-wounded-including-rsf-fighters-after-sudan-border-clashes"
+    },
+    {
      "date": "25/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -9220,17 +9237,6 @@
      "recoupe": true,
      "src": "AGP Guinée",
      "url": "https://agpguinee.com/soudan-13-morts-dans-une-frappe-de-larmee-sur-un-camp-de-deplaces-ong/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "4 mineurs auraient été enlevés par RSF à N. Darfour",
-     "extrait": "",
-     "lieu": "Darfour",
-     "recoupe": false,
-     "src": "Radio Tamazuj",
-     "url": "https://www.radiotamazuj.org/en/news/article/4-miners-allegedly-abducted-by-rsf-in-n-darfur"
     }
    ]
   },
@@ -9292,8 +9298,8 @@
    "tendance": [
     47,
     20,
-    1417,
-    645
+    1419,
+    643
    ],
    "lieux": [
     [
@@ -10114,7 +10120,7 @@
    "tendance": [
     32,
     4,
-    248,
+    250,
     18
    ],
    "lieux": [
@@ -10369,7 +10375,7 @@
      "titre": "120 morts en quatre jours de violences intercommunautaires à Tonj-Nord, selon le ministre",
      "extrait": "",
      "lieu": "Warrap",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Eye Radio",
      "url": "https://eyeradio.org/120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says/?utm_source=rss&utm_medium=rss&utm_campaign=120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says"
     },
@@ -10822,7 +10828,7 @@
     3,
     2,
     192,
-    189
+    188
    ],
    "lieux": [
     [
@@ -11166,8 +11172,8 @@
    "tendance": [
     10,
     1,
-    184,
-    38
+    183,
+    39
    ],
    "lieux": [
     [
@@ -11367,7 +11373,7 @@
    "tendance": [
     23,
     1,
-    305,
+    306,
     13
    ],
    "lieux": [
@@ -11479,6 +11485,19 @@
        "https://www.news24.com/southafrica/crime-and-courts/stuart-scharnick-arrested-again-charged-with-kidnapping-assault-intimidation-20261214/"
       ]
      ]
+    ],
+    [
+     "Pretoria",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
+       "Seneweb",
+       "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
+      ]
+     ]
     ]
    ],
    "derniers": [
@@ -11488,8 +11507,8 @@
      "niveau": "crit",
      "titre": "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
      "extrait": "L'Afrique du Sud a qualifié lundi \"d'acte d'agression\" les frappes lancées par les Etats-Unis contre Cuba, exprimant \"sa solidarité avec le peuple cubain\".\"Il semble que l'administration américaine…",
-     "lieu": "",
-     "recoupe": false,
+     "lieu": "Pretoria",
+     "recoupe": true,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
     },
@@ -11796,7 +11815,7 @@
    "tendance": [
     9,
     0,
-    93,
+    94,
     6
    ],
    "lieux": [
