@@ -8,6 +8,10 @@ Ce fichier dit **où vit quoi**, **comment vérifier une modification**, et
 **quels pièges ont déjà coûté du temps**. L'état d'avancement, lui, est dans
 `PASSATION.md` — il se périme, celui-ci non.
 
+**Avant d'agir : lire `JOURNAL.md` sur `main`** (demandes en cours, ce qui est en
+ligne, ce qui attend le oui de YORO), et le mettre à jour avant de répondre.
+Il évite à YORO de répéter d'une conversation à l'autre (28/12/2026).
+
 ---
 
 ## Règles qui priment, en une page
