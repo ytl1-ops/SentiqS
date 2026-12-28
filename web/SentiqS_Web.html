@@ -3454,7 +3454,8 @@ html.force-mobile .as-boite{margin:0;width:100%;height:100%;border-radius:0;bord
 .louis-bulle-etat:empty{display:none}
 .louis-pastille{position:absolute;top:2px;left:38px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#EBD9A8;color:#0A0E27;font-size:var(--fs-xs);font-weight:800;display:grid;place-items:center;border:2px solid #0A0E27}
 .louis-pastille[hidden]{display:none}
-body:has(#authOverlay:not(.hidden)) .louis-bulle,html.as-ouvert .louis-bulle,html.fenetre-ouverte .louis-bulle{display:none}
+body:has(#authOverlay:not(.hidden)) .louis-bulle{display:none}
+html.as-ouvert .louis-bulle,html.fenetre-ouverte .louis-bulle{display:none}
 @media (prefers-reduced-motion:reduce){.louis-points i{animation:none}.louis-bulle{transition:none}}
 @media print{.louis-bulle{display:none !important}}
 @media (max-width:760px){
@@ -4171,7 +4172,8 @@ html.appli-tel .nav-wrap{display:none !important}
 html.appli-tel .barre-bas{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;
   height:calc(62px + env(safe-area-inset-bottom,0px));padding:0 calc(4px + env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) calc(4px + env(safe-area-inset-left,0px));
   background:var(--ink,#0A1733);border-top:1px solid var(--ink-line,#16305E)}
-html.appli-tel body:has(#authOverlay:not(.hidden)) .barre-bas,
+/* Règles séparées : un navigateur ancien qui ignore :has ne doit pas perdre la seconde. */
+html.appli-tel body:has(#authOverlay:not(.hidden)) .barre-bas{display:none}
 html.appli-tel body.plein-ecran-module .barre-bas{display:none}
 .barre-bas button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   margin:0;padding:6px 2px 4px;background:none;border:0;border-radius:0;color:var(--ink-mute,#9AA6BD);font:inherit;cursor:pointer;touch-action:manipulation}
@@ -4353,7 +4355,7 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
 <style id="css-fiche-pays">
 .vp-large{padding:16px 20px 0;}
 .vp-tete-decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding:16px 20px 0;align-items:start;}
-[id^="tendFiche-"]>div:first-child,[id^="derFiche-"]>div:first-child{display:none;}
+[id^="derFiche-"]>div:first-child{display:none;}
 .cs-cartes,.cs-colonnes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start;}
 .cs-cartes>div,.cs-colonnes>div{min-width:0;}
 .vp-imprimer{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;}
@@ -10251,7 +10253,7 @@ function neutraliserFrappeFiguree(t) {
   let out = t.replace(FRAPPE_FIGUREE, '$1 qui ').replace(ATTAQUE_PROBLEME_FIGUREE, ' ').replace(EXECUTION_ADMINISTRATIVE, ' ');
   if (!CONTEXTE_ARME_RE.test(out)) out = out.replace(FRAPPE_FORT, ' ').replace(CONTRE_ATTAQUE_FIGUREE, ' ')
     // « le Cameroun en embuscade » (à l'affût) ; « tombé en embuscade » reste.
-    .replace(/(?<!\b(?:tombe|tombes|tombee|tombent|pris|prise|tue|tues) )\ben embuscade\b/g, ' ');
+    .replace(/(\b(?:tombe|tombes|tombee|tombent|pris|prise|tue|tues) )?\ben embuscade\b/g, (m, avant) => (avant ? m : ' '));
   return out;
 }
 // « Tensions au RHDP dans le Gôh : Yssouf Diabaté attaque, la réaction d'Abel
@@ -11577,13 +11579,15 @@ function estSuiteJudiciaire(tTitre) { const t = tTitre.trim(); return SUITE_JUDI
 // reste VISIBLE — un autocar a vingt-cinq morts doit se voir, plafond
 // ELEVE — mais ne peut plus atteindre CRITIQUE ; le bilan routier
 // periodique, lui, redescend a MODERE.
-const ACCIDENT_RE = /\b(marche arriere|(?:tue|tuee|tues|heurte|heurtee|percute|percutee|fauche|fauchee|renverse|renversee|ecrase|ecrasee)e?s? par (?:un|une|le|la) (?:camion|vehicule|voiture|bus|car|minicar|gbaka|taxi|moto|tricycle|remorque|citerne|semi-remorque|poids lourd)|accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka)|(?:trucks?|lorry|lorries|tankers?|trailers?|buses|bus|cars?|vehicles?|okada|keke|minibus\w*)\s+(?:\S+\s+){0,3}?(?:crush\w*|rams?|rammed|plunge\w*|somersault\w*|overturn\w*|veers?|skid\w*|runs? over|ran over|knock\w* down)|(?:crushed|run over|knocked down|mowed down) by (?:a|an) (?:truck|lorry|bus|vehicle|car|tanker|trailer)|road (?:mishap|crash)|(?:killed|die[sd]?|dead|injured|perish(?:ed)?) in (?:a |an |the )?(?:\w+ )?crash|(?:fatal|deadly|tragic|horror|ghastly) crash|(?<!market |stock |price |currency )crash (?:kills?|claims?)|motor accident|auto crash|(?:reckless|drunk|dangerous) driving|speeding|(?:shaft|mine|pit|building|bridge|wall|roof|well) collapse|collapse of|effondrement (?:d[eu']|des)\s*\S*\s*(?:puits|mine|immeuble|batiment|pont|mur|toit|galerie))\b/;
+const ACCIDENT_RE = /\b(marche arriere|(?:tue|tuee|tues|heurte|heurtee|percute|percutee|fauche|fauchee|renverse|renversee|ecrase|ecrasee)e?s? par (?:un|une|le|la) (?:camion|vehicule|voiture|bus|car|minicar|gbaka|taxi|moto|tricycle|remorque|citerne|semi-remorque|poids lourd)|accidents?|acidentes?|carambolage|collision|delit de fuite|hit[- ]and[- ]run|overturn(?:s|ed)?|capsiz(?:e|es|ed)|chavire\w*|electrocut\w*|(?:bus|car|road|plane|train|truck|boat) crash|crash d[eu]|road traffic|sortie de route|(?:tragedie|drame|hecatombe|carnage) sur (?:l'axe|la route(?! (?:des|de la|du|vers) (?:canaries|mediterranee|atlantique|europe|exil|migr\w*))|l'autoroute|la voie)|(?:camions?|vehicules?|voitures?|minicars?|gbakas?|autocars?|cars?|bus|taxis?|motos?|tricycles?|remorques?|citernes?|semi-remorques?|poids lourds?)\s+(?:\S+\s+){0,3}?(?:ecras\w*|percut\w*|renvers\w*|fauch\w*|derap\w*|se couch\w*|termine sa course|fou)|percute\w* par (?:un|une|des) (?:camion|vehicule|voiture|car|bus|moto|taxi|minicar|gbaka)|(?:trucks?|lorry|lorries|tankers?|trailers?|buses|bus|cars?|vehicles?|okada|keke|minibus\w*)\s+(?:\S+\s+){0,3}?(?:crush\w*|rams?|rammed|plunge\w*|somersault\w*|overturn\w*|veers?|skid\w*|runs? over|ran over|knock\w* down)|(?:crushed|run over|knocked down|mowed down) by (?:a|an) (?:truck|lorry|bus|vehicle|car|tanker|trailer)|road (?:mishap|crash)|(?:killed|die[sd]?|dead|injured|perish(?:ed)?) in (?:a |an |the )?(?:\w+ )?crash|(?:fatal|deadly|tragic|horror|ghastly) crash|crash (?:kills?|claims?)|motor accident|auto crash|(?:reckless|drunk|dangerous) driving|speeding|(?:shaft|mine|pit|building|bridge|wall|roof|well) collapse|collapse of|effondrement (?:d[eu']|des)\s*\S*\s*(?:puits|mine|immeuble|batiment|pont|mur|toit|galerie))\b/;
 const BILAN_ROUTIER_RE = /\b(bilan routier|la route tue|morts sur (?:les|la|nos) routes?|tues sur (?:les|la|nos) routes?|road deaths|road toll|securite routiere)\b/;
 // Une attaque contre un vehicule reste une attaque : le plafond ne
 // s'applique jamais si le titre porte du vocabulaire d'agression. Sans
 // cette garde, « bus attaque par des hommes armes » serait plafonne.
 const AGRESSION_RE = /\b(attaque|attaques|attentat|attack|attacks|attacked|ambush|embuscade|gunmen|armed|armes|explosion|bombe|bomb|bombing|terroriste|terrorist|jihad|djihad|militants|assaillants|braquage|kidnap|enlevement|abduction|shooting|tirs)\b/;
-function estAccident(tTitre) { return !AGRESSION_RE.test(tTitre) && ACCIDENT_RE.test(tTitre); }
+// « market crash » n'est pas un accident. Sans « lookbehind » : Safari avant
+// 16.4 (iOS 15) ne lit pas cette écriture et refuse toute la page.
+function estAccident(tTitre) { return !AGRESSION_RE.test(tTitre) && ACCIDENT_RE.test(String(tTitre).replace(/\b((?:market|stock|price|currency) )crash/g, '$1krach')); }
 // Drame familial (22/12/2026) : « Limpopo massacre: Man kills girlfriend, sister
 // and two kids, then himself » sortait CRITIQUE avec le repère « menace armée
 // sur les axes ». Un meurtre dans le cercle familial est une violence
@@ -29234,60 +29238,89 @@ document.addEventListener('toggle', function (ev) {
   const c = d.querySelector('.carte-surete');
   if (c && !c.firstChild) carteSurete(c.getAttribute('data-carte'), c);
 }, true);
-// Décompte depuis le 1er janvier 2015 (UCDP, source citée).
-function statsUcdp(cy) {
-  if (!UCDP) return '';
-  const titre = t => '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 4px;">' + t + '</div>';
-  const ligne = (a, v) => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-micro);color:var(--t);border-bottom:1px solid var(--bd);padding:2px 0;"><span>' + a + '</span><strong>' + v + '</strong></div>';
-  const source = '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Source : <a href="' + escHtml(UCDP.url) + '" target="_blank" rel="noopener">' + escHtml(UCDP.source) + '</a></div>';
-  const p = UCDP.pays[cy];
-  if (!p) return titre('Depuis le 1er janvier 2015') + '<div style="font-size:var(--fs-micro);color:var(--t);">Aucun événement mortel de violence organisée recensé.</div>' + source;
-  const nb = v => v.toLocaleString('fr-FR');
-  const NOMS = { 1: 'Combats impliquant l’État', 2: 'Violences entre groupes armés', 3: 'Violences contre les civils' };
-  const total = Object.values(p.annees).reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]);
-  return titre('Depuis le 1er janvier 2015 : événements / morts')
-    + ligne('Total', nb(total[0]) + ' / ' + nb(total[1]))
-    + Object.entries(p.types).map(([t, v]) => ligne(NOMS[t] || t, nb(v[0]) + ' / ' + nb(v[1]))).join('')
-    + titre('Par année') + Object.entries(p.annees).sort((a, b) => b[0] - a[0]).map(([an, v]) => ligne(an === UCDP.enCours ? an + ' (partiel)' : an, nb(v[0]) + ' / ' + nb(v[1]))).join('')
-    + titre('Régions les plus touchées') + p.regions.map(r => ligne(escHtml(r[0]), nb(r[1]) + ' / ' + nb(r[2]))).join('')
-    + source;
-}
-
-// Tendances : mêmes mois d'une année sur l'autre (UCDP), trois mois contre les
-// trois précédents, et la presse suivie quand les deux périodes sont
-// comparables. Sous 5 événements de référence, aucun pourcentage.
+// Tendances d'un pays (28/12/2026, YORO : « affine les tendances avec plus de
+// données ») : violence mortelle (UCDP), presse suivie, incidents vérifiés et
+// niveau d'alerte. Sous 5 évènements de référence, aucun pourcentage.
+const MOIS_TENDANCE = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 function tendancesSurete(cy, d) {
-  const lignes = [];
+  const groupes = [];
+  const sens = { hausse: 0, baisse: 0, stable: 0 };
+  // [nom, récent, référence (null = non comparable), à confirmer si baisse]
+  const groupe = (titre, lignes, note) => { if (lignes.length) groupes.push({ titre, lignes, note }); };
   const p = UCDP && UCDP.pays[cy];
-  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  let courbe = '';
   if (p && p.mois && UCDP.jusqua) {
-    const y = Number(UCDP.jusqua.slice(0, 4)), m = Number(UCDP.jusqua.slice(5, 7));
-    const somme = (debut, n) => { const t = [0, 0]; for (let i = 0; i < n; i++) { const x = debut + i; const k = Math.floor(x / 12) + '-' + String(x % 12 + 1).padStart(2, '0'); const v = p.mois[k]; if (v) { t[0] += v[0]; t[1] += v[1]; } } return t; };
-    const annee = somme(y * 12, m), avant = somme((y - 1) * 12, m);
-    const periode = 'janvier à ' + MOIS[m - 1] + ' ' + y + ' / ' + (y - 1);
-    lignes.push(['Événements mortels, ' + periode, annee[0], avant[0], true], ['Morts, ' + periode, annee[1], avant[1], true]);
-    const fin = y * 12 + m - 1, t3 = somme(fin - 2, 3), p3 = somme(fin - 5, 3);
-    lignes.push(['Événements mortels, 3 derniers mois / 3 précédents', t3[0], p3[0]]);
+    const y = Number(UCDP.jusqua.slice(0, 4)), m = Number(UCDP.jusqua.slice(5, 7)), fin = y * 12 + m - 1;
+    const cle = x => Math.floor(x / 12) + '-' + String(x % 12 + 1).padStart(2, '0');
+    const nom = x => MOIS_TENDANCE[x % 12] + ' ' + Math.floor(x / 12);
+    const somme = (debut, n) => { const t = [0, 0]; for (let i = 0; i < n; i++) { const v = p.mois[cle(debut + i)]; if (v) { t[0] += v[0]; t[1] += v[1]; } } return t; };
+    const an = somme(fin - 11, 12), avant = somme(fin - 23, 12), t3 = somme(fin - 2, 3), p3 = somme(fin - 5, 3);
+    const cumul = somme(y * 12, m), cumulAvant = somme((y - 1) * 12, m);
+    let moy = 0; for (let a = y - 5; a < y; a++) moy += ((p.annees || {})[a] || [0])[0];
+    moy = Math.round(moy / 5);
+    groupe('Violence mortelle (UCDP), jusqu’à ' + nom(fin), [
+      ['Évènements, 12 derniers mois', an[0], avant[0], true],
+      ['Morts, 12 derniers mois', an[1], avant[1], true],
+      ['Évènements, 3 derniers mois', t3[0], p3[0], true],
+      ['Morts, 3 derniers mois', t3[1], p3[1], true],
+      ['Évènements, janvier à ' + MOIS_TENDANCE[m - 1] + ' ' + y, cumul[0], cumulAvant[0], true],
+      ['Évènements, 12 derniers mois contre la moyenne ' + (y - 5) + '-' + (y - 1), an[0], moy, true],
+    ], 'Chaque ligne se compare à la même durée juste avant (ou l’année précédente). Données de l’année en cours provisoires.');
+    // Courbe des 24 derniers mois.
+    const serie = []; for (let x = fin - 23; x <= fin; x++) serie.push([x, p.mois[cle(x)] || [0, 0]]);
+    const max = Math.max(...serie.map(s => s[1][0]));
+    if (max > 0) courbe = '<figure style="margin:8px 0 0;"><svg viewBox="0 0 240 56" preserveAspectRatio="none" role="img" aria-label="Évènements mortels par mois sur 24 mois" style="width:100%;height:56px;display:block;">'
+      + serie.map((s, i) => { const h = Math.round(52 * s[1][0] / max); return '<rect x="' + (i * 10 + 1) + '" y="' + (54 - h) + '" width="8" height="' + Math.max(h, s[1][0] ? 2 : 0.5) + '" fill="' + (i >= 12 ? '#8b5cf6' : '#c4b5fd') + '"><title>' + nom(s[0]) + ' : ' + s[1][0] + ' évènements, ' + s[1][1] + ' morts</title></rect>'; }).join('')
+      + '</svg><figcaption style="display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--lg);"><span>' + nom(fin - 23) + '</span><span>évènements par mois, maximum ' + max + '</span><span>' + nom(fin) + '</span></figcaption></figure>';
   }
-  const t = d.tendance;
-  if (t && t[3] >= t[2] * 0.7) lignes.push(['Évènements relevés, 30 jours / 30 précédents', t[0], t[1]]);
-  else if (t) lignes.push(['Évènements relevés, 30 jours / 30 précédents', t[0], null]);
-  if (!lignes.length) return '';
-  const td = 'padding:3px 6px 3px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);';
-  const corps = lignes.map(([nom, cur, ref, provisoire]) => {
+  const presse = [];
+  const t = d && d.tendance;
+  // Comparable seulement si la collecte d'avant valait au moins 70 % de celle d'aujourd'hui.
+  const comparable = !!t && t[3] > 0 && t[3] >= t[2] * 0.7;
+  if (t) presse.push(['Évènements de sûreté, 30 derniers jours', t[0], comparable ? t[1] : null]);
+  Object.entries((d && d.stats) || {}).filter(([, v]) => v[1]).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]).slice(0, 4)
+    .forEach(([type, v]) => presse.push([type + ', 30 derniers jours', v[0], comparable ? Math.round((v[1] - v[0]) / 2) : null]));
+  groupe('Presse suivie (collecte depuis octobre 2026)', presse, 'Référence : les 30 jours précédents ; par type, la moyenne des 60 jours précédents. « Non comparable » : collecte d’avant trop faible.');
+  const maintenant = Date.now(), J = 86400000;
+  const verifies = ALERTE_EVENTS.filter(e => e.cy === cy).map(e => _jourIncident(e)).filter(Boolean);
+  const entre = (a, b) => verifies.filter(x => x > maintenant - b * J && x <= maintenant - a * J + J).length;
+  if (verifies.length) groupe('Incidents vérifiés', [['30 derniers jours', entre(0, 30), entre(30, 60)], ['90 derniers jours', entre(0, 90), entre(90, 180)]]);
+  // Niveau d'alerte : celui d'aujourd'hui contre ceux relevés il y a 30 et 90 jours.
+  let niveaux = '';
+  const releves = (typeof HISTORIQUE_SERIE !== 'undefined' && HISTORIQUE_SERIE && HISTORIQUE_SERIE.pays && HISTORIQUE_SERIE.pays[cy]) || [];
+  if (releves.length > 1) {
+    const jour = x => new Date(x).toISOString().slice(0, 10);
+    const lib = k => (NIV[k] ? NIV[k].label : k);
+    const actuel = releves[releves.length - 1][1];
+    const il30 = releves.filter(r => r[0] <= jour(maintenant - 30 * J)).pop() || releves[0];
+    const changes = releves.filter((r, i) => i && r[1] !== releves[i - 1][1]).length;
+    niveaux = '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 2px;">Niveau d’alerte</div><div style="font-size:var(--fs-micro);color:var(--t);">'
+      + lib(actuel) + ' aujourd’hui, ' + lib(il30[1]) + ' le ' + il30[0].split('-').reverse().join('/') + ' ; ' + changes + ' changement' + (changes > 1 ? 's' : '') + ' depuis le ' + releves[0][0].split('-').reverse().join('/') + '.</div>';
+  }
+  if (!groupes.length && !niveaux) return '';
+  const td = 'padding:3px 6px 3px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);vertical-align:top;';
+  const ligne = ([libelle, cur, ref, provisoire]) => {
     let texte = 'Non comparable', couleur = 'var(--lg)';
     if (ref !== null && ref >= 5) {
       const pc = Math.round(100 * (cur - ref) / ref);
+      sens[pc >= 10 ? 'hausse' : pc <= -10 ? 'baisse' : 'stable']++;
       texte = (pc >= 10 ? 'Dégradation +' : pc <= -10 ? 'Amélioration ' : 'Stable ' + (pc > 0 ? '+' : '')) + pc + ' %';
       couleur = pc >= 10 ? 'var(--r)' : pc <= -10 ? 'var(--g)' : 'var(--t)';
     } else if (ref !== null) texte = 'Effectif trop faible';
-    // Année en cours provisoire contre année close : une baisse est à confirmer.
+    // Année en cours provisoire contre période close : une baisse est à confirmer.
     const reserve = provisoire && ref !== null && ref >= 5 && cur < ref * 0.9 ? '<div style="font-weight:400;color:var(--lg);">à confirmer (provisoire)</div>' : '';
-    return '<tr><td style="' + td + '">' + nom + '</td><td style="' + td + 'white-space:nowrap;">' + cur + ' / ' + (ref === null ? '—' : ref) + '</td><td style="' + td + 'color:' + couleur + ';font-weight:700;">' + texte + reserve + '</td></tr>';
-  }).join('');
-  return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 4px;">Tendances</div>'
-    + '<table style="width:100%;border-collapse:collapse;color:var(--t);">' + corps + '</table>'
-    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Données UCDP de l’année en cours provisoires. Seuil : variation d’au moins 10 %.</div>';
+    return '<tr><td style="' + td + '">' + libelle + '</td><td style="' + td + 'white-space:nowrap;text-align:right;">' + cur + ' contre ' + (ref === null ? '—' : ref) + '</td><td style="' + td + 'color:' + couleur + ';font-weight:700;">' + texte + reserve + '</td></tr>';
+  };
+  const corps = groupes.map(g => '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 2px;">' + g.titre + '</div><table style="width:100%;border-collapse:collapse;color:var(--t);">' + g.lignes.map(ligne).join('') + '</table>'
+    + (g.note ? '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:2px;">' + g.note + '</div>' : '') + (g === groupes[0] ? courbe : '')).join('');
+  const n = sens.hausse + sens.baisse + sens.stable;
+  // Pas de verdict d'ensemble sur un ou deux chiffres isolés.
+  const verdict = n < 3 ? ['Tendance d’ensemble non établie : trop peu d’évènements pour comparer.', 'var(--lg)']
+    : sens.hausse > sens.baisse && sens.hausse >= sens.stable ? ['Tendance d’ensemble : dégradation (' + sens.hausse + ' indicateurs sur ' + n + ' en hausse).', 'var(--r)']
+      : sens.baisse > sens.hausse && sens.baisse >= sens.stable ? ['Tendance d’ensemble : amélioration (' + sens.baisse + ' indicateurs sur ' + n + ' en baisse).', 'var(--g)']
+        : ['Tendance d’ensemble : contrastée ou stable (' + sens.hausse + ' en hausse, ' + sens.baisse + ' en baisse, ' + sens.stable + ' stables).', 'var(--t)'];
+  return '<div class="tend-verdict" style="font-size:var(--fs-xs);font-weight:700;color:' + verdict[1] + ';">' + verdict[0] + '</div>' + corps + niveaux
+    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:4px;">Seuil : variation d’au moins 10 %' + (p && UCDP.url ? '. Source : <a href="' + escHtml(UCDP.url) + '" target="_blank" rel="noopener">' + escHtml(UCDP.source) + '</a>' : '') + '.</div>';
 }
 
 // Chaque point de la carte ouvre ses faits, avec leur source (28/12/2026).
@@ -29355,7 +29388,7 @@ function depecheEvenement(cy, e) {
     + '<span class="vm-date">' + escHtml([e.date, e.lieu || pays].join(' · ')) + '</span>'
     + '<span class="vp-tag">' + escHtml(e.type) + '</span><span class="vp-tag">' + (e.recoupe ? 'Recoupé' : 'Une source') + '</span></div>'
     + '<div class="vp-actu-titre">' + escHtml(L(e.titre)) + '</div>'
-    + (e.extrait && !en ? '<div class="dep-extrait">' + (media ? '<strong>Selon ' + escHtml(media) + ' : </strong>' : '') + escHtml(e.extrait) + '</div>' : '')
+    + (e.extrait && !en && SentiqResume.extraitEntier(e.extrait) ? '<div class="dep-extrait">' + (media ? '<strong>Selon ' + escHtml(media) + ' : </strong>' : '') + escHtml(SentiqResume.extraitEntier(e.extrait)) + '</div>' : '')
     + lien + '</div>';
 }
 
@@ -29426,25 +29459,21 @@ function carteSurete(cy, ou) {
         : '')
       + note('Fond Natural Earth, localités GeoNames (CC BY 4.0).');
   }
-  const types = Object.entries(d.stats).sort((a, b) => b[1][1] - a[1][1]);
-  const stats = types.length
-    ? titre('Évènements par type (30 jours / 90 jours)')
-      + types.map(([t, v]) => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-micro);color:var(--t);border-bottom:1px solid var(--bd);padding:2px 0;"><span>' + escHtml(t) + '</span><strong>' + v[0] + ' / ' + v[1] + '</strong></div>').join('')
-    : '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:6px;">Aucun évènement de sûreté relevé depuis 90 jours.</div>';
   const derniers = d.derniers.length
     ? titre('10 derniers évènements') + d.derniers.map(e => depecheEvenement(cy, e)).join('')
     : '';
   const depuis = '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
-  // Sur la fiche pays, tendances, statistiques et évènements ont leur place.
+  // Sur la fiche pays, tendances et évènements ont leur place.
   if (ou.id === 'carteFiche-' + cy) {
     const poser = (id, html, sinon) => { const e = document.getElementById(id + '-' + cy); if (e) e.innerHTML = html || '<div style="font-size:var(--fs-xs);color:var(--lg);">' + sinon + '</div>'; };
     ou.innerHTML = cartes;
-    poser('tendFiche', tendancesSurete(cy, d), 'Pas encore de tendance calculable.');
-    poser('statsFiche', stats + statsUcdp(cy), '');
+    const poserTendances = () => poser('tendFiche', tendancesSurete(cy, d), 'Pas encore de tendance calculable.');
+    poserTendances();
+    if (!HISTORIQUE_SERIE) chargerHistorique().then(poserTendances);
     poser('derFiche', derniers ? derniers + depuis : '', 'Aucun évènement de sûreté relevé depuis 90 jours.');
     return;
   }
-  ou.innerHTML = cartes + '<div class="cs-colonnes"><div>' + tendancesSurete(cy, d) + stats + '</div><div>' + statsUcdp(cy) + '</div></div>' + derniers + depuis;
+  ou.innerHTML = cartes + tendancesSurete(cy, d) + derniers + depuis;
 }
 
 function calcAlertScoreBrut(cy, exclus) {
@@ -30291,6 +30320,7 @@ function actuPaysHtml(a) {
   const l = pastilleActu(a);
   let resume = L(a.analysis || '', true);
   if (typeof SentiqResume !== 'undefined' && SentiqResume.resumeSansTitre) resume = SentiqResume.resumeSansTitre(resume, [L(a.title), a.title]);
+  if (typeof SentiqResume !== 'undefined') resume = SentiqResume.extraitEntier(resume);
   const s = fmtSurvenance(a);
   const surv = s.inconnue ? (en ? 'Occurred: ' : 'Survenance : ') + s.texte + (en ? ' (to be checked)' : ' (à vérifier)')
     : (en ? 'Occurred: ' : 'Survenance : ') + s.texte + (s.ancien ? (en ? ' (older than ' : ' (plus de ') + libelleFenetreCourt() + ')' : '');
@@ -30511,7 +30541,6 @@ async function ouvrirVuePays(cy) {
           <a href="#" onclick="return allerSectionPays('vp-actus-${cy}')">${LANG === 'en' ? 'Latest news' : 'Dernières actus'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
           ${incidents.length || incidentsAnciens.length || facteurs.length ? `<a href="#" onclick="return allerSectionPays('vp-incidents-${cy}')">${LANG === 'en' ? 'Incidents' : 'Incidents'}</a>` : ''}
-          <a href="#" onclick="return allerSectionPays('vp-stats-${cy}')">${LANG === 'en' ? 'Figures' : 'Statistiques'}</a>
           <a href="#" onclick="return allerSectionPays('vp-briefing-${cy}')">${LANG === 'en' ? 'Briefing' : 'Briefing'}</a>
           <a href="#" onclick="return allerSectionPays('vp-urgences-${cy}')">${LANG === 'en' ? 'Emergency' : 'Urgences'}</a>
           ${evenementsAgenda.length ? `<a href="#" onclick="return allerSectionPays('vp-agenda-${cy}')">${LANG === 'en' ? 'Agenda' : 'Agenda'}</a>` : ''}
@@ -30533,7 +30562,6 @@ async function ouvrirVuePays(cy) {
         ${section('Veille régionale', 'ti-map-pin', regionaux.length, htmlRegio)}
        </div>
        <aside class="vp-col" aria-label="${LANG === 'en' ? 'Latest news and agenda' : 'Dernières actus et agenda'}">
-        ${section('Statistiques', 'ti-briefcase', '', '<div id="statsFiche-' + cy + '"></div>', 'stats')}
         ${section('Briefing exécutif et conformité', 'ti-briefcase', '', htmlBriefing, 'briefing')}
         ${section(LANG === 'en' ? 'Emergency and contacts' : 'Urgences et contacts', 'ti-phone', '', htmlSecuritePays(cy, pays.name, LANG === 'en'), 'urgences')}
         ${section('Agenda', 'ti-calendar-event', evenementsAgenda.length, htmlAgenda, 'agenda')}

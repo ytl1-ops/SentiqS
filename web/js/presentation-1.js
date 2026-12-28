@@ -495,7 +495,21 @@ const SURVEILLER_EN = {
     return s;
   }
 
-  return { sansMentionsDeFlux, resumeSansTitre, cleTexte: cle };
+  // Dans une analyse pays, un texte ne s'arrête jamais au milieu d'une phrase
+  // (28/12/2026, YORO) : un extrait coupé revient à sa dernière phrase entière ;
+  // sans phrase entière, rien, le titre et le lien suffisent.
+  function extraitEntier(texte) {
+    let t = String(texte || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const coupe = /\s*(\[\s*)?(…|\.{3,})(\s*\])?\s*["»”]?$/;
+    if (!coupe.test(t)) return t;
+    t = t.replace(coupe, '').trim();
+    const re = /[.!?]["'»”)]*(?=\s|$)/g;
+    let fin = 0, m;
+    while ((m = re.exec(t))) fin = m.index + m[0].length;
+    return fin >= 40 ? t.slice(0, fin) : '';
+  }
+
+  return { sansMentionsDeFlux, resumeSansTitre, cleTexte: cle, extraitEntier };
 });
 
   });
@@ -1528,7 +1542,11 @@ function enCapitales(t) {
 function casseDePhrase(t, f) {
   const propres = new Map();
   const texte = [f.resumeFr, f.resume].concat((f.extraits || []).map((e) => e && e.resume)).filter(Boolean).join(' ');
-  for (const m of texte.matchAll(/(?<![.!?»]\s)(?<![A-Za-zÀ-ÿ])([A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ-]+)/g)) propres.set(m[1].toLowerCase(), m[1]);
+  for (const m of texte.matchAll(/(^|[^A-Za-zÀ-ÿ])([A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ-]+)/g)) {
+    // Sans « lookbehind » : ni en tête de phrase, ni au milieu d'un mot.
+    const i = m.index + m[1].length;
+    if (!/[.!?»]\s/.test(texte.slice(Math.max(0, i - 2), i))) propres.set(m[2].toLowerCase(), m[2]);
+  }
   const sortie = t.replace(/[A-Za-zÀ-ÖØ-öø-ÿ-]+/g, (mot, pos) => {
     const bas = mot.toLowerCase();
     let r;
@@ -1567,10 +1585,10 @@ const EXTRAIT_MAX_CAR = reglePresse.EXTRAIT_PRESSE_MAX;
 // Mentions des flux et titre recopié : web/js/resume-propre.js, partagé avec
 // la page depuis le 09/12/2026 (la version d'ici ne connaissait pas le pied
 // WordPress en français : 136 fiches sur 4 715 le citaient).
-const { sansMentionsDeFlux, resumeSansTitre } = require('../../web/js/resume-propre');
+const { sansMentionsDeFlux, resumeSansTitre, extraitEntier } = require('../../web/js/resume-propre');
 function couper(t, max) {
   const s = nettoyerTitre(sansMentionsDeFlux(t));
-  return reglePresse.extraitPresse(s, max);
+  return extraitEntier(reglePresse.extraitPresse(s, max));
 }
 
 /**
@@ -2309,14 +2327,13 @@ function pageMarquant(pptx, ctx, titreNum, titre, f, pays, nomPays, confiance, f
 
 
 const LIGNES_SOMMAIRE = 24;
-// Une entrée = une ligne. En capitales et coupées à 84 caractères, elles
-// prenaient deux lignes et la colonne de droite débordait du cadre sur le
-// pied de page (rapport de novembre, 14/11/2026). Casse de phrase, coupe au
-// mot à 72 caractères, et au plus LIGNES_SOMMAIRE lignes par cadre.
+// Casse de phrase et titre entier (28/12/2026 : plus rien de coupé). Un titre
+// long prend deux ou trois lignes : on met alors moins d'entrées, pour ne pas
+// dépasser LIGNES_SOMMAIRE lignes par cadre (débordement de novembre).
 function entreeSommaire(f) {
   const marque = !f.titreFr && LANGUE_ORIGINE[f.langue] ? '(' + LANGUE_ORIGINE[f.langue] + ') ' : '';
   const t = marque + redaction.phraseDe(f);
-  return t.length > 72 ? t.slice(0, 71).replace(/\s+\S*$/, '') + ' …' : t;
+  return t;
 }
 /**
  * Les deux cadres de la table des matières, partagés par le PowerPoint et le
@@ -2339,7 +2356,12 @@ function cadresSommaire(P) {
       const faits = faitsRubrique(d, r, P.max);
       if (!faits.length) continue;
       gauche.push({ t: r.titre, titre: true });
-      faits.slice(0, parRubrique).forEach((f) => gauche.push({ t: entreeSommaire(f), puce: true }));
+      let lignes = 0;
+      faits.slice(0, parRubrique).forEach((f, i) => {
+        const t = entreeSommaire(f);
+        lignes += Math.ceil(t.length / 68);
+        if (!i || lignes <= parRubrique) gauche.push({ t, puce: true });
+      });
     }
     cadres.push({ titre: principal.sommaire, lignes: gauche });
     if (P.groupe && P.groupe.pays.length) cadres.push({ titre: P.groupe.sommaire, lignes: lignesPays(P.groupe.pays) });

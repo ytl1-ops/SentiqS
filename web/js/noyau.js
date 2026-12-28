@@ -15,6 +15,8 @@
 //  N'ajouter ici que de la logique PURE — rien qui touche au DOM, au reseau
 //  ou au stockage. C'est ce qui rend ce noyau testable des deux cotes.
 // ═══════════════════════════════════════════════════════════════════════════
+// Safari avant 16 (iPhone anciens) : sans ceci, la collecte échouait en silence.
+if (typeof AbortSignal !== 'undefined' && !AbortSignal.timeout) AbortSignal.timeout = function (ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; };
 (function (global) {
   'use strict';
 
@@ -597,7 +599,7 @@ function versCasseDePhrase(t, contexte) {
     if (!/^\p{Lu}\p{Ll}/u.test(w)) return w; // sigle, mot déjà en minuscules
     const bas = w.toLowerCase();
     const racine = bas.replace(/['’]s$/, '');
-    const sing = racine.replace(/(?<=[a-z]{3})(es|s)$/, '');
+    const sing = racine.replace(/([a-z]{3})(es|s)$/, '$1');
     const courant = (x) => CASSE_MOTS_EN.has(x) || ctx.has(x) || _lpCourantEn(x);
     const suffixe = bas.length >= 6 && /(ing|ings|ed|tion|tions|ment|ments|ness|ity|ities|ly|logy|ance|ence|ship|ships|ful)$/.test(bas);
     return (courant(bas) || courant(racine) || courant(sing) || suffixe) ? bas : w;

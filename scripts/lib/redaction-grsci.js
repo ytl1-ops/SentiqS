@@ -154,7 +154,11 @@ function enCapitales(t) {
 function casseDePhrase(t, f) {
   const propres = new Map();
   const texte = [f.resumeFr, f.resume].concat((f.extraits || []).map((e) => e && e.resume)).filter(Boolean).join(' ');
-  for (const m of texte.matchAll(/(?<![.!?»]\s)(?<![A-Za-zÀ-ÿ])([A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ-]+)/g)) propres.set(m[1].toLowerCase(), m[1]);
+  for (const m of texte.matchAll(/(^|[^A-Za-zÀ-ÿ])([A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ-]+)/g)) {
+    // Sans « lookbehind » : ni en tête de phrase, ni au milieu d'un mot.
+    const i = m.index + m[1].length;
+    if (!/[.!?»]\s/.test(texte.slice(Math.max(0, i - 2), i))) propres.set(m[2].toLowerCase(), m[2]);
+  }
   const sortie = t.replace(/[A-Za-zÀ-ÖØ-öø-ÿ-]+/g, (mot, pos) => {
     const bas = mot.toLowerCase();
     let r;
@@ -193,10 +197,10 @@ const EXTRAIT_MAX_CAR = reglePresse.EXTRAIT_PRESSE_MAX;
 // Mentions des flux et titre recopié : web/js/resume-propre.js, partagé avec
 // la page depuis le 09/12/2026 (la version d'ici ne connaissait pas le pied
 // WordPress en français : 136 fiches sur 4 715 le citaient).
-const { sansMentionsDeFlux, resumeSansTitre } = require('../../web/js/resume-propre');
+const { sansMentionsDeFlux, resumeSansTitre, extraitEntier } = require('../../web/js/resume-propre');
 function couper(t, max) {
   const s = nettoyerTitre(sansMentionsDeFlux(t));
-  return reglePresse.extraitPresse(s, max);
+  return extraitEntier(reglePresse.extraitPresse(s, max));
 }
 
 /**

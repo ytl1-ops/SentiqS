@@ -486,7 +486,7 @@ const JOUR_ANNONCE_RE = new RegExp('\\b(?:ce|cette|this|this coming|on|to|till|u
 const DEMAIN_RE = /\b(demain|tomorrow|amanha)\b/;
 const WEEKEND_RE = /\b(ce week-?end|this week-?end|weekend (concert|show|match|fixtures?|festival|games?)|ahead of (the |this )?week-?end|neste fim de semana)\b/;
 const PASSE_RE = /\b(dernier|derniere|last|passe|passee|a eu lieu|s'est tenue?|ont eu lieu|took place|was held|were held|held on)\b/;
-const EN_COURS_RE = /\b((?<!(?:avant|veille de|approche de|prelude a|preparatifs de|heures de|jours de) l')ouverture (officielle )?(de la |du |des )?(\d+(e|eme|ème) )?(edition|festival|salon|foire|journees|semaine|congres|biennale)|accueille|accueillent|s'ouvre|s'ouvrent|ouvre ses portes|ouvrent leurs portes|bat son plein|battent leur plein|se tient|se tiennent|se deroule|se deroulent|demarre|demarrent|debute|debutent|inaugure la|inaugure le|lance la|lance le|donne le coup d'envoi|kicks? off|gets? underway|is underway|opens|open today|begins today|starts today|is on|arranca|decorre|abre)\b/;
+const EN_COURS_RE = /\b(ouverture (officielle )?(de la |du |des )?(\d+(e|eme|ème) )?(edition|festival|salon|foire|journees|semaine|congres|biennale)|accueille|accueillent|s'ouvre|s'ouvrent|ouvre ses portes|ouvrent leurs portes|bat son plein|battent leur plein|se tient|se tiennent|se deroule|se deroulent|demarre|demarrent|debute|debutent|inaugure la|inaugure le|lance la|lance le|donne le coup d'envoi|kicks? off|gets? underway|is underway|opens|open today|begins today|starts today|is on|arranca|decorre|abre)\b/;
 function sansAccents(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'"); }
 function jourDe(ms) { return Math.floor(ms / JOUR) * JOUR + JOUR / 2; }
 // Compte rendu : un verbe au passé dans l'article (« a célébré », « s'est
@@ -497,10 +497,13 @@ function jourDe(ms) { return Math.floor(ms / JOUR) * JOUR + JOUR / 2; }
 // « l'équipe n°7 remporte le trophée » restaient au jour de parution. Le passé
 // composé se lit sur le texte accentué : « a célébré », pas « à Lomé ».
 const PASSE_COMPOSE_RE = /(?:^|[\s,(«"])(?:a|ont|avait|avaient)\s+(?:(?:ete|été|déjà|deja|bien|aussi|notamment|officiellement|finalement)\s+)?(?!lieu\b)[a-zà-ÿ'-]{2,}(?:é|ée|és|ées|i|is|it|u|us)(?=[\s,.;:!?)»"]|$)/;
-const PASSE_MOTS_RE = /\b(s'est|se sont|s'etait|s'etaient|a eu lieu|ont eu lieu|a pris fin|ont pris fin|a ouvert|ont ouvert|a rendu|a clos|a clot|a conquis|a remis|a reuni|a abrite|a accueilli|ont accueilli|a vu|ont vu|a fait|ont fait|remporte|remportent|a l'issue (de|du|des)|au terme (de|du|des)|a la sortie (de|du|des)|initialement prevue?s?|was held|were held|has been held|held today|(?<!(?:will|to|be|been|being) )held (on|at|in)|took place|has taken place|concluded|came to an end|ended|was won|won the|dismissed|rejected|announced|approved|adopted|ruled out|was laid to rest|were laid to rest|eulogi[sz]ed|was celebrated|were celebrated|aprovou|aprovaram|procedeu|realizou|decorreu|encerrou|terminou|venceu|foi realizad[oa]|foram realizad[oa]s|apresentad[oa]s?|anunciad[oa]s?|inaugurad[oa]s?|made the announcement|said|told|declared|confirmed|revealed|stated|met with|visited|beat|defeated|drew with|was played|were played)\b/;
+// « will be held » annonce, ne raconte pas (sans « lookbehind », illisible
+// pour les anciens iPhone).
+function sansFutur(s) { return String(s).replace(/\b((?:will|to|be|been|being) )held/g, '$1he_d'); }
+const PASSE_MOTS_RE = /\b(s'est|se sont|s'etait|s'etaient|a eu lieu|ont eu lieu|a pris fin|ont pris fin|a ouvert|ont ouvert|a rendu|a clos|a clot|a conquis|a remis|a reuni|a abrite|a accueilli|ont accueilli|a vu|ont vu|a fait|ont fait|remporte|remportent|a l'issue (de|du|des)|au terme (de|du|des)|a la sortie (de|du|des)|initialement prevue?s?|was held|were held|has been held|held today|held (on|at|in)|took place|has taken place|concluded|came to an end|ended|was won|won the|dismissed|rejected|announced|approved|adopted|ruled out|was laid to rest|were laid to rest|eulogi[sz]ed|was celebrated|were celebrated|aprovou|aprovaram|procedeu|realizou|decorreu|encerrou|terminou|venceu|foi realizad[oa]|foram realizad[oa]s|apresentad[oa]s?|anunciad[oa]s?|inaugurad[oa]s?|made the announcement|said|told|declared|confirmed|revealed|stated|met with|visited|beat|defeated|drew with|was played|were played)\b/;
 function auPasse(brut) {
   const r = String(brut || '').toLowerCase().replace(/[’‘]/g, "'");
-  return PASSE_COMPOSE_RE.test(r) || PASSE_MOTS_RE.test(sansAccents(r));
+  return PASSE_COMPOSE_RE.test(r) || PASSE_MOTS_RE.test(sansFutur(sansAccents(r)));
 }
 // Un verbe au futur ou une annonce l'emporte : « ont annoncé que le concert
 // aura lieu ce samedi » reste à venir.
@@ -531,11 +534,11 @@ function tempsPres(brut, i, n) {
   const p = plat(brut).replace(/initialement prevue?s?/g, (x) => ' '.repeat(x.length));
   const debut = Math.max(0, i - 80);
   const avR = r.slice(debut, i), avP = p.slice(debut, i);
-  const pa = Math.max(derniere(PASSE_COMPOSE_RE, avR), derniere(PASSE_MOTS_RE, avP));
+  const pa = Math.max(derniere(PASSE_COMPOSE_RE, avR), derniere(PASSE_MOTS_RE, sansFutur(avP)));
   const fu = derniere(FUTUR_RE, avP);
   if (pa >= 0 || fu >= 0) return pa > fu ? 'passe' : 'futur';
   const apR = r.slice(i + n, i + n + 40), apP = p.slice(i + n, i + n + 40);
-  const pa2 = [premiere(PASSE_COMPOSE_RE, apR), premiere(PASSE_MOTS_RE, apP)].filter((x) => x >= 0);
+  const pa2 = [premiere(PASSE_COMPOSE_RE, apR), premiere(PASSE_MOTS_RE, sansFutur(apP))].filter((x) => x >= 0);
   const fu2 = premiere(FUTUR_RE, apP);
   const paMin = pa2.length ? Math.min(...pa2) : -1;
   if (paMin >= 0 && (fu2 < 0 || paMin < fu2)) return 'passe';
@@ -594,7 +597,7 @@ function annonceAgenda(titre, extrait, publieMs, type) {
   // Le titre dit que l'événement s'ouvre ou se tient (« Tebboune inaugure la
   // Foire », « Luanda accueille un Salon ») : en cours, même si l'article
   // raconte la cérémonie d'ouverture au passé.
-  const enCours = EN_COURS_RE.test(tt) && !PASSE_RE.test(tt);
+  const enCours = EN_COURS_RE.test(tt.replace(/((?:avant|veille de|approche de|prelude a|preparatifs de|heures de|jours de) l')ouverture/g, '$1ferm')) && !PASSE_RE.test(tt);
   const enCoursParution = { debutMs: jourDe(pub), finMs: jourDe(pub) + JOUR, enCoursALaParution: true };
   if (REPORT_RE.test(tt)) return null;
   const tps = tempsDeLaDate(titre, sansDateline(extrait));

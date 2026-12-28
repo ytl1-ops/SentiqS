@@ -23,8 +23,10 @@ const TYPES = {
   '.xml': 'application/xml', '.txt': 'text/plain', '.mp4': 'video/mp4',
 };
 
-let chromium;
-try { ({ chromium } = require('playwright')); }
+// NAVIGATEUR=firefox ou webkit (Safari) pour les autres moteurs.
+const NAVIGATEUR = process.env.NAVIGATEUR || 'chromium';
+let moteur;
+try { moteur = require('playwright')[NAVIGATEUR]; }
 catch (_) {
   console.log('· playwright absent : test de fumee ignore (installez-le pour l\'executer).');
   process.exit(0);
@@ -44,11 +46,11 @@ const serveur = http.createServer((req, res) => {
   await new Promise((r) => serveur.listen(PORT, r));
   const base = 'http://localhost:' + PORT;
 
-  const lancement = { args: ['--no-sandbox'] };
+  const lancement = NAVIGATEUR === 'chromium' ? { args: ['--no-sandbox'] } : {};
   if (process.env.CHROMIUM_PATH) lancement.executablePath = process.env.CHROMIUM_PATH;
 
   let nav;
-  try { nav = await chromium.launch(lancement); }
+  try { nav = await moteur.launch(lancement); }
   catch (e) {
     console.log('· navigateur indisponible : test de fumee ignore (' + (e.message || e).split('\n')[0] + ')');
     serveur.close(); process.exit(0);
