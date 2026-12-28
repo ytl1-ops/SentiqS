@@ -69,7 +69,7 @@ test('la carte : lieux écrits seulement, comptes par type, 10 derniers', () => 
   const r = recenser({ BF: [f('Burkina : des civils tués dans une attaque de jihadistes à Djibo', 1), f('Attaque armée : trois villageois tués', 40)] }, ['BF'], { maintenant: NOW, paysDe: () => 'BF' }).BF;
   assert.deepStrictEqual(r.lieux.map((l) => l.slice(0, 3)), [['Djibo', 1, 1]]);
   assert.strictEqual(r.lieux[0][3][0][2], 'X');
-  assert.deepStrictEqual(r.stats.Terrorisme, [1, 1]);
+  assert.deepStrictEqual(r.stats.Terrorisme, [1, 1, 0]);
   assert.strictEqual(r.derniers.length, 2);
   assert.strictEqual(r.derniers[1].lieu, '');
 });
@@ -99,4 +99,14 @@ test('« mes pays » suit le compte, pas seulement le navigateur', () => {
   const lire = (p) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', p), 'utf8');
   assert.match(lire('web/SentiqS_Web.html'), /function _clesPerso\(\) \{[^}]*'sentiqs_mes_pays'/);
   assert.match(lire('web/js/v3.js'), /_persoModifie\(CLE_PAYS\)/);
+});
+
+test('accidents comptés à part, sans la prévention ni les procès', () => {
+  const { recenser } = require('../lib/incidents-verifies.js');
+  const NOW = Date.parse('2026-12-28T12:00:00Z');
+  const f = (titre, j) => ({ titre, titreFr: titre, langue: 'fr', source: 'Média (CI)', publieMs: NOW - j * 86400000, niveau: 'mod', cat: 'divers' });
+  const r = recenser({ CI: [f('Accident de la route à Bouaké : cinq morts', 1), f('Incendie au grand marché de Korhogo', 45),
+    f('Campagne de prévention des accidents de la route à Abidjan', 2), f('Procès de l’incendie du marché d’Adjamé', 3)] }, ['CI'], { maintenant: NOW, paysDe: () => 'CI' }).CI;
+  assert.deepStrictEqual(r.accidents, { 'Accidents de la route': [1, 1, 0], 'Incendies et explosions accidentelles': [0, 1, 1] });
+  assert.deepStrictEqual(r.stats, {});
 });

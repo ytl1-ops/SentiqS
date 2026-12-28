@@ -4353,7 +4353,7 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
 <style id="css-fiche-pays">
 .vp-large{padding:16px 20px 0;}
 .vp-tete-decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding:16px 20px 0;align-items:start;}
-[id^="tendFiche-"]>div:first-child,[id^="derFiche-"]>div:first-child{display:none;}
+[id^="derFiche-"]>div:first-child{display:none;}
 .cs-cartes,.cs-colonnes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start;}
 .cs-cartes>div,.cs-colonnes>div{min-width:0;}
 .vp-imprimer{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;}
@@ -12579,6 +12579,12 @@ function actusAffichables(arts) {
 // niveau au-dessus du normal (une bousculade au stade reste un fait). Ils
 // restent dans le Flux et dans les comptes.
 const BILAN_INSTITUTIONNEL_RE = /\b(?:taux de realisation|taux d'execution|bilan (?:de|des) (?:ses|son|leurs?) (?:activites|engagements|mandat|actions)|rentree (?:solennelle|des cours)|resultats? (?:du|des|de l') (?:bac|bepc|cepe|wassce|wasce|examen\w*)|lot de resultats)\b/;
+// Fiche pays (28/12/2026) : économie et faits divers n'y entrent que s'ils
+// sont marqués importants par la veille.
+function utileFicheSurete(a) {
+  return /^(crit|high|mod)$/.test(a.level || '') || !/^(economique|economie|divers)$/.test(a.cat || '');
+}
+
 function horsSujetSurete(a) {
   if (!a) return true;
   if (a.cat === 'sport' || a.cat === 'culture' || a.cat === 'people') return true;
@@ -29235,22 +29241,81 @@ document.addEventListener('toggle', function (ev) {
   if (c && !c.firstChild) carteSurete(c.getAttribute('data-carte'), c);
 }, true);
 // Décompte depuis le 1er janvier 2015 (UCDP, source citée).
-function statsUcdp(cy) {
-  if (!UCDP) return '';
-  const titre = t => '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 4px;">' + t + '</div>';
-  const ligne = (a, v) => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-micro);color:var(--t);border-bottom:1px solid var(--bd);padding:2px 0;"><span>' + a + '</span><strong>' + v + '</strong></div>';
-  const source = '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Source : <a href="' + escHtml(UCDP.url) + '" target="_blank" rel="noopener">' + escHtml(UCDP.source) + '</a></div>';
-  const p = UCDP.pays[cy];
-  if (!p) return titre('Depuis le 1er janvier 2015') + '<div style="font-size:var(--fs-micro);color:var(--t);">Aucun événement mortel de violence organisée recensé.</div>' + source;
-  const nb = v => v.toLocaleString('fr-FR');
-  const NOMS = { 1: 'Combats impliquant l’État', 2: 'Violences entre groupes armés', 3: 'Violences contre les civils' };
-  const total = Object.values(p.annees).reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]);
-  return titre('Depuis le 1er janvier 2015 : événements / morts')
-    + ligne('Total', nb(total[0]) + ' / ' + nb(total[1]))
-    + Object.entries(p.types).map(([t, v]) => ligne(NOMS[t] || t, nb(v[0]) + ' / ' + nb(v[1]))).join('')
-    + titre('Par année') + Object.entries(p.annees).sort((a, b) => b[0] - a[0]).map(([an, v]) => ligne(an === UCDP.enCours ? an + ' (partiel)' : an, nb(v[0]) + ' / ' + nb(v[1]))).join('')
-    + titre('Régions les plus touchées') + p.regions.map(r => ligne(escHtml(r[0]), nb(r[1]) + ' / ' + nb(r[2]))).join('')
-    + source;
+// Niveau d'alerte expliqué et récurrence (28/12/2026, YORO : « supprime les
+// statistiques et affine les tendances pour mieux faire comprendre le niveau
+// d'alerte pays et la récurrence des incidents et accidents »). Rien n'est
+// recalculé à côté : la grille et les comptes sont ceux qui font le niveau.
+const ACTU_MOTS = [['aucun incident notable', 'no notable incident'], ['quelques incidents isolés', 'a few isolated incidents'], ['des incidents réguliers', 'regular incidents'], ['des incidents fréquents et recoupés', 'frequent, cross-checked incidents'], ['des incidents graves et répétés', 'serious, repeated incidents']];
+const AVIS_MOTS = [['pas de mise en garde notable', 'no notable warning'], ['appel à la prudence', 'caution advised'], ['prudence renforcée', 'increased caution'], ['avis sévères (voyages déconseillés par endroits)', 'severe advice (some areas to avoid)'], ['avis très sévères (voyages déconseillés)', 'very severe advice (travel discouraged)']];
+const TYPES_EN = { 'Terrorisme': 'Terrorism', 'Attaques et combats': 'Attacks and fighting', 'Criminalité violente': 'Violent crime', 'Autres violences': 'Other violence', 'Enlèvements': 'Kidnappings', 'Manifestations et émeutes': 'Protests and riots', 'Accidents de la route': 'Road accidents', 'Incendies et explosions accidentelles': 'Fires and accidental explosions', 'Inondations et intempéries': 'Floods and severe weather', 'Effondrements et naufrages': 'Collapses and shipwrecks', 'Épidémies': 'Epidemics' };
+function pourquoiNiveau(cy) {
+  const sc = typeof calcAlertScore === 'function' ? calcAlertScore(cy) : null;
+  if (!sc || !NIV[sc.key]) return '';
+  const en = LANG === 'en', tx = (f, a) => (en ? a : f), cap = x => x.replace(/^./, c => c.toUpperCase());
+  const mots = m => m[en ? 1 : 0];
+  const nom = k => '<strong>' + (en ? ({ vert: 'GREEN', jaune: 'YELLOW', orange: 'ORANGE', marron: 'BROWN', rouge: 'RED' })[k] : NIV[k].label) + '</strong>';
+  const petit = 'font-size:var(--fs-micro);color:var(--lg);';
+  const g = sc.grille;
+  if (!g) return '<p style="font-size:var(--fs-xs);color:var(--t);">' + tx('Niveau ', 'Level ') + nom(sc.key) + tx('. Les données récentes manquent : il repose sur le dossier d’incidents et les avis officiels.', '. Recent data is missing: it rests on the incident file and official advice.') + '</p>';
+  const jauge = (lib, n, mot) => '<div style="margin:6px 0;"><div style="display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-micro);color:var(--t);"><span>' + lib + '</span><strong>' + n + ' / 4</strong></div>'
+    + '<div style="display:flex;gap:3px;margin:3px 0;" aria-hidden="true">' + [1, 2, 3, 4].map(k => '<span style="flex:1;height:6px;border-radius:3px;background:' + (k <= n ? NIV[sc.key].col : 'var(--bd)') + ';"></span>').join('') + '</div>'
+    + '<div style="' + petit + '">' + mot + '</div></div>';
+  const actu = (typeof ACTUALITE !== 'undefined' && ACTUALITE && ACTUALITE.pays[cy]) || {};
+  const pl = (n, un, plusieurs) => n + ' ' + (n > 1 ? plusieurs : un);
+  const change = [];
+  const G = typeof GRILLE_NIVEAUX !== 'undefined' ? GRILLE_NIVEAUX : null;
+  if (g.terrorisme) change.push(tx('Le rouge tient à l’activité terroriste : il retombe si les actes se raréfient sur 14 jours.', 'Red is driven by terrorist activity: it drops if attacks become rarer over 14 days.'));
+  else if (G) {
+    const haut = [1, 2, 3, 4].find(a => a > g.a && G[g.i][a] !== g.key);
+    if (haut) change.push(tx('Monterait à ', 'Would rise to ') + nom(G[g.i][haut]) + tx(' avec ', ' with ') + mots(ACTU_MOTS[haut]) + tx(' sur 30 jours.', ' over 30 days.'));
+    else change.push(tx('L’actualité seule ne le ferait pas monter.', 'News alone would not raise it.'));
+    if (g.i >= 2) change.push(tx('Passerait à ', 'Would turn ') + nom('rouge') + tx(' avec ', ' with ') + (g.i >= 4 ? 2 : 3) + tx(' actes terroristes en 14 jours, dont un recoupé.', ' terrorist attacks in 14 days, one of them cross-checked.'));
+    const bas = [3, 2, 1, 0].find(a => a < g.a && G[g.i][a] !== g.key);
+    if (bas !== undefined) change.push(tx('Redescendrait à ', 'Would fall to ') + nom(G[g.i][bas]) + tx(' avec ', ' with ') + mots(ACTU_MOTS[bas]) + '.');
+    else change.push(tx('Il ne baisserait qu’avec des avis officiels moins sévères.', 'Only milder official advice would lower it.'));
+  }
+  const actes = Number(actu.terroristes) || 0;
+  return '<p style="font-size:var(--fs-xs);color:var(--t);margin:0 0 4px;">' + tx('Niveau ', 'Level ') + nom(g.key) + tx(' : il croise ce qui s’est passé depuis 30 jours et l’avis officiel des États.', ': it combines what happened over 30 days with official government advice.') + '</p>'
+    + jauge(tx('Ce qui s’est passé (30 jours)', 'What happened (30 days)'), g.a, cap(mots(ACTU_MOTS[g.a])) + tx(' : ', ': ')
+      + pl(Number(actu.evenements) || 0, tx('incident grave', 'serious incident'), tx('incidents graves', 'serious incidents')) + tx(', dont ', ', of which ')
+      + pl(Number(actu.confirmes) || 0, tx('recoupé', 'cross-checked'), tx('recoupés', 'cross-checked'))
+      + (g.terrorisme ? ' ; ' + pl(actes, tx('acte terroriste', 'terrorist attack'), tx('actes terroristes', 'terrorist attacks')) + tx(' en 14 jours', ' in 14 days') : ''))
+    + jauge(tx('Avis officiels aux voyageurs', 'Official travel advice'), g.i, cap(mots(AVIS_MOTS[g.i])) + (sc.socleAvis && sc.socleAvis.sources ? ' — ' + escHtml(sc.socleAvis.sources.join(', ')) : ''))
+    + '<ul style="margin:6px 0 2px;padding-left:16px;font-size:var(--fs-micro);color:var(--t);">' + change.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+}
+
+// Fréquence des faits : relevés de la presse suivie, commencés le 1er octobre 2026.
+const DEBUT_RELEVES_MS = Date.UTC(2026, 9, 1);
+function recurrenceSurete(d) {
+  const en = LANG === 'en', tx = (f, a) => (en ? a : f);
+  const jours = Math.max(30, Math.min(90, Math.round((Date.now() - DEBUT_RELEVES_MS) / 86400000)));
+  const t = d.tendance;
+  // Sans couverture comparable d'une période à l'autre, aucune évolution n'est dite.
+  const comparable = !!t && t[3] >= t[2] * 0.7;
+  const td = 'padding:3px 6px 3px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);';
+  const ligne = ([nom, v]) => {
+    const tous = v[1] > 1 ? Math.round(jours / v[1]) : 0;
+    const rythme = tous ? (tous <= 1 ? tx('chaque jour ou presque', 'almost daily') : tx('1 tous les ' + tous + ' j', '1 every ' + tous + ' d')) : tx('isolé', 'isolated');
+    const avant = v[2] || 0; // les 30 jours précédents, à couverture comparable
+    let evo = '—', couleur = 'var(--lg)';
+    if (comparable && jours >= 60 && v.length > 2 && v[0] + avant >= 5) {
+      if (v[0] > avant * 1.3 + 1) { evo = tx('▲ en hausse', '▲ rising'); couleur = 'var(--r)'; }
+      else if (v[0] < avant * 0.7 - 1) { evo = tx('▼ en baisse', '▼ falling'); couleur = 'var(--g)'; }
+      else { evo = tx('● stable', '● stable'); couleur = 'var(--t)'; }
+    }
+    return '<tr><td style="' + td + '">' + escHtml(en ? TYPES_EN[nom] || nom : nom) + '</td><td style="' + td + 'text-align:right;font-weight:700;">' + v[0] + '</td><td style="' + td + 'text-align:right;">' + v[1] + '</td><td style="' + td + 'white-space:nowrap;">' + rythme + '</td><td style="' + td + 'white-space:nowrap;color:' + couleur + ';font-weight:700;">' + evo + '</td></tr>';
+  };
+  const tri = o => Object.entries(o || {}).sort((a, b) => b[1][1] - a[1][1]);
+  const bloc = (titre, o) => {
+    const l = tri(o);
+    const tete = '<tr><th style="' + td + 'text-align:left;">' + titre + '</th><th style="' + td + '">' + tx('30 j', '30 d') + '</th><th style="' + td + '">' + jours + tx(' j', ' d') + '</th><th style="' + td + 'text-align:left;">' + tx('Rythme', 'Frequency') + '</th><th style="' + td + 'text-align:left;">' + tx('Évolution', 'Change') + '</th></tr>';
+    return '<table style="width:100%;border-collapse:collapse;color:var(--t);margin-top:8px;">' + tete
+      + (l.length ? l.map(ligne).join('') : '<tr><td style="' + td + '" colspan="5">' + tx('Aucun relevé.', 'None recorded.') + '</td></tr>') + '</table>';
+  };
+  return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:10px 0 0;">' + tx('Récurrence dans la presse suivie', 'Recurrence in monitored media') + '</div>'
+    + bloc(tx('Incidents de sûreté', 'Security incidents'), d.stats)
+    + (d.accidents ? bloc(tx('Accidents et sinistres', 'Accidents and disasters'), d.accidents) : '')
+    + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">' + tx('Les accidents orientent la vigilance (routes, sites, météo) et n’entrent pas dans le calcul du niveau. Évolution : 30 derniers jours contre les 30 précédents ; « — » : pas assez de faits ou de recul pour comparer. Un pays peu couvert paraît plus calme qu’il ne l’est.', 'Accidents guide vigilance (roads, sites, weather) and do not count in the level. Change: last 30 days against the previous 30; “—”: not enough facts or history to compare. A poorly covered country looks calmer than it is.') + '</div>';
 }
 
 // Tendances : mêmes mois d'une année sur l'autre (UCDP), trois mois contre les
@@ -29269,9 +29334,6 @@ function tendancesSurete(cy, d) {
     const fin = y * 12 + m - 1, t3 = somme(fin - 2, 3), p3 = somme(fin - 5, 3);
     lignes.push(['Événements mortels, 3 derniers mois / 3 précédents', t3[0], p3[0]]);
   }
-  const t = d.tendance;
-  if (t && t[3] >= t[2] * 0.7) lignes.push(['Évènements relevés, 30 jours / 30 précédents', t[0], t[1]]);
-  else if (t) lignes.push(['Évènements relevés, 30 jours / 30 précédents', t[0], null]);
   if (!lignes.length) return '';
   const td = 'padding:3px 6px 3px 0;font-size:var(--fs-micro);border-bottom:1px solid var(--bd);';
   const corps = lignes.map(([nom, cur, ref, provisoire]) => {
@@ -29285,7 +29347,7 @@ function tendancesSurete(cy, d) {
     const reserve = provisoire && ref !== null && ref >= 5 && cur < ref * 0.9 ? '<div style="font-weight:400;color:var(--lg);">à confirmer (provisoire)</div>' : '';
     return '<tr><td style="' + td + '">' + nom + '</td><td style="' + td + 'white-space:nowrap;">' + cur + ' / ' + (ref === null ? '—' : ref) + '</td><td style="' + td + 'color:' + couleur + ';font-weight:700;">' + texte + reserve + '</td></tr>';
   }).join('');
-  return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:8px 0 4px;">Tendances</div>'
+  return '<div style="font-size:var(--fs-micro);font-weight:700;color:var(--lg);margin:10px 0 4px;">Violence mortelle d’une année sur l’autre (UCDP)</div>'
     + '<table style="width:100%;border-collapse:collapse;color:var(--t);">' + corps + '</table>'
     + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Données UCDP de l’année en cours provisoires. Seuil : variation d’au moins 10 %.</div>';
 }
@@ -29426,11 +29488,6 @@ function carteSurete(cy, ou) {
         : '')
       + note('Fond Natural Earth, localités GeoNames (CC BY 4.0).');
   }
-  const types = Object.entries(d.stats).sort((a, b) => b[1][1] - a[1][1]);
-  const stats = types.length
-    ? titre('Évènements par type (30 jours / 90 jours)')
-      + types.map(([t, v]) => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-micro);color:var(--t);border-bottom:1px solid var(--bd);padding:2px 0;"><span>' + escHtml(t) + '</span><strong>' + v[0] + ' / ' + v[1] + '</strong></div>').join('')
-    : '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:6px;">Aucun évènement de sûreté relevé depuis 90 jours.</div>';
   const derniers = d.derniers.length
     ? titre('10 derniers évènements') + d.derniers.map(e => depecheEvenement(cy, e)).join('')
     : '';
@@ -29439,12 +29496,11 @@ function carteSurete(cy, ou) {
   if (ou.id === 'carteFiche-' + cy) {
     const poser = (id, html, sinon) => { const e = document.getElementById(id + '-' + cy); if (e) e.innerHTML = html || '<div style="font-size:var(--fs-xs);color:var(--lg);">' + sinon + '</div>'; };
     ou.innerHTML = cartes;
-    poser('tendFiche', tendancesSurete(cy, d), 'Pas encore de tendance calculable.');
-    poser('statsFiche', stats + statsUcdp(cy), '');
+    poser('tendFiche', pourquoiNiveau(cy) + recurrenceSurete(d) + tendancesSurete(cy, d), 'Pas encore de tendance calculable.');
     poser('derFiche', derniers ? derniers + depuis : '', 'Aucun évènement de sûreté relevé depuis 90 jours.');
     return;
   }
-  ou.innerHTML = cartes + '<div class="cs-colonnes"><div>' + tendancesSurete(cy, d) + stats + '</div><div>' + statsUcdp(cy) + '</div></div>' + derniers + depuis;
+  ou.innerHTML = cartes + '<div class="cs-colonnes"><div>' + pourquoiNiveau(cy) + '</div><div>' + recurrenceSurete(d) + tendancesSurete(cy, d) + '</div></div>' + derniers + depuis;
 }
 
 function calcAlertScoreBrut(cy, exclus) {
@@ -30335,7 +30391,7 @@ async function ouvrirVuePays(cy) {
   // les thèmes du pays se calculent toujours sur toutes ses actus.
   const actusPaysTous = (typeof ALL !== 'undefined' ? actusModules(ALL) : []).filter(a => a.cy === cy);
   const actusPays = actusAffichables(actusPaysTous)
-    .filter(a => !horsSujetSurete(a))
+    .filter(a => !horsSujetSurete(a) && utileFicheSurete(a))
     .sort((a, b) => (b.pubDate || 0) - (a.pubDate || 0));
   const actus = actusPays.slice(0, 12);
   const _actusIds = new Set(actus.map(a => a.id));
@@ -30505,13 +30561,12 @@ async function ouvrirVuePays(cy) {
         <div class="vp-themes">${themesPaysHtml(cy, actusPaysTous)}</div>
         <nav class="vp-sommaire" aria-label="${LANG === 'en' ? 'Sections of the sheet' : 'Sections de la fiche'}">
           <a href="#" onclick="return allerSectionPays('vp-quefaire-${cy}')">${LANG === 'en' ? 'What to do' : 'Que faire'}</a>
-          <a href="#" onclick="return allerSectionPays('vp-tendances-${cy}')">${LANG === 'en' ? 'Trends' : 'Tendances'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-tendances-${cy}')">${LANG === 'en' ? 'Level and trends' : 'Niveau et tendances'}</a>
           <a href="#" onclick="return allerSectionPays('vp-zones-${cy}')">${LANG === 'en' ? 'Map' : 'Carte'}</a>
           <a href="#" onclick="return allerSectionPays('vp-derniers-${cy}')">${LANG === 'en' ? 'Latest events' : 'Derniers évènements'}</a>
           <a href="#" onclick="return allerSectionPays('vp-actus-${cy}')">${LANG === 'en' ? 'Latest news' : 'Dernières actus'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
           ${incidents.length || incidentsAnciens.length || facteurs.length ? `<a href="#" onclick="return allerSectionPays('vp-incidents-${cy}')">${LANG === 'en' ? 'Incidents' : 'Incidents'}</a>` : ''}
-          <a href="#" onclick="return allerSectionPays('vp-stats-${cy}')">${LANG === 'en' ? 'Figures' : 'Statistiques'}</a>
           <a href="#" onclick="return allerSectionPays('vp-briefing-${cy}')">${LANG === 'en' ? 'Briefing' : 'Briefing'}</a>
           <a href="#" onclick="return allerSectionPays('vp-urgences-${cy}')">${LANG === 'en' ? 'Emergency' : 'Urgences'}</a>
           ${evenementsAgenda.length ? `<a href="#" onclick="return allerSectionPays('vp-agenda-${cy}')">${LANG === 'en' ? 'Agenda' : 'Agenda'}</a>` : ''}
@@ -30519,7 +30574,7 @@ async function ouvrirVuePays(cy) {
       </div>
       <div class="vp-tete-decision">
         ${score ? section('Que faire aujourd\'hui', 'ti-list-check', '', SentiqV3.htmlQueFaire(cy, score.key), 'quefaire') : ''}
-        ${section('Tendances', 'ti-timeline', '', '<div id="tendFiche-' + cy + '"></div>', 'tendances')}
+        ${section(LANG === 'en' ? 'Alert level and recurrence' : 'Niveau d\'alerte et récurrence', 'ti-timeline', '', '<div id="tendFiche-' + cy + '"></div>', 'tendances')}
       </div>
       <div class="vp-large">
         ${section('Carte des évènements sûreté', 'ti-map-2', nbZones || zones.length, htmlLocalites + htmlZones, 'zones')}
@@ -30533,7 +30588,6 @@ async function ouvrirVuePays(cy) {
         ${section('Veille régionale', 'ti-map-pin', regionaux.length, htmlRegio)}
        </div>
        <aside class="vp-col" aria-label="${LANG === 'en' ? 'Latest news and agenda' : 'Dernières actus et agenda'}">
-        ${section('Statistiques', 'ti-briefcase', '', '<div id="statsFiche-' + cy + '"></div>', 'stats')}
         ${section('Briefing exécutif et conformité', 'ti-briefcase', '', htmlBriefing, 'briefing')}
         ${section(LANG === 'en' ? 'Emergency and contacts' : 'Urgences et contacts', 'ti-phone', '', htmlSecuritePays(cy, pays.name, LANG === 'en'), 'urgences')}
         ${section('Agenda', 'ti-calendar-event', evenementsAgenda.length, htmlAgenda, 'agenda')}

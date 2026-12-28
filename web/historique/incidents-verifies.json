@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T15:09:09.133Z",
+ "genere": "2026-12-28T15:59:28.337Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -863,7 +863,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.3,
+   "score": 28.2,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -926,7 +926,7 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 1.9,
+   "score": 1.8,
    "evenements": 4,
    "confirmes": 1,
    "terroristes": 0,
@@ -1010,8 +1010,8 @@
    "terroristesConfirmes": 0
   },
   "MA": {
-   "score": 0.6,
-   "evenements": 4,
+   "score": 0.5,
+   "evenements": 3,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1027,8 +1027,8 @@
    "score": 9,
    "evenements": 17,
    "confirmes": 9,
-   "terroristes": 4,
-   "terroristesConfirmes": 3
+   "terroristes": 3,
+   "terroristesConfirmes": 2
   },
   "MR": {
    "score": 0.8,
@@ -1073,7 +1073,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53,
+   "score": 53.5,
    "evenements": 164,
    "confirmes": 57,
    "terroristes": 8,
@@ -1108,7 +1108,7 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 3.6,
+   "score": 3.5,
    "evenements": 13,
    "confirmes": 3,
    "terroristes": 0,
@@ -1178,7 +1178,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 4.6,
+   "score": 4.5,
    "evenements": 17,
    "confirmes": 1,
    "terroristes": 0,
@@ -1204,18 +1204,37 @@
    "stats": {
     "Attaques et combats": [
      1,
-     1
+     1,
+     0
     ],
     "Criminalité violente": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     5,
+     6,
+     0
+    ],
+    "Épidémies": [
+     0,
+     1,
      1
+    ],
+    "Incendies et explosions accidentelles": [
+     2,
+     8,
+     6
     ]
    },
    "tendance": [
     2,
     0,
-    204,
-    112
+    202,
+    114
    ],
    "lieux": [
     [
@@ -1274,7 +1293,25 @@
    "stats": {
     "Autres violences": [
      1,
-     2
+     2,
+     1
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     2,
+     2,
+     0
+    ],
+    "Accidents de la route": [
+     6,
+     6,
+     0
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -1327,19 +1364,40 @@
    "stats": {
     "Autres violences": [
      2,
-     3
+     3,
+     0
     ],
     "Attaques et combats": [
      2,
-     3
+     3,
+     0
     ],
     "Terrorisme": [
      5,
-     10
+     10,
+     5
     ],
     "Criminalité violente": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     1,
+     3,
+     2
+    ],
+    "Incendies et explosions accidentelles": [
+     0,
+     1,
      1
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -1538,14 +1596,24 @@
    "stats": {
     "Autres violences": [
      4,
-     4
+     4,
+     0
     ],
     "Attaques et combats": [
      3,
-     3
+     3,
+     0
     ],
     "Criminalité violente": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     3,
+     4,
      1
     ]
    },
@@ -1717,23 +1785,40 @@
    "stats": {
     "Terrorisme": [
      1,
-     3
+     3,
+     2
     ],
     "Enlèvements": [
      2,
-     2
+     2,
+     0
     ],
     "Criminalité violente": [
      4,
-     4
+     4,
+     0
     ],
     "Manifestations et émeutes": [
      2,
-     2
+     2,
+     0
     ],
     "Attaques et combats": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     5,
+     6,
      1
+    ],
+    "Incendies et explosions accidentelles": [
+     5,
+     5,
+     0
     ]
    },
    "tendance": [
@@ -1932,9 +2017,11 @@
    "stats": {
     "Autres violences": [
      1,
-     1
+     1,
+     0
     ]
    },
+   "accidents": {},
    "tendance": [
     1,
     0,
@@ -1960,27 +2047,60 @@
    "stats": {
     "Attaques et combats": [
      54,
-     57
+     57,
+     3
     ],
     "Autres violences": [
      22,
-     24
+     24,
+     2
     ],
     "Criminalité violente": [
      4,
-     4
+     4,
+     0
     ],
     "Terrorisme": [
      12,
-     12
+     12,
+     0
     ],
     "Manifestations et émeutes": [
      5,
-     5
+     5,
+     0
     ],
     "Enlèvements": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     62,
+     66,
+     4
+    ],
+    "Accidents de la route": [
+     1,
+     2,
      1
+    ],
+    "Effondrements et naufrages": [
+     6,
+     6,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     3,
+     3,
+     0
+    ],
+    "Inondations et intempéries": [
+     2,
+     2,
+     0
     ]
    },
    "tendance": [
@@ -2773,27 +2893,55 @@
    "stats": {
     "Attaques et combats": [
      5,
-     6
+     6,
+     1
     ],
     "Enlèvements": [
      5,
-     6
+     6,
+     1
     ],
     "Criminalité violente": [
      8,
-     8
+     8,
+     0
     ],
     "Manifestations et émeutes": [
      2,
-     2
+     2,
+     0
     ],
     "Autres violences": [
      3,
-     3
+     3,
+     0
     ],
     "Terrorisme": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     3,
+     3,
+     0
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
+    ],
+    "Accidents de la route": [
+     3,
+     3,
+     0
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -3009,7 +3157,25 @@
    "stats": {
     "Terrorisme": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     1,
+     2,
      1
+    ],
+    "Incendies et explosions accidentelles": [
+     0,
+     1,
+     1
+    ],
+    "Inondations et intempéries": [
+     2,
+     2,
+     0
     ]
    },
    "tendance": [
@@ -3051,19 +3217,50 @@
    "stats": {
     "Enlèvements": [
      2,
-     3
+     3,
+     1
     ],
     "Attaques et combats": [
      8,
-     8
+     8,
+     0
     ],
     "Terrorisme": [
      2,
-     2
+     2,
+     0
     ],
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     3,
+     5,
+     2
+    ],
+    "Épidémies": [
+     4,
+     4,
+     0
+    ],
+    "Accidents de la route": [
+     2,
+     2,
+     0
+    ],
+    "Effondrements et naufrages": [
+     2,
+     2,
+     0
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -3260,13 +3457,16 @@
    "stats": {
     "Autres violences": [
      1,
-     1
+     1,
+     0
     ],
     "Attaques et combats": [
      1,
-     1
+     1,
+     0
     ]
    },
+   "accidents": {},
    "tendance": [
     2,
     0,
@@ -3303,7 +3503,15 @@
    "stats": {
     "Attaques et combats": [
      2,
-     2
+     2,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     2,
+     2,
+     0
     ]
    },
    "tendance": [
@@ -3342,19 +3550,35 @@
    "stats": {
     "Attaques et combats": [
      6,
-     7
+     7,
+     1
     ],
     "Terrorisme": [
      1,
-     1
+     1,
+     0
     ],
     "Enlèvements": [
      3,
-     3
+     3,
+     0
     ],
     "Manifestations et émeutes": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     4,
+     4,
+     0
+    ],
+    "Accidents de la route": [
+     5,
+     5,
+     0
     ]
    },
    "tendance": [
@@ -3520,7 +3744,25 @@
    "stats": {
     "Attaques et combats": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     0,
+     2,
+     2
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
+    ],
+    "Accidents de la route": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -3548,13 +3790,16 @@
    "stats": {
     "Enlèvements": [
      1,
-     1
+     1,
+     0
     ],
     "Attaques et combats": [
      3,
-     3
+     3,
+     0
     ]
    },
+   "accidents": {},
    "tendance": [
     4,
     0,
@@ -3633,18 +3878,47 @@
    "stats": {
     "Autres violences": [
      1,
-     1
+     1,
+     0
     ],
     "Enlèvements": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Inondations et intempéries": [
+     3,
+     3,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     2,
+     2,
+     0
+    ],
+    "Épidémies": [
+     2,
+     2,
+     0
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
+    ],
+    "Accidents de la route": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
     2,
     0,
-    257,
-    11
+    256,
+    12
    ],
    "lieux": [],
    "derniers": [
@@ -3676,27 +3950,60 @@
    "stats": {
     "Attaques et combats": [
      14,
-     20
+     20,
+     5
     ],
     "Autres violences": [
      7,
-     11
+     11,
+     2
     ],
     "Manifestations et émeutes": [
      9,
-     12
+     12,
+     2
     ],
     "Terrorisme": [
      0,
+     1,
      1
     ],
     "Enlèvements": [
      1,
-     1
+     1,
+     0
     ],
     "Criminalité violente": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     6,
+     12,
+     5
+    ],
+    "Incendies et explosions accidentelles": [
+     2,
+     3,
+     0
+    ],
+    "Accidents de la route": [
+     2,
+     2,
+     0
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -4003,11 +4310,25 @@
    "stats": {
     "Attaques et combats": [
      3,
-     3
+     3,
+     0
     ],
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -4082,34 +4403,57 @@
    "stats": {
     "Criminalité violente": [
      1,
-     2
+     2,
+     0
     ],
     "Autres violences": [
      2,
-     4
+     4,
+     2
     ],
     "Attaques et combats": [
      2,
-     4
+     4,
+     2
     ],
     "Manifestations et émeutes": [
      4,
-     5
+     5,
+     1
     ],
     "Terrorisme": [
      0,
+     2,
      2
     ],
     "Enlèvements": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     10,
+     15,
+     3
+    ],
+    "Effondrements et naufrages": [
+     1,
+     2,
      1
+    ],
+    "Accidents de la route": [
+     5,
+     10,
+     5
     ]
    },
    "tendance": [
     10,
     7,
-    294,
-    181
+    293,
+    182
    ],
    "lieux": [
     [
@@ -4393,17 +4737,43 @@
     }
    ]
   },
+  "GQ": {
+   "stats": {},
+   "accidents": {
+    "Accidents de la route": [
+     1,
+     1,
+     0
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
+    ]
+   },
+   "tendance": [
+    0,
+    0,
+    19,
+    3
+   ],
+   "lieux": [],
+   "derniers": []
+  },
   "GW": {
    "stats": {
     "Autres violences": [
      1,
-     2
+     2,
+     1
     ],
     "Attaques et combats": [
      1,
-     1
+     1,
+     0
     ]
    },
+   "accidents": {},
    "tendance": [
     2,
     1,
@@ -4465,23 +4835,45 @@
    "stats": {
     "Attaques et combats": [
      7,
-     8
+     8,
+     1
     ],
     "Manifestations et émeutes": [
      8,
-     8
+     8,
+     0
     ],
     "Autres violences": [
      6,
-     6
+     6,
+     0
     ],
     "Enlèvements": [
      4,
-     4
+     4,
+     0
     ],
     "Terrorisme": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     2,
+     3,
      1
+    ],
+    "Accidents de la route": [
+     2,
+     2,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -4699,7 +5091,20 @@
    "stats": {
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -4727,17 +5132,21 @@
    "stats": {
     "Autres violences": [
      1,
-     3
+     3,
+     1
     ],
     "Manifestations et émeutes": [
      2,
-     4
+     4,
+     2
     ],
     "Attaques et combats": [
      1,
-     1
+     1,
+     0
     ]
    },
+   "accidents": {},
    "tendance": [
     4,
     3,
@@ -4911,7 +5320,15 @@
    "stats": {
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -4939,18 +5356,27 @@
    "stats": {
     "Attaques et combats": [
      3,
-     6
+     6,
+     3
     ],
     "Manifestations et émeutes": [
      2,
-     2
+     2,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
     5,
     3,
-    103,
-    12
+    102,
+    13
    ],
    "lieux": [
     [
@@ -5117,23 +5543,43 @@
   "MA": {
    "stats": {
     "Attaques et combats": [
+     4,
      5,
-     5
+     1
     ],
     "Manifestations et émeutes": [
      6,
-     6
+     6,
+     0
     ],
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     4,
+     4,
+     0
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
-    12,
-    0,
-    361,
-    25
+    11,
+    1,
+    360,
+    26
    ],
    "lieux": [
     [
@@ -5267,19 +5713,40 @@
    "stats": {
     "Attaques et combats": [
      6,
-     6
+     6,
+     0
     ],
     "Criminalité violente": [
      4,
-     4
+     4,
+     0
     ],
     "Autres violences": [
      1,
-     1
+     1,
+     0
     ],
     "Manifestations et émeutes": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     3,
+     4,
      1
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
+    ],
+    "Accidents de la route": [
+     4,
+     4,
+     0
     ]
    },
    "tendance": [
@@ -5459,30 +5926,57 @@
    "stats": {
     "Terrorisme": [
      23,
-     53
+     53,
+     27
     ],
     "Attaques et combats": [
      8,
-     15
+     15,
+     4
     ],
     "Autres violences": [
      6,
-     7
+     7,
+     1
     ],
     "Enlèvements": [
      2,
-     4
+     4,
+     2
     ],
     "Criminalité violente": [
      6,
-     13
+     13,
+     7
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     3,
+     4,
+     1
+    ],
+    "Épidémies": [
+     1,
+     2,
+     1
+    ],
+    "Incendies et explosions accidentelles": [
+     9,
+     12,
+     3
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
     45,
     41,
     439,
-    314
+    311
    ],
    "lieux": [
     [
@@ -6193,15 +6687,40 @@
    "stats": {
     "Attaques et combats": [
      2,
-     3
+     3,
+     1
     ],
     "Autres violences": [
      1,
-     2
+     2,
+     1
     ],
     "Manifestations et émeutes": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Effondrements et naufrages": [
+     3,
+     3,
+     0
+    ],
+    "Accidents de la route": [
+     1,
+     1,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     2,
+     2,
+     0
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -6298,19 +6817,40 @@
    "stats": {
     "Enlèvements": [
      1,
-     2
+     2,
+     1
     ],
     "Attaques et combats": [
      8,
-     8
+     8,
+     0
     ],
     "Autres violences": [
      2,
-     2
+     2,
+     0
     ],
     "Manifestations et émeutes": [
      5,
-     5
+     5,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     10,
+     10,
+     0
+    ],
+    "Inondations et intempéries": [
+     2,
+     2,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     3,
+     3,
+     0
     ]
    },
    "tendance": [
@@ -6477,15 +7017,35 @@
    "stats": {
     "Attaques et combats": [
      4,
-     4
+     4,
+     0
     ],
     "Autres violences": [
      2,
-     2
+     2,
+     0
     ],
     "Manifestations et émeutes": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
+    ],
+    "Épidémies": [
+     2,
+     2,
+     0
+    ],
+    "Accidents de la route": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -6619,23 +7179,50 @@
    "stats": {
     "Manifestations et émeutes": [
      6,
-     7
+     7,
+     1
     ],
     "Terrorisme": [
      18,
-     19
+     19,
+     1
     ],
     "Autres violences": [
      5,
-     5
+     5,
+     0
     ],
     "Attaques et combats": [
      1,
-     1
+     1,
+     0
     ],
     "Enlèvements": [
      2,
-     2
+     2,
+     0
+    ]
+   },
+   "accidents": {
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
+    ],
+    "Accidents de la route": [
+     1,
+     1,
+     0
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -6957,19 +7544,35 @@
    "stats": {
     "Criminalité violente": [
      1,
-     1
+     1,
+     0
     ],
     "Attaques et combats": [
      2,
-     2
+     2,
+     0
     ],
     "Manifestations et émeutes": [
      1,
-     1
+     1,
+     0
     ],
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
+    ],
+    "Accidents de la route": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -7068,23 +7671,45 @@
    "stats": {
     "Attaques et combats": [
      1,
-     7
+     7,
+     3
     ],
     "Criminalité violente": [
      1,
-     2
+     2,
+     1
     ],
     "Terrorisme": [
      6,
-     8
+     8,
+     2
     ],
     "Autres violences": [
      1,
-     2
+     2,
+     1
     ],
     "Manifestations et émeutes": [
      2,
-     2
+     2,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     0,
+     1,
+     1
+    ],
+    "Accidents de la route": [
+     1,
+     2,
+     1
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -7378,34 +8003,67 @@
    "stats": {
     "Enlèvements": [
      45,
-     47
+     47,
+     2
     ],
     "Criminalité violente": [
      13,
-     15
+     15,
+     2
     ],
     "Attaques et combats": [
      95,
-     102
+     102,
+     7
     ],
     "Terrorisme": [
      34,
-     38
+     38,
+     4
     ],
     "Manifestations et émeutes": [
      19,
-     20
+     20,
+     1
     ],
     "Autres violences": [
      40,
-     42
+     42,
+     2
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     8,
+     9,
+     1
+    ],
+    "Accidents de la route": [
+     6,
+     6,
+     0
+    ],
+    "Effondrements et naufrages": [
+     2,
+     2,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     6,
+     6,
+     0
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
     246,
     18,
-    2507,
-    104
+    2505,
+    106
    ],
    "lieux": [
     [
@@ -8785,15 +9443,25 @@
    "stats": {
     "Attaques et combats": [
      2,
-     2
+     2,
+     0
     ],
     "Terrorisme": [
      1,
-     1
+     1,
+     0
     ],
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     2,
+     2,
+     0
     ]
    },
    "tendance": [
@@ -8868,23 +9536,40 @@
    "stats": {
     "Enlèvements": [
      1,
-     2
+     2,
+     1
     ],
     "Attaques et combats": [
      26,
-     27
+     27,
+     1
     ],
     "Manifestations et émeutes": [
      3,
-     3
+     3,
+     0
     ],
     "Autres violences": [
      3,
-     3
+     3,
+     0
     ],
     "Terrorisme": [
      2,
-     2
+     2,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     1,
+     1,
+     0
+    ],
+    "Effondrements et naufrages": [
+     2,
+     2,
+     0
     ]
    },
    "tendance": [
@@ -9244,7 +9929,15 @@
    "stats": {
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -9272,27 +9965,60 @@
    "stats": {
     "Attaques et combats": [
      19,
-     35
+     35,
+     11
     ],
     "Autres violences": [
      8,
-     12
+     12,
+     3
     ],
     "Enlèvements": [
      1,
-     4
+     4,
+     2
     ],
     "Terrorisme": [
      2,
-     4
+     4,
+     1
     ],
     "Criminalité violente": [
      4,
-     7
+     7,
+     2
     ],
     "Manifestations et émeutes": [
      13,
+     14,
+     1
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     3,
+     11,
+     5
+    ],
+    "Accidents de la route": [
+     9,
+     18,
+     6
+    ],
+    "Inondations et intempéries": [
+     3,
+     4,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     15,
+     31,
      14
+    ],
+    "Effondrements et naufrages": [
+     8,
+     16,
+     7
     ]
    },
    "tendance": [
@@ -9655,15 +10381,30 @@
    "stats": {
     "Terrorisme": [
      17,
-     18
+     18,
+     1
     ],
     "Autres violences": [
      5,
-     6
+     6,
+     1
     ],
     "Attaques et combats": [
      19,
-     19
+     19,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     0,
+     1,
+     1
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -10106,15 +10847,35 @@
    "stats": {
     "Autres violences": [
      7,
-     8
+     8,
+     1
     ],
     "Enlèvements": [
      6,
-     7
+     7,
+     1
     ],
     "Attaques et combats": [
      19,
-     21
+     21,
+     2
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     3,
+     3,
+     0
+    ],
+    "Accidents de la route": [
+     3,
+     3,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -10484,17 +11245,21 @@
    "stats": {
     "Autres violences": [
      2,
-     2
+     2,
+     0
     ],
     "Manifestations et émeutes": [
      1,
-     1
+     1,
+     0
     ],
     "Criminalité violente": [
      1,
-     1
+     1,
+     0
     ]
    },
+   "accidents": {},
    "tendance": [
     4,
     0,
@@ -10567,19 +11332,40 @@
    "stats": {
     "Criminalité violente": [
      3,
-     3
+     3,
+     0
     ],
     "Terrorisme": [
      8,
-     8
+     8,
+     0
     ],
     "Attaques et combats": [
      5,
-     5
+     5,
+     0
     ],
     "Autres violences": [
      2,
-     2
+     2,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     5,
+     5,
+     0
+    ],
+    "Accidents de la route": [
+     2,
+     2,
+     0
+    ],
+    "Épidémies": [
+     2,
+     2,
+     0
     ]
    },
    "tendance": [
@@ -10809,26 +11595,57 @@
    "stats": {
     "Autres violences": [
      0,
+     1,
      1
     ],
     "Terrorisme": [
      0,
+     1,
      1
     ],
     "Attaques et combats": [
      2,
-     2
+     2,
+     0
     ],
     "Manifestations et émeutes": [
      1,
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     1,
+     4,
      1
+    ],
+    "Effondrements et naufrages": [
+     0,
+     4,
+     4
+    ],
+    "Incendies et explosions accidentelles": [
+     4,
+     5,
+     1
+    ],
+    "Inondations et intempéries": [
+     2,
+     3,
+     1
+    ],
+    "Accidents de la route": [
+     2,
+     2,
+     0
     ]
    },
    "tendance": [
     3,
     2,
     192,
-    188
+    187
    ],
    "lieux": [
     [
@@ -10926,23 +11743,55 @@
    "stats": {
     "Manifestations et émeutes": [
      3,
-     3
+     3,
+     0
     ],
     "Attaques et combats": [
      3,
-     3
+     3,
+     0
     ],
     "Enlèvements": [
      1,
-     1
+     1,
+     0
     ],
     "Criminalité violente": [
      2,
-     2
+     2,
+     0
     ],
     "Autres violences": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Incendies et explosions accidentelles": [
+     3,
+     3,
+     0
+    ],
+    "Effondrements et naufrages": [
+     3,
+     3,
+     0
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
+    ],
+    "Accidents de la route": [
+     4,
+     4,
+     0
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -11122,7 +11971,25 @@
    "stats": {
     "Enlèvements": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     1,
+     1,
+     0
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
+    ],
+    "Inondations et intempéries": [
+     4,
+     4,
+     0
     ]
    },
    "tendance": [
@@ -11150,23 +12017,50 @@
    "stats": {
     "Terrorisme": [
      0,
+     1,
      1
     ],
     "Enlèvements": [
      2,
-     2
+     2,
+     0
     ],
     "Autres violences": [
      3,
-     3
+     3,
+     0
     ],
     "Attaques et combats": [
      3,
-     3
+     3,
+     0
     ],
     "Manifestations et émeutes": [
      2,
-     2
+     2,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     7,
+     7,
+     0
+    ],
+    "Accidents de la route": [
+     6,
+     6,
+     0
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -11359,21 +12253,46 @@
    "stats": {
     "Autres violences": [
      7,
-     8
+     8,
+     1
     ],
     "Attaques et combats": [
      11,
-     11
+     11,
+     0
     ],
     "Enlèvements": [
      5,
-     5
+     5,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     3,
+     3,
+     0
+    ],
+    "Inondations et intempéries": [
+     1,
+     1,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     2,
+     2,
+     0
+    ],
+    "Épidémies": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
     23,
     1,
-    306,
+    307,
     13
    ],
    "lieux": [
@@ -11617,19 +12536,40 @@
    "stats": {
     "Manifestations et émeutes": [
      2,
-     3
+     3,
+     1
     ],
     "Autres violences": [
      4,
-     4
+     4,
+     0
     ],
     "Attaques et combats": [
      2,
-     2
+     2,
+     0
     ],
     "Enlèvements": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Épidémies": [
+     4,
+     4,
+     0
+    ],
+    "Accidents de la route": [
+     1,
+     1,
+     0
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [
@@ -11801,15 +12741,35 @@
    "stats": {
     "Autres violences": [
      3,
-     3
+     3,
+     0
     ],
     "Attaques et combats": [
      5,
-     5
+     5,
+     0
     ],
     "Criminalité violente": [
      1,
-     1
+     1,
+     0
+    ]
+   },
+   "accidents": {
+    "Accidents de la route": [
+     4,
+     4,
+     0
+    ],
+    "Épidémies": [
+     2,
+     2,
+     0
+    ],
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
     ]
    },
    "tendance": [

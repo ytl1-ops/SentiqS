@@ -294,6 +294,49 @@ function typeEvenement(t, cy) {
   const x = TYPES_EVENEMENT.find(([, re]) => re.test(t));
   return x ? x[0] : 'Autres violences';
 }
+// Accidents et sinistres susceptibles de toucher la sûreté (28/12/2026) :
+// comptés à part, hors du calcul du niveau.
+const TYPES_ACCIDENT = [
+  ['Accidents de la route', /\b(accidents? (de (la )?(route|circulation)|mortel|routier)|collision|carambolage|sortie de route)\b|\baccident\b.*\b(car|bus|camion|moto|vehicule|minibus|route|axe)\b/],
+  ['Incendies et explosions accidentelles', /\b(incendies?|part en fumee|ravage par les flammes|explosion (d'une|de la|d'un) (citerne|bouteille|depot|gaz|camion))\b/],
+  ['Inondations et intempéries', /\b(inondations?|inonde\w*|crues?|pluies diluviennes|cyclone|glissement de terrain|tempete)\b/],
+  ['Effondrements et naufrages', /\b(effondrement|s'effondre|naufrage|chavire\w*|eboulement)\b/],
+  ['Épidémies', /\b(epidemie|cholera|ebola|mpox|dengue|flambee de)\b/],
+];
+// Ni prévention, ni procès, ni souvenir, ni bilan annuel.
+const PAS_UN_ACCIDENT_RE = /\b(prevention|sensibilisation|assurance|proces|tribunal|condamn\w*|commemor\w*|anniversaire|hommage|il y a \d+ (ans|mois)|bilan (annuel|de l'annee)|statistiques?|formation|exercice|simulation|lutte contre|campagne|numeros d'urgence|exigences sanitaires|declaration sanitaire|fausses alertes|gestion des risques|voici|face (a|au|aux))\b/;
+function typeAccident(t) {
+  if (PAS_UN_ACCIDENT_RE.test(t)) return null;
+  const x = TYPES_ACCIDENT.find(([, re]) => re.test(t));
+  return x ? x[0] : null;
+}
+function accidentsPays(faits, cy, depuis, maintenant, paysDe) {
+  const retenus = faits.filter((f) => f.publieMs >= depuis && f.publieMs <= maintenant + 3600000 && f.source && titreFrDe(f)
+    && f.cat !== 'sport' && f.cat !== 'culture' && typeAccident(norm(titreFrDe(f)))
+    && !dAilleurs(titreFrDe(f), cy) && paysDe(f, cy) === cy);
+  // Les suites d'un même sinistre (bilan, secours, réactions) citent la même
+  // localité dans les jours qui suivent : un seul fait.
+  const connus = lieuxConnus(cy);
+  const vus = [];
+  const out = {};
+  for (const g of grouper(retenus).sort((a, b) => a[0].publieMs - b[0].publieMs)) {
+    const type = typeAccident(norm(titreFrDe(g[0])));
+    const lieux = g.flatMap((f) => lieuxCites([f.titreFr, f.titre].join(' · '), connus)).map((l) => l.nom);
+    const fin = g[g.length - 1].publieMs;
+    const suite = vus.find((v) => v.type === type && g[0].publieMs - v.fin <= JOURS_MEME_FAIT * 86400000 && lieux.some((l) => v.lieux.includes(l)));
+    if (suite) { suite.fin = Math.max(suite.fin, fin); suite.lieux.push(...lieux); continue; }
+    vus.push({ type, lieux, fin, debut: g[0].publieMs });
+  }
+  for (const v of vus) {
+    out[v.type] = out[v.type] || [0, 0, 0];
+    const age = maintenant - v.fin;
+    if (age <= 30 * 86400000) out[v.type][0]++;
+    else if (age <= 60 * 86400000) out[v.type][2]++;
+    out[v.type][1]++;
+  }
+  return out;
+}
+
 const EVENEMENTS_JOURS = 90;
 const DERNIERS_MAX = 10;
 
@@ -306,7 +349,8 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
   for (const cy of pays) {
     const connus = lieuxConnus(cy);
     const faits = (faitsParPays[cy] || []).filter((f) => f.publieMs >= depuis && f.publieMs <= maintenant + 3600000 && evenementSurete(f, cy, paysDe));
-    if (!faits.length) continue;
+    const accidents = accidentsPays(faitsParPays[cy] || [], cy, depuis, maintenant, paysDe);
+    if (!faits.length && !Object.keys(accidents).length) continue;
     const stats = {};
     const lieux = new Map();
     let courants = 0, precedents = 0;
@@ -320,9 +364,9 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
       if (!l.length) l = g.flatMap((f) => lieuxCites(f.resume, connus));
       const noms = [...new Set(l.map((x) => x.nom))];
       const recent = maintenant - ms <= 30 * 86400000;
-      stats[type] = stats[type] || [0, 0];
+      stats[type] = stats[type] || [0, 0, 0]; // 30 j, 90 j, 30 j précédents
       const age = maintenant - ms;
-      if (age > 30 * 86400000 && age <= 60 * 86400000) precedents++;
+      if (age > 30 * 86400000 && age <= 60 * 86400000) { precedents++; stats[type][2]++; }
       else if (age <= 30 * 86400000) courants++;
       if (recent) stats[type][0]++;
       stats[type][1]++;
@@ -339,6 +383,7 @@ function recenser(faitsParPays, pays, { maintenant = Date.now(), paysDe = moteur
     });
     out[cy] = {
       stats,
+      accidents,
       // [évènements 30 j, 30 j précédents, articles collectés 30 j, précédents]
       tendance: [courants, precedents, volume(0, 30), volume(30, 60)],
       lieux: [...lieux.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
