@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T10:39:18.258Z",
+ "genere": "2026-12-28T10:53:01.901Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -34,6 +34,15 @@
    }
   ],
   "CD": [
+   {
+    "cy": "CD",
+    "date": "28/12/2026",
+    "title": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+    "level": "marron",
+    "weight": 1,
+    "src": "Actualité.cd · Radio Okapi (RD Congo)",
+    "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+   },
    {
     "cy": "CD",
     "date": "23/12/2026",
@@ -96,15 +105,6 @@
     "weight": 2,
     "src": "Radio Okapi (RD Congo) · AllAfrica (CD) · ReliefWeb",
     "url": "https://www.radiookapi.net/2026/12/19/actualite/securite/ituri-environ-5-000-civils-proteges-par-la-monusco-apres-des-attaques"
-   },
-   {
-    "cy": "CD",
-    "date": "18/12/2026",
-    "title": "Deux écoles à Kisangani suspendent les cours après des affrontements entre élèves ayant fait une dizaine de blessés",
-    "level": "marron",
-    "weight": 1,
-    "src": "Actualité.cd · Radio Okapi (RD Congo) · AllAfrica (CD)",
-    "url": "https://actualite.cd/2026/12/18/deux-ecoles-kisangani-suspendent-les-cours-apres-des-affrontements-entre-eleves-ayant"
    }
   ],
   "CM": [
@@ -830,7 +830,7 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.2,
+   "score": 3.1,
    "evenements": 6,
    "confirmes": 1,
    "terroristes": 0,
@@ -851,9 +851,9 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28,
+   "score": 27.1,
    "evenements": 77,
-   "confirmes": 27,
+   "confirmes": 28,
    "terroristes": 3,
    "terroristesConfirmes": 1
   },
@@ -1110,7 +1110,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 11.8,
+   "score": 11.7,
    "evenements": 27,
    "confirmes": 5,
    "terroristes": 0,
@@ -1159,7 +1159,7 @@
    "terroristesConfirmes": 0
   },
   "UG": {
-   "score": 0.7,
+   "score": 0.6,
    "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
@@ -1968,7 +1968,7 @@
    "tendance": [
     97,
     5,
-    1019,
+    1020,
     40
    ],
    "lieux": [
@@ -2158,6 +2158,43 @@
      ]
     ],
     [
+     "Masisi",
+     7,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+      ],
+      [
+       "23/12/2026",
+       "Masisi : de nouveaux combats entre les Wazalendo et le FRN provoquent des déplacements à Mibachano",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/23/masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano"
+      ],
+      [
+       "20/12/2026",
+       "Masisi : Une attaque des Wazalendo contre une position des combattants de FRN signalée à Kahira",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/20/masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira"
+      ],
+      [
+       "16/12/2026",
+       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
+      ],
+      [
+       "15/12/2026",
+       "Nord-Kivu : un enfant grièvement blessé dans une attaque des Wazalendo à Masisi-Centre",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/15/nord-kivu-un-enfant-grievement-blesse-dans-une-attaque-des-wazalendo-a-masisi-centre/?utm_source=rss&utm_medium=rss&utm_campaign=nord-kivu-un-enfant-grievement-blesse-dans-une-attaque-des-wazalendo-a-masisi-centre"
+      ]
+     ]
+    ],
+    [
      "Walikale",
      7,
      0,
@@ -2228,43 +2265,6 @@
        "RDC : à Beni, la police disperse des manifestations contre la gestion d'Ebola",
        "Africa Radio — Actualite Afrique",
        "https://www.africaradio.com/actualite-117881-rdc-a-beni-la-police-disperse-des-manifestations-contre-la-gestion-d-ebola"
-      ]
-     ]
-    ],
-    [
-     "Masisi",
-     6,
-     0,
-     [
-      [
-       "23/12/2026",
-       "Masisi : de nouveaux combats entre les Wazalendo et le FRN provoquent des déplacements à Mibachano",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/23/masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-de-nouveaux-combats-entre-les-wazalendo-et-le-frn-provoquent-des-deplacements-a-mibachano"
-      ],
-      [
-       "20/12/2026",
-       "Masisi : Une attaque des Wazalendo contre une position des combattants de FRN signalée à Kahira",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/20/masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-attaque-des-wazalendo-contre-une-position-des-combattants-de-frn-signalee-a-kahira"
-      ],
-      [
-       "16/12/2026",
-       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
-      ],
-      [
-       "15/12/2026",
-       "Nord-Kivu : un enfant grièvement blessé dans une attaque des Wazalendo à Masisi-Centre",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/15/nord-kivu-un-enfant-grievement-blesse-dans-une-attaque-des-wazalendo-a-masisi-centre/?utm_source=rss&utm_medium=rss&utm_campaign=nord-kivu-un-enfant-grievement-blesse-dans-une-attaque-des-wazalendo-a-masisi-centre"
-      ],
-      [
-       "12/12/2026",
-       "Violents combats entre les Wazalendo et les rebelles du FRN à Masisi",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/12/12/actualite/securite/violents-combats-entre-les-wazalendo-et-les-rebelles-du-frn-masisi"
       ]
      ]
     ],
@@ -2645,8 +2645,8 @@
      "niveau": "high",
      "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
      "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
-     "lieu": "Walikale",
-     "recoupe": false,
+     "lieu": "Walikale, Masisi",
+     "recoupe": true,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
     },
@@ -3045,7 +3045,7 @@
    "tendance": [
     13,
     1,
-    221,
+    222,
     21
    ],
    "lieux": [
@@ -4412,8 +4412,8 @@
      8
     ],
     "Manifestations et émeutes": [
-     7,
-     7
+     8,
+     8
     ],
     "Autres violences": [
      6,
@@ -4429,9 +4429,9 @@
     ]
    },
    "tendance": [
-    25,
+    26,
     1,
-    173,
+    174,
     19
    ],
    "lieux": [
@@ -4531,6 +4531,17 @@
      "date": "28/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
+     "titre": "TNA, Kioni à distance des manifestations prévues en janvier de l'IEBC",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Citizen Digital",
+     "url": "https://citizen.digital/article/tna-kioni-distance-from-planned-january-iebc-protests-n396244"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
      "titre": "Ruto soutient l'IEBC alors que l'opposition menace de protester contre la technologie électorale",
      "extrait": "",
      "lieu": "",
@@ -4625,17 +4636,6 @@
      "recoupe": true,
      "src": "Kenyans.co.ke",
      "url": "https://www.kenyans.co.ke/news/130453-linda-mwananchi-leaders-recount-vehicle-attacks-gunshots-and-teargas-during-eldoret"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Les inspecteurs arrêtent les suspects avec de fausses cartes d'identité militaires dans le détournement de voiture",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Kenyans.co.ke",
-     "url": "https://www.kenyans.co.ke/news/130395-detectives-arrest-suspected-carjackers-fake-military-id-nakuru"
     }
    ]
   },
@@ -4685,7 +4685,7 @@
    "tendance": [
     4,
     3,
-    62,
+    64,
     30
    ],
    "lieux": [
@@ -7335,8 +7335,8 @@
    "tendance": [
     244,
     17,
-    2498,
-    89
+    2499,
+    91
    ],
    "lieux": [
     [
@@ -9201,7 +9201,7 @@
     49,
     19,
     1413,
-    647
+    649
    ],
    "lieux": [
     [
@@ -9996,7 +9996,7 @@
    "tendance": [
     32,
     4,
-    245,
+    246,
     18
    ],
    "lieux": [
@@ -10824,7 +10824,7 @@
    "tendance": [
     9,
     0,
-    374,
+    375,
     6
    ],
    "lieux": [
