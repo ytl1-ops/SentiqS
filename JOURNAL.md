@@ -3,9 +3,9 @@
 Lu par chaque conversation (PC ou téléphone) avant d'agir, mis à jour avant de répondre à YORO.
 Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au plus.
 
-## Attend le oui de YORO (sur la branche `essai/niveaux`, pas en ligne)
+## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- Rien.
+- 28/12 (20 h), `claude/entreprises` : usage en entreprises et institutions (en-têtes, security.txt, polices et bibliothèques hébergées, fiche réseau, message si Google est bloqué), anciens iPhone/Mac, analyses et titres jamais coupés.
 
 ## En ligne (main)
 

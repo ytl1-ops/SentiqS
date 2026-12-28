@@ -14,7 +14,9 @@ test('les en-têtes de sécurité sont posés sur tout le site', () => {
   assert.strictEqual(v('X-Content-Type-Options'), 'nosniff');
   assert.strictEqual(v('Referrer-Policy'), 'strict-origin-when-cross-origin');
   assert.strictEqual(v('X-Frame-Options'), 'SAMEORIGIN');
-  assert.match(v('Content-Security-Policy'), /^frame-ancestors 'self'$/);
+  assert.strictEqual(v('Content-Security-Policy'), "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests");
+  // La fenêtre de connexion Google doit pouvoir répondre à la page.
+  assert.strictEqual(v('Cross-Origin-Opener-Policy'), 'same-origin-allow-popups');
   assert.match(v('Permissions-Policy'), /camera=\(\)/);
   // « Ma matinée » peut afficher la ville, à la demande : la page seule, jamais un cadre tiers.
   assert.match(v('Permissions-Policy'), /geolocation=\(self\)/);
