@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T17:08:46.636Z",
+ "genere": "2026-12-28T18:25:37.930Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -872,7 +872,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.9,
+   "score": 28.8,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -1075,15 +1075,15 @@
    "terroristesConfirmes": 0
   },
   "NE": {
-   "score": 1.7,
-   "evenements": 6,
+   "score": 1.5,
+   "evenements": 5,
    "confirmes": 0,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.8,
-   "evenements": 165,
+   "score": 52,
+   "evenements": 164,
    "confirmes": 57,
    "terroristes": 8,
    "terroristesConfirmes": 6
@@ -1465,7 +1465,7 @@
     2,
     0,
     202,
-    113
+    114
    ],
    "lieux": [
     [
@@ -1734,7 +1734,7 @@
    "tendance": [
     1,
     1,
-    126,
+    127,
     9
    ],
    "lieux": [
@@ -1915,8 +1915,8 @@
    "tendance": [
     10,
     5,
-    308,
-    196
+    307,
+    197
    ],
    "lieux": [
     [
@@ -2509,7 +2509,7 @@
    "tendance": [
     10,
     2,
-    137,
+    138,
     36
    ],
    "lieux": [
@@ -2933,17 +2933,6 @@
    "derniersAccidents": [
     {
      "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
-     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
-     "lieu": "Beni, Kinshasa",
-     "recoupe": true,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
-    },
-    {
-     "date": "28/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
      "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
@@ -2952,6 +2941,17 @@
      "recoupe": true,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
+     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
+     "lieu": "Beni, Kinshasa",
+     "recoupe": true,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
     },
     {
      "date": "28/12/2026",
@@ -3045,7 +3045,7 @@
    "tendance": [
     99,
     5,
-    1047,
+    1050,
     44
    ],
    "lieux": [
@@ -4554,7 +4554,7 @@
    "tendance": [
     13,
     1,
-    234,
+    235,
     22
    ],
    "lieux": [
@@ -5661,7 +5661,7 @@
     "Épidémies": [
      6,
      12,
-     5
+     4
     ],
     "Incendies et explosions accidentelles": [
      2,
@@ -6653,7 +6653,7 @@
    "tendance": [
     10,
     7,
-    297,
+    300,
     182
    ],
    "lieux": [
@@ -7030,7 +7030,7 @@
    "tendance": [
     2,
     1,
-    66,
+    67,
     17
    ],
    "lieux": [
@@ -7232,7 +7232,7 @@
    "tendance": [
     26,
     1,
-    177,
+    178,
     20
    ],
    "lieux": [
@@ -8081,8 +8081,8 @@
    "tendance": [
     11,
     1,
-    364,
-    27
+    363,
+    28
    ],
    "lieux": [
     [
@@ -8845,8 +8845,8 @@
    "tendance": [
     45,
     41,
-    442,
-    311
+    440,
+    312
    ],
    "lieux": [
     [
@@ -10957,9 +10957,9 @@
      1
     ],
     "Terrorisme": [
-     6,
+     5,
      8,
-     2
+     3
     ],
     "Autres violences": [
      1,
@@ -11062,10 +11062,10 @@
     }
    ],
    "tendance": [
-    11,
-    7,
-    219,
-    147
+    10,
+    8,
+    218,
+    148
    ],
    "lieux": [
     [
@@ -11351,9 +11351,9 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     46,
+     45,
      48,
-     2
+     3
     ],
     "Criminalité violente": [
      13,
@@ -11673,10 +11673,10 @@
     }
    ],
    "tendance": [
-    247,
-    18,
-    2512,
-    111
+    246,
+    19,
+    2517,
+    114
    ],
    "lieux": [
     [
@@ -14110,7 +14110,7 @@
     41,
     17,
     1425,
-    645
+    644
    ],
    "lieux": [
     [
@@ -15757,7 +15757,7 @@
    "tendance": [
     18,
     0,
-    246,
+    248,
     7
    ],
    "lieux": [
@@ -16489,7 +16489,7 @@
    "tendance": [
     10,
     0,
-    386,
+    388,
     6
    ],
    "lieux": [
@@ -17357,7 +17357,7 @@
    "tendance": [
     24,
     1,
-    309,
+    311,
     13
    ],
    "lieux": [
