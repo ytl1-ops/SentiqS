@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T09:24:16.156Z",
+ "genere": "2026-12-28T09:36:04.793Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -851,7 +851,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.5,
+   "score": 28.3,
    "evenements": 76,
    "confirmes": 27,
    "terroristes": 3,
@@ -1061,7 +1061,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.9,
+   "score": 51.1,
    "evenements": 166,
    "confirmes": 57,
    "terroristes": 8,
@@ -1082,8 +1082,8 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.9,
-   "evenements": 25,
+   "score": 16.8,
+   "evenements": 26,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1103,7 +1103,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.5,
+   "score": 8.4,
    "evenements": 25,
    "confirmes": 6,
    "terroristes": 4,
@@ -1727,7 +1727,7 @@
    "tendance": [
     9,
     2,
-    133,
+    134,
     36
    ],
    "lieux": [
@@ -3336,7 +3336,7 @@
    "tendance": [
     11,
     1,
-    310,
+    311,
     28
    ],
    "lieux": [
@@ -3534,7 +3534,7 @@
    "tendance": [
     4,
     0,
-    85,
+    86,
     4
    ],
    "lieux": [
@@ -3672,8 +3672,8 @@
    "tendance": [
     32,
     10,
-    439,
-    162
+    437,
+    164
    ],
    "lieux": [
     [
@@ -4431,8 +4431,8 @@
    "tendance": [
     24,
     1,
-    174,
-    17
+    173,
+    18
    ],
    "lieux": [
     [
@@ -5229,7 +5229,7 @@
    "tendance": [
     12,
     0,
-    199,
+    200,
     13
    ],
    "lieux": [
@@ -6887,7 +6887,7 @@
    "tendance": [
     5,
     0,
-    102,
+    103,
     4
    ],
    "lieux": [
@@ -7002,7 +7002,7 @@
    "tendance": [
     11,
     7,
-    214,
+    215,
     150
    ],
    "lieux": [
@@ -7316,7 +7316,7 @@
    "tendance": [
     244,
     17,
-    2498,
+    2499,
     85
    ],
    "lieux": [
@@ -8571,6 +8571,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
@@ -8601,17 +8612,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
     },
     {
      "date": "28/12/2026",
@@ -8760,8 +8760,8 @@
      2
     ],
     "Attaques et combats": [
-     24,
-     25
+     25,
+     26
     ],
     "Manifestations et émeutes": [
      2,
@@ -8777,17 +8777,23 @@
     ]
    },
    "tendance": [
-    32,
+    33,
     2,
-    233,
+    234,
     16
    ],
    "lieux": [
     [
      "Darfour",
-     10,
+     11,
      0,
      [
+      [
+       "28/12/2026",
+       "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
+       "Darfur24",
+       "https://darfur24.com/en/2026/12/28/drone-strikes-kill-at-least-25-in-south-and-north-darfur/"
+      ],
       [
        "27/12/2026",
        "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
@@ -8811,12 +8817,6 @@
        "4 mineurs auraient été enlevés par RSF à N. Darfour",
        "Radio Tamazuj",
        "https://www.radiotamazuj.org/en/news/article/4-miners-allegedly-abducted-by-rsf-in-n-darfur"
-      ],
-      [
-       "18/12/2026",
-       "Agriculteurs blessés en tant que Gunmen Loot Truck au Darfour-Sud",
-       "Darfur24",
-       "https://darfur24.com/en/2026/12/18/farmers-injured-as-gunmen-loot-truck-in-south-darfur/"
       ]
      ]
     ],
@@ -8939,6 +8939,25 @@
      ]
     ],
     [
+     "North Darfur",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
+       "Darfur24",
+       "https://darfur24.com/en/2026/12/28/drone-strikes-kill-at-least-25-in-south-and-north-darfur/"
+      ],
+      [
+       "09/12/2026",
+       "20 civils tués par un drone des SAF au Nord Darfour",
+       "Radio Tamazuj",
+       "https://www.radiotamazuj.org/en/news/article/20-civilians-killed-by-saf-drone-in-north-darfur"
+      ]
+     ]
+    ],
+    [
      "Central Darfur",
      1,
      0,
@@ -8948,19 +8967,6 @@
        "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
        "Dabanga (anglais)",
        "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
-      ]
-     ]
-    ],
-    [
-     "North Darfur",
-     1,
-     0,
-     [
-      [
-       "09/12/2026",
-       "20 civils tués par un drone des SAF au Nord Darfour",
-       "Radio Tamazuj",
-       "https://www.radiotamazuj.org/en/news/article/20-civilians-killed-by-saf-drone-in-north-darfur"
       ]
      ]
     ],
@@ -9005,6 +9011,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
+     "extrait": "",
+     "lieu": "North Darfur, Darfour",
+     "recoupe": false,
+     "src": "Darfur24",
+     "url": "https://darfur24.com/en/2026/12/28/drone-strikes-kill-at-least-25-in-south-and-north-darfur/"
+    },
     {
      "date": "27/12/2026",
      "type": "Attaques et combats",
@@ -9103,17 +9120,6 @@
      "recoupe": false,
      "src": "Bénin Web TV",
      "url": "https://beninwebtv.com/soudan-les-attaques-contre-les-humanitaires-aggravent-les-difficultes-dacces-aux-secours/"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Gedaref rassure les résidents après la grève des drones",
-     "extrait": "",
-     "lieu": "Gedaref",
-     "recoupe": true,
-     "src": "Darfur24",
-     "url": "https://darfur24.com/en/2026/12/18/gedaref-reassures-residents-following-drone-strike/"
     }
    ]
   },
@@ -9175,8 +9181,8 @@
    "tendance": [
     49,
     19,
-    1409,
-    642
+    1408,
+    644
    ],
    "lieux": [
     [
@@ -10672,7 +10678,7 @@
    "tendance": [
     3,
     2,
-    188,
+    189,
     190
    ],
    "lieux": [
@@ -10793,7 +10799,7 @@
    "tendance": [
     9,
     0,
-    372,
+    373,
     6
    ],
    "lieux": [
@@ -11610,8 +11616,8 @@
    "tendance": [
     9,
     0,
-    95,
-    4
+    94,
+    5
    ],
    "lieux": [
     [
