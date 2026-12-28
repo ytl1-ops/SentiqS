@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T16:14:11.109Z",
+ "genere": "2026-12-28T16:55:51.733Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -872,7 +872,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.2,
+   "score": 28.1,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -914,8 +914,8 @@
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 2.2,
-   "evenements": 10,
+   "score": 2.1,
+   "evenements": 9,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1075,15 +1075,15 @@
    "terroristesConfirmes": 0
   },
   "NE": {
-   "score": 1.8,
+   "score": 1.7,
    "evenements": 6,
    "confirmes": 0,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.5,
-   "evenements": 164,
+   "score": 53.4,
+   "evenements": 165,
    "confirmes": 57,
    "terroristes": 8,
    "terroristesConfirmes": 6
@@ -1103,7 +1103,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.3,
+   "score": 15.4,
    "evenements": 27,
    "confirmes": 8,
    "terroristes": 0,
@@ -1734,8 +1734,8 @@
    "tendance": [
     1,
     1,
-    129,
-    5
+    126,
+    9
    ],
    "lieux": [
     [
@@ -1915,8 +1915,8 @@
    "tendance": [
     10,
     5,
-    307,
-    197
+    308,
+    196
    ],
    "lieux": [
     [
@@ -2765,8 +2765,8 @@
    },
    "accidents": {
     "Épidémies": [
-     62,
-     66,
+     63,
+     67,
      4
     ],
     "Accidents de la route": [
@@ -2933,6 +2933,17 @@
    "derniersAccidents": [
     {
      "date": "28/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
+     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
+     "lieu": "Beni, Kinshasa",
+     "recoupe": true,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
      "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
@@ -2946,12 +2957,12 @@
      "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
-     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
-     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
-     "lieu": "Beni, Kinshasa",
-     "recoupe": true,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
+     "titre": "Ebola en RDC : le décalage entre les financements annoncés et les besoins sur le terrain fait parler",
+     "extrait": "Ebola en RDC : le décalage entre les financements annoncés et les besoins sur le terrain fait parler Image media PMaki lun 28/12/2026 - 16:38 Santé Médecins Sans Frontières alerte sur les difficultés…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/28/ebola-en-rdc-le-decalage-entre-les-financements-annonces-et-les-besoins-sur-le-terrain"
     },
     {
      "date": "28/12/2026",
@@ -3029,23 +3040,12 @@
      "recoupe": false,
      "src": "RFI Afrique",
      "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20261228-ebola-nous-ne-sommes-pas-encore-suffisamment-organis%C3%A9s-pour-pr%C3%A9venir-les-%C3%A9pid%C3%A9mies-regrette-michel-sidib%C3%A9"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "RDC : un bus calciné, des marchandises et bagages des passagers partis en fumée dans un incendie sur la RN1 à Menkao",
-     "extrait": "RDC : un bus calciné, des marchandises et bagages des passagers partis en fumée dans un incendie sur la RN1 à Menkao Image media PMaki dim 27/12/2026 - 19:39 Sécurité D’importantes pertes matérielles…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/27/rdc-un-bus-calcine-des-marchandises-et-bagages-des-passagers-partis-en-fumee-dans-un"
     }
    ],
    "tendance": [
     99,
     5,
-    1040,
+    1042,
     44
    ],
    "lieux": [
@@ -3996,7 +3996,7 @@
    "tendance": [
     24,
     2,
-    179,
+    180,
     16
    ],
    "lieux": [
@@ -4554,7 +4554,7 @@
    "tendance": [
     13,
     1,
-    233,
+    234,
     22
    ],
    "lieux": [
@@ -4869,9 +4869,9 @@
      1
     ],
     "Terrorisme": [
+     0,
      1,
-     1,
-     0
+     1
     ],
     "Enlèvements": [
      3,
@@ -5072,10 +5072,10 @@
     }
    ],
    "tendance": [
-    11,
-    1,
-    312,
-    32
+    10,
+    2,
+    310,
+    34
    ],
    "lieux": [
     [
@@ -5342,7 +5342,7 @@
    "tendance": [
     4,
     0,
-    97,
+    99,
     4
    ],
    "lieux": [
@@ -5813,7 +5813,7 @@
    "tendance": [
     33,
     10,
-    442,
+    444,
     163
    ],
    "lieux": [
@@ -6546,7 +6546,7 @@
      "titre": "N’Zérékoré : un enfant de 3 ans périt dans un incendie au quartier Tilépoulou",
      "extrait": "Un grave incendie s’est produit dans la matinée de ce lundi, 28 décembre 2026, dans une concession au secteur 5 du quartier Tilépoulou, dans la commune urbaine de N’Zérékoré.",
      "lieu": "N'Zérékoré",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Guineematin.com",
      "url": "https://guineematin.com/2026/12/28/nzerekore-un-enfant-de-3-ans-perit-dans-un-incendie-au-quartier-tilepoulou/?utm_source=rss&utm_medium=rss&utm_campaign=nzerekore-un-enfant-de-3-ans-perit-dans-un-incendie-au-quartier-tilepoulou"
     },
@@ -6653,7 +6653,7 @@
    "tendance": [
     10,
     7,
-    296,
+    297,
     182
    ],
    "lieux": [
@@ -7030,7 +7030,7 @@
    "tendance": [
     2,
     1,
-    65,
+    66,
     17
    ],
    "lieux": [
@@ -8081,8 +8081,8 @@
    "tendance": [
     11,
     1,
-    360,
-    26
+    361,
+    27
    ],
    "lieux": [
     [
@@ -8845,7 +8845,7 @@
    "tendance": [
     45,
     41,
-    441,
+    442,
     311
    ],
    "lieux": [
@@ -9975,8 +9975,8 @@
    "tendance": [
     15,
     2,
-    359,
-    26
+    358,
+    28
    ],
    "lieux": [
     [
@@ -10467,7 +10467,7 @@
    "tendance": [
     32,
     2,
-    212,
+    213,
     10
    ],
    "lieux": [
@@ -11065,7 +11065,7 @@
     11,
     7,
     219,
-    148
+    147
    ],
    "lieux": [
     [
@@ -11351,8 +11351,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     45,
-     47,
+     46,
+     48,
      2
     ],
     "Criminalité violente": [
@@ -11673,10 +11673,10 @@
     }
    ],
    "tendance": [
-    246,
+    247,
     18,
-    2511,
-    107
+    2515,
+    108
    ],
    "lieux": [
     [
@@ -12942,6 +12942,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "La police d’État mettra fin à l’insécurité, au banditisme et aux enlèvements – Akpabio",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/state-police-will-end-insecurity-banditry-kidnapping-akpabio/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Terrorisme",
      "niveau": "mod",
      "titre": "Boko Haram : la CSI-Afrique exige une action décisive contre le terrorisme",
@@ -13038,17 +13049,6 @@
      "recoupe": false,
      "src": "Business News Nigeria",
      "url": "https://businessday.ng/health/article/review-how-nigeria-confronted-ebola-threat-unlocked-2-8bn-in-health-aid-attracted-pharma-investments/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Buratai veut restructurer la MNJTF pour une dissuasion collective contre les terroristes",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Realnews Magazine",
-     "url": "https://realnewsmagazine.net/buratai-wants-mnjtf-restructured-for-collective-deterrence-against-terrorists/"
     }
    ]
   },
@@ -13262,7 +13262,7 @@
    "tendance": [
     35,
     2,
-    243,
+    244,
     16
    ],
    "lieux": [
@@ -14110,7 +14110,7 @@
     41,
     17,
     1424,
-    643
+    645
    ],
    "lieux": [
     [
@@ -15077,7 +15077,7 @@
    "tendance": [
     33,
     4,
-    252,
+    254,
     18
    ],
    "lieux": [
@@ -15744,7 +15744,7 @@
    "tendance": [
     18,
     0,
-    245,
+    246,
     7
    ],
    "lieux": [
@@ -16149,7 +16149,7 @@
    "tendance": [
     3,
     2,
-    192,
+    191,
     187
    ],
    "lieux": [
@@ -16476,7 +16476,7 @@
    "tendance": [
     10,
     0,
-    380,
+    382,
     6
    ],
    "lieux": [
@@ -16768,7 +16768,7 @@
    "tendance": [
     1,
     0,
-    93,
+    94,
     4
    ],
    "lieux": [],
@@ -17001,7 +17001,7 @@
    "tendance": [
     10,
     1,
-    183,
+    184,
     39
    ],
    "lieux": [
