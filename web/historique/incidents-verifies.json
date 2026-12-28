@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T10:53:01.901Z",
+ "genere": "2026-12-28T11:08:11.580Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -1061,7 +1061,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52,
+   "score": 52.6,
    "evenements": 166,
    "confirmes": 57,
    "terroristes": 8,
@@ -1082,7 +1082,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.8,
+   "score": 17.1,
    "evenements": 26,
    "confirmes": 8,
    "terroristes": 0,
@@ -1203,7 +1203,7 @@
     2,
     0,
     204,
-    115
+    114
    ],
    "lieux": [
     [
@@ -3045,7 +3045,7 @@
    "tendance": [
     13,
     1,
-    222,
+    223,
     21
    ],
    "lieux": [
@@ -3336,7 +3336,7 @@
    "tendance": [
     11,
     1,
-    313,
+    314,
     28
    ],
    "lieux": [
@@ -3983,8 +3983,8 @@
    "tendance": [
     4,
     0,
-    73,
-    9
+    72,
+    10
    ],
    "lieux": [
     [
@@ -4431,7 +4431,7 @@
    "tendance": [
     26,
     1,
-    174,
+    175,
     19
    ],
    "lieux": [
@@ -7312,8 +7312,8 @@
      47
     ],
     "Criminalité violente": [
-     12,
-     14
+     13,
+     15
     ],
     "Attaques et combats": [
      95,
@@ -7333,10 +7333,10 @@
     ]
    },
    "tendance": [
-    244,
+    245,
     17,
-    2499,
-    91
+    2500,
+    92
    ],
    "lieux": [
     [
@@ -8093,6 +8093,37 @@
      ]
     ],
     [
+     "Kwara",
+     4,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Le monarque kwara cherche des opérations de sécurité soutenues sur les bandits",
+       "Punch Nigeria",
+       "https://punchng.com/kwara-monarch-seeks-sustained-security-operations-on-bandits/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "25/12/2026",
+       "La police arrête six personnes après une attaque contre le quartier général de l'escouade de vigilance à Kwara",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/24/police-arrest-six-after-attack-on-vigilante-squad-headquarters-in-kwara/"
+      ],
+      [
+       "14/12/2026",
+       "Mutfwang suspend ses activités politiques en raison des attaques meurtrières dans l'État de Plateau",
+       "thefact.ng",
+       "https://thefact.ng/mutfwang-suspends-political-activities-over-deadly-attacks-in-plateau/?utm_source=rss&utm_medium=rss&utm_campaign=mutfwang-suspends-political-activities-over-deadly-attacks-in-plateau"
+      ],
+      [
+       "03/12/2026",
+       "Évasion : un détenu de Kwara en fuite est recapturé à Ekiti",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/03/jailbreak-fleeing-kwara-inmate-recaptured-in-ekiti/"
+      ]
+     ]
+    ],
+    [
      "Ogun",
      4,
      0,
@@ -8232,31 +8263,6 @@
        "Attaques sur le plateau : l'IGP arrive à Jos et se rend dans la zone troublée de Barkin Ladi",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/plateau-attacks-igp-arrives-jos-heads-to-troubled-barkin-ladi/"
-      ]
-     ]
-    ],
-    [
-     "Kwara",
-     3,
-     0,
-     [
-      [
-       "25/12/2026",
-       "La police arrête six personnes après une attaque contre le quartier général de l'escouade de vigilance à Kwara",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/24/police-arrest-six-after-attack-on-vigilante-squad-headquarters-in-kwara/"
-      ],
-      [
-       "14/12/2026",
-       "Mutfwang suspend ses activités politiques en raison des attaques meurtrières dans l'État de Plateau",
-       "thefact.ng",
-       "https://thefact.ng/mutfwang-suspends-political-activities-over-deadly-attacks-in-plateau/?utm_source=rss&utm_medium=rss&utm_campaign=mutfwang-suspends-political-activities-over-deadly-attacks-in-plateau"
-      ],
-      [
-       "03/12/2026",
-       "Évasion : un détenu de Kwara en fuite est recapturé à Ekiti",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/03/jailbreak-fleeing-kwara-inmate-recaptured-in-ekiti/"
       ]
      ]
     ],
@@ -8590,6 +8596,17 @@
    "derniers": [
     {
      "date": "28/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "crit",
+     "titre": "Le monarque kwara cherche des opérations de sécurité soutenues sur les bandits",
+     "extrait": "",
+     "lieu": "Kwara",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/kwara-monarch-seeks-sustained-security-operations-on-bandits/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -8686,17 +8703,6 @@
      "recoupe": true,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/27/if-you-have-power-curse-boko-haram-dr-abel-damina-to-pastor-david-ibiyeomie/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Nouveau mouvement de foule meurtrier au Nigeria, 12 morts",
-     "extrait": "Un mouvement de foule a fait 12 morts samedi dans le sud-est du Nigeria, troisième drame de ce genre dans le pays depuis vendredi, a annoncé la police dimanche.",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Dakar Actu",
-     "url": "https://www.dakaractu.com/Nouveau-mouvement-de-foule-meurtrier-au-Nigeria-12-morts_a279730.html"
     }
    ]
   },
@@ -8718,7 +8724,7 @@
    "tendance": [
     3,
     0,
-    67,
+    68,
     3
    ],
    "lieux": [
@@ -8798,7 +8804,7 @@
    "tendance": [
     33,
     2,
-    234,
+    235,
     16
    ],
    "lieux": [
@@ -8807,6 +8813,12 @@
      11,
      0,
      [
+      [
+       "28/12/2026",
+       "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
+       "Dabanga (anglais)",
+       "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
+      ],
       [
        "28/12/2026",
        "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
@@ -8818,12 +8830,6 @@
        "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
        "Dabanga (anglais)",
        "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
-      ],
-      [
-       "25/12/2026",
-       "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
-       "Dabanga (anglais)",
-       "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
       ],
       [
        "22/12/2026",
@@ -8907,7 +8913,7 @@
      0,
      [
       [
-       "25/12/2026",
+       "28/12/2026",
        "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
        "Dabanga (anglais)",
        "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
@@ -8938,7 +8944,7 @@
      0,
      [
       [
-       "25/12/2026",
+       "28/12/2026",
        "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
        "Dabanga (anglais)",
        "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
@@ -9034,6 +9040,17 @@
      "date": "28/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
+     "extrait": "",
+     "lieu": "Kordofan, Darfour",
+     "recoupe": true,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
      "extrait": "",
      "lieu": "North Darfur, Darfour",
@@ -9073,17 +9090,6 @@
      "recoupe": true,
      "src": "AllAfrica (SD)",
      "url": "https://fr.allafrica.com/stories/202612250187.html"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
-     "extrait": "",
-     "lieu": "Kordofan, Darfour",
-     "recoupe": true,
-     "src": "Dabanga (anglais)",
-     "url": "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
     },
     {
      "date": "25/12/2026",
@@ -9173,7 +9179,7 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     21,
+     20,
      35
     ],
     "Autres violences": [
@@ -9198,10 +9204,10 @@
     ]
    },
    "tendance": [
-    49,
-    19,
-    1413,
-    649
+    48,
+    20,
+    1412,
+    651
    ],
    "lieux": [
     [
@@ -9571,7 +9577,7 @@
    "tendance": [
     40,
     2,
-    257,
+    258,
     12
    ],
    "lieux": [
@@ -10704,7 +10710,7 @@
     3,
     2,
     190,
-    190
+    189
    ],
    "lieux": [
     [
@@ -11024,8 +11030,8 @@
    "tendance": [
     11,
     0,
-    191,
-    31
+    190,
+    32
    ],
    "lieux": [
     [
