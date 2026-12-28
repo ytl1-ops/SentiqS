@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T11:41:10.156Z",
+ "genere": "2026-12-28T12:14:25.260Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -1026,8 +1026,8 @@
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 1.3,
-   "evenements": 8,
+   "score": 1.2,
+   "evenements": 7,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1068,8 +1068,8 @@
    "terroristesConfirmes": 6
   },
   "RW": {
-   "score": 0,
-   "evenements": 0,
+   "score": 0.3,
+   "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1082,7 +1082,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 17.1,
+   "score": 16.5,
    "evenements": 26,
    "confirmes": 8,
    "terroristes": 0,
@@ -1203,7 +1203,7 @@
     2,
     0,
     204,
-    114
+    113
    ],
    "lieux": [
     [
@@ -1333,8 +1333,8 @@
    "tendance": [
     10,
     5,
-    300,
-    200
+    304,
+    199
    ],
    "lieux": [
     [
@@ -1968,8 +1968,8 @@
    "tendance": [
     97,
     5,
-    1020,
-    40
+    1018,
+    42
    ],
    "lieux": [
     [
@@ -2781,7 +2781,7 @@
    "tendance": [
     23,
     2,
-    174,
+    175,
     16
    ],
    "lieux": [
@@ -3045,7 +3045,7 @@
    "tendance": [
     13,
     1,
-    223,
+    224,
     22
    ],
    "lieux": [
@@ -3336,8 +3336,8 @@
    "tendance": [
     11,
     1,
-    314,
-    28
+    313,
+    29
    ],
    "lieux": [
     [
@@ -3613,7 +3613,7 @@
    "tendance": [
     2,
     0,
-    254,
+    258,
     9
    ],
    "lieux": [],
@@ -5076,7 +5076,7 @@
    "tendance": [
     12,
     0,
-    356,
+    358,
     24
    ],
    "lieux": [
@@ -5425,7 +5425,7 @@
    "tendance": [
     45,
     41,
-    431,
+    433,
     318
    ],
    "lieux": [
@@ -6241,12 +6241,12 @@
   "MU": {
    "stats": {
     "Enlèvements": [
-     2,
+     1,
      2
     ],
     "Attaques et combats": [
-     7,
-     7
+     8,
+     8
     ],
     "Autres violences": [
      2,
@@ -6259,9 +6259,9 @@
    },
    "tendance": [
     16,
-    0,
+    1,
     359,
-    23
+    24
    ],
    "lieux": [
     [
@@ -6289,9 +6289,33 @@
        "https://defimedia.info/nce-2026-malgre-des-revisions-perturbees-par-les-emeutes-dylan-decroche-une-place-au-rcpl"
       ]
      ]
+    ],
+    [
+     "Rodrigues",
+     1,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Décès de Serge Clair : Paul Bérenger salue leur combat commun pour l’autonomie de Rodrigues",
+       "Defi Media — Maurice",
+       "https://defimedia.info/deces-de-serge-clair-paul-berenger-salue-leur-combat-commun-pour-lautonomie-de-rodrigues"
+      ]
+     ]
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Décès de Serge Clair : Paul Bérenger salue leur combat commun pour l’autonomie de Rodrigues",
+     "extrait": "À la suite du décès de Serge Clair survenu le 28 décembre à l'âge de 86 ans, Paul Bérenger, leader du Fron Militan Progresis (FMP), a rendu hommage à cette figure politique rodriguaise.",
+     "lieu": "Rodrigues",
+     "recoupe": false,
+     "src": "Defi Media — Maurice",
+     "url": "https://defimedia.info/deces-de-serge-clair-paul-berenger-salue-leur-combat-commun-pour-lautonomie-de-rodrigues"
+    },
     {
      "date": "26/12/2026",
      "type": "Attaques et combats",
@@ -6390,17 +6414,6 @@
      "recoupe": false,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/lescalier-un-singe-attaque-un-garconnet-de-quatre-ans"
-    },
-    {
-     "date": "08/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Bambous : une mère et son fils de deux ans séquestrés",
-     "extrait": "Une mère et son fils de deux ans ont été enlevés et séquestrés par deux individus armés de matraques le 6 décembre dans la région de Bambous. Le beau-père de la femme a été agressé lors de l'incident.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Defi Media — Maurice",
-     "url": "https://defimedia.info/bambous-une-mere-et-son-fils-de-deux-ans-sequestres"
     }
    ]
   },
@@ -7021,7 +7034,7 @@
    "tendance": [
     11,
     7,
-    215,
+    216,
     149
    ],
    "lieux": [
@@ -7335,8 +7348,8 @@
    "tendance": [
     244,
     18,
-    2499,
-    94
+    2498,
+    96
    ],
    "lieux": [
     [
@@ -8709,8 +8722,8 @@
   "RW": {
    "stats": {
     "Attaques et combats": [
-     1,
-     1
+     2,
+     2
     ],
     "Terrorisme": [
      1,
@@ -8722,9 +8735,9 @@
     ]
    },
    "tendance": [
-    3,
+    4,
     0,
-    68,
+    69,
     3
    ],
    "lieux": [
@@ -8743,6 +8756,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Réveillez-vous! Kagame et le FPR attaqués alors que la haine en ligne se déguise en dissidence politique",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Taarifa Rwanda",
+     "url": "https://taarifa.rw/2026/12/28/wake-up-call-kagame-and-the-rpf-under-attack-as-heightened-online-hate-rhetoric-disguises-as-political-dissent/"
+    },
     {
      "date": "11/12/2026",
      "type": "Autres violences",
@@ -9206,7 +9230,7 @@
    "tendance": [
     48,
     20,
-    1413,
+    1412,
     650
    ],
    "lieux": [
@@ -10380,8 +10404,8 @@
    "tendance": [
     4,
     0,
-    56,
-    7
+    55,
+    8
    ],
    "lieux": [
     [
@@ -10467,7 +10491,7 @@
    "tendance": [
     18,
     0,
-    240,
+    241,
     7
    ],
    "lieux": [
@@ -10709,7 +10733,7 @@
    "tendance": [
     3,
     2,
-    190,
+    191,
     189
    ],
    "lieux": [
@@ -10830,7 +10854,7 @@
    "tendance": [
     9,
     0,
-    375,
+    376,
     6
    ],
    "lieux": [
@@ -11231,7 +11255,7 @@
    "tendance": [
     22,
     1,
-    297,
+    300,
     13
    ],
    "lieux": [
@@ -11467,8 +11491,8 @@
    "tendance": [
     9,
     1,
-    84,
-    6
+    82,
+    8
    ],
    "lieux": [
     [
