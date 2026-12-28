@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T12:14:25.260Z",
+ "genere": "2026-12-28T12:23:46.837Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -125,7 +125,7 @@
     "title": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
     "level": "marron",
     "weight": 1,
-    "src": "Egypt Independent · Africanews",
+    "src": "Egypt Independent · Africanews · Mali 24",
     "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
    }
   ],
@@ -851,7 +851,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.1,
+   "score": 27.2,
    "evenements": 77,
    "confirmes": 28,
    "terroristes": 3,
@@ -1082,7 +1082,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.5,
+   "score": 15.1,
    "evenements": 26,
    "confirmes": 8,
    "terroristes": 0,
@@ -1334,7 +1334,7 @@
     10,
     5,
     304,
-    199
+    198
    ],
    "lieux": [
     [
@@ -1968,7 +1968,7 @@
    "tendance": [
     97,
     5,
-    1018,
+    1021,
     42
    ],
    "lieux": [
@@ -2781,7 +2781,7 @@
    "tendance": [
     23,
     2,
-    175,
+    176,
     16
    ],
    "lieux": [
@@ -3337,7 +3337,7 @@
     11,
     1,
     313,
-    29
+    30
    ],
    "lieux": [
     [
@@ -3534,15 +3534,21 @@
    "tendance": [
     4,
     0,
-    88,
+    92,
     4
    ],
    "lieux": [
     [
      "Addis-Abeba",
-     1,
+     2,
      0,
      [
+      [
+       "28/12/2026",
+       "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
+       "Egypt Independent",
+       "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
+      ],
       [
        "25/12/2026",
        "Trois morts dans des affrontements à la frontière entre le Soudan et Addis Abeba",
@@ -3559,7 +3565,7 @@
      "niveau": "crit",
      "titre": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
      "extrait": "",
-     "lieu": "",
+     "lieu": "Addis-Abeba",
      "recoupe": true,
      "src": "Egypt Independent",
      "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
@@ -4059,8 +4065,8 @@
      4
     ],
     "Attaques et combats": [
-     1,
-     3
+     2,
+     4
     ],
     "Manifestations et émeutes": [
      3,
@@ -4076,9 +4082,9 @@
     ]
    },
    "tendance": [
-    8,
+    9,
     7,
-    289,
+    290,
     179
    ],
    "lieux": [
@@ -4226,6 +4232,17 @@
    ],
    "derniers": [
     {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Société nationale du tabac : l’expertise et le combat d’Ibrahima Sory Cissé, de Génération Sans Tabac-Guinée, mis en lumière",
+     "extrait": "Le 19 octobre dernier, l’on s’en souvient, le président de la République, Mamadi Doumbouya, a pris la bonne décision de créer la Société nationale du tabac (SNT), avec un capital social fixé à 100…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Mediaguinee",
+     "url": "https://mediaguinee.com/2026/12/societe-nationale-du-tabac-lexpertise-et-le-combat-dibrahima-sory-cisse-de-generation-sans-tabac-guinee-mis-en-lumiere/"
+    },
+    {
      "date": "25/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
@@ -4323,17 +4340,6 @@
      "recoupe": false,
      "src": "Guineematin.com",
      "url": "https://guineematin.com/2026/11/26/attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs/?utm_source=rss&utm_medium=rss&utm_campaign=attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs"
-    },
-    {
-     "date": "24/11/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Sécurité / Afrique de l’Ouest : les jihadistes misent sur les failles de l’Etat",
-     "extrait": "Le Sahel reste un foyer d’instabilité tandis que le golfe de Guinée apparaît comme une nouvelle zone d’expansion potentielle.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Le Nouveau Reporter",
-     "url": "https://lenouveaureporter.com/securite-afrique-de-louest-les-jihadistes-misent-sur-les-failles-de-letat/"
     }
    ]
   },
@@ -4431,7 +4437,7 @@
    "tendance": [
     26,
     1,
-    175,
+    176,
     19
    ],
    "lieux": [
@@ -4893,7 +4899,7 @@
    "tendance": [
     5,
     3,
-    102,
+    103,
     12
    ],
    "lieux": [
@@ -5076,7 +5082,7 @@
    "tendance": [
     12,
     0,
-    358,
+    359,
     24
    ],
    "lieux": [
@@ -5229,8 +5235,8 @@
    "tendance": [
     12,
     0,
-    200,
-    13
+    198,
+    15
    ],
    "lieux": [
     [
@@ -5425,7 +5431,7 @@
    "tendance": [
     45,
     41,
-    433,
+    435,
     318
    ],
    "lieux": [
@@ -6260,7 +6266,7 @@
    "tendance": [
     16,
     1,
-    359,
+    361,
     24
    ],
    "lieux": [
@@ -6312,7 +6318,7 @@
      "titre": "Décès de Serge Clair : Paul Bérenger salue leur combat commun pour l’autonomie de Rodrigues",
      "extrait": "À la suite du décès de Serge Clair survenu le 28 décembre à l'âge de 86 ans, Paul Bérenger, leader du Fron Militan Progresis (FMP), a rendu hommage à cette figure politique rodriguaise.",
      "lieu": "Rodrigues",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/deces-de-serge-clair-paul-berenger-salue-leur-combat-commun-pour-lautonomie-de-rodrigues"
     },
@@ -7034,7 +7040,7 @@
    "tendance": [
     11,
     7,
-    216,
+    218,
     149
    ],
    "lieux": [
@@ -7329,8 +7335,8 @@
      15
     ],
     "Attaques et combats": [
-     94,
-     101
+     95,
+     102
     ],
     "Terrorisme": [
      33,
@@ -7346,10 +7352,10 @@
     ]
    },
    "tendance": [
-    244,
+    245,
     18,
-    2498,
-    96
+    2502,
+    97
    ],
    "lieux": [
     [
@@ -8168,6 +8174,37 @@
      ]
     ],
     [
+     "Oyo",
+     4,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Mob brûle remorque après il frappe enfant, poteau d'électricité à Oyo",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/28/mob-burns-trailer-after-it-hits-child-electricity-pole-in-oyo/"
+      ],
+      [
+       "21/12/2026",
+       "Oyo 2027: Adekanmbi, Otegbeye affrontement sur l'autonomie du gouvernement local, la sécurité pendant le débat sur les gouverneurs",
+       "Premium Times",
+       "https://www.premiumtimesng.com/news/top-news/933936-oyo-2027-adekanmbi-otegbeye-clash-over-local-government-autonomy-security-during-governorship-debate.html"
+      ],
+      [
+       "11/12/2026",
+       "Affrontement entre Makinde et Igboho dimanche alors que le gouverneur d'Oyo exige le démantèlement du service de sécurité d'Iru Ekun",
+       "Premium Times",
+       "https://www.premiumtimesng.com/regional/ssouth-west/931704-makinde-sunday-igboho-clash-as-oyo-governor-demands-dismantling-of-iru-ekun-security-outfit.html"
+      ],
+      [
+       "04/12/2026",
+       "2027 : l'ADC dénonce un complot visant à attaquer la campagne d'Atiku dans le Sud-Ouest",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/2027-adc-alleges-plot-to-attack-atikus-south-west-campaign/"
+      ]
+     ]
+    ],
+    [
      "Plateau State",
      4,
      0,
@@ -8276,31 +8313,6 @@
        "Attaques sur le plateau : l'IGP arrive à Jos et se rend dans la zone troublée de Barkin Ladi",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/plateau-attacks-igp-arrives-jos-heads-to-troubled-barkin-ladi/"
-      ]
-     ]
-    ],
-    [
-     "Oyo",
-     3,
-     0,
-     [
-      [
-       "21/12/2026",
-       "Oyo 2027: Adekanmbi, Otegbeye affrontement sur l'autonomie du gouvernement local, la sécurité pendant le débat sur les gouverneurs",
-       "Premium Times",
-       "https://www.premiumtimesng.com/news/top-news/933936-oyo-2027-adekanmbi-otegbeye-clash-over-local-government-autonomy-security-during-governorship-debate.html"
-      ],
-      [
-       "11/12/2026",
-       "Affrontement entre Makinde et Igboho dimanche alors que le gouverneur d'Oyo exige le démantèlement du service de sécurité d'Iru Ekun",
-       "Premium Times",
-       "https://www.premiumtimesng.com/regional/ssouth-west/931704-makinde-sunday-igboho-clash-as-oyo-governor-demands-dismantling-of-iru-ekun-security-outfit.html"
-      ],
-      [
-       "04/12/2026",
-       "2027 : l'ADC dénonce un complot visant à attaquer la campagne d'Atiku dans le Sud-Ouest",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/2027-adc-alleges-plot-to-attack-atikus-south-west-campaign/"
       ]
      ]
     ],
@@ -8620,6 +8632,17 @@
     },
     {
      "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "mod",
+     "titre": "Mob brûle remorque après il frappe enfant, poteau d'électricité à Oyo",
+     "extrait": "",
+     "lieu": "Oyo",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/28/mob-burns-trailer-after-it-hits-child-electricity-pole-in-oyo/"
+    },
+    {
+     "date": "28/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -8669,7 +8692,7 @@
      "titre": "Des hommes armés décapitent un éleveur dans la communauté de Kaduna",
      "extrait": "",
      "lieu": "Kaduna",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Daily Trust",
      "url": "https://dailytrust.com/gunmen-behead-herder-in-kaduna-community/"
     },
@@ -8705,17 +8728,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/27/zamfara-guards-reportedly-kill-16-bandits-in-multiple-encounters/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Si vous avez le pouvoir, maudissez Boko Haram - Dr Abel Damina au pasteur David Ibiyeomie",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/27/if-you-have-power-curse-boko-haram-dr-abel-damina-to-pastor-david-ibiyeomie/"
     }
    ]
   },
@@ -8828,7 +8840,7 @@
    "tendance": [
     33,
     2,
-    235,
+    237,
     16
    ],
    "lieux": [
@@ -8837,6 +8849,12 @@
      11,
      0,
      [
+      [
+       "28/12/2026",
+       "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
+       "Dabanga (anglais)",
+       "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
+      ],
       [
        "28/12/2026",
        "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
@@ -8848,12 +8866,6 @@
        "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
        "Darfur24",
        "https://darfur24.com/en/2026/12/28/drone-strikes-kill-at-least-25-in-south-and-north-darfur/"
-      ],
-      [
-       "27/12/2026",
-       "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
-       "Dabanga (anglais)",
-       "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
       ],
       [
        "22/12/2026",
@@ -8870,41 +8882,16 @@
      ]
     ],
     [
-     "Gedaref",
-     4,
+     "Khartoum",
+     5,
      0,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
        "Dabanga (anglais)",
        "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
       ],
-      [
-       "25/12/2026",
-       "FAS repousse une attaque de FSR dans l'État de Gedaref lancée depuis le territoire éthiopien",
-       "AllAfrica (SD)",
-       "https://fr.allafrica.com/stories/202612250187.html"
-      ],
-      [
-       "20/12/2026",
-       "Gedaref rassure les résidents après la grève des drones",
-       "Darfur24",
-       "https://darfur24.com/en/2026/12/18/gedaref-reassures-residents-following-drone-strike/"
-      ],
-      [
-       "16/12/2026",
-       "Des attaques de drones sur El Gedaref visent le quartier général des FAS et tuent un officier du renseignement",
-       "Dabanga (anglais)",
-       "https://www.dabangasudan.org/en/all-news/article/drone-attacks-on-el-gedaref-target-saf-hq-and-kills-intelligence-officer"
-      ]
-     ]
-    ],
-    [
-     "Khartoum",
-     4,
-     0,
-     [
       [
        "16/12/2026",
        "Soudan : des frappes de drones provenant de l'Éthiopie ciblent Khartoum",
@@ -8928,6 +8915,37 @@
        "Démantèlement d'un réseau de contrebande de carburant au profit des forces rebelles",
        "AllAfrica (SD)",
        "https://fr.allafrica.com/stories/202611300301.html"
+      ]
+     ]
+    ],
+    [
+     "Gedaref",
+     4,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
+       "Dabanga (anglais)",
+       "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
+      ],
+      [
+       "25/12/2026",
+       "FAS repousse une attaque de FSR dans l'État de Gedaref lancée depuis le territoire éthiopien",
+       "AllAfrica (SD)",
+       "https://fr.allafrica.com/stories/202612250187.html"
+      ],
+      [
+       "20/12/2026",
+       "Gedaref rassure les résidents après la grève des drones",
+       "Darfur24",
+       "https://darfur24.com/en/2026/12/18/gedaref-reassures-residents-following-drone-strike/"
+      ],
+      [
+       "16/12/2026",
+       "Des attaques de drones sur El Gedaref visent le quartier général des FAS et tuent un officier du renseignement",
+       "Dabanga (anglais)",
+       "https://www.dabangasudan.org/en/all-news/article/drone-attacks-on-el-gedaref-target-saf-hq-and-kills-intelligence-officer"
       ]
      ]
     ],
@@ -9012,7 +9030,7 @@
      0,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
        "Dabanga (anglais)",
        "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
@@ -9064,6 +9082,17 @@
      "date": "28/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
+     "extrait": "",
+     "lieu": "Gedaref, Central Darfur",
+     "recoupe": true,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
      "extrait": "",
      "lieu": "Kordofan, Darfour",
@@ -9092,17 +9121,6 @@
      "recoupe": false,
      "src": "Hespress Français - Actualités du Maroc",
      "url": "https://fr.hespress.com/502020-soudan-des-milliers-de-civils-fuient-les-combats-dans-lest.html"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
-     "extrait": "",
-     "lieu": "Gedaref, Central Darfur",
-     "recoupe": true,
-     "src": "Dabanga (anglais)",
-     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
     },
     {
      "date": "25/12/2026",
@@ -9229,9 +9247,9 @@
    },
    "tendance": [
     48,
-    20,
-    1412,
-    650
+    19,
+    1416,
+    649
    ],
    "lieux": [
     [
@@ -10026,7 +10044,7 @@
    "tendance": [
     32,
     4,
-    246,
+    247,
     18
    ],
    "lieux": [
@@ -10733,7 +10751,7 @@
    "tendance": [
     3,
     2,
-    191,
+    192,
     189
    ],
    "lieux": [
@@ -10854,7 +10872,7 @@
    "tendance": [
     9,
     0,
-    376,
+    377,
     6
    ],
    "lieux": [
@@ -11255,7 +11273,7 @@
    "tendance": [
     22,
     1,
-    300,
+    301,
     13
    ],
    "lieux": [
@@ -11359,17 +11377,6 @@
    "derniers": [
     {
      "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
-    },
-    {
-     "date": "28/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "La police de Mpumalanga recherche un bébé de deux mois enlevé le jour de Noël",
@@ -11378,6 +11385,17 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-mpumalanga-police-search-for-two-month-old-infant-abducted-on-christmas-day/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
     },
     {
      "date": "27/12/2026",
