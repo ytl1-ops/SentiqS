@@ -126,12 +126,14 @@
     'auth/expired-action-code': 'Link expired or already used',
     'auth/requires-recent-login': 'Please sign in again before changing your password',
     'auth/popup-closed-by-user': 'Popup closed',
+    'auth/account-exists-with-different-credential': 'Account exists with a different sign-in method',
     'permission-denied': 'Permission denied (rules)',
   };
   function erreur(e) {
     if (!e) return null;
     var code = String(e.code || '');
-    return { message: MESSAGES[code] || String(e.message || code || e), code: code || 'inconnu', status: e.status };
+    // « detail » garde le texte d'origine : il porte le code Microsoft (AADSTS…).
+    return { message: MESSAGES[code] || String(e.message || code || e), code: code || 'inconnu', status: e.status, detail: String(e.message || '') };
   }
 
   // Utilisateur Firebase -> forme Supabase lue par la page (id, email,
@@ -372,8 +374,13 @@
         // Connexion Google : sans mot de passe et sans quota d'e-mail. Fenêtre
         // surgissante d'abord ; si le navigateur la bloque, redirection (la
         // page reprend alors la session au retour, via getSession()).
-        signInWithOAuth: function () {
-          var fournisseur = new fb.auth.GoogleAuthProvider();
+        signInWithOAuth: function (p) {
+          var fournisseur;
+          if (p && p.provider === 'microsoft') {
+            // Comptes professionnels et personnels ; l'utilisateur choisit le sien.
+            fournisseur = new fb.auth.OAuthProvider('microsoft.com');
+            fournisseur.setCustomParameters({ prompt: 'select_account' });
+          } else fournisseur = new fb.auth.GoogleAuthProvider();
           return persistance.then(function () { return auth.signInWithPopup(fournisseur); })
             .then(function (c) { return reponseUtilisateur(c, true); }, function (e) {
               if (String(e && e.code) === 'auth/popup-blocked' && typeof auth.signInWithRedirect === 'function') {
