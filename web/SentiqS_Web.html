@@ -226,7 +226,7 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
      rapports, notes, harmonisé ») : Arial, celle des Word, PDF et
      PowerPoint. Plus de police à chasse fixe ni de serif de titre ; les
      chiffres gardent la même largeur (tabular-nums sur body). */
-  --font-body:Arial,"Helvetica Neue",Helvetica,"Liberation Sans",Roboto,sans-serif;
+  --font-body:"SentiqS Inter",Arial,"Helvetica Neue",Helvetica,"Liberation Sans",Roboto,sans-serif;
   --font-mono:var(--font-body);
   --font-serif:var(--font-body);
   --accent-glow:rgba(15,36,80,.12);
@@ -245,13 +245,13 @@ try { if (SentiqLangue.lireChoix() === 'en') { document.documentElement.setAttri
      Les tailles se lisent ici et nulle part ailleurs — un px recopie dans une
      regle se perime au premier arbitrage, exactement comme les etiquettes de
      fenetre d'actualite avant libelleFenetre(). */
-  --fs-micro:10px;   /* pastilles, tags, mentions legales — plancher absolu */
-  --fs-xs:11px;      /* meta, horodatages, libelles de champ */
-  --fs-sm:12px;      /* texte secondaire, notes de bas de vue */
-  --fs-base:13px;    /* resume d'actu, corps de lecture */
-  --fs-md:15px;      /* titre d'actu, titre de carte — le point focal */
-  --fs-lg:19px;      /* titre de section, score dominant */
-  --fs-xl:26px;      /* titre de module, grand chiffre KPI */
+  --fs-micro:11px;   /* pastilles, tags, mentions legales — plancher absolu */
+  --fs-xs:12px;      /* meta, horodatages, libelles de champ */
+  --fs-sm:13px;      /* texte secondaire, notes de bas de vue */
+  --fs-base:14.5px;    /* resume d'actu, corps de lecture */
+  --fs-md:17px;      /* titre d'actu, titre de carte — le point focal */
+  --fs-lg:22px;      /* titre de section, score dominant */
+  --fs-xl:30px;      /* titre de module, grand chiffre KPI */
 
   /* ── Echelle d'espacement ─────────────────────────────────────────────
      Meme audit : 21 valeurs distinctes, tous les entiers de 1 a 16px
@@ -4311,8 +4311,23 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
 /* Petits téléphones (320px) : la cloche sortait de l'écran (23/12/2026). */
 @media (max-width:360px){.tb{padding-left:6px!important;padding-right:6px!important}.tb .tb-r{gap:2px!important}.tb .logo{gap:6px!important}.tb .tb-r .actu-btn,.tb .tb-r .tb-more,.tb .tb-r .tb-more>summary{width:34px!important;min-width:34px!important}}
 </style>
+<style id="css-typographie">
+/* Typographie du 28/12/2026 (YORO : « rendre le rendu plus captivant ») :
+   Inter, hébergée avec la page (licence OFL, assets/polices), à l'écran
+   seulement ; les documents exportés restent en Arial. Arial en repli. */
+@font-face{font-family:"SentiqS Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/polices/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"SentiqS Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/polices/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@media (max-width:760px){html:not(.force-web) .vp-entete>div:nth-of-type(1){min-width:70% !important;}}
+html.force-mobile .vp-entete>div:nth-of-type(1){min-width:70% !important;}
+body{font-optical-sizing:auto;text-rendering:optimizeLegibility;line-height:1.5;}
+h1,h2,h3,.atit,.vp-sec>summary,.vp-entete,.al-score,.kpi-v,.sy-tt,.ag-tt,.cs-colonnes strong{letter-spacing:-.012em;}
+.atit{font-weight:750;line-height:1.3;}
+.vp-sec>summary{font-weight:800;}
+</style>
 <style id="css-fiche-pays">
 .vp-large{padding:16px 20px 0;}
+.vp-tete-decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding:16px 20px 0;align-items:start;}
+[id^="tendFiche-"]>div:first-child,[id^="derFiche-"]>div:first-child{display:none;}
 .cs-cartes,.cs-colonnes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start;}
 .cs-cartes>div,.cs-colonnes>div{min-width:0;}
 .vp-imprimer{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:6px;color:var(--t);font-size:var(--fs-xs);font-weight:700;cursor:pointer;}
@@ -4326,7 +4341,8 @@ html.appli-tel .sous-onglet,html.force-mobile .sous-onglet{flex:1;padding:8px 6p
   html.impression-fiche #vuePaysOverlay>div{height:auto !important;max-height:none !important;overflow:visible !important;box-shadow:none !important;}
   html.impression-fiche .vp-entete{position:static !important;}
   html.impression-fiche .vp-bande,html.impression-fiche .vp-fermer,html.impression-fiche .vp-imprimer,html.impression-fiche #vuePaysOverlay button,html.impression-fiche .carte-lieu:empty{display:none !important;}
-  html.impression-fiche .vp-large{padding:8px 0 0;}
+  html.impression-fiche .vp-large,html.impression-fiche .vp-tete-decision{padding:8px 0 0;}
+  html.impression-fiche .vp-tete-decision{grid-template-columns:1fr 1fr !important;gap:10px;}
   html.impression-fiche .vp-grille{display:block !important;padding:8px 0 !important;}
   html.impression-fiche .vp-col{display:block !important;}
   html.impression-fiche .vp-sec{margin-bottom:8px;}
@@ -29291,7 +29307,17 @@ function carteSurete(cy, ou) {
         + '<div style="color:var(--lg);">' + escHtml(e.date) + ' · <span>' + escHtml(e.type) + '</span>' + (e.lieu ? ' · <strong>' + escHtml(e.lieu) + '</strong>' : '') + ' · <span>' + (e.recoupe ? 'Recoupé' : 'Une source') + '</span></div>'
         + escHtml(L(e.titre)) + (sourcesVisibles() ? ' <span style="color:var(--lg);">(' + escHtml(e.src) + ')</span>' : '') + '</div>').join('')
     : '';
-  ou.innerHTML = cartes + '<div class="cs-colonnes"><div>' + tendancesSurete(cy, d) + stats + '</div><div>' + statsUcdp(cy) + '</div></div>' + derniers + '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
+  const depuis = '<div style="font-size:var(--fs-micro);color:var(--lg);margin-top:3px;">Relevés depuis le 1er octobre 2026.</div>';
+  // Sur la fiche pays, tendances, statistiques et évènements ont leur place.
+  if (ou.id === 'carteFiche-' + cy) {
+    const poser = (id, html, sinon) => { const e = document.getElementById(id + '-' + cy); if (e) e.innerHTML = html || '<div style="font-size:var(--fs-xs);color:var(--lg);">' + sinon + '</div>'; };
+    ou.innerHTML = cartes;
+    poser('tendFiche', tendancesSurete(cy, d), 'Pas encore de tendance calculable.');
+    poser('statsFiche', stats + statsUcdp(cy), '');
+    poser('derFiche', derniers ? derniers + depuis : '', 'Aucun évènement de sûreté relevé depuis 90 jours.');
+    return;
+  }
+  ou.innerHTML = cartes + '<div class="cs-colonnes"><div>' + tendancesSurete(cy, d) + stats + '</div><div>' + statsUcdp(cy) + '</div></div>' + derniers + depuis;
 }
 
 function calcAlertScoreBrut(cy, exclus) {
@@ -29483,7 +29509,7 @@ function pastilleCouvertureFaible(derniereActuTs, dateVerifie) {
   if (!perimee) return '';
   return `<div style="font-size:var(--fs-micro);color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:4px;padding:3px 6px;margin-top:4px;display:flex;align-items:flex-start;gap:4px;line-height:1.35;">
     <i class="ti ti-info-circle" style="font-size:var(--fs-xs);flex-shrink:0;margin-top:1px;"></i>
-    <span>Score basé sur des incidents de référence documentés${dateVerifie ? ' (dernier confirmé : ' + dateVerifie + ')' : ''} — aucune actualité fraîche captée récemment sur ce pays, pas de confirmation en temps réel.</span>
+    <span>Aucune actualité fraîche captée récemment sur ce pays : pas de confirmation en temps réel.</span>
   </div>`;
 }
 
@@ -30346,26 +30372,38 @@ async function ouvrirVuePays(cy) {
         <div class="vp-themes">${themesPaysHtml(cy, actusPaysTous)}</div>
         <nav class="vp-sommaire" aria-label="${LANG === 'en' ? 'Sections of the sheet' : 'Sections de la fiche'}">
           <a href="#" onclick="return allerSectionPays('vp-quefaire-${cy}')">${LANG === 'en' ? 'What to do' : 'Que faire'}</a>
-          <a href="#" onclick="return allerSectionPays('vp-briefing-${cy}')">${LANG === 'en' ? 'Briefing' : 'Briefing'}</a>
-          <a href="#" onclick="return allerSectionPays('vp-urgences-${cy}')">${LANG === 'en' ? 'Emergency' : 'Urgences'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-tendances-${cy}')">${LANG === 'en' ? 'Trends' : 'Tendances'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-zones-${cy}')">${LANG === 'en' ? 'Map' : 'Carte'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-derniers-${cy}')">${LANG === 'en' ? 'Latest events' : 'Derniers évènements'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-actus-${cy}')">${LANG === 'en' ? 'Latest news' : 'Dernières actus'}</a>
           <a href="#" onclick="return allerSectionPays('vp-chrono-${cy}')">${LANG === 'en' ? 'Timeline' : 'Chronologie'}</a>
           ${incidents.length || incidentsAnciens.length || facteurs.length ? `<a href="#" onclick="return allerSectionPays('vp-incidents-${cy}')">${LANG === 'en' ? 'Incidents' : 'Incidents'}</a>` : ''}
-          ${true ? `<a href="#" onclick="return allerSectionPays('vp-zones-${cy}')">${LANG === 'en' ? 'Map' : 'Carte'}</a>` : ''}
-          <a href="#" onclick="return allerSectionPays('vp-actus-${cy}')">${LANG === 'en' ? 'Latest news' : 'Dernières actus'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-stats-${cy}')">${LANG === 'en' ? 'Figures' : 'Statistiques'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-briefing-${cy}')">${LANG === 'en' ? 'Briefing' : 'Briefing'}</a>
+          <a href="#" onclick="return allerSectionPays('vp-urgences-${cy}')">${LANG === 'en' ? 'Emergency' : 'Urgences'}</a>
           ${evenementsAgenda.length ? `<a href="#" onclick="return allerSectionPays('vp-agenda-${cy}')">${LANG === 'en' ? 'Agenda' : 'Agenda'}</a>` : ''}
         </nav>
+      </div>
+      <div class="vp-tete-decision">
+        ${score ? section('Que faire aujourd\'hui', 'ti-list-check', '', SentiqV3.htmlQueFaire(cy, score.key), 'quefaire') : ''}
+        ${section('Tendances', 'ti-timeline', '', '<div id="tendFiche-' + cy + '"></div>', 'tendances')}
       </div>
       <div class="vp-large">
         ${section('Carte des évènements sûreté', 'ti-map-2', nbZones || zones.length, htmlLocalites + htmlZones, 'zones')}
       </div>
       <div class="vp-grille">
        <div class="vp-col">
-        ${score ? section('Que faire aujourd\'hui', 'ti-list-check', '', SentiqV3.htmlQueFaire(cy, score.key), 'quefaire') : ''}
-        ${section('Briefing exécutif et conformité', 'ti-briefcase', '', htmlBriefing, 'briefing')}
-        ${section(LANG === 'en' ? 'Emergency and contacts' : 'Urgences et contacts', 'ti-phone', '', htmlSecuritePays(cy, pays.name, LANG === 'en'), 'urgences')}
+        ${section('10 derniers évènements', 'ti-news', '', '<div id="derFiche-' + cy + '"></div>', 'derniers')}
+        ${section('Dernières actus du pays', 'ti-news', actusPays.length, htmlActus, 'actus')}
         ${section('Chronologie 30 jours', 'ti-timeline', '', `<div id="chrono30-${cy}" class="c30"><p class="c30-vide">Chargement de la chronologie…</p></div>`, 'chrono')}
         ${section('Incidents et alertes sûreté', 'ti-shield-exclamation', incidents.length, htmlIncidents + htmlFacteurs, 'incidents')}
         ${section('Veille régionale', 'ti-map-pin', regionaux.length, htmlRegio)}
+       </div>
+       <aside class="vp-col" aria-label="${LANG === 'en' ? 'Latest news and agenda' : 'Dernières actus et agenda'}">
+        ${section('Statistiques', 'ti-briefcase', '', '<div id="statsFiche-' + cy + '"></div>', 'stats')}
+        ${section('Briefing exécutif et conformité', 'ti-briefcase', '', htmlBriefing, 'briefing')}
+        ${section(LANG === 'en' ? 'Emergency and contacts' : 'Urgences et contacts', 'ti-phone', '', htmlSecuritePays(cy, pays.name, LANG === 'en'), 'urgences')}
+        ${section('Agenda', 'ti-calendar-event', evenementsAgenda.length, htmlAgenda, 'agenda')}
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
           <button onclick="document.getElementById('vuePaysOverlay').remove();afficherAlerteCartePleinEcran('${cy}')" style="flex:1;min-width:160px;padding:9px;background:var(--b);border:none;border-radius:6px;color:#fff;font-size:var(--fs-xs);font-weight:700;cursor:pointer;">
             <i class="ti ti-shield-exclamation"></i> Détail complet des alertes
@@ -30377,10 +30415,6 @@ async function ouvrirVuePays(cy) {
             <i class="ti ti-share-2"></i>${LANG==='en'?'Share':'Partager'}
           </button>
         </div>
-       </div>
-       <aside class="vp-col" aria-label="${LANG === 'en' ? 'Latest news and agenda' : 'Dernières actus et agenda'}">
-        ${section('Dernières actus du pays', 'ti-news', actusPays.length, htmlActus, 'actus')}
-        ${section('Agenda', 'ti-calendar-event', evenementsAgenda.length, htmlAgenda, 'agenda')}
        </aside>
       </div>
     </div>`;
