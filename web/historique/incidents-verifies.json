@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-28T04:15:50.252Z",
+ "genere": "2026-12-28T04:25:30.064Z",
  "calcule": "2026-12-28",
  "pays": {
   "BF": [
@@ -1265,7 +1265,7 @@
    "tendance": [
     1,
     1,
-    121,
+    122,
     5
    ],
    "lieux": [
@@ -3036,7 +3036,7 @@
    "tendance": [
     13,
     1,
-    208,
+    209,
     18
    ],
    "lieux": [
@@ -5041,7 +5041,7 @@
    "tendance": [
     12,
     0,
-    355,
+    356,
     21
    ],
    "lieux": [
@@ -7264,7 +7264,7 @@
    "tendance": [
     243,
     14,
-    2470,
+    2471,
     73
    ],
    "lieux": [
@@ -9468,7 +9468,7 @@
    "tendance": [
     39,
     2,
-    253,
+    254,
     11
    ],
    "lieux": [
@@ -10346,7 +10346,7 @@
    "tendance": [
     18,
     0,
-    235,
+    236,
     7
    ],
    "lieux": [
@@ -10356,7 +10356,7 @@
      3,
      [
       [
-       "27/12/2026",
+       "28/12/2026",
        "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
        "La Nouvelle Tribune",
        "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
@@ -10455,6 +10455,17 @@
    ],
    "derniers": [
     {
+     "date": "28/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
+     "extrait": "Le renseignement militaire tchadien a arrêté le mardi 22 décembre le général de brigade aérienne Brahim Oki Dagache, commandant en second de la Force multinationale mixte (FMM) au Tchad, selon…",
+     "lieu": "Lac Tchad",
+     "recoupe": true,
+     "src": "La Nouvelle Tribune",
+     "url": "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
+    },
+    {
      "date": "27/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -10464,17 +10475,6 @@
      "recoupe": false,
      "src": "Alwihda Info (Tchad)",
      "url": "https://www.alwihdainfo.com/le-koweit-exprime-sa-solidarite-au-tchad-apres-une-attaque/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
-     "extrait": "Le renseignement militaire tchadien a arrêté le mardi 22 décembre le général de brigade aérienne Brahim Oki Dagache, commandant en second de la Force multinationale mixte (FMM) au Tchad, selon…",
-     "lieu": "Lac Tchad",
-     "recoupe": true,
-     "src": "La Nouvelle Tribune",
-     "url": "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
     },
     {
      "date": "26/12/2026",
@@ -10589,7 +10589,7 @@
     3,
     2,
     188,
-    192
+    191
    ],
    "lieux": [
     [
@@ -11110,7 +11110,7 @@
    "tendance": [
     21,
     1,
-    288,
+    289,
     11
    ],
    "lieux": [
