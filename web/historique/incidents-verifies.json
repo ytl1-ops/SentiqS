@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T09:48:17.420Z",
+ "genere": "2026-12-29T10:50:30.975Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -496,6 +496,15 @@
   "SN": [
    {
     "cy": "SN",
+    "date": "29/12/2026",
+    "title": "Touba : une tentative d’enlèvement de deux enfants déjouée…",
+    "level": "marron",
+    "weight": 1,
+    "src": "Senego · Pressafrik",
+    "url": "https://senego.com/touba-une-tentative-denlevement-de-deux-enfants-dejouee_2039933.html"
+   },
+   {
+    "cy": "SN",
     "date": "24/12/2026",
     "title": "Paroisse Saint-Pierre des Baobabs : un commando vole de l’argent et attaque un prêtre",
     "level": "marron",
@@ -835,8 +844,8 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 3.5,
-   "evenements": 6,
+   "score": 3.4,
+   "evenements": 5,
    "confirmes": 1,
    "terroristes": 2,
    "terroristesConfirmes": 1
@@ -863,7 +872,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.9,
+   "score": 26.3,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -1066,14 +1075,14 @@
    "terroristesConfirmes": 0
   },
   "NE": {
-   "score": 2.5,
-   "evenements": 6,
+   "score": 2.4,
+   "evenements": 5,
    "confirmes": 1,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.7,
+   "score": 51.4,
    "evenements": 169,
    "confirmes": 58,
    "terroristes": 9,
@@ -1108,21 +1117,21 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 3.7,
+   "score": 4.4,
    "evenements": 14,
-   "confirmes": 3,
+   "confirmes": 4,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.1,
+   "score": 7.7,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.6,
+   "score": 14.4,
    "evenements": 29,
    "confirmes": 7,
    "terroristes": 0,
@@ -1800,9 +1809,9 @@
      0
     ],
     "Attaques et combats": [
-     2,
+     1,
      3,
-     0
+     1
     ],
     "Terrorisme": [
      5,
@@ -1928,10 +1937,10 @@
     }
    ],
    "tendance": [
-    10,
-    5,
-    314,
-    198
+    9,
+    6,
+    316,
+    199
    ],
    "lieux": [
     [
@@ -2564,7 +2573,7 @@
    "tendance": [
     10,
     2,
-    141,
+    142,
     36
    ],
    "lieux": [
@@ -2820,8 +2829,8 @@
    },
    "accidents": {
     "Épidémies": [
-     62,
-     66,
+     61,
+     65,
      4
     ],
     "Accidents de la route": [
@@ -2988,28 +2997,6 @@
    "derniersAccidents": [
     {
      "date": "29/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
-     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "La République démocratique du Congo n'a retrouvé que 27 % des 750 000 contacts présumés avec des cas d'Ebola",
-     "extrait": "",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "KT Press",
-     "url": "https://www.ktpress.rw/2026/12/dr-congo-has-traced-only-27-of-750000-suspected-ebola-contacts/"
-    },
-    {
-     "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
@@ -3018,6 +3005,17 @@
      "recoupe": true,
      "src": "France 24",
      "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
+     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
+     "lieu": "Kinshasa",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
     },
     {
      "date": "28/12/2026",
@@ -3095,12 +3093,23 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/27/rdc-un-bus-calcine-des-marchandises-et-bagages-des-passagers-partis-en-fumee-dans-un"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "RDC : 7 000 morts sur près de 14 000 cas, causés par la fièvre Ebola",
+     "extrait": "Bamako, 27 décembre (AMAP) L’épidémie d’Ebola en République démocratique du Congo (RDC) a fait 7 021 morts sur 13 946 cas confirmés, soit un taux de létalité d’environ 50 %, selon les dernières…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "AMAP — Agence Malienne Presse",
+     "url": "https://amap.ml/2026/12/27/rdc-7-000-morts-sur-pres-de-14-000-cas-causes-par-la-fievre-ebola/"
     }
    ],
    "tendance": [
     100,
     5,
-    1064,
+    1066,
     48
    ],
    "lieux": [
@@ -4074,8 +4083,8 @@
    "tendance": [
     23,
     3,
-    179,
-    19
+    178,
+    20
    ],
    "lieux": [
     [
@@ -4632,7 +4641,7 @@
    "tendance": [
     13,
     1,
-    242,
+    243,
     24
    ],
    "lieux": [
@@ -5175,8 +5184,8 @@
    "tendance": [
     13,
     2,
-    319,
-    37
+    320,
+    38
    ],
    "lieux": [
     [
@@ -5443,7 +5452,7 @@
    "tendance": [
     4,
     0,
-    104,
+    105,
     5
    ],
    "lieux": [
@@ -5549,8 +5558,8 @@
      0
     ],
     "Accidents de la route": [
-     1,
-     1,
+     2,
+     2,
      0
     ]
    },
@@ -5593,6 +5602,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Gabon/Ntoum : deux morts et plusieurs blessés dans un accident de la circulation au PK18",
+     "extrait": "NTOUM, 29 décembre 2026 (AGP) – deux personnes ont perdu la vie et plusieurs autres ont été blessées dans un grave accident de la circulation survenu lundi soir au PK18, au lieu-dit La Manguée, sur…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AGP — Agence Gabonaise de Presse",
+     "url": "https://agpgabon.ga/gabon-ntoum-un-mort-et-plusieurs-blesses-dans-un-accident-de-la-circulation-au-pk18/"
+    },
     {
      "date": "27/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -5696,7 +5716,7 @@
    "tendance": [
     2,
     0,
-    258,
+    262,
     15
    ],
    "lieux": [],
@@ -5915,7 +5935,7 @@
     33,
     10,
     449,
-    163
+    165
    ],
    "lieux": [
     [
@@ -6754,7 +6774,7 @@
    "tendance": [
     10,
     7,
-    301,
+    302,
     177
    ],
    "lieux": [
@@ -7333,7 +7353,7 @@
    "tendance": [
     27,
     1,
-    180,
+    184,
     22
    ],
    "lieux": [
@@ -8506,8 +8526,8 @@
    "tendance": [
     12,
     0,
-    201,
-    19
+    200,
+    20
    ],
    "lieux": [
     [
@@ -8691,7 +8711,7 @@
     "Autres violences": [
      6,
      7,
-     1
+     0
     ],
     "Enlèvements": [
      2,
@@ -8956,9 +8976,9 @@
    ],
    "tendance": [
     44,
-    41,
+    40,
     444,
-    307
+    305
    ],
    "lieux": [
     [
@@ -10088,7 +10108,7 @@
     16,
     2,
     363,
-    31
+    32
    ],
    "lieux": [
     [
@@ -10602,7 +10622,7 @@
    "tendance": [
     34,
     2,
-    219,
+    220,
     10
    ],
    "lieux": [
@@ -11098,9 +11118,9 @@
      3
     ],
     "Criminalité violente": [
-     1,
+     0,
      2,
-     1
+     2
     ],
     "Terrorisme": [
      6,
@@ -11213,10 +11233,10 @@
     }
    ],
    "tendance": [
-    13,
-    8,
-    221,
-    145
+    12,
+    9,
+    219,
+    147
    ],
    "lieux": [
     [
@@ -11832,8 +11852,8 @@
    "tendance": [
     253,
     22,
-    2568,
-    141
+    2572,
+    145
    ],
    "lieux": [
     [
@@ -13463,8 +13483,8 @@
    "tendance": [
     36,
     2,
-    250,
-    18
+    248,
+    20
    ],
    "lieux": [
     [
@@ -14310,7 +14330,7 @@
    "tendance": [
     42,
     16,
-    1445,
+    1449,
     644
    ],
    "lieux": [
@@ -14539,7 +14559,7 @@
      "titre": "Touba : une tentative d’enlèvement de deux enfants déjouée…",
      "extrait": "Une affaire présumée de tentative d’enlèvement de deux mineurs secoue la ville sainte de Touba.",
      "lieu": "Touba",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Senego",
      "url": "https://senego.com/touba-une-tentative-denlevement-de-deux-enfants-dejouee_2039933.html"
     },
@@ -15151,6 +15171,11 @@
      20,
      22,
      2
+    ],
+    "Criminalité violente": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -15282,17 +15307,23 @@
     }
    ],
    "tendance": [
-    35,
+    36,
     4,
-    263,
+    267,
     18
    ],
    "lieux": [
     [
      "Djouba",
-     9,
+     10,
      0,
      [
+      [
+       "29/12/2026",
+       "MSF suspend les cliniques de Boma et Maruwa après que des hommes armés ont braqué le personnel sous la menace d’une arme",
+       "Sudans Post",
+       "https://www.sudanspost.com/msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint/?utm_source=rss&utm_medium=rss&utm_campaign=msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint"
+      ],
       [
        "18/12/2026",
        "La deuxième tentative d ' enlèvement d ' enfants en décembre",
@@ -15316,12 +15347,6 @@
        "Le dirigeant rebelle du Soudan du Sud exige justice pour les victimes du massacre de Djouba en 2013",
        "Sudans Post",
        "https://www.sudanspost.com/south-sudan-rebel-leader-demands-justice-for-2013-juba-massacre-victims/?utm_source=rss&utm_medium=rss&utm_campaign=south-sudan-rebel-leader-demands-justice-for-2013-juba-massacre-victims"
-      ],
-      [
-       "15/12/2026",
-       "Au moins 36 tués et 25 blessés dans des violences communautaires au Soudan du Sud",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/11/at-least-36-killed-25-injured-in-communal-violence-in-south-sudan/"
       ]
      ]
     ],
@@ -15566,6 +15591,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "crit",
+     "titre": "MSF suspend les cliniques de Boma et Maruwa après que des hommes armés ont braqué le personnel sous la menace d’une arme",
+     "extrait": "",
+     "lieu": "Djouba",
+     "recoupe": false,
+     "src": "Sudans Post",
+     "url": "https://www.sudanspost.com/msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint/?utm_source=rss&utm_medium=rss&utm_campaign=msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "mod",
      "titre": "Un policier tué par un collègue à Malakal, un suspect arrêté",
@@ -15662,17 +15698,6 @@
      "recoupe": false,
      "src": "Africa Radio — Actualite Afrique",
      "url": "https://www.africaradio.com/actualite-117961-soudan-du-sud-au-moins-25-morts-dans-des-affrontements-communautaires"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "La deuxième tentative d ' enlèvement d ' enfants en décembre",
-     "extrait": "",
-     "lieu": "Djouba",
-     "recoupe": false,
-     "src": "Eye Radio",
-     "url": "https://eyeradio.org/al-sabah-hospital-foils-second-child-abduction-attempt-in-december/?utm_source=rss&utm_medium=rss&utm_campaign=al-sabah-hospital-foils-second-child-abduction-attempt-in-december"
     }
    ]
   },
@@ -16383,7 +16408,7 @@
     3,
     2,
     194,
-    188
+    185
    ],
    "lieux": [
     [
@@ -16721,7 +16746,7 @@
    "tendance": [
     10,
     0,
-    396,
+    397,
     7
    ],
    "lieux": [
@@ -17258,8 +17283,8 @@
    "tendance": [
     10,
     1,
-    186,
-    40
+    185,
+    41
    ],
    "lieux": [
     [
