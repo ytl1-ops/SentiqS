@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T13:27:25.326Z",
+ "genere": "2026-12-29T14:13:00.451Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -873,7 +873,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.7,
+   "score": 26.6,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
@@ -1083,7 +1083,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.7,
+   "score": 52.5,
    "evenements": 170,
    "confirmes": 58,
    "terroristes": 10,
@@ -1125,14 +1125,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.6,
+   "score": 7.9,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.3,
+   "score": 14.9,
    "evenements": 30,
    "confirmes": 7,
    "terroristes": 0,
@@ -1153,7 +1153,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.4,
+   "score": 9.3,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1465,8 +1465,8 @@
    "tendance": [
     3,
     0,
-    204,
-    111
+    205,
+    112
    ],
    "lieux": [
     [
@@ -1941,7 +1941,7 @@
     9,
     6,
     318,
-    200
+    199
    ],
    "lieux": [
     [
@@ -2574,7 +2574,7 @@
    "tendance": [
     10,
     2,
-    141,
+    142,
     38
    ],
    "lieux": [
@@ -3110,7 +3110,7 @@
    "tendance": [
     102,
     5,
-    1075,
+    1078,
     49
    ],
    "lieux": [
@@ -5203,7 +5203,7 @@
     13,
     2,
     325,
-    39
+    40
    ],
    "lieux": [
     [
@@ -5561,8 +5561,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     2,
-     2,
+     3,
+     3,
      0
     ],
     "Épidémies": [
@@ -5582,6 +5582,18 @@
     ]
    },
    "zonesAccidents": [
+    [
+     "Bitam",
+     1,
+     [
+      [
+       "29/12/2026",
+       "Bitam : Noël à la rue pour une famille après l’incendie de sa maison",
+       "L Union",
+       "https://www.union.sonapresse.com/fr/bitam-noel-la-rue-pour-une-famille-apres-lincendie-de-sa-maison"
+      ]
+     ]
+    ],
     [
      "Libreville",
      1,
@@ -5620,6 +5632,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Bitam : Noël à la rue pour une famille après l’incendie de sa maison",
+     "extrait": "Bitam : Noël à la rue pour une famille après l’incendie de sa maison mar, 12/29/2026 - 14:44",
+     "lieu": "Bitam",
+     "recoupe": false,
+     "src": "L Union",
+     "url": "https://www.union.sonapresse.com/fr/bitam-noel-la-rue-pour-une-famille-apres-lincendie-de-sa-maison"
+    },
     {
      "date": "29/12/2026",
      "type": "Accidents de la route",
@@ -5718,23 +5741,12 @@
      "recoupe": false,
      "src": "Gabon Media Time",
      "url": "https://gabonmediatime.com/gabon-le-gouvernement-alerte-sur-des-risques-dinondations-des-le-17-decembre/"
-    },
-    {
-     "date": "10/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Au Gabon, les inondations font un mort et causent de nombreux dégâts",
-     "extrait": "Les pluies diluviennes tombées à Libreville entre le dimanche 6 et le lundi 7 décembre ont entrainé de fortes inondations qui ont fait un mort et provoqué d’importants dégâts matériels.",
-     "lieu": "",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261209-au-gabon-les-inondations-font-un-mort-et-causent-de-nombreux-d%C3%A9g%C3%A2ts"
     }
    ],
    "tendance": [
     2,
     0,
-    265,
+    268,
     16
    ],
    "lieux": [],
@@ -5766,9 +5778,9 @@
   "GH": {
    "stats": {
     "Attaques et combats": [
-     14,
+     13,
      20,
-     4
+     5
     ],
     "Autres violences": [
      7,
@@ -5950,10 +5962,10 @@
     }
    ],
    "tendance": [
-    33,
-    9,
-    453,
-    164
+    32,
+    10,
+    452,
+    165
    ],
    "lieux": [
     [
@@ -9000,8 +9012,8 @@
    "tendance": [
     45,
     39,
-    450,
-    301
+    451,
+    302
    ],
    "lieux": [
     [
@@ -9620,7 +9632,7 @@
      "titre": "Mali : l'armée annonce des frappes près de Boulkessi, de Kayes et de Talhandak",
      "extrait": "Les Forces armées maliennes (FAMa) affirment avoir frappé trois positions de groupes armés terroristes les 27 et 28 décembre 2026.",
      "lieu": "Kayes",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Malijet",
      "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313482-mali-larmee-annonce-des-frappes-pres-de-boulkessi-de-kay.html"
     },
@@ -9862,7 +9874,7 @@
    "tendance": [
     4,
     2,
-    125,
+    126,
     16
    ],
    "lieux": [
@@ -10136,8 +10148,8 @@
    "tendance": [
     16,
     2,
-    371,
-    36
+    370,
+    37
    ],
    "lieux": [
     [
@@ -10397,7 +10409,7 @@
    "tendance": [
     7,
     0,
-    97,
+    98,
     7
    ],
    "lieux": [
@@ -10651,8 +10663,8 @@
    "tendance": [
     34,
     2,
-    224,
-    10
+    225,
+    11
    ],
    "lieux": [
     [
@@ -11050,7 +11062,7 @@
    "tendance": [
     5,
     0,
-    105,
+    110,
     5
    ],
    "lieux": [
@@ -11881,7 +11893,7 @@
    "tendance": [
     255,
     22,
-    2594,
+    2599,
     154
    ],
    "lieux": [
@@ -14258,7 +14270,7 @@
      "titre": "Horreur à Touba : un enfant de 2 ans meurt dans un incendie, sa sœur grièvement blessée",
      "extrait": "Un incendie survenu ce mardi 29 décembre 2026 dans une maison du quartier Alomga a coûté la vie au petit S. Sarr, âgé de 2 ans.",
      "lieu": "Touba",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/Faits-Divers/horreur-a-touba-un-enfant-de-2-ans-meurt-dans-un-incendie-sa-soeur-grievement-blessee_n_999007712.html"
     },
@@ -14365,7 +14377,7 @@
    "tendance": [
     43,
     15,
-    1458,
+    1459,
     642
    ],
    "lieux": [
@@ -16038,7 +16050,7 @@
     19,
     0,
     254,
-    8
+    9
    ],
    "lieux": [
     [
@@ -16449,7 +16461,7 @@
     3,
     2,
     198,
-    183
+    182
    ],
    "lieux": [
     [
@@ -16787,7 +16799,7 @@
    "tendance": [
     10,
     0,
-    405,
+    407,
     7
    ],
    "lieux": [
@@ -17079,7 +17091,7 @@
    "tendance": [
     1,
     0,
-    97,
+    98,
     4
    ],
    "lieux": [],
@@ -17510,8 +17522,8 @@
   "ZA": {
    "stats": {
     "Autres violences": [
-     7,
      8,
+     9,
      1
     ],
     "Attaques et combats": [
@@ -17527,8 +17539,8 @@
    },
    "accidents": {
     "Accidents de la route": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Inondations et intempéries": [
@@ -17586,6 +17598,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "970 personnes tuées dans 773 accidents de la route pendant la saison des fêtes, Creecy avertit les automobilistes",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/sundayindependent/news/2026-12-29-970-people-killed-in-773-road-crashes-during-festive-season-creecy-warns-motorists/"
+    },
     {
      "date": "28/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -17665,9 +17688,9 @@
     }
    ],
    "tendance": [
-    26,
+    27,
     1,
-    326,
+    329,
     13
    ],
    "lieux": [
@@ -17809,6 +17832,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "La confrontation entre les États-Unis et Cuba déclenche la volatilité du rand et les perspectives commerciales de l'Afrique du Sud",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/business/economy/2026-12-29-us-cuba-confrontation-triggers-rand-volatility-and-south-africas-trade-outlook/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Un «nouveau départ» pour Donovan Marx alors que lui et sa famille retournent sur les lieux de l'attaque",
@@ -17905,17 +17939,6 @@
      "recoupe": false,
      "src": "News24",
      "url": "https://www.news24.com/southafrica/news/hearing-spared-heart-full-donovan-marxs-first-christmas-since-brutal-farm-attack-20261225/"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "«Je n'ai pas peur de la mort»: la première vue de 74 ans de l'embuscade mortelle de zama zama",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "News24",
-     "url": "https://www.news24.com/southafrica/news/i-am-not-afraid-of-death-74-year-olds-front-row-view-of-zama-zamas-deadly-ambush-20261224/"
     }
    ]
   },
