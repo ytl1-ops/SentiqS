@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T22:09:48.867Z",
+ "genere": "2026-12-29T22:23:02.609Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1098,7 +1098,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.3,
+   "score": 52.1,
    "evenements": 175,
    "confirmes": 58,
    "terroristes": 10,
@@ -5784,7 +5784,7 @@
    "tendance": [
     2,
     0,
-    270,
+    271,
     17
    ],
    "lieux": [],
@@ -6003,7 +6003,7 @@
     32,
     10,
     453,
-    168
+    167
    ],
    "lieux": [
     [
@@ -7231,8 +7231,8 @@
    "tendance": [
     2,
     1,
-    66,
-    21
+    65,
+    22
    ],
    "lieux": [
     [
@@ -8315,7 +8315,7 @@
    "tendance": [
     13,
     1,
-    374,
+    375,
     34
    ],
    "lieux": [
@@ -14104,8 +14104,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     17,
-     33,
+     18,
+     34,
      14
     ],
     "Effondrements et naufrages": [
@@ -14397,6 +14397,17 @@
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
+     "titre": "Rond-point Petersen : des pétards manipulés par des enfants à l’origine probable de l’incendie d’un immeuble",
+     "extrait": "Selon les témoignages recueillis sur place, le feu serait parti de la manipulation de pétards par des enfants non identifiés.",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Societe/rond-point-petersen-des-petards-manipules-par-des-enfants-a-lorigine-probable-de-lincendie-dun-immeuble_n_999007764.html"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
      "titre": "Linguère : le ministre de l’Intérieur inaugure le centre secondaire d’incendie et de secours de Dahra",
      "extrait": "Linguère : le ministre de l’Intérieur inaugure le centre secondaire d’incendie et de secours de DahraDahra Djoloff, 29 déc (APS) – Le ministre de l’Intérieur et de la Sécurité publique, Mouhamadou…",
      "lieu": "",
@@ -14491,24 +14502,13 @@
      "recoupe": true,
      "src": "Pressafrik",
      "url": "https://www.pressafrik.com/Inondations-Cheikh-Tidiane-Dieye-appelle-a-passer-d-une-gestion-de-crise-a-une-reduction-structurelle-des-risques_a316642.html"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Parcelles-Assainies : Un enfant de 8 ans provoque un incendie dans son domicile familial avec son pétard",
-     "extrait": "Le 21 décembre 2026, à 14 h 38, le commissariat d'arrondissement de Golf-Sud est avisé par les sapeurs-pompiers d'un incendie dans une maison à l'Unité 4 des Parcelles-Assainies.",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/Actualites/parcelles-assainies-un-enfant-de-8-ans-provoque-un-incendie-dans-son-domicile-familial-avec-son-petard_n_999007188.html"
     }
    ],
    "tendance": [
     43,
     15,
-    1471,
-    656
+    1474,
+    655
    ],
    "lieux": [
     [
@@ -16929,7 +16929,7 @@
    "tendance": [
     10,
     0,
-    422,
+    423,
     8
    ],
    "lieux": [
