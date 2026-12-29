@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T00:48:04.726Z",
+ "genere": "2026-12-29T01:53:39.219Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1033,7 +1033,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.9,
+   "score": 8.8,
    "evenements": 17,
    "confirmes": 9,
    "terroristes": 3,
@@ -1082,7 +1082,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 48.9,
+   "score": 49.3,
    "evenements": 165,
    "confirmes": 57,
    "terroristes": 7,
@@ -2805,8 +2805,8 @@
    },
    "accidents": {
     "Épidémies": [
-     63,
-     67,
+     62,
+     66,
      4
     ],
     "Accidents de la route": [
@@ -3030,17 +3030,6 @@
      "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
-     "titre": "Ebola refait surface sur l'île de la RD Congo alors que 30 décès ont été signalés en un mois",
-     "extrait": "Authorities are urging residents to remain alert, report suspected infections and cooperate with health teams so that cases can be identified and treated quickly.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Africanews",
-     "url": "http://www.africanews.com/2026/12/28/ebola-resurfaces-on-dr-congo-island-as-30-deaths-reported-in-a-month/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
      "titre": "RDC : Ebola franchit la barre des 14 000 cas confirmés",
      "extrait": "RDC : Ebola franchit la barre des 14 000 cas confirmés L’article RDC : Ebola franchit la barre des 14 000 cas confirmés est apparu en premier sur Kivu Morning Post.",
      "lieu": "",
@@ -3080,6 +3069,17 @@
      "recoupe": false,
      "src": "RFI Afrique",
      "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20261228-ebola-nous-ne-sommes-pas-encore-suffisamment-organis%C3%A9s-pour-pr%C3%A9venir-les-%C3%A9pid%C3%A9mies-regrette-michel-sidib%C3%A9"
+    },
+    {
+     "date": "27/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "RDC : un bus calciné, des marchandises et bagages des passagers partis en fumée dans un incendie sur la RN1 à Menkao",
+     "extrait": "RDC : un bus calciné, des marchandises et bagages des passagers partis en fumée dans un incendie sur la RN1 à Menkao Image media PMaki dim 27/12/2026 - 19:39 Sécurité D’importantes pertes matérielles…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/27/rdc-un-bus-calcine-des-marchandises-et-bagages-des-passagers-partis-en-fumee-dans-un"
     }
    ],
    "tendance": [
@@ -9836,8 +9836,8 @@
      1
     ],
     "Attaques et combats": [
-     7,
      8,
+     9,
      1
     ],
     "Autres violences": [
@@ -10013,12 +10013,31 @@
     }
    ],
    "tendance": [
-    15,
+    16,
     2,
-    358,
+    359,
     28
    ],
    "lieux": [
+    [
+     "Rodrigues",
+     2,
+     0,
+     [
+      [
+       "28/12/2026",
+       "Arianne Navarre-Marie, Première ministre adjointe - «Notre République perd un homme de combat, un homme de conviction»",
+       "AllAfrica (MU)",
+       "https://fr.allafrica.com/stories/202612280449.html"
+      ],
+      [
+       "28/12/2026",
+       "Décès de Serge Clair : Paul Bérenger salue leur combat commun pour l’autonomie de Rodrigues",
+       "Defi Media — Maurice",
+       "https://defimedia.info/deces-de-serge-clair-paul-berenger-salue-leur-combat-commun-pour-lautonomie-de-rodrigues"
+      ]
+     ]
+    ],
     [
      "Curepipe",
      1,
@@ -10044,22 +10063,20 @@
        "https://defimedia.info/nce-2026-malgre-des-revisions-perturbees-par-les-emeutes-dylan-decroche-une-place-au-rcpl"
       ]
      ]
-    ],
-    [
-     "Rodrigues",
-     1,
-     0,
-     [
-      [
-       "28/12/2026",
-       "Décès de Serge Clair : Paul Bérenger salue leur combat commun pour l’autonomie de Rodrigues",
-       "Defi Media — Maurice",
-       "https://defimedia.info/deces-de-serge-clair-paul-berenger-salue-leur-combat-commun-pour-lautonomie-de-rodrigues"
-      ]
-     ]
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Arianne Navarre-Marie, Première ministre adjointe - «Notre République perd un homme de combat, un homme de conviction»",
+     "extrait": "[L'Express] «C'est avec une grande tristesse que j'ai appris le décès de Serge Clair. Rodrigues perd le père de son autonomie.",
+     "lieu": "Rodrigues",
+     "recoupe": false,
+     "src": "AllAfrica (MU)",
+     "url": "https://fr.allafrica.com/stories/202612280449.html"
+    },
     {
      "date": "28/12/2026",
      "type": "Attaques et combats",
@@ -10158,17 +10175,6 @@
      "recoupe": false,
      "src": "AllAfrica (MU)",
      "url": "https://fr.allafrica.com/stories/202612090617.html"
-    },
-    {
-     "date": "08/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "L’Escalier : un singe attaque un garçonnet de quatre ans",
-     "extrait": "Un garçonnet de quatre ans a été mordu par un singe à L'Escalier le lundi 7 décembre vers 8 heures, alors qu'il jouait près de sa grand-mère qui nettoyait la véranda.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Defi Media — Maurice",
-     "url": "https://defimedia.info/lescalier-un-singe-attaque-un-garconnet-de-quatre-ans"
     }
    ]
   },
@@ -14173,8 +14179,8 @@
    "tendance": [
     41,
     16,
-    1431,
-    641
+    1430,
+    642
    ],
    "lieux": [
     [
@@ -15544,8 +15550,8 @@
    "tendance": [
     4,
     0,
-    54,
-    9
+    53,
+    10
    ],
    "lieux": [
     [
