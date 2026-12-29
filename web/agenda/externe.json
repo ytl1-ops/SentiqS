@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T00:37:40.360Z",
+ "genere": "2026-12-29T12:31:28.759Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,32 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 206
+   "evenements": 205
   }
  },
  "evenements": [
-  {
-   "id": "ferie-MW-2026-12-28",
-   "date": "2026-12-28",
-   "cy": "MW",
-   "titre": "Boxing Day (St. Stephen's Day)",
-   "titreEn": "St. Stephen's Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/MW/2026"
-  },
-  {
-   "id": "ferie-NG-2026-12-28",
-   "date": "2026-12-28",
-   "cy": "NG",
-   "titre": "Boxing Day",
-   "titreEn": "Boxing Day",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/NG/2026"
-  },
   {
    "id": "ferie-GW-2026-12-31",
    "date": "2026-12-31",
@@ -2330,6 +2308,17 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/ZA/2027"
+  },
+  {
+   "id": "ferie-ZM-2027-04-28",
+   "date": "2027-04-28",
+   "cy": "ZM",
+   "titre": "Kenneth Kaunda's Birthday",
+   "titreEn": "Kenneth Kaunda's Birthday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ZM/2027"
   }
  ]
 }
