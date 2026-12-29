@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T08:56:22.181Z",
+ "genere": "2026-12-29T09:27:18.839Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -348,6 +348,15 @@
   "NG": [
    {
     "cy": "NG",
+    "date": "29/12/2026",
+    "title": "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
+    "level": "marron",
+    "weight": 1,
+    "src": "Punch Nigeria · Premium Times",
+    "url": "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+   },
+   {
+    "cy": "NG",
     "date": "28/12/2026",
     "title": "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
     "level": "marron",
@@ -408,15 +417,6 @@
     "weight": 1,
     "src": "Vanguard",
     "url": "https://www.vanguardngr.com/2026/12/video-amaechi-ikwerre-lga-chairman-clash-over-alleged-attack-on-campaign-team/"
-   },
-   {
-    "cy": "NG",
-    "date": "23/12/2026",
-    "title": "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
-    "level": "marron",
-    "weight": 1,
-    "src": "Vanguard · Daily Post",
-    "url": "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
    }
   ],
   "SD": [
@@ -863,7 +863,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.2,
+   "score": 28.5,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -1073,9 +1073,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.5,
+   "score": 50.8,
    "evenements": 170,
-   "confirmes": 57,
+   "confirmes": 58,
    "terroristes": 9,
    "terroristesConfirmes": 6
   },
@@ -1108,8 +1108,8 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 3.5,
-   "evenements": 13,
+   "score": 3.8,
+   "evenements": 14,
    "confirmes": 3,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1455,7 +1455,7 @@
    "tendance": [
     3,
     0,
-    203,
+    204,
     112
    ],
    "lieux": [
@@ -1930,7 +1930,7 @@
    "tendance": [
     10,
     5,
-    312,
+    313,
     198
    ],
    "lieux": [
@@ -3100,7 +3100,7 @@
    "tendance": [
     100,
     5,
-    1063,
+    1064,
     48
    ],
    "lieux": [
@@ -4074,7 +4074,7 @@
    "tendance": [
     23,
     3,
-    178,
+    179,
     19
    ],
    "lieux": [
@@ -4121,7 +4121,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Flash info : Violents combats en cours entre les mercenaires russes du groupe Wagner et les éléments des coalitions FPRC-PRNC- MDRPC près du village Aouk, non loin de Boromata, dans la Vakaga",
        "Corbeau News Centrafrique",
        "https://corbeaunews-centrafrique.org/combats-wagner-fprc-prnc-mdrpc/"
@@ -4169,7 +4169,7 @@
    ],
    "derniers": [
     {
-     "date": "28/12/2026",
+     "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Flash info : Violents combats en cours entre les mercenaires russes du groupe Wagner et les éléments des coalitions FPRC-PRNC- MDRPC près du village Aouk, non loin de Boromata, dans la Vakaga",
@@ -4633,7 +4633,7 @@
     13,
     1,
     242,
-    23
+    24
    ],
    "lieux": [
     [
@@ -4642,16 +4642,16 @@
      2,
      [
       [
+       "29/12/2026",
+       "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
+      ],
+      [
        "27/12/2026",
        "Cameroun : huit soldats auraient été tués dans une attaque à Darak",
        "Malijet",
        "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
-      ],
-      [
-       "27/12/2026",
-       "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
       ],
       [
        "24/12/2026",
@@ -4669,9 +4669,15 @@
     ],
     [
      "Yaoundé",
-     3,
-     0,
+     4,
+     1,
      [
+      [
+       "29/12/2026",
+       "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
+      ],
       [
        "27/12/2026",
        "Bousculade meurtrière au stade militaire de Yaoundé : Issa Tchiroma Bakary réclame des sanctions",
@@ -4708,6 +4714,17 @@
    ],
    "derniers": [
     {
+     "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
+     "extrait": "",
+     "lieu": "Extrême-Nord, Yaoundé",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
+    },
+    {
      "date": "27/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -4728,17 +4745,6 @@
      "recoupe": true,
      "src": "Actu Cameroun",
      "url": "https://actucameroun.com/2026/12/27/bousculade-meurtriere-au-stade-militaire-de-yaounde-issa-tchiroma-bakary-reclame-des-sanctions/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
-     "extrait": "",
-     "lieu": "Extrême-Nord",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
     },
     {
      "date": "24/12/2026",
@@ -4838,7 +4844,7 @@
    "tendance": [
     2,
     0,
-    52,
+    53,
     0
    ],
    "lieux": [],
@@ -4964,9 +4970,9 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
+     4,
      5,
-     5,
-     0
+     1
     ],
     "Accidents de la route": [
      5,
@@ -5169,8 +5175,8 @@
    "tendance": [
     13,
     2,
-    319,
-    35
+    318,
+    37
    ],
    "lieux": [
     [
@@ -5908,7 +5914,7 @@
    "tendance": [
     33,
     10,
-    451,
+    452,
     160
    ],
    "lieux": [
@@ -6749,7 +6755,7 @@
     10,
     7,
     301,
-    178
+    177
    ],
    "lieux": [
     [
@@ -7125,8 +7131,8 @@
    "tendance": [
     2,
     1,
-    66,
-    18
+    65,
+    19
    ],
    "lieux": [
     [
@@ -8176,7 +8182,7 @@
    "tendance": [
     12,
     1,
-    365,
+    366,
     29
    ],
    "lieux": [
@@ -8951,8 +8957,8 @@
    "tendance": [
     44,
     41,
-    442,
-    308
+    443,
+    307
    ],
    "lieux": [
     [
@@ -10081,8 +10087,8 @@
    "tendance": [
     16,
     2,
-    363,
-    30
+    362,
+    31
    ],
    "lieux": [
     [
@@ -11210,7 +11216,7 @@
     13,
     8,
     221,
-    146
+    145
    ],
    "lieux": [
     [
@@ -11826,8 +11832,8 @@
    "tendance": [
     254,
     21,
-    2564,
-    136
+    2567,
+    139
    ],
    "lieux": [
     [
@@ -11874,15 +11880,15 @@
      [
       [
        "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "29/12/2026",
@@ -11948,15 +11954,15 @@
      [
       [
        "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "25/12/2026",
@@ -11985,15 +11991,15 @@
      [
       [
        "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "28/12/2026",
@@ -12170,15 +12176,15 @@
      [
       [
        "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "29/12/2026",
@@ -12355,15 +12361,15 @@
      [
       [
        "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "21/12/2026",
@@ -12503,15 +12509,15 @@
      [
       [
        "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "29/12/2026",
@@ -13137,6 +13143,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -13148,14 +13165,14 @@
     },
     {
      "date": "29/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "type": "Enlèvements",
+     "niveau": "high",
+     "titre": "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
      "extrait": "",
-     "lieu": "Plateau, Abia",
+     "lieu": "Niger State, Minna",
      "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
     },
     {
      "date": "29/12/2026",
@@ -13222,17 +13239,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/detty-december-e-hailing-drivers-raise-the-alarm-over-attacks/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Enlèvements",
-     "niveau": "high",
-     "titre": "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
-     "extrait": "",
-     "lieu": "Niger State, Minna",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
     },
     {
      "date": "29/12/2026",
@@ -13870,8 +13876,8 @@
      3
     ],
     "Enlèvements": [
-     1,
-     4,
+     2,
+     5,
      2
     ],
     "Terrorisme": [
@@ -14302,10 +14308,10 @@
     }
    ],
    "tendance": [
-    41,
+    42,
     16,
-    1440,
-    642
+    1444,
+    643
    ],
    "lieux": [
     [
@@ -14422,6 +14428,25 @@
      ]
     ],
     [
+     "Touba",
+     2,
+     0,
+     [
+      [
+       "29/12/2026",
+       "Touba : une tentative d’enlèvement de deux enfants déjouée…",
+       "Senego",
+       "https://senego.com/touba-une-tentative-denlevement-de-deux-enfants-dejouee_2039933.html"
+      ],
+      [
+       "11/12/2026",
+       "Braquage spectaculaire à Touba : des millions de FCFA emportés par une quinzaine de bandits",
+       "Seneweb",
+       "https://www.seneweb.com/fr/news/Societe/braquage-spectaculaire-a-touba-des-millions-de-fcfa-emportes-par-une-quinzaine-de-bandits_n_999006212.html"
+      ]
+     ]
+    ],
+    [
      "Ziguinchor",
      2,
      0,
@@ -14504,22 +14529,20 @@
        "https://fr.allafrica.com/stories/202610280653.html"
       ]
      ]
-    ],
-    [
-     "Touba",
-     1,
-     0,
-     [
-      [
-       "11/12/2026",
-       "Braquage spectaculaire à Touba : des millions de FCFA emportés par une quinzaine de bandits",
-       "Seneweb",
-       "https://www.seneweb.com/fr/news/Societe/braquage-spectaculaire-a-touba-des-millions-de-fcfa-emportes-par-une-quinzaine-de-bandits_n_999006212.html"
-      ]
-     ]
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Touba : une tentative d’enlèvement de deux enfants déjouée…",
+     "extrait": "Une affaire présumée de tentative d’enlèvement de deux mineurs secoue la ville sainte de Touba.",
+     "lieu": "Touba",
+     "recoupe": false,
+     "src": "Senego",
+     "url": "https://senego.com/touba-une-tentative-denlevement-de-deux-enfants-dejouee_2039933.html"
+    },
     {
      "date": "25/12/2026",
      "type": "Criminalité violente",
@@ -14618,17 +14641,6 @@
      "recoupe": false,
      "src": "Leral",
      "url": "https://www.leral.net/Crise-institutionnelle-Abdou-Fall-preconise-le-dialogue-plutot-qu-une-nouvelle-confrontation-electorale_a413900.html"
-    },
-    {
-     "date": "19/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "Louga : un conflit entre agriculteurs et éleveurs vire au lynchage, deux blessés évacués…",
-     "extrait": "Un conflit entre agriculteurs et éleveurs a dégénéré en violents affrontements à Thiekène, dans la commune de Nguer Malal, département de Louga.",
-     "lieu": "Louga",
-     "recoupe": true,
-     "src": "Senego",
-     "url": "https://senego.com/louga-un-conflit-entre-agriculteurs-et-eleveurs-vire-au-lynchage-deux-blesses-evacues_2036596.html"
     }
    ]
   },
@@ -15126,8 +15138,8 @@
   "SS": {
    "stats": {
     "Autres violences": [
-     8,
      9,
+     10,
      1
     ],
     "Enlèvements": [
@@ -15270,9 +15282,9 @@
     }
    ],
    "tendance": [
-    34,
+    35,
     4,
-    260,
+    262,
     18
    ],
    "lieux": [
@@ -15473,6 +15485,19 @@
      ]
     ],
     [
+     "Malakal",
+     1,
+     0,
+     [
+      [
+       "29/12/2026",
+       "Un policier tué par un collègue à Malakal, un suspect arrêté",
+       "Eye Radio",
+       "https://eyeradio.org/police-officer-shot-dead-by-colleague-in-malakal-suspect-arrested/?utm_source=rss&utm_medium=rss&utm_campaign=police-officer-shot-dead-by-colleague-in-malakal-suspect-arrested"
+      ]
+     ]
+    ],
+    [
      "Maridi",
      1,
      0,
@@ -15539,6 +15564,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Un policier tué par un collègue à Malakal, un suspect arrêté",
+     "extrait": "",
+     "lieu": "Malakal",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/police-officer-shot-dead-by-colleague-in-malakal-suspect-arrested/?utm_source=rss&utm_medium=rss&utm_campaign=police-officer-shot-dead-by-colleague-in-malakal-suspect-arrested"
+    },
     {
      "date": "28/12/2026",
      "type": "Autres violences",
@@ -15637,17 +15673,6 @@
      "recoupe": false,
      "src": "Eye Radio",
      "url": "https://eyeradio.org/al-sabah-hospital-foils-second-child-abduction-attempt-in-december/?utm_source=rss&utm_medium=rss&utm_campaign=al-sabah-hospital-foils-second-child-abduction-attempt-in-december"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Enfant enlevé de retour après une attaque mortelle dans l'Equatoria Est",
-     "extrait": "",
-     "lieu": "Eastern Equatoria",
-     "recoupe": false,
-     "src": "Sudans Post",
-     "url": "https://www.sudanspost.com/abducted-child-returned-after-deadly-attack-in-eastern-equatoria/?utm_source=rss&utm_medium=rss&utm_campaign=abducted-child-returned-after-deadly-attack-in-eastern-equatoria"
     }
    ]
   },
@@ -15952,8 +15977,8 @@
    "tendance": [
     18,
     0,
-    253,
-    7
+    252,
+    8
    ],
    "lieux": [
     [
@@ -16497,8 +16522,8 @@
      0
     ],
     "Accidents de la route": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Épidémies": [
@@ -16517,6 +16542,18 @@
        "Accident de bus à Jendouba : Un mort et 20 supporters du MCA blessés, dont trois dans un état grave",
        "Webdo",
        "https://www.webdo.tn/fr/actualite/national/accident-de-bus-a-jendouba-un-mort-et-20-supporters-du-mca-blesses-dont-trois-dans-un-etat-grave/409950/"
+      ]
+     ]
+    ],
+    [
+     "Kebili",
+     1,
+     [
+      [
+       "29/12/2026",
+       "Kébili : quatre morts et cinq blessés graves dans une collision frontale",
+       "La Presse de Tunisie",
+       "https://www.lapresse.tn/2026/12/29/kebili-quatre-morts-et-cinq-blesses-graves-dans-une-collision-frontale/"
       ]
      ]
     ],
@@ -16570,6 +16607,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Kébili : quatre morts et cinq blessés graves dans une collision frontale",
+     "extrait": "Quatre personnes ont trouvé la mort et cinq autres ont été grièvement blessées dans un accident de la route survenu ce mardi matin sur la route nationale reliant Gabès à Kébili, au niveau de la…",
+     "lieu": "Kebili",
+     "recoupe": false,
+     "src": "La Presse de Tunisie",
+     "url": "https://www.lapresse.tn/2026/12/29/kebili-quatre-morts-et-cinq-blesses-graves-dans-une-collision-frontale/"
+    },
     {
      "date": "24/12/2026",
      "type": "Épidémies",
@@ -16668,24 +16716,13 @@
      "recoupe": true,
      "src": "La Presse de Tunisie",
      "url": "https://www.lapresse.tn/2026/12/15/en-prevision-des-pluies-diluviennes-et-des-risques-dinondations-nabeul-sur-le-qui-vive/"
-    },
-    {
-     "date": "13/12/2026",
-     "type": "Effondrements et naufrages",
-     "niveau": "mod",
-     "titre": "Naufrage au large de Salakta : un marin mort, trois autres sauvés",
-     "extrait": "Un petit bateau de pêche a fait naufrage dans la nuit du samedi 12 décembre au large de Salakta, dans le gouvernorat de Mahdia.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Réalités",
-     "url": "https://realites.com.tn/fr/naufrage-au-large-de-salakta-un-marin-mort-trois-autres-sauves/"
     }
    ],
    "tendance": [
     10,
     0,
     396,
-    6
+    7
    ],
    "lieux": [
     [
@@ -16976,7 +17013,7 @@
    "tendance": [
     1,
     0,
-    96,
+    97,
     4
    ],
    "lieux": [],
@@ -17564,7 +17601,7 @@
    "tendance": [
     25,
     1,
-    319,
+    320,
     13
    ],
    "lieux": [
