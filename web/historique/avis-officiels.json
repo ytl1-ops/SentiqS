@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-28T14:48:47.135Z",
+ "lu": "2026-12-29T00:12:26.535Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -1157,14 +1157,6 @@
    "avis": "aucun",
    "libelle": "aucune restriction",
    "revuIlYaJ": 5
-  },
-  {
-   "code": "ZM",
-   "niveau": "vert",
-   "source": "Canada",
-   "avis": "aat_partie",
-   "libelle": "voyages déconseillés dans une partie du pays",
-   "revuIlYaJ": 26
   }
  ]
 }
