@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T06:14:26.681Z",
+ "genere": "2026-12-29T06:29:40.055Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1124,7 +1124,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.7,
+   "score": 8.6,
    "evenements": 25,
    "confirmes": 6,
    "terroristes": 4,
@@ -4617,7 +4617,7 @@
    "tendance": [
     13,
     1,
-    240,
+    241,
     23
    ],
    "lieux": [
@@ -7295,7 +7295,7 @@
    "tendance": [
     26,
     1,
-    178,
+    179,
     21
    ],
    "lieux": [
@@ -11470,8 +11470,8 @@
     ],
     "Attaques et combats": [
      98,
-     105,
-     7
+     106,
+     8
     ],
     "Terrorisme": [
      35,
@@ -11782,9 +11782,9 @@
    ],
    "tendance": [
     252,
-    20,
-    2553,
-    128
+    21,
+    2552,
+    132
    ],
    "lieux": [
     [
@@ -13082,6 +13082,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "mod",
+     "titre": "Attaquer Atiku ne peut pas couvrir les échecs de Tinubu, le camp d’Atiku répond Oshiomhole",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Leadership",
+     "url": "https://leadership.ng/attacking-atiku-cant-cover-tinubus-failures-atikus-camp-replies-oshiomhole/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13178,17 +13189,6 @@
      "recoupe": false,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/state-police-will-end-insecurity-banditry-kidnapping-akpabio/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Boko Haram : la CSI-Afrique exige une action décisive contre le terrorisme",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/boko-haram-ituc-africa-demands-decisive-action-against-terrorism/"
     }
    ]
   },
@@ -14249,7 +14249,7 @@
    "tendance": [
     41,
     16,
-    1431,
+    1432,
     642
    ],
    "lieux": [
@@ -16629,7 +16629,7 @@
    "tendance": [
     10,
     0,
-    391,
+    392,
     6
    ],
    "lieux": [
@@ -17497,7 +17497,7 @@
    "tendance": [
     25,
     1,
-    316,
+    318,
     13
    ],
    "lieux": [
@@ -18197,7 +18197,7 @@
    "tendance": [
     9,
     0,
-    94,
+    95,
     6
    ],
    "lieux": [
