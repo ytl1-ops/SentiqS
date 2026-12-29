@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T15:58:58.147Z",
+ "genere": "2026-12-29T16:14:07.107Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1153,7 +1153,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.3,
+   "score": 9.2,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1466,7 +1466,7 @@
     3,
     0,
     205,
-    112
+    111
    ],
    "lieux": [
     [
@@ -1759,7 +1759,7 @@
    "tendance": [
     1,
     1,
-    133,
+    134,
     9
    ],
    "lieux": [
@@ -4860,7 +4860,7 @@
    "tendance": [
     3,
     0,
-    56,
+    57,
     0
    ],
    "lieux": [],
@@ -6387,8 +6387,8 @@
      0
     ],
     "Autres violences": [
-     2,
-     4,
+     3,
+     5,
      2
     ],
     "Attaques et combats": [
@@ -6808,9 +6808,9 @@
     }
    ],
    "tendance": [
-    10,
+    11,
     7,
-    304,
+    305,
     178
    ],
    "lieux": [
@@ -6868,6 +6868,25 @@
        "Insécurité à Labé : le journaliste Boubacar Garki Diallo victime de cambriolage, ses équipements de travail emporté par les malfaiteurs",
        "Guineematin.com",
        "https://guineematin.com/2026/10/26/insecurite-a-labe-le-journaliste-boubacar-garki-diallo-victime-de-cambriolage-ses-equipements-de-travail-emporte-par-les-malfaiteurs/?utm_source=rss&utm_medium=rss&utm_campaign=insecurite-a-labe-le-journaliste-boubacar-garki-diallo-victime-de-cambriolage-ses-equipements-de-travail-emporte-par-les-malfaiteurs"
+      ]
+     ]
+    ],
+    [
+     "N'Zérékoré",
+     2,
+     0,
+     [
+      [
+       "29/12/2026",
+       "Drame à Samoé (N’Zérékoré) : après le meurtre de Marc Niéba, son agresseur succombe à un lynchage",
+       "Guineematin.com",
+       "https://guineematin.com/2026/12/29/drame-a-samoe-nzerekore-apres-le-meurtre-de-marc-nieba-son-agresseur-succombe-a-un-lynchage/?utm_source=rss&utm_medium=rss&utm_campaign=drame-a-samoe-nzerekore-apres-le-meurtre-de-marc-nieba-son-agresseur-succombe-a-un-lynchage"
+      ],
+      [
+       "26/11/2026",
+       "Attaque armée contre un cambiste à N’Zérékoré : plus de 15 millions GNF emportés par les malfaiteurs",
+       "Guineematin.com",
+       "https://guineematin.com/2026/11/26/attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs/?utm_source=rss&utm_medium=rss&utm_campaign=attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs"
       ]
      ]
     ],
@@ -6967,22 +6986,20 @@
        "https://guineematin.com/2026/11/30/kouroussa-des-eleves-du-lycee-amical-cabral-manifestent-contre-la-mutation-de-leur-censeur/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-des-eleves-du-lycee-amical-cabral-manifestent-contre-la-mutation-de-leur-censeur"
       ]
      ]
-    ],
-    [
-     "N'Zérékoré",
-     1,
-     0,
-     [
-      [
-       "26/11/2026",
-       "Attaque armée contre un cambiste à N’Zérékoré : plus de 15 millions GNF emportés par les malfaiteurs",
-       "Guineematin.com",
-       "https://guineematin.com/2026/11/26/attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs/?utm_source=rss&utm_medium=rss&utm_campaign=attaque-armee-contre-un-cambiste-a-nzerekore-plus-de-15-millions-gnf-emportes-par-les-malfaiteurs"
-      ]
-     ]
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Drame à Samoé (N’Zérékoré) : après le meurtre de Marc Niéba, son agresseur succombe à un lynchage",
+     "extrait": "On ne connaîtra peut-être jamais les raisons qui ont conduit au meurtre de Marc Niéba, un père de famille de 35 ans mortellement poignardé dans la sous-préfecture de Samoé (N’Zérékoré).",
+     "lieu": "N'Zérékoré",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/12/29/drame-a-samoe-nzerekore-apres-le-meurtre-de-marc-nieba-son-agresseur-succombe-a-un-lynchage/?utm_source=rss&utm_medium=rss&utm_campaign=drame-a-samoe-nzerekore-apres-le-meurtre-de-marc-nieba-son-agresseur-succombe-a-un-lynchage"
+    },
     {
      "date": "28/12/2026",
      "type": "Manifestations et émeutes",
@@ -7081,17 +7098,6 @@
      "recoupe": false,
      "src": "Guineematin.com",
      "url": "https://guineematin.com/2026/12/04/je-ne-suis-pas-fou-pour-parler-dun-coup-detat-dans-un-restaurant-se-defend-un-accuse-datteinte-a-la-surete-de-letat/?utm_source=rss&utm_medium=rss&utm_campaign=je-ne-suis-pas-fou-pour-parler-dun-coup-detat-dans-un-restaurant-se-defend-un-accuse-datteinte-a-la-surete-de-letat"
-    },
-    {
-     "date": "02/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Kouroussa : des élèves du lycée Amical Cabral manifestent contre la mutation de leur censeur",
-     "extrait": "Une manifestation d’élèves a perturbé les activités scolaires dans la matinée de ce lundi 30 novembre 2026 au lycée Amical Cabral de Kouroussa.",
-     "lieu": "Kouroussa, Kankan",
-     "recoupe": false,
-     "src": "Guineematin.com",
-     "url": "https://guineematin.com/2026/11/30/kouroussa-des-eleves-du-lycee-amical-cabral-manifestent-contre-la-mutation-de-leur-censeur/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-des-eleves-du-lycee-amical-cabral-manifestent-contre-la-mutation-de-leur-censeur"
     }
    ]
   },
@@ -9059,7 +9065,7 @@
     46,
     39,
     454,
-    302
+    301
    ],
    "lieux": [
     [
@@ -10200,8 +10206,8 @@
    "tendance": [
     16,
     2,
-    371,
-    39
+    370,
+    40
    ],
    "lieux": [
     [
@@ -11945,8 +11951,8 @@
    "tendance": [
     255,
     22,
-    2613,
-    158
+    2614,
+    159
    ],
    "lieux": [
     [
@@ -13576,8 +13582,8 @@
    "tendance": [
     37,
     2,
-    252,
-    20
+    251,
+    21
    ],
    "lieux": [
     [
@@ -14435,7 +14441,7 @@
    "tendance": [
     43,
     15,
-    1466,
+    1469,
     642
    ],
    "lieux": [
@@ -17394,8 +17400,8 @@
    "tendance": [
     8,
     3,
-    186,
-    43
+    185,
+    44
    ],
    "lieux": [
     [
@@ -18125,7 +18131,7 @@
    "tendance": [
     9,
     1,
-    85,
+    86,
     9
    ],
    "lieux": [
