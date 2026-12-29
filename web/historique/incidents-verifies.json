@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T02:02:03.553Z",
+ "genere": "2026-12-29T03:04:02.481Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1026,7 +1026,7 @@
    "terroristesConfirmes": 0
   },
   "MG": {
-   "score": 3.3,
+   "score": 3.2,
    "evenements": 12,
    "confirmes": 1,
    "terroristes": 0,
@@ -3909,8 +3909,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Effondrements et naufrages": [
@@ -3931,6 +3931,18 @@
    },
    "zonesAccidents": [
     [
+     "Bambari",
+     1,
+     [
+      [
+       "29/12/2026",
+       "Bambari : MSF annonce la destruction d’une grande partie de son stock de médicaments dans un incendie à Bambari",
+       "Corbeau News Centrafrique",
+       "https://corbeaunews-centrafrique.org/msf-bambari-incendie-stock-medicaments/"
+      ]
+     ]
+    ],
+    [
      "Ndele",
      1,
      [
@@ -3944,6 +3956,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Bambari : MSF annonce la destruction d’une grande partie de son stock de médicaments dans un incendie à Bambari",
+     "extrait": "Écouter l’articleTélécharger Un incendie survenu le dimanche 27 décembre 2026 dans l’entrepôt de médicaments de Médecins Sans Frontières (MSF) à Bambari, dans la préfecture de la Ouaka, a détruit une…",
+     "lieu": "Bambari",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/msf-bambari-incendie-stock-medicaments/"
+    },
     {
      "date": "28/12/2026",
      "type": "Épidémies",
@@ -4036,7 +4059,7 @@
    "tendance": [
     24,
     2,
-    180,
+    181,
     16
    ],
    "lieux": [
@@ -5382,7 +5405,7 @@
    "tendance": [
     4,
     0,
-    100,
+    101,
     5
    ],
    "lieux": [
@@ -8434,7 +8457,7 @@
    "tendance": [
     12,
     0,
-    198,
+    200,
     19
    ],
    "lieux": [
@@ -10015,7 +10038,7 @@
    "tendance": [
     16,
     2,
-    359,
+    360,
     28
    ],
    "lieux": [
@@ -10276,8 +10299,8 @@
    "tendance": [
     7,
     0,
-    101,
-    3
+    100,
+    4
    ],
    "lieux": [
     [
@@ -11003,8 +11026,8 @@
      1
     ],
     "Terrorisme": [
-     5,
-     8,
+     6,
+     9,
      3
     ],
     "Autres violences": [
@@ -11113,9 +11136,9 @@
     }
    ],
    "tendance": [
-    12,
+    13,
     8,
-    221,
+    222,
     145
    ],
    "lieux": [
@@ -11183,6 +11206,25 @@
      ]
     ],
     [
+     "Maradi",
+     2,
+     1,
+     [
+      [
+       "29/12/2026",
+       "Niger : les saisies d’armes se multiplient sur fond de menace jihadiste",
+       "Bamada",
+       "https://bamada.net/niger-les-saisies-darmes-se-multiplient-sur-fond-de-menace-jihadiste"
+      ],
+      [
+       "23/10/2026",
+       "En bref: Attaque, Agriculture, Sport …les informations de la semaine",
+       "Studio Kalangou",
+       "https://www.studiokalangou.org/142868-en-bref-attaque-agriculture-sport-les-informations-de-la-semaine"
+      ]
+     ]
+    ],
+    [
      "Niamey",
      2,
      0,
@@ -11217,19 +11259,6 @@
        "Niger: plus de 30 civils tués dans une attaque près de Téra, dans la région de Tillabéri",
        "RFI Afrique",
        "https://www.rfi.fr/fr/afrique/20261113-niger-plus-de-30-civils-tu%C3%A9s-dans-une-attaque-pr%C3%A8s-de-t%C3%A9ra-dans-la-r%C3%A9gion-de-tillab%C3%A9ri"
-      ]
-     ]
-    ],
-    [
-     "Maradi",
-     1,
-     0,
-     [
-      [
-       "23/10/2026",
-       "En bref: Attaque, Agriculture, Sport …les informations de la semaine",
-       "Studio Kalangou",
-       "https://www.studiokalangou.org/142868-en-bref-attaque-agriculture-sport-les-informations-de-la-semaine"
       ]
      ]
     ],
@@ -11287,6 +11316,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Niger : les saisies d’armes se multiplient sur fond de menace jihadiste",
+     "extrait": "La découverte de 17 armes de guerre et de plus de 7 200 munitions dans la région de Maradi vient s’ajouter à une série de saisies réalisées ces dernières semaines dans le centre et l’ouest du Niger.",
+     "lieu": "Maradi",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/niger-les-saisies-darmes-se-multiplient-sur-fond-de-menace-jihadiste"
+    },
     {
      "date": "28/12/2026",
      "type": "Attaques et combats",
@@ -11385,17 +11425,6 @@
      "recoupe": false,
      "src": "Le Sahel",
      "url": "https://www.lesahel.org/travaux-de-la-deuxieme-session-ordinaire-du-ccr-echanges-sur-le-projet-dordonnance-relatifs-aux-manifestations-publiques/"
-    },
-    {
-     "date": "01/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Le Niger veut renforcer le cadre juridique encadrant les manifestations et réunions",
-     "extrait": "Niamey, 01 Déc (ANP)- L’Inspecteur Général de Police, M.",
-     "lieu": "Niamey",
-     "recoupe": false,
-     "src": "ANP — Agence Nigérienne Presse",
-     "url": "https://anp.ne/le-niger-veut-renforcer-le-cadre-juridique-encadrant-les-manifestations-et-reunions/"
     }
    ]
   },
@@ -11726,8 +11755,8 @@
    "tendance": [
     251,
     20,
-    2549,
-    125
+    2550,
+    126
    ],
    "lieux": [
     [
@@ -15840,7 +15869,7 @@
    "tendance": [
     18,
     0,
-    249,
+    250,
     7
    ],
    "lieux": [
