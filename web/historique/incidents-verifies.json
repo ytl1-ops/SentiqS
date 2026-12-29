@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T03:10:13.592Z",
+ "genere": "2026-12-29T03:56:43.628Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -709,6 +709,12 @@
   ],
   "DZ": [
    {
+    "date": "28/12/2026",
+    "title": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
+    "src": "RFI Afrique",
+    "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad"
+   },
+   {
     "date": "25/12/2026",
     "title": "Tizi-Ouzou : l’enfant attaqué par un loup doré est « indemne »",
     "src": "tsa-algerie.com",
@@ -719,12 +725,6 @@
     "title": "Attaques contre les Franco-Algériens: une double banalisation qui inquiète",
     "src": "tsa-algerie.com",
     "url": "https://www.tsa-algerie.com/attaques-contre-les-franco-algeriens-une-double-banalisation-qui-inquiete/"
-   },
-   {
-    "date": "22/12/2026",
-    "title": "L'Algérie dit que six Chinois libérés après l'enlèvement du Mali",
-    "src": "Africanews",
-    "url": "http://www.africanews.com/2026/12/22/algeria-says-six-chinese-nationals-freed-after-mali-kidnapping/"
    }
   ],
   "GH": [
@@ -914,8 +914,8 @@
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 2.3,
-   "evenements": 10,
+   "score": 2.6,
+   "evenements": 11,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -2914,7 +2914,7 @@
      1,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
        "Actualité.cd",
        "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
@@ -2972,6 +2972,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "29/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
+     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
+     "lieu": "Kinshasa",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
+    },
+    {
      "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
@@ -3003,17 +3014,6 @@
      "recoupe": true,
      "src": "Radio Okapi (RD Congo)",
      "url": "https://www.radiookapi.net/2026/12/28/actualite/sante/bayengo-mufunza-denonce-les-difficultes-de-prise-en-charge-des-equipes-de"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
-     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
     },
     {
      "date": "28/12/2026",
@@ -3085,7 +3085,7 @@
    "tendance": [
     100,
     5,
-    1058,
+    1060,
     44
    ],
    "lieux": [
@@ -4927,8 +4927,8 @@
   "DZ": {
    "stats": {
     "Attaques et combats": [
-     6,
      7,
+     8,
      1
     ],
     "Terrorisme": [
@@ -5135,9 +5135,9 @@
     }
    ],
    "tendance": [
-    11,
+    12,
     2,
-    314,
+    316,
     35
    ],
    "lieux": [
@@ -5181,6 +5181,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "28/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
+     "extrait": "Quelques jours après des affrontements entre l'armée tchadienne et des jihadistes du groupe Boko Haram dans la province du lac Tchad qui ont fait 56 morts dans les rangs de l'armée, et la réaction…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad"
+    },
     {
      "date": "28/12/2026",
      "type": "Enlèvements",
@@ -5279,17 +5290,6 @@
      "recoupe": false,
      "src": "Tunisie Numérique",
      "url": "https://www.tunisienumerique.com/mali-six-otages-chinois-remis-algerie/"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "UE : Elle s’attaque au gaz algérien après la frappe contre le Maroc, pas un mot sur le « poison » de Trump",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Tunisie Numérique",
-     "url": "https://www.tunisienumerique.com/ue-elle-sattaque-au-gaz-algerien-apres-la-frappe-contre-le-maroc-pas-un-mot-sur-le-poison-de-trump/"
     }
    ]
   },
@@ -11755,7 +11755,7 @@
    "tendance": [
     251,
     20,
-    2550,
+    2552,
     126
    ],
    "lieux": [
@@ -13374,7 +13374,7 @@
    "tendance": [
     35,
     2,
-    243,
+    244,
     17
    ],
    "lieux": [
@@ -14607,8 +14607,8 @@
    "tendance": [
     41,
     2,
-    258,
-    14
+    257,
+    15
    ],
    "lieux": [
     [
@@ -17126,8 +17126,8 @@
    "tendance": [
     10,
     1,
-    186,
-    39
+    185,
+    40
    ],
    "lieux": [
     [
