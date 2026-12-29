@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T14:43:23.959Z",
+ "genere": "2026-12-29T14:58:12.173Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1083,7 +1083,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.6,
+   "score": 52.3,
    "evenements": 170,
    "confirmes": 58,
    "terroristes": 10,
@@ -1940,7 +1940,7 @@
    "tendance": [
     9,
     6,
-    318,
+    319,
     199
    ],
    "lieux": [
@@ -5202,7 +5202,7 @@
    "tendance": [
     13,
     2,
-    325,
+    326,
     40
    ],
    "lieux": [
@@ -5964,7 +5964,7 @@
    "tendance": [
     32,
     10,
-    452,
+    453,
     165
    ],
    "lieux": [
@@ -6414,8 +6414,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     10,
-     15,
+     11,
+     16,
      3
     ],
     "Effondrements et naufrages": [
@@ -6468,8 +6468,14 @@
     ],
     [
      "Kankan",
-     4,
+     5,
      [
+      [
+       "29/12/2026",
+       "Kankan : deux enfants de 2 et 3 ans périssent dans un incendie à Hermakono 1",
+       "Mediaguinee",
+       "https://mediaguinee.com/2026/12/kankan-deux-enfants-de-2-et-3-ans-perissent-dans-un-incendie-a-hermakono-1/"
+      ],
       [
        "06/12/2026",
        "Labé : un mort dans un accident de la circulation à Tata 2",
@@ -6691,6 +6697,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Kankan : deux enfants de 2 et 3 ans périssent dans un incendie à Hermakono 1",
+     "extrait": "Un drame s’est produit dans la soirée du lundi 28 décembre 2026, au quartier Hermakono 1, dans la commune urbaine de Kankan.",
+     "lieu": "Kankan",
+     "recoupe": true,
+     "src": "Mediaguinee",
+     "url": "https://mediaguinee.com/2026/12/kankan-deux-enfants-de-2-et-3-ans-perissent-dans-un-incendie-a-hermakono-1/"
+    },
+    {
      "date": "28/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
@@ -6788,24 +6805,13 @@
      "recoupe": false,
      "src": "Guineematin.com",
      "url": "https://guineematin.com/2026/12/17/mandiana-22-cases-reduites-en-cendres-dans-une-serie-dincendies-a-kotebatou/?utm_source=rss&utm_medium=rss&utm_campaign=mandiana-22-cases-reduites-en-cendres-dans-une-serie-dincendies-a-kotebatou"
-    },
-    {
-     "date": "16/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Conakry : un incendie ravage plusieurs boutiques au quartier Tannerie Marché",
-     "extrait": "Un incendie s’est déclaré hier, mardi 15 décembre 2026, aux environs de 19 heures, au quartier Tannerie Marché, dans la commune de Matoto, à Conakry.",
-     "lieu": "Conakry",
-     "recoupe": false,
-     "src": "Guineematin.com",
-     "url": "https://guineematin.com/2026/12/16/conakry-un-incendie-ravage-plusieurs-boutiques-au-quartier-tannerie-marche/?utm_source=rss&utm_medium=rss&utm_campaign=conakry-un-incendie-ravage-plusieurs-boutiques-au-quartier-tannerie-marche"
     }
    ],
    "tendance": [
     10,
     7,
     303,
-    178
+    179
    ],
    "lieux": [
     [
@@ -9012,7 +9018,7 @@
    "tendance": [
     45,
     39,
-    450,
+    451,
     303
    ],
    "lieux": [
@@ -10663,7 +10669,7 @@
    "tendance": [
     34,
     2,
-    226,
+    227,
     11
    ],
    "lieux": [
@@ -11893,8 +11899,8 @@
    "tendance": [
     255,
     22,
-    2603,
-    154
+    2608,
+    155
    ],
    "lieux": [
     [
@@ -14378,7 +14384,7 @@
     43,
     15,
     1461,
-    642
+    643
    ],
    "lieux": [
     [
@@ -14769,7 +14775,7 @@
    "tendance": [
     40,
     4,
-    265,
+    266,
     17
    ],
    "lieux": [
@@ -16049,7 +16055,7 @@
    "tendance": [
     19,
     0,
-    255,
+    256,
     9
    ],
    "lieux": [
