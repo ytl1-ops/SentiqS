@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T08:42:58.987Z",
+ "genere": "2026-12-29T08:56:22.181Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -842,7 +842,7 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.4,
+   "score": 3.3,
    "evenements": 7,
    "confirmes": 1,
    "terroristes": 0,
@@ -863,7 +863,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28,
+   "score": 28.2,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -1073,7 +1073,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.9,
+   "score": 50.5,
    "evenements": 170,
    "confirmes": 57,
    "terroristes": 9,
@@ -3100,7 +3100,7 @@
    "tendance": [
     100,
     5,
-    1062,
+    1063,
     48
    ],
    "lieux": [
@@ -4964,8 +4964,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Accidents de la route": [
@@ -4975,6 +4975,24 @@
     ]
    },
    "zonesAccidents": [
+    [
+     "Tizi-Ouzou",
+     2,
+     [
+      [
+       "29/12/2026",
+       "Tizi-Ouzou : suivi des indemnisations après les incendies",
+       "Just-InfoDZ",
+       "https://just-infodz.com/tizi-ouzou-indemnisations-agriculteurs-incendies/"
+      ],
+      [
+       "29/11/2026",
+       "Tizi-Ouzou : un violent incendie ravage le centre commercial « La Foire » à Draâ El Mizan",
+       "Just-InfoDZ",
+       "https://just-infodz.com/centre-commercial-la-foire-incendie-tizi-ouzou/"
+      ]
+     ]
+    ],
     [
      "Alger",
      1,
@@ -5034,21 +5052,20 @@
        "https://just-infodz.com/accident-route-sidi-bel-abbes-4-morts-3-blesses/"
       ]
      ]
-    ],
-    [
-     "Tizi-Ouzou",
-     1,
-     [
-      [
-       "29/11/2026",
-       "Tizi-Ouzou : un violent incendie ravage le centre commercial « La Foire » à Draâ El Mizan",
-       "Just-InfoDZ",
-       "https://just-infodz.com/centre-commercial-la-foire-incendie-tizi-ouzou/"
-      ]
-     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Tizi-Ouzou : suivi des indemnisations après les incendies",
+     "extrait": "Plusieurs mois après les incendies de forêt qui ont ravagé différentes localités de la wilaya de Tizi-Ouzou, les opérations d’indemnisation, reconstruction et de relance des activités agricoles se…",
+     "lieu": "Tizi-Ouzou",
+     "recoupe": false,
+     "src": "Just-InfoDZ",
+     "url": "https://just-infodz.com/tizi-ouzou-indemnisations-agriculteurs-incendies/"
+    },
     {
      "date": "28/12/2026",
      "type": "Accidents de la route",
@@ -5152,7 +5169,7 @@
    "tendance": [
     13,
     2,
-    318,
+    319,
     35
    ],
    "lieux": [
@@ -5420,7 +5437,7 @@
    "tendance": [
     4,
     0,
-    103,
+    104,
     5
    ],
    "lieux": [
@@ -7874,7 +7891,7 @@
    "tendance": [
     5,
     3,
-    111,
+    112,
     13
    ],
    "lieux": [
@@ -10064,7 +10081,7 @@
    "tendance": [
     16,
     2,
-    361,
+    363,
     30
    ],
    "lieux": [
@@ -10579,7 +10596,7 @@
    "tendance": [
     34,
     2,
-    218,
+    219,
     10
    ],
    "lieux": [
@@ -11809,7 +11826,7 @@
    "tendance": [
     254,
     21,
-    2560,
+    2564,
     136
    ],
    "lieux": [
@@ -11857,6 +11874,12 @@
      [
       [
        "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -11866,12 +11889,6 @@
        "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
        "Daily Post",
        "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
-      ],
-      [
-       "28/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "28/12/2026",
@@ -11894,15 +11911,15 @@
      [
       [
        "29/12/2026",
-       "Le CP d'Osun ordonne une amélioration de la sécurité après les enlèvements",
-       "Punch Nigeria",
-       "https://punchng.com/osun-cp-orders-improved-security-after-kidnapping-incidents-2/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "29/12/2026",
+       "Le CP d'Osun ordonne une amélioration de la sécurité après les enlèvements",
+       "Punch Nigeria",
+       "https://punchng.com/osun-cp-orders-improved-security-after-kidnapping-incidents-2/?utm_source=rss.punchng.com&utm_medium=web"
       ],
       [
        "26/12/2026",
@@ -11931,15 +11948,15 @@
      [
       [
        "29/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "25/12/2026",
@@ -11968,15 +11985,15 @@
      [
       [
        "29/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "28/12/2026",
@@ -11999,12 +12016,49 @@
      ]
     ],
     [
+     "Kogi",
+     11,
+     2,
+     [
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
+       "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
+       "Business News Nigeria",
+       "https://businessday.ng/news-2/article/police-joint-security-forces-rescue-four-abducted-women-in-kogi/"
+      ],
+      [
+       "27/12/2026",
+       "HURIWA salue le sauvetage de quatre filles enlevées à Kogi",
+       "Realnews Magazine",
+       "https://realnewsmagazine.net/huriwa-commends-rescue-of-four-abducted-girls-in-kogi/"
+      ],
+      [
+       "25/12/2026",
+       "Des troupes tuent quatre terroristes à Kaduna, Zampara",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
+      ],
+      [
+       "22/12/2026",
+       "Des bandits présumés tuent 4, enlèvent 4 autres à Kogi",
+       "Daily Trust",
+       "https://dailytrust.com/suspected-bandits-kill-4-abduct-4-others-in-kogi/"
+      ]
+     ]
+    ],
+    [
      "Enugu",
      10,
      1,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12036,49 +12090,12 @@
      ]
     ],
     [
-     "Kogi",
-     10,
-     1,
-     [
-      [
-       "28/12/2026",
-       "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
-       "Business News Nigeria",
-       "https://businessday.ng/news-2/article/police-joint-security-forces-rescue-four-abducted-women-in-kogi/"
-      ],
-      [
-       "27/12/2026",
-       "HURIWA salue le sauvetage de quatre filles enlevées à Kogi",
-       "Realnews Magazine",
-       "https://realnewsmagazine.net/huriwa-commends-rescue-of-four-abducted-girls-in-kogi/"
-      ],
-      [
-       "25/12/2026",
-       "Des troupes tuent quatre terroristes à Kaduna, Zampara",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
-      ],
-      [
-       "22/12/2026",
-       "Des bandits présumés tuent 4, enlèvent 4 autres à Kogi",
-       "Daily Trust",
-       "https://dailytrust.com/suspected-bandits-kill-4-abduct-4-others-in-kogi/"
-      ],
-      [
-       "22/12/2026",
-       "Des bandits tuent une belle-mère qui allaite dans la communauté de Kaduna",
-       "Daily Trust",
-       "https://dailytrust.com/bandits-kill-cleric-in-law-abduct-nursing-mother-in-kaduna-community/"
-      ]
-     ]
-    ],
-    [
      "Kano",
      9,
      1,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12153,6 +12170,12 @@
      [
       [
        "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12162,12 +12185,6 @@
        "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
        "Punch Nigeria",
        "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "28/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "23/12/2026",
@@ -12338,15 +12355,15 @@
      [
       [
        "29/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "21/12/2026",
@@ -12449,15 +12466,15 @@
      [
       [
        "29/12/2026",
-       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
-       "The Sun Nigeria",
-       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
-      ],
-      [
-       "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "29/12/2026",
+       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+       "The Sun Nigeria",
+       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
       ],
       [
        "21/12/2026",
@@ -12486,6 +12503,12 @@
      [
       [
        "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12495,12 +12518,6 @@
        "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
        "The Sun Nigeria",
        "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
-      ],
-      [
-       "28/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "27/12/2026",
@@ -12522,7 +12539,7 @@
      1,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12858,7 +12875,7 @@
      1,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13120,6 +13137,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+     "extrait": "",
+     "lieu": "Katsina, Borno",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13216,17 +13244,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/knife-wielding-uk-teen-attacks-nigerian-during-racist-abuse/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-     "extrait": "",
-     "lieu": "Katsina, Borno",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
     }
    ]
   },
@@ -13440,7 +13457,7 @@
    "tendance": [
     36,
     2,
-    249,
+    250,
     18
    ],
    "lieux": [
@@ -14288,7 +14305,7 @@
     41,
     16,
     1440,
-    643
+    642
    ],
    "lieux": [
     [
@@ -15255,7 +15272,7 @@
    "tendance": [
     34,
     4,
-    259,
+    260,
     18
    ],
    "lieux": [
@@ -15658,7 +15675,7 @@
    "tendance": [
     4,
     0,
-    52,
+    53,
     11
    ],
    "lieux": [
@@ -15935,7 +15952,7 @@
    "tendance": [
     18,
     0,
-    252,
+    253,
     7
    ],
    "lieux": [
@@ -16667,7 +16684,7 @@
    "tendance": [
     10,
     0,
-    393,
+    396,
     6
    ],
    "lieux": [
