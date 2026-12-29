@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T12:57:34.646Z",
+ "genere": "2026-12-29T13:13:50.026Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1084,9 +1084,9 @@
   },
   "NG": {
    "score": 52.8,
-   "evenements": 169,
+   "evenements": 170,
    "confirmes": 58,
-   "terroristes": 9,
+   "terroristes": 10,
    "terroristesConfirmes": 6
   },
   "RW": {
@@ -1153,7 +1153,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.5,
+   "score": 9.4,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -2575,7 +2575,7 @@
     10,
     2,
     142,
-    36
+    37
    ],
    "lieux": [
     [
@@ -5952,7 +5952,7 @@
    "tendance": [
     33,
     9,
-    452,
+    453,
     164
    ],
    "lieux": [
@@ -7683,7 +7683,7 @@
     4,
     3,
     65,
-    31
+    30
    ],
    "lieux": [
     [
@@ -9000,7 +9000,7 @@
    "tendance": [
     45,
     39,
-    448,
+    449,
     301
    ],
    "lieux": [
@@ -10136,7 +10136,7 @@
    "tendance": [
     16,
     2,
-    368,
+    371,
     36
    ],
    "lieux": [
@@ -10651,7 +10651,7 @@
    "tendance": [
     34,
     2,
-    223,
+    224,
     10
    ],
    "lieux": [
@@ -11264,7 +11264,7 @@
    "tendance": [
     12,
     9,
-    220,
+    221,
     147
    ],
    "lieux": [
@@ -11572,8 +11572,8 @@
      9
     ],
     "Terrorisme": [
-     36,
-     40,
+     37,
+     41,
      4
     ],
     "Manifestations et émeutes": [
@@ -11879,10 +11879,10 @@
     }
    ],
    "tendance": [
-    254,
+    255,
     22,
-    2583,
-    152
+    2590,
+    153
    ],
    "lieux": [
     [
@@ -13192,6 +13192,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Attaque de Boko Haram : le Nigeria présente ses condoléances au Tchad après la mort de 56 militaires",
+     "extrait": "Le président nigérian Bola Ahmed Tinubu a adressé ses condoléances au Tchad après la mort de 56 militaires dans des affrontements contre le groupe Boko Haram.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/attaque-de-boko-haram-le-nigeria-presente-ses-condoleances-au-tchad-apres-la-mort-de-56-militaires/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13288,17 +13299,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/osun-cp-orders-improved-security-after-kidnapping-incidents-2/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "mod",
-     "titre": "Detty December: Les conducteurs d'e-hailing tirent la sonnette d'alarme sur les attaques",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/detty-december-e-hailing-drivers-raise-the-alarm-over-attacks/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -13512,7 +13512,7 @@
    "tendance": [
     36,
     2,
-    250,
+    251,
     20
    ],
    "lieux": [
@@ -13962,8 +13962,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     15,
-     31,
+     16,
+     32,
      14
     ],
     "Effondrements et naufrages": [
@@ -14160,6 +14160,24 @@
      ]
     ],
     [
+     "Touba",
+     2,
+     [
+      [
+       "29/12/2026",
+       "Horreur à Touba : un enfant de 2 ans meurt dans un incendie, sa sœur grièvement blessée",
+       "Seneweb",
+       "https://www.seneweb.com/fr/news/Faits-Divers/horreur-a-touba-un-enfant-de-2-ans-meurt-dans-un-incendie-sa-soeur-grievement-blessee_n_999007712.html"
+      ],
+      [
+       "23/12/2026",
+       "Marché central de Mbour : un incendie en cours, les sapeurs-pompiers sur place",
+       "Pressafrik",
+       "https://www.pressafrik.com/Marche-central-de-Mbour-un-incendie-en-cours-les-sapeurs-pompiers-sur-place_a316037.html"
+      ]
+     ]
+    ],
+    [
      "Diamniadio",
      1,
      [
@@ -14230,21 +14248,20 @@
        "https://www.pressafrik.com/Accident-de-la-circulation-29-morts-enregistres-a-Saint-Louis-au-premier-semestre-2026_a314869.html"
       ]
      ]
-    ],
-    [
-     "Touba",
-     1,
-     [
-      [
-       "23/12/2026",
-       "Marché central de Mbour : un incendie en cours, les sapeurs-pompiers sur place",
-       "Pressafrik",
-       "https://www.pressafrik.com/Marche-central-de-Mbour-un-incendie-en-cours-les-sapeurs-pompiers-sur-place_a316037.html"
-      ]
-     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Horreur à Touba : un enfant de 2 ans meurt dans un incendie, sa sœur grièvement blessée",
+     "extrait": "Un incendie survenu ce mardi 29 décembre 2026 dans une maison du quartier Alomga a coûté la vie au petit S. Sarr, âgé de 2 ans.",
+     "lieu": "Touba",
+     "recoupe": false,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Faits-Divers/horreur-a-touba-un-enfant-de-2-ans-meurt-dans-un-incendie-sa-soeur-grievement-blessee_n_999007712.html"
+    },
     {
      "date": "28/12/2026",
      "type": "Accidents de la route",
@@ -14343,23 +14360,12 @@
      "recoupe": false,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/Sante/chaleur-extreme-inondations-maladies-quand-le-dereglement-climatique-fragilise-la-sante-physique-et-mentale-des-senegalais_n_999007325.html"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Marché central de Mbour : un incendie en cours, les sapeurs-pompiers sur place",
-     "extrait": "Un incendie s’est déclaré au marché central de Mbour dans la nuit du dimanche 13 au lundi 1... www.pressafrik.com",
-     "lieu": "Mbour, Bignona",
-     "recoupe": true,
-     "src": "Pressafrik",
-     "url": "https://www.pressafrik.com/Marche-central-de-Mbour-un-incendie-en-cours-les-sapeurs-pompiers-sur-place_a316037.html"
     }
    ],
    "tendance": [
     43,
     15,
-    1458,
+    1459,
     642
    ],
    "lieux": [
@@ -15822,8 +15828,8 @@
   "TD": {
    "stats": {
     "Criminalité violente": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Terrorisme": [
@@ -16029,9 +16035,9 @@
     }
    ],
    "tendance": [
-    18,
+    19,
     0,
-    253,
+    254,
     8
    ],
    "lieux": [
@@ -16063,6 +16069,25 @@
        "Lac Tchad : des militaires tués dans des combats avec Boko Haram",
        "Tchadinfos",
        "https://tchadinfos.com/2026/12/24/lac-tchad-des-militaires-tues-dans-des-combats-avec-boko-haram/"
+      ]
+     ]
+    ],
+    [
+     "N'Djamena",
+     2,
+     0,
+     [
+      [
+       "29/12/2026",
+       "N'Djamena : trois présumés cambrioleurs interpellés et une arme saisie par la police",
+       "Alwihda Info (Tchad)",
+       "https://www.alwihdainfo.com/ndjamena-trois-presumes-cambrioleurs-interpelles-et-une-arme-saisie-par-la-police/"
+      ],
+      [
+       "30/11/2026",
+       "Tchad : un réseau de cambrioleur de commerces et de coffres-forts démantelé à N’Djaména",
+       "Journal du Tchad",
+       "https://journaldutchad.com/tchad-un-reseau-de-cambrioleur-de-commerces-et-de-coffres-forts-demantele-a-ndjamena/"
       ]
      ]
     ],
@@ -16112,19 +16137,6 @@
      ]
     ],
     [
-     "N'Djamena",
-     1,
-     0,
-     [
-      [
-       "30/11/2026",
-       "Tchad : un réseau de cambrioleur de commerces et de coffres-forts démantelé à N’Djaména",
-       "Journal du Tchad",
-       "https://journaldutchad.com/tchad-un-reseau-de-cambrioleur-de-commerces-et-de-coffres-forts-demantele-a-ndjamena/"
-      ]
-     ]
-    ],
-    [
      "Tibesti",
      1,
      0,
@@ -16139,6 +16151,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "mod",
+     "titre": "N'Djamena : trois présumés cambrioleurs interpellés et une arme saisie par la police",
+     "extrait": "La police tchadienne a interpellé trois présumés cambrioleurs à N'Djamena lors d'une opération marquée par des blessés et la saisie d'une arme. Deux complices sont activement recherchés.",
+     "lieu": "N'Djamena",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/ndjamena-trois-presumes-cambrioleurs-interpelles-et-une-arme-saisie-par-la-police/"
+    },
     {
      "date": "29/12/2026",
      "type": "Terrorisme",
@@ -16237,17 +16260,6 @@
      "recoupe": false,
      "src": "Africa Radio — Actualite Afrique",
      "url": "https://www.africaradio.com/actualite-117903-tchad-une-frappe-de-drone-fait-trois-morts-dans-le-tibesti-selon-une-milice"
-    },
-    {
-     "date": "11/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Tchad : au moins dix morts dans une attaque contre des commerçants dans le centre du pays",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Africa Radio — Actualite Afrique",
-     "url": "https://www.africaradio.com/actualite-117811-tchad-au-moins-dix-morts-dans-une-attaque-contre-des-commercants-dans-le-centre-du-pays"
     }
    ]
   },
@@ -16775,7 +16787,7 @@
    "tendance": [
     10,
     0,
-    403,
+    404,
     7
    ],
    "lieux": [
