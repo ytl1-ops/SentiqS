@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T15:48:25.943Z",
+ "genere": "2026-12-29T15:58:58.147Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1014,7 +1014,7 @@
   },
   "LY": {
    "score": 0.6,
-   "evenements": 3,
+   "evenements": 2,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1188,7 +1188,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 5,
+   "score": 4.9,
    "evenements": 19,
    "confirmes": 1,
    "terroristes": 0,
@@ -1759,7 +1759,7 @@
    "tendance": [
     1,
     1,
-    132,
+    133,
     9
    ],
    "lieux": [
@@ -4084,7 +4084,7 @@
    "tendance": [
     24,
     3,
-    179,
+    180,
     20
    ],
    "lieux": [
@@ -5964,7 +5964,7 @@
    "tendance": [
     32,
     10,
-    453,
+    454,
     166
    ],
    "lieux": [
@@ -7187,7 +7187,7 @@
    "tendance": [
     2,
     1,
-    63,
+    64,
     21
    ],
    "lieux": [
@@ -7919,9 +7919,9 @@
   "LY": {
    "stats": {
     "Attaques et combats": [
-     3,
+     2,
      6,
-     3
+     4
     ],
     "Manifestations et émeutes": [
      2,
@@ -7951,10 +7951,10 @@
     }
    ],
    "tendance": [
-    5,
-    3,
-    114,
-    13
+    4,
+    4,
+    113,
+    14
    ],
    "lieux": [
     [
@@ -8437,8 +8437,8 @@
      0
     ],
     "Accidents de la route": [
-     4,
-     4,
+     5,
+     5,
      0
     ]
    },
@@ -8452,6 +8452,18 @@
        "SÉCURITÉ – 14 accidents de circulation recensés par la Police à Antananarivo durant Noël",
        "2424.mg",
        "https://www.2424.mg/securite-14-accidents-de-circulation-recenses-par-la-police-a-antananarivo-durant-noel"
+      ]
+     ]
+    ],
+    [
+     "Antsirabe",
+     1,
+     [
+      [
+       "29/12/2026",
+       "RN7-Antsirabe II - Un mort et 15 blessés dans une collision entre deux taxis-brousse",
+       "AllAfrica (MG)",
+       "https://fr.allafrica.com/stories/202612290393.html"
       ]
      ]
     ],
@@ -8481,6 +8493,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "RN7-Antsirabe II - Un mort et 15 blessés dans une collision entre deux taxis-brousse",
+     "extrait": "[Midi Madagasikara] Un grave accident de la circulation a coûté la vie à une jeune femme de 27 ans et fait 15 blessés, le 26 décembre 2026, sur la RN7, au niveau de Kelivozona, dans le district…",
+     "lieu": "Antsirabe",
+     "recoupe": false,
+     "src": "AllAfrica (MG)",
+     "url": "https://fr.allafrica.com/stories/202612290393.html"
+    },
     {
      "date": "28/12/2026",
      "type": "Épidémies",
@@ -8579,23 +8602,12 @@
      "recoupe": false,
      "src": "AllAfrica (MG)",
      "url": "https://fr.allafrica.com/stories/202611300498.html"
-    },
-    {
-     "date": "28/11/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Mahanoro et Mananjary - 169 maisons ravagées par deux incendies",
-     "extrait": "[Midi Madagasikara] Deux incendies survenus à quelques heures d'intervalle dans les régions côtières de l'Est et du Sud-Est de Madagascar ont provoqué d'importants dégâts matériels.",
-     "lieu": "Mananjary",
-     "recoupe": false,
-     "src": "AllAfrica (MG)",
-     "url": "https://fr.allafrica.com/stories/202611280082.html"
     }
    ],
    "tendance": [
     12,
     0,
-    201,
+    203,
     20
    ],
    "lieux": [
@@ -9047,7 +9059,7 @@
     46,
     39,
     454,
-    303
+    302
    ],
    "lieux": [
     [
@@ -10188,7 +10200,7 @@
    "tendance": [
     16,
     2,
-    369,
+    371,
     39
    ],
    "lieux": [
@@ -11933,8 +11945,8 @@
    "tendance": [
     255,
     22,
-    2610,
-    155
+    2613,
+    158
    ],
    "lieux": [
     [
@@ -14423,8 +14435,8 @@
    "tendance": [
     43,
     15,
-    1465,
-    643
+    1466,
+    642
    ],
    "lieux": [
     [
@@ -16845,7 +16857,7 @@
    "tendance": [
     10,
     0,
-    407,
+    410,
     7
    ],
    "lieux": [
