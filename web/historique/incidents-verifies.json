@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T10:50:30.975Z",
+ "genere": "2026-12-29T11:11:25.243Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -818,14 +818,6 @@
     "src": "JoyOnline",
     "url": "https://www.myjoyonline.com/the-day-ghanas-payments-faltered-what-must-change-before-the-next-attack/"
    }
-  ],
-  "UG": [
-   {
-    "date": "29/11/2026",
-    "title": "La police traque les assaillants après l'enlèvement et le vol dont a été victime la vice-présidente du NRM de Kabale",
-    "src": "Daily Monitor — Ouganda",
-    "url": "https://www.monitor.co.ug/uganda/news/national/police-hunt-assailants-after-kabale-nrm-vice-chairperson-is-kidnapped-robbed-5688376"
-   }
   ]
  },
  "actualite": {
@@ -872,7 +864,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.3,
+   "score": 26.2,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -1082,7 +1074,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.4,
+   "score": 52,
    "evenements": 169,
    "confirmes": 58,
    "terroristes": 9,
@@ -1103,7 +1095,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.6,
+   "score": 16.4,
    "evenements": 27,
    "confirmes": 8,
    "terroristes": 0,
@@ -1131,7 +1123,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.4,
+   "score": 14.3,
    "evenements": 29,
    "confirmes": 7,
    "terroristes": 0,
@@ -1180,8 +1172,8 @@
    "terroristesConfirmes": 0
   },
   "UG": {
-   "score": 0.6,
-   "evenements": 4,
+   "score": 0.5,
+   "evenements": 3,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -3921,8 +3913,8 @@
      0
     ],
     "Autres violences": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Terrorisme": [
@@ -4081,9 +4073,9 @@
     }
    ],
    "tendance": [
-    23,
+    24,
     3,
-    178,
+    179,
     20
    ],
    "lieux": [
@@ -4177,6 +4169,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "L’ONU décerne des médailles aux soldats de la paix rwandais en République centrafricaine",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Taarifa Rwanda",
+     "url": "https://taarifa.rw/2026/12/29/un-awards-medals-to-rwanda-peacekeepers-in-central-african-republic/"
+    },
     {
      "date": "29/12/2026",
      "type": "Attaques et combats",
@@ -4275,17 +4278,6 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/bangui-quatre-hommes-armes-attaquent-des-policiers-de-la-ficu-devant-le-haut-conseil-de-la-communication-un-blesse-transporte-a-lhopital/"
-    },
-    {
-     "date": "15/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "crit",
-     "titre": "Bangui : une jeune maman et son bébé de 6 mois tués dans un braquage",
-     "extrait": "Fr : Sa : Deux personnes, une jeune femme de 19 ans et son bébé de six mois, ont été tuées tôt ce matin lors d’un braquage à Cité la Lune, dans la commune de Bimbo 2.",
-     "lieu": "Bangui",
-     "recoupe": false,
-     "src": "Radio Ndeke Luka (RCA)",
-     "url": "https://www.radiondekeluka.org/109849-bangui-une-jeune-maman-et-son-bebe-de-6-mois-tues-dans-un-braquage"
     }
    ]
   },
@@ -5184,7 +5176,7 @@
    "tendance": [
     13,
     2,
-    320,
+    323,
     38
    ],
    "lieux": [
@@ -5717,7 +5709,7 @@
     2,
     0,
     262,
-    15
+    16
    ],
    "lieux": [],
    "derniers": [
@@ -5934,7 +5926,7 @@
    "tendance": [
     33,
     10,
-    449,
+    450,
     165
    ],
    "lieux": [
@@ -7353,7 +7345,7 @@
    "tendance": [
     27,
     1,
-    184,
+    185,
     22
    ],
    "lieux": [
@@ -7917,7 +7909,7 @@
    "tendance": [
     5,
     3,
-    112,
+    113,
     13
    ],
    "lieux": [
@@ -8202,7 +8194,7 @@
    "tendance": [
     12,
     1,
-    365,
+    366,
     30
    ],
    "lieux": [
@@ -8704,8 +8696,8 @@
      27
     ],
     "Attaques et combats": [
-     8,
-     15,
+     9,
+     16,
      4
     ],
     "Autres violences": [
@@ -8975,9 +8967,9 @@
     }
    ],
    "tendance": [
-    44,
+    45,
     40,
-    444,
+    446,
     305
    ],
    "lieux": [
@@ -9229,6 +9221,31 @@
      ]
     ],
     [
+     "Kayes",
+     3,
+     1,
+     [
+      [
+       "29/12/2026",
+       "Mali : l'armée annonce des frappes près de Boulkessi, de Kayes et de Talhandak",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/313482-mali-larmee-annonce-des-frappes-pres-de-boulkessi-de-kay.html"
+      ],
+      [
+       "16/12/2026",
+       "Frappes aériennes : l'armée annonce au moins 30 terroristes neutralisés près de Kayes",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/313247-frappes-aeriennes-larmee-annonce-au-moins-30-terroristes.html"
+      ],
+      [
+       "25/11/2026",
+       "Axe Dièma-Kayes : un braqueur présumé arrêté près de Madina",
+       "Malijet",
+       "https://malijet.com/les_faits_divers_au_mali/312966-axe-diema-kayes-un-braqueur-presume-arrete-pres-de-madina.html"
+      ]
+     ]
+    ],
+    [
      "Léré",
      3,
      3,
@@ -9363,25 +9380,6 @@
        "Opération Dougoukoloko : Quatre terroristes neutralisés à Tédié et des positions ennemies frappées près de Tessalit",
        "AMAP — Agence Malienne Presse",
        "https://amap.ml/2026/12/01/operation-dougoukoloko-quatre-terroristes-neutralises-a-tedie-et-des-positions-ennemies-frappees-pres-de-tessalit/"
-      ]
-     ]
-    ],
-    [
-     "Kayes",
-     2,
-     1,
-     [
-      [
-       "16/12/2026",
-       "Frappes aériennes : l'armée annonce au moins 30 terroristes neutralisés près de Kayes",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/313247-frappes-aeriennes-larmee-annonce-au-moins-30-terroristes.html"
-      ],
-      [
-       "25/11/2026",
-       "Axe Dièma-Kayes : un braqueur présumé arrêté près de Madina",
-       "Malijet",
-       "https://malijet.com/les_faits_divers_au_mali/312966-axe-diema-kayes-un-braqueur-presume-arrete-pres-de-madina.html"
       ]
      ]
     ],
@@ -9574,6 +9572,17 @@
    ],
    "derniers": [
     {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Mali : l'armée annonce des frappes près de Boulkessi, de Kayes et de Talhandak",
+     "extrait": "Les Forces armées maliennes (FAMa) affirment avoir frappé trois positions de groupes armés terroristes les 27 et 28 décembre 2026.",
+     "lieu": "Kayes",
+     "recoupe": false,
+     "src": "Malijet",
+     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313482-mali-larmee-annonce-des-frappes-pres-de-boulkessi-de-kay.html"
+    },
+    {
      "date": "28/12/2026",
      "type": "Criminalité violente",
      "niveau": "high",
@@ -9671,17 +9680,6 @@
      "recoupe": true,
      "src": "RFI Afrique",
      "url": "https://www.rfi.fr/fr/afrique/20261220-mali-dix-civils-d-une-m%C3%AAme-famille-tu%C3%A9s-par-un-drone-l-arm%C3%A9e-et-africa-corps-mis-en-cause"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Mali : 10 civils, dont des enfants, tués dans le nord du pays",
-     "extrait": "Dix civils, dont au moins quatre enfants, ont été tués dans une frappe de drone. Dans le même temps, les autorités militaires suspendent 22 associations, pour la plupart critiques envers le pouvoir.",
-     "lieu": "",
-     "recoupe": true,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261221-mali-10-civils-dont-des-enfants-tu%C3%A9s-dans-le-nord-du-pays"
     }
    ]
   },
@@ -10107,8 +10105,8 @@
    "tendance": [
     16,
     2,
-    363,
-    32
+    362,
+    34
    ],
    "lieux": [
     [
@@ -10622,7 +10620,7 @@
    "tendance": [
     34,
     2,
-    220,
+    221,
     10
    ],
    "lieux": [
@@ -11235,7 +11233,7 @@
    "tendance": [
     12,
     9,
-    219,
+    220,
     147
    ],
    "lieux": [
@@ -11538,8 +11536,8 @@
      2
     ],
     "Attaques et combats": [
-     97,
-     106,
+     98,
+     107,
      9
     ],
     "Terrorisme": [
@@ -11740,17 +11738,6 @@
    "derniersAccidents": [
     {
      "date": "29/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
-     "extrait": "",
-     "lieu": "Ogun, Plateau",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
-    },
-    {
-     "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
@@ -11759,6 +11746,17 @@
      "recoupe": true,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
+     "extrait": "",
+     "lieu": "Ogun, Plateau",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
     },
     {
      "date": "28/12/2026",
@@ -11850,10 +11848,10 @@
     }
    ],
    "tendance": [
-    253,
+    254,
     22,
-    2572,
-    145
+    2573,
+    147
    ],
    "lieux": [
     [
@@ -12228,9 +12226,15 @@
     ],
     [
      "Rivers",
-     8,
+     9,
      0,
      [
+      [
+       "29/12/2026",
+       "2027 : ADC s’attaquera à la faim et à l’insécurité s’il est élu",
+       "Punch Nigeria",
+       "https://punchng.com/2027-adc-will-tackle-hunger-insecurity-if-elected-amaechi/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
       [
        "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -12254,12 +12258,6 @@
        "Rivers ADC allègue l'attaque sur Amaechi, dit aide de sécurité abattu",
        "Channels TV",
        "https://www.channelstv.com/2026/12/23/rivers-adc-alleges-attack-on-amaechi-says-security-aide-shot/"
-      ],
-      [
-       "22/12/2026",
-       "Les enseignants de Rivers protestent contre 11 ans de salaires non payés",
-       "Punch Nigeria",
-       "https://punchng.com/rivers-teachers-protest-11-years-of-unpaid-salaries/?utm_source=rss.punchng.com&utm_medium=web"
       ]
      ]
     ],
@@ -13163,6 +13161,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "2027 : ADC s’attaquera à la faim et à l’insécurité s’il est élu",
+     "extrait": "",
+     "lieu": "Rivers",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/2027-adc-will-tackle-hunger-insecurity-if-elected-amaechi/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13259,17 +13268,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/detty-december-e-hailing-drivers-raise-the-alarm-over-attacks/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un adolescent britannique brandissant un couteau attaque un Nigérian lors d'abus racistes",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/knife-wielding-uk-teen-attacks-nigerian-during-racist-abuse/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -13886,8 +13884,8 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     13,
-     26,
+     14,
+     27,
      8
     ],
     "Autres violences": [
@@ -14328,9 +14326,9 @@
     }
    ],
    "tendance": [
-    42,
+    43,
     16,
-    1449,
+    1450,
     644
    ],
    "lieux": [
@@ -14554,6 +14552,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Moussa Ndoye et Thiatou Yoff : le combat annulé sur fond de désaccords contractuels",
+     "extrait": "Le staff de Moussa Ndoye a annoncé l’annulation du combat contre Thiatou Yoff, évoquant des désaccords sur le contrat avec PA Événements.",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Senego",
+     "url": "https://senego.com/moussa-ndoye-et-thiatou-yoff-le-combat-annule-sur-fond-de-desaccords-contractuels_2039996.html"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "Touba : une tentative d’enlèvement de deux enfants déjouée…",
@@ -14650,17 +14659,6 @@
      "recoupe": false,
      "src": "Pressafrik",
      "url": "https://www.pressafrik.com/🔴Direct-Kaddu-Lamb-decortique-le-combat-Petit-Lo-Thiatou-Daouda-Fall-et-revient-sur-la-victoire-de-Zarko_a316469.html"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "Crise institutionnelle : Abdou Fall préconise le dialogue plutôt qu’une nouvelle confrontation électorale",
-     "extrait": "Face aux tensions persistantes entre le président de la République et la majorité parlementaire, l’ancien ministre appelle à un...",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Leral",
-     "url": "https://www.leral.net/Crise-institutionnelle-Abdou-Fall-preconise-le-dialogue-plutot-qu-une-nouvelle-confrontation-electorale_a413900.html"
     }
    ]
   },
@@ -14722,7 +14720,7 @@
    "tendance": [
     40,
     4,
-    263,
+    264,
     17
    ],
    "lieux": [
@@ -16407,7 +16405,7 @@
    "tendance": [
     3,
     2,
-    194,
+    195,
     185
    ],
    "lieux": [
@@ -16746,7 +16744,7 @@
    "tendance": [
     10,
     0,
-    397,
+    400,
     7
    ],
    "lieux": [
@@ -17064,9 +17062,9 @@
      1
     ],
     "Enlèvements": [
+     1,
      2,
-     2,
-     0
+     1
     ],
     "Autres violences": [
      3,
@@ -17281,10 +17279,10 @@
     }
    ],
    "tendance": [
-    10,
-    1,
-    185,
-    41
+    9,
+    2,
+    184,
+    42
    ],
    "lieux": [
     [
@@ -17626,7 +17624,7 @@
    "tendance": [
     26,
     1,
-    321,
+    322,
     13
    ],
    "lieux": [
