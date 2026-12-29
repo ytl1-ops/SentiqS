@@ -5,11 +5,11 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- 28/12 (20 h), `claude/entreprises` : usage en entreprises et institutions (en-têtes, security.txt, polices et bibliothèques hébergées, fiche réseau, message si Google est bloqué), anciens iPhone/Mac, analyses et titres jamais coupés.
-- 28/12 (20 h 15), même branche : bouton « Continuer avec Microsoft » caché (CONNEXION_MICROSOFT=false). Avant de l'activer : app Entra, fournisseur Microsoft dans Firebase (secret jamais dans le dépôt ni le chat), Microsoft ajouté à la page confidentialité.
+- Rien.
 
 ## En ligne (main)
 
+- 29/12 (11 h 40), avec son « Mettre en ligne » : usage en entreprises et institutions (en-têtes, security.txt, polices et bibliothèques hébergées, fiche réseau, message si la connexion est bloquée), anciens iPhone/Mac, analyses et titres jamais coupés. Bouton « Continuer avec Microsoft » caché (CONNEXION_MICROSOFT=false) : avant de l'activer, app Entra + fournisseur dans Firebase (secret jamais dans le dépôt ni le chat) + Microsoft sur la page confidentialité.
 - 28/12 (16 h) : sentiqs.com adresse officielle ; fiche pays refaite (« Statistiques » et « Tendances » retirées, niveau expliqué et récurrence, zones d'accidents, évènements récents sous la carte de l'année, carte filtrable et zoomable).
 - 28/12 : fiches pays gardées sur l'appareil ; « Mes pays » lié au compte ; code d'erreur affiché si Google échoue.
 
