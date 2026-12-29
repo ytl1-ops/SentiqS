@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T07:25:58.570Z",
+ "genere": "2026-12-29T08:26:30.080Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -863,14 +863,14 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.2,
+   "score": 28,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
    "terroristesConfirmes": 1
   },
   "CF": {
-   "score": 2.1,
+   "score": 2,
    "evenements": 11,
    "confirmes": 0,
    "terroristes": 0,
@@ -905,8 +905,8 @@
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 3.3,
-   "evenements": 11,
+   "score": 3.6,
+   "evenements": 12,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1052,10 +1052,10 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.6,
-   "evenements": 17,
+   "score": 6.9,
+   "evenements": 18,
    "confirmes": 2,
-   "terroristes": 6,
+   "terroristes": 7,
    "terroristesConfirmes": 1
   },
   "NA": {
@@ -1073,7 +1073,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 48.4,
+   "score": 50.8,
    "evenements": 170,
    "confirmes": 57,
    "terroristes": 9,
@@ -1094,7 +1094,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.8,
+   "score": 15.7,
    "evenements": 27,
    "confirmes": 8,
    "terroristes": 0,
@@ -1115,14 +1115,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.6,
+   "score": 8.3,
    "evenements": 25,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.7,
+   "score": 14.6,
    "evenements": 29,
    "confirmes": 7,
    "terroristes": 0,
@@ -1203,8 +1203,8 @@
   "CI": {
    "stats": {
     "Attaques et combats": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Criminalité violente": [
@@ -1453,12 +1453,25 @@
     }
    ],
    "tendance": [
-    2,
+    3,
     0,
-    201,
-    113
+    203,
+    112
    ],
    "lieux": [
+    [
+     "Guiglo",
+     1,
+     0,
+     [
+      [
+       "29/12/2026",
+       "D’un modeste étal à une boutique d’alimentation générale : le combat discret d’une Guinéenne pour son autonomie à Guiglo (Côte d’Ivoire)",
+       "Guineematin.com",
+       "https://guineematin.com/2026/12/29/dun-modeste-etal-a-une-boutique-dalimentation-generale-le-combat-discret-dune-guineenne-pour-son-autonomie-a-guiglo-cote-divoire/?utm_source=rss&utm_medium=rss&utm_campaign=dun-modeste-etal-a-une-boutique-dalimentation-generale-le-combat-discret-dune-guineenne-pour-son-autonomie-a-guiglo-cote-divoire"
+      ]
+     ]
+    ],
     [
      "Man",
      1,
@@ -1487,6 +1500,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "D’un modeste étal à une boutique d’alimentation générale : le combat discret d’une Guinéenne pour son autonomie à Guiglo (Côte d’Ivoire)",
+     "extrait": "Originaire de la sous-préfecture de Fafaya, dans la préfecture de Koubia, Kadiatou Diallo vit depuis plus de vingt ans avec sa famille à Guiglo, chef-lieu de la région du Cavally, dans l’ouest de la…",
+     "lieu": "Guiglo",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/12/29/dun-modeste-etal-a-une-boutique-dalimentation-generale-le-combat-discret-dune-guineenne-pour-son-autonomie-a-guiglo-cote-divoire/?utm_source=rss&utm_medium=rss&utm_campaign=dun-modeste-etal-a-une-boutique-dalimentation-generale-le-combat-discret-dune-guineenne-pour-son-autonomie-a-guiglo-cote-divoire"
+    },
     {
      "date": "12/12/2026",
      "type": "Criminalité violente",
@@ -1906,7 +1930,7 @@
    "tendance": [
     10,
     5,
-    310,
+    312,
     198
    ],
    "lieux": [
@@ -3076,8 +3100,8 @@
    "tendance": [
     100,
     5,
-    1062,
-    45
+    1063,
+    46
    ],
    "lieux": [
     [
@@ -3197,16 +3221,16 @@
      0,
      [
       [
+       "29/12/2026",
+       "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+      ],
+      [
        "28/12/2026",
        "Masisi : une dizaine de vaches emportées par des hommes armés à Butare",
        "Kivu Morning Post",
        "https://kivumorningpost.com/2026/12/28/masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare"
-      ],
-      [
-       "28/12/2026",
-       "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
       ],
       [
        "28/12/2026",
@@ -3308,7 +3332,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
        "Actualité.cd",
        "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
@@ -3754,6 +3778,17 @@
    ],
    "derniers": [
     {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+     "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
+     "lieu": "Walikale, Masisi",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+    },
+    {
      "date": "28/12/2026",
      "type": "Autres violences",
      "niveau": "high",
@@ -3763,17 +3798,6 @@
      "recoupe": false,
      "src": "Kivu Morning Post",
      "url": "https://kivumorningpost.com/2026/12/28/masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
-     "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
-     "lieu": "Walikale, Masisi",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
     },
     {
      "date": "28/12/2026",
@@ -4886,7 +4910,7 @@
    "tendance": [
     2,
     0,
-    37,
+    38,
     6
    ],
    "lieux": [],
@@ -4928,8 +4952,8 @@
      1
     ],
     "Enlèvements": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Manifestations et émeutes": [
@@ -5126,9 +5150,9 @@
     }
    ],
    "tendance": [
-    12,
+    13,
     2,
-    317,
+    318,
     35
    ],
    "lieux": [
@@ -5172,6 +5196,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Otages, visas, échanges : l’ambassadeur de Chine salue une année 2026 marquante avec l’Algérie",
+     "extrait": "L’ambassadeur de Chine en Algérie, Dong Guangli, a réitéré lundi 28 décembre toute « sa gratitude » à l’Algérie après l’opération, couronnée de succès, de récupération de six otages chinois retenus…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "tsa-algerie.com",
+     "url": "https://www.tsa-algerie.com/otages-visas-echanges-lambassadeur-de-chine-salue-une-annee-2026-marquante-avec-lalgerie/"
+    },
     {
      "date": "28/12/2026",
      "type": "Attaques et combats",
@@ -5270,17 +5305,6 @@
      "recoupe": false,
      "src": "Africanews",
      "url": "http://www.africanews.com/2026/12/22/algeria-says-six-chinese-nationals-freed-after-mali-kidnapping/"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Enlevés au Mali il y a plus d’un an, six ressortissants chinois remis à l’Algérie",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Tunisie Numérique",
-     "url": "https://www.tunisienumerique.com/mali-six-otages-chinois-remis-algerie/"
     }
    ]
   },
@@ -5868,7 +5892,7 @@
     33,
     10,
     450,
-    162
+    161
    ],
    "lieux": [
     [
@@ -6217,7 +6241,7 @@
    "tendance": [
     4,
     0,
-    74,
+    75,
     10
    ],
    "lieux": [
@@ -6708,7 +6732,7 @@
     10,
     7,
     301,
-    179
+    178
    ],
    "lieux": [
     [
@@ -7287,7 +7311,7 @@
     26,
     1,
     179,
-    21
+    22
    ],
    "lieux": [
     [
@@ -7598,7 +7622,7 @@
     4,
     3,
     65,
-    32
+    31
    ],
    "lieux": [
     [
@@ -7850,7 +7874,7 @@
    "tendance": [
     5,
     3,
-    109,
+    111,
     13
    ],
    "lieux": [
@@ -8910,8 +8934,8 @@
    "tendance": [
     44,
     41,
-    441,
-    309
+    442,
+    308
    ],
    "lieux": [
     [
@@ -9888,8 +9912,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     3,
-     3,
+     4,
+     4,
      0
     ]
    },
@@ -9926,6 +9950,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Mare-Chicose : L’incendie éteint, les activités reprennent à midi",
+     "extrait": "Un incendie s’est déclaré au centre d’enfouissement de Mare-Chicose ce mardi 29 décembre 2026, vers 1 h 46, avant d’être éteint aux alentours de 4 h 30, selon le ministère de l’Environnement, de la…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "ION News",
+     "url": "https://ionnews.mu/mare-chicose-lincendie-eteint-les-activites-reprennent-a-midi/"
+    },
     {
      "date": "28/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -10024,24 +10059,13 @@
      "recoupe": false,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/accidents-de-la-route-157-morts-en-2017-deja-150-au-13-decembre-2026"
-    },
-    {
-     "date": "12/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Poudre-d’Or : deux morts et deux blessés graves dans une collision entre deux motos",
-     "extrait": "Ce jeudi soir, une collision entre deux motocyclettes sur la route principale de Poudre-d'Or a fait deux morts et deux blessés graves.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Defi Media — Maurice",
-     "url": "https://defimedia.info/poudre-dor-deux-morts-et-deux-blesses-graves-dans-une-collision-entre-deux-motos"
     }
    ],
    "tendance": [
     16,
     2,
-    361,
-    28
+    362,
+    29
    ],
    "lieux": [
     [
@@ -10433,8 +10457,8 @@
      1
     ],
     "Terrorisme": [
-     18,
      19,
+     20,
      1
     ],
     "Autres violences": [
@@ -10553,9 +10577,9 @@
     }
    ],
    "tendance": [
-    33,
+    34,
     2,
-    217,
+    218,
     10
    ],
    "lieux": [
@@ -10756,6 +10780,17 @@
    ],
    "derniers": [
     {
+     "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Des hommes armés tuent au moins huit personnes sur un marché au Mozambique, quelques jours après la mort de 34 personnes lors d'un raid dans une chapelle",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/news/world/mozambique-namacande-market-nipepe-chapel-attacks"
+    },
+    {
      "date": "28/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -10853,17 +10888,6 @@
      "recoupe": false,
      "src": "Club of Mozambique",
      "url": "https://clubofmozambique.com/news/mondlane-says-he-will-call-more-protests-in-the-event-of-fraud-in-mozambiques-2029-elections/"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "Des insurgés enlèvent des dizaines de fidèles de l'église Niassa",
-     "extrait": "",
-     "lieu": "Niassa",
-     "recoupe": false,
-     "src": "Zitamar News",
-     "url": "https://www.zitamar.com/insurgents-abduct-dozens-of-worshippers-from-niassa-church/"
     }
    ]
   },
@@ -11168,8 +11192,8 @@
    "tendance": [
     13,
     8,
-    223,
-    145
+    221,
+    146
    ],
    "lieux": [
     [
@@ -11785,8 +11809,8 @@
    "tendance": [
     254,
     21,
-    2555,
-    135
+    2556,
+    136
    ],
    "lieux": [
     [
@@ -13259,8 +13283,8 @@
    "tendance": [
     4,
     0,
-    68,
-    4
+    67,
+    5
    ],
    "lieux": [
     [
@@ -13417,7 +13441,7 @@
     36,
     2,
     249,
-    17
+    18
    ],
    "lieux": [
     [
@@ -14263,8 +14287,8 @@
    "tendance": [
     41,
     16,
-    1435,
-    642
+    1438,
+    643
    ],
    "lieux": [
     [
@@ -14649,7 +14673,7 @@
    "tendance": [
     41,
     3,
-    259,
+    263,
     16
    ],
    "lieux": [
@@ -15231,7 +15255,7 @@
    "tendance": [
     34,
     4,
-    256,
+    258,
     18
    ],
    "lieux": [
@@ -15634,8 +15658,8 @@
    "tendance": [
     4,
     0,
-    53,
-    10
+    52,
+    11
    ],
    "lieux": [
     [
@@ -16316,8 +16340,8 @@
    "tendance": [
     3,
     2,
-    194,
-    187
+    193,
+    188
    ],
    "lieux": [
     [
@@ -16643,7 +16667,7 @@
    "tendance": [
     10,
     0,
-    392,
+    393,
     6
    ],
    "lieux": [
