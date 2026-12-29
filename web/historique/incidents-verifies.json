@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T05:40:35.656Z",
+ "genere": "2026-12-29T06:14:26.681Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1047,7 +1047,7 @@
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 1.2,
+   "score": 1.1,
    "evenements": 7,
    "confirmes": 0,
    "terroristes": 0,
@@ -3085,7 +3085,7 @@
    "tendance": [
     100,
     5,
-    1059,
+    1060,
     45
    ],
    "lieux": [
@@ -4059,8 +4059,8 @@
    "tendance": [
     23,
     3,
-    180,
-    17
+    179,
+    18
    ],
    "lieux": [
     [
@@ -7295,8 +7295,8 @@
    "tendance": [
     26,
     1,
-    179,
-    20
+    178,
+    21
    ],
    "lieux": [
     [
@@ -7606,8 +7606,8 @@
    "tendance": [
     4,
     3,
-    66,
-    31
+    65,
+    32
    ],
    "lieux": [
     [
@@ -8305,8 +8305,8 @@
      1
     ],
     "Épidémies": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Accidents de la route": [
@@ -8354,6 +8354,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "28/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "SANTÉ PUBLIQUE – Un décès lié au Mpox enregistré en décembre, cinq nouveaux cas confirmés en une semaine",
+     "extrait": "Cinq nouveaux cas de Mpox ont été confirmés à Madagascar entre le 18 et le 25 décembre 2026, tandis qu’un décès lié à la maladie a été enregistré le 12 décembre.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "2424.mg",
+     "url": "https://www.2424.mg/sante-publique-un-deces-lie-au-mpox-enregistre-en-decembre-cinq-nouveaux-cas-confirmes-en-une-semaine"
+    },
     {
      "date": "28/12/2026",
      "type": "Accidents de la route",
@@ -8457,7 +8468,7 @@
    "tendance": [
     12,
     0,
-    200,
+    201,
     19
    ],
    "lieux": [
@@ -10453,8 +10464,8 @@
    },
    "accidents": {
     "Inondations et intempéries": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Incendies et explosions accidentelles": [
@@ -10476,8 +10487,14 @@
    "zonesAccidents": [
     [
      "Gaza",
-     1,
+     2,
      [
+      [
+       "29/12/2026",
+       "Mozambique: deux pêcheurs tués et 550 maisons touchées par la tempête dans la province de Gaza",
+       "Club of Mozambique",
+       "https://clubofmozambique.com/news/mozambique-two-fishermen-killed-and-550-homes-affected-by-windstorm-in-gaza-province/"
+      ],
       [
        "27/12/2026",
        "Un accident de la route fait quatre morts et treize blessés à Gaza",
@@ -10488,6 +10505,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Mozambique: deux pêcheurs tués et 550 maisons touchées par la tempête dans la province de Gaza",
+     "extrait": "",
+     "lieu": "Gaza",
+     "recoupe": true,
+     "src": "Club of Mozambique",
+     "url": "https://clubofmozambique.com/news/mozambique-two-fishermen-killed-and-550-homes-affected-by-windstorm-in-gaza-province/"
+    },
     {
      "date": "28/12/2026",
      "type": "Épidémies",
@@ -10536,7 +10564,7 @@
    "tendance": [
     33,
     2,
-    215,
+    217,
     10
    ],
    "lieux": [
@@ -11139,7 +11167,7 @@
     13,
     8,
     223,
-    145
+    144
    ],
    "lieux": [
     [
@@ -11755,8 +11783,8 @@
    "tendance": [
     252,
     20,
-    2554,
-    127
+    2553,
+    128
    ],
    "lieux": [
     [
@@ -13295,8 +13323,8 @@
      1
     ],
     "Manifestations et émeutes": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Autres violences": [
@@ -13372,9 +13400,9 @@
     }
    ],
    "tendance": [
-    35,
+    36,
     2,
-    246,
+    248,
     17
    ],
    "lieux": [
@@ -13417,9 +13445,15 @@
     ],
     [
      "Khartoum",
-     5,
+     6,
      0,
      [
+      [
+       "29/12/2026",
+       "Sudan Protests Closed UN Security Council Meeting on Ethiopia",
+       "Garowe Online",
+       "https://www.garoweonline.com/en/world/africa/sudan-protests-closed-un-security-council-meeting-on-ethiopia"
+      ],
       [
        "28/12/2026",
        "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
@@ -13443,12 +13477,6 @@
        "Lancement de la campagne populaire pour la manifestation de la vérité et les poursuites judiciaires dans la guerre au pays",
        "AllAfrica (SD)",
        "https://fr.allafrica.com/stories/202612110589.html"
-      ],
-      [
-       "30/11/2026",
-       "Démantèlement d'un réseau de contrebande de carburant au profit des forces rebelles",
-       "AllAfrica (SD)",
-       "https://fr.allafrica.com/stories/202611300301.html"
       ]
      ]
     ],
@@ -13613,6 +13641,17 @@
    ],
    "derniers": [
     {
+     "date": "29/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Sudan Protests Closed UN Security Council Meeting on Ethiopia",
+     "extrait": "Sudan's envoy says the public should hear the council discuss Khartoum's accusations against Addis Ababa.",
+     "lieu": "Khartoum",
+     "recoupe": false,
+     "src": "Garowe Online",
+     "url": "https://www.garoweonline.com/en/world/africa/sudan-protests-closed-un-security-council-meeting-on-ethiopia"
+    },
+    {
      "date": "28/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "mod",
@@ -13710,17 +13749,6 @@
      "recoupe": false,
      "src": "Darfur24",
      "url": "https://darfur24.com/en/2026/12/23/drone-strike-kills-three-injures-15-in-zalingei/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Soudan : 13 morts dans une frappe de l’armée sur un camp de déplacés (ONG)",
-     "extrait": "Une frappe de drone de l’armée soudanaise a fait 13 morts, dont plusieurs enfants, dans un camp de déplacés de la région du Darfour, à l’ouest du Soudan, a rapporté l’ONG Emergency Lawyers dimanche.",
-     "lieu": "Darfour, Nyala",
-     "recoupe": true,
-     "src": "AGP Guinée",
-     "url": "https://agpguinee.com/soudan-13-morts-dans-une-frappe-de-larmee-sur-un-camp-de-deplaces-ong/"
     }
    ]
   },
