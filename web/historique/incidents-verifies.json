@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T23:41:09.666Z",
+ "genere": "2026-12-29T23:52:54.144Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1098,7 +1098,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52,
+   "score": 51.4,
    "evenements": 175,
    "confirmes": 58,
    "terroristes": 10,
@@ -1774,7 +1774,7 @@
    "tendance": [
     1,
     1,
-    135,
+    136,
     9
    ],
    "lieux": [
@@ -1966,7 +1966,7 @@
    "tendance": [
     9,
     6,
-    324,
+    325,
     197
    ],
    "lieux": [
@@ -4886,7 +4886,7 @@
    "tendance": [
     3,
     0,
-    59,
+    61,
     0
    ],
    "lieux": [],
@@ -8315,8 +8315,8 @@
    "tendance": [
     13,
     1,
-    375,
-    34
+    374,
+    35
    ],
    "lieux": [
     [
@@ -11687,8 +11687,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     48,
-     52,
+     49,
+     53,
      4
     ],
     "Criminalité violente": [
@@ -12009,9 +12009,9 @@
     }
    ],
    "tendance": [
-    257,
+    258,
     23,
-    2619,
+    2620,
     177
    ],
    "lieux": [
@@ -13321,6 +13321,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Enlèvements",
+     "niveau": "mod",
+     "titre": "Revue 2026: Année de sang versé au Nigeria, enlèvements de masse",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/2026-review-nigerias-year-of-bloodshed-mass-abductions/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
      "date": "29/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
@@ -13418,17 +13429,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "mod",
-     "titre": "Attaquer Atiku ne peut pas couvrir les échecs de Tinubu, le camp d’Atiku répond Oshiomhole",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Leadership",
-     "url": "https://leadership.ng/attacking-atiku-cant-cover-tinubus-failures-atikus-camp-replies-oshiomhole/"
     }
    ]
   },
@@ -16590,7 +16590,7 @@
    "tendance": [
     3,
     2,
-    200,
+    201,
     181
    ],
    "lieux": [
@@ -16929,7 +16929,7 @@
    "tendance": [
     10,
     0,
-    424,
+    426,
     8
    ],
    "lieux": [
