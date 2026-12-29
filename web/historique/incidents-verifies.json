@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T19:37:19.787Z",
+ "genere": "2026-12-29T22:09:48.867Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -367,6 +367,15 @@
    {
     "cy": "NG",
     "date": "29/12/2026",
+    "title": "De nombreux blessés alors que des voyous attaquent des membres de Tinubu Must Go à Kano",
+    "level": "marron",
+    "weight": 1,
+    "src": "Daily Trust",
+    "url": "https://dailytrust.com/many-injured-as-thugs-attack-tinubu-must-go-members-in-kano/"
+   },
+   {
+    "cy": "NG",
+    "date": "29/12/2026",
     "title": "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
     "level": "marron",
     "weight": 1,
@@ -426,15 +435,6 @@
     "weight": 2,
     "src": "Channels TV",
     "url": "https://www.channelstv.com/2026/12/23/rivers-adc-alleges-attack-on-amaechi-says-security-aide-shot/"
-   },
-   {
-    "cy": "NG",
-    "date": "23/12/2026",
-    "title": "[Vidéo] Amaechi et le président de la LGA s'affrontent sur une attaque présumée contre l'équipe de campagne",
-    "level": "marron",
-    "weight": 1,
-    "src": "Vanguard",
-    "url": "https://www.vanguardngr.com/2026/12/video-amaechi-ikwerre-lga-chairman-clash-over-alleged-attack-on-campaign-team/"
    }
   ],
   "SD": [
@@ -731,6 +731,12 @@
   ],
   "CF": [
    {
+    "date": "29/12/2026",
+    "title": "Centrafrique: nouveaux combats meurtriers dans la région de la Vakaga",
+    "src": "RFI Afrique",
+    "url": "https://www.rfi.fr/fr/afrique/20261229-centrafrique-nouveaux-combats-meurtriers-dans-la-r%C3%A9gion-de-la-vakaga"
+   },
+   {
     "date": "15/12/2026",
     "title": "Bangui : une jeune maman et son bébé de 6 mois tués dans un braquage",
     "src": "Radio Ndeke Luka (RCA)",
@@ -882,15 +888,15 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.6,
+   "score": 27.3,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
    "terroristesConfirmes": 1
   },
   "CF": {
-   "score": 2,
-   "evenements": 11,
+   "score": 2.3,
+   "evenements": 12,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1022,14 +1028,14 @@
    "terroristesConfirmes": 0
   },
   "LY": {
-   "score": 0.6,
+   "score": 0.5,
    "evenements": 2,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "MA": {
-   "score": 0.8,
+   "score": 0.7,
    "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
@@ -1085,15 +1091,15 @@
    "terroristesConfirmes": 0
   },
   "NE": {
-   "score": 2.4,
+   "score": 2.3,
    "evenements": 5,
    "confirmes": 1,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.4,
-   "evenements": 171,
+   "score": 52.3,
+   "evenements": 175,
    "confirmes": 58,
    "terroristes": 10,
    "terroristesConfirmes": 6
@@ -1113,7 +1119,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15,
+   "score": 15.4,
    "evenements": 28,
    "confirmes": 8,
    "terroristes": 0,
@@ -1141,7 +1147,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.4,
+   "score": 14.3,
    "evenements": 30,
    "confirmes": 7,
    "terroristes": 0,
@@ -1162,7 +1168,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.3,
+   "score": 9.2,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1474,8 +1480,8 @@
    "tendance": [
     3,
     0,
-    209,
-    110
+    210,
+    111
    ],
    "lieux": [
     [
@@ -1960,7 +1966,7 @@
    "tendance": [
     9,
     6,
-    321,
+    323,
     198
    ],
    "lieux": [
@@ -3130,8 +3136,8 @@
    "tendance": [
     102,
     5,
-    1081,
-    55
+    1080,
+    57
    ],
    "lieux": [
     [
@@ -3922,8 +3928,8 @@
   "CF": {
    "stats": {
     "Attaques et combats": [
-     4,
-     6,
+     5,
+     7,
      2
     ],
     "Enlèvements": [
@@ -4102,9 +4108,9 @@
     }
    ],
    "tendance": [
-    24,
+    25,
     3,
-    180,
+    181,
     20
    ],
    "lieux": [
@@ -4147,9 +4153,15 @@
     ],
     [
      "Vakaga",
-     3,
+     4,
      0,
      [
+      [
+       "29/12/2026",
+       "Centrafrique: nouveaux combats meurtriers dans la région de la Vakaga",
+       "RFI Afrique",
+       "https://www.rfi.fr/fr/afrique/20261229-centrafrique-nouveaux-combats-meurtriers-dans-la-r%C3%A9gion-de-la-vakaga"
+      ],
       [
        "29/12/2026",
        "Flash info : Violents combats en cours entre les mercenaires russes du groupe Wagner et les éléments des coalitions FPRC-PRNC- MDRPC près du village Aouk, non loin de Boromata, dans la Vakaga",
@@ -4198,6 +4210,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Centrafrique: nouveaux combats meurtriers dans la région de la Vakaga",
+     "extrait": "Des combats ont eu lieu dans le Nord-Est de la Centrafrique ce lundi 28 décembre, dans la région de la Vakaga.",
+     "lieu": "Vakaga",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261229-centrafrique-nouveaux-combats-meurtriers-dans-la-r%C3%A9gion-de-la-vakaga"
+    },
     {
      "date": "29/12/2026",
      "type": "Autres violences",
@@ -4296,17 +4319,6 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/nana-barya-ex-combattants-3r/"
-    },
-    {
-     "date": "17/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Bangui : quatre hommes armés attaquent des policiers de la FICU devant le Haut Conseil de la communication, un blessé transporté à l’hôpital",
-     "extrait": "Une attaque armée a visé des éléments de la Force d’intervention du corps urbain (FICU) dans la nuit du dimanche à lundi, aux environs de minuit, devant le Haut Conseil de la communication (HCC), sur…",
-     "lieu": "Bangui",
-     "recoupe": false,
-     "src": "Corbeau News Centrafrique",
-     "url": "https://corbeaunews-centrafrique.org/bangui-quatre-hommes-armes-attaquent-des-policiers-de-la-ficu-devant-le-haut-conseil-de-la-communication-un-blesse-transporte-a-lhopital/"
     }
    ]
   },
@@ -4668,41 +4680,10 @@
    "tendance": [
     14,
     1,
-    250,
+    253,
     25
    ],
    "lieux": [
-    [
-     "Extrême-Nord",
-     4,
-     2,
-     [
-      [
-       "29/12/2026",
-       "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
-      ],
-      [
-       "27/12/2026",
-       "Cameroun : huit soldats auraient été tués dans une attaque à Darak",
-       "Malijet",
-       "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
-      ],
-      [
-       "24/12/2026",
-       "Extrême-Nord du Cameroun: comment les victimes de Boko Haram sont soutenues par le gouvernement et ses partenaires",
-       "Le360",
-       "https://fr.le360.ma/monde/extreme-nord-du-cameroun-comment-les-victimes-de-boko-haram-sont-soutenues-par-le-gouvernement-et_Z26MJRLAQNC63CIASR32BR3QKQ/"
-      ],
-      [
-       "07/12/2026",
-       "Dans l’Extrême-Nord du Cameroun, l’ONU dresse un état des lieux des enlèvements, décès, et déplacés internes",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261207-dans-l-extr%C3%AAme-nord-du-cameroun-l-onu-dresse-un-%C3%A9tat-des-lieux-des-enl%C3%A8vements-d%C3%A9c%C3%A8s-et-d%C3%A9plac%C3%A9s-internes"
-      ]
-     ]
-    ],
     [
      "Yaoundé",
      4,
@@ -4735,6 +4716,31 @@
      ]
     ],
     [
+     "Extrême-Nord",
+     3,
+     1,
+     [
+      [
+       "27/12/2026",
+       "Cameroun : huit soldats auraient été tués dans une attaque à Darak",
+       "Malijet",
+       "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
+      ],
+      [
+       "24/12/2026",
+       "Extrême-Nord du Cameroun: comment les victimes de Boko Haram sont soutenues par le gouvernement et ses partenaires",
+       "Le360",
+       "https://fr.le360.ma/monde/extreme-nord-du-cameroun-comment-les-victimes-de-boko-haram-sont-soutenues-par-le-gouvernement-et_Z26MJRLAQNC63CIASR32BR3QKQ/"
+      ],
+      [
+       "07/12/2026",
+       "Dans l’Extrême-Nord du Cameroun, l’ONU dresse un état des lieux des enlèvements, décès, et déplacés internes",
+       "RFI Afrique",
+       "https://www.rfi.fr/fr/afrique/20261207-dans-l-extr%C3%AAme-nord-du-cameroun-l-onu-dresse-un-%C3%A9tat-des-lieux-des-enl%C3%A8vements-d%C3%A9c%C3%A8s-et-d%C3%A9plac%C3%A9s-internes"
+      ]
+     ]
+    ],
+    [
      "Douala",
      1,
      0,
@@ -4753,23 +4759,23 @@
      "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
+     "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
+     "extrait": "",
+     "lieu": "Yaoundé",
+     "recoupe": true,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
      "titre": "Cameroun: douze militaires tués dans une attaque du groupe Iswap dans le nord du pays",
      "extrait": "Douze militaires camerounais sont morts samedi dernier dans une attaque attribuée à l'un des groupes issus de Boko Haram, l’État islamique en Afrique de l’Ouest, l'Iswap.",
      "lieu": "",
      "recoupe": false,
      "src": "RFI Afrique",
      "url": "https://www.rfi.fr/fr/afrique/20261229-cameroun-douze-militaires-tu%C3%A9s-dans-une-attaque-du-groupe-iswap-dans-le-nord-du-pays"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
-     "extrait": "",
-     "lieu": "Extrême-Nord, Yaoundé",
-     "recoupe": true,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
     },
     {
      "date": "27/12/2026",
@@ -5022,8 +5028,8 @@
      1
     ],
     "Accidents de la route": [
-     5,
-     5,
+     6,
+     6,
      0
     ]
    },
@@ -5055,6 +5061,18 @@
        "Accident de bus à Jendouba : un mort parmi les supporters du MC d’Alger",
        "Réalités",
        "https://realites.com.tn/fr/accident-de-bus-a-jendouba-un-mort-parmi-les-supporters-du-mc-dalger/"
+      ]
+     ]
+    ],
+    [
+     "Bordj Bou Arréridj",
+     1,
+     [
+      [
+       "29/12/2026",
+       "Bordj Bou Arreridj : 6 morts dans une collision entre une voiture et un poids lourd",
+       "tsa-algerie.com",
+       "https://www.tsa-algerie.com/bordj-bou-arreridj-6-morts-dans-une-collision-entre-une-voiture-et-un-poids-lourd/"
       ]
      ]
     ],
@@ -5108,6 +5126,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Bordj Bou Arreridj : 6 morts dans une collision entre une voiture et un poids lourd",
+     "extrait": "Fin d’année meurtrière sur les routes algériennes avec un nouveau carnage sur la RN 103 A à Bordj Bou Arreridj où une collision entre une voiture et un poids lourd a fait six morts et deux blessés ce…",
+     "lieu": "Bordj Bou Arréridj",
+     "recoupe": false,
+     "src": "tsa-algerie.com",
+     "url": "https://www.tsa-algerie.com/bordj-bou-arreridj-6-morts-dans-une-collision-entre-une-voiture-et-un-poids-lourd/"
+    },
     {
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -5206,24 +5235,13 @@
      "recoupe": false,
      "src": "tsa-algerie.com",
      "url": "https://www.tsa-algerie.com/incendies-en-algerie-comment-faire-renaitre-les-oliviers-brules-de-leurs-cendres/"
-    },
-    {
-     "date": "29/11/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Tizi-Ouzou : un violent incendie ravage le centre commercial « La Foire » à Draâ El Mizan",
-     "extrait": "Un impressionnant incendie s’est déclaré ce matin aux environs de 7 heures au sein du centre commercial « La Foire », situé à Draâ El Mizan, à une quarantaine de kilomètres au sud de Tizi-Ouzou.",
-     "lieu": "Tizi-Ouzou",
-     "recoupe": false,
-     "src": "Just-InfoDZ",
-     "url": "https://just-infodz.com/centre-commercial-la-foire-incendie-tizi-ouzou/"
     }
    ],
    "tendance": [
     13,
     2,
     325,
-    44
+    45
    ],
    "lieux": [
     [
@@ -5490,7 +5508,7 @@
    "tendance": [
     4,
     0,
-    107,
+    108,
     6
    ],
    "lieux": [
@@ -5984,8 +6002,8 @@
    "tendance": [
     32,
     10,
-    455,
-    167
+    453,
+    168
    ],
    "lieux": [
     [
@@ -6335,7 +6353,7 @@
     4,
     0,
     79,
-    10
+    11
    ],
    "lieux": [
     [
@@ -6830,7 +6848,7 @@
    "tendance": [
     11,
     7,
-    308,
+    310,
     178
    ],
    "lieux": [
@@ -8297,7 +8315,7 @@
    "tendance": [
     13,
     1,
-    373,
+    374,
     34
    ],
    "lieux": [
@@ -9084,8 +9102,8 @@
    "tendance": [
     46,
     39,
-    457,
-    299
+    456,
+    297
    ],
    "lieux": [
     [
@@ -9957,8 +9975,8 @@
    "tendance": [
     5,
     2,
-    127,
-    16
+    126,
+    17
    ],
    "lieux": [
     [
@@ -11376,7 +11394,7 @@
    "tendance": [
     12,
     9,
-    220,
+    221,
     147
    ],
    "lieux": [
@@ -11669,8 +11687,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     47,
-     51,
+     48,
+     52,
      4
     ],
     "Criminalité violente": [
@@ -11680,8 +11698,8 @@
     ],
     "Attaques et combats": [
      98,
-     107,
-     9
+     108,
+     10
     ],
     "Terrorisme": [
      37,
@@ -11881,6 +11899,17 @@
    "derniersAccidents": [
     {
      "date": "29/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
+     "extrait": "",
+     "lieu": "Abuja, Nasarawa",
+     "recoupe": true,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
      "titre": "2027 : Obidients tempête le bureau de l'INEC, demande de reddition de comptes [VIDÉO]",
@@ -11911,17 +11940,6 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
-     "extrait": "",
-     "lieu": "Abuja, Nasarawa",
-     "recoupe": true,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
     },
     {
      "date": "28/12/2026",
@@ -11991,10 +12009,10 @@
     }
    ],
    "tendance": [
-    256,
-    22,
-    2618,
-    168
+    257,
+    23,
+    2617,
+    177
    ],
    "lieux": [
     [
@@ -12258,9 +12276,15 @@
     ],
     [
      "Kano",
-     9,
+     10,
      1,
      [
+      [
+       "29/12/2026",
+       "De nombreux blessés alors que des voyous attaquent des membres de Tinubu Must Go à Kano",
+       "Daily Trust",
+       "https://dailytrust.com/many-injured-as-thugs-attack-tinubu-must-go-members-in-kano/"
+      ],
       [
        "29/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -12284,12 +12308,6 @@
        "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
-      ],
-      [
-       "22/12/2026",
-       "2027 : La coalition d'opposition reporte le rassemblement de Kano au milieu d'une vague d'attaques",
-       "The Sun Nigeria",
-       "https://thesun.ng/2027-opposition-coalition-postpones-kano-rally-amid-wave-of-attacks/"
       ]
      ]
     ],
@@ -12628,9 +12646,15 @@
     ],
     [
      "Katsina",
-     5,
+     6,
      2,
      [
+      [
+       "29/12/2026",
+       "14 passagers sauvés lors d'une tentative d'enlèvement par la police à Katsina",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/29/14-passengers-rescued-as-police-foil-kidnap-attempt-in-katsina/"
+      ],
       [
        "29/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -12654,12 +12678,6 @@
        "Radda défend l'accueil des bandits repentis et affirme que la paix revient à Katsina",
        "Channels TV",
        "https://www.channelstv.com/2026/12/11/radda-defends-embracing-repentant-bandits-says-peace-is-returning-to-katsina/"
-      ],
-      [
-       "30/11/2026",
-       "Des soldats tuent deux terroristes et interceptent des approvisionnements logistiques dans les États de Zamfara et de Kaduna",
-       "Channels TV",
-       "https://www.channelstv.com/2026/11/28/troops-kill-two-terrorists-intercept-logistics-supplies-in-zamfara-kaduna/"
       ]
      ]
     ],
@@ -13304,6 +13322,28 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "14 passagers sauvés lors d'une tentative d'enlèvement par la police à Katsina",
+     "extrait": "",
+     "lieu": "Katsina",
+     "recoupe": false,
+     "src": "Channels TV",
+     "url": "https://www.channelstv.com/2026/12/29/14-passengers-rescued-as-police-foil-kidnap-attempt-in-katsina/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "De nombreux blessés alors que des voyous attaquent des membres de Tinubu Must Go à Kano",
+     "extrait": "",
+     "lieu": "Kano",
+     "recoupe": true,
+     "src": "Daily Trust",
+     "url": "https://dailytrust.com/many-injured-as-thugs-attack-tinubu-must-go-members-in-kano/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Nigeria : au moins 18 villageois tués lors d’un baptême à Tungar Sakke, dans le Zamfara",
@@ -13389,28 +13429,6 @@
      "recoupe": true,
      "src": "Leadership",
      "url": "https://leadership.ng/attacking-atiku-cant-cover-tinubus-failures-atikus-camp-replies-oshiomhole/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
-     "extrait": "",
-     "lieu": "Katsina, Sokoto",
-     "recoupe": false,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "mod",
-     "titre": "A l’intérieur d’APC, ADC, NDC Manifesto : Tinubu, Atiku, les plans concurrents d’Obi pour le Nigeria",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/inside-apc-adc-ndc-manifestos-tinubu-atiku-obis-competing-plans-for-nigeria/"
     }
    ]
   },
@@ -14489,7 +14507,7 @@
    "tendance": [
     43,
     15,
-    1464,
+    1471,
     656
    ],
    "lieux": [
@@ -14881,7 +14899,7 @@
    "tendance": [
     40,
     4,
-    266,
+    267,
     17
    ],
    "lieux": [
@@ -15468,7 +15486,7 @@
    "tendance": [
     37,
     4,
-    271,
+    272,
     18
    ],
    "lieux": [
@@ -16161,7 +16179,7 @@
    "tendance": [
     19,
     0,
-    258,
+    261,
     9
    ],
    "lieux": [
@@ -16572,8 +16590,8 @@
    "tendance": [
     3,
     2,
-    198,
-    180
+    200,
+    181
    ],
    "lieux": [
     [
@@ -16911,7 +16929,7 @@
    "tendance": [
     10,
     0,
-    420,
+    422,
     8
    ],
    "lieux": [
@@ -17802,7 +17820,7 @@
    "tendance": [
     27,
     1,
-    330,
+    332,
     13
    ],
    "lieux": [
