@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T11:11:25.243Z",
+ "genere": "2026-12-29T11:29:49.210Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -130,6 +130,15 @@
    }
   ],
   "DZ": [
+   {
+    "cy": "DZ",
+    "date": "28/12/2026",
+    "title": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
+    "level": "marron",
+    "weight": 1,
+    "src": "RFI Afrique · AllAfrica (TD)",
+    "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad"
+   },
    {
     "cy": "DZ",
     "date": "28/12/2026",
@@ -906,9 +915,9 @@
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 3.6,
+   "score": 4.3,
    "evenements": 12,
-   "confirmes": 1,
+   "confirmes": 2,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1025,7 +1034,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.8,
+   "score": 8.7,
    "evenements": 17,
    "confirmes": 9,
    "terroristes": 3,
@@ -1053,7 +1062,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.9,
+   "score": 6.8,
    "evenements": 18,
    "confirmes": 2,
    "terroristes": 7,
@@ -1074,7 +1083,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52,
+   "score": 52.1,
    "evenements": 169,
    "confirmes": 58,
    "terroristes": 9,
@@ -4633,7 +4642,7 @@
    "tendance": [
     13,
     1,
-    243,
+    244,
     24
    ],
    "lieux": [
@@ -5176,7 +5185,7 @@
    "tendance": [
     13,
     2,
-    323,
+    324,
     38
    ],
    "lieux": [
@@ -5222,6 +5231,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
+     "extrait": "Quelques jours après des affrontements entre l'armée tchadienne et des jihadistes du groupe Boko Haram dans la province du lac Tchad qui ont fait 56 morts dans les rangs de l'armée, et la réaction…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "Otages, visas, échanges : l’ambassadeur de Chine salue une année 2026 marquante avec l’Algérie",
@@ -5230,17 +5250,6 @@
      "recoupe": false,
      "src": "tsa-algerie.com",
      "url": "https://www.tsa-algerie.com/otages-visas-echanges-lambassadeur-de-chine-salue-une-annee-2026-marquante-avec-lalgerie/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
-     "extrait": "Quelques jours après des affrontements entre l'armée tchadienne et des jihadistes du groupe Boko Haram dans la province du lac Tchad qui ont fait 56 morts dans les rangs de l'armée, et la réaction…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad"
     },
     {
      "date": "28/12/2026",
@@ -5742,7 +5751,7 @@
     "Attaques et combats": [
      14,
      20,
-     5
+     4
     ],
     "Autres violences": [
      7,
@@ -5925,9 +5934,9 @@
    ],
    "tendance": [
     33,
-    10,
+    9,
     450,
-    165
+    164
    ],
    "lieux": [
     [
@@ -8194,7 +8203,7 @@
    "tendance": [
     12,
     1,
-    366,
+    367,
     30
    ],
    "lieux": [
@@ -8969,8 +8978,8 @@
    "tendance": [
     45,
     40,
-    446,
-    305
+    447,
+    304
    ],
    "lieux": [
     [
@@ -9053,7 +9062,7 @@
      2,
      [
       [
-       "27/12/2026",
+       "29/12/2026",
        "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
        "Malijet",
        "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
@@ -9326,16 +9335,16 @@
      1,
      [
       [
+       "29/12/2026",
+       "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
+      ],
+      [
        "28/12/2026",
        "Insécurité à Sikasso : le 2e arrondissement met la main sur un membre présumé d’un réseau de braqueurs",
        "Bamada",
        "https://bamada.net/insecurite-a-sikasso-le-2e-arrondissement-met-la-main-sur-un-membre-presume-dun-reseau-de-braqueurs"
-      ],
-      [
-       "27/12/2026",
-       "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
       ],
       [
        "12/11/2026",
@@ -9562,7 +9571,7 @@
      0,
      [
       [
-       "27/12/2026",
+       "29/12/2026",
        "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
        "Malijet",
        "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
@@ -9571,6 +9580,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
+     "extrait": "Deux bases terroristes ont été frappées et un véhicule a été détruit lors d'interventions les 25 et 26 décembre.",
+     "lieu": "Nioro du Sahel, Sikasso",
+     "recoupe": true,
+     "src": "Malijet",
+     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
+    },
     {
      "date": "29/12/2026",
      "type": "Attaques et combats",
@@ -9592,17 +9612,6 @@
      "recoupe": false,
      "src": "Bamada",
      "url": "https://bamada.net/insecurite-a-sikasso-le-2e-arrondissement-met-la-main-sur-un-membre-presume-dun-reseau-de-braqueurs"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
-     "extrait": "Deux bases terroristes ont été frappées et un véhicule a été détruit lors d'interventions les 25 et 26 décembre.",
-     "lieu": "Nioro du Sahel, Sikasso",
-     "recoupe": true,
-     "src": "Malijet",
-     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
     },
     {
      "date": "24/12/2026",
@@ -10105,8 +10114,8 @@
    "tendance": [
     16,
     2,
-    362,
-    34
+    361,
+    35
    ],
    "lieux": [
     [
@@ -11233,8 +11242,8 @@
    "tendance": [
     12,
     9,
-    220,
-    147
+    219,
+    148
    ],
    "lieux": [
     [
@@ -11738,17 +11747,6 @@
    "derniersAccidents": [
     {
      "date": "29/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
-     "extrait": "",
-     "lieu": "Abuja, Nasarawa",
-     "recoupe": true,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
-    },
-    {
-     "date": "29/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
@@ -11757,6 +11755,17 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
+     "extrait": "",
+     "lieu": "Abuja, Nasarawa",
+     "recoupe": true,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
     },
     {
      "date": "28/12/2026",
@@ -11850,8 +11859,8 @@
    "tendance": [
     254,
     22,
-    2573,
-    147
+    2575,
+    148
    ],
    "lieux": [
     [
@@ -13886,7 +13895,7 @@
     "Attaques et combats": [
      14,
      27,
-     8
+     7
     ],
     "Autres violences": [
      8,
@@ -14327,7 +14336,7 @@
    ],
    "tendance": [
     43,
-    16,
+    15,
     1450,
     644
    ],
@@ -15307,7 +15316,7 @@
    "tendance": [
     36,
     4,
-    267,
+    268,
     18
    ],
    "lieux": [
@@ -16406,7 +16415,7 @@
     3,
     2,
     195,
-    185
+    184
    ],
    "lieux": [
     [
