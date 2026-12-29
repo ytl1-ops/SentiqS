@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T09:27:18.839Z",
+ "genere": "2026-12-29T09:48:17.420Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -863,7 +863,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.5,
+   "score": 27.9,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -1073,8 +1073,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.8,
-   "evenements": 170,
+   "score": 50.7,
+   "evenements": 169,
    "confirmes": 58,
    "terroristes": 9,
    "terroristesConfirmes": 6
@@ -1108,15 +1108,15 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 3.8,
+   "score": 3.7,
    "evenements": 14,
    "confirmes": 3,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.3,
-   "evenements": 25,
+   "score": 8.1,
+   "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
@@ -1178,8 +1178,8 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 4.8,
-   "evenements": 18,
+   "score": 5.1,
+   "evenements": 19,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1930,7 +1930,7 @@
    "tendance": [
     10,
     5,
-    313,
+    314,
     198
    ],
    "lieux": [
@@ -5175,7 +5175,7 @@
    "tendance": [
     13,
     2,
-    318,
+    319,
     37
    ],
    "lieux": [
@@ -5696,8 +5696,8 @@
    "tendance": [
     2,
     0,
-    259,
-    14
+    258,
+    15
    ],
    "lieux": [],
    "derniers": [
@@ -5914,8 +5914,8 @@
    "tendance": [
     33,
     10,
-    452,
-    160
+    449,
+    163
    ],
    "lieux": [
     [
@@ -8182,8 +8182,8 @@
    "tendance": [
     12,
     1,
-    366,
-    29
+    365,
+    30
    ],
    "lieux": [
     [
@@ -8957,7 +8957,7 @@
    "tendance": [
     44,
     41,
-    443,
+    444,
     307
    ],
    "lieux": [
@@ -9925,8 +9925,8 @@
    },
    "accidents": {
     "Accidents de la route": [
-     10,
-     10,
+     11,
+     11,
      0
     ],
     "Inondations et intempéries": [
@@ -9973,6 +9973,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Accidents de la route en 2026 : 157 morts",
+     "extrait": "À la date du 27 décembre, 157 personnes ont perdu la vie dans 151 accidents, contre 121 tués dans 113 drames un an plus tôt à la même période.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "ION News",
+     "url": "https://ionnews.mu/accidents-de-la-route-en-2026-157-morts/"
+    },
     {
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -10071,23 +10082,12 @@
      "recoupe": true,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/cyclone-bertrand-les-previsions-de-trajectoire-indiquent-un-passage-lest-de-rodrigues"
-    },
-    {
-     "date": "14/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Accidents de la route : 157 morts en 2017, déjà 150 au 13 décembre 2026",
-     "extrait": "Au 13 décembre 2026, 150 personnes sont mortes dans 144 accidents routels à Maurice, surpassant le bilan de 2025 et approchant celui de 2017 (157 morts).",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Defi Media — Maurice",
-     "url": "https://defimedia.info/accidents-de-la-route-157-morts-en-2017-deja-150-au-13-decembre-2026"
     }
    ],
    "tendance": [
     16,
     2,
-    362,
+    363,
     31
    ],
    "lieux": [
@@ -11518,9 +11518,9 @@
      2
     ],
     "Attaques et combats": [
-     98,
+     97,
      106,
-     8
+     9
     ],
     "Terrorisme": [
      36,
@@ -11830,10 +11830,10 @@
     }
    ],
    "tendance": [
-    254,
-    21,
-    2567,
-    139
+    253,
+    22,
+    2568,
+    141
    ],
    "lieux": [
     [
@@ -14310,8 +14310,8 @@
    "tendance": [
     42,
     16,
-    1444,
-    643
+    1445,
+    644
    ],
    "lieux": [
     [
@@ -14657,9 +14657,9 @@
      2
     ],
     "Attaques et combats": [
+     18,
      19,
-     19,
-     0
+     1
     ]
    },
    "accidents": {
@@ -14700,10 +14700,10 @@
     }
    ],
    "tendance": [
-    41,
-    3,
+    40,
+    4,
     263,
-    16
+    17
    ],
    "lieux": [
     [
@@ -15284,7 +15284,7 @@
    "tendance": [
     35,
     4,
-    262,
+    263,
     18
    ],
    "lieux": [
@@ -15977,7 +15977,7 @@
    "tendance": [
     18,
     0,
-    252,
+    253,
     8
    ],
    "lieux": [
@@ -15987,7 +15987,7 @@
      3,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
        "La Nouvelle Tribune",
        "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
@@ -16086,7 +16086,7 @@
    ],
    "derniers": [
     {
-     "date": "28/12/2026",
+     "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
@@ -16382,7 +16382,7 @@
    "tendance": [
     3,
     2,
-    193,
+    194,
     188
    ],
    "lieux": [
@@ -17449,8 +17449,8 @@
      1
     ],
     "Attaques et combats": [
-     12,
-     12,
+     13,
+     13,
      0
     ],
     "Enlèvements": [
@@ -17599,9 +17599,9 @@
     }
    ],
    "tendance": [
-    25,
+    26,
     1,
-    320,
+    321,
     13
    ],
    "lieux": [
@@ -17743,6 +17743,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Un «nouveau départ» pour Donovan Marx alors que lui et sa famille retournent sur les lieux de l'attaque",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/southafrica/crime-and-courts/new-beginning-for-donovan-marx-as-he-and-his-family-return-to-scene-of-attack-20261229/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "Une fillette de Mpumalanga de 2 mois retrouvée disparue, une femme de 19 ans arrêtée pour enlèvement",
@@ -17839,17 +17850,6 @@
      "recoupe": false,
      "src": "News24",
      "url": "https://www.news24.com/southafrica/news/i-am-not-afraid-of-death-74-year-olds-front-row-view-of-zama-zamas-deadly-ambush-20261224/"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Neuf corps retrouvés dans le RAS après des affrontements présumés liés à l'exploitation minière illégale",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "O Pais Mozambique",
-     "url": "https://opais.co.mz/nove-corpos-encontrados-na-ras-apos-alegados-confrontos-ligados-a-mineracao-ilegal/"
     }
    ]
   },
