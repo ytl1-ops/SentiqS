@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T17:13:57.330Z",
+ "genere": "2026-12-29T19:22:43.759Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -854,7 +854,7 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 3.4,
+   "score": 3.3,
    "evenements": 5,
    "confirmes": 1,
    "terroristes": 2,
@@ -882,7 +882,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.7,
+   "score": 27.6,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
@@ -903,10 +903,10 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 5.3,
-   "evenements": 8,
+   "score": 5.8,
+   "evenements": 9,
    "confirmes": 2,
-   "terroristes": 1,
+   "terroristes": 2,
    "terroristesConfirmes": 1
   },
   "CV": {
@@ -917,7 +917,7 @@
    "terroristesConfirmes": 0
   },
   "DJ": {
-   "score": 1.2,
+   "score": 1.1,
    "evenements": 2,
    "confirmes": 1,
    "terroristes": 0,
@@ -1071,7 +1071,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.8,
+   "score": 6.7,
    "evenements": 18,
    "confirmes": 2,
    "terroristes": 7,
@@ -1092,8 +1092,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.9,
-   "evenements": 170,
+   "score": 52.4,
+   "evenements": 171,
    "confirmes": 58,
    "terroristes": 10,
    "terroristesConfirmes": 6
@@ -1162,7 +1162,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.2,
+   "score": 9.3,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1474,8 +1474,8 @@
    "tendance": [
     3,
     0,
-    205,
-    111
+    209,
+    110
    ],
    "lieux": [
     [
@@ -1768,7 +1768,7 @@
    "tendance": [
     1,
     1,
-    134,
+    135,
     9
    ],
    "lieux": [
@@ -1836,8 +1836,8 @@
    },
    "accidents": {
     "Accidents de la route": [
-     1,
-     3,
+     2,
+     4,
      2
     ],
     "Incendies et explosions accidentelles": [
@@ -1890,6 +1890,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Trois morts dans une collision frontale à Agbatitoé",
+     "extrait": "[Togonews] La route nationale n°1 a encore tué. Lundi, à Agbatitoé, dans la commune de Haho 3, un camion-citerne venu de Ouagadougou a percuté de plein fouet une voiture immatriculée au Togo.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (TG)",
+     "url": "https://fr.allafrica.com/stories/202612290409.html"
+    },
     {
      "date": "21/12/2026",
      "type": "Accidents de la route",
@@ -1949,8 +1960,8 @@
    "tendance": [
     9,
     6,
-    320,
-    199
+    321,
+    198
    ],
    "lieux": [
     [
@@ -3119,8 +3130,8 @@
    "tendance": [
     102,
     5,
-    1079,
-    53
+    1078,
+    55
    ],
    "lieux": [
     [
@@ -4443,8 +4454,8 @@
      0
     ],
     "Terrorisme": [
-     2,
-     2,
+     3,
+     3,
      0
     ],
     "Autres violences": [
@@ -4655,9 +4666,9 @@
     }
    ],
    "tendance": [
-    13,
+    14,
     1,
-    249,
+    251,
     24
    ],
    "lieux": [
@@ -4738,6 +4749,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Cameroun: douze militaires tués dans une attaque du groupe Iswap dans le nord du pays",
+     "extrait": "Douze militaires camerounais sont morts samedi dernier dans une attaque attribuée à l'un des groupes issus de Boko Haram, l’État islamique en Afrique de l’Ouest, l'Iswap.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261229-cameroun-douze-militaires-tu%C3%A9s-dans-une-attaque-du-groupe-iswap-dans-le-nord-du-pays"
+    },
     {
      "date": "29/12/2026",
      "type": "Terrorisme",
@@ -4836,17 +4858,6 @@
      "recoupe": false,
      "src": "Mimi Mefo Info",
      "url": "https://mimimefoinfos.com/naseri-clovis-shooting-sky-b-christmas-threat/"
-    },
-    {
-     "date": "07/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Yaoundé II : Désaveu total des autorités traditionnelles face aux attaques tribales",
-     "extrait": "Dans une correspondance officielle datée du 5 décembre 2026 adressée au Président National du Rdpc, Paul Biya, les autorités traditionnelles, élites et militants autochtones de […]",
-     "lieu": "Yaoundé",
-     "recoupe": false,
-     "src": "Actu Cameroun",
-     "url": "https://actucameroun.com/2026/12/07/yaounde-ii-desaveu-total-des-autorites-traditionnelles-face-aux-attaques-tribales/"
     }
    ]
   },
@@ -4869,7 +4880,7 @@
    "tendance": [
     3,
     0,
-    58,
+    59,
     0
    ],
    "lieux": [],
@@ -5211,8 +5222,8 @@
    "tendance": [
     13,
     2,
-    326,
-    42
+    325,
+    44
    ],
    "lieux": [
     [
@@ -5479,7 +5490,7 @@
    "tendance": [
     4,
     0,
-    106,
+    107,
     6
    ],
    "lieux": [
@@ -5755,8 +5766,8 @@
    "tendance": [
     2,
     0,
-    271,
-    16
+    270,
+    17
    ],
    "lieux": [],
    "derniers": [
@@ -5973,7 +5984,7 @@
    "tendance": [
     32,
     10,
-    453,
+    455,
     167
    ],
    "lieux": [
@@ -6323,7 +6334,7 @@
    "tendance": [
     4,
     0,
-    76,
+    78,
     10
    ],
    "lieux": [
@@ -6423,8 +6434,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     11,
-     16,
+     12,
+     17,
      3
     ],
     "Effondrements et naufrages": [
@@ -6441,8 +6452,14 @@
    "zonesAccidents": [
     [
      "Conakry",
-     5,
+     6,
      [
+      [
+       "29/12/2026",
+       "Conakry : un incendie ravage le domicile de Mohamed Koumbassa, manager de l’artiste Azaya",
+       "Guineematin.com",
+       "https://guineematin.com/2026/12/29/conakry-un-incendie-ravage-le-domicile-de-mohamed-koumbassa-manager-de-lartiste-azaya/?utm_source=rss&utm_medium=rss&utm_campaign=conakry-un-incendie-ravage-le-domicile-de-mohamed-koumbassa-manager-de-lartiste-azaya"
+      ],
       [
        "28/12/2026",
        "Samatra : deux morts et huit blessés dans un accident de camion",
@@ -6466,12 +6483,6 @@
        "Drame à Conakry : un enseignant meurt dans un incendie à Entag Fassa",
        "Guineematin.com",
        "https://guineematin.com/2026/12/03/drame-a-conakry-un-enseignant-meurt-dans-un-incendie-a-entag-fassa/?utm_source=rss&utm_medium=rss&utm_campaign=drame-a-conakry-un-enseignant-meurt-dans-un-incendie-a-entag-fassa"
-      ],
-      [
-       "04/11/2026",
-       "Conakry : l’orphelinat Abou Mangué ravagé par un incendie pour la quatrième fois",
-       "Guineematin.com",
-       "https://guineematin.com/2026/11/04/conakry-lorphelinat-abou-mangue-ravage-par-un-incendie-pour-la-quatrieme-fois/?utm_source=rss&utm_medium=rss&utm_campaign=conakry-lorphelinat-abou-mangue-ravage-par-un-incendie-pour-la-quatrieme-fois"
       ]
      ]
     ],
@@ -6717,6 +6728,17 @@
      "url": "https://mediaguinee.com/2026/12/kankan-deux-enfants-de-2-et-3-ans-perissent-dans-un-incendie-a-hermakono-1/"
     },
     {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Conakry : un incendie ravage le domicile de Mohamed Koumbassa, manager de l’artiste Azaya",
+     "extrait": "Un incendie s’est déclaré dans la matinée de ce mardi 29 décembre 2026 au domicile de Mohamed Koumbassa, manager de l’artiste Azaya et directeur général du label Musique sans frontières.",
+     "lieu": "Conakry",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2026/12/29/conakry-un-incendie-ravage-le-domicile-de-mohamed-koumbassa-manager-de-lartiste-azaya/?utm_source=rss&utm_medium=rss&utm_campaign=conakry-un-incendie-ravage-le-domicile-de-mohamed-koumbassa-manager-de-lartiste-azaya"
+    },
+    {
      "date": "28/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
@@ -6803,23 +6825,12 @@
      "recoupe": false,
      "src": "Africaguinee",
      "url": "https://www.africaguinee.com/nzerekore-le-domicile-dun-journaliste-ravage-par-un-incendie/"
-    },
-    {
-     "date": "17/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Mandiana : 22 cases réduites en cendres dans une série d’incendies à Kôtèbatou",
-     "extrait": "La localité de Kôtèbatou, dans la préfecture de Mandiana, est confrontée depuis plusieurs jours à une série d’incendies dont l’origine reste inconnue.",
-     "lieu": "Mandiana",
-     "recoupe": false,
-     "src": "Guineematin.com",
-     "url": "https://guineematin.com/2026/12/17/mandiana-22-cases-reduites-en-cendres-dans-une-serie-dincendies-a-kotebatou/?utm_source=rss&utm_medium=rss&utm_campaign=mandiana-22-cases-reduites-en-cendres-dans-une-serie-dincendies-a-kotebatou"
     }
    ],
    "tendance": [
     11,
     7,
-    306,
+    307,
     178
    ],
    "lieux": [
@@ -7202,7 +7213,7 @@
    "tendance": [
     2,
     1,
-    65,
+    66,
     21
    ],
    "lieux": [
@@ -8286,7 +8297,7 @@
    "tendance": [
     13,
     1,
-    369,
+    372,
     34
    ],
    "lieux": [
@@ -9073,8 +9084,8 @@
    "tendance": [
     46,
     39,
-    454,
-    301
+    457,
+    299
    ],
    "lieux": [
     [
@@ -9809,6 +9820,11 @@
      1,
      1,
      0
+    ],
+    "Terrorisme": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -9939,17 +9955,23 @@
     }
    ],
    "tendance": [
-    4,
+    5,
     2,
-    126,
+    127,
     16
    ],
    "lieux": [
     [
      "Nouakchott",
+     2,
      1,
-     0,
      [
+      [
+       "29/12/2026",
+       "Nouakchott va accueillir en mars prochain deux conférences de l’OCI consacrées au terrorisme et à la jeunesse",
+       "fr.saharamedias.net",
+       "https://fr.saharamedias.net/nouakchott-va-accueillir-en-mars-prochain-deux-conferences-de-loci-consacrees-au-terrorisme-et-a-la-jeunesse/"
+      ],
       [
        "15/12/2026",
        "Mauritanie: la police disperse une manifestation contre «l’arrestation arbitraire» de militants",
@@ -9960,6 +9982,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Nouakchott va accueillir en mars prochain deux conférences de l’OCI consacrées au terrorisme et à la jeunesse",
+     "extrait": "La Mauritanie et l’Organisation de la coopération islamique ont signé des accords portant sur l’organisation de deux conférences à Nouakchott du 24 au 26 mars 2027.",
+     "lieu": "Nouakchott",
+     "recoupe": false,
+     "src": "fr.saharamedias.net",
+     "url": "https://fr.saharamedias.net/nouakchott-va-accueillir-en-mars-prochain-deux-conferences-de-loci-consacrees-au-terrorisme-et-a-la-jeunesse/"
+    },
     {
      "date": "15/12/2026",
      "type": "Manifestations et émeutes",
@@ -11129,7 +11162,7 @@
    "tendance": [
     5,
     0,
-    110,
+    111,
     5
    ],
    "lieux": [
@@ -11343,7 +11376,7 @@
    "tendance": [
     12,
     9,
-    221,
+    220,
     147
    ],
    "lieux": [
@@ -11661,8 +11694,8 @@
      1
     ],
     "Autres violences": [
-     40,
-     42,
+     41,
+     43,
      2
     ]
    },
@@ -11958,10 +11991,10 @@
     }
    ],
    "tendance": [
-    255,
+    256,
     22,
-    2614,
-    161
+    2616,
+    167
    ],
    "lieux": [
     [
@@ -12003,9 +12036,15 @@
     ],
     [
      "Zamfara",
-     17,
+     18,
      5,
      [
+      [
+       "29/12/2026",
+       "Nigeria : au moins 18 villageois tués lors d’un baptême à Tungar Sakke, dans le Zamfara",
+       "Points Chauds Online",
+       "https://pointschauds.info/nigeria-au-moins-18-villageois-tues-lors-dun-bapteme-a-tungar-sakke-dans-le-zamfara/"
+      ],
       [
        "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -12029,12 +12068,6 @@
        "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
        "Premium Times",
        "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
-      ],
-      [
-       "27/12/2026",
-       "Les gardes de Zamfara auraient tué 16 bandits lors de multiples rencontres",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/27/zamfara-guards-reportedly-kill-16-bandits-in-multiple-encounters/"
       ]
      ]
     ],
@@ -13271,6 +13304,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Nigeria : au moins 18 villageois tués lors d’un baptême à Tungar Sakke, dans le Zamfara",
+     "extrait": "Des assaillants à moto ont attaqué dimanche soir le village de Tungar Sakke, dans le nord-ouest du Nigeria, pendant une cérémonie de baptême.",
+     "lieu": "Zamfara",
+     "recoupe": false,
+     "src": "Points Chauds Online",
+     "url": "https://pointschauds.info/nigeria-au-moins-18-villageois-tues-lors-dun-bapteme-a-tungar-sakke-dans-le-zamfara/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Attaque de Boko Haram : le Nigeria présente ses condoléances au Tchad après la mort de 56 militaires",
@@ -13367,17 +13411,6 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/inside-apc-adc-ndc-manifestos-tinubu-atiku-obis-competing-plans-for-nigeria/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Le CP d'Osun ordonne une amélioration de la sécurité après les enlèvements",
-     "extrait": "",
-     "lieu": "Osun",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/osun-cp-orders-improved-security-after-kidnapping-incidents-2/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -13591,8 +13624,8 @@
    "tendance": [
     38,
     2,
-    252,
-    21
+    253,
+    22
    ],
    "lieux": [
     [
@@ -14053,8 +14086,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     16,
-     32,
+     17,
+     33,
      14
     ],
     "Effondrements et naufrages": [
@@ -14346,6 +14379,17 @@
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
+     "titre": "Linguère : le ministre de l’Intérieur inaugure le centre secondaire d’incendie et de secours de Dahra",
+     "extrait": "Linguère : le ministre de l’Intérieur inaugure le centre secondaire d’incendie et de secours de DahraDahra Djoloff, 29 déc (APS) – Le ministre de l’Intérieur et de la Sécurité publique, Mouhamadou…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "APS — Agence Sénégalaise Presse",
+     "url": "https://aps.sn/linguere-le-ministre-de-linterieur-inaugure-le-centre-secondaire-dincendie-et-de-secours-de-dahra/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
      "titre": "Un enfant tué et sa sœur grièvement blessée dans un incendie à Touba",
      "extrait": "",
      "lieu": "Touba",
@@ -14440,24 +14484,13 @@
      "recoupe": true,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/Actualites/parcelles-assainies-un-enfant-de-8-ans-provoque-un-incendie-dans-son-domicile-familial-avec-son-petard_n_999007188.html"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Chaleur extrême, inondations, maladies : quand le dérèglement climatique fragilise la santé physique et mentale des Sénégalais",
-     "extrait": "Le dérèglement climatique ne menace plus seulement les écosystèmes et les moyens de subsistance. Il pèse désormais directement sur la santé des populations.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/Sante/chaleur-extreme-inondations-maladies-quand-le-dereglement-climatique-fragilise-la-sante-physique-et-mentale-des-senegalais_n_999007325.html"
     }
    ],
    "tendance": [
     43,
     15,
     1468,
-    647
+    652
    ],
    "lieux": [
     [
@@ -16128,7 +16161,7 @@
    "tendance": [
     19,
     0,
-    257,
+    258,
     9
    ],
    "lieux": [
@@ -16244,17 +16277,6 @@
    "derniers": [
     {
      "date": "29/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "mod",
-     "titre": "N'Djamena : trois présumés cambrioleurs interpellés et une arme saisie par la police",
-     "extrait": "La police tchadienne a interpellé trois présumés cambrioleurs à N'Djamena lors d'une opération marquée par des blessés et la saisie d'une arme. Deux complices sont activement recherchés.",
-     "lieu": "N'Djamena",
-     "recoupe": false,
-     "src": "Alwihda Info (Tchad)",
-     "url": "https://www.alwihdainfo.com/ndjamena-trois-presumes-cambrioleurs-interpelles-et-une-arme-saisie-par-la-police/"
-    },
-    {
-     "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
@@ -16263,6 +16285,17 @@
      "recoupe": true,
      "src": "La Nouvelle Tribune",
      "url": "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "mod",
+     "titre": "N'Djamena : trois présumés cambrioleurs interpellés et une arme saisie par la police",
+     "extrait": "La police tchadienne a interpellé trois présumés cambrioleurs à N'Djamena lors d'une opération marquée par des blessés et la saisie d'une arme. Deux complices sont activement recherchés.",
+     "lieu": "N'Djamena",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/ndjamena-trois-presumes-cambrioleurs-interpelles-et-une-arme-saisie-par-la-police/"
     },
     {
      "date": "27/12/2026",
@@ -16539,8 +16572,8 @@
    "tendance": [
     3,
     2,
-    199,
-    179
+    198,
+    180
    ],
    "lieux": [
     [
@@ -16878,7 +16911,7 @@
    "tendance": [
     10,
     0,
-    414,
+    419,
     8
    ],
    "lieux": [
@@ -17415,7 +17448,7 @@
    "tendance": [
     8,
     3,
-    185,
+    186,
     44
    ],
    "lieux": [
