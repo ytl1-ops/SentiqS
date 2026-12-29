@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T11:29:49.210Z",
+ "genere": "2026-12-29T11:41:39.449Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -859,7 +859,7 @@
    "terroristesConfirmes": 0
   },
   "BJ": {
-   "score": 0.6,
+   "score": 0.5,
    "evenements": 3,
    "confirmes": 0,
    "terroristes": 0,
@@ -873,9 +873,9 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.2,
+   "score": 26,
    "evenements": 78,
-   "confirmes": 28,
+   "confirmes": 27,
    "terroristes": 3,
    "terroristesConfirmes": 1
   },
@@ -1083,7 +1083,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.1,
+   "score": 52.6,
    "evenements": 169,
    "confirmes": 58,
    "terroristes": 9,
@@ -3000,6 +3000,17 @@
      "date": "29/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
+     "titre": "Bayengo Mufunza dénonce les difficultés de prise en charge des équipes de riposte contre Ebola",
+     "extrait": "L'ancien député et maire de Beni, Bayengo Mufunza, dénonce les mauvaises conditions de prise en charge du personnel soignant engagé dans la riposte contre Ebola dans les régions de Beni, Butembo et…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2026/12/28/actualite/sante/bayengo-mufunza-denonce-les-difficultes-de-prise-en-charge-des-equipes-de"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
      "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
      "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
      "lieu": "Beni, Kinshasa",
@@ -3017,17 +3028,6 @@
      "recoupe": true,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Bayengo Mufunza dénonce les difficultés de prise en charge des équipes de riposte contre Ebola",
-     "extrait": "L'ancien député et maire de Beni, Bayengo Mufunza, dénonce les mauvaises conditions de prise en charge du personnel soignant engagé dans la riposte contre Ebola dans les régions de Beni, Butembo et…",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Radio Okapi (RD Congo)",
-     "url": "https://www.radiookapi.net/2026/12/28/actualite/sante/bayengo-mufunza-denonce-les-difficultes-de-prise-en-charge-des-equipes-de"
     },
     {
      "date": "28/12/2026",
@@ -3110,8 +3110,8 @@
    "tendance": [
     100,
     5,
-    1066,
-    48
+    1068,
+    49
    ],
    "lieux": [
     [
@@ -4389,7 +4389,7 @@
    "tendance": [
     1,
     0,
-    42,
+    44,
     6
    ],
    "lieux": [
@@ -4642,7 +4642,7 @@
    "tendance": [
     13,
     1,
-    244,
+    245,
     24
    ],
    "lieux": [
@@ -5453,7 +5453,7 @@
    "tendance": [
     4,
     0,
-    105,
+    106,
     5
    ],
    "lieux": [
@@ -5717,7 +5717,7 @@
    "tendance": [
     2,
     0,
-    262,
+    264,
     16
    ],
    "lieux": [],
@@ -5935,7 +5935,7 @@
    "tendance": [
     33,
     9,
-    450,
+    451,
     164
    ],
    "lieux": [
@@ -6285,7 +6285,7 @@
    "tendance": [
     4,
     0,
-    75,
+    76,
     10
    ],
    "lieux": [
@@ -8978,8 +8978,8 @@
    "tendance": [
     45,
     40,
-    447,
-    304
+    446,
+    305
    ],
    "lieux": [
     [
@@ -10114,7 +10114,7 @@
    "tendance": [
     16,
     2,
-    361,
+    362,
     35
    ],
    "lieux": [
@@ -10629,7 +10629,7 @@
    "tendance": [
     34,
     2,
-    221,
+    222,
     10
    ],
    "lieux": [
@@ -11242,7 +11242,7 @@
    "tendance": [
     12,
     9,
-    219,
+    220,
     148
    ],
    "lieux": [
@@ -11567,8 +11567,8 @@
    },
    "accidents": {
     "Épidémies": [
-     8,
      9,
+     10,
      1
     ],
     "Accidents de la route": [
@@ -11747,6 +11747,17 @@
    "derniersAccidents": [
     {
      "date": "29/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "De la réponse au choléra au renforcement des soins de santé au Nigeria",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": true,
+     "src": "ReliefWeb",
+     "url": "https://reliefweb.int/report/nigeria/cholera-response-stronger-health-care-across-nigeria"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
@@ -11843,23 +11854,12 @@
      "recoupe": false,
      "src": "Points Chauds Online",
      "url": "https://pointschauds.info/nigeria-le-reseau-electrique-national-seffondre-deux-fois-en-deux-jours-le-pays-plonge-dans-le-noir/"
-    },
-    {
-     "date": "17/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Au Congo, Ebola se trouve à proximité d'une méga ville qui provoque panique et désespoir",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Business News Nigeria",
-     "url": "https://businessday.ng/africa/article/in-congo-ebola-inches-close-to-a-mega-city-sparking-panic-and-desperation/"
     }
    ],
    "tendance": [
     254,
     22,
-    2575,
+    2578,
     148
    ],
    "lieux": [
@@ -13490,7 +13490,7 @@
    "tendance": [
     36,
     2,
-    248,
+    249,
     20
    ],
    "lieux": [
@@ -14337,8 +14337,8 @@
    "tendance": [
     43,
     15,
-    1450,
-    644
+    1454,
+    643
    ],
    "lieux": [
     [
@@ -15603,7 +15603,7 @@
      "titre": "MSF suspend les cliniques de Boma et Maruwa après que des hommes armés ont braqué le personnel sous la menace d’une arme",
      "extrait": "",
      "lieu": "Djouba",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Sudans Post",
      "url": "https://www.sudanspost.com/msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint/?utm_source=rss&utm_medium=rss&utm_campaign=msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint"
     },
@@ -16414,7 +16414,7 @@
    "tendance": [
     3,
     2,
-    195,
+    196,
     184
    ],
    "lieux": [
@@ -17290,7 +17290,7 @@
    "tendance": [
     9,
     2,
-    184,
+    185,
     42
    ],
    "lieux": [
