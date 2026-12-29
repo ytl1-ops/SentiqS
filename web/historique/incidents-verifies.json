@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T14:58:12.173Z",
+ "genere": "2026-12-29T15:48:25.943Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -873,7 +873,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.2,
+   "score": 27.1,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
@@ -1034,8 +1034,8 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.6,
-   "evenements": 17,
+   "score": 8.9,
+   "evenements": 18,
    "confirmes": 9,
    "terroristes": 3,
    "terroristesConfirmes": 2
@@ -1055,7 +1055,7 @@
    "terroristesConfirmes": 0
   },
   "MW": {
-   "score": 0.8,
+   "score": 0.7,
    "evenements": 5,
    "confirmes": 0,
    "terroristes": 0,
@@ -1083,7 +1083,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.3,
+   "score": 52.7,
    "evenements": 170,
    "confirmes": 58,
    "terroristes": 10,
@@ -2830,9 +2830,9 @@
    },
    "accidents": {
     "Épidémies": [
-     61,
+     60,
      65,
-     4
+     5
     ],
     "Accidents de la route": [
      1,
@@ -3110,8 +3110,8 @@
    "tendance": [
     102,
     5,
-    1077,
-    50
+    1076,
+    52
    ],
    "lieux": [
     [
@@ -4648,7 +4648,7 @@
    "tendance": [
     13,
     1,
-    247,
+    248,
     24
    ],
    "lieux": [
@@ -5203,7 +5203,7 @@
     13,
     2,
     326,
-    40
+    41
    ],
    "lieux": [
     [
@@ -5965,7 +5965,7 @@
     32,
     10,
     453,
-    165
+    166
    ],
    "lieux": [
     [
@@ -6810,8 +6810,8 @@
    "tendance": [
     10,
     7,
-    303,
-    179
+    304,
+    178
    ],
    "lieux": [
     [
@@ -7187,8 +7187,8 @@
    "tendance": [
     2,
     1,
-    64,
-    20
+    63,
+    21
    ],
    "lieux": [
     [
@@ -8156,6 +8156,11 @@
      1,
      1,
      0
+    ],
+    "Incendies et explosions accidentelles": [
+     1,
+     1,
+     0
     ]
    },
    "zonesAccidents": [
@@ -8170,9 +8175,32 @@
        "https://fr.le360.ma/societe/revue-du-web-le-football-marocain-en-deuil-apres-la-mort-de-hilal-ferdaoussi-joueur-du-fus-de-rabat_VDVHBNNNZNBJ3KLMKH5EQXVMJA/"
       ]
      ]
+    ],
+    [
+     "Tanger",
+     1,
+     [
+      [
+       "29/12/2026",
+       "Tanger: un violent incendie maîtrisé dans une usine textile, une enquête ouverte",
+       "Le360",
+       "https://fr.le360.ma/societe/tanger-un-violent-incendie-maitrise-dans-une-usine-textile-une-enquete-ouverte_XCOYHAGKLZDDZKR5BUTEOHSB5Q/"
+      ]
+     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Tanger: un violent incendie maîtrisé dans une usine textile, une enquête ouverte",
+     "extrait": "",
+     "lieu": "Tanger",
+     "recoupe": false,
+     "src": "Le360",
+     "url": "https://fr.le360.ma/societe/tanger-un-violent-incendie-maitrise-dans-une-usine-textile-une-enquete-ouverte_XCOYHAGKLZDDZKR5BUTEOHSB5Q/"
+    },
     {
      "date": "24/12/2026",
      "type": "Accidents de la route",
@@ -8244,7 +8272,7 @@
     13,
     1,
     369,
-    33
+    34
    ],
    "lieux": [
     [
@@ -8745,8 +8773,8 @@
      26
     ],
     "Attaques et combats": [
-     9,
-     16,
+     10,
+     17,
      4
     ],
     "Autres violences": [
@@ -9016,9 +9044,9 @@
     }
    ],
    "tendance": [
-    45,
+    46,
     39,
-    451,
+    454,
     303
    ],
    "lieux": [
@@ -9295,6 +9323,31 @@
      ]
     ],
     [
+     "Kéniéba",
+     3,
+     0,
+     [
+      [
+       "29/12/2026",
+       "À Kéniéba, une embuscade déjouée met au jour l’envers dangereux des corridors aurifères",
+       "Maliactu",
+       "https://maliactu.net/a-kenieba-une-embuscade-dejouee-met-au-jour-lenvers-dangereux-des-corridors-auriferes/"
+      ],
+      [
+       "18/12/2026",
+       "Kéniéba : quatre hommes soupçonnés de braquages arrêtés par la police",
+       "Malijet",
+       "https://malijet.com/les_faits_divers_au_mali/313330-kenieba-quatre-hommes-soupconnes-de-braquages-arretes-par.html"
+      ],
+      [
+       "02/12/2026",
+       "Bamako : deux suspects arrêtés pour des braquages sur les sites d'orpaillage de Kéniéba",
+       "Malijet",
+       "https://malijet.com/les_faits_divers_au_mali/313031-bamako-deux-suspects-arretes-pour-des-braquages-sur-les-si.html"
+      ]
+     ]
+    ],
+    [
      "Léré",
      3,
      3,
@@ -9429,25 +9482,6 @@
        "Opération Dougoukoloko : Quatre terroristes neutralisés à Tédié et des positions ennemies frappées près de Tessalit",
        "AMAP — Agence Malienne Presse",
        "https://amap.ml/2026/12/01/operation-dougoukoloko-quatre-terroristes-neutralises-a-tedie-et-des-positions-ennemies-frappees-pres-de-tessalit/"
-      ]
-     ]
-    ],
-    [
-     "Kéniéba",
-     2,
-     0,
-     [
-      [
-       "18/12/2026",
-       "Kéniéba : quatre hommes soupçonnés de braquages arrêtés par la police",
-       "Malijet",
-       "https://malijet.com/les_faits_divers_au_mali/313330-kenieba-quatre-hommes-soupconnes-de-braquages-arretes-par.html"
-      ],
-      [
-       "02/12/2026",
-       "Bamako : deux suspects arrêtés pour des braquages sur les sites d'orpaillage de Kéniéba",
-       "Malijet",
-       "https://malijet.com/les_faits_divers_au_mali/313031-bamako-deux-suspects-arretes-pour-des-braquages-sur-les-si.html"
       ]
      ]
     ],
@@ -9623,6 +9657,17 @@
     {
      "date": "29/12/2026",
      "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "À Kéniéba, une embuscade déjouée met au jour l’envers dangereux des corridors aurifères",
+     "extrait": "Mali Actu - maliactu.net - Mali Actualités, Les Actus et Informations sur le Mali Mali Actu À Kéniéba, une embuscade déjouée met au jour l’envers dangereux des corridors aurifères La circulation…",
+     "lieu": "Kéniéba",
+     "recoupe": false,
+     "src": "Maliactu",
+     "url": "https://maliactu.net/a-kenieba-une-embuscade-dejouee-met-au-jour-lenvers-dangereux-des-corridors-auriferes/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
      "extrait": "Deux bases terroristes ont été frappées et un véhicule a été détruit lors d'interventions les 25 et 26 décembre.",
@@ -9718,17 +9763,6 @@
      "recoupe": false,
      "src": "Bamada",
      "url": "https://bamada.net/yanfolila-deux-redoutables-braqueurs-arretes-par-les-elements-de-la-bmi"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Mali: dix civils d'une même famille tués par un drone, l'armée et Africa Corps mis en cause",
-     "extrait": "Dix civils, tous membres d'une même famille, dont un nourrisson de 10 jours, ont été tués samedi 19 décembre par une frappe de drone dans la région de Taoudénit, dans le nord du Mali, alors qu'ils…",
-     "lieu": "",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261220-mali-dix-civils-d-une-m%C3%AAme-famille-tu%C3%A9s-par-un-drone-l-arm%C3%A9e-et-africa-corps-mis-en-cause"
     }
    ]
   },
@@ -10155,7 +10189,7 @@
     16,
     2,
     369,
-    38
+    39
    ],
    "lieux": [
     [
@@ -11899,7 +11933,7 @@
    "tendance": [
     255,
     22,
-    2608,
+    2610,
     155
    ],
    "lieux": [
@@ -13446,8 +13480,8 @@
      1
     ],
     "Attaques et combats": [
-     26,
      27,
+     28,
      1
     ],
     "Manifestations et émeutes": [
@@ -13528,9 +13562,9 @@
     }
    ],
    "tendance": [
-    36,
+    37,
     2,
-    251,
+    252,
     20
    ],
    "lieux": [
@@ -13610,9 +13644,15 @@
     ],
     [
      "Gedaref",
-     4,
+     5,
      0,
      [
+      [
+       "29/12/2026",
+       "Les appels se multiplient pour qu'Abiy empêche les milices des Forces de soutien rapide d'attaquer le Soudan",
+       "The Africa Report",
+       "https://www.theafricareport.com/440791/calls-grow-for-abiy-to-stop-rapid-support-forces-militia-from-attacking-sudan/"
+      ],
       [
        "28/12/2026",
        "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
@@ -13770,6 +13810,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "mod",
+     "titre": "Les appels se multiplient pour qu'Abiy empêche les milices des Forces de soutien rapide d'attaquer le Soudan",
+     "extrait": "",
+     "lieu": "Gedaref",
+     "recoupe": false,
+     "src": "The Africa Report",
+     "url": "https://www.theafricareport.com/440791/calls-grow-for-abiy-to-stop-rapid-support-forces-militia-from-attacking-sudan/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
      "titre": "Sudan Protests Closed UN Security Council Meeting on Ethiopia",
@@ -13866,17 +13917,6 @@
      "recoupe": false,
      "src": "Dabanga (anglais)",
      "url": "https://www.dabangasudan.org/en/all-news/article/sudan-war-drone-strikes-damage-blue-nile-youth-centre-and-historic-sports-club"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un drone en tue trois et en blesse 15 à Zalingei",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Darfur24",
-     "url": "https://darfur24.com/en/2026/12/23/drone-strike-kills-three-injures-15-in-zalingei/"
     }
    ]
   },
@@ -14183,9 +14223,9 @@
      [
       [
        "29/12/2026",
-       "Horreur à Touba : un enfant de 2 ans meurt dans un incendie, sa sœur grièvement blessée",
-       "Seneweb",
-       "https://www.seneweb.com/fr/news/Faits-Divers/horreur-a-touba-un-enfant-de-2-ans-meurt-dans-un-incendie-sa-soeur-grievement-blessee_n_999007712.html"
+       "Un enfant tué et sa sœur grièvement blessée dans un incendie à Touba",
+       "Leral",
+       "https://www.leral.net/Un-enfant-tue-et-sa-soeur-grievement-blessee-dans-un-incendie-a-Touba_a414282.html"
       ],
       [
        "23/12/2026",
@@ -14273,12 +14313,12 @@
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
-     "titre": "Horreur à Touba : un enfant de 2 ans meurt dans un incendie, sa sœur grièvement blessée",
-     "extrait": "Un incendie survenu ce mardi 29 décembre 2026 dans une maison du quartier Alomga a coûté la vie au petit S. Sarr, âgé de 2 ans.",
+     "titre": "Un enfant tué et sa sœur grièvement blessée dans un incendie à Touba",
+     "extrait": "",
      "lieu": "Touba",
      "recoupe": true,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/Faits-Divers/horreur-a-touba-un-enfant-de-2-ans-meurt-dans-un-incendie-sa-soeur-grievement-blessee_n_999007712.html"
+     "src": "Leral",
+     "url": "https://www.leral.net/Un-enfant-tue-et-sa-soeur-grievement-blessee-dans-un-incendie-a-Touba_a414282.html"
     },
     {
      "date": "28/12/2026",
@@ -14383,7 +14423,7 @@
    "tendance": [
     43,
     15,
-    1461,
+    1465,
     643
    ],
    "lieux": [
@@ -15778,7 +15818,7 @@
    "tendance": [
     4,
     0,
-    53,
+    55,
     11
    ],
    "lieux": [
@@ -17128,9 +17168,9 @@
      1
     ],
     "Autres violences": [
+     2,
      3,
-     3,
-     0
+     1
     ],
     "Attaques et combats": [
      3,
@@ -17340,10 +17380,10 @@
     }
    ],
    "tendance": [
-    9,
-    2,
-    187,
-    42
+    8,
+    3,
+    186,
+    43
    ],
    "lieux": [
     [
@@ -17696,7 +17736,7 @@
    "tendance": [
     27,
     1,
-    329,
+    330,
     13
    ],
    "lieux": [
