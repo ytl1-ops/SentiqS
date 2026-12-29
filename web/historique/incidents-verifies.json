@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T16:14:07.107Z",
+ "genere": "2026-12-29T17:01:12.427Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -116,6 +116,15 @@
     "weight": 2,
     "src": "Malijet · Actu Cameroun",
     "url": "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
+   },
+   {
+    "cy": "CM",
+    "date": "27/12/2026",
+    "title": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Daily Post · Actu Cameroun · camerounactuel.com",
+    "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
    }
   ],
   "DJ": [
@@ -852,8 +861,8 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.3,
-   "evenements": 7,
+   "score": 3.6,
+   "evenements": 8,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -873,7 +882,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.1,
+   "score": 27.7,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
@@ -894,11 +903,11 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 2.8,
+   "score": 5.3,
    "evenements": 8,
-   "confirmes": 1,
+   "confirmes": 2,
    "terroristes": 1,
-   "terroristesConfirmes": 0
+   "terroristesConfirmes": 1
   },
   "CV": {
    "score": 0.3,
@@ -1027,7 +1036,7 @@
    "terroristesConfirmes": 0
   },
   "MG": {
-   "score": 3.2,
+   "score": 3.1,
    "evenements": 12,
    "confirmes": 1,
    "terroristes": 0,
@@ -1083,7 +1092,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.7,
+   "score": 53.1,
    "evenements": 170,
    "confirmes": 58,
    "terroristes": 10,
@@ -1104,7 +1113,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 14.6,
+   "score": 14.7,
    "evenements": 27,
    "confirmes": 8,
    "terroristes": 0,
@@ -1132,7 +1141,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.8,
+   "score": 14.4,
    "evenements": 30,
    "confirmes": 7,
    "terroristes": 0,
@@ -2137,8 +2146,8 @@
      0
     ],
     "Attaques et combats": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Criminalité violente": [
@@ -2202,9 +2211,9 @@
     }
    ],
    "tendance": [
-    10,
+    11,
     0,
-    82,
+    83,
     10
    ],
    "lieux": [
@@ -2293,6 +2302,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Est de la RDC : les récents combats dans la plaine de la Ruzizi ont poussé plus de 2 500 congolais vers le Burundi, les réfugiés bénéficient des soins dans le camp de Busuma",
+     "extrait": "Est de la RDC : les récents combats dans la plaine de la Ruzizi ont poussé plus de 2 500 congolais vers le Burundi, les réfugiés bénéficient des soins dans le camp de Busuma Image media Patrick Maki…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/29/est-de-la-rdc-les-recents-combats-dans-la-plaine-de-la-ruzizi-ont-pousse-plus-de-2-500"
+    },
     {
      "date": "28/12/2026",
      "type": "Autres violences",
@@ -2391,17 +2411,6 @@
      "recoupe": true,
      "src": "BBC Afrique",
      "url": "https://www.bbc.com/afrique/articles/cx30gjnpqr49o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-     "date": "02/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Burundi : les combats entre le FRN, les FARDC et leurs alliés contraignent de nouvelles familles congolaises à fuir vers Bukinanyana",
-     "extrait": "SOS Médias Burundi Bukinanyana, 2 décembre 2026 — De nouvelles familles congolaises fuyant les affrontements entre les combattants du Front pour la refondation de la nation (FRN), les Forces armées",
-     "lieu": "",
-     "recoupe": false,
-     "src": "SOS Médias Burundi",
-     "url": "https://www.sosmediasburundi.org/2026/12/02/burundi-les-combats-entre-le-frn-les-fardc-et-leurs-allies-contraignent-de-nouvelles-familles-congolaises-a-fuir-vers-bukinanyana/"
     }
    ]
   },
@@ -3110,8 +3119,8 @@
    "tendance": [
     102,
     5,
-    1076,
-    52
+    1079,
+    53
    ],
    "lieux": [
     [
@@ -3232,15 +3241,15 @@
      [
       [
        "29/12/2026",
-       "Les rebelles de Kabila capturent Katoyi et Mitimingi à Masisi",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/29/kabilas-frn-rebels-capture/"
-      ],
-      [
-       "29/12/2026",
        "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
        "Actualité.cd",
        "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+      ],
+      [
+       "29/12/2026",
+       "Les rebelles de Kabila capturent Katoyi et Mitimingi à Masisi",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/29/kabilas-frn-rebels-capture/"
       ],
       [
        "28/12/2026",
@@ -3789,6 +3798,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
+     "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
+     "lieu": "Walikale, Masisi",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "mod",
      "titre": "Les rebelles de Kabila capturent Katoyi et Mitimingi à Masisi",
@@ -3808,17 +3828,6 @@
      "recoupe": false,
      "src": "Bénin Web TV",
      "url": "https://beninwebtv.com/rdc-katoyi-combats-familles-biolo-cholera/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
-     "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
-     "lieu": "Walikale, Masisi",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
     },
     {
      "date": "28/12/2026",
@@ -4648,7 +4657,7 @@
    "tendance": [
     13,
     1,
-    248,
+    249,
     24
    ],
    "lieux": [
@@ -4736,7 +4745,7 @@
      "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
      "extrait": "",
      "lieu": "Extrême-Nord, Yaoundé",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
     },
@@ -4860,7 +4869,7 @@
    "tendance": [
     3,
     0,
-    57,
+    58,
     0
    ],
    "lieux": [],
@@ -5202,8 +5211,8 @@
    "tendance": [
     13,
     2,
-    326,
-    41
+    325,
+    42
    ],
    "lieux": [
     [
@@ -5746,7 +5755,7 @@
    "tendance": [
     2,
     0,
-    269,
+    270,
     16
    ],
    "lieux": [],
@@ -6810,7 +6819,7 @@
    "tendance": [
     11,
     7,
-    305,
+    306,
     178
    ],
    "lieux": [
@@ -7395,7 +7404,7 @@
    "tendance": [
     26,
     2,
-    184,
+    185,
     23
    ],
    "lieux": [
@@ -7959,7 +7968,7 @@
    "tendance": [
     4,
     4,
-    113,
+    114,
     14
    ],
    "lieux": [
@@ -10721,8 +10730,8 @@
    "tendance": [
     34,
     2,
-    227,
-    11
+    226,
+    12
    ],
    "lieux": [
     [
@@ -11334,7 +11343,7 @@
    "tendance": [
     12,
     9,
-    222,
+    221,
     147
    ],
    "lieux": [
@@ -11951,8 +11960,8 @@
    "tendance": [
     255,
     22,
-    2614,
-    159
+    2612,
+    161
    ],
    "lieux": [
     [
@@ -14441,8 +14450,8 @@
    "tendance": [
     43,
     15,
-    1469,
-    642
+    1464,
+    648
    ],
    "lieux": [
     [
@@ -15836,8 +15845,8 @@
    "tendance": [
     4,
     0,
-    55,
-    11
+    54,
+    12
    ],
    "lieux": [
     [
@@ -16113,7 +16122,7 @@
    "tendance": [
     19,
     0,
-    256,
+    257,
     9
    ],
    "lieux": [
@@ -16863,8 +16872,8 @@
    "tendance": [
     10,
     0,
-    410,
-    7
+    409,
+    8
    ],
    "lieux": [
     [
@@ -18131,7 +18140,7 @@
    "tendance": [
     9,
     1,
-    86,
+    87,
     9
    ],
    "lieux": [
