@@ -16,7 +16,8 @@ test('les en-têtes de sécurité sont posés sur tout le site', () => {
   assert.strictEqual(v('X-Frame-Options'), 'SAMEORIGIN');
   assert.strictEqual(v('Content-Security-Policy'), "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests");
   // La fenêtre de connexion Google doit pouvoir répondre à la page.
-  assert.strictEqual(v('Cross-Origin-Opener-Policy'), 'same-origin-allow-popups');
+  // Retiré le 29/12 : connexion Google bloquée après la mise en ligne, on revient à l'état d'avant.
+  assert.ok(!v('Cross-Origin-Opener-Policy'));
   assert.match(v('Permissions-Policy'), /camera=\(\)/);
   // « Ma matinée » peut afficher la ville, à la demande : la page seule, jamais un cadre tiers.
   assert.match(v('Permissions-Policy'), /geolocation=\(self\)/);

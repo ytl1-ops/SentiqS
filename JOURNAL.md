@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- Rien.
+- 29/12 (19 h), `claude/connexion` : YORO signale la connexion Google bloquée. Essai = en ligne sans l'en-tête Cross-Origin-Opener-Policy (cause non prouvée ; page Google, clé, domaines et base répondent).
 
 ## En ligne (main)
 
