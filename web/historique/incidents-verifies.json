@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T17:01:12.427Z",
+ "genere": "2026-12-29T17:13:57.330Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1043,7 +1043,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.9,
+   "score": 8.8,
    "evenements": 18,
    "confirmes": 9,
    "terroristes": 3,
@@ -1092,7 +1092,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.1,
+   "score": 51.9,
    "evenements": 170,
    "confirmes": 58,
    "terroristes": 10,
@@ -1113,8 +1113,8 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 14.7,
-   "evenements": 27,
+   "score": 15,
+   "evenements": 28,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1949,7 +1949,7 @@
    "tendance": [
     9,
     6,
-    319,
+    320,
     199
    ],
    "lieux": [
@@ -5211,7 +5211,7 @@
    "tendance": [
     13,
     2,
-    325,
+    326,
     42
    ],
    "lieux": [
@@ -5755,7 +5755,7 @@
    "tendance": [
     2,
     0,
-    270,
+    271,
     16
    ],
    "lieux": [],
@@ -5973,8 +5973,8 @@
    "tendance": [
     32,
     10,
-    454,
-    166
+    453,
+    167
    ],
    "lieux": [
     [
@@ -7202,7 +7202,7 @@
    "tendance": [
     2,
     1,
-    64,
+    65,
     21
    ],
    "lieux": [
@@ -11960,7 +11960,7 @@
    "tendance": [
     255,
     22,
-    2612,
+    2614,
     161
    ],
    "lieux": [
@@ -13507,8 +13507,8 @@
      1
     ],
     "Attaques et combats": [
-     27,
      28,
+     29,
      1
     ],
     "Manifestations et émeutes": [
@@ -13589,17 +13589,23 @@
     }
    ],
    "tendance": [
-    37,
+    38,
     2,
-    251,
+    252,
     21
    ],
    "lieux": [
     [
      "Darfour",
-     11,
+     12,
      0,
      [
+      [
+       "29/12/2026",
+       "L'armée et la force interarmées ripostent à l'attaque de RSF au Darfour-Nord",
+       "Darfur24",
+       "https://darfur24.com/en/2026/12/29/army-joint-force-repel-rsf-attack-in-north-darfur/"
+      ],
       [
        "28/12/2026",
        "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
@@ -13623,12 +13629,6 @@
        "Soudan : 13 morts dans une frappe de l’armée sur un camp de déplacés (ONG)",
        "AGP Guinée",
        "https://agpguinee.com/soudan-13-morts-dans-une-frappe-de-larmee-sur-un-camp-de-deplaces-ong/"
-      ],
-      [
-       "22/12/2026",
-       "4 mineurs auraient été enlevés par RSF à N. Darfour",
-       "Radio Tamazuj",
-       "https://www.radiotamazuj.org/en/news/article/4-miners-allegedly-abducted-by-rsf-in-n-darfur"
       ]
      ]
     ],
@@ -13764,9 +13764,15 @@
     ],
     [
      "North Darfur",
-     2,
+     3,
      0,
      [
+      [
+       "29/12/2026",
+       "L'armée et la force interarmées ripostent à l'attaque de RSF au Darfour-Nord",
+       "Darfur24",
+       "https://darfur24.com/en/2026/12/29/army-joint-force-repel-rsf-attack-in-north-darfur/"
+      ],
       [
        "28/12/2026",
        "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
@@ -13835,6 +13841,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "L'armée et la force interarmées ripostent à l'attaque de RSF au Darfour-Nord",
+     "extrait": "",
+     "lieu": "North Darfur, Darfour",
+     "recoupe": false,
+     "src": "Darfur24",
+     "url": "https://darfur24.com/en/2026/12/29/army-joint-force-repel-rsf-attack-in-north-darfur/"
+    },
     {
      "date": "29/12/2026",
      "type": "Attaques et combats",
@@ -13933,17 +13950,6 @@
      "recoupe": true,
      "src": "AllAfrica (SD)",
      "url": "https://fr.allafrica.com/stories/202612250187.html"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Guerre au Soudan: les frappes de drones endommagent le centre de la jeunesse du Nil Bleu et le club de sport historique",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Dabanga (anglais)",
-     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-war-drone-strikes-damage-blue-nile-youth-centre-and-historic-sports-club"
     }
    ]
   },
@@ -14450,8 +14456,8 @@
    "tendance": [
     43,
     15,
-    1464,
-    648
+    1468,
+    647
    ],
    "lieux": [
     [
@@ -16420,7 +16426,7 @@
    ],
    "derniersAccidents": [
     {
-     "date": "28/12/2026",
+     "date": "29/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "RN1 : une collision fait 3 morts à Agbatitoè",
@@ -16533,7 +16539,7 @@
    "tendance": [
     3,
     2,
-    198,
+    199,
     179
    ],
    "lieux": [
@@ -16872,7 +16878,7 @@
    "tendance": [
     10,
     0,
-    409,
+    414,
     8
    ],
    "lieux": [
@@ -18463,7 +18469,7 @@
    "tendance": [
     9,
     0,
-    95,
+    96,
     6
    ],
    "lieux": [
