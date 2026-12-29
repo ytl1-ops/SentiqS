@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T01:53:39.219Z",
+ "genere": "2026-12-29T02:02:03.553Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1082,8 +1082,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.3,
-   "evenements": 165,
+   "score": 49.5,
+   "evenements": 168,
    "confirmes": 57,
    "terroristes": 7,
    "terroristesConfirmes": 5
@@ -5853,7 +5853,7 @@
    "tendance": [
     33,
     10,
-    450,
+    451,
     162
    ],
    "lieux": [
@@ -11402,8 +11402,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     44,
-     48,
+     46,
+     50,
      4
     ],
     "Criminalité violente": [
@@ -11412,8 +11412,8 @@
      2
     ],
     "Attaques et combats": [
-     96,
-     103,
+     98,
+     105,
      7
     ],
     "Terrorisme": [
@@ -11724,9 +11724,9 @@
     }
    ],
    "tendance": [
-    247,
+    251,
     20,
-    2541,
+    2549,
     125
    ],
    "lieux": [
@@ -11806,9 +11806,15 @@
     ],
     [
      "Osun",
-     13,
+     14,
      1,
      [
+      [
+       "29/12/2026",
+       "Le CP d'Osun ordonne une amélioration de la sécurité après les enlèvements",
+       "Punch Nigeria",
+       "https://punchng.com/osun-cp-orders-improved-security-after-kidnapping-incidents-2/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
       [
        "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -11832,12 +11838,6 @@
        "L'armée rejette les affirmations selon lesquelles les troupes ont abattu une passagère à Osun",
        "Realnews Magazine",
        "https://realnewsmagazine.net/army-dismisses-claims-troops-shot-dead-female-passenger-in-osun/"
-      ],
-      [
-       "21/12/2026",
-       "Le sénateur Osun salue Ribadu, les services de sécurité pour le sauvetage de quatre chefs enlevés",
-       "Punch Nigeria",
-       "https://punchng.com/osun-senator-hails-ribadu-security-agencies-over-rescue-of-four-abducted-chiefs/?utm_source=rss.punchng.com&utm_medium=web"
       ]
      ]
     ],
@@ -12065,9 +12065,15 @@
     ],
     [
      "Niger State",
-     8,
+     9,
      2,
      [
+      [
+       "29/12/2026",
+       "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
+       "Punch Nigeria",
+       "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
       [
        "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -12091,12 +12097,6 @@
        "Niger gouvernement admet 500 adorateurs enlevés après 119 jours",
        "Daily Trust",
        "https://dailytrust.com/niger-gov-admits-500-worshippers-abducted-after-119-days/"
-      ],
-      [
-       "10/12/2026",
-       "Des troupes tuent un chef présumé du terrorisme et arrêtent un fournisseur présumé au Niger",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-suspected-terrorist-kingpin-arrest-alleged-supplier-in-niger/"
       ]
      ]
     ],
@@ -12944,6 +12944,19 @@
      ]
     ],
     [
+     "Minna",
+     1,
+     0,
+     [
+      [
+       "29/12/2026",
+       "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
+       "Punch Nigeria",
+       "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+      ]
+     ]
+    ],
+    [
      "Port Harcourt",
      1,
      0,
@@ -13011,6 +13024,50 @@
    ],
    "derniers": [
     {
+     "date": "29/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Le CP d'Osun ordonne une amélioration de la sécurité après les enlèvements",
+     "extrait": "",
+     "lieu": "Osun",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/osun-cp-orders-improved-security-after-kidnapping-incidents-2/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "mod",
+     "titre": "Detty December: Les conducteurs d'e-hailing tirent la sonnette d'alarme sur les attaques",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/detty-december-e-hailing-drivers-raise-the-alarm-over-attacks/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Enlèvements",
+     "niveau": "high",
+     "titre": "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
+     "extrait": "",
+     "lieu": "Niger State, Minna",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Un adolescent britannique brandissant un couteau attaque un Nigérian lors d'abus racistes",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/knife-wielding-uk-teen-attacks-nigerian-during-racist-abuse/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
      "date": "28/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
@@ -13075,50 +13132,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/kwara-monarch-seeks-sustained-security-operations-on-bandits/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "mod",
-     "titre": "Mob brûle remorque après il frappe enfant, poteau d'électricité à Oyo",
-     "extrait": "",
-     "lieu": "Oyo",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/28/mob-burns-trailer-after-it-hits-child-electricity-pole-in-oyo/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "EXCLUSIF: Des soldats nigérians combattent Boko Haram et l'ISWAP se plaint de salaires impayés et à moitié payés à Noël; l'armée suggère des problèmes bancaires",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Sahara Reporters",
-     "url": "https://saharareporters.com/2026/12/28/exclusive-nigerian-soldiers-fighting-boko-haram-iswap-complain-unpaid-half-paid-salaries"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
-     "extrait": "",
-     "lieu": "Kogi",
-     "recoupe": true,
-     "src": "Business News Nigeria",
-     "url": "https://businessday.ng/news-2/article/police-joint-security-forces-rescue-four-abducted-women-in-kogi/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
-     "extrait": "",
-     "lieu": "Lokoja",
-     "recoupe": true,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -14179,7 +14192,7 @@
    "tendance": [
     41,
     16,
-    1430,
+    1431,
     642
    ],
    "lieux": [
