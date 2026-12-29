@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T08:26:30.080Z",
+ "genere": "2026-12-29T08:42:58.987Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -1073,7 +1073,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.8,
+   "score": 50.9,
    "evenements": 170,
    "confirmes": 57,
    "terroristes": 9,
@@ -1094,7 +1094,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.7,
+   "score": 16.6,
    "evenements": 27,
    "confirmes": 8,
    "terroristes": 0,
@@ -3100,8 +3100,8 @@
    "tendance": [
     100,
     5,
-    1063,
-    46
+    1062,
+    48
    ],
    "lieux": [
     [
@@ -5420,7 +5420,7 @@
    "tendance": [
     4,
     0,
-    102,
+    103,
     5
    ],
    "lieux": [
@@ -5891,8 +5891,8 @@
    "tendance": [
     33,
     10,
-    450,
-    161
+    451,
+    160
    ],
    "lieux": [
     [
@@ -7170,8 +7170,8 @@
      1
     ],
     "Manifestations et émeutes": [
-     8,
-     8,
+     9,
+     9,
      0
     ],
     "Autres violences": [
@@ -7308,9 +7308,9 @@
     }
    ],
    "tendance": [
-    26,
+    27,
     1,
-    179,
+    180,
     22
    ],
    "lieux": [
@@ -7406,6 +7406,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Gachagua annonce un nouveau plan pour le 5 janvier au milieu des inquiétudes suscitées par les manifestations",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Kenyans.co.ke",
+     "url": "https://www.kenyans.co.ke/news/130579-gachagua-announces-united-opposition-meeting-january-5-over-iebc-election-technology"
+    },
     {
      "date": "28/12/2026",
      "type": "Manifestations et émeutes",
@@ -7504,17 +7515,6 @@
      "recoupe": false,
      "src": "Citizen Digital",
      "url": "https://citizen.digital/article/show-me-where-i-ordered-shooting-of-gen-z-protesters-ruto-dares-critics-n395953"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Linda Mwananchi Leaders Recount Échapper Attaques, Coups de feu dans Eldoret Rallye",
-     "extrait": "",
-     "lieu": "Eldoret",
-     "recoupe": true,
-     "src": "Kenyans.co.ke",
-     "url": "https://www.kenyans.co.ke/news/130453-linda-mwananchi-leaders-recount-vehicle-attacks-gunshots-and-teargas-during-eldoret"
     }
    ]
   },
@@ -10064,8 +10064,8 @@
    "tendance": [
     16,
     2,
-    362,
-    29
+    361,
+    30
    ],
    "lieux": [
     [
@@ -11548,7 +11548,7 @@
      3,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
@@ -11662,7 +11662,7 @@
      1,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
@@ -11696,7 +11696,7 @@
    ],
    "derniersAccidents": [
     {
-     "date": "28/12/2026",
+     "date": "29/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
@@ -11809,7 +11809,7 @@
    "tendance": [
     254,
     21,
-    2556,
+    2560,
     136
    ],
    "lieux": [
@@ -11857,15 +11857,15 @@
      [
       [
        "29/12/2026",
-       "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
-      ],
-      [
-       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
       ],
       [
        "28/12/2026",
@@ -12486,15 +12486,15 @@
      [
       [
        "29/12/2026",
-       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
-       "The Sun Nigeria",
-       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
-      ],
-      [
-       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+       "The Sun Nigeria",
+       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
       ],
       [
        "28/12/2026",
@@ -13120,6 +13120,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
@@ -13150,17 +13161,6 @@
      "recoupe": false,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
     },
     {
      "date": "29/12/2026",
@@ -14287,7 +14287,7 @@
    "tendance": [
     41,
     16,
-    1438,
+    1440,
     643
    ],
    "lieux": [
@@ -15255,7 +15255,7 @@
    "tendance": [
     34,
     4,
-    258,
+    259,
     18
    ],
    "lieux": [
@@ -15935,7 +15935,7 @@
    "tendance": [
     18,
     0,
-    251,
+    252,
     7
    ],
    "lieux": [
