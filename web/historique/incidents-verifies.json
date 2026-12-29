@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T07:10:41.271Z",
+ "genere": "2026-12-29T07:25:58.570Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -127,6 +127,17 @@
     "weight": 1,
     "src": "La Nation (Djibouti) · ADI — Agence Djiboutienne d Information · RTD — Radiodiffusion-Télévision de Djibouti",
     "url": "https://www.lanation.dj/djibouti-exprime-sa-solidarite-avec-larabie-saoudite-apres-lattaque-de-riyad/"
+   }
+  ],
+  "DZ": [
+   {
+    "cy": "DZ",
+    "date": "28/12/2026",
+    "title": "Algérie : devant le Parlement, Tebboune annonce avoir déjoué l’enlèvement de cadres de Sonatrach au Niger",
+    "level": "marron",
+    "weight": 1,
+    "src": "Points Chauds Online",
+    "url": "https://pointschauds.info/algerie-devant-le-parlement-tebboune-annonce-avoir-dejoue-lenlevement-de-cadres-de-sonatrach-au-niger/"
    }
   ],
   "ET": [
@@ -707,26 +718,6 @@
     "url": "https://fr.allafrica.com/stories/202612260109.html"
    }
   ],
-  "DZ": [
-   {
-    "date": "28/12/2026",
-    "title": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
-    "src": "RFI Afrique",
-    "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad"
-   },
-   {
-    "date": "25/12/2026",
-    "title": "Tizi-Ouzou : l’enfant attaqué par un loup doré est « indemne »",
-    "src": "tsa-algerie.com",
-    "url": "https://www.tsa-algerie.com/tizi-ouzou-lenfant-attaque-par-un-loup-dore-est-indemne/"
-   },
-   {
-    "date": "23/12/2026",
-    "title": "Attaques contre les Franco-Algériens: une double banalisation qui inquiète",
-    "src": "tsa-algerie.com",
-    "url": "https://www.tsa-algerie.com/attaques-contre-les-franco-algeriens-une-double-banalisation-qui-inquiete/"
-   }
-  ],
   "GH": [
    {
     "date": "20/12/2026",
@@ -914,9 +905,9 @@
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 2.6,
+   "score": 3.3,
    "evenements": 11,
-   "confirmes": 0,
+   "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1082,7 +1073,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 48.7,
+   "score": 48.4,
    "evenements": 170,
    "confirmes": 57,
    "terroristes": 9,
@@ -3085,7 +3076,7 @@
    "tendance": [
     100,
     5,
-    1061,
+    1062,
     45
    ],
    "lieux": [
@@ -4617,7 +4608,7 @@
    "tendance": [
     13,
     1,
-    241,
+    242,
     23
    ],
    "lieux": [
@@ -5199,7 +5190,7 @@
      "titre": "Algérie : devant le Parlement, Tebboune annonce avoir déjoué l’enlèvement de cadres de Sonatrach au Niger",
      "extrait": "Dans son discours à la Nation devant les deux chambres réunies, le président algérien a affirmé qu'un projet d'enlèvement visant le personnel de Sonatrach sur le champ de Kafra, au Niger, avait été…",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Points Chauds Online",
      "url": "https://pointschauds.info/algerie-devant-le-parlement-tebboune-annonce-avoir-dejoue-lenlevement-de-cadres-de-sonatrach-au-niger/"
     },
@@ -5658,7 +5649,7 @@
    "tendance": [
     2,
     0,
-    258,
+    259,
     14
    ],
    "lieux": [],
@@ -5876,8 +5867,8 @@
    "tendance": [
     33,
     10,
-    451,
-    161
+    450,
+    162
    ],
    "lieux": [
     [
@@ -10963,8 +10954,8 @@
    "tendance": [
     5,
     0,
-    106,
-    4
+    105,
+    5
    ],
    "lieux": [
     [
@@ -11177,8 +11168,8 @@
    "tendance": [
     13,
     8,
-    224,
-    144
+    223,
+    145
    ],
    "lieux": [
     [
@@ -11795,7 +11786,7 @@
     254,
     21,
     2555,
-    134
+    135
    ],
    "lieux": [
     [
@@ -14272,7 +14263,7 @@
    "tendance": [
     41,
     16,
-    1434,
+    1435,
     642
    ],
    "lieux": [
@@ -14603,8 +14594,8 @@
   "SO": {
    "stats": {
     "Terrorisme": [
-     17,
      18,
+     19,
      1
     ],
     "Autres violences": [
@@ -14656,17 +14647,23 @@
     }
    ],
    "tendance": [
-    40,
+    41,
     3,
-    258,
+    259,
     16
    ],
    "lieux": [
     [
      "Baidoa",
-     9,
-     0,
+     10,
+     1,
      [
+      [
+       "29/12/2026",
+       "Les médias d'État somaliens publient une photo du commandant présumé d'Al-Shabaab à Baidoa",
+       "Mustaqbal Media",
+       "https://mustaqbalmedia.net/en/somali-state-media-releases-photo-of-alleged-senior-al-shabaab-commander-in-baidoa/"
+      ],
       [
        "22/12/2026",
        "Les autorités de Baidoa disent 71 corps comptés dans la ville de Somalie après avoir combattu",
@@ -14690,12 +14687,6 @@
        "La situation reste tendue à Baidoa alors que des frappes aériennes frappent Buurhakaba",
        "Mustaqbal Media",
        "https://mustaqbalmedia.net/en/baidoa-remains-tense-as-airstrikes-hit-buurhakaba/"
-      ],
-      [
-       "09/12/2026",
-       "Massacre de Baidoa : un parlementaire somalien réclame des comptes à la Turquie",
-       "Pressafrik",
-       "https://www.pressafrik.com/Massacre-de-Baidoa-un-parlementaire-somalien-reclame-des-comptes-a-la-Turquie_a315810.html"
       ]
      ]
     ],
@@ -14980,6 +14971,17 @@
    ],
    "derniers": [
     {
+     "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Les médias d'État somaliens publient une photo du commandant présumé d'Al-Shabaab à Baidoa",
+     "extrait": "",
+     "lieu": "Baidoa",
+     "recoupe": false,
+     "src": "Mustaqbal Media",
+     "url": "https://mustaqbalmedia.net/en/somali-state-media-releases-photo-of-alleged-senior-al-shabaab-commander-in-baidoa/"
+    },
+    {
      "date": "28/12/2026",
      "type": "Terrorisme",
      "niveau": "high",
@@ -15077,17 +15079,6 @@
      "recoupe": false,
      "src": "Garowe Online",
      "url": "https://www.garoweonline.com/en/news/somalia/somalia-clash-near-mogadishu-airport-over-demolition-of-ex-nisa-chiefs-home"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Les forces de Danab détruisent les bases tenues par Al-Shabaab dans le bas-Chabelle.",
-     "extrait": "",
-     "lieu": "Lower Shabelle",
-     "recoupe": false,
-     "src": "Somaliland Standard",
-     "url": "https://www.somalilandstandard.com/the-danab-forces-destroy-bases-held-by-al-shabaab-in-lower-shabelle/"
     }
    ]
   },
@@ -15240,7 +15231,7 @@
    "tendance": [
     34,
     4,
-    255,
+    256,
     18
    ],
    "lieux": [
@@ -16944,7 +16935,7 @@
    "tendance": [
     1,
     0,
-    94,
+    96,
     4
    ],
    "lieux": [],
