@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T06:29:40.055Z",
+ "genere": "2026-12-29T07:10:41.271Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -893,7 +893,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 2.9,
+   "score": 2.8,
    "evenements": 8,
    "confirmes": 1,
    "terroristes": 1,
@@ -984,7 +984,7 @@
    "terroristesConfirmes": 0
   },
   "KE": {
-   "score": 2.5,
+   "score": 2.4,
    "evenements": 12,
    "confirmes": 1,
    "terroristes": 0,
@@ -1082,11 +1082,11 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49,
-   "evenements": 168,
+   "score": 48.7,
+   "evenements": 170,
    "confirmes": 57,
-   "terroristes": 7,
-   "terroristesConfirmes": 5
+   "terroristes": 9,
+   "terroristesConfirmes": 6
   },
   "RW": {
    "score": 0.3,
@@ -3085,7 +3085,7 @@
    "tendance": [
     100,
     5,
-    1060,
+    1061,
     45
    ],
    "lieux": [
@@ -4059,8 +4059,8 @@
    "tendance": [
     23,
     3,
-    179,
-    18
+    178,
+    19
    ],
    "lieux": [
     [
@@ -5405,7 +5405,7 @@
    "tendance": [
     4,
     0,
-    101,
+    102,
     5
    ],
    "lieux": [
@@ -5415,7 +5415,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
        "Egypt Independent",
        "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
@@ -5431,7 +5431,7 @@
    ],
    "derniers": [
     {
-     "date": "28/12/2026",
+     "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
@@ -7859,7 +7859,7 @@
    "tendance": [
     5,
     3,
-    106,
+    109,
     13
    ],
    "lieux": [
@@ -8919,7 +8919,7 @@
    "tendance": [
     44,
     41,
-    440,
+    441,
     309
    ],
    "lieux": [
@@ -10901,8 +10901,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Accidents de la route": [
@@ -10926,6 +10926,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "29/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "GRN doit offrir plus que des condoléances après les incendies de cabane – BIG Coalition",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Future Media News",
+     "url": "https://futuremedianews.com.na/2026/12/29/grn-must-offer-more-than-condolences-after-shack-fires-big-coalition/"
+    },
     {
      "date": "22/12/2026",
      "type": "Accidents de la route",
@@ -10952,7 +10963,7 @@
    "tendance": [
     5,
     0,
-    105,
+    106,
     4
    ],
    "lieux": [
@@ -11166,7 +11177,7 @@
    "tendance": [
     13,
     8,
-    223,
+    224,
     144
    ],
    "lieux": [
@@ -11459,8 +11470,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     46,
-     50,
+     47,
+     51,
      4
     ],
     "Criminalité violente": [
@@ -11474,8 +11485,8 @@
      8
     ],
     "Terrorisme": [
-     35,
-     39,
+     36,
+     40,
      4
     ],
     "Manifestations et émeutes": [
@@ -11781,10 +11792,10 @@
     }
    ],
    "tendance": [
-    252,
+    254,
     21,
-    2552,
-    132
+    2555,
+    134
    ],
    "lieux": [
     [
@@ -11826,9 +11837,15 @@
     ],
     [
      "Zamfara",
-     16,
-     4,
+     17,
+     5,
      [
+      [
+       "29/12/2026",
+       "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
+      ],
       [
        "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -11852,12 +11869,6 @@
        "Les gardes de Zamfara auraient tué 16 bandits lors de multiples rencontres",
        "Daily Post",
        "https://dailypost.ng/2026/12/27/zamfara-guards-reportedly-kill-16-bandits-in-multiple-encounters/"
-      ],
-      [
-       "25/12/2026",
-       "Des bandits ont coupé la main de mon fils avant de tuer 17 villageois — cultivateur du plateau",
-       "Punch Nigeria",
-       "https://punchng.com/bandits-cut-off-my-sons-hand-before-killing-17-villagers-plateau-farmer/?utm_source=rss.punchng.com&utm_medium=web"
       ]
      ]
     ],
@@ -11900,9 +11911,15 @@
     ],
     [
      "Borno",
-     12,
+     13,
      7,
      [
+      [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
       [
        "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -11926,12 +11943,6 @@
        "Vous avez oublié kidnappé des enfants Borno, on vous a rappelé sur scène - Rufai Oseni slams Tinubu",
        "Daily Post",
        "https://dailypost.ng/2026/12/22/you-forgot-kidnapped-borno-kids-had-to-be-reminded-on-stage-rufai-oseni-slams-tinubu/"
-      ],
-      [
-       "21/12/2026",
-       "J'ai osé Boko Haram, 30 policiers perdus – gouverneur Zulum",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/21/i-dared-boko-haram-lost-30-police-officers-governor-zulum/"
       ]
      ]
     ],
@@ -12417,6 +12428,80 @@
      ]
     ],
     [
+     "Katsina",
+     5,
+     2,
+     [
+      [
+       "29/12/2026",
+       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+       "The Sun Nigeria",
+       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
+      ],
+      [
+       "28/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "21/12/2026",
+       "Katsina Youth Souffres brûle après une attaque présumée pour porter un parti politique",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/21/katsina-youth-suffers-burns-after-alleged-attack-for-wearing-political-partys-shirt/"
+      ],
+      [
+       "13/12/2026",
+       "Radda défend l'accueil des bandits repentis et affirme que la paix revient à Katsina",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/11/radda-defends-embracing-repentant-bandits-says-peace-is-returning-to-katsina/"
+      ],
+      [
+       "30/11/2026",
+       "Des soldats tuent deux terroristes et interceptent des approvisionnements logistiques dans les États de Zamfara et de Kaduna",
+       "Channels TV",
+       "https://www.channelstv.com/2026/11/28/troops-kill-two-terrorists-intercept-logistics-supplies-in-zamfara-kaduna/"
+      ]
+     ]
+    ],
+    [
+     "Sokoto",
+     5,
+     1,
+     [
+      [
+       "29/12/2026",
+       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+       "The Sun Nigeria",
+       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
+      ],
+      [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "28/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "27/12/2026",
+       "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
+      ],
+      [
+       "22/12/2026",
+       "Cinq bandits tués comme résidents repoussent l'attaque à Sokoto",
+       "Daily Trust",
+       "https://dailytrust.com/five-bandits-killed-as-residents-repel-attack-in-sokoto/"
+      ]
+     ]
+    ],
+    [
      "Bauchi",
      4,
      1,
@@ -12506,37 +12591,6 @@
        "16 personnes tuées lors d'une attaque armée dans une communauté du Plateau",
        "Channels TV",
        "https://www.channelstv.com/2026/11/26/16-killed-as-gunmen-attack-plateau-community/"
-      ]
-     ]
-    ],
-    [
-     "Katsina",
-     4,
-     2,
-     [
-      [
-       "28/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "21/12/2026",
-       "Katsina Youth Souffres brûle après une attaque présumée pour porter un parti politique",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/21/katsina-youth-suffers-burns-after-alleged-attack-for-wearing-political-partys-shirt/"
-      ],
-      [
-       "13/12/2026",
-       "Radda défend l'accueil des bandits repentis et affirme que la paix revient à Katsina",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/11/radda-defends-embracing-repentant-bandits-says-peace-is-returning-to-katsina/"
-      ],
-      [
-       "30/11/2026",
-       "Des soldats tuent deux terroristes et interceptent des approvisionnements logistiques dans les États de Zamfara et de Kaduna",
-       "Channels TV",
-       "https://www.channelstv.com/2026/11/28/troops-kill-two-terrorists-intercept-logistics-supplies-in-zamfara-kaduna/"
       ]
      ]
     ],
@@ -12661,37 +12715,6 @@
        "Barkin Ladi: La FOI contre Dachomo, dit commandant non présent pendant l'attaque",
        "The Sun Nigeria",
        "https://thesun.ng/barkin-ladi-jtf-counters-dachomo-says-commander-not-present-during-attack/"
-      ]
-     ]
-    ],
-    [
-     "Sokoto",
-     4,
-     1,
-     [
-      [
-       "29/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "28/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "27/12/2026",
-       "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
-      ],
-      [
-       "22/12/2026",
-       "Cinq bandits tués comme résidents repoussent l'attaque à Sokoto",
-       "Daily Trust",
-       "https://dailytrust.com/five-bandits-killed-as-residents-repel-attack-in-sokoto/"
       ]
      ]
     ],
@@ -13082,6 +13105,17 @@
    "derniers": [
     {
      "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
+     "extrait": "",
+     "lieu": "Zamfara",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "mod",
      "titre": "Attaquer Atiku ne peut pas couvrir les échecs de Tinubu, le camp d’Atiku répond Oshiomhole",
@@ -13090,6 +13124,17 @@
      "recoupe": true,
      "src": "Leadership",
      "url": "https://leadership.ng/attacking-atiku-cant-cover-tinubus-failures-atikus-camp-replies-oshiomhole/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+     "extrait": "",
+     "lieu": "Katsina, Sokoto",
+     "recoupe": false,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
     },
     {
      "date": "29/12/2026",
@@ -13167,28 +13212,6 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
-     "extrait": "",
-     "lieu": "Zamfara, Gusau",
-     "recoupe": true,
-     "src": "Premium Times",
-     "url": "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "La police d’État mettra fin à l’insécurité, au banditisme et aux enlèvements – Akpabio",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/state-police-will-end-insecurity-banditry-kidnapping-akpabio/"
     }
    ]
   },
@@ -13402,7 +13425,7 @@
    "tendance": [
     36,
     2,
-    248,
+    249,
     17
    ],
    "lieux": [
@@ -14249,7 +14272,7 @@
    "tendance": [
     41,
     16,
-    1432,
+    1434,
     642
    ],
    "lieux": [
@@ -15897,7 +15920,7 @@
    "tendance": [
     18,
     0,
-    250,
+    251,
     7
    ],
    "lieux": [
@@ -16974,8 +16997,8 @@
      0
     ],
     "Accidents de la route": [
-     6,
-     6,
+     7,
+     7,
      0
     ],
     "Effondrements et naufrages": [
@@ -16990,6 +17013,18 @@
     ]
    },
    "zonesAccidents": [
+    [
+     "Jinja",
+     1,
+     [
+      [
+       "28/12/2026",
+       "L'assistante de la députée Jinja tuée dans un accident de la route",
+       "Nile Post",
+       "https://nilepost.co.ug/news/397173/jinja-woman-mps-assistant-killed-in-road-crash"
+      ]
+     ]
+    ],
     [
      "Masaka",
      1,
@@ -17040,6 +17075,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "28/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "L'assistante de la députée Jinja tuée dans un accident de la route",
+     "extrait": "",
+     "lieu": "Jinja",
+     "recoupe": false,
+     "src": "Nile Post",
+     "url": "https://nilepost.co.ug/news/397173/jinja-woman-mps-assistant-killed-in-road-crash"
+    },
     {
      "date": "27/12/2026",
      "type": "Épidémies",
@@ -17138,23 +17184,12 @@
      "recoupe": false,
      "src": "Nile Post",
      "url": "https://nilepost.co.ug/news/395270/updf-trains-security-government-agencies-in-fire-disaster-response"
-    },
-    {
-     "date": "14/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "L ' Ouganda tire du personnel des forces aériennes de Somalie après un accident mortel",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "New Era",
-     "url": "https://neweralive.na/uganda-pulls-air-force-personnel-from-somalia-after-fatal-crash/"
     }
    ],
    "tendance": [
     10,
     1,
-    185,
+    186,
     40
    ],
    "lieux": [
@@ -17497,7 +17532,7 @@
    "tendance": [
     25,
     1,
-    318,
+    319,
     13
    ],
    "lieux": [
@@ -17564,7 +17599,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Une fillette de Mpumalanga de 2 mois retrouvée disparue, une femme de 19 ans arrêtée pour enlèvement",
        "News24",
        "https://www.news24.com/southafrica/crime-and-courts/missing-2-month-old-mpumalanga-girl-found-19-year-old-woman-arrested-for-kidnapping-20261228/"
@@ -17638,7 +17673,7 @@
    ],
    "derniers": [
     {
-     "date": "28/12/2026",
+     "date": "29/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "Une fillette de Mpumalanga de 2 mois retrouvée disparue, une femme de 19 ans arrêtée pour enlèvement",
@@ -17874,7 +17909,7 @@
    "tendance": [
     9,
     1,
-    84,
+    85,
     9
    ],
    "lieux": [
