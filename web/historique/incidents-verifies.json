@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T03:56:43.628Z",
+ "genere": "2026-12-29T04:11:12.300Z",
  "calcule": "2026-12-29",
  "pays": {
   "BF": [
@@ -844,9 +844,9 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 3.7,
+   "score": 3.5,
    "evenements": 6,
-   "confirmes": 2,
+   "confirmes": 1,
    "terroristes": 2,
    "terroristesConfirmes": 1
   },
@@ -872,7 +872,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 28.4,
+   "score": 28.2,
    "evenements": 78,
    "confirmes": 28,
    "terroristes": 3,
@@ -1124,8 +1124,8 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.8,
-   "evenements": 26,
+   "score": 8.7,
+   "evenements": 25,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
@@ -1915,8 +1915,8 @@
    "tendance": [
     10,
     5,
-    311,
-    197
+    310,
+    198
    ],
    "lieux": [
     [
@@ -3877,9 +3877,9 @@
   "CF": {
    "stats": {
     "Attaques et combats": [
-     5,
+     4,
      6,
-     1
+     2
     ],
     "Enlèvements": [
      5,
@@ -4057,10 +4057,10 @@
     }
    ],
    "tendance": [
-    24,
-    2,
-    181,
-    16
+    23,
+    3,
+    180,
+    17
    ],
    "lieux": [
     [
@@ -11451,8 +11451,8 @@
      4
     ],
     "Manifestations et émeutes": [
-     19,
      20,
+     21,
      1
     ],
     "Autres violences": [
@@ -11753,9 +11753,9 @@
     }
    ],
    "tendance": [
-    251,
+    252,
     20,
-    2552,
+    2554,
     126
    ],
    "lieux": [
@@ -11765,7 +11765,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -11802,16 +11802,16 @@
      4,
      [
       [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
        "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "28/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "28/12/2026",
@@ -11913,16 +11913,16 @@
      3,
      [
       [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
        "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "28/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "28/12/2026",
@@ -12099,6 +12099,12 @@
      [
       [
        "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
        "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
        "Punch Nigeria",
        "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
@@ -12108,12 +12114,6 @@
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "28/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "23/12/2026",
@@ -12135,7 +12135,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12209,7 +12209,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12246,7 +12246,7 @@
      1,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12283,16 +12283,16 @@
      2,
      [
       [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
        "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "28/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "21/12/2026",
@@ -12320,7 +12320,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12642,16 +12642,16 @@
      1,
      [
       [
+       "29/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
        "28/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "28/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "27/12/2026",
@@ -12887,7 +12887,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13017,7 +13017,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "29/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13052,6 +13052,28 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "29/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "mod",
+     "titre": "A l’intérieur d’APC, ADC, NDC Manifesto : Tinubu, Atiku, les plans concurrents d’Obi pour le Nigeria",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/inside-apc-adc-ndc-manifestos-tinubu-atiku-obis-competing-plans-for-nigeria/"
+    },
     {
      "date": "29/12/2026",
      "type": "Enlèvements",
@@ -13109,17 +13131,6 @@
     },
     {
      "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-    },
-    {
-     "date": "28/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
@@ -13150,17 +13161,6 @@
      "recoupe": false,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/boko-haram-ituc-africa-demands-decisive-action-against-terrorism/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "crit",
-     "titre": "Le monarque kwara cherche des opérations de sécurité soutenues sur les bandits",
-     "extrait": "",
-     "lieu": "Kwara",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/kwara-monarch-seeks-sustained-security-operations-on-bandits/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -14557,9 +14557,9 @@
      1
     ],
     "Autres violences": [
-     5,
+     4,
      6,
-     1
+     2
     ],
     "Attaques et combats": [
      19,
@@ -14605,10 +14605,10 @@
     }
    ],
    "tendance": [
-    41,
-    2,
-    257,
-    15
+    40,
+    3,
+    256,
+    16
    ],
    "lieux": [
     [
