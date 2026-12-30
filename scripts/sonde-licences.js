@@ -49,6 +49,9 @@ async function examiner(domaine, sources, extra) {
     const f = await lire(flux.rss);
     res.flux = { statut: f.statut };
     if (f.corps) {
+      res.flux.items = (f.corps.match(/<(item|entry)[\s>]/g) || []).length;
+      const dates = [...f.corps.matchAll(/<(pubDate|dc:date|updated|published)>([^<]+)</g)].map((x) => Date.parse(x[2].trim())).filter(Boolean);
+      res.flux.sur7j = dates.filter((t) => Date.now() - t < 7 * 864e5).length;
       const m = [...f.corps.slice(0, 6000).matchAll(/<(copyright|rights|dc:rights|creativeCommons:license)[^>]*>([\s\S]*?)<\/\1>/gi)];
       res.flux.droits = m.map((x) => x[2].replace(/<!\[CDATA\[|\]\]>/g, '').trim().slice(0, 300));
       res.flux.licenceCC = [...new Set(f.corps.match(/creativecommons\.org\/(licenses|publicdomain)\/[a-z0-9.\/-]+/gi) || [])].slice(0, 3);

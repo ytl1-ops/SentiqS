@@ -23,16 +23,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Mesurer l'essai sur le cache réel (lecture seule, comptes seulement)
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: |
-          node scripts/exporter-cache.js "$RUNNER_TEMP/cache.json"
-          npm install --no-save --no-package-lock playwright@1
-          npx playwright install --with-deps chromium
-          node scripts/essai-sources-libres.js "$RUNNER_TEMP/cache.json" scripts/config/essai-sources-libres.json
-      - name: Relever les conditions des sources du registre
-        run: node scripts/sonde-licences.js scripts/config/sonde-licences.json
       - name: Relever les candidats libres
         if: hashFiles('scripts/config/candidats-libres.json') != ''
         run: node scripts/sonde-licences.js scripts/config/sonde-candidats-libres.json scripts/config/candidats-libres.json
