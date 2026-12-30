@@ -10,6 +10,10 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        sans: ['', '1']
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -26,8 +30,5 @@ jobs:
         env:
           SENTINEL_URL: https://sentiqs-235ce.web.app/SentiqS_Web.html
           DIAG_SOURCES: '1'
+          DIAG_SANS_LECTURE: ${{ matrix.sans }}
         run: node scripts/collecte-planifiee.js
-      - name: Cherche un flux chez Mmegi (Botswana)
-        continue-on-error: true
-        run: |
-          node -e "const s=require('./scripts/lib/sonde-flux'); s.decouvrir('https://www.mmegi.bw/', s.creerLecteur(), {tous:true}).then((r)=>console.log('MMEGI '+JSON.stringify(r)))"
