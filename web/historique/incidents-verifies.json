@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T15:57:32.183Z",
+ "genere": "2026-12-30T16:09:13.741Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -31,6 +31,17 @@
     "weight": 2,
     "src": "New Times Rwanda",
     "url": "https://www.newtimes.co.rw/article/41350/news/africa/burundi-linked-to-drone-attacks-that-killed-12-injured-dozens-in-minembwe"
+   }
+  ],
+  "BJ": [
+   {
+    "cy": "BJ",
+    "date": "30/12/2026",
+    "title": "Tentative de coup d’État au Bénin : vague d’arrestations, Pascal Tigri toujours recherché",
+    "level": "marron",
+    "weight": 1,
+    "src": "Wakat Sera · Jeune Afrique",
+    "url": "https://www.jeuneafrique.com/1874642/politique/tentative-de-coup-detat-au-benin-vague-darrestations-pascal-tigri-toujours-recherche/"
    }
   ],
   "CD": [
@@ -748,26 +759,6 @@
   ]
  },
  "signalements": {
-  "BJ": [
-   {
-    "date": "30/12/2026",
-    "title": "Tentative de coup d’État au Bénin : vague d’arrestations, Pascal Tigri toujours recherché",
-    "src": "Jeune Afrique",
-    "url": "https://www.jeuneafrique.com/1874642/politique/tentative-de-coup-detat-au-benin-vague-darrestations-pascal-tigri-toujours-recherche/"
-   },
-   {
-    "date": "30/12/2026",
-    "title": "Voici les militaires interpellés dans l'affaire ''coup d'Etat déjoué''",
-    "src": "24h Benin",
-    "url": "https://www.24haubenin.info/?Voici-les-militaires-interpelles-dans-l-affaire-coup-d-Etat-dejoue"
-   },
-   {
-    "date": "04/12/2026",
-    "title": "Une tentative d'enlèvement déjouée à Bopa",
-    "src": "24h Benin",
-    "url": "https://www.24haubenin.info/?Une-tentative-d-enlevement-dejouee-a-Bopa"
-   }
-  ],
   "CF": [
    {
     "date": "29/12/2026",
@@ -921,9 +912,9 @@
    "terroristesConfirmes": 0
   },
   "BJ": {
-   "score": 1.1,
+   "score": 1.8,
    "evenements": 5,
-   "confirmes": 0,
+   "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1089,7 +1080,7 @@
    "terroristesConfirmes": 0
   },
   "MG": {
-   "score": 3.1,
+   "score": 3,
    "evenements": 12,
    "confirmes": 1,
    "terroristes": 0,
@@ -1124,8 +1115,8 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 7.4,
-   "evenements": 18,
+   "score": 7.7,
+   "evenements": 19,
    "confirmes": 3,
    "terroristes": 7,
    "terroristesConfirmes": 1
@@ -1544,7 +1535,7 @@
    "tendance": [
     4,
     0,
-    216,
+    217,
     112
    ],
    "lieux": [
@@ -2693,7 +2684,7 @@
    "tendance": [
     13,
     2,
-    151,
+    152,
     41
    ],
    "lieux": [
@@ -3229,8 +3220,8 @@
    "tendance": [
     97,
     10,
-    1078,
-    87
+    1077,
+    89
    ],
    "lieux": [
     [
@@ -4773,7 +4764,7 @@
    "tendance": [
     16,
     1,
-    275,
+    276,
     28
    ],
    "lieux": [
@@ -5003,7 +4994,7 @@
    "tendance": [
     4,
     0,
-    64,
+    65,
     0
    ],
    "lieux": [
@@ -6230,7 +6221,7 @@
    "tendance": [
     33,
     10,
-    448,
+    449,
     179
    ],
    "lieux": [
@@ -7076,8 +7067,8 @@
    "tendance": [
     11,
     7,
-    312,
-    182
+    311,
+    183
    ],
    "lieux": [
     [
@@ -11040,7 +11031,7 @@
     36,
     2,
     239,
-    16
+    17
    ],
    "lieux": [
     [
@@ -11087,6 +11078,12 @@
      [
       [
        "30/12/2026",
+       "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
+       "O Pais Mozambique",
+       "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
+      ],
+      [
+       "30/12/2026",
        "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
        "Punch Nigeria",
        "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
@@ -11102,12 +11099,6 @@
        "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
        "Africanews — Chaine panafricaine",
        "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
-      ],
-      [
-       "27/12/2026",
-       "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
-       "O Pais Mozambique",
-       "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
       ],
       [
        "22/12/2026",
@@ -11241,6 +11232,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
+     "extrait": "",
+     "lieu": "Niassa",
+     "recoupe": false,
+     "src": "O Pais Mozambique",
+     "url": "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
@@ -11315,17 +11317,6 @@
      "recoupe": false,
      "src": "AIM — Agencia de Informacao de Mocambique",
      "url": "https://aimnews.org/2026/12/27/168-students-affected-by-terrorist-attacks-in-cabo-delgado-to-sit-exams-in-january/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
-     "extrait": "",
-     "lieu": "Niassa",
-     "recoupe": false,
-     "src": "O Pais Mozambique",
-     "url": "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
     },
     {
      "date": "23/12/2026",
@@ -11652,7 +11643,7 @@
    "tendance": [
     12,
     9,
-    228,
+    229,
     151
    ],
    "lieux": [
@@ -12270,7 +12261,7 @@
     263,
     29,
     2675,
-    219
+    222
    ],
    "lieux": [
     [
@@ -14393,8 +14384,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     18,
-     34,
+     19,
+     35,
      14
     ],
     "Effondrements et naufrages": [
@@ -14692,6 +14683,17 @@
      "date": "30/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
+     "titre": "Ndondol : un incendie détruit les provisions d’une famille et blesse gravement une femme de 60 ans",
+     "extrait": "Un violent sinistre survenu à Ngassa Ngouye a ravagé une partie d’une habitation et causé d’importantes pertes matérielles. Un...",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Leral",
+     "url": "https://www.leral.net/Ndondol-un-incendie-detruit-les-provisions-d-une-famille-et-blesse-gravement-une-femme-de-60-ans_a414326.html"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
      "titre": "Fimela : un violent incendie ravage plusieurs hectares de la forêt classée de Samba Dia",
      "extrait": "Un feu de brousse d’une rare violence a ravagé, ce dimanche 27 décembre 2026, une partie du gran... www.pressafrik.com",
      "lieu": "",
@@ -14786,23 +14788,12 @@
      "recoupe": false,
      "src": "Senego",
      "url": "https://senego.com/collision-entre-un-bus-du-brt-et-une-moto-le-recit-dun-temoin-en-video_2038352.html"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Inondations : Cheikh Tidiane Dièye appelle à passer d’une gestion de crise à une réduction structurelle des risques",
-     "extrait": "Le ministre de l’Hydraulique et de l’Assainissement, Cheikh Tidiane Dièye, a réuni le Comit... www.pressafrik.com",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Pressafrik",
-     "url": "https://www.pressafrik.com/Inondations-Cheikh-Tidiane-Dieye-appelle-a-passer-d-une-gestion-de-crise-a-une-reduction-structurelle-des-risques_a316642.html"
     }
    ],
    "tendance": [
     44,
     15,
-    1484,
+    1485,
     671
    ],
    "lieux": [
