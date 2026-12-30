@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T12:59:41.399Z",
+ "genere": "2026-12-30T13:11:55.214Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1194,7 +1194,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.2,
+   "score": 9.1,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1828,7 +1828,7 @@
    "tendance": [
     1,
     1,
-    135,
+    136,
     11
    ],
    "lieux": [
@@ -3080,6 +3080,17 @@
      "date": "30/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
+     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
+     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
+     "lieu": "Beni, Kinshasa",
+     "recoupe": true,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
      "titre": "Mambasa : trois nouveaux cas d’Ebola confirmés à Katanga, l’arrivée tardive des malades aux soins inquiète les soignants",
      "extrait": "Mambasa : trois nouveaux cas d’Ebola confirmés à Katanga, l’arrivée tardive des malades aux soins inquiète les soignants Image media Patrick Maki mer 30/12/2026 - 11:59 Santé Trois nouveaux cas…",
      "lieu": "Katanga",
@@ -3108,17 +3119,6 @@
      "recoupe": false,
      "src": "France 24",
      "url": "https://www.france24.com/fr/afrique/20261230-aspergee-essence-rdc-agressions-soignants-ebola-hausse"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
-     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
-     "lieu": "Beni, Kinshasa",
-     "recoupe": true,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
     },
     {
      "date": "30/12/2026",
@@ -3190,8 +3190,8 @@
    "tendance": [
     97,
     10,
-    1077,
-    81
+    1078,
+    82
    ],
    "lieux": [
     [
@@ -6104,7 +6104,7 @@
    "tendance": [
     33,
     10,
-    449,
+    451,
     177
    ],
    "lieux": [
@@ -6950,7 +6950,7 @@
    "tendance": [
     11,
     7,
-    311,
+    312,
     182
    ],
    "lieux": [
@@ -7546,7 +7546,7 @@
    "tendance": [
     26,
     3,
-    190,
+    191,
     25
    ],
    "lieux": [
@@ -8428,7 +8428,7 @@
    "tendance": [
     13,
     1,
-    375,
+    376,
     38
    ],
    "lieux": [
@@ -10379,8 +10379,8 @@
    "tendance": [
     16,
     3,
-    377,
-    48
+    376,
+    49
    ],
    "lieux": [
     [
@@ -12124,8 +12124,8 @@
    "tendance": [
     263,
     28,
-    2663,
-    208
+    2665,
+    209
    ],
    "lieux": [
     [
@@ -13706,9 +13706,9 @@
      0
     ],
     "Autres violences": [
+     2,
      3,
-     3,
-     0
+     1
     ],
     "Terrorisme": [
      2,
@@ -13778,10 +13778,10 @@
     }
    ],
    "tendance": [
-    40,
-    2,
-    257,
-    24
+    39,
+    3,
+    254,
+    27
    ],
    "lieux": [
     [
@@ -14651,7 +14651,7 @@
    "tendance": [
     44,
     15,
-    1479,
+    1480,
     668
    ],
    "lieux": [
@@ -15479,8 +15479,8 @@
   "SS": {
    "stats": {
     "Autres violences": [
-     8,
-     10,
+     9,
+     11,
      2
     ],
     "Enlèvements": [
@@ -15628,17 +15628,23 @@
     }
    ],
    "tendance": [
-    38,
+    39,
     5,
-    287,
+    288,
     20
    ],
    "lieux": [
     [
      "Djouba",
-     10,
+     11,
      0,
      [
+      [
+       "30/12/2026",
+       "Un homme arrêté pour vol présumé sur une autoroute à Terekeka",
+       "Sudans Post",
+       "https://www.sudanspost.com/man-arrested-over-alleged-highway-robbery-in-terekeka/?utm_source=rss&utm_medium=rss&utm_campaign=man-arrested-over-alleged-highway-robbery-in-terekeka"
+      ],
       [
        "29/12/2026",
        "MSF suspend les cliniques de Boma et Maruwa après que des hommes armés ont braqué le personnel sous la menace d’une arme",
@@ -15662,12 +15668,6 @@
        "Les chefs Gondokoro rejettent l'hébergement des rebelles du NAS en réunion avec Kalisto",
        "Sudans Post",
        "https://www.sudanspost.com/gondokoro-chiefs-reject-harbouring-nas-rebels-in-meeting-with-kalisto/?utm_source=rss&utm_medium=rss&utm_campaign=gondokoro-chiefs-reject-harbouring-nas-rebels-in-meeting-with-kalisto"
-      ],
-      [
-       "17/12/2026",
-       "Le dirigeant rebelle du Soudan du Sud exige justice pour les victimes du massacre de Djouba en 2013",
-       "Sudans Post",
-       "https://www.sudanspost.com/south-sudan-rebel-leader-demands-justice-for-2013-juba-massacre-victims/?utm_source=rss&utm_medium=rss&utm_campaign=south-sudan-rebel-leader-demands-justice-for-2013-juba-massacre-victims"
       ]
      ]
     ],
@@ -15924,6 +15924,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Un homme arrêté pour vol présumé sur une autoroute à Terekeka",
+     "extrait": "",
+     "lieu": "Djouba",
+     "recoupe": false,
+     "src": "Sudans Post",
+     "url": "https://www.sudanspost.com/man-arrested-over-alleged-highway-robbery-in-terekeka/?utm_source=rss&utm_medium=rss&utm_campaign=man-arrested-over-alleged-highway-robbery-in-terekeka"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "3 tués, 3 blessés dans les combats interclans de Rumbek-Est",
@@ -16020,17 +16031,6 @@
      "recoupe": true,
      "src": "Radio Tamazuj",
      "url": "https://www.radiotamazuj.org/en/news/article/girls-raped-youths-allegedly-abducted-by-spla-io-in-nagero"
-    },
-    {
-     "date": "26/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "7 morts dans une embuscade à Wau-Raja Road",
-     "extrait": "",
-     "lieu": "Wau",
-     "recoupe": false,
-     "src": "Radio Tamazuj",
-     "url": "https://www.radiotamazuj.org/en/news/article/7-killed-in-wau-raja-road-ambush"
     }
    ]
   },
@@ -16886,8 +16886,8 @@
      0
     ],
     "Accidents de la route": [
-     5,
-     5,
+     6,
+     6,
      0
     ],
     "Épidémies": [
@@ -16971,6 +16971,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "30/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Sécurité routière : Baisse des accidents de la route en 2026",
+     "extrait": "La campagne de sensibilisation et de prévention organisée par l’Association tunisienne de prévention routière (ATPR) vise avant tout à conscientiser les usagers de la route quant à l’impératif du…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "La Presse de Tunisie",
+     "url": "https://www.lapresse.tn/2026/12/30/securite-routiere-baisse-des-accidents-de-la-route-en-2026/"
+    },
     {
      "date": "29/12/2026",
      "type": "Accidents de la route",
@@ -17069,23 +17080,12 @@
      "recoupe": false,
      "src": "La Presse de Tunisie",
      "url": "https://www.lapresse.tn/2026/12/17/commentaire-accidents-de-la-route-arretons-lhemorragie/"
-    },
-    {
-     "date": "16/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "En prévision des pluies diluviennes et des risques d’inondations : Nabeul sur le qui-vive",
-     "extrait": "735 des 800 ouvrages d’évacuation des eaux pluviales (regards, siphons, canalisations et collecteurs conduites) ciblés par la municipalité de la cité des potiers ont subi une intervention de curage,…",
-     "lieu": "Nabeul",
-     "recoupe": true,
-     "src": "La Presse de Tunisie",
-     "url": "https://www.lapresse.tn/2026/12/15/en-prevision-des-pluies-diluviennes-et-des-risques-dinondations-nabeul-sur-le-qui-vive/"
     }
    ],
    "tendance": [
     9,
     1,
-    433,
+    435,
     10
    ],
    "lieux": [
@@ -18682,7 +18682,7 @@
    "tendance": [
     9,
     0,
-    96,
+    97,
     9
    ],
    "lieux": [
