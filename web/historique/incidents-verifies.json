@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T11:11:46.673Z",
+ "genere": "2026-12-30T11:27:31.598Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -297,6 +297,15 @@
    }
   ],
   "MZ": [
+   {
+    "cy": "MZ",
+    "date": "30/12/2026",
+    "title": "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
+    "level": "marron",
+    "weight": 1,
+    "src": "Punch Nigeria",
+    "url": "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
+   },
    {
     "cy": "MZ",
     "date": "21/12/2026",
@@ -897,9 +906,9 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.1,
+   "score": 25,
    "evenements": 78,
-   "confirmes": 27,
+   "confirmes": 26,
    "terroristes": 3,
    "terroristesConfirmes": 1
   },
@@ -939,7 +948,7 @@
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 4.2,
+   "score": 4.1,
    "evenements": 12,
    "confirmes": 2,
    "terroristes": 0,
@@ -1058,7 +1067,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.7,
+   "score": 8.6,
    "evenements": 18,
    "confirmes": 9,
    "terroristes": 2,
@@ -1086,9 +1095,9 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.8,
+   "score": 7.4,
    "evenements": 18,
-   "confirmes": 2,
+   "confirmes": 3,
    "terroristes": 7,
    "terroristesConfirmes": 1
   },
@@ -1987,7 +1996,7 @@
    "tendance": [
     9,
     6,
-    326,
+    327,
     196
    ],
    "lieux": [
@@ -2877,8 +2886,8 @@
    },
    "accidents": {
     "Épidémies": [
-     60,
-     66,
+     62,
+     68,
      6
     ],
     "Accidents de la route": [
@@ -3047,6 +3056,28 @@
      "date": "30/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
+     "titre": "Mambasa : trois nouveaux cas d’Ebola confirmés à Katanga, l’arrivée tardive des malades aux soins inquiète les soignants",
+     "extrait": "Mambasa : trois nouveaux cas d’Ebola confirmés à Katanga, l’arrivée tardive des malades aux soins inquiète les soignants Image media Patrick Maki mer 30/12/2026 - 11:59 Santé Trois nouveaux cas…",
+     "lieu": "Katanga",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/30/mambasa-trois-nouveaux-cas-debola-confirmes-katanga-larrivee-tardive-des-malades-aux"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "RDC : plus de 3,2 millions de voyageurs dépistés dans les postes de contrôle Ebola du parc des Virunga",
+     "extrait": "RDC : plus de 3,2 millions de voyageurs dépistés dans les postes de contrôle Ebola du parc des Virunga Image media Patrick Maki mer 30/12/2026 - 10:42 Santé La menace de propagation de la maladie à…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/30/rdc-plus-de-32-millions-de-voyageurs-depistes-dans-les-postes-de-controle-ebola-du-parc"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
      "titre": "\"Ils m'ont aspergée d'essence\" : en RD Congo, les agressions de soignants d'Ebola en hausse",
      "extrait": "La République démocratique du Congo n'arrive toujours pas à maîtriser l'épidémie d'Ebola. Le manque de confiance envers les autorités sanitaires constitue un des principaux obstacles.",
      "lieu": "",
@@ -3130,35 +3161,13 @@
      "recoupe": true,
      "src": "RFI Afrique",
      "url": "https://www.rfi.fr/fr/afrique/20261227-rdc-apr%C3%A8s-les-inondations-meurtri%C3%A8res-les-familles-des-disparus-kinois-d%C3%A9noncent-l-inaction-des-autorit%C3%A9s"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Butembo : des relais communautaires mobilisés contre Ebola sans rémunération, déplore MSF",
-     "extrait": "Butembo : des relais communautaires mobilisés contre Ebola sans rémunération, déplore MSF Image media PMaki lun 28/12/2026 - 09:01 Santé Médecins Sans Frontières alerte sur les difficultés…",
-     "lieu": "Butembo",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/28/butembo-des-relais-communautaires-mobilises-contre-ebola-sans-remuneration-deplore-msf"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Ebola: «Nous ne sommes pas encore suffisamment organisés pour prévenir» les épidémies, regrette Michel Sidibé",
-     "extrait": "C'était il y a plus de sept mois, le 15 mai dernier : en République démocratique du Congo, une épidémie d'Ebola était officiellement déclarée.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20261228-ebola-nous-ne-sommes-pas-encore-suffisamment-organis%C3%A9s-pour-pr%C3%A9venir-les-%C3%A9pid%C3%A9mies-regrette-michel-sidib%C3%A9"
     }
    ],
    "tendance": [
     99,
     8,
-    1079,
-    70
+    1082,
+    71
    ],
    "lieux": [
     [
@@ -3278,7 +3287,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
        "Actualité.cd",
        "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
@@ -3389,7 +3398,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
        "Actualité.cd",
        "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
@@ -3835,7 +3844,7 @@
    ],
    "derniers": [
     {
-     "date": "29/12/2026",
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
@@ -4701,7 +4710,7 @@
    "tendance": [
     15,
     1,
-    264,
+    266,
     26
    ],
    "lieux": [
@@ -5275,7 +5284,7 @@
     13,
     2,
     324,
-    48
+    49
    ],
    "lieux": [
     [
@@ -9176,7 +9185,7 @@
    "tendance": [
     46,
     39,
-    456,
+    455,
     298
    ],
    "lieux": [
@@ -10340,7 +10349,7 @@
    "tendance": [
     16,
     3,
-    375,
+    376,
     46
    ],
    "lieux": [
@@ -11062,7 +11071,7 @@
      "titre": "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
      "extrait": "",
      "lieu": "Niassa",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
     },
@@ -11468,7 +11477,7 @@
    "tendance": [
     12,
     9,
-    221,
+    223,
     149
    ],
    "lieux": [
@@ -12085,7 +12094,7 @@
    "tendance": [
     261,
     26,
-    2655,
+    2658,
     203
    ],
    "lieux": [
@@ -13445,7 +13454,7 @@
      "titre": "Afrique: Nigeria - Boko Haram déborde les frontières et met l'Afrique centrale sous pression",
      "extrait": "[Les DÃ©pÃªches de Brazzaville] Du Nigeria au Cameroun, en passant par le Tchad et le Niger, la violence djihadiste s'est installée dans une géographie régionale de l'insécurité.",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "AllAfrica francais",
      "url": "https://fr.allafrica.com/stories/202612300128.html"
     },
@@ -14587,7 +14596,7 @@
    "tendance": [
     43,
     15,
-    1482,
+    1483,
     662
    ],
    "lieux": [
@@ -15566,7 +15575,7 @@
    "tendance": [
     37,
     5,
-    283,
+    284,
     20
    ],
    "lieux": [
@@ -15988,7 +15997,7 @@
    "tendance": [
     4,
     0,
-    52,
+    53,
     15
    ],
    "lieux": [
@@ -17015,7 +17024,7 @@
    "tendance": [
     9,
     1,
-    432,
+    433,
     9
    ],
    "lieux": [
@@ -17307,7 +17316,7 @@
    "tendance": [
     1,
     0,
-    99,
+    100,
     5
    ],
    "lieux": [],
