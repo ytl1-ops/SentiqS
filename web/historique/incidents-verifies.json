@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T07:10:17.140Z",
+ "genere": "2026-12-30T07:25:18.672Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1077,7 +1077,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.7,
+   "score": 6.6,
    "evenements": 17,
    "confirmes": 2,
    "terroristes": 7,
@@ -3136,7 +3136,7 @@
    "tendance": [
     102,
     5,
-    1080,
+    1082,
     63
    ],
    "lieux": [
@@ -6015,8 +6015,8 @@
    "tendance": [
     32,
     10,
-    452,
-    173
+    451,
+    174
    ],
    "lieux": [
     [
@@ -7383,7 +7383,7 @@
      "titre": "Une victoire pour le Kenya alors que le Koweït lève les restrictions de voyage liées à Ebola",
      "extrait": "",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "KBC",
      "url": "https://www.kbc.co.ke/a-win-for-kenya-as-kuwait-lifts-ebola-travel-restrictions/"
     },
@@ -9126,7 +9126,7 @@
    "tendance": [
     46,
     39,
-    457,
+    458,
     296
    ],
    "lieux": [
@@ -10551,8 +10551,8 @@
    "tendance": [
     7,
     0,
-    101,
-    7
+    100,
+    8
    ],
    "lieux": [
     [
@@ -10805,8 +10805,8 @@
    "tendance": [
     34,
     2,
-    231,
-    13
+    230,
+    14
    ],
    "lieux": [
     [
@@ -12035,7 +12035,7 @@
    "tendance": [
     257,
     25,
-    2636,
+    2637,
     192
    ],
    "lieux": [
@@ -16620,7 +16620,7 @@
    "tendance": [
     3,
     2,
-    202,
+    203,
     181
    ],
    "lieux": [
@@ -17850,15 +17850,21 @@
    "tendance": [
     28,
     1,
-    338,
+    339,
     13
    ],
    "lieux": [
     [
      "Cape Town",
-     2,
+     3,
      0,
      [
+      [
+       "30/12/2026",
+       "Le vol d'un salon aurait déclenché une attaque meurtrière contre Nyanga",
+       "IOL",
+       "https://iol.co.za/news/crime-and-courts/2026-12-30-salon-robbery-allegedly-sparked-deadly-nyanga-revenge-attack/"
+      ],
       [
        "25/12/2026",
        "Un homme du Cap perd son emploi après avoir fait des remarques selon lesquelles il avait dressé son chien pour attaquer les Noirs",
@@ -17996,8 +18002,8 @@
      "niveau": "crit",
      "titre": "Le vol d'un salon aurait déclenché une attaque meurtrière contre Nyanga",
      "extrait": "",
-     "lieu": "",
-     "recoupe": false,
+     "lieu": "Cape Town",
+     "recoupe": true,
      "src": "IOL",
      "url": "https://iol.co.za/news/crime-and-courts/2026-12-30-salon-robbery-allegedly-sparked-deadly-nyanga-revenge-attack/"
     },
