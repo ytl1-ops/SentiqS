@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T01:30:59.123Z",
+ "genere": "2026-12-30T01:44:35.093Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1049,7 +1049,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.8,
+   "score": 8.7,
    "evenements": 18,
    "confirmes": 9,
    "terroristes": 3,
@@ -1098,7 +1098,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.4,
+   "score": 50.6,
    "evenements": 174,
    "confirmes": 58,
    "terroristes": 10,
@@ -3136,7 +3136,7 @@
    "tendance": [
     102,
     5,
-    1080,
+    1081,
     58
    ],
    "lieux": [
@@ -11734,8 +11734,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     6,
-     6,
+     7,
+     7,
      0
     ],
     "Inondations et intempéries": [
@@ -11898,6 +11898,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "30/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Une explosion d'une bouteille de gaz tue quatre personnes dans un atelier automobile au Niger",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/gas-cylinder-explosion-kills-four-in-niger-auto-workshop/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
      "date": "29/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
@@ -11995,23 +12006,12 @@
      "recoupe": true,
      "src": "Leadership",
      "url": "https://leadership.ng/breaking-fire-breaks-out-at-nipco-gas-station-in-lagos/"
-    },
-    {
-     "date": "19/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "WPRF 2026: Comment le Nigeria a défié la peur d'Ebola, les préoccupations de sécurité d'accueillir 3 280 délégués – Neliaku",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/19/wprf-2026-how-nigeria-defied-ebola-scare-security-concerns-to-host-3280-delegates-neliaku/"
     }
    ],
    "tendance": [
     257,
     24,
-    2624,
+    2625,
     180
    ],
    "lieux": [
@@ -14507,7 +14507,7 @@
    "tendance": [
     43,
     15,
-    1479,
+    1480,
     655
    ],
    "lieux": [
