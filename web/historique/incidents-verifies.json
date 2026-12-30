@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T18:03:12.787Z",
+ "genere": "2026-12-30T18:26:33.918Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -947,7 +947,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 6.2,
+   "score": 6.7,
    "evenements": 11,
    "confirmes": 3,
    "terroristes": 2,
@@ -1136,7 +1136,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.8,
+   "score": 51,
    "evenements": 177,
    "confirmes": 57,
    "terroristes": 11,
@@ -1206,7 +1206,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.9,
+   "score": 9,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1220,7 +1220,7 @@
    "terroristesConfirmes": 0
   },
   "TN": {
-   "score": 0.5,
+   "score": 0.4,
    "evenements": 2,
    "confirmes": 0,
    "terroristes": 0,
@@ -2033,7 +2033,7 @@
     10,
     7,
     333,
-    196
+    195
    ],
    "lieux": [
     [
@@ -2918,9 +2918,9 @@
      5
     ],
     "Criminalité violente": [
+     3,
      4,
-     4,
-     0
+     1
     ],
     "Terrorisme": [
      12,
@@ -3218,10 +3218,10 @@
     }
    ],
    "tendance": [
-    98,
-    10,
-    1075,
-    93
+    97,
+    11,
+    1077,
+    95
    ],
    "lieux": [
     [
@@ -4764,7 +4764,7 @@
    "tendance": [
     16,
     1,
-    276,
+    277,
     29
    ],
    "lieux": [
@@ -5373,7 +5373,7 @@
    "tendance": [
     13,
     2,
-    323,
+    325,
     52
    ],
    "lieux": [
@@ -5830,8 +5830,8 @@
      0
     ],
     "Accidents de la route": [
-     3,
-     3,
+     2,
+     2,
      0
     ]
    },
@@ -5854,9 +5854,9 @@
      [
       [
        "30/12/2026",
-       "Huit morts et 24 blessés dans une violente collision entre deux minibus aux portes de Lambaréné",
-       "Gabonactu",
-       "https://gabonactu.com/blog/2026/12/30/huit-morts-et-24-blesses-dans-une-violente-collision-entre-deux-minibus-aux-portes-de-lambarene/"
+       "Gabon/Ntoum : deux morts et plusieurs blessés dans un accident de la circulation au PK18",
+       "AGP — Agence Gabonaise de Presse",
+       "https://agpgabon.ga/gabon-ntoum-un-mort-et-plusieurs-blesses-dans-un-accident-de-la-circulation-au-pk18/"
       ]
      ]
     ],
@@ -5902,12 +5902,12 @@
      "date": "30/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
-     "titre": "Huit morts et 24 blessés dans une violente collision entre deux minibus aux portes de Lambaréné",
-     "extrait": "Huit personnes ont perdu la vie et 24 autres ont été grièvement blessées, ce mercredi 30 décembre 2026, à la suite d’une violente collision frontale entre deux minibus de transport… L’article Huit…",
+     "titre": "Gabon/Ntoum : deux morts et plusieurs blessés dans un accident de la circulation au PK18",
+     "extrait": "NTOUM, 29 décembre 2026 (AGP) – deux personnes ont perdu la vie et plusieurs autres ont été blessées dans un grave accident de la circulation survenu lundi soir au PK18, au lieu-dit La Manguée, sur…",
      "lieu": "Lambaréné",
-     "recoupe": false,
-     "src": "Gabonactu",
-     "url": "https://gabonactu.com/blog/2026/12/30/huit-morts-et-24-blesses-dans-une-violente-collision-entre-deux-minibus-aux-portes-de-lambarene/"
+     "recoupe": true,
+     "src": "AGP — Agence Gabonaise de Presse",
+     "url": "https://agpgabon.ga/gabon-ntoum-un-mort-et-plusieurs-blesses-dans-un-accident-de-la-circulation-au-pk18/"
     },
     {
      "date": "29/12/2026",
@@ -5919,17 +5919,6 @@
      "recoupe": false,
      "src": "L Union",
      "url": "https://www.union.sonapresse.com/fr/bitam-noel-la-rue-pour-une-famille-apres-lincendie-de-sa-maison"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Gabon/Ntoum : deux morts et plusieurs blessés dans un accident de la circulation au PK18",
-     "extrait": "NTOUM, 29 décembre 2026 (AGP) – deux personnes ont perdu la vie et plusieurs autres ont été blessées dans un grave accident de la circulation survenu lundi soir au PK18, au lieu-dit La Manguée, sur…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "AGP — Agence Gabonaise de Presse",
-     "url": "https://agpgabon.ga/gabon-ntoum-un-mort-et-plusieurs-blesses-dans-un-accident-de-la-circulation-au-pk18/"
     },
     {
      "date": "27/12/2026",
@@ -6007,12 +5996,23 @@
      "recoupe": false,
      "src": "AGP — Agence Gabonaise de Presse",
      "url": "https://agpgabon.ga/gabon-faits-divers-un-incendie-ravage-les-installations-de-la-pompe-funebre-sogasef-a-oyem/"
+    },
+    {
+     "date": "13/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Gabon : le gouvernement alerte sur des risques d’inondations dès le 17 décembre",
+     "extrait": "Face à la menace imminente de nouvelles intempéries prévues les 17, 18, puis entre le 22 et le 27 décembre 2026, le Vice-président du Gouvernement, Hermann Immongault, a convoqué une réunion de crise…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Gabon Media Time",
+     "url": "https://gabonmediatime.com/gabon-le-gouvernement-alerte-sur-des-risques-dinondations-des-le-17-decembre/"
     }
    ],
    "tendance": [
     3,
     0,
-    278,
+    279,
     22
    ],
    "lieux": [
@@ -6255,8 +6255,8 @@
    "tendance": [
     33,
     10,
-    446,
-    183
+    444,
+    185
    ],
    "lieux": [
     [
@@ -7484,7 +7484,7 @@
    "tendance": [
     2,
     1,
-    65,
+    66,
     24
    ],
    "lieux": [
@@ -9379,7 +9379,7 @@
     46,
     41,
     452,
-    306
+    307
    ],
    "lieux": [
     [
@@ -10561,7 +10561,7 @@
    "tendance": [
     16,
     3,
-    374,
+    375,
     52
    ],
    "lieux": [
@@ -11690,7 +11690,7 @@
     12,
     9,
     228,
-    152
+    151
    ],
    "lieux": [
     [
@@ -12007,8 +12007,8 @@
      2
     ],
     "Autres violences": [
-     41,
-     45,
+     42,
+     46,
      4
     ]
    },
@@ -12304,10 +12304,10 @@
     }
    ],
    "tendance": [
-    267,
+    268,
     29,
-    2682,
-    234
+    2684,
+    235
    ],
    "lieux": [
     [
@@ -13662,6 +13662,17 @@
     {
      "date": "30/12/2026",
      "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Le Bénin annonce de nouvelles arrestations pour le coup d'État déjoué de 2025",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/benin-announces-more-arrests-over-foiled-2025-coup/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
      "extrait": "",
@@ -13757,17 +13768,6 @@
      "recoupe": false,
      "src": "Channels TV",
      "url": "https://www.channelstv.com/2026/12/30/plateau-attacks-we-feel-insulted-by-communal-clashes-farmer-herder-narrative-gbong-gwon-jos-laments/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Google annonce des modèles d’IA Gemini attaqués par des hackers",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Channels TV",
-     "url": "https://www.channelstv.com/2026/12/30/google-reports-gemini-ai-models-attacked-by-hackers/"
     }
    ]
   },
@@ -13824,7 +13824,7 @@
    "tendance": [
     4,
     0,
-    70,
+    71,
     5
    ],
    "lieux": [
@@ -13981,7 +13981,7 @@
    "tendance": [
     39,
     3,
-    258,
+    260,
     28
    ],
    "lieux": [
@@ -14852,8 +14852,8 @@
    "tendance": [
     44,
     15,
-    1487,
-    675
+    1486,
+    676
    ],
    "lieux": [
     [
@@ -15244,7 +15244,7 @@
    "tendance": [
     40,
     4,
-    271,
+    272,
     21
    ],
    "lieux": [
@@ -16541,7 +16541,7 @@
    "tendance": [
     19,
     1,
-    262,
+    263,
     15
    ],
    "lieux": [
@@ -16551,7 +16551,7 @@
      3,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
        "La Nouvelle Tribune",
        "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
@@ -16657,17 +16657,6 @@
    "derniers": [
     {
      "date": "30/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "mod",
-     "titre": "Tchad : la Fondation Tchad Helping Hands manifeste sa solidarité envers l’armée",
-     "extrait": "La Fondation Tchad Helping Hands a procédé, ce mardi 29 décembre 2026, à une remise de dons au profit de l’Armée nationale tchadienne.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Tchadinfos",
-     "url": "https://tchadinfos.com/2026/12/30/tchad-la-fondation-tchad-helping-hands-manifeste-sa-solidarite-envers-larmee/"
-    },
-    {
-     "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
@@ -16676,6 +16665,17 @@
      "recoupe": true,
      "src": "La Nouvelle Tribune",
      "url": "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "mod",
+     "titre": "Tchad : la Fondation Tchad Helping Hands manifeste sa solidarité envers l’armée",
+     "extrait": "La Fondation Tchad Helping Hands a procédé, ce mardi 29 décembre 2026, à une remise de dons au profit de l’Armée nationale tchadienne.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Tchadinfos",
+     "url": "https://tchadinfos.com/2026/12/30/tchad-la-fondation-tchad-helping-hands-manifeste-sa-solidarite-envers-larmee/"
     },
     {
      "date": "29/12/2026",
@@ -16952,7 +16952,7 @@
    "tendance": [
     3,
     2,
-    204,
+    206,
     181
    ],
    "lieux": [
@@ -17833,7 +17833,7 @@
    "tendance": [
     7,
     4,
-    185,
+    186,
     51
    ],
    "lieux": [
@@ -18570,8 +18570,8 @@
    "tendance": [
     9,
     1,
-    87,
-    13
+    86,
+    14
    ],
    "lieux": [
     [
