@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30T23:07:44.374Z",
+ "date": "2026-12-30T23:13:37.649Z",
  "domaines": [
   {
    "domaine": "adf-magazine.com",
@@ -101,28 +101,12 @@
     {
      "url": "https://commission.europa.eu/legal-notice_es",
      "lib": "es español",
-     "statut": "ok",
-     "phrases": [
-      "DESTACADO Comercio de la UE en el mundo",
-      "No podemos garantizar que los documentos disponibles en esta web reproduzcan con exactitud los textos adoptados oficialmente.",
-      "A menos que se indique lo contrario (por ejemplo, en los avisos específicos de derechos de autor), los contenidos propiedad de la UE que aparecen en este sitio web se publican bajo licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0) .",
-      "Para utilizar o reproducir contenidos ajenos a la UE, puede ser necesario conseguir la autorización de los titulares de los derechos.",
-      "Los programas informáticos y los documentos sometidos a derechos de propiedad industrial (como patentes y marcas registradas, dibujos o modelos registrados, logotipos y nombres) quedan excluidos de la política de reutilización de la Comisión, por lo que no se autoriza su uso."
-     ],
-     "licenceCC": [
-      "creativecommons.org/licenses/by/4.0/"
-     ]
+     "statut": "429"
     },
     {
      "url": "https://commission.europa.eu/legal-notice_cs",
      "lib": "cs čeština",
-     "statut": "ok",
-     "phrases": [
-      "v jednotlivých upozorněních o autorských právech), je obsah, který je ve vlastnictví EU na těchto internetových stránkách, předmětem licence na základě mezinárodní licence Creative Commons Attribution 4.0 International (CC BY 4.0) ."
-     ],
-     "licenceCC": [
-      "creativecommons.org/licenses/by/4.0/"
-     ]
+     "statut": "429"
     }
    ],
    "flux": null,

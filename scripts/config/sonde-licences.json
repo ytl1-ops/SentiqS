@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30T23:07:40.725Z",
+ "date": "2026-12-30T23:13:32.772Z",
  "domaines": [
   {
    "domaine": "2424.mg",
@@ -605,8 +605,9 @@
     "droits": [],
     "licenceCC": []
    },
-   "accueil": "500",
-   "pied": []
+   "accueil": "ok",
+   "pied": [],
+   "licenceCC": []
   },
   {
    "domaine": "aip.ci",
@@ -1839,7 +1840,9 @@
    ],
    "pages": [],
    "flux": {
-    "statut": "500"
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": []
    },
    "accueil": "500",
    "pied": []
@@ -1905,14 +1908,36 @@
    "ids": [
     "dakaractu"
    ],
-   "pages": [],
+   "pages": [
+    {
+     "url": "https://www.dakaractu.com/Liberations-provisoires-au-PJF-Moussa-Sarr-assure-que-toutes-les-personnes-sorties-de-prison-ont-fourni-une-caution_a279867.html",
+     "lib": "Interpellé par les députés sur les conditions de...",
+     "statut": "ok",
+     "phrases": [
+      "ARTP - Régulation des télécoms : « la prime du DG qui pose la question du conflit d’intérêts », regrette le Syndicat des Travailleurs de la Sonatel (SYTS)",
+      "Commercialisation de l’arachide / Kaolack-Kaffrine : difficultés d’écoulement des productions : « Président, campagne bi nekhoul » (Aar Sunu Moomeel)"
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://www.dakaractu.com/Presidence-de-la-CAF-en-2029-Augustin-Senghor-ouvre-la-porte-a-une-candidature-et-devoile-ses-conditions_a279743.html",
+     "lib": "Me Augustin Senghor n’a visiblement pas encore...",
+     "statut": "ok",
+     "phrases": [],
+     "licenceCC": []
+    }
+   ],
    "flux": {
-    "statut": "ok",
-    "droits": [],
-    "licenceCC": []
+    "statut": "reseau"
    },
-   "accueil": "reseau",
-   "pied": []
+   "accueil": "ok",
+   "pied": [
+    "Dans un communiqué daté du 29 décembre 2026, la section du Syndicat autonome des médecins, pharmaciens et chirurgiens-dentistes (SAMES) du centre hospitalier Abass Ndao exprime sa « profonde indignation » face aux conditions dans lesquelles a été interpellé le Dr Mbacké Dia, docteur d’État en...",
+    "ARTP - Régulation des télécoms : « la prime du DG qui pose la question du conflit d’intérêts », regrette le Syndicat des Travailleurs de la Sonatel (SYTS)",
+    "Commercialisation de l’arachide / Kaolack-Kaffrine : difficultés d’écoulement des productions : « Président, campagne bi nekhoul » (Aar Sunu Moomeel)",
+    "COMMERCIAL: pub.dakaractu@gmail.com"
+   ],
+   "licenceCC": []
   },
   {
    "domaine": "darfur24.com",
@@ -2072,12 +2097,48 @@
    "ids": [
     "ecomatin_cm"
    ],
-   "pages": [],
+   "pages": [
+    {
+     "url": "https://ecomatin.net/legal/terms",
+     "lib": "Conditions générales",
+     "statut": "ok",
+     "phrases": [
+      "L&#x27;Utilisateur s&#x27;interdit de reproduire, représenter, modifier, diffuser ou exploiter, sous quelque forme que ce soit, tout ou partie des éléments du Site, sans l&#x27;autorisation préalable et écrite de l&#x27;Éditeur.",
+      "Tous droits reservés."
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://ecomatin.net/legal/privacy",
+     "lib": "Politique de confidentialité",
+     "statut": "ok",
+     "phrases": [
+      "Tous droits reservés."
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://ecomatin.net/legal/cookies",
+     "lib": "Politique en matière de cookies",
+     "statut": "ok",
+     "phrases": [
+      "Tous droits reservés."
+     ],
+     "licenceCC": []
+    }
+   ],
    "flux": {
-    "statut": "reseau"
+    "statut": "ok",
+    "droits": [
+     "Copyright 2026 EcoMatin"
+    ],
+    "licenceCC": []
    },
-   "accueil": "reseau",
-   "pied": []
+   "accueil": "ok",
+   "pied": [
+    "Tous droits reservés."
+   ],
+   "licenceCC": []
   },
   {
    "domaine": "economist.com.na",
@@ -2775,10 +2836,16 @@
    ],
    "pages": [],
    "flux": {
-    "statut": "delai"
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": []
    },
-   "accueil": "delai",
-   "pied": []
+   "accueil": "ok",
+   "pied": [
+    "Notre flux RSS",
+    "All Rights Reserved"
+   ],
+   "licenceCC": []
   },
   {
    "domaine": "fr.le360.ma",
@@ -2998,9 +3065,9 @@
    ],
    "pages": [],
    "flux": {
-    "statut": "reseau"
+    "statut": "delai"
    },
-   "accueil": "reseau",
+   "accueil": "delai",
    "pied": []
   },
   {
@@ -3208,10 +3275,13 @@
    ],
    "pages": [],
    "flux": {
-    "statut": "reseau"
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": []
    },
-   "accueil": "reseau",
-   "pied": []
+   "accueil": "ok",
+   "pied": [],
+   "licenceCC": []
   },
   {
    "domaine": "ghanaweb.com",
@@ -3464,7 +3534,13 @@
     {
      "url": "https://guineenews.org/2026/12/25/budget-2027-impots-douanes-tresor-le-gouvernement-fixe-les-conditions-dattribution-des-primes-de-performance/",
      "lib": "Budget 2027 : Impôts, Douanes, Trésor… le gouvernement fixe ",
-     "statut": "429"
+     "statut": "ok",
+     "phrases": [
+      "Guinée : levée de la mesure de suspension de commercialisation de la mayonnaise de marque « BAMA »",
+      "Chaque jour, Guineenews propose des enquêtes rigoureuses, des analyses approfondies et des informations vérifiées, au plus près des faits.",
+      "Tous droits réservés."
+     ],
+     "licenceCC": []
     },
     {
      "url": "https://guineenews.org/mentions-legales/",
@@ -3939,7 +4015,7 @@
    ],
    "pages": [],
    "flux": {
-    "statut": "reseau"
+    "statut": "delai"
    },
    "accueil": "delai",
    "pied": []
@@ -4298,7 +4374,6 @@
    },
    "accueil": "ok",
    "pied": [
-    "Burkina Faso/Climat des affaires : Ouèpéa Mikael Wilfried YAGUIBOU préconise un allègement des démarches de création des sociétés commerciales",
     "Avis de recrutement d’un Commercial(e) et d’un Agent chargé(e) de l’accueil, de la facturation et du suivi des achats",
     "» Flux RSS 2.0",
     "LeFaso.net © 2003-2026 LeFaso.net ne saurait &ecirc;tre tenu responsable des contenus \"articles\" provenant des sites externes partenaires &bull; Droits de reproduction et de diffusion réservés"
@@ -4314,19 +4389,14 @@
     {
      "url": "https://www.lena.gov.ls/police-hunt-for-illegal-weapons-fleeing-criminals-at-roadblocks/",
      "lib": "POLICE HUNT FOR ILLEGAL WEAPONS, FLEEING CRIMINALS AT ROADBL",
-     "statut": "delai"
+     "statut": "ok",
+     "phrases": [],
+     "licenceCC": []
     },
     {
      "url": "https://www.lena.gov.ls/lesothos-ai-revolution-outpaces-its-copyright-law/",
      "lib": "LESOTHO’S AI REVOLUTION OUTPACES ITS COPYRIGHT LAW",
-     "statut": "ok",
-     "phrases": [
-      "She says AI-generated designs are often incompatible with commercial printing because of colour profiles, shadows and other visual elements that do not translate properly into ink.",
-      "“When photographs are used for commercial purposes, individuals who are photographed have to give consent and at times be paid, whereas AI-generated content can be used with no or fewer requirements.”",
-      "13 of 1989), protects original literary, artistic and scientific works and grants copyright owners exclusive economic rights over reproduction, distribution, adaptation and communication of their works.",
-      "The gap becomes even more significant because AI-generated works may incorporate or reproduce protected material created by others, raising difficult questions about infringement, derivative works and compensation."
-     ],
-     "licenceCC": []
+     "statut": "delai"
     }
    ],
    "flux": {
@@ -4500,8 +4570,9 @@
     "droits": [],
     "licenceCC": []
    },
-   "accueil": "429",
-   "pied": []
+   "accueil": "ok",
+   "pied": [],
+   "licenceCC": []
   },
   {
    "domaine": "lgdi-madagascar.com",
@@ -4537,9 +4608,7 @@
     {
      "url": "https://www.liberianobserver.com/announcements/legal/",
      "lib": "Legal",
-     "statut": "ok",
-     "phrases": [],
-     "licenceCC": []
+     "statut": "429"
     },
     {
      "url": "https://www.liberianobserver.com/business/boakai-s-anti-illegal-mining-task-force-has-industry-backing/article_c4ecfe79-398b-407e-a6a5-8706447af181.html",
@@ -5034,16 +5103,7 @@
     {
      "url": "https://www.moroccoworldnews.com/2026/12/353427/moroccan-copyright-office-opens-reprography-royalties-registration-for-authors-in-2027/",
      "lib": "December 30, 2026",
-     "statut": "ok",
-     "phrases": [
-      "Rabat &#8211; Moroccan authors and publishers will soon have a new channel to claim royalties when their printed books undergo reproduction, as the Moroccan Copyright Office (BMDAV) prepares to open a dedicated registration system on January 1, 2027.",
-      "Reprography royalties compensate copyright holders when their written works undergo reproduction, particularly through photocopying.",
-      "The new mechanism gives Moroccan rights holders a formal route to register eligible works and claim compensation for their reproduction.",
-      "The legislation provides a legal basis for authors to receive compensation for the use and reproduction of their creations, while also setting out the obligations of those who use protected material.",
-      "Introducing reprography royalties also addresses a longstanding challenge for authors and publishers: circulating copyrighted books beyond traditional commercial channels.",
-      "All rights reserved."
-     ],
-     "licenceCC": []
+     "statut": "403"
     },
     {
      "url": "https://www.moroccoworldnews.com/terms-of-use/",
@@ -5107,10 +5167,15 @@
    ],
    "pages": [],
    "flux": {
-    "statut": "reseau"
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": []
    },
-   "accueil": "reseau",
-   "pied": []
+   "accueil": "ok",
+   "pied": [
+    "© Copyright 2026, All Rights Reserved | Nation Publications Limited"
+   ],
+   "licenceCC": []
   },
   {
    "domaine": "myjoyonline.com",
@@ -5438,9 +5503,9 @@
     "All Rights Reserved © NewVision 2026",
     "Every year, we move from one area to another, but our activities extend to other parts of the country,&rdquo; Obbo said.\\u003Cbr \\u002F>\\u003Cbr \\u002F>He identified Greater Mukono, Mbarara, Masindi, Yumbe, Kisoro and Kakumiro among the areas where engineering projects are being undertaken as part of the commemorations",
     "\",\"\\u003Cp>\\u003Cstrong> ________________\\u003C\\u002Fstrong>\\u003C\\u002Fp>\\n\\u003Cp> \\u003C\\u002Fp>\\n\\u003Cp>\\u003Cspan style=\\\"font-size: 14pt;\\\">\\u003Cstrong>The Uganda Nurses and Midwives Union (UNMU) has appealed to President Yoweri Museveni to fulfil his sh2 billion pledge towards the union's savings and credit co",
-    "CLICK HERE FOR MORE ON THIS SUPPLEMENT  \",\"https:\\u002F\\u002Fnewvision-media.s3.amazonaws.com\\u002Fcms\\u002F2070dde6-6b28-46f8-aa4a-5cd073f260ad.jpg\",[235,236,70],\"CARDINAL WAMALA\",\"Supplement\",\"https:\\u002F\\u002Fnewvision-media.s3.amazonaws.com\\u002Fcms\\u002F9bbd912e-bc5b-48ab-b636-ff07b4dd408d.pdf\",\"supplements\",{\"id",
-    "I decided to invest in commercial agriculture, and today I am building a livelihood that gives me more independence and allows me to plan for my family's future,&rdquo; Pikwo said \\u003C\\u002Fp>\\u003Cp> \\u003C\\u002Fp>\\u003Cp>\\u003Cstrong>SOCIAL PERFORMANCE\\u003C\\u002Fstrong> \\u003Cbr>This reflects growing efforts among",
-    "\\u003Cstrong>CLICK \\u003Ca href=\\\"https:\\u002F\\u002Fnewvision-media.s3.amazonaws.com\\u002Fcms\\u002F1ae3f89f-d1a2-4668-92bd-d26b50ee5186.pdf\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\">HERE\\u003C\\u002Fa> FOR MORE ON THIS SUPPLEMENT \\u003C\\u002Fstrong>\\u003C\\u002Fp>\\u003Cp> \\u003C\\u002Fp>\\u003Cp> \\u003C\\u002Fp>\\u003Cp> \\u003C\\u"
+    "Muhoozi’s candidature after Museveni’s tenure as president signals an effort to consolidate power within the NRM, ensuring the party remains unified ahead of the next general election\",[534,536,538,540,542,544],{\"id\":430,\"externalId\":431,\"title\":432,\"urlSlug\":433,\"featured_image\":434,\"featured_image_thumbnails\":535,\"ca",
+    "\",\"\\u003Cp>\\u003Cem>According to the finance ministry, the anticipated growth will be driven by commercial oil production and increased activity in agriculture, manufacturing, construction, tourism, infrastructure development and the services sector.",
+    "CLICK HERE FOR MORE ON THIS SUPPLEMENT  \",\"https:\\u002F\\u002Fnewvision-media.s3.amazonaws.com\\u002Fcms\\u002F2070dde6-6b28-46f8-aa4a-5cd073f260ad.jpg\",[890,891,162],\"CARDINAL WAMALA\",\"Supplement\",\"https:\\u002F\\u002Fnewvision-media.s3.amazonaws.com\\u002Fcms\\u002F9bbd912e-bc5b-48ab-b636-ff07b4dd408d.pdf\",\"supplements\",{\"i"
    ],
    "licenceCC": []
   },
@@ -5822,7 +5887,6 @@
    },
    "accueil": "ok",
    "pied": [
-    "Mauritanie: Le Syndicat des Editeurs de la Presse Mauritanienne organise un Diner-dèbat commémorant la journée mondiale de la liberté de presse… Photos Video",
     "ABONNEMENT &#038; Tarifs Inscription Connexion Mon compte Flux RSS Les Éditions",
     "Mauritanie: Le Syndicat des éditeurs de presse mauritaniens exige la libération du collègue Mohmedy Eshinqiti et des excuses envers le quatrième pouvoir.",
     "All rights reserved Points Chauds Online 2024"
@@ -6586,7 +6650,8 @@
      "statut": "ok",
      "phrases": [
       "À Cishemere, de nombreuses familles manquent de nourriture et de produits d'hygiène et peinent à accéder aux soins de santé.",
-      "À Cishemere, les conditions de vie restent difficiles pour de nombreuses familles."
+      "À Cishemere, les conditions de vie restent difficiles pour de nombreuses familles.",
+      "L’ONG norvégienne NRC (Conseil Norvégien pour les Réfugiés) qui s’occupe de la construction de maisons dans le camp de réfugiés burundais de Nduta s'est vue retirée l'autorisation ces derniers temps.Ce"
      ],
      "licenceCC": []
     }
@@ -7260,53 +7325,14 @@
    "ids": [
     "thekenyatimes_ke"
    ],
-   "pages": [
-    {
-     "url": "https://thekenyatimes.com/diseases-conditions/",
-     "lib": "Diseases & Conditions",
-     "statut": "ok",
-     "phrases": [
-      "© Copyright 2026 | The Kenya Times | All Rights Reserved"
-     ],
-     "licenceCC": []
-    },
-    {
-     "url": "https://thekenyatimes.com/business/cma-warns-kenyans-of-unlicensed-investment-firm-operating-in-kenya/",
-     "lib": "December 24, 2026",
-     "statut": "ok",
-     "phrases": [
-      "© Copyright 2026 | The Kenya Times | All Rights Reserved"
-     ],
-     "licenceCC": []
-    },
-    {
-     "url": "https://thekenyatimes.com/terms-and-conditions/",
-     "lib": "Terms and Conditions",
-     "statut": "ok",
-     "phrases": [
-      "You may access this from The Kenya Times for your own personal use subjected to restrictions set in these terms and conditions.",
-      "Republish material from The Kenya Times",
-      "Reproduce, duplicate or copy material from The Kenya Times",
-      "Redistribute content from The Kenya Times",
-      "The Comments will not be used to solicit or promote business or custom or present commercial activities or unlawful activity.",
-      "You hereby grant The Kenya Times a non-exclusive license to use, reproduce, edit and authorize others to use, reproduce and edit any of your Comments in any and all forms, formats or media.",
-      "Without prior approval and written permission, you may not create frames around our Webpages that alter in any way the visual presentation or appearance of our website.",
-      "© Copyright 2026 | The Kenya Times | All Rights Reserved"
-     ],
-     "licenceCC": []
-    }
-   ],
+   "pages": [],
    "flux": {
     "statut": "ok",
     "droits": [],
     "licenceCC": []
    },
-   "accueil": "ok",
-   "pied": [
-    "Fally Ipupa is a Congolese singer, songwriter, dancer, and record producer from the Democratic Republic of Congo (DRC).",
-    "© Copyright 2026 | The Kenya Times | All Rights Reserved"
-   ],
-   "licenceCC": []
+   "accueil": "403",
+   "pied": []
   },
   {
    "domaine": "thenewdawnliberia.com",
@@ -7439,14 +7465,50 @@
    "ids": [
     "therespondents_tz"
    ],
-   "pages": [],
+   "pages": [
+    {
+     "url": "https://www.therespondents.co.tz/p/copyright.html",
+     "lib": "Coprights",
+     "statut": "ok",
+     "phrases": [
+      "Unauthorized use, reproduction, or distribution of our material without explicit permission is strictly prohibited.",
+      "For permissions or licensing requests, please contact us directly.",
+      "Director of Reproductive",
+      "East Africa Commercial and Logistics Centre (EACLC)",
+      "President of the United Republic of Tanzania",
+      "Reproductive"
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://www.therespondents.co.tz/search/label/Deputy%20Permanent%20Secretary%20in%20the%20Ministry%20of%20Constitution%20and%20Legal%20Affairs",
+     "lib": "Deputy Permanent Secretary in the Ministry of Constitution a",
+     "statut": "robots"
+    },
+    {
+     "url": "https://www.therespondents.co.tz/search/label/legal%20support%20from%20the%20Legal%20and%20Human%20Rights%20Centre%20%28LHRC%29",
+     "lib": "legal support from the Legal and Human Rights Centre (LHRC)",
+     "statut": "robots"
+    },
+    {
+     "url": "https://www.therespondents.co.tz/search/label/Minister%20for%20Constitution%20and%20Legal%20Affairs%20Abdallah%20Hamis%20Ulega",
+     "lib": "Minister for Constitution and Legal Affairs Abdallah Hamis U",
+     "statut": "robots"
+    }
+   ],
    "flux": {
     "statut": "ok",
     "droits": [],
     "licenceCC": []
    },
-   "accueil": "429",
-   "pied": []
+   "accueil": "ok",
+   "pied": [
+    "Director of Reproductive",
+    "East Africa Commercial and Logistics Centre (EACLC)",
+    "President of the United Republic of Tanzania",
+    "Reproductive"
+   ],
+   "licenceCC": []
   },
   {
    "domaine": "thesierraleonetelegraph.com",
