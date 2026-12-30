@@ -9,7 +9,10 @@ const { lireRegistreFichier } = require('./lib/registre-page');
 const PAGE = path.resolve('web/SentiqS_Web.html');
 const { srcs, seuil } = lireRegistreFichier(PAGE);
 // Relevé du 30/12/2026 (scripts/config/sonde-licences.json).
-const retenue = (s) => /(^|\.)allafrica\.com$/.test(new URL(s.rss || s.url).hostname)
+// VARIANTE=sansInterdits : retire seulement les éditeurs qui refusent par écrit.
+const interdites = process.env.VARIANTE === 'sansInterdits'
+  ? new Set(require('./config/sources-interdites.json')) : null;
+const retenue = (s) => interdites ? !interdites.has(s.id) : /(^|\.)allafrica\.com$/.test(new URL(s.rss || s.url).hostname)
   || ['voaafrique', 'senenews_sn', 'radiotamazuj_ss'].includes(s.id);
 
 (async () => {
