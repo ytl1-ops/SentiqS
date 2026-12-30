@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T04:46:25.950Z",
+ "genere": "2026-12-30T06:11:44.682Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1052,8 +1052,8 @@
    "score": 8.7,
    "evenements": 18,
    "confirmes": 9,
-   "terroristes": 3,
-   "terroristesConfirmes": 2
+   "terroristes": 2,
+   "terroristesConfirmes": 1
   },
   "MR": {
    "score": 0.8,
@@ -1077,7 +1077,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.7,
+   "score": 6.8,
    "evenements": 18,
    "confirmes": 2,
    "terroristes": 7,
@@ -1098,8 +1098,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.1,
-   "evenements": 174,
+   "score": 50.2,
+   "evenements": 173,
    "confirmes": 58,
    "terroristes": 10,
    "terroristesConfirmes": 6
@@ -1966,7 +1966,7 @@
    "tendance": [
     9,
     6,
-    325,
+    326,
     197
    ],
    "lieux": [
@@ -3137,7 +3137,7 @@
     102,
     5,
     1080,
-    60
+    61
    ],
    "lieux": [
     [
@@ -4110,7 +4110,7 @@
    "tendance": [
     24,
     4,
-    181,
+    183,
     21
    ],
    "lieux": [
@@ -4680,7 +4680,7 @@
    "tendance": [
     14,
     1,
-    256,
+    259,
     25
    ],
    "lieux": [
@@ -4690,7 +4690,7 @@
      1,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
        "Daily Post",
        "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
@@ -4756,7 +4756,7 @@
    ],
    "derniers": [
     {
-     "date": "29/12/2026",
+     "date": "30/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
@@ -5784,8 +5784,8 @@
    "tendance": [
     2,
     0,
-    272,
-    17
+    271,
+    18
    ],
    "lieux": [],
    "derniers": [
@@ -5848,9 +5848,9 @@
    },
    "accidents": {
     "Épidémies": [
-     6,
+     5,
      12,
-     4
+     5
     ],
     "Incendies et explosions accidentelles": [
      2,
@@ -6002,8 +6002,8 @@
    "tendance": [
     32,
     10,
-    453,
-    169
+    452,
+    171
    ],
    "lieux": [
     [
@@ -7231,8 +7231,8 @@
    "tendance": [
     2,
     1,
-    65,
-    22
+    64,
+    23
    ],
    "lieux": [
     [
@@ -7315,8 +7315,8 @@
    },
    "accidents": {
     "Épidémies": [
-     2,
      3,
+     4,
      1
     ],
     "Accidents de la route": [
@@ -7363,6 +7363,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "30/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Une victoire pour le Kenya alors que le Koweït lève les restrictions de voyage liées à Ebola",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "KBC",
+     "url": "https://www.kbc.co.ke/a-win-for-kenya-as-kuwait-lifts-ebola-travel-restrictions/"
+    },
     {
      "date": "27/12/2026",
      "type": "Épidémies",
@@ -7433,7 +7444,7 @@
    "tendance": [
     26,
     2,
-    185,
+    186,
     23
    ],
    "lieux": [
@@ -10266,7 +10277,7 @@
    "tendance": [
     16,
     2,
-    368,
+    369,
     43
    ],
    "lieux": [
@@ -10781,7 +10792,7 @@
    "tendance": [
     34,
     2,
-    231,
+    232,
     12
    ],
    "lieux": [
@@ -11180,8 +11191,8 @@
    "tendance": [
     5,
     0,
-    111,
-    5
+    110,
+    6
    ],
    "lieux": [
     [
@@ -11702,9 +11713,9 @@
      10
     ],
     "Terrorisme": [
-     36,
+     35,
      41,
-     5
+     6
     ],
     "Manifestations et émeutes": [
      20,
@@ -12009,10 +12020,10 @@
     }
    ],
    "tendance": [
-    257,
-    24,
-    2628,
-    186
+    256,
+    25,
+    2625,
+    191
    ],
    "lieux": [
     [
@@ -14508,7 +14519,7 @@
     43,
     15,
     1480,
-    655
+    656
    ],
    "lieux": [
     [
@@ -14899,8 +14910,8 @@
    "tendance": [
     40,
     4,
-    268,
-    17
+    266,
+    19
    ],
    "lieux": [
     [
@@ -16179,7 +16190,7 @@
    "tendance": [
     19,
     0,
-    261,
+    263,
     9
    ],
    "lieux": [
@@ -16688,9 +16699,9 @@
   "TN": {
    "stats": {
     "Manifestations et émeutes": [
+     2,
      3,
-     3,
-     0
+     1
     ],
     "Attaques et combats": [
      3,
@@ -16927,10 +16938,10 @@
     }
    ],
    "tendance": [
-    10,
-    0,
-    426,
-    8
+    9,
+    1,
+    425,
+    9
    ],
    "lieux": [
     [
@@ -17221,8 +17232,8 @@
    "tendance": [
     1,
     0,
-    99,
-    4
+    98,
+    5
    ],
    "lieux": [],
    "derniers": [
@@ -17820,7 +17831,7 @@
    "tendance": [
     27,
     1,
-    335,
+    336,
     13
    ],
    "lieux": [
@@ -18197,8 +18208,8 @@
    "tendance": [
     9,
     1,
-    87,
-    9
+    85,
+    11
    ],
    "lieux": [
     [
@@ -18520,7 +18531,7 @@
    "tendance": [
     9,
     0,
-    95,
+    96,
     7
    ],
    "lieux": [
