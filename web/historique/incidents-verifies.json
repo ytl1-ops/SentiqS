@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T16:55:21.731Z",
+ "genere": "2026-12-30T18:03:12.787Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -926,7 +926,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.8,
+   "score": 26.4,
    "evenements": 78,
    "confirmes": 26,
    "terroristes": 3,
@@ -940,7 +940,7 @@
    "terroristesConfirmes": 0
   },
   "CG": {
-   "score": 0.8,
+   "score": 0.7,
    "evenements": 1,
    "confirmes": 0,
    "terroristes": 1,
@@ -1087,7 +1087,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.3,
+   "score": 9.2,
    "evenements": 19,
    "confirmes": 9,
    "terroristes": 3,
@@ -1136,11 +1136,11 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.1,
+   "score": 50.8,
    "evenements": 177,
    "confirmes": 57,
-   "terroristes": 12,
-   "terroristesConfirmes": 6
+   "terroristes": 11,
+   "terroristesConfirmes": 5
   },
   "RW": {
    "score": 0.3,
@@ -1185,7 +1185,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.8,
+   "score": 14.4,
    "evenements": 31,
    "confirmes": 7,
    "terroristes": 0,
@@ -1206,7 +1206,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9,
+   "score": 8.9,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1636,9 +1636,9 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
+     1,
      2,
-     2,
-     0
+     1
     ],
     "Accidents de la route": [
      7,
@@ -1840,8 +1840,8 @@
    "tendance": [
     1,
     1,
-    137,
-    11
+    135,
+    14
    ],
    "lieux": [
     [
@@ -2032,8 +2032,8 @@
    "tendance": [
     10,
     7,
-    332,
-    195
+    333,
+    196
    ],
    "lieux": [
     [
@@ -2684,8 +2684,8 @@
    "tendance": [
     13,
     2,
-    155,
-    41
+    154,
+    42
    ],
    "lieux": [
     [
@@ -3221,7 +3221,7 @@
     98,
     10,
     1075,
-    92
+    93
    ],
    "lieux": [
     [
@@ -4764,7 +4764,7 @@
    "tendance": [
     16,
     1,
-    275,
+    276,
     29
    ],
    "lieux": [
@@ -5609,8 +5609,8 @@
    "tendance": [
     3,
     0,
-    56,
-    11
+    55,
+    12
    ],
    "lieux": [],
    "derniers": [
@@ -5673,8 +5673,8 @@
    "tendance": [
     7,
     0,
-    116,
-    9
+    117,
+    10
    ],
    "lieux": [
     [
@@ -5830,8 +5830,8 @@
      0
     ],
     "Accidents de la route": [
-     2,
-     2,
+     3,
+     3,
      0
     ]
    },
@@ -5845,6 +5845,18 @@
        "Bitam : Noël à la rue pour une famille après l’incendie de sa maison",
        "L Union",
        "https://www.union.sonapresse.com/fr/bitam-noel-la-rue-pour-une-famille-apres-lincendie-de-sa-maison"
+      ]
+     ]
+    ],
+    [
+     "Lambaréné",
+     1,
+     [
+      [
+       "30/12/2026",
+       "Huit morts et 24 blessés dans une violente collision entre deux minibus aux portes de Lambaréné",
+       "Gabonactu",
+       "https://gabonactu.com/blog/2026/12/30/huit-morts-et-24-blesses-dans-une-violente-collision-entre-deux-minibus-aux-portes-de-lambarene/"
       ]
      ]
     ],
@@ -5886,6 +5898,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "30/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Huit morts et 24 blessés dans une violente collision entre deux minibus aux portes de Lambaréné",
+     "extrait": "Huit personnes ont perdu la vie et 24 autres ont été grièvement blessées, ce mercredi 30 décembre 2026, à la suite d’une violente collision frontale entre deux minibus de transport… L’article Huit…",
+     "lieu": "Lambaréné",
+     "recoupe": false,
+     "src": "Gabonactu",
+     "url": "https://gabonactu.com/blog/2026/12/30/huit-morts-et-24-blesses-dans-une-violente-collision-entre-deux-minibus-aux-portes-de-lambarene/"
+    },
     {
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -5984,23 +6007,12 @@
      "recoupe": false,
      "src": "AGP — Agence Gabonaise de Presse",
      "url": "https://agpgabon.ga/gabon-faits-divers-un-incendie-ravage-les-installations-de-la-pompe-funebre-sogasef-a-oyem/"
-    },
-    {
-     "date": "13/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Gabon : le gouvernement alerte sur des risques d’inondations dès le 17 décembre",
-     "extrait": "Face à la menace imminente de nouvelles intempéries prévues les 17, 18, puis entre le 22 et le 27 décembre 2026, le Vice-président du Gouvernement, Hermann Immongault, a convoqué une réunion de crise…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Gabon Media Time",
-     "url": "https://gabonmediatime.com/gabon-le-gouvernement-alerte-sur-des-risques-dinondations-des-le-17-decembre/"
     }
    ],
    "tendance": [
     3,
     0,
-    276,
+    278,
     22
    ],
    "lieux": [
@@ -6243,8 +6255,8 @@
    "tendance": [
     33,
     10,
-    450,
-    179
+    446,
+    183
    ],
    "lieux": [
     [
@@ -6593,8 +6605,8 @@
    "tendance": [
     4,
     0,
-    81,
-    12
+    80,
+    13
    ],
    "lieux": [
     [
@@ -7089,8 +7101,8 @@
    "tendance": [
     11,
     7,
-    309,
-    185
+    311,
+    183
    ],
    "lieux": [
     [
@@ -7997,7 +8009,7 @@
     4,
     3,
     65,
-    30
+    29
    ],
    "lieux": [
     [
@@ -8568,7 +8580,7 @@
     13,
     1,
     374,
-    43
+    44
    ],
    "lieux": [
     [
@@ -8728,9 +8740,9 @@
      1
     ],
     "Épidémies": [
+     1,
      2,
-     2,
-     0
+     1
     ],
     "Accidents de la route": [
      5,
@@ -8903,8 +8915,8 @@
    "tendance": [
     12,
     0,
-    201,
-    28
+    199,
+    30
    ],
    "lieux": [
     [
@@ -9103,8 +9115,8 @@
    },
    "accidents": {
     "Accidents de la route": [
-     3,
      4,
+     5,
      0
     ],
     "Épidémies": [
@@ -9237,9 +9249,32 @@
        "https://amap.ml/2026/11/26/koutiala-reception-dun-nouveau-vehicule-dincendie-pour-renforcer-la-protection-civile/"
       ]
      ]
+    ],
+    [
+     "Sikasso",
+     1,
+     [
+      [
+       "30/12/2026",
+       "Le directeur régional de la protection civile de Sikasso dresse le bilan 2026 des accidents de la circulation : 795 accidents de la circulation, faisant 1 610 victimes, dont 1544 blessés et 66 morts",
+       "Bamada",
+       "https://bamada.net/le-directeur-regional-de-la-protection-civile-de-sikasso-dresse-le-bilan-2026-des-accidents-de-la-circulation-795-accidents-de-la-circulation-faisant-1-610-victimes-dont-1544-blesses-et-66-morts"
+      ]
+     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "30/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Le directeur régional de la protection civile de Sikasso dresse le bilan 2026 des accidents de la circulation : 795 accidents de la circulation, faisant 1 610 victimes, dont 1544 blessés et 66 morts",
+     "extrait": "Au même titre que les autres capitales régionales du pays, Sikasso continue d’enregistrer des pertes en vies humaines, des blessés et d’importants dégâts matériels dus aux accidents de la circulation…",
+     "lieu": "Sikasso",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/le-directeur-regional-de-la-protection-civile-de-sikasso-dresse-le-bilan-2026-des-accidents-de-la-circulation-795-accidents-de-la-circulation-faisant-1-610-victimes-dont-1544-blesses-et-66-morts"
+    },
     {
      "date": "25/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -9338,24 +9373,13 @@
      "recoupe": false,
      "src": "Mali 24",
      "url": "https://mali24.info/ipr-ifra-de-koulikoro-une-etudiante-tuee-dans-un-accident-de-la-circulation/"
-    },
-    {
-     "date": "15/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Kangaba: Huit morts, des blessés et un important dégât matériel dans un incendie déclaré au marché de Koflatié",
-     "extrait": "Kangaba, 12 décembre (AMAP) La population de la ville de Koflatié dans la commune rurale de Kaniogo a été victime d’un incendie dans la nuit de samedi 12 décembre 2026, a appris l’AMAP de source…",
-     "lieu": "Kangaba, Dioïla",
-     "recoupe": true,
-     "src": "AMAP — Agence Malienne Presse",
-     "url": "https://amap.ml/2026/12/12/kangaba-huit-morts-des-blesses-et-un-important-degat-materiel-dans-un-incendie-declare-au-marche-de-koflatie/"
     }
    ],
    "tendance": [
     46,
     41,
     452,
-    305
+    306
    ],
    "lieux": [
     [
@@ -10537,8 +10561,8 @@
    "tendance": [
     16,
     3,
-    375,
-    51
+    374,
+    52
    ],
    "lieux": [
     [
@@ -11052,8 +11076,8 @@
    "tendance": [
     36,
     2,
-    239,
-    17
+    242,
+    18
    ],
    "lieux": [
     [
@@ -11451,8 +11475,8 @@
    "tendance": [
     5,
     0,
-    109,
-    8
+    108,
+    9
    ],
    "lieux": [
     [
@@ -11968,8 +11992,8 @@
      2
     ],
     "Attaques et combats": [
-     103,
-     114,
+     104,
+     115,
      11
     ],
     "Terrorisme": [
@@ -12280,10 +12304,10 @@
     }
    ],
    "tendance": [
-    266,
+    267,
     29,
-    2676,
-    229
+    2682,
+    234
    ],
    "lieux": [
     [
@@ -13649,6 +13673,17 @@
     {
      "date": "30/12/2026",
      "type": "Attaques et combats",
+     "niveau": "mod",
+     "titre": "2027: Tout n'est pas juste en politique - Atiku s'attaque à Tinubu",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/30/2027-everything-not-fair-in-politics-atiku-tackles-tinubu/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Edo: Jeune homme abattu dans une attaque de culte présumée, femme touchée par une balle perdue",
      "extrait": "",
@@ -13733,17 +13768,6 @@
      "recoupe": false,
      "src": "Channels TV",
      "url": "https://www.channelstv.com/2026/12/30/google-reports-gemini-ai-models-attacked-by-hackers/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "crit",
-     "titre": "Tinubu active un réseau d'intervention rapide pour stopper les attaques de bandits isolés",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Business News Nigeria",
-     "url": "https://businessday.ng/news-2/article/tinubu-activates-rapid-response-network-to-halt-isolated-bandit-attacks/"
     }
    ]
   },
@@ -13800,7 +13824,7 @@
    "tendance": [
     4,
     0,
-    68,
+    70,
     5
    ],
    "lieux": [
@@ -13957,7 +13981,7 @@
    "tendance": [
     39,
     3,
-    257,
+    258,
     28
    ],
    "lieux": [
@@ -14828,8 +14852,8 @@
    "tendance": [
     44,
     15,
-    1486,
-    673
+    1487,
+    675
    ],
    "lieux": [
     [
@@ -15807,7 +15831,7 @@
    "tendance": [
     38,
     6,
-    287,
+    288,
     22
    ],
    "lieux": [
@@ -16928,8 +16952,8 @@
    "tendance": [
     3,
     2,
-    205,
-    180
+    204,
+    181
    ],
    "lieux": [
     [
@@ -17272,8 +17296,8 @@
    "tendance": [
     10,
     1,
-    436,
-    10
+    441,
+    11
    ],
    "lieux": [
     [
@@ -18163,8 +18187,8 @@
    "tendance": [
     29,
     1,
-    352,
-    16
+    353,
+    17
    ],
    "lieux": [
     [
@@ -18869,7 +18893,7 @@
    "tendance": [
     9,
     0,
-    96,
+    97,
     10
    ],
    "lieux": [
