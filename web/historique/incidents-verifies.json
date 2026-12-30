@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T19:44:04.688Z",
+ "genere": "2026-12-30T19:56:34.861Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1136,8 +1136,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.7,
-   "evenements": 177,
+   "score": 51.4,
+   "evenements": 178,
    "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -6012,7 +6012,7 @@
    "tendance": [
     3,
     0,
-    281,
+    282,
     25
    ],
    "lieux": [
@@ -6255,7 +6255,7 @@
    "tendance": [
     33,
     10,
-    441,
+    442,
     189
    ],
    "lieux": [
@@ -12011,8 +12011,8 @@
      4
     ],
     "Criminalité violente": [
-     14,
-     16,
+     15,
+     17,
      2
     ],
     "Attaques et combats": [
@@ -12328,10 +12328,10 @@
     }
    ],
    "tendance": [
-    268,
+    269,
     29,
-    2685,
-    241
+    2686,
+    242
    ],
    "lieux": [
     [
@@ -13039,7 +13039,7 @@
     ],
     [
      "Sokoto",
-     5,
+     6,
      1,
      [
       [
@@ -13047,6 +13047,12 @@
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "30/12/2026",
+       "Des bandits tuent Imam, deux autres, bruissent plus de 100 animaux à Sokoto",
+       "Daily Trust",
+       "https://dailytrust.com/bandits-kill-imam-two-others-rustle-over-100-animals-in-sokoto/"
       ],
       [
        "29/12/2026",
@@ -13065,12 +13071,6 @@
        "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
-      ],
-      [
-       "22/12/2026",
-       "Cinq bandits tués comme résidents repoussent l'attaque à Sokoto",
-       "Daily Trust",
-       "https://dailytrust.com/five-bandits-killed-as-residents-repel-attack-in-sokoto/"
       ]
      ]
     ],
@@ -13707,6 +13707,17 @@
     },
     {
      "date": "30/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "crit",
+     "titre": "Des bandits tuent Imam, deux autres, bruissent plus de 100 animaux à Sokoto",
+     "extrait": "",
+     "lieu": "Sokoto",
+     "recoupe": false,
+     "src": "Daily Trust",
+     "url": "https://dailytrust.com/bandits-kill-imam-two-others-rustle-over-100-animals-in-sokoto/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "mod",
      "titre": "2027: Tout n'est pas juste en politique - Atiku s'attaque à Tinubu",
@@ -13781,17 +13792,6 @@
      "recoupe": true,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Attentats sur le Plateau: «Nous nous sentons insultés par les affrontements communautaires, le récit fermier / berger», Gbong Gwon Jos Laments",
-     "extrait": "",
-     "lieu": "Plateau, Jos",
-     "recoupe": false,
-     "src": "Channels TV",
-     "url": "https://www.channelstv.com/2026/12/30/plateau-attacks-we-feel-insulted-by-communal-clashes-farmer-herder-narrative-gbong-gwon-jos-laments/"
     }
    ]
   },
@@ -17320,7 +17320,7 @@
    "tendance": [
     10,
     1,
-    442,
+    444,
     11
    ],
    "lieux": [
