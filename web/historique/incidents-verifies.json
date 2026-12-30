@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T03:31:30.873Z",
+ "genere": "2026-12-30T03:48:15.390Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -10104,9 +10104,9 @@
    },
    "accidents": {
     "Accidents de la route": [
+     11,
      12,
-     12,
-     0
+     1
     ],
     "Inondations et intempéries": [
      2,
@@ -10266,8 +10266,8 @@
    "tendance": [
     16,
     2,
-    369,
-    42
+    368,
+    43
    ],
    "lieux": [
     [
@@ -10781,21 +10781,15 @@
    "tendance": [
     34,
     2,
-    226,
+    227,
     12
    ],
    "lieux": [
     [
      "Cabo Delgado",
-     8,
+     7,
      4,
      [
-      [
-       "28/12/2026",
-       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
-       "Africanews — Chaine panafricaine",
-       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
-      ],
       [
        "27/12/2026",
        "168 étudiants affectés par des attaques terroristes à Cabo Delgado passeront des examens en janvier",
@@ -10819,6 +10813,12 @@
        "La FADM admet la mort lors d'une confrontation avec des napamas à Cabo Delgado",
        "O Pais Mozambique",
        "https://opais.co.mz/fadm-admitem-mortos-em-confronto-com-naparamas-em-cabo-delgado/"
+      ],
+      [
+       "10/12/2026",
+       "Mozambique: Vague de violences à Cabo Delgado - Des chiffres contradictoires sur l'ampleur de cette nouvelle crise humanitaire",
+       "AllAfrica francais",
+       "https://fr.allafrica.com/stories/202612100221.html"
       ]
      ]
     ],
@@ -10861,9 +10861,15 @@
     ],
     [
      "Niassa",
-     5,
+     6,
      3,
      [
+      [
+       "30/12/2026",
+       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+       "Africanews — Chaine panafricaine",
+       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+      ],
       [
        "27/12/2026",
        "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
@@ -10887,12 +10893,6 @@
        "Des insurgés enlèvent des dizaines de fidèles de l'église Niassa",
        "Zitamar News",
        "https://www.zitamar.com/insurgents-abduct-dozens-of-worshippers-from-niassa-church/"
-      ],
-      [
-       "14/12/2026",
-       "Les attaques terroristes laissent une trace de destruction à Nipe",
-       "O Pais Mozambique",
-       "https://opais.co.mz/ataques-terroristas-deixam-rasto-de-destruicao-em-nipepe/"
       ]
      ]
     ],
@@ -10982,6 +10982,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+     "extrait": "Au moins huit personnes, dont quatre membres des forces de sécurité, ont été tuées le jour de Noël lors d’une attaque armée contre un marché de Cabo Delgado.",
+     "lieu": "Niassa",
+     "recoupe": true,
+     "src": "Africanews — Chaine panafricaine",
+     "url": "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+    },
+    {
      "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
@@ -10991,17 +11002,6 @@
      "recoupe": false,
      "src": "3news",
      "url": "https://3news.com/news/world/mozambique-namacande-market-nipepe-chapel-attacks"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
-     "extrait": "Au moins huit personnes, dont quatre membres des forces de sécurité, ont été tuées le jour de Noël lors d’une attaque armée contre un marché de Cabo Delgado.",
-     "lieu": "Cabo Delgado",
-     "recoupe": false,
-     "src": "Africanews — Chaine panafricaine",
-     "url": "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
     },
     {
      "date": "28/12/2026",
@@ -12011,7 +12011,7 @@
    "tendance": [
     257,
     24,
-    2621,
+    2622,
     186
    ],
    "lieux": [
