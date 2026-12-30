@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T07:25:18.672Z",
+ "genere": "2026-12-30T07:41:27.452Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -711,6 +711,15 @@
   "ZA": [
    {
     "cy": "ZA",
+    "date": "30/12/2026",
+    "title": "Le vol d'un salon aurait déclenché une attaque meurtrière contre Nyanga",
+    "level": "marron",
+    "weight": 1,
+    "src": "IOL",
+    "url": "https://iol.co.za/news/crime-and-courts/2026-12-30-salon-robbery-allegedly-sparked-deadly-nyanga-revenge-attack/"
+   },
+   {
+    "cy": "ZA",
     "date": "28/12/2026",
     "title": "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
     "level": "marron",
@@ -888,7 +897,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.1,
+   "score": 27,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
@@ -1098,7 +1107,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.6,
+   "score": 50.7,
    "evenements": 173,
    "confirmes": 57,
    "terroristes": 10,
@@ -1203,9 +1212,9 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 5.2,
-   "evenements": 20,
-   "confirmes": 1,
+   "score": 6.2,
+   "evenements": 21,
+   "confirmes": 2,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -4680,7 +4689,7 @@
    "tendance": [
     15,
     1,
-    262,
+    263,
     26
    ],
    "lieux": [
@@ -10551,8 +10560,8 @@
    "tendance": [
     7,
     0,
-    100,
-    8
+    99,
+    9
    ],
    "lieux": [
     [
@@ -11419,7 +11428,7 @@
     12,
     9,
     221,
-    147
+    146
    ],
    "lieux": [
     [
@@ -12036,7 +12045,7 @@
     257,
     25,
     2637,
-    192
+    194
    ],
    "lieux": [
     [
@@ -15516,7 +15525,7 @@
    "tendance": [
     37,
     4,
-    274,
+    275,
     18
    ],
    "lieux": [
@@ -16209,8 +16218,8 @@
    "tendance": [
     19,
     0,
-    265,
-    9
+    264,
+    10
    ],
    "lieux": [
     [
@@ -17251,7 +17260,7 @@
    "tendance": [
     1,
     0,
-    98,
+    99,
     5
    ],
    "lieux": [],
@@ -17687,8 +17696,8 @@
      1
     ],
     "Attaques et combats": [
-     14,
-     14,
+     15,
+     15,
      0
     ],
     "Enlèvements": [
@@ -17848,9 +17857,9 @@
     }
    ],
    "tendance": [
-    28,
+    29,
     1,
-    339,
+    341,
     13
    ],
    "lieux": [
@@ -18000,6 +18009,17 @@
      "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Un adolescent de Phoenix aurait attaqué un commerçant âgé en raison d'un refus de retour de produits usagés",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/thepost/news/2026-12-30-phoenix-teenager-allegedly-attacks-elderly-shopkeeper-over-refused-return-of-used-goods/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "Le vol d'un salon aurait déclenché une attaque meurtrière contre Nyanga",
      "extrait": "",
      "lieu": "Cape Town",
@@ -18094,17 +18114,6 @@
      "recoupe": false,
      "src": "The Citizen",
      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un homme du Cap perd son emploi après avoir fait des remarques selon lesquelles il avait dressé son chien pour attaquer les Noirs",
-     "extrait": "",
-     "lieu": "Cape Town",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/news/crime-and-courts/2026-12-25-cape-town-man-loses-job-after-making-remarks-that-he-trained-his-dog-to-attack-black-people/"
     }
    ]
   },
