@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T11:27:31.598Z",
+ "genere": "2026-12-30T11:41:22.957Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1116,7 +1116,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.8,
+   "score": 53.3,
    "evenements": 172,
    "confirmes": 57,
    "terroristes": 10,
@@ -1158,7 +1158,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.4,
+   "score": 7.3,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
@@ -1996,8 +1996,8 @@
    "tendance": [
     9,
     6,
-    327,
-    196
+    326,
+    197
    ],
    "lieux": [
     [
@@ -3166,7 +3166,7 @@
    "tendance": [
     99,
     8,
-    1082,
+    1083,
     71
    ],
    "lieux": [
@@ -4710,10 +4710,41 @@
    "tendance": [
     15,
     1,
-    266,
+    268,
     26
    ],
    "lieux": [
+    [
+     "Extrême-Nord",
+     4,
+     2,
+     [
+      [
+       "30/12/2026",
+       "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
+      ],
+      [
+       "27/12/2026",
+       "Cameroun : huit soldats auraient été tués dans une attaque à Darak",
+       "Malijet",
+       "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
+      ],
+      [
+       "24/12/2026",
+       "Extrême-Nord du Cameroun: comment les victimes de Boko Haram sont soutenues par le gouvernement et ses partenaires",
+       "Le360",
+       "https://fr.le360.ma/monde/extreme-nord-du-cameroun-comment-les-victimes-de-boko-haram-sont-soutenues-par-le-gouvernement-et_Z26MJRLAQNC63CIASR32BR3QKQ/"
+      ],
+      [
+       "07/12/2026",
+       "Dans l’Extrême-Nord du Cameroun, l’ONU dresse un état des lieux des enlèvements, décès, et déplacés internes",
+       "RFI Afrique",
+       "https://www.rfi.fr/fr/afrique/20261207-dans-l-extr%C3%AAme-nord-du-cameroun-l-onu-dresse-un-%C3%A9tat-des-lieux-des-enl%C3%A8vements-d%C3%A9c%C3%A8s-et-d%C3%A9plac%C3%A9s-internes"
+      ]
+     ]
+    ],
     [
      "Yaoundé",
      4,
@@ -4742,31 +4773,6 @@
        "Yaoundé II : Désaveu total des autorités traditionnelles face aux attaques tribales",
        "Actu Cameroun",
        "https://actucameroun.com/2026/12/07/yaounde-ii-desaveu-total-des-autorites-traditionnelles-face-aux-attaques-tribales/"
-      ]
-     ]
-    ],
-    [
-     "Extrême-Nord",
-     3,
-     1,
-     [
-      [
-       "27/12/2026",
-       "Cameroun : huit soldats auraient été tués dans une attaque à Darak",
-       "Malijet",
-       "https://malijet.com/actualite-sur-afrique/313453-cameroun-huit-soldats-auraient-ete-tues-dans-une-attaque-a.html"
-      ],
-      [
-       "24/12/2026",
-       "Extrême-Nord du Cameroun: comment les victimes de Boko Haram sont soutenues par le gouvernement et ses partenaires",
-       "Le360",
-       "https://fr.le360.ma/monde/extreme-nord-du-cameroun-comment-les-victimes-de-boko-haram-sont-soutenues-par-le-gouvernement-et_Z26MJRLAQNC63CIASR32BR3QKQ/"
-      ],
-      [
-       "07/12/2026",
-       "Dans l’Extrême-Nord du Cameroun, l’ONU dresse un état des lieux des enlèvements, décès, et déplacés internes",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261207-dans-l-extr%C3%AAme-nord-du-cameroun-l-onu-dresse-un-%C3%A9tat-des-lieux-des-enl%C3%A8vements-d%C3%A9c%C3%A8s-et-d%C3%A9plac%C3%A9s-internes"
       ]
      ]
     ],
@@ -4804,7 +4810,7 @@
      "niveau": "crit",
      "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
      "extrait": "",
-     "lieu": "Yaoundé",
+     "lieu": "Yaoundé, Extrême-Nord",
      "recoupe": true,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
@@ -6920,7 +6926,7 @@
    "tendance": [
     11,
     7,
-    310,
+    311,
     182
    ],
    "lieux": [
@@ -7827,8 +7833,8 @@
    "tendance": [
     4,
     3,
-    66,
-    29
+    65,
+    30
    ],
    "lieux": [
     [
@@ -9185,7 +9191,7 @@
    "tendance": [
     46,
     39,
-    455,
+    456,
     298
    ],
    "lieux": [
@@ -10349,7 +10355,7 @@
    "tendance": [
     16,
     3,
-    376,
+    377,
     46
    ],
    "lieux": [
@@ -10864,7 +10870,7 @@
    "tendance": [
     35,
     2,
-    232,
+    233,
     14
    ],
    "lieux": [
@@ -13568,7 +13574,7 @@
    "tendance": [
     4,
     0,
-    67,
+    68,
     5
    ],
    "lieux": [
@@ -14988,7 +14994,7 @@
    "tendance": [
     40,
     4,
-    270,
+    271,
     19
    ],
    "lieux": [
