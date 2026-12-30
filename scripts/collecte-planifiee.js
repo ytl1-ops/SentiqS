@@ -514,6 +514,11 @@ function ecrireResumeActions(md) {
         proxyHealthPays: (typeof PROXY_HEALTH_PAYS === 'object' && PROXY_HEALTH_PAYS) || {},
       }));
       santeCollecte.ecrireSante(RACINE_CACHE_SANTE, santeActuelle);
+      if (process.env.DIAG_SOURCES) {
+        const etat = await page.evaluate(() => SRCS.map((x) => ({ id: x.id, rss: x.rss,
+          h: SRC_HEALTH[x.id] || null, st: typeof SRC_ST[x.id] === 'object' ? SRC_ST[x.id].cnt : SRC_ST[x.id] || null })));
+        etat.forEach((e) => console.log('DIAG source | ' + e.id + ' | ' + (e.h ? (e.h.fails ? 'ECHEC ' + e.h.lastReason : 'ok ' + e.st) : 'jamais lue ' + e.st) + ' | ' + e.rss));
+      }
       console.log('  Mémoire inter-runs sauvegardée : '
         + santeCollecte.compterCles(santeActuelle.srcHealth) + ' source(s), '
         + santeCollecte.compterCles(santeActuelle.proxyHealthPays) + ' combinaison(s) pays:proxy.');

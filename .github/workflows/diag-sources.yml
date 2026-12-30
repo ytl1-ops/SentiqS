@@ -1,0 +1,29 @@
+# Diagnostic : une collecte à blanc (aucun secret, rien n'est publié) qui dit,
+# source par source, pourquoi un flux ne remonte pas.
+name: Diagnostic des sources
+on:
+  push:
+    branches: [claude/sources-muettes]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Installe Chromium
+        run: |
+          npm install playwright@1 --no-save
+          npx playwright install --with-deps chromium
+      - run: echo "COLLECTE_ECHEANCE_EPOCH=$(( $(date +%s) + 16*60 ))" >> "$GITHUB_ENV"
+      - name: Collecte à blanc
+        timeout-minutes: 22
+        continue-on-error: true
+        env:
+          SENTINEL_URL: https://sentiqs-235ce.web.app/SentiqS_Web.html
+          DIAG_SOURCES: '1'
+        run: node scripts/collecte-planifiee.js

@@ -87,7 +87,11 @@ function creerIntercepteur(options) {
     }
     if (!/^https?:\/\//.test(cible)) { stats.repli_proxy++; return route.continue(); }
     const resultat = await fetchFn(cible);
-    if (!resultat.ok) { stats.repli_proxy++; return route.continue(); }
+    if (!resultat.ok) {
+      // Diagnostic à la demande : dit pourquoi la lecture directe échoue.
+      if (process.env.DIAG_SOURCES) console.log('DIAG repli | ' + resultat.raison + ' | ' + cible);
+      stats.repli_proxy++; return route.continue();
+    }
     stats.direct_ok++;
     // Access-Control-Allow-Origin: * — les VRAIS proxys CORS l'envoient
     // systematiquement (c'est litteralement leur raison d'etre) ; sans cet
