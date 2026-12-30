@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T16:09:13.741Z",
+ "genere": "2026-12-30T16:42:10.429Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -926,7 +926,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.6,
+   "score": 25.5,
    "evenements": 77,
    "confirmes": 26,
    "terroristes": 3,
@@ -989,8 +989,8 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 2.1,
-   "evenements": 5,
+   "score": 2.4,
+   "evenements": 6,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1136,7 +1136,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.9,
+   "score": 52.2,
    "evenements": 175,
    "confirmes": 57,
    "terroristes": 11,
@@ -1157,7 +1157,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 14.8,
+   "score": 15,
    "evenements": 30,
    "confirmes": 8,
    "terroristes": 0,
@@ -1206,7 +1206,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9.1,
+   "score": 9,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1535,7 +1535,7 @@
    "tendance": [
     4,
     0,
-    217,
+    218,
     112
    ],
    "lieux": [
@@ -1840,7 +1840,7 @@
    "tendance": [
     1,
     1,
-    136,
+    137,
     11
    ],
    "lieux": [
@@ -2684,7 +2684,7 @@
    "tendance": [
     13,
     2,
-    152,
+    155,
     41
    ],
    "lieux": [
@@ -3220,8 +3220,8 @@
    "tendance": [
     97,
     10,
-    1077,
-    89
+    1075,
+    91
    ],
    "lieux": [
     [
@@ -4764,8 +4764,8 @@
    "tendance": [
     16,
     1,
-    276,
-    28
+    275,
+    29
    ],
    "lieux": [
     [
@@ -5646,8 +5646,8 @@
      0
     ],
     "Attaques et combats": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Autres violences": [
@@ -5660,9 +5660,9 @@
    "zonesAccidents": [],
    "derniersAccidents": [],
    "tendance": [
-    6,
+    7,
     0,
-    114,
+    115,
     9
    ],
    "lieux": [
@@ -5721,6 +5721,17 @@
      "recoupe": true,
      "src": "Egypt Independent",
      "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Les attaques de drones ciblent El Gedaref, El Showak et Khashm El Girba alors que des sites en Éthiopie ont également frappé",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/drone-attacks-target-gedaref-el-showak-and-khashm-el-girba-as-sites-in-ethiopia-also-struck"
     },
     {
      "date": "30/12/2026",
@@ -5978,7 +5989,7 @@
    "tendance": [
     3,
     0,
-    274,
+    276,
     22
    ],
    "lieux": [
@@ -7067,8 +7078,8 @@
    "tendance": [
     11,
     7,
-    311,
-    183
+    310,
+    184
    ],
    "lieux": [
     [
@@ -7450,7 +7461,7 @@
    "tendance": [
     2,
     1,
-    64,
+    65,
     24
    ],
    "lieux": [
@@ -11956,8 +11967,8 @@
      6
     ],
     "Manifestations et émeutes": [
-     20,
-     22,
+     21,
+     23,
      2
     ],
     "Autres violences": [
@@ -12258,10 +12269,10 @@
     }
    ],
    "tendance": [
-    263,
+    264,
     29,
-    2675,
-    222
+    2674,
+    226
    ],
    "lieux": [
     [
@@ -12413,6 +12424,43 @@
      ]
     ],
     [
+     "Kaduna",
+     12,
+     3,
+     [
+      [
+       "30/12/2026",
+       "Dons: Sowore a fait confiance aux protestations mais pas au pouvoir – Shehu Sani",
+       "The Sun Nigeria",
+       "https://thesun.ng/donations-sowore-trusted-with-protests-but-not-power-shehu-sani/"
+      ],
+      [
+       "30/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
+       "Des hommes armés décapitent un éleveur dans la communauté de Kaduna",
+       "Daily Trust",
+       "https://dailytrust.com/gunmen-behead-herder-in-kaduna-community/"
+      ],
+      [
+       "25/12/2026",
+       "Des troupes tuent quatre terroristes à Kaduna, Zampara",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
+      ]
+     ]
+    ],
+    [
      "Kano",
      12,
      1,
@@ -12446,43 +12494,6 @@
        "La NDC annule une manifestation prévue à Kano",
        "Daily Post",
        "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
-      ]
-     ]
-    ],
-    [
-     "Kaduna",
-     11,
-     3,
-     [
-      [
-       "30/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "28/12/2026",
-       "Des hommes armés décapitent un éleveur dans la communauté de Kaduna",
-       "Daily Trust",
-       "https://dailytrust.com/gunmen-behead-herder-in-kaduna-community/"
-      ],
-      [
-       "25/12/2026",
-       "Des troupes tuent quatre terroristes à Kaduna, Zampara",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
-      ],
-      [
-       "22/12/2026",
-       "Des bandits tuent une belle-mère qui allaite dans la communauté de Kaduna",
-       "Daily Trust",
-       "https://dailytrust.com/bandits-kill-cleric-in-law-abduct-nursing-mother-in-kaduna-community/"
       ]
      ]
     ],
@@ -13602,6 +13613,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Dons: Sowore a fait confiance aux protestations mais pas au pouvoir – Shehu Sani",
+     "extrait": "",
+     "lieu": "Kaduna",
+     "recoupe": false,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/donations-sowore-trusted-with-protests-but-not-power-shehu-sani/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13698,17 +13720,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/30/troops-detonate-buried-explosive-device-along-major-road-in-borno/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "crit",
-     "titre": "Je n'ai pas demandé aux manifestants d'EndSARS d'attaquer les ambassades américaines et britanniques à Lagos - Nnamdi Kanu",
-     "extrait": "",
-     "lieu": "Lagos",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/30/i-didnt-instruct-endsars-to-attack-american-british-embassies-in-lagos-nnamdi-kanu/"
     }
    ]
   },
@@ -14793,7 +14804,7 @@
    "tendance": [
     44,
     15,
-    1485,
+    1486,
     671
    ],
    "lieux": [
@@ -15185,8 +15196,8 @@
    "tendance": [
     40,
     4,
-    271,
-    20
+    270,
+    21
    ],
    "lieux": [
     [
@@ -17560,9 +17571,9 @@
      1
     ],
     "Autres violences": [
-     2,
+     1,
      3,
-     1
+     2
     ],
     "Attaques et combats": [
      3,
@@ -17772,10 +17783,10 @@
     }
    ],
    "tendance": [
-    8,
-    3,
-    186,
-    50
+    7,
+    4,
+    185,
+    51
    ],
    "lieux": [
     [
@@ -18128,7 +18139,7 @@
    "tendance": [
     29,
     1,
-    351,
+    352,
     16
    ],
    "lieux": [
@@ -18511,7 +18522,7 @@
    "tendance": [
     9,
     1,
-    86,
+    87,
     13
    ],
    "lieux": [
