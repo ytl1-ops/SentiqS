@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T00:19:45.714Z",
+ "genere": "2026-12-30T01:04:18.579Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1098,7 +1098,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.4,
+   "score": 50.7,
    "evenements": 175,
    "confirmes": 58,
    "terroristes": 10,
@@ -6002,7 +6002,7 @@
    "tendance": [
     32,
     10,
-    452,
+    453,
     168
    ],
    "lieux": [
@@ -10527,7 +10527,7 @@
    "tendance": [
     7,
     0,
-    99,
+    100,
     7
    ],
    "lieux": [
@@ -11899,6 +11899,17 @@
    "derniersAccidents": [
     {
      "date": "29/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
+     "extrait": "",
+     "lieu": "Ogun, Plateau",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
+    },
+    {
+     "date": "29/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
@@ -11929,17 +11940,6 @@
      "recoupe": true,
      "src": "ReliefWeb",
      "url": "https://reliefweb.int/report/nigeria/cholera-response-stronger-health-care-across-nigeria"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Trois morts, trois blessés dans un camion-citerne, un accident de deux bus sur l'autoroute Ogun",
-     "extrait": "",
-     "lieu": "Ogun, Plateau",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
     },
     {
      "date": "28/12/2026",
@@ -12011,8 +12011,8 @@
    "tendance": [
     258,
     23,
-    2621,
-    177
+    2624,
+    178
    ],
    "lieux": [
     [
@@ -14507,7 +14507,7 @@
    "tendance": [
     43,
     15,
-    1479,
+    1480,
     655
    ],
    "lieux": [
