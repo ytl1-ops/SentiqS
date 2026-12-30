@@ -1,0 +1,687 @@
+{
+ "date": "2026-12-30T23:07:44.374Z",
+ "domaines": [
+  {
+   "domaine": "adf-magazine.com",
+   "ids": [
+    "adf-magazine.com"
+   ],
+   "pages": [],
+   "flux": {
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "307",
+   "pied": []
+  },
+  {
+   "domaine": "africacenter.org",
+   "ids": [
+    "africacenter.org"
+   ],
+   "pages": [],
+   "flux": {
+    "statut": "robots"
+   },
+   "accueil": "robots",
+   "pied": []
+  },
+  {
+   "domaine": "africom.mil",
+   "ids": [
+    "africom.mil"
+   ],
+   "pages": [],
+   "flux": null,
+   "accueil": "403",
+   "pied": []
+  },
+  {
+   "domaine": "afro.who.int",
+   "ids": [
+    "afro.who.int"
+   ],
+   "pages": [
+    {
+     "url": "https://www.afro.who.int/copyright",
+     "lib": "Copyright",
+     "statut": "ok",
+     "phrases": [
+      "All rights reserved.",
+      "Extracts of the information in the web site may be reviewed, reproduced or translated for research or private study but not for sale or for use in conjunction with commercial purposes.",
+      "Reproduction or translation of substantial portions of the web site, or any use other than for educational or other non-commercial purposes, require explicit, prior authorization in writing.",
+      "Permissions and licensing"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Central African Republic steps up Ebola preparedness",
+    "Bundibugyo virus disease in the Democratic Republic of the Congo",
+    "Insecurity hampers Democratic Republic of the Congo’s Ebola response",
+    "Ebola vaccine trial bolsters Democratic Republic of the Congo outbreak response",
+    "WHO responds to Ebola disease outbreak in the Democratic Republic of the Congo"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "eeas.europa.eu",
+   "ids": [
+    "eeas.europa.eu"
+   ],
+   "pages": [
+    {
+     "url": "https://commission.europa.eu/legal-notice_en",
+     "lib": "Legal notice",
+     "statut": "ok",
+     "phrases": [
+      "Please note that it cannot be guaranteed that a document available online exactly reproduces an officially adopted text.",
+      "The Commission's reuse policy is implemented by the Commission Decision of 12 December 2011 on the reuse of Commission documents .",
+      "in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence .",
+      "This means that reuse is allowed, provided appropriate credit is given and changes are indicated.",
+      "To use or reproduce content that is not owned by the EU, you may need to seek permission directly from the rightholders.",
+      "Software or documents covered by industrial property rights, such as patents, trade marks, registered designs, logos and names, are excluded from the Commission's reuse policy and are not licensed to you."
+     ],
+     "licenceCC": [
+      "creativecommons.org/licenses/by/4.0/"
+     ]
+    },
+    {
+     "url": "https://commission.europa.eu/legal-notice_bg",
+     "lib": "bg български",
+     "statut": "429"
+    },
+    {
+     "url": "https://commission.europa.eu/legal-notice_es",
+     "lib": "es español",
+     "statut": "ok",
+     "phrases": [
+      "DESTACADO Comercio de la UE en el mundo",
+      "No podemos garantizar que los documentos disponibles en esta web reproduzcan con exactitud los textos adoptados oficialmente.",
+      "A menos que se indique lo contrario (por ejemplo, en los avisos específicos de derechos de autor), los contenidos propiedad de la UE que aparecen en este sitio web se publican bajo licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0) .",
+      "Para utilizar o reproducir contenidos ajenos a la UE, puede ser necesario conseguir la autorización de los titulares de los derechos.",
+      "Los programas informáticos y los documentos sometidos a derechos de propiedad industrial (como patentes y marcas registradas, dibujos o modelos registrados, logotipos y nombres) quedan excluidos de la política de reutilización de la Comisión, por lo que no se autoriza su uso."
+     ],
+     "licenceCC": [
+      "creativecommons.org/licenses/by/4.0/"
+     ]
+    },
+    {
+     "url": "https://commission.europa.eu/legal-notice_cs",
+     "lib": "cs čeština",
+     "statut": "ok",
+     "phrases": [
+      "v jednotlivých upozorněních o autorských právech), je obsah, který je ve vlastnictví EU na těchto internetových stránkách, předmětem licence na základě mezinárodní licence Creative Commons Attribution 4.0 International (CC BY 4.0) ."
+     ],
+     "licenceCC": [
+      "creativecommons.org/licenses/by/4.0/"
+     ]
+    }
+   ],
+   "flux": null,
+   "accueil": "ok",
+   "pied": [
+    "Please note that it cannot be guaranteed that a document available online exactly reproduces an officially adopted text.",
+    "The Commission's reuse policy is implemented by the Commission Decision of 12 December 2011 on the reuse of Commission documents .",
+    "in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence .",
+    "This means that reuse is allowed, provided appropriate credit is given and changes are indicated.",
+    "To use or reproduce content that is not owned by the EU, you may need to seek permission directly from the rightholders.",
+    "Software or documents covered by industrial property rights, such as patents, trade marks, registered designs, logos and names, are excluded from the Commission's reuse policy and are not licensed to you."
+   ],
+   "licenceCC": [
+    "creativecommons.org/licenses/by/4.0/"
+   ]
+  },
+  {
+   "domaine": "fr.globalvoices.org",
+   "ids": [
+    "fr.globalvoices.org"
+   ],
+   "pages": [
+    {
+     "url": "https://mailchimp.com/legal/privacy/",
+     "lib": "Politique de confidentialité",
+     "statut": "ok",
+     "phrases": [
+      "If you grant permission in your device settings, certain features may have access to your device and contacts.",
+      "If you input information about others into the Platform, you must only do so if you have first provided sufficient notice and received any required permissions, and have an appropriate legal basis if required by applicable law.",
+      "Certain features in the Intuit Platform may collect your precise location information, device motion information, or both, if you or your organization grant(s) us permission to do so through your device settings (for example, if you use QuickBooks’ time-tracking service, participate in Karma Drive, or use CK Money to l",
+      "the business or commercial purpose for collecting, selling, and/or sharing your Personal Information,",
+      "If you do so, the authorized agent must present signed written authorization to act on your behalf, and you will also be required to independently verify your own identity directly with us and confirm with us that you provided the authorized agent permission to submit the rights request.",
+      "All rights reserved."
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://mailchimp.com/legal/terms/",
+     "lib": "conditions",
+     "statut": "ok",
+     "phrases": [
+      "not be based in comprehensively embargoed and comprehensively sanctioned jurisdictions, including Cuba, Iran, North Korea, Syria and the regions of Crimea, Zaporizhzhia and Kherson, the Donetsk People's Republic (DNR) and Luhansk People's Republic (LNR) in Ukraine, and Russia, or are not otherwise prohibited from using",
+      "You shall retain all right, title, and interest in and to the material, content, data, and information (including your personal information and the personal information of others) you submit to Mailchimp in the course of using the Service or which Mailchimp otherwise retrieves or accesses at your direction or with your",
+      "Subject to these Terms, you grant us permission to use or disclose your Content (including any personal information therein) only as necessary to provide the Service to you and/or as otherwise permitted by these Terms, including as further provided under Section 16 and Section 17.",
+      "You represent and warrant that: (i) you own or have otherwise obtained all necessary rights, releases, and permissions to submit all your Content to the Service and to grant the rights granted to us in these Terms and (ii) your Content and its submission and use as you authorize in these Terms will not violate (1) any ",
+      "If you provide us with any Feedback, then you grant us a perpetual, irrevocable, royalty-free, non-exclusive, worldwide, sublicensable, and transferable license to use, reproduce, publicly display, distribute, modify, and publicly perform the Feedback as we see fit.",
+      "You may opt out of this permission at any time by navigating to your account Settings/Manage My Data and turning off the name and logo permission.",
+      "You will get and maintain all necessary permissions and valid consents required to lawfully transfer data to Mailchimp and any Third-Party Integrations (defined below) and to enable such data to be lawfully collected, processed, and shared by Mailchimp and such third parties for the purposes of providing the Service or",
+      "The Software and the Mailchimp Site, including all documentation, are “Commercial Items,” as that term is defined at 48 C.F.R.",
+      "§2.101, and consist of “Commercial Computer Software” and “Commercial Computer Software Documentation.” The Commercial Computer Software and Commercial Computer Software Documentation are licensed to U.S.",
+      "only as Commercial Items,",
+      "©2001-2026 All Rights Reserved."
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://creativecommons.org/licenses/by/3.0/deed.fr",
+     "lib": "Certains droits réservés",
+     "statut": "ok",
+     "phrases": [
+      "Deed - Attribution 3.0 non transposé - Creative Commons",
+      "Creative Commons",
+      "Public Domain",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "utilisation, y compris commerciale.",
+      "du matériel pour toute utilisation, y compris commerciale.",
+      "L'Offrant ne peut retirer les autorisations concédées par la",
+      "éléments ou matériel appartenant au domaine public ou dans le cas où",
+      "donne pas toutes les permissions nécessaires pour votre utilisation.",
+      "Creative Commons is the nonprofit behind the open licenses and other",
+      "Public Domain List",
+      "— Il se peut que vous deviez obtenir des autorisations",
+      "info@creativecommons.org",
+      "Creative Commons Attribution 4.0 International license ."
+     ],
+     "licenceCC": [
+      "creativecommons.org/licenses/by/3.0/",
+      "creativecommons.org/licenses/by/3.0/deed.fr"
+     ]
+    }
+   ],
+   "flux": {
+    "statut": "410"
+   },
+   "accueil": "ok",
+   "pied": [
+    "Reproduction de nos articles",
+    "Ce site est mis à disposition sous une Licence 3.0 Creative Commons (mention de l'auteur, du site et lien) Certains droits réservés"
+   ],
+   "licenceCC": [
+    "creativecommons.org/licenses/by/3.0/deed.fr",
+    "creativecommons.org/licenses/by/3.0//",
+    "creativecommons.org/licenses/by/3.0/"
+   ]
+  },
+  {
+   "domaine": "gdacs.org",
+   "ids": [
+    "gdacs.org"
+   ],
+   "pages": [
+    {
+     "url": "https://ec.europa.eu/info/brexit-content-disclaimer",
+     "lib": "Brexit content disclaimer",
+     "statut": "429"
+    },
+    {
+     "url": "https://ec.europa.eu/info/legal-notice_en",
+     "lib": "Disclaimer",
+     "statut": "ok",
+     "phrases": [
+      "Please note that it cannot be guaranteed that a document available online exactly reproduces an officially adopted text.",
+      "The Commission's reuse policy is implemented by the Commission Decision of 12 December 2011 on the reuse of Commission documents .",
+      "in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence .",
+      "This means that reuse is allowed, provided appropriate credit is given and changes are indicated.",
+      "To use or reproduce content that is not owned by the EU, you may need to seek permission directly from the rightholders.",
+      "Software or documents covered by industrial property rights, such as patents, trade marks, registered designs, logos and names, are excluded from the Commission's reuse policy and are not licensed to you."
+     ],
+     "licenceCC": [
+      "creativecommons.org/licenses/by/4.0/"
+     ]
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "droits": [
+     "public domain"
+    ],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Republic of Congo",
+    "Democratic Republic of Congo"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "gdeltproject.org",
+   "ids": [
+    "gdeltproject.org"
+   ],
+   "pages": [],
+   "flux": null,
+   "accueil": "ok",
+   "pied": [],
+   "licenceCC": []
+  },
+  {
+   "domaine": "globalvoices.org",
+   "ids": [
+    "globalvoices.org"
+   ],
+   "pages": [
+    {
+     "url": "https://mailchimp.com/legal/privacy/",
+     "lib": "Privacy Policy",
+     "statut": "ok",
+     "phrases": [
+      "If you grant permission in your device settings, certain features may have access to your device and contacts.",
+      "If you input information about others into the Platform, you must only do so if you have first provided sufficient notice and received any required permissions, and have an appropriate legal basis if required by applicable law.",
+      "Certain features in the Intuit Platform may collect your precise location information, device motion information, or both, if you or your organization grant(s) us permission to do so through your device settings (for example, if you use QuickBooks’ time-tracking service, participate in Karma Drive, or use CK Money to l",
+      "the business or commercial purpose for collecting, selling, and/or sharing your Personal Information,",
+      "If you do so, the authorized agent must present signed written authorization to act on your behalf, and you will also be required to independently verify your own identity directly with us and confirm with us that you provided the authorized agent permission to submit the rights request.",
+      "All rights reserved."
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://mailchimp.com/legal/terms/",
+     "lib": "Terms",
+     "statut": "ok",
+     "phrases": [
+      "not be based in comprehensively embargoed and comprehensively sanctioned jurisdictions, including Cuba, Iran, North Korea, Syria and the regions of Crimea, Zaporizhzhia and Kherson, the Donetsk People's Republic (DNR) and Luhansk People's Republic (LNR) in Ukraine, and Russia, or are not otherwise prohibited from using",
+      "You shall retain all right, title, and interest in and to the material, content, data, and information (including your personal information and the personal information of others) you submit to Mailchimp in the course of using the Service or which Mailchimp otherwise retrieves or accesses at your direction or with your",
+      "Subject to these Terms, you grant us permission to use or disclose your Content (including any personal information therein) only as necessary to provide the Service to you and/or as otherwise permitted by these Terms, including as further provided under Section 16 and Section 17.",
+      "You represent and warrant that: (i) you own or have otherwise obtained all necessary rights, releases, and permissions to submit all your Content to the Service and to grant the rights granted to us in these Terms and (ii) your Content and its submission and use as you authorize in these Terms will not violate (1) any ",
+      "If you provide us with any Feedback, then you grant us a perpetual, irrevocable, royalty-free, non-exclusive, worldwide, sublicensable, and transferable license to use, reproduce, publicly display, distribute, modify, and publicly perform the Feedback as we see fit.",
+      "You may opt out of this permission at any time by navigating to your account Settings/Manage My Data and turning off the name and logo permission.",
+      "You will get and maintain all necessary permissions and valid consents required to lawfully transfer data to Mailchimp and any Third-Party Integrations (defined below) and to enable such data to be lawfully collected, processed, and shared by Mailchimp and such third parties for the purposes of providing the Service or",
+      "The Software and the Mailchimp Site, including all documentation, are “Commercial Items,” as that term is defined at 48 C.F.R.",
+      "§2.101, and consist of “Commercial Computer Software” and “Commercial Computer Software Documentation.” The Commercial Computer Software and Commercial Computer Software Documentation are licensed to U.S.",
+      "only as Commercial Items,",
+      "©2001-2026 All Rights Reserved."
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://creativecommons.org/licenses/by/3.0/",
+     "lib": "Some Rights Reserved",
+     "statut": "ok",
+     "phrases": [
+      "Deed - Attribution 3.0 Unported - Creative Commons",
+      "Creative Commons",
+      "Public Domain",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "Share — copy and redistribute the material in any",
+      "medium or format for any purpose, even commercially.",
+      "material for any purpose, even commercially.",
+      "material in the public domain or where your use is permitted by an",
+      "permissions necessary for your intended use.",
+      "Creative Commons is the nonprofit behind the open licenses and other",
+      "Public Domain List",
+      "need to get additional permissions before using the material",
+      "info@creativecommons.org",
+      "Creative Commons Attribution 4.0 International license ."
+     ],
+     "licenceCC": [
+      "creativecommons.org/licenses/by/3.0/",
+      "creativecommons.org/licenses/by/3.0/deed.en"
+     ]
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "droits": [
+     "Creative Commons Attribution, see our Attribution Policy for details."
+    ],
+    "licenceCC": [
+     "creativecommons.org/licenses/by-sa/4.0/",
+     "creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "creativecommons.org/licenses/by-sa/4.0"
+    ]
+   },
+   "accueil": "ok",
+   "pied": [
+    "This site is licensed as Creative Commons Attribution 3.0 .",
+    "Please read our attribution policy to learn about freely redistributing our work Some Rights Reserved",
+    "Central African Republic",
+    "Republic of Congo"
+   ],
+   "licenceCC": [
+    "creativecommons.org/licenses/by/3.0/",
+    "creativecommons.org/licenses/by/3.0//"
+   ]
+  },
+  {
+   "domaine": "gov.uk",
+   "ids": [
+    "gov.uk"
+   ],
+   "pages": [
+    {
+     "url": "https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/",
+     "lib": "© Crown copyright",
+     "statut": "ok",
+     "phrases": [
+      "The default licence for most Crown copyright and Crown database right information is the Open Government Licence .",
+      "It is the Keeper who decides whether Crown copyright material can be made available on terms other than the Open Government Licence.",
+      "Most licensing is under the non-transactional Open Government Licence (OGL).",
+      "Delegations of Authority are granted by the Keeper to enable government departments or agencies to licence the re-use of Crown copyright material they produce outside the terms of the Open Government Licence.",
+      "Open Government Licence",
+      "All content is available under the Open Government Licence v3.0 , except where otherwise stated"
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/open-government-licence.htm",
+     "lib": "Open Government Licence",
+     "statut": "ok",
+     "phrases": [
+      "Open Government Licence",
+      "You are encouraged to use and re-use the Information that is available under this licence, the Open Government Licence, freely and flexibly, with only a few conditions.",
+      "exploit the Information commercially for example, by combining it with other Information, or by including it in your own product or application.",
+      "Contains public sector information licensed under the Open Government Licence v1.0.",
+      "About the Open Government Licence",
+      "The Controller of His Majesty’s Stationery Office (HMSO) has developed this licence as a tool to enable Information Providers in the public sector to license the use and re-use of their Information under a common open licence.",
+      "This is version 1.0 of the Open Government Licence.",
+      "The Controller of HMSO may, from time to time, issue new versions of the Open Government Licence.",
+      "These terms have been aligned to be interoperable with any Creative Commons Attribution Licence, which covers copyright, and Open Data Commons Attribution License, which covers database rights and applicable copyrights."
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://www.gov.uk/help/terms-conditions",
+     "lib": "Terms and conditions",
+     "statut": "ok",
+     "phrases": [
+      "You must contact us for permission if you want to either:",
+      "Most content on GOV.UK is subject to Crown copyright protection and is published under the Open Government Licence ( OGL ), which also sets out which content is exempt.",
+      "You can reproduce content published on GOV.UK under the OGL as long as you follow the licence’s conditions.",
+      "Contact us if you want to reproduce a piece of content but are not sure if it’s covered by Crown copyright or the OGL .",
+      "All content is available under the Open Government Licence v3.0 , except where otherwise stated"
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+     "lib": "Open Government Licence v3.0",
+     "statut": "ok",
+     "phrases": [
+      "Open Government Licence",
+      "We’re improving our licence and re-use pages.",
+      "Open Government Licence for public sector information",
+      "You are encouraged to use and re-use the Information that is available under this licence freely and flexibly, with only a few conditions.",
+      "exploit the Information commercially and non-commercially for example, by combining it with other Information, or by including it in your own product or application.",
+      "Contains public sector information licensed under the Open Government Licence v3.0.",
+      "About the Open Government Licence",
+      "The National Archives has developed this licence as a tool to enable Information Providers in the public sector to license the use and re-use of their Information under a common open licence.",
+      "This is version 3.0 of the Open Government Licence.",
+      "The National Archives may, from time to time, issue new versions of the Open Government Licence.",
+      "If you are already using Information under a previous version of the Open Government Licence, the terms of that licence will continue to apply.",
+      "These terms are compatible with the Creative Commons Attribution License 4.0 and the Open Data Commons Attribution License, both of which license copyright and database rights."
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": null,
+   "accueil": "ok",
+   "pied": [
+    "You must contact us for permission if you want to either:",
+    "Most content on GOV.UK is subject to Crown copyright protection and is published under the Open Government Licence ( OGL ), which also sets out which content is exempt.",
+    "You can reproduce content published on GOV.UK under the OGL as long as you follow the licence’s conditions.",
+    "Contact us if you want to reproduce a piece of content but are not sure if it’s covered by Crown copyright or the OGL .",
+    "All content is available under the Open Government Licence v3.0 , except where otherwise stated"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "news.un.org",
+   "ids": [
+    "news.un.org"
+   ],
+   "pages": [
+    {
+     "url": "https://news.un.org/fr/news/topic/human-rights",
+     "lib": "Droits de l'homme",
+     "statut": "robots"
+    },
+    {
+     "url": "https://www.un.org/fr/about-us/terms-of-use",
+     "lib": "Conditions d'utilisation",
+     "statut": "ok",
+     "phrases": [
+      "L'ONU autorise les Utilisateurs à visiter le Site et à télécharger ou copier des renseignements et des documents (collectivement, ci-après : le « Contenu ») à des fins personnelles et non commerciales, sans pour autant leur octroyer le droit de revendre ou de distribuer le Contenu ou de s'en servir pour constituer ou c"
+     ],
+     "licenceCC": []
+    },
+    {
+     "url": "https://www.un.org/fr/about-us/copyright",
+     "lib": "Droits d'auteur",
+     "statut": "ok",
+     "phrases": [
+      "Tous droits réservés.",
+      "Aucun élément du contenu du présent site Internet ne peut être utilisé, reproduit ou transmis, en totalité ou en partie, sous quelque forme ou par quelque moyen que ce soit, que ce moyen soit électronique ou mécanique (photocopie, enregistrement, utilisation d'un système de stockage et de recherche de l'information, ou",
+      "Pour solliciter cette permission ou pour obtenir des renseignements supplémentaires, veuillez consulter la page des droits et des autorisations ."
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "robots"
+   },
+   "accueil": "ok",
+   "pied": [],
+   "licenceCC": []
+  },
+  {
+   "domaine": "theconversation.com",
+   "ids": [
+    "theconversation.com"
+   ],
+   "pages": [
+    {
+     "url": "https://theconversation.com/africa/republishing-guidelines",
+     "lib": "Republishing guidelines",
+     "statut": "ok",
+     "phrases": [
+      "Republishing guidelines | The Conversation",
+      "Republishing guidelines",
+      "We believe in the free flow of information and so publish under a Creative Commons — Attribution/No derivatives license .",
+      "This means you can republish our articles online or in print for free, provided you follow these guidelines:",
+      "You must use our page view counter when republishing online.",
+      "The page view counter is a 1 pixel by 1 pixel invisible image that allows us and our authors to know when and where content is republished.",
+      "If you use the “republish” button that accompanies each article you&#39;ll include our page counter.",
+      "You have to confirm you&#39;re licensed to republish images in our articles.",
+      "Some images, such as those from commercial providers, don&#39;t allow their images to be republished without permission or payment.",
+      "You can&#39;t systematically republish all of our articles, nor frame the content of our site.",
+      "Translations: are technically a derivative under our creative commons license and so require author approval.",
+      "We would appreciate it if you would send an image of the republished article to africa-republish@theconversation.com so that we can share it with the author.",
+      "Podcast and video: are also covered by creative commons and the same attribution requirements apply.",
+      "The page counter is an invisible 1x1 pixel image that allows us and our authors to know when and where our content is republished."
+     ],
+     "licenceCC": [
+      "creativecommons.org/licenses/by-nd/4.0/"
+     ]
+    },
+    {
+     "url": "https://theconversation.com/africa/terms-and-conditions",
+     "lib": "Terms and conditions",
+     "statut": "ok",
+     "phrases": [
+      "If you would like to tell us about material that isn&#39;t your copyright and which we may want to use, please tell us who owns it so we can ask permission to republish.",
+      "When you register, you are registering as a personal user of theconversation.com.",
+      "We reserve the right to delete any comments including: personal attacks, all forms of discrimination, posts identifying or sharing the personal information of another person (including children), comments that are commercial or repeatedly-shared external links, comments that are defamatory, breach copyright or put us i",
+      "Republishing guidelines",
+      "Guide de republication"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": [
+     "creativecommons.org/licenses/by-sa/4.0/",
+     "creativecommons.org/licenses/by/4.0/"
+    ]
+   },
+   "accueil": "ok",
+   "pied": [
+    "From roast chicken to reproductive health: the surprising chemistry of sperm damage",
+    "Editorial Policies AI Policy Community standards Republishing guidelines Guide de republication Analytics Events Our feeds Donate Get newsletter"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "travel.state.gov",
+   "ids": [
+    "travel.state.gov"
+   ],
+   "pages": [],
+   "flux": {
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "403",
+   "pied": []
+  },
+  {
+   "domaine": "ucdp.uu.se",
+   "ids": [
+    "ucdp.uu.se"
+   ],
+   "pages": [
+    {
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "lib": "CC BY 4.0",
+     "statut": "ok",
+     "phrases": [
+      "Deed - Attribution 4.0 International - Creative Commons",
+      "Creative Commons",
+      "Public Domain",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "Share — copy and redistribute the material in any",
+      "medium or format for any purpose, even commercially.",
+      "material for any purpose, even commercially.",
+      "material in the public domain or where your use is permitted by an",
+      "permissions necessary for your intended use.",
+      "Creative Commons is not a law firm and does not provide legal",
+      "Creative Commons is the nonprofit behind the open licenses and other",
+      "Public Domain List",
+      "need to get additional permissions before using the material",
+      "info@creativecommons.org"
+     ],
+     "licenceCC": [
+      "creativecommons.org/licenses/by/4.0/",
+      "creativecommons.org/licenses/by/4.0/deed.en"
+     ]
+    }
+   ],
+   "flux": null,
+   "accueil": "ok",
+   "pied": [
+    "All datasets are free of charge and licensed under CC BY 4.0 — you are free to use and redistribute them provided you cite the relevant publications listed with each dataset.",
+    "This is a coding error; the correct external supporter is actor ID 675, Republic of Somaliland."
+   ],
+   "licenceCC": [
+    "creativecommons.org/licenses/by/4.0/"
+   ]
+  },
+  {
+   "domaine": "voanews.com",
+   "ids": [
+    "voanews.com"
+   ],
+   "pages": [
+    {
+     "url": "https://www.voanews.com/p/5338.html",
+     "lib": "Terms of Use & Privacy Notice",
+     "statut": "ok",
+     "phrases": [
+      "Nor do we collect information for commercial marketing.",
+      "Links to commercial sites are in no way an endorsement of any vendor's products or services.",
+      "All text, audio and video material produced exclusively by the Voice of America is in the public domain.",
+      "This material is not in the public domain and may not be copied, redistributed, sold, or published without the express permission of the copyright owner.",
+      "All three agencies’ material is copyrighted and the property of AFP, AP and Reuters respectively, and may not be copied, published or redistributed without the written permission of each agency.",
+      "AFP, AP and Reuters text, video, audio photo, and/or graphic material shall not be published, broadcast, rewritten for broadcast or publication or redistributed directly or indirectly in any medium.",
+      "Neither these materials nor any portion thereof may be stored in a computer except for personal and non-commercial use.",
+      "&quot;Voice of America&quot; and &quot;voanews.com&quot; are trademarks which may not be used for commercial purposes without express permission."
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": null,
+   "accueil": "ok",
+   "pied": [],
+   "licenceCC": []
+  },
+  {
+   "domaine": "voaportugues.com",
+   "ids": [
+    "voaportugues.com"
+   ],
+   "pages": [
+    {
+     "url": "https://www.voanews.com/p/5338.html",
+     "lib": "Termos de Uso e Privacidade",
+     "statut": "ok",
+     "phrases": [
+      "Nor do we collect information for commercial marketing.",
+      "Links to commercial sites are in no way an endorsement of any vendor's products or services.",
+      "All text, audio and video material produced exclusively by the Voice of America is in the public domain.",
+      "This material is not in the public domain and may not be copied, redistributed, sold, or published without the express permission of the copyright owner.",
+      "All three agencies’ material is copyrighted and the property of AFP, AP and Reuters respectively, and may not be copied, published or redistributed without the written permission of each agency.",
+      "AFP, AP and Reuters text, video, audio photo, and/or graphic material shall not be published, broadcast, rewritten for broadcast or publication or redistributed directly or indirectly in any medium.",
+      "Neither these materials nor any portion thereof may be stored in a computer except for personal and non-commercial use.",
+      "&quot;Voice of America&quot; and &quot;voanews.com&quot; are trademarks which may not be used for commercial purposes without express permission."
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": null,
+   "accueil": "ok",
+   "pied": [],
+   "licenceCC": []
+  },
+  {
+   "domaine": "wwwnc.cdc.gov",
+   "ids": [
+    "wwwnc.cdc.gov"
+   ],
+   "pages": [
+    {
+     "url": "https://www.cdc.gov/other/disclaimer.html",
+     "lib": "Website Disclaimers",
+     "statut": "ok",
+     "phrases": [
+      "Use of trade names, commercial sources or private organizations is for identification only and does not imply endorsement by the U.S."
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Most of the information on the CDC and ATSDR websites is not subject to copyright, is in the public domain, and may be freely used or reproduced without obtaining copyright permission.",
+    "A federal government website may have a mix of public domain and copyright-protected materials.",
+    "The following requirements must be followed to utilize CDC's public domain content:",
+    "All such disclaimers must be prominently and unambiguously displayed (e.g., &ldquo;Reference to specific commercial products, manufacturers, companies, or trademarks does not constitute its endorsement or recommendation by the U.S.",
+    "government property and may not be used without express written permission from CDC, ATSDR and/or HHS.",
+    "PHIL Image Reuse Terms and Conditions"
+   ],
+   "licenceCC": []
+  }
+ ]
+}
