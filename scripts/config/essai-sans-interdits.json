@@ -1,0 +1,568 @@
+{
+ "date": "2026-12-30T23:23:38.867Z",
+ "cache": 6089,
+ "cacheApres": 4879,
+ "inconnues": {},
+ "registre": {
+  "avant": {
+   "sources": 379,
+   "nationales": {
+    "AO": 1,
+    "BF": 6,
+    "BI": 2,
+    "BJ": 2,
+    "BW": 2,
+    "CD": 2,
+    "CF": 2,
+    "CG": 3,
+    "CI": 5,
+    "CM": 2,
+    "CV": 2,
+    "DJ": 2,
+    "DZ": 2,
+    "EG": 2,
+    "ER": 1,
+    "ET": 2,
+    "GA": 2,
+    "GH": 4,
+    "GM": 2,
+    "GN": 3,
+    "GQ": 1,
+    "GW": 1,
+    "KE": 3,
+    "KM": 1,
+    "LR": 2,
+    "LS": 2,
+    "LY": 2,
+    "MA": 2,
+    "MG": 4,
+    "ML": 4,
+    "MR": 2,
+    "MU": 2,
+    "MW": 2,
+    "MZ": 2,
+    "NA": 2,
+    "NE": 2,
+    "NG": 5,
+    "RW": 2,
+    "SC": 1,
+    "SD": 2,
+    "SL": 2,
+    "SN": 5,
+    "SO": 2,
+    "SS": 2,
+    "ST": 2,
+    "SZ": 2,
+    "TD": 3,
+    "TG": 2,
+    "TN": 2,
+    "TZ": 2,
+    "UG": 4,
+    "ZA": 3,
+    "ZM": 2,
+    "ZW": 3
+   }
+  },
+  "apres": {
+   "sources": 324,
+   "nationales": {
+    "AO": 1,
+    "BF": 6,
+    "BI": 2,
+    "BJ": 1,
+    "BW": 2,
+    "CD": 2,
+    "CF": 1,
+    "CG": 2,
+    "CI": 5,
+    "CM": 2,
+    "CV": 2,
+    "DJ": 2,
+    "DZ": 1,
+    "EG": 2,
+    "ER": 1,
+    "ET": 2,
+    "GA": 1,
+    "GH": 4,
+    "GM": 2,
+    "GN": 3,
+    "GQ": 1,
+    "GW": 1,
+    "KE": 2,
+    "KM": 1,
+    "LR": 2,
+    "LS": 2,
+    "LY": 2,
+    "MA": 2,
+    "MG": 4,
+    "ML": 3,
+    "MR": 2,
+    "MU": 2,
+    "MW": 2,
+    "MZ": 2,
+    "NA": 2,
+    "NE": 2,
+    "NG": 5,
+    "RW": 2,
+    "SC": 1,
+    "SD": 2,
+    "SL": 2,
+    "SN": 5,
+    "SO": 2,
+    "SS": 2,
+    "ST": 2,
+    "SZ": 2,
+    "TD": 2,
+    "TG": 1,
+    "TN": 2,
+    "TZ": 2,
+    "UG": 3,
+    "ZA": 3,
+    "ZM": 2,
+    "ZW": 3
+   }
+  }
+ },
+ "avant": {
+  "total": 5980,
+  "pays": {
+   "AO": {
+    "niveau": "jaune",
+    "actus": 53
+   },
+   "BF": {
+    "niveau": "rouge",
+    "actus": 55
+   },
+   "BI": {
+    "niveau": "marron",
+    "actus": 10
+   },
+   "BJ": {
+    "niveau": "jaune",
+    "actus": 51
+   },
+   "BW": {
+    "niveau": "vert",
+    "actus": 2
+   },
+   "CD": {
+    "niveau": "rouge",
+    "actus": 109
+   },
+   "CF": {
+    "niveau": "marron",
+    "actus": 24
+   },
+   "CG": {
+    "niveau": "orange",
+    "actus": 19
+   },
+   "CI": {
+    "niveau": "jaune",
+    "actus": 65
+   },
+   "CM": {
+    "niveau": "marron",
+    "actus": 76
+   },
+   "CV": {
+    "niveau": "jaune",
+    "actus": 55
+   },
+   "DJ": {
+    "niveau": "orange",
+    "actus": 9
+   },
+   "DZ": {
+    "niveau": "orange",
+    "actus": 111
+   },
+   "EG": {
+    "niveau": "orange",
+    "actus": 31
+   },
+   "ER": {
+    "niveau": "jaune",
+    "actus": 8
+   },
+   "ET": {
+    "niveau": "orange",
+    "actus": 29
+   },
+   "GA": {
+    "niveau": "jaune",
+    "actus": 108
+   },
+   "GH": {
+    "niveau": "orange",
+    "actus": 323
+   },
+   "GM": {
+    "niveau": "jaune",
+    "actus": 49
+   },
+   "GN": {
+    "niveau": "jaune",
+    "actus": 119
+   },
+   "GQ": {
+    "niveau": "orange",
+    "actus": 10
+   },
+   "GW": {
+    "niveau": "marron",
+    "actus": 38
+   },
+   "KE": {
+    "niveau": "marron",
+    "actus": 101
+   },
+   "KM": {
+    "niveau": "orange",
+    "actus": 3
+   },
+   "LR": {
+    "niveau": "jaune",
+    "actus": 34
+   },
+   "LS": {
+    "niveau": "orange",
+    "actus": 12
+   },
+   "LY": {
+    "niveau": "rouge",
+    "actus": 92
+   },
+   "MA": {
+    "niveau": "orange",
+    "actus": 349
+   },
+   "MG": {
+    "niveau": "marron",
+    "actus": 46
+   },
+   "ML": {
+    "niveau": "rouge",
+    "actus": 103
+   },
+   "MR": {
+    "niveau": "marron",
+    "actus": 34
+   },
+   "MU": {
+    "niveau": "jaune",
+    "actus": 104
+   },
+   "MW": {
+    "niveau": "jaune",
+    "actus": 77
+   },
+   "MZ": {
+    "niveau": "marron",
+    "actus": 60
+   },
+   "NA": {
+    "niveau": "vert",
+    "actus": 40
+   },
+   "NE": {
+    "niveau": "marron",
+    "actus": 45
+   },
+   "NG": {
+    "niveau": "marron",
+    "actus": 1045
+   },
+   "RW": {
+    "niveau": "marron",
+    "actus": 42
+   },
+   "SC": {
+    "niveau": "vert",
+    "actus": 6
+   },
+   "SD": {
+    "niveau": "rouge",
+    "actus": 47
+   },
+   "SL": {
+    "niveau": "jaune",
+    "actus": 50
+   },
+   "SN": {
+    "niveau": "jaune",
+    "actus": 503
+   },
+   "SO": {
+    "niveau": "marron",
+    "actus": 33
+   },
+   "SS": {
+    "niveau": "marron",
+    "actus": 51
+   },
+   "ST": {
+    "niveau": "jaune",
+    "actus": 5
+   },
+   "SZ": {
+    "niveau": "jaune",
+    "actus": 58
+   },
+   "TD": {
+    "niveau": "marron",
+    "actus": 64
+   },
+   "TG": {
+    "niveau": "orange",
+    "actus": 63
+   },
+   "TN": {
+    "niveau": "jaune",
+    "actus": 244
+   },
+   "TZ": {
+    "niveau": "marron",
+    "actus": 69
+   },
+   "UG": {
+    "niveau": "marron",
+    "actus": 86
+   },
+   "ZA": {
+    "niveau": "jaune",
+    "actus": 325
+   },
+   "ZM": {
+    "niveau": "orange",
+    "actus": 65
+   },
+   "ZW": {
+    "niveau": "marron",
+    "actus": 89
+   }
+  }
+ },
+ "apres": {
+  "total": 4789,
+  "pays": {
+   "AO": {
+    "niveau": "jaune",
+    "actus": 53
+   },
+   "BF": {
+    "niveau": "rouge",
+    "actus": 47
+   },
+   "BI": {
+    "niveau": "marron",
+    "actus": 10
+   },
+   "BJ": {
+    "niveau": "jaune",
+    "actus": 5
+   },
+   "BW": {
+    "niveau": "vert",
+    "actus": 2
+   },
+   "CD": {
+    "niveau": "rouge",
+    "actus": 93
+   },
+   "CF": {
+    "niveau": "marron",
+    "actus": 14
+   },
+   "CG": {
+    "niveau": "orange",
+    "actus": 16
+   },
+   "CI": {
+    "niveau": "jaune",
+    "actus": 57
+   },
+   "CM": {
+    "niveau": "marron",
+    "actus": 67
+   },
+   "CV": {
+    "niveau": "jaune",
+    "actus": 53
+   },
+   "DJ": {
+    "niveau": "orange",
+    "actus": 9
+   },
+   "DZ": {
+    "niveau": "orange",
+    "actus": 91
+   },
+   "EG": {
+    "niveau": "orange",
+    "actus": 24
+   },
+   "ER": {
+    "niveau": "jaune",
+    "actus": 8
+   },
+   "ET": {
+    "niveau": "orange",
+    "actus": 27
+   },
+   "GA": {
+    "niveau": "jaune",
+    "actus": 54
+   },
+   "GH": {
+    "niveau": "orange",
+    "actus": 267
+   },
+   "GM": {
+    "niveau": "jaune",
+    "actus": 46
+   },
+   "GN": {
+    "niveau": "jaune",
+    "actus": 112
+   },
+   "GQ": {
+    "niveau": "orange",
+    "actus": 10
+   },
+   "GW": {
+    "niveau": "marron",
+    "actus": 38
+   },
+   "KE": {
+    "niveau": "marron",
+    "actus": 47
+   },
+   "KM": {
+    "niveau": "orange",
+    "actus": 2
+   },
+   "LR": {
+    "niveau": "jaune",
+    "actus": 22
+   },
+   "LS": {
+    "niveau": "orange",
+    "actus": 12
+   },
+   "LY": {
+    "niveau": "rouge",
+    "actus": 91
+   },
+   "MA": {
+    "niveau": "orange",
+    "actus": 295
+   },
+   "MG": {
+    "niveau": "marron",
+    "actus": 46
+   },
+   "ML": {
+    "niveau": "rouge",
+    "actus": 83
+   },
+   "MR": {
+    "niveau": "marron",
+    "actus": 32
+   },
+   "MU": {
+    "niveau": "jaune",
+    "actus": 95
+   },
+   "MW": {
+    "niveau": "jaune",
+    "actus": 27
+   },
+   "MZ": {
+    "niveau": "marron",
+    "actus": 53
+   },
+   "NA": {
+    "niveau": "vert",
+    "actus": 39
+   },
+   "NE": {
+    "niveau": "marron",
+    "actus": 39
+   },
+   "NG": {
+    "niveau": "marron",
+    "actus": 814
+   },
+   "RW": {
+    "niveau": "marron",
+    "actus": 36
+   },
+   "SC": {
+    "niveau": "vert",
+    "actus": 2
+   },
+   "SD": {
+    "niveau": "rouge",
+    "actus": 39
+   },
+   "SL": {
+    "niveau": "jaune",
+    "actus": 50
+   },
+   "SN": {
+    "niveau": "jaune",
+    "actus": 367
+   },
+   "SO": {
+    "niveau": "marron",
+    "actus": 28
+   },
+   "SS": {
+    "niveau": "marron",
+    "actus": 47
+   },
+   "ST": {
+    "niveau": "jaune",
+    "actus": 5
+   },
+   "SZ": {
+    "niveau": "jaune",
+    "actus": 42
+   },
+   "TD": {
+    "niveau": "marron",
+    "actus": 23
+   },
+   "TG": {
+    "niveau": "orange",
+    "actus": 29
+   },
+   "TN": {
+    "niveau": "jaune",
+    "actus": 245
+   },
+   "TZ": {
+    "niveau": "marron",
+    "actus": 35
+   },
+   "UG": {
+    "niveau": "marron",
+    "actus": 85
+   },
+   "ZA": {
+    "niveau": "jaune",
+    "actus": 321
+   },
+   "ZM": {
+    "niveau": "orange",
+    "actus": 56
+   },
+   "ZW": {
+    "niveau": "marron",
+    "actus": 89
+   }
+  }
+ }
+}
