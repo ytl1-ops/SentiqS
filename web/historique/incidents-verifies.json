@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T06:11:44.682Z",
+ "genere": "2026-12-30T06:59:00.742Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -123,7 +123,7 @@
     "title": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
     "level": "rouge",
     "weight": 2,
-    "src": "Daily Post · Actu Cameroun · camerounactuel.com",
+    "src": "Daily Post · Actu Cameroun · Mimi Mefo Info",
     "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
    }
   ],
@@ -909,8 +909,8 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 5.8,
-   "evenements": 9,
+   "score": 6,
+   "evenements": 10,
    "confirmes": 2,
    "terroristes": 2,
    "terroristesConfirmes": 1
@@ -1000,8 +1000,8 @@
    "terroristesConfirmes": 0
   },
   "KE": {
-   "score": 2.3,
-   "evenements": 11,
+   "score": 2.2,
+   "evenements": 10,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1077,7 +1077,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.8,
+   "score": 6.7,
    "evenements": 18,
    "confirmes": 2,
    "terroristes": 7,
@@ -1098,9 +1098,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.2,
+   "score": 49.4,
    "evenements": 173,
-   "confirmes": 58,
+   "confirmes": 57,
    "terroristes": 10,
    "terroristesConfirmes": 6
   },
@@ -1133,14 +1133,14 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 4.4,
+   "score": 4.3,
    "evenements": 14,
    "confirmes": 4,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.2,
+   "score": 8.1,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
@@ -1203,8 +1203,8 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 4.9,
-   "evenements": 19,
+   "score": 5.2,
+   "evenements": 20,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -2803,8 +2803,8 @@
    "tendance": [
     1,
     0,
-    21,
-    5
+    20,
+    6
    ],
    "lieux": [],
    "derniers": [
@@ -2965,7 +2965,7 @@
      1,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
        "Actualité.cd",
        "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
@@ -3023,6 +3023,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "30/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
+     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
+     "lieu": "Kinshasa",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
+    },
+    {
      "date": "29/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
@@ -3054,17 +3065,6 @@
      "recoupe": true,
      "src": "Radio Okapi (RD Congo)",
      "url": "https://www.radiookapi.net/2026/12/28/actualite/sante/bayengo-mufunza-denonce-les-difficultes-de-prise-en-charge-des-equipes-de"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
-     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
     },
     {
      "date": "28/12/2026",
@@ -3136,8 +3136,8 @@
    "tendance": [
     102,
     5,
-    1080,
-    61
+    1079,
+    63
    ],
    "lieux": [
     [
@@ -4456,8 +4456,8 @@
   "CM": {
    "stats": {
     "Enlèvements": [
-     2,
      3,
+     4,
      1
     ],
     "Attaques et combats": [
@@ -4678,9 +4678,9 @@
     }
    ],
    "tendance": [
-    14,
+    15,
     1,
-    259,
+    262,
     25
    ],
    "lieux": [
@@ -4741,6 +4741,19 @@
      ]
     ],
     [
+     "Bamenda",
+     1,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Bamenda : la présidente de l’Abakwa Sports Academy enlevée par des hommes armés",
+       "Actu Cameroun",
+       "https://actucameroun.com/2026/12/30/bamenda-la-presidente-de-labakwa-sports-academy-enlevee-par-des-hommes-armes/"
+      ]
+     ]
+    ],
+    [
      "Douala",
      1,
      0,
@@ -4755,6 +4768,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Bamenda : la présidente de l’Abakwa Sports Academy enlevée par des hommes armés",
+     "extrait": "La grande famille du football camerounais est sous le choc. Madame Victorine Fomum, présidente de l’Abakwa Sports Academy de Bamenda et membre de la Direction […]",
+     "lieu": "Bamenda",
+     "recoupe": false,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/30/bamenda-la-presidente-de-labakwa-sports-academy-enlevee-par-des-hommes-armes/"
+    },
     {
      "date": "30/12/2026",
      "type": "Terrorisme",
@@ -4853,17 +4877,6 @@
      "recoupe": false,
      "src": "Actu Cameroun",
      "url": "https://actucameroun.com/2026/12/12/contentieux-des-legislatives-2027-le-rdpc-le-minat-et-le-pdc-attaquent-quatre-listes-du-mrc/"
-    },
-    {
-     "date": "12/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Tir de Naseri Clovis : Nkonda Titus relie l'attaque à la menace de mort de Noël contre Sky-B",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Mimi Mefo Info",
-     "url": "https://mimimefoinfos.com/naseri-clovis-shooting-sky-b-christmas-threat/"
     }
    ]
   },
@@ -6003,7 +6016,7 @@
     32,
     10,
     452,
-    171
+    173
    ],
    "lieux": [
     [
@@ -7288,9 +7301,9 @@
   "KE": {
    "stats": {
     "Attaques et combats": [
-     6,
+     5,
      8,
-     2
+     3
     ],
     "Manifestations et émeutes": [
      9,
@@ -7442,10 +7455,10 @@
     }
    ],
    "tendance": [
-    26,
-    2,
+    25,
+    3,
     186,
-    23
+    24
    ],
    "lieux": [
     [
@@ -9113,8 +9126,8 @@
    "tendance": [
     46,
     39,
-    458,
-    295
+    457,
+    296
    ],
    "lieux": [
     [
@@ -10278,7 +10291,7 @@
     16,
     2,
     369,
-    43
+    44
    ],
    "lieux": [
     [
@@ -10538,7 +10551,7 @@
    "tendance": [
     7,
     0,
-    100,
+    101,
     7
    ],
    "lieux": [
@@ -11708,8 +11721,8 @@
      2
     ],
     "Attaques et combats": [
-     98,
-     108,
+     99,
+     109,
      10
     ],
     "Terrorisme": [
@@ -12020,10 +12033,10 @@
     }
    ],
    "tendance": [
-    256,
+    257,
     25,
-    2625,
-    191
+    2635,
+    192
    ],
    "lieux": [
     [
@@ -12032,7 +12045,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12069,16 +12082,16 @@
      5,
      [
       [
+       "30/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
        "29/12/2026",
        "Nigeria : au moins 18 villageois tués lors d’un baptême à Tungar Sakke, dans le Zamfara",
        "Points Chauds Online",
        "https://pointschauds.info/nigeria-au-moins-18-villageois-tues-lors-dun-bapteme-a-tungar-sakke-dans-le-zamfara/"
-      ],
-      [
-       "29/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "29/12/2026",
@@ -12143,7 +12156,7 @@
      7,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12180,7 +12193,7 @@
      3,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12208,6 +12221,43 @@
        "Des bandits tuent une belle-mère qui allaite dans la communauté de Kaduna",
        "Daily Trust",
        "https://dailytrust.com/bandits-kill-cleric-in-law-abduct-nursing-mother-in-kaduna-community/"
+      ]
+     ]
+    ],
+    [
+     "Kano",
+     11,
+     1,
+     [
+      [
+       "30/12/2026",
+       "2027 : les membres de Tinubu Must Go attaqués à Kano, trois poignardés",
+       "The Sun Nigeria",
+       "https://thesun.ng/2027-tinubu-must-go-members-attacked-in-kano-three-stabbed/"
+      ],
+      [
+       "29/12/2026",
+       "De nombreux blessés alors que des voyous attaquent des membres de Tinubu Must Go à Kano",
+       "Daily Trust",
+       "https://dailytrust.com/many-injured-as-thugs-attack-tinubu-must-go-members-in-kano/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "28/12/2026",
+       "La NDC annule une manifestation prévue à Kano",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
+      ],
+      [
+       "24/12/2026",
+       "Pas besoin d’interpréter le commentaire du gouverneur Yusuf comme une attaque contre les chrétiens - KSCRA",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/24/no-need-to-interpret-gov-yusufs-comment-as-attack-on-christians-kscra/"
       ]
      ]
     ],
@@ -12286,43 +12336,6 @@
      ]
     ],
     [
-     "Kano",
-     10,
-     1,
-     [
-      [
-       "29/12/2026",
-       "De nombreux blessés alors que des voyous attaquent des membres de Tinubu Must Go à Kano",
-       "Daily Trust",
-       "https://dailytrust.com/many-injured-as-thugs-attack-tinubu-must-go-members-in-kano/"
-      ],
-      [
-       "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "28/12/2026",
-       "La NDC annule une manifestation prévue à Kano",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
-      ],
-      [
-       "24/12/2026",
-       "Pas besoin d’interpréter le commentaire du gouverneur Yusuf comme une attaque contre les chrétiens - KSCRA",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/24/no-need-to-interpret-gov-yusufs-comment-as-attack-on-christians-kscra/"
-      ],
-      [
-       "24/12/2026",
-       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
-      ]
-     ]
-    ],
-    [
      "Lagos",
      9,
      0,
@@ -12365,7 +12378,7 @@
      2,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12402,7 +12415,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12476,7 +12489,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12513,7 +12526,7 @@
      1,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12550,7 +12563,7 @@
      2,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12587,7 +12600,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12698,7 +12711,7 @@
      1,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13166,7 +13179,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13296,7 +13309,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13331,6 +13344,28 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "2027 : les membres de Tinubu Must Go attaqués à Kano, trois poignardés",
+     "extrait": "",
+     "lieu": "Kano",
+     "recoupe": false,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/2027-tinubu-must-go-members-attacked-in-kano-three-stabbed/"
+    },
     {
      "date": "30/12/2026",
      "type": "Enlèvements",
@@ -13388,17 +13423,6 @@
     },
     {
      "date": "29/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-    },
-    {
-     "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
      "titre": "2027 : ADC s’attaquera à la faim et à l’insécurité s’il est élu",
@@ -13429,17 +13453,6 @@
      "recoupe": true,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
-     "extrait": "",
-     "lieu": "Zamfara",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
     }
    ]
   },
@@ -13653,7 +13666,7 @@
    "tendance": [
     38,
     2,
-    254,
+    255,
     22
    ],
    "lieux": [
@@ -14164,8 +14177,14 @@
     ],
     [
      "Dakar",
-     4,
+     5,
      [
+      [
+       "29/12/2026",
+       "Rond-point Petersen : des pétards manipulés par des enfants à l’origine probable de l’incendie d’un immeuble",
+       "Seneweb",
+       "https://www.seneweb.com/fr/news/Societe/rond-point-petersen-des-petards-manipules-par-des-enfants-a-lorigine-probable-de-lincendie-dun-immeuble_n_999007764.html"
+      ],
       [
        "23/12/2026",
        "Effondrement d’un bâtiment à Grand-Yoff : sept (7) morts et une personne sauvée des décombres (Sapeurs-pompiers)",
@@ -14410,7 +14429,7 @@
      "niveau": "mod",
      "titre": "Rond-point Petersen : des pétards manipulés par des enfants à l’origine probable de l’incendie d’un immeuble",
      "extrait": "Selon les témoignages recueillis sur place, le feu serait parti de la manipulation de pétards par des enfants non identifiés.",
-     "lieu": "",
+     "lieu": "Dakar",
      "recoupe": true,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/Societe/rond-point-petersen-des-petards-manipules-par-des-enfants-a-lorigine-probable-de-lincendie-dun-immeuble_n_999007764.html"
@@ -14518,8 +14537,8 @@
    "tendance": [
     43,
     15,
-    1480,
-    656
+    1482,
+    655
    ],
    "lieux": [
     [
@@ -14910,7 +14929,7 @@
    "tendance": [
     40,
     4,
-    266,
+    267,
     19
    ],
    "lieux": [
@@ -16190,7 +16209,7 @@
    "tendance": [
     19,
     0,
-    263,
+    264,
     9
    ],
    "lieux": [
@@ -16940,7 +16959,7 @@
    "tendance": [
     9,
     1,
-    425,
+    426,
     9
    ],
    "lieux": [
@@ -17668,8 +17687,8 @@
      1
     ],
     "Attaques et combats": [
-     13,
-     13,
+     14,
+     14,
      0
     ],
     "Enlèvements": [
@@ -17829,9 +17848,9 @@
     }
    ],
    "tendance": [
-    27,
+    28,
     1,
-    336,
+    338,
     13
    ],
    "lieux": [
@@ -17972,6 +17991,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Le vol d'un salon aurait déclenché une attaque meurtrière contre Nyanga",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/news/crime-and-courts/2026-12-30-salon-robbery-allegedly-sparked-deadly-nyanga-revenge-attack/"
+    },
+    {
      "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "mod",
@@ -18069,17 +18099,6 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/news/crime-and-courts/2026-12-25-cape-town-man-loses-job-after-making-remarks-that-he-trained-his-dog-to-attack-black-people/"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Entendre épargné, le cœur plein: le premier Noël de Donovan Marx depuis l'attaque brutale de la ferme",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "News24",
-     "url": "https://www.news24.com/southafrica/news/hearing-spared-heart-full-donovan-marxs-first-christmas-since-brutal-farm-attack-20261225/"
     }
    ]
   },
