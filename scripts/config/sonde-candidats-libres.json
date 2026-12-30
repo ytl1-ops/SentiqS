@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30T23:13:37.649Z",
+ "date": "2026-12-30T23:15:35.371Z",
  "domaines": [
   {
    "domaine": "adf-magazine.com",
@@ -9,6 +9,8 @@
    "pages": [],
    "flux": {
     "statut": "ok",
+    "items": 10,
+    "sur7j": 10,
     "droits": [],
     "licenceCC": []
    },
@@ -58,6 +60,8 @@
    ],
    "flux": {
     "statut": "ok",
+    "items": 20,
+    "sur7j": 4,
     "droits": [],
     "licenceCC": []
    },
@@ -68,6 +72,426 @@
     "Insecurity hampers Democratic Republic of the Congo’s Ebola response",
     "Ebola vaccine trial bolsters Democratic Republic of the Congo outbreak response",
     "WHO responds to Ebola disease outbreak in the Democratic Republic of the Congo"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-en-angola",
+   "ids": [
+    "aa_en_angola"
+   ],
+   "pages": [
+    {
+     "url": "https://allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 13,
+    "sur7j": 2,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Subscribe to AllAfrica via RSS - allAfrica.com",
+    "Subscribe to AllAfrica via RSS",
+    "RSS feeds enable users to view the latest and most important stories",
+    "Central African Republic",
+    "More Information on RSS",
+    "To access RSS feeds for personal use, you need either a news reader or"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-en-ghana",
+   "ids": [
+    "aa_en_ghana"
+   ],
+   "pages": [
+    {
+     "url": "https://allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 30,
+    "sur7j": 14,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Subscribe to AllAfrica via RSS - allAfrica.com",
+    "Subscribe to AllAfrica via RSS",
+    "RSS feeds enable users to view the latest and most important stories",
+    "Central African Republic",
+    "More Information on RSS",
+    "To access RSS feeds for personal use, you need either a news reader or"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-en-guinea",
+   "ids": [
+    "aa_en_guinea"
+   ],
+   "pages": [
+    {
+     "url": "https://allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 2,
+    "sur7j": 3,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Subscribe to AllAfrica via RSS - allAfrica.com",
+    "Subscribe to AllAfrica via RSS",
+    "RSS feeds enable users to view the latest and most important stories",
+    "Central African Republic",
+    "More Information on RSS",
+    "To access RSS feeds for personal use, you need either a news reader or"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-en-kenya",
+   "ids": [
+    "aa_en_kenya"
+   ],
+   "pages": [
+    {
+     "url": "https://allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 30,
+    "sur7j": 2,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Subscribe to AllAfrica via RSS - allAfrica.com",
+    "Subscribe to AllAfrica via RSS",
+    "RSS feeds enable users to view the latest and most important stories",
+    "Central African Republic",
+    "More Information on RSS",
+    "To access RSS feeds for personal use, you need either a news reader or"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-en-mozambique",
+   "ids": [
+    "aa_en_mozambique"
+   ],
+   "pages": [
+    {
+     "url": "https://allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 30,
+    "sur7j": 16,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Subscribe to AllAfrica via RSS - allAfrica.com",
+    "Subscribe to AllAfrica via RSS",
+    "RSS feeds enable users to view the latest and most important stories",
+    "Central African Republic",
+    "More Information on RSS",
+    "To access RSS feeds for personal use, you need either a news reader or"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-en-nigeria",
+   "ids": [
+    "aa_en_nigeria"
+   ],
+   "pages": [
+    {
+     "url": "https://allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 30,
+    "sur7j": 31,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Subscribe to AllAfrica via RSS - allAfrica.com",
+    "Subscribe to AllAfrica via RSS",
+    "RSS feeds enable users to view the latest and most important stories",
+    "Central African Republic",
+    "More Information on RSS",
+    "To access RSS feeds for personal use, you need either a news reader or"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-fr-angola",
+   "ids": [
+    "aa_fr_angola"
+   ],
+   "pages": [
+    {
+     "url": "https://fr.allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 30,
+    "sur7j": 2,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Souscrivez à AllAfrica via RSS - allAfrica.com",
+    "Souscrivez à AllAfrica via RSS",
+    "Les fils RSS permettent aux usagers d'acceder au contenu le plus recent et aux nouvelles les plus importantes de",
+    "Travail et Syndicats",
+    "Plus d'infos sur les flux RSS",
+    "Pour accéder aux fils RSS pour usage personnel, il vous faut soit un lecteur d'actualités soit un aggrégateur capables de diffuser le contenu"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-fr-ghana",
+   "ids": [
+    "aa_fr_ghana"
+   ],
+   "pages": [
+    {
+     "url": "https://fr.allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 18,
+    "sur7j": 0,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Souscrivez à AllAfrica via RSS - allAfrica.com",
+    "Souscrivez à AllAfrica via RSS",
+    "Les fils RSS permettent aux usagers d'acceder au contenu le plus recent et aux nouvelles les plus importantes de",
+    "Travail et Syndicats",
+    "Plus d'infos sur les flux RSS",
+    "Pour accéder aux fils RSS pour usage personnel, il vous faut soit un lecteur d'actualités soit un aggrégateur capables de diffuser le contenu"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-fr-guinea",
+   "ids": [
+    "aa_fr_guinea"
+   ],
+   "pages": [
+    {
+     "url": "https://fr.allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 30,
+    "sur7j": 3,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Souscrivez à AllAfrica via RSS - allAfrica.com",
+    "Souscrivez à AllAfrica via RSS",
+    "Les fils RSS permettent aux usagers d'acceder au contenu le plus recent et aux nouvelles les plus importantes de",
+    "Travail et Syndicats",
+    "Plus d'infos sur les flux RSS",
+    "Pour accéder aux fils RSS pour usage personnel, il vous faut soit un lecteur d'actualités soit un aggrégateur capables de diffuser le contenu"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-fr-kenya",
+   "ids": [
+    "aa_fr_kenya"
+   ],
+   "pages": [
+    {
+     "url": "https://fr.allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 27,
+    "sur7j": 5,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Souscrivez à AllAfrica via RSS - allAfrica.com",
+    "Souscrivez à AllAfrica via RSS",
+    "Les fils RSS permettent aux usagers d'acceder au contenu le plus recent et aux nouvelles les plus importantes de",
+    "Travail et Syndicats",
+    "Plus d'infos sur les flux RSS",
+    "Pour accéder aux fils RSS pour usage personnel, il vous faut soit un lecteur d'actualités soit un aggrégateur capables de diffuser le contenu"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-fr-mozambique",
+   "ids": [
+    "aa_fr_mozambique"
+   ],
+   "pages": [
+    {
+     "url": "https://fr.allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 27,
+    "sur7j": 3,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Souscrivez à AllAfrica via RSS - allAfrica.com",
+    "Souscrivez à AllAfrica via RSS",
+    "Les fils RSS permettent aux usagers d'acceder au contenu le plus recent et aux nouvelles les plus importantes de",
+    "Travail et Syndicats",
+    "Plus d'infos sur les flux RSS",
+    "Pour accéder aux fils RSS pour usage personnel, il vous faut soit un lecteur d'actualités soit un aggrégateur capables de diffuser le contenu"
+   ],
+   "licenceCC": []
+  },
+  {
+   "domaine": "allafrica-fr-nigeria",
+   "ids": [
+    "aa_fr_nigeria"
+   ],
+   "pages": [
+    {
+     "url": "https://fr.allafrica.com/misc/info/copyright.html",
+     "lib": "© 2026 AllAfrica",
+     "statut": "ok",
+     "phrases": [
+      "international treaties and may not be copied or reproduced without written",
+      "Any re-use of those items requires the permission of"
+     ],
+     "licenceCC": []
+    }
+   ],
+   "flux": {
+    "statut": "ok",
+    "items": 30,
+    "sur7j": 10,
+    "droits": [],
+    "licenceCC": []
+   },
+   "accueil": "ok",
+   "pied": [
+    "Souscrivez à AllAfrica via RSS - allAfrica.com",
+    "Souscrivez à AllAfrica via RSS",
+    "Les fils RSS permettent aux usagers d'acceder au contenu le plus recent et aux nouvelles les plus importantes de",
+    "Travail et Syndicats",
+    "Plus d'infos sur les flux RSS",
+    "Pour accéder aux fils RSS pour usage personnel, il vous faut soit un lecteur d'actualités soit un aggrégateur capables de diffuser le contenu"
    ],
    "licenceCC": []
   },
@@ -232,6 +656,8 @@
    ],
    "flux": {
     "statut": "ok",
+    "items": 114,
+    "sur7j": 79,
     "droits": [
      "public domain"
     ],
@@ -322,6 +748,8 @@
    ],
    "flux": {
     "statut": "ok",
+    "items": 15,
+    "sur7j": 0,
     "droits": [
      "Creative Commons Attribution, see our Attribution Policy for details."
     ],
@@ -510,6 +938,8 @@
    ],
    "flux": {
     "statut": "ok",
+    "items": 50,
+    "sur7j": 11,
     "droits": [],
     "licenceCC": [
      "creativecommons.org/licenses/by-sa/4.0/",
@@ -531,6 +961,8 @@
    "pages": [],
    "flux": {
     "statut": "ok",
+    "items": 218,
+    "sur7j": 3,
     "droits": [],
     "licenceCC": []
    },
@@ -653,6 +1085,8 @@
    ],
    "flux": {
     "statut": "ok",
+    "items": 27,
+    "sur7j": 0,
     "droits": [],
     "licenceCC": []
    },
