@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T12:12:14.453Z",
+ "genere": "2026-12-30T12:59:41.399Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -303,7 +303,7 @@
     "title": "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
     "level": "marron",
     "weight": 1,
-    "src": "Punch Nigeria",
+    "src": "Punch Nigeria · AMAP — Agence Malienne Presse",
     "url": "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
    },
    {
@@ -914,8 +914,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.9,
-   "evenements": 78,
+   "score": 25.2,
+   "evenements": 77,
    "confirmes": 26,
    "terroristes": 3,
    "terroristesConfirmes": 1
@@ -991,7 +991,7 @@
    "terroristesConfirmes": 0
   },
   "GH": {
-   "score": 2.3,
+   "score": 2.2,
    "evenements": 13,
    "confirmes": 0,
    "terroristes": 0,
@@ -1075,14 +1075,14 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.6,
+   "score": 8.5,
    "evenements": 18,
    "confirmes": 9,
    "terroristes": 2,
    "terroristesConfirmes": 1
   },
   "MR": {
-   "score": 0.8,
+   "score": 0.7,
    "evenements": 3,
    "confirmes": 1,
    "terroristes": 0,
@@ -1124,8 +1124,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.3,
-   "evenements": 174,
+   "score": 53.5,
+   "evenements": 175,
    "confirmes": 57,
    "terroristes": 10,
    "terroristesConfirmes": 6
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 14.7,
+   "score": 14.9,
    "evenements": 30,
    "confirmes": 8,
    "terroristes": 0,
@@ -1173,8 +1173,8 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.2,
-   "evenements": 30,
+   "score": 14.6,
+   "evenements": 31,
    "confirmes": 7,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1828,8 +1828,8 @@
    "tendance": [
     1,
     1,
-    136,
-    10
+    135,
+    11
    ],
    "lieux": [
     [
@@ -1884,8 +1884,8 @@
      1
     ],
     "Terrorisme": [
-     5,
-     10,
+     6,
+     11,
      5
     ],
     "Criminalité violente": [
@@ -2018,10 +2018,10 @@
     }
    ],
    "tendance": [
-    9,
+    10,
     6,
-    327,
-    197
+    329,
+    196
    ],
    "lieux": [
     [
@@ -2097,6 +2097,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Wuru émerge comme un point d'éclair de sécurité au milieu des inquiétudes concernant l'infiltration des djihadistes le long de la frontière entre le Ghana et le Burkina Faso",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "JoyOnline",
+     "url": "https://www.myjoyonline.com/wuru-emerges-as-security-flashpoint-amid-concerns-over-jihadists-infiltration-along-ghana-burkina-faso-border/"
+    },
     {
      "date": "26/12/2026",
      "type": "Terrorisme",
@@ -2195,17 +2206,6 @@
      "recoupe": false,
      "src": "Faso7",
      "url": "https://faso7.com/2026/11/30/bobo-dioulasso-les-insurges-de-2014-reaffirment-leur-adhesion-a-la-revolution-progressiste-populaire/"
-    },
-    {
-     "date": "29/11/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Burkina Faso: plusieurs positions de l’armée et des VDP attaquées en une semaine",
-     "extrait": "Au Burkina Faso, la semaine qui s’achève a été marquée par plusieurs incursions des groupes armés terroristes sur les positions des forces armée nationales.",
-     "lieu": "",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261129-burkina-faso-plusieurs-positions-de-l-arm%C3%A9e-et-des-vdp-attaqu%C3%A9es-en-une-semaine"
     }
    ]
   },
@@ -2654,7 +2654,7 @@
    "tendance": [
     10,
     2,
-    144,
+    145,
     39
    ],
    "lieux": [
@@ -2878,9 +2878,9 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     54,
+     53,
      58,
-     4
+     5
     ],
     "Autres violences": [
      21,
@@ -3188,10 +3188,10 @@
     }
    ],
    "tendance": [
-    98,
-    9,
-    1079,
-    75
+    97,
+    10,
+    1077,
+    81
    ],
    "lieux": [
     [
@@ -4734,8 +4734,8 @@
    "tendance": [
     15,
     1,
-    268,
-    26
+    269,
+    27
    ],
    "lieux": [
     [
@@ -5042,8 +5042,8 @@
    "tendance": [
     2,
     0,
-    40,
-    6
+    39,
+    7
    ],
    "lieux": [],
    "derniers": [
@@ -6104,8 +6104,8 @@
    "tendance": [
     33,
     10,
-    448,
-    178
+    449,
+    177
    ],
    "lieux": [
     [
@@ -6454,7 +6454,7 @@
    "tendance": [
     4,
     0,
-    79,
+    80,
     12
    ],
    "lieux": [
@@ -6951,7 +6951,7 @@
     11,
     7,
     311,
-    181
+    182
    ],
    "lieux": [
     [
@@ -7333,8 +7333,8 @@
    "tendance": [
     2,
     1,
-    64,
-    23
+    63,
+    24
    ],
    "lieux": [
     [
@@ -7422,9 +7422,9 @@
      1
     ],
     "Accidents de la route": [
+     1,
      2,
-     2,
-     0
+     1
     ],
     "Incendies et explosions accidentelles": [
      1,
@@ -7546,8 +7546,8 @@
    "tendance": [
     26,
     3,
-    191,
-    24
+    190,
+    25
    ],
    "lieux": [
     [
@@ -9215,8 +9215,8 @@
    "tendance": [
     46,
     39,
-    455,
-    299
+    456,
+    298
    ],
    "lieux": [
     [
@@ -10379,8 +10379,8 @@
    "tendance": [
     16,
     3,
-    378,
-    47
+    377,
+    48
    ],
    "lieux": [
     [
@@ -10772,8 +10772,8 @@
      1
     ],
     "Terrorisme": [
-     19,
      20,
+     21,
      1
     ],
     "Autres violences": [
@@ -10892,17 +10892,23 @@
     }
    ],
    "tendance": [
-    35,
+    36,
     2,
-    234,
-    14
+    235,
+    15
    ],
    "lieux": [
     [
      "Cabo Delgado",
-     7,
-     4,
+     8,
+     5,
      [
+      [
+       "30/12/2026",
+       "Le gouvernement reconnaît la gravité des actes terroristes à Cabo Delgado et Niassa",
+       "Jornal Notícias",
+       "https://www.jornalnoticias.co.mz/destaque/governo-reconhece-gravidade-dos-actos-terroristas-em-cabo-delgado-e-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
+      ],
       [
        "27/12/2026",
        "168 étudiants affectés par des attaques terroristes à Cabo Delgado passeront des examens en janvier",
@@ -10926,12 +10932,43 @@
        "La FADM admet la mort lors d'une confrontation avec des napamas à Cabo Delgado",
        "O Pais Mozambique",
        "https://opais.co.mz/fadm-admitem-mortos-em-confronto-com-naparamas-em-cabo-delgado/"
+      ]
+     ]
+    ],
+    [
+     "Niassa",
+     8,
+     4,
+     [
+      [
+       "30/12/2026",
+       "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
+       "Punch Nigeria",
+       "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
       ],
       [
-       "10/12/2026",
-       "Mozambique: Vague de violences à Cabo Delgado - Des chiffres contradictoires sur l'ampleur de cette nouvelle crise humanitaire",
-       "AllAfrica francais",
-       "https://fr.allafrica.com/stories/202612100221.html"
+       "30/12/2026",
+       "Le gouvernement reconnaît la gravité des actes terroristes à Cabo Delgado et Niassa",
+       "Jornal Notícias",
+       "https://www.jornalnoticias.co.mz/destaque/governo-reconhece-gravidade-dos-actos-terroristas-em-cabo-delgado-e-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
+      ],
+      [
+       "30/12/2026",
+       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+       "Africanews — Chaine panafricaine",
+       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+      ],
+      [
+       "27/12/2026",
+       "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
+       "O Pais Mozambique",
+       "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
+      ],
+      [
+       "22/12/2026",
+       "Au moins 12 morts après les enlèvements de l'église de Niassa",
+       "Zitamar News",
+       "https://www.zitamar.com/at-least-12-found-dead-after-niassa-church-abductions/"
       ]
      ]
     ],
@@ -10969,43 +11006,6 @@
        "Près de 6 000 personnes déplacées à la suite des attaques terroristes des 26 et 28 novembre",
        "AIM — Agencia de Informacao de Mocambique",
        "https://aimnews.org/2026/12/04/almost-6000-displaced-as-result-of-terrorists-attacks-on-26-and-28-november/"
-      ]
-     ]
-    ],
-    [
-     "Niassa",
-     7,
-     3,
-     [
-      [
-       "30/12/2026",
-       "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
-       "Punch Nigeria",
-       "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "30/12/2026",
-       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
-       "Africanews — Chaine panafricaine",
-       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
-      ],
-      [
-       "27/12/2026",
-       "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
-       "O Pais Mozambique",
-       "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
-      ],
-      [
-       "22/12/2026",
-       "Au moins 12 morts après les enlèvements de l'église de Niassa",
-       "Zitamar News",
-       "https://www.zitamar.com/at-least-12-found-dead-after-niassa-church-abductions/"
-      ],
-      [
-       "22/12/2026",
-       "Les terroristes attaquent de nouveau le district de Nipepe à Niassa",
-       "Jornal Notícias",
-       "https://www.jornalnoticias.co.mz/destaque/terroristas-voltam-a-atacar-distrito-de-nipepe-no-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
       ]
      ]
     ],
@@ -11107,6 +11107,17 @@
     },
     {
      "date": "30/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Le gouvernement reconnaît la gravité des actes terroristes à Cabo Delgado et Niassa",
+     "extrait": "",
+     "lieu": "Cabo Delgado, Niassa",
+     "recoupe": false,
+     "src": "Jornal Notícias",
+     "url": "https://www.jornalnoticias.co.mz/destaque/governo-reconhece-gravidade-dos-actos-terroristas-em-cabo-delgado-e-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
@@ -11192,17 +11203,6 @@
      "recoupe": false,
      "src": "Zitamar News",
      "url": "https://www.zitamar.com/at-least-12-found-dead-after-niassa-church-abductions/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Les terroristes attaquent de nouveau le district de Nipepe à Niassa",
-     "extrait": "Grupos terroristas voltaram a protagonizar uma incursão no posto administrativo de Muipite, distrito de Nipepe, província do Niassa.",
-     "lieu": "Niassa",
-     "recoupe": true,
-     "src": "Jornal Notícias",
-     "url": "https://www.jornalnoticias.co.mz/destaque/terroristas-voltam-a-atacar-distrito-de-nipepe-no-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
     }
    ]
   },
@@ -11508,7 +11508,7 @@
     12,
     9,
     227,
-    149
+    148
    ],
    "lieux": [
     [
@@ -11800,8 +11800,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     49,
-     53,
+     50,
+     54,
      4
     ],
     "Criminalité violente": [
@@ -11810,8 +11810,8 @@
      2
     ],
     "Attaques et combats": [
-     101,
-     112,
+     102,
+     113,
      11
     ],
     "Terrorisme": [
@@ -11820,9 +11820,9 @@
      6
     ],
     "Manifestations et émeutes": [
-     21,
+     20,
      22,
-     1
+     2
     ],
     "Autres violences": [
      41,
@@ -12122,15 +12122,15 @@
     }
    ],
    "tendance": [
-    262,
-    27,
-    2658,
-    205
+    263,
+    28,
+    2663,
+    208
    ],
    "lieux": [
     [
      "Plateau",
-     35,
+     36,
      0,
      [
       [
@@ -12138,6 +12138,12 @@
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "30/12/2026",
+       "Attentats sur le Plateau: «Nous nous sentons insultés par les affrontements communautaires, le récit fermier / berger», Gbong Gwon Jos Laments",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/30/plateau-attacks-we-feel-insulted-by-communal-clashes-farmer-herder-narrative-gbong-gwon-jos-laments/"
       ],
       [
        "27/12/2026",
@@ -12156,12 +12162,6 @@
        "NCDC pour reconstruire les communautés du Plateau touchées par les attaques et réinstaller les personnes déplacées",
        "Premium Times",
        "https://www.premiumtimesng.com/news/top-news/934308-ncdc-to-rebuild-attack-hit-plateau-communities-resettle-displaced-persons.html"
-      ],
-      [
-       "25/12/2026",
-       "Des bandits ont coupé la main de mon fils avant de tuer 17 villageois — cultivateur du plateau",
-       "Punch Nigeria",
-       "https://punchng.com/bandits-cut-off-my-sons-hand-before-killing-17-villagers-plateau-farmer/?utm_source=rss.punchng.com&utm_medium=web"
       ]
      ]
     ],
@@ -12209,15 +12209,15 @@
      [
       [
        "30/12/2026",
-       "Les troupes font exploser un engin explosif enterré le long de la route principale de Borno",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/30/troops-detonate-buried-explosive-device-along-major-road-in-borno/"
-      ],
-      [
-       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "30/12/2026",
+       "Les troupes font exploser un engin explosif enterré le long de la route principale de Borno",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/30/troops-detonate-buried-explosive-device-along-major-road-in-borno/"
       ],
       [
        "29/12/2026",
@@ -12925,6 +12925,37 @@
      ]
     ],
     [
+     "Jos",
+     4,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Attentats sur le Plateau: «Nous nous sentons insultés par les affrontements communautaires, le récit fermier / berger», Gbong Gwon Jos Laments",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/30/plateau-attacks-we-feel-insulted-by-communal-clashes-farmer-herder-narrative-gbong-gwon-jos-laments/"
+      ],
+      [
+       "21/12/2026",
+       "La police de Bauchi prend la garde d'une jeune fille de 16 ans enlevée à Jos, invitez le père",
+       "Leadership",
+       "https://leadership.ng/bauchi-police-take-custody-of-16-year-old-girl-allegedly-abducted-in-jos-invite-father/"
+      ],
+      [
+       "16/12/2026",
+       "16 personnes tuées lors d'une attaque armée dans une communauté du Plateau",
+       "Channels TV",
+       "https://www.channelstv.com/2026/11/26/16-killed-as-gunmen-attack-plateau-community/"
+      ],
+      [
+       "07/12/2026",
+       "Attaques sur le plateau : l'IGP arrive à Jos et se rend dans la zone troublée de Barkin Ladi",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/plateau-attacks-igp-arrives-jos-heads-to-troubled-barkin-ladi/"
+      ]
+     ]
+    ],
+    [
      "Kwara",
      4,
      0,
@@ -13105,31 +13136,6 @@
      ]
     ],
     [
-     "Jos",
-     3,
-     0,
-     [
-      [
-       "21/12/2026",
-       "La police de Bauchi prend la garde d'une jeune fille de 16 ans enlevée à Jos, invitez le père",
-       "Leadership",
-       "https://leadership.ng/bauchi-police-take-custody-of-16-year-old-girl-allegedly-abducted-in-jos-invite-father/"
-      ],
-      [
-       "16/12/2026",
-       "16 personnes tuées lors d'une attaque armée dans une communauté du Plateau",
-       "Channels TV",
-       "https://www.channelstv.com/2026/11/26/16-killed-as-gunmen-attack-plateau-community/"
-      ],
-      [
-       "07/12/2026",
-       "Attaques sur le plateau : l'IGP arrive à Jos et se rend dans la zone troublée de Barkin Ladi",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/plateau-attacks-igp-arrives-jos-heads-to-troubled-barkin-ladi/"
-      ]
-     ]
-    ],
-    [
      "Anambra",
      2,
      0,
@@ -13183,6 +13189,25 @@
        "La police du FCT ordonne des perquisitions après que des voleurs à main armée ont poignardé un journaliste",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/fct-police-order-raids-after-armed-robbers-stab-journalist/"
+      ]
+     ]
+    ],
+    [
+     "Gusau",
+     2,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Des bandits enlèvent 14 passagers sur la route Funtua-Gusau, la police sauve tout après la bataille des armes",
+       "Leadership",
+       "https://leadership.ng/bandits-abduct-14-passengers-on-funtua-gusau-road-police-rescue-all-after-gun-battle/"
+      ],
+      [
+       "30/12/2026",
+       "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
+       "Premium Times",
+       "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
       ]
      ]
     ],
@@ -13302,15 +13327,15 @@
      ]
     ],
     [
-     "Gusau",
+     "Funtua",
      1,
      0,
      [
       [
        "30/12/2026",
-       "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
-       "Premium Times",
-       "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
+       "Des bandits enlèvent 14 passagers sur la route Funtua-Gusau, la police sauve tout après la bataille des armes",
+       "Leadership",
+       "https://leadership.ng/bandits-abduct-14-passengers-on-funtua-gusau-road-police-rescue-all-after-gun-battle/"
       ]
      ]
     ],
@@ -13435,6 +13460,39 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Des bandits enlèvent 14 passagers sur la route Funtua-Gusau, la police sauve tout après la bataille des armes",
+     "extrait": "",
+     "lieu": "Funtua, Gusau",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/bandits-abduct-14-passengers-on-funtua-gusau-road-police-rescue-all-after-gun-battle/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Attentats sur le Plateau: «Nous nous sentons insultés par les affrontements communautaires, le récit fermier / berger», Gbong Gwon Jos Laments",
+     "extrait": "",
+     "lieu": "Plateau, Jos",
+     "recoupe": false,
+     "src": "Channels TV",
+     "url": "https://www.channelstv.com/2026/12/30/plateau-attacks-we-feel-insulted-by-communal-clashes-farmer-herder-narrative-gbong-gwon-jos-laments/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Google annonce des modèles d’IA Gemini attaqués par des hackers",
@@ -13501,17 +13559,6 @@
     },
     {
      "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-    },
-    {
-     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
@@ -13520,28 +13567,6 @@
      "recoupe": true,
      "src": "Premium Times",
      "url": "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Tinubu ordonne la répression des attaques rurales par les services de renseignement",
-     "extrait": "",
-     "lieu": "Adamawa, Zamfara",
-     "recoupe": false,
-     "src": "Realnews Magazine",
-     "url": "https://realnewsmagazine.net/tinubu-orders-intelligence-led-crackdown-on-rural-attacks/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "2027 : les membres de Tinubu Must Go attaqués à Kano, trois poignardés",
-     "extrait": "",
-     "lieu": "Kano",
-     "recoupe": false,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/2027-tinubu-must-go-members-attacked-in-kano-three-stabbed/"
     }
    ]
   },
@@ -13755,7 +13780,7 @@
    "tendance": [
     40,
     2,
-    256,
+    257,
     24
    ],
    "lieux": [
@@ -14626,8 +14651,8 @@
    "tendance": [
     44,
     15,
-    1483,
-    663
+    1479,
+    668
    ],
    "lieux": [
     [
@@ -15464,8 +15489,8 @@
      1
     ],
     "Attaques et combats": [
-     22,
-     24,
+     23,
+     25,
      2
     ],
     "Criminalité violente": [
@@ -15603,9 +15628,9 @@
     }
    ],
    "tendance": [
-    37,
+    38,
     5,
-    285,
+    287,
     20
    ],
    "lieux": [
@@ -15760,6 +15785,25 @@
      ]
     ],
     [
+     "Rumbek",
+     2,
+     0,
+     [
+      [
+       "30/12/2026",
+       "3 tués, 3 blessés dans les combats interclans de Rumbek-Est",
+       "Radio Tamazuj",
+       "https://www.radiotamazuj.org/en/news/article/3-killed-3-wounded-in-rumbek-east-inter-clan-fighting"
+      ],
+      [
+       "11/12/2026",
+       "Le gouverneur Rin se rend à Cueibet en raison d'affrontements communautaires meurtriers",
+       "Sudans Post",
+       "https://www.sudanspost.com/governor-rin-deploys-to-cueibet-amid-deadly-communal-clashes/?utm_source=rss&utm_medium=rss&utm_campaign=governor-rin-deploys-to-cueibet-amid-deadly-communal-clashes"
+      ]
+     ]
+    ],
+    [
      "Aweil",
      1,
      0,
@@ -15838,19 +15882,6 @@
      ]
     ],
     [
-     "Rumbek",
-     1,
-     0,
-     [
-      [
-       "11/12/2026",
-       "Le gouverneur Rin se rend à Cueibet en raison d'affrontements communautaires meurtriers",
-       "Sudans Post",
-       "https://www.sudanspost.com/governor-rin-deploys-to-cueibet-amid-deadly-communal-clashes/?utm_source=rss&utm_medium=rss&utm_campaign=governor-rin-deploys-to-cueibet-amid-deadly-communal-clashes"
-      ]
-     ]
-    ],
-    [
      "Unity",
      1,
      0,
@@ -15891,6 +15922,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "3 tués, 3 blessés dans les combats interclans de Rumbek-Est",
+     "extrait": "",
+     "lieu": "Rumbek",
+     "recoupe": false,
+     "src": "Radio Tamazuj",
+     "url": "https://www.radiotamazuj.org/en/news/article/3-killed-3-wounded-in-rumbek-east-inter-clan-fighting"
+    },
     {
      "date": "30/12/2026",
      "type": "Attaques et combats",
@@ -15989,17 +16031,6 @@
      "recoupe": false,
      "src": "Radio Tamazuj",
      "url": "https://www.radiotamazuj.org/en/news/article/7-killed-in-wau-raja-road-ambush"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Une nouvelle attaque tue six personnes à Twic East",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Radio Tamazuj",
-     "url": "https://www.radiotamazuj.org/en/news/article/fresh-attack-kills-six-in-twic-east"
     }
    ]
   },
@@ -16715,8 +16746,8 @@
    "tendance": [
     3,
     2,
-    205,
-    179
+    206,
+    178
    ],
    "lieux": [
     [
@@ -17055,7 +17086,7 @@
     9,
     1,
     433,
-    9
+    10
    ],
    "lieux": [
     [
@@ -17399,9 +17430,9 @@
      0
     ],
     "Accidents de la route": [
+     6,
      7,
-     7,
-     0
+     1
     ],
     "Effondrements et naufrages": [
      1,
@@ -17591,8 +17622,8 @@
    "tendance": [
     8,
     3,
-    186,
-    47
+    184,
+    49
    ],
    "lieux": [
     [
@@ -17945,7 +17976,7 @@
    "tendance": [
     29,
     1,
-    345,
+    346,
     16
    ],
    "lieux": [
@@ -18328,8 +18359,8 @@
    "tendance": [
     9,
     1,
-    88,
-    11
+    87,
+    12
    ],
    "lieux": [
     [
