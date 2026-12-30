@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T16:42:10.429Z",
+ "genere": "2026-12-30T16:55:21.731Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -926,8 +926,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.5,
-   "evenements": 77,
+   "score": 25.8,
+   "evenements": 78,
    "confirmes": 26,
    "terroristes": 3,
    "terroristesConfirmes": 1
@@ -1136,10 +1136,10 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.2,
-   "evenements": 175,
+   "score": 52.1,
+   "evenements": 177,
    "confirmes": 57,
-   "terroristes": 11,
+   "terroristes": 12,
    "terroristesConfirmes": 6
   },
   "RW": {
@@ -1535,7 +1535,7 @@
    "tendance": [
     4,
     0,
-    218,
+    219,
     112
    ],
    "lieux": [
@@ -2908,8 +2908,8 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     53,
-     58,
+     54,
+     59,
      5
     ],
     "Autres violences": [
@@ -3218,10 +3218,10 @@
     }
    ],
    "tendance": [
-    97,
+    98,
     10,
     1075,
-    91
+    92
    ],
    "lieux": [
     [
@@ -3262,6 +3262,43 @@
      ]
     ],
     [
+     "Uvira",
+     14,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Les combats affectent la vie des populations d'Uvira",
+       "AllAfrica (CD)",
+       "https://fr.allafrica.com/stories/202612300274.html"
+      ],
+      [
+       "25/12/2026",
+       "Uvira : combats entre les FARDC et FRN à Malimba",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/25/uvira-combats-entre-les-fardc-et-frn-a-malimba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-combats-entre-les-fardc-et-frn-a-malimba"
+      ],
+      [
+       "24/12/2026",
+       "À Uvira, la menace rebelle ravive les traumatismes de 2025",
+       "AllAfrica (CD)",
+       "https://fr.allafrica.com/stories/202612240179.html"
+      ],
+      [
+       "22/12/2026",
+       "Uvira : nouveaux affrontements entre FARDC et Wazalendo à Kiliba",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/22/uvira-nouveaux-affrontements-entre-fardc-et-wazalendo-a-kiliba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-nouveaux-affrontements-entre-fardc-et-wazalendo-a-kiliba"
+      ],
+      [
+       "22/12/2026",
+       "RDC: intenses combats à Sange, au nord d'Uvira, entre l'armée et les rebelles du FRN",
+       "RFI Afrique",
+       "https://www.rfi.fr/fr/afrique/20261220-rdc-intenses-combats-%C3%A0-sange-au-nord-d-uvira-entre-l-arm%C3%A9e-et-les-rebelles-du-frn"
+      ]
+     ]
+    ],
+    [
      "Sud-Kivu",
      13,
      0,
@@ -3295,43 +3332,6 @@
        "Combats Wazalendo-FRN : des centaines de nouveaux déplacés enregistrés à Walikale",
        "Radio Okapi (RD Congo)",
        "https://www.radiookapi.net/2026/12/15/actualite/securite/combats-wazalendo-frn-des-centaines-de-nouveaux-deplaces-enregistres"
-      ]
-     ]
-    ],
-    [
-     "Uvira",
-     13,
-     0,
-     [
-      [
-       "25/12/2026",
-       "Uvira : combats entre les FARDC et FRN à Malimba",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/25/uvira-combats-entre-les-fardc-et-frn-a-malimba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-combats-entre-les-fardc-et-frn-a-malimba"
-      ],
-      [
-       "24/12/2026",
-       "À Uvira, la menace rebelle ravive les traumatismes de 2025",
-       "AllAfrica (CD)",
-       "https://fr.allafrica.com/stories/202612240179.html"
-      ],
-      [
-       "22/12/2026",
-       "Uvira : nouveaux affrontements entre FARDC et Wazalendo à Kiliba",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/22/uvira-nouveaux-affrontements-entre-fardc-et-wazalendo-a-kiliba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-nouveaux-affrontements-entre-fardc-et-wazalendo-a-kiliba"
-      ],
-      [
-       "22/12/2026",
-       "RDC: intenses combats à Sange, au nord d'Uvira, entre l'armée et les rebelles du FRN",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261220-rdc-intenses-combats-%C3%A0-sange-au-nord-d-uvira-entre-l-arm%C3%A9e-et-les-rebelles-du-frn"
-      ],
-      [
-       "21/12/2026",
-       "Accalmie à Sange après de violents combats FARDC-FRN",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/12/21/actualite/securite/accalmie-sange-apres-de-violents-combats-fardc-frn"
       ]
      ]
     ],
@@ -3901,6 +3901,17 @@
      "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
+     "titre": "Les combats affectent la vie des populations d'Uvira",
+     "extrait": "[DW] Le FRN, appuyé par le Rwanda, a pris d'assaut des positions de l'armée congolaise soutenue par les miliciens Wazalendo et l'armée burundaise.",
+     "lieu": "Uvira",
+     "recoupe": false,
+     "src": "AllAfrica (CD)",
+     "url": "https://fr.allafrica.com/stories/202612300274.html"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
      "titre": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo",
      "extrait": "Walikale : des affrontements signalés à Kalonge, Rusamambu et Kateku entre les combattants du FRN et les wazalendo Image media PMaki lun 28/12/2026 - 09:57 Sécurité Des affrontements opposant les…",
      "lieu": "Walikale, Masisi",
@@ -3995,17 +4006,6 @@
      "recoupe": false,
      "src": "3news",
      "url": "https://3news.com/news/world/congo-ebola-rebel-held-cases-official-count"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "RDC : deux chauffeurs poids lourds tués par des hommes armés en moins d’une semaine sur la RN1",
-     "extrait": "RDC : deux chauffeurs poids lourds tués par des hommes armés en moins d’une semaine sur la RN1 Image media PMaki jeu 24/12/2026 - 12:10 Sécurité Au moins deux chauffeurs poids lourds ont été tués par…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/24/rdc-deux-chauffeurs-poids-lourds-tues-par-des-hommes-armes-en-moins-dune-semaine-sur-la"
     }
    ]
   },
@@ -5537,8 +5537,8 @@
      0
     ],
     "Terrorisme": [
-     1,
-     1,
+     2,
+     2,
      0
     ]
    },
@@ -5607,13 +5607,24 @@
     }
    ],
    "tendance": [
-    2,
+    3,
     0,
-    55,
+    56,
     11
    ],
    "lieux": [],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Égypte : Ces célébrités payeront cher, elles sont accusées de financer un projet terroriste",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Tunisie Numérique",
+     "url": "https://www.tunisienumerique.com/egypte-ces-celebrites-payeront-cher-elles-sont-accusees-de-financer-un-projet-terroriste/"
+    },
     {
      "date": "30/12/2026",
      "type": "Terrorisme",
@@ -5662,7 +5673,7 @@
    "tendance": [
     7,
     0,
-    115,
+    116,
     9
    ],
    "lieux": [
@@ -6232,7 +6243,7 @@
    "tendance": [
     33,
     10,
-    449,
+    450,
     179
    ],
    "lieux": [
@@ -7078,8 +7089,8 @@
    "tendance": [
     11,
     7,
-    310,
-    184
+    309,
+    185
    ],
    "lieux": [
     [
@@ -7674,7 +7685,7 @@
    "tendance": [
     26,
     3,
-    193,
+    194,
     25
    ],
    "lieux": [
@@ -8556,8 +8567,8 @@
    "tendance": [
     13,
     1,
-    375,
-    42
+    374,
+    43
    ],
    "lieux": [
     [
@@ -9343,8 +9354,8 @@
    "tendance": [
     46,
     41,
-    453,
-    304
+    452,
+    305
    ],
    "lieux": [
     [
@@ -11654,8 +11665,8 @@
    "tendance": [
     12,
     9,
-    229,
-    151
+    228,
+    152
    ],
    "lieux": [
     [
@@ -11957,8 +11968,8 @@
      2
     ],
     "Attaques et combats": [
-     102,
-     113,
+     103,
+     114,
      11
     ],
     "Terrorisme": [
@@ -11972,8 +11983,8 @@
      2
     ],
     "Autres violences": [
-     40,
-     44,
+     41,
+     45,
      4
     ]
    },
@@ -12269,10 +12280,10 @@
     }
    ],
    "tendance": [
-    264,
+    266,
     29,
-    2674,
-    226
+    2676,
+    229
    ],
    "lieux": [
     [
@@ -12430,15 +12441,15 @@
      [
       [
        "30/12/2026",
-       "Dons: Sowore a fait confiance aux protestations mais pas au pouvoir – Shehu Sani",
-       "The Sun Nigeria",
-       "https://thesun.ng/donations-sowore-trusted-with-protests-but-not-power-shehu-sani/"
-      ],
-      [
-       "30/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "30/12/2026",
+       "Dons: Sowore a fait confiance aux protestations mais pas au pouvoir – Shehu Sani",
+       "The Sun Nigeria",
+       "https://thesun.ng/donations-sowore-trusted-with-protests-but-not-power-shehu-sani/"
       ],
       [
        "29/12/2026",
@@ -12905,6 +12916,43 @@
      ]
     ],
     [
+     "Edo",
+     6,
+     1,
+     [
+      [
+       "30/12/2026",
+       "Edo: Jeune homme abattu dans une attaque de culte présumée, femme touchée par une balle perdue",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/30/edo-young-man-shot-dead-in-suspected-cult-attack-woman-hit-by-stray-bullet/"
+      ],
+      [
+       "30/12/2026",
+       "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
+       "Punch Nigeria",
+       "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "24/12/2026",
+       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
+      ],
+      [
+       "23/12/2026",
+       "Edo APM candidat à l'assemblée, l'équipe de campagne attaquée",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/edo-apm-assembly-candidate-campaign-team-attacked/"
+      ],
+      [
+       "19/12/2026",
+       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
+       "Daily Trust",
+       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
+      ]
+     ]
+    ],
+    [
      "Katsina",
      6,
      2,
@@ -12938,43 +12986,6 @@
        "Radda défend l'accueil des bandits repentis et affirme que la paix revient à Katsina",
        "Channels TV",
        "https://www.channelstv.com/2026/12/11/radda-defends-embracing-repentant-bandits-says-peace-is-returning-to-katsina/"
-      ]
-     ]
-    ],
-    [
-     "Edo",
-     5,
-     1,
-     [
-      [
-       "30/12/2026",
-       "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
-       "Punch Nigeria",
-       "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "24/12/2026",
-       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
-      ],
-      [
-       "23/12/2026",
-       "Edo APM candidat à l'assemblée, l'équipe de campagne attaquée",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/edo-apm-assembly-candidate-campaign-team-attacked/"
-      ],
-      [
-       "19/12/2026",
-       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
-       "Daily Trust",
-       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
-      ],
-      [
-       "16/12/2026",
-       "16 personnes tuées lors d'une attaque armée dans une communauté du Plateau",
-       "Channels TV",
-       "https://www.channelstv.com/2026/11/26/16-killed-as-gunmen-attack-plateau-community/"
       ]
      ]
     ],
@@ -13506,6 +13517,19 @@
      ]
     ],
     [
+     "Imo State",
+     1,
+     0,
+     [
+      [
+       "30/12/2026",
+       "2027: 'Ne dites plus jamais ça' - Okorocha se heurte à Uzodimma lors du rassemblement de l'APC [VIDEO]",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/30/2027-dont-you-ever-say-that-again-okorocha-clashes-with-uzodimma-at-apc-rally-video/"
+      ]
+     ]
+    ],
+    [
      "Lokoja",
      1,
      1,
@@ -13613,17 +13637,6 @@
    "derniers": [
     {
      "date": "30/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Dons: Sowore a fait confiance aux protestations mais pas au pouvoir – Shehu Sani",
-     "extrait": "",
-     "lieu": "Kaduna",
-     "recoupe": false,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/donations-sowore-trusted-with-protests-but-not-power-shehu-sani/"
-    },
-    {
-     "date": "30/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13632,6 +13645,39 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Edo: Jeune homme abattu dans une attaque de culte présumée, femme touchée par une balle perdue",
+     "extrait": "",
+     "lieu": "Edo",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/30/edo-young-man-shot-dead-in-suspected-cult-attack-woman-hit-by-stray-bullet/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "high",
+     "titre": "2027: 'Ne dites plus jamais ça' - Okorocha se heurte à Uzodimma lors du rassemblement de l'APC [VIDEO]",
+     "extrait": "",
+     "lieu": "Imo State",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/30/2027-dont-you-ever-say-that-again-okorocha-clashes-with-uzodimma-at-apc-rally-video/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Dons: Sowore a fait confiance aux protestations mais pas au pouvoir – Shehu Sani",
+     "extrait": "",
+     "lieu": "Kaduna",
+     "recoupe": false,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/donations-sowore-trusted-with-protests-but-not-power-shehu-sani/"
     },
     {
      "date": "30/12/2026",
@@ -13698,28 +13744,6 @@
      "recoupe": false,
      "src": "Business News Nigeria",
      "url": "https://businessday.ng/news-2/article/tinubu-activates-rapid-response-network-to-halt-isolated-bandit-attacks/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "mod",
-     "titre": "Les attaquants avec des couteaux blessent les gens qui attendent Atiku à Kano, selon leur mouvement",
-     "extrait": "",
-     "lieu": "Kano",
-     "recoupe": false,
-     "src": "3news",
-     "url": "https://3news.com/news/world/kano-tinubu-must-go-attack-atiku-supporters"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Les troupes font exploser un engin explosif enterré le long de la route principale de Borno",
-     "extrait": "",
-     "lieu": "Borno",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/30/troops-detonate-buried-explosive-device-along-major-road-in-borno/"
     }
    ]
   },
@@ -13933,7 +13957,7 @@
    "tendance": [
     39,
     3,
-    256,
+    257,
     28
    ],
    "lieux": [
@@ -14805,7 +14829,7 @@
     44,
     15,
     1486,
-    671
+    673
    ],
    "lieux": [
     [
@@ -15196,7 +15220,7 @@
    "tendance": [
     40,
     4,
-    270,
+    271,
     21
    ],
    "lieux": [
