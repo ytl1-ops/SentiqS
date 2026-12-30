@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T07:59:20.567Z",
+ "genere": "2026-12-30T08:12:01.751Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -897,15 +897,15 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27,
+   "score": 26.9,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
    "terroristesConfirmes": 1
   },
   "CF": {
-   "score": 2.2,
-   "evenements": 11,
+   "score": 2.1,
+   "evenements": 10,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1128,7 +1128,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.4,
+   "score": 15.3,
    "evenements": 28,
    "confirmes": 8,
    "terroristes": 0,
@@ -2609,8 +2609,8 @@
    "tendance": [
     10,
     2,
-    142,
-    38
+    141,
+    39
    ],
    "lieux": [
     [
@@ -2838,9 +2838,9 @@
      3
     ],
     "Autres violences": [
-     23,
+     22,
      26,
-     3
+     4
     ],
     "Criminalité violente": [
      4,
@@ -2865,9 +2865,9 @@
    },
    "accidents": {
     "Épidémies": [
-     60,
+     59,
      65,
-     5
+     6
     ],
     "Accidents de la route": [
      1,
@@ -3143,10 +3143,10 @@
     }
    ],
    "tendance": [
-    101,
-    6,
-    1082,
-    64
+    100,
+    7,
+    1080,
+    66
    ],
    "lieux": [
     [
@@ -3942,9 +3942,9 @@
      3
     ],
     "Enlèvements": [
-     5,
+     4,
      6,
-     1
+     2
     ],
     "Criminalité violente": [
      8,
@@ -4117,10 +4117,10 @@
     }
    ],
    "tendance": [
-    24,
-    4,
-    183,
-    21
+    23,
+    5,
+    181,
+    23
    ],
    "lieux": [
     [
@@ -6053,8 +6053,8 @@
    "tendance": [
     32,
     10,
-    451,
-    173
+    450,
+    174
    ],
    "lieux": [
     [
@@ -6899,8 +6899,8 @@
    "tendance": [
     11,
     7,
-    310,
-    179
+    309,
+    180
    ],
    "lieux": [
     [
@@ -8377,7 +8377,7 @@
    "tendance": [
     13,
     1,
-    374,
+    375,
     36
    ],
    "lieux": [
@@ -10328,7 +10328,7 @@
    "tendance": [
     16,
     2,
-    370,
+    371,
     44
    ],
    "lieux": [
@@ -10589,8 +10589,8 @@
    "tendance": [
     7,
     0,
-    99,
-    9
+    98,
+    10
    ],
    "lieux": [
     [
@@ -11456,7 +11456,7 @@
    "tendance": [
     12,
     9,
-    221,
+    222,
     146
    ],
    "lieux": [
@@ -14575,7 +14575,7 @@
    "tendance": [
     43,
     15,
-    1482,
+    1481,
     656
    ],
    "lieux": [
@@ -18271,7 +18271,7 @@
    "tendance": [
     9,
     1,
-    86,
+    88,
     11
    ],
    "lieux": [
