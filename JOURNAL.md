@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- Rien.
+- 30/12 : branche `claude/sources-permises` : 55 sources retirées (éditeurs qui refusent par écrit la reprise ou l'usage commercial), 379 → 324. Attend le oui de YORO.
 
 ## En ligne (main)
 

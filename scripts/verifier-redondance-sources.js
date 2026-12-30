@@ -87,7 +87,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const PLAFOND_PAYS_SOURCE_UNIQUE = 6;
+// 30/12/2026 : 6 -> 11 avec le retrait des éditeurs qui refusent par écrit (essai).
+const PLAFOND_PAYS_SOURCE_UNIQUE = 11;
 
 const cible = process.argv[2] || path.join(__dirname, '../web/SentiqS_Web.html');
 const HTML = fs.readFileSync(cible, 'utf8');
