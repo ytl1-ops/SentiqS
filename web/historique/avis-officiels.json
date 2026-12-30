@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2026-12-30T00:08:04.719Z",
+ "lu": "2026-12-30T13:07:47.781Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -1150,6 +1150,14 @@
   }
  },
  "divergences": [
+  {
+   "code": "LY",
+   "niveau": "orange",
+   "source": "Canada",
+   "avis": "aat_total",
+   "libelle": "voyages déconseillés dans tout le pays",
+   "revuIlYaJ": 28
+  },
   {
    "code": "UG",
    "niveau": "orange",
