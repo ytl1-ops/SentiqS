@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T21:24:16.694Z",
+ "genere": "2026-12-30T21:35:23.302Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.2,
+   "score": 51,
    "evenements": 177,
    "confirmes": 58,
    "terroristes": 11,
@@ -3229,7 +3229,7 @@
    "tendance": [
     97,
     11,
-    1078,
+    1081,
     98
    ],
    "lieux": [
@@ -6021,7 +6021,7 @@
    "tendance": [
     3,
     0,
-    281,
+    283,
     26
    ],
    "lieux": [
@@ -6714,8 +6714,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     12,
-     17,
+     13,
+     18,
      3
     ],
     "Effondrements et naufrages": [
@@ -6804,8 +6804,14 @@
     ],
     [
      "Kindia",
-     3,
+     4,
      [
+      [
+       "30/12/2026",
+       "Kindia : une maison familiale ravagée par un incendie au quartier Caravansérail",
+       "Mediaguinee",
+       "https://mediaguinee.com/2026/12/kindia-une-maison-familiale-ravagee-par-un-incendie-au-quartier-caravanserail/"
+      ],
       [
        "30/12/2026",
        "Samatra : deux morts et huit blessés dans un accident de camion",
@@ -6998,6 +7004,17 @@
    "derniersAccidents": [
     {
      "date": "30/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Kindia : une maison familiale ravagée par un incendie au quartier Caravansérail",
+     "extrait": "Un incendie d’origine électrique a ravagé, ce mercredi 30 décembre 2026, le contenu d’une maison familiale située au quartier Caravansérail, dans la commune urbaine de Kindia.",
+     "lieu": "Kindia",
+     "recoupe": false,
+     "src": "Mediaguinee",
+     "url": "https://mediaguinee.com/2026/12/kindia-une-maison-familiale-ravagee-par-un-incendie-au-quartier-caravanserail/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Samatra : deux morts et huit blessés dans un accident de camion",
@@ -7094,24 +7111,13 @@
      "recoupe": false,
      "src": "Guineematin.com",
      "url": "https://guineematin.com/2026/12/21/incendie-a-nzerekore-le-journaliste-alexis-kolie-et-ses-voisins-perdent-tout-dans-les-flammes/?utm_source=rss&utm_medium=rss&utm_campaign=incendie-a-nzerekore-le-journaliste-alexis-kolie-et-ses-voisins-perdent-tout-dans-les-flammes"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Nzérékoré : le domicile d’un journaliste ravagé par un incendie",
-     "extrait": "NZÉRÉKORÉ- Un violent incendie s’est déclaré aux environs de 4 heures du matin, ce lundi 21 décembre 2026, au domicile du journaliste Alexis Kolié, situé au quartier Boma, dans la commune rurale de…",
-     "lieu": "Nzérékoré",
-     "recoupe": false,
-     "src": "Africaguinee",
-     "url": "https://www.africaguinee.com/nzerekore-le-domicile-dun-journaliste-ravage-par-un-incendie/"
     }
    ],
    "tendance": [
     11,
     7,
-    313,
-    183
+    314,
+    182
    ],
    "lieux": [
     [
@@ -11733,7 +11739,7 @@
    "tendance": [
     12,
     9,
-    228,
+    229,
     152
    ],
    "lieux": [
@@ -12350,8 +12356,8 @@
    "tendance": [
     267,
     31,
-    2687,
-    245
+    2688,
+    246
    ],
    "lieux": [
     [
@@ -15875,8 +15881,8 @@
    "tendance": [
     38,
     6,
-    286,
-    24
+    285,
+    25
    ],
    "lieux": [
     [
@@ -18076,6 +18082,11 @@
      6,
      6,
      0
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -18229,9 +18240,9 @@
     }
    ],
    "tendance": [
-    29,
+    30,
     1,
-    352,
+    353,
     18
    ],
    "lieux": [
@@ -18379,6 +18390,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Afrique du Sud : manifestation pro-Cuba devant le consulat des États-Unis",
+     "extrait": "Des dizaines de manifestants se sont rassemblés mercredi devant l’ambassade des États-Unis en Afrique du Sud pour condamner les opérations militaires américaines visant Cuba et dénoncer la politique…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Africanews — Chaine panafricaine",
+     "url": "http://fr.africanews.com/2026/12/30/afrique-du-sud-manifestation-pro-cuba-devant-le-consulat-des-etats-unis/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Un adolescent de Phoenix aurait attaqué un commerçant âgé en raison d'un refus de retour de produits usagés",
@@ -18475,17 +18497,6 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-mpumalanga-police-search-for-two-month-old-infant-abducted-on-christmas-day/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Un gang armé envahit la sous-station de Tshwane et plonge le Laudium dans l'obscurité",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "The Citizen",
-     "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/"
     }
    ]
   },
