@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T18:56:08.677Z",
+ "genere": "2026-12-30T19:12:05.185Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1136,7 +1136,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.9,
+   "score": 51.7,
    "evenements": 177,
    "confirmes": 57,
    "terroristes": 11,
@@ -2538,8 +2538,8 @@
      0
     ],
     "Autres violences": [
-     3,
-     3,
+     4,
+     4,
      0
     ]
    },
@@ -2682,9 +2682,9 @@
     }
    ],
    "tendance": [
-    13,
+    14,
     2,
-    154,
+    155,
     42
    ],
    "lieux": [
@@ -2761,6 +2761,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Putsch manqué au Bénin : Le procureur spécial près la Criet annonce 16 nouvelles interpellations et dit avoir localisé les autres fugitifs",
+     "extrait": "Le dimanche 7 décembre 2025, les fondations de la République du Bénin ont vacillé. En effet, le pays a failli basculer sous régime militaire.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Afrique/putsch-manque-au-benin-le-procureur-special-pres-la-criet-annonce-16-nouvelles-interpellations-et-dit-avoir-localise-les-autres-fugitifs_n_999007843.html"
+    },
     {
      "date": "30/12/2026",
      "type": "Autres violences",
@@ -2859,17 +2870,6 @@
      "recoupe": false,
      "src": "La Nouvelle Tribune",
      "url": "https://lanouvelletribune.info/2026/12/benin-routes-ecoles-emplois-le-pari-de-bio-tchane-contre-le-terrorisme/"
-    },
-    {
-     "date": "13/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Le procureur derrière le raid qui a tué Fred Hampton a manipulé la couverture médiatique",
-     "extrait": "Il y a cinquante-sept ans, Fred Hampton, leader des Black Panthers de l’Illinois, était assassiné.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Fraternité",
-     "url": "https://www.fraternitebj.info/le-procureur-derriere-le-raid-qui-a-tue-fred-hampton-a-manipule-la-couverture-mediatique/"
     }
    ]
   },
@@ -6255,8 +6255,8 @@
    "tendance": [
     33,
     10,
-    443,
-    186
+    442,
+    188
    ],
    "lieux": [
     [
@@ -14852,7 +14852,7 @@
    "tendance": [
     44,
     15,
-    1488,
+    1487,
     675
    ],
    "lieux": [
@@ -17588,7 +17588,7 @@
    "tendance": [
     1,
     0,
-    100,
+    101,
     7
    ],
    "lieux": [],
@@ -18187,8 +18187,8 @@
    "tendance": [
     29,
     1,
-    353,
-    17
+    352,
+    18
    ],
    "lieux": [
     [
