@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T15:09:52.852Z",
+ "genere": "2026-12-30T15:42:39.332Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -750,6 +750,12 @@
  "signalements": {
   "BJ": [
    {
+    "date": "30/12/2026",
+    "title": "Voici les militaires interpellés dans l'affaire ''coup d'Etat déjoué''",
+    "src": "24h Benin",
+    "url": "https://www.24haubenin.info/?Voici-les-militaires-interpelles-dans-l-affaire-coup-d-Etat-dejoue"
+   },
+   {
     "date": "04/12/2026",
     "title": "Une tentative d'enlèvement déjouée à Bopa",
     "src": "24h Benin",
@@ -909,8 +915,8 @@
    "terroristesConfirmes": 0
   },
   "BJ": {
-   "score": 0.5,
-   "evenements": 3,
+   "score": 0.8,
+   "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -923,7 +929,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.7,
+   "score": 25.6,
    "evenements": 77,
    "confirmes": 26,
    "terroristes": 3,
@@ -1133,7 +1139,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.5,
+   "score": 51.9,
    "evenements": 175,
    "confirmes": 57,
    "terroristes": 11,
@@ -1893,9 +1899,9 @@
      1
     ],
     "Terrorisme": [
-     6,
+     5,
      11,
-     5
+     6
     ],
     "Criminalité violente": [
      1,
@@ -2027,10 +2033,10 @@
     }
    ],
    "tendance": [
-    10,
-    6,
+    9,
+    7,
     331,
-    195
+    196
    ],
    "lieux": [
     [
@@ -2522,8 +2528,8 @@
      0
     ],
     "Autres violences": [
-     1,
-     1,
+     2,
+     2,
      0
     ]
    },
@@ -2666,10 +2672,10 @@
     }
    ],
    "tendance": [
-    11,
+    12,
     2,
     150,
-    40
+    41
    ],
    "lieux": [
     [
@@ -2745,6 +2751,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Voici les militaires interpellés dans l'affaire ''coup d'Etat déjoué''",
+     "extrait": "Douze militaires et quatre civils, soupçonnés d'être parmi les principaux auteurs et complices de la tentative de coup d'État du 7 décembre 2025 au Bénin, ont été interpellés.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "24h Benin",
+     "url": "https://www.24haubenin.info/?Voici-les-militaires-interpelles-dans-l-affaire-coup-d-Etat-dejoue"
+    },
     {
      "date": "30/12/2026",
      "type": "Autres violences",
@@ -2843,17 +2860,6 @@
      "recoupe": false,
      "src": "Bénin Web TV",
      "url": "https://beninwebtv.com/benin-amnesty-libertes-publiques-reforme-code-numerique-decembre-2026/"
-    },
-    {
-     "date": "05/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "high",
-     "titre": "La Police déjoue le braquage d'un réseau criminel",
-     "extrait": "Les forces de sécurité ont mené, jeudi 3 décembre 2026 à Porto-Novo, une opération qui a déjoué le braquage présumée d'un réseau criminel transnational en provenance du Nigéria.",
-     "lieu": "Porto-Novo",
-     "recoupe": false,
-     "src": "24h Benin",
-     "url": "https://www.24haubenin.info/?La-Police-dejoue-le-braquage-d-un-reseau-criminel"
     }
    ]
   },
@@ -3204,8 +3210,8 @@
    "tendance": [
     97,
     10,
-    1081,
-    83
+    1079,
+    85
    ],
    "lieux": [
     [
@@ -5357,8 +5363,8 @@
    "tendance": [
     13,
     2,
-    324,
-    51
+    323,
+    52
    ],
    "lieux": [
     [
@@ -5951,8 +5957,8 @@
    "tendance": [
     3,
     0,
-    275,
-    21
+    274,
+    22
    ],
    "lieux": [
     [
@@ -8518,8 +8524,8 @@
    "tendance": [
     13,
     1,
-    376,
-    40
+    374,
+    42
    ],
    "lieux": [
     [
@@ -8854,7 +8860,7 @@
    "tendance": [
     12,
     0,
-    201,
+    202,
     27
    ],
    "lieux": [
@@ -11603,7 +11609,7 @@
    "tendance": [
     12,
     9,
-    229,
+    230,
     149
    ],
    "lieux": [
@@ -12220,8 +12226,8 @@
    "tendance": [
     263,
     29,
-    2676,
-    215
+    2674,
+    217
    ],
    "lieux": [
     [
@@ -13882,8 +13888,8 @@
    "tendance": [
     39,
     3,
-    255,
-    27
+    254,
+    28
    ],
    "lieux": [
     [
@@ -14640,6 +14646,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "30/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Fimela : un violent incendie ravage plusieurs hectares de la forêt classée de Samba Dia",
+     "extrait": "Un feu de brousse d’une rare violence a ravagé, ce dimanche 27 décembre 2026, une partie du gran... www.pressafrik.com",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Pressafrik",
+     "url": "https://www.pressafrik.com/Fimela-un-violent-incendie-ravage-plusieurs-hectares-de-la-foret-classee-de-Samba-Dia_a316774.html"
+    },
+    {
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
@@ -14682,17 +14699,6 @@
      "recoupe": false,
      "src": "Senego",
      "url": "https://senego.com/vdn-3-a-camberene-deux-morts-apres-une-collision-avec-un-scooter-un-vehicule-aurait-fui_2039477.html"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Fimela : un violent incendie ravage plusieurs hectares de la forêt classée de Samba Dia",
-     "extrait": "Un feu de brousse d’une rare violence a ravagé, ce dimanche 27 décembre 2026, une partie du gran... www.pressafrik.com",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Pressafrik",
-     "url": "https://www.pressafrik.com/Fimela-un-violent-incendie-ravage-plusieurs-hectares-de-la-foret-classee-de-Samba-Dia_a316774.html"
     },
     {
      "date": "26/12/2026",
@@ -14753,7 +14759,7 @@
    "tendance": [
     44,
     15,
-    1481,
+    1485,
     670
    ],
    "lieux": [
@@ -16853,8 +16859,8 @@
    "tendance": [
     3,
     2,
-    206,
-    179
+    205,
+    180
    ],
    "lieux": [
     [
