@@ -109,7 +109,7 @@ function lireTokenDepuisSource() {
 // scripts/lib/interception-proxy-directe.js pour le détail et le
 // raisonnement complet). Transparente pour le code client, filet de
 // sécurité automatique (route.continue()) si le fetch direct échoue.
-const { interceptionProxyDirecte, stats: statsInterception } = creerIntercepteur();
+const { interceptionProxyDirecte, precharger, stats: statsInterception } = creerIntercepteur();
 
 // Instant de depart du cycle : sert a n'attribuer a CE run que les
 // succes et echecs de source releves apres lui.
@@ -237,6 +237,12 @@ function ecrireResumeActions(md) {
     // doCollect() n'a pas fini dans les temps (rate-limit proxy, voir plus
     // haut), on veut quand même publier l'instantané PARTIEL déjà présent
     // dans ALL plutôt que de tout perdre sur un timeout.
+    // Flux lus avant la collecte (voir precharger). Les recherches Google News
+    // et les passerelles RSSHub ne sont pas préchargées.
+    const adresses = await page.evaluate(() => SRCS.map((s) => s.rss).filter(Boolean));
+    const bilanLecture = await precharger(adresses.filter((u) => !/news\.google\.|rsshub/i.test(u)));
+    console.log('Lecture préalable : ' + bilanLecture.lus + '/' + bilanLecture.demandes + ' flux lus.');
+
     const collecte = page.evaluate(async () => {
       await detectProxy();
       await doCollect();

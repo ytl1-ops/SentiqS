@@ -83,3 +83,22 @@ test('aucun préfixe ne figure à la fois dans les deux listes', () => {
     PREFIXES_NEUTRALISES.some((n) => p.prefix.startsWith(n)));
   assert.deepStrictEqual(collision, [], 'un proxy ne peut pas être à la fois intercepté et refusé');
 });
+
+test('un flux lu d’avance est servi sans nouvel appel, un seul appel à la fois par site', async () => {
+  let enCours = 0; let pic = 0; let appels = 0;
+  const { interceptionProxyDirecte, precharger } = creerIntercepteur({ fetchFn: async (u) => {
+    appels++; enCours++; pic = Math.max(pic, enCours);
+    await new Promise((r) => setTimeout(r, 5)); enCours--;
+    return { ok: true, texte: '<rss>' + u + '</rss>' };
+  } });
+  const bilan = await precharger(['https://a.example/1', 'https://a.example/2', 'https://a.example/1']);
+  assert.deepEqual(bilan, { demandes: 2, lus: 2 });
+  assert.equal(pic, 1);
+  let servi;
+  await interceptionProxyDirecte({
+    request: () => ({ url: () => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent('https://a.example/2') }),
+    fulfill: async (x) => { servi = x; }, continue: async () => { throw new Error('repli inattendu'); },
+  });
+  assert.equal(servi.body, '<rss>https://a.example/2</rss>');
+  assert.equal(appels, 2);
+});
