@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T11:57:48.469Z",
+ "genere": "2026-12-30T12:12:14.453Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1026,7 +1026,7 @@
    "terroristesConfirmes": 0
   },
   "KE": {
-   "score": 2.2,
+   "score": 2.1,
    "evenements": 10,
    "confirmes": 1,
    "terroristes": 0,
@@ -1125,7 +1125,7 @@
   },
   "NG": {
    "score": 53.3,
-   "evenements": 173,
+   "evenements": 174,
    "confirmes": 57,
    "terroristes": 10,
    "terroristesConfirmes": 6
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.6,
+   "score": 14.7,
    "evenements": 30,
    "confirmes": 8,
    "terroristes": 0,
@@ -1159,8 +1159,8 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 4.2,
-   "evenements": 14,
+   "score": 4.5,
+   "evenements": 15,
    "confirmes": 4,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1523,7 +1523,7 @@
    "tendance": [
     4,
     0,
-    215,
+    216,
     110
    ],
    "lieux": [
@@ -2883,9 +2883,9 @@
      4
     ],
     "Autres violences": [
-     22,
+     21,
      26,
-     4
+     5
     ],
     "Criminalité violente": [
      4,
@@ -3188,10 +3188,10 @@
     }
    ],
    "tendance": [
-    99,
-    8,
-    1081,
-    73
+    98,
+    9,
+    1079,
+    75
    ],
    "lieux": [
     [
@@ -5313,7 +5313,7 @@
    "tendance": [
     13,
     2,
-    324,
+    325,
     49
    ],
    "lieux": [
@@ -5586,7 +5586,7 @@
    "tendance": [
     5,
     0,
-    113,
+    114,
     7
    ],
    "lieux": [
@@ -6104,7 +6104,7 @@
    "tendance": [
     33,
     10,
-    447,
+    448,
     178
    ],
    "lieux": [
@@ -10380,7 +10380,7 @@
     16,
     3,
     378,
-    46
+    47
    ],
    "lieux": [
     [
@@ -10894,7 +10894,7 @@
    "tendance": [
     35,
     2,
-    233,
+    234,
     14
    ],
    "lieux": [
@@ -11507,7 +11507,7 @@
    "tendance": [
     12,
     9,
-    225,
+    227,
     149
    ],
    "lieux": [
@@ -11810,8 +11810,8 @@
      2
     ],
     "Attaques et combats": [
-     100,
-     111,
+     101,
+     112,
      11
     ],
     "Terrorisme": [
@@ -12122,10 +12122,10 @@
     }
    ],
    "tendance": [
-    261,
+    262,
     27,
     2658,
-    204
+    205
    ],
    "lieux": [
     [
@@ -12167,7 +12167,7 @@
     ],
     [
      "Zamfara",
-     18,
+     19,
      5,
      [
       [
@@ -12183,6 +12183,12 @@
        "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
       ],
       [
+       "30/12/2026",
+       "Tinubu ordonne la répression des attaques rurales par les services de renseignement",
+       "Realnews Magazine",
+       "https://realnewsmagazine.net/tinubu-orders-intelligence-led-crackdown-on-rural-attacks/"
+      ],
+      [
        "29/12/2026",
        "Nigeria : au moins 18 villageois tués lors d’un baptême à Tungar Sakke, dans le Zamfara",
        "Points Chauds Online",
@@ -12193,12 +12199,6 @@
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "29/12/2026",
-       "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
       ]
      ]
     ],
@@ -12573,6 +12573,43 @@
      ]
     ],
     [
+     "Adamawa",
+     7,
+     2,
+     [
+      [
+       "30/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "30/12/2026",
+       "Tinubu ordonne la répression des attaques rurales par les services de renseignement",
+       "Realnews Magazine",
+       "https://realnewsmagazine.net/tinubu-orders-intelligence-led-crackdown-on-rural-attacks/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "21/12/2026",
+       "Des insurgés présumés attaquent Dzurok, Adamawa; tuent 2, brûlent l'église, maisons",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/21/suspected-insurgents-attack-dzurok-adamawa-kill-2-burn-church-houses/"
+      ],
+      [
+       "17/12/2026",
+       "Des frappes aériennes militaires neutralisent des terroristes et détruisent des moyens logistiques dans les États de Borno et d'Adamawa",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/16/military-airstrikes-neutralise-terrorists-destroy-logistics-assets-in-borno-adamawa/"
+      ]
+     ]
+    ],
+    [
      "Ondo",
      7,
      0,
@@ -12643,43 +12680,6 @@
        "Manifestation en Abia sur la mort de la femme après avoir mangé suya prétendument acheté par le mari",
        "Vanguard",
        "https://www.vanguardngr.com/2026/11/protest-in-abia-over-death-of-woman-after-eating-suya-allegedly-bought-by-husband/"
-      ]
-     ]
-    ],
-    [
-     "Adamawa",
-     6,
-     2,
-     [
-      [
-       "30/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "21/12/2026",
-       "Des insurgés présumés attaquent Dzurok, Adamawa; tuent 2, brûlent l'église, maisons",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/21/suspected-insurgents-attack-dzurok-adamawa-kill-2-burn-church-houses/"
-      ],
-      [
-       "17/12/2026",
-       "Des frappes aériennes militaires neutralisent des terroristes et détruisent des moyens logistiques dans les États de Borno et d'Adamawa",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/16/military-airstrikes-neutralise-terrorists-destroy-logistics-assets-in-borno-adamawa/"
-      ],
-      [
-       "16/12/2026",
-       "16 personnes tuées lors d'une attaque armée dans une communauté du Plateau",
-       "Channels TV",
-       "https://www.channelstv.com/2026/11/26/16-killed-as-gunmen-attack-plateau-community/"
       ]
      ]
     ],
@@ -13525,23 +13525,23 @@
      "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Tinubu ordonne la répression des attaques rurales par les services de renseignement",
+     "extrait": "",
+     "lieu": "Adamawa, Zamfara",
+     "recoupe": false,
+     "src": "Realnews Magazine",
+     "url": "https://realnewsmagazine.net/tinubu-orders-intelligence-led-crackdown-on-rural-attacks/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "2027 : les membres de Tinubu Must Go attaqués à Kano, trois poignardés",
      "extrait": "",
      "lieu": "Kano",
      "recoupe": false,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/2027-tinubu-must-go-members-attacked-in-kano-three-stabbed/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Enlèvements",
-     "niveau": "mod",
-     "titre": "Revue 2026: Année de sang versé au Nigeria, enlèvements de masse",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/2026-review-nigerias-year-of-bloodshed-mass-abductions/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -13756,7 +13756,7 @@
     40,
     2,
     256,
-    23
+    24
    ],
    "lieux": [
     [
@@ -14170,8 +14170,8 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     14,
-     27,
+     15,
+     28,
      7
     ],
     "Autres violences": [
@@ -14624,9 +14624,9 @@
     }
    ],
    "tendance": [
-    43,
+    44,
     15,
-    1481,
+    1483,
     663
    ],
    "lieux": [
@@ -14851,6 +14851,17 @@
     {
      "date": "30/12/2026",
      "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "« Il doit se taire » : Ousmane Sonko subit une attaque frontale à cause du FMI",
+     "extrait": "Le leader du parti Rewmi, Idrissa Seck, s’est attaqué avec véhémence au président de l’Assemblée nationale, Ousmane Sonko, sur son attitude face au nouveau programme entre le Sénégal et le FMI.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "SeneNews",
+     "url": "https://www.senenews.com/actualites/il-doit-se-taire-ousmane-sonko-subit-une-attaque-frontale-a-cause-du-fmi_610917.html"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Moussa Ndoye et Thiatou Yoff : le combat annulé sur fond de désaccords contractuels",
      "extrait": "Le staff de Moussa Ndoye a annoncé l’annulation du combat contre Thiatou Yoff, évoquant des désaccords sur le contrat avec PA Événements.",
@@ -14946,17 +14957,6 @@
      "recoupe": false,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/Contribution/ils-ont-reussi-les-jeux-on-les-attaque-pour-des-salaires-quils-ne-paient-lingratitude-a-t-elle-un-visage-mbaye-jacques-diop_n_999007164.html"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "🔴Direct : « Kaddu Lamb » décortique le combat Petit Lo -Thiatou Daouda Fall et revient sur la victoire de Zarko",
-     "extrait": "L’émission « Kaddu Lamb » de ce lundi 21 décembre 2026 analysera le combat entre Petit Lo e... www.pressafrik.com",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Pressafrik",
-     "url": "https://www.pressafrik.com/🔴Direct-Kaddu-Lamb-decortique-le-combat-Petit-Lo-Thiatou-Daouda-Fall-et-revient-sur-la-victoire-de-Zarko_a316469.html"
     }
    ]
   },
@@ -15605,7 +15605,7 @@
    "tendance": [
     37,
     5,
-    284,
+    285,
     20
    ],
    "lieux": [
@@ -17346,7 +17346,7 @@
    "tendance": [
     1,
     0,
-    100,
+    102,
     5
    ],
    "lieux": [],
