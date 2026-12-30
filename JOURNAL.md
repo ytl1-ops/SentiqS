@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- Rien.
+- 30/12 : branche `claude/sources-muettes`, demande « Réparer ». La collecte expirait sur une bonne partie des flux (lots de 30 à 60 demandes, abandon à 7 s) ; ils sont maintenant lus avant, un par site, douze sites de front. Mesuré à blanc sur GitHub : 86-87 % de sources lues (68 % au même moment sans la correction, 44 % sur la dernière collecte en ligne), 0 niveau d'alerte changé sur 54. The Voice et Sunday Standard refusent la lecture (403), Mmegi ne publie pas de flux : laissés de côté.
 
 ## En ligne (main)
 

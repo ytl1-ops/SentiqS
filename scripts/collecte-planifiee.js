@@ -240,7 +240,7 @@ function ecrireResumeActions(md) {
     // Flux lus avant la collecte (voir precharger). Les recherches Google News
     // et les passerelles RSSHub ne sont pas préchargées.
     const adresses = await page.evaluate(() => SRCS.map((s) => s.rss).filter(Boolean));
-    const bilanLecture = await precharger(process.env.DIAG_SANS_LECTURE ? [] : adresses.filter((u) => !/news\.google\.|rsshub/i.test(u)));
+    const bilanLecture = await precharger(adresses.filter((u) => !/news\.google\.|rsshub/i.test(u)));
     console.log('Lecture préalable : ' + bilanLecture.lus + '/' + bilanLecture.demandes + ' flux lus.');
 
     const collecte = page.evaluate(async () => {
@@ -520,15 +520,6 @@ function ecrireResumeActions(md) {
         proxyHealthPays: (typeof PROXY_HEALTH_PAYS === 'object' && PROXY_HEALTH_PAYS) || {},
       }));
       santeCollecte.ecrireSante(RACINE_CACHE_SANTE, santeActuelle);
-      if (process.env.DIAG_SOURCES) {
-        const niv = await page.evaluate(() => CYS.filter((c) => c.code !== 'INT').map((c) => c.code + ':' + calcAlertScore(c.code).key));
-        console.log('DIAG niveaux | ' + niv.join(' '));
-      }
-      if (process.env.DIAG_SOURCES) {
-        const etat = await page.evaluate(() => SRCS.map((x) => ({ id: x.id, rss: x.rss,
-          h: SRC_HEALTH[x.id] || null, st: typeof SRC_ST[x.id] === 'object' ? SRC_ST[x.id].cnt : SRC_ST[x.id] || null })));
-        etat.forEach((e) => console.log('DIAG source | ' + e.id + ' | ' + (e.h ? (e.h.fails ? 'ECHEC ' + e.h.lastReason : 'ok ' + e.st) : 'jamais lue ' + e.st) + ' | ' + e.rss));
-      }
       console.log('  Mémoire inter-runs sauvegardée : '
         + santeCollecte.compterCles(santeActuelle.srcHealth) + ' source(s), '
         + santeCollecte.compterCles(santeActuelle.proxyHealthPays) + ' combinaison(s) pays:proxy.');
