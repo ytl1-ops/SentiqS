@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T21:49:37.070Z",
+ "genere": "2026-12-30T22:09:33.173Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1146,7 +1146,7 @@
   },
   "NG": {
    "score": 50.8,
-   "evenements": 177,
+   "evenements": 178,
    "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -5630,7 +5630,7 @@
    "tendance": [
     3,
     0,
-    55,
+    56,
     12
    ],
    "lieux": [],
@@ -6033,7 +6033,7 @@
    "tendance": [
     3,
     0,
-    284,
+    285,
     26
    ],
    "lieux": [
@@ -6276,7 +6276,7 @@
    "tendance": [
     33,
     10,
-    441,
+    442,
     191
    ],
    "lieux": [
@@ -9115,8 +9115,8 @@
   "ML": {
    "stats": {
     "Terrorisme": [
-     22,
-     54,
+     23,
+     55,
      27
     ],
     "Attaques et combats": [
@@ -9403,9 +9403,9 @@
     }
    ],
    "tendance": [
-    46,
+    47,
     41,
-    454,
+    455,
     308
    ],
    "lieux": [
@@ -9447,6 +9447,43 @@
      ]
     ],
     [
+     "Kidal",
+     7,
+     3,
+     [
+      [
+       "30/12/2026",
+       "Opération Dougoukoloko : les FAMa frappent à Nampala et Kidal et maintiennent la pression sur les groupes terroristes",
+       "Bamada",
+       "https://bamada.net/operation-dougoukoloko-fama-frappes-nampala-kidal"
+      ],
+      [
+       "29/12/2026",
+       "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
+      ],
+      [
+       "24/11/2026",
+       "Militaires libérés au Mali : raid spectaculaire des Fama et d’Africa Corps ou opération menée sans combat ?",
+       "Jeune Afrique",
+       "https://www.jeuneafrique.com/1864187/politique/militaires-liberes-au-mali-raid-spectaculaire-des-fama-et-dafrica-corps-ou-operation-menee-sans-combat/"
+      ],
+      [
+       "23/11/2026",
+       "Opération Dougoukoloko : l’armée annonce des frappes près de Kidal et de Niono",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/312920-operation-dougoukoloko-larmee-annonce-des-frappes-pres-de.html"
+      ],
+      [
+       "22/11/2026",
+       "L’armée malienne annonce avoir neutralisé des hommes armés et détruit du matériel dans près de Kidal",
+       "fr.saharamedias.net",
+       "https://fr.saharamedias.net/larmee-malienne-annonce-avoir-neutralise-des-hommes-armes-et-detruit-du-materiel-dans-pres-de-kidal/"
+      ]
+     ]
+    ],
+    [
      "Bamako",
      6,
      2,
@@ -9480,43 +9517,6 @@
        "Sécurité à Bamako : la police interpelle deux suspects pour un cambriolage avec un butin estimé à 20 millions de FCFA à Baco-Djicoroni Golf",
        "Maliactu",
        "https://maliactu.net/securite-a-bamako-la-police-interpelle-deux-suspects-pour-un-cambriolage-avec-un-butin-estime-a-20-millions-de-fcfa-a-baco-djicoroni-golf/"
-      ]
-     ]
-    ],
-    [
-     "Kidal",
-     6,
-     2,
-     [
-      [
-       "29/12/2026",
-       "Mali : l'armée annonce des frappes près de Sikasso, Nioro du Sahel et Kidal",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/313447-mali-larmee-annonce-des-frappes-pres-de-sikasso-nioro-du.html"
-      ],
-      [
-       "24/11/2026",
-       "Militaires libérés au Mali : raid spectaculaire des Fama et d’Africa Corps ou opération menée sans combat ?",
-       "Jeune Afrique",
-       "https://www.jeuneafrique.com/1864187/politique/militaires-liberes-au-mali-raid-spectaculaire-des-fama-et-dafrica-corps-ou-operation-menee-sans-combat/"
-      ],
-      [
-       "23/11/2026",
-       "Opération Dougoukoloko : l’armée annonce des frappes près de Kidal et de Niono",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/312920-operation-dougoukoloko-larmee-annonce-des-frappes-pres-de.html"
-      ],
-      [
-       "22/11/2026",
-       "L’armée malienne annonce avoir neutralisé des hommes armés et détruit du matériel dans près de Kidal",
-       "fr.saharamedias.net",
-       "https://fr.saharamedias.net/larmee-malienne-annonce-avoir-neutralise-des-hommes-armes-et-detruit-du-materiel-dans-pres-de-kidal/"
-      ],
-      [
-       "12/11/2026",
-       "Opération Dougoukoloko : les FAMa frappent des positions terroristes à Niono, Tessalit et Gourma-Rharous",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/312657-operation-dougoukoloko-les-fama-frappent-des-positions-ter-3.html"
       ]
      ]
     ],
@@ -10035,6 +10035,17 @@
     {
      "date": "30/12/2026",
      "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Opération Dougoukoloko : les FAMa frappent à Nampala et Kidal et maintiennent la pression sur les groupes terroristes",
+     "extrait": "En deux jours, les 29 et 30 décembre 2026, l’armée malienne annonce avoir visé un refuge, une colonne transportant des responsables et un véhicule dissimulé.",
+     "lieu": "Kidal",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/operation-dougoukoloko-fama-frappes-nampala-kidal"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Mali : un campement découvert dans la région de Nara, un terroriste présumé tué, selon Africa Corps",
      "extrait": "Le groupe de reconnaissance d'Africa Corps a repéré un campement lors d'opérations de recherche dans la région de Nara.",
@@ -10130,17 +10141,6 @@
      "recoupe": false,
      "src": "Algérie Patriotique",
      "url": "https://algeriepatriotique.com/2026/12/22/vu-de-chine-comment-le-sauvetage-des-six-otages-au-mali-confirme-la-puissance-de-lanp/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Attaque contre des forains à Gao",
-     "extrait": "Des hommes armés non identifiés ont attaqué, ce lundi 21 décembre 2026, plusieurs véhicules transportant des forains dans le cercle d’Ansongo.",
-     "lieu": "Gao",
-     "recoupe": true,
-     "src": "Studio Tamani",
-     "url": "https://www.studiotamani.org/211825-attaque-contre-des-forains-a-gao"
     }
    ]
   },
@@ -12054,8 +12054,8 @@
      2
     ],
     "Attaques et combats": [
-     103,
-     115,
+     104,
+     116,
      12
     ],
     "Terrorisme": [
@@ -12366,9 +12366,9 @@
     }
    ],
    "tendance": [
-    267,
+    268,
     31,
-    2687,
+    2689,
     247
    ],
    "lieux": [
@@ -13113,6 +13113,43 @@
      ]
     ],
     [
+     "Ogun",
+     5,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Des cultistes présumés attaquent des officiers de So-Safe et vandalisent leur bureau pendant le carnaval d'Ogun",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/30/suspected-cultists-attack-so-safe-officers-vandalise-office-during-ogun-carnival/"
+      ],
+      [
+       "19/12/2026",
+       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
+       "Daily Trust",
+       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
+      ],
+      [
+       "08/12/2026",
+       "Les veuves de héros tombés au combat, les personnes vulnérables et d'autres femmes de l'État d'Ogun reçoivent des aides du Conseil de campagne de l'APC",
+       "Realnews Magazine",
+       "https://realnewsmagazine.net/widows-of-fallen-heroes-vulnerables-other-women-in-ogun-receive-palliatives-from-apc-campaign-council/"
+      ],
+      [
+       "03/12/2026",
+       "Des voyous attaquent un véhicule des douanes et emportent le cannabis saisi dans l'État du Delta",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/11/hoodlums-attack-customs-vehicle-cart-away-seized-cannabis-in-delta/"
+      ],
+      [
+       "02/12/2026",
+       "La police d'Ogun arrête six personnes en raison de la manifestation de la FUNAAB",
+       "thefact.ng",
+       "https://thefact.ng/ogun-police-arrest-six-over-funaab-protest/?utm_source=rss&utm_medium=rss&utm_campaign=ogun-police-arrest-six-over-funaab-protest"
+      ]
+     ]
+    ],
+    [
      "Bauchi",
      4,
      1,
@@ -13233,37 +13270,6 @@
        "Évasion : un détenu de Kwara en fuite est recapturé à Ekiti",
        "Channels TV",
        "https://www.channelstv.com/2026/12/03/jailbreak-fleeing-kwara-inmate-recaptured-in-ekiti/"
-      ]
-     ]
-    ],
-    [
-     "Ogun",
-     4,
-     0,
-     [
-      [
-       "19/12/2026",
-       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
-       "Daily Trust",
-       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
-      ],
-      [
-       "08/12/2026",
-       "Les veuves de héros tombés au combat, les personnes vulnérables et d'autres femmes de l'État d'Ogun reçoivent des aides du Conseil de campagne de l'APC",
-       "Realnews Magazine",
-       "https://realnewsmagazine.net/widows-of-fallen-heroes-vulnerables-other-women-in-ogun-receive-palliatives-from-apc-campaign-council/"
-      ],
-      [
-       "03/12/2026",
-       "Des voyous attaquent un véhicule des douanes et emportent le cannabis saisi dans l'État du Delta",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/11/hoodlums-attack-customs-vehicle-cart-away-seized-cannabis-in-delta/"
-      ],
-      [
-       "02/12/2026",
-       "La police d'Ogun arrête six personnes en raison de la manifestation de la FUNAAB",
-       "thefact.ng",
-       "https://thefact.ng/ogun-police-arrest-six-over-funaab-protest/?utm_source=rss&utm_medium=rss&utm_campaign=ogun-police-arrest-six-over-funaab-protest"
       ]
      ]
     ],
@@ -13723,6 +13729,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Des cultistes présumés attaquent des officiers de So-Safe et vandalisent leur bureau pendant le carnaval d'Ogun",
+     "extrait": "",
+     "lieu": "Ogun",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/30/suspected-cultists-attack-so-safe-officers-vandalise-office-during-ogun-carnival/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -13819,17 +13836,6 @@
      "recoupe": false,
      "src": "Daily Trust",
      "url": "https://dailytrust.com/how-military-rescued-many-abductees-before-christmas-kill-scores-of-terrorists/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Des bandits enlèvent 14 passagers sur la route Funtua-Gusau, la police sauve tout après la bataille des armes",
-     "extrait": "",
-     "lieu": "Funtua, Gusau",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/bandits-abduct-14-passengers-on-funtua-gusau-road-police-rescue-all-after-gun-battle/"
     }
    ]
   },
