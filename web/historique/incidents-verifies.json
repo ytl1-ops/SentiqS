@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T10:29:40.660Z",
+ "genere": "2026-12-30T10:42:22.907Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -967,8 +967,8 @@
    "terroristesConfirmes": 0
   },
   "GA": {
-   "score": 0.2,
-   "evenements": 1,
+   "score": 0.6,
+   "evenements": 2,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1086,8 +1086,8 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.5,
-   "evenements": 17,
+   "score": 6.8,
+   "evenements": 18,
    "confirmes": 2,
    "terroristes": 7,
    "terroristesConfirmes": 1
@@ -1142,7 +1142,7 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 4.3,
+   "score": 4.2,
    "evenements": 14,
    "confirmes": 4,
    "terroristes": 0,
@@ -1198,7 +1198,7 @@
    "terroristesConfirmes": 0
   },
   "TZ": {
-   "score": 0.4,
+   "score": 0.3,
    "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
@@ -1501,7 +1501,7 @@
    "tendance": [
     3,
     0,
-    212,
+    214,
     111
    ],
    "lieux": [
@@ -2251,7 +2251,7 @@
    "tendance": [
     11,
     0,
-    83,
+    84,
     10
    ],
    "lieux": [
@@ -5547,7 +5547,7 @@
    "tendance": [
     5,
     0,
-    111,
+    112,
     7
    ],
    "lieux": [
@@ -5847,7 +5847,7 @@
    "tendance": [
     2,
     0,
-    271,
+    272,
     20
    ],
    "lieux": [],
@@ -6911,7 +6911,7 @@
    "tendance": [
     11,
     7,
-    310,
+    311,
     181
    ],
    "lieux": [
@@ -7507,7 +7507,7 @@
    "tendance": [
     26,
     3,
-    190,
+    191,
     24
    ],
    "lieux": [
@@ -10748,8 +10748,8 @@
      0
     ],
     "Enlèvements": [
-     2,
-     2,
+     3,
+     3,
      0
     ]
    },
@@ -10853,7 +10853,7 @@
     }
    ],
    "tendance": [
-    34,
+    35,
     2,
     231,
     14
@@ -10935,9 +10935,15 @@
     ],
     [
      "Niassa",
-     6,
+     7,
      3,
      [
+      [
+       "30/12/2026",
+       "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
+       "Punch Nigeria",
+       "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
       [
        "30/12/2026",
        "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
@@ -10961,12 +10967,6 @@
        "Les terroristes attaquent de nouveau le district de Nipepe à Niassa",
        "Jornal Notícias",
        "https://www.jornalnoticias.co.mz/destaque/terroristas-voltam-a-atacar-distrito-de-nipepe-no-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
-      ],
-      [
-       "21/12/2026",
-       "Des insurgés enlèvent des dizaines de fidèles de l'église Niassa",
-       "Zitamar News",
-       "https://www.zitamar.com/insurgents-abduct-dozens-of-worshippers-from-niassa-church/"
       ]
      ]
     ],
@@ -11055,6 +11055,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
+     "extrait": "",
+     "lieu": "Niassa",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
+    },
     {
      "date": "30/12/2026",
      "type": "Attaques et combats",
@@ -11153,17 +11164,6 @@
      "recoupe": true,
      "src": "Jornal Notícias",
      "url": "https://www.jornalnoticias.co.mz/destaque/terroristas-voltam-a-atacar-distrito-de-nipepe-no-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Mondlane dit qu'il va appeler plus de protestations en cas de fraude au Mozambique , les élections de 2029",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Club of Mozambique",
-     "url": "https://clubofmozambique.com/news/mondlane-says-he-will-call-more-protests-in-the-event-of-fraud-in-mozambiques-2029-elections/"
     }
    ]
   },
@@ -11254,8 +11254,8 @@
    "tendance": [
     5,
     0,
-    110,
-    6
+    109,
+    7
    ],
    "lieux": [
     [
@@ -11468,8 +11468,8 @@
    "tendance": [
     12,
     9,
-    222,
-    148
+    221,
+    149
    ],
    "lieux": [
     [
@@ -11798,9 +11798,9 @@
      1
     ],
     "Accidents de la route": [
+     5,
      6,
-     6,
-     0
+     1
     ],
     "Effondrements et naufrages": [
      2,
@@ -12086,7 +12086,7 @@
     259,
     26,
     2651,
-    200
+    202
    ],
    "lieux": [
     [
@@ -17015,7 +17015,7 @@
    "tendance": [
     9,
     1,
-    431,
+    432,
     9
    ],
    "lieux": [
@@ -17552,7 +17552,7 @@
    "tendance": [
     8,
     3,
-    185,
+    186,
     47
    ],
    "lieux": [
@@ -17906,7 +17906,7 @@
    "tendance": [
     29,
     1,
-    342,
+    343,
     15
    ],
    "lieux": [
@@ -18612,7 +18612,7 @@
    "tendance": [
     9,
     0,
-    94,
+    95,
     9
    ],
    "lieux": [
