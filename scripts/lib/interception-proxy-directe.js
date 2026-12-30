@@ -64,6 +64,38 @@ function creerIntercepteur(options) {
   const neutralises = (options && options.neutralises) || PREFIXES_NEUTRALISES;
   const stats = { intercepte: 0, direct_ok: 0, repli_proxy: 0, neutralise: 0 };
 
+  // Lecture préalable (30/12/2026) : la page demande ses sources par lots de
+  // 30 à 60 et abandonne au bout de 7 s ; en servant ces demandes au fil de
+  // l'eau, la lecture directe expirait pour la moitié des flux pourtant
+  // lisibles. Les flux sont donc lus avant la collecte, à cadence calme : un
+  // seul appel à la fois par site, douze sites de front.
+  const dejaLus = new Map();
+  async function precharger(urls, o) {
+    const opt = Object.assign({ parallele: 12, echeance: Date.now() + 4 * 60000 }, o || {});
+    const parSite = new Map();
+    for (const u of new Set(urls)) {
+      let site;
+      try { site = new URL(u).hostname; } catch (_) { continue; }
+      if (!parSite.has(site)) parSite.set(site, []);
+      parSite.get(site).push(u);
+    }
+    const files = [...parSite.values()].sort((a, b) => b.length - a.length);
+    const bilan = { demandes: 0, lus: 0 };
+    await Promise.all(Array.from({ length: opt.parallele }, async () => {
+      let file;
+      while ((file = files.shift())) {
+        for (const u of file) {
+          if (Date.now() > opt.echeance) return;
+          const r = await fetchFn(u);
+          dejaLus.set(u, r);
+          bilan.demandes++;
+          if (r.ok) bilan.lus++;
+        }
+      }
+    }));
+    return bilan;
+  }
+
   async function interceptionProxyDirecte(route) {
     const url = route.request().url();
     // Services refuses (voir PREFIXES_NEUTRALISES) : on repond 503 plutot que
@@ -86,7 +118,7 @@ function creerIntercepteur(options) {
       try { cible = decodeURIComponent(cible); } catch (_) { stats.repli_proxy++; return route.continue(); }
     }
     if (!/^https?:\/\//.test(cible)) { stats.repli_proxy++; return route.continue(); }
-    const resultat = await fetchFn(cible);
+    const resultat = dejaLus.get(cible) || await fetchFn(cible);
     if (!resultat.ok) {
       // Diagnostic à la demande : dit pourquoi la lecture directe échoue.
       if (process.env.DIAG_SOURCES) console.log('DIAG repli | ' + resultat.raison + ' | ' + cible);
@@ -105,7 +137,7 @@ function creerIntercepteur(options) {
     return route.fulfill({ status: 200, headers: { ...entetesCORS, 'content-type': 'application/xml; charset=utf-8' }, body: resultat.texte });
   }
 
-  return { interceptionProxyDirecte, stats };
+  return { interceptionProxyDirecte, precharger, stats };
 }
 
 module.exports = { creerIntercepteur, PROXY_PREFIXES, PREFIXES_NEUTRALISES };
