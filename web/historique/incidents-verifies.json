@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T14:55:35.588Z",
+ "genere": "2026-12-30T15:09:52.852Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1532,8 +1532,8 @@
    "tendance": [
     4,
     0,
-    218,
-    110
+    217,
+    111
    ],
    "lieux": [
     [
@@ -2520,6 +2520,11 @@
      1,
      1,
      0
+    ],
+    "Autres violences": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -2661,9 +2666,9 @@
     }
    ],
    "tendance": [
-    10,
+    11,
     2,
-    149,
+    150,
     40
    ],
    "lieux": [
@@ -2740,6 +2745,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "12 militaires et 4 civils arrêtés pour le putsch manqué",
+     "extrait": "Douze (12) militaires et quatre (04) civils, soupçonnés d'avoir participé à la préparation et à l'exécution de la tentative de coup d'État du 7 décembre 2025, ont été interpellés dans le cadre de…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "24h Benin",
+     "url": "https://www.24haubenin.info/?12-militaires-et-4-civils-arretes-pour-le-putsch-manque"
+    },
     {
      "date": "28/12/2026",
      "type": "Manifestations et émeutes",
@@ -2838,17 +2854,6 @@
      "recoupe": false,
      "src": "24h Benin",
      "url": "https://www.24haubenin.info/?La-Police-dejoue-le-braquage-d-un-reseau-criminel"
-    },
-    {
-     "date": "04/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Une tentative d'enlèvement déjouée à Bopa",
-     "extrait": "Une tentative d'enlèvement d'une fillette âgée d'environ 12 ans a été signalée, mercredi 2 décembre 2026 à Gantintomè, une localité de Bopa, dans le département du Mono.",
-     "lieu": "Mono",
-     "recoupe": false,
-     "src": "24h Benin",
-     "url": "https://www.24haubenin.info/?Une-tentative-d-enlevement-dejouee-a-Bopa"
     }
    ]
   },
@@ -3199,7 +3204,7 @@
    "tendance": [
     97,
     10,
-    1079,
+    1081,
     83
    ],
    "lieux": [
@@ -4743,7 +4748,7 @@
    "tendance": [
     16,
     1,
-    273,
+    275,
     28
    ],
    "lieux": [
@@ -6189,8 +6194,8 @@
    "tendance": [
     33,
     10,
-    450,
-    177
+    449,
+    178
    ],
    "lieux": [
     [
@@ -8513,8 +8518,8 @@
    "tendance": [
     13,
     1,
-    377,
-    39
+    376,
+    40
    ],
    "lieux": [
     [
@@ -9300,8 +9305,8 @@
    "tendance": [
     45,
     41,
-    453,
-    303
+    452,
+    304
    ],
    "lieux": [
     [
@@ -10731,7 +10736,7 @@
    "tendance": [
     6,
     1,
-    97,
+    98,
     12
    ],
    "lieux": [
@@ -12215,7 +12220,7 @@
    "tendance": [
     263,
     29,
-    2673,
+    2676,
     215
    ],
    "lieux": [
@@ -14748,8 +14753,8 @@
    "tendance": [
     44,
     15,
-    1483,
-    669
+    1481,
+    670
    ],
    "lieux": [
     [
@@ -16437,8 +16442,8 @@
    "tendance": [
     19,
     1,
-    263,
-    14
+    262,
+    15
    ],
    "lieux": [
     [
