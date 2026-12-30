@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T07:41:27.452Z",
+ "genere": "2026-12-30T07:59:20.567Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -1107,7 +1107,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.7,
+   "score": 49.2,
    "evenements": 173,
    "confirmes": 57,
    "terroristes": 10,
@@ -1149,7 +1149,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 8.1,
+   "score": 7.8,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
@@ -1489,7 +1489,7 @@
    "tendance": [
     3,
     0,
-    210,
+    211,
     111
    ],
    "lieux": [
@@ -2838,9 +2838,9 @@
      3
     ],
     "Autres violences": [
-     24,
+     23,
      26,
-     2
+     3
     ],
     "Criminalité violente": [
      4,
@@ -3143,10 +3143,10 @@
     }
    ],
    "tendance": [
-    102,
-    5,
+    101,
+    6,
     1082,
-    63
+    64
    ],
    "lieux": [
     [
@@ -5522,15 +5522,20 @@
      3,
      3,
      0
+    ],
+    "Autres violences": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {},
    "zonesAccidents": [],
    "derniersAccidents": [],
    "tendance": [
-    4,
+    5,
     0,
-    107,
+    109,
     7
    ],
    "lieux": [
@@ -5552,9 +5557,33 @@
        "https://www.france24.com/fr/vid%C3%A9o/20261225-trois-morts-dans-des-affrontements-%C3%A0-la-fronti%C3%A8re-entre-le-soudan-et-addis-abeba"
       ]
      ]
+    ],
+    [
+     "Addis Ababa",
+     1,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Un analyste soudanais accuse l’Égypte de pousser le Soudan vers une confrontation avec l’Éthiopie",
+       "Fana Broadcasting (anglais)",
+       "https://www.fanamc.com/english/sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia/?utm_source=rss&utm_medium=rss&utm_campaign=sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia"
+      ]
+     ]
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Un analyste soudanais accuse l’Égypte de pousser le Soudan vers une confrontation avec l’Éthiopie",
+     "extrait": "",
+     "lieu": "Addis Ababa",
+     "recoupe": false,
+     "src": "Fana Broadcasting (anglais)",
+     "url": "https://www.fanamc.com/english/sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia/?utm_source=rss&utm_medium=rss&utm_campaign=sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia"
+    },
     {
      "date": "29/12/2026",
      "type": "Attaques et combats",
@@ -6025,7 +6054,7 @@
     32,
     10,
     451,
-    174
+    173
    ],
    "lieux": [
     [
@@ -6870,7 +6899,7 @@
    "tendance": [
     11,
     7,
-    309,
+    310,
     179
    ],
    "lieux": [
@@ -7466,7 +7495,7 @@
    "tendance": [
     25,
     3,
-    187,
+    188,
     24
    ],
    "lieux": [
@@ -10299,7 +10328,7 @@
    "tendance": [
     16,
     2,
-    369,
+    370,
     44
    ],
    "lieux": [
@@ -10814,7 +10843,7 @@
    "tendance": [
     34,
     2,
-    230,
+    231,
     14
    ],
    "lieux": [
@@ -12044,7 +12073,7 @@
    "tendance": [
     257,
     25,
-    2637,
+    2644,
     194
    ],
    "lieux": [
@@ -12097,6 +12126,12 @@
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
+       "30/12/2026",
+       "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
+       "Premium Times",
+       "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
+      ],
+      [
        "29/12/2026",
        "Nigeria : au moins 18 villageois tués lors d’un baptême à Tungar Sakke, dans le Zamfara",
        "Points Chauds Online",
@@ -12113,12 +12148,6 @@
        "Les troupes repoussent les terroristes à Zamfara, tuent un assaillant",
        "Daily Post",
        "https://dailypost.ng/2026/12/29/troops-repel-terrorists-in-zamfara-kill-one-attacker/"
-      ],
-      [
-       "28/12/2026",
-       "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
-       "Premium Times",
-       "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
       ]
      ]
     ],
@@ -13227,7 +13256,7 @@
      0,
      [
       [
-       "28/12/2026",
+       "30/12/2026",
        "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
        "Premium Times",
        "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
@@ -13368,6 +13397,17 @@
      "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
+     "extrait": "",
+     "lieu": "Zamfara, Gusau",
+     "recoupe": true,
+     "src": "Premium Times",
+     "url": "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "2027 : les membres de Tinubu Must Go attaqués à Kano, trois poignardés",
      "extrait": "",
      "lieu": "Kano",
@@ -13451,17 +13491,6 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Enlèvements",
-     "niveau": "high",
-     "titre": "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
-     "extrait": "",
-     "lieu": "Niger State, Minna",
-     "recoupe": true,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -15525,7 +15554,7 @@
    "tendance": [
     37,
     4,
-    275,
+    276,
     18
    ],
    "lieux": [
@@ -15806,6 +15835,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "MSF suspend ses services de santé dans le Grand Pibor après des attaques armées",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/msf-suspends-healthcare-services-in-greater-pibor-after-armed-attacks/?utm_source=rss&utm_medium=rss&utm_campaign=msf-suspends-healthcare-services-in-greater-pibor-after-armed-attacks"
+    },
+    {
      "date": "29/12/2026",
      "type": "Criminalité violente",
      "niveau": "crit",
@@ -15815,17 +15855,6 @@
      "recoupe": true,
      "src": "Sudans Post",
      "url": "https://www.sudanspost.com/msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint/?utm_source=rss&utm_medium=rss&utm_campaign=msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "MSF suspend ses services de santé dans le Grand Pibor après des attaques armées",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Eye Radio",
-     "url": "https://eyeradio.org/msf-suspends-healthcare-services-in-greater-pibor-after-armed-attacks/?utm_source=rss&utm_medium=rss&utm_campaign=msf-suspends-healthcare-services-in-greater-pibor-after-armed-attacks"
     },
     {
      "date": "29/12/2026",
@@ -15941,8 +15970,8 @@
    "tendance": [
     4,
     0,
-    54,
-    12
+    53,
+    13
    ],
    "lieux": [
     [
@@ -17505,8 +17534,8 @@
    "tendance": [
     8,
     3,
-    187,
-    45
+    186,
+    46
    ],
    "lieux": [
     [
@@ -17859,7 +17888,7 @@
    "tendance": [
     29,
     1,
-    341,
+    342,
     13
    ],
    "lieux": [
@@ -18242,7 +18271,7 @@
    "tendance": [
     9,
     1,
-    85,
+    86,
     11
    ],
    "lieux": [
