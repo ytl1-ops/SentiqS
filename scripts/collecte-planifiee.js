@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const { USER_AGENT } = require('./lib/fetch-respectueux');
-const { creerIntercepteur } = require('./lib/interception-proxy-directe');
+const { creerIntercepteur, lignesManques } = require('./lib/interception-proxy-directe');
 const { evaluerAccessibilite } = require('./lib/couverture');
 const historique = require('./lib/historique');
 const alerteSortante = require('./lib/alerte-sortante');
@@ -242,6 +242,7 @@ function ecrireResumeActions(md) {
     const adresses = await page.evaluate(() => SRCS.map((s) => s.rss).filter(Boolean));
     const bilanLecture = await precharger(adresses.filter((u) => !/news\.google\.|rsshub/i.test(u)));
     console.log('Lecture préalable : ' + bilanLecture.lus + '/' + bilanLecture.demandes + ' flux lus.');
+    for (const ligne of lignesManques(bilanLecture.manques)) console.log('  ' + ligne);
 
     const collecte = page.evaluate(async () => {
       await detectProxy();

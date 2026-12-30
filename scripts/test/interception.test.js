@@ -6,6 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { creerIntercepteur, PROXY_PREFIXES, PREFIXES_NEUTRALISES } =
   require('../lib/interception-proxy-directe');
+const { lignesManques } = require('../lib/interception-proxy-directe');
 
 // Fausse route Playwright : enregistre ce que l'intercepteur a decide.
 function fausseRoute(url) {
@@ -92,7 +93,7 @@ test('un flux lu d’avance est servi sans nouvel appel, un seul appel à la foi
     return { ok: true, texte: '<rss>' + u + '</rss>' };
   } });
   const bilan = await precharger(['https://a.example/1', 'https://a.example/2', 'https://a.example/1']);
-  assert.deepEqual(bilan, { demandes: 2, lus: 2 });
+  assert.deepEqual(bilan, { demandes: 2, lus: 2, manques: {} });
   assert.equal(pic, 1);
   let servi;
   await interceptionProxyDirecte({
@@ -101,4 +102,14 @@ test('un flux lu d’avance est servi sans nouvel appel, un seul appel à la foi
   });
   assert.equal(servi.body, '<rss>https://a.example/2</rss>');
   assert.equal(appels, 2);
+});
+
+test('le relevé dit pourquoi des flux manquent, par raison puis par site', async () => {
+  const { precharger } = creerIntercepteur({ fetchFn: async () => ({ ok: false, raison: 'HTTP 403' }) });
+  const bilan = await precharger(['https://a.example/1', 'https://a.example/2', 'https://b.example/1']);
+  assert.deepEqual(lignesManques(bilan.manques), [
+    'Flux manquants, par raison : HTTP 403 × 3',
+    'Flux manquants, par site : a.example | HTTP 403 × 2 ; b.example | HTTP 403 × 1',
+  ]);
+  assert.deepEqual(lignesManques({}), []);
 });

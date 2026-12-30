@@ -80,7 +80,8 @@ function creerIntercepteur(options) {
       parSite.get(site).push(u);
     }
     const files = [...parSite.values()].sort((a, b) => b.length - a.length);
-    const bilan = { demandes: 0, lus: 0 };
+    // `manques` dit pourquoi des flux manquent : « site | raison » → nombre.
+    const bilan = { demandes: 0, lus: 0, manques: {} };
     await Promise.all(Array.from({ length: opt.parallele }, async () => {
       let file;
       while ((file = files.shift())) {
@@ -90,6 +91,10 @@ function creerIntercepteur(options) {
           dejaLus.set(u, r);
           bilan.demandes++;
           if (r.ok) bilan.lus++;
+          else {
+            const cle = new URL(u).hostname + ' | ' + (r.raison || 'raison inconnue');
+            bilan.manques[cle] = (bilan.manques[cle] || 0) + 1;
+          }
         }
       }
     }));
@@ -136,4 +141,21 @@ function creerIntercepteur(options) {
   return { interceptionProxyDirecte, precharger, stats };
 }
 
-module.exports = { creerIntercepteur, PROXY_PREFIXES, PREFIXES_NEUTRALISES };
+// lignesManques(manques) : le relevé écrit au journal de chaque collecte,
+// d'abord par raison, puis les sites qui manquent le plus.
+function lignesManques(manques) {
+  const entrees = Object.entries(manques || {});
+  if (!entrees.length) return [];
+  const parRaison = {};
+  for (const [cle, n] of entrees) {
+    const raison = cle.slice(cle.indexOf(' | ') + 3);
+    parRaison[raison] = (parRaison[raison] || 0) + n;
+  }
+  const trier = (a, b) => b[1] - a[1];
+  return [
+    'Flux manquants, par raison : ' + Object.entries(parRaison).sort(trier).map(([r, n]) => r + ' × ' + n).join(' ; '),
+    'Flux manquants, par site : ' + entrees.sort(trier).slice(0, 15).map(([c, n]) => c + ' × ' + n).join(' ; '),
+  ];
+}
+
+module.exports = { creerIntercepteur, lignesManques, PROXY_PREFIXES, PREFIXES_NEUTRALISES };
