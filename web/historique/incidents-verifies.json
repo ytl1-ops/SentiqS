@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T13:11:55.214Z",
+ "genere": "2026-12-30T13:56:10.540Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -914,7 +914,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.2,
+   "score": 25.1,
    "evenements": 77,
    "confirmes": 26,
    "terroristes": 3,
@@ -1076,7 +1076,7 @@
   },
   "ML": {
    "score": 8.5,
-   "evenements": 18,
+   "evenements": 17,
    "confirmes": 9,
    "terroristes": 2,
    "terroristesConfirmes": 1
@@ -1096,8 +1096,8 @@
    "terroristesConfirmes": 0
   },
   "MW": {
-   "score": 0.7,
-   "evenements": 5,
+   "score": 0.6,
+   "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1124,10 +1124,10 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.5,
-   "evenements": 175,
+   "score": 52,
+   "evenements": 176,
    "confirmes": 57,
-   "terroristes": 10,
+   "terroristes": 11,
    "terroristesConfirmes": 6
   },
   "RW": {
@@ -1166,7 +1166,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.3,
+   "score": 7.6,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
@@ -3191,7 +3191,7 @@
     97,
     10,
     1078,
-    82
+    83
    ],
    "lieux": [
     [
@@ -4734,8 +4734,8 @@
    "tendance": [
     15,
     1,
-    269,
-    27
+    270,
+    28
    ],
    "lieux": [
     [
@@ -5313,8 +5313,8 @@
    "tendance": [
     13,
     2,
-    325,
-    49
+    324,
+    51
    ],
    "lieux": [
     [
@@ -6104,7 +6104,7 @@
    "tendance": [
     33,
     10,
-    451,
+    450,
     177
    ],
    "lieux": [
@@ -8428,7 +8428,7 @@
    "tendance": [
     13,
     1,
-    376,
+    377,
     38
    ],
    "lieux": [
@@ -8764,8 +8764,8 @@
    "tendance": [
     12,
     0,
-    201,
-    26
+    200,
+    27
    ],
    "lieux": [
     [
@@ -8937,14 +8937,14 @@
   "ML": {
    "stats": {
     "Terrorisme": [
-     22,
+     21,
      53,
-     26
+     27
     ],
     "Attaques et combats": [
-     10,
+     9,
      17,
-     4
+     5
     ],
     "Autres violences": [
      6,
@@ -9213,10 +9213,10 @@
     }
    ],
    "tendance": [
-    46,
-    39,
-    456,
-    298
+    44,
+    41,
+    453,
+    302
    ],
    "lieux": [
     [
@@ -10379,8 +10379,8 @@
    "tendance": [
     16,
     3,
-    376,
-    49
+    375,
+    51
    ],
    "lieux": [
     [
@@ -10545,9 +10545,9 @@
   "MW": {
    "stats": {
     "Attaques et combats": [
+     3,
      4,
-     4,
-     0
+     1
     ],
     "Autres violences": [
      2,
@@ -10638,10 +10638,10 @@
     }
    ],
    "tendance": [
-    7,
-    0,
-    97,
-    11
+    6,
+    1,
+    96,
+    12
    ],
    "lieux": [
     [
@@ -10894,8 +10894,8 @@
    "tendance": [
     36,
     2,
-    235,
-    15
+    236,
+    16
    ],
    "lieux": [
     [
@@ -11293,7 +11293,7 @@
    "tendance": [
     5,
     0,
-    108,
+    109,
     8
    ],
    "lieux": [
@@ -11507,8 +11507,8 @@
    "tendance": [
     12,
     9,
-    227,
-    148
+    226,
+    149
    ],
    "lieux": [
     [
@@ -11815,8 +11815,8 @@
      11
     ],
     "Terrorisme": [
-     36,
-     42,
+     37,
+     43,
      6
     ],
     "Manifestations et émeutes": [
@@ -12122,10 +12122,10 @@
     }
    ],
    "tendance": [
-    263,
+    264,
     28,
-    2665,
-    209
+    2671,
+    210
    ],
    "lieux": [
     [
@@ -12795,6 +12795,43 @@
      ]
     ],
     [
+     "Edo",
+     5,
+     1,
+     [
+      [
+       "30/12/2026",
+       "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
+       "Punch Nigeria",
+       "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "24/12/2026",
+       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
+      ],
+      [
+       "23/12/2026",
+       "Edo APM candidat à l'assemblée, l'équipe de campagne attaquée",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/edo-apm-assembly-candidate-campaign-team-attacked/"
+      ],
+      [
+       "19/12/2026",
+       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
+       "Daily Trust",
+       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
+      ],
+      [
+       "16/12/2026",
+       "16 personnes tuées lors d'une attaque armée dans une communauté du Plateau",
+       "Channels TV",
+       "https://www.channelstv.com/2026/11/26/16-killed-as-gunmen-attack-plateau-community/"
+      ]
+     ]
+    ],
+    [
      "Sokoto",
      5,
      1,
@@ -12890,37 +12927,6 @@
        "Deux soldats tués dans l'attaque de la carrière d'Ebonyi, Gov Nwifuru ordonne une sonde",
        "Channels TV",
        "https://www.channelstv.com/2026/11/29/two-soldiers-killed-in-ebonyi-quarry-attack-gov-nwifuru-orders-probe/"
-      ]
-     ]
-    ],
-    [
-     "Edo",
-     4,
-     0,
-     [
-      [
-       "24/12/2026",
-       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
-      ],
-      [
-       "23/12/2026",
-       "Edo APM candidat à l'assemblée, l'équipe de campagne attaquée",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/edo-apm-assembly-candidate-campaign-team-attacked/"
-      ],
-      [
-       "19/12/2026",
-       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
-       "Daily Trust",
-       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
-      ],
-      [
-       "16/12/2026",
-       "16 personnes tuées lors d'une attaque armée dans une communauté du Plateau",
-       "Channels TV",
-       "https://www.channelstv.com/2026/11/26/16-killed-as-gunmen-attack-plateau-community/"
       ]
      ]
     ],
@@ -13358,7 +13364,7 @@
      1,
      [
       [
-       "28/12/2026",
+       "30/12/2026",
        "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
        "Punch Nigeria",
        "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
@@ -13460,6 +13466,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Comment les militaires ont sauvé de nombreux enlevés avant Noël, tuant des dizaines de terroristes",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Daily Trust",
+     "url": "https://dailytrust.com/how-military-rescued-many-abductees-before-christmas-kill-scores-of-terrorists/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "Des bandits enlèvent 14 passagers sur la route Funtua-Gusau, la police sauve tout après la bataille des armes",
@@ -13468,6 +13485,17 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/bandits-abduct-14-passengers-on-funtua-gusau-road-police-rescue-all-after-gun-battle/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
+     "extrait": "",
+     "lieu": "Lokoja, Edo",
+     "recoupe": true,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
     },
     {
      "date": "30/12/2026",
@@ -13545,28 +13573,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/30/i-didnt-instruct-endsars-to-attack-american-british-embassies-in-lagos-nnamdi-kanu/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "Afrique: Nigeria - Boko Haram déborde les frontières et met l'Afrique centrale sous pression",
-     "extrait": "[Les DÃ©pÃªches de Brazzaville] Du Nigeria au Cameroun, en passant par le Tchad et le Niger, la violence djihadiste s'est installée dans une géographie régionale de l'insécurité.",
-     "lieu": "",
-     "recoupe": true,
-     "src": "AllAfrica francais",
-     "url": "https://fr.allafrica.com/stories/202612300128.html"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
-     "extrait": "",
-     "lieu": "Zamfara, Gusau",
-     "recoupe": true,
-     "src": "Premium Times",
-     "url": "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
     }
    ]
   },
@@ -13780,7 +13786,7 @@
    "tendance": [
     39,
     3,
-    254,
+    255,
     27
    ],
    "lieux": [
@@ -14651,8 +14657,8 @@
    "tendance": [
     44,
     15,
-    1480,
-    668
+    1481,
+    669
    ],
    "lieux": [
     [
@@ -15043,7 +15049,7 @@
    "tendance": [
     40,
     4,
-    271,
+    272,
     19
    ],
    "lieux": [
@@ -16058,8 +16064,8 @@
    "tendance": [
     4,
     0,
-    53,
-    15
+    52,
+    16
    ],
    "lieux": [
     [
@@ -16143,6 +16149,11 @@
     "Autres violences": [
      2,
      2,
+     0
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1,
      0
     ]
    },
@@ -16333,10 +16344,10 @@
     }
    ],
    "tendance": [
-    18,
+    19,
     1,
-    263,
-    12
+    264,
+    13
    ],
    "lieux": [
     [
@@ -16450,6 +16461,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "mod",
+     "titre": "Tchad : la Fondation Tchad Helping Hands manifeste sa solidarité envers l’armée",
+     "extrait": "La Fondation Tchad Helping Hands a procédé, ce mardi 29 décembre 2026, à une remise de dons au profit de l’Armée nationale tchadienne.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Tchadinfos",
+     "url": "https://tchadinfos.com/2026/12/30/tchad-la-fondation-tchad-helping-hands-manifeste-sa-solidarite-envers-larmee/"
+    },
+    {
      "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
@@ -16547,17 +16569,6 @@
      "recoupe": true,
      "src": "Darfur24",
      "url": "https://darfur24.com/en/2026/12/22/sudanese-mother-daughter-killed-in-chad-refugee-camp/"
-    },
-    {
-     "date": "17/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Tchad : une frappe de drone fait trois morts dans le Tibesti, selon une milice",
-     "extrait": "",
-     "lieu": "Tibesti",
-     "recoupe": false,
-     "src": "Africa Radio — Actualite Afrique",
-     "url": "https://www.africaradio.com/actualite-117903-tchad-une-frappe-de-drone-fait-trois-morts-dans-le-tibesti-selon-une-milice"
     }
    ]
   },
@@ -16746,7 +16757,7 @@
    "tendance": [
     3,
     2,
-    206,
+    207,
     178
    ],
    "lieux": [
@@ -17623,7 +17634,7 @@
     8,
     3,
     184,
-    49
+    50
    ],
    "lieux": [
     [
@@ -17976,7 +17987,7 @@
    "tendance": [
     29,
     1,
-    346,
+    347,
     16
    ],
    "lieux": [
@@ -18682,8 +18693,8 @@
    "tendance": [
     9,
     0,
-    97,
-    9
+    96,
+    10
    ],
    "lieux": [
     [
