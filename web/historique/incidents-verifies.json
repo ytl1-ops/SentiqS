@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T08:12:01.751Z",
+ "genere": "2026-12-30T10:29:40.660Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -869,14 +869,14 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 3.3,
+   "score": 3.2,
    "evenements": 5,
    "confirmes": 1,
-   "terroristes": 2,
+   "terroristes": 1,
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.6,
+   "score": 3.5,
    "evenements": 8,
    "confirmes": 1,
    "terroristes": 0,
@@ -897,7 +897,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.9,
+   "score": 26.7,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
@@ -1086,7 +1086,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 6.6,
+   "score": 6.5,
    "evenements": 17,
    "confirmes": 2,
    "terroristes": 7,
@@ -1107,8 +1107,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.2,
-   "evenements": 173,
+   "score": 52.2,
+   "evenements": 171,
    "confirmes": 57,
    "terroristes": 10,
    "terroristesConfirmes": 6
@@ -1128,8 +1128,8 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.3,
-   "evenements": 28,
+   "score": 16.4,
+   "evenements": 29,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1149,14 +1149,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.8,
+   "score": 7.4,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.3,
+   "score": 14.2,
    "evenements": 30,
    "confirmes": 7,
    "terroristes": 0,
@@ -1212,7 +1212,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6.2,
+   "score": 6.1,
    "evenements": 21,
    "confirmes": 2,
    "terroristes": 0,
@@ -1259,8 +1259,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     2,
-     8,
+     3,
+     9,
      6
     ]
    },
@@ -1338,6 +1338,18 @@
      ]
     ],
     [
+     "Danané",
+     1,
+     [
+      [
+       "27/12/2026",
+       "Côte d’Ivoire . Danané : six habitations ravagées par un incendie le jour de Noël",
+       "Lebanco",
+       "https://www.lebanco.net/news/52299-cote-divoire-danane-six-habitations-ravagees-par-un-incendie-le-jour-de-noel.html"
+      ]
+     ]
+    ],
+    [
      "San-Pédro",
      1,
      [
@@ -1375,6 +1387,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "27/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Côte d’Ivoire . Danané : six habitations ravagées par un incendie le jour de Noël",
+     "extrait": "",
+     "lieu": "Danané",
+     "recoupe": false,
+     "src": "Lebanco",
+     "url": "https://www.lebanco.net/news/52299-cote-divoire-danane-six-habitations-ravagees-par-un-incendie-le-jour-de-noel.html"
+    },
     {
      "date": "25/12/2026",
      "type": "Accidents de la route",
@@ -1473,23 +1496,12 @@
      "recoupe": false,
      "src": "BCEAO — Publications officielles",
      "url": "https://www.bceao.int/fr/appels-offres/selection-dun-prestataire-pour-la-renovation-du-systeme-de-securite-incendie-ssi"
-    },
-    {
-     "date": "10/11/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Incendie à l’aéroport de San Pedro : La SODEXAM met son dispositif de secours à l’épreuve",
-     "extrait": "Un incendie consécutif à un crash d’avion a mobilisé les services de secours à l’aéroport de San Pedro, le jeudi 5 novembre 2026, lors d’un exercice de gestion de crise organisé par la SODEXAM.",
-     "lieu": "San-Pédro",
-     "recoupe": false,
-     "src": "Linfodrome",
-     "url": "https://www.linfodrome.com/societe/127456-incendie-a-l-aeroport-de-san-pedro-la-sodexam-met-son-dispositif-de-secours-a-l-epreuve"
     }
    ],
    "tendance": [
     3,
     0,
-    211,
+    212,
     111
    ],
    "lieux": [
@@ -1783,8 +1795,8 @@
    "tendance": [
     1,
     1,
-    136,
-    9
+    135,
+    10
    ],
    "lieux": [
     [
@@ -2609,7 +2621,7 @@
    "tendance": [
     10,
     2,
-    141,
+    143,
     39
    ],
    "lieux": [
@@ -2812,8 +2824,8 @@
    "tendance": [
     1,
     0,
-    20,
-    6
+    19,
+    7
    ],
    "lieux": [],
    "derniers": [
@@ -2865,8 +2877,8 @@
    },
    "accidents": {
     "Épidémies": [
-     59,
-     65,
+     60,
+     66,
      6
     ],
     "Accidents de la route": [
@@ -3033,17 +3045,17 @@
    "derniersAccidents": [
     {
      "date": "30/12/2026",
-     "type": "Inondations et intempéries",
+     "type": "Épidémies",
      "niveau": "mod",
-     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
-     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
+     "titre": "\"Ils m'ont aspergée d'essence\" : en RD Congo, les agressions de soignants d'Ebola en hausse",
+     "extrait": "La République démocratique du Congo n'arrive toujours pas à maîtriser l'épidémie d'Ebola. Le manque de confiance envers les autorités sanitaires constitue un des principaux obstacles.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/afrique/20261230-aspergee-essence-rdc-agressions-soignants-ebola-hausse"
     },
     {
-     "date": "29/12/2026",
+     "date": "30/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
@@ -3052,6 +3064,17 @@
      "recoupe": true,
      "src": "France 24",
      "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
+     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
+     "lieu": "Kinshasa",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
     },
     {
      "date": "29/12/2026",
@@ -3129,24 +3152,13 @@
      "recoupe": false,
      "src": "RFI Afrique",
      "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20261228-ebola-nous-ne-sommes-pas-encore-suffisamment-organis%C3%A9s-pour-pr%C3%A9venir-les-%C3%A9pid%C3%A9mies-regrette-michel-sidib%C3%A9"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "RDC : un bus calciné, des marchandises et bagages des passagers partis en fumée dans un incendie sur la RN1 à Menkao",
-     "extrait": "RDC : un bus calciné, des marchandises et bagages des passagers partis en fumée dans un incendie sur la RN1 à Menkao Image media PMaki dim 27/12/2026 - 19:39 Sécurité D’importantes pertes matérielles…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/27/rdc-un-bus-calcine-des-marchandises-et-bagages-des-passagers-partis-en-fumee-dans-un"
     }
    ],
    "tendance": [
     100,
     7,
-    1080,
-    66
+    1079,
+    69
    ],
    "lieux": [
     [
@@ -3947,8 +3959,8 @@
      2
     ],
     "Criminalité violente": [
-     8,
-     8,
+     9,
+     9,
      0
     ],
     "Manifestations et émeutes": [
@@ -4117,9 +4129,9 @@
     }
    ],
    "tendance": [
-    23,
+    24,
     5,
-    181,
+    186,
     23
    ],
    "lieux": [
@@ -4220,6 +4232,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "high",
+     "titre": "Touadera, vous avez dit « Je veux une Armée républicaine, multiethnique, professionnelle et respectueuse des droits humains ». Mais les Centrafricains, eux, entendent : « Je veux une Armée de rebelles, de braqueurs et de criminels, irrespectueuse des droits humains, commandée par Wagner »",
+     "extrait": "Écouter l’articleTélécharger Le dictateur Faustin Archange Touadéra promet une armée républicaine en Centrafrique.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/armee-republicaine-touadera-wagner/"
+    },
+    {
      "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
@@ -4317,17 +4340,6 @@
      "recoupe": false,
      "src": "Radio Ndeke Luka (RCA)",
      "url": "https://www.radiondekeluka.org/110007-bangui-montee-des-vols-et-braquages-a-lapproche-des-fetes-de-fin-dannee"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Enlèvements",
-     "niveau": "high",
-     "titre": "Ils sont sortis pour le kidnapper ?Les ex-rebelles de 3R sortent massivement à Nana-Barya, quatre versions circulent et le député Mbaïgoto hésite à s’y rendre",
-     "extrait": "La sortie massive des ex-combattants du mouvement 3R à Nana-Barya, jeudi 17 décembre, provoque une vive inquiétude parmi les habitants.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Corbeau News Centrafrique",
-     "url": "https://corbeaunews-centrafrique.org/nana-barya-ex-combattants-3r/"
     }
    ]
   },
@@ -4689,7 +4701,7 @@
    "tendance": [
     15,
     1,
-    263,
+    264,
     26
    ],
    "lieux": [
@@ -4779,17 +4791,6 @@
    "derniers": [
     {
      "date": "30/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Bamenda : la présidente de l’Abakwa Sports Academy enlevée par des hommes armés",
-     "extrait": "La grande famille du football camerounais est sous le choc. Madame Victorine Fomum, présidente de l’Abakwa Sports Academy de Bamenda et membre de la Direction […]",
-     "lieu": "Bamenda",
-     "recoupe": false,
-     "src": "Actu Cameroun",
-     "url": "https://actucameroun.com/2026/12/30/bamenda-la-presidente-de-labakwa-sports-academy-enlevee-par-des-hommes-armes/"
-    },
-    {
-     "date": "30/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "L’ISWAP tue huit soldats camerounais dans une nouvelle attaque",
@@ -4798,6 +4799,17 @@
      "recoupe": true,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/27/iswap-kills-eight-cameroonian-soldiers-in-fresh-attack/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Bamenda : la présidente de l’Abakwa Sports Academy enlevée par des hommes armés",
+     "extrait": "La grande famille du football camerounais est sous le choc. Madame Victorine Fomum, présidente de l’Abakwa Sports Academy de Bamenda et membre de la Direction […]",
+     "lieu": "Bamenda",
+     "recoupe": false,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/30/bamenda-la-presidente-de-labakwa-sports-academy-enlevee-par-des-hommes-armes/"
     },
     {
      "date": "29/12/2026",
@@ -4991,7 +5003,7 @@
    "tendance": [
     2,
     0,
-    38,
+    39,
     6
    ],
    "lieux": [],
@@ -5263,7 +5275,7 @@
     13,
     2,
     325,
-    46
+    47
    ],
    "lieux": [
     [
@@ -5535,7 +5547,7 @@
    "tendance": [
     5,
     0,
-    109,
+    111,
     7
    ],
    "lieux": [
@@ -5545,7 +5557,7 @@
      0,
      [
       [
-       "29/12/2026",
+       "30/12/2026",
        "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
        "Egypt Independent",
        "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
@@ -5575,17 +5587,6 @@
    "derniers": [
     {
      "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Un analyste soudanais accuse l’Égypte de pousser le Soudan vers une confrontation avec l’Éthiopie",
-     "extrait": "",
-     "lieu": "Addis Ababa",
-     "recoupe": false,
-     "src": "Fana Broadcasting (anglais)",
-     "url": "https://www.fanamc.com/english/sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia/?utm_source=rss&utm_medium=rss&utm_campaign=sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia"
-    },
-    {
-     "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
@@ -5594,6 +5595,17 @@
      "recoupe": true,
      "src": "Egypt Independent",
      "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Un analyste soudanais accuse l’Égypte de pousser le Soudan vers une confrontation avec l’Éthiopie",
+     "extrait": "",
+     "lieu": "Addis Ababa",
+     "recoupe": false,
+     "src": "Fana Broadcasting (anglais)",
+     "url": "https://www.fanamc.com/english/sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia/?utm_source=rss&utm_medium=rss&utm_campaign=sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia"
     },
     {
      "date": "25/12/2026",
@@ -5836,7 +5848,7 @@
     2,
     0,
     271,
-    18
+    20
    ],
    "lieux": [],
    "derniers": [
@@ -6053,8 +6065,8 @@
    "tendance": [
     32,
     10,
-    450,
-    174
+    447,
+    177
    ],
    "lieux": [
     [
@@ -6403,7 +6415,7 @@
    "tendance": [
     4,
     0,
-    79,
+    80,
     11
    ],
    "lieux": [
@@ -6524,16 +6536,16 @@
      6,
      [
       [
+       "30/12/2026",
+       "Samatra : deux morts et huit blessés dans un accident de camion",
+       "Guineelive",
+       "https://guineelive.com/2026/12/24/samatra-deux-morts-et-huit-blesses-dans-un-accident-de-camion/"
+      ],
+      [
        "29/12/2026",
        "Conakry : un incendie ravage le domicile de Mohamed Koumbassa, manager de l’artiste Azaya",
        "Guineematin.com",
        "https://guineematin.com/2026/12/29/conakry-un-incendie-ravage-le-domicile-de-mohamed-koumbassa-manager-de-lartiste-azaya/?utm_source=rss&utm_medium=rss&utm_campaign=conakry-un-incendie-ravage-le-domicile-de-mohamed-koumbassa-manager-de-lartiste-azaya"
-      ],
-      [
-       "28/12/2026",
-       "Samatra : deux morts et huit blessés dans un accident de camion",
-       "Guineelive",
-       "https://guineelive.com/2026/12/24/samatra-deux-morts-et-huit-blesses-dans-un-accident-de-camion/"
       ],
       [
        "16/12/2026",
@@ -6596,7 +6608,7 @@
      3,
      [
       [
-       "28/12/2026",
+       "30/12/2026",
        "Samatra : deux morts et huit blessés dans un accident de camion",
        "Guineelive",
        "https://guineelive.com/2026/12/24/samatra-deux-morts-et-huit-blesses-dans-un-accident-de-camion/"
@@ -6644,16 +6656,16 @@
      3,
      [
       [
+       "30/12/2026",
+       "Samatra : deux morts et huit blessés dans un accident de camion",
+       "Guineelive",
+       "https://guineelive.com/2026/12/24/samatra-deux-morts-et-huit-blesses-dans-un-accident-de-camion/"
+      ],
+      [
        "28/12/2026",
        "N’Zérékoré : un enfant de 3 ans périt dans un incendie au quartier Tilépoulou",
        "Guineematin.com",
        "https://guineematin.com/2026/12/28/nzerekore-un-enfant-de-3-ans-perit-dans-un-incendie-au-quartier-tilepoulou/?utm_source=rss&utm_medium=rss&utm_campaign=nzerekore-un-enfant-de-3-ans-perit-dans-un-incendie-au-quartier-tilepoulou"
-      ],
-      [
-       "28/12/2026",
-       "Samatra : deux morts et huit blessés dans un accident de camion",
-       "Guineelive",
-       "https://guineelive.com/2026/12/24/samatra-deux-morts-et-huit-blesses-dans-un-accident-de-camion/"
       ],
       [
        "21/12/2026",
@@ -6786,6 +6798,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "30/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Samatra : deux morts et huit blessés dans un accident de camion",
+     "extrait": "Un camion porte-conteneurs a terminé sa course dans une concession à Samatra, dans la nuit du mercredi 23 décembre 2026, faisant deux morts et huit blessés.",
+     "lieu": "N'Zérékoré, Kindia",
+     "recoupe": true,
+     "src": "Guineelive",
+     "url": "https://guineelive.com/2026/12/24/samatra-deux-morts-et-huit-blesses-dans-un-accident-de-camion/"
+    },
+    {
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
@@ -6828,17 +6851,6 @@
      "recoupe": true,
      "src": "AGP Guinée",
      "url": "https://agpguinee.com/forecariah-plus-de-130-hectares-de-riz-ravages-par-un-incendie-a-lakhanfiyah/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Samatra : deux morts et huit blessés dans un accident de camion",
-     "extrait": "Un camion porte-conteneurs a terminé sa course dans une concession à Samatra, dans la nuit du mercredi 23 décembre 2026, faisant deux morts et huit blessés.",
-     "lieu": "N'Zérékoré, Kindia",
-     "recoupe": true,
-     "src": "Guineelive",
-     "url": "https://guineelive.com/2026/12/24/samatra-deux-morts-et-huit-blesses-dans-un-accident-de-camion/"
     },
     {
      "date": "25/12/2026",
@@ -6899,8 +6911,8 @@
    "tendance": [
     11,
     7,
-    309,
-    180
+    310,
+    181
    ],
    "lieux": [
     [
@@ -7344,8 +7356,8 @@
      3
     ],
     "Manifestations et émeutes": [
-     9,
-     9,
+     10,
+     10,
      0
     ],
     "Autres violences": [
@@ -7493,9 +7505,9 @@
     }
    ],
    "tendance": [
-    25,
+    26,
     3,
-    188,
+    190,
     24
    ],
    "lieux": [
@@ -7591,6 +7603,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Le CS Ogamba défend le budget de l'éducation au milieu des protestations contre la capitation de Ndindi Nyoro",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Citizen Digital",
+     "url": "https://citizen.digital/article/cs-ogamba-defends-education-budget-amid-ndindi-nyoros-capitation-protests-n396327"
+    },
     {
      "date": "29/12/2026",
      "type": "Manifestations et émeutes",
@@ -7689,17 +7712,6 @@
      "recoupe": false,
      "src": "The Kenya Times",
      "url": "https://thekenyatimes.com/latest-kenya-times-news/ruto-breaks-silence-on-gachaguas-planned-january-protests-makes-fresh-promise/"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "crit",
-     "titre": "Montre-moi où j'ai ordonné la fusillade des manifestants du Gen Z, Ruto ose les critiques",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Citizen Digital",
-     "url": "https://citizen.digital/article/show-me-where-i-ordered-shooting-of-gen-z-protesters-ruto-dares-critics-n395953"
     }
    ]
   },
@@ -8378,7 +8390,7 @@
     13,
     1,
     375,
-    36
+    37
    ],
    "lieux": [
     [
@@ -8713,8 +8725,8 @@
    "tendance": [
     12,
     0,
-    203,
-    24
+    201,
+    26
    ],
    "lieux": [
     [
@@ -9164,8 +9176,8 @@
    "tendance": [
     46,
     39,
-    458,
-    296
+    457,
+    297
    ],
    "lieux": [
     [
@@ -10037,7 +10049,7 @@
    "tendance": [
     5,
     2,
-    126,
+    127,
     17
    ],
    "lieux": [
@@ -10328,8 +10340,8 @@
    "tendance": [
     16,
     2,
-    371,
-    44
+    374,
+    45
    ],
    "lieux": [
     [
@@ -10589,8 +10601,8 @@
    "tendance": [
     7,
     0,
-    98,
-    10
+    97,
+    11
    ],
    "lieux": [
     [
@@ -11457,7 +11469,7 @@
     12,
     9,
     222,
-    146
+    148
    ],
    "lieux": [
     [
@@ -11760,8 +11772,8 @@
     ],
     "Attaques et combats": [
      99,
-     109,
-     10
+     110,
+     11
     ],
     "Terrorisme": [
      35,
@@ -11769,13 +11781,13 @@
      6
     ],
     "Manifestations et émeutes": [
-     20,
      21,
+     22,
      1
     ],
     "Autres violences": [
-     41,
-     43,
+     42,
+     44,
      2
     ]
    },
@@ -12071,10 +12083,10 @@
     }
    ],
    "tendance": [
-    257,
-    25,
-    2644,
-    194
+    259,
+    26,
+    2651,
+    200
    ],
    "lieux": [
     [
@@ -12152,6 +12164,43 @@
      ]
     ],
     [
+     "Borno",
+     14,
+     7,
+     [
+      [
+       "30/12/2026",
+       "Les troupes font exploser un engin explosif enterré le long de la route principale de Borno",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/30/troops-detonate-buried-explosive-device-along-major-road-in-borno/"
+      ],
+      [
+       "30/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "25/12/2026",
+       "Des troupes tuent quatre terroristes à Kaduna, Zampara",
+       "Channels TV",
+       "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
+      ],
+      [
+       "22/12/2026",
+       "Élèves enlevés de Borno, professeur suppliant Tinubu, Zulum pour le sauvetage dans de nouvelles vidéos",
+       "Premium Times",
+       "https://www.premiumtimesng.com/news/headlines/934016-abducted-borno-students-teacher-beg-tinubu-zulum-for-rescue-in-new-videos.html"
+      ]
+     ]
+    ],
+    [
      "Osun",
      14,
      1,
@@ -12189,15 +12238,27 @@
      ]
     ],
     [
-     "Borno",
-     13,
-     7,
+     "Kano",
+     12,
+     1,
      [
       [
        "30/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+       "Les attaquants avec des couteaux blessent les gens qui attendent Atiku à Kano, selon leur mouvement",
+       "3news",
+       "https://3news.com/news/world/kano-tinubu-must-go-attack-atiku-supporters"
+      ],
+      [
+       "30/12/2026",
+       "2027 : les membres de Tinubu Must Go attaqués à Kano, trois poignardés",
+       "The Sun Nigeria",
+       "https://thesun.ng/2027-tinubu-must-go-members-attacked-in-kano-three-stabbed/"
+      ],
+      [
+       "29/12/2026",
+       "De nombreux blessés alors que des voyous attaquent des membres de Tinubu Must Go à Kano",
+       "Daily Trust",
+       "https://dailytrust.com/many-injured-as-thugs-attack-tinubu-must-go-members-in-kano/"
       ],
       [
        "29/12/2026",
@@ -12206,22 +12267,10 @@
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
-       "25/12/2026",
-       "Des troupes tuent quatre terroristes à Kaduna, Zampara",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
-      ],
-      [
-       "22/12/2026",
-       "Élèves enlevés de Borno, professeur suppliant Tinubu, Zulum pour le sauvetage dans de nouvelles vidéos",
-       "Premium Times",
-       "https://www.premiumtimesng.com/news/headlines/934016-abducted-borno-students-teacher-beg-tinubu-zulum-for-rescue-in-new-videos.html"
-      ],
-      [
-       "22/12/2026",
-       "Vous avez oublié kidnappé des enfants Borno, on vous a rappelé sur scène - Rufai Oseni slams Tinubu",
+       "28/12/2026",
+       "La NDC annule une manifestation prévue à Kano",
        "Daily Post",
-       "https://dailypost.ng/2026/12/22/you-forgot-kidnapped-borno-kids-had-to-be-reminded-on-stage-rufai-oseni-slams-tinubu/"
+       "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
       ]
      ]
     ],
@@ -12259,43 +12308,6 @@
        "Des bandits tuent une belle-mère qui allaite dans la communauté de Kaduna",
        "Daily Trust",
        "https://dailytrust.com/bandits-kill-cleric-in-law-abduct-nursing-mother-in-kaduna-community/"
-      ]
-     ]
-    ],
-    [
-     "Kano",
-     11,
-     1,
-     [
-      [
-       "30/12/2026",
-       "2027 : les membres de Tinubu Must Go attaqués à Kano, trois poignardés",
-       "The Sun Nigeria",
-       "https://thesun.ng/2027-tinubu-must-go-members-attacked-in-kano-three-stabbed/"
-      ],
-      [
-       "29/12/2026",
-       "De nombreux blessés alors que des voyous attaquent des membres de Tinubu Must Go à Kano",
-       "Daily Trust",
-       "https://dailytrust.com/many-injured-as-thugs-attack-tinubu-must-go-members-in-kano/"
-      ],
-      [
-       "29/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "28/12/2026",
-       "La NDC annule une manifestation prévue à Kano",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/28/ndc-cancels-planned-protest-in-kano/"
-      ],
-      [
-       "24/12/2026",
-       "Pas besoin d’interpréter le commentaire du gouverneur Yusuf comme une attaque contre les chrétiens - KSCRA",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/24/no-need-to-interpret-gov-yusufs-comment-as-attack-on-christians-kscra/"
       ]
      ]
     ],
@@ -12375,9 +12387,15 @@
     ],
     [
      "Lagos",
-     9,
+     10,
      0,
      [
+      [
+       "30/12/2026",
+       "Je n'ai pas demandé aux manifestants d'EndSARS d'attaquer les ambassades américaines et britanniques à Lagos - Nnamdi Kanu",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/30/i-didnt-instruct-endsars-to-attack-american-british-embassies-in-lagos-nnamdi-kanu/"
+      ],
       [
        "27/12/2026",
        "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
@@ -12401,12 +12419,6 @@
        "Enugu: Le candidat du gouber de la NDC allègue des attaques contre des membres du parti, demande l'intervention du Royaume-Uni",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/enugu-ndc-guber-candidate-alleges-attacks-on-party-members-seeks-uk-intervention/"
-      ],
-      [
-       "21/12/2026",
-       "2027 : Lagos, agences de sécurité, parties prenantes s'attaquent à l'apathie des électeurs, violence électorale",
-       "The Sun Nigeria",
-       "https://thesun.ng/2027-lagos-security-agencies-stakeholders-move-to-tackle-voter-apathy-electoral-violence/"
       ]
      ]
     ],
@@ -13384,6 +13396,39 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "mod",
+     "titre": "Les attaquants avec des couteaux blessent les gens qui attendent Atiku à Kano, selon leur mouvement",
+     "extrait": "",
+     "lieu": "Kano",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/news/world/kano-tinubu-must-go-attack-atiku-supporters"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Les troupes font exploser un engin explosif enterré le long de la route principale de Borno",
+     "extrait": "",
+     "lieu": "Borno",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/30/troops-detonate-buried-explosive-device-along-major-road-in-borno/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "crit",
+     "titre": "Je n'ai pas demandé aux manifestants d'EndSARS d'attaquer les ambassades américaines et britanniques à Lagos - Nnamdi Kanu",
+     "extrait": "",
+     "lieu": "Lagos",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/30/i-didnt-instruct-endsars-to-attack-american-british-embassies-in-lagos-nnamdi-kanu/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13458,39 +13503,6 @@
      "recoupe": false,
      "src": "Points Chauds Online",
      "url": "https://pointschauds.info/nigeria-au-moins-18-villageois-tues-lors-dun-bapteme-a-tungar-sakke-dans-le-zamfara/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Attaque de Boko Haram : le Nigeria présente ses condoléances au Tchad après la mort de 56 militaires",
-     "extrait": "Le président nigérian Bola Ahmed Tinubu a adressé ses condoléances au Tchad après la mort de 56 militaires dans des affrontements contre le groupe Boko Haram.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Alwihda Info (Tchad)",
-     "url": "https://www.alwihdainfo.com/attaque-de-boko-haram-le-nigeria-presente-ses-condoleances-au-tchad-apres-la-mort-de-56-militaires/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "2027 : ADC s’attaquera à la faim et à l’insécurité s’il est élu",
-     "extrait": "",
-     "lieu": "Rivers",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/2027-adc-will-tackle-hunger-insecurity-if-elected-amaechi/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-     "extrait": "",
-     "lieu": "Katsina, Borno",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
     }
    ]
   },
@@ -13620,8 +13632,8 @@
      1
     ],
     "Attaques et combats": [
-     28,
      29,
+     30,
      1
     ],
     "Manifestations et émeutes": [
@@ -13702,9 +13714,9 @@
     }
    ],
    "tendance": [
-    38,
+    39,
     2,
-    255,
+    256,
     22
    ],
    "lieux": [
@@ -13955,6 +13967,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "L'Éthiopie dénonce la résolution de la Ligue arabe et nie toute attaque contre le Soudan",
+     "extrait": "L'Éthiopie a fermement rejeté la résolution de la Ligue des États arabes l'accusant d'attaques contre le Soudan, dénonçant un texte infondé qui ignore la réalité du conflit interne soudanais.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/lethiopie-denonce-la-resolution-de-la-ligue-arabe-et-nie-toute-attaque-contre-le-soudan/"
+    },
+    {
      "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -14052,17 +14075,6 @@
      "recoupe": false,
      "src": "Dabanga (anglais)",
      "url": "https://www.dabangasudan.org/en/all-news/article/ethiopian-hospital-treats-150-wounded-including-rsf-fighters-after-sudan-border-clashes"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "FAS repousse une attaque de FSR dans l'État de Gedaref lancée depuis le territoire éthiopien",
-     "extrait": "[SNA] Khartoum, 25 Déc 2026 (SUNA) -- Le Commandement général des Forces armées soudanaises a annoncé que des combattants des milices FSR ont lancé à l'aube une attaque contre des positions…",
-     "lieu": "Gedaref",
-     "recoupe": true,
-     "src": "AllAfrica (SD)",
-     "url": "https://fr.allafrica.com/stories/202612250187.html"
     }
    ]
   },
@@ -14575,8 +14587,8 @@
    "tendance": [
     43,
     15,
-    1481,
-    656
+    1482,
+    661
    ],
    "lieux": [
     [
@@ -14967,7 +14979,7 @@
    "tendance": [
     40,
     4,
-    267,
+    270,
     19
    ],
    "lieux": [
@@ -15403,9 +15415,9 @@
   "SS": {
    "stats": {
     "Autres violences": [
-     9,
+     8,
      10,
-     1
+     2
     ],
     "Enlèvements": [
      6,
@@ -15413,8 +15425,8 @@
      1
     ],
     "Attaques et combats": [
-     21,
-     23,
+     22,
+     24,
      2
     ],
     "Criminalité violente": [
@@ -15553,9 +15565,9 @@
    ],
    "tendance": [
     37,
-    4,
-    276,
-    18
+    5,
+    280,
+    19
    ],
    "lieux": [
     [
@@ -15646,6 +15658,31 @@
      ]
     ],
     [
+     "Western Equatoria",
+     3,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Trois blessés après une attaque de singe dans le comté de Nzara, dans l'ouest de l'Equatoria",
+       "Eye Radio",
+       "https://eyeradio.org/three-injured-after-monkey-attack-in-western-equatorias-nzara-county/?utm_source=rss&utm_medium=rss&utm_campaign=three-injured-after-monkey-attack-in-western-equatorias-nzara-county"
+      ],
+      [
+       "17/12/2026",
+       "La route Nagero-Tambura reste fermée après les attaques contre les forces de sécurité",
+       "Eye Radio",
+       "https://eyeradio.org/nagero-tambura-road-remains-closed-after-attacks-on-security-forces/?utm_source=rss&utm_medium=rss&utm_campaign=nagero-tambura-road-remains-closed-after-attacks-on-security-forces"
+      ],
+      [
+       "10/12/2026",
+       "Un motocycliste tué, deux blessés dans une embuscade à Mundri East",
+       "Sudans Post",
+       "https://www.sudanspost.com/motorcyclist-killed-two-injured-in-an-ambush-in-mundri-east/?utm_source=rss&utm_medium=rss&utm_campaign=motorcyclist-killed-two-injured-in-an-ambush-in-mundri-east"
+      ]
+     ]
+    ],
+    [
      "Eastern Equatoria",
      2,
      0,
@@ -15680,25 +15717,6 @@
        "Machar déclare que les bombardements des hélicoptères de combat ougandais ont exacerbé les tensions à Nasir",
        "Sudans Post",
        "https://www.sudanspost.com/machar-says-bombardments-by-ugandan-gunship-heightened-tensions-in-nasir/?utm_source=rss&utm_medium=rss&utm_campaign=machar-says-bombardments-by-ugandan-gunship-heightened-tensions-in-nasir"
-      ]
-     ]
-    ],
-    [
-     "Western Equatoria",
-     2,
-     0,
-     [
-      [
-       "17/12/2026",
-       "La route Nagero-Tambura reste fermée après les attaques contre les forces de sécurité",
-       "Eye Radio",
-       "https://eyeradio.org/nagero-tambura-road-remains-closed-after-attacks-on-security-forces/?utm_source=rss&utm_medium=rss&utm_campaign=nagero-tambura-road-remains-closed-after-attacks-on-security-forces"
-      ],
-      [
-       "10/12/2026",
-       "Un motocycliste tué, deux blessés dans une embuscade à Mundri East",
-       "Sudans Post",
-       "https://www.sudanspost.com/motorcyclist-killed-two-injured-in-an-ambush-in-mundri-east/?utm_source=rss&utm_medium=rss&utm_campaign=motorcyclist-killed-two-injured-in-an-ambush-in-mundri-east"
       ]
      ]
     ],
@@ -15838,6 +15856,17 @@
      "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Trois blessés après une attaque de singe dans le comté de Nzara, dans l'ouest de l'Equatoria",
+     "extrait": "",
+     "lieu": "Western Equatoria",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/three-injured-after-monkey-attack-in-western-equatorias-nzara-county/?utm_source=rss&utm_medium=rss&utm_campaign=three-injured-after-monkey-attack-in-western-equatorias-nzara-county"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "MSF suspend ses services de santé dans le Grand Pibor après des attaques armées",
      "extrait": "",
      "lieu": "",
@@ -15932,17 +15961,6 @@
      "recoupe": false,
      "src": "Radio Tamazuj",
      "url": "https://www.radiotamazuj.org/en/news/article/fresh-attack-kills-six-in-twic-east"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Le commissaire Tonj North blessé après avoir été pris dans des affrontements intercommunautaires",
-     "extrait": "",
-     "lieu": "Warrap",
-     "recoupe": false,
-     "src": "Eye Radio",
-     "url": "https://eyeradio.org/tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes/?utm_source=rss&utm_medium=rss&utm_campaign=tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes"
     }
    ]
   },
@@ -15970,8 +15988,8 @@
    "tendance": [
     4,
     0,
-    53,
-    13
+    51,
+    15
    ],
    "lieux": [
     [
@@ -16038,9 +16056,9 @@
   "TD": {
    "stats": {
     "Criminalité violente": [
+     3,
      4,
-     4,
-     0
+     1
     ],
     "Terrorisme": [
      8,
@@ -16245,10 +16263,10 @@
     }
    ],
    "tendance": [
-    19,
-    0,
-    264,
-    10
+    18,
+    1,
+    262,
+    12
    ],
    "lieux": [
     [
@@ -16658,8 +16676,8 @@
    "tendance": [
     3,
     2,
-    203,
-    181
+    205,
+    180
    ],
    "lieux": [
     [
@@ -16997,7 +17015,7 @@
    "tendance": [
     9,
     1,
-    426,
+    431,
     9
    ],
    "lieux": [
@@ -17534,8 +17552,8 @@
    "tendance": [
     8,
     3,
-    186,
-    46
+    185,
+    47
    ],
    "lieux": [
     [
@@ -17889,7 +17907,7 @@
     29,
     1,
     342,
-    13
+    15
    ],
    "lieux": [
     [
@@ -18594,8 +18612,8 @@
    "tendance": [
     9,
     0,
-    96,
-    7
+    94,
+    9
    ],
    "lieux": [
     [
