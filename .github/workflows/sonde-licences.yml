@@ -32,6 +32,9 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/essai-sources-libres.js "$RUNNER_TEMP/cache.json" scripts/config/essai-sources-libres.json
           VARIANTE=sansInterdits node scripts/essai-sources-libres.js "$RUNNER_TEMP/cache.json" scripts/config/essai-sans-interdits.json
+          git fetch -q --depth=1 origin claude/sources-permises
+          git show FETCH_HEAD:web/SentiqS_Web.html > web/essai-branche.html
+          PAGE_APRES=web/essai-branche.html node scripts/essai-sources-libres.js "$RUNNER_TEMP/cache.json" scripts/config/essai-branche.json
       - name: Relever les candidats libres
         if: hashFiles('scripts/config/candidats-libres.json') != ''
         run: node scripts/sonde-licences.js scripts/config/sonde-candidats-libres.json scripts/config/candidats-libres.json

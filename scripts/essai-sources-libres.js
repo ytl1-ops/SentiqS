@@ -7,6 +7,8 @@ const path = require('node:path');
 const { lireRegistreFichier } = require('./lib/registre-page');
 
 const PAGE = path.resolve('web/SentiqS_Web.html');
+// PAGE_APRES : page de la branche d'essai, rejouée sur tout le cache.
+const PAGE_APRES = process.env.PAGE_APRES ? path.resolve(process.env.PAGE_APRES) : null;
 const { srcs, seuil } = lireRegistreFichier(PAGE);
 // Relevé du 30/12/2026 (scripts/config/sonde-licences.json).
 // VARIANTE=sansInterdits : retire seulement les éditeurs qui refusent par écrit.
@@ -30,10 +32,12 @@ const retenue = (s) => interdites ? !interdites.has(s.id) : /(^|\.)allafrica\.co
   }
   const { chromium } = require('playwright');
   const nav = await chromium.launch({ args: ['--no-sandbox'] });
-  const rejouer = async (liste) => {
+  const erreurs = [];
+  const rejouer = async (liste, chemin = PAGE) => {
     const page = await (await nav.newContext()).newPage();
+    page.on('pageerror', (e) => erreurs.push(String(e.message).slice(0, 160)));
     await page.route('**/*', (r) => (r.request().url().startsWith('file://') ? r.continue() : r.abort()));
-    await page.goto('file://' + PAGE, { waitUntil: 'domcontentloaded' });
+    await page.goto('file://' + chemin, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof dedupliquerArticles === 'function' && typeof estRecentReel === 'function'
       && typeof calcAlertScore === 'function', { timeout: 60000 });
     return page.evaluate((l) => {
@@ -47,14 +51,14 @@ const retenue = (s) => interdites ? !interdites.has(s.id) : /(^|\.)allafrica\.co
     }, liste);
   };
   const avant = await rejouer(articles);
-  const ap = await rejouer(apres);
+  const ap = PAGE_APRES ? await rejouer(articles, PAGE_APRES) : await rejouer(apres);
   await nav.close();
   const registre = (liste) => ({
     sources: liste.length,
     nationales: Object.fromEntries(Object.keys(avant.pays).map((c) => [c, liste.filter((s) => s.cy === c && s.score >= seuil).length])),
   });
   fs.writeFileSync(sortie, JSON.stringify({
-    date: new Date().toISOString(), cache: articles.length, cacheApres: apres.length, inconnues,
+    erreurs, date: new Date().toISOString(), cache: articles.length, cacheApres: apres.length, inconnues,
     registre: { avant: registre(srcs), apres: registre(srcs.filter(retenue)) }, avant, apres: ap,
   }, null, 1));
   console.log(articles.length, '->', apres.length);
