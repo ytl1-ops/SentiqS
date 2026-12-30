@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T14:43:45.833Z",
+ "genere": "2026-12-30T14:55:35.588Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -993,8 +993,8 @@
    "terroristesConfirmes": 0
   },
   "GA": {
-   "score": 0.6,
-   "evenements": 2,
+   "score": 0.9,
+   "evenements": 3,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1133,7 +1133,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.9,
+   "score": 51.5,
    "evenements": 175,
    "confirmes": 57,
    "terroristes": 11,
@@ -2030,7 +2030,7 @@
     10,
     6,
     331,
-    196
+    195
    ],
    "lieux": [
     [
@@ -2663,7 +2663,7 @@
    "tendance": [
     10,
     2,
-    148,
+    149,
     40
    ],
    "lieux": [
@@ -4960,19 +4960,49 @@
      1,
      1,
      0
+    ],
+    "Criminalité violente": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {},
    "zonesAccidents": [],
    "derniersAccidents": [],
    "tendance": [
-    3,
+    4,
     0,
-    63,
+    64,
     0
    ],
-   "lieux": [],
+   "lieux": [
+    [
+     "Praia",
+     1,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Les cambriolages éloignent les touristes et provoquent l'annulation des réservations sur la plage de Tofo",
+       "O Pais Mozambique",
+       "https://opais.co.mz/assaltos-afastam-turistas-e-provocam-cancelamento-de-reservas-na-praia-do-tofo/"
+      ]
+     ]
+    ]
+   ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "mod",
+     "titre": "Les cambriolages éloignent les touristes et provoquent l'annulation des réservations sur la plage de Tofo",
+     "extrait": "",
+     "lieu": "Praia",
+     "recoupe": false,
+     "src": "O Pais Mozambique",
+     "url": "https://opais.co.mz/assaltos-afastam-turistas-e-provocam-cancelamento-de-reservas-na-praia-do-tofo/"
+    },
     {
      "date": "29/12/2026",
      "type": "Autres violences",
@@ -5717,6 +5747,11 @@
      1,
      1,
      0
+    ],
+    "Attaques et combats": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -5909,13 +5944,38 @@
     }
    ],
    "tendance": [
-    2,
+    3,
     0,
-    274,
+    275,
     21
    ],
-   "lieux": [],
+   "lieux": [
+    [
+     "Libreville",
+     1,
+     0,
+     [
+      [
+       "30/12/2026",
+       "Cuba : Libreville rassure sur la sécurité des 35 étudiants gabonais après l’attaque des USA contre La Havane",
+       "Gabon Media Time",
+       "https://gabonmediatime.com/cuba-libreville-rassure-sur-la-securite-des-35-etudiants-gabonais-apres-lattaque-des-usa-contre-la-havane/"
+      ]
+     ]
+    ]
+   ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Cuba : Libreville rassure sur la sécurité des 35 étudiants gabonais après l’attaque des USA contre La Havane",
+     "extrait": "Alors que des événements survenus dans la nuit du 27 au 28 décembre 2026 à La Havane suscitent une vive attention sur la scène internationale, la diplomatie gabonaise se veut rassurante.",
+     "lieu": "Libreville",
+     "recoupe": false,
+     "src": "Gabon Media Time",
+     "url": "https://gabonmediatime.com/cuba-libreville-rassure-sur-la-securite-des-35-etudiants-gabonais-apres-lattaque-des-usa-contre-la-havane/"
+    },
     {
      "date": "15/12/2026",
      "type": "Enlèvements",
@@ -7358,7 +7418,7 @@
    "tendance": [
     2,
     1,
-    63,
+    64,
     24
    ],
    "lieux": [
@@ -8453,7 +8513,7 @@
    "tendance": [
     13,
     1,
-    376,
+    377,
     39
    ],
    "lieux": [
@@ -10119,7 +10179,7 @@
    "tendance": [
     5,
     2,
-    127,
+    128,
     17
    ],
    "lieux": [
@@ -10925,7 +10985,7 @@
    "tendance": [
     36,
     2,
-    237,
+    238,
     16
    ],
    "lieux": [
@@ -12155,7 +12215,7 @@
    "tendance": [
     263,
     29,
-    2671,
+    2673,
     215
    ],
    "lieux": [
@@ -14688,7 +14748,7 @@
    "tendance": [
     44,
     15,
-    1482,
+    1483,
     669
    ],
    "lieux": [
@@ -15526,9 +15586,9 @@
      1
     ],
     "Attaques et combats": [
-     23,
+     22,
      25,
-     2
+     3
     ],
     "Criminalité violente": [
      1,
@@ -15665,10 +15725,10 @@
     }
    ],
    "tendance": [
-    39,
-    5,
+    38,
+    6,
     287,
-    21
+    22
    ],
    "lieux": [
     [
@@ -16788,8 +16848,8 @@
    "tendance": [
     3,
     2,
-    207,
-    178
+    206,
+    179
    ],
    "lieux": [
     [
@@ -17424,8 +17484,8 @@
    "tendance": [
     1,
     0,
-    101,
-    6
+    100,
+    7
    ],
    "lieux": [],
    "derniers": [
