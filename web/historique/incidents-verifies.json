@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T11:41:22.957Z",
+ "genere": "2026-12-30T11:57:48.469Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -769,6 +769,14 @@
     "url": "https://fr.allafrica.com/stories/202612260109.html"
    }
   ],
+  "CI": [
+   {
+    "date": "30/12/2026",
+    "title": "PDCI-RDA : Auguinard Séa, l'auteur de l'appel au coup d'État contre Ouattara, démissionne",
+    "src": "Linfodrome",
+    "url": "https://www.linfodrome.com/politique/129334-pdci-rda-auguinard-sea-l-auteur-de-l-appel-au-coup-d-etat-contre-ouattara-demissionne"
+   }
+  ],
   "GH": [
    {
     "date": "20/12/2026",
@@ -864,8 +872,8 @@
  },
  "actualite": {
   "CI": {
-   "score": 0,
-   "evenements": 0,
+   "score": 0.3,
+   "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -906,7 +914,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25,
+   "score": 24.9,
    "evenements": 78,
    "confirmes": 26,
    "terroristes": 3,
@@ -1117,7 +1125,7 @@
   },
   "NG": {
    "score": 53.3,
-   "evenements": 172,
+   "evenements": 173,
    "confirmes": 57,
    "terroristes": 10,
    "terroristesConfirmes": 6
@@ -1251,6 +1259,11 @@
      0
     ],
     "Criminalité violente": [
+     1,
+     1,
+     0
+    ],
+    "Autres violences": [
      1,
      1,
      0
@@ -1508,9 +1521,9 @@
     }
    ],
    "tendance": [
-    3,
+    4,
     0,
-    214,
+    215,
     110
    ],
    "lieux": [
@@ -1555,6 +1568,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "PDCI-RDA : Auguinard Séa, l'auteur de l'appel au coup d'État contre Ouattara, démissionne",
+     "extrait": "Auguinard Séa, cadre du PDCI-RDA qui avait publiquement appelé à un coup d'État pour renverser le régime d'Alassane Ouattara, a annoncé sa démission du parti.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/politique/129334-pdci-rda-auguinard-sea-l-auteur-de-l-appel-au-coup-d-etat-contre-ouattara-demissionne"
+    },
     {
      "date": "29/12/2026",
      "type": "Attaques et combats",
@@ -1996,7 +2020,7 @@
    "tendance": [
     9,
     6,
-    326,
+    327,
     197
    ],
    "lieux": [
@@ -2630,7 +2654,7 @@
    "tendance": [
     10,
     2,
-    143,
+    144,
     39
    ],
    "lieux": [
@@ -3166,8 +3190,8 @@
    "tendance": [
     99,
     8,
-    1083,
-    71
+    1081,
+    73
    ],
    "lieux": [
     [
@@ -5018,7 +5042,7 @@
    "tendance": [
     2,
     0,
-    39,
+    40,
     6
    ],
    "lieux": [],
@@ -5562,7 +5586,7 @@
    "tendance": [
     5,
     0,
-    112,
+    113,
     7
    ],
    "lieux": [
@@ -5862,7 +5886,7 @@
    "tendance": [
     2,
     0,
-    273,
+    274,
     20
    ],
    "lieux": [],
@@ -5899,8 +5923,8 @@
      5
     ],
     "Autres violences": [
-     7,
-     11,
+     8,
+     12,
      2
     ],
     "Manifestations et émeutes": [
@@ -6078,9 +6102,9 @@
     }
    ],
    "tendance": [
-    32,
+    33,
     10,
-    446,
+    447,
     178
    ],
    "lieux": [
@@ -6266,6 +6290,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Fameye dit que les assaillants à Juaben «voulaient me prendre la vie» et demande justice à la police",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/showbiz/celebrities/fameye-police-justice-juaben-attack"
+    },
+    {
      "date": "28/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
@@ -6363,17 +6398,6 @@
      "recoupe": false,
      "src": "3news",
      "url": "https://3news.com/news/crime/irate-youth-allegedly-attack-convoy-npp-mp-akyem"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "VRA, les travailleurs de la NEDCo organisent une manifestation nationale contre le plan de participation du secteur privé",
-     "extrait": "",
-     "lieu": "Volta",
-     "recoupe": true,
-     "src": "JoyOnline",
-     "url": "https://www.myjoyonline.com/vra-nedco-workers-stage-nationwide-protest-against-private-sector-participation-plan/"
     }
    ]
   },
@@ -6927,7 +6951,7 @@
     11,
     7,
     311,
-    182
+    181
    ],
    "lieux": [
     [
@@ -8404,7 +8428,7 @@
    "tendance": [
     13,
     1,
-    374,
+    375,
     38
    ],
    "lieux": [
@@ -9191,8 +9215,8 @@
    "tendance": [
     46,
     39,
-    456,
-    298
+    455,
+    299
    ],
    "lieux": [
     [
@@ -10355,7 +10379,7 @@
    "tendance": [
     16,
     3,
-    377,
+    378,
     46
    ],
    "lieux": [
@@ -11483,7 +11507,7 @@
    "tendance": [
     12,
     9,
-    223,
+    225,
     149
    ],
    "lieux": [
@@ -11786,8 +11810,8 @@
      2
     ],
     "Attaques et combats": [
-     99,
-     110,
+     100,
+     111,
      11
     ],
     "Terrorisme": [
@@ -11801,9 +11825,9 @@
      1
     ],
     "Autres violences": [
-     42,
+     41,
      44,
-     2
+     3
     ]
    },
    "accidents": {
@@ -12099,9 +12123,9 @@
    ],
    "tendance": [
     261,
-    26,
+    27,
     2658,
-    203
+    204
    ],
    "lieux": [
     [
@@ -13411,6 +13435,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Google annonce des modèles d’IA Gemini attaqués par des hackers",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Channels TV",
+     "url": "https://www.channelstv.com/2026/12/30/google-reports-gemini-ai-models-attacked-by-hackers/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Criminalité violente",
      "niveau": "crit",
      "titre": "Tinubu active un réseau d'intervention rapide pour stopper les attaques de bandits isolés",
@@ -13507,17 +13542,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/2026-review-nigerias-year-of-bloodshed-mass-abductions/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "14 passagers sauvés lors d'une tentative d'enlèvement par la police à Katsina",
-     "extrait": "",
-     "lieu": "Katsina",
-     "recoupe": false,
-     "src": "Channels TV",
-     "url": "https://www.channelstv.com/2026/12/29/14-passengers-rescued-as-police-foil-kidnap-attempt-in-katsina/"
     }
    ]
   },
@@ -14602,8 +14626,8 @@
    "tendance": [
     43,
     15,
-    1483,
-    662
+    1481,
+    663
    ],
    "lieux": [
     [
@@ -17922,7 +17946,7 @@
     29,
     1,
     345,
-    15
+    16
    ],
    "lieux": [
     [
