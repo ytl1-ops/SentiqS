@@ -1,0 +1,39 @@
+name: Droits des sources (branche)
+
+# 30/12/2026 — relève les conditions de réutilisation publiées par chaque
+# éditeur, depuis GitHub, et les range dans la branche. Rien n'est déployé.
+on:
+  push:
+    branches: [claude/droits-sources]
+    paths: [scripts/sonde-licences.js, scripts/config/candidats-libres.json, .github/workflows/sonde-licences.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sonde-licences
+  cancel-in-progress: true
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Relever les conditions des sources du registre
+        run: node scripts/sonde-licences.js scripts/config/sonde-licences.json
+      - name: Relever les candidats libres
+        if: hashFiles('scripts/config/candidats-libres.json') != ''
+        run: node scripts/sonde-licences.js scripts/config/sonde-candidats-libres.json scripts/config/candidats-libres.json
+      - name: Ranger le résultat dans la branche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/config
+          git diff --cached --quiet && exit 0
+          git commit -m "Relevé des conditions des sources"
+          git pull --rebase -q origin claude/droits-sources
+          git push -q origin HEAD:claude/droits-sources
