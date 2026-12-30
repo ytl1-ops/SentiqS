@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T03:48:15.390Z",
+ "genere": "2026-12-30T04:32:47.166Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -888,7 +888,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 27.3,
+   "score": 27.1,
    "evenements": 79,
    "confirmes": 27,
    "terroristes": 3,
@@ -3136,8 +3136,8 @@
    "tendance": [
     102,
     5,
-    1080,
-    59
+    1079,
+    60
    ],
    "lieux": [
     [
@@ -4110,7 +4110,7 @@
    "tendance": [
     24,
     4,
-    180,
+    181,
     21
    ],
    "lieux": [
@@ -5508,8 +5508,8 @@
    "tendance": [
     4,
     0,
-    108,
-    6
+    107,
+    7
    ],
    "lieux": [
     [
@@ -6002,7 +6002,7 @@
    "tendance": [
     32,
     10,
-    452,
+    453,
     169
    ],
    "lieux": [
@@ -8315,7 +8315,7 @@
    "tendance": [
     13,
     1,
-    373,
+    374,
     36
    ],
    "lieux": [
@@ -8651,8 +8651,8 @@
    "tendance": [
     12,
     0,
-    203,
-    23
+    202,
+    24
    ],
    "lieux": [
     [
@@ -10723,6 +10723,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "30/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Le choléra fait cinq morts à Anquabe",
+     "extrait": "",
+     "lieu": "Ancuabe, Nampula",
+     "recoupe": true,
+     "src": "Jornal Notícias",
+     "url": "https://www.jornalnoticias.co.mz/destaque/colera-causa-cinco-mortos-em-ancuabe/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
+    },
+    {
      "date": "29/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
@@ -10732,17 +10743,6 @@
      "recoupe": true,
      "src": "Club of Mozambique",
      "url": "https://clubofmozambique.com/news/mozambique-two-fishermen-killed-and-550-homes-affected-by-windstorm-in-gaza-province/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Le choléra fait cinq morts à Anquabe",
-     "extrait": "",
-     "lieu": "Ancuabe",
-     "recoupe": false,
-     "src": "Jornal Notícias",
-     "url": "https://www.jornalnoticias.co.mz/destaque/colera-causa-cinco-mortos-em-ancuabe/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
     },
     {
      "date": "27/12/2026",
@@ -10781,7 +10781,7 @@
    "tendance": [
     34,
     2,
-    227,
+    229,
     12
    ],
    "lieux": [
@@ -12011,7 +12011,7 @@
    "tendance": [
     257,
     24,
-    2622,
+    2625,
     186
    ],
    "lieux": [
@@ -18520,8 +18520,8 @@
    "tendance": [
     9,
     0,
-    96,
-    6
+    95,
+    7
    ],
    "lieux": [
     [
