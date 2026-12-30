@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T10:42:22.907Z",
+ "genere": "2026-12-30T11:11:46.673Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -876,7 +876,7 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.5,
+   "score": 3.4,
    "evenements": 8,
    "confirmes": 1,
    "terroristes": 0,
@@ -897,8 +897,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.7,
-   "evenements": 79,
+   "score": 25.1,
+   "evenements": 78,
    "confirmes": 27,
    "terroristes": 3,
    "terroristesConfirmes": 1
@@ -1072,8 +1072,8 @@
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 1.1,
-   "evenements": 7,
+   "score": 1.4,
+   "evenements": 8,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1107,8 +1107,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.2,
-   "evenements": 171,
+   "score": 52.8,
+   "evenements": 172,
    "confirmes": 57,
    "terroristes": 10,
    "terroristesConfirmes": 6
@@ -1128,8 +1128,8 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.4,
-   "evenements": 29,
+   "score": 16.6,
+   "evenements": 30,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1502,7 +1502,7 @@
     3,
     0,
     214,
-    111
+    110
    ],
    "lieux": [
     [
@@ -1795,7 +1795,7 @@
    "tendance": [
     1,
     1,
-    135,
+    136,
     10
    ],
    "lieux": [
@@ -1988,7 +1988,7 @@
     9,
     6,
     326,
-    197
+    196
    ],
    "lieux": [
     [
@@ -2845,9 +2845,9 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     55,
+     54,
      58,
-     3
+     4
     ],
     "Autres violences": [
      22,
@@ -3155,10 +3155,10 @@
     }
    ],
    "tendance": [
-    100,
-    7,
+    99,
+    8,
     1079,
-    69
+    70
    ],
    "lieux": [
     [
@@ -4920,7 +4920,7 @@
    "tendance": [
     3,
     0,
-    62,
+    63,
     0
    ],
    "lieux": [],
@@ -5274,8 +5274,8 @@
    "tendance": [
     13,
     2,
-    325,
-    47
+    324,
+    48
    ],
    "lieux": [
     [
@@ -5847,7 +5847,7 @@
    "tendance": [
     2,
     0,
-    272,
+    273,
     20
    ],
    "lieux": [],
@@ -6065,8 +6065,8 @@
    "tendance": [
     32,
     10,
-    447,
-    177
+    446,
+    178
    ],
    "lieux": [
     [
@@ -6415,8 +6415,8 @@
    "tendance": [
     4,
     0,
-    80,
-    11
+    79,
+    12
    ],
    "lieux": [
     [
@@ -6911,8 +6911,8 @@
    "tendance": [
     11,
     7,
-    311,
-    181
+    310,
+    182
    ],
    "lieux": [
     [
@@ -8389,8 +8389,8 @@
    "tendance": [
     13,
     1,
-    375,
-    37
+    374,
+    38
    ],
    "lieux": [
     [
@@ -9176,8 +9176,8 @@
    "tendance": [
     46,
     39,
-    457,
-    297
+    456,
+    298
    ],
    "lieux": [
     [
@@ -10162,8 +10162,8 @@
     ],
     "Attaques et combats": [
      8,
-     9,
-     1
+     10,
+     2
     ],
     "Autres violences": [
      2,
@@ -10339,9 +10339,9 @@
    ],
    "tendance": [
     16,
-    2,
-    374,
-    45
+    3,
+    375,
+    46
    ],
    "lieux": [
     [
@@ -10391,6 +10391,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "La capitale ukrainienne attaquée quelques heures avant la trêve du Nouvel An",
+     "extrait": "Au moins quatre fortes explosions ont retenti à Kiev, peu après minuit mercredi.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "ION News",
+     "url": "https://ionnews.mu/la-capitale-ukrainienne-attaquee-quelques-heures-avant-la-treve-du-nouvel-an/"
+    },
     {
      "date": "29/12/2026",
      "type": "Attaques et combats",
@@ -10489,17 +10500,6 @@
      "recoupe": false,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/mort-de-chiranjeevi-ramadu-son-oncle-evoque-un-enlevement-presume-en-mars"
-    },
-    {
-     "date": "09/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Le syndicat annonce des manifestations",
-     "extrait": "[L'Express] L'avenir des quelque 600 employés des casinos placés sous la responsabilité de la State Investment Corporation (SIC) demeure incertain.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "AllAfrica (MU)",
-     "url": "https://fr.allafrica.com/stories/202612090617.html"
     }
    ]
   },
@@ -10855,7 +10855,7 @@
    "tendance": [
     35,
     2,
-    231,
+    232,
     14
    ],
    "lieux": [
@@ -11254,8 +11254,8 @@
    "tendance": [
     5,
     0,
-    109,
-    7
+    108,
+    8
    ],
    "lieux": [
     [
@@ -11766,8 +11766,8 @@
      4
     ],
     "Criminalité violente": [
-     13,
-     15,
+     14,
+     16,
      2
     ],
     "Attaques et combats": [
@@ -11776,8 +11776,8 @@
      11
     ],
     "Terrorisme": [
-     35,
-     41,
+     36,
+     42,
      6
     ],
     "Manifestations et émeutes": [
@@ -12083,10 +12083,10 @@
     }
    ],
    "tendance": [
-    259,
+    261,
     26,
-    2651,
-    202
+    2655,
+    203
    ],
    "lieux": [
     [
@@ -13396,6 +13396,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "crit",
+     "titre": "Tinubu active un réseau d'intervention rapide pour stopper les attaques de bandits isolés",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Business News Nigeria",
+     "url": "https://businessday.ng/news-2/article/tinubu-activates-rapid-response-network-to-halt-isolated-bandit-attacks/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "mod",
      "titre": "Les attaquants avec des couteaux blessent les gens qui attendent Atiku à Kano, selon leur mouvement",
@@ -13426,6 +13437,17 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/30/i-didnt-instruct-endsars-to-attack-american-british-embassies-in-lagos-nnamdi-kanu/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Afrique: Nigeria - Boko Haram déborde les frontières et met l'Afrique centrale sous pression",
+     "extrait": "[Les DÃ©pÃªches de Brazzaville] Du Nigeria au Cameroun, en passant par le Tchad et le Niger, la violence djihadiste s'est installée dans une géographie régionale de l'insécurité.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica francais",
+     "url": "https://fr.allafrica.com/stories/202612300128.html"
     },
     {
      "date": "30/12/2026",
@@ -13481,28 +13503,6 @@
      "recoupe": false,
      "src": "Channels TV",
      "url": "https://www.channelstv.com/2026/12/29/14-passengers-rescued-as-police-foil-kidnap-attempt-in-katsina/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "De nombreux blessés alors que des voyous attaquent des membres de Tinubu Must Go à Kano",
-     "extrait": "",
-     "lieu": "Kano",
-     "recoupe": true,
-     "src": "Daily Trust",
-     "url": "https://dailytrust.com/many-injured-as-thugs-attack-tinubu-must-go-members-in-kano/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Nigeria : au moins 18 villageois tués lors d’un baptême à Tungar Sakke, dans le Zamfara",
-     "extrait": "Des assaillants à moto ont attaqué dimanche soir le village de Tungar Sakke, dans le nord-ouest du Nigeria, pendant une cérémonie de baptême.",
-     "lieu": "Zamfara",
-     "recoupe": false,
-     "src": "Points Chauds Online",
-     "url": "https://pointschauds.info/nigeria-au-moins-18-villageois-tues-lors-dun-bapteme-a-tungar-sakke-dans-le-zamfara/"
     }
    ]
   },
@@ -13627,8 +13627,8 @@
   "SD": {
    "stats": {
     "Enlèvements": [
-     1,
      2,
+     3,
      1
     ],
     "Attaques et combats": [
@@ -13714,17 +13714,23 @@
     }
    ],
    "tendance": [
-    39,
+    40,
     2,
     256,
-    22
+    23
    ],
    "lieux": [
     [
      "Darfour",
-     12,
+     13,
      0,
      [
+      [
+       "30/12/2026",
+       "Un responsable du gouvernement kidnappé sauvé à El-Daein, dans le Darfour-Est",
+       "Radio Tamazuj",
+       "https://www.radiotamazuj.org/en/news/article/kidnapped-government-official-rescued-in-east-darfurs-el-daein"
+      ],
       [
        "29/12/2026",
        "L'armée et la force interarmées ripostent à l'attaque de RSF au Darfour-Nord",
@@ -13748,12 +13754,6 @@
        "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
        "Darfur24",
        "https://darfur24.com/en/2026/12/28/drone-strikes-kill-at-least-25-in-south-and-north-darfur/"
-      ],
-      [
-       "22/12/2026",
-       "Soudan : 13 morts dans une frappe de l’armée sur un camp de déplacés (ONG)",
-       "AGP Guinée",
-       "https://agpguinee.com/soudan-13-morts-dans-une-frappe-de-larmee-sur-un-camp-de-deplaces-ong/"
       ]
      ]
     ],
@@ -13968,6 +13968,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Un responsable du gouvernement kidnappé sauvé à El-Daein, dans le Darfour-Est",
+     "extrait": "",
+     "lieu": "Darfour",
+     "recoupe": false,
+     "src": "Radio Tamazuj",
+     "url": "https://www.radiotamazuj.org/en/news/article/kidnapped-government-official-rescued-in-east-darfurs-el-daein"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "L'Éthiopie dénonce la résolution de la Ligue arabe et nie toute attaque contre le Soudan",
@@ -14064,17 +14075,6 @@
      "recoupe": false,
      "src": "Hespress Français - Actualités du Maroc",
      "url": "https://fr.hespress.com/502020-soudan-des-milliers-de-civils-fuient-les-combats-dans-lest.html"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Un hôpital éthiopien soigne plus de 150 blessés, y compris des combattants de RSF, après les affrontements à la frontière soudanaise",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Dabanga (anglais)",
-     "url": "https://www.dabangasudan.org/en/all-news/article/ethiopian-hospital-treats-150-wounded-including-rsf-fighters-after-sudan-border-clashes"
     }
    ]
   },
@@ -14588,7 +14588,7 @@
     43,
     15,
     1482,
-    661
+    662
    ],
    "lieux": [
     [
@@ -14810,7 +14810,7 @@
    ],
    "derniers": [
     {
-     "date": "29/12/2026",
+     "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Moussa Ndoye et Thiatou Yoff : le combat annulé sur fond de désaccords contractuels",
@@ -15566,8 +15566,8 @@
    "tendance": [
     37,
     5,
-    280,
-    19
+    283,
+    20
    ],
    "lieux": [
     [
@@ -15988,7 +15988,7 @@
    "tendance": [
     4,
     0,
-    51,
+    52,
     15
    ],
    "lieux": [
@@ -16265,7 +16265,7 @@
    "tendance": [
     18,
     1,
-    262,
+    263,
     12
    ],
    "lieux": [
@@ -16677,7 +16677,7 @@
     3,
     2,
     205,
-    180
+    179
    ],
    "lieux": [
     [
@@ -17906,7 +17906,7 @@
    "tendance": [
     29,
     1,
-    343,
+    345,
     15
    ],
    "lieux": [
@@ -18612,7 +18612,7 @@
    "tendance": [
     9,
     0,
-    95,
+    96,
     9
    ],
    "lieux": [
