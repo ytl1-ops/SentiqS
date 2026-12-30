@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T14:25:18.373Z",
+ "genere": "2026-12-30T14:43:45.833Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -108,6 +108,15 @@
    }
   ],
   "CM": [
+   {
+    "cy": "CM",
+    "date": "30/12/2026",
+    "title": "Cameroun: 12 militaires tués dans le bassin du lac Tchad",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Wakat Sera",
+    "url": "https://www.wakatsera.com/cameroun-12-militaires-tues-dans-le-bassin-du-lac-tchad/"
+   },
    {
     "cy": "CM",
     "date": "27/12/2026",
@@ -935,9 +944,9 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 6,
-   "evenements": 10,
-   "confirmes": 2,
+   "score": 6.2,
+   "evenements": 11,
+   "confirmes": 3,
    "terroristes": 2,
    "terroristesConfirmes": 1
   },
@@ -1075,8 +1084,8 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.5,
-   "evenements": 17,
+   "score": 8.9,
+   "evenements": 18,
    "confirmes": 9,
    "terroristes": 2,
    "terroristesConfirmes": 1
@@ -1124,7 +1133,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.7,
+   "score": 51.9,
    "evenements": 175,
    "confirmes": 57,
    "terroristes": 11,
@@ -1145,7 +1154,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 14.9,
+   "score": 14.8,
    "evenements": 30,
    "confirmes": 8,
    "terroristes": 0,
@@ -1166,7 +1175,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.6,
+   "score": 7.7,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
@@ -2654,7 +2663,7 @@
    "tendance": [
     10,
     2,
-    147,
+    148,
     40
    ],
    "lieux": [
@@ -4525,8 +4534,8 @@
      0
     ],
     "Autres violences": [
-     1,
-     1,
+     2,
+     2,
      0
     ]
    },
@@ -4732,9 +4741,9 @@
     }
    ],
    "tendance": [
-    15,
+    16,
     1,
-    272,
+    273,
     28
    ],
    "lieux": [
@@ -4828,6 +4837,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Cameroun: 12 militaires tués dans le bassin du lac Tchad",
+     "extrait": "Une nouvelle attaque attribuée à Boko Haram et à sa branche dissidente, l’État islamique en Afrique de l’Ouest (ISWAP), a coûté la vie à douze soldats camerounais dans la région du lac Tchad.",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Wakat Sera",
+     "url": "https://www.wakatsera.com/cameroun-12-militaires-tues-dans-le-bassin-du-lac-tchad/"
+    },
     {
      "date": "30/12/2026",
      "type": "Terrorisme",
@@ -4926,17 +4946,6 @@
      "recoupe": false,
      "src": "Actu Cameroun",
      "url": "https://actucameroun.com/2026/12/15/douala-yaounde-deux-faux-gendarmes-arretes-apres-le-rapt-et-lextorsion-de-20-millions-de-fcfa/"
-    },
-    {
-     "date": "13/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Contentieux des législatives 2027 : le RDPC, le MINAT et le PDC attaquent quatre listes du MRC",
-     "extrait": "À l’issue des délais de recours du contentieux pré-électoral pour les élections législatives de 2027, le Collectif Sylvain Souop annonce avoir saisi le Conseil constitutionnel […]",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Actu Cameroun",
-     "url": "https://actucameroun.com/2026/12/12/contentieux-des-legislatives-2027-le-rdpc-le-minat-et-le-pdc-attaquent-quatre-listes-du-mrc/"
     }
    ]
   },
@@ -5603,7 +5612,7 @@
     5,
     0,
     113,
-    8
+    9
    ],
    "lieux": [
     [
@@ -5902,8 +5911,8 @@
    "tendance": [
     2,
     0,
-    275,
-    20
+    274,
+    21
    ],
    "lieux": [],
    "derniers": [
@@ -7562,7 +7571,7 @@
    "tendance": [
     26,
     3,
-    191,
+    192,
     25
    ],
    "lieux": [
@@ -8444,8 +8453,8 @@
    "tendance": [
     13,
     1,
-    377,
-    38
+    376,
+    39
    ],
    "lieux": [
     [
@@ -8958,8 +8967,8 @@
      27
     ],
     "Attaques et combats": [
-     9,
-     17,
+     10,
+     18,
      5
     ],
     "Autres violences": [
@@ -9229,10 +9238,10 @@
     }
    ],
    "tendance": [
-    44,
+    45,
     41,
     453,
-    302
+    303
    ],
    "lieux": [
     [
@@ -9483,6 +9492,31 @@
      ]
     ],
     [
+     "Djenné",
+     3,
+     2,
+     [
+      [
+       "30/12/2026",
+       "Mali : un bus de forains attaqué entre Sofara et Djenné, le chauffeur tué",
+       "Malijet",
+       "https://malijet.com/les_faits_divers_au_mali/313497-mali-un-bus-de-forains-attaque-entre-sofara-et-djenne-le.html"
+      ],
+      [
+       "30/10/2026",
+       "Mali : les FAMa frappent plusieurs positions terroristes à Koulikoro et Mopti",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/312511-mali-les-fama-frappent-plusieurs-positions-terroristes-a-k.html"
+      ],
+      [
+       "29/10/2026",
+       "Mali: chasseurs dozos et jihadistes s'affrontent pour un village près de Djenné",
+       "RFI Afrique",
+       "https://www.rfi.fr/fr/afrique/20261029-mali-chasseurs-dozos-et-jihadistes-s-affrontent-pour-un-village-pr%C3%A8s-de-djenn%C3%A9"
+      ]
+     ]
+    ],
+    [
      "Kayes",
      3,
      1,
@@ -9629,25 +9663,6 @@
        "Opération Dougoukoloko : les FAMa frappent des positions terroristes à Niono, Tessalit et Gourma-Rharous",
        "Malijet",
        "https://malijet.com/actualte_dans_les_regions_du_mali/312657-operation-dougoukoloko-les-fama-frappent-des-positions-ter-3.html"
-      ]
-     ]
-    ],
-    [
-     "Djenné",
-     2,
-     2,
-     [
-      [
-       "30/10/2026",
-       "Mali : les FAMa frappent plusieurs positions terroristes à Koulikoro et Mopti",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/312511-mali-les-fama-frappent-plusieurs-positions-terroristes-a-k.html"
-      ],
-      [
-       "29/10/2026",
-       "Mali: chasseurs dozos et jihadistes s'affrontent pour un village près de Djenné",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261029-mali-chasseurs-dozos-et-jihadistes-s-affrontent-pour-un-village-pr%C3%A8s-de-djenn%C3%A9"
       ]
      ]
     ],
@@ -9840,6 +9855,17 @@
    ],
    "derniers": [
     {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Mali : un bus de forains attaqué entre Sofara et Djenné, le chauffeur tué",
+     "extrait": "Un bus transportant des forains de Sofara à Djenné a été attaqué lundi 28 décembre, dans le centre du Mali.",
+     "lieu": "Djenné",
+     "recoupe": false,
+     "src": "Malijet",
+     "url": "https://malijet.com/les_faits_divers_au_mali/313497-mali-un-bus-de-forains-attaque-entre-sofara-et-djenne-le.html"
+    },
+    {
      "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -9937,17 +9963,6 @@
      "recoupe": false,
      "src": "Emedia",
      "url": "https://emedia.sn/mali-le-soutien-presume-de-lukraine-aux-rebelles-de-lazawad-inquiete-les-allies-occidentaux-de-kiev/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "mod",
-     "titre": "YANFOLILA : Deux redoutables braqueurs arrêtés par les éléments de la BMI",
-     "extrait": "Les éléments de la Brigade mobile d’intervention (BMI) de Yanfolila ont réalisé une importante opération de sécurité, ce lundi 21 décembre 2026, avec l’interpellation de deux individus soupçonnés…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Bamada",
-     "url": "https://bamada.net/yanfolila-deux-redoutables-braqueurs-arretes-par-les-elements-de-la-bmi"
     }
    ]
   },
@@ -10656,7 +10671,7 @@
    "tendance": [
     6,
     1,
-    96,
+    97,
     12
    ],
    "lieux": [
@@ -10910,7 +10925,7 @@
    "tendance": [
     36,
     2,
-    236,
+    237,
     16
    ],
    "lieux": [
@@ -12140,8 +12155,8 @@
    "tendance": [
     263,
     29,
-    2670,
-    214
+    2671,
+    215
    ],
    "lieux": [
     [
@@ -13482,6 +13497,17 @@
    "derniers": [
     {
      "date": "30/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "30/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Comment les militaires ont sauvé de nombreux enlevés avant Noël, tuant des dizaines de terroristes",
@@ -13512,17 +13538,6 @@
      "recoupe": true,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
     },
     {
      "date": "30/12/2026",
@@ -15065,8 +15080,8 @@
    "tendance": [
     40,
     4,
-    272,
-    19
+    271,
+    20
    ],
    "lieux": [
     [
@@ -16080,8 +16095,8 @@
    "tendance": [
     4,
     0,
-    52,
-    16
+    51,
+    17
    ],
    "lieux": [
     [
@@ -17409,8 +17424,8 @@
    "tendance": [
     1,
     0,
-    102,
-    5
+    101,
+    6
    ],
    "lieux": [],
    "derniers": [
@@ -18008,7 +18023,7 @@
    "tendance": [
     29,
     1,
-    350,
+    351,
     16
    ],
    "lieux": [
