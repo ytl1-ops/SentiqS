@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T22:51:23.323Z",
+ "genere": "2026-12-30T23:19:26.082Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -6276,7 +6276,7 @@
    "tendance": [
     33,
     10,
-    442,
+    443,
     191
    ],
    "lieux": [
@@ -7511,7 +7511,7 @@
    "tendance": [
     2,
     1,
-    66,
+    67,
     25
    ],
    "lieux": [
@@ -8233,7 +8233,7 @@
    "tendance": [
     1,
     0,
-    15,
+    17,
     3
    ],
    "lieux": [],
@@ -17020,8 +17020,8 @@
    "tendance": [
     3,
     2,
-    206,
-    181
+    205,
+    182
    ],
    "lieux": [
     [
@@ -17714,8 +17714,8 @@
      1
     ],
     "Effondrements et naufrages": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Incendies et explosions accidentelles": [
@@ -17774,6 +17774,18 @@
      ]
     ],
     [
+     "Mukono",
+     1,
+     [
+      [
+       "30/12/2026",
+       "Deux frères et sœurs tués après l'effondrement du mur de l'église à Mukono",
+       "Nile Post",
+       "https://nilepost.co.ug/news/397479/two-siblings-killed-after-church-wall-collapses-in-mukono"
+      ]
+     ]
+    ],
+    [
      "Nebbi",
      1,
      [
@@ -17787,6 +17799,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "30/12/2026",
+     "type": "Effondrements et naufrages",
+     "niveau": "mod",
+     "titre": "Deux frères et sœurs tués après l'effondrement du mur de l'église à Mukono",
+     "extrait": "",
+     "lieu": "Mukono",
+     "recoupe": false,
+     "src": "Nile Post",
+     "url": "https://nilepost.co.ug/news/397479/two-siblings-killed-after-church-wall-collapses-in-mukono"
+    },
     {
      "date": "28/12/2026",
      "type": "Accidents de la route",
@@ -17885,23 +17908,12 @@
      "recoupe": false,
      "src": "The Observer (Ouganda)",
      "url": "https://observer.ug/news/three-killed-14-injured-in-mubende-road-accident/"
-    },
-    {
-     "date": "19/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "UPDF Trains Security, Agences gouvernementales d'intervention en cas de catastrophe incendie",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Nile Post",
-     "url": "https://nilepost.co.ug/news/395270/updf-trains-security-government-agencies-in-fire-disaster-response"
     }
    ],
    "tendance": [
     7,
     4,
-    186,
+    187,
     52
    ],
    "lieux": [
