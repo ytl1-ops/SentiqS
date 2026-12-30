@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T14:12:31.254Z",
+ "genere": "2026-12-30T14:25:18.373Z",
  "calcule": "2026-12-30",
  "pays": {
   "BF": [
@@ -914,7 +914,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.1,
+   "score": 25.7,
    "evenements": 77,
    "confirmes": 26,
    "terroristes": 3,
@@ -963,7 +963,7 @@
    "terroristesConfirmes": 0
   },
   "EG": {
-   "score": 0.3,
+   "score": 0.2,
    "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
@@ -1173,7 +1173,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.9,
+   "score": 14.8,
    "evenements": 31,
    "confirmes": 7,
    "terroristes": 0,
@@ -1523,7 +1523,7 @@
    "tendance": [
     4,
     0,
-    216,
+    218,
     110
    ],
    "lieux": [
@@ -2020,7 +2020,7 @@
    "tendance": [
     10,
     6,
-    329,
+    331,
     196
    ],
    "lieux": [
@@ -2654,7 +2654,7 @@
    "tendance": [
     10,
     2,
-    144,
+    147,
     40
    ],
    "lieux": [
@@ -3190,7 +3190,7 @@
    "tendance": [
     97,
     10,
-    1078,
+    1079,
     83
    ],
    "lieux": [
@@ -4164,7 +4164,7 @@
    "tendance": [
     24,
     5,
-    186,
+    187,
     23
    ],
    "lieux": [
@@ -4734,7 +4734,7 @@
    "tendance": [
     15,
     1,
-    270,
+    272,
     28
    ],
    "lieux": [
@@ -5475,6 +5475,11 @@
      1,
      1,
      0
+    ],
+    "Terrorisme": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -5542,13 +5547,24 @@
     }
    ],
    "tendance": [
-    1,
+    2,
     0,
-    54,
+    55,
     11
    ],
    "lieux": [],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Égypte : les acteurs Amr Waked et Khaled Abol Naga poursuivis pour terrorisme",
+     "extrait": "La justice égyptienne a renvoyé en procès les acteurs Amr Waked et Khaled Abol Naga, ainsi que l’écrivain Bilal Fadl et plusieurs autres personnalités, pour appartenance et financement présumés d’une…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Africanews — Chaine panafricaine",
+     "url": "http://fr.africanews.com/2026/12/30/egypte-les-acteurs-amr-waked-et-khaled-abol-naga-poursuivis-pour-terrorisme/"
+    },
     {
      "date": "26/12/2026",
      "type": "Attaques et combats",
@@ -5886,7 +5902,7 @@
    "tendance": [
     2,
     0,
-    274,
+    275,
     20
    ],
    "lieux": [],
@@ -12124,8 +12140,8 @@
    "tendance": [
     263,
     29,
-    2669,
-    213
+    2670,
+    214
    ],
    "lieux": [
     [
@@ -14657,7 +14673,7 @@
    "tendance": [
     44,
     15,
-    1481,
+    1482,
     669
    ],
    "lieux": [
@@ -16878,6 +16894,11 @@
      1,
      1,
      0
+    ],
+    "Terrorisme": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -17094,9 +17115,9 @@
     }
    ],
    "tendance": [
-    9,
+    10,
     1,
-    435,
+    436,
     10
    ],
    "lieux": [
@@ -17154,6 +17175,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "30/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Tunisie : affaire de la cellule terroriste féminine du Kram, des peines de 18 à 27 ans de prison en appel",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Tunisie Numérique",
+     "url": "https://www.tunisienumerique.com/tunisie-affaire-de-la-cellule-terroriste-feminine-du-kram-des-peines-de-18-a-27-ans-de-prison-en-appel/"
+    },
     {
      "date": "28/12/2026",
      "type": "Criminalité violente",
@@ -17252,17 +17284,6 @@
      "recoupe": false,
      "src": "La Presse de Tunisie",
      "url": "https://www.lapresse.tn/2026/12/05/club-africain-young-africans-le-onze-clubiste-est-connu-place-au-combat/"
-    },
-    {
-     "date": "30/11/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "mod",
-     "titre": "Des centaines de Tunisiens manifestent à Sfax pour protester contre le coût de la vie et la réduction des libertés",
-     "extrait": "",
-     "lieu": "Sfax",
-     "recoupe": false,
-     "src": "Africanews",
-     "url": "http://www.africanews.com/2026/11/30/hundreds-of-tunisians-rally-in-sfax-over-cost-of-living-shrinking-freedoms/"
     }
    ]
   },
@@ -17633,7 +17654,7 @@
    "tendance": [
     8,
     3,
-    185,
+    186,
     50
    ],
    "lieux": [
@@ -17987,7 +18008,7 @@
    "tendance": [
     29,
     1,
-    348,
+    350,
     16
    ],
    "lieux": [
