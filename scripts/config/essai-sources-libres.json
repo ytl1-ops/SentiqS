@@ -1,5 +1,6 @@
 {
- "date": "2026-12-30T23:23:24.299Z",
+ "erreurs": [],
+ "date": "2026-12-30T23:29:58.941Z",
  "cache": 6089,
  "cacheApres": 312,
  "inconnues": {},
@@ -124,15 +125,15 @@
   }
  },
  "avant": {
-  "total": 5980,
+  "total": 5953,
   "pays": {
    "AO": {
     "niveau": "jaune",
-    "actus": 53
+    "actus": 52
    },
    "BF": {
     "niveau": "rouge",
-    "actus": 55
+    "actus": 54
    },
    "BI": {
     "niveau": "marron",
@@ -148,7 +149,7 @@
    },
    "CD": {
     "niveau": "rouge",
-    "actus": 109
+    "actus": 108
    },
    "CF": {
     "niveau": "marron",
@@ -176,7 +177,7 @@
    },
    "DZ": {
     "niveau": "orange",
-    "actus": 111
+    "actus": 110
    },
    "EG": {
     "niveau": "orange",
@@ -196,7 +197,7 @@
    },
    "GH": {
     "niveau": "orange",
-    "actus": 323
+    "actus": 322
    },
    "GM": {
     "niveau": "jaune",
@@ -204,7 +205,7 @@
    },
    "GN": {
     "niveau": "jaune",
-    "actus": 119
+    "actus": 113
    },
    "GQ": {
     "niveau": "orange",
@@ -252,7 +253,7 @@
    },
    "MU": {
     "niveau": "jaune",
-    "actus": 104
+    "actus": 103
    },
    "MW": {
     "niveau": "jaune",
@@ -272,7 +273,7 @@
    },
    "NG": {
     "niveau": "marron",
-    "actus": 1045
+    "actus": 1043
    },
    "RW": {
     "niveau": "marron",
@@ -284,7 +285,7 @@
    },
    "SD": {
     "niveau": "rouge",
-    "actus": 47
+    "actus": 46
    },
    "SL": {
     "niveau": "jaune",
@@ -292,7 +293,7 @@
    },
    "SN": {
     "niveau": "jaune",
-    "actus": 503
+    "actus": 501
    },
    "SO": {
     "niveau": "marron",
@@ -316,7 +317,7 @@
    },
    "TG": {
     "niveau": "orange",
-    "actus": 63
+    "actus": 58
    },
    "TN": {
     "niveau": "jaune",
@@ -324,7 +325,7 @@
    },
    "TZ": {
     "niveau": "marron",
-    "actus": 69
+    "actus": 68
    },
    "UG": {
     "niveau": "marron",
@@ -345,7 +346,7 @@
   }
  },
  "apres": {
-  "total": 287,
+  "total": 280,
   "pays": {
    "AO": {
     "niveau": "jaune",
@@ -369,7 +370,7 @@
    },
    "CD": {
     "niveau": "rouge",
-    "actus": 22
+    "actus": 21
    },
    "CF": {
     "niveau": "marron",
@@ -473,7 +474,7 @@
    },
    "MU": {
     "niveau": "jaune",
-    "actus": 34
+    "actus": 33
    },
    "MW": {
     "niveau": "jaune",
@@ -537,7 +538,7 @@
    },
    "TG": {
     "niveau": "orange",
-    "actus": 14
+    "actus": 10
    },
    "TN": {
     "niveau": "jaune",

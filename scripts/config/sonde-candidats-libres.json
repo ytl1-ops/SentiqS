@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30T23:23:45.037Z",
+ "date": "2026-12-30T23:30:51.524Z",
  "domaines": [
   {
    "domaine": "adf-magazine.com",
@@ -480,7 +480,7 @@
    "flux": {
     "statut": "ok",
     "items": 30,
-    "sur7j": 10,
+    "sur7j": 12,
     "droits": [],
     "licenceCC": []
    },
@@ -631,29 +631,7 @@
    "ids": [
     "gdacs.org"
    ],
-   "pages": [
-    {
-     "url": "https://ec.europa.eu/info/brexit-content-disclaimer",
-     "lib": "Brexit content disclaimer",
-     "statut": "404"
-    },
-    {
-     "url": "https://ec.europa.eu/info/legal-notice_en",
-     "lib": "Disclaimer",
-     "statut": "ok",
-     "phrases": [
-      "Please note that it cannot be guaranteed that a document available online exactly reproduces an officially adopted text.",
-      "The Commission's reuse policy is implemented by the Commission Decision of 12 December 2011 on the reuse of Commission documents .",
-      "in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence .",
-      "This means that reuse is allowed, provided appropriate credit is given and changes are indicated.",
-      "To use or reproduce content that is not owned by the EU, you may need to seek permission directly from the rightholders.",
-      "Software or documents covered by industrial property rights, such as patents, trade marks, registered designs, logos and names, are excluded from the Commission's reuse policy and are not licensed to you."
-     ],
-     "licenceCC": [
-      "creativecommons.org/licenses/by/4.0/"
-     ]
-    }
-   ],
+   "pages": [],
    "flux": {
     "statut": "ok",
     "items": 114,
@@ -663,12 +641,8 @@
     ],
     "licenceCC": []
    },
-   "accueil": "ok",
-   "pied": [
-    "Republic of Congo",
-    "Democratic Republic of Congo"
-   ],
-   "licenceCC": []
+   "accueil": "delai",
+   "pied": []
   },
   {
    "domaine": "gdeltproject.org",

@@ -1,5 +1,6 @@
 {
- "date": "2026-12-30T23:23:38.867Z",
+ "erreurs": [],
+ "date": "2026-12-30T23:30:13.804Z",
  "cache": 6089,
  "cacheApres": 4879,
  "inconnues": {},
@@ -124,15 +125,15 @@
   }
  },
  "avant": {
-  "total": 5980,
+  "total": 5950,
   "pays": {
    "AO": {
     "niveau": "jaune",
-    "actus": 53
+    "actus": 52
    },
    "BF": {
     "niveau": "rouge",
-    "actus": 55
+    "actus": 54
    },
    "BI": {
     "niveau": "marron",
@@ -148,7 +149,7 @@
    },
    "CD": {
     "niveau": "rouge",
-    "actus": 109
+    "actus": 108
    },
    "CF": {
     "niveau": "marron",
@@ -160,7 +161,7 @@
    },
    "CI": {
     "niveau": "jaune",
-    "actus": 65
+    "actus": 64
    },
    "CM": {
     "niveau": "marron",
@@ -176,11 +177,11 @@
    },
    "DZ": {
     "niveau": "orange",
-    "actus": 111
+    "actus": 110
    },
    "EG": {
     "niveau": "orange",
-    "actus": 31
+    "actus": 30
    },
    "ER": {
     "niveau": "jaune",
@@ -196,7 +197,7 @@
    },
    "GH": {
     "niveau": "orange",
-    "actus": 323
+    "actus": 322
    },
    "GM": {
     "niveau": "jaune",
@@ -204,7 +205,7 @@
    },
    "GN": {
     "niveau": "jaune",
-    "actus": 119
+    "actus": 113
    },
    "GQ": {
     "niveau": "orange",
@@ -252,7 +253,7 @@
    },
    "MU": {
     "niveau": "jaune",
-    "actus": 104
+    "actus": 102
    },
    "MW": {
     "niveau": "jaune",
@@ -272,7 +273,7 @@
    },
    "NG": {
     "niveau": "marron",
-    "actus": 1045
+    "actus": 1043
    },
    "RW": {
     "niveau": "marron",
@@ -284,7 +285,7 @@
    },
    "SD": {
     "niveau": "rouge",
-    "actus": 47
+    "actus": 46
    },
    "SL": {
     "niveau": "jaune",
@@ -292,7 +293,7 @@
    },
    "SN": {
     "niveau": "jaune",
-    "actus": 503
+    "actus": 501
    },
    "SO": {
     "niveau": "marron",
@@ -316,7 +317,7 @@
    },
    "TG": {
     "niveau": "orange",
-    "actus": 63
+    "actus": 58
    },
    "TN": {
     "niveau": "jaune",
@@ -324,7 +325,7 @@
    },
    "TZ": {
     "niveau": "marron",
-    "actus": 69
+    "actus": 68
    },
    "UG": {
     "niveau": "marron",
@@ -345,15 +346,15 @@
   }
  },
  "apres": {
-  "total": 4789,
+  "total": 4762,
   "pays": {
    "AO": {
     "niveau": "jaune",
-    "actus": 53
+    "actus": 52
    },
    "BF": {
     "niveau": "rouge",
-    "actus": 47
+    "actus": 46
    },
    "BI": {
     "niveau": "marron",
@@ -369,7 +370,7 @@
    },
    "CD": {
     "niveau": "rouge",
-    "actus": 93
+    "actus": 92
    },
    "CF": {
     "niveau": "marron",
@@ -381,7 +382,7 @@
    },
    "CI": {
     "niveau": "jaune",
-    "actus": 57
+    "actus": 56
    },
    "CM": {
     "niveau": "marron",
@@ -397,7 +398,7 @@
    },
    "DZ": {
     "niveau": "orange",
-    "actus": 91
+    "actus": 90
    },
    "EG": {
     "niveau": "orange",
@@ -417,7 +418,7 @@
    },
    "GH": {
     "niveau": "orange",
-    "actus": 267
+    "actus": 266
    },
    "GM": {
     "niveau": "jaune",
@@ -425,7 +426,7 @@
    },
    "GN": {
     "niveau": "jaune",
-    "actus": 112
+    "actus": 106
    },
    "GQ": {
     "niveau": "orange",
@@ -473,7 +474,7 @@
    },
    "MU": {
     "niveau": "jaune",
-    "actus": 95
+    "actus": 93
    },
    "MW": {
     "niveau": "jaune",
@@ -493,7 +494,7 @@
    },
    "NG": {
     "niveau": "marron",
-    "actus": 814
+    "actus": 812
    },
    "RW": {
     "niveau": "marron",
@@ -505,7 +506,7 @@
    },
    "SD": {
     "niveau": "rouge",
-    "actus": 39
+    "actus": 38
    },
    "SL": {
     "niveau": "jaune",
@@ -513,7 +514,7 @@
    },
    "SN": {
     "niveau": "jaune",
-    "actus": 367
+    "actus": 366
    },
    "SO": {
     "niveau": "marron",
@@ -537,7 +538,7 @@
    },
    "TG": {
     "niveau": "orange",
-    "actus": 29
+    "actus": 24
    },
    "TN": {
     "niveau": "jaune",
@@ -545,7 +546,7 @@
    },
    "TZ": {
     "niveau": "marron",
-    "actus": 35
+    "actus": 34
    },
    "UG": {
     "niveau": "marron",
