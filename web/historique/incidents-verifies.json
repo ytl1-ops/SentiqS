@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T17:44:21.384Z",
+ "genere": "2026-12-31T19:29:34.288Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -925,7 +925,7 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 3.1,
+   "score": 3,
    "evenements": 5,
    "confirmes": 1,
    "terroristes": 1,
@@ -974,7 +974,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 5.8,
+   "score": 6.2,
    "evenements": 10,
    "confirmes": 3,
    "terroristes": 2,
@@ -988,7 +988,7 @@
    "terroristesConfirmes": 0
   },
   "DJ": {
-   "score": 1.1,
+   "score": 1,
    "evenements": 2,
    "confirmes": 1,
    "terroristes": 0,
@@ -1163,9 +1163,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.9,
+   "score": 51.9,
    "evenements": 184,
-   "confirmes": 60,
+   "confirmes": 59,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -3253,7 +3253,7 @@
    "tendance": [
     97,
     14,
-    1074,
+    1077,
     133
    ],
    "lieux": [
@@ -4860,8 +4860,8 @@
    "tendance": [
     15,
     2,
-    267,
-    42
+    266,
+    43
    ],
    "lieux": [
     [
@@ -5469,8 +5469,8 @@
    "tendance": [
     14,
     2,
-    320,
-    66
+    322,
+    67
    ],
    "lieux": [
     [
@@ -6119,7 +6119,7 @@
    "tendance": [
     3,
     0,
-    294,
+    296,
     28
    ],
    "lieux": [
@@ -6362,8 +6362,8 @@
    "tendance": [
     34,
     10,
-    430,
-    205
+    431,
+    204
    ],
    "lieux": [
     [
@@ -6712,7 +6712,7 @@
    "tendance": [
     3,
     1,
-    77,
+    78,
     18
    ],
    "lieux": [
@@ -7238,8 +7238,8 @@
    "tendance": [
     12,
     7,
-    329,
-    181
+    333,
+    179
    ],
    "lieux": [
     [
@@ -8768,8 +8768,8 @@
    "tendance": [
     13,
     1,
-    376,
-    51
+    378,
+    53
    ],
    "lieux": [
     [
@@ -9104,8 +9104,8 @@
    "tendance": [
     12,
     0,
-    195,
-    39
+    194,
+    40
    ],
    "lieux": [
     [
@@ -9279,7 +9279,7 @@
     "Terrorisme": [
      21,
      56,
-     30
+     29
     ],
     "Attaques et combats": [
      10,
@@ -9566,9 +9566,9 @@
    ],
    "tendance": [
     46,
-    44,
-    452,
-    317
+    43,
+    453,
+    314
    ],
    "lieux": [
     [
@@ -10459,8 +10459,8 @@
    "tendance": [
     6,
     3,
-    131,
-    22
+    130,
+    23
    ],
    "lieux": [
     [
@@ -11712,7 +11712,7 @@
    "tendance": [
     5,
     0,
-    106,
+    107,
     12
    ],
    "lieux": [
@@ -11926,7 +11926,7 @@
    "tendance": [
     11,
     8,
-    231,
+    234,
     155
    ],
    "lieux": [
@@ -12219,8 +12219,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     51,
-     56,
+     52,
+     57,
      5
     ],
     "Criminalité violente": [
@@ -12251,14 +12251,14 @@
    },
    "accidents": {
     "Épidémies": [
+     10,
      11,
-     12,
      1
     ],
     "Accidents de la route": [
-     5,
+     4,
      6,
-     1
+     2
     ],
     "Effondrements et naufrages": [
      1,
@@ -12467,6 +12467,17 @@
    "derniersAccidents": [
     {
      "date": "31/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
+     "extrait": "",
+     "lieu": "Abuja, Nasarawa",
+     "recoupe": true,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
      "titre": "2027 aux yeux de la tempête: la violence à Kaduna, Kano, Rivers, Lagos déclenche la peur dans les camps d'opposition",
@@ -12486,17 +12497,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/31/firefighters-attacked-while-responding-to-outbreak-in-katsina/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Les épidémies de choléra récurrentes de FCT révèlent des défaillances en matière d’assainissement",
-     "extrait": "",
-     "lieu": "FCT",
-     "recoupe": false,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/fcts-recurring-cholera-outbreaks-expose-sanitation-failures/"
     },
     {
      "date": "30/12/2026",
@@ -12519,17 +12519,6 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/three-killed-three-injured-in-tanker-two-bus-crash-on-ogun-highway/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
-     "extrait": "",
-     "lieu": "Abuja, Nasarawa",
-     "recoupe": true,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
     },
     {
      "date": "29/12/2026",
@@ -12574,13 +12563,24 @@
      "recoupe": false,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/ndphc-drills-staff-on-fire-safety/"
+    },
+    {
+     "date": "25/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Les inondations tuent 115 personnes dans la capitale congolaise cette semaine, selon un rapport du ministère de la Santé",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/floods-kill-115-in-congos-capital-this-week-health-ministry-report-shows/"
     }
    ],
    "tendance": [
-    278,
+    279,
     34,
-    2743,
-    300
+    2745,
+    303
    ],
    "lieux": [
     [
@@ -13361,6 +13361,43 @@
      ]
     ],
     [
+     "Oyo",
+     5,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Oriire enlèvement scolaire: Oyo approuve le livre blanc, fautes des agences de sécurité",
+       "Punch Nigeria",
+       "https://punchng.com/oriire-school-abduction-oyo-approves-white-paper-faults-security-agencies/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "28/12/2026",
+       "Mob brûle remorque après il frappe enfant, poteau d'électricité à Oyo",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/28/mob-burns-trailer-after-it-hits-child-electricity-pole-in-oyo/"
+      ],
+      [
+       "21/12/2026",
+       "Oyo 2027: Adekanmbi, Otegbeye affrontement sur l'autonomie du gouvernement local, la sécurité pendant le débat sur les gouverneurs",
+       "Premium Times",
+       "https://www.premiumtimesng.com/news/top-news/933936-oyo-2027-adekanmbi-otegbeye-clash-over-local-government-autonomy-security-during-governorship-debate.html"
+      ],
+      [
+       "11/12/2026",
+       "Affrontement entre Makinde et Igboho dimanche alors que le gouverneur d'Oyo exige le démantèlement du service de sécurité d'Iru Ekun",
+       "Premium Times",
+       "https://www.premiumtimesng.com/regional/ssouth-west/931704-makinde-sunday-igboho-clash-as-oyo-governor-demands-dismantling-of-iru-ekun-security-outfit.html"
+      ],
+      [
+       "04/12/2026",
+       "2027 : l'ADC dénonce un complot visant à attaquer la campagne d'Atiku dans le Sud-Ouest",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/2027-adc-alleges-plot-to-attack-atikus-south-west-campaign/"
+      ]
+     ]
+    ],
+    [
      "Yobe",
      5,
      3,
@@ -13518,37 +13555,6 @@
        "Évasion : un détenu de Kwara en fuite est recapturé à Ekiti",
        "Channels TV",
        "https://www.channelstv.com/2026/12/03/jailbreak-fleeing-kwara-inmate-recaptured-in-ekiti/"
-      ]
-     ]
-    ],
-    [
-     "Oyo",
-     4,
-     0,
-     [
-      [
-       "28/12/2026",
-       "Mob brûle remorque après il frappe enfant, poteau d'électricité à Oyo",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/28/mob-burns-trailer-after-it-hits-child-electricity-pole-in-oyo/"
-      ],
-      [
-       "21/12/2026",
-       "Oyo 2027: Adekanmbi, Otegbeye affrontement sur l'autonomie du gouvernement local, la sécurité pendant le débat sur les gouverneurs",
-       "Premium Times",
-       "https://www.premiumtimesng.com/news/top-news/933936-oyo-2027-adekanmbi-otegbeye-clash-over-local-government-autonomy-security-during-governorship-debate.html"
-      ],
-      [
-       "11/12/2026",
-       "Affrontement entre Makinde et Igboho dimanche alors que le gouverneur d'Oyo exige le démantèlement du service de sécurité d'Iru Ekun",
-       "Premium Times",
-       "https://www.premiumtimesng.com/regional/ssouth-west/931704-makinde-sunday-igboho-clash-as-oyo-governor-demands-dismantling-of-iru-ekun-security-outfit.html"
-      ],
-      [
-       "04/12/2026",
-       "2027 : l'ADC dénonce un complot visant à attaquer la campagne d'Atiku dans le Sud-Ouest",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/2027-adc-alleges-plot-to-attack-atikus-south-west-campaign/"
       ]
      ]
     ],
@@ -13972,6 +13978,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Oriire enlèvement scolaire: Oyo approuve le livre blanc, fautes des agences de sécurité",
+     "extrait": "",
+     "lieu": "Oyo",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/oriire-school-abduction-oyo-approves-white-paper-faults-security-agencies/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Le Nigeria a enregistré 1 703 attaques en 2026",
@@ -14068,17 +14085,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/trump-signs-bill-banning-betting-on-deaths-war-terrorism-on-prediction-platforms/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Quatre policiers tués dans une embuscade au poste de contrôle de Kaduna",
-     "extrait": "",
-     "lieu": "Southern Kaduna, Kaduna",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/4-police-officers-killed-in-southern-kaduna-checkpoint-ambush/"
     }
    ]
   },
@@ -14303,7 +14309,7 @@
    "tendance": [
     40,
     4,
-    270,
+    272,
     33
    ],
    "lieux": [
@@ -14718,9 +14724,9 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     15,
-     28,
-     7
+     16,
+     29,
+     6
     ],
     "Autres violences": [
      7,
@@ -14770,9 +14776,9 @@
      14
     ],
     "Effondrements et naufrages": [
-     8,
+     7,
      16,
-     7
+     8
     ]
    },
    "zonesAccidents": [
@@ -15190,10 +15196,10 @@
     }
    ],
    "tendance": [
-    44,
-    16,
-    1486,
-    718
+    45,
+    15,
+    1482,
+    720
    ],
    "lieux": [
     [
@@ -15422,6 +15428,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Une pierre, dix mille femmes, un seul combat: ndiaganiao, le berceau de l'autonomisation",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Video/une-pierre-dix-mille-femmes-un-seul-combat-ndiaganiao-le-berceau-de-lautonomisation_n_999007922.html"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "mod",
      "titre": "Paris : le Polisario proteste contre le passage du Rallye Dakar par le Sahara",
@@ -15518,17 +15535,6 @@
      "recoupe": false,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/Politique/assemblee-nationale-samba-dang-evoque-une-possible-confrontation-entre-sonko-et-diomaye_n_999007270.html"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "mod",
-     "titre": "Ousmane Sonko attaque frontalement Diomaye Faye : « Nous avons un président complètement égaré »",
-     "extrait": "La sortie d’Ousmane Sonko prend une tournure particulièrement offensive.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/Politique/ousmane-sonko-attaque-frontalement-diomaye-faye-nous-avons-un-president-completement-egare_n_999007181.html"
     }
    ]
   },
@@ -15590,7 +15596,7 @@
    "tendance": [
     39,
     6,
-    281,
+    282,
     25
    ],
    "lieux": [
@@ -16893,7 +16899,7 @@
    "tendance": [
     18,
     2,
-    265,
+    266,
     17
    ],
    "lieux": [
@@ -17305,7 +17311,7 @@
     2,
     3,
     209,
-    182
+    181
    ],
    "lieux": [
     [
@@ -17649,7 +17655,7 @@
     11,
     1,
     470,
-    12
+    13
    ],
    "lieux": [
     [
@@ -17974,8 +17980,8 @@
    "tendance": [
     1,
     0,
-    108,
-    10
+    107,
+    11
    ],
    "lieux": [],
    "derniers": [
@@ -19024,8 +19030,8 @@
    "tendance": [
     9,
     1,
-    86,
-    16
+    85,
+    17
    ],
    "lieux": [
     [
