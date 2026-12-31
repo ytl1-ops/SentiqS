@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- Rien.
+- 31/12 : vidéo « 5 documents ». Deux protections prêtes (écran administrateur ; suppression de compte complète + purge). Gardées en correctif hors du dépôt public jusqu'à son oui. Sources : inchangées (« Garde les sources »).
 
 ## En ligne (main)
 

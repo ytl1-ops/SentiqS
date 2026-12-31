@@ -112,6 +112,10 @@ service cloud.firestore {
       allow read: if connecte() && (request.auth.uid == uid || estAdmin());
       allow create: if connecte() && request.auth.uid == uid
         && request.resource.data.id == uid
+        // L'adresse d'un profil est celle du compte, jamais celle d'un autre
+        // (31/12/2026) : l'administrateur agit d'après elle.
+        && (estAdmin() || !('email' in request.resource.data)
+            || (request.resource.data.email is string && request.resource.data.email.lower() == adresseCompte()))
         && request.resource.data.status == 'active'
         && (request.resource.data.role == 'user'
             || (request.resource.data.role == 'admin' && emailAdmin()))
@@ -128,6 +132,7 @@ service cloud.firestore {
             && request.resource.data.role == resource.data.role
             && request.resource.data.status == resource.data.status
             && request.resource.data.id == resource.data.id
+            && request.resource.data.get('email', null) == resource.data.get('email', null)
             && commercialInchange()));
       // Un utilisateur supprime son propre profil (exigence du Play Store,
       // 13/11/2026) ; jamais celui d'un autre, et jamais un profil admin.

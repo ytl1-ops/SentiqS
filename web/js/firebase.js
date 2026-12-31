@@ -228,6 +228,10 @@
   // Firebase exige une connexion de moins de cinq minutes pour supprimer une
   // identité : on prend la même marge.
   var DELAI_SUPPRESSION_MS = 5 * 60 * 1000;
+  // Ce qui part avec le compte (31/12/2026) : appareils d'alerte, bulletins
+  // programmés et leurs destinataires, lien d'agenda, identifiants d'envoi.
+  // Les paiements déclarés restent (pièces comptables).
+  var DONNEES_DU_COMPTE = ['alertes_push', 'bulletins_programmes', 'agenda_abonnements', 'whatsapp_comptes', 'smtp_comptes'];
 
   function creerClient(fb, cfg, options, env) {
     options = options || {}; env = env || {};
@@ -432,7 +436,11 @@
               var ref = db.collection('profiles').doc(u.uid);
               return ref.get().then(function (d) {
                 if (d && d.exists && (d.data() || {}).role === 'admin') return refus('admin', 'An administrator cannot delete their own account');
-                return ref.delete().then(function () { return u.delete(); })
+                // Un échec ici n'empêche pas la suppression : la purge de nuit
+                // efface ce qui resterait sans compte.
+                return Promise.all(DONNEES_DU_COMPTE.map(function (t) {
+                  return db.collection(t).doc(u.uid)['delete']().then(null, function () {});
+                })).then(function () { return ref.delete(); }).then(function () { return u.delete(); })
                   .then(function () { return { data: {}, error: null }; });
               });
             });
