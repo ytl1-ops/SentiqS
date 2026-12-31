@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T06:51:41.396Z",
+ "genere": "2026-12-31T07:51:16.689Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1026,7 +1026,7 @@
    "terroristesConfirmes": 0
   },
   "GN": {
-   "score": 0.7,
+   "score": 0.6,
    "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
@@ -1124,7 +1124,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 7.7,
+   "score": 7.6,
    "evenements": 19,
    "confirmes": 3,
    "terroristes": 7,
@@ -1146,7 +1146,7 @@
   },
   "NG": {
    "score": 49.3,
-   "evenements": 178,
+   "evenements": 179,
    "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -1187,15 +1187,15 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.6,
+   "score": 7.3,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.8,
-   "evenements": 32,
+   "score": 15.2,
+   "evenements": 33,
    "confirmes": 7,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1250,7 +1250,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6.3,
+   "score": 6.2,
    "evenements": 22,
    "confirmes": 2,
    "terroristes": 0,
@@ -1545,7 +1545,7 @@
     4,
     0,
     217,
-    113
+    112
    ],
    "lieux": [
     [
@@ -2693,7 +2693,7 @@
    "tendance": [
     15,
     2,
-    157,
+    159,
     42
    ],
    "lieux": [
@@ -2771,6 +2771,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Putsch manqué au Bénin : Le procureur spécial près la Criet annonce 16 nouvelles interpellations et dit avoir localisé les autres fugitifs",
+     "extrait": "Le dimanche 7 décembre 2025, les fondations de la République du Bénin ont vacillé. En effet, le pays a failli basculer sous régime militaire.",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Afrique/putsch-manque-au-benin-le-procureur-special-pres-la-criet-annonce-16-nouvelles-interpellations-et-dit-avoir-localise-les-autres-fugitifs_n_999007843.html"
+    },
+    {
      "date": "30/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
@@ -2780,17 +2791,6 @@
      "recoupe": false,
      "src": "Burkina24",
      "url": "https://burkina24.com/2026/12/30/benin-certains-auteurs-du-coup-detat-de-2025-arretes/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Putsch manqué au Bénin : Le procureur spécial près la Criet annonce 16 nouvelles interpellations et dit avoir localisé les autres fugitifs",
-     "extrait": "Le dimanche 7 décembre 2025, les fondations de la République du Bénin ont vacillé. En effet, le pays a failli basculer sous régime militaire.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/Afrique/putsch-manque-au-benin-le-procureur-special-pres-la-criet-annonce-16-nouvelles-interpellations-et-dit-avoir-localise-les-autres-fugitifs_n_999007843.html"
     },
     {
      "date": "30/12/2026",
@@ -3229,7 +3229,7 @@
    "tendance": [
     98,
     11,
-    1082,
+    1086,
     102
    ],
    "lieux": [
@@ -4215,7 +4215,7 @@
    "tendance": [
     23,
     6,
-    189,
+    190,
     24
    ],
    "lieux": [
@@ -4785,8 +4785,8 @@
    "tendance": [
     16,
     1,
-    276,
-    31
+    275,
+    32
    ],
    "lieux": [
     [
@@ -5394,7 +5394,7 @@
    "tendance": [
     13,
     2,
-    322,
+    323,
     56
    ],
    "lieux": [
@@ -5694,7 +5694,7 @@
    "tendance": [
     7,
     0,
-    119,
+    122,
     10
    ],
    "lieux": [
@@ -5704,7 +5704,7 @@
      0,
      [
       [
-       "30/12/2026",
+       "31/12/2026",
        "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
        "Egypt Independent",
        "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
@@ -5733,7 +5733,7 @@
    ],
    "derniers": [
     {
-     "date": "30/12/2026",
+     "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
@@ -6033,7 +6033,7 @@
    "tendance": [
     3,
     0,
-    285,
+    286,
     26
    ],
    "lieux": [
@@ -6122,9 +6122,9 @@
    },
    "accidents": {
     "Épidémies": [
-     5,
+     4,
      12,
-     5
+     6
     ],
     "Incendies et explosions accidentelles": [
      2,
@@ -6276,8 +6276,8 @@
    "tendance": [
     33,
     10,
-    440,
-    196
+    437,
+    198
    ],
    "lieux": [
     [
@@ -7601,8 +7601,8 @@
    },
    "accidents": {
     "Épidémies": [
-     3,
      4,
+     5,
      1
     ],
     "Accidents de la route": [
@@ -7649,6 +7649,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "La transparence et la préparation sont essentielles à la réussite du confinement de l’épidémie d’Ebola au Kenya",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "KBC",
+     "url": "https://www.kbc.co.ke/transparency-preparedness-key-to-kenyas-successful-containment-of-ebola-outbreak/"
+    },
     {
      "date": "30/12/2026",
      "type": "Épidémies",
@@ -7730,7 +7741,7 @@
    "tendance": [
     26,
     3,
-    194,
+    195,
     25
    ],
    "lieux": [
@@ -10175,9 +10186,9 @@
    },
    "accidents": {
     "Effondrements et naufrages": [
+     2,
      3,
-     3,
-     0
+     1
     ],
     "Accidents de la route": [
      1,
@@ -10303,8 +10314,8 @@
    "tendance": [
     7,
     2,
-    134,
-    18
+    133,
+    19
    ],
    "lieux": [
     [
@@ -10629,8 +10640,8 @@
    "tendance": [
     15,
     4,
-    374,
-    55
+    373,
+    56
    ],
    "lieux": [
     [
@@ -11144,7 +11155,7 @@
    "tendance": [
     36,
     2,
-    245,
+    246,
     18
    ],
    "lieux": [
@@ -11757,7 +11768,7 @@
    "tendance": [
     12,
     8,
-    229,
+    230,
     151
    ],
    "lieux": [
@@ -12060,13 +12071,13 @@
      2
     ],
     "Attaques et combats": [
-     105,
-     117,
+     106,
+     118,
      12
     ],
     "Terrorisme": [
-     37,
-     44,
+     38,
+     45,
      7
     ],
     "Manifestations et émeutes": [
@@ -12372,10 +12383,10 @@
     }
    ],
    "tendance": [
-    270,
+    272,
     32,
-    2712,
-    257
+    2718,
+    263
    ],
    "lieux": [
     [
@@ -12422,15 +12433,15 @@
      [
       [
        "31/12/2026",
-       "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
-       "Leadership",
-       "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
-      ],
-      [
-       "31/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "31/12/2026",
+       "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
+       "Leadership",
+       "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
       ],
       [
        "31/12/2026",
@@ -12528,9 +12539,15 @@
     ],
     [
      "Kaduna",
-     12,
+     13,
      3,
      [
+      [
+       "31/12/2026",
+       "Quatre policiers tués dans une embuscade au poste de contrôle de Kaduna",
+       "Leadership",
+       "https://leadership.ng/4-police-officers-killed-in-southern-kaduna-checkpoint-ambush/"
+      ],
       [
        "31/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -12554,12 +12571,6 @@
        "Des hommes armés décapitent un éleveur dans la communauté de Kaduna",
        "Daily Trust",
        "https://dailytrust.com/gunmen-behead-herder-in-kaduna-community/"
-      ],
-      [
-       "25/12/2026",
-       "Des troupes tuent quatre terroristes à Kaduna, Zampara",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
       ]
      ]
     ],
@@ -13156,6 +13167,43 @@
      ]
     ],
     [
+     "Yobe",
+     5,
+     3,
+     [
+      [
+       "31/12/2026",
+       "Deux collecteurs d'impôts terroristes présumés arrêtés à Yobe",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/31/two-suspected-terrorist-tax-collectors-arrested-in-yobe/"
+      ],
+      [
+       "23/12/2026",
+       "Yobe ADC allègue attaque contre des membres, destruction de matériel de campagne",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/yobe-adc-alleges-attack-on-members-destruction-of-campaign-materials/"
+      ],
+      [
+       "12/12/2026",
+       "Yobe CP visite un commissariat attaqué par Boko Haram",
+       "The Sun Nigeria",
+       "https://thesun.ng/yobe-cp-visits-police-station-attacked-by-boko-haram/"
+      ],
+      [
+       "11/12/2026",
+       "Nigeria: quatre douaniers et un policier tués par des jihadistes présumés (milices)",
+       "Dakar Actu",
+       "https://www.dakaractu.com/Nigeria-quatre-douaniers-et-un-policier-tues-par-des-jihadistes-presumes-milices_a279081.html"
+      ],
+      [
+       "11/12/2026",
+       "Quatre agents des douanes seraient morts dans une attaque armée contre une communauté de l'État de Yobe",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/four-customs-officers-feared-dead-as-gunmen-attack-yobe-community/"
+      ]
+     ]
+    ],
+    [
      "Bauchi",
      4,
      1,
@@ -13338,37 +13386,6 @@
        "Barkin Ladi: La FOI contre Dachomo, dit commandant non présent pendant l'attaque",
        "The Sun Nigeria",
        "https://thesun.ng/barkin-ladi-jtf-counters-dachomo-says-commander-not-present-during-attack/"
-      ]
-     ]
-    ],
-    [
-     "Yobe",
-     4,
-     2,
-     [
-      [
-       "23/12/2026",
-       "Yobe ADC allègue attaque contre des membres, destruction de matériel de campagne",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/yobe-adc-alleges-attack-on-members-destruction-of-campaign-materials/"
-      ],
-      [
-       "12/12/2026",
-       "Yobe CP visite un commissariat attaqué par Boko Haram",
-       "The Sun Nigeria",
-       "https://thesun.ng/yobe-cp-visits-police-station-attacked-by-boko-haram/"
-      ],
-      [
-       "11/12/2026",
-       "Nigeria: quatre douaniers et un policier tués par des jihadistes présumés (milices)",
-       "Dakar Actu",
-       "https://www.dakaractu.com/Nigeria-quatre-douaniers-et-un-policier-tues-par-des-jihadistes-presumes-milices_a279081.html"
-      ],
-      [
-       "11/12/2026",
-       "Quatre agents des douanes seraient morts dans une attaque armée contre une communauté de l'État de Yobe",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/four-customs-officers-feared-dead-as-gunmen-attack-yobe-community/"
       ]
      ]
     ],
@@ -13693,6 +13710,19 @@
      ]
     ],
     [
+     "Southern Kaduna",
+     1,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Quatre policiers tués dans une embuscade au poste de contrôle de Kaduna",
+       "Leadership",
+       "https://leadership.ng/4-police-officers-killed-in-southern-kaduna-checkpoint-ambush/"
+      ]
+     ]
+    ],
+    [
      "Taraba",
      1,
      0,
@@ -13735,14 +13765,14 @@
    "derniers": [
     {
      "date": "31/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "mod",
-     "titre": "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Quatre policiers tués dans une embuscade au poste de contrôle de Kaduna",
      "extrait": "",
-     "lieu": "Zamfara",
+     "lieu": "Southern Kaduna, Kaduna",
      "recoupe": false,
      "src": "Leadership",
-     "url": "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
+     "url": "https://leadership.ng/4-police-officers-killed-in-southern-kaduna-checkpoint-ambush/"
     },
     {
      "date": "31/12/2026",
@@ -13754,6 +13784,28 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "mod",
+     "titre": "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
+     "extrait": "",
+     "lieu": "Zamfara",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Deux collecteurs d'impôts terroristes présumés arrêtés à Yobe",
+     "extrait": "",
+     "lieu": "Yobe",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/31/two-suspected-terrorist-tax-collectors-arrested-in-yobe/"
     },
     {
      "date": "31/12/2026",
@@ -13820,28 +13872,6 @@
      "recoupe": false,
      "src": "Daily Trust",
      "url": "https://dailytrust.com/bandits-kill-imam-two-others-rustle-over-100-animals-in-sokoto/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "mod",
-     "titre": "2027: Tout n'est pas juste en politique - Atiku s'attaque à Tinubu",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/30/2027-everything-not-fair-in-politics-atiku-tackles-tinubu/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Edo: Jeune homme abattu dans une attaque de culte présumée, femme touchée par une balle perdue",
-     "extrait": "",
-     "lieu": "Edo",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/30/edo-young-man-shot-dead-in-suspected-cult-attack-woman-hit-by-stray-bullet/"
     }
    ]
   },
@@ -14055,8 +14085,8 @@
    "tendance": [
     41,
     3,
-    267,
-    28
+    269,
+    29
    ],
    "lieux": [
     [
@@ -14938,8 +14968,8 @@
    "tendance": [
     44,
     15,
-    1487,
-    685
+    1485,
+    687
    ],
    "lieux": [
     [
@@ -15330,7 +15360,7 @@
    "tendance": [
     39,
     5,
-    271,
+    273,
     24
    ],
    "lieux": [
@@ -15776,8 +15806,8 @@
      1
     ],
     "Attaques et combats": [
-     22,
-     25,
+     23,
+     26,
      3
     ],
     "Criminalité violente": [
@@ -15915,9 +15945,9 @@
     }
    ],
    "tendance": [
-    39,
+    40,
     6,
-    287,
+    288,
     25
    ],
    "lieux": [
@@ -16211,6 +16241,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Un caméraman d'Al Jazeera parmi les trois tués dans une frappe de drone de RSF à Gedaref",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Radio Tamazuj",
+     "url": "https://www.radiotamazuj.org/en/news/article/al-jazeera-cameraman-among-three-killed-in-rsf-drone-strike-in-gedaref"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Autres violences",
      "niveau": "high",
      "titre": "Soudan du Sud en 2026: massacres, arrestations, sanctions et liens plus étroits avec la Russie",
@@ -16307,17 +16348,6 @@
      "recoupe": true,
      "src": "ReliefWeb",
      "url": "https://reliefweb.int/report/south-sudan/msf-halts-all-activities-pieri-jonglei-state-due-insecurity-and-threat-clashes"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "120 morts en quatre jours de violences intercommunautaires à Tonj-Nord, selon le ministre",
-     "extrait": "",
-     "lieu": "Warrap",
-     "recoupe": true,
-     "src": "Eye Radio",
-     "url": "https://eyeradio.org/120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says/?utm_source=rss&utm_medium=rss&utm_campaign=120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says"
     }
    ]
   },
@@ -17382,7 +17412,7 @@
    "tendance": [
     10,
     1,
-    451,
+    453,
     12
    ],
    "lieux": [
@@ -17562,8 +17592,8 @@
    },
    "accidents": {
     "Accidents de la route": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Épidémies": [
@@ -17601,9 +17631,32 @@
        "https://www.jornalnoticias.co.mz/destaque/inundacoes-fazem-cinco-mortos-em-dar-es-salaam/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
       ]
      ]
+    ],
+    [
+     "Tanga",
+     1,
+     [
+      [
+       "31/12/2026",
+       "TPDF Le général de brigade Makabali meurt après un accident de la route à Tanga",
+       "therespondents.co.tz",
+       "https://www.therespondents.co.tz/feeds/4132345314151876619/comments/default"
+      ]
+     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "TPDF Le général de brigade Makabali meurt après un accident de la route à Tanga",
+     "extrait": "",
+     "lieu": "Tanga",
+     "recoupe": false,
+     "src": "therespondents.co.tz",
+     "url": "https://www.therespondents.co.tz/feeds/4132345314151876619/comments/default"
+    },
     {
      "date": "25/12/2026",
      "type": "Inondations et intempéries",
@@ -17674,7 +17727,7 @@
    "tendance": [
     1,
     0,
-    101,
+    102,
     7
    ],
    "lieux": [],
@@ -17931,8 +17984,8 @@
    "tendance": [
     7,
     4,
-    185,
-    54
+    183,
+    56
    ],
    "lieux": [
     [
