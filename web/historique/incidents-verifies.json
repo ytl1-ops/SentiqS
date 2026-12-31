@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T14:33:05.585Z",
+ "genere": "2026-12-31T14:43:40.501Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1016,8 +1016,8 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 2.3,
-   "evenements": 6,
+   "score": 2.8,
+   "evenements": 7,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1163,9 +1163,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.2,
+   "score": 52.7,
    "evenements": 181,
-   "confirmes": 59,
+   "confirmes": 60,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -2059,7 +2059,7 @@
    "tendance": [
     10,
     7,
-    338,
+    339,
     201
    ],
    "lieux": [
@@ -5752,8 +5752,8 @@
      0
     ],
     "Autres violences": [
-     1,
-     1,
+     2,
+     2,
      0
     ]
    },
@@ -5761,9 +5761,9 @@
    "zonesAccidents": [],
    "derniersAccidents": [],
    "tendance": [
-    7,
+    8,
     0,
-    126,
+    128,
     10
    ],
    "lieux": [
@@ -5801,6 +5801,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "L'Ethiopie affirme que les bombardements soudanais ont tué des dizaines de civils à Metema",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Garowe Online",
+     "url": "https://www.garoweonline.com/en/world/africa/ethiopia-says-sudanese-shelling-killed-scores-of-civilians-in-metema"
+    },
     {
      "date": "31/12/2026",
      "type": "Attaques et combats",
@@ -7221,7 +7232,7 @@
    "tendance": [
     12,
     7,
-    327,
+    328,
     181
    ],
    "lieux": [
@@ -8398,7 +8409,7 @@
    "tendance": [
     4,
     4,
-    115,
+    116,
     15
    ],
    "lieux": [
@@ -10733,7 +10744,7 @@
    "tendance": [
     15,
     4,
-    371,
+    372,
     64
    ],
    "lieux": [
@@ -12491,8 +12502,8 @@
    "tendance": [
     275,
     33,
-    2734,
-    285
+    2732,
+    287
    ],
    "lieux": [
     [
@@ -15098,7 +15109,7 @@
    "tendance": [
     44,
     16,
-    1479,
+    1480,
     714
    ],
    "lieux": [
@@ -17211,7 +17222,7 @@
     3,
     2,
     207,
-    183
+    182
    ],
    "lieux": [
     [
@@ -17554,7 +17565,7 @@
    "tendance": [
     11,
     1,
-    466,
+    467,
     12
    ],
    "lieux": [
@@ -18806,8 +18817,8 @@
    },
    "accidents": {
     "Épidémies": [
-     3,
      4,
+     5,
      1
     ],
     "Accidents de la route": [
@@ -18836,6 +18847,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Le Nord enregistre 209 cas de choléra, trois décès depuis l'épidémie",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Lusaka Times — Zambie",
+     "url": "https://www.lusakatimes.com/2026/12/31/northern-records-209-cholera-cases-three-deaths-since-outbreak/"
+    },
     {
      "date": "27/12/2026",
      "type": "Effondrements et naufrages",
@@ -18906,7 +18928,7 @@
    "tendance": [
     9,
     1,
-    85,
+    86,
     16
    ],
    "lieux": [
