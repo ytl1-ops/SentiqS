@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T12:59:31.650Z",
+ "genere": "2026-12-31T13:28:54.594Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -974,7 +974,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 8.6,
+   "score": 5.8,
    "evenements": 10,
    "confirmes": 3,
    "terroristes": 2,
@@ -1163,7 +1163,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.1,
+   "score": 52.4,
    "evenements": 181,
    "confirmes": 59,
    "terroristes": 11,
@@ -1212,8 +1212,8 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 17.9,
-   "evenements": 34,
+   "score": 17.6,
+   "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1233,7 +1233,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.9,
+   "score": 8.8,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -2059,8 +2059,8 @@
    "tendance": [
     10,
     7,
-    338,
-    201
+    337,
+    202
    ],
    "lieux": [
     [
@@ -2712,7 +2712,7 @@
     15,
     2,
     161,
-    44
+    45
    ],
    "lieux": [
     [
@@ -3247,8 +3247,8 @@
    "tendance": [
     98,
     13,
-    1082,
-    120
+    1083,
+    121
    ],
    "lieux": [
     [
@@ -4121,8 +4121,8 @@
      0
     ],
     "Terrorisme": [
-     1,
-     1,
+     2,
+     2,
      0
     ]
    },
@@ -4276,17 +4276,23 @@
     }
    ],
    "tendance": [
-    25,
+    26,
     6,
-    197,
+    198,
     24
    ],
    "lieux": [
     [
      "Bangui",
-     10,
-     0,
+     11,
+     1,
      [
+      [
+       "31/12/2026",
+       "Centrafrique : quand défendre devient un délit, le spectre du terrorisme d’État plane sur l’affaire Armel Sayo",
+       "Corbeau News Centrafrique",
+       "https://corbeaunews-centrafrique.org/affaire-armel-sayo-avocats-inculpes/"
+      ],
       [
        "22/12/2026",
        "Braquage en plein jour à Bangui : quatre mercenaires russes du groupe Wagner arrachent sa moto à un jeune homme sous les yeux de policiers impuissants",
@@ -4310,12 +4316,6 @@
        "Bangui : une jeune maman et son bébé de 6 mois tués dans un braquage",
        "Radio Ndeke Luka (RCA)",
        "https://www.radiondekeluka.org/109849-bangui-une-jeune-maman-et-son-bebe-de-6-mois-tues-dans-un-braquage"
-      ],
-      [
-       "10/12/2026",
-       "Centrafrique : deux caporaux des FACA de retour d’Ouganda pris en flagrant délit de vol de moto et violemment lynchés à Bangui",
-       "Corbeau News Centrafrique",
-       "https://corbeaunews-centrafrique.org/centrafrique-deux-caporaux-des-faca-de-retour-douganda-pris-en-flagrant-delit-de-vol-de-moto-et-violemment-lynches-a-bangui/"
       ]
      ]
     ],
@@ -4384,6 +4384,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Centrafrique : quand défendre devient un délit, le spectre du terrorisme d’État plane sur l’affaire Armel Sayo",
+     "extrait": "Écouter l’articleTélécharger À Bangui, l’inculpation de trois avocats sous les mêmes chefs d’accusation que leur client transforme l’affaire Armel Sayo en un redoutable instrument d’intimidation et…",
+     "lieu": "Bangui",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/affaire-armel-sayo-avocats-inculpes/"
+    },
     {
      "date": "31/12/2026",
      "type": "Autres violences",
@@ -4482,17 +4493,6 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/une-armee-otage-politique-le-constat-delie-oueifio-sur-linfiltration-des-fibres-ethniques-et-financieres-dans-la-defense-nationale/"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "La subordination du pouvoir judiciaire au pouvoir exécutif, les notions d’atteinte à la sûreté de l’État, de comploteur, de terroriste, de criminel en RCA… des qualifications à géométrie variable au service du pouvoir",
-     "extrait": "Écouter l’articleTélécharger Depuis le 21 décembre 2026, des quotidiens indépendants centrafricains évoquent une nouvelle affaire judiciaire en République centrafricaine au travers du prisme de…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Corbeau News Centrafrique",
-     "url": "https://corbeaunews-centrafrique.org/armel-sayo-justice-centrafrique/"
     }
    ]
   },
@@ -5463,8 +5463,8 @@
    "tendance": [
     13,
     2,
-    321,
-    62
+    320,
+    63
    ],
    "lieux": [
     [
@@ -6102,7 +6102,7 @@
    "tendance": [
     3,
     0,
-    290,
+    291,
     27
    ],
    "lieux": [
@@ -6345,8 +6345,8 @@
    "tendance": [
     34,
     10,
-    434,
-    200
+    433,
+    201
    ],
    "lieux": [
     [
@@ -7221,7 +7221,7 @@
    "tendance": [
     12,
     7,
-    322,
+    324,
     181
    ],
    "lieux": [
@@ -7413,7 +7413,7 @@
      "titre": "Sports de combat : l’Union dresse le bilan de 2026 et dévoile ses ambitions pour l’année 2027",
      "extrait": "À l’occasion d’une conférence de presse tenue ce mercredi 30 décembre 2026, à Conakry, l’Union des sports de combat a présenté le bilan de ses activités au cours de l’année écoulée et ses…",
      "lieu": "Conakry",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Mediaguinee",
      "url": "https://mediaguinee.com/2026/12/sports-de-combat-lunion-dresse-le-bilan-de-2026-et-devoile-ses-ambitions-pour-lannee-2027/"
     },
@@ -7834,7 +7834,7 @@
    "tendance": [
     27,
     3,
-    198,
+    199,
     27
    ],
    "lieux": [
@@ -8398,7 +8398,7 @@
    "tendance": [
     4,
     4,
-    114,
+    115,
     15
    ],
    "lieux": [
@@ -9052,8 +9052,8 @@
    "tendance": [
     12,
     0,
-    200,
-    34
+    197,
+    37
    ],
    "lieux": [
     [
@@ -9515,8 +9515,8 @@
    "tendance": [
     48,
     42,
-    456,
-    314
+    455,
+    315
    ],
    "lieux": [
     [
@@ -10733,7 +10733,7 @@
    "tendance": [
     15,
     4,
-    372,
+    373,
     62
    ],
    "lieux": [
@@ -12491,8 +12491,8 @@
    "tendance": [
     274,
     33,
-    2735,
-    277
+    2732,
+    281
    ],
    "lieux": [
     [
@@ -14147,8 +14147,8 @@
      0
     ],
     "Effondrements et naufrages": [
-     2,
-     2,
+     3,
+     3,
      0
     ]
    },
@@ -14167,6 +14167,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Effondrements et naufrages",
+     "niveau": "mod",
+     "titre": "Hiba Morgan d'Al Jazeera s'effondre en direct tout en se souvenant du cameraman tué au Soudan",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/al-jazeeras-hiba-morgan-breaks-down-live-on-air-while-remembering-cameraman-killed-in-sudan/?utm_source=rss&utm_medium=rss&utm_campaign=al-jazeeras-hiba-morgan-breaks-down-live-on-air-while-remembering-cameraman-killed-in-sudan"
+    },
     {
      "date": "22/12/2026",
      "type": "Effondrements et naufrages",
@@ -14204,7 +14215,7 @@
    "tendance": [
     40,
     4,
-    267,
+    268,
     33
    ],
    "lieux": [
@@ -14656,8 +14667,8 @@
      5
     ],
     "Accidents de la route": [
-     10,
-     19,
+     11,
+     20,
      6
     ],
     "Inondations et intempéries": [
@@ -14975,6 +14986,17 @@
    "derniersAccidents": [
     {
      "date": "31/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Ngaye Mékhé : une collision entre trois véhicules fait 2 morts et 12 blessés",
+     "extrait": "À Ngaye Mékhé, un tracteur, un autocar et un troisième véhicule sont impliqués dans un accident survenu de nuit. Le bilan provisoire est de 2 morts et 12 blessés.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Senego",
+     "url": "https://senego.com/ngaye-mekhe-une-collision-entre-trois-vehicules-fait-2-morts-et-12-blesses_2040933.html"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
      "titre": "Rétro économie 2026 : L’année de la tempête, où le Sénégal reconquiert la confiance de ses partenaires...",
@@ -15071,24 +15093,13 @@
      "recoupe": true,
      "src": "Le Soleil",
      "url": "https://lesoleil.sn/actualites/environnement/bilan-des-inondations-de-2026-letat-acte-la-fin-de-la-riposte-durgence/"
-    },
-    {
-     "date": "26/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Mystère à Kolda : le véhicule d'une agente de santé « incendié », quatre autres vandalisés",
-     "extrait": "Le véhicule d'une agente du District sanitaire a été ravagé par les flammes à Sikilo-Médina Chérif.",
-     "lieu": "Kolda",
-     "recoupe": false,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/Societe/mystere-a-kolda-le-vehicule-dune-agente-de-sante-incendie-quatre-autres-vandalises_n_999007438.html"
     }
    ],
    "tendance": [
     44,
     16,
-    1483,
-    706
+    1479,
+    712
    ],
    "lieux": [
     [
@@ -15931,9 +15942,9 @@
      1
     ],
     "Attaques et combats": [
-     24,
+     23,
      27,
-     3
+     4
     ],
     "Criminalité violente": [
      1,
@@ -16070,10 +16081,10 @@
     }
    ],
    "tendance": [
-    41,
-    6,
-    286,
-    28
+    40,
+    7,
+    285,
+    29
    ],
    "lieux": [
     [
@@ -17199,8 +17210,8 @@
    "tendance": [
     3,
     2,
-    205,
-    184
+    206,
+    183
    ],
    "lieux": [
     [
@@ -17543,7 +17554,7 @@
    "tendance": [
     11,
     1,
-    463,
+    466,
     12
    ],
    "lieux": [
@@ -18512,7 +18523,7 @@
    "tendance": [
     33,
     1,
-    364,
+    366,
     22
    ],
    "lieux": [
@@ -19060,9 +19071,9 @@
   "ZW": {
    "stats": {
     "Autres violences": [
+     2,
      3,
-     3,
-     0
+     1
     ],
     "Attaques et combats": [
      5,
@@ -19216,10 +19227,10 @@
     }
    ],
    "tendance": [
-    9,
-    0,
-    98,
-    12
+    8,
+    1,
+    97,
+    13
    ],
    "lieux": [
     [
