@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T04:20:02.238Z",
+ "genere": "2026-12-31T05:35:30.689Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -942,8 +942,8 @@
    "terroristesConfirmes": 1
   },
   "CF": {
-   "score": 2,
-   "evenements": 10,
+   "score": 1.9,
+   "evenements": 9,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.7,
+   "score": 49.4,
    "evenements": 179,
    "confirmes": 58,
    "terroristes": 11,
@@ -4038,9 +4038,9 @@
      3
     ],
     "Enlèvements": [
-     4,
+     3,
      6,
-     2
+     3
     ],
     "Criminalité violente": [
      9,
@@ -4213,10 +4213,10 @@
     }
    ],
    "tendance": [
-    24,
-    5,
-    190,
-    23
+    23,
+    6,
+    189,
+    24
    ],
    "lieux": [
     [
@@ -6276,8 +6276,8 @@
    "tendance": [
     33,
     10,
-    441,
-    194
+    439,
+    196
    ],
    "lieux": [
     [
@@ -10629,8 +10629,8 @@
    "tendance": [
     15,
     4,
-    375,
-    54
+    374,
+    55
    ],
    "lieux": [
     [
@@ -11543,8 +11543,8 @@
    "tendance": [
     5,
     0,
-    108,
-    9
+    106,
+    11
    ],
    "lieux": [
     [
@@ -12065,8 +12065,8 @@
      12
     ],
     "Terrorisme": [
-     37,
-     43,
+     38,
+     44,
      6
     ],
     "Manifestations et émeutes": [
@@ -12372,10 +12372,10 @@
     }
    ],
    "tendance": [
-    269,
+    270,
     31,
-    2697,
-    251
+    2702,
+    253
    ],
    "lieux": [
     [
@@ -13735,6 +13735,28 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Le Bénin annonce de nouvelles arrestations pour le coup d'État déjoué de 2025",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/benin-announces-more-arrests-over-foiled-2025-coup/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Un groupe basé aux États-Unis cherche une action mondiale contre le terrorisme au Nigeria",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Daily Trust",
+     "url": "https://dailytrust.com/us-based-group-seeks-global-action-against-terrorism-in-nigeria/"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "IGP déploie une équipe FCID dans les rivières après une attaque présumée contre Amaechi",
@@ -13779,17 +13801,6 @@
     },
     {
      "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Le Bénin annonce de nouvelles arrestations pour le coup d'État déjoué de 2025",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/benin-announces-more-arrests-over-foiled-2025-coup/"
-    },
-    {
-     "date": "30/12/2026",
      "type": "Criminalité violente",
      "niveau": "crit",
      "titre": "Des bandits tuent Imam, deux autres, bruissent plus de 100 animaux à Sokoto",
@@ -13831,17 +13842,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/30/2027-dont-you-ever-say-that-again-okorocha-clashes-with-uzodimma-at-apc-rally-video/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Dons: Sowore a fait confiance aux protestations mais pas au pouvoir – Shehu Sani",
-     "extrait": "",
-     "lieu": "Kaduna",
-     "recoupe": false,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/donations-sowore-trusted-with-protests-but-not-power-shehu-sani/"
     }
    ]
   },
@@ -14055,7 +14055,7 @@
    "tendance": [
     41,
     3,
-    265,
+    266,
     28
    ],
    "lieux": [
@@ -14507,8 +14507,8 @@
      5
     ],
     "Accidents de la route": [
-     9,
-     18,
+     10,
+     19,
      6
     ],
     "Inondations et intempéries": [
@@ -14809,9 +14809,32 @@
        "https://www.pressafrik.com/Accident-de-la-circulation-29-morts-enregistres-a-Saint-Louis-au-premier-semestre-2026_a314869.html"
       ]
      ]
+    ],
+    [
+     "Tivaouane",
+     1,
+     [
+      [
+       "31/12/2026",
+       "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de Méckhé",
+       "APS — Agence Sénégalaise Presse",
+       "https://aps.sn/tivaouane-deux-morts-et-douze-blesses-graves-dans-un-accident-de-la-circulation-a-hauteur-de-meckhe/"
+      ]
+     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de Méckhé",
+     "extrait": "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de MéckhéTivaouane, 31 déc (APS) – Deux personnes ont perdu la vie et douze autres ont été grièvement…",
+     "lieu": "Tivaouane",
+     "recoupe": false,
+     "src": "APS — Agence Sénégalaise Presse",
+     "url": "https://aps.sn/tivaouane-deux-morts-et-douze-blesses-graves-dans-un-accident-de-la-circulation-a-hauteur-de-meckhe/"
+    },
     {
      "date": "30/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -14910,24 +14933,13 @@
      "recoupe": false,
      "src": "France 24",
      "url": "https://www.france24.com/fr/afrique/20261225-ebola-vaincu-au-kenya-accord-entre-le-fmi-et-dakar-la-monusco-prolong%C3%A9e-d-un-an-l-hebdo-afrique"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Collision entre un bus du BRT et une moto : le récit d’un témoin en vidéo",
-     "extrait": "Un accident a impliqué un bus du Bus Rapid Transit et une moto. Dans une vidéo, un témoin raconte les circonstances de la collision et la violence de l’impact.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Senego",
-     "url": "https://senego.com/collision-entre-un-bus-du-brt-et-une-moto-le-recit-dun-temoin-en-video_2038352.html"
     }
    ],
    "tendance": [
     44,
     15,
     1489,
-    682
+    683
    ],
    "lieux": [
     [
@@ -15318,7 +15330,7 @@
    "tendance": [
     39,
     5,
-    269,
+    270,
     24
    ],
    "lieux": [
@@ -15905,7 +15917,7 @@
    "tendance": [
     38,
     6,
-    285,
+    286,
     25
    ],
    "lieux": [
@@ -18120,8 +18132,8 @@
      0
     ],
     "Manifestations et émeutes": [
-     1,
-     1,
+     2,
+     2,
      0
     ]
    },
@@ -18142,6 +18154,11 @@
      0
     ],
     "Épidémies": [
+     1,
+     1,
+     0
+    ],
+    "Effondrements et naufrages": [
      1,
      1,
      0
@@ -18186,6 +18203,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Effondrements et naufrages",
+     "niveau": "mod",
+     "titre": "Deux personnes tuées dans l'effondrement de l'immeuble de Joburg",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/southafrica/news/two-people-killed-in-joburg-building-collapse-20261231/"
+    },
     {
      "date": "29/12/2026",
      "type": "Accidents de la route",
@@ -18276,9 +18304,9 @@
     }
    ],
    "tendance": [
-    30,
+    31,
     1,
-    356,
+    359,
     18
    ],
    "lieux": [
@@ -18425,6 +18453,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Une association de bus menace Joburg de manifestations contre des rangs illégaux présumés",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Citizen",
+     "url": "https://www.citizen.co.za/news/bus-association-threatens-joburg-protests-over-alleged-illegal-ranks/"
+    },
+    {
      "date": "30/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
@@ -18522,17 +18561,6 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "La police de Mpumalanga recherche un bébé de deux mois enlevé le jour de Noël",
-     "extrait": "",
-     "lieu": "Mpumalanga",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-mpumalanga-police-search-for-two-month-old-infant-abducted-on-christmas-day/"
     }
    ]
   },
