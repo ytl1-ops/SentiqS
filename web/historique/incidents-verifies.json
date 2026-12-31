@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T21:46:04.324Z",
+ "genere": "2026-12-31T22:14:37.339Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -953,7 +953,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25,
+   "score": 24.9,
    "evenements": 78,
    "confirmes": 24,
    "terroristes": 2,
@@ -1163,8 +1163,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.7,
-   "evenements": 184,
+   "score": 51.5,
+   "evenements": 185,
    "confirmes": 59,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -3254,7 +3254,7 @@
     97,
     14,
     1084,
-    134
+    135
    ],
    "lieux": [
     [
@@ -4860,7 +4860,7 @@
    "tendance": [
     15,
     2,
-    266,
+    267,
     43
    ],
    "lieux": [
@@ -5090,7 +5090,7 @@
    "tendance": [
     4,
     0,
-    69,
+    70,
     0
    ],
    "lieux": [
@@ -6362,8 +6362,8 @@
    "tendance": [
     34,
     10,
-    431,
-    203
+    430,
+    204
    ],
    "lieux": [
     [
@@ -7239,7 +7239,7 @@
     12,
     7,
     337,
-    177
+    176
    ],
    "lieux": [
     [
@@ -9567,7 +9567,7 @@
    "tendance": [
     46,
     43,
-    453,
+    454,
     314
    ],
    "lieux": [
@@ -12219,8 +12219,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     52,
-     57,
+     53,
+     58,
      5
     ],
     "Criminalité violente": [
@@ -12577,9 +12577,9 @@
     }
    ],
    "tendance": [
-    280,
+    281,
     34,
-    2758,
+    2762,
     306
    ],
    "lieux": [
@@ -13767,6 +13767,25 @@
      ]
     ],
     [
+     "Taraba",
+     2,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Des chasseurs et des jeunes sauvent des résidents enlevés après une bataille d'armes à feu à Taraba",
+       "Leadership",
+       "https://leadership.ng/hunters-youths-rescue-abducted-residents-after-gun-battle-in-taraba/"
+      ],
+      [
+       "31/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ]
+     ]
+    ],
+    [
      "Aba",
      1,
      0,
@@ -13936,19 +13955,6 @@
      ]
     ],
     [
-     "Taraba",
-     1,
-     0,
-     [
-      [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ]
-     ]
-    ],
-    [
      "Umuahia",
      1,
      1,
@@ -13976,6 +13982,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Des chasseurs et des jeunes sauvent des résidents enlevés après une bataille d'armes à feu à Taraba",
+     "extrait": "",
+     "lieu": "Taraba",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/hunters-youths-rescue-abducted-residents-after-gun-battle-in-taraba/"
+    },
     {
      "date": "31/12/2026",
      "type": "Terrorisme",
@@ -14074,17 +14091,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/nigerias-civic-space-is-under-attack-says-amnesty-international-chair-rafsanjani/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Gombe: La police arrête quatre personnes pour une attaque mortelle lors d'un rassemblement du PDP",
-     "extrait": "",
-     "lieu": "Gombe",
-     "recoupe": true,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/gombe-police-arrest-four-over-fatal-attack-during-pdp-rally/"
     }
    ]
   },
@@ -15199,7 +15205,7 @@
     45,
     15,
     1494,
-    720
+    719
    ],
    "lieux": [
     [
@@ -16183,8 +16189,8 @@
    "tendance": [
     39,
     8,
-    283,
-    32
+    282,
+    33
    ],
    "lieux": [
     [
@@ -16899,7 +16905,7 @@
    "tendance": [
     18,
     2,
-    268,
+    269,
     18
    ],
    "lieux": [
@@ -17311,7 +17317,7 @@
     2,
     3,
     209,
-    181
+    182
    ],
    "lieux": [
     [
@@ -17654,8 +17660,8 @@
    "tendance": [
     11,
     1,
-    472,
-    13
+    471,
+    14
    ],
    "lieux": [
     [
