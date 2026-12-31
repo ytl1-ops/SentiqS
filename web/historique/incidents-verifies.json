@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T06:08:32.208Z",
+ "genere": "2026-12-31T06:38:25.673Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -482,7 +482,7 @@
     "title": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
     "level": "rouge",
     "weight": 2,
-    "src": "France 24 · RFI Afrique",
+    "src": "France 24 · RFI Afrique · Hiiraan Online — Somalie",
     "url": "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
    },
    {
@@ -935,7 +935,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.2,
+   "score": 26.1,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -956,7 +956,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 6.7,
+   "score": 6.9,
    "evenements": 11,
    "confirmes": 3,
    "terroristes": 2,
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.8,
+   "score": 49.5,
    "evenements": 178,
    "confirmes": 58,
    "terroristes": 11,
@@ -1187,7 +1187,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.7,
+   "score": 7.6,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
@@ -2041,7 +2041,7 @@
    "tendance": [
     10,
     7,
-    332,
+    333,
     198
    ],
    "lieux": [
@@ -3230,7 +3230,7 @@
     98,
     11,
     1082,
-    101
+    102
    ],
    "lieux": [
     [
@@ -6276,7 +6276,7 @@
    "tendance": [
     33,
     10,
-    439,
+    440,
     196
    ],
    "lieux": [
@@ -7517,8 +7517,8 @@
    "tendance": [
     2,
     1,
-    66,
-    26
+    65,
+    27
    ],
    "lieux": [
     [
@@ -8041,8 +8041,8 @@
    "tendance": [
     4,
     3,
-    65,
-    29
+    63,
+    31
    ],
    "lieux": [
     [
@@ -12055,8 +12055,8 @@
      4
     ],
     "Criminalité violente": [
-     15,
-     17,
+     16,
+     18,
      2
     ],
     "Attaques et combats": [
@@ -12065,9 +12065,9 @@
      12
     ],
     "Terrorisme": [
-     38,
+     37,
      44,
-     6
+     7
     ],
     "Manifestations et émeutes": [
      20,
@@ -12373,9 +12373,9 @@
    ],
    "tendance": [
     270,
-    31,
-    2710,
-    254
+    32,
+    2709,
+    257
    ],
    "lieux": [
     [
@@ -12417,9 +12417,15 @@
     ],
     [
      "Zamfara",
-     19,
+     20,
      5,
      [
+      [
+       "31/12/2026",
+       "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
+       "Leadership",
+       "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
+      ],
       [
        "31/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -12443,12 +12449,6 @@
        "Tinubu ordonne la répression des attaques rurales par les services de renseignement",
        "Realnews Magazine",
        "https://realnewsmagazine.net/tinubu-orders-intelligence-led-crackdown-on-rural-attacks/"
-      ],
-      [
-       "29/12/2026",
-       "Nigeria : au moins 18 villageois tués lors d’un baptême à Tungar Sakke, dans le Zamfara",
-       "Points Chauds Online",
-       "https://pointschauds.info/nigeria-au-moins-18-villageois-tues-lors-dun-bapteme-a-tungar-sakke-dans-le-zamfara/"
       ]
      ]
     ],
@@ -13735,6 +13735,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "mod",
+     "titre": "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
+     "extrait": "",
+     "lieu": "Zamfara",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13831,17 +13842,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/30/edo-young-man-shot-dead-in-suspected-cult-attack-woman-hit-by-stray-bullet/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "2027: 'Ne dites plus jamais ça' - Okorocha se heurte à Uzodimma lors du rassemblement de l'APC [VIDEO]",
-     "extrait": "",
-     "lieu": "Imo State",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/30/2027-dont-you-ever-say-that-again-okorocha-clashes-with-uzodimma-at-apc-rally-video/"
     }
    ]
   },
@@ -14055,7 +14055,7 @@
    "tendance": [
     41,
     3,
-    266,
+    267,
     28
    ],
    "lieux": [
@@ -14938,8 +14938,8 @@
    "tendance": [
     44,
     15,
-    1489,
-    683
+    1487,
+    685
    ],
    "lieux": [
     [
@@ -17038,7 +17038,7 @@
    "tendance": [
     3,
     2,
-    205,
+    206,
     182
    ],
    "lieux": [
@@ -17931,8 +17931,8 @@
    "tendance": [
     7,
     4,
-    186,
-    53
+    185,
+    54
    ],
    "lieux": [
     [
