@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T05:35:30.689Z",
+ "genere": "2026-12-31T05:51:24.052Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1096,7 +1096,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.5,
+   "score": 9.4,
    "evenements": 20,
    "confirmes": 9,
    "terroristes": 4,
@@ -1145,8 +1145,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.4,
-   "evenements": 179,
+   "score": 49.1,
+   "evenements": 178,
    "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -1194,8 +1194,8 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 14.3,
-   "evenements": 31,
+   "score": 14.8,
+   "evenements": 32,
    "confirmes": 7,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -3229,8 +3229,8 @@
    "tendance": [
     98,
     11,
-    1082,
-    100
+    1081,
+    101
    ],
    "lieux": [
     [
@@ -12374,8 +12374,8 @@
    "tendance": [
     270,
     31,
-    2702,
-    253
+    2703,
+    254
    ],
    "lieux": [
     [
@@ -15766,8 +15766,8 @@
   "SS": {
    "stats": {
     "Autres violences": [
-     9,
-     11,
+     10,
+     12,
      2
     ],
     "Enlèvements": [
@@ -15915,17 +15915,23 @@
     }
    ],
    "tendance": [
-    38,
+    39,
     6,
-    286,
+    287,
     25
    ],
    "lieux": [
     [
      "Djouba",
-     11,
+     12,
      0,
      [
+      [
+       "31/12/2026",
+       "Soudan du Sud en 2026: massacres, arrestations, sanctions et liens plus étroits avec la Russie",
+       "Sudans Post",
+       "https://www.sudanspost.com/south-sudan-in-2026-massacres-arrests-sanctions-and-closer-ties-with-russia/?utm_source=rss&utm_medium=rss&utm_campaign=south-sudan-in-2026-massacres-arrests-sanctions-and-closer-ties-with-russia"
+      ],
       [
        "30/12/2026",
        "Un homme arrêté pour vol présumé sur une autoroute à Terekeka",
@@ -15949,12 +15955,6 @@
        "La MINUSS enregistre 515 civils tués au troisième trimestre de 2026",
        "Sudans Post",
        "https://www.sudanspost.com/unmiss-records-515-civilians-killed-in-third-quarter-of-2026/?utm_source=rss&utm_medium=rss&utm_campaign=unmiss-records-515-civilians-killed-in-third-quarter-of-2026"
-      ],
-      [
-       "17/12/2026",
-       "Les chefs Gondokoro rejettent l'hébergement des rebelles du NAS en réunion avec Kalisto",
-       "Sudans Post",
-       "https://www.sudanspost.com/gondokoro-chiefs-reject-harbouring-nas-rebels-in-meeting-with-kalisto/?utm_source=rss&utm_medium=rss&utm_campaign=gondokoro-chiefs-reject-harbouring-nas-rebels-in-meeting-with-kalisto"
       ]
      ]
     ],
@@ -16210,6 +16210,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Autres violences",
+     "niveau": "high",
+     "titre": "Soudan du Sud en 2026: massacres, arrestations, sanctions et liens plus étroits avec la Russie",
+     "extrait": "",
+     "lieu": "Djouba",
+     "recoupe": false,
+     "src": "Sudans Post",
+     "url": "https://www.sudanspost.com/south-sudan-in-2026-massacres-arrests-sanctions-and-closer-ties-with-russia/?utm_source=rss&utm_medium=rss&utm_campaign=south-sudan-in-2026-massacres-arrests-sanctions-and-closer-ties-with-russia"
+    },
+    {
      "date": "30/12/2026",
      "type": "Autres violences",
      "niveau": "mod",
@@ -16307,17 +16318,6 @@
      "recoupe": true,
      "src": "Eye Radio",
      "url": "https://eyeradio.org/120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says/?utm_source=rss&utm_medium=rss&utm_campaign=120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Des filles violées et des jeunes enlevés par l ' APLS-IO à Nagero",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Radio Tamazuj",
-     "url": "https://www.radiotamazuj.org/en/news/article/girls-raped-youths-allegedly-abducted-by-spla-io-in-nagero"
     }
    ]
   },
@@ -19012,7 +19012,7 @@
    "tendance": [
     9,
     0,
-    97,
+    98,
     10
    ],
    "lieux": [
