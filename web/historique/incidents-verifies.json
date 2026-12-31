@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T12:12:32.893Z",
+ "genere": "2026-12-31T12:44:28.593Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -953,7 +953,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.6,
+   "score": 24.7,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -1030,7 +1030,7 @@
    "terroristesConfirmes": 0
   },
   "GH": {
-   "score": 2.2,
+   "score": 2.1,
    "evenements": 13,
    "confirmes": 0,
    "terroristes": 0,
@@ -1163,8 +1163,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.8,
-   "evenements": 180,
+   "score": 51.9,
+   "evenements": 181,
    "confirmes": 59,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -1184,7 +1184,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.5,
+   "score": 16.8,
    "evenements": 32,
    "confirmes": 10,
    "terroristes": 0,
@@ -1205,14 +1205,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 6.9,
+   "score": 6.8,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 17.5,
+   "score": 17.9,
    "evenements": 34,
    "confirmes": 8,
    "terroristes": 0,
@@ -1282,7 +1282,7 @@
    "terroristesConfirmes": 0
   },
   "ZW": {
-   "score": 0.8,
+   "score": 0.7,
    "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
@@ -2945,8 +2945,8 @@
      5
     ],
     "Criminalité violente": [
-     3,
      4,
+     5,
      1
     ],
     "Terrorisme": [
@@ -3245,10 +3245,10 @@
     }
    ],
    "tendance": [
-    97,
+    98,
     13,
-    1085,
-    116
+    1083,
+    119
    ],
    "lieux": [
     [
@@ -3941,6 +3941,19 @@
      ]
     ],
     [
+     "Tshopo",
+     1,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Tshopo : des coupeurs de route profitent du manque de policiers sur l'axe Yangambi-Yaekela pour semer l'insécurité, selon Michel Bakay",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2026/12/31/emissions/linvite-du-jour/tshopo-des-coupeurs-de-route-profitent-du-manque-de-policiers"
+      ]
+     ]
+    ],
+    [
      "Wamba",
      1,
      1,
@@ -3952,9 +3965,33 @@
        "https://www.radiookapi.net/2026/12/23/actualite/securite/haut-uele-plus-de-800-enfants-otages-des-adf-wamba-et-rungu-selon-un"
       ]
      ]
+    ],
+    [
+     "Yangambi",
+     1,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Tshopo : des coupeurs de route profitent du manque de policiers sur l'axe Yangambi-Yaekela pour semer l'insécurité, selon Michel Bakay",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2026/12/31/emissions/linvite-du-jour/tshopo-des-coupeurs-de-route-profitent-du-manque-de-policiers"
+      ]
+     ]
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "high",
+     "titre": "Tshopo : des coupeurs de route profitent du manque de policiers sur l'axe Yangambi-Yaekela pour semer l'insécurité, selon Michel Bakay",
+     "extrait": "Des coupeurs de route profitent de l'insuffisance des effectifs de la police pour semer l'insécurité sur l'axe Yangambi-Yaekela, dans le territoire d'Isangi (Tshopo).",
+     "lieu": "Yangambi, Tshopo",
+     "recoupe": false,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2026/12/31/emissions/linvite-du-jour/tshopo-des-coupeurs-de-route-profitent-du-manque-de-policiers"
+    },
     {
      "date": "31/12/2026",
      "type": "Attaques et combats",
@@ -4053,17 +4090,6 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Masisi : calme précaire à Nzanganano après deux jours des combats entre le FRN et les forces gouvernementales",
-     "extrait": "Masisi : calme précaire à Nzanganano après deux jours des combats entre le FRN et les forces gouvernementales Image media PMaki lun 28/12/2026 - 11:07 Sécurité Un calme précaire est observé depuis ce…",
-     "lieu": "Masisi",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/28/masisi-calme-precaire-nzanganano-apres-deux-jours-des-combats-entre-le-frn-et-les-forces"
     }
    ]
   },
@@ -4828,8 +4854,8 @@
    "tendance": [
     15,
     2,
-    271,
-    38
+    269,
+    40
    ],
    "lieux": [
     [
@@ -5437,8 +5463,8 @@
    "tendance": [
     13,
     2,
-    319,
-    61
+    321,
+    62
    ],
    "lieux": [
     [
@@ -5737,7 +5763,7 @@
    "tendance": [
     7,
     0,
-    125,
+    126,
     10
    ],
    "lieux": [
@@ -6319,8 +6345,8 @@
    "tendance": [
     34,
     10,
-    435,
-    199
+    434,
+    200
    ],
    "lieux": [
     [
@@ -6862,7 +6888,7 @@
      4,
      [
       [
-       "30/12/2026",
+       "31/12/2026",
        "Kindia : une maison familiale ravagée par un incendie au quartier Caravansérail",
        "Mediaguinee",
        "https://mediaguinee.com/2026/12/kindia-une-maison-familiale-ravagee-par-un-incendie-au-quartier-caravanserail/"
@@ -6948,6 +6974,18 @@
      ]
     ],
     [
+     "Dubréka",
+     1,
+     [
+      [
+       "31/12/2026",
+       "Kindia : une maison familiale ravagée par un incendie au quartier Caravansérail",
+       "Mediaguinee",
+       "https://mediaguinee.com/2026/12/kindia-une-maison-familiale-ravagee-par-un-incendie-au-quartier-caravanserail/"
+      ]
+     ]
+    ],
+    [
      "Forécariah",
      1,
      [
@@ -6980,6 +7018,18 @@
        "Kissidougou : deux morts, dont une nourrice, dans un accident de la circulation à Kounandou",
        "Guineematin.com",
        "https://guineematin.com/2026/11/10/kissidougou-deux-morts-dont-une-nourrice-dans-un-accident-de-la-circulation-a-kounandou/?utm_source=rss&utm_medium=rss&utm_campaign=kissidougou-deux-morts-dont-une-nourrice-dans-un-accident-de-la-circulation-a-kounandou"
+      ]
+     ]
+    ],
+    [
+     "Koubia",
+     1,
+     [
+      [
+       "31/12/2026",
+       "Kindia : une maison familiale ravagée par un incendie au quartier Caravansérail",
+       "Mediaguinee",
+       "https://mediaguinee.com/2026/12/kindia-une-maison-familiale-ravagee-par-un-incendie-au-quartier-caravanserail/"
       ]
      ]
     ],
@@ -7058,12 +7108,12 @@
    ],
    "derniersAccidents": [
     {
-     "date": "30/12/2026",
+     "date": "31/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
      "titre": "Kindia : une maison familiale ravagée par un incendie au quartier Caravansérail",
      "extrait": "Un incendie d’origine électrique a ravagé, ce mercredi 30 décembre 2026, le contenu d’une maison familiale située au quartier Caravansérail, dans la commune urbaine de Kindia.",
-     "lieu": "Kindia",
+     "lieu": "Kindia, Dubréka",
      "recoupe": true,
      "src": "Mediaguinee",
      "url": "https://mediaguinee.com/2026/12/kindia-une-maison-familiale-ravagee-par-un-incendie-au-quartier-caravanserail/"
@@ -7171,7 +7221,7 @@
    "tendance": [
     12,
     7,
-    319,
+    322,
     181
    ],
    "lieux": [
@@ -9002,8 +9052,8 @@
    "tendance": [
     12,
     0,
-    201,
-    33
+    200,
+    34
    ],
    "lieux": [
     [
@@ -9465,8 +9515,8 @@
    "tendance": [
     47,
     42,
-    452,
-    314
+    456,
+    313
    ],
    "lieux": [
     [
@@ -10531,8 +10581,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     4,
-     4,
+     5,
+     5,
      0
     ]
    },
@@ -10569,6 +10619,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Un homme de 54 ans succombe à ses brûlures après l'incendie de sa maison",
+     "extrait": "[L'Express] Un homme de 54 ans, Amalsing Jootun, est décédé aux petites heures du mercredi 30 décembre, après avoir été grièvement brûlé lors d'un incendie survenu à son domicile, à…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MU)",
+     "url": "https://fr.allafrica.com/stories/202612310430.html"
+    },
     {
      "date": "29/12/2026",
      "type": "Accidents de la route",
@@ -10667,23 +10728,12 @@
      "recoupe": false,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/pailles-quatre-enfants-et-une-jeune-femme-evacues-apres-un-incendie-criminel-presume"
-    },
-    {
-     "date": "15/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Un jeune motocycliste tué dans une collision",
-     "extrait": "[L'Express] Un accident de la route a coûté la vie à un jeune homme de 19 ans dans la nuit du lundi 14 au mardi 15 décembre, à Argy, Flacq.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "AllAfrica (MU)",
-     "url": "https://fr.allafrica.com/stories/202612150516.html"
     }
    ],
    "tendance": [
     15,
     4,
-    370,
+    372,
     62
    ],
    "lieux": [
@@ -11824,7 +11874,7 @@
    "tendance": [
     12,
     7,
-    229,
+    232,
     154
    ],
    "lieux": [
@@ -12127,8 +12177,8 @@
      2
     ],
     "Attaques et combats": [
-     107,
-     119,
+     108,
+     120,
      12
     ],
     "Terrorisme": [
@@ -12439,10 +12489,10 @@
     }
    ],
    "tendance": [
-    273,
+    274,
     33,
-    2737,
-    273
+    2736,
+    275
    ],
    "lieux": [
     [
@@ -13835,6 +13885,17 @@
     {
      "date": "31/12/2026",
      "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "L’espace civique nigérian est attaqué, déclare Rafsanjani, président d’Amnesty International",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/nigerias-civic-space-is-under-attack-says-amnesty-international-chair-rafsanjani/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Gombe: La police arrête quatre personnes pour une attaque mortelle lors d'un rassemblement du PDP",
      "extrait": "",
@@ -13930,17 +13991,6 @@
      "recoupe": false,
      "src": "Daily Trust",
      "url": "https://dailytrust.com/us-based-group-seeks-global-action-against-terrorism-in-nigeria/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "IGP déploie une équipe FCID dans les rivières après une attaque présumée contre Amaechi",
-     "extrait": "",
-     "lieu": "Rivers",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/igp-deploys-fcid-team-to-rivers-over-alleged-attack-on-amaechi/"
     }
    ]
   },
@@ -14594,8 +14644,8 @@
      1
     ],
     "Manifestations et émeutes": [
-     13,
      14,
+     15,
      1
     ]
    },
@@ -15035,17 +15085,23 @@
     }
    ],
    "tendance": [
-    43,
+    44,
     16,
     1485,
-    702
+    704
    ],
    "lieux": [
     [
      "Dakar",
-     4,
+     5,
      1,
      [
+      [
+       "31/12/2026",
+       "Paris : le Polisario proteste contre le passage du Rallye Dakar par le Sahara",
+       "Yabiladi.com",
+       "https://www.yabiladi.com/articles/details/211954/paris-polisario-proteste-contre-passage.html?utm_source=rss_yabiladi"
+      ],
       [
        "24/12/2026",
        "Saint-Pierre des Baobabs : Des prêtres ligotés pendant le cambriolage",
@@ -15260,6 +15316,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "mod",
+     "titre": "Paris : le Polisario proteste contre le passage du Rallye Dakar par le Sahara",
+     "extrait": "Des associations soutenant le Front Polisario se sont rendues au siège parisien d’Amaury Sport Organisation, l’entreprise organisatrice du Rallye Dakar, pour protester contre le passage de l’édition…",
+     "lieu": "Dakar",
+     "recoupe": false,
+     "src": "Yabiladi.com",
+     "url": "https://www.yabiladi.com/articles/details/211954/paris-polisario-proteste-contre-passage.html?utm_source=rss_yabiladi"
+    },
+    {
      "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -15357,26 +15424,15 @@
      "recoupe": false,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/Politique/ousmane-sonko-attaque-frontalement-diomaye-faye-nous-avons-un-president-completement-egare_n_999007181.html"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Ils ont réussi les jeux, on les attaque pour des salaires qu'ils ne paient : l'ingratitude a t-elle un visage? (Mbaye Jacques DIOP)",
-     "extrait": "Il fallait s'y attendre. Au Sénégal, la réussite dérange. Elle irrite. Elle exaspère. Elle rend aigris ceux qui, dans l'ombre, avaient parié avec cynisme sur l'échec.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/Contribution/ils-ont-reussi-les-jeux-on-les-attaque-pour-des-salaires-quils-ne-paient-lingratitude-a-t-elle-un-visage-mbaye-jacques-diop_n_999007164.html"
     }
    ]
   },
   "SO": {
    "stats": {
     "Terrorisme": [
-     19,
+     18,
      20,
-     1
+     2
     ],
     "Autres violences": [
      4,
@@ -15427,10 +15483,10 @@
     }
    ],
    "tendance": [
-    40,
-    5,
-    277,
-    24
+    39,
+    6,
+    276,
+    25
    ],
    "lieux": [
     [
@@ -17143,8 +17199,8 @@
    "tendance": [
     3,
     2,
-    206,
-    183
+    205,
+    184
    ],
    "lieux": [
     [
@@ -18456,8 +18512,8 @@
    "tendance": [
     33,
     1,
-    365,
-    21
+    364,
+    22
    ],
    "lieux": [
     [
@@ -19162,8 +19218,8 @@
    "tendance": [
     9,
     0,
-    99,
-    11
+    98,
+    12
    ],
    "lieux": [
     [
