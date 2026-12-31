@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T09:14:00.970Z",
+ "genere": "2026-12-31T09:44:07.926Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -944,8 +944,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.5,
-   "evenements": 79,
+   "score": 25.8,
+   "evenements": 80,
    "confirmes": 26,
    "terroristes": 3,
    "terroristesConfirmes": 1
@@ -1007,7 +1007,7 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 2.4,
+   "score": 2.3,
    "evenements": 6,
    "confirmes": 1,
    "terroristes": 0,
@@ -1154,7 +1154,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.9,
+   "score": 50.1,
    "evenements": 179,
    "confirmes": 58,
    "terroristes": 11,
@@ -1553,8 +1553,8 @@
    "tendance": [
     4,
     0,
-    217,
-    113
+    216,
+    114
    ],
    "lieux": [
     [
@@ -2050,7 +2050,7 @@
    "tendance": [
     10,
     7,
-    335,
+    336,
     198
    ],
    "lieux": [
@@ -2702,8 +2702,8 @@
    "tendance": [
     15,
     2,
-    159,
-    42
+    160,
+    43
    ],
    "lieux": [
     [
@@ -2926,8 +2926,8 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     55,
-     60,
+     56,
+     61,
      5
     ],
     "Autres violences": [
@@ -2958,9 +2958,9 @@
    },
    "accidents": {
     "Épidémies": [
-     62,
+     59,
      68,
-     6
+     9
     ],
     "Accidents de la route": [
      1,
@@ -3236,10 +3236,10 @@
     }
    ],
    "tendance": [
-    98,
+    99,
     11,
-    1087,
-    105
+    1088,
+    109
    ],
    "lieux": [
     [
@@ -3607,6 +3607,31 @@
      ]
     ],
     [
+     "Kisangani",
+     3,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Conflit dans l’Est de la RDC: Kalemie devient la principale plaque tournante des sociétés militaires privées étrangères après l’attaque de l’aéroport de Kisangani, selon le Groupe d’experts de l’ONU",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/31/conflit-dans-lest-de-la-rdc-kalemie-devient-la-principale-plaque-tournante-des-societes"
+      ],
+      [
+       "30/12/2026",
+       "Burundi, RDC / Guerre du Kivu : Le Rwanda frappe de drones l’aéroport de Kisangani (ONU)",
+       "burundi-agnews.org",
+       "https://burundi-agnews.org/burundi-rdc-guerre-du-kivu-le-rwanda-frappe-de-drones-laeroport-de-kisangani-onu/"
+      ],
+      [
+       "19/12/2026",
+       "Deux écoles à Kisangani suspendent les cours après des affrontements entre élèves ayant fait une dizaine de blessés",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/18/deux-ecoles-kisangani-suspendent-les-cours-apres-des-affrontements-entre-eleves-ayant"
+      ]
+     ]
+    ],
+    [
      "North Kivu",
      3,
      0,
@@ -3714,25 +3739,6 @@
      ]
     ],
     [
-     "Kisangani",
-     2,
-     0,
-     [
-      [
-       "30/12/2026",
-       "Burundi, RDC / Guerre du Kivu : Le Rwanda frappe de drones l’aéroport de Kisangani (ONU)",
-       "burundi-agnews.org",
-       "https://burundi-agnews.org/burundi-rdc-guerre-du-kivu-le-rwanda-frappe-de-drones-laeroport-de-kisangani-onu/"
-      ],
-      [
-       "19/12/2026",
-       "Deux écoles à Kisangani suspendent les cours après des affrontements entre élèves ayant fait une dizaine de blessés",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/18/deux-ecoles-kisangani-suspendent-les-cours-apres-des-affrontements-entre-eleves-ayant"
-      ]
-     ]
-    ],
-    [
      "Kivu",
      2,
      0,
@@ -3835,6 +3841,19 @@
      ]
     ],
     [
+     "Kalemie",
+     1,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Conflit dans l’Est de la RDC: Kalemie devient la principale plaque tournante des sociétés militaires privées étrangères après l’attaque de l’aéroport de Kisangani, selon le Groupe d’experts de l’ONU",
+       "Actualité.cd",
+       "https://actualite.cd/2026/12/31/conflit-dans-lest-de-la-rdc-kalemie-devient-la-principale-plaque-tournante-des-societes"
+      ]
+     ]
+    ],
+    [
      "Katanga",
      1,
      0,
@@ -3927,6 +3946,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Conflit dans l’Est de la RDC: Kalemie devient la principale plaque tournante des sociétés militaires privées étrangères après l’attaque de l’aéroport de Kisangani, selon le Groupe d’experts de l’ONU",
+     "extrait": "Conflit dans l’Est de la RDC: Kalemie devient la principale plaque tournante des sociétés militaires privées étrangères après l’attaque de l’aéroport de Kisangani, selon le Groupe d’experts de l’ONU…",
+     "lieu": "Kisangani, Kalemie",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/31/conflit-dans-lest-de-la-rdc-kalemie-devient-la-principale-plaque-tournante-des-societes"
+    },
     {
      "date": "30/12/2026",
      "type": "Attaques et combats",
@@ -4025,17 +4055,6 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/28/masisi-calme-precaire-nzanganano-apres-deux-jours-des-combats-entre-le-frn-et-les-forces"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Uvira : combats entre les FARDC et FRN à Malimba",
-     "extrait": "Uvira : combats entre les FARDC et FRN à Malimba L’article Uvira : combats entre les FARDC et FRN à Malimba est apparu en premier sur Kivu Morning Post.",
-     "lieu": "Uvira",
-     "recoupe": false,
-     "src": "Kivu Morning Post",
-     "url": "https://kivumorningpost.com/2026/12/25/uvira-combats-entre-les-fardc-et-frn-a-malimba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-combats-entre-les-fardc-et-frn-a-malimba"
     }
    ]
   },
@@ -4062,8 +4081,8 @@
      0
     ],
     "Autres violences": [
-     5,
-     5,
+     6,
+     6,
      0
     ],
     "Terrorisme": [
@@ -4222,9 +4241,9 @@
     }
    ],
    "tendance": [
-    24,
+    25,
     6,
-    193,
+    194,
     24
    ],
    "lieux": [
@@ -4366,6 +4385,17 @@
     {
      "date": "29/12/2026",
      "type": "Autres violences",
+     "niveau": "high",
+     "titre": "Centrafrique : l’armée annonce la neutralisation d’une quinzaine d’hommes armés dans le Nord-est",
+     "extrait": "Au lendemain des affrontements qui ont opposé, dans le nord-est de la République centrafricaine, les Forces armées centrafricaines (FACA), appuyées par leurs alliés russes, à un groupe armé, la…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Radio Ndeke Luka (RCA)",
+     "url": "https://www.radiondekeluka.org/110437-centrafrique-larmee-annonce-la-neutralisation-dune-quinzaine-dhommes-armes-dans-le-nord-est"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Autres violences",
      "niveau": "mod",
      "titre": "L’ONU décerne des médailles aux soldats de la paix rwandais en République centrafricaine",
      "extrait": "",
@@ -4428,17 +4458,6 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/armel-sayo-justice-centrafrique/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "high",
-     "titre": "Braquage en plein jour à Bangui : quatre mercenaires russes du groupe Wagner arrachent sa moto à un jeune homme sous les yeux de policiers impuissants",
-     "extrait": "Écouter l’articleTélécharger Le 16 décembre, en plein centre-ville de Bangui, quatre mercenaires russes du groupe Wagner ont volé une moto.",
-     "lieu": "Bangui",
-     "recoupe": false,
-     "src": "Corbeau News Centrafrique",
-     "url": "https://corbeaunews-centrafrique.org/bangui-mercenaires-wagner-moto/"
     }
    ]
   },
@@ -4800,8 +4819,8 @@
    "tendance": [
     15,
     2,
-    272,
-    35
+    271,
+    36
    ],
    "lieux": [
     [
@@ -5409,8 +5428,8 @@
    "tendance": [
     13,
     2,
-    322,
-    57
+    321,
+    58
    ],
    "lieux": [
     [
@@ -6049,7 +6068,7 @@
     3,
     0,
     289,
-    26
+    27
    ],
    "lieux": [
     [
@@ -6292,7 +6311,7 @@
     33,
     10,
     438,
-    197
+    196
    ],
    "lieux": [
     [
@@ -7756,8 +7775,8 @@
    "tendance": [
     27,
     3,
-    198,
-    25
+    197,
+    26
    ],
    "lieux": [
     [
@@ -9147,9 +9166,9 @@
   "ML": {
    "stats": {
     "Terrorisme": [
-     24,
+     23,
      56,
-     27
+     28
     ],
     "Attaques et combats": [
      10,
@@ -9435,10 +9454,10 @@
     }
    ],
    "tendance": [
-    48,
-    41,
-    454,
-    310
+    47,
+    42,
+    452,
+    312
    ],
    "lieux": [
     [
@@ -10655,8 +10674,8 @@
    "tendance": [
     15,
     4,
-    374,
-    56
+    373,
+    57
    ],
    "lieux": [
     [
@@ -11170,7 +11189,7 @@
    "tendance": [
     36,
     2,
-    247,
+    248,
     19
    ],
    "lieux": [
@@ -11663,7 +11682,7 @@
     "Attaques et combats": [
      2,
      8,
-     3
+     2
     ],
     "Criminalité violente": [
      0,
@@ -11782,9 +11801,9 @@
    ],
    "tendance": [
     12,
-    8,
-    228,
-    154
+    7,
+    226,
+    155
    ],
    "lieux": [
     [
@@ -12400,8 +12419,8 @@
    "tendance": [
     273,
     32,
-    2721,
-    266
+    2722,
+    268
    ],
    "lieux": [
     [
@@ -14100,8 +14119,8 @@
    "tendance": [
     40,
     4,
-    268,
-    30
+    266,
+    32
    ],
    "lieux": [
     [
@@ -14557,8 +14576,8 @@
      6
     ],
     "Inondations et intempéries": [
-     3,
      4,
+     5,
      0
     ],
     "Incendies et explosions accidentelles": [
@@ -14871,12 +14890,23 @@
    "derniersAccidents": [
     {
      "date": "31/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Rétro économie 2026 : L’année de la tempête, où le Sénégal reconquiert la confiance de ses partenaires...",
+     "extrait": "L’année 2026 restera, pour l’économie sénégalaise, celle d’un grand écart avec une activité portée en partie par les ressources extractives, des finances publiques sous forte tension et une longue…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Dakar Actu",
+     "url": "https://www.dakaractu.com/Retro-economie-2026-L-annee-de-la-tempete-ou-le-Senegal-reconquiert-la-confiance-de-ses-partenaires_a279925.html"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de Méckhé",
      "extrait": "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de MéckhéTivaouane, 31 déc (APS) – Deux personnes ont perdu la vie et douze autres ont été grièvement…",
      "lieu": "Tivaouane",
-     "recoupe": false,
+     "recoupe": true,
      "src": "APS — Agence Sénégalaise Presse",
      "url": "https://aps.sn/tivaouane-deux-morts-et-douze-blesses-graves-dans-un-accident-de-la-circulation-a-hauteur-de-meckhe/"
     },
@@ -14967,24 +14997,13 @@
      "recoupe": false,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/Societe/mystere-a-kolda-le-vehicule-dune-agente-de-sante-incendie-quatre-autres-vandalises_n_999007438.html"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Ebola vaincu au Kenya, accord entre le FMI et Dakar, la Monusco prolongée d'un an : l'hebdo Afrique",
-     "extrait": "",
-     "lieu": "Dakar",
-     "recoupe": false,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/afrique/20261225-ebola-vaincu-au-kenya-accord-entre-le-fmi-et-dakar-la-monusco-prolong%C3%A9e-d-un-an-l-hebdo-afrique"
     }
    ],
    "tendance": [
     43,
     16,
-    1485,
-    691
+    1486,
+    693
    ],
    "lieux": [
     [
@@ -17427,7 +17446,7 @@
    "tendance": [
     11,
     1,
-    454,
+    458,
     12
    ],
    "lieux": [
@@ -18385,7 +18404,7 @@
    "tendance": [
     32,
     1,
-    361,
+    363,
     18
    ],
    "lieux": [
@@ -19091,7 +19110,7 @@
    "tendance": [
     9,
     0,
-    98,
+    99,
     10
    ],
    "lieux": [
