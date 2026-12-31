@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T15:45:34.856Z",
+ "genere": "2026-12-31T16:14:51.088Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -414,6 +414,15 @@
    {
     "cy": "NG",
     "date": "31/12/2026",
+    "title": "2027 : Shettima attaque Atiku, décrit l'ex-VP comme une « calamité du Nord »",
+    "level": "marron",
+    "weight": 1,
+    "src": "Daily Post",
+    "url": "https://dailypost.ng/2026/12/31/2027-shettima-attacks-atiku-describes-ex-vp-as-northern-calamity/"
+   },
+   {
+    "cy": "NG",
+    "date": "31/12/2026",
     "title": "Gombe: La police arrête quatre personnes pour une attaque mortelle lors d'un rassemblement du PDP",
     "level": "marron",
     "weight": 1,
@@ -473,15 +482,6 @@
     "weight": 1,
     "src": "Premium Times",
     "url": "https://www.premiumtimesng.com/news/top-news/935031-vp-shettima-revisits-plateau-attack-victims-says-fg-to-begin-reconstruction.html"
-   },
-   {
-    "cy": "NG",
-    "date": "25/12/2026",
-    "title": "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
-    "level": "rouge",
-    "weight": 2,
-    "src": "Punch Nigeria · Daily Post · Channels TV",
-    "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
    }
   ],
   "SD": [
@@ -953,7 +953,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.3,
+   "score": 25.2,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -1142,7 +1142,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 9.9,
+   "score": 9.8,
    "evenements": 20,
    "confirmes": 4,
    "terroristes": 7,
@@ -1165,7 +1165,7 @@
   "NG": {
    "score": 52.7,
    "evenements": 183,
-   "confirmes": 60,
+   "confirmes": 61,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -1212,8 +1212,8 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 17.8,
-   "evenements": 33,
+   "score": 17.7,
+   "evenements": 32,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1867,8 +1867,8 @@
    "tendance": [
     1,
     1,
-    139,
-    15
+    138,
+    16
    ],
    "lieux": [
     [
@@ -2059,7 +2059,7 @@
    "tendance": [
     10,
     7,
-    338,
+    339,
     201
    ],
    "lieux": [
@@ -2711,8 +2711,8 @@
    "tendance": [
     15,
     2,
-    160,
-    46
+    159,
+    47
    ],
    "lieux": [
     [
@@ -3247,8 +3247,8 @@
    "tendance": [
     98,
     13,
-    1082,
-    125
+    1079,
+    128
    ],
    "lieux": [
     [
@@ -10744,8 +10744,8 @@
    "tendance": [
     15,
     4,
-    373,
-    65
+    372,
+    66
    ],
    "lieux": [
     [
@@ -11886,7 +11886,7 @@
     12,
     7,
     233,
-    154
+    153
    ],
    "lieux": [
     [
@@ -12220,9 +12220,9 @@
      1
     ],
     "Effondrements et naufrages": [
+     1,
      2,
-     2,
-     0
+     1
     ],
     "Incendies et explosions accidentelles": [
      7,
@@ -12502,8 +12502,8 @@
    "tendance": [
     277,
     33,
-    2742,
-    290
+    2743,
+    292
    ],
    "lieux": [
     [
@@ -13911,7 +13911,7 @@
      "titre": "2027 : Shettima attaque Atiku, décrit l'ex-VP comme une « calamité du Nord »",
      "extrait": "",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/31/2027-shettima-attacks-atiku-describes-ex-vp-as-northern-calamity/"
     },
@@ -15115,7 +15115,7 @@
    "tendance": [
     44,
     16,
-    1485,
+    1487,
     714
    ],
    "lieux": [
@@ -15959,9 +15959,9 @@
      1
     ],
     "Attaques et combats": [
-     23,
+     22,
      27,
-     4
+     5
     ],
     "Criminalité violente": [
      1,
@@ -16098,10 +16098,10 @@
     }
    ],
    "tendance": [
-    40,
-    7,
-    285,
-    30
+    39,
+    8,
+    284,
+    31
    ],
    "lieux": [
     [
@@ -17571,7 +17571,7 @@
    "tendance": [
     11,
     1,
-    468,
+    469,
     12
    ],
    "lieux": [
@@ -17897,8 +17897,8 @@
    "tendance": [
     1,
     0,
-    109,
-    8
+    108,
+    9
    ],
    "lieux": [],
    "derniers": [
@@ -18154,7 +18154,7 @@
    "tendance": [
     7,
     4,
-    184,
+    185,
     56
    ],
    "lieux": [
@@ -18540,7 +18540,7 @@
    "tendance": [
     34,
     1,
-    368,
+    369,
     22
    ],
    "lieux": [
@@ -19270,7 +19270,7 @@
    "tendance": [
     8,
     1,
-    97,
+    100,
     13
    ],
    "lieux": [
