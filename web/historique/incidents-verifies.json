@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T08:21:21.018Z",
+ "genere": "2026-12-31T09:14:00.970Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -334,6 +334,15 @@
     "weight": 1,
     "src": "Punch Nigeria · AMAP — Agence Malienne Presse",
     "url": "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
+   },
+   {
+    "cy": "MZ",
+    "date": "28/12/2026",
+    "title": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Africanews — Chaine panafricaine · Africanews · The Africa Report",
+    "url": "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
    },
    {
     "cy": "MZ",
@@ -914,7 +923,7 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.4,
+   "score": 3.3,
    "evenements": 8,
    "confirmes": 1,
    "terroristes": 0,
@@ -935,7 +944,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26,
+   "score": 26.5,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -1047,8 +1056,8 @@
    "terroristesConfirmes": 0
   },
   "KE": {
-   "score": 2.1,
-   "evenements": 10,
+   "score": 2.4,
+   "evenements": 11,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1103,8 +1112,8 @@
    "terroristesConfirmes": 1
   },
   "MR": {
-   "score": 2.2,
-   "evenements": 4,
+   "score": 2.1,
+   "evenements": 3,
    "confirmes": 2,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1124,9 +1133,9 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 7.5,
+   "score": 9.4,
    "evenements": 19,
-   "confirmes": 3,
+   "confirmes": 4,
    "terroristes": 7,
    "terroristesConfirmes": 1
   },
@@ -1145,7 +1154,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 48.8,
+   "score": 49.9,
    "evenements": 179,
    "confirmes": 58,
    "terroristes": 11,
@@ -1166,7 +1175,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 17,
+   "score": 17.8,
    "evenements": 32,
    "confirmes": 9,
    "terroristes": 0,
@@ -1180,7 +1189,7 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 4.5,
+   "score": 4.4,
    "evenements": 15,
    "confirmes": 4,
    "terroristes": 0,
@@ -1194,7 +1203,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 15.2,
+   "score": 15.1,
    "evenements": 33,
    "confirmes": 7,
    "terroristes": 0,
@@ -1257,7 +1266,7 @@
    "terroristesConfirmes": 0
   },
   "ZM": {
-   "score": 0.5,
+   "score": 0.4,
    "evenements": 2,
    "confirmes": 0,
    "terroristes": 0,
@@ -1545,7 +1554,7 @@
     4,
     0,
     217,
-    112
+    113
    ],
    "lieux": [
     [
@@ -2041,7 +2050,7 @@
    "tendance": [
     10,
     7,
-    334,
+    335,
     198
    ],
    "lieux": [
@@ -3229,8 +3238,8 @@
    "tendance": [
     98,
     11,
-    1089,
-    103
+    1087,
+    105
    ],
    "lieux": [
     [
@@ -4791,8 +4800,8 @@
    "tendance": [
     15,
     2,
-    274,
-    33
+    272,
+    35
    ],
    "lieux": [
     [
@@ -5400,8 +5409,8 @@
    "tendance": [
     13,
     2,
-    323,
-    56
+    322,
+    57
    ],
    "lieux": [
     [
@@ -5700,7 +5709,7 @@
    "tendance": [
     7,
     0,
-    123,
+    124,
     10
    ],
    "lieux": [
@@ -6039,7 +6048,7 @@
    "tendance": [
     3,
     0,
-    286,
+    289,
     26
    ],
    "lieux": [
@@ -6283,7 +6292,7 @@
     33,
     10,
     438,
-    198
+    197
    ],
    "lieux": [
     [
@@ -6594,9 +6603,9 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
+     0,
      1,
-     1,
-     0
+     1
     ],
     "Effondrements et naufrages": [
      1,
@@ -6632,8 +6641,8 @@
    "tendance": [
     4,
     0,
-    80,
-    13
+    78,
+    15
    ],
    "lieux": [
     [
@@ -7135,7 +7144,7 @@
     12,
     7,
     319,
-    182
+    181
    ],
    "lieux": [
     [
@@ -7580,8 +7589,8 @@
   "KE": {
    "stats": {
     "Attaques et combats": [
-     5,
-     8,
+     6,
+     9,
      3
     ],
     "Manifestations et émeutes": [
@@ -7745,9 +7754,9 @@
     }
    ],
    "tendance": [
-    26,
+    27,
     3,
-    196,
+    198,
     25
    ],
    "lieux": [
@@ -7843,6 +7852,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Muthaiga: La police arrête un après 6 assaillants armés embuscade homme livrant le téléphone",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Citizen Digital",
+     "url": "https://citizen.digital/article/muthaiga-police-arrest-one-after-6-armed-attackers-ambush-man-delivering-phone-n396371"
+    },
     {
      "date": "30/12/2026",
      "type": "Manifestations et émeutes",
@@ -7941,17 +7961,6 @@
      "recoupe": false,
      "src": "Citizen Digital",
      "url": "https://citizen.digital/article/khrc-demands-sifuna-rally-attackers-arrested-financiers-unmasked-n395957"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "Ruto rompt le silence sur Gachagua.",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "The Kenya Times",
-     "url": "https://thekenyatimes.com/latest-kenya-times-news/ruto-breaks-silence-on-gachaguas-planned-january-protests-makes-fresh-promise/"
     }
    ]
   },
@@ -8016,7 +8025,7 @@
    "tendance": [
     1,
     0,
-    15,
+    16,
     5
    ],
    "lieux": [],
@@ -8965,8 +8974,8 @@
    "tendance": [
     12,
     0,
-    199,
-    31
+    198,
+    32
    ],
    "lieux": [
     [
@@ -9428,8 +9437,8 @@
    "tendance": [
     48,
     41,
-    456,
-    308
+    454,
+    310
    ],
    "lieux": [
     [
@@ -10170,9 +10179,9 @@
   "MR": {
    "stats": {
     "Attaques et combats": [
-     3,
+     2,
      4,
-     1
+     2
     ],
     "Autres violences": [
      1,
@@ -10318,10 +10327,10 @@
     }
    ],
    "tendance": [
-    7,
-    2,
-    133,
-    19
+    6,
+    3,
+    132,
+    20
    ],
    "lieux": [
     [
@@ -10646,7 +10655,7 @@
    "tendance": [
     15,
     4,
-    373,
+    374,
     56
    ],
    "lieux": [
@@ -11161,7 +11170,7 @@
    "tendance": [
     36,
     2,
-    245,
+    247,
     19
    ],
    "lieux": [
@@ -11208,6 +11217,12 @@
      4,
      [
       [
+       "31/12/2026",
+       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+       "Africanews — Chaine panafricaine",
+       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+      ],
+      [
        "30/12/2026",
        "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
        "O Pais Mozambique",
@@ -11224,12 +11239,6 @@
        "Le gouvernement reconnaît la gravité des actes terroristes à Cabo Delgado et Niassa",
        "Jornal Notícias",
        "https://www.jornalnoticias.co.mz/destaque/governo-reconhece-gravidade-dos-actos-terroristas-em-cabo-delgado-e-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
-      ],
-      [
-       "30/12/2026",
-       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
-       "Africanews — Chaine panafricaine",
-       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
       ],
       [
        "22/12/2026",
@@ -11362,6 +11371,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+     "extrait": "Au moins huit personnes, dont quatre membres des forces de sécurité, ont été tuées le jour de Noël lors d’une attaque armée contre un marché de Cabo Delgado.",
+     "lieu": "Niassa",
+     "recoupe": true,
+     "src": "Africanews — Chaine panafricaine",
+     "url": "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+    },
+    {
      "date": "30/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
@@ -11393,17 +11413,6 @@
      "recoupe": false,
      "src": "Jornal Notícias",
      "url": "https://www.jornalnoticias.co.mz/destaque/governo-reconhece-gravidade-dos-actos-terroristas-em-cabo-delgado-e-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
-     "extrait": "Au moins huit personnes, dont quatre membres des forces de sécurité, ont été tuées le jour de Noël lors d’une attaque armée contre un marché de Cabo Delgado.",
-     "lieu": "Niassa",
-     "recoupe": true,
-     "src": "Africanews — Chaine panafricaine",
-     "url": "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
     },
     {
      "date": "29/12/2026",
@@ -11774,8 +11783,8 @@
    "tendance": [
     12,
     8,
-    230,
-    151
+    228,
+    154
    ],
    "lieux": [
     [
@@ -12082,8 +12091,8 @@
      12
     ],
     "Terrorisme": [
-     38,
-     45,
+     39,
+     46,
      7
     ],
     "Manifestations et émeutes": [
@@ -12389,10 +12398,10 @@
     }
    ],
    "tendance": [
-    272,
+    273,
     32,
-    2722,
-    263
+    2721,
+    266
    ],
    "lieux": [
     [
@@ -13771,6 +13780,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Trump signe un projet de loi interdisant les paris sur la mort, la guerre et le terrorisme sur les plateformes de prédiction",
+     "extrait": "Trump signs the DEATH BETS Act, barring prediction markets such as Kalshi and Polymarket from offering bets on death, war, terrorism and US military operat Read More:…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/trump-signs-bill-banning-betting-on-deaths-war-terrorism-on-prediction-platforms/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Quatre policiers tués dans une embuscade au poste de contrôle de Kaduna",
@@ -13867,17 +13887,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/30/suspected-cultists-attack-so-safe-officers-vandalise-office-during-ogun-carnival/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "crit",
-     "titre": "Des bandits tuent Imam, deux autres, bruissent plus de 100 animaux à Sokoto",
-     "extrait": "",
-     "lieu": "Sokoto",
-     "recoupe": false,
-     "src": "Daily Trust",
-     "url": "https://dailytrust.com/bandits-kill-imam-two-others-rustle-over-100-animals-in-sokoto/"
     }
    ]
   },
@@ -14012,9 +14021,9 @@
      1
     ],
     "Manifestations et émeutes": [
+     3,
      4,
-     4,
-     0
+     1
     ],
     "Autres violences": [
      2,
@@ -14089,10 +14098,10 @@
     }
    ],
    "tendance": [
-    41,
-    3,
-    269,
-    29
+    40,
+    4,
+    268,
+    30
    ],
    "lieux": [
     [
@@ -14511,9 +14520,9 @@
      7
     ],
     "Autres violences": [
-     8,
+     7,
      12,
-     3
+     4
     ],
     "Enlèvements": [
      2,
@@ -14972,10 +14981,10 @@
     }
    ],
    "tendance": [
-    44,
-    15,
-    1486,
-    687
+    43,
+    16,
+    1485,
+    691
    ],
    "lieux": [
     [
@@ -15953,8 +15962,8 @@
    "tendance": [
     40,
     6,
-    288,
-    25
+    286,
+    27
    ],
    "lieux": [
     [
@@ -17172,8 +17181,8 @@
   "TN": {
    "stats": {
     "Manifestations et émeutes": [
-     2,
      3,
+     4,
      1
     ],
     "Attaques et combats": [
@@ -17416,9 +17425,9 @@
     }
    ],
    "tendance": [
-    10,
+    11,
     1,
-    453,
+    454,
     12
    ],
    "lieux": [
@@ -17476,6 +17485,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Grèves, manifestations et pouvoir d’achat : la Tunisie démarre 2027 sous tension",
+     "extrait": "This content is for members only. Visit the site and log in/register to read.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Business News",
+     "url": "https://businessnews.com.tn/2026/12/31/greves-manifestations-et-pouvoir-dachat-la-tunisie-demarre-2027-sous-tension/1436045/"
+    },
     {
      "date": "30/12/2026",
      "type": "Terrorisme",
@@ -17574,17 +17594,6 @@
      "recoupe": false,
      "src": "Kapitalis",
      "url": "https://kapitalis.com/tunisie/2026/12/09/dans-otage-du-silence-nawfel-saidi-raconte-ses-neuf-mois-de-detention-arbitraire/"
-    },
-    {
-     "date": "05/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Club Africain – Young Africans : le onze clubiste est connu, place au combat !",
-     "extrait": "À quelques instants du coup d’envoi face à Young Africans, le Club Africain a levé le voile sur son onze de départ.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "La Presse de Tunisie",
-     "url": "https://www.lapresse.tn/2026/12/05/club-africain-young-africans-le-onze-clubiste-est-connu-place-au-combat/"
     }
    ]
   },
@@ -17598,8 +17607,8 @@
    },
    "accidents": {
     "Accidents de la route": [
-     2,
-     2,
+     3,
+     3,
      0
     ],
     "Épidémies": [
@@ -17652,6 +17661,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Un soldat TPDF parmi les trois tués dans un accident de la route",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Daily News (Tanzanie)",
+     "url": "https://dailynews.co.tz/tpdf-soldier-among-three-killed-in-road-accident/"
+    },
     {
      "date": "31/12/2026",
      "type": "Accidents de la route",
@@ -17733,7 +17753,7 @@
    "tendance": [
     1,
     0,
-    102,
+    105,
     7
    ],
    "lieux": [],
@@ -18365,7 +18385,7 @@
    "tendance": [
     32,
     1,
-    360,
+    361,
     18
    ],
    "lieux": [
