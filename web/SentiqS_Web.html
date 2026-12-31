@@ -23864,7 +23864,10 @@ function _clientFirebaseEphemere() {
 // reste de l'application attend deja (name/plan/organisation/... a plat) —
 // point de conversion UNIQUE, reutilise partout ou une ligne profiles est lue.
 function _profilVersUtilisateur(row) {
-  return Object.assign({ id: row.id, email: row.email, role: row.role, status: row.status }, row.data || {});
+  // Les colonnes (contrôlées par les règles) l'emportent sur `data`, écrit
+  // librement par le titulaire du compte (31/12/2026) : sinon il se donnait à
+  // l'écran une autre adresse, un autre rôle ou un autre statut.
+  return Object.assign({}, row.data || {}, { id: row.id, email: row.email, role: row.role, status: row.status });
 }
 // _utilisateurVersProfil(u) : inverse — separe les colonnes dediees
 // (id/email/role/status) du reste (name/plan/organisation/...), pour l'ecriture.
@@ -25153,11 +25156,6 @@ async function supprimerMonCompte() {
   if (!client || !client.auth || typeof client.auth.supprimerCompte !== 'function') {
     pmMsg(en ? 'Deletion is not available here: send the request with « Contact us ».' : 'Suppression indisponible ici : envoyez la demande avec « Nous contacter ».', 'err', 'supprMsg'); ouvrirContact('droits_suppression'); return;
   }
-  // Alertes appli fermée : la liste des appareils du compte part avec lui.
-  try {
-    const moi = _compteConnecte();
-    if (moi && moi.id && typeof firebase !== 'undefined' && firebase.firestore) await firebase.firestore().collection('alertes_push').doc(moi.id).delete();
-  } catch (_) { /* sans profil, le job n'envoie plus rien de toute façon */ }
   const { error } = await client.auth.supprimerCompte();
   if (error) {
     const msg = error.code === 'reconnexion'
@@ -25556,8 +25554,8 @@ function renderUsersTable() {
       '<td style="color:var(--lg)">'+ll+'</td>'+
       '<td style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">'+
         (isA?'<span style="font-size:var(--fs-micro);color:var(--lg)">Compte principal</span>':
-          '<button class="btn-action '+(u.status==='active'?'btn-rev':'btn-rest')+'" onclick="toggleUserStatus(\''+u.email+'\')">'+(u.status==='active'?'Suspendre':'Reactiver')+'</button>'+
-          '<button class="btn-action btn-del" onclick="deleteUser(\''+u.email+'\')">Supprimer</button>')+
+          '<button class="btn-action '+(u.status==='active'?'btn-rev':'btn-rest')+'" data-mail="'+escHtml(u.email)+'" onclick="toggleUserStatus(this.dataset.mail)">'+(u.status==='active'?'Suspendre':'Reactiver')+'</button>'+
+          '<button class="btn-action btn-del" data-mail="'+escHtml(u.email)+'" onclick="deleteUser(this.dataset.mail)">Supprimer</button>')+
         (u.doitDefinirMdp?'<span style="font-size:var(--fs-micro);color:var(--a);margin-left:4px" title="Mot de passe temporaire, pas encore remplace">Mdp temporaire</span>':'')+
       '</td></tr>';
   }).join('');
@@ -25568,12 +25566,12 @@ function renderPendingTable() {
   const tbody=document.getElementById('pendingTableBody');
   if(!pending.length){tbody.innerHTML='<tr><td colspan="5" style="color:var(--lg);text-align:center;padding:16px">Aucune demande en attente</td></tr>';return;}
   tbody.innerHTML=pending.map(p=>
-    '<tr><td>'+p.email+'</td><td>'+p.name+'</td>'+
-    '<td style="color:var(--t2)">'+p.org+'</td>'+
+    '<tr><td>'+escHtml(p.email)+'</td><td>'+escHtml(p.name)+'</td>'+
+    '<td style="color:var(--t2)">'+escHtml(p.org)+'</td>'+
     '<td style="color:var(--lg)">'+new Date(p.requestedAt).toLocaleDateString('fr-FR')+'</td>'+
     '<td style="display:flex;gap:5px">'+
-      '<button class="btn-action btn-rest" onclick="acceptPending(\''+p.email+'\')">Accepter</button>'+
-      '<button class="btn-action btn-del"  onclick="rejectPending(\''+p.email+'\')">Refuser</button>'+
+      '<button class="btn-action btn-rest" data-mail="'+escHtml(p.email)+'" onclick="acceptPending(this.dataset.mail)">Accepter</button>'+
+      '<button class="btn-action btn-del"  data-mail="'+escHtml(p.email)+'" onclick="rejectPending(this.dataset.mail)">Refuser</button>'+
     '</td></tr>'
   ).join('');
 }
@@ -25949,8 +25947,8 @@ async function pmRenderUsers() {
       '<td>' + _clienteleStatutHTML(dernierTs, source) + '</td>' +
       '<td style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">' +
         (isA ? '<span style="font-size:var(--fs-micro);color:var(--lg)">Compte principal</span>' :
-          '<button class="btn-action ' + (u.status==='active'?'btn-rev':'btn-rest') + '" onclick="pmToggleStatus(\'' + u.email + '\')">' + (u.status==='active'?'Suspendre':'Reactiver') + '</button>' +
-          '<button class="btn-action btn-del" onclick="pmDeleteUser(\'' + u.email + '\')">Supprimer</button>') +
+          '<button class="btn-action ' + (u.status==='active'?'btn-rev':'btn-rest') + '" data-mail="'+escHtml(u.email)+'" onclick="pmToggleStatus(this.dataset.mail)">' + (u.status==='active'?'Suspendre':'Reactiver') + '</button>' +
+          '<button class="btn-action btn-del" data-mail="'+escHtml(u.email)+'" onclick="pmDeleteUser(this.dataset.mail)">Supprimer</button>') +
       '</td></tr>';
   }).join('');
 }
@@ -26014,12 +26012,12 @@ function pmRenderPending() {
   }
   cont.innerHTML = pending.map(p =>
     '<div class="pending-card">' +
-    '<div class="pending-card-top"><div class="pending-card-name">' + p.name + '</div><div class="pending-card-date">' + new Date(p.requestedAt).toLocaleDateString('fr-FR') + '</div></div>' +
-    '<div class="pending-card-email"><i class="ti ti-mail" style="font-size:var(--fs-xs);vertical-align:-1px;margin-right:3px"></i>' + p.email + '</div>' +
+    '<div class="pending-card-top"><div class="pending-card-name">' + escHtml(p.name) + '</div><div class="pending-card-date">' + new Date(p.requestedAt).toLocaleDateString('fr-FR') + '</div></div>' +
+    '<div class="pending-card-email"><i class="ti ti-mail" style="font-size:var(--fs-xs);vertical-align:-1px;margin-right:3px"></i>' + escHtml(p.email) + '</div>' +
     '<div class="pending-card-org"><i class="ti ti-building" style="font-size:var(--fs-xs);vertical-align:-1px;margin-right:3px"></i>' + p.org + '</div>' +
     '<div class="pending-card-btns">' +
-      '<button class="btn-action btn-rest" onclick="pmAcceptPending(\'' + p.email + '\')"><i class="ti ti-check" style="font-size:var(--fs-xs);vertical-align:-1px"></i> Accepter</button>' +
-      '<button class="btn-action btn-del"  onclick="pmRejectPending(\'' + p.email + '\')"><i class="ti ti-x" style="font-size:var(--fs-xs);vertical-align:-1px"></i> Refuser</button>' +
+      '<button class="btn-action btn-rest" data-mail="'+escHtml(p.email)+'" onclick="pmAcceptPending(this.dataset.mail)"><i class="ti ti-check" style="font-size:var(--fs-xs);vertical-align:-1px"></i> Accepter</button>' +
+      '<button class="btn-action btn-del"  data-mail="'+escHtml(p.email)+'" onclick="pmRejectPending(this.dataset.mail)"><i class="ti ti-x" style="font-size:var(--fs-xs);vertical-align:-1px"></i> Refuser</button>' +
     '</div></div>'
   ).join('');
 }
@@ -27322,17 +27320,17 @@ async function renderClientele() {
       '<td>'+escHtml(u.name)+'</td>'+
       '<td>'+escHtml(u.email)+'</td>'+
       '<td>'+_clienteleStatutHTML(dernierTs, source)+'</td>'+
-      '<td><select onchange="pmSetClientPlan(\''+u.email+'\',this.value)" style="padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)">'+
+      '<td><select data-mail="'+escHtml(u.email)+'" onchange="pmSetClientPlan(this.dataset.mail,this.value)" style="padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)">'+
         plans.map(p=>'<option value="'+p.key+'"'+(p.key===plan?' selected':'')+'>'+p.nom+'</option>').join('')+
       '</select></td>'+
-      '<td><select onchange="pmSetClientPaiement(\''+u.email+'\',this.value)" style="padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)">'+
+      '<td><select data-mail="'+escHtml(u.email)+'" onchange="pmSetClientPaiement(this.dataset.mail,this.value)" style="padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)">'+
         '<option value="a_jour"'+(paiement==='a_jour'?' selected':'')+'>À jour</option>'+
         '<option value="en_retard"'+(paiement==='en_retard'?' selected':'')+'>En retard</option>'+
         '<option value="impaye"'+(paiement==='impaye'?' selected':'')+'>Impayé</option>'+
       '</select></td>'+
-      '<td><input type="date" value="'+accesVal+'" onchange="pmSetClientAcces(\''+u.email+'\',this.value)" style="padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)" title="Laisser vide pour revenir a la regle automatique (7 jours essai gratuit, ou echeance de paiement)">'+(plan!=='gratuit' && !accesVal ? '<div class="pd-alerte">Sans date de fin</div>' : '')+'</td>'+
+      '<td><input type="date" value="'+escHtml(accesVal)+'" data-mail="'+escHtml(u.email)+'" onchange="pmSetClientAcces(this.dataset.mail,this.value)" style="padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)" title="Laisser vide pour revenir a la regle automatique (7 jours essai gratuit, ou echeance de paiement)">'+(plan!=='gratuit' && !accesVal ? '<div class="pd-alerte">Sans date de fin</div>' : '')+'</td>'+
       '<td style="display:flex;align-items:center;gap:5px;white-space:nowrap">'+
-        '<input type="number" min="0" placeholder="'+(quotaPlan===null||quotaPlan===undefined?'∞':quotaPlan)+'" value="'+quotaOverride+'" onchange="pmSetClientQuota(\''+u.email+'\',this.value)" style="width:56px;padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)" title="Nombre de telechargements autorises pour ce client precisement (remplace le quota du forfait). Vide = quota du forfait.">'+
+        '<input type="number" min="0" placeholder="'+(quotaPlan===null||quotaPlan===undefined?'∞':quotaPlan)+'" value="'+escHtml(quotaOverride)+'" data-mail="'+escHtml(u.email)+'" onchange="pmSetClientQuota(this.dataset.mail,this.value)" style="width:56px;padding:4px 6px;border:1px solid var(--bd);border-radius:5px;font-size:var(--fs-xs)" title="Nombre de telechargements autorises pour ce client precisement (remplace le quota du forfait). Vide = quota du forfait.">'+
         '<span style="font-size:var(--fs-micro);color:var(--lg)">'+nUtilises+'/'+quotaAffiche+' utilisés</span>'+
       '</td>'+
     '</tr>';
@@ -28226,8 +28224,8 @@ async function renderPaiementsAdmin() {
       '<td style="font-family:var(--font-body);font-size:var(--fs-micro)" translate="no">'+escHtml(p.reference)+(p.statut==='a_verifier' && _referenceDejaConfirmee(p) ? '<div class="pd-alerte">Déjà confirmée</div>' : '')+'</td>'+
       '<td>'+(p.note ? escHtml(p.note) : '—')+'</td>'+
       '<td><span class="badge-status '+cls+'">'+txt+'</span>'+
-        (p.statut==='a_verifier' ? ' <button class="btn-action btn-rest" onclick="pmConfirmerPaiement(\''+id+'\')" style="margin-left:4px">Confirmer</button>'+
-          '<button class="btn-action btn-del" onclick="pmRejeterPaiement(\''+id+'\')">Rejeter</button>' : '')+
+        (p.statut==='a_verifier' ? ' <button class="btn-action btn-rest" data-id="'+id+'" onclick="pmConfirmerPaiement(this.dataset.id)" style="margin-left:4px">Confirmer</button>'+
+          '<button class="btn-action btn-del" data-id="'+id+'" onclick="pmRejeterPaiement(this.dataset.id)">Rejeter</button>' : '')+
       '</td></tr>';
   }).join('');
 }

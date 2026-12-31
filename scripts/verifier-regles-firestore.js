@@ -93,6 +93,9 @@ const { doc, getDoc, setDoc, deleteDoc } = require('firebase/firestore');
   await t('essai au nom d une autre adresse refusé', false, setDoc(doc(ctx('neuf2'), 'essais', 'autre@x.org'), { debut: maintenant, uid: 'neuf2' }));
   await t('essai du jour créé', true, setDoc(doc(ctx('neuf1'), 'essais', 'neuf1@x.org'), { debut: maintenant, uid: 'neuf1' }));
   await t('profil daté de 2099 refusé', false, setDoc(doc(ctx('neuf1'), 'profiles', 'neuf1'), profilNeuf('neuf1', { plan: 'gratuit', createdAt: '2099-01-01T00:00:00.000Z' })));
+  // 31/12/2026 : l'adresse d'un profil est celle du compte.
+  await t('profil créé avec l adresse d un autre refusé', false, setDoc(doc(ctx('neuf1'), 'profiles', 'neuf1'), Object.assign(profilNeuf('neuf1', { plan: 'gratuit', createdAt: maintenant }), { email: 'patron@x.org' })));
+  await t('adresse d un profil jamais réécrite', false, setDoc(doc(ctx('essai'), 'profiles', 'essai'), Object.assign({ id: 'essai', email: 'patron@x.org' }, profils.essai)));
   await t('profil à la date de son essai créé', true, setDoc(doc(ctx('neuf1'), 'profiles', 'neuf1'), profilNeuf('neuf1', { plan: 'gratuit', createdAt: maintenant })));
   await t('nouveau profil lit le cache', true, getDoc(doc(ctx('neuf1'), 'collecte_partagee', 'global')));
   await t('essai non réécrit', false, setDoc(doc(ctx('neuf1'), 'essais', 'neuf1@x.org'), { debut: maintenant, uid: 'neuf1' }));

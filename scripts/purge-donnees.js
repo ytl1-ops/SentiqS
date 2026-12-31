@@ -2,7 +2,9 @@
 'use strict';
 // Applique les durées de conservation écrites dans legal/confidentialite.html
 // (27/12/2026) : le journal des connexions d'un compte supprimé part sous
-// trente jours, les messages de contact après douze mois.
+// trente jours, les messages de contact après douze mois. Depuis le
+// 31/12/2026, ce qu'un compte supprimé aurait laissé (bulletins programmés,
+// identifiants d'envoi, lien d'agenda, appareils d'alerte) part aussi.
 // Sans PURGE_REELLE=1, rien n'est supprimé : le job compte seulement.
 const ecriture = require('./lib/cache-firestore-ecriture');
 const firestoreRest = require('./lib/firestore-rest');
@@ -25,6 +27,17 @@ function messagesAPurger(messages, maintenant) {
   return messages.filter((m) => Date.parse(m.data.at || '') < maintenant - 365 * JOUR);
 }
 
+// Un document par compte, rangé sous son identifiant. Les noms commençant par
+// « _ » (bulletins_etat/_canaux) sont des réglages du site, jamais un compte.
+const PAR_COMPTE = ['bulletins_programmes', 'bulletins_etat', 'agenda_abonnements',
+  'agenda_abonnements_etat', 'whatsapp_comptes', 'smtp_comptes', 'alertes_push'];
+
+function orphelinsAPurger(documents, profils) {
+  if (!profils.length) return []; // aucun compte lu : on ne touche à rien
+  const comptes = new Set(profils.map((p) => p.id));
+  return documents.filter((d) => d.id && d.id[0] !== '_' && !comptes.has(d.id));
+}
+
 async function principal() {
   const compte = ecriture.lireCompte(process.env.FIREBASE_SERVICE_ACCOUNT);
   if (!compte) { console.log('FIREBASE_SERVICE_ACCOUNT absent : rien à purger.'); return; }
@@ -39,7 +52,12 @@ async function principal() {
     console.log(collection + ' : ' + lot.length + ' entrée(s) ' + (reelle ? 'supprimée(s)' : 'à supprimer (essai, rien touché)'));
     if (reelle) for (const e of lot) await fsc.supprimer(collection + '/' + encodeURIComponent(e.id));
   }
+  for (const collection of PAR_COMPTE) {
+    const lot = orphelinsAPurger(await fsc.lister(collection, PLAFOND), profils);
+    console.log(collection + ' : ' + lot.length + ' sans compte ' + (reelle ? 'supprimé(s)' : 'à supprimer (essai, rien touché)'));
+    if (reelle) for (const e of lot) await fsc.supprimer(collection + '/' + encodeURIComponent(e.id));
+  }
 }
 
-module.exports = { connexionsAPurger, messagesAPurger };
+module.exports = { connexionsAPurger, messagesAPurger, orphelinsAPurger, PAR_COMPTE };
 if (require.main === module) principal().catch((e) => { console.error(e.message); process.exit(1); });

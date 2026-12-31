@@ -31,11 +31,12 @@ function client({ ageMin = 1, role = 'user', echecProfil = false } = {}) {
   return { c, journal };
 }
 
-test('une connexion récente : le profil puis le compte sont supprimés, dans cet ordre', async () => {
+test('une connexion récente : les données du compte, le profil puis le compte, dans cet ordre', async () => {
   const { c, journal } = client();
   const r = await c.auth.supprimerCompte();
   assert.strictEqual(r.error, null);
-  assert.deepStrictEqual(journal, ['profiles/u1', 'auth']);
+  assert.deepStrictEqual(journal, ['alertes_push/u1', 'bulletins_programmes/u1', 'agenda_abonnements/u1',
+    'whatsapp_comptes/u1', 'smtp_comptes/u1', 'profiles/u1', 'auth']);
 });
 
 test('une connexion ancienne : rien n\'est supprimé, il faut se reconnecter', async () => {
