@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T16:14:51.088Z",
+ "genere": "2026-12-31T16:30:46.891Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1107,7 +1107,7 @@
    "terroristesConfirmes": 0
   },
   "MG": {
-   "score": 2.9,
+   "score": 2.8,
    "evenements": 12,
    "confirmes": 1,
    "terroristes": 0,
@@ -1156,8 +1156,8 @@
    "terroristesConfirmes": 0
   },
   "NE": {
-   "score": 2.2,
-   "evenements": 5,
+   "score": 2,
+   "evenements": 4,
    "confirmes": 1,
    "terroristes": 2,
    "terroristesConfirmes": 0
@@ -2060,7 +2060,7 @@
     10,
     7,
     339,
-    201
+    200
    ],
    "lieux": [
     [
@@ -5463,8 +5463,8 @@
    "tendance": [
     14,
     2,
-    322,
-    63
+    320,
+    65
    ],
    "lieux": [
     [
@@ -7233,7 +7233,7 @@
     12,
     7,
     328,
-    181
+    182
    ],
    "lieux": [
     [
@@ -9236,9 +9236,9 @@
   "ML": {
    "stats": {
     "Terrorisme": [
-     23,
+     22,
      56,
-     28
+     29
     ],
     "Attaques et combats": [
      10,
@@ -9524,10 +9524,10 @@
     }
    ],
    "tendance": [
-    48,
-    42,
-    454,
-    316
+    47,
+    43,
+    453,
+    317
    ],
    "lieux": [
     [
@@ -11259,7 +11259,7 @@
    "tendance": [
     37,
     3,
-    250,
+    251,
     22
    ],
    "lieux": [
@@ -11773,9 +11773,9 @@
      1
     ],
     "Terrorisme": [
-     6,
+     5,
      9,
-     3
+     4
     ],
     "Autres violences": [
      1,
@@ -11883,10 +11883,10 @@
     }
    ],
    "tendance": [
-    12,
-    7,
-    233,
-    153
+    11,
+    8,
+    232,
+    154
    ],
    "lieux": [
     [
@@ -12230,12 +12230,36 @@
      0
     ],
     "Inondations et intempéries": [
-     2,
-     2,
+     3,
+     3,
      0
     ]
    },
    "zonesAccidents": [
+    [
+     "Lagos",
+     3,
+     [
+      [
+       "31/12/2026",
+       "2027 aux yeux de la tempête: la violence à Kaduna, Kano, Rivers, Lagos déclenche la peur dans les camps d'opposition",
+       "Business News Nigeria",
+       "https://businessday.ng/politics/article/2027-in-the-eyes-of-the-storm-violence-in-kaduna-kano-rivers-lagos-triggers-fear-in-opposition-camps/"
+      ],
+      [
+       "20/12/2026",
+       "L'incendie éclate à la station-service de NIPCO à Lagos",
+       "Leadership",
+       "https://leadership.ng/breaking-fire-breaks-out-at-nipco-gas-station-in-lagos/"
+      ],
+      [
+       "12/12/2026",
+       "Joshua fond en larmes en se souvenant de ses amis tués dans l'accident de la route entre Lagos et Ibadan",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/joshua-breaks-down-in-tears-recalling-friends-killed-in-lagos-ibadan-road-crash/"
+      ]
+     ]
+    ],
     [
      "Plateau",
      3,
@@ -12261,20 +12285,20 @@
      ]
     ],
     [
-     "Lagos",
+     "Kano",
      2,
      [
       [
-       "20/12/2026",
-       "L'incendie éclate à la station-service de NIPCO à Lagos",
-       "Leadership",
-       "https://leadership.ng/breaking-fire-breaks-out-at-nipco-gas-station-in-lagos/"
+       "31/12/2026",
+       "2027 aux yeux de la tempête: la violence à Kaduna, Kano, Rivers, Lagos déclenche la peur dans les camps d'opposition",
+       "Business News Nigeria",
+       "https://businessday.ng/politics/article/2027-in-the-eyes-of-the-storm-violence-in-kaduna-kano-rivers-lagos-triggers-fear-in-opposition-camps/"
       ],
       [
-       "12/12/2026",
-       "Joshua fond en larmes en se souvenant de ses amis tués dans l'accident de la route entre Lagos et Ibadan",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/joshua-breaks-down-in-tears-recalling-friends-killed-in-lagos-ibadan-road-crash/"
+       "01/12/2026",
+       "Le gouvernement de Kano offre 5 millions de nairas et des terrains aux familles de 22 athlètes tués dans un accident de la route",
+       "Premium Times",
+       "https://www.premiumtimesng.com/regional/nwest/929357-kano-govt-gives-n5m-land-to-families-of-22-athletes-killed-in-road-accident.html"
       ]
      ]
     ],
@@ -12327,14 +12351,14 @@
      ]
     ],
     [
-     "Kano",
+     "Kaduna",
      1,
      [
       [
-       "01/12/2026",
-       "Le gouvernement de Kano offre 5 millions de nairas et des terrains aux familles de 22 athlètes tués dans un accident de la route",
-       "Premium Times",
-       "https://www.premiumtimesng.com/regional/nwest/929357-kano-govt-gives-n5m-land-to-families-of-22-athletes-killed-in-road-accident.html"
+       "31/12/2026",
+       "2027 aux yeux de la tempête: la violence à Kaduna, Kano, Rivers, Lagos déclenche la peur dans les camps d'opposition",
+       "Business News Nigeria",
+       "https://businessday.ng/politics/article/2027-in-the-eyes-of-the-storm-violence-in-kaduna-kano-rivers-lagos-triggers-fear-in-opposition-camps/"
       ]
      ]
     ],
@@ -12375,6 +12399,18 @@
      ]
     ],
     [
+     "Rivers",
+     1,
+     [
+      [
+       "31/12/2026",
+       "2027 aux yeux de la tempête: la violence à Kaduna, Kano, Rivers, Lagos déclenche la peur dans les camps d'opposition",
+       "Business News Nigeria",
+       "https://businessday.ng/politics/article/2027-in-the-eyes-of-the-storm-violence-in-kaduna-kano-rivers-lagos-triggers-fear-in-opposition-camps/"
+      ]
+     ]
+    ],
+    [
      "Yobe",
      1,
      [
@@ -12388,6 +12424,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "2027 aux yeux de la tempête: la violence à Kaduna, Kano, Rivers, Lagos déclenche la peur dans les camps d'opposition",
+     "extrait": "",
+     "lieu": "Kaduna, Rivers",
+     "recoupe": false,
+     "src": "Business News Nigeria",
+     "url": "https://businessday.ng/politics/article/2027-in-the-eyes-of-the-storm-violence-in-kaduna-kano-rivers-lagos-triggers-fear-in-opposition-camps/"
+    },
     {
      "date": "31/12/2026",
      "type": "Épidémies",
@@ -12486,24 +12533,13 @@
      "recoupe": false,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/ndphc-drills-staff-on-fire-safety/"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Les inondations tuent 115 personnes dans la capitale congolaise cette semaine, selon un rapport du ministère de la Santé",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/floods-kill-115-in-congos-capital-this-week-health-ministry-report-shows/"
     }
    ],
    "tendance": [
     277,
     33,
-    2743,
-    292
+    2742,
+    294
    ],
    "lieux": [
     [
@@ -15116,7 +15152,7 @@
     44,
     16,
     1487,
-    714
+    715
    ],
    "lieux": [
     [
@@ -18540,7 +18576,7 @@
    "tendance": [
     34,
     1,
-    369,
+    370,
     22
    ],
    "lieux": [
