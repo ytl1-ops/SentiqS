@@ -27007,7 +27007,7 @@ async function renderMesConnexions() {
       const d = new Date(r.created_at);
       return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:.5px solid var(--bd);font-size:var(--fs-xs);">' +
         '<span>' + d.toLocaleDateString('fr-FR') + ' · ' + d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) + '</span>' +
-        '<span style="color:var(--lg);text-transform:uppercase;font-size:var(--fs-micro)">' + (r.platform || 'web') + '</span>' +
+        '<span style="color:var(--lg);text-transform:uppercase;font-size:var(--fs-micro)">' + escHtml(r.platform || 'web') + '</span>' +
       '</div>';
     }).join('') +
     '</div>';
@@ -27043,11 +27043,13 @@ async function renderConnexionsServeur() {
   body.innerHTML = '<table class="pm-users-table"><thead><tr>'
     + '<th>Email</th><th>Nom</th><th>Rôle</th><th>Appareil</th><th>Connexion</th>'
     + '</tr></thead><tbody>' + rows.map(r => {
-      const label = estAdmin(r) ? _maskEmail(r.email) : r.email;
+      // Le nom, l'appareil et le rôle du journal sont écrits par le compte
+      // lui-même : toujours échappés, et jamais crus pour le rôle.
+      const label = escHtml(estAdmin(r.email) ? _maskEmail(r.email) : r.email);
       const dt = new Date(r.created_at);
-      return '<tr><td>' + label + '</td><td>' + (r.name||'—') + '</td>'
-        + '<td>' + (r.role||'—') + '</td>'
-        + '<td><i class="ti ' + (platIco[r.platform]||'ti-device-unknown') + '"></i> ' + (r.platform||'—') + '</td>'
+      return '<tr><td>' + label + '</td><td>' + escHtml(r.name||'—') + '</td>'
+        + '<td>' + escHtml(r.role||'—') + '</td>'
+        + '<td><i class="ti ' + (platIco[r.platform]||'ti-device-unknown') + '"></i> ' + escHtml(r.platform||'—') + '</td>'
         + '<td style="color:rgba(0,0,0,.4)">' + dt.toLocaleDateString('fr-FR') + ' ' + dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) + '</td></tr>';
     }).join('') + '</tbody></table>';
 }
