@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T03:05:25.706Z",
+ "genere": "2026-12-31T04:09:48.763Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -478,6 +478,15 @@
   "SD": [
    {
     "cy": "SD",
+    "date": "31/12/2026",
+    "title": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
+    "level": "rouge",
+    "weight": 2,
+    "src": "France 24 · RFI Afrique",
+    "url": "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
+   },
+   {
+    "cy": "SD",
     "date": "25/12/2026",
     "title": "FAS repousse une attaque de FSR dans l'État de Gedaref lancée depuis le territoire éthiopien",
     "level": "marron",
@@ -538,15 +547,6 @@
     "weight": 1,
     "src": "AllAfrica francais",
     "url": "https://fr.allafrica.com/stories/202612040129.html"
-   },
-   {
-    "cy": "SD",
-    "date": "29/11/2026",
-    "title": "14 civils soudanais tués lors de frappes de drones dans le Kordofan occidental",
-    "level": "rouge",
-    "weight": 2,
-    "src": "Dabanga (anglais) · Radio Tamazuj · AGP — Agence Gabonaise de Presse",
-    "url": "https://www.dabangasudan.org/en/all-news/article/14-sudanese-civilians-killed-in-west-kordofan-drone-strikes"
    }
   ],
   "SN": [
@@ -935,7 +935,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.4,
+   "score": 26.2,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -1110,8 +1110,8 @@
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 1.4,
-   "evenements": 8,
+   "score": 1.3,
+   "evenements": 7,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1146,7 +1146,7 @@
   },
   "NG": {
    "score": 49.7,
-   "evenements": 178,
+   "evenements": 179,
    "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -1166,9 +1166,9 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16,
+   "score": 17.1,
    "evenements": 32,
-   "confirmes": 8,
+   "confirmes": 9,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -2041,8 +2041,8 @@
    "tendance": [
     10,
     7,
-    333,
-    197
+    332,
+    198
    ],
    "lieux": [
     [
@@ -2693,7 +2693,7 @@
    "tendance": [
     15,
     2,
-    156,
+    157,
     42
    ],
    "lieux": [
@@ -3229,8 +3229,8 @@
    "tendance": [
     98,
     11,
-    1083,
-    99
+    1082,
+    100
    ],
    "lieux": [
     [
@@ -5630,8 +5630,8 @@
    "tendance": [
     3,
     0,
-    56,
-    12
+    55,
+    13
    ],
    "lieux": [],
    "derniers": [
@@ -7128,7 +7128,7 @@
    "tendance": [
     12,
     7,
-    317,
+    318,
     181
    ],
    "lieux": [
@@ -7517,8 +7517,8 @@
    "tendance": [
     2,
     1,
-    67,
-    25
+    66,
+    26
    ],
    "lieux": [
     [
@@ -8612,7 +8612,7 @@
    "tendance": [
     13,
     1,
-    376,
+    377,
     44
    ],
    "lieux": [
@@ -10450,9 +10450,9 @@
      1
     ],
     "Attaques et combats": [
-     8,
+     7,
      10,
-     2
+     3
     ],
     "Autres violences": [
      2,
@@ -10627,10 +10627,10 @@
     }
    ],
    "tendance": [
-    16,
-    3,
-    376,
-    52
+    15,
+    4,
+    375,
+    54
    ],
    "lieux": [
     [
@@ -11144,7 +11144,7 @@
    "tendance": [
     36,
     2,
-    244,
+    245,
     18
    ],
    "lieux": [
@@ -12060,8 +12060,8 @@
      2
     ],
     "Attaques et combats": [
-     104,
-     116,
+     105,
+     117,
      12
     ],
     "Terrorisme": [
@@ -12372,9 +12372,9 @@
     }
    ],
    "tendance": [
-    268,
+    269,
     31,
-    2694,
+    2697,
     251
    ],
    "lieux": [
@@ -12712,6 +12712,43 @@
      ]
     ],
     [
+     "Rivers",
+     10,
+     0,
+     [
+      [
+       "31/12/2026",
+       "IGP déploie une équipe FCID dans les rivières après une attaque présumée contre Amaechi",
+       "Leadership",
+       "https://leadership.ng/igp-deploys-fcid-team-to-rivers-over-alleged-attack-on-amaechi/"
+      ],
+      [
+       "30/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "2027 : ADC s’attaquera à la faim et à l’insécurité s’il est élu",
+       "Punch Nigeria",
+       "https://punchng.com/2027-adc-will-tackle-hunger-insecurity-if-elected-amaechi/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "27/12/2026",
+       "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
+      ],
+      [
+       "27/12/2026",
+       "C’Rivers, Bauchi bouscule: la police lit l’acte d’émeute comme des décès près de 40",
+       "Punch Nigeria",
+       "https://punchng.com/crivers-bauchi-stampedes-police-read-riot-act-as-deaths-near-40/?utm_source=rss.punchng.com&utm_medium=web"
+      ]
+     ]
+    ],
+    [
      "Niger State",
      9,
      2,
@@ -12745,43 +12782,6 @@
        "Niger gouvernement admet 500 adorateurs enlevés après 119 jours",
        "Daily Trust",
        "https://dailytrust.com/niger-gov-admits-500-worshippers-abducted-after-119-days/"
-      ]
-     ]
-    ],
-    [
-     "Rivers",
-     9,
-     0,
-     [
-      [
-       "30/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "29/12/2026",
-       "2027 : ADC s’attaquera à la faim et à l’insécurité s’il est élu",
-       "Punch Nigeria",
-       "https://punchng.com/2027-adc-will-tackle-hunger-insecurity-if-elected-amaechi/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "27/12/2026",
-       "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
-      ],
-      [
-       "27/12/2026",
-       "C’Rivers, Bauchi bouscule: la police lit l’acte d’émeute comme des décès près de 40",
-       "Punch Nigeria",
-       "https://punchng.com/crivers-bauchi-stampedes-police-read-riot-act-as-deaths-near-40/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "23/12/2026",
-       "Rivers ADC allègue l'attaque sur Amaechi, dit aide de sécurité abattu",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/23/rivers-adc-alleges-attack-on-amaechi-says-security-aide-shot/"
       ]
      ]
     ],
@@ -13734,6 +13734,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "IGP déploie une équipe FCID dans les rivières après une attaque présumée contre Amaechi",
+     "extrait": "",
+     "lieu": "Rivers",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/igp-deploys-fcid-team-to-rivers-over-alleged-attack-on-amaechi/"
+    },
+    {
      "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -13831,17 +13842,6 @@
      "recoupe": false,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/donations-sowore-trusted-with-protests-but-not-power-shehu-sani/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Comment les militaires ont sauvé de nombreux enlevés avant Noël, tuant des dizaines de terroristes",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Daily Trust",
-     "url": "https://dailytrust.com/how-military-rescued-many-abductees-before-christmas-kill-scores-of-terrorists/"
     }
    ]
   },
@@ -14055,7 +14055,7 @@
    "tendance": [
     41,
     3,
-    264,
+    265,
     28
    ],
    "lieux": [
@@ -14312,7 +14312,7 @@
      "titre": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
      "extrait": "Un hôtel de Gedaref, dans l'est du Soudan près de la frontière éthiopienne, a été touché par des frappes de drones, jeudi.",
      "lieu": "Gedaref",
-     "recoupe": false,
+     "recoupe": true,
      "src": "France 24",
      "url": "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
     },
@@ -15273,9 +15273,9 @@
      2
     ],
     "Attaques et combats": [
-     18,
+     17,
      19,
-     1
+     2
     ]
    },
    "accidents": {
@@ -15316,10 +15316,10 @@
     }
    ],
    "tendance": [
-    40,
-    4,
-    271,
-    22
+    39,
+    5,
+    269,
+    24
    ],
    "lieux": [
     [
@@ -18278,7 +18278,7 @@
    "tendance": [
     30,
     1,
-    355,
+    356,
     18
    ],
    "lieux": [
