@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T07:51:16.689Z",
+ "genere": "2026-12-31T08:10:27.120Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -935,7 +935,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26.1,
+   "score": 26,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -956,8 +956,8 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 6.9,
-   "evenements": 11,
+   "score": 6.8,
+   "evenements": 10,
    "confirmes": 3,
    "terroristes": 2,
    "terroristesConfirmes": 1
@@ -1110,7 +1110,7 @@
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 1.3,
+   "score": 1.2,
    "evenements": 7,
    "confirmes": 0,
    "terroristes": 0,
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.3,
+   "score": 49,
    "evenements": 179,
    "confirmes": 58,
    "terroristes": 11,
@@ -1166,7 +1166,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 17.1,
+   "score": 17,
    "evenements": 32,
    "confirmes": 9,
    "terroristes": 0,
@@ -3127,6 +3127,28 @@
      "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
     },
     {
+     "date": "31/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Butembo : des relais communautaires mobilisés contre Ebola sans rémunération, déplore MSF",
+     "extrait": "Butembo : des relais communautaires mobilisés contre Ebola sans rémunération, déplore MSF Image media PMaki lun 28/12/2026 - 09:01 Santé Médecins Sans Frontières alerte sur les difficultés…",
+     "lieu": "Butembo",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/28/butembo-des-relais-communautaires-mobilises-contre-ebola-sans-remuneration-deplore-msf"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Bayengo Mufunza dénonce les difficultés de prise en charge des équipes de riposte contre Ebola",
+     "extrait": "L'ancien député et maire de Beni, Bayengo Mufunza, dénonce les mauvaises conditions de prise en charge du personnel soignant engagé dans la riposte contre Ebola dans les régions de Beni, Butembo et…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2026/12/28/actualite/sante/bayengo-mufunza-denonce-les-difficultes-de-prise-en-charge-des-equipes-de"
+    },
+    {
      "date": "30/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
@@ -3182,17 +3204,6 @@
      "url": "https://www.radiookapi.net/2026/12/29/actualite/societe/un-bus-de-trans-mobembo-ravage-par-un-incendie-menkao-sur-la-rn1"
     },
     {
-     "date": "29/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Bayengo Mufunza dénonce les difficultés de prise en charge des équipes de riposte contre Ebola",
-     "extrait": "L'ancien député et maire de Beni, Bayengo Mufunza, dénonce les mauvaises conditions de prise en charge du personnel soignant engagé dans la riposte contre Ebola dans les régions de Beni, Butembo et…",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Radio Okapi (RD Congo)",
-     "url": "https://www.radiookapi.net/2026/12/28/actualite/sante/bayengo-mufunza-denonce-les-difficultes-de-prise-en-charge-des-equipes-de"
-    },
-    {
      "date": "28/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
@@ -3213,23 +3224,12 @@
      "recoupe": false,
      "src": "Kivu Morning Post",
      "url": "https://kivumorningpost.com/2026/12/28/rdc-ebola-franchit-la-barre-des-14-000-cas-confirmes/?utm_source=rss&utm_medium=rss&utm_campaign=rdc-ebola-franchit-la-barre-des-14-000-cas-confirmes"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "RDC: après les inondations meurtrières, les familles des disparus kinois dénoncent l'inaction des autorités",
-     "extrait": "En République démocratique du Congo (RDC), cinq jours après les pluies diluviennes qui ont fait au moins 115 morts et une douzaine de disparus à Kinshasa, les familles des personnes portées disparues…",
-     "lieu": "",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261227-rdc-apr%C3%A8s-les-inondations-meurtri%C3%A8res-les-familles-des-disparus-kinois-d%C3%A9noncent-l-inaction-des-autorit%C3%A9s"
     }
    ],
    "tendance": [
     98,
     11,
-    1086,
+    1090,
     102
    ],
    "lieux": [
@@ -4053,8 +4053,8 @@
      0
     ],
     "Autres violences": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Terrorisme": [
@@ -4213,9 +4213,9 @@
     }
    ],
    "tendance": [
-    23,
+    24,
     6,
-    190,
+    192,
     24
    ],
    "lieux": [
@@ -4258,9 +4258,15 @@
     ],
     [
      "Vakaga",
-     4,
+     5,
      0,
      [
+      [
+       "31/12/2026",
+       "Ouanda-Djallé : après avoir été surpris avec son épouse sur son lit, un soldat FACA poignardé par le mari , ses collègues sèment la panique dans la ville",
+       "Corbeau News Centrafrique",
+       "https://corbeaunews-centrafrique.org/ouanda-djalle-soldat-faca-poignarde/"
+      ],
       [
        "29/12/2026",
        "Centrafrique: nouveaux combats meurtriers dans la région de la Vakaga",
@@ -4315,6 +4321,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Autres violences",
+     "niveau": "high",
+     "titre": "Ouanda-Djallé : après avoir été surpris avec son épouse sur son lit, un soldat FACA poignardé par le mari , ses collègues sèment la panique dans la ville",
+     "extrait": "Écouter l’articleTélécharger Des tirs nourris ont retenti dans la nuit du 28 au 29 décembre 2026 à Ouanda-Djallé, dans la préfecture de la Vakaga.",
+     "lieu": "Vakaga",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/ouanda-djalle-soldat-faca-poignarde/"
+    },
     {
      "date": "30/12/2026",
      "type": "Criminalité violente",
@@ -4413,17 +4430,6 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/bangui-mercenaires-wagner-moto/"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "high",
-     "titre": "Bangui : montée des vols et braquages à l’approche des fêtes de fin d’année",
-     "extrait": "Fr : Sa : L’insécurité gagne du terrain à la Cité de la Lune, dans la commune de Bimbo 2.",
-     "lieu": "Bangui",
-     "recoupe": false,
-     "src": "Radio Ndeke Luka (RCA)",
-     "url": "https://www.radiondekeluka.org/110007-bangui-montee-des-vols-et-braquages-a-lapproche-des-fetes-de-fin-dannee"
     }
    ]
   },
@@ -4566,9 +4572,9 @@
      1
     ],
     "Attaques et combats": [
+     7,
      8,
-     8,
-     0
+     1
     ],
     "Terrorisme": [
      3,
@@ -4783,10 +4789,10 @@
     }
    ],
    "tendance": [
-    16,
-    1,
-    275,
-    32
+    15,
+    2,
+    274,
+    33
    ],
    "lieux": [
     [
@@ -7128,7 +7134,7 @@
    "tendance": [
     12,
     7,
-    318,
+    320,
     181
    ],
    "lieux": [
@@ -7653,23 +7659,23 @@
      "date": "31/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
-     "titre": "La transparence et la préparation sont essentielles à la réussite du confinement de l’épidémie d’Ebola au Kenya",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "KBC",
-     "url": "https://www.kbc.co.ke/transparency-preparedness-key-to-kenyas-successful-containment-of-ebola-outbreak/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
      "titre": "Une victoire pour le Kenya alors que le Koweït lève les restrictions de voyage liées à Ebola",
      "extrait": "",
      "lieu": "",
      "recoupe": true,
      "src": "KBC",
      "url": "https://www.kbc.co.ke/a-win-for-kenya-as-kuwait-lifts-ebola-travel-restrictions/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "La transparence et la préparation sont essentielles à la réussite du confinement de l’épidémie d’Ebola au Kenya",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "KBC",
+     "url": "https://www.kbc.co.ke/transparency-preparedness-key-to-kenyas-successful-containment-of-ebola-outbreak/"
     },
     {
      "date": "27/12/2026",
@@ -7741,7 +7747,7 @@
    "tendance": [
     26,
     3,
-    195,
+    196,
     25
    ],
    "lieux": [
@@ -8250,8 +8256,8 @@
    "tendance": [
     1,
     0,
-    17,
-    3
+    16,
+    4
    ],
    "lieux": [],
    "derniers": [
@@ -10901,8 +10907,8 @@
    "tendance": [
     6,
     1,
-    99,
-    12
+    98,
+    13
    ],
    "lieux": [
     [
@@ -11155,8 +11161,8 @@
    "tendance": [
     36,
     2,
-    246,
-    18
+    245,
+    19
    ],
    "lieux": [
     [
@@ -12385,7 +12391,7 @@
    "tendance": [
     272,
     32,
-    2718,
+    2721,
     263
    ],
    "lieux": [
@@ -13928,7 +13934,7 @@
    "tendance": [
     4,
     0,
-    73,
+    74,
     5
    ],
    "lieux": [
