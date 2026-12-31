@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T22:14:37.339Z",
+ "genere": "2026-12-31T22:31:33.858Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1198,8 +1198,8 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 4.3,
-   "evenements": 15,
+   "score": 4.2,
+   "evenements": 14,
    "confirmes": 4,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -5252,8 +5252,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     4,
      5,
+     6,
      1
     ],
     "Accidents de la route": [
@@ -5342,6 +5342,18 @@
      ]
     ],
     [
+     "Oran",
+     1,
+     [
+      [
+       "31/12/2026",
+       "Oran : un important incendie maîtrisé de justesse près du port",
+       "Just-InfoDZ",
+       "https://just-infodz.com/oran-incendie-maitrise-port-jardin-sidi-mhamed/"
+      ]
+     ]
+    ],
+    [
      "Sidi bel Abbes",
      1,
      [
@@ -5355,6 +5367,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Oran : un important incendie maîtrisé de justesse près du port",
+     "extrait": "La pire a été évité de justesse ce jeudi 31 décembre 3026 à Oran, lorsque’une épaisse fumée noire a été aperçue à proximité de deux sites stratégiques et très fréquentés de la capitale de l’Ouest :…",
+     "lieu": "Oran",
+     "recoupe": false,
+     "src": "Just-InfoDZ",
+     "url": "https://just-infodz.com/oran-incendie-maitrise-port-jardin-sidi-mhamed/"
+    },
     {
      "date": "29/12/2026",
      "type": "Accidents de la route",
@@ -5453,23 +5476,12 @@
      "recoupe": false,
      "src": "Just-InfoDZ",
      "url": "https://just-infodz.com/incendies-algerie-barrage-vert/"
-    },
-    {
-     "date": "02/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Incendies en Algérie : comment faire renaître les oliviers brûlés de leurs cendres",
-     "extrait": "Les incendies ayant ravagé les régions de l'est de l’Algérie durant l'été dernier, notamment Jijel et Béjaïa, ont décimé des milliers d'hectares de végétation, dont des oliviers parfois centenaires.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "tsa-algerie.com",
-     "url": "https://www.tsa-algerie.com/incendies-en-algerie-comment-faire-renaitre-les-oliviers-brules-de-leurs-cendres/"
     }
    ],
    "tendance": [
     14,
     2,
-    322,
+    323,
     68
    ],
    "lieux": [
@@ -9567,7 +9579,7 @@
    "tendance": [
     46,
     43,
-    454,
+    455,
     314
    ],
    "lieux": [
@@ -10459,8 +10471,8 @@
    "tendance": [
     6,
     3,
-    130,
-    25
+    129,
+    26
    ],
    "lieux": [
     [
@@ -11926,8 +11938,8 @@
    "tendance": [
     10,
     9,
-    233,
-    156
+    232,
+    157
    ],
    "lieux": [
     [
@@ -12224,8 +12236,8 @@
      5
     ],
     "Criminalité violente": [
-     16,
-     18,
+     17,
+     19,
      2
     ],
     "Attaques et combats": [
@@ -12577,7 +12589,7 @@
     }
    ],
    "tendance": [
-    281,
+    282,
     34,
     2762,
     306
@@ -13065,6 +13077,43 @@
      ]
     ],
     [
+     "Benue",
+     7,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Des soldats attaquent le camp de bandits de Benue et saisissent neuf fusils",
+       "Punch Nigeria",
+       "https://punchng.com/soldiers-raid-benue-bandits-camp-seize-nine-rifles/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "31/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "24/12/2026",
+       "Benue: Des éleveurs armés tuent deux justiciers dans une nouvelle attaque",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/benue-armed-herders-kill-two-vigilantes-in-fresh-attack/"
+      ],
+      [
+       "24/12/2026",
+       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
+      ],
+      [
+       "23/12/2026",
+       "Le PDP tire la sonnette d'alarme alors que des voyous attaquent un lieu de campagne à Benue",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/22/breaking-gunmen-burn-down-pdp-campaign-venue-in-benue/"
+      ]
+     ]
+    ],
+    [
      "Ondo",
      7,
      0,
@@ -13135,43 +13184,6 @@
        "Manifestation en Abia sur la mort de la femme après avoir mangé suya prétendument acheté par le mari",
        "Vanguard",
        "https://www.vanguardngr.com/2026/11/protest-in-abia-over-death-of-woman-after-eating-suya-allegedly-bought-by-husband/"
-      ]
-     ]
-    ],
-    [
-     "Benue",
-     6,
-     0,
-     [
-      [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "24/12/2026",
-       "Benue: Des éleveurs armés tuent deux justiciers dans une nouvelle attaque",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/benue-armed-herders-kill-two-vigilantes-in-fresh-attack/"
-      ],
-      [
-       "24/12/2026",
-       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
-      ],
-      [
-       "23/12/2026",
-       "Le PDP tire la sonnette d'alarme alors que des voyous attaquent un lieu de campagne à Benue",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/22/breaking-gunmen-burn-down-pdp-campaign-venue-in-benue/"
-      ],
-      [
-       "14/12/2026",
-       "Mutfwang suspend ses activités politiques en raison des attaques meurtrières dans l'État de Plateau",
-       "thefact.ng",
-       "https://thefact.ng/mutfwang-suspends-political-activities-over-deadly-attacks-in-plateau/?utm_source=rss&utm_medium=rss&utm_campaign=mutfwang-suspends-political-activities-over-deadly-attacks-in-plateau"
       ]
      ]
     ],
@@ -13984,6 +13996,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "mod",
+     "titre": "Des soldats attaquent le camp de bandits de Benue et saisissent neuf fusils",
+     "extrait": "",
+     "lieu": "Benue",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/soldiers-raid-benue-bandits-camp-seize-nine-rifles/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
      "titre": "Des chasseurs et des jeunes sauvent des résidents enlevés après une bataille d'armes à feu à Taraba",
@@ -14080,17 +14103,6 @@
      "recoupe": false,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/2026-army-records-major-successes-against-banditry-rescues-1016-hostages-in-north-west/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "L’espace civique nigérian est attaqué, déclare Rafsanjani, président d’Amnesty International",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/nigerias-civic-space-is-under-attack-says-amnesty-international-chair-rafsanjani/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -14730,9 +14742,9 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     16,
+     15,
      29,
-     6
+     7
     ],
     "Autres violences": [
      7,
@@ -15202,10 +15214,10 @@
     }
    ],
    "tendance": [
-    45,
-    15,
-    1494,
-    719
+    44,
+    16,
+    1492,
+    720
    ],
    "lieux": [
     [
@@ -16905,7 +16917,7 @@
    "tendance": [
     18,
     2,
-    269,
+    270,
     18
    ],
    "lieux": [
@@ -17317,7 +17329,7 @@
     2,
     3,
     209,
-    182
+    180
    ],
    "lieux": [
     [
@@ -17660,7 +17672,7 @@
    "tendance": [
     11,
     1,
-    471,
+    472,
     14
    ],
    "lieux": [
