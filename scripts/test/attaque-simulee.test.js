@@ -40,6 +40,15 @@ test('une adresse piégée reste du texte dans la table des utilisateurs', () =>
   assert.match(corps.innerHTML, /onclick="deleteUser\(this\.dataset\.mail\)"/);
 });
 
+test('un nom piégé reste du texte dans le journal des connexions', async () => {
+  const { ctx, corps } = bac();
+  ctx.fetchConnexionsRecentes = async () => [{ email: 'a@x.ci', name: PIEGE, role: PIEGE, platform: PIEGE, created_at: '2026-12-31T06:00:00Z' }];
+  vm.runInContext(tranche('async function renderConnexionsServeur()', '\n// ── TARIFICATION'), ctx);
+  await ctx.renderConnexionsServeur();
+  assert.match(corps.innerHTML, /pm-users-table/);
+  assert.ok(!corps.innerHTML.includes('<img'), 'aucune balise injectée');
+});
+
 test('aucun bouton ne colle une adresse de compte dans du code', () => {
   assert.doesNotMatch(HTML, /on(click|change)="\w+\(\\''\s*\+\s*\w+\.(email|name)/);
 });
