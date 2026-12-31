@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T08:10:27.120Z",
+ "genere": "2026-12-31T08:21:21.018Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1117,14 +1117,14 @@
    "terroristesConfirmes": 0
   },
   "MW": {
-   "score": 0.6,
-   "evenements": 4,
+   "score": 0.5,
+   "evenements": 3,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 7.6,
+   "score": 7.5,
    "evenements": 19,
    "confirmes": 3,
    "terroristes": 7,
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49,
+   "score": 48.8,
    "evenements": 179,
    "confirmes": 58,
    "terroristes": 11,
@@ -3229,8 +3229,8 @@
    "tendance": [
     98,
     11,
-    1090,
-    102
+    1089,
+    103
    ],
    "lieux": [
     [
@@ -4215,7 +4215,7 @@
    "tendance": [
     24,
     6,
-    192,
+    193,
     24
    ],
    "lieux": [
@@ -5700,7 +5700,7 @@
    "tendance": [
     7,
     0,
-    122,
+    123,
     10
    ],
    "lieux": [
@@ -6282,7 +6282,7 @@
    "tendance": [
     33,
     10,
-    437,
+    438,
     198
    ],
    "lieux": [
@@ -7134,8 +7134,8 @@
    "tendance": [
     12,
     7,
-    320,
-    181
+    319,
+    182
    ],
    "lieux": [
     [
@@ -10812,9 +10812,9 @@
   "MW": {
    "stats": {
     "Attaques et combats": [
-     3,
+     2,
      4,
-     1
+     2
     ],
     "Autres violences": [
      2,
@@ -10905,10 +10905,10 @@
     }
    ],
    "tendance": [
-    6,
-    1,
-    98,
-    13
+    5,
+    2,
+    97,
+    14
    ],
    "lieux": [
     [
@@ -12391,7 +12391,7 @@
    "tendance": [
     272,
     32,
-    2721,
+    2722,
     263
    ],
    "lieux": [
@@ -13934,8 +13934,8 @@
    "tendance": [
     4,
     0,
-    74,
-    5
+    73,
+    6
    ],
    "lieux": [
     [
@@ -14974,7 +14974,7 @@
    "tendance": [
     44,
     15,
-    1485,
+    1486,
     687
    ],
    "lieux": [
