@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T10:28:55.454Z",
+ "genere": "2026-12-31T10:43:57.673Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -496,6 +496,15 @@
    },
    {
     "cy": "SD",
+    "date": "31/12/2026",
+    "title": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
+    "level": "marron",
+    "weight": 1,
+    "src": "RFI Afrique · AllAfrica francais",
+    "url": "https://www.rfi.fr/fr/afrique/20261231-soudan-des-images-satellites-t%C3%A9moignent-de-l-ampleur-de-l-attaque-des-fsr-%C3%A0-qadarif"
+   },
+   {
+    "cy": "SD",
     "date": "25/12/2026",
     "title": "FAS repousse une attaque de FSR dans l'État de Gedaref lancée depuis le territoire éthiopien",
     "level": "marron",
@@ -547,15 +556,6 @@
     "weight": 2,
     "src": "Radio Tamazuj · Dabanga (anglais)",
     "url": "https://www.radiotamazuj.org/en/news/article/20-civilians-killed-by-saf-drone-in-north-darfur"
-   },
-   {
-    "cy": "SD",
-    "date": "04/12/2026",
-    "title": "Soudan: Une attaque de drone vise une résidence accueillant du personnel humanitaire",
-    "level": "marron",
-    "weight": 1,
-    "src": "AllAfrica francais",
-    "url": "https://fr.allafrica.com/stories/202612040129.html"
    }
   ],
   "SN": [
@@ -1184,9 +1184,9 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 17.8,
+   "score": 18.5,
    "evenements": 32,
-   "confirmes": 9,
+   "confirmes": 10,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1198,7 +1198,7 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 4.4,
+   "score": 4.3,
    "evenements": 15,
    "confirmes": 4,
    "terroristes": 0,
@@ -1562,7 +1562,7 @@
    "tendance": [
     4,
     0,
-    216,
+    217,
     114
    ],
    "lieux": [
@@ -1867,7 +1867,7 @@
    "tendance": [
     1,
     1,
-    137,
+    138,
     14
    ],
    "lieux": [
@@ -3247,8 +3247,8 @@
    "tendance": [
     98,
     12,
-    1086,
-    112
+    1084,
+    114
    ],
    "lieux": [
     [
@@ -5437,8 +5437,8 @@
    "tendance": [
     13,
     2,
-    321,
-    59
+    320,
+    60
    ],
    "lieux": [
     [
@@ -6319,8 +6319,8 @@
    "tendance": [
     34,
     10,
-    438,
-    197
+    437,
+    198
    ],
    "lieux": [
     [
@@ -7171,8 +7171,8 @@
    "tendance": [
     12,
     7,
-    319,
-    180
+    318,
+    181
    ],
    "lieux": [
     [
@@ -7784,7 +7784,7 @@
    "tendance": [
     27,
     3,
-    197,
+    198,
     26
    ],
    "lieux": [
@@ -9465,8 +9465,8 @@
    "tendance": [
     47,
     42,
-    451,
-    314
+    450,
+    315
    ],
    "lieux": [
     [
@@ -11811,7 +11811,7 @@
    "tendance": [
     12,
     7,
-    228,
+    229,
     154
    ],
    "lieux": [
@@ -13984,7 +13984,7 @@
    "tendance": [
     4,
     0,
-    72,
+    73,
     7
    ],
    "lieux": [
@@ -14141,7 +14141,7 @@
    "tendance": [
     40,
     4,
-    267,
+    268,
     32
    ],
    "lieux": [
@@ -14395,23 +14395,23 @@
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
+     "extrait": "L'armée soudanaise a révélé de nouveaux faits au sujet de l'attaque des Forces de soutien rapide dans l'État de Qadarif, survenue le vendredi 25 décembre dernier.",
+     "lieu": "",
+     "recoupe": true,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261231-soudan-des-images-satellites-t%C3%A9moignent-de-l-ampleur-de-l-attaque-des-fsr-%C3%A0-qadarif"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
      "extrait": "Un hôtel de Gedaref, dans l'est du Soudan près de la frontière éthiopienne, a été touché par des frappes de drones, jeudi.",
      "lieu": "Gedaref",
      "recoupe": true,
      "src": "France 24",
      "url": "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
-     "extrait": "L'armée soudanaise a révélé de nouveaux faits au sujet de l'attaque des Forces de soutien rapide dans l'État de Qadarif, survenue le vendredi 25 décembre dernier.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261231-soudan-des-images-satellites-t%C3%A9moignent-de-l-ampleur-de-l-attaque-des-fsr-%C3%A0-qadarif"
     },
     {
      "date": "30/12/2026",
@@ -15025,7 +15025,7 @@
     43,
     16,
     1488,
-    693
+    694
    ],
    "lieux": [
     [
@@ -15416,7 +15416,7 @@
    "tendance": [
     39,
     5,
-    273,
+    275,
     24
    ],
    "lieux": [
@@ -16719,7 +16719,7 @@
    "tendance": [
     19,
     1,
-    263,
+    264,
     16
    ],
    "lieux": [
@@ -18815,8 +18815,8 @@
    "tendance": [
     9,
     1,
-    85,
-    15
+    84,
+    16
    ],
    "lieux": [
     [
