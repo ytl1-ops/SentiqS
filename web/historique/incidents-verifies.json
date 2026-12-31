@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T10:43:57.673Z",
+ "genere": "2026-12-31T11:57:56.433Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -413,6 +413,15 @@
   "NG": [
    {
     "cy": "NG",
+    "date": "31/12/2026",
+    "title": "Gombe: La police arrête quatre personnes pour une attaque mortelle lors d'un rassemblement du PDP",
+    "level": "marron",
+    "weight": 1,
+    "src": "The Sun Nigeria · Punch Nigeria",
+    "url": "https://thesun.ng/gombe-police-arrest-four-over-fatal-attack-during-pdp-rally/"
+   },
+   {
+    "cy": "NG",
     "date": "30/12/2026",
     "title": "L'armée déjoue l'embuscade de Boko Haram à Borno, tuant quatre terroristes",
     "level": "rouge",
@@ -473,15 +482,6 @@
     "weight": 2,
     "src": "Punch Nigeria · Daily Post · Channels TV",
     "url": "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-   },
-   {
-    "cy": "NG",
-    "date": "24/12/2026",
-    "title": "La police arrête six personnes après une attaque contre le quartier général de l'escouade de vigilance à Kwara",
-    "level": "marron",
-    "weight": 1,
-    "src": "Channels TV · Daily Trust",
-    "url": "https://www.channelstv.com/2026/12/24/police-arrest-six-after-attack-on-vigilante-squad-headquarters-in-kwara/"
    }
   ],
   "SD": [
@@ -953,7 +953,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 26,
+   "score": 24.6,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -974,7 +974,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 6.8,
+   "score": 8.6,
    "evenements": 10,
    "confirmes": 3,
    "terroristes": 2,
@@ -995,7 +995,7 @@
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 4,
+   "score": 3.9,
    "evenements": 12,
    "confirmes": 2,
    "terroristes": 0,
@@ -1114,7 +1114,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.4,
+   "score": 9.3,
    "evenements": 20,
    "confirmes": 9,
    "terroristes": 4,
@@ -1142,7 +1142,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 9.4,
+   "score": 9.3,
    "evenements": 19,
    "confirmes": 4,
    "terroristes": 7,
@@ -1163,9 +1163,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.9,
+   "score": 51.8,
    "evenements": 180,
-   "confirmes": 58,
+   "confirmes": 59,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -1184,7 +1184,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 18.5,
+   "score": 18.4,
    "evenements": 32,
    "confirmes": 10,
    "terroristes": 0,
@@ -1212,7 +1212,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 17.6,
+   "score": 17.5,
    "evenements": 34,
    "confirmes": 8,
    "terroristes": 0,
@@ -1268,8 +1268,8 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6.2,
-   "evenements": 22,
+   "score": 6.5,
+   "evenements": 23,
    "confirmes": 2,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1867,7 +1867,7 @@
    "tendance": [
     1,
     1,
-    138,
+    139,
     14
    ],
    "lieux": [
@@ -2059,8 +2059,8 @@
    "tendance": [
     10,
     7,
-    336,
-    199
+    338,
+    201
    ],
    "lieux": [
     [
@@ -2337,7 +2337,7 @@
     11,
     0,
     84,
-    10
+    11
    ],
    "lieux": [
     [
@@ -2711,7 +2711,7 @@
    "tendance": [
     15,
     2,
-    160,
+    161,
     44
    ],
    "lieux": [
@@ -2935,9 +2935,9 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     55,
+     54,
      61,
-     6
+     7
     ],
     "Autres violences": [
      21,
@@ -3245,10 +3245,10 @@
     }
    ],
    "tendance": [
-    98,
-    12,
-    1084,
-    114
+    97,
+    13,
+    1086,
+    115
    ],
    "lieux": [
     [
@@ -4252,7 +4252,7 @@
    "tendance": [
     25,
     6,
-    195,
+    196,
     24
    ],
    "lieux": [
@@ -4829,7 +4829,7 @@
     15,
     2,
     270,
-    37
+    38
    ],
    "lieux": [
     [
@@ -5437,8 +5437,8 @@
    "tendance": [
     13,
     2,
-    320,
-    60
+    319,
+    61
    ],
    "lieux": [
     [
@@ -6076,7 +6076,7 @@
    "tendance": [
     3,
     0,
-    289,
+    290,
     27
    ],
    "lieux": [
@@ -6319,7 +6319,7 @@
    "tendance": [
     34,
     10,
-    437,
+    436,
     198
    ],
    "lieux": [
@@ -6669,7 +6669,7 @@
    "tendance": [
     4,
     0,
-    78,
+    79,
     15
    ],
    "lieux": [
@@ -7171,7 +7171,7 @@
    "tendance": [
     12,
     7,
-    318,
+    319,
     181
    ],
    "lieux": [
@@ -7784,8 +7784,8 @@
    "tendance": [
     27,
     3,
-    198,
-    26
+    197,
+    27
    ],
    "lieux": [
     [
@@ -8349,7 +8349,7 @@
     4,
     4,
     114,
-    14
+    15
    ],
    "lieux": [
     [
@@ -8666,8 +8666,8 @@
    "tendance": [
     13,
     1,
-    378,
-    45
+    379,
+    46
    ],
    "lieux": [
     [
@@ -8822,8 +8822,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     3,
      4,
+     5,
      1
     ],
     "Épidémies": [
@@ -8888,6 +8888,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Nosy Varika - Un incendie dévastateur réduit près de 1 200 maisons en cendres, un homme calciné",
+     "extrait": "[Midi Madagasikara] Un incendie d'une rare violence a ravagé le fokontany d'Ambodilafa Manakana, dans le district de Nosy Varika, hier.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MG)",
+     "url": "https://fr.allafrica.com/stories/202612310362.html"
+    },
     {
      "date": "29/12/2026",
      "type": "Accidents de la route",
@@ -8986,24 +8997,13 @@
      "recoupe": false,
      "src": "AllAfrica (MG)",
      "url": "https://fr.allafrica.com/stories/202612030428.html"
-    },
-    {
-     "date": "30/11/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Mpox- Un vingt-quatrième décès comptabilisé la semaine dernière",
-     "extrait": "[Midi Madagasikara] Depuis le mois d'août 2026, où le dernier décès lié à la mpox a été rapporté dans les points de situation de l'épidémie de mpox à Madagascar, plus aucun décès n'avait été signalé.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "AllAfrica (MG)",
-     "url": "https://fr.allafrica.com/stories/202611300498.html"
     }
    ],
    "tendance": [
     12,
     0,
-    199,
-    32
+    201,
+    33
    ],
    "lieux": [
     [
@@ -9465,8 +9465,8 @@
    "tendance": [
     47,
     42,
-    450,
-    315
+    452,
+    314
    ],
    "lieux": [
     [
@@ -10683,8 +10683,8 @@
    "tendance": [
     15,
     4,
-    371,
-    59
+    370,
+    62
    ],
    "lieux": [
     [
@@ -11071,9 +11071,9 @@
   "MZ": {
    "stats": {
     "Manifestations et émeutes": [
-     6,
+     5,
      7,
-     1
+     2
     ],
     "Terrorisme": [
      21,
@@ -11196,10 +11196,10 @@
     }
    ],
    "tendance": [
-    37,
-    2,
-    250,
-    19
+    36,
+    3,
+    251,
+    20
    ],
    "lieux": [
     [
@@ -12136,8 +12136,8 @@
    },
    "accidents": {
     "Épidémies": [
-     10,
      11,
+     12,
      1
     ],
     "Accidents de la route": [
@@ -12318,6 +12318,17 @@
      "date": "31/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
+     "titre": "Les pompiers attaqués alors qu'ils répondaient à l'épidémie à Katsina",
+     "extrait": "",
+     "lieu": "Katsina",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/31/firefighters-attacked-while-responding-to-outbreak-in-katsina/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
      "titre": "Les épidémies de choléra récurrentes de FCT révèlent des défaillances en matière d’assainissement",
      "extrait": "",
      "lieu": "FCT",
@@ -12412,24 +12423,13 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/floods-kill-115-in-congos-capital-this-week-health-ministry-report-shows/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Saison festive: le NCDC tire la sonnette d'alarme sur la fièvre de Lassa et le risque de choléra",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/festive-season-ncdc-raises-alarm-over-lassa-fever-cholera-risk/"
     }
    ],
    "tendance": [
     274,
     32,
-    2727,
-    268
+    2739,
+    271
    ],
    "lieux": [
     [
@@ -13668,9 +13668,9 @@
      [
       [
        "31/12/2026",
-       "La police en arrête quatre pour une attaque politique qui a tué un jeune de 25 ans à Gombe",
-       "Punch Nigeria",
-       "https://punchng.com/police-arrest-four-over-political-attack-that-killed-25-year-old-in-gombe/?utm_source=rss.punchng.com&utm_medium=web"
+       "Gombe: La police arrête quatre personnes pour une attaque mortelle lors d'un rassemblement du PDP",
+       "The Sun Nigeria",
+       "https://thesun.ng/gombe-police-arrest-four-over-fatal-attack-during-pdp-rally/"
       ]
      ]
     ],
@@ -13823,12 +13823,12 @@
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
-     "titre": "La police en arrête quatre pour une attaque politique qui a tué un jeune de 25 ans à Gombe",
+     "titre": "Gombe: La police arrête quatre personnes pour une attaque mortelle lors d'un rassemblement du PDP",
      "extrait": "",
      "lieu": "Gombe",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/police-arrest-four-over-political-attack-that-killed-25-year-old-in-gombe/?utm_source=rss.punchng.com&utm_medium=web"
+     "recoupe": true,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/gombe-police-arrest-four-over-fatal-attack-during-pdp-rally/"
     },
     {
      "date": "31/12/2026",
@@ -13984,8 +13984,8 @@
    "tendance": [
     4,
     0,
-    73,
-    7
+    71,
+    9
    ],
    "lieux": [
     [
@@ -15024,8 +15024,8 @@
    "tendance": [
     43,
     16,
-    1488,
-    694
+    1486,
+    700
    ],
    "lieux": [
     [
@@ -15361,8 +15361,8 @@
   "SO": {
    "stats": {
     "Terrorisme": [
-     18,
      19,
+     20,
      1
     ],
     "Autres violences": [
@@ -15414,9 +15414,9 @@
     }
    ],
    "tendance": [
-    39,
+    40,
     5,
-    275,
+    277,
     24
    ],
    "lieux": [
@@ -15738,6 +15738,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Les forces de sécurité de Galmudug arrêtent deux recruteurs présumés d'al-Shabaab",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Mustaqbal Media",
+     "url": "https://mustaqbalmedia.net/en/galmudug-security-forces-arrest-two-suspected-al-shabaab-recruiters/"
+    },
+    {
      "date": "29/12/2026",
      "type": "Terrorisme",
      "niveau": "high",
@@ -15835,17 +15846,6 @@
      "recoupe": false,
      "src": "Somaliland Standard",
      "url": "https://www.somalilandstandard.com/the-united-nations-accuses-commander-abdi-madobe-of-having-ties-to-the-al-shabaab-group/"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "mod",
-     "titre": "Somalie : Affrontement près de l'aéroport de Mogadiscio après la démolition du domicile de l'ex-chef de la NISA",
-     "extrait": "",
-     "lieu": "Mogadiscio",
-     "recoupe": false,
-     "src": "Garowe Online",
-     "url": "https://www.garoweonline.com/en/news/somalia/somalia-clash-near-mogadishu-airport-over-demolition-of-ex-nisa-chiefs-home"
     }
    ]
   },
@@ -17130,7 +17130,7 @@
    "tendance": [
     3,
     2,
-    205,
+    206,
     183
    ],
    "lieux": [
@@ -17474,7 +17474,7 @@
    "tendance": [
     11,
     1,
-    459,
+    462,
     12
    ],
    "lieux": [
@@ -17800,8 +17800,8 @@
    "tendance": [
     1,
     0,
-    107,
-    7
+    108,
+    8
    ],
    "lieux": [],
    "derniers": [
@@ -18253,8 +18253,8 @@
      0
     ],
     "Enlèvements": [
-     7,
-     7,
+     8,
+     8,
      0
     ],
     "Manifestations et émeutes": [
@@ -18430,10 +18430,10 @@
     }
    ],
    "tendance": [
-    32,
+    33,
     1,
-    364,
-    18
+    363,
+    21
    ],
    "lieux": [
     [
@@ -18581,6 +18581,28 @@
     {
      "date": "31/12/2026",
      "type": "Enlèvements",
+     "niveau": "high",
+     "titre": "Le suspect arrêté après que le chauffeur de taxi de Motherwell aurait été détourné, enlevé et dépouillé de son taxi",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/news/crime-and-courts/2026-12-31-suspect-arrested-after-motherwell-taxi-driver-allegedly-hijacked-kidnapped-and-taxi-stripped/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Un adolescent de Phoenix aurait attaqué un commerçant âgé en raison d'un refus de retour de produits usagés",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/thepost/news/2026-12-30-phoenix-teenager-allegedly-attacks-elderly-shopkeeper-over-refused-return-of-used-goods/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Enlèvements",
      "niveau": "crit",
      "titre": "La date en ligne se termine par un enlèvement présumé, un vol de banque et un vol à Gqeberha",
      "extrait": "",
@@ -18610,17 +18632,6 @@
      "recoupe": false,
      "src": "Africanews — Chaine panafricaine",
      "url": "http://fr.africanews.com/2026/12/30/afrique-du-sud-manifestation-pro-cuba-devant-le-consulat-des-etats-unis/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un adolescent de Phoenix aurait attaqué un commerçant âgé en raison d'un refus de retour de produits usagés",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/thepost/news/2026-12-30-phoenix-teenager-allegedly-attacks-elderly-shopkeeper-over-refused-return-of-used-goods/"
     },
     {
      "date": "30/12/2026",
@@ -18676,17 +18687,6 @@
      "recoupe": false,
      "src": "Africanews",
      "url": "http://www.africanews.com/2026/12/28/south-africa-expresses-solidarity-with-cuba-after-us-airstrikes-on-havana/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Attaque américaine contre Cuba : l'Afrique du Sud dénonce \"un acte d'agression\"",
-     "extrait": "L'Afrique du Sud a qualifié lundi \"d'acte d'agression\" les frappes lancées par les Etats-Unis contre Cuba, exprimant \"sa solidarité avec le peuple cubain\".\"Il semble que l'administration américaine…",
-     "lieu": "Pretoria",
-     "recoupe": true,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
     }
    ]
   },
@@ -19138,8 +19138,8 @@
    "tendance": [
     9,
     0,
-    100,
-    10
+    99,
+    11
    ],
    "lieux": [
     [
