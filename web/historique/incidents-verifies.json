@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T00:51:33.947Z",
+ "genere": "2026-12-31T02:06:33.423Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 48.8,
+   "score": 49.7,
    "evenements": 178,
    "confirmes": 58,
    "terroristes": 11,
@@ -1166,8 +1166,8 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.6,
-   "evenements": 31,
+   "score": 16,
+   "evenements": 32,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -5394,8 +5394,8 @@
    "tendance": [
     13,
     2,
-    324,
-    54
+    323,
+    55
    ],
    "lieux": [
     [
@@ -6704,8 +6704,8 @@
      2
     ],
     "Attaques et combats": [
-     2,
-     4,
+     3,
+     5,
      2
     ],
     "Manifestations et émeutes": [
@@ -7126,12 +7126,31 @@
     }
    ],
    "tendance": [
-    11,
+    12,
     7,
-    316,
+    317,
     181
    ],
    "lieux": [
+    [
+     "Conakry",
+     2,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Sports de combat : l’Union dresse le bilan de 2026 et dévoile ses ambitions pour l’année 2027",
+       "Mediaguinee",
+       "https://mediaguinee.com/2026/12/sports-de-combat-lunion-dresse-le-bilan-de-2026-et-devoile-ses-ambitions-pour-lannee-2027/"
+      ],
+      [
+       "18/12/2026",
+       "Un jeune risque un an de prison pour avoir volé trois rétroviseurs : « Je les ai enlevés en tirant »",
+       "Guineematin.com",
+       "https://guineematin.com/2026/12/18/un-jeune-risque-un-an-de-prison-pour-avoir-vole-trois-retroviseurs-je-les-ai-enleves-en-tirant/?utm_source=rss&utm_medium=rss&utm_campaign=un-jeune-risque-un-an-de-prison-pour-avoir-vole-trois-retroviseurs-je-les-ai-enleves-en-tirant"
+      ]
+     ]
+    ],
     [
      "Dixinn",
      2,
@@ -7228,19 +7247,6 @@
      ]
     ],
     [
-     "Conakry",
-     1,
-     0,
-     [
-      [
-       "18/12/2026",
-       "Un jeune risque un an de prison pour avoir volé trois rétroviseurs : « Je les ai enlevés en tirant »",
-       "Guineematin.com",
-       "https://guineematin.com/2026/12/18/un-jeune-risque-un-an-de-prison-pour-avoir-vole-trois-retroviseurs-je-les-ai-enleves-en-tirant/?utm_source=rss&utm_medium=rss&utm_campaign=un-jeune-risque-un-an-de-prison-pour-avoir-vole-trois-retroviseurs-je-les-ai-enleves-en-tirant"
-      ]
-     ]
-    ],
-    [
      "Dubréka",
      1,
      0,
@@ -7307,6 +7313,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Sports de combat : l’Union dresse le bilan de 2026 et dévoile ses ambitions pour l’année 2027",
+     "extrait": "À l’occasion d’une conférence de presse tenue ce mercredi 30 décembre 2026, à Conakry, l’Union des sports de combat a présenté le bilan de ses activités au cours de l’année écoulée et ses…",
+     "lieu": "Conakry",
+     "recoupe": false,
+     "src": "Mediaguinee",
+     "url": "https://mediaguinee.com/2026/12/sports-de-combat-lunion-dresse-le-bilan-de-2026-et-devoile-ses-ambitions-pour-lannee-2027/"
+    },
     {
      "date": "29/12/2026",
      "type": "Autres violences",
@@ -7405,17 +7422,6 @@
      "recoupe": false,
      "src": "Guineematin.com",
      "url": "https://guineematin.com/2026/12/09/kankan-20-personnes-interpellees-apres-une-manifestation-de-conducteurs-de-taxi-motos/?utm_source=rss&utm_medium=rss&utm_campaign=kankan-20-personnes-interpellees-apres-une-manifestation-de-conducteurs-de-taxi-motos"
-    },
-    {
-     "date": "04/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "« Je ne suis pas fou pour parler d’un coup d’État dans un restaurant », se défend un accusé d’atteinte à la sûreté de l’État",
-     "extrait": "Le procès des accusés Abdoul Gadiri Diallo, Mamadi Mara et de deux autres personnes s’est poursuivi ce vendredi 4 décembre 2026 devant le tribunal de première instance de Kaloum.",
-     "lieu": "Kaloum",
-     "recoupe": false,
-     "src": "Guineematin.com",
-     "url": "https://guineematin.com/2026/12/04/je-ne-suis-pas-fou-pour-parler-dun-coup-detat-dans-un-restaurant-se-defend-un-accuse-datteinte-a-la-surete-de-letat/?utm_source=rss&utm_medium=rss&utm_campaign=je-ne-suis-pas-fou-pour-parler-dun-coup-detat-dans-un-restaurant-se-defend-un-accuse-datteinte-a-la-surete-de-letat"
     }
    ]
   },
@@ -12076,8 +12082,8 @@
    },
    "accidents": {
     "Épidémies": [
-     9,
      10,
+     11,
      1
     ],
     "Accidents de la route": [
@@ -12255,6 +12261,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "31/12/2026",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Les épidémies de choléra récurrentes de FCT révèlent des défaillances en matière d’assainissement",
+     "extrait": "",
+     "lieu": "FCT",
+     "recoupe": false,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/fcts-recurring-cholera-outbreaks-expose-sanitation-failures/"
+    },
+    {
      "date": "30/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
@@ -12352,23 +12369,12 @@
      "recoupe": false,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/festive-season-ncdc-raises-alarm-over-lassa-fever-cholera-risk/"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "L'incendie éclate à la station-service de NIPCO à Lagos",
-     "extrait": "",
-     "lieu": "Lagos",
-     "recoupe": true,
-     "src": "Leadership",
-     "url": "https://leadership.ng/breaking-fire-breaks-out-at-nipco-gas-station-in-lagos/"
     }
    ],
    "tendance": [
     268,
     31,
-    2693,
+    2696,
     249
    ],
    "lieux": [
@@ -13965,8 +13971,8 @@
      1
     ],
     "Attaques et combats": [
-     30,
      31,
+     32,
      1
     ],
     "Manifestations et émeutes": [
@@ -14047,9 +14053,9 @@
     }
    ],
    "tendance": [
-    40,
+    41,
     3,
-    263,
+    264,
     28
    ],
    "lieux": [
@@ -14091,6 +14097,43 @@
      ]
     ],
     [
+     "Gedaref",
+     6,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
+       "France 24",
+       "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
+      ],
+      [
+       "29/12/2026",
+       "Les appels se multiplient pour qu'Abiy empêche les milices des Forces de soutien rapide d'attaquer le Soudan",
+       "The Africa Report",
+       "https://www.theafricareport.com/440791/calls-grow-for-abiy-to-stop-rapid-support-forces-militia-from-attacking-sudan/"
+      ],
+      [
+       "28/12/2026",
+       "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
+       "Dabanga (anglais)",
+       "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
+      ],
+      [
+       "25/12/2026",
+       "FAS repousse une attaque de FSR dans l'État de Gedaref lancée depuis le territoire éthiopien",
+       "AllAfrica (SD)",
+       "https://fr.allafrica.com/stories/202612250187.html"
+      ],
+      [
+       "20/12/2026",
+       "Gedaref rassure les résidents après la grève des drones",
+       "Darfur24",
+       "https://darfur24.com/en/2026/12/18/gedaref-reassures-residents-following-drone-strike/"
+      ]
+     ]
+    ],
+    [
      "Khartoum",
      6,
      0,
@@ -14124,43 +14167,6 @@
        "Lancement de la campagne populaire pour la manifestation de la vérité et les poursuites judiciaires dans la guerre au pays",
        "AllAfrica (SD)",
        "https://fr.allafrica.com/stories/202612110589.html"
-      ]
-     ]
-    ],
-    [
-     "Gedaref",
-     5,
-     0,
-     [
-      [
-       "29/12/2026",
-       "Les appels se multiplient pour qu'Abiy empêche les milices des Forces de soutien rapide d'attaquer le Soudan",
-       "The Africa Report",
-       "https://www.theafricareport.com/440791/calls-grow-for-abiy-to-stop-rapid-support-forces-militia-from-attacking-sudan/"
-      ],
-      [
-       "28/12/2026",
-       "Les forces armées soudanaises revendiquent une attaque au sol de RSF repoussée lorsque des drones ont frappé El Gedaref",
-       "Dabanga (anglais)",
-       "https://www.dabangasudan.org/en/all-news/article/sudan-armed-forces-claim-rsf-ground-attack-repelled-as-drones-hit-el-gedaref"
-      ],
-      [
-       "25/12/2026",
-       "FAS repousse une attaque de FSR dans l'État de Gedaref lancée depuis le territoire éthiopien",
-       "AllAfrica (SD)",
-       "https://fr.allafrica.com/stories/202612250187.html"
-      ],
-      [
-       "20/12/2026",
-       "Gedaref rassure les résidents après la grève des drones",
-       "Darfur24",
-       "https://darfur24.com/en/2026/12/18/gedaref-reassures-residents-following-drone-strike/"
-      ],
-      [
-       "16/12/2026",
-       "Des attaques de drones sur El Gedaref visent le quartier général des FAS et tuent un officier du renseignement",
-       "Dabanga (anglais)",
-       "https://www.dabangasudan.org/en/all-news/article/drone-attacks-on-el-gedaref-target-saf-hq-and-kills-intelligence-officer"
       ]
      ]
     ],
@@ -14303,6 +14309,17 @@
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
+     "extrait": "Un hôtel de Gedaref, dans l'est du Soudan près de la frontière éthiopienne, a été touché par des frappes de drones, jeudi.",
+     "lieu": "Gedaref",
+     "recoupe": false,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
      "extrait": "L'armée soudanaise a révélé de nouveaux faits au sujet de l'attaque des Forces de soutien rapide dans l'État de Qadarif, survenue le vendredi 25 décembre dernier.",
      "lieu": "",
@@ -14397,17 +14414,6 @@
      "recoupe": true,
      "src": "Dabanga (anglais)",
      "url": "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Des frappes de drones tuent au moins 25 personnes au Darfour-Sud et au Darfour-Nord",
-     "extrait": "",
-     "lieu": "North Darfur, Darfour",
-     "recoupe": false,
-     "src": "Darfur24",
-     "url": "https://darfur24.com/en/2026/12/28/drone-strikes-kill-at-least-25-in-south-and-north-darfur/"
     }
    ]
   },
