@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T00:03:41.495Z",
+ "genere": "2026-12-31T00:20:28.479Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1096,10 +1096,10 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.2,
-   "evenements": 19,
+   "score": 9.5,
+   "evenements": 20,
    "confirmes": 9,
-   "terroristes": 3,
+   "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "MR": {
@@ -1544,8 +1544,8 @@
    "tendance": [
     4,
     0,
-    219,
-    111
+    218,
+    112
    ],
    "lieux": [
     [
@@ -9115,8 +9115,8 @@
   "ML": {
    "stats": {
     "Terrorisme": [
-     23,
-     55,
+     24,
+     56,
      27
     ],
     "Attaques et combats": [
@@ -9403,9 +9403,9 @@
     }
    ],
    "tendance": [
-    47,
+    48,
     41,
-    455,
+    456,
     308
    ],
    "lieux": [
@@ -9448,9 +9448,15 @@
     ],
     [
      "Kidal",
-     7,
-     3,
+     8,
+     4,
      [
+      [
+       "30/12/2026",
+       "Attaque de drones contre Nampala : l'armée malienne annonce avoir frappé un refuge des assaillants",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/313503-attaque-de-drones-contre-nampala-larmee-malienne-annonce.html"
+      ],
       [
        "30/12/2026",
        "Opération Dougoukoloko : les FAMa frappent à Nampala et Kidal et maintiennent la pression sur les groupes terroristes",
@@ -9474,12 +9480,6 @@
        "Opération Dougoukoloko : l’armée annonce des frappes près de Kidal et de Niono",
        "Malijet",
        "https://malijet.com/actualte_dans_les_regions_du_mali/312920-operation-dougoukoloko-larmee-annonce-des-frappes-pres-de.html"
-      ],
-      [
-       "22/11/2026",
-       "L’armée malienne annonce avoir neutralisé des hommes armés et détruit du matériel dans près de Kidal",
-       "fr.saharamedias.net",
-       "https://fr.saharamedias.net/larmee-malienne-annonce-avoir-neutralise-des-hommes-armes-et-detruit-du-materiel-dans-pres-de-kidal/"
       ]
      ]
     ],
@@ -10035,6 +10035,17 @@
     {
      "date": "30/12/2026",
      "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Attaque de drones contre Nampala : l'armée malienne annonce avoir frappé un refuge des assaillants",
+     "extrait": "L'armée malienne dit avoir mené trois frappes contre des groupes armés terroristes entre mardi et mercredi, deux près de Nampala et une près de Kidal.",
+     "lieu": "Kidal",
+     "recoupe": false,
+     "src": "Malijet",
+     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313503-attaque-de-drones-contre-nampala-larmee-malienne-annonce.html"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Terrorisme",
      "niveau": "high",
      "titre": "Opération Dougoukoloko : les FAMa frappent à Nampala et Kidal et maintiennent la pression sur les groupes terroristes",
      "extrait": "En deux jours, les 29 et 30 décembre 2026, l’armée malienne annonce avoir visé un refuge, une colonne transportant des responsables et un véhicule dissimulé.",
@@ -10130,17 +10141,6 @@
      "recoupe": true,
      "src": "Studio Tamani",
      "url": "https://www.studiotamani.org/211895-bourem-un-directeur-decole-enleve-par-des-hommes-armes"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Enlèvements",
-     "niveau": "mod",
-     "titre": "Vu de Chine : comment le sauvetage des six otages au Mali confirme la puissance de l’ANP",
-     "extrait": "Par Nabil D. – L’annonce de la libération et de la récupération par l’Algérie de six ressortissants chinois, détenus depuis plus d’un an par un groupe terroriste armé au Mali, a suscité un écho…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Algérie Patriotique",
-     "url": "https://algeriepatriotique.com/2026/12/22/vu-de-chine-comment-le-sauvetage-des-six-otages-au-mali-confirme-la-puissance-de-lanp/"
     }
    ]
   },
@@ -12368,7 +12368,7 @@
    "tendance": [
     268,
     31,
-    2689,
+    2692,
     248
    ],
    "lieux": [
@@ -14920,8 +14920,8 @@
    "tendance": [
     44,
     15,
-    1491,
-    680
+    1490,
+    681
    ],
    "lieux": [
     [
