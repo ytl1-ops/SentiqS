@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T06:38:25.673Z",
+ "genere": "2026-12-31T06:51:41.396Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.5,
+   "score": 49.3,
    "evenements": 178,
    "confirmes": 58,
    "terroristes": 11,
@@ -1250,8 +1250,8 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6,
-   "evenements": 21,
+   "score": 6.3,
+   "evenements": 22,
    "confirmes": 2,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1544,8 +1544,8 @@
    "tendance": [
     4,
     0,
-    218,
-    112
+    217,
+    113
    ],
    "lieux": [
     [
@@ -2041,7 +2041,7 @@
    "tendance": [
     10,
     7,
-    333,
+    334,
     198
    ],
    "lieux": [
@@ -12374,7 +12374,7 @@
    "tendance": [
     270,
     32,
-    2709,
+    2712,
     257
    ],
    "lieux": [
@@ -15330,7 +15330,7 @@
    "tendance": [
     39,
     5,
-    270,
+    271,
     24
    ],
    "lieux": [
@@ -17038,8 +17038,8 @@
    "tendance": [
     3,
     2,
-    206,
-    182
+    205,
+    183
    ],
    "lieux": [
     [
@@ -18127,8 +18127,8 @@
      0
     ],
     "Enlèvements": [
-     6,
-     6,
+     7,
+     7,
      0
     ],
     "Manifestations et émeutes": [
@@ -18304,9 +18304,9 @@
     }
    ],
    "tendance": [
-    31,
+    32,
     1,
-    359,
+    360,
     18
    ],
    "lieux": [
@@ -18454,6 +18454,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "La date en ligne se termine par un enlèvement présumé, un vol de banque et un vol à Gqeberha",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/news/crime-and-courts/2026-12-31-online-date-ends-in-alleged-kidnapping-bank-theft-and-robbery-in-gqeberha/"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
      "titre": "Une association de bus menace Joburg de manifestations contre des rangs illégaux présumés",
@@ -18550,17 +18561,6 @@
      "recoupe": true,
      "src": "Seneweb",
      "url": "https://www.seneweb.com/fr/news/International/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression_n_999007615.html"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un couple de Phoenix sous la menace d'une arme alors que cinq pirates de l'air armés volent une voiture dans une attaque de 50 secondes",
-     "extrait": "",
-     "lieu": "Kwazulu-Natal",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/sunday-tribune/news/2026-12-25-video-phoenix-couple-held-at-gunpoint-as-five-armed-hijackers-steal-car-in-50-second-attack/"
     }
    ]
   },
