@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T16:30:46.891Z",
+ "genere": "2026-12-31T17:44:21.384Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -953,10 +953,10 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.2,
-   "evenements": 79,
-   "confirmes": 26,
-   "terroristes": 3,
+   "score": 25.3,
+   "evenements": 78,
+   "confirmes": 24,
+   "terroristes": 2,
    "terroristesConfirmes": 1
   },
   "CF": {
@@ -1114,7 +1114,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.2,
+   "score": 9.1,
    "evenements": 20,
    "confirmes": 9,
    "terroristes": 4,
@@ -1163,9 +1163,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.7,
-   "evenements": 183,
-   "confirmes": 61,
+   "score": 50.9,
+   "evenements": 184,
+   "confirmes": 60,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -1184,7 +1184,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.7,
+   "score": 16.8,
    "evenements": 32,
    "confirmes": 10,
    "terroristes": 0,
@@ -1212,7 +1212,7 @@
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 17.7,
+   "score": 17.3,
    "evenements": 32,
    "confirmes": 8,
    "terroristes": 0,
@@ -1233,7 +1233,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.7,
+   "score": 8.5,
    "evenements": 10,
    "confirmes": 4,
    "terroristes": 1,
@@ -2059,7 +2059,7 @@
    "tendance": [
     10,
     7,
-    339,
+    340,
     200
    ],
    "lieux": [
@@ -2711,15 +2711,21 @@
    "tendance": [
     15,
     2,
-    159,
+    165,
     47
    ],
    "lieux": [
     [
      "Cotonou",
-     2,
+     3,
      0,
      [
+      [
+       "31/12/2026",
+       "Tentative de coup d’État au Bénin : vague d’arrestations, Pascal Tigri toujours recherché",
+       "Jeune Afrique",
+       "https://www.jeuneafrique.com/1874642/politique/tentative-de-coup-detat-au-benin-vague-darrestations-pascal-tigri-toujours-recherche/"
+      ],
       [
        "28/12/2026",
        "Cotonou : les autorités discutent d’une reprise encadrée des manifestations Egungun",
@@ -2792,9 +2798,20 @@
      "date": "31/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
+     "titre": "12 militaires et 4 civils arrêtés pour le putsch manqué",
+     "extrait": "Douze (12) militaires et quatre (04) civils, soupçonnés d'avoir participé à la préparation et à l'exécution de la tentative de coup d'État du 7 décembre 2025, ont été interpellés dans le cadre de…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "24h Benin",
+     "url": "https://www.24haubenin.info/?12-militaires-et-4-civils-arretes-pour-le-putsch-manque"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
      "titre": "Tentative de coup d’État au Bénin : vague d’arrestations, Pascal Tigri toujours recherché",
      "extrait": "Un an après le putsch manqué contre Patrice Talon, la justice béninoise a annoncé l’interpellation de seize personnes, un coup de filet rendu possible par une « coopération internationale exemplaire…",
-     "lieu": "",
+     "lieu": "Cotonou",
      "recoupe": true,
      "src": "Jeune Afrique",
      "url": "https://www.jeuneafrique.com/1874642/politique/tentative-de-coup-detat-au-benin-vague-darrestations-pascal-tigri-toujours-recherche/"
@@ -2831,17 +2848,6 @@
      "recoupe": false,
      "src": "24h Benin",
      "url": "https://www.24haubenin.info/?Voici-les-militaires-interpelles-dans-l-affaire-coup-d-Etat-dejoue"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "12 militaires et 4 civils arrêtés pour le putsch manqué",
-     "extrait": "Douze (12) militaires et quatre (04) civils, soupçonnés d'avoir participé à la préparation et à l'exécution de la tentative de coup d'État du 7 décembre 2025, ont été interpellés dans le cadre de…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "24h Benin",
-     "url": "https://www.24haubenin.info/?12-militaires-et-4-civils-arretes-pour-le-putsch-manque"
     },
     {
      "date": "28/12/2026",
@@ -2935,9 +2941,9 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     54,
+     53,
      61,
-     7
+     8
     ],
     "Autres violences": [
      21,
@@ -3245,10 +3251,10 @@
     }
    ],
    "tendance": [
-    98,
-    13,
-    1079,
-    128
+    97,
+    14,
+    1074,
+    133
    ],
    "lieux": [
     [
@@ -4854,8 +4860,8 @@
    "tendance": [
     15,
     2,
-    268,
-    41
+    267,
+    42
    ],
    "lieux": [
     [
@@ -5464,7 +5470,7 @@
     14,
     2,
     320,
-    65
+    66
    ],
    "lieux": [
     [
@@ -6356,8 +6362,8 @@
    "tendance": [
     34,
     10,
-    431,
-    204
+    430,
+    205
    ],
    "lieux": [
     [
@@ -6706,8 +6712,8 @@
    "tendance": [
     3,
     1,
-    78,
-    17
+    77,
+    18
    ],
    "lieux": [
     [
@@ -7232,8 +7238,8 @@
    "tendance": [
     12,
     7,
-    328,
-    182
+    329,
+    181
    ],
    "lieux": [
     [
@@ -7621,8 +7627,8 @@
    "tendance": [
     2,
     1,
-    65,
-    27
+    64,
+    28
    ],
    "lieux": [
     [
@@ -7710,8 +7716,8 @@
      1
     ],
     "Accidents de la route": [
-     1,
      2,
+     3,
      1
     ],
     "Incendies et explosions accidentelles": [
@@ -7740,6 +7746,18 @@
      ]
     ],
     [
+     "Eldoret",
+     1,
+     [
+      [
+       "31/12/2026",
+       "Huit morts dans un accident de voiture sur la route Eldoret-Nakuru",
+       "Citizen Digital",
+       "https://citizen.digital/article/eight-killed-in-four-vehicle-accident-on-eldoret-nakuru-highway-n396394"
+      ]
+     ]
+    ],
+    [
      "Nairobi",
      1,
      [
@@ -7750,9 +7768,32 @@
        "https://thekenyatimes.com/breaking-news/mombasa-nairobi-highway/"
       ]
      ]
+    ],
+    [
+     "Nakuru",
+     1,
+     [
+      [
+       "31/12/2026",
+       "Huit morts dans un accident de voiture sur la route Eldoret-Nakuru",
+       "Citizen Digital",
+       "https://citizen.digital/article/eight-killed-in-four-vehicle-accident-on-eldoret-nakuru-highway-n396394"
+      ]
+     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Huit morts dans un accident de voiture sur la route Eldoret-Nakuru",
+     "extrait": "",
+     "lieu": "Eldoret, Nakuru",
+     "recoupe": false,
+     "src": "Citizen Digital",
+     "url": "https://citizen.digital/article/eight-killed-in-four-vehicle-accident-on-eldoret-nakuru-highway-n396394"
+    },
     {
      "date": "31/12/2026",
      "type": "Épidémies",
@@ -7845,7 +7886,7 @@
    "tendance": [
     27,
     3,
-    200,
+    202,
     27
    ],
    "lieux": [
@@ -8727,8 +8768,8 @@
    "tendance": [
     13,
     1,
-    378,
-    48
+    376,
+    51
    ],
    "lieux": [
     [
@@ -9063,8 +9104,8 @@
    "tendance": [
     12,
     0,
-    197,
-    37
+    195,
+    39
    ],
    "lieux": [
     [
@@ -9236,9 +9277,9 @@
   "ML": {
    "stats": {
     "Terrorisme": [
-     22,
+     21,
      56,
-     29
+     30
     ],
     "Attaques et combats": [
      10,
@@ -9524,9 +9565,9 @@
     }
    ],
    "tendance": [
-    47,
-    43,
-    453,
+    46,
+    44,
+    452,
     317
    ],
    "lieux": [
@@ -10418,7 +10459,7 @@
    "tendance": [
     6,
     3,
-    130,
+    131,
     22
    ],
    "lieux": [
@@ -10744,8 +10785,8 @@
    "tendance": [
     15,
     4,
-    372,
-    66
+    368,
+    70
    ],
    "lieux": [
     [
@@ -11671,8 +11712,8 @@
    "tendance": [
     5,
     0,
-    107,
-    11
+    106,
+    12
    ],
    "lieux": [
     [
@@ -11885,8 +11926,8 @@
    "tendance": [
     11,
     8,
-    232,
-    154
+    231,
+    155
    ],
    "lieux": [
     [
@@ -12179,8 +12220,8 @@
    "stats": {
     "Enlèvements": [
      51,
-     55,
-     4
+     56,
+     5
     ],
     "Criminalité violente": [
      16,
@@ -12188,8 +12229,8 @@
      2
     ],
     "Attaques et combats": [
-     109,
-     121,
+     110,
+     122,
      12
     ],
     "Terrorisme": [
@@ -12536,10 +12577,10 @@
     }
    ],
    "tendance": [
-    277,
-    33,
-    2742,
-    294
+    278,
+    34,
+    2743,
+    300
    ],
    "lieux": [
     [
@@ -13931,6 +13972,39 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Le Nigeria a enregistré 1 703 attaques en 2026",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/nigeria-recorded-1703-attacks-in-2026-dhq/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Les infiltrés ont défié mon ordre, imposé le sit-at-home après mon enlèvement - Nnamdi Kanu",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2026/12/31/inflltration-defied-my-order-imposed-siit-at-home-after-my-abduction-nnamdi-kanu/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+     "extrait": "",
+     "lieu": "Katsina, Borno",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
      "titre": "La communauté Ogun proteste contre la mauvaise route, cherche Abiodun, l’intervention de Yayi",
@@ -13950,17 +14024,6 @@
      "recoupe": true,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/31/2027-shettima-attacks-atiku-describes-ex-vp-as-northern-calamity/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-     "extrait": "",
-     "lieu": "Katsina, Borno",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
     },
     {
      "date": "31/12/2026",
@@ -14016,28 +14079,6 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/4-police-officers-killed-in-southern-kaduna-checkpoint-ambush/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "mod",
-     "titre": "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
-     "extrait": "",
-     "lieu": "Zamfara",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
     }
    ]
   },
@@ -15151,8 +15192,8 @@
    "tendance": [
     44,
     16,
-    1487,
-    715
+    1486,
+    718
    ],
    "lieux": [
     [
@@ -16852,7 +16893,7 @@
    "tendance": [
     18,
     2,
-    263,
+    265,
     17
    ],
    "lieux": [
@@ -17263,7 +17304,7 @@
    "tendance": [
     2,
     3,
-    207,
+    209,
     182
    ],
    "lieux": [
@@ -17607,7 +17648,7 @@
    "tendance": [
     11,
     1,
-    469,
+    470,
     12
    ],
    "lieux": [
@@ -17934,7 +17975,7 @@
     1,
     0,
     108,
-    9
+    10
    ],
    "lieux": [],
    "derniers": [
@@ -18190,8 +18231,8 @@
    "tendance": [
     7,
     4,
-    185,
-    56
+    183,
+    58
    ],
    "lieux": [
     [
@@ -18576,8 +18617,8 @@
    "tendance": [
     34,
     1,
-    370,
-    22
+    369,
+    23
    ],
    "lieux": [
     [
