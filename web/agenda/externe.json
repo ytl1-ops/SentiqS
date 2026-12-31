@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T02:41:08.781Z",
+ "genere": "2026-12-31T12:19:18.547Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,7 +61,7 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 205
+   "evenements": 206
   }
  },
  "evenements": [
@@ -2319,6 +2319,17 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/ZM/2027"
+  },
+  {
+   "id": "ferie-ET-2027-04-30",
+   "date": "2027-04-30",
+   "cy": "ET",
+   "titre": "ስቅለት (Good Friday)",
+   "titreEn": "Good Friday",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ET/2027"
   }
  ]
 }
