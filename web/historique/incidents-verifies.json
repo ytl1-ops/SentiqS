@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T12:44:28.593Z",
+ "genere": "2026-12-31T12:59:31.650Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -953,7 +953,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.7,
+   "score": 24.9,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -1142,7 +1142,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 9.3,
+   "score": 9.9,
    "evenements": 20,
    "confirmes": 4,
    "terroristes": 7,
@@ -1163,7 +1163,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.9,
+   "score": 52.1,
    "evenements": 181,
    "confirmes": 59,
    "terroristes": 11,
@@ -1184,7 +1184,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.8,
+   "score": 16.7,
    "evenements": 32,
    "confirmes": 10,
    "terroristes": 0,
@@ -3247,8 +3247,8 @@
    "tendance": [
     98,
     13,
-    1083,
-    119
+    1082,
+    120
    ],
    "lieux": [
     [
@@ -4278,7 +4278,7 @@
    "tendance": [
     25,
     6,
-    196,
+    197,
     24
    ],
    "lieux": [
@@ -5084,7 +5084,7 @@
    "tendance": [
     4,
     0,
-    67,
+    68,
     0
    ],
    "lieux": [
@@ -9245,8 +9245,8 @@
      2
     ],
     "Criminalité violente": [
-     6,
-     13,
+     7,
+     14,
      7
     ]
    },
@@ -9513,10 +9513,10 @@
     }
    ],
    "tendance": [
-    47,
+    48,
     42,
     456,
-    313
+    314
    ],
    "lieux": [
     [
@@ -10143,6 +10143,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "high",
+     "titre": "Sébénikoro : deux hommes soupçonnés de braquages interpellés avec une arme",
+     "extrait": "La police de Sébénikoro a interpellé, le 22 décembre 2026, deux personnes soupçonnées d'avoir participé à des braquages armés.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Malijet",
+     "url": "https://malijet.com/les_faits_divers_au_mali/313509-sebenikoro-deux-hommes-soupconnes-de-braquages-interpelles.html"
+    },
+    {
      "date": "30/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
@@ -10240,17 +10251,6 @@
      "recoupe": false,
      "src": "Bamada",
      "url": "https://bamada.net/operation-dougoukoloko-les-fama-frappent-deux-importantes-bases-terroristes-pres-de-nampala"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Bourem : un directeur d’école enlevé par des hommes armés",
-     "extrait": "Un directeur d’école enlevé dans le cercle de Bourem.",
-     "lieu": "Bourem",
-     "recoupe": true,
-     "src": "Studio Tamani",
-     "url": "https://www.studiotamani.org/211895-bourem-un-directeur-decole-enleve-par-des-hommes-armes"
     }
    ]
   },
@@ -12491,8 +12491,8 @@
    "tendance": [
     274,
     33,
-    2736,
-    275
+    2735,
+    277
    ],
    "lieux": [
     [
@@ -15087,8 +15087,8 @@
    "tendance": [
     44,
     16,
-    1485,
-    704
+    1483,
+    706
    ],
    "lieux": [
     [
@@ -17543,7 +17543,7 @@
    "tendance": [
     11,
     1,
-    462,
+    463,
     12
    ],
    "lieux": [
