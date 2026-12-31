@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T13:45:55.335Z",
+ "genere": "2026-12-31T14:33:05.585Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -953,7 +953,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.8,
+   "score": 25.3,
    "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
@@ -1058,7 +1058,7 @@
    "terroristesConfirmes": 0
   },
   "GW": {
-   "score": 0.4,
+   "score": 0.3,
    "evenements": 2,
    "confirmes": 0,
    "terroristes": 0,
@@ -1163,7 +1163,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.4,
+   "score": 52.2,
    "evenements": 181,
    "confirmes": 59,
    "terroristes": 11,
@@ -1205,14 +1205,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.1,
+   "score": 7.4,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 17.6,
+   "score": 17.8,
    "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
@@ -2059,8 +2059,8 @@
    "tendance": [
     10,
     7,
-    337,
-    202
+    338,
+    201
    ],
    "lieux": [
     [
@@ -3247,8 +3247,8 @@
    "tendance": [
     98,
     13,
-    1083,
-    121
+    1082,
+    122
    ],
    "lieux": [
     [
@@ -6103,7 +6103,7 @@
     3,
     0,
     291,
-    27
+    28
    ],
    "lieux": [
     [
@@ -6695,8 +6695,8 @@
    "tendance": [
     4,
     0,
-    79,
-    15
+    78,
+    16
    ],
    "lieux": [
     [
@@ -7221,7 +7221,7 @@
    "tendance": [
     12,
     7,
-    324,
+    327,
     181
    ],
    "lieux": [
@@ -7834,7 +7834,7 @@
    "tendance": [
     27,
     3,
-    199,
+    200,
     27
    ],
    "lieux": [
@@ -8145,8 +8145,8 @@
    "tendance": [
     4,
     3,
-    62,
-    32
+    61,
+    33
    ],
    "lieux": [
     [
@@ -10407,8 +10407,8 @@
    "tendance": [
     6,
     3,
-    131,
-    21
+    130,
+    22
    ],
    "lieux": [
     [
@@ -10733,8 +10733,8 @@
    "tendance": [
     15,
     4,
-    372,
-    63
+    371,
+    64
    ],
    "lieux": [
     [
@@ -11248,8 +11248,8 @@
    "tendance": [
     37,
     3,
-    251,
-    21
+    250,
+    22
    ],
    "lieux": [
     [
@@ -12187,8 +12187,8 @@
      8
     ],
     "Manifestations et émeutes": [
-     20,
-     23,
+     21,
+     24,
      3
     ],
     "Autres violences": [
@@ -12489,10 +12489,10 @@
     }
    ],
    "tendance": [
-    274,
+    275,
     33,
     2734,
-    281
+    285
    ],
    "lieux": [
     [
@@ -13199,6 +13199,43 @@
      ]
     ],
     [
+     "Ogun",
+     6,
+     0,
+     [
+      [
+       "31/12/2026",
+       "La communauté Ogun proteste contre la mauvaise route, cherche Abiodun, l’intervention de Yayi",
+       "Punch Nigeria",
+       "https://punchng.com/ogun-community-protests-bad-road-seeks-abiodun-yayis-intervention/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "30/12/2026",
+       "Des cultistes présumés attaquent des officiers de So-Safe et vandalisent leur bureau pendant le carnaval d'Ogun",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/30/suspected-cultists-attack-so-safe-officers-vandalise-office-during-ogun-carnival/"
+      ],
+      [
+       "19/12/2026",
+       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
+       "Daily Trust",
+       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
+      ],
+      [
+       "08/12/2026",
+       "Les veuves de héros tombés au combat, les personnes vulnérables et d'autres femmes de l'État d'Ogun reçoivent des aides du Conseil de campagne de l'APC",
+       "Realnews Magazine",
+       "https://realnewsmagazine.net/widows-of-fallen-heroes-vulnerables-other-women-in-ogun-receive-palliatives-from-apc-campaign-council/"
+      ],
+      [
+       "03/12/2026",
+       "Des voyous attaquent un véhicule des douanes et emportent le cannabis saisi dans l'État du Delta",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/11/hoodlums-attack-customs-vehicle-cart-away-seized-cannabis-in-delta/"
+      ]
+     ]
+    ],
+    [
      "Sokoto",
      6,
      1,
@@ -13232,43 +13269,6 @@
        "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
-      ]
-     ]
-    ],
-    [
-     "Ogun",
-     5,
-     0,
-     [
-      [
-       "30/12/2026",
-       "Des cultistes présumés attaquent des officiers de So-Safe et vandalisent leur bureau pendant le carnaval d'Ogun",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/30/suspected-cultists-attack-so-safe-officers-vandalise-office-during-ogun-carnival/"
-      ],
-      [
-       "19/12/2026",
-       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
-       "Daily Trust",
-       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
-      ],
-      [
-       "08/12/2026",
-       "Les veuves de héros tombés au combat, les personnes vulnérables et d'autres femmes de l'État d'Ogun reçoivent des aides du Conseil de campagne de l'APC",
-       "Realnews Magazine",
-       "https://realnewsmagazine.net/widows-of-fallen-heroes-vulnerables-other-women-in-ogun-receive-palliatives-from-apc-campaign-council/"
-      ],
-      [
-       "03/12/2026",
-       "Des voyous attaquent un véhicule des douanes et emportent le cannabis saisi dans l'État du Delta",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/11/hoodlums-attack-customs-vehicle-cart-away-seized-cannabis-in-delta/"
-      ],
-      [
-       "02/12/2026",
-       "La police d'Ogun arrête six personnes en raison de la manifestation de la FUNAAB",
-       "thefact.ng",
-       "https://thefact.ng/ogun-police-arrest-six-over-funaab-protest/?utm_source=rss&utm_medium=rss&utm_campaign=ogun-police-arrest-six-over-funaab-protest"
       ]
      ]
     ],
@@ -13884,6 +13884,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "La communauté Ogun proteste contre la mauvaise route, cherche Abiodun, l’intervention de Yayi",
+     "extrait": "",
+     "lieu": "Ogun",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/ogun-community-protests-bad-road-seeks-abiodun-yayis-intervention/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "L’espace civique nigérian est attaqué, déclare Rafsanjani, président d’Amnesty International",
@@ -13980,17 +13991,6 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/benin-announces-more-arrests-over-foiled-2025-coup/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Un groupe basé aux États-Unis cherche une action mondiale contre le terrorisme au Nigeria",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Daily Trust",
-     "url": "https://dailytrust.com/us-based-group-seeks-global-action-against-terrorism-in-nigeria/"
     }
    ]
   },
@@ -14047,7 +14047,7 @@
    "tendance": [
     4,
     0,
-    71,
+    72,
     9
    ],
    "lieux": [
@@ -14991,7 +14991,7 @@
      "titre": "Ngaye Mékhé : une collision entre trois véhicules fait 2 morts et 12 blessés",
      "extrait": "À Ngaye Mékhé, un tracteur, un autocar et un troisième véhicule sont impliqués dans un accident survenu de nuit. Le bilan provisoire est de 2 morts et 12 blessés.",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Senego",
      "url": "https://senego.com/ngaye-mekhe-une-collision-entre-trois-vehicules-fait-2-morts-et-12-blesses_2040933.html"
     },
@@ -15098,7 +15098,7 @@
    "tendance": [
     44,
     16,
-    1477,
+    1479,
     714
    ],
    "lieux": [
@@ -15496,7 +15496,7 @@
    "tendance": [
     39,
     6,
-    277,
+    280,
     25
    ],
    "lieux": [
@@ -16083,7 +16083,7 @@
    "tendance": [
     40,
     7,
-    285,
+    286,
     29
    ],
    "lieux": [
@@ -17210,7 +17210,7 @@
    "tendance": [
     3,
     2,
-    206,
+    207,
     183
    ],
    "lieux": [
@@ -18906,7 +18906,7 @@
    "tendance": [
     9,
     1,
-    84,
+    85,
     16
    ],
    "lieux": [
