@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T00:37:20.287Z",
+ "genere": "2026-12-31T00:51:33.947Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1166,8 +1166,8 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.3,
-   "evenements": 30,
+   "score": 15.6,
+   "evenements": 31,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -10884,7 +10884,7 @@
    "tendance": [
     6,
     1,
-    98,
+    99,
     12
    ],
    "lieux": [
@@ -13965,8 +13965,8 @@
      1
     ],
     "Attaques et combats": [
-     29,
      30,
+     31,
      1
     ],
     "Manifestations et émeutes": [
@@ -14047,9 +14047,9 @@
     }
    ],
    "tendance": [
-    39,
+    40,
     3,
-    262,
+    263,
     28
    ],
    "lieux": [
@@ -14300,6 +14300,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
+     "extrait": "L'armée soudanaise a révélé de nouveaux faits au sujet de l'attaque des Forces de soutien rapide dans l'État de Qadarif, survenue le vendredi 25 décembre dernier.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261231-soudan-des-images-satellites-t%C3%A9moignent-de-l-ampleur-de-l-attaque-des-fsr-%C3%A0-qadarif"
+    },
+    {
      "date": "30/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
@@ -14397,17 +14408,6 @@
      "recoupe": false,
      "src": "Darfur24",
      "url": "https://darfur24.com/en/2026/12/28/drone-strikes-kill-at-least-25-in-south-and-north-darfur/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Soudan : des milliers de civils fuient les combats dans l’Est",
-     "extrait": "Des milliers de civils ont fui les combats qui font rage près de Gallabat, une ville de l’est du Soudan située près de la frontière avec l’Éthiopie, selon l’ONU.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Hespress Français - Actualités du Maroc",
-     "url": "https://fr.hespress.com/502020-soudan-des-milliers-de-civils-fuient-les-combats-dans-lest.html"
     }
    ]
   },
