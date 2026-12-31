@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-30T23:19:26.082Z",
- "calcule": "2026-12-30",
+ "genere": "2026-12-31T00:03:41.495Z",
+ "calcule": "2026-12-31",
  "pays": {
   "BF": [
    {
@@ -1145,7 +1145,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.6,
+   "score": 49.9,
    "evenements": 178,
    "confirmes": 58,
    "terroristes": 11,
@@ -1849,7 +1849,7 @@
    "tendance": [
     1,
     1,
-    135,
+    136,
     14
    ],
    "lieux": [
@@ -5694,7 +5694,7 @@
    "tendance": [
     7,
     0,
-    118,
+    119,
     10
    ],
    "lieux": [
@@ -5736,23 +5736,23 @@
      "date": "30/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
-     "titre": "Le Royaume-Uni et l'Allemagne s'alarment de l'attaque de RSF contre le Soudanais El Gedaref depuis l'Ethiopie",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Dabanga (anglais)",
-     "url": "https://www.dabangasudan.org/en/all-news/article/uk-germany-alarm-at-rsf-attack-on-sudans-el-gedaref-from-ethiopia"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
      "titre": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
      "extrait": "",
      "lieu": "Addis-Abeba",
      "recoupe": true,
      "src": "Egypt Independent",
      "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
+    },
+    {
+     "date": "30/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Le Royaume-Uni et l'Allemagne s'alarment de l'attaque de RSF contre le Soudanais El Gedaref depuis l'Ethiopie",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Dabanga (anglais)",
+     "url": "https://www.dabangasudan.org/en/all-news/article/uk-germany-alarm-at-rsf-attack-on-sudans-el-gedaref-from-ethiopia"
     },
     {
      "date": "30/12/2026",
@@ -6276,8 +6276,8 @@
    "tendance": [
     33,
     10,
-    443,
-    191
+    442,
+    193
    ],
    "lieux": [
     [
@@ -7129,7 +7129,7 @@
     11,
     7,
     316,
-    182
+    181
    ],
    "lieux": [
     [
@@ -10297,8 +10297,8 @@
    "tendance": [
     7,
     2,
-    135,
-    17
+    134,
+    18
    ],
    "lieux": [
     [
@@ -11138,7 +11138,7 @@
    "tendance": [
     36,
     2,
-    243,
+    244,
     18
    ],
    "lieux": [
@@ -11636,7 +11636,7 @@
     "Criminalité violente": [
      0,
      2,
-     2
+     1
     ],
     "Terrorisme": [
      6,
@@ -11750,9 +11750,9 @@
    ],
    "tendance": [
     12,
-    9,
+    8,
     229,
-    152
+    151
    ],
    "lieux": [
     [
@@ -12368,7 +12368,7 @@
    "tendance": [
     268,
     31,
-    2688,
+    2689,
     248
    ],
    "lieux": [
@@ -14920,7 +14920,7 @@
    "tendance": [
     44,
     15,
-    1490,
+    1491,
     680
    ],
    "lieux": [
