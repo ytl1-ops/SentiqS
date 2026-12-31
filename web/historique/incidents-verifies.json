@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T15:15:47.245Z",
+ "genere": "2026-12-31T15:29:47.285Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1114,7 +1114,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.3,
+   "score": 9.2,
    "evenements": 20,
    "confirmes": 9,
    "terroristes": 4,
@@ -1163,7 +1163,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.3,
+   "score": 52.5,
    "evenements": 183,
    "confirmes": 60,
    "terroristes": 11,
@@ -1233,8 +1233,8 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.8,
-   "evenements": 11,
+   "score": 8.7,
+   "evenements": 10,
    "confirmes": 4,
    "terroristes": 1,
    "terroristesConfirmes": 1
@@ -1867,8 +1867,8 @@
    "tendance": [
     1,
     1,
-    139,
-    14
+    138,
+    15
    ],
    "lieux": [
     [
@@ -2059,7 +2059,7 @@
    "tendance": [
     10,
     7,
-    339,
+    338,
     201
    ],
    "lieux": [
@@ -2967,9 +2967,9 @@
    },
    "accidents": {
     "Épidémies": [
-     58,
+     57,
      68,
-     10
+     11
     ],
     "Accidents de la route": [
      1,
@@ -3247,8 +3247,8 @@
    "tendance": [
     98,
     13,
-    1083,
-    123
+    1082,
+    124
    ],
    "lieux": [
     [
@@ -5229,8 +5229,8 @@
      1
     ],
     "Terrorisme": [
-     0,
      1,
+     2,
      1
     ],
     "Enlèvements": [
@@ -5461,9 +5461,9 @@
     }
    ],
    "tendance": [
-    13,
+    14,
     2,
-    321,
+    322,
     63
    ],
    "lieux": [
@@ -5507,6 +5507,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Algérie : l’armée annonce 36 terroristes neutralisés et 2 142 trafiquants de drogue arrêtés en 2026",
+     "extrait": "L’Armée nationale populaire (ANP) algérienne a neutralisé 36 terroristes et arrêté 2 142 personnes impliquées dans le trafic de drogue au cours de l’année 2026.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "La Nouvelle Tribune",
+     "url": "https://lanouvelletribune.info/2026/12/algerie-larmee-annonce-36-terroristes-neutralises-et-2-142-trafiquants-de-drogue-arretes-en-2026/"
+    },
     {
      "date": "29/12/2026",
      "type": "Attaques et combats",
@@ -5605,17 +5616,6 @@
      "recoupe": false,
      "src": "Maghreb Émergent",
      "url": "https://maghrebemergent.news/fr/mourad-atmimou-suspend-sa-greve-de-la-faim-apres-huit-jours-de-protestation/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "L'Algérie dit que six Chinois libérés après l'enlèvement du Mali",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Africanews",
-     "url": "http://www.africanews.com/2026/12/22/algeria-says-six-chinese-nationals-freed-after-mali-kidnapping/"
     }
    ]
   },
@@ -6113,7 +6113,7 @@
    "tendance": [
     3,
     0,
-    292,
+    293,
     28
    ],
    "lieux": [
@@ -6356,8 +6356,8 @@
    "tendance": [
     34,
     10,
-    432,
-    203
+    431,
+    204
    ],
    "lieux": [
     [
@@ -10582,8 +10582,8 @@
    },
    "accidents": {
     "Accidents de la route": [
-     11,
      12,
+     13,
      1
     ],
     "Inondations et intempéries": [
@@ -10630,6 +10630,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Collision à Saint-Pierre : un motocycliste de 46 ans perd la vie",
+     "extrait": "Un accident mortel s'est produit ce jeudi 31 décembre sur la route principale d'Avenir à Saint-Pierre.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Defi Media — Maurice",
+     "url": "https://defimedia.info/collision-saint-pierre-un-motocycliste-de-46-ans-perd-la-vie"
+    },
     {
      "date": "31/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -10728,23 +10739,12 @@
      "recoupe": false,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/ryan-pothiah-19-ans-tue-dans-une-violente-collision-une-fille-peine-nee-et-deja-orpheline-de-pere"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Pailles : quatre enfants et une jeune femme évacués après un incendie criminel présumé",
-     "extrait": "Un incendie s'est déclaré samedi 19 décembre à Pailles dans une maison familiale où cinq occupants, dont un bébé blessé aux pieds, ont été évacués.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Defi Media — Maurice",
-     "url": "https://defimedia.info/pailles-quatre-enfants-et-une-jeune-femme-evacues-apres-un-incendie-criminel-presume"
     }
    ],
    "tendance": [
     15,
     4,
-    373,
+    374,
     64
    ],
    "lieux": [
@@ -11885,7 +11885,7 @@
    "tendance": [
     12,
     7,
-    232,
+    233,
     154
    ],
    "lieux": [
@@ -12502,7 +12502,7 @@
    "tendance": [
     277,
     33,
-    2740,
+    2741,
     289
    ],
    "lieux": [
@@ -15016,6 +15016,17 @@
      "date": "31/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
+     "titre": "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de Méckhé",
+     "extrait": "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de MéckhéTivaouane, 31 déc (APS) – Deux personnes ont perdu la vie et douze autres ont été grièvement…",
+     "lieu": "Tivaouane",
+     "recoupe": true,
+     "src": "APS — Agence Sénégalaise Presse",
+     "url": "https://aps.sn/tivaouane-deux-morts-et-douze-blesses-graves-dans-un-accident-de-la-circulation-a-hauteur-de-meckhe/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Accidents de la route",
+     "niveau": "mod",
      "titre": "Ngaye Mékhé : une collision entre trois véhicules fait 2 morts et 12 blessés",
      "extrait": "À Ngaye Mékhé, un tracteur, un autocar et un troisième véhicule sont impliqués dans un accident survenu de nuit. Le bilan provisoire est de 2 morts et 12 blessés.",
      "lieu": "",
@@ -15033,17 +15044,6 @@
      "recoupe": false,
      "src": "Dakar Actu",
      "url": "https://www.dakaractu.com/Retro-economie-2026-L-annee-de-la-tempete-ou-le-Senegal-reconquiert-la-confiance-de-ses-partenaires_a279925.html"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de Méckhé",
-     "extrait": "Tivaouane : deux morts et douze blessés graves dans un accident de la circulation à hauteur de MéckhéTivaouane, 31 déc (APS) – Deux personnes ont perdu la vie et douze autres ont été grièvement…",
-     "lieu": "Tivaouane",
-     "recoupe": true,
-     "src": "APS — Agence Sénégalaise Presse",
-     "url": "https://aps.sn/tivaouane-deux-morts-et-douze-blesses-graves-dans-un-accident-de-la-circulation-a-hauteur-de-meckhe/"
     },
     {
      "date": "30/12/2026",
@@ -15115,7 +15115,7 @@
    "tendance": [
     44,
     16,
-    1481,
+    1483,
     715
    ],
    "lieux": [
@@ -16602,9 +16602,9 @@
   "TD": {
    "stats": {
     "Criminalité violente": [
-     3,
+     2,
      4,
-     1
+     2
     ],
     "Terrorisme": [
      8,
@@ -16814,10 +16814,10 @@
     }
    ],
    "tendance": [
-    19,
-    1,
-    264,
-    16
+    18,
+    2,
+    263,
+    17
    ],
    "lieux": [
     [
