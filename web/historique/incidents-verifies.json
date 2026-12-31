@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T11:57:56.433Z",
+ "genere": "2026-12-31T12:12:32.893Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1065,7 +1065,7 @@
    "terroristesConfirmes": 0
   },
   "KE": {
-   "score": 2.4,
+   "score": 2.3,
    "evenements": 11,
    "confirmes": 1,
    "terroristes": 0,
@@ -1143,7 +1143,7 @@
   },
   "MZ": {
    "score": 9.3,
-   "evenements": 19,
+   "evenements": 20,
    "confirmes": 4,
    "terroristes": 7,
    "terroristesConfirmes": 1
@@ -1184,7 +1184,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 18.4,
+   "score": 16.5,
    "evenements": 32,
    "confirmes": 10,
    "terroristes": 0,
@@ -1268,7 +1268,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6.5,
+   "score": 6.4,
    "evenements": 23,
    "confirmes": 2,
    "terroristes": 0,
@@ -2967,9 +2967,9 @@
    },
    "accidents": {
     "Épidémies": [
-     59,
+     58,
      68,
-     9
+     10
     ],
     "Accidents de la route": [
      1,
@@ -3247,8 +3247,8 @@
    "tendance": [
     97,
     13,
-    1086,
-    115
+    1085,
+    116
    ],
    "lieux": [
     [
@@ -4828,7 +4828,7 @@
    "tendance": [
     15,
     2,
-    270,
+    271,
     38
    ],
    "lieux": [
@@ -5058,7 +5058,7 @@
    "tendance": [
     4,
     0,
-    66,
+    67,
     0
    ],
    "lieux": [
@@ -5737,7 +5737,7 @@
    "tendance": [
     7,
     0,
-    124,
+    125,
     10
    ],
    "lieux": [
@@ -6319,8 +6319,8 @@
    "tendance": [
     34,
     10,
-    436,
-    198
+    435,
+    199
    ],
    "lieux": [
     [
@@ -7784,7 +7784,7 @@
    "tendance": [
     27,
     3,
-    197,
+    198,
     27
    ],
    "lieux": [
@@ -11086,8 +11086,8 @@
      0
     ],
     "Attaques et combats": [
-     2,
-     2,
+     3,
+     3,
      0
     ],
     "Enlèvements": [
@@ -11196,9 +11196,9 @@
     }
    ],
    "tendance": [
-    36,
+    37,
     3,
-    251,
+    252,
     20
    ],
    "lieux": [
@@ -11358,6 +11358,19 @@
      ]
     ],
     [
+     "Inhambane",
+     1,
+     0,
+     [
+      [
+       "31/12/2026",
+       "L'attaque meurtrière par le requin conduit à l'interdiction des eaux de Vilankulo",
+       "Jornal Notícias",
+       "https://www.jornalnoticias.co.mz/destaque/ataque-mortal-por-tubarao-leva-a-interdicao-das-aguas-de-vilankulo/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
+      ]
+     ]
+    ],
+    [
      "Montepuez",
      1,
      1,
@@ -11398,6 +11411,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "L'attaque meurtrière par le requin conduit à l'interdiction des eaux de Vilankulo",
+     "extrait": "",
+     "lieu": "Inhambane",
+     "recoupe": false,
+     "src": "Jornal Notícias",
+     "url": "https://www.jornalnoticias.co.mz/destaque/ataque-mortal-por-tubarao-leva-a-interdicao-das-aguas-de-vilankulo/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
+    },
     {
      "date": "31/12/2026",
      "type": "Terrorisme",
@@ -11496,17 +11520,6 @@
      "recoupe": false,
      "src": "AIM — Agencia de Informacao de Mocambique",
      "url": "https://aimnews.org/2026/12/27/168-students-affected-by-terrorist-attacks-in-cabo-delgado-to-sit-exams-in-january/"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Terrorisme: l'Etat islamique revendique la mort de dix soldats à Macomia",
-     "extrait": "Numa publicação divulgada nos seus canais de propaganda, o grupo extremista Estado Islâmico declarou ter provocado a morte de dez membros das Forças Armadas de Defesa de Moçambique FADM), na…",
-     "lieu": "Macomia",
-     "recoupe": false,
-     "src": "Carta de Moçambique",
-     "url": "https://cartamz.com/sociedade/55967/terrorismo-estado-islamico-reivindica-a-morte-de-dez-soldados-em-macomia/"
     }
    ]
   },
@@ -12119,9 +12132,9 @@
      12
     ],
     "Terrorisme": [
-     39,
+     38,
      46,
-     7
+     8
     ],
     "Manifestations et émeutes": [
      20,
@@ -12426,10 +12439,10 @@
     }
    ],
    "tendance": [
-    274,
-    32,
-    2739,
-    271
+    273,
+    33,
+    2737,
+    273
    ],
    "lieux": [
     [
@@ -14141,8 +14154,8 @@
    "tendance": [
     40,
     4,
-    268,
-    32
+    267,
+    33
    ],
    "lieux": [
     [
@@ -15024,8 +15037,8 @@
    "tendance": [
     43,
     16,
-    1486,
-    700
+    1485,
+    702
    ],
    "lieux": [
     [
@@ -16003,8 +16016,8 @@
    "tendance": [
     41,
     6,
-    287,
-    27
+    286,
+    28
    ],
    "lieux": [
     [
@@ -18275,8 +18288,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     2,
-     2,
+     3,
+     3,
      0
     ],
     "Épidémies": [
@@ -18329,6 +18342,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "31/12/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "L'incendie de Military Heights laisse 32 sans-abri alors que les appels d'incendie informels de la ville atteignent 236",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/capetimes/news/2026-12-31-military-heights-blaze-leaves-32-homeless-as-citys-festive-season-informal-settlement-fire-calls-reach-236/"
+    },
     {
      "date": "31/12/2026",
      "type": "Effondrements et naufrages",
@@ -18432,7 +18456,7 @@
    "tendance": [
     33,
     1,
-    363,
+    365,
     21
    ],
    "lieux": [
