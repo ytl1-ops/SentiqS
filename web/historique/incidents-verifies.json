@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T09:44:07.926Z",
+ "genere": "2026-12-31T10:28:55.454Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -40,7 +40,7 @@
     "title": "Tentative de coup d’État au Bénin : vague d’arrestations, Pascal Tigri toujours recherché",
     "level": "marron",
     "weight": 1,
-    "src": "Wakat Sera · Jeune Afrique",
+    "src": "Wakat Sera · Jeune Afrique · Actu Cameroun",
     "url": "https://www.jeuneafrique.com/1874642/politique/tentative-de-coup-detat-au-benin-vague-darrestations-pascal-tigri-toujours-recherche/"
    }
   ],
@@ -655,6 +655,15 @@
   "SS": [
    {
     "cy": "SS",
+    "date": "31/12/2026",
+    "title": "11 tués, cinq blessés dans de nouveaux affrontements à Tonj Est et Tonj Sud",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Eye Radio",
+    "url": "https://eyeradio.org/11-killed-five-wounded-in-renewed-clashes-in-tonj-east-and-tonj-south/?utm_source=rss&utm_medium=rss&utm_campaign=11-killed-five-wounded-in-renewed-clashes-in-tonj-east-and-tonj-south"
+   },
+   {
+    "cy": "SS",
     "date": "28/12/2026",
     "title": "Soudan du Sud : MSF arrête toutes ses activités à Pieri, dans l’État de Jonglei, en raison de l’insécurité et de la menace d’affrontements",
     "level": "marron",
@@ -944,8 +953,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 25.8,
-   "evenements": 80,
+   "score": 26,
+   "evenements": 79,
    "confirmes": 26,
    "terroristes": 3,
    "terroristesConfirmes": 1
@@ -1154,8 +1163,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.1,
-   "evenements": 179,
+   "score": 50.9,
+   "evenements": 180,
    "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -1196,16 +1205,16 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.3,
+   "score": 6.9,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 4,
    "terroristesConfirmes": 1
   },
   "SS": {
-   "score": 15.1,
-   "evenements": 33,
-   "confirmes": 7,
+   "score": 17.6,
+   "evenements": 34,
+   "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1224,7 +1233,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 9,
+   "score": 8.9,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 1,
@@ -1858,7 +1867,7 @@
    "tendance": [
     1,
     1,
-    136,
+    137,
     14
    ],
    "lieux": [
@@ -2051,7 +2060,7 @@
     10,
     7,
     336,
-    198
+    199
    ],
    "lieux": [
     [
@@ -2703,7 +2712,7 @@
     15,
     2,
     160,
-    43
+    44
    ],
    "lieux": [
     [
@@ -2783,6 +2792,17 @@
      "date": "31/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
+     "titre": "Tentative de coup d’État au Bénin : vague d’arrestations, Pascal Tigri toujours recherché",
+     "extrait": "Un an après le putsch manqué contre Patrice Talon, la justice béninoise a annoncé l’interpellation de seize personnes, un coup de filet rendu possible par une « coopération internationale exemplaire…",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Jeune Afrique",
+     "url": "https://www.jeuneafrique.com/1874642/politique/tentative-de-coup-detat-au-benin-vague-darrestations-pascal-tigri-toujours-recherche/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Autres violences",
+     "niveau": "crit",
      "titre": "Putsch manqué au Bénin : Le procureur spécial près la Criet annonce 16 nouvelles interpellations et dit avoir localisé les autres fugitifs",
      "extrait": "Le dimanche 7 décembre 2025, les fondations de la République du Bénin ont vacillé. En effet, le pays a failli basculer sous régime militaire.",
      "lieu": "",
@@ -2800,17 +2820,6 @@
      "recoupe": false,
      "src": "Burkina24",
      "url": "https://burkina24.com/2026/12/30/benin-certains-auteurs-du-coup-detat-de-2025-arretes/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Tentative de coup d’État au Bénin : vague d’arrestations, Pascal Tigri toujours recherché",
-     "extrait": "Un an après le putsch manqué contre Patrice Talon, la justice béninoise a annoncé l’interpellation de seize personnes, un coup de filet rendu possible par une « coopération internationale exemplaire…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Jeune Afrique",
-     "url": "https://www.jeuneafrique.com/1874642/politique/tentative-de-coup-detat-au-benin-vague-darrestations-pascal-tigri-toujours-recherche/"
     },
     {
      "date": "30/12/2026",
@@ -2926,9 +2935,9 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     56,
+     55,
      61,
-     5
+     6
     ],
     "Autres violences": [
      21,
@@ -3236,10 +3245,10 @@
     }
    ],
    "tendance": [
-    99,
-    11,
-    1088,
-    109
+    98,
+    12,
+    1086,
+    112
    ],
    "lieux": [
     [
@@ -4243,7 +4252,7 @@
    "tendance": [
     25,
     6,
-    194,
+    195,
     24
    ],
    "lieux": [
@@ -4819,8 +4828,8 @@
    "tendance": [
     15,
     2,
-    271,
-    36
+    270,
+    37
    ],
    "lieux": [
     [
@@ -5049,7 +5058,7 @@
    "tendance": [
     4,
     0,
-    65,
+    66,
     0
    ],
    "lieux": [
@@ -5429,7 +5438,7 @@
     13,
     2,
     321,
-    58
+    59
    ],
    "lieux": [
     [
@@ -5664,8 +5673,8 @@
    "tendance": [
     3,
     0,
-    55,
-    13
+    54,
+    14
    ],
    "lieux": [],
    "derniers": [
@@ -6129,8 +6138,8 @@
      5
     ],
     "Autres violences": [
-     8,
-     12,
+     9,
+     13,
      2
     ],
     "Manifestations et émeutes": [
@@ -6308,10 +6317,10 @@
     }
    ],
    "tendance": [
-    33,
+    34,
     10,
     438,
-    196
+    197
    ],
    "lieux": [
     [
@@ -6496,6 +6505,17 @@
    ],
    "derniers": [
     {
+     "date": "31/12/2026",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Le Ghana a perdu 39 soldats de la paix dans la force de l'ONU mettant fin à sa mission de 48 ans au Liban",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "3news",
+     "url": "https://3news.com/news/unifil-mission-ends-ghana-peacekeepers"
+    },
+    {
      "date": "30/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
@@ -6593,17 +6613,6 @@
      "recoupe": false,
      "src": "3news",
      "url": "https://3news.com/news/world/jordan-executions-karak-church-attack"
-    },
-    {
-     "date": "19/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un jeune irrate aurait attaqué le convoi du député de la NPP pour Akyem Swedru",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "3news",
-     "url": "https://3news.com/news/crime/irate-youth-allegedly-attack-convoy-npp-mp-akyem"
     }
    ]
   },
@@ -7163,7 +7172,7 @@
     12,
     7,
     319,
-    181
+    180
    ],
    "lieux": [
     [
@@ -8086,8 +8095,8 @@
    "tendance": [
     4,
     3,
-    63,
-    31
+    62,
+    32
    ],
    "lieux": [
     [
@@ -8657,8 +8666,8 @@
    "tendance": [
     13,
     1,
-    377,
-    44
+    378,
+    45
    ],
    "lieux": [
     [
@@ -8993,7 +9002,7 @@
    "tendance": [
     12,
     0,
-    198,
+    199,
     32
    ],
    "lieux": [
@@ -9456,8 +9465,8 @@
    "tendance": [
     47,
     42,
-    452,
-    312
+    451,
+    314
    ],
    "lieux": [
     [
@@ -10348,8 +10357,8 @@
    "tendance": [
     6,
     3,
-    132,
-    20
+    131,
+    21
    ],
    "lieux": [
     [
@@ -10674,8 +10683,8 @@
    "tendance": [
     15,
     4,
-    373,
-    57
+    371,
+    59
    ],
    "lieux": [
     [
@@ -11067,8 +11076,8 @@
      1
     ],
     "Terrorisme": [
-     20,
      21,
+     22,
      1
     ],
     "Autres violences": [
@@ -11187,9 +11196,9 @@
     }
    ],
    "tendance": [
-    36,
+    37,
     2,
-    248,
+    250,
     19
    ],
    "lieux": [
@@ -11391,6 +11400,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Chapo rejette l'association entre terrorisme et religion dans le message de fin d'année",
+     "extrait": "O Presidente da República, Daniel Chapo, advertiu para o risco de a violência terrorista comprometer a harmonia religiosa em Moçambique, numa mensagem de fim de ano em que condenou os recentes…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Carta de Moçambique",
+     "url": "https://cartamz.com/destaque/56074/chapo-rejeita-associacao-entre-terrorismo-e-religiao-na-mensagem-de-fim-de-ano/"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
@@ -11487,17 +11507,6 @@
      "recoupe": false,
      "src": "Carta de Moçambique",
      "url": "https://cartamz.com/sociedade/55967/terrorismo-estado-islamico-reivindica-a-morte-de-dez-soldados-em-macomia/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Au moins 12 morts après les enlèvements de l'église de Niassa",
-     "extrait": "",
-     "lieu": "Niassa",
-     "recoupe": false,
-     "src": "Zitamar News",
-     "url": "https://www.zitamar.com/at-least-12-found-dead-after-niassa-church-abductions/"
     }
    ]
   },
@@ -11802,8 +11811,8 @@
    "tendance": [
     12,
     7,
-    226,
-    155
+    228,
+    154
    ],
    "lieux": [
     [
@@ -12105,8 +12114,8 @@
      2
     ],
     "Attaques et combats": [
-     106,
-     118,
+     107,
+     119,
      12
     ],
     "Terrorisme": [
@@ -12417,9 +12426,9 @@
     }
    ],
    "tendance": [
-    273,
+    274,
     32,
-    2722,
+    2727,
     268
    ],
    "lieux": [
@@ -13653,6 +13662,19 @@
      ]
     ],
     [
+     "Gombe",
+     1,
+     0,
+     [
+      [
+       "31/12/2026",
+       "La police en arrête quatre pour une attaque politique qui a tué un jeune de 25 ans à Gombe",
+       "Punch Nigeria",
+       "https://punchng.com/police-arrest-four-over-political-attack-that-killed-25-year-old-in-gombe/?utm_source=rss.punchng.com&utm_medium=web"
+      ]
+     ]
+    ],
+    [
      "Ibadan",
      1,
      0,
@@ -13799,6 +13821,17 @@
    "derniers": [
     {
      "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "La police en arrête quatre pour une attaque politique qui a tué un jeune de 25 ans à Gombe",
+     "extrait": "",
+     "lieu": "Gombe",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/police-arrest-four-over-political-attack-that-killed-25-year-old-in-gombe/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Terrorisme",
      "niveau": "mod",
      "titre": "Trump signe un projet de loi interdisant les paris sur la mort, la guerre et le terrorisme sur les plateformes de prédiction",
@@ -13895,17 +13928,6 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/igp-deploys-fcid-team-to-rivers-over-alleged-attack-on-amaechi/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Des cultistes présumés attaquent des officiers de So-Safe et vandalisent leur bureau pendant le carnaval d'Ogun",
-     "extrait": "",
-     "lieu": "Ogun",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/30/suspected-cultists-attack-so-safe-officers-vandalise-office-during-ogun-carnival/"
     }
    ]
   },
@@ -13962,8 +13984,8 @@
    "tendance": [
     4,
     0,
-    73,
-    6
+    72,
+    7
    ],
    "lieux": [
     [
@@ -14119,7 +14141,7 @@
    "tendance": [
     40,
     4,
-    266,
+    267,
     32
    ],
    "lieux": [
@@ -15002,7 +15024,7 @@
    "tendance": [
     43,
     16,
-    1486,
+    1488,
     693
    ],
    "lieux": [
@@ -15840,8 +15862,8 @@
      1
     ],
     "Attaques et combats": [
-     23,
-     26,
+     24,
+     27,
      3
     ],
     "Criminalité violente": [
@@ -15979,9 +16001,9 @@
     }
    ],
    "tendance": [
-    40,
+    41,
     6,
-    286,
+    287,
     27
    ],
    "lieux": [
@@ -16023,6 +16045,37 @@
      ]
     ],
     [
+     "Warrap",
+     4,
+     0,
+     [
+      [
+       "31/12/2026",
+       "11 tués, cinq blessés dans de nouveaux affrontements à Tonj Est et Tonj Sud",
+       "Eye Radio",
+       "https://eyeradio.org/11-killed-five-wounded-in-renewed-clashes-in-tonj-east-and-tonj-south/?utm_source=rss&utm_medium=rss&utm_campaign=11-killed-five-wounded-in-renewed-clashes-in-tonj-east-and-tonj-south"
+      ],
+      [
+       "28/12/2026",
+       "120 morts en quatre jours de violences intercommunautaires à Tonj-Nord, selon le ministre",
+       "Eye Radio",
+       "https://eyeradio.org/120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says/?utm_source=rss&utm_medium=rss&utm_campaign=120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says"
+      ],
+      [
+       "23/12/2026",
+       "Le commissaire Tonj North blessé après avoir été pris dans des affrontements intercommunautaires",
+       "Eye Radio",
+       "https://eyeradio.org/tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes/?utm_source=rss&utm_medium=rss&utm_campaign=tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes"
+      ],
+      [
+       "08/12/2026",
+       "Trois policiers arrêtés pour enlèvement et meurtre à Tonj North",
+       "Sudans Post",
+       "https://www.sudanspost.com/three-police-officers-arrested-over-cattle-dealers-abduction-and-killing-in-tonj-north/?utm_source=rss&utm_medium=rss&utm_campaign=three-police-officers-arrested-over-cattle-dealers-abduction-and-killing-in-tonj-north"
+      ]
+     ]
+    ],
+    [
      "Jonglei",
      3,
      0,
@@ -16044,31 +16097,6 @@
        "Au moins 36 tués et 25 blessés dans des violences communautaires au Soudan du Sud",
        "Channels TV",
        "https://www.channelstv.com/2026/12/11/at-least-36-killed-25-injured-in-communal-violence-in-south-sudan/"
-      ]
-     ]
-    ],
-    [
-     "Warrap",
-     3,
-     0,
-     [
-      [
-       "28/12/2026",
-       "120 morts en quatre jours de violences intercommunautaires à Tonj-Nord, selon le ministre",
-       "Eye Radio",
-       "https://eyeradio.org/120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says/?utm_source=rss&utm_medium=rss&utm_campaign=120-killed-in-four-days-of-inter-communal-violence-in-tonj-north-minister-says"
-      ],
-      [
-       "23/12/2026",
-       "Le commissaire Tonj North blessé après avoir été pris dans des affrontements intercommunautaires",
-       "Eye Radio",
-       "https://eyeradio.org/tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes/?utm_source=rss&utm_medium=rss&utm_campaign=tonj-north-commissioner-injured-after-being-caught-up-in-intercommunal-clashes"
-      ],
-      [
-       "08/12/2026",
-       "Trois policiers arrêtés pour enlèvement et meurtre à Tonj North",
-       "Sudans Post",
-       "https://www.sudanspost.com/three-police-officers-arrested-over-cattle-dealers-abduction-and-killing-in-tonj-north/?utm_source=rss&utm_medium=rss&utm_campaign=three-police-officers-arrested-over-cattle-dealers-abduction-and-killing-in-tonj-north"
       ]
      ]
     ],
@@ -16277,6 +16305,17 @@
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "11 tués, cinq blessés dans de nouveaux affrontements à Tonj Est et Tonj Sud",
+     "extrait": "",
+     "lieu": "Warrap",
+     "recoupe": true,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/11-killed-five-wounded-in-renewed-clashes-in-tonj-east-and-tonj-south/?utm_source=rss&utm_medium=rss&utm_campaign=11-killed-five-wounded-in-renewed-clashes-in-tonj-east-and-tonj-south"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "Un caméraman d'Al Jazeera parmi les trois tués dans une frappe de drone de RSF à Gedaref",
      "extrait": "",
      "lieu": "",
@@ -16371,17 +16410,6 @@
      "recoupe": false,
      "src": "Sudans Post",
      "url": "https://www.sudanspost.com/bar-waiter-killed-by-stray-bullet-in-aweil-east-military-intelligence-dispute/?utm_source=rss&utm_medium=rss&utm_campaign=bar-waiter-killed-by-stray-bullet-in-aweil-east-military-intelligence-dispute"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Soudan du Sud : MSF arrête toutes ses activités à Pieri, dans l’État de Jonglei, en raison de l’insécurité et de la menace d’affrontements",
-     "extrait": "",
-     "lieu": "Jonglei",
-     "recoupe": true,
-     "src": "ReliefWeb",
-     "url": "https://reliefweb.int/report/south-sudan/msf-halts-all-activities-pieri-jonglei-state-due-insecurity-and-threat-clashes"
     }
    ]
   },
@@ -16691,8 +16719,8 @@
    "tendance": [
     19,
     1,
-    264,
-    15
+    263,
+    16
    ],
    "lieux": [
     [
@@ -17446,7 +17474,7 @@
    "tendance": [
     11,
     1,
-    458,
+    459,
     12
    ],
    "lieux": [
@@ -17772,7 +17800,7 @@
    "tendance": [
     1,
     0,
-    105,
+    107,
     7
    ],
    "lieux": [],
@@ -18404,7 +18432,7 @@
    "tendance": [
     32,
     1,
-    363,
+    364,
     18
    ],
    "lieux": [
@@ -18687,9 +18715,9 @@
    },
    "accidents": {
     "Épidémies": [
+     3,
      4,
-     4,
-     0
+     1
     ],
     "Accidents de la route": [
      1,
@@ -18787,8 +18815,8 @@
    "tendance": [
     9,
     1,
-    86,
-    14
+    85,
+    15
    ],
    "lieux": [
     [
@@ -19110,7 +19138,7 @@
    "tendance": [
     9,
     0,
-    99,
+    100,
     10
    ],
    "lieux": [
