@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T23:21:32.866Z",
+ "genere": "2026-12-31T23:50:32.743Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1163,8 +1163,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.5,
-   "evenements": 185,
+   "score": 50.3,
+   "evenements": 186,
    "confirmes": 59,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -3253,8 +3253,8 @@
    "tendance": [
     97,
     14,
-    1084,
-    135
+    1083,
+    136
    ],
    "lieux": [
     [
@@ -7250,7 +7250,7 @@
    "tendance": [
     12,
     7,
-    337,
+    339,
     176
    ],
    "lieux": [
@@ -10471,8 +10471,8 @@
    "tendance": [
     6,
     3,
-    129,
-    26
+    128,
+    27
    ],
    "lieux": [
     [
@@ -12231,14 +12231,14 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     53,
-     58,
+     54,
+     59,
      5
     ],
     "Criminalité violente": [
-     17,
+     16,
      19,
-     2
+     3
     ],
     "Attaques et combats": [
      110,
@@ -12590,9 +12590,9 @@
    ],
    "tendance": [
     282,
-    34,
-    2764,
-    307
+    35,
+    2769,
+    308
    ],
    "lieux": [
     [
@@ -12756,15 +12756,15 @@
       ],
       [
        "31/12/2026",
-       "Quatre policiers tués dans une embuscade au poste de contrôle de Kaduna",
-       "Leadership",
-       "https://leadership.ng/4-police-officers-killed-in-southern-kaduna-checkpoint-ambush/"
-      ],
-      [
-       "31/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "31/12/2026",
+       "Quatre policiers tués dans une embuscade au poste de contrôle de Kaduna",
+       "Leadership",
+       "https://leadership.ng/4-police-officers-killed-in-southern-kaduna-checkpoint-ambush/"
       ],
       [
        "30/12/2026",
@@ -12819,7 +12819,7 @@
     ],
     [
      "Kogi",
-     11,
+     12,
      2,
      [
       [
@@ -12827,6 +12827,12 @@
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "31/12/2026",
+       "Des hommes armés ouvrent le feu sur un véhicule et un commerçant d'enlèvement revient d'Abuja sur la route de Kogi-Edo",
+       "Sahara Reporters",
+       "https://saharareporters.com/2026/12/31/gunmen-open-fire-vehicle-abduct-trader-returning-abuja-kogi-edo-road"
       ],
       [
        "28/12/2026",
@@ -12845,12 +12851,6 @@
        "Des troupes tuent quatre terroristes à Kaduna, Zampara",
        "Channels TV",
        "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
-      ],
-      [
-       "22/12/2026",
-       "Des bandits présumés tuent 4, enlèvent 4 autres à Kogi",
-       "Daily Trust",
-       "https://dailytrust.com/suspected-bandits-kill-4-abduct-4-others-in-kogi/"
       ]
      ]
     ],
@@ -13004,9 +13004,15 @@
     ],
     [
      "Abuja",
-     7,
+     8,
      0,
      [
+      [
+       "31/12/2026",
+       "Des hommes armés ouvrent le feu sur un véhicule et un commerçant d'enlèvement revient d'Abuja sur la route de Kogi-Edo",
+       "Sahara Reporters",
+       "https://saharareporters.com/2026/12/31/gunmen-open-fire-vehicle-abduct-trader-returning-abuja-kogi-edo-road"
+      ],
       [
        "18/12/2026",
        "« Sa mort est encore dans mon esprit » – les survivants racontent l'horreur des attaques communautaires au Nigeria",
@@ -13030,12 +13036,6 @@
        "La police met en accusation deux personnes pour enlèvement d'une ex-ministre Adelabu.",
        "Premium Times",
        "https://www.premiumtimesng.com/news/headlines/931574-police-arraign-two-over-kidnapping-of-ex-minister-adelabus-sister-twin-sons.html"
-      ],
-      [
-       "10/12/2026",
-       "Umahi à Amaechi: Comptez pour vos 16 ans avant d'attaquer Tinubu",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/umahi-to-amaechi-account-for-your-16-years-before-attacking-tinubu/"
       ]
      ]
     ],
@@ -13110,6 +13110,43 @@
        "Le PDP tire la sonnette d'alarme alors que des voyous attaquent un lieu de campagne à Benue",
        "Daily Post",
        "https://dailypost.ng/2026/12/22/breaking-gunmen-burn-down-pdp-campaign-venue-in-benue/"
+      ]
+     ]
+    ],
+    [
+     "Edo",
+     7,
+     1,
+     [
+      [
+       "31/12/2026",
+       "Des hommes armés ouvrent le feu sur un véhicule et un commerçant d'enlèvement revient d'Abuja sur la route de Kogi-Edo",
+       "Sahara Reporters",
+       "https://saharareporters.com/2026/12/31/gunmen-open-fire-vehicle-abduct-trader-returning-abuja-kogi-edo-road"
+      ],
+      [
+       "30/12/2026",
+       "Edo: Jeune homme abattu dans une attaque de culte présumée, femme touchée par une balle perdue",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/30/edo-young-man-shot-dead-in-suspected-cult-attack-woman-hit-by-stray-bullet/"
+      ],
+      [
+       "30/12/2026",
+       "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
+       "Punch Nigeria",
+       "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "24/12/2026",
+       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
+      ],
+      [
+       "23/12/2026",
+       "Edo APM candidat à l'assemblée, l'équipe de campagne attaquée",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/edo-apm-assembly-candidate-campaign-team-attacked/"
       ]
      ]
     ],
@@ -13221,43 +13258,6 @@
        "Des agents de terrain de la BEDC attaqués dans l'État du Delta ; un suspect arrêté",
        "The Sun Nigeria",
        "https://thesun.ng/bedc-field-workers-attacked-in-delta-suspect-arrested/"
-      ]
-     ]
-    ],
-    [
-     "Edo",
-     6,
-     1,
-     [
-      [
-       "30/12/2026",
-       "Edo: Jeune homme abattu dans une attaque de culte présumée, femme touchée par une balle perdue",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/30/edo-young-man-shot-dead-in-suspected-cult-attack-woman-hit-by-stray-bullet/"
-      ],
-      [
-       "30/12/2026",
-       "L'armée tue quatre terroristes et sauve 25 personnes enlevées au Niger",
-       "Punch Nigeria",
-       "https://punchng.com/army-kills-four-terrorists-rescues-25-abductees-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "24/12/2026",
-       "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
-      ],
-      [
-       "23/12/2026",
-       "Edo APM candidat à l'assemblée, l'équipe de campagne attaquée",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/edo-apm-assembly-candidate-campaign-team-attacked/"
-      ],
-      [
-       "19/12/2026",
-       "Edo : « Nous sommes des chasseurs », déclarent les ravisseurs présumés arrêtés aux agents de sécurité",
-       "Daily Trust",
-       "https://dailytrust.com/edo-were-hunters-arrested-suspected-kidnappers-tell-security-operatives/"
       ]
      ]
     ],
@@ -13627,6 +13627,31 @@
      ]
     ],
     [
+     "Nasarawa",
+     3,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Des bandits enlèvent 14 passagers sur la route Funtua-Gusau, la police sauve tout après la bataille des armes",
+       "Leadership",
+       "https://leadership.ng/bandits-abduct-14-passengers-on-funtua-gusau-road-police-rescue-all-after-gun-battle/"
+      ],
+      [
+       "16/12/2026",
+       "Un prêtre anglican et cinq personnes meurent dans une attaque à Nasarawa ; le gouverneur suspend sa campagne",
+       "Premium Times",
+       "https://www.premiumtimesng.com/regional/north-central/932890-anglican-priest-five-people-die-in-nasarawa-attack-governor-suspends-campaign.html"
+      ],
+      [
+       "09/12/2026",
+       "La police arrête 79 suspects pour des attaques contre des véhicules de campagne et des panneaux d'affichage au Niger",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/police-arrest-79-suspects-over-attacks-on-campaign-vehicles-billboards-in-niger/"
+      ]
+     ]
+    ],
+    [
      "Anambra",
      2,
      0,
@@ -13689,7 +13714,7 @@
      0,
      [
       [
-       "30/12/2026",
+       "31/12/2026",
        "Des bandits enlèvent 14 passagers sur la route Funtua-Gusau, la police sauve tout après la bataille des armes",
        "Leadership",
        "https://leadership.ng/bandits-abduct-14-passengers-on-funtua-gusau-road-police-rescue-all-after-gun-battle/"
@@ -13737,25 +13762,6 @@
        "Des troupes tuent quatre terroristes à Kaduna, Zampara",
        "Channels TV",
        "https://www.channelstv.com/2026/12/19/troops-kill-four-terrorists-in-kaduna-zamfara/"
-      ]
-     ]
-    ],
-    [
-     "Nasarawa",
-     2,
-     0,
-     [
-      [
-       "16/12/2026",
-       "Un prêtre anglican et cinq personnes meurent dans une attaque à Nasarawa ; le gouverneur suspend sa campagne",
-       "Premium Times",
-       "https://www.premiumtimesng.com/regional/north-central/932890-anglican-priest-five-people-die-in-nasarawa-attack-governor-suspends-campaign.html"
-      ],
-      [
-       "09/12/2026",
-       "La police arrête 79 suspects pour des attaques contre des véhicules de campagne et des panneaux d'affichage au Niger",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/police-arrest-79-suspects-over-attacks-on-campaign-vehicles-billboards-in-niger/"
       ]
      ]
     ],
@@ -13842,7 +13848,7 @@
      0,
      [
       [
-       "30/12/2026",
+       "31/12/2026",
        "Des bandits enlèvent 14 passagers sur la route Funtua-Gusau, la police sauve tout après la bataille des armes",
        "Leadership",
        "https://leadership.ng/bandits-abduct-14-passengers-on-funtua-gusau-road-police-rescue-all-after-gun-battle/"
@@ -14097,12 +14103,12 @@
      "date": "31/12/2026",
      "type": "Enlèvements",
      "niveau": "crit",
-     "titre": "2026: L'armée enregistre des succès majeurs contre le banditisme, sauve 1 016 otages dans le Nord-Ouest",
-     "extrait": "",
-     "lieu": "",
+     "titre": "Des hommes armés ouvrent le feu sur un véhicule et un commerçant d'enlèvement revient d'Abuja sur la route de Kogi-Edo",
+     "extrait": "Gunmen Open Fire On Vehicle, Abduct Trader Returning From Abuja On Kogi-Edo Road A family source, who spoke to SaharaReporters on Thursday, said the gunmen ambushed the vehicle, shooting at it before…",
+     "lieu": "Abuja, Kogi",
      "recoupe": false,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/2026-army-records-major-successes-against-banditry-rescues-1016-hostages-in-north-west/"
+     "src": "Sahara Reporters",
+     "url": "https://saharareporters.com/2026/12/31/gunmen-open-fire-vehicle-abduct-trader-returning-abuja-kogi-edo-road"
     }
    ]
   },
@@ -14781,7 +14787,7 @@
     "Accidents de la route": [
      11,
      20,
-     6
+     5
     ],
     "Inondations et intempéries": [
      4,
@@ -15216,8 +15222,8 @@
    "tendance": [
     44,
     16,
-    1494,
-    720
+    1496,
+    717
    ],
    "lieux": [
     [
