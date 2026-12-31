@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T15:03:01.927Z",
+ "genere": "2026-12-31T15:15:47.245Z",
  "calcule": "2026-12-31",
  "pays": {
   "BF": [
@@ -1037,8 +1037,8 @@
    "terroristesConfirmes": 0
   },
   "GM": {
-   "score": 0.3,
-   "evenements": 2,
+   "score": 0.2,
+   "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1164,7 +1164,7 @@
   },
   "NG": {
    "score": 52.3,
-   "evenements": 182,
+   "evenements": 183,
    "confirmes": 60,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -3248,7 +3248,7 @@
     98,
     13,
     1083,
-    122
+    123
    ],
    "lieux": [
     [
@@ -6656,9 +6656,9 @@
   "GM": {
    "stats": {
     "Attaques et combats": [
+     2,
      3,
-     3,
-     0
+     1
     ],
     "Autres violences": [
      1,
@@ -6704,10 +6704,10 @@
     }
    ],
    "tendance": [
-    4,
-    0,
-    79,
-    16
+    3,
+    1,
+    78,
+    17
    ],
    "lieux": [
     [
@@ -8727,8 +8727,8 @@
    "tendance": [
     13,
     1,
-    379,
-    47
+    378,
+    48
    ],
    "lieux": [
     [
@@ -10744,7 +10744,7 @@
    "tendance": [
     15,
     4,
-    372,
+    373,
     64
    ],
    "lieux": [
@@ -11885,7 +11885,7 @@
    "tendance": [
     12,
     7,
-    231,
+    232,
     154
    ],
    "lieux": [
@@ -12178,8 +12178,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     50,
-     54,
+     51,
+     55,
      4
     ],
     "Criminalité violente": [
@@ -12500,9 +12500,9 @@
     }
    ],
    "tendance": [
-    276,
+    277,
     33,
-    2737,
+    2740,
     289
    ],
    "lieux": [
@@ -13928,6 +13928,17 @@
     },
     {
      "date": "31/12/2026",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "2026: L'armée enregistre des succès majeurs contre le banditisme, sauve 1 016 otages dans le Nord-Ouest",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/2026-army-records-major-successes-against-banditry-rescues-1016-hostages-in-north-west/"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "L’espace civique nigérian est attaqué, déclare Rafsanjani, président d’Amnesty International",
@@ -13991,17 +14002,6 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Deux collecteurs d'impôts terroristes présumés arrêtés à Yobe",
-     "extrait": "",
-     "lieu": "Yobe",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/31/two-suspected-terrorist-tax-collectors-arrested-in-yobe/"
     }
    ]
   },
@@ -14226,7 +14226,7 @@
    "tendance": [
     40,
     4,
-    269,
+    270,
     33
    ],
    "lieux": [
@@ -14480,23 +14480,23 @@
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
-     "titre": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
-     "extrait": "L'armée soudanaise a révélé de nouveaux faits au sujet de l'attaque des Forces de soutien rapide dans l'État de Qadarif, survenue le vendredi 25 décembre dernier.",
-     "lieu": "",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261231-soudan-des-images-satellites-t%C3%A9moignent-de-l-ampleur-de-l-attaque-des-fsr-%C3%A0-qadarif"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
      "titre": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
      "extrait": "Un hôtel de Gedaref, dans l'est du Soudan près de la frontière éthiopienne, a été touché par des frappes de drones, jeudi.",
      "lieu": "Gedaref",
      "recoupe": true,
      "src": "France 24",
      "url": "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
+     "extrait": "L'armée soudanaise a révélé de nouveaux faits au sujet de l'attaque des Forces de soutien rapide dans l'État de Qadarif, survenue le vendredi 25 décembre dernier.",
+     "lieu": "",
+     "recoupe": true,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261231-soudan-des-images-satellites-t%C3%A9moignent-de-l-ampleur-de-l-attaque-des-fsr-%C3%A0-qadarif"
     },
     {
      "date": "30/12/2026",
@@ -15115,8 +15115,8 @@
    "tendance": [
     44,
     16,
-    1483,
-    714
+    1481,
+    715
    ],
    "lieux": [
     [
@@ -17055,9 +17055,9 @@
      1
     ],
     "Attaques et combats": [
+     1,
      2,
-     2,
-     0
+     1
     ],
     "Manifestations et émeutes": [
      1,
@@ -17225,10 +17225,10 @@
     }
    ],
    "tendance": [
-    3,
     2,
-    207,
-    182
+    3,
+    206,
+    183
    ],
    "lieux": [
     [
@@ -18355,8 +18355,8 @@
      0
     ],
     "Manifestations et émeutes": [
-     2,
-     2,
+     3,
+     3,
      0
     ]
    },
@@ -18538,9 +18538,9 @@
     }
    ],
    "tendance": [
-    33,
+    34,
     1,
-    366,
+    368,
     22
    ],
    "lieux": [
@@ -18659,6 +18659,19 @@
      ]
     ],
     [
+     "Durban",
+     1,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Les habitants de Durban arrêtent la circulation pour protester contre l'aggravation de la crise de l'eau",
+       "IOL",
+       "https://iol.co.za/sunday-tribune/news/2026-12-31-durban-residents-bring-traffic-to-standstill-in-protest-over-worsening-water-crisis/"
+      ]
+     ]
+    ],
+    [
      "Kwazulu-Natal",
      1,
      0,
@@ -18686,6 +18699,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "31/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Les habitants de Durban arrêtent la circulation pour protester contre l'aggravation de la crise de l'eau",
+     "extrait": "",
+     "lieu": "Durban",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/sunday-tribune/news/2026-12-31-durban-residents-bring-traffic-to-standstill-in-protest-over-worsening-water-crisis/"
+    },
     {
      "date": "31/12/2026",
      "type": "Enlèvements",
@@ -18784,17 +18808,6 @@
      "recoupe": false,
      "src": "News24",
      "url": "https://www.news24.com/southafrica/crime-and-courts/missing-2-month-old-mpumalanga-girl-found-19-year-old-woman-arrested-for-kidnapping-20261228/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "mod",
-     "titre": "L'Afrique du Sud exprime sa solidarité avec Cuba après les frappes aériennes américaines à La Havane",
-     "extrait": "",
-     "lieu": "Pretoria",
-     "recoupe": false,
-     "src": "Africanews",
-     "url": "http://www.africanews.com/2026/12/28/south-africa-expresses-solidarity-with-cuba-after-us-airstrikes-on-havana/"
     }
    ]
   },
