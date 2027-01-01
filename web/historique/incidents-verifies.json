@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T08:47:10.956Z",
+ "genere": "2027-01-01T08:58:48.184Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -943,7 +943,7 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.2,
+   "score": 3.1,
    "evenements": 7,
    "confirmes": 1,
    "terroristes": 0,
@@ -964,7 +964,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.4,
+   "score": 24.6,
    "evenements": 78,
    "confirmes": 23,
    "terroristes": 2,
@@ -1027,8 +1027,8 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 3,
-   "evenements": 8,
+   "score": 3.3,
+   "evenements": 9,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1174,7 +1174,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.2,
+   "score": 50.4,
    "evenements": 187,
    "confirmes": 58,
    "terroristes": 11,
@@ -1223,8 +1223,8 @@
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 17.1,
-   "evenements": 32,
+   "score": 17.6,
+   "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -3264,7 +3264,7 @@
    "tendance": [
     97,
     14,
-    1084,
+    1085,
     141
    ],
    "lieux": [
@@ -4871,8 +4871,8 @@
    "tendance": [
     15,
     2,
-    264,
-    46
+    263,
+    47
    ],
    "lieux": [
     [
@@ -5776,8 +5776,8 @@
      0
     ],
     "Attaques et combats": [
-     5,
-     5,
+     6,
+     6,
      0
     ],
     "Autres violences": [
@@ -5790,9 +5790,9 @@
    "zonesAccidents": [],
    "derniersAccidents": [],
    "tendance": [
-    8,
+    9,
     0,
-    133,
+    134,
     10
    ],
    "lieux": [
@@ -5830,6 +5830,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "01/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "La diplomatie britannique s'inquiète des attaques des FSR contre Al-Gedarif depuis le territoire éthiopien",
+     "extrait": "[SNA] Le ministre britannique des Affaires étrangères, Ed Miliband, a exprimé mercredi sa vive préoccupation face à la poursuite des opérations hostiles menées par les Forces de soutien rapide (FSR)…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (ET)",
+     "url": "https://fr.allafrica.com/stories/202701010028.html"
+    },
     {
      "date": "31/12/2026",
      "type": "Autres violences",
@@ -7909,7 +7920,7 @@
    "tendance": [
     27,
     3,
-    204,
+    205,
     28
    ],
    "lieux": [
@@ -8220,8 +8231,8 @@
    "tendance": [
     4,
     3,
-    57,
-    37
+    56,
+    38
    ],
    "lieux": [
     [
@@ -10482,8 +10493,8 @@
    "tendance": [
     6,
     3,
-    127,
-    28
+    125,
+    30
    ],
    "lieux": [
     [
@@ -11847,9 +11858,9 @@
      1
     ],
     "Manifestations et émeutes": [
-     1,
+     0,
      2,
-     1
+     2
     ],
     "Enlèvements": [
      1,
@@ -11947,9 +11958,9 @@
     }
    ],
    "tendance": [
-    10,
     9,
-    231,
+    10,
+    230,
     160
    ],
    "lieux": [
@@ -12602,8 +12613,8 @@
    "tendance": [
     281,
     38,
-    2779,
-    331
+    2782,
+    332
    ],
    "lieux": [
     [
@@ -12649,7 +12660,7 @@
      5,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12686,7 +12697,7 @@
      7,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12723,7 +12734,7 @@
      1,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12760,7 +12771,7 @@
      3,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12797,7 +12808,7 @@
      1,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12834,7 +12845,7 @@
      2,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12871,7 +12882,7 @@
      1,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -12946,15 +12957,15 @@
      [
       [
        "01/01/2027",
-       "Violents affrontements: le Niger établira des implantations peules dans 25 LGA",
-       "Leadership",
-       "https://leadership.ng/niger-to-establish-fulani-settlements-in-25-lgas/"
-      ],
-      [
-       "31/12/2026",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "01/01/2027",
+       "Violents affrontements: le Niger établira des implantations peules dans 25 LGA",
+       "Leadership",
+       "https://leadership.ng/niger-to-establish-fulani-settlements-in-25-lgas/"
       ],
       [
        "31/12/2026",
@@ -13056,7 +13067,7 @@
      2,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13278,7 +13289,7 @@
      2,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13352,7 +13363,7 @@
      1,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13463,7 +13474,7 @@
      1,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13663,6 +13674,31 @@
      ]
     ],
     [
+     "Taraba",
+     3,
+     1,
+     [
+      [
+       "01/01/2027",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "31/12/2026",
+       "Des chasseurs et des jeunes sauvent des résidents enlevés après une bataille d'armes à feu à Taraba",
+       "Leadership",
+       "https://leadership.ng/hunters-youths-rescue-abducted-residents-after-gun-battle-in-taraba/"
+      ],
+      [
+       "31/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ]
+     ]
+    ],
+    [
      "Anambra",
      2,
      0,
@@ -13706,7 +13742,7 @@
      1,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13792,25 +13828,6 @@
        "2027 : L'APC demande des mesures pour une attaque présumée contre Atiku",
        "The Sun Nigeria",
        "https://thesun.ng/2027-apc-demands-action-over-alleged-attack-on-atiku/"
-      ]
-     ]
-    ],
-    [
-     "Taraba",
-     2,
-     0,
-     [
-      [
-       "31/12/2026",
-       "Des chasseurs et des jeunes sauvent des résidents enlevés après une bataille d'armes à feu à Taraba",
-       "Leadership",
-       "https://leadership.ng/hunters-youths-rescue-abducted-residents-after-gun-battle-in-taraba/"
-      ],
-      [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ]
      ]
     ],
@@ -14013,6 +14030,17 @@
    "derniers": [
     {
      "date": "01/01/2027",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+     "extrait": "",
+     "lieu": "Katsina, Borno",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Le Nigeria a enregistré 1 703 attaques en 2026",
@@ -14098,17 +14126,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/31/inflltration-defied-my-order-imposed-siit-at-home-after-my-abduction-nnamdi-kanu/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-     "extrait": "",
-     "lieu": "Katsina, Borno",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
     },
     {
      "date": "31/12/2026",
@@ -14345,7 +14362,7 @@
     40,
     4,
     277,
-    33
+    34
    ],
    "lieux": [
     [
@@ -15234,7 +15251,7 @@
     44,
     16,
     1494,
-    722
+    723
    ],
    "lieux": [
     [
@@ -15636,8 +15653,8 @@
    "tendance": [
     41,
     6,
-    284,
-    26
+    283,
+    27
    ],
    "lieux": [
     [
@@ -16077,8 +16094,8 @@
      2
     ],
     "Enlèvements": [
-     6,
      7,
+     8,
      1
     ],
     "Attaques et combats": [
@@ -16221,9 +16238,9 @@
     }
    ],
    "tendance": [
-    39,
+    40,
     8,
-    283,
+    284,
     36
    ],
    "lieux": [
@@ -16522,6 +16539,17 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Enlèvements",
+     "niveau": "high",
+     "titre": "Six morts et neuf enfants enlevés dans le comté de Duk",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Eye Radio",
+     "url": "https://eyeradio.org/six-killed-nine-children-abducted-in-attack-in-duk-county/?utm_source=rss&utm_medium=rss&utm_campaign=six-killed-nine-children-abducted-in-attack-in-duk-county"
+    },
+    {
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -16619,17 +16647,6 @@
      "recoupe": true,
      "src": "Eye Radio",
      "url": "https://eyeradio.org/police-officer-shot-dead-by-colleague-in-malakal-suspect-arrested/?utm_source=rss&utm_medium=rss&utm_campaign=police-officer-shot-dead-by-colleague-in-malakal-suspect-arrested"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Un serveur de bar tué par une balle perdue dans le conflit entre le renseignement militaire et Aweil East",
-     "extrait": "",
-     "lieu": "Aweil",
-     "recoupe": false,
-     "src": "Sudans Post",
-     "url": "https://www.sudanspost.com/bar-waiter-killed-by-stray-bullet-in-aweil-east-military-intelligence-dispute/?utm_source=rss&utm_medium=rss&utm_campaign=bar-waiter-killed-by-stray-bullet-in-aweil-east-military-intelligence-dispute"
     }
    ]
   },
@@ -17694,7 +17711,7 @@
    "tendance": [
     11,
     1,
-    474,
+    475,
     14
    ],
    "lieux": [
@@ -19399,7 +19416,7 @@
    "tendance": [
     8,
     1,
-    100,
+    101,
     14
    ],
    "lieux": [
