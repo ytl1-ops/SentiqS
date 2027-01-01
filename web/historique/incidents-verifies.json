@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T19:06:35.564Z",
+ "genere": "2027-01-01T19:16:42.966Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -947,8 +947,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 23.9,
-   "evenements": 77,
+   "score": 23.8,
+   "evenements": 76,
    "confirmes": 22,
    "terroristes": 1,
    "terroristesConfirmes": 1
@@ -1108,8 +1108,8 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.6,
-   "evenements": 19,
+   "score": 9.5,
+   "evenements": 20,
    "confirmes": 9,
    "terroristes": 3,
    "terroristesConfirmes": 1
@@ -1157,7 +1157,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.9,
+   "score": 52.6,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -1227,7 +1227,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.9,
+   "score": 8.8,
    "evenements": 12,
    "confirmes": 4,
    "terroristes": 3,
@@ -2950,9 +2950,9 @@
      1
     ],
     "Terrorisme": [
+     11,
      12,
-     12,
-     0
+     1
     ],
     "Manifestations et émeutes": [
      6,
@@ -3257,10 +3257,10 @@
     }
    ],
    "tendance": [
-    96,
-    16,
-    1084,
-    169
+    95,
+    17,
+    1083,
+    170
    ],
    "lieux": [
     [
@@ -8520,7 +8520,7 @@
    "tendance": [
     3,
     5,
-    115,
+    116,
     17
    ],
    "lieux": [
@@ -8715,8 +8715,8 @@
      0
     ],
     "Épidémies": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Inondations et intempéries": [
@@ -8757,6 +8757,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "01/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Le Maroc déploie une équipe médicale militaire, plus de 10 tonnes d’aide pour lutter contre Ebola en RD Congo",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Morocco World News",
+     "url": "https://www.moroccoworldnews.com/2027/01/353819/morocco-deploys-military-medical-team-over-10-tons-of-aid-to-fight-ebola-in-dr-congo/"
+    },
     {
      "date": "29/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -8838,7 +8849,7 @@
    "tendance": [
     13,
     1,
-    381,
+    382,
     65
    ],
    "lieux": [
@@ -9352,8 +9363,8 @@
      30
     ],
     "Attaques et combats": [
-     10,
-     18,
+     11,
+     19,
      4
     ],
     "Autres violences": [
@@ -9635,9 +9646,9 @@
     }
    ],
    "tendance": [
-    44,
     45,
-    450,
+    45,
+    452,
     322
    ],
    "lieux": [
@@ -9827,6 +9838,43 @@
      ]
     ],
     [
+     "Ménaka",
+     5,
+     3,
+     [
+      [
+       "01/01/2027",
+       "Mali: une frappe de drone de l'armée tue 15 civils dans la région de Ménaka",
+       "RFI Afrique",
+       "https://www.rfi.fr/fr/afrique/20270101-mali-une-frappe-de-drone-de-l-arm%C3%A9e-tue-15-civils-dans-la-r%C3%A9gion-de-m%C3%A9naka"
+      ],
+      [
+       "16/12/2026",
+       "Mali: plusieurs civils tués à Ménaka, le groupe État islamique au Sahel est «de plus en plus fort»",
+       "RFI Afrique",
+       "https://www.rfi.fr/fr/afrique/20261215-mali-plusieurs-civils-tu%C3%A9s-%C3%A0-m%C3%A9naka-le-groupe-%C3%A9tat-islamique-au-sahel-est-de-plus-en-plus-fort"
+      ],
+      [
+       "15/12/2026",
+       "Mali : des commerçants attaqués sur l'axe Taguirette-Ménaka",
+       "Malijet",
+       "https://malijet.com/les_faits_divers_au_mali/313272-mali-des-commercants-attaques-sur-laxe-taguirette-menaka.html"
+      ],
+      [
+       "12/11/2026",
+       "Opération Dougoukoloko : les FAMa frappent des positions terroristes à Niono, Tessalit et Gourma-Rharous",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/312657-operation-dougoukoloko-les-fama-frappent-des-positions-ter-3.html"
+      ],
+      [
+       "25/10/2026",
+       "Ménaka : 54 corps retrouvés après des attaques terroristes à Tagayat",
+       "AMAP — Agence Malienne Presse",
+       "https://amap.ml/2026/10/25/menaka-54-morts-corps-retrouves-apres-des-attaques-terroristes-a-tagayat/"
+      ]
+     ]
+    ],
+    [
      "Gao",
      4,
      3,
@@ -9854,37 +9902,6 @@
        "Gounzoureye : un responsable communautaire enlevé par des terroristes liés à Al-Qaïda, son fils aurait été tué",
        "AMAP — Agence Malienne Presse",
        "https://amap.ml/2026/11/08/gounzoureye-un-responsable-communautaire-enleve-par-des-terroristes-lies-a-al-qaida-son-fils-aurait-ete-tue/"
-      ]
-     ]
-    ],
-    [
-     "Ménaka",
-     4,
-     3,
-     [
-      [
-       "16/12/2026",
-       "Mali: plusieurs civils tués à Ménaka, le groupe État islamique au Sahel est «de plus en plus fort»",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261215-mali-plusieurs-civils-tu%C3%A9s-%C3%A0-m%C3%A9naka-le-groupe-%C3%A9tat-islamique-au-sahel-est-de-plus-en-plus-fort"
-      ],
-      [
-       "15/12/2026",
-       "Mali : des commerçants attaqués sur l'axe Taguirette-Ménaka",
-       "Malijet",
-       "https://malijet.com/les_faits_divers_au_mali/313272-mali-des-commercants-attaques-sur-laxe-taguirette-menaka.html"
-      ],
-      [
-       "12/11/2026",
-       "Opération Dougoukoloko : les FAMa frappent des positions terroristes à Niono, Tessalit et Gourma-Rharous",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/312657-operation-dougoukoloko-les-fama-frappent-des-positions-ter-3.html"
-      ],
-      [
-       "25/10/2026",
-       "Ménaka : 54 corps retrouvés après des attaques terroristes à Tagayat",
-       "AMAP — Agence Malienne Presse",
-       "https://amap.ml/2026/10/25/menaka-54-morts-corps-retrouves-apres-des-attaques-terroristes-a-tagayat/"
       ]
      ]
     ],
@@ -10266,6 +10283,17 @@
    "derniers": [
     {
      "date": "01/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Mali: une frappe de drone de l'armée tue 15 civils dans la région de Ménaka",
+     "extrait": "Au Mali, 15 civils ont été tués, mardi 29 décembre, par une frappe de drone de l'armée dans la région de Ménaka.",
+     "lieu": "Ménaka",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20270101-mali-une-frappe-de-drone-de-l-arm%C3%A9e-tue-15-civils-dans-la-r%C3%A9gion-de-m%C3%A9naka"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Criminalité violente",
      "niveau": "high",
      "titre": "Sébénikoro : la police met la main sur deux présumés braqueurs avec une arme artisanale",
@@ -10362,17 +10390,6 @@
      "recoupe": true,
      "src": "Malijet",
      "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313482-mali-larmee-annonce-des-frappes-pres-de-boulkessi-de-kay.html"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "high",
-     "titre": "Insécurité à Sikasso : le 2e arrondissement met la main sur un membre présumé d’un réseau de braqueurs",
-     "extrait": "Dans le cadre du renforcement des actions de lutte contre la criminalité et la délinquance, engagées par le Directeur Régional de la Police Nationale de Sikasso, le Contrôleur Principal de Police…",
-     "lieu": "Sikasso",
-     "recoupe": false,
-     "src": "Bamada",
-     "url": "https://bamada.net/insecurite-a-sikasso-le-2e-arrondissement-met-la-main-sur-un-membre-presume-dun-reseau-de-braqueurs"
     }
    ]
   },
@@ -11399,7 +11416,7 @@
    "tendance": [
     37,
     4,
-    255,
+    256,
     30
    ],
    "lieux": [
@@ -15730,7 +15747,7 @@
    "tendance": [
     40,
     7,
-    288,
+    289,
     29
    ],
    "lieux": [
@@ -17800,7 +17817,7 @@
    "tendance": [
     11,
     1,
-    482,
+    483,
     16
    ],
    "lieux": [
