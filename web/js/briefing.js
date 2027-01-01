@@ -353,9 +353,10 @@
       const fiches = pays.filter((p) => ['rouge', 'marron'].indexOf(p.niveau) >= 0);
       if (fiches.length) blocs.push({ t: 'titre', texte: M.fiches, saut: true });
       fiches.forEach((p) => {
-        const pourquoi = (p.facteurs || []).slice(0, 3).map((x) => ({ t: x }));
-        pourquoi.push({ t: p.nbVerifies ? M.verifies(p.nbVerifies) + (lang === 'en' ? ', latest:' : ', dont :') : M.aucunVerif });
-        (p.exemples || []).slice(0, 2).forEach((x) => pourquoi.push({ t: x.titre, meta: x.date }));
+        const pourquoi = (p.facteurs || []).filter((x) => !/not translated|non traduit/i.test(x)).slice(0, 3).map((x) => ({ t: x }));
+        const dits = (p.exemples || []).some((x) => !/not translated|non traduit/i.test(x.titre || ''));
+        pourquoi.push({ t: p.nbVerifies ? M.verifies(p.nbVerifies) + (dits ? (lang === 'en' ? ', latest:' : ', dont :') : '.') : M.aucunVerif });
+        (p.exemples || []).filter((x) => !/not translated|non traduit/i.test(x.titre || '')).slice(0, 2).forEach((x) => pourquoi.push({ t: x.titre, meta: x.date }));
         const ici = parCy[p.cy] || [];
         if (C && ici.length) {
           const x = C.analyser(ici, { lang, perimetre: 'pays' });
