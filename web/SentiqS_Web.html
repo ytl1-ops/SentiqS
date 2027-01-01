@@ -16233,9 +16233,11 @@ function construireMailtoSecurise(destinataires, sujet, corps) {
   const dest = destinataires ? encodeURIComponent(destinataires).replace(/%2C/g, ',') : '';
   const base = 'mailto:' + dest + '?subject=' + encodeURIComponent(sujet) + '&body=';
   if ((base + encodeURIComponent(corps)).length <= MAILTO_MAX_URL) return base + encodeURIComponent(corps);
+  // Sans lien dans le texte (rapports), « voir le lien ci-dessus » mentait (01/01/2027).
+  const lien = /https?:\/\//.test(corps);
   const suffixe = LANG === 'en'
-    ? '\n\n[Message truncated — see link above for the full text]'
-    : '\n\n[Message tronqué — voir le lien ci-dessus pour le texte complet]';
+    ? (lien ? '\n\n[Message truncated — see link above for the full text]' : '\n\n[Message shortened by e-mail: use “Copy” in SentiqS for the full text, or attach the PDF]')
+    : (lien ? '\n\n[Message tronqué — voir le lien ci-dessus pour le texte complet]' : '\n\n[Message raccourci par l\'e-mail : « Copier » dans SentiqS pour le texte entier, ou joignez le PDF]');
   let corpsFinal = corps;
   while (corpsFinal.length > 0 && (base + encodeURIComponent(corpsFinal + suffixe)).length > MAILTO_MAX_URL) {
     corpsFinal = corpsFinal.slice(0, Math.max(0, corpsFinal.length - 200));
