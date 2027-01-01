@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T18:03:02.079Z",
+ "genere": "2027-01-01T19:06:35.564Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -919,7 +919,7 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 3,
+   "score": 2.9,
    "evenements": 5,
    "confirmes": 1,
    "terroristes": 1,
@@ -968,7 +968,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 5.6,
+   "score": 6,
    "evenements": 10,
    "confirmes": 3,
    "terroristes": 2,
@@ -1129,8 +1129,8 @@
    "terroristesConfirmes": 0
   },
   "MW": {
-   "score": 0.5,
-   "evenements": 3,
+   "score": 1.4,
+   "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1157,7 +1157,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.3,
+   "score": 52.9,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -1556,8 +1556,8 @@
    "tendance": [
     3,
     1,
-    217,
-    115
+    216,
+    116
    ],
    "lieux": [
     [
@@ -2054,7 +2054,7 @@
     11,
     7,
     341,
-    198
+    197
    ],
    "lieux": [
     [
@@ -2706,7 +2706,7 @@
     15,
     2,
     163,
-    48
+    49
    ],
    "lieux": [
     [
@@ -3259,7 +3259,7 @@
    "tendance": [
     96,
     16,
-    1080,
+    1084,
     169
    ],
    "lieux": [
@@ -5264,9 +5264,9 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     4,
+     3,
      6,
-     2
+     3
     ],
     "Accidents de la route": [
      6,
@@ -5493,8 +5493,8 @@
    "tendance": [
     14,
     2,
-    312,
-    80
+    311,
+    81
    ],
    "lieux": [
     [
@@ -6183,8 +6183,8 @@
    "tendance": [
     3,
     0,
-    294,
-    33
+    293,
+    34
    ],
    "lieux": [
     [
@@ -6427,7 +6427,7 @@
     30,
     13,
     414,
-    217
+    218
    ],
    "lieux": [
     [
@@ -6776,7 +6776,7 @@
    "tendance": [
     3,
     1,
-    73,
+    74,
     25
    ],
    "lieux": [
@@ -6859,9 +6859,9 @@
      2
     ],
     "Manifestations et émeutes": [
-     4,
+     3,
      5,
-     1
+     2
     ],
     "Terrorisme": [
      0,
@@ -7306,10 +7306,10 @@
     }
    ],
    "tendance": [
-    12,
-    7,
+    11,
+    8,
     348,
-    174
+    175
    ],
    "lieux": [
     [
@@ -8465,8 +8465,8 @@
    "tendance": [
     1,
     0,
-    15,
-    5
+    14,
+    6
    ],
    "lieux": [],
    "derniers": [
@@ -11047,6 +11047,11 @@
      1,
      1,
      0
+    ],
+    "Criminalité violente": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -11127,9 +11132,9 @@
     }
    ],
    "tendance": [
-    5,
+    6,
     2,
-    95,
+    96,
     17
    ],
    "lieux": [
@@ -11174,6 +11179,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "01/01/2027",
+     "type": "Criminalité violente",
+     "niveau": "high",
+     "titre": "Un homme de 91 ans tué dans un cambriolage et un suspect arrêté",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Malawi24",
+     "url": "https://malawi24.com/2027/01/01/91-year-old-killed-in-home-robbery-suspect-arrested/"
+    },
     {
      "date": "22/12/2026",
      "type": "Autres violences",
@@ -11383,8 +11399,8 @@
    "tendance": [
     37,
     4,
-    256,
-    29
+    255,
+    30
    ],
    "lieux": [
     [
@@ -11795,7 +11811,7 @@
    "tendance": [
     5,
     0,
-    105,
+    106,
     15
    ],
    "lieux": [
@@ -12009,8 +12025,8 @@
    "tendance": [
     9,
     10,
-    225,
-    164
+    226,
+    163
    ],
    "lieux": [
     [
@@ -12302,13 +12318,13 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     56,
-     61,
+     57,
+     62,
      5
     ],
     "Criminalité violente": [
-     17,
-     20,
+     18,
+     21,
      3
     ],
     "Attaques et combats": [
@@ -12327,9 +12343,9 @@
      4
     ],
     "Autres violences": [
-     40,
+     39,
      46,
-     6
+     7
     ]
    },
    "accidents": {
@@ -12666,10 +12682,10 @@
     }
    ],
    "tendance": [
-    280,
-    42,
-    2770,
-    378
+    281,
+    43,
+    2771,
+    382
    ],
    "lieux": [
     [
@@ -12711,9 +12727,15 @@
     ],
     [
      "Zamfara",
-     21,
+     22,
      5,
      [
+      [
+       "01/01/2027",
+       "Des bandits attaquent un site minier aurifère et brûlent des équipements à Zamfara [VIDÉO]",
+       "Daily Post",
+       "https://dailypost.ng/2027/01/01/video/"
+      ],
       [
        "01/01/2027",
        "Les bandits enlèvent le conseiller de LG à Zamfara",
@@ -12737,12 +12759,6 @@
        "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
        "Leadership",
        "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
-      ],
-      [
-       "30/12/2026",
-       "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
-       "Premium Times",
-       "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
       ]
      ]
     ],
@@ -13118,9 +13134,15 @@
     ],
     [
      "Adamawa",
-     7,
+     8,
      2,
      [
+      [
+       "01/01/2027",
+       "Le NSCDC arrête 16 personnes à Adamawa pour enlèvement présumé de téléphone le jour de l'An",
+       "Daily Post",
+       "https://dailypost.ng/2027/01/01/nscdc-arrests-16-in-adamawa-over-alleged-new-year-day-phone-snatching/"
+      ],
       [
        "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -13144,12 +13166,6 @@
        "Des insurgés présumés attaquent Dzurok, Adamawa; tuent 2, brûlent l'église, maisons",
        "Daily Post",
        "https://dailypost.ng/2026/12/21/suspected-insurgents-attack-dzurok-adamawa-kill-2-burn-church-houses/"
-      ],
-      [
-       "17/12/2026",
-       "Des frappes aériennes militaires neutralisent des terroristes et détruisent des moyens logistiques dans les États de Borno et d'Adamawa",
-       "Channels TV",
-       "https://www.channelstv.com/2026/12/16/military-airstrikes-neutralise-terrorists-destroy-logistics-assets-in-borno-adamawa/"
       ]
      ]
     ],
@@ -14086,6 +14102,28 @@
     {
      "date": "01/01/2027",
      "type": "Enlèvements",
+     "niveau": "mod",
+     "titre": "Le NSCDC arrête 16 personnes à Adamawa pour enlèvement présumé de téléphone le jour de l'An",
+     "extrait": "",
+     "lieu": "Adamawa",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2027/01/01/nscdc-arrests-16-in-adamawa-over-alleged-new-year-day-phone-snatching/"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Criminalité violente",
+     "niveau": "crit",
+     "titre": "Des bandits attaquent un site minier aurifère et brûlent des équipements à Zamfara [VIDÉO]",
+     "extrait": "",
+     "lieu": "Zamfara",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2027/01/01/video/"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Enlèvements",
      "niveau": "crit",
      "titre": "Imam, chef du village enlevé lors de la cérémonie de mariage à Sokoto",
      "extrait": "",
@@ -14170,28 +14208,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/military-retirees-threaten-protest-over-unpaid-n35000-palliative/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "mod",
-     "titre": "Des soldats attaquent le camp de bandits de Benue et saisissent neuf fusils",
-     "extrait": "",
-     "lieu": "Benue",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/soldiers-raid-benue-bandits-camp-seize-nine-rifles/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Des chasseurs et des jeunes sauvent des résidents enlevés après une bataille d'armes à feu à Taraba",
-     "extrait": "",
-     "lieu": "Taraba",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/hunters-youths-rescue-abducted-residents-after-gun-battle-in-taraba/"
     }
    ]
   },
@@ -14416,7 +14432,7 @@
    "tendance": [
     41,
     4,
-    285,
+    286,
     36
    ],
    "lieux": [
@@ -14469,7 +14485,7 @@
        "http://fr.africanews.com/2027/01/01/soudan-lextension-des-combats-a-gedaref-provoque-un-nouvel-exode/"
       ],
       [
-       "31/12/2026",
+       "01/01/2027",
        "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
        "France 24",
        "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
@@ -14678,7 +14694,7 @@
      "url": "http://fr.africanews.com/2027/01/01/soudan-lextension-des-combats-a-gedaref-provoque-un-nouvel-exode/"
     },
     {
-     "date": "31/12/2026",
+     "date": "01/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
@@ -15305,8 +15321,8 @@
    "tendance": [
     45,
     16,
-    1485,
-    743
+    1482,
+    749
    ],
    "lieux": [
     [
@@ -17017,7 +17033,7 @@
    "tendance": [
     19,
     3,
-    281,
+    282,
     21
    ],
    "lieux": [
@@ -18158,9 +18174,9 @@
    },
    "accidents": {
     "Épidémies": [
+     7,
      8,
-     8,
-     0
+     1
     ],
     "Accidents de la route": [
      6,
@@ -18367,8 +18383,8 @@
    "tendance": [
     7,
     4,
-    182,
-    63
+    180,
+    65
    ],
    "lieux": [
     [
