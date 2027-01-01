@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-31T21:52:13.367Z",
+ "genere": "2027-01-01T00:06:23.239Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,21 +61,10 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 206
+   "evenements": 205
   }
  },
  "evenements": [
-  {
-   "id": "ferie-GW-2026-12-31",
-   "date": "2026-12-31",
-   "cy": "GW",
-   "titre": "New Year's Eve (New Year's Evey)",
-   "titreEn": "New Year's Evey",
-   "type": "ceremonie",
-   "nature": "ferie",
-   "src": "Nager.Date — jours fériés officiels",
-   "surl": "https://date.nager.at/PublicHoliday/GW/2026"
-  },
   {
    "id": "ferie-AO-2027-01-01",
    "date": "2027-01-01",
