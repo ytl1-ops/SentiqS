@@ -325,5 +325,38 @@ const SURVEILLER_EN = {
   operation: 'toll announced by the authorities, reprisals by the targeted groups, traffic restrictions or curfew.',
   violence_politique: 'new violence between camps, response by law enforcement, calendar of rallies and gatherings.',
 };
-  return { TEXTES_EXTRA, compteDansNiveau, FAMILLES_NIVEAU, SOCIETE, DEMENTI_RE, sansAttaqueFiguree, IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
+  // À FAIRE (01/01/2027, méthode OODA) : une action courte par famille, pour
+  // le message partagé et le Bulletin. Repère automatique, à adapter au site.
+  const ACTIONS = {
+    attaque: 'Suspendre les trajets non essentiels dans la zone et vérifier la position des personnels.',
+    enlevement: 'Tracer les déplacements, varier horaires et itinéraires, relire la procédure de crise.',
+    liberation: 'Maintenir les restrictions de déplacement tant que le groupe auteur reste actif.',
+    operation: 'Éviter la zone des opérations et prévoir des contrôles ou un couvre-feu.',
+    coup: 'Garder les personnels à l\'abri, tester les communications de secours, préparer l\'évacuation.',
+    manifestation: 'Éviter les lieux de rassemblement, décaler les horaires ou passer au télétravail.',
+    violence_politique: 'Éviter meetings et sièges de partis, informer les personnels avant les échéances.',
+    criminalite: 'Renforcer la surveillance des sites et des transferts, limiter les trajets de nuit.',
+    homicide: 'Rappeler la vigilance et éviter les déplacements isolés dans la localité.',
+    trafic: 'Vérifier les prestataires et les approvisionnements sensibles.',
+    accident: 'Vérifier les itinéraires touchés et rappeler les consignes routières et incendie.',
+    naturel: 'Vérifier l\'accès aux sites, les stocks et les consignes sanitaires.',
+    frontiere: 'Vérifier l\'ouverture des points de passage avant tout déplacement.',
+  };
+  const ACTIONS_EN = {
+    attaque: 'Suspend non-essential travel in the area and check where staff are.',
+    enlevement: 'Track movements, vary times and routes, review the crisis procedure.',
+    liberation: 'Keep travel restrictions while the group behind it remains active.',
+    operation: 'Avoid the operation area and expect checkpoints or a curfew.',
+    coup: 'Keep staff sheltered, test backup communications, prepare evacuation.',
+    manifestation: 'Avoid gathering points, shift working hours or work remotely.',
+    violence_politique: 'Avoid rallies and party offices, brief staff before key dates.',
+    criminalite: 'Tighten site and cash-transfer security, limit night travel.',
+    homicide: 'Remind staff to stay alert and avoid moving alone in the locality.',
+    trafic: 'Check sensitive suppliers and service providers.',
+    accident: 'Check affected routes and restate road and fire safety rules.',
+    naturel: 'Check site access, stocks and health instructions.',
+    frontiere: 'Check that crossing points are open before any travel.',
+  };
+
+  return { ACTIONS, ACTIONS_EN, TEXTES_EXTRA, compteDansNiveau, FAMILLES_NIVEAU, SOCIETE, DEMENTI_RE, sansAttaqueFiguree, IMPLICATIONS_EN, IMPLICATIONS_CATEGORIE_EN, SURVEILLER_EN, sansAccents, ENJEUX, ENJEU_PAR_CATEGORIE, sansFigure, EVENEMENT_RE, CONTEXTE_RE, CONTEXTE, enjeuxSurete, SURVEILLER };
 });

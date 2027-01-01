@@ -13550,6 +13550,9 @@ function analyseSureteActu(a) {
   // pages. Elle reste à l'écran et dans les messages partagés.
   const enDoc = typeof _docEnCours !== 'undefined' && _docEnCours > 0;
   if (!enDoc) lignes.push([en ? 'Risk level' : 'Niveau de risque', risque]);
+  // Décider (01/01/2027, boucle OODA) : à l'écran et dans les messages.
+  const faire = R && R.ACTIONS ? (en ? R.ACTIONS_EN : R.ACTIONS)[cle] : '';
+  if (!enDoc && faire) lignes.push([en ? 'What to do' : 'À faire', faire]);
   if (surveiller) lignes.push([en ? 'To watch' : 'À surveiller', surveiller]);
   const titre = en ? 'Security analysis' : 'Analyse sûreté';
   const note = en
@@ -16772,19 +16775,23 @@ async function construireContenuPartageAlerte(cy) {
   const score = calcAlertScore(cy);
   const n = score.niv;
   const entete = nomMarqueActuelle() + ' — ' + (LANG === 'en' ? 'COUNTRY ALERT' : 'ALERTE PAYS') +
-    '\n' + pays.flag + ' ' + pays.name + ' — ' + n.label + ' (' + score.total100 + '/100)';
+    '\n' + pays.flag + ' ' + pays.name + ' — ' + n.label + ' (' + (LANG === 'en' ? score.total100 : String(score.total100).replace('.', ',')) + '/100)';
   const rangOrdre = { rouge: 0, marron: 1, orange: 2, jaune: 3, vert: 4 };
   const topIncidents = [...score.events].sort((a, b) => (rangOrdre[a.level] ?? 4) - (rangOrdre[b.level] ?? 4)).slice(0, 3);
   let incidentsTxt = '';
   if (topIncidents.length) {
     const lignes = await Promise.all(topIncidents.map(async e => '• ' + await traduireAvantPartage(e.title) + ' (' + e.date + ')'));
-    incidentsTxt = '\n\n' + (LANG === 'en' ? 'Recent incidents:' : 'Incidents récents :') + '\n' + lignes.join('\n');
+    incidentsTxt = '\n\n' + (LANG === 'en' ? 'Latest verified incidents:' : 'Derniers incidents vérifiés :') + '\n' + lignes.join('\n');
   }
-  const m = MESURES[score.key];
-  const mesureTxt = (m && m.expatries && m.expatries[0])
-    ? '\n\n' + (LANG === 'en' ? 'Key measure:' : 'Mesure clé :') + ' ' + m.expatries[0]
-    : '';
-  return entete + incidentsTxt + mesureTxt + signatureEnvoiActuelle();
+  // Décider et Agir (01/01/2027, boucle OODA) : la posture d'abord, puis les
+  // faits, puis ce que chacun doit faire.
+  const m = MESURES[score.key] || {};
+  const en = LANG === 'en';
+  const posture = score.key === 'rouge' ? (en ? 'Crisis' : 'Crise') : (score.key === 'marron' || score.key === 'orange') ? (en ? 'Heightened' : 'Renforcé') : (en ? 'Watch' : 'Vigilance');
+  const qui = [['expatries', en ? 'Expatriates' : 'Expatriés'], ['locaux', en ? 'Local staff' : 'Personnel local'], ['installations', 'Sites'], ['vehicules', en ? 'Vehicles' : 'Véhicules']];
+  const faire = (await Promise.all(qui.filter(q => m[q[0]] && m[q[0]][0]).map(async q => '• ' + q[1] + (en ? ': ' : ' : ') + await traduireAvantPartage(m[q[0]][0])))).join('\n');
+  return entete + '\n\n' + (en ? 'Posture to adopt: ' : 'Posture à adopter : ') + posture + incidentsTxt
+    + (faire ? '\n\n' + (en ? 'What to do:' : 'À faire :') + '\n' + faire : '') + signatureEnvoiActuelle();
 }
 
 async function envoyerAlerteWhatsapp(cy, format) {

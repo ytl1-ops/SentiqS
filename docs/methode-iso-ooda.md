@@ -8,8 +8,9 @@ de méthode : aucune conformité ou certification n'est revendiquée.
 | Contenu | Rôle dans la boucle | État |
 |---|---|---|
 | Note de risques | boucle complète, un pays | branche d'essai |
-| Alertes pays | Orienter + Décider (54 pays) | à faire |
-| Bulletin quotidien | Observer + Décider (24 h) | à faire |
+| Alertes pays | Décider, Orienter, Agir (54 pays) | branche d'essai |
+| Bulletin quotidien | Décider, Observer, Agir (36 h) | branche d'essai |
+| Messages partagés (actu, pays) | Observer, Orienter, Décider, Agir | branche d'essai |
 | Présentation 1 | boucle complète, un mois | à faire |
 | Flux, Recherche | Observer (tri sûreté d'abord) | à faire |
 | Agenda | Orienter + Agir (à anticiper) | à faire |

@@ -36,15 +36,18 @@
   const MOTS = {
     fr: {
       chiffresCles: 'Chiffres clés', indicateur: 'Indicateur', valeur: 'Valeur', baseCalcul: 'Base de calcul', motsCles: 'Mots clés (nombre de faits)', motsVerifies: 'Mots clés des incidents vérifiés, 30 jours', analyse: 'Analyse étayée', chiffresPays: (n, g) => 'Sur la période : ' + n + (n > 1 ? ' faits' : ' fait') + ', dont ' + g + (g > 1 ? ' graves' : ' grave') + '.', motsPays: ' Mots clés : ',
-      retenir: 'À retenir', regions: 'Les autres incidents, région par région', surveiller7: 'À surveiller dans les 7 prochains jours',
+      retenir: 'Observer · À retenir', regions: 'Observer · Les autres incidents, région par région', surveiller7: 'Agir · À anticiper dans les 7 prochains jours',
+      decider: 'Décider · En 30 secondes', dAbord: 'Pays à traiter d\'abord', domine: 'Ce qui domine', faire: 'À faire aujourd\'hui', inconnus: 'Observer · Ce que nous ne savons pas',
+      seuls: (n, t) => n + ' fait' + (n > 1 ? 's' : '') + ' sur ' + t + ' : une seule source, à recouper avant toute mesure lourde.', sansLieu: (n, t) => n + ' fait' + (n > 1 ? 's' : '') + ' sur ' + t + ' sans localité précise : la proximité avec vos sites n\'est pas établie.', vosSites: 'Vos sites, trajets et effectifs ne sont pas connus : l\'exposition réelle est à confirmer.',
+      crise: 'Crise', renforce: 'Veille renforcée', vigilance: 'Vigilance', autresPays: (n) => n + ' autre' + (n > 1 ? 's' : '') + ' pays : veille courante.',
       role: { synthese: 'Ce qui s\'est passé et ce qui arrive. Les niveaux et les consignes par pays sont dans les Alertes pays.', alertes: 'Où est le risque, pourquoi et quoi faire. L\'actualité du jour est dans le Bulletin quotidien.' },
       incidents: 'Incidents retenus', majeurs: 'Majeurs', importants: 'Importants', concernes: 'Pays concernés',
       lire: 'Comment lire', lecture: 'Majeur : coup d\'État, ou fait critique d\'au moins 10 victimes. Important : autre fait critique. Notable : fait élevé. [RUMEUR], [OPINION], [DÉMENTI] disent la nature. Chaque bouton ouvre l\'article d\'un média.',
-      carte: 'Niveau d\'alerte des 54 pays', mouvements: 'Ce qui a changé sur 7 jours', stable: 'Aucun pays n\'a changé de niveau.', sansArchive: 'Historique indisponible : évolution non mesurée.',
+      carte: 'Orienter · Niveau d\'alerte des 54 pays', mouvements: 'Ce qui a changé sur 7 jours', stable: 'Aucun pays n\'a changé de niveau.', sansArchive: 'Historique indisponible : évolution non mesurée.',
       classement: 'Pays en orange ou plus', colPays: 'Pays', colNiveau: 'Niveau', colScore: 'Score', colEvol: '7 jours', colFaits: 'Faits 36 h', colVerif: 'Dernier incident vérifié',
       fiches: 'Fiches pays : rouge et marron', pourquoi: 'Pourquoi ce niveau', derniers: 'Faits des dernières 36 h', aucunFait: 'Aucun incident publié sur la période : le niveau repose sur les éléments ci-dessus.',
       verifies: (n) => n + ' incident' + (n > 1 ? 's' : '') + ' vérifié' + (n > 1 ? 's' : ''), aucunVerif: 'Aucun incident vérifié daté.',
-      consignes: 'Consignes par niveau', cExp: 'Expatriés', cLoc: 'Personnel local', cIns: 'Sites', cVeh: 'Véhicules',
+      consignes: 'Agir · Consignes par niveau', cExp: 'Expatriés', cLoc: 'Personnel local', cIns: 'Sites', cVeh: 'Véhicules',
       implique: 'Ce que ça implique', suivre: 'À suivre', source: 'Source', sources: (n) => n + ' sources', autres: (n) => n + ' autre' + (n > 1 ? 's' : '') + ' incident' + (n > 1 ? 's' : '') + ' de la région dans le Flux de l\'appli.',
       methode: 'Méthode et limites', rien: 'Aucun incident marquant sur ce périmètre.', rienAg: 'Aucun rendez-vous sensible annoncé sur les 7 prochains jours.', page: 'Page', egal: '=',
       noteBulletin: 'Sont retenus les faits critiques ou élevés qui touchent la sûreté (attaques, enlèvements, violences, manifestations, criminalité, accidents graves). Sport, culture, société et déclarations sans incident sont écartés. L\'agenda complet est dans le module Agenda. Implications : repères automatiques, à valider avant diffusion.',
@@ -53,15 +56,18 @@
     },
     en: {
       chiffresCles: 'Key figures', indicateur: 'Indicator', valeur: 'Value', baseCalcul: 'Basis', motsCles: 'Keywords (number of facts)', motsVerifies: 'Keywords from verified incidents, 30 days', analyse: 'Supported analysis', chiffresPays: (n, g) => 'Over the period: ' + n + (n > 1 ? ' facts' : ' fact') + ', ' + g + ' serious.', motsPays: ' Keywords: ',
-      retenir: 'Key points', regions: 'Other incidents, region by region', surveiller7: 'To watch over the next 7 days',
+      retenir: 'Observe · Key points', regions: 'Observe · Other incidents, region by region', surveiller7: 'Act · To anticipate over the next 7 days',
+      decider: 'Decide · In 30 seconds', dAbord: 'Countries to handle first', domine: 'What dominates', faire: 'To do today', inconnus: 'Observe · What we do not know',
+      seuls: (n, t) => n + ' of ' + t + ' items: single source, to corroborate before any heavy measure.', sansLieu: (n, t) => n + ' of ' + t + ' items without a precise location: proximity to your sites is not established.', vosSites: 'Your sites, routes and staff are not known: actual exposure is to be confirmed.',
+      crise: 'Crisis', renforce: 'Heightened watch', vigilance: 'Watch', autresPays: (n) => n + ' other ' + (n > 1 ? 'countries' : 'country') + ': routine watch.',
       role: { synthese: 'What happened and what is coming. Country levels and guidance are in Country alerts.', alertes: 'Where the risk is, why, and what to do. The day\'s news is in the Daily bulletin.' },
       incidents: 'Incidents retained', majeurs: 'Major', importants: 'Important', concernes: 'Countries affected',
       lire: 'How to read', lecture: 'Major: coup, or critical item with at least 10 casualties. Important: other critical item. Notable: high item. [RUMOUR], [OPINION], [DENIED] tell its nature. Each button opens one outlet\'s article.',
-      carte: 'Alert level of the 54 countries', mouvements: 'What changed over 7 days', stable: 'No country changed level.', sansArchive: 'History unavailable: change not measured.',
+      carte: 'Orient · Alert level of the 54 countries', mouvements: 'What changed over 7 days', stable: 'No country changed level.', sansArchive: 'History unavailable: change not measured.',
       classement: 'Countries orange or above', colPays: 'Country', colNiveau: 'Level', colScore: 'Score', colEvol: '7 days', colFaits: 'Items 36 h', colVerif: 'Latest verified incident',
       fiches: 'Country sheets: red and brown', pourquoi: 'Why this level', derniers: 'Items from the last 36 h', aucunFait: 'No incident published over the period: the level rests on the elements above.',
       verifies: (n) => n + ' verified incident' + (n > 1 ? 's' : ''), aucunVerif: 'No dated verified incident.',
-      consignes: 'Guidance by level', cExp: 'Expatriates', cLoc: 'Local staff', cIns: 'Sites', cVeh: 'Vehicles',
+      consignes: 'Act · Guidance by level', cExp: 'Expatriates', cLoc: 'Local staff', cIns: 'Sites', cVeh: 'Vehicles',
       implique: 'What it means', suivre: 'To watch', source: 'Source', sources: (n) => n + ' sources', autres: (n) => n + ' other incident' + (n > 1 ? 's' : '') + ' in this region in the app feed.',
       methode: 'Method and limits', rien: 'No significant incident on this scope.', rienAg: 'No sensitive event announced for the next 7 days.', page: 'Page', egal: '=',
       noteBulletin: 'Retained: critical or high items with a security impact (attacks, kidnappings, violence, protests, crime, serious accidents). Sport, culture, social topics and statements without an incident are left out. The full agenda is in the Agenda module. Implications: automatic markers, to be validated before release.',
@@ -133,6 +139,36 @@
   const virgule = (n, lang) => (n == null ? '' : String(n).replace('.', lang === 'fr' ? ',' : '.'));
 
   // Importance et nature : la même règle qu'à l'écran (importance.js).
+  const Reperes = () => (typeof module !== 'undefined' && module.exports ? require('./reperes-surete.js') : racine.SentiqReperes);
+  // Méthode (01/01/2027) : boucle OODA et appréciation ISO 31000 / 31030.
+  // Décider en tête ; Observer, Orienter, Agir ; chiffres en annexe.
+  function blocsDecisionJour(faits, M, lang) {
+    const parPays = {};
+    faits.forEach((f) => { const p = parPays[f.pays] = parPays[f.pays] || { nom: f.pays, n: 0, graves: 0 }; p.n++; if (f.imp === 'majeur' || f.imp === 'important') p.graves++; });
+    const tete = Object.values(parPays).filter((p) => p.nom).sort((a, b) => b.graves - a.graves || b.n - a.n).slice(0, 3);
+    const R = Reperes(), actions = R ? (lang === 'en' ? R.ACTIONS_EN : R.ACTIONS) : {};
+    const poids = {};
+    faits.forEach((f) => { if (actions[f.famille]) poids[f.famille] = (poids[f.famille] || 0) + 1 + (f.imp === 'majeur' ? 2 : f.imp === 'important' ? 1 : 0); });
+    const faire = Object.keys(poids).sort((a, b) => poids[b] - poids[a]).slice(0, 3).map((k) => actions[k]);
+    const rangs = [[{ t: M.dAbord, gras: true }, { t: tete.map((p) => p.nom + ' (' + p.n + ')').join(', ') }],
+      [{ t: M.domine, gras: true }, { t: compte(faits, lang) }]];
+    faire.forEach((t, i) => rangs.push([{ t: i ? '' : M.faire, gras: true }, { t }]));
+    return [{ t: 'titre', texte: M.decider }, { t: 'table', sansTete: true, cols: [['', 24], ['', 76]], rangs }];
+  }
+  function inconnusJour(faits, M) {
+    const seuls = faits.filter((f) => (f.sources || []).length < 2).length, sansLieu = faits.filter((f) => !f.ville).length;
+    return { t: 'methode', titre: M.inconnus, lignes: [seuls ? M.seuls(seuls, faits.length) : '', sansLieu ? M.sansLieu(sansLieu, faits.length) : '', M.vosSites].filter(Boolean) };
+  }
+  function blocPosture(pays, M, lang) {
+    const groupes = [[M.crise, ['rouge'], 'rouge'], [M.renforce, ['marron', 'orange'], 'marron'], [M.vigilance, ['jaune', 'vert'], 'vert']];
+    const rangs = groupes.map((g) => {
+      const l = pays.filter((p) => g[1].indexOf(p.niveau) >= 0);
+      const noms = g[2] === 'vert' ? M.autresPays(l.length) : l.map((p) => p.nom).join(', ');
+      return l.length ? [{ t: g[0], gras: true, fond: NIVEAU[g[2]].col, col: NIVEAU[g[2]].txt }, { t: noms }] : null;
+    }).filter(Boolean);
+    return [{ t: 'titre', texte: M.decider }, { t: 'table', sansTete: true, cols: [['', 24], ['', 76]], rangs }];
+  }
+
   const { IMPORTANCE, MARQUES, marque, importance } = typeof module !== 'undefined' && module.exports ? require('./importance.js') : racine.SentiqImportance;
 
   // Familles regroupées pour le compte en tête du document.
@@ -251,9 +287,7 @@
         [faits.length, M.incidents, NAVY], [faits.filter((f) => f.imp === 'majeur').length, M.majeurs, IMPORTANCE.majeur.col],
         [faits.filter((f) => f.imp === 'important').length, M.importants, IMPORTANCE.important.col], [Object.keys(parCy).length, M.concernes, '1B5FA8'],
       ].map((k) => ({ n: k[0], nom: k[1], col: k[2] })) });
-      // « Comment lire » et compte par rubrique, avant les faits.
-      if (faits.length) blocs.push({ t: 'methode', titre: M.lire, lignes: [M.lecture, compte(faits, lang)] });
-      if (A) blocs.push(...blocsChiffres(A, M));
+      if (faits.length) blocs.push(...blocsDecisionJour(faits, M, lang));
       const vus = {};
       const retenir = faits.filter((f) => { const k = f.cy || f.pays; if (vus[k]) return false; vus[k] = 1; return true; }).slice(0, 6);
       blocs.push({ t: 'titre', texte: M.retenir });
@@ -262,6 +296,7 @@
       const dites = new Set();
       retenir.forEach((f) => blocs.push({ t: 'fait', id: f.id, pays: f.pays, lieu: [f.ville, f.date].filter(Boolean).join(' · '), col: I(f).col, niveau: I(f)[lang], titre: titreDe(f),
         texte: extrait(sansSignature(f.resume)), lignes: f.implique && !dites.has(f.implique) && dites.add(f.implique) ? [[M.implique, f.implique]] : [], sources: f.sources }));
+      if (faits.length) blocs.push(inconnusJour(faits, M));
       if (A) blocs.push(...blocsAnalyse(A, M));
       const deja = new Set(retenir.map((f) => f.id));
       const reste = faits.filter((f) => !deja.has(f.id));
@@ -287,12 +322,15 @@
       if (!evts.length) blocs.push({ t: 'vide', texte: M.rienAg });
       else blocs.push({ t: 'table', cols: [['Date', 12], [M.colPays, 18], [lang === 'en' ? 'Event' : 'Rendez-vous', 70]], sansTete: true,
         rangs: evts.map((e) => [{ t: e.jour, gras: true, col: BRONZE }, { t: e.pays, gras: true }, { t: e.titre }]) });
+      // Annexe : les chiffres et la façon de lire, après ce qui sert à décider.
+      if (A) blocs.push(...blocsChiffres(A, M));
+      if (faits.length) blocs.push({ t: 'methode', titre: M.lire, lignes: [M.lecture] });
     } else {
       const n = (k) => pays.filter((p) => p.niveau === k).length;
       blocs.push({ t: 'chiffres', items: [[n('rouge'), NIVEAU.rouge[lang], NIVEAU.rouge.col], [n('marron'), NIVEAU.marron[lang], NIVEAU.marron.col], [n('orange'), NIVEAU.orange[lang], 'C2620A'], [n('jaune') + n('vert'), lang === 'en' ? 'Yellow / green' : 'Jaune / vert', NIVEAU.vert.col]].map((k) => ({ n: k[0], nom: k[1], col: k[2] })) });
       const niveauDe = {};
       pays.forEach((p) => { niveauDe[p.cy] = p.niveau; });
-      if (A) blocs.push(...blocsChiffres(A, M));
+      blocs.push(...blocPosture(pays, M, lang));
       blocs.push({ t: 'titre', texte: M.carte });
       blocs.push({ t: 'carte', niveauDe, compte: ORDRE.map((k) => ({ n: n(k), nom: NIVEAU[k][lang], col: NIVEAU[k].col, txt: NIVEAU[k].txt })), legende: M.legende });
       const mv = d.mouvements;
@@ -308,7 +346,7 @@
       blocs.push({ t: 'titre', texte: M.classement });
       blocs.push({ t: 'table', petit: true, cols: [[M.colPays, 30], [M.colNiveau, 14], [M.colScore, 10], [M.colEvol, 10], [M.colFaits, 12], [M.colVerif, 24]],
         rangs: graves.map((p) => [{ t: p.nom, gras: true }, { t: NIVEAU[p.niveau][lang], fond: NIVEAU[p.niveau].col, col: NIVEAU[p.niveau].txt, gras: true }, { t: virgule(p.score, lang) }, evol(p), { t: String((parCy[p.cy] || []).length || '–') }, { t: p.dernierVerifie || '–' }]) });
-      if (A) blocs.push(...blocsAnalyse(A, M));
+      if (A) blocs.push(...blocsAnalyse(A, M), ...blocsChiffres(A, M));
       const fiches = pays.filter((p) => ['rouge', 'marron'].indexOf(p.niveau) >= 0);
       if (fiches.length) blocs.push({ t: 'titre', texte: M.fiches, saut: true });
       fiches.forEach((p) => {
