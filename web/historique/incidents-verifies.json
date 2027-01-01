@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T00:21:31.177Z",
+ "genere": "2027-01-01T01:55:19.280Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -964,9 +964,9 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.9,
+   "score": 24.8,
    "evenements": 78,
-   "confirmes": 24,
+   "confirmes": 23,
    "terroristes": 2,
    "terroristesConfirmes": 1
   },
@@ -1125,7 +1125,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.1,
+   "score": 9,
    "evenements": 20,
    "confirmes": 9,
    "terroristes": 4,
@@ -1174,9 +1174,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.5,
+   "score": 49.8,
    "evenements": 186,
-   "confirmes": 59,
+   "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -1279,7 +1279,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6.4,
+   "score": 6.3,
    "evenements": 23,
    "confirmes": 2,
    "terroristes": 0,
@@ -2347,8 +2347,8 @@
    "tendance": [
     11,
     0,
-    82,
-    13
+    81,
+    14
    ],
    "lieux": [
     [
@@ -3004,8 +3004,8 @@
      0
     ],
     "Inondations et intempéries": [
-     2,
-     2,
+     3,
+     3,
      0
     ]
    },
@@ -3152,6 +3152,17 @@
    "derniersAccidents": [
     {
      "date": "31/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "RDC: nouveau bilan des inondations, le gouvernement prépare une deuxième phase d’assistance",
+     "extrait": "À Kinshasa, capitale de la République démocratique du Congo (RDC), les inondations continuent de semer la mort et de laisser des familles dans l’angoisse.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20261231-rdc-nouveau-bilan-des-inondations-le-gouvernement-pr%C3%A9pare-une-deuxi%C3%A8me-phase-d-assistance"
+    },
+    {
+     "date": "31/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
@@ -3248,24 +3259,13 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/28/ebola-en-rdc-le-decalage-entre-les-financements-annonces-et-les-besoins-sur-le-terrain"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "RDC : Ebola franchit la barre des 14 000 cas confirmés",
-     "extrait": "RDC : Ebola franchit la barre des 14 000 cas confirmés L’article RDC : Ebola franchit la barre des 14 000 cas confirmés est apparu en premier sur Kivu Morning Post.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Kivu Morning Post",
-     "url": "https://kivumorningpost.com/2026/12/28/rdc-ebola-franchit-la-barre-des-14-000-cas-confirmes/?utm_source=rss&utm_medium=rss&utm_campaign=rdc-ebola-franchit-la-barre-des-14-000-cas-confirmes"
     }
    ],
    "tendance": [
     97,
     14,
-    1083,
-    136
+    1084,
+    137
    ],
    "lieux": [
     [
@@ -4295,8 +4295,8 @@
    "tendance": [
     26,
     6,
-    198,
-    24
+    197,
+    25
    ],
    "lieux": [
     [
@@ -6735,8 +6735,8 @@
    "tendance": [
     3,
     1,
-    78,
-    18
+    77,
+    19
    ],
    "lieux": [
     [
@@ -7261,7 +7261,7 @@
    "tendance": [
     12,
     7,
-    340,
+    341,
     176
    ],
    "lieux": [
@@ -8792,7 +8792,7 @@
     13,
     1,
     384,
-    54
+    55
    ],
    "lieux": [
     [
@@ -9590,8 +9590,8 @@
    "tendance": [
     46,
     43,
-    456,
-    314
+    454,
+    316
    ],
    "lieux": [
     [
@@ -12262,8 +12262,8 @@
      8
     ],
     "Manifestations et émeutes": [
-     21,
-     24,
+     22,
+     25,
      3
     ],
     "Autres violences": [
@@ -12294,8 +12294,8 @@
      0
     ],
     "Inondations et intempéries": [
-     3,
-     3,
+     4,
+     4,
      0
     ]
    },
@@ -12489,6 +12489,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "01/01/2027",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "2026: Comment le feu, les inondations, l'érosion, les hommes armés ont dépouillé des milliers de Nigérians de tout",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2027/01/2026-how-fire-flood-erosion-gunmen-stripped-thousands-of-nigerians-of-everything/"
+    },
+    {
      "date": "31/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
@@ -12586,24 +12597,13 @@
      "recoupe": false,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/ndphc-drills-staff-on-fire-safety/"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Les inondations tuent 115 personnes dans la capitale congolaise cette semaine, selon un rapport du ministère de la Santé",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/floods-kill-115-in-congos-capital-this-week-health-ministry-report-shows/"
     }
    ],
    "tendance": [
-    282,
+    283,
     35,
-    2770,
-    308
+    2767,
+    317
    ],
    "lieux": [
     [
@@ -14012,6 +14012,17 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Des retraités militaires menacent de protester contre le palliatif non rémunéré de 35 000 nairas",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/military-retirees-threaten-protest-over-unpaid-n35000-palliative/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
      "date": "31/12/2026",
      "type": "Criminalité violente",
      "niveau": "mod",
@@ -14109,17 +14120,6 @@
      "recoupe": true,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2026/12/31/2027-shettima-attacks-atiku-describes-ex-vp-as-northern-calamity/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Des hommes armés ouvrent le feu sur un véhicule et un commerçant d'enlèvement revient d'Abuja sur la route de Kogi-Edo",
-     "extrait": "Gunmen Open Fire On Vehicle, Abduct Trader Returning From Abuja On Kogi-Edo Road A family source, who spoke to SaharaReporters on Thursday, said the gunmen ambushed the vehicle, shooting at it before…",
-     "lieu": "Abuja, Kogi",
-     "recoupe": false,
-     "src": "Sahara Reporters",
-     "url": "https://saharareporters.com/2026/12/31/gunmen-open-fire-vehicle-abduct-trader-returning-abuja-kogi-edo-road"
     }
    ]
   },
@@ -14344,7 +14344,7 @@
    "tendance": [
     40,
     4,
-    274,
+    275,
     33
    ],
    "lieux": [
@@ -15233,7 +15233,7 @@
    "tendance": [
     44,
     16,
-    1496,
+    1497,
     717
    ],
    "lieux": [
@@ -16652,8 +16652,8 @@
    "tendance": [
     4,
     0,
-    50,
-    18
+    49,
+    19
    ],
    "lieux": [
     [
