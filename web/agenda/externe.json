@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T02:44:05.639Z",
+ "genere": "2027-01-01T12:47:53.423Z",
  "horizonJours": 120,
  "sources": {
   "feries": {
@@ -61,7 +61,7 @@
     "ZM",
     "ZW"
    ],
-   "evenements": 205
+   "evenements": 252
   }
  },
  "evenements": [
@@ -2319,6 +2319,523 @@
    "nature": "ferie",
    "src": "Nager.Date — jours fériés officiels",
    "surl": "https://date.nager.at/PublicHoliday/ET/2027"
+  },
+  {
+   "id": "ferie-AO-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "AO",
+   "titre": "Dia do Trabalhador (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/AO/2027"
+  },
+  {
+   "id": "ferie-BF-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "BF",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/BF/2027"
+  },
+  {
+   "id": "ferie-BI-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "BI",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/BI/2027"
+  },
+  {
+   "id": "ferie-BJ-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "BJ",
+   "titre": "Fête du Travail (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/BJ/2027"
+  },
+  {
+   "id": "ferie-BW-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "BW",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/BW/2027"
+  },
+  {
+   "id": "ferie-CD-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "CD",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CD/2027"
+  },
+  {
+   "id": "ferie-CF-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "CF",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CF/2027"
+  },
+  {
+   "id": "ferie-CG-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "CG",
+   "titre": "Fête du Travail (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CG/2027"
+  },
+  {
+   "id": "ferie-CI-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "CI",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CI/2027"
+  },
+  {
+   "id": "ferie-CM-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "CM",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CM/2027"
+  },
+  {
+   "id": "ferie-CV-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "CV",
+   "titre": "Dia do Trabalhador (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/CV/2027"
+  },
+  {
+   "id": "ferie-DJ-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "DJ",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/DJ/2027"
+  },
+  {
+   "id": "ferie-DZ-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "DZ",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/DZ/2027"
+  },
+  {
+   "id": "ferie-EG-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "EG",
+   "titre": "عيد العمال (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/EG/2027"
+  },
+  {
+   "id": "ferie-ER-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "ER",
+   "titre": "May Day",
+   "titreEn": "May Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ER/2027"
+  },
+  {
+   "id": "ferie-ET-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "ET",
+   "titre": "ዓለም አቀፍ የሠራተኞች ቀን (International Workers' Day)",
+   "titreEn": "International Workers' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ET/2027"
+  },
+  {
+   "id": "ferie-GA-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "GA",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GA/2027"
+  },
+  {
+   "id": "ferie-GH-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "GH",
+   "titre": "May Day",
+   "titreEn": "May Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GH/2027"
+  },
+  {
+   "id": "ferie-GN-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "GN",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GN/2027"
+  },
+  {
+   "id": "ferie-GQ-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "GQ",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GQ/2027"
+  },
+  {
+   "id": "ferie-GW-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "GW",
+   "titre": "International Workers' Day (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/GW/2027"
+  },
+  {
+   "id": "ferie-KE-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "KE",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/KE/2027"
+  },
+  {
+   "id": "ferie-KM-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "KM",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/KM/2027"
+  },
+  {
+   "id": "ferie-LS-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "LS",
+   "titre": "Workers' Day",
+   "titreEn": "Workers' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/LS/2027"
+  },
+  {
+   "id": "ferie-LY-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "LY",
+   "titre": "عيد العمال (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/LY/2027"
+  },
+  {
+   "id": "ferie-MA-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "MA",
+   "titre": "Eid Ash-Shughl (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/MA/2027"
+  },
+  {
+   "id": "ferie-MG-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "MG",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/MG/2027"
+  },
+  {
+   "id": "ferie-ML-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "ML",
+   "titre": "Workers' Day",
+   "titreEn": "Workers' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ML/2027"
+  },
+  {
+   "id": "ferie-MR-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "MR",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/MR/2027"
+  },
+  {
+   "id": "ferie-MZ-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "MZ",
+   "titre": "Dia do Trabalhador (Worker's Day)",
+   "titreEn": "Worker's Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/MZ/2027"
+  },
+  {
+   "id": "ferie-NA-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "NA",
+   "titre": "Workers' Day",
+   "titreEn": "Workers' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/NA/2027"
+  },
+  {
+   "id": "ferie-NE-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "NE",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/NE/2027"
+  },
+  {
+   "id": "ferie-RW-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "RW",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/RW/2027"
+  },
+  {
+   "id": "ferie-SC-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "SC",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SC/2027"
+  },
+  {
+   "id": "ferie-SL-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "SL",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SL/2027"
+  },
+  {
+   "id": "ferie-SN-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "SN",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SN/2027"
+  },
+  {
+   "id": "ferie-SO-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "SO",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SO/2027"
+  },
+  {
+   "id": "ferie-SS-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "SS",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SS/2027"
+  },
+  {
+   "id": "ferie-ST-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "ST",
+   "titre": "Dia do trabalhador (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ST/2027"
+  },
+  {
+   "id": "ferie-SZ-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "SZ",
+   "titre": "Workers' Day",
+   "titreEn": "Workers' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/SZ/2027"
+  },
+  {
+   "id": "ferie-TD-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "TD",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TD/2027"
+  },
+  {
+   "id": "ferie-TG-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "TG",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TG/2027"
+  },
+  {
+   "id": "ferie-TN-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "TN",
+   "titre": "عيد الشغل (Labour Day)",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TN/2027"
+  },
+  {
+   "id": "ferie-TZ-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "TZ",
+   "titre": "Sikukuu ya Wafanyakazi (International Workers' Day)",
+   "titreEn": "International Workers' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/TZ/2027"
+  },
+  {
+   "id": "ferie-UG-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "UG",
+   "titre": "Labour Day",
+   "titreEn": "Labour Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/UG/2027"
+  },
+  {
+   "id": "ferie-ZA-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "ZA",
+   "titre": "Workers' Day",
+   "titreEn": "Workers' Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ZA/2027"
+  },
+  {
+   "id": "ferie-ZW-2027-05-01",
+   "date": "2027-05-01",
+   "cy": "ZW",
+   "titre": "Worker's Day",
+   "titreEn": "Worker's Day",
+   "type": "ceremonie",
+   "nature": "ferie",
+   "src": "Nager.Date — jours fériés officiels",
+   "surl": "https://date.nager.at/PublicHoliday/ZW/2027"
   }
  ]
 }
