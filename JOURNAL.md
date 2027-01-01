@@ -5,10 +5,11 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- 31/12 : vidéo « 5 documents ». Deux protections prêtes (écran administrateur ; suppression de compte complète + purge). Gardées en correctif hors du dépôt public jusqu'à son oui. Sources : inchangées (« Garde les sources »).
+- Rien.
 
 ## En ligne (main)
 
+- 01/01, avec son « Ok go » : protections de la vidéo « 5 documents » (écran administrateur : saisies affichées en texte seul ; suppression de compte complète, purge de nuit des restes). Sources inchangées.
 - 30/12 (22 h), avec son « Ajouter » : chaque collecte note pourquoi des flux manquent (journal GitHub, lignes « Flux manquants »). Collectes réelles après la réparation : 88, 87, 62, 87 % de sources lues (avant : 38 à 86 %) ; gain pas encore prouvé.
 - 30/12 (20 h 45), avec son « Mettre en ligne » : collecte réparée (flux lus avant, un par site, douze sites de front ; ils expiraient à 7 s). Mesuré à blanc : 86-87 % de sources lues contre 68 % sans, 0 niveau changé sur 54. The Voice et Sunday Standard refusent la lecture (403), Mmegi sans flux : laissés de côté.
 - 29/12 (19 h 10), avec son « Mettre en ligne » : retrait de l'en-tête Cross-Origin-Opener-Policy après « connexion Google bloquée » signalée par YORO. Confirmé le 30/12 par YORO : la connexion Google marche. Ne pas remettre cet en-tête.
