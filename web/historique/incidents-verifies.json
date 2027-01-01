@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T09:29:13.987Z",
+ "genere": "2027-01-01T09:45:14.120Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -943,8 +943,8 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3.1,
-   "evenements": 7,
+   "score": 3,
+   "evenements": 6,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -964,7 +964,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.8,
+   "score": 24,
    "evenements": 78,
    "confirmes": 23,
    "terroristes": 2,
@@ -1209,14 +1209,14 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 4.2,
+   "score": 4.1,
    "evenements": 14,
    "confirmes": 4,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7,
+   "score": 6.9,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 2,
@@ -2275,9 +2275,9 @@
   "BI": {
    "stats": {
     "Autres violences": [
+     4,
      5,
-     5,
-     0
+     1
     ],
     "Attaques et combats": [
      4,
@@ -2345,10 +2345,10 @@
     }
    ],
    "tendance": [
-    10,
-    1,
-    82,
-    15
+    9,
+    2,
+    81,
+    16
    ],
    "lieux": [
     [
@@ -3264,8 +3264,8 @@
    "tendance": [
     97,
     14,
-    1084,
-    143
+    1083,
+    144
    ],
    "lieux": [
     [
@@ -4871,8 +4871,8 @@
    "tendance": [
     15,
     2,
-    264,
-    47
+    263,
+    48
    ],
    "lieux": [
     [
@@ -5492,8 +5492,8 @@
    "tendance": [
     14,
     2,
-    320,
-    71
+    319,
+    72
    ],
    "lieux": [
     [
@@ -7931,7 +7931,7 @@
    "tendance": [
     27,
     3,
-    206,
+    207,
     28
    ],
    "lieux": [
@@ -9613,7 +9613,7 @@
     46,
     42,
     453,
-    317
+    316
    ],
    "lieux": [
     [
@@ -12625,7 +12625,7 @@
     281,
     38,
     2782,
-    334
+    335
    ],
    "lieux": [
     [
@@ -14787,8 +14787,8 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     15,
-     29,
+     16,
+     30,
      7
     ],
     "Autres violences": [
@@ -15259,10 +15259,10 @@
     }
    ],
    "tendance": [
-    44,
+    45,
     16,
-    1493,
-    724
+    1492,
+    725
    ],
    "lieux": [
     [
@@ -15304,9 +15304,15 @@
     ],
     [
      "Thiès",
-     3,
+     4,
      0,
      [
+      [
+       "01/01/2027",
+       "Le combat Sa Thiès-Siteu pour démarrer l’année",
+       "APS — Agence Sénégalaise Presse",
+       "https://aps.sn/le-combat-sa-thies-siteu-pour-demarrer-lannee/"
+      ],
       [
        "07/12/2026",
        "Sa Thiès : “Lamb du yeufu bandit mba waga (…) Je ne me laisserai jamais faire”",
@@ -15490,6 +15496,17 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Le combat Sa Thiès-Siteu pour démarrer l’année",
+     "extrait": "Le combat Sa Thiès-Siteu pour démarrer l’annéeDakar, 1er janvier (APS) – La lutte sénégalaise démarre l’année 2027 par la confrontation entre l’actuel roi des arènes, Sa Thiès (école de lutte Double…",
+     "lieu": "Thiès",
+     "recoupe": false,
+     "src": "APS — Agence Sénégalaise Presse",
+     "url": "https://aps.sn/le-combat-sa-thies-siteu-pour-demarrer-lannee/"
+    },
+    {
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "high",
@@ -15587,17 +15604,6 @@
      "recoupe": true,
      "src": "Senego",
      "url": "https://senego.com/saint-pierre-des-baobabs-des-pretres-ligotes-pendant-le-cambriolage_2038142.html"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Assemblée nationale : Samba Dang évoque une possible confrontation entre Sonko et Diomaye",
-     "extrait": "Prenant la parole à l’Assemblée nationale, le député Samba Dang a livré une intervention mêlant défense de l’institution militaire, préoccupations sécuritaires et considérations politiques.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Seneweb",
-     "url": "https://www.seneweb.com/fr/news/Politique/assemblee-nationale-samba-dang-evoque-une-possible-confrontation-entre-sonko-et-diomaye_n_999007270.html"
     }
    ]
   },
@@ -15664,7 +15670,7 @@
    "tendance": [
     41,
     6,
-    283,
+    284,
     27
    ],
    "lieux": [
@@ -16685,7 +16691,7 @@
    "tendance": [
     4,
     0,
-    49,
+    50,
     19
    ],
    "lieux": [
@@ -16967,7 +16973,7 @@
    "tendance": [
     17,
     3,
-    272,
+    274,
     19
    ],
    "lieux": [
@@ -17722,7 +17728,7 @@
    "tendance": [
     11,
     1,
-    476,
+    477,
     14
    ],
    "lieux": [
@@ -18697,7 +18703,7 @@
    "tendance": [
     35,
     1,
-    377,
+    378,
     23
    ],
    "lieux": [
@@ -19104,7 +19110,7 @@
    "tendance": [
     9,
     1,
-    85,
+    86,
     17
    ],
    "lieux": [
