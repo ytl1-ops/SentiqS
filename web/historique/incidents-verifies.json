@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T12:15:30.819Z",
+ "genere": "2027-01-01T12:29:43.570Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -964,7 +964,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 22.8,
+   "score": 22.9,
    "evenements": 77,
    "confirmes": 23,
    "terroristes": 2,
@@ -1041,7 +1041,7 @@
    "terroristesConfirmes": 0
   },
   "GH": {
-   "score": 2.1,
+   "score": 2,
    "evenements": 13,
    "confirmes": 0,
    "terroristes": 0,
@@ -1195,8 +1195,8 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.8,
-   "evenements": 32,
+   "score": 16.2,
+   "evenements": 33,
    "confirmes": 10,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1304,9 +1304,9 @@
   "CI": {
    "stats": {
     "Attaques et combats": [
+     1,
      2,
-     2,
-     0
+     1
     ],
     "Criminalité violente": [
      1,
@@ -1571,10 +1571,10 @@
     }
    ],
    "tendance": [
-    4,
-    0,
-    218,
-    115
+    3,
+    1,
+    217,
+    116
    ],
    "lieux": [
     [
@@ -6438,7 +6438,7 @@
     34,
     10,
     424,
-    209
+    208
    ],
    "lieux": [
     [
@@ -8849,7 +8849,7 @@
    "tendance": [
     13,
     1,
-    380,
+    381,
     61
    ],
    "lieux": [
@@ -9648,7 +9648,7 @@
    "tendance": [
     46,
     42,
-    451,
+    453,
     317
    ],
    "lieux": [
@@ -10866,7 +10866,7 @@
    "tendance": [
     16,
     4,
-    363,
+    364,
     77
    ],
    "lieux": [
@@ -12360,8 +12360,8 @@
      1
     ],
     "Incendies et explosions accidentelles": [
-     7,
-     7,
+     8,
+     8,
      0
     ],
     "Inondations et intempéries": [
@@ -12373,8 +12373,14 @@
    "zonesAccidents": [
     [
      "Lagos",
-     3,
+     4,
      [
+      [
+       "01/01/2027",
+       "Un incendie détruit des magasins à l'arrêt de bus Adeba à Lagos au milieu d'une présumée explosion de feux d'artifice",
+       "Citi Newsroom",
+       "https://www.citinewsroom.com/2027/01/fire-destroys-shops-at-adeba-bus-stop-in-lagos-amid-suspected-fireworks-explosion/"
+      ],
       [
        "31/12/2026",
        "2027 aux yeux de la tempête: la violence à Kaduna, Kano, Rivers, Lagos déclenche la peur dans les camps d'opposition",
@@ -12561,6 +12567,17 @@
    "derniersAccidents": [
     {
      "date": "01/01/2027",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Un incendie détruit des magasins à l'arrêt de bus Adeba à Lagos au milieu d'une présumée explosion de feux d'artifice",
+     "extrait": "",
+     "lieu": "Lagos",
+     "recoupe": false,
+     "src": "Citi Newsroom",
+     "url": "https://www.citinewsroom.com/2027/01/fire-destroys-shops-at-adeba-bus-stop-in-lagos-amid-suspected-fireworks-explosion/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "La FCTA défend la réponse au choléra et rejette les critiques d’Atiku",
@@ -12657,24 +12674,13 @@
      "recoupe": true,
      "src": "ReliefWeb",
      "url": "https://reliefweb.int/report/nigeria/cholera-response-stronger-health-care-across-nigeria"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Ebola : 7 070 morts et 14 032 cas",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Business News Nigeria",
-     "url": "https://businessday.ng/health/article/ebola-toll-rises-to-7070-deaths-14032-cases/"
     }
    ],
    "tendance": [
     281,
     38,
-    2788,
-    342
+    2787,
+    344
    ],
    "lieux": [
     [
@@ -14421,8 +14427,8 @@
    "tendance": [
     40,
     4,
-    282,
-    35
+    281,
+    36
    ],
    "lieux": [
     [
@@ -15310,8 +15316,8 @@
    "tendance": [
     45,
     16,
-    1493,
-    727
+    1492,
+    729
    ],
    "lieux": [
     [
@@ -17433,8 +17439,8 @@
    "tendance": [
     2,
     3,
-    209,
-    181
+    208,
+    182
    ],
    "lieux": [
     [
@@ -17573,8 +17579,8 @@
      0
     ],
     "Inondations et intempéries": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Accidents de la route": [
@@ -17677,6 +17683,17 @@
    "derniersAccidents": [
     {
      "date": "01/01/2027",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "La tempête Eric frappe l’Europe : la Tunisie est-elle concernée ?",
+     "extrait": "Alors que la tempête Eric traverse une partie de l’Europe occidentale ce vendredi 1er janvier 2027, la Tunisie s’apprête également à connaître une dégradation des conditions météorologiques, marquée…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "La Presse de Tunisie",
+     "url": "https://www.lapresse.tn/2027/01/01/la-tempete-eric-frappe-leurope-la-tunisie-est-elle-concernee/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
      "titre": "7 blessés dans l’incendie d’une maison à Sousse: ouverture d’une enquête",
@@ -17773,23 +17790,12 @@
      "recoupe": false,
      "src": "Réalités",
      "url": "https://realites.com.tn/fr/drame-a-bouhajla-un-sexagenaire-perit-dans-lincendie-de-son-domicile/"
-    },
-    {
-     "date": "18/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Pension alimentaire, meurtre et incendie : un père soupçonné d’avoir tué son épouse avec la complicité de leur fils de seize ans",
-     "extrait": "Une dispute conjugale autour du versement de la pension alimentaire aurait-elle viré au drame ? À Sfax, une affaire d’une extrême gravité a bouleversé cité Ennour.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Business News",
-     "url": "https://businessnews.com.tn/2026/12/18/pension-alimentaire-meurtre-et-incendie-un-pere-soupconne-davoir-tue-son-epouse-avec-la-complicite-de-leur-fils-de-seize-ans/1434463/"
     }
    ],
    "tendance": [
     11,
     1,
-    476,
+    479,
     16
    ],
    "lieux": [
@@ -18115,8 +18121,8 @@
    "tendance": [
     1,
     0,
-    107,
-    13
+    106,
+    14
    ],
    "lieux": [],
    "derniers": [
