@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T06:20:11.380Z",
+ "genere": "2027-01-01T08:47:10.956Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -964,7 +964,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.6,
+   "score": 24.4,
    "evenements": 78,
    "confirmes": 23,
    "terroristes": 2,
@@ -985,7 +985,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 6.2,
+   "score": 6.5,
    "evenements": 10,
    "confirmes": 3,
    "terroristes": 2,
@@ -1027,8 +1027,8 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 2.7,
-   "evenements": 7,
+   "score": 3,
+   "evenements": 8,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1153,7 +1153,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 9.8,
+   "score": 9.3,
    "evenements": 20,
    "confirmes": 4,
    "terroristes": 7,
@@ -1174,9 +1174,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50,
-   "evenements": 188,
-   "confirmes": 59,
+   "score": 49.2,
+   "evenements": 187,
+   "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -1195,7 +1195,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 17.1,
+   "score": 17.8,
    "evenements": 32,
    "confirmes": 10,
    "terroristes": 0,
@@ -1216,14 +1216,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 7.3,
+   "score": 7,
    "evenements": 24,
    "confirmes": 6,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 17.3,
+   "score": 17.1,
    "evenements": 32,
    "confirmes": 8,
    "terroristes": 0,
@@ -1279,7 +1279,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6.3,
+   "score": 6.2,
    "evenements": 23,
    "confirmes": 2,
    "terroristes": 0,
@@ -2070,8 +2070,8 @@
    "tendance": [
     10,
     7,
-    341,
-    199
+    342,
+    198
    ],
    "lieux": [
     [
@@ -2347,7 +2347,7 @@
    "tendance": [
     10,
     1,
-    81,
+    82,
     15
    ],
    "lieux": [
@@ -3154,6 +3154,17 @@
      "date": "01/01/2027",
      "type": "Épidémies",
      "niveau": "mod",
+     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
+     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
+     "lieu": "Beni, Kinshasa",
+     "recoupe": true,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
      "titre": "RDC: «Ebola continue de se propager vers de nouvelles zones où les structures sanitaires sont peu préparées»",
      "extrait": "En République démocratique du Congo, l’année commence sous la pression d’Ebola, avec plus de 14 000 cas confirmés et plus de 7 000 décès, selon les derniers chiffres de l’Institut national de santé…",
      "lieu": "",
@@ -3171,17 +3182,6 @@
      "recoupe": false,
      "src": "RFI Afrique",
      "url": "https://www.rfi.fr/fr/afrique/20261231-rdc-nouveau-bilan-des-inondations-le-gouvernement-pr%C3%A9pare-une-deuxi%C3%A8me-phase-d-assistance"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
-     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
-     "lieu": "Beni, Kinshasa",
-     "recoupe": true,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
     },
     {
      "date": "31/12/2026",
@@ -3264,8 +3264,8 @@
    "tendance": [
     97,
     14,
-    1082,
-    140
+    1084,
+    141
    ],
    "lieux": [
     [
@@ -4295,8 +4295,8 @@
    "tendance": [
     26,
     6,
-    195,
-    27
+    193,
+    29
    ],
    "lieux": [
     [
@@ -4871,8 +4871,8 @@
    "tendance": [
     15,
     2,
-    265,
-    45
+    264,
+    46
    ],
    "lieux": [
     [
@@ -5492,8 +5492,8 @@
    "tendance": [
     14,
     2,
-    322,
-    69
+    320,
+    71
    ],
    "lieux": [
     [
@@ -5792,7 +5792,7 @@
    "tendance": [
     8,
     0,
-    131,
+    133,
     10
    ],
    "lieux": [
@@ -6385,8 +6385,8 @@
    "tendance": [
     34,
     10,
-    429,
-    204
+    428,
+    205
    ],
    "lieux": [
     [
@@ -7262,7 +7262,7 @@
     12,
     7,
     343,
-    176
+    175
    ],
    "lieux": [
     [
@@ -7807,6 +7807,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "01/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "La transparence et la préparation sont essentielles à la réussite du confinement de l’épidémie d’Ebola au Kenya",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "KBC",
+     "url": "https://www.kbc.co.ke/transparency-preparedness-key-to-kenyas-successful-containment-of-ebola-outbreak/"
+    },
+    {
      "date": "31/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
@@ -7827,17 +7838,6 @@
      "recoupe": true,
      "src": "KBC",
      "url": "https://www.kbc.co.ke/a-win-for-kenya-as-kuwait-lifts-ebola-travel-restrictions/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "La transparence et la préparation sont essentielles à la réussite du confinement de l’épidémie d’Ebola au Kenya",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "KBC",
-     "url": "https://www.kbc.co.ke/transparency-preparedness-key-to-kenyas-successful-containment-of-ebola-outbreak/"
     },
     {
      "date": "27/12/2026",
@@ -7909,7 +7909,7 @@
    "tendance": [
     27,
     3,
-    202,
+    204,
     28
    ],
    "lieux": [
@@ -8220,8 +8220,8 @@
    "tendance": [
     4,
     3,
-    59,
-    35
+    57,
+    37
    ],
    "lieux": [
     [
@@ -8791,8 +8791,8 @@
    "tendance": [
     13,
     1,
-    384,
-    55
+    383,
+    57
    ],
    "lieux": [
     [
@@ -9127,8 +9127,8 @@
    "tendance": [
     12,
     0,
-    193,
-    41
+    192,
+    42
    ],
    "lieux": [
     [
@@ -9590,7 +9590,7 @@
    "tendance": [
     46,
     42,
-    454,
+    453,
     316
    ],
    "lieux": [
@@ -10482,8 +10482,8 @@
    "tendance": [
     6,
     3,
-    128,
-    27
+    127,
+    28
    ],
    "lieux": [
     [
@@ -10808,8 +10808,8 @@
    "tendance": [
     15,
     4,
-    367,
-    71
+    365,
+    74
    ],
    "lieux": [
     [
@@ -11069,8 +11069,8 @@
    "tendance": [
     5,
     2,
-    97,
-    14
+    96,
+    15
    ],
    "lieux": [
     [
@@ -11324,7 +11324,7 @@
     37,
     3,
     251,
-    23
+    26
    ],
    "lieux": [
     [
@@ -11735,8 +11735,8 @@
    "tendance": [
     5,
     0,
-    106,
-    13
+    105,
+    14
    ],
    "lieux": [
     [
@@ -11861,7 +11861,7 @@
     "Incendies et explosions accidentelles": [
      0,
      1,
-     1
+     0
     ],
     "Accidents de la route": [
      1,
@@ -11949,8 +11949,8 @@
    "tendance": [
     10,
     9,
-    234,
-    159
+    231,
+    160
    ],
    "lieux": [
     [
@@ -12252,14 +12252,14 @@
      3
     ],
     "Attaques et combats": [
-     111,
+     110,
      123,
-     12
+     13
     ],
     "Terrorisme": [
-     39,
+     38,
      47,
-     8
+     9
     ],
     "Manifestations et émeutes": [
      22,
@@ -12274,8 +12274,8 @@
    },
    "accidents": {
     "Épidémies": [
-     10,
      11,
+     12,
      1
     ],
     "Accidents de la route": [
@@ -12492,6 +12492,17 @@
      "date": "01/01/2027",
      "type": "Épidémies",
      "niveau": "mod",
+     "titre": "La FCTA défend la réponse au choléra et rejette les critiques d’Atiku",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "NAN — News Agency Nigeria",
+     "url": "https://nannews.ng/fcta-defends-cholera-response-rejects-atikus-criticism/"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
      "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
      "extrait": "",
      "lieu": "Abuja, Nasarawa",
@@ -12586,24 +12597,13 @@
      "recoupe": true,
      "src": "Business News Nigeria",
      "url": "https://businessday.ng/health/article/ebola-toll-rises-to-7070-deaths-14032-cases/"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Le NDPHC fore le personnel sur la sécurité incendie",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/ndphc-drills-staff-on-fire-safety/"
     }
    ],
    "tendance": [
-    283,
-    36,
-    2781,
-    320
+    281,
+    38,
+    2779,
+    331
    ],
    "lieux": [
     [
@@ -14014,6 +14014,17 @@
     {
      "date": "01/01/2027",
      "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Le Nigeria a enregistré 1 703 attaques en 2026",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/nigeria-recorded-1703-attacks-in-2026-dhq/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Violents affrontements: le Niger établira des implantations peules dans 25 LGA",
      "extrait": "",
@@ -14076,17 +14087,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/oriire-school-abduction-oyo-approves-white-paper-faults-security-agencies/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Le Nigeria a enregistré 1 703 attaques en 2026",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/nigeria-recorded-1703-attacks-in-2026-dhq/?utm_source=rss.punchng.com&utm_medium=web"
     },
     {
      "date": "31/12/2026",
@@ -14344,7 +14344,7 @@
    "tendance": [
     40,
     4,
-    276,
+    277,
     33
    ],
    "lieux": [
@@ -14738,7 +14738,7 @@
    "tendance": [
     1,
     0,
-    22,
+    23,
     2
    ],
    "lieux": [],
@@ -15233,8 +15233,8 @@
    "tendance": [
     44,
     16,
-    1496,
-    718
+    1494,
+    722
    ],
    "lieux": [
     [
@@ -15576,8 +15576,8 @@
   "SO": {
    "stats": {
     "Terrorisme": [
-     18,
-     20,
+     19,
+     21,
      2
     ],
     "Autres violences": [
@@ -15589,6 +15589,11 @@
      17,
      19,
      2
+    ],
+    "Manifestations et émeutes": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -15629,9 +15634,9 @@
     }
    ],
    "tendance": [
-    39,
+    41,
     6,
-    281,
+    284,
     26
    ],
    "lieux": [
@@ -15953,6 +15958,28 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Twist alors que la Somalie proteste contre l'ordonnance de Trump limitant les transferts d'argent",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Kenyans.co.ke",
+     "url": "https://www.kenyans.co.ke/news/130623-somalia-urges-us-lift-remittance-restrictions-over-humanitarian-concerns"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "La police de Galmudug arrête quatre anciens accusés de collaboration avec Al-Shabaab et en recherche 10 autres",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Hiiraan Online — Somalie",
+     "url": "https://www.hiiraan.com/security4/2027/Jan/207150/galmudug_police_arrests_four_elders_accused_of_collaborating_with_alshabaab_seeks_10_others.aspx"
+    },
+    {
      "date": "31/12/2026",
      "type": "Terrorisme",
      "niveau": "high",
@@ -16039,28 +16066,6 @@
      "recoupe": false,
      "src": "Hiiraan Online — Somalie",
      "url": "https://www.hiiraan.com/security4/2026/Dec/207097/mother_and_daughter_killed_in_suspected_airstrike_near_elwak_in_gedo_region.aspx"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Somalie: deux femmes tuées dans une frappe aérienne près d'El-Wak à Gedo",
-     "extrait": "",
-     "lieu": "Gedo",
-     "recoupe": false,
-     "src": "Garowe Online",
-     "url": "https://www.garoweonline.com/en/news/somalia/somalia-two-women-killed-in-airstrike-near-el-wak-in-gedo"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "L'ONU accuse le commandant Abdi Madobe d'avoir des liens avec le groupe Al-Shabaab",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Somaliland Standard",
-     "url": "https://www.somalilandstandard.com/the-united-nations-accuses-commander-abdi-madobe-of-having-ties-to-the-al-shabaab-group/"
     }
    ]
   },
@@ -16219,7 +16224,7 @@
     39,
     8,
     283,
-    33
+    36
    ],
    "lieux": [
     [
@@ -16725,9 +16730,9 @@
      2
     ],
     "Terrorisme": [
+     7,
      8,
-     8,
-     0
+     1
     ],
     "Attaques et combats": [
      5,
@@ -16932,10 +16937,10 @@
     }
    ],
    "tendance": [
-    18,
-    2,
+    17,
+    3,
     271,
-    18
+    19
    ],
    "lieux": [
     [
@@ -17345,7 +17350,7 @@
    "tendance": [
     2,
     3,
-    209,
+    210,
     180
    ],
    "lieux": [
@@ -18015,8 +18020,8 @@
    "tendance": [
     1,
     0,
-    109,
-    11
+    108,
+    12
    ],
    "lieux": [],
    "derniers": [
@@ -18272,8 +18277,8 @@
    "tendance": [
     7,
     4,
-    183,
-    59
+    181,
+    61
    ],
    "lieux": [
     [
@@ -18552,17 +18557,6 @@
    "derniersAccidents": [
     {
      "date": "01/01/2027",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "12 morts dans l'accident du Limpopo après 16 morts sur la même route",
-     "extrait": "",
-     "lieu": "Limpopo",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/news/crime-and-courts/12-killed-in-limpopo-crash-days-after-16-die-on-same-road/"
-    },
-    {
-     "date": "31/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
      "titre": "L'incendie de Military Heights laisse 32 sans-abri alors que les appels d'incendie informels de la ville atteignent 236",
@@ -18571,6 +18565,17 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/capetimes/news/2026-12-31-military-heights-blaze-leaves-32-homeless-as-citys-festive-season-informal-settlement-fire-calls-reach-236/"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "12 morts dans l'accident du Limpopo après 16 morts sur la même route",
+     "extrait": "",
+     "lieu": "Limpopo",
+     "recoupe": true,
+     "src": "IOL",
+     "url": "https://iol.co.za/news/crime-and-courts/12-killed-in-limpopo-crash-days-after-16-die-on-same-road/"
     },
     {
      "date": "31/12/2026",
@@ -18664,7 +18669,7 @@
    "tendance": [
     35,
     1,
-    375,
+    377,
     23
    ],
    "lieux": [
@@ -19395,7 +19400,7 @@
     8,
     1,
     100,
-    13
+    14
    ],
    "lieux": [
     [
