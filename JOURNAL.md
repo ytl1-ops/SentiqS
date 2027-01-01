@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- Reste du 01/01 : Présentation 1, Agenda, Flux, Tableau de bord pas encore en méthode OODA ; retrait de Synthèse et Géopolitique proposé, non validé. Conditions de DW, Jeune Afrique et autres éditeurs : pas lues. Connexion Microsoft abandonnée (code jamais reçu).
+- 01/01 (23 h) : branche `essai/ooda-modules` — OODA sur Tableau de bord, Flux (filtre « Incidents de terrain »), Agenda, Présentation 1 ; doublon et anglais des pop-up corrigés. Synthèse et Géopolitique : déjà hors navigation depuis le 25/12 (rien à retirer à l'écran). Reste : faux FLASH (pièce de théâtre). Conditions de DW, Jeune Afrique et autres éditeurs : pas lues. Connexion Microsoft abandonnée (code jamais reçu).
 
 
 

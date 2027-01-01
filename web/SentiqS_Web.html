@@ -5001,6 +5001,7 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
         <button type="button" class="imp-p" data-imp="important" aria-pressed="false" onclick="setImp(&#39;important&#39;)"><i class="imp-pt" style="background:#C2620A" aria-hidden="true"></i><span data-i18n="imp_important">Important</span></button>
         <button type="button" class="imp-p" data-imp="notable" aria-pressed="false" onclick="setImp(&#39;notable&#39;)"><i class="imp-pt" style="background:#8A7400" aria-hidden="true"></i><span data-i18n="imp_notable">Notable</span></button>
         <button type="button" class="imp-p" data-imp="information" aria-pressed="false" onclick="setImp(&#39;information&#39;)"><i class="imp-pt" style="background:#6B7280" aria-hidden="true"></i><span data-i18n="imp_information">Information</span></button>
+        <button type="button" class="imp-p" id="terrainBtn" aria-pressed="false" onclick="setTerrain()" title="Violences, enlèvements, troubles, crimes : les faits qui comptent dans le niveau d'un pays"><i class="ti ti-map-pin" aria-hidden="true"></i><span data-i18n="imp_terrain">Incidents de terrain</span></button>
       </div>
       <div class="flux-recap" id="fluxRecap" role="status" hidden></div>
 
@@ -7233,7 +7234,7 @@ const I18N = {
     btn_tous_pays:'Tous pays',
     btn_a_valider:'À valider',
     chip_valides:'Validés analyste',
-    imp_lib:'Importance', imp_toutes:'Toutes', imp_majeur:'Majeur', imp_important:'Important', imp_notable:'Notable', imp_information:'Information',
+    imp_lib:'Importance', imp_toutes:'Toutes', imp_majeur:'Majeur', imp_important:'Important', imp_notable:'Notable', imp_information:'Information', imp_terrain:'Incidents de terrain',
     opt_profil_tous:'Autres (vue généraliste)',
     opt_profil_surete:'Vue Sûreté',
     opt_profil_finance:'Vue Finance',
@@ -7399,7 +7400,7 @@ const I18N = {
     btn_tous_pays:'All countries',
     btn_a_valider:'To validate',
     chip_valides:'Analyst-validated',
-    imp_lib:'Importance', imp_toutes:'All', imp_majeur:'Major', imp_important:'Important', imp_notable:'Notable', imp_information:'Information',
+    imp_lib:'Importance', imp_toutes:'All', imp_majeur:'Major', imp_important:'Important', imp_notable:'Notable', imp_information:'Information', imp_terrain:'Field incidents',
     opt_profil_tous:'Other (general view)',
     opt_profil_surete:'Security view',
     opt_profil_finance:'Finance view',
@@ -9521,6 +9522,7 @@ let fCat='all', fCy='all', fSc='all', fGeo='all', fAg='all';
 let fPastille = null;
 // Importance des actus (15/12/2026) : se combine avec fCat (thème).
 let fImp = 'all';
+let fTerrain = false;
 const CATS_FILTRABLES = ['securite', 'humanitaire', 'politique', 'economique', 'divers'];
 
 // ── DETECTION DU MEILLEUR SERVICE DE COLLECTE ───────────────────────────────
@@ -17104,6 +17106,7 @@ function getFiltered() {
   if(q) a=a.filter(x=>x.title.toLowerCase().includes(q)||x.analysis.toLowerCase().includes(q));
   // « crit » et « high » restent les renvois du tableau de bord (niveau du fait).
   if(fImp!=='all') a=a.filter(x=>(fImp==='crit'||fImp==='high') ? x.level===fImp : impActu(x)===fImp);
+  if (typeof fTerrain !== 'undefined' && fTerrain) a=a.filter(x=>actuFaitLeNiveau(x));
   if(fCat==='crit') a=a.filter(x=>x.level==='crit');
   else if(fCat==='high') a=a.filter(x=>x.level==='high');
   else if(fCat==='valides') a=a.filter(x=>{ const v=typeof validationDe==='function'&&validationDe(x); return !!v&&v.decision==='confirme'; });
@@ -17293,9 +17296,17 @@ function pushToast(carte) {
     return;
   }
   if (_alertesSuspendues()) return;
+  // Même titre déjà ouvert ou en attente (01/01/2027) : la synthèse ajoutait
+  // la carte du fait le plus grave, que la file portait déjà.
+  const t = carte.article && carte.article.title;
+  if (t) {
+    if (_cartesOuvertes.has(t)) return;
+    _cartesOuvertes.add(t);
+  }
   toastQueue.push(carte);
   processToastQueue();
 }
+var _cartesOuvertes = new Set();
 
 // Téléphone : une fenêtre d'alerte à la fois (22/12/2026), trois sur grand écran.
 function _alertesSurTelephone() {
@@ -17418,7 +17429,11 @@ function annoncerAlertes(articles) {
   _ouvrirLienNotification();
   const P = (typeof SentiqAlertesPopup !== 'undefined') ? SentiqAlertesPopup : null;
   if (!P) return;
-  const liste = articles || ALL || [];
+  // 01/01/2027 : deux médias sur le même titre, lus à deux passages, ouvraient
+  // deux fois la même carte ; un titre pas encore traduit s'ouvrait en anglais.
+  // Non lisible = pas marqué vu : il s'annonce dès que la traduction arrive.
+  const titreCle = (a) => 't:' + String(a.title || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const liste = (articles || ALL || []).filter((a) => a && a.title && !_vues().has(titreCle(a)) && actuLisible(a));
   const profil = profilUsageActuel(), pays = paysAlerteActuels(), masques = masquesActuels();
   const sites = sitesAlerteActuels(), seulSites = sitesSeulementActuel();
   const groupes = P.trier(liste, {
@@ -17437,7 +17452,7 @@ function annoncerAlertes(articles) {
   _alertesPremiere = false;
   const ids = groupes.flash.concat(groupes.alerte, groupes.infos).map((a) => a.id);
   if (ids.length) {
-    _marquerVues(ids);
+    _marquerVues(ids.concat(groupes.flash.concat(groupes.alerte, groupes.infos).map(titreCle)));
     if (resume && groupes.alerte.length) { _ajouterAuResume(groupes.alerte); groupes.alerte = []; }
     P.planifier(groupes, { premiere, telephone: _alertesSurTelephone() }).forEach((c) => pushToast(c));
   }
@@ -19008,7 +19023,7 @@ document.addEventListener('keydown', ev => {
 
 function fluxSignatureFiltres() {
   const g = id => { const e = document.getElementById(id); return e ? e.value : ''; };
-  return [fCat, fImp, fCy, fGeo, fSc, fPastille ? fPastille.k + ':' + fPastille.v : '', g('artQ'), g('sortSel')].join('|');
+  return [fCat, fImp, fTerrain, fCy, fGeo, fSc, fPastille ? fPastille.k + ':' + fPastille.v : '', g('artQ'), g('sortSel')].join('|');
 }
 async function renderFeed() {
   const _monGen = ++_renderFeedGen;
@@ -20184,6 +20199,27 @@ function resumeDashboard(scores, enTension, nbCrit, nbHigh, couleurNiv) {
     + '<span data-filtre="confiance:" role="button" tabindex="0">' + scores.filter(x => x.confiance && x.confiance.cle === 'faible').length + (en ? ' countries with low confidence' : ' pays à confiance faible') + '</span></div>'
     + '</section>';
 }
+// Boucle OODA (01/01/2027) : après « combien et où », ce qu'on fait aujourd'hui.
+// Trois actions au plus, tirées des incidents critiques ou élevés de la fenêtre
+// qui comptent dans un niveau pays (mêmes phrases que le message partagé).
+function deciderDashboard() {
+  const R = typeof SentiqReperes !== 'undefined' ? SentiqReperes : null;
+  if (!R || !R.ACTIONS) return '';
+  const en = LANG === 'en', actions = en ? R.ACTIONS_EN : R.ACTIONS, poids = {}, pays = {};
+  actusModules(ALL).forEach(a => {
+    if ((a.level !== 'crit' && a.level !== 'high') || !actuFaitLeNiveau(a)) return;
+    const tr = a.tr && a.tr.fr, k = R.enjeuxSurete({ titre: a.title, titreFr: tr && tr.t, cat: a.cat }).cle;
+    if (!actions[k]) return;
+    poids[k] = (poids[k] || 0) + (a.level === 'crit' ? 2 : 1);
+    if (a.cy && a.cy !== 'INT') (pays[k] = pays[k] || new Set()).add(a.cy);
+  });
+  const cles = Object.keys(poids).sort((x, y) => poids[y] - poids[x]).slice(0, 3);
+  if (!cles.length) return '';
+  return '<section class="dash-resume dash-decider" aria-label="' + (en ? 'To do today' : 'À faire aujourd\'hui') + '" style="display:block">'
+    + '<b>' + (en ? 'Decide · To do today' : 'Décider · À faire aujourd\'hui') + '</b><ul style="margin:6px 0 0;padding-left:18px">'
+    + cles.map(k => '<li style="margin:4px 0">' + escHtml(actions[k]) + ' <span style="color:var(--t2)">' + [...(pays[k] || [])].slice(0, 4).map(c => escHtml((PAYS_INFO[c] || {}).name || c)).join(', ') + '</span></li>').join('')
+    + '</ul></section>';
+}
 function panoramaDashboard(scores, artsActifs, couleurNiv) {
   const en = LANG === 'en';
   const nb = {}; PANO_NIVEAUX.forEach(k => { nb[k] = scores.filter(s => s.key === k).length; });
@@ -20780,6 +20816,7 @@ const cartogramme = () => {
     const accueil = document.getElementById('v3Matinee');
     el.innerHTML = `
       <div id="v3Matinee" class="v3" data-lang="${LANG}"></div>
+      ${deciderDashboard()}
       ${mesSitesDashboard()}
       ${resumeDashboard(scores, enTension.slice().sort((a,b)=>b.score-a.score), nbCrit, nbHigh, k => scoreColor({key:k}))}
       <!-- Veille du moment (15/12/2026) : derniers faits graves, panorama, évolution, à anticiper -->
@@ -21246,7 +21283,7 @@ async function renderAgenda() {
   const vus = _agPoste ? filt.filter(AG_POSTES[_agPoste][2]) : filt;
   _agendaSuite = { filt: vus, SL, IC, TYP, n: AGENDA_PAS };
   const agHtml = filt.length
-    ? htmlPosteAgenda(filt) + vus.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(vus.length - AGENDA_PAS)
+    ? htmlAgirAgenda(filt) + htmlPosteAgenda(filt) + vus.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(vus.length - AGENDA_PAS)
     : '<div class="empty"><i class="ti ti-calendar-off"></i><p>' + (LANG === 'en' ? 'No event for this filter' : 'Aucun événement pour ce filtre') + '</p></div>';
   agEl.innerHTML = '';
   requestAnimationFrame(() => { agEl.innerHTML = agHtml; });
@@ -21257,6 +21294,19 @@ async function renderAgenda() {
 // Calendrier (panneau "evenements du jour selectionne", voir
 // renderAgendaCalendrierHtml) sans dupliquer ce template.
 const AGENDA_PAS = 40;
+// Agir (01/01/2027) : ce qui tombe dans les sept jours et ce qu'on fait avant.
+function htmlAgirAgenda(liste) {
+  const en = LANG === 'en', d = Date.now(), f = d + 7 * 86400000;
+  const proches = (liste || []).filter(e => { const t = _agendaTs(e); return t && t >= d - 86400000 && t <= f; });
+  if (!proches.length) return '';
+  const foules = proches.filter(e => ['manifestation', 'meeting', 'election', 'religieux', 'sportif', 'concert', 'festival'].includes(e.type)).length;
+  const routes = proches.filter(e => e.type === 'travaux').length;
+  const l = [];
+  if (foules) l.push(en ? foules + ' gathering(s): avoid the surroundings at peak times and warn staff.' : foules + ' rassemblement(s) : éviter les abords aux heures d\'affluence et prévenir les équipes.');
+  if (routes) l.push(en ? routes + ' road work(s): check routes before travel.' : routes + ' chantier(s) : vérifier les itinéraires avant tout déplacement.');
+  l.push(en ? proches.length + ' event(s) in the next 7 days: check which ones are near your sites.' : proches.length + ' rendez-vous dans les 7 jours : repérer ceux qui touchent vos sites.');
+  return '<div class="dash-resume" style="display:block;margin:0 0 12px"><b>' + (en ? 'Act · next 7 days' : 'Agir · 7 prochains jours') + '</b><ul style="margin:6px 0 0;padding-left:18px">' + l.map(x => '<li>' + x + '</li>').join('') + '</ul></div>';
+}
 let _agendaSuite = null;
 // Les quatre chiffres : chacun ne montre que ce qu'il compte (25/12/2026).
 let _agPoste = '';
@@ -22302,11 +22352,15 @@ function majImp(v) {
   document.querySelectorAll('.imp-p').forEach(b => { const on = b.getAttribute('data-imp') === fImp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
 }
 function setImp(v) { majImp(fImp === v ? 'all' : v); renderFeed(); }
+// Observer d'abord le terrain (01/01/2027) : se combine avec les autres filtres.
+function majTerrain(v) { fTerrain = !!v; const b = document.getElementById('terrainBtn'); if (b) { b.classList.toggle('on', fTerrain); b.setAttribute('aria-pressed', String(fTerrain)); } }
+function setTerrain() { majTerrain(!fTerrain); renderFeed(); }
 function filtresFluxActifs() {
   const en = LANG === 'en', out = [];
   const cy = (fCy && fCy !== 'all') ? fCy : null;
   if (cy) out.push([en ? 'Country' : 'Pays', ((typeof PAYS_EN !== 'undefined' && en && PAYS_EN[cy]) || (PAYS_INFO[cy] || {}).name || cy)]);
   if (fImp !== 'all') out.push([en ? 'Importance' : 'Importance', IMP_LIB[fImp][en ? 1 : 0]]);
+  if (typeof fTerrain !== 'undefined' && fTerrain) out.push([en ? 'Events' : 'Faits', en ? 'field incidents' : 'incidents de terrain']);
   if (fCat !== 'all') {
     const chip = [...document.querySelectorAll('#v-flux .chip')].find(c => (c.getAttribute('onclick') || '').includes("'" + fCat + "'"));
     out.push([en ? 'Theme' : 'Thème', chip ? chip.textContent.trim() : fCat]);
@@ -22331,6 +22385,7 @@ function reinitialiserFiltresFlux() {
   const q = document.getElementById('artQ'); if (q) q.value = '';
   const prof = document.getElementById('profilSel'); if (prof) prof.value = 'tous';
   majImp('all');
+  majTerrain(false);
   if (fCy !== 'all' && typeof applyGlobalCountryFilter === 'function') applyGlobalCountryFilter('all');
   fPastille = null;
   const tout = [...document.querySelectorAll('#v-flux .chip')].find(c => (c.getAttribute('onclick') || '').includes("'all'"));

@@ -26,6 +26,7 @@ const { nettoyerTitre } = require('./faits-grsci');
 const redaction = require('./redaction-grsci');
 const reglePresse = require('../../web/js/regle-presse.js');
 const chiffresCles = require('../../web/js/chiffres-cles.js');
+const reperes = require('../../web/js/reperes-surete.js');
 
 const ASSETS = path.join(__dirname, '..', 'assets', 'presentation-1');
 
@@ -795,7 +796,16 @@ function syntheseRapport(P) {
       titre: ficheTexte(f, d.faits).titre,
       grave: f.niveau === 'crit',
     }));
+  // Agir (01/01/2027, boucle OODA) : trois actions au plus, d'après les faits
+  // graves de la période.
+  const poids = {};
+  tous.filter((x) => x.f.niveau === 'crit' || x.f.niveau === 'high').forEach(({ f, d }) => {
+    const k = reperes.enjeuxSurete({ titre: ficheTexte(f, d.faits).titre, cat: f.cat }).cle;
+    if (reperes.ACTIONS[k]) poids[k] = (poids[k] || 0) + (f.niveau === 'crit' ? 2 : 1);
+  });
+  const faire = Object.keys(poids).sort((a, b) => poids[b] - poids[a]).slice(0, 3).map((k) => reperes.ACTIONS[k]);
   return {
+    faire,
     chiffres: [
       { n: tous.length, nom: 'faits suivis' },
       { n: parRubrique.securite || 0, nom: 'faits de sécurité' },
@@ -868,13 +878,17 @@ function pageSynthese(pptx, ctx, P) {
   if (y.lieux.length) barres(bas + 0.2, y.titreLieux, y.lieux);
   s.addText('À retenir', { x: 5.6, y: 2.5, w: 7.2, h: 0.36, fontFace: POLICE_TITRE, fontSize: 16, color: VERT });
   y.retenir.forEach((r, i) => {
-    const yy = 2.95 + i * 0.7;
-    s.addShape('rect', { x: 5.6, y: yy + 0.06, w: 0.07, h: 0.52, fill: { color: r.grave ? 'B91C1C' : 'D97706' }, line: { width: 0, color: r.grave ? 'B91C1C' : 'D97706' } });
+    const yy = 2.9 + i * 0.55;
+    s.addShape('rect', { x: 5.6, y: yy + 0.05, w: 0.07, h: 0.43, fill: { color: r.grave ? 'B91C1C' : 'D97706' }, line: { width: 0, color: r.grave ? 'B91C1C' : 'D97706' } });
     s.addText([
       { text: [r.date, r.lieu].filter(Boolean).join(' · '), options: { fontSize: 10, color: LEGERE, breakLine: true } },
       { text: r.titre, options: { fontSize: 13, bold: true, color: TEXTE } },
-    ], { x: 5.75, y: yy, w: 7.1, h: 0.66, fontFace: POLICE, valign: 'middle', fit: 'shrink', margin: 0 });
+    ], { x: 5.75, y: yy, w: 7.1, h: 0.52, fontFace: POLICE, valign: 'middle', fit: 'shrink', margin: 0 });
   });
+  if (y.faire.length) {
+    s.addText('À faire', { x: 5.6, y: 5.68, w: 7.2, h: 0.3, fontFace: POLICE_TITRE, fontSize: 15, color: VERT });
+    s.addText(y.faire.map((t) => ({ text: t, options: { bullet: true, breakLine: true } })), { x: 5.6, y: 6.0, w: 7.2, h: 0.78, fontFace: POLICE, fontSize: 11, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
+  }
   pied(s, ctx, ctx.numero());
 }
 

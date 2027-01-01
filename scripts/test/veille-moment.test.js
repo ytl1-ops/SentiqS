@@ -128,7 +128,7 @@ test('l\'importance se combine avec le thème et le rappel dit ce qui filtre', (
 
 test('le Flux applique l\'importance et la ligne du HTML est câblée', () => {
   assert.match(HTML, /if\(fImp!=='all'\) a=a\.filter\(x=>\(fImp==='crit'\|\|fImp==='high'\) \? x\.level===fImp : impActu\(x\)===fImp\);/);
-  assert.match(HTML, /return \[fCat, fImp, fCy,/);
+  assert.match(HTML, /return \[fCat, fImp, fTerrain, fCy,/);
   assert.match(HTML, /<div class="flux-recap" id="fluxRecap" role="status" hidden><\/div>/);
   for (const k of ['all', 'majeur', 'important', 'notable', 'information']) assert.ok(HTML.includes('data-imp="' + k + '"'), k);
   // Les anciennes puces « Critique » / « Élevé » ne sont plus mêlées aux thèmes.

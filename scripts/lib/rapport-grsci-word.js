@@ -206,6 +206,10 @@ function construireWord(D, donnees) {
     if (syn.lieux.length) barres(syn.titreLieux, syn.lieux);
     corps.push(par(run('\u00C0 retenir', { font: g.POLICE_TITRE, size: 28, color: g.VERT }), { spacing: { before: 160 }, keepNext: true }));
     syn.retenir.forEach((r) => corps.push(par([run([r.date, r.lieu].filter(Boolean).join(' \u00B7 ') + '  ', { size: 18, color: g.LEGERE }), run(r.titre, { size: 22, bold: true })], { spacing: { before: 60 }, border: { left: { style: BorderStyle.SINGLE, size: 24, color: r.grave ? 'B91C1C' : 'D97706', space: 8 } } })));
+    if (syn.faire.length) {
+      corps.push(par(run('\u00C0 faire', { font: g.POLICE_TITRE, size: 28, color: g.VERT }), { spacing: { before: 160 }, keepNext: true }));
+      syn.faire.forEach((t) => corps.push(par(run('\u2022 ' + t, { size: 20 }), { spacing: { before: 40 } })));
+    }
   }
 
   // — Table des matières : deux cadres, comme le modèle.
