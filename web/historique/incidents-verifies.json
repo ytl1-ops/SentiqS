@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T05:13:05.723Z",
+ "genere": "2027-01-01T05:46:57.195Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -944,7 +944,7 @@
   },
   "BI": {
    "score": 3.2,
-   "evenements": 8,
+   "evenements": 7,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -964,7 +964,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.4,
+   "score": 24.6,
    "evenements": 78,
    "confirmes": 23,
    "terroristes": 2,
@@ -1174,7 +1174,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.5,
+   "score": 49.5,
    "evenements": 187,
    "confirmes": 58,
    "terroristes": 11,
@@ -2280,9 +2280,9 @@
      0
     ],
     "Attaques et combats": [
+     4,
      5,
-     5,
-     0
+     1
     ],
     "Criminalité violente": [
      1,
@@ -2345,10 +2345,10 @@
     }
    ],
    "tendance": [
-    11,
-    0,
-    81,
-    14
+    10,
+    1,
+    80,
+    15
    ],
    "lieux": [
     [
@@ -8178,8 +8178,8 @@
    "tendance": [
     1,
     0,
-    16,
-    5
+    15,
+    6
    ],
    "lieux": [],
    "derniers": [
@@ -8220,8 +8220,8 @@
    "tendance": [
     4,
     3,
-    60,
-    34
+    59,
+    35
    ],
    "lieux": [
     [
@@ -11323,8 +11323,8 @@
    "tendance": [
     37,
     3,
-    252,
-    22
+    251,
+    23
    ],
    "lieux": [
     [
@@ -11735,8 +11735,8 @@
    "tendance": [
     5,
     0,
-    107,
-    12
+    106,
+    13
    ],
    "lieux": [
     [
@@ -12490,17 +12490,6 @@
    "derniersAccidents": [
     {
      "date": "01/01/2027",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "2026: Comment le feu, les inondations, l'érosion, les hommes armés ont dépouillé des milliers de Nigérians de tout",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2027/01/2026-how-fire-flood-erosion-gunmen-stripped-thousands-of-nigerians-of-everything/"
-    },
-    {
-     "date": "31/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "Une épidémie de choléra présumée fait trois morts dans le domaine d'Abuja, plus de 15 hospitalisés",
@@ -12509,6 +12498,17 @@
      "recoupe": true,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/suspected-cholera-outbreak-claims-three-lives-in-abuja-estate-over-15-hospitalised/"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "2026: Comment le feu, les inondations, l'érosion, les hommes armés ont dépouillé des milliers de Nigérians de tout",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2027/01/2026-how-fire-flood-erosion-gunmen-stripped-thousands-of-nigerians-of-everything/"
     },
     {
      "date": "31/12/2026",
@@ -12602,7 +12602,7 @@
    "tendance": [
     284,
     35,
-    2769,
+    2775,
     318
    ],
    "lieux": [
