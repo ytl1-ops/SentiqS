@@ -5310,6 +5310,18 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
 
             <div class="acard" style="padding:14px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <i class="ti ti-shield-exclamation" style="font-size:var(--fs-md);color:var(--b)"></i>
+                <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Alertes pays</span>
+              </div>
+              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">Où est le risque, pourquoi et quoi faire : la posture à adopter, la carte des 54 pays et les consignes.</div>
+              <div style="display:flex;gap:8px">
+                <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'alertes')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
+                <button class="btn-dl btn-dl-apercu" onclick="apercuRapport('alertes')" title="Aperçu impression"><i class="ti ti-printer"></i></button>
+              </div>
+            </div>
+
+            <div class="acard" style="padding:14px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
                 <i class="ti ti-chart-dots" style="font-size:var(--fs-md);color:var(--b)"></i>
                 <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Bulletin quotidien</span>
               </div>
@@ -11645,7 +11657,11 @@ function estDeclaration(tTitre) { return (DECLARATION_RE.test(tTitre) || estDeme
 // d'un fait, pas le fait : ÉLEVÉ au plus.
 const ARRESTATION_RE = /^.{0,50}\b(?:arrest(?:s|ed)?|nab(?:s|bed)?|apprehend(?:s|ed)?|ont arrete|arretent|interpelle(?:nt)?|ont interpelle|mettent la main sur)\b/;
 function estArrestation(tTitre) { return ARRESTATION_RE.test(tTitre); }
-function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
+// « Vous avez oublié les enfants kidnappés de Borno, on vous le rappelle sur
+// scène » (pièce de théâtre) ouvrait une alerte FLASH (01/01/2027).
+const SPECTACLE_RE = /\b(?:sur scene|piece de theatre|stage play|on stage)\b/;
+const ATTEINTE_RE = /\b(?:tue|tues|tuee|morts?|blesses?|abattus?|killed|dead|shot|injured)\b/;
+function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre) || (SPECTACLE_RE.test(tTitre) && !ATTEINTE_RE.test(tTitre)); }
 // DÉCÈS NATUREL D'UNE PERSONNALITÉ (22/12/2026, audit des rendus) : « Icône de
 // la pop égyptienne, Mohamed Mounir est mort à l'âge de 72 ans » ouvrait la
 // liste du Flux et de la Synthèse en CRITIQUE. Un décès annoncé avec l'âge,
@@ -21295,16 +21311,21 @@ async function renderAgenda() {
 // renderAgendaCalendrierHtml) sans dupliquer ce template.
 const AGENDA_PAS = 40;
 // Agir (01/01/2027) : ce qui tombe dans les sept jours et ce qu'on fait avant.
-function htmlAgirAgenda(liste) {
+function _agirAgenda(liste) {
   const en = LANG === 'en', d = Date.now(), f = d + 7 * 86400000;
   const proches = (liste || []).filter(e => { const t = _agendaTs(e); return t && t >= d - 86400000 && t <= f; });
-  if (!proches.length) return '';
+  if (!proches.length) return [];
   const foules = proches.filter(e => ['manifestation', 'meeting', 'election', 'religieux', 'sportif', 'concert', 'festival'].includes(e.type)).length;
   const routes = proches.filter(e => e.type === 'travaux').length;
   const l = [];
   if (foules) l.push(en ? foules + ' gathering(s): avoid the surroundings at peak times and warn staff.' : foules + ' rassemblement(s) : éviter les abords aux heures d\'affluence et prévenir les équipes.');
   if (routes) l.push(en ? routes + ' road work(s): check routes before travel.' : routes + ' chantier(s) : vérifier les itinéraires avant tout déplacement.');
   l.push(en ? proches.length + ' event(s) in the next 7 days: check which ones are near your sites.' : proches.length + ' rendez-vous dans les 7 jours : repérer ceux qui touchent vos sites.');
+  return l;
+}
+function htmlAgirAgenda(liste) {
+  const en = LANG === 'en', l = _agirAgenda(liste);
+  if (!l.length) return '';
   return '<div class="dash-resume" style="display:block;margin:0 0 12px"><b>' + (en ? 'Act · next 7 days' : 'Agir · 7 prochains jours') + '</b><ul style="margin:6px 0 0;padding-left:18px">' + l.map(x => '<li>' + x + '</li>').join('') + '</ul></div>';
 }
 let _agendaSuite = null;
@@ -31518,7 +31539,7 @@ const RAPPORT_TYPES = {
   // documents du jour ; « alertes » ne reste que pour le partage interne.
   flux:            { formats: ['excel'] },
   synthese:        { formats: ['texte','pdf','word'] },
-  agenda:          { formats: ['excel'] },
+  agenda:          { formats: ['texte','excel'] },
   sources:         { formats: ['excel'] },
   alertes:         { formats: ['texte','pdf'] },
 };
@@ -31584,6 +31605,8 @@ function texteRapportPartage(type) {
     const ag = (typeof trierAgenda === 'function') ? trierAgenda(agBrut) : agBrut;
     const SL = en ? { 'en-cours': 'ONGOING', urgent: 'URGENT', planifie: 'PLANNED', surveillance: 'WATCH' } : { 'en-cours': 'EN COURS', urgent: 'URGENT', planifie: 'PLANIFIÉ', surveillance: 'SURVEILLANCE' };
     const lignes = ag.slice(0, 10).map(e => '📅 ' + e.day + ' ' + moisAgendaAff(e.month) + ' · ' + (SL[e.status] || '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : '') + '\n' + _texteImage(e.title));
+    const faire = _agirAgenda(ag);
+    if (faire.length) blocs.push((en ? 'Act · next 7 days' : 'Agir · 7 prochains jours') + '\n' + faire.map(t => '• ' + t).join('\n'));
     blocs.push(lignes.length ? lignes.join('\n\n') : (en ? 'No upcoming event on this scope.' : 'Aucun événement à venir sur ce périmètre.'));
     pied = ag.length > 10 ? (en ? ag.length + ' events in total, see the attached report.' : ag.length + ' événements au total, voir le rapport en pièce jointe.') : '';
   } else if (type === 'synthese' && typeof syntheseRedigee === 'function') {

@@ -73,7 +73,8 @@ test('chaque rapport partageable propose un message texte, sauf la matrice des s
   const ctx = exposer(bac('var LANG="fr";\n' + tranche('const RAPPORT_TYPES = {', 'const RAPPORT_TITRES = {')), 'RAPPORT_TYPES', 'RAPPORT_FORMAT_LABELS');
   for (const [type, cfg] of Object.entries(ctx.RAPPORT_TYPES)) {
     // Tableaux seuls depuis l'allègement du 22/12/2026 : Flux, Agenda, sources.
-    if (['sources', 'flux', 'agenda'].includes(type)) assert.deepStrictEqual([...cfg.formats], ['excel']);
+    // 01/01/2027 : l'Agenda a aussi un message, avec « Agir · 7 prochains jours ».
+    if (['sources', 'flux'].includes(type)) assert.deepStrictEqual([...cfg.formats], ['excel']);
     else assert.strictEqual(cfg.formats[0], 'texte', type);
   }
   assert.strictEqual(ctx.RAPPORT_FORMAT_LABELS.texte, 'Message');
