@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T20:06:02.901Z",
+ "genere": "2027-01-01T22:38:29.386Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -11,15 +11,6 @@
     "weight": 2,
     "src": "Dakar Actu · Points Chauds Online · Africanews",
     "url": "https://www.dakaractu.com/Burkina-au-moins-30-civils-tues-par-des-hommes-armes-dans-l-est_a279643.html"
-   },
-   {
-    "cy": "BF",
-    "date": "29/11/2026",
-    "title": "Burkina Faso: plusieurs positions de l’armée et des VDP attaquées en une semaine",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique · Pressafrik",
-    "url": "https://www.rfi.fr/fr/afrique/20261129-burkina-faso-plusieurs-positions-de-l-arm%C3%A9e-et-des-vdp-attaqu%C3%A9es-en-une-semaine"
    }
   ],
   "BI": [
@@ -69,7 +60,7 @@
     "title": "Des milliers de déplacés sans abri après les combats à Sange",
     "level": "marron",
     "weight": 1,
-    "src": "Radio Okapi (RD Congo) · AllAfrica (CD) · RFI Afrique",
+    "src": "Radio Okapi (RD Congo) · AllAfrica (CD) · Pressafrik",
     "url": "https://www.radiookapi.net/2026/12/22/actualite/securite/des-milliers-de-deplaces-sans-abri-apres-les-combats-sange"
    },
    {
@@ -83,12 +74,12 @@
    },
    {
     "cy": "CD",
-    "date": "20/12/2026",
-    "title": "RDC: intenses combats à Sange, au nord d'Uvira, entre l'armée et les rebelles du FRN",
+    "date": "21/12/2026",
+    "title": "Intenses combats à Sange, au nord d'Uvira, entre l'armée et les rebelles du FRN",
     "level": "marron",
     "weight": 1,
-    "src": "RFI Afrique · AllAfrica (CD) · Dakar Actu",
-    "url": "https://www.rfi.fr/fr/afrique/20261220-rdc-intenses-combats-%C3%A0-sange-au-nord-d-uvira-entre-l-arm%C3%A9e-et-les-rebelles-du-frn"
+    "src": "AllAfrica (CD) · Dakar Actu · Leral",
+    "url": "https://fr.allafrica.com/stories/202612210314.html"
    },
    {
     "cy": "CD",
@@ -161,12 +152,12 @@
   "DZ": [
    {
     "cy": "DZ",
-    "date": "28/12/2026",
-    "title": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
+    "date": "29/12/2026",
+    "title": "Attaque meurtrière contre l'armée tchadienne - L'Algerie se pose en médiatrice entre le Niger et le Tchad",
     "level": "marron",
     "weight": 1,
-    "src": "RFI Afrique · AllAfrica (TD)",
-    "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad"
+    "src": "AllAfrica (TD)",
+    "url": "https://fr.allafrica.com/stories/202612290248.html"
    },
    {
     "cy": "DZ",
@@ -196,19 +187,8 @@
     "title": "Guinée: des affrontements entre forces de l’ordre et orpailleurs font plusieurs morts dans une localité du nord-est",
     "level": "rouge",
     "weight": 2,
-    "src": "RFI Afrique · Dakar Actu · Seneweb",
-    "url": "https://www.rfi.fr/fr/afrique/20261112-guin%C3%A9e-des-affrontements-entre-forces-de-l-ordre-et-orpailleurs-font-plusieurs-morts-dans-une-localit%C3%A9-du-nord-est"
-   }
-  ],
-  "GW": [
-   {
-    "cy": "GW",
-    "date": "25/12/2026",
-    "title": "Guinée-Bissau: le général Horta N'Tam gracie les militaires accusés de coup d'État",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique · AllAfrica (GW)",
-    "url": "https://www.rfi.fr/fr/afrique/20261225-guin%C3%A9e-bissau-le-g%C3%A9n%C3%A9ral-horta-n-tam-gracie-les-militaires-accus%C3%A9s-de-coup-d-%C3%A9tat"
+    "src": "Dakar Actu · Seneweb · Guineelive",
+    "url": "https://www.dakaractu.com/Guinee-des-affrontements-entre-forces-de-l-ordre-et-orpailleurs-font-plusieurs-morts-dans-une-localite-du-nord-est_a278122.html"
    }
   ],
   "KE": [
@@ -263,24 +243,6 @@
    },
    {
     "cy": "ML",
-    "date": "21/12/2026",
-    "title": "Mali : 10 civils, dont des enfants, tués dans le nord du pays",
-    "level": "rouge",
-    "weight": 2,
-    "src": "France 24",
-    "url": "https://www.france24.com/fr/vid%C3%A9o/20261221-mali-10-civils-dont-des-enfants-tu%C3%A9s-dans-le-nord-du-pays"
-   },
-   {
-    "cy": "ML",
-    "date": "20/12/2026",
-    "title": "Mali: dix civils d'une même famille tués par un drone, l'armée et Africa Corps mis en cause",
-    "level": "rouge",
-    "weight": 2,
-    "src": "RFI Afrique · Kassataya",
-    "url": "https://www.rfi.fr/fr/afrique/20261220-mali-dix-civils-d-une-m%C3%AAme-famille-tu%C3%A9s-par-un-drone-l-arm%C3%A9e-et-africa-corps-mis-en-cause"
-   },
-   {
-    "cy": "ML",
     "date": "17/12/2026",
     "title": "Mali : 18 Chinois enlevés sur des sites miniers libérés par l'armée, selon Bamako",
     "level": "marron",
@@ -291,20 +253,11 @@
    {
     "cy": "ML",
     "date": "15/12/2026",
-    "title": "Mali: plusieurs civils tués à Ménaka, le groupe État islamique au Sahel est «de plus en plus fort»",
+    "title": "Plusieurs civils tués à Ménaka, le groupe État islamique au Sahel est «de plus en plus fort»",
     "level": "rouge",
     "weight": 2,
-    "src": "RFI Afrique · AllAfrica (ML) · Seneweb",
-    "url": "https://www.rfi.fr/fr/afrique/20261215-mali-plusieurs-civils-tu%C3%A9s-%C3%A0-m%C3%A9naka-le-groupe-%C3%A9tat-islamique-au-sahel-est-de-plus-en-plus-fort"
-   },
-   {
-    "cy": "ML",
-    "date": "14/12/2026",
-    "title": "Mali: nouvel enlèvement d'un militant prodémocratie par la Sécurité d'État",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique · AllAfrica (ML)",
-    "url": "https://www.rfi.fr/fr/afrique/20261214-mali-nouvel-enl%C3%A8vement-d-un-militant-prod%C3%A9mocratie-par-la-s%C3%A9curit%C3%A9-d-%C3%A9tat"
+    "src": "AllAfrica (ML) · Seneweb · Dakar Actu",
+    "url": "https://fr.allafrica.com/stories/202612150549.html"
    },
    {
     "cy": "ML",
@@ -314,6 +267,15 @@
     "weight": 2,
     "src": "Malijet · fr.saharamedias.net",
     "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313247-frappes-aeriennes-larmee-annonce-au-moins-30-terroristes.html"
+   },
+   {
+    "cy": "ML",
+    "date": "27/10/2026",
+    "title": "Treize civils tués par une frappe de drone de l'armée, dans la région de Tombouctou",
+    "level": "rouge",
+    "weight": 2,
+    "src": "AllAfrica (ML) · Points Chauds Online",
+    "url": "https://fr.allafrica.com/stories/202610270196.html"
    }
   ],
   "MR": [
@@ -325,15 +287,6 @@
     "weight": 2,
     "src": "fr.saharamedias.net · Points Chauds Online",
     "url": "https://fr.saharamedias.net/lambassade-de-mauritanie-en-cote-divoire-saisit-les-autorites-apres-le-meurtre-dun-ressortissant-mauritanien-victime-dune-attaque-armee/"
-   },
-   {
-    "cy": "MR",
-    "date": "15/12/2026",
-    "title": "Mauritanie: la police disperse une manifestation contre «l’arrestation arbitraire» de militants",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique · AllAfrica (MR)",
-    "url": "https://www.rfi.fr/fr/afrique/20261215-mauritanie-la-police-disperse-une-manifestation-contre-l-arrestation-arbitraire-de-militants"
    }
   ],
   "MU": [
@@ -406,15 +359,6 @@
    },
    {
     "cy": "NE",
-    "date": "18/11/2026",
-    "title": "Nouvelle attaque dans la région de Dosso, dans le sud-ouest du Niger",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique · AllAfrica (NE)",
-    "url": "https://www.rfi.fr/fr/afrique/20261118-nouvelle-attaque-dans-la-r%C3%A9gion-de-dosso-dans-le-sud-ouest-du-niger"
-   },
-   {
-    "cy": "NE",
     "date": "27/10/2026",
     "title": "Frappe de drones tchadiens dans la région d’Agadez : L’ambassadeur tchadien au Niger convoqué au cabinet du Ministre des affaires étrangères",
     "level": "marron",
@@ -428,11 +372,20 @@
     "title": "Niger : Niamey accuse le Tchad d’une frappe de drone meurtrière avec l’appui de la France",
     "level": "rouge",
     "weight": 2,
-    "src": "Tchadinfos · RFI Afrique · Africanews",
+    "src": "Tchadinfos · Africanews · Africanews — Chaine panafricaine",
     "url": "https://tchadinfos.com/2026/10/26/niger-niamey-accuse-le-tchad-dune-frappe-de-drone-meurtriere-avec-lappui-de-la-france/"
    }
   ],
   "NG": [
+   {
+    "cy": "NG",
+    "date": "01/01/2027",
+    "title": "Imam, chef du village enlevé lors de la cérémonie de mariage à Sokoto",
+    "level": "marron",
+    "weight": 1,
+    "src": "Daily Trust",
+    "url": "https://dailytrust.com/imam-village-head-abducted-during-wedding-ceremony-in-sokoto/"
+   },
    {
     "cy": "NG",
     "date": "31/12/2026",
@@ -495,35 +448,17 @@
     "weight": 1,
     "src": "Premium Times",
     "url": "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
-   },
-   {
-    "cy": "NG",
-    "date": "27/12/2026",
-    "title": "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
-    "level": "marron",
-    "weight": 1,
-    "src": "Business News Nigeria · Vanguard",
-    "url": "https://businessday.ng/news-2/article/police-joint-security-forces-rescue-four-abducted-women-in-kogi/"
    }
   ],
   "SD": [
    {
     "cy": "SD",
     "date": "31/12/2026",
-    "title": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
+    "title": "Une attaque de drone tue le caméraman d'Al Jazeera Eltayib Hassan au Soudan",
     "level": "rouge",
     "weight": 2,
-    "src": "France 24 · RFI Afrique · Hiiraan Online — Somalie",
-    "url": "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
-   },
-   {
-    "cy": "SD",
-    "date": "31/12/2026",
-    "title": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique · AllAfrica francais",
-    "url": "https://www.rfi.fr/fr/afrique/20261231-soudan-des-images-satellites-t%C3%A9moignent-de-l-ampleur-de-l-attaque-des-fsr-%C3%A0-qadarif"
+    "src": "Hiiraan Online — Somalie · JoyOnline · Zambia Monitor",
+    "url": "https://www.hiiraan.com/news4/2026/Dec/207134/drone_attack_kills_al_jazeera_cameraman_eltayib_hassan_in_sudan.aspx"
    },
    {
     "cy": "SD",
@@ -558,7 +493,7 @@
     "title": "Au moins 33 civils tués lors d ' attaques de drones et d ' explosions de mines terrestres à travers le Kordofan occidental et le Nil bleu",
     "level": "rouge",
     "weight": 2,
-    "src": "Dabanga (anglais) · Tunisie Numérique · RFI Afrique",
+    "src": "Dabanga (anglais) · Tunisie Numérique · Darfur24",
     "url": "https://www.dabangasudan.org/en/all-news/article/at-least-33-civilians-killed-in-drone-attacks-and-landmine-explosions-across-west-kordofan-and-blue-nile"
    },
    {
@@ -578,6 +513,15 @@
     "weight": 2,
     "src": "Radio Tamazuj · Dabanga (anglais)",
     "url": "https://www.radiotamazuj.org/en/news/article/20-civilians-killed-by-saf-drone-in-north-darfur"
+   },
+   {
+    "cy": "SD",
+    "date": "04/12/2026",
+    "title": "Soudan: Une attaque de drone vise une résidence accueillant du personnel humanitaire",
+    "level": "marron",
+    "weight": 1,
+    "src": "AllAfrica francais",
+    "url": "https://fr.allafrica.com/stories/202612040129.html"
    }
   ],
   "SN": [
@@ -639,39 +583,12 @@
    },
    {
     "cy": "SO",
-    "date": "08/12/2026",
-    "title": "Somalie : les habitants de Baidoa pris au piège des combats",
-    "level": "marron",
-    "weight": 1,
-    "src": "Africanews — Chaine panafricaine · France 24",
-    "url": "http://fr.africanews.com/2026/12/08/somalie-baidoa-sous-les-violences-la-population-prise-au-piege-des-combats/"
-   },
-   {
-    "cy": "SO",
-    "date": "07/12/2026",
-    "title": "Somalie: de violents combats dans le Sud-Ouest, l'ancien président déchu revendique le contrôle d'une grande ville",
-    "level": "marron",
-    "weight": 1,
-    "src": "RFI Afrique · AllAfrica (SO)",
-    "url": "https://www.rfi.fr/fr/afrique/20261207-somalie-de-violents-combats-dans-le-sud-ouest-l-ancien-pr%C3%A9sident-d%C3%A9chu-revendique-le-contr%C3%B4le-d-une-grande-ville"
-   },
-   {
-    "cy": "SO",
     "date": "06/12/2026",
     "title": "Somalie : au moins huit blessés dans de nouveaux affrontements à Baidoa",
     "level": "rouge",
     "weight": 2,
     "src": "Africanews — Chaine panafricaine",
     "url": "http://fr.africanews.com/2026/12/06/somalie-au-moins-huit-blesses-dans-de-nouveaux-affrontements-a-baidoa/"
-   },
-   {
-    "cy": "SO",
-    "date": "30/11/2026",
-    "title": "Des civils auraient été tués lors d'une vague de frappes secrètes menées par les Émirats arabes unis et les États-Unis en Somalie",
-    "level": "rouge",
-    "weight": 2,
-    "src": "Hiiraan Online — Somalie · RFI Afrique · AllAfrica (SO)",
-    "url": "https://www.hiiraan.com/security4/2026/Nov/206889/civilians_reportedly_killed_in_wave_of_covert_uaeus_strikes_in_somalia.aspx"
    }
   ],
   "SS": [
@@ -810,12 +727,6 @@
  "signalements": {
   "CF": [
    {
-    "date": "29/12/2026",
-    "title": "Centrafrique: nouveaux combats meurtriers dans la région de la Vakaga",
-    "src": "RFI Afrique",
-    "url": "https://www.rfi.fr/fr/afrique/20261229-centrafrique-nouveaux-combats-meurtriers-dans-la-r%C3%A9gion-de-la-vakaga"
-   },
-   {
     "date": "15/12/2026",
     "title": "Bangui : une jeune maman et son bébé de 6 mois tués dans un braquage",
     "src": "Radio Ndeke Luka (RCA)",
@@ -866,12 +777,12 @@
     "url": "https://fr.allafrica.com/stories/202612250009.html"
    }
   ],
-  "MA": [
+  "GW": [
    {
-    "date": "18/12/2026",
-    "title": "Manifestation à Tunis, affrontements au Soudan du Sud, rejet du recours marocain par le TAS : l'hebdo Afrique",
-    "src": "France 24",
-    "url": "https://www.france24.com/fr/afrique/20261218-manifestation-%C3%A0-tunis-affrontements-au-soudan-du-sud-rejet-du-recours-marocain-par-le-tas-l-hebdo-afrique"
+    "date": "25/12/2026",
+    "title": "Le général Horta N'Tam gracie les militaires accusés de coup d'État",
+    "src": "AllAfrica (GW)",
+    "url": "https://fr.allafrica.com/stories/202612250009.html"
    }
   ],
   "MG": [
@@ -919,14 +830,14 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 2.8,
-   "evenements": 5,
+   "score": 2.5,
+   "evenements": 4,
    "confirmes": 1,
    "terroristes": 1,
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 3,
+   "score": 2.9,
    "evenements": 6,
    "confirmes": 1,
    "terroristes": 0,
@@ -947,15 +858,15 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 23.8,
-   "evenements": 76,
-   "confirmes": 22,
+   "score": 23.1,
+   "evenements": 74,
+   "confirmes": 21,
    "terroristes": 1,
    "terroristesConfirmes": 1
   },
   "CF": {
-   "score": 1.8,
-   "evenements": 9,
+   "score": 1.5,
+   "evenements": 8,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -968,10 +879,10 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 6,
-   "evenements": 10,
+   "score": 5.6,
+   "evenements": 9,
    "confirmes": 3,
-   "terroristes": 2,
+   "terroristes": 1,
    "terroristesConfirmes": 1
   },
   "CV": {
@@ -1010,8 +921,8 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 3.5,
-   "evenements": 10,
+   "score": 3.2,
+   "evenements": 9,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1052,9 +963,9 @@
    "terroristesConfirmes": 0
   },
   "GW": {
-   "score": 0.8,
+   "score": 0.3,
    "evenements": 2,
-   "confirmes": 1,
+   "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1094,30 +1005,30 @@
    "terroristesConfirmes": 0
   },
   "MA": {
-   "score": 0.7,
-   "evenements": 4,
+   "score": 0.5,
+   "evenements": 3,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "MG": {
-   "score": 2.7,
-   "evenements": 12,
+   "score": 2.6,
+   "evenements": 11,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9.5,
-   "evenements": 20,
-   "confirmes": 9,
+   "score": 6.2,
+   "evenements": 18,
+   "confirmes": 5,
    "terroristes": 3,
    "terroristesConfirmes": 1
   },
   "MR": {
-   "score": 1.9,
+   "score": 1.6,
    "evenements": 3,
-   "confirmes": 2,
+   "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1150,14 +1061,14 @@
    "terroristesConfirmes": 0
   },
   "NE": {
-   "score": 2,
+   "score": 1.9,
    "evenements": 4,
    "confirmes": 1,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.8,
+   "score": 52.6,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -1178,9 +1089,9 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.7,
-   "evenements": 34,
-   "confirmes": 10,
+   "score": 15.7,
+   "evenements": 33,
+   "confirmes": 9,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1199,9 +1110,9 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 6.7,
+   "score": 6.2,
    "evenements": 23,
-   "confirmes": 5,
+   "confirmes": 3,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
@@ -1227,10 +1138,10 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.8,
-   "evenements": 12,
+   "score": 8.2,
+   "evenements": 11,
    "confirmes": 4,
-   "terroristes": 3,
+   "terroristes": 2,
    "terroristesConfirmes": 1
   },
   "TG": {
@@ -1255,8 +1166,8 @@
    "terroristesConfirmes": 0
   },
   "UG": {
-   "score": 0.5,
-   "evenements": 3,
+   "score": 0.8,
+   "evenements": 4,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1315,8 +1226,8 @@
     ],
     "Incendies et explosions accidentelles": [
      3,
-     9,
-     6
+     8,
+     5
     ]
    },
    "zonesAccidents": [
@@ -1365,18 +1276,6 @@
        "Côte d’Ivoire : 14 morts dans un accident sur l’axe Aboisso-Noé, Amadou Koné présente les condoléances du gouvernement",
        "Lebanco",
        "https://www.lebanco.net/news/52273-cote-divoire-14-morts-dans-un-accident-sur-laxe-aboisso-noe-amadou-kone-presente-les-condoleances-du-gouvernement.html"
-      ]
-     ]
-    ],
-    [
-     "Bondoukou",
-     1,
-     [
-      [
-       "06/11/2026",
-       "Côte d'Ivoire: à Bondoukou, reprise des activités en demi-teinte après l'incendie du marché",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/podcasts/reportage-afrique/20261106-c%C3%B4te-d-ivoire-%C3%A0-bondoukou-reprise-des-activit%C3%A9s-en-demi-teinte-apr%C3%A8s-l-incendie-du-march%C3%A9"
       ]
      ]
     ],
@@ -1556,8 +1455,8 @@
    "tendance": [
     3,
     1,
-    216,
-    116
+    209,
+    115
    ],
    "lieux": [
     [
@@ -1715,9 +1614,9 @@
      [
       [
        "28/12/2026",
-       "Angola: huit mois après les inondations, l'impatience grandit chez les sinistrés de Benguela",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261228-angola-huit-mois-apr%C3%A8s-les-inondations-l-impatience-grandit-chez-les-sinistr%C3%A9s-de-benguela"
+       "Huit mois après les inondations, l'impatience grandit chez les sinistrés de Benguela",
+       "AllAfrica (AO)",
+       "https://fr.allafrica.com/stories/202612280152.html"
       ]
      ]
     ],
@@ -1760,17 +1659,6 @@
     },
     {
      "date": "28/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Angola: huit mois après les inondations, l'impatience grandit chez les sinistrés de Benguela",
-     "extrait": "En Angola, à 500 kilomètres au sud de Luanda, la ville de Benguela porte encore les stigmates des inondations d'avril 2026.",
-     "lieu": "Benguela",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261228-angola-huit-mois-apr%C3%A8s-les-inondations-l-impatience-grandit-chez-les-sinistr%C3%A9s-de-benguela"
-    },
-    {
-     "date": "28/12/2026",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Une collision entre une voiture et une moto fait une mort et six blessés à Malanje",
@@ -1790,6 +1678,17 @@
      "recoupe": false,
      "src": "O País (Angola)",
      "url": "https://opais.ao/ultima_hora/acidentes-de-viacao-matam-cinco-pessoas-e-deixam-27-feridos-em-luanda/"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Inondations et intempéries",
+     "niveau": "mod",
+     "titre": "Huit mois après les inondations, l'impatience grandit chez les sinistrés de Benguela",
+     "extrait": "[RFI] En Angola, à 500 kilomètres au sud de Luanda, la ville de Benguela porte encore les stigmates des inondations d'avril 2026.",
+     "lieu": "Benguela",
+     "recoupe": true,
+     "src": "AllAfrica (AO)",
+     "url": "https://fr.allafrica.com/stories/202612280152.html"
     },
     {
      "date": "26/12/2026",
@@ -1861,7 +1760,7 @@
    "tendance": [
     1,
     1,
-    138,
+    134,
     19
    ],
    "lieux": [
@@ -1907,8 +1806,8 @@
   "BF": {
    "stats": {
     "Autres violences": [
+     1,
      2,
-     3,
      0
     ],
     "Attaques et combats": [
@@ -1918,8 +1817,8 @@
     ],
     "Terrorisme": [
      7,
-     13,
-     6
+     11,
+     4
     ],
     "Criminalité violente": [
      1,
@@ -2051,10 +1950,10 @@
     }
    ],
    "tendance": [
-    11,
-    7,
-    341,
-    197
+    10,
+    5,
+    328,
+    186
    ],
    "lieux": [
     [
@@ -2063,7 +1962,7 @@
      2,
      [
       [
-       "26/12/2026",
+       "25/12/2026",
        "Burkina : au moins 30 civils tués par des « hommes armés » dans l’est",
        "Dakar Actu",
        "https://www.dakaractu.com/Burkina-au-moins-30-civils-tues-par-des-hommes-armes-dans-l-est_a279643.html"
@@ -2108,7 +2007,7 @@
      1,
      [
       [
-       "26/12/2026",
+       "25/12/2026",
        "Burkina : au moins 30 civils tués par des « hommes armés » dans l’est",
        "Dakar Actu",
        "https://www.dakaractu.com/Burkina-au-moins-30-civils-tues-par-des-hommes-armes-dans-l-est_a279643.html"
@@ -2177,7 +2076,7 @@
      "url": "https://www.myjoyonline.com/wuru-emerges-as-security-flashpoint-amid-concerns-over-jihadists-infiltration-along-ghana-burkina-faso-border/"
     },
     {
-     "date": "26/12/2026",
+     "date": "25/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Burkina : au moins 30 civils tués par des « hommes armés » dans l’est",
@@ -2186,17 +2085,6 @@
      "recoupe": true,
      "src": "Dakar Actu",
      "url": "https://www.dakaractu.com/Burkina-au-moins-30-civils-tues-par-des-hommes-armes-dans-l-est_a279643.html"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Burkina Faso: des dizaines de civils tués dans des villages du sud-est du pays",
-     "extrait": "Dans le sud-est du Burkina Faso, des massacres de civils ont été perpétrés ce lundi 21 décembre 2026.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261224-burkina-faso-des-dizaines-de-civils-tu%C3%A9s-dans-des-villages-du-sud-est-du-pays"
     },
     {
      "date": "23/12/2026",
@@ -2252,24 +2140,35 @@
      "recoupe": false,
      "src": "GBC Ghana Online",
      "url": "https://www.gbcghanaonline.com/general/burkina-faso-5/2026/"
+    },
+    {
+     "date": "06/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Le président Traoré du Burkina Faso sollicite le soutien du Nigeria pour une guerre commune contre le terrorisme",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/burkina-fasos-traore-woos-nigeria-for-joint-war-against-terrorism/"
     }
    ]
   },
   "BI": {
    "stats": {
-    "Autres violences": [
-     4,
-     5,
-     1
-    ],
     "Attaques et combats": [
      4,
-     5,
-     1
+     6,
+     2
     ],
     "Criminalité violente": [
      1,
      1,
+     0
+    ],
+    "Autres violences": [
+     3,
+     3,
      0
     ]
    },
@@ -2328,10 +2227,10 @@
     }
    ],
    "tendance": [
-    9,
+    8,
     2,
-    81,
-    16
+    78,
+    15
    ],
    "lieux": [
     [
@@ -2508,26 +2407,26 @@
      "url": "https://www.sosmediasburundi.org/2026/12/14/kakuma-kenya-un-refugie-burundais-grievement-blesse-lors-dune-attaque-de-bandits-armes/"
     },
     {
-     "date": "11/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Les rebelles de Kabila demandent au Burundi de rester en dehors du conflit en RD du Congo",
-     "extrait": "Des troupes burundaises sont actuellement déployées en RDC dans le cadre d'un accord de sécurité bilatéral et combattent les forces du FRN.",
+     "date": "02/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Burundi : des milliers de Congolais fuient Uvira alors que les combats s'intensifient",
+     "extrait": "Depuis le début de la semaine, environ 6000 Congolais ont fui les affrontements qui opposent les Forces armées congolaises aux rebelles du FRN",
      "lieu": "",
-     "recoupe": true,
-     "src": "BBC Afrique",
-     "url": "https://www.bbc.com/afrique/articles/cmkg50w722n1o?at_medium=RSS&at_campaign=rss"
+     "recoupe": false,
+     "src": "Africanews — Chaine panafricaine",
+     "url": "http://fr.africanews.com/2026/12/02/burundi-des-milliers-de-congolais-fuient-uvira-alors-que-les-combats-sintensifient/"
     },
     {
      "date": "02/12/2026",
-     "type": "Autres violences",
+     "type": "Attaques et combats",
      "niveau": "high",
-     "titre": "Des milliers de personnes fuient vers le Burundi face à l'avancée des rebelles menés par Kabila en République démocratique du Congo",
-     "extrait": "Il s'agit de l'avancée la plus significative depuis la nomination de l'ancien président Joseph Kabila à la tête de la nouvelle alliance rebelle.",
+     "titre": "Burundi : les combats entre le FRN, les FARDC et leurs alliés contraignent de nouvelles familles congolaises à fuir vers Bukinanyana",
+     "extrait": "SOS Médias Burundi Bukinanyana, 2 décembre 2026 — De nouvelles familles congolaises fuyant les affrontements entre les combattants du Front pour la refondation de la nation (FRN), les Forces armées",
      "lieu": "",
-     "recoupe": true,
-     "src": "BBC Afrique",
-     "url": "https://www.bbc.com/afrique/articles/cx30gjnpqr49o?at_medium=RSS&at_campaign=rss"
+     "recoupe": false,
+     "src": "SOS Médias Burundi",
+     "url": "https://www.sosmediasburundi.org/2026/12/02/burundi-les-combats-entre-le-frn-les-fardc-et-leurs-allies-contraignent-de-nouvelles-familles-congolaises-a-fuir-vers-bukinanyana/"
     }
    ]
   },
@@ -2705,8 +2604,8 @@
    "tendance": [
     15,
     2,
-    163,
-    49
+    158,
+    47
    ],
    "lieux": [
     [
@@ -2915,7 +2814,7 @@
     1,
     0,
     19,
-    7
+    6
    ],
    "lieux": [],
    "derniers": [
@@ -2934,15 +2833,15 @@
   },
   "CD": {
    "stats": {
-    "Attaques et combats": [
-     53,
-     62,
-     9
-    ],
     "Autres violences": [
      20,
      26,
      6
+    ],
+    "Attaques et combats": [
+     51,
+     59,
+     8
     ],
     "Criminalité violente": [
      4,
@@ -2967,8 +2866,8 @@
    },
    "accidents": {
     "Épidémies": [
-     58,
-     69,
+     53,
+     64,
      11
     ],
     "Accidents de la route": [
@@ -3147,6 +3046,17 @@
    "derniersAccidents": [
     {
      "date": "01/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Ebola en RDC : MSF rapporte une propagation vers des zones peu préparées",
+     "extrait": "À Butembo, la coordinatrice du projet Ebola de MSF alerte sur la propagation vers des zones peu préparées et sur la fragilité des primes des agents de santé.",
+     "lieu": "",
+     "recoupe": true,
+     "src": "Senego",
+     "url": "https://senego.com/ebola-en-rdc-msf-rapporte-une-propagation-vers-des-zones-peu-preparees_2041397.html"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Kwango : au moins 11 morts dans un accident de circulation sur la RN1 à Pont-Kwango",
@@ -3171,34 +3081,23 @@
      "date": "01/01/2027",
      "type": "Épidémies",
      "niveau": "mod",
-     "titre": "RD Congo : le personnel médical contre Ebola menacé par les combats",
-     "extrait": "En République démocratique du Congo, les tensions sécuritaires et diplomatiques se sont accrues dans la province de l'Ituri, dans l'Est du pays.",
-     "lieu": "Beni, Kinshasa",
-     "recoupe": true,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261126-rd-congo-le-personnel-m%C3%A9dical-contre-ebola-menac%C3%A9e-par-les-combats"
+     "titre": "Ebola en Ituri : 50 millions USD de la Banque mondiale pour appuyer les familles affectées",
+     "extrait": "Plus de 37 000 personnes affectées par l’épidémie d’Ebola en Ituri vont bénéficier d’un appui social destiné à favoriser leur relèvement économique.",
+     "lieu": "Ituri, Bas-Uele",
+     "recoupe": false,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2026/11/27/actualite/sante/ebola-en-ituri-50-millions-usd-de-la-banque-mondiale-pour-appuyer-les"
     },
     {
      "date": "01/01/2027",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "RDC: «Ebola continue de se propager vers de nouvelles zones où les structures sanitaires sont peu préparées»",
-     "extrait": "En République démocratique du Congo, l’année commence sous la pression d’Ebola, avec plus de 14 000 cas confirmés et plus de 7 000 décès, selon les derniers chiffres de l’Institut national de santé…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20270101-rdc-ebola-continue-de-se-propager-vers-de-nouvelles-zones-o%C3%B9-les-structures-sanitaires-sont-peu-pr%C3%A9par%C3%A9es"
-    },
-    {
-     "date": "31/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
-     "titre": "RDC: nouveau bilan des inondations, le gouvernement prépare une deuxième phase d’assistance",
-     "extrait": "À Kinshasa, capitale de la République démocratique du Congo (RDC), les inondations continuent de semer la mort et de laisser des familles dans l’angoisse.",
+     "titre": "Nouveau bilan des inondations, le gouvernement prépare une deuxième phase d'assistance",
+     "extrait": "[RFI] À Kinshasa, capitale de la République démocratique du Congo (RDC), les inondations continuent de semer la mort et de laisser des familles dans l'angoisse.",
      "lieu": "",
      "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261231-rdc-nouveau-bilan-des-inondations-le-gouvernement-pr%C3%A9pare-une-deuxi%C3%A8me-phase-d-assistance"
+     "src": "AllAfrica (CD)",
+     "url": "https://fr.allafrica.com/stories/202701010047.html"
     },
     {
      "date": "31/12/2026",
@@ -3246,26 +3145,26 @@
     },
     {
      "date": "30/12/2026",
-     "type": "Épidémies",
+     "type": "Inondations et intempéries",
      "niveau": "mod",
-     "titre": "\"Ils m'ont aspergée d'essence\" : en RD Congo, les agressions de soignants d'Ebola en hausse",
-     "extrait": "La République démocratique du Congo n'arrive toujours pas à maîtriser l'épidémie d'Ebola. Le manque de confiance envers les autorités sanitaires constitue un des principaux obstacles.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/afrique/20261230-aspergee-essence-rdc-agressions-soignants-ebola-hausse"
+     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
+     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
+     "lieu": "Kinshasa",
+     "recoupe": true,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
     }
    ],
    "tendance": [
-    95,
-    17,
-    1084,
-    170
+    93,
+    16,
+    1025,
+    156
    ],
    "lieux": [
     [
      "Ituri",
-     14,
+     13,
      8,
      [
       [
@@ -3302,7 +3201,7 @@
     ],
     [
      "Sud-Kivu",
-     14,
+     13,
      0,
      [
       [
@@ -3339,7 +3238,7 @@
     ],
     [
      "Uvira",
-     14,
+     13,
      0,
      [
       [
@@ -3368,9 +3267,9 @@
       ],
       [
        "22/12/2026",
-       "RDC: intenses combats à Sange, au nord d'Uvira, entre l'armée et les rebelles du FRN",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261220-rdc-intenses-combats-%C3%A0-sange-au-nord-d-uvira-entre-l-arm%C3%A9e-et-les-rebelles-du-frn"
+       "Intenses combats à Sange, au nord d'Uvira, entre l'armée et les rebelles du FRN",
+       "AllAfrica (CD)",
+       "https://fr.allafrica.com/stories/202612210314.html"
       ]
      ]
     ],
@@ -3721,9 +3620,9 @@
       ],
       [
        "09/12/2026",
-       "Est de la RDC: à Bukavu, une manifestation pour un couloir humanitaire et la cessation des hostilités",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261208-est-de-la-rdc-%C3%A0-bukavu-une-manifestation-pour-un-couloir-humanitaire-et-la-cessation-des-hostilit%C3%A9s"
+       "Est du pays - À Bukavu, une manifestation pour un couloir humanitaire et la cessation des hostilités",
+       "AllAfrica (CD)",
+       "https://fr.allafrica.com/stories/202612090198.html"
       ]
      ]
     ],
@@ -4114,8 +4013,8 @@
   "CF": {
    "stats": {
     "Attaques et combats": [
-     4,
-     7,
+     3,
+     6,
      3
     ],
     "Enlèvements": [
@@ -4146,8 +4045,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     4,
-     4,
+     3,
+     3,
      0
     ],
     "Effondrements et naufrages": [
@@ -4271,17 +4170,6 @@
      "url": "https://corbeaunews-centrafrique.org/lancien-premier-ministre-martin-ziguele-economiste-et-president-du-mlpc-previent-dun-risque-deffondrement-de-la-richesse-nationale/"
     },
     {
-     "date": "04/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Centrafrique: plusieurs migrants expulsés des États-Unis blessés dans un incendie",
-     "extrait": "En Centrafrique, plusieurs migrants expulsés des États-Unis ont été blessés dans un incendie qui s’est déclaré mardi 1er décembre dans la soirée, dans leur lieu d’hébergement, situé dans le Ier…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261204-centrafrique-plusieurs-migrants-expuls%C3%A9s-des-%C3%A9tats-unis-bless%C3%A9s-dans-un-incendie"
-    },
-    {
      "date": "03/12/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
@@ -4294,10 +4182,10 @@
     }
    ],
    "tendance": [
-    26,
+    25,
     6,
-    188,
-    35
+    182,
+    34
    ],
    "lieux": [
     [
@@ -4339,7 +4227,7 @@
     ],
     [
      "Vakaga",
-     5,
+     4,
      0,
      [
       [
@@ -4347,12 +4235,6 @@
        "Ouanda-Djallé : après avoir été surpris avec son épouse sur son lit, un soldat FACA poignardé par le mari , ses collègues sèment la panique dans la ville",
        "Corbeau News Centrafrique",
        "https://corbeaunews-centrafrique.org/ouanda-djalle-soldat-faca-poignarde/"
-      ],
-      [
-       "29/12/2026",
-       "Centrafrique: nouveaux combats meurtriers dans la région de la Vakaga",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261229-centrafrique-nouveaux-combats-meurtriers-dans-la-r%C3%A9gion-de-la-vakaga"
       ],
       [
        "29/12/2026",
@@ -4437,17 +4319,6 @@
     },
     {
      "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Centrafrique: nouveaux combats meurtriers dans la région de la Vakaga",
-     "extrait": "Des combats ont eu lieu dans le Nord-Est de la Centrafrique ce lundi 28 décembre, dans la région de la Vakaga.",
-     "lieu": "Vakaga",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261229-centrafrique-nouveaux-combats-meurtriers-dans-la-r%C3%A9gion-de-la-vakaga"
-    },
-    {
-     "date": "29/12/2026",
      "type": "Autres violences",
      "niveau": "high",
      "titre": "Centrafrique : l’armée annonce la neutralisation d’une quinzaine d’hommes armés dans le Nord-est",
@@ -4511,6 +4382,17 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/une-armee-otage-politique-le-constat-delie-oueifio-sur-linfiltration-des-fibres-ethniques-et-financieres-dans-la-defense-nationale/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "La subordination du pouvoir judiciaire au pouvoir exécutif, les notions d’atteinte à la sûreté de l’État, de comploteur, de terroriste, de criminel en RCA… des qualifications à géométrie variable au service du pouvoir",
+     "extrait": "Écouter l’articleTélécharger Depuis le 21 décembre 2026, des quotidiens indépendants centrafricains évoquent une nouvelle affaire judiciaire en République centrafricaine au travers du prisme de…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Corbeau News Centrafrique",
+     "url": "https://corbeaunews-centrafrique.org/armel-sayo-justice-centrafrique/"
     }
    ]
   },
@@ -4658,8 +4540,8 @@
      1
     ],
     "Terrorisme": [
-     3,
-     3,
+     2,
+     2,
      0
     ],
     "Autres violences": [
@@ -4773,12 +4655,12 @@
      "date": "25/12/2026",
      "type": "Épidémies",
      "niveau": "mod",
-     "titre": "Cameroun: un dispositif anti-choléra mis en place à Yaoundé",
-     "extrait": "Au Cameroun, un petit cadeau de Noël à Yaoundé : des points d'eau potable ont été rétrocédés aux populations des quartiers à risque de choléra.",
+     "titre": "Cameroun: Un dispositif anti-choléra mis en place à Yaoundé",
+     "extrait": "[RFI] Au Cameroun, un petit cadeau de Noël à Yaoundé : des points d'eau potable ont été rétrocédés aux populations des quartiers à risque de choléra.",
      "lieu": "Yaoundé",
      "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261225-cameroun-un-dispositif-anti-chol%C3%A9ra-mis-en-place-%C3%A0-yaound%C3%A9"
+     "src": "AllAfrica francais",
+     "url": "https://fr.allafrica.com/stories/202612250012.html"
     },
     {
      "date": "22/12/2026",
@@ -4870,10 +4752,10 @@
     }
    ],
    "tendance": [
-    15,
+    14,
     2,
-    262,
-    51
+    245,
+    52
    ],
    "lieux": [
     [
@@ -4901,9 +4783,9 @@
       ],
       [
        "07/12/2026",
-       "Dans l’Extrême-Nord du Cameroun, l’ONU dresse un état des lieux des enlèvements, décès, et déplacés internes",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261207-dans-l-extr%C3%AAme-nord-du-cameroun-l-onu-dresse-un-%C3%A9tat-des-lieux-des-enl%C3%A8vements-d%C3%A9c%C3%A8s-et-d%C3%A9plac%C3%A9s-internes"
+       "Dans l'Extrême-Nord du pays, l'ONU dresse un état des lieux des enlèvements, décès, et déplacés internes",
+       "AllAfrica (CM)",
+       "https://fr.allafrica.com/stories/202612070230.html"
       ]
      ]
     ],
@@ -5000,17 +4882,6 @@
      "url": "https://actucameroun.com/2026/12/30/bamenda-la-presidente-de-labakwa-sports-academy-enlevee-par-des-hommes-armes/"
     },
     {
-     "date": "29/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Cameroun: douze militaires tués dans une attaque du groupe Iswap dans le nord du pays",
-     "extrait": "Douze militaires camerounais sont morts samedi dernier dans une attaque attribuée à l'un des groupes issus de Boko Haram, l’État islamique en Afrique de l’Ouest, l'Iswap.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261229-cameroun-douze-militaires-tu%C3%A9s-dans-une-attaque-du-groupe-iswap-dans-le-nord-du-pays"
-    },
-    {
      "date": "27/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -5075,6 +4946,17 @@
      "recoupe": false,
      "src": "Actu Cameroun",
      "url": "https://actucameroun.com/2026/12/15/douala-yaounde-deux-faux-gendarmes-arretes-apres-le-rapt-et-lextorsion-de-20-millions-de-fcfa/"
+    },
+    {
+     "date": "13/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Contentieux des législatives 2027 : le RDPC, le MINAT et le PDC attaquent quatre listes du MRC",
+     "extrait": "À l’issue des délais de recours du contentieux pré-électoral pour les élections législatives de 2027, le Collectif Sylvain Souop annonce avoir saisi le Conseil constitutionnel […]",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actu Cameroun",
+     "url": "https://actucameroun.com/2026/12/12/contentieux-des-legislatives-2027-le-rdpc-le-minat-et-le-pdc-attaquent-quatre-listes-du-mrc/"
     }
    ]
   },
@@ -5210,7 +5092,7 @@
    "tendance": [
     2,
     0,
-    39,
+    40,
     8
    ],
    "lieux": [],
@@ -5493,8 +5375,8 @@
    "tendance": [
     14,
     2,
-    312,
-    81
+    306,
+    79
    ],
    "lieux": [
     [
@@ -5552,12 +5434,12 @@
      "date": "29/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
-     "titre": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
-     "extrait": "Quelques jours après des affrontements entre l'armée tchadienne et des jihadistes du groupe Boko Haram dans la province du lac Tchad qui ont fait 56 morts dans les rangs de l'armée, et la réaction…",
+     "titre": "Attaque meurtrière contre l'armée tchadienne - L'Algerie se pose en médiatrice entre le Niger et le Tchad",
+     "extrait": "[RFI] Quelques jours après des affrontements entre l'armée tchadienne et des jihadistes du groupe Boko Haram dans la province du lac Tchad qui ont fait 56 morts dans les rangs de l'armée, et la…",
      "lieu": "",
      "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad"
+     "src": "AllAfrica (TD)",
+     "url": "https://fr.allafrica.com/stories/202612290248.html"
     },
     {
      "date": "29/12/2026",
@@ -5665,8 +5547,8 @@
    "accidents": {
     "Incendies et explosions accidentelles": [
      0,
-     2,
-     2
+     3,
+     3
     ],
     "Effondrements et naufrages": [
      1,
@@ -5707,12 +5589,23 @@
      "date": "27/11/2026",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
-     "titre": "En Égypte, un incendie sur une autoroute du Caire fait une trentaine de morts",
-     "extrait": "Mercredi, un incendie s'est déclaré dans l'agglomération du Caire, en Égypte, lorsqu'un camion chargé de carburant s'est renversé sur une autoroute très fréquentée.",
+     "titre": "Égypte : émotion et recueillement aux funérailles des victimes de l’incendie du Caire",
+     "extrait": "L’émotion était vive vendredi dans le quartier de Waraq, au Caire.",
      "lieu": "",
-     "recoupe": true,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/afrique/20261125-en-%C3%A9gypte-un-incendie-sur-une-autoroute-du-caire-fait-une-trentaine-de-morts"
+     "recoupe": false,
+     "src": "Africanews — Chaine panafricaine",
+     "url": "http://fr.africanews.com/2026/11/27/egypte-emotion-et-recueillement-aux-funerailles-des-victimes-de-lincendie-du-caire/"
+    },
+    {
+     "date": "26/11/2026",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "30 morts et 15 blessés dans un incendie impliquant un camion-citerne près du Caire",
+     "extrait": "[La Presse] Un incendie impliquant un camion-citerne transportant des produits pétroliers a fait 30 morts et 15 blessés, selon un bilan préliminaire communiqué mercredi par le ministère égyptien de…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (EG)",
+     "url": "https://fr.allafrica.com/stories/202611260184.html"
     },
     {
      "date": "26/11/2026",
@@ -5729,8 +5622,8 @@
    "tendance": [
     3,
     0,
-    55,
-    14
+    53,
+    13
    ],
    "lieux": [],
    "derniers": [
@@ -5777,8 +5670,8 @@
      0
     ],
     "Attaques et combats": [
-     7,
-     7,
+     6,
+     6,
      0
     ],
     "Autres violences": [
@@ -5787,53 +5680,16 @@
      0
     ]
    },
-   "accidents": {
-    "Épidémies": [
-     1,
-     1,
-     0
-    ]
-   },
+   "accidents": {},
    "zonesAccidents": [],
-   "derniersAccidents": [
-    {
-     "date": "01/01/2027",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Escalade entre le Soudan et l'Éthiopie, cessez-le-feu en RDC, Ebola court toujours : l'hebdo Afrique",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/afrique/20270101-escalade-entre-soudan-%C3%A9thiopie-cessez-le-feu-rdc-ebola-court-toujours-l-hebdo-afrique"
-    }
-   ],
+   "derniersAccidents": [],
    "tendance": [
-    10,
+    9,
     0,
-    139,
-    11
+    128,
+    10
    ],
    "lieux": [
-    [
-     "Addis-Abeba",
-     2,
-     0,
-     [
-      [
-       "31/12/2026",
-       "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
-       "Egypt Independent",
-       "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
-      ],
-      [
-       "25/12/2026",
-       "Trois morts dans des affrontements à la frontière entre le Soudan et Addis Abeba",
-       "France 24",
-       "https://www.france24.com/fr/vid%C3%A9o/20261225-trois-morts-dans-des-affrontements-%C3%A0-la-fronti%C3%A8re-entre-le-soudan-et-addis-abeba"
-      ]
-     ]
-    ],
     [
      "Addis Ababa",
      1,
@@ -5844,6 +5700,19 @@
        "Un analyste soudanais accuse l’Égypte de pousser le Soudan vers une confrontation avec l’Éthiopie",
        "Fana Broadcasting (anglais)",
        "https://www.fanamc.com/english/sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia/?utm_source=rss&utm_medium=rss&utm_campaign=sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia"
+      ]
+     ]
+    ],
+    [
+     "Addis-Abeba",
+     1,
+     0,
+     [
+      [
+       "31/12/2026",
+       "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
+       "Egypt Independent",
+       "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
       ]
      ]
     ]
@@ -5925,17 +5794,6 @@
      "recoupe": false,
      "src": "Fana Broadcasting (anglais)",
      "url": "https://www.fanamc.com/english/sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia/?utm_source=rss&utm_medium=rss&utm_campaign=sudanese-analyst-accuses-egypt-of-pushing-sudan-toward-confrontation-with-ethiopia"
-    },
-    {
-     "date": "25/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Trois morts dans des affrontements à la frontière entre le Soudan et Addis Abeba",
-     "extrait": "L'Éthiopie joue-t-elle un rôle dans la guerre au Soudan ? La tension monte entre Khartoum et Addis Abeba, à tel point que des affrontements ont éclaté à la frontière.",
-     "lieu": "Addis-Abeba",
-     "recoupe": false,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261225-trois-morts-dans-des-affrontements-%C3%A0-la-fronti%C3%A8re-entre-le-soudan-et-addis-abeba"
     },
     {
      "date": "25/12/2026",
@@ -6183,8 +6041,8 @@
    "tendance": [
     3,
     0,
-    292,
-    35
+    287,
+    34
    ],
    "lieux": [
     [
@@ -6255,8 +6113,8 @@
      4
     ],
     "Terrorisme": [
-     0,
      1,
+     2,
      1
     ],
     "Enlèvements": [
@@ -6424,10 +6282,10 @@
     }
    ],
    "tendance": [
-    30,
+    31,
     13,
-    415,
-    218
+    420,
+    216
    ],
    "lieux": [
     [
@@ -6612,13 +6470,24 @@
    ],
    "derniers": [
     {
-     "date": "31/12/2026",
+     "date": "01/01/2027",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Mahama s'engage à renforcer les frontières et le partage de renseignements pour lutter contre le terrorisme",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "JoyOnline",
+     "url": "https://www.myjoyonline.com/mahama-pledges-stronger-borders-intelligence-sharing-to-combat-terrorism/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Autres violences",
      "niveau": "mod",
      "titre": "Le Ghana a perdu 39 soldats de la paix dans la force de l'ONU mettant fin à sa mission de 48 ans au Liban",
      "extrait": "",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "3news",
      "url": "https://3news.com/news/unifil-mission-ends-ghana-peacekeepers"
     },
@@ -6709,17 +6578,6 @@
      "recoupe": true,
      "src": "Mali 24",
      "url": "https://mali24.info/ghana-la-police-dejoue-un-braquage-arme-visant-le-site-minier-de-kunche-quatre-suspects-aux-arrets/"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Jordan pend trois hommes sur l'attaque de l'église Karak qui a tué neuf",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "3news",
-     "url": "https://3news.com/news/world/jordan-executions-karak-church-attack"
     }
    ]
   },
@@ -6776,7 +6634,7 @@
    "tendance": [
     3,
     1,
-    74,
+    73,
     25
    ],
    "lieux": [
@@ -6865,8 +6723,8 @@
     ],
     "Terrorisme": [
      0,
-     2,
-     2
+     1,
+     1
     ],
     "Enlèvements": [
      1,
@@ -6886,8 +6744,8 @@
      1
     ],
     "Accidents de la route": [
-     6,
-     11,
+     7,
+     12,
      5
     ]
    },
@@ -7043,6 +6901,24 @@
      ]
     ],
     [
+     "Boffa",
+     2,
+     [
+      [
+       "01/01/2027",
+       "Boffa : un pêcheur tué dans une collision entre un navire et une pirogue à Koukoudé",
+       "Guineematin.com",
+       "https://guineematin.com/2027/01/01/boffa-un-pecheur-tue-dans-une-collision-entre-un-navire-et-une-pirogue-a-koukoude/?utm_source=rss&utm_medium=rss&utm_campaign=boffa-un-pecheur-tue-dans-une-collision-entre-un-navire-et-une-pirogue-a-koukoude"
+      ],
+      [
+       "21/11/2026",
+       "Collision entre une barge de Bel Air Mining et une pirogue à Boffa : les corps des deux pêcheurs retrouvés",
+       "Guineematin.com",
+       "https://guineematin.com/2026/11/21/collision-entre-une-barge-de-bel-air-mining-et-une-pirogue-a-boffa-les-corps-des-deux-pecheurs-retrouves/?utm_source=rss&utm_medium=rss&utm_campaign=collision-entre-une-barge-de-bel-air-mining-et-une-pirogue-a-boffa-les-corps-des-deux-pecheurs-retrouves"
+      ]
+     ]
+    ],
+    [
      "Kouroussa",
      2,
      [
@@ -7057,18 +6933,6 @@
        "Kouroussa : 3 morts et plusieurs blessés dans un accident de la circulation",
        "Guineematin.com",
        "https://guineematin.com/2026/11/18/kouroussa-3-morts-et-plusieurs-blesses-dans-un-accident-de-la-circulation/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-3-morts-et-plusieurs-blesses-dans-un-accident-de-la-circulation"
-      ]
-     ]
-    ],
-    [
-     "Boffa",
-     1,
-     [
-      [
-       "21/11/2026",
-       "Collision entre une barge de Bel Air Mining et une pirogue à Boffa : les corps des deux pêcheurs retrouvés",
-       "Guineematin.com",
-       "https://guineematin.com/2026/11/21/collision-entre-une-barge-de-bel-air-mining-et-une-pirogue-a-boffa-les-corps-des-deux-pecheurs-retrouves/?utm_source=rss&utm_medium=rss&utm_campaign=collision-entre-une-barge-de-bel-air-mining-et-une-pirogue-a-boffa-les-corps-des-deux-pecheurs-retrouves"
       ]
      ]
     ],
@@ -7198,6 +7062,17 @@
      "date": "01/01/2027",
      "type": "Accidents de la route",
      "niveau": "mod",
+     "titre": "Boffa : un pêcheur tué dans une collision entre un navire et une pirogue à Koukoudé",
+     "extrait": "Un pêcheur a perdu la vie dans un accident survenu en haute mer, ce vendredi 1er janvier 2027, au large de Koukoudé, dans la préfecture de Boffa.",
+     "lieu": "Boffa",
+     "recoupe": true,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2027/01/01/boffa-un-pecheur-tue-dans-une-collision-entre-un-navire-et-une-pirogue-a-koukoude/?utm_source=rss&utm_medium=rss&utm_campaign=boffa-un-pecheur-tue-dans-une-collision-entre-un-navire-et-une-pirogue-a-koukoude"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Accidents de la route",
+     "niveau": "mod",
      "titre": "Kouroussa : 96 accidents de la circulation recensés en 2026 pour 31 morts",
      "extrait": "La circulation routière a été particulièrement meurtrière dans la commune urbaine de Kouroussa au cours de l’année 2026.",
      "lieu": "Kouroussa",
@@ -7292,24 +7167,13 @@
      "recoupe": false,
      "src": "Mediaguinee",
      "url": "https://mediaguinee.com/2026/12/kintinian-cinq-morts-dont-un-nourrisson-et-une-femme-enceinte-dans-leboulement-dun-site-dorpaillage-clandestin-a-boure-mankitin/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Kagbelen : un incendie réduit en cendres un atelier de tapisserie, le propriétaire lance un appel à l’aide",
-     "extrait": "Conakry – C’est un véritable coup dur pour Ibrahima Keïta.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Guinee7.com",
-     "url": "https://www.guinee7.com/2026/12/22/kagbelen-un-incendie-reduit-en-cendres-un-atelier-de-tapisserie-le-proprietaire-lance-un-appel-a-laide/"
     }
    ],
    "tendance": [
     11,
-    8,
+    7,
     348,
-    175
+    168
    ],
    "lieux": [
     [
@@ -7413,10 +7277,10 @@
      0,
      [
       [
-       "14/11/2026",
+       "13/11/2026",
        "Guinée: des affrontements entre forces de l’ordre et orpailleurs font plusieurs morts dans une localité du nord-est",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261112-guin%C3%A9e-des-affrontements-entre-forces-de-l-ordre-et-orpailleurs-font-plusieurs-morts-dans-une-localit%C3%A9-du-nord-est"
+       "Dakar Actu",
+       "https://www.dakaractu.com/Guinee-des-affrontements-entre-forces-de-l-ordre-et-orpailleurs-font-plusieurs-morts-dans-une-localite-du-nord-est_a278122.html"
       ],
       [
        "08/11/2026",
@@ -7697,8 +7561,8 @@
    "tendance": [
     2,
     1,
-    64,
-    32
+    61,
+    28
    ],
    "lieux": [
     [
@@ -7720,12 +7584,12 @@
      "date": "25/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
-     "titre": "Guinée-Bissau: le général Horta N'Tam gracie les militaires accusés de coup d'État",
-     "extrait": "À l’occasion des fêtes de fin d'année, le président de transition a fait libérer ce mercredi 23 décembre sept militaires et deux civils poursuivis dans l’affaire de la tentative de coup d’État de…",
+     "titre": "Le général Horta N'Tam gracie les militaires accusés de coup d'État",
+     "extrait": "[RFI] À l'occasion des fêtes de fin d'année, le président de transition a fait libérer ce mercredi 23 décembre sept militaires et deux civils poursuivis dans l'affaire de la tentative de coup d'État…",
      "lieu": "",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261225-guin%C3%A9e-bissau-le-g%C3%A9n%C3%A9ral-horta-n-tam-gracie-les-militaires-accus%C3%A9s-de-coup-d-%C3%A9tat"
+     "recoupe": false,
+     "src": "AllAfrica (GW)",
+     "url": "https://fr.allafrica.com/stories/202612250009.html"
     },
     {
      "date": "11/12/2026",
@@ -7956,8 +7820,8 @@
    "tendance": [
     26,
     4,
-    207,
-    29
+    201,
+    27
    ],
    "lieux": [
     [
@@ -8165,13 +8029,7 @@
    ]
   },
   "KM": {
-   "stats": {
-    "Autres violences": [
-     1,
-     1,
-     0
-    ]
-   },
+   "stats": {},
    "accidents": {
     "Incendies et explosions accidentelles": [
      1,
@@ -8223,25 +8081,13 @@
     }
    ],
    "tendance": [
-    1,
     0,
-    16,
+    0,
+    14,
     6
    ],
    "lieux": [],
-   "derniers": [
-    {
-     "date": "22/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "Comores: l'université publique paralysée par une grève des étudiants et des professeurs",
-     "extrait": "Aux Comores, l’université publique est paralysée par une double grève en cette fin décembre. Les étudiants contestent la hausse des droits d’inscription.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261222-comores-l-universit%C3%A9-publique-paralys%C3%A9e-par-une-gr%C3%A8ve-des-%C3%A9tudiants-et-des-professeurs"
-    }
-   ]
+   "derniers": []
   },
   "LR": {
    "stats": {
@@ -8267,7 +8113,7 @@
    "tendance": [
     4,
     3,
-    56,
+    55,
     38
    ],
    "lieux": [
@@ -8520,7 +8366,7 @@
    "tendance": [
     3,
     5,
-    116,
+    106,
     17
    ],
    "lieux": [
@@ -8693,8 +8539,8 @@
      1
     ],
     "Manifestations et émeutes": [
-     7,
-     7,
+     6,
+     6,
      0
     ],
     "Autres violences": [
@@ -8847,10 +8693,10 @@
     }
    ],
    "tendance": [
-    13,
+    12,
     1,
-    382,
-    65
+    375,
+    67
    ],
    "lieux": [
     [
@@ -8968,15 +8814,15 @@
      "url": "https://lanouvelletribune.info/2026/12/avions-de-combat-le-maroc-sinteresse-au-chasseur-sud-coreen-compatible-avec-ses-f-16/"
     },
     {
-     "date": "18/12/2026",
-     "type": "Manifestations et émeutes",
+     "date": "10/12/2026",
+     "type": "Attaques et combats",
      "niveau": "high",
-     "titre": "Manifestation à Tunis, affrontements au Soudan du Sud, rejet du recours marocain par le TAS : l'hebdo Afrique",
-     "extrait": "",
+     "titre": "Un fossile révèle que le spinosaure du Maroc livrait de féroces combats",
+     "extrait": "Dans le Maroc préhistorique, même les prédateurs géants ne sortaient pas toujours indemnes de leurs affrontements.",
      "lieu": "",
      "recoupe": false,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/afrique/20261218-manifestation-%C3%A0-tunis-affrontements-au-soudan-du-sud-rejet-du-recours-marocain-par-le-tas-l-hebdo-afrique"
+     "src": "Yabiladi.com",
+     "url": "https://www.yabiladi.com/articles/details/210196/fossile-revele-spinosaure-maroc-livrait.html?utm_source=rss_yabiladi"
     }
    ]
   },
@@ -8990,11 +8836,6 @@
     "Criminalité violente": [
      4,
      4,
-     0
-    ],
-    "Autres violences": [
-     1,
-     1,
      0
     ],
     "Manifestations et émeutes": [
@@ -9183,10 +9024,10 @@
     }
    ],
    "tendance": [
-    12,
+    11,
     0,
-    189,
-    46
+    181,
+    44
    ],
    "lieux": [
     [
@@ -9300,17 +9141,6 @@
     },
     {
      "date": "17/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Coup d'État de Madagascar : Andry Rajoelina dénonce une \"ingérence étrangère\"",
-     "extrait": "L'ancien président de Madagascar, Andry Rajoelina, s'adresse à France 24 pour son premier entretien depuis son exil politique en octobre 2025.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/%C3%A9missions/en-t%C3%AAte-%C3%A0-t%C3%AAte/20261217-coup-d-%C3%A9tat-de-madagascar-andry-rajoelina-d%C3%A9nonce-une-ing%C3%A9rence-%C3%A9trang%C3%A8re"
-    },
-    {
-     "date": "17/12/2026",
      "type": "Criminalité violente",
      "niveau": "crit",
      "titre": "INSÉCURITÉ - Un présumé bandit tué par balle au bord de l’Ikopa",
@@ -9352,6 +9182,17 @@
      "recoupe": false,
      "src": "AllAfrica (MG)",
      "url": "https://fr.allafrica.com/stories/202612100668.html"
+    },
+    {
+     "date": "07/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "67 HA - Deux suspects arrêtés avant une attaque présumée",
+     "extrait": "[L'Express de Madagascar] La police a interpellé deux hommes aux 67 Ha à la fin de la semaine dernière, à l'issue d'une opération menée pour déjouer une attaque présumée.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (MG)",
+     "url": "https://fr.allafrica.com/stories/202612070659.html"
     }
    ]
   },
@@ -9359,23 +9200,23 @@
    "stats": {
     "Terrorisme": [
      20,
-     56,
-     30
+     51,
+     25
     ],
     "Attaques et combats": [
-     11,
-     19,
+     10,
+     17,
      4
     ],
     "Autres violences": [
-     6,
-     7,
+     4,
+     5,
      0
     ],
     "Enlèvements": [
      2,
-     4,
-     2
+     3,
+     1
     ],
     "Criminalité violente": [
      6,
@@ -9646,16 +9487,16 @@
     }
    ],
    "tendance": [
-    45,
-    45,
-    452,
-    321
+    42,
+    39,
+    434,
+    300
    ],
    "lieux": [
     [
      "Tombouctou",
-     10,
      8,
+     6,
      [
       [
        "18/12/2026",
@@ -9672,8 +9513,8 @@
       [
        "05/12/2026",
        "Mali: à Tonka sous blocus jihadiste, au moins 19 civils tués par le Jnim et par l'armée",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261204-mali-%C3%A0-tonka-sous-blocus-jihadiste-au-moins-19-civils-tu%C3%A9s-par-le-jnim-et-par-l-arm%C3%A9e"
+       "Pressafrik",
+       "https://www.pressafrik.com/Mali-a-Tonka-sous-blocus-jihadiste-au-moins-19-civils-tues-par-le-Jnim-et-par-l-armee_a315577.html"
       ],
       [
        "04/12/2026",
@@ -9683,15 +9524,15 @@
       ],
       [
        "01/12/2026",
-       "Mali: les jihadistes du Jnim amorcent le blocus de Tonka, près de Tombouctou",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261130-mali-les-jihadistes-du-jnim-amorcent-le-blocus-de-tonka-pr%C3%A8s-de-tombouctou"
+       "Les jihadistes du Jnim amorcent le blocus de Tonka, près de Tombouctou",
+       "AllAfrica (ML)",
+       "https://fr.allafrica.com/stories/202612010171.html"
       ]
      ]
     ],
     [
      "Kidal",
-     8,
+     7,
      4,
      [
       [
@@ -9801,80 +9642,6 @@
      ]
     ],
     [
-     "Ségou",
-     6,
-     5,
-     [
-      [
-       "18/12/2026",
-       "À Ségou, les voleurs s’attaquent aux compteurs d’eau potable",
-       "Studio Tamani",
-       "https://www.studiotamani.org/211698-a-segou-les-voleurs-sattaquent-aux-compteurs-deau-potable"
-      ],
-      [
-       "22/11/2026",
-       "Importante attaque du JNIM contre l’armée malienne et le corps africain russe dans le centre du Mali",
-       "fr.saharamedias.net",
-       "https://fr.saharamedias.net/importante-attaque-du-jnim-contre-larmee-malienne-et-le-corps-africain-russe-dans-le-centre-du-mali/"
-      ],
-      [
-       "22/11/2026",
-       "Mali: des jihadistes du JNIM attaquent l’armée et ses supplétifs dans la région de Ségou",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261122-mali-des-jihadistes-du-jnim-attaquent-l-arm%C3%A9e-et-ses-suppl%C3%A9tifs-dans-la-r%C3%A9gion-de-s%C3%A9gou"
-      ],
-      [
-       "14/11/2026",
-       "Mali: attaques du Jnim contre des civils dans les régions de Ségou et Mopti",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261114-mali-attaques-du-jnim-contre-des-civils-dans-les-r%C3%A9gions-de-s%C3%A9gou-et-mopti"
-      ],
-      [
-       "07/11/2026",
-       "Bla: Les Forces Nationales de Défense repousse une attaque terroriste au poste de Contrôle",
-       "AMAP — Agence Malienne Presse",
-       "https://amap.ml/2026/11/07/48497/"
-      ]
-     ]
-    ],
-    [
-     "Ménaka",
-     5,
-     3,
-     [
-      [
-       "01/01/2027",
-       "Mali: une frappe de drone de l'armée tue 15 civils dans la région de Ménaka",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20270101-mali-une-frappe-de-drone-de-l-arm%C3%A9e-tue-15-civils-dans-la-r%C3%A9gion-de-m%C3%A9naka"
-      ],
-      [
-       "16/12/2026",
-       "Mali: plusieurs civils tués à Ménaka, le groupe État islamique au Sahel est «de plus en plus fort»",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261215-mali-plusieurs-civils-tu%C3%A9s-%C3%A0-m%C3%A9naka-le-groupe-%C3%A9tat-islamique-au-sahel-est-de-plus-en-plus-fort"
-      ],
-      [
-       "15/12/2026",
-       "Mali : des commerçants attaqués sur l'axe Taguirette-Ménaka",
-       "Malijet",
-       "https://malijet.com/les_faits_divers_au_mali/313272-mali-des-commercants-attaques-sur-laxe-taguirette-menaka.html"
-      ],
-      [
-       "12/11/2026",
-       "Opération Dougoukoloko : les FAMa frappent des positions terroristes à Niono, Tessalit et Gourma-Rharous",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/312657-operation-dougoukoloko-les-fama-frappent-des-positions-ter-3.html"
-      ],
-      [
-       "25/10/2026",
-       "Ménaka : 54 corps retrouvés après des attaques terroristes à Tagayat",
-       "AMAP — Agence Malienne Presse",
-       "https://amap.ml/2026/10/25/menaka-54-morts-corps-retrouves-apres-des-attaques-terroristes-a-tagayat/"
-      ]
-     ]
-    ],
-    [
      "Gao",
      4,
      3,
@@ -9906,6 +9673,68 @@
      ]
     ],
     [
+     "Ménaka",
+     4,
+     3,
+     [
+      [
+       "16/12/2026",
+       "Plusieurs civils tués à Ménaka, le groupe État islamique au Sahel est «de plus en plus fort»",
+       "AllAfrica (ML)",
+       "https://fr.allafrica.com/stories/202612150549.html"
+      ],
+      [
+       "15/12/2026",
+       "Mali : des commerçants attaqués sur l'axe Taguirette-Ménaka",
+       "Malijet",
+       "https://malijet.com/les_faits_divers_au_mali/313272-mali-des-commercants-attaques-sur-laxe-taguirette-menaka.html"
+      ],
+      [
+       "12/11/2026",
+       "Opération Dougoukoloko : les FAMa frappent des positions terroristes à Niono, Tessalit et Gourma-Rharous",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/312657-operation-dougoukoloko-les-fama-frappent-des-positions-ter-3.html"
+      ],
+      [
+       "25/10/2026",
+       "Ménaka : 54 corps retrouvés après des attaques terroristes à Tagayat",
+       "AMAP — Agence Malienne Presse",
+       "https://amap.ml/2026/10/25/menaka-54-morts-corps-retrouves-apres-des-attaques-terroristes-a-tagayat/"
+      ]
+     ]
+    ],
+    [
+     "Ségou",
+     4,
+     3,
+     [
+      [
+       "18/12/2026",
+       "À Ségou, les voleurs s’attaquent aux compteurs d’eau potable",
+       "Studio Tamani",
+       "https://www.studiotamani.org/211698-a-segou-les-voleurs-sattaquent-aux-compteurs-deau-potable"
+      ],
+      [
+       "22/11/2026",
+       "Importante attaque du JNIM contre l’armée malienne et le corps africain russe dans le centre du Mali",
+       "fr.saharamedias.net",
+       "https://fr.saharamedias.net/importante-attaque-du-jnim-contre-larmee-malienne-et-le-corps-africain-russe-dans-le-centre-du-mali/"
+      ],
+      [
+       "07/11/2026",
+       "Bla: Les Forces Nationales de Défense repousse une attaque terroriste au poste de Contrôle",
+       "AMAP — Agence Malienne Presse",
+       "https://amap.ml/2026/11/07/48497/"
+      ],
+      [
+       "30/10/2026",
+       "Mali : les FAMa frappent plusieurs positions terroristes à Koulikoro et Mopti",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/312511-mali-les-fama-frappent-plusieurs-positions-terroristes-a-k.html"
+      ]
+     ]
+    ],
+    [
      "Djenné",
      3,
      2,
@@ -9924,9 +9753,9 @@
       ],
       [
        "29/10/2026",
-       "Mali: chasseurs dozos et jihadistes s'affrontent pour un village près de Djenné",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261029-mali-chasseurs-dozos-et-jihadistes-s-affrontent-pour-un-village-pr%C3%A8s-de-djenn%C3%A9"
+       "Chasseurs dozos et jihadistes s'affrontent pour un village près de Djenné",
+       "AllAfrica (ML)",
+       "https://fr.allafrica.com/stories/202610290493.html"
       ]
      ]
     ],
@@ -10037,9 +9866,9 @@
      [
       [
        "09/12/2026",
-       "Mali: un camion saute sur un engin explosif, dix personnes tuées près de Sévaré",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261208-mali-un-camion-saute-sur-un-engin-explosif-dix-personnes-tu%C3%A9es-pr%C3%A8s-de-s%C3%A9var%C3%A9"
+       "Un camion saute sur un engin explosif, dix personnes tuées près de Sévaré",
+       "AllAfrica (ML)",
+       "https://fr.allafrica.com/stories/202612090202.html"
       ],
       [
        "05/12/2026",
@@ -10134,25 +9963,6 @@
        "Koutiala : un poste de sécurité attaqué sur la route de San",
        "Malijet",
        "https://malijet.com/actualte_dans_les_regions_du_mali/313040-koutiala-un-poste-de-securite-attaque-sur-la-route-de-san.html"
-      ]
-     ]
-    ],
-    [
-     "Mopti",
-     2,
-     2,
-     [
-      [
-       "14/11/2026",
-       "Mali: attaques du Jnim contre des civils dans les régions de Ségou et Mopti",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261114-mali-attaques-du-jnim-contre-des-civils-dans-les-r%C3%A9gions-de-s%C3%A9gou-et-mopti"
-      ],
-      [
-       "30/10/2026",
-       "Mali : les FAMa frappent plusieurs positions terroristes à Koulikoro et Mopti",
-       "Malijet",
-       "https://malijet.com/actualte_dans_les_regions_du_mali/312511-mali-les-fama-frappent-plusieurs-positions-terroristes-a-k.html"
       ]
      ]
     ],
@@ -10254,6 +10064,19 @@
      ]
     ],
     [
+     "Mopti",
+     1,
+     1,
+     [
+      [
+       "30/10/2026",
+       "Mali : les FAMa frappent plusieurs positions terroristes à Koulikoro et Mopti",
+       "Malijet",
+       "https://malijet.com/actualte_dans_les_regions_du_mali/312511-mali-les-fama-frappent-plusieurs-positions-terroristes-a-k.html"
+      ]
+     ]
+    ],
+    [
      "Nara",
      1,
      1,
@@ -10281,17 +10104,6 @@
     ]
    ],
    "derniers": [
-    {
-     "date": "01/01/2027",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Mali: une frappe de drone de l'armée tue 15 civils dans la région de Ménaka",
-     "extrait": "Au Mali, 15 civils ont été tués, mardi 29 décembre, par une frappe de drone de l'armée dans la région de Ménaka.",
-     "lieu": "Ménaka",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20270101-mali-une-frappe-de-drone-de-l-arm%C3%A9e-tue-15-civils-dans-la-r%C3%A9gion-de-m%C3%A9naka"
-    },
     {
      "date": "01/01/2027",
      "type": "Criminalité violente",
@@ -10390,6 +10202,17 @@
      "recoupe": true,
      "src": "Malijet",
      "url": "https://malijet.com/actualte_dans_les_regions_du_mali/313482-mali-larmee-annonce-des-frappes-pres-de-boulkessi-de-kay.html"
+    },
+    {
+     "date": "28/12/2026",
+     "type": "Criminalité violente",
+     "niveau": "high",
+     "titre": "Insécurité à Sikasso : le 2e arrondissement met la main sur un membre présumé d’un réseau de braqueurs",
+     "extrait": "Dans le cadre du renforcement des actions de lutte contre la criminalité et la délinquance, engagées par le Directeur Régional de la Police Nationale de Sikasso, le Contrôleur Principal de Police…",
+     "lieu": "Sikasso",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/insecurite-a-sikasso-le-2e-arrondissement-met-la-main-sur-un-membre-presume-dun-reseau-de-braqueurs"
     }
    ]
   },
@@ -10402,8 +10225,8 @@
     ],
     "Autres violences": [
      1,
-     2,
-     1
+     1,
+     0
     ],
     "Manifestations et émeutes": [
      2,
@@ -10545,9 +10368,9 @@
    ],
    "tendance": [
     6,
-    3,
-    120,
-    37
+    2,
+    115,
+    33
    ],
    "lieux": [
     [
@@ -10563,9 +10386,9 @@
       ],
       [
        "15/12/2026",
-       "Mauritanie: la police disperse une manifestation contre «l’arrestation arbitraire» de militants",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261215-mauritanie-la-police-disperse-une-manifestation-contre-l-arrestation-arbitraire-de-militants"
+       "La police disperse une manifestation contre «l'arrestation arbitraire» de militants",
+       "AllAfrica (MR)",
+       "https://fr.allafrica.com/stories/202612150431.html"
       ]
      ]
     ],
@@ -10621,12 +10444,12 @@
      "date": "15/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
-     "titre": "Mauritanie: la police disperse une manifestation contre «l’arrestation arbitraire» de militants",
-     "extrait": "Des dizaines de personnes rassemblées à Nouakchott ont été dispersées lundi 14 décembre.",
+     "titre": "La police disperse une manifestation contre «l'arrestation arbitraire» de militants",
+     "extrait": "[RFI] Des dizaines de personnes rassemblées à Nouakchott ont été dispersées lundi 14 décembre.",
      "lieu": "Nouakchott",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261215-mauritanie-la-police-disperse-une-manifestation-contre-l-arrestation-arbitraire-de-militants"
+     "recoupe": false,
+     "src": "AllAfrica (MR)",
+     "url": "https://fr.allafrica.com/stories/202612150431.html"
     },
     {
      "date": "14/12/2026",
@@ -10660,17 +10483,6 @@
      "recoupe": false,
      "src": "Dakar Actu",
      "url": "https://www.dakaractu.com/PIKINE-Le-presume-meurtrier-de-Saliou-Faye-tue-au-cours-d-un-affrontement-entre-deux-gangs-intercepte-a-Kebemer-sur-la_a278743.html"
-    },
-    {
-     "date": "28/11/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Inal (Mauritanie): l'histoire d'un massacre qui refuse de tomber dans l'oubli",
-     "extrait": "La garde à vue de l'humoriste Kodda Sall a suscité plusieurs réactions dans son pays et dans l'international, à travers des publications sur les réseaux sociaux et dans la presse.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "BBC Afrique",
-     "url": "https://www.bbc.com/afrique/articles/c623k0ggjmgo?at_medium=RSS&at_campaign=rss"
     },
     {
      "date": "10/11/2026",
@@ -10872,7 +10684,7 @@
    "tendance": [
     16,
     4,
-    364,
+    362,
     82
    ],
    "lieux": [
@@ -11416,7 +11228,7 @@
    "tendance": [
     37,
     4,
-    256,
+    255,
     30
    ],
    "lieux": [
@@ -11828,7 +11640,7 @@
    "tendance": [
     5,
     0,
-    106,
+    103,
     15
    ],
    "lieux": [
@@ -11921,8 +11733,8 @@
    "stats": {
     "Attaques et combats": [
      2,
-     8,
-     2
+     7,
+     1
     ],
     "Criminalité violente": [
      0,
@@ -11930,19 +11742,19 @@
      1
     ],
     "Terrorisme": [
-     5,
-     9,
-     4
-    ],
-    "Autres violences": [
-     1,
-     2,
-     1
+     4,
+     7,
+     3
     ],
     "Manifestations et émeutes": [
      0,
      2,
      2
+    ],
+    "Autres violences": [
+     1,
+     1,
+     0
     ],
     "Enlèvements": [
      1,
@@ -12040,10 +11852,10 @@
     }
    ],
    "tendance": [
-    9,
-    10,
-    226,
-    162
+    8,
+    7,
+    220,
+    152
    ],
    "lieux": [
     [
@@ -12072,25 +11884,6 @@
      ]
     ],
     [
-     "Diffa",
-     2,
-     1,
-     [
-      [
-       "26/11/2026",
-       "Dans l’ouest du Tchad, des autorités confrontées à l’afflux de communautés arabes poussées au départ par le Niger",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261126-dans-l-ouest-du-tchad-des-autorit%C3%A9s-confront%C3%A9es-%C3%A0-l-afflux-de-communaut%C3%A9s-arabes-pouss%C3%A9es-au-d%C3%A9part-par-le-niger"
-      ],
-      [
-       "16/11/2026",
-       "Niger : Des roquettes et des lance-roquettes destinées à Boko Haram saisis par l’Armée à Diffa",
-       "Seneweb",
-       "https://www.seneweb.com/fr/news/Afrique/niger-des-roquettes-et-des-lance-roquettes-destinees-a-boko-haram-saisis-par-larmee-a-diffa_n_999003806.html"
-      ]
-     ]
-    ],
-    [
      "Dosso",
      2,
      1,
@@ -12103,9 +11896,9 @@
       ],
       [
        "18/11/2026",
-       "Nouvelle attaque dans la région de Dosso, dans le sud-ouest du Niger",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261118-nouvelle-attaque-dans-la-r%C3%A9gion-de-dosso-dans-le-sud-ouest-du-niger"
+       "Nouvelle attaque dans la région de Dosso, dans le sud-ouest",
+       "AllAfrica (NE)",
+       "https://fr.allafrica.com/stories/202611180154.html"
       ]
      ]
     ],
@@ -12148,21 +11941,15 @@
      ]
     ],
     [
-     "Tillabéri",
-     2,
+     "Diffa",
+     1,
      1,
      [
       [
-       "28/11/2026",
-       "Sanam (Tillabéri): une attaque terroriste contre la Garde nationale fait 13 morts et plusieurs assaillants neutralisés",
-       "ANP — Agence Nigérienne Presse",
-       "https://anp.ne/sanam-tillaberi-une-attaque-terroriste-contre-la-garde-nationale-fait-13-morts-et-plusieurs-assaillants-neutralises/"
-      ],
-      [
-       "13/11/2026",
-       "Niger: plus de 30 civils tués dans une attaque près de Téra, dans la région de Tillabéri",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261113-niger-plus-de-30-civils-tu%C3%A9s-dans-une-attaque-pr%C3%A8s-de-t%C3%A9ra-dans-la-r%C3%A9gion-de-tillab%C3%A9ri"
+       "16/11/2026",
+       "Niger : Des roquettes et des lance-roquettes destinées à Boko Haram saisis par l’Armée à Diffa",
+       "Seneweb",
+       "https://www.seneweb.com/fr/news/Afrique/niger-des-roquettes-et-des-lance-roquettes-destinees-a-boko-haram-saisis-par-larmee-a-diffa_n_999003806.html"
       ]
      ]
     ],
@@ -12180,19 +11967,6 @@
      ]
     ],
     [
-     "Téra",
-     1,
-     0,
-     [
-      [
-       "13/11/2026",
-       "Niger: plus de 30 civils tués dans une attaque près de Téra, dans la région de Tillabéri",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261113-niger-plus-de-30-civils-tu%C3%A9s-dans-une-attaque-pr%C3%A8s-de-t%C3%A9ra-dans-la-r%C3%A9gion-de-tillab%C3%A9ri"
-      ]
-     ]
-    ],
-    [
      "Tessaoua",
      1,
      0,
@@ -12202,6 +11976,19 @@
        "En bref: Attaque, Agriculture, Sport …les informations de la semaine",
        "Studio Kalangou",
        "https://www.studiokalangou.org/142868-en-bref-attaque-agriculture-sport-les-informations-de-la-semaine"
+      ]
+     ]
+    ],
+    [
+     "Tillabéri",
+     1,
+     1,
+     [
+      [
+       "28/11/2026",
+       "Sanam (Tillabéri): une attaque terroriste contre la Garde nationale fait 13 morts et plusieurs assaillants neutralisés",
+       "ANP — Agence Nigérienne Presse",
+       "https://anp.ne/sanam-tillaberi-une-attaque-terroriste-contre-la-garde-nationale-fait-13-morts-et-plusieurs-assaillants-neutralises/"
       ]
      ]
     ],
@@ -12309,17 +12096,6 @@
      "url": "https://www.senenews.com/actualites/societe/niger-un-chef-traditionnel-et-ex-gouverneur-enleve-par-des-hommes-armes-dans-le-sud-ouest-sources-locales_609555.html"
     },
     {
-     "date": "09/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Niger: «Les autorités soupçonnent une sorte de collusion des Mahamid avec Boko Haram»",
-     "extrait": "Au Niger, les autorités militaires somment les Mahamid de quitter le territoire national d'ici la fin de l'année.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20261209-niger-les-autorit%C3%A9s-soup%C3%A7onnent-une-sorte-de-collusion-des-mahamid-avec-boko-haram"
-    },
-    {
      "date": "02/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
@@ -12329,6 +12105,17 @@
      "recoupe": false,
      "src": "Le Sahel",
      "url": "https://www.lesahel.org/travaux-de-la-deuxieme-session-ordinaire-du-ccr-echanges-sur-le-projet-dordonnance-relatifs-aux-manifestations-publiques/"
+    },
+    {
+     "date": "01/12/2026",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Le Niger veut renforcer le cadre juridique encadrant les manifestations et réunions",
+     "extrait": "Niamey, 01 Déc (ANP)- L’Inspecteur Général de Police, M.",
+     "lieu": "Niamey",
+     "recoupe": false,
+     "src": "ANP — Agence Nigérienne Presse",
+     "url": "https://anp.ne/le-niger-veut-renforcer-le-cadre-juridique-encadrant-les-manifestations-et-reunions/"
     }
    ]
   },
@@ -12355,8 +12142,8 @@
      9
     ],
     "Manifestations et émeutes": [
-     21,
-     25,
+     22,
+     26,
      4
     ],
     "Autres violences": [
@@ -12699,15 +12486,15 @@
     }
    ],
    "tendance": [
-    281,
+    282,
     43,
-    2775,
-    384
+    2757,
+    387
    ],
    "lieux": [
     [
      "Plateau",
-     36,
+     35,
      0,
      [
       [
@@ -14118,6 +13905,17 @@
    "derniers": [
     {
      "date": "01/01/2027",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Les fabricants protestent contre la hausse des frais de timbre fiscal",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/manufacturers-protest-rising-tax-stamp-charges/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Enlèvements",
      "niveau": "mod",
      "titre": "Le NSCDC arrête 16 personnes à Adamawa pour enlèvement présumé de téléphone le jour de l'An",
@@ -14156,7 +13954,7 @@
      "titre": "Imam, chef du village enlevé lors de la cérémonie de mariage à Sokoto",
      "extrait": "",
      "lieu": "Sokoto",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Daily Trust",
      "url": "https://dailytrust.com/imam-village-head-abducted-during-wedding-ceremony-in-sokoto/"
     },
@@ -14214,17 +14012,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/nigeria-recorded-1703-attacks-in-2026-dhq/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "01/01/2027",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Violents affrontements: le Niger établira des implantations peules dans 25 LGA",
-     "extrait": "",
-     "lieu": "Niger State",
-     "recoupe": false,
-     "src": "Leadership",
-     "url": "https://leadership.ng/niger-to-establish-fulani-settlements-in-25-lgas/"
     }
    ]
   },
@@ -14281,7 +14068,7 @@
    "tendance": [
     4,
     0,
-    75,
+    74,
     10
    ],
    "lieux": [
@@ -14354,8 +14141,8 @@
      1
     ],
     "Attaques et combats": [
+     31,
      32,
-     33,
      1
     ],
     "Manifestations et émeutes": [
@@ -14447,9 +14234,9 @@
     }
    ],
    "tendance": [
-    41,
+    40,
     4,
-    286,
+    269,
     36
    ],
    "lieux": [
@@ -14503,9 +14290,9 @@
       ],
       [
        "01/01/2027",
-       "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
-       "France 24",
-       "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
+       "Une attaque de drone tue le caméraman d'Al Jazeera Eltayib Hassan au Soudan",
+       "Hiiraan Online — Somalie",
+       "https://www.hiiraan.com/news4/2026/Dec/207134/drone_attack_kills_al_jazeera_cameraman_eltayib_hassan_in_sudan.aspx"
       ],
       [
        "29/12/2026",
@@ -14714,23 +14501,23 @@
      "date": "01/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
-     "titre": "Soudan : une attaque de drones frappe Gedaref, un caméraman d'Al Jazeera tué",
-     "extrait": "Un hôtel de Gedaref, dans l'est du Soudan près de la frontière éthiopienne, a été touché par des frappes de drones, jeudi.",
+     "titre": "Une attaque de drone tue le caméraman d'Al Jazeera Eltayib Hassan au Soudan",
+     "extrait": "",
      "lieu": "Gedaref",
      "recoupe": true,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/afrique/20261231-soudan-cameraman-al-jazeera-tue-dans-attaque-de-drones-gedaref-ethiopie-guerre-frontiere"
+     "src": "Hiiraan Online — Somalie",
+     "url": "https://www.hiiraan.com/news4/2026/Dec/207134/drone_attack_kills_al_jazeera_cameraman_eltayib_hassan_in_sudan.aspx"
     },
     {
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
-     "titre": "Soudan: des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
-     "extrait": "L'armée soudanaise a révélé de nouveaux faits au sujet de l'attaque des Forces de soutien rapide dans l'État de Qadarif, survenue le vendredi 25 décembre dernier.",
+     "titre": "Soudan: Des images satellites témoignent de l'ampleur de l'attaque des FSR à Qadarif",
+     "extrait": "[RFI] L'armée soudanaise a révélé de nouveaux faits au sujet de l'attaque des Forces de soutien rapide dans l'État de Qadarif, survenue le vendredi 25 décembre dernier.",
      "lieu": "",
-     "recoupe": true,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20261231-soudan-des-images-satellites-t%C3%A9moignent-de-l-ampleur-de-l-attaque-des-fsr-%C3%A0-qadarif"
+     "recoupe": false,
+     "src": "AllAfrica francais",
+     "url": "https://fr.allafrica.com/stories/202612310265.html"
     },
     {
      "date": "30/12/2026",
@@ -14843,7 +14630,7 @@
    "tendance": [
     1,
     0,
-    23,
+    25,
     2
    ],
    "lieux": [],
@@ -14865,7 +14652,7 @@
    "stats": {
     "Attaques et combats": [
      16,
-     30,
+     29,
      7
     ],
     "Autres violences": [
@@ -14889,17 +14676,12 @@
      1
     ],
     "Manifestations et émeutes": [
-     15,
+     14,
      16,
-     1
+     2
     ]
    },
    "accidents": {
-    "Épidémies": [
-     3,
-     11,
-     5
-    ],
     "Accidents de la route": [
      11,
      20,
@@ -14912,8 +14694,13 @@
     ],
     "Incendies et explosions accidentelles": [
      19,
-     35,
-     14
+     34,
+     13
+    ],
+    "Épidémies": [
+     2,
+     9,
+     5
     ],
     "Effondrements et naufrages": [
      6,
@@ -15011,7 +14798,7 @@
        "https://www.dakaractu.com/LOUGA-Accuse-d-avoir-incendie-la-chambre-de-sa-soeur-le-jeune-C-Sow-relaxe-apres-trois-ans-d-enfer-carceral_a278674.html"
       ],
       [
-       "13/11/2026",
+       "10/11/2026",
        "Des morts et plusieurs rescapés, le point sur le naufrage d’une pirogue à Louga",
        "SeneNews",
        "https://www.senenews.com/actualites/des-morts-et-plusieurs-rescapes-le-point-sur-le-naufrage-dune-pirogue-a-louga_605544.html"
@@ -15336,10 +15123,10 @@
     }
    ],
    "tendance": [
-    46,
-    16,
-    1481,
-    751
+    45,
+    17,
+    1464,
+    735
    ],
    "lieux": [
     [
@@ -15703,9 +15490,9 @@
      2
     ],
     "Attaques et combats": [
-     16,
-     19,
-     3
+     17,
+     21,
+     4
     ],
     "Manifestations et émeutes": [
      1,
@@ -15751,15 +15538,15 @@
     }
    ],
    "tendance": [
-    40,
-    7,
-    289,
-    29
+    41,
+    8,
+    285,
+    28
    ],
    "lieux": [
     [
      "Baidoa",
-     10,
+     11,
      1,
      [
       [
@@ -16340,8 +16127,8 @@
    "tendance": [
     40,
     8,
-    285,
-    37
+    283,
+    36
    ],
    "lieux": [
     [
@@ -16847,8 +16634,8 @@
      2
     ],
     "Terrorisme": [
+     8,
      9,
-     10,
      1
     ],
     "Attaques et combats": [
@@ -17054,9 +16841,9 @@
     }
    ],
    "tendance": [
-    19,
+    18,
     3,
-    282,
+    267,
     21
    ],
    "lieux": [
@@ -17066,22 +16853,22 @@
      3,
      [
       [
-       "30/12/2026",
+       "29/12/2026",
        "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
        "La Nouvelle Tribune",
        "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
+      ],
+      [
+       "27/12/2026",
+       "Lac Tchad : accrochage de cinq heures entre l'armée et Boko Haram, plusieurs victimes",
+       "Alwihda Info (Tchad)",
+       "https://www.alwihdainfo.com/lac-tchad-accrochage-de-cinq-heures-entre-larmee-et-boko-haram-plusieurs-victimes/"
       ],
       [
        "25/12/2026",
        "Attaque au Tchad : la France réaffirme son soutien aux côtés du peuple tchadien",
        "Alwihda Info (Tchad)",
        "https://www.alwihdainfo.com/attaque-au-tchad-la-france-reaffirme-son-soutien-aux-cotes-du-peuple-tchadien/"
-      ],
-      [
-       "25/12/2026",
-       "Lac Tchad : accrochage de cinq heures entre l'armée et Boko Haram, plusieurs victimes",
-       "Alwihda Info (Tchad)",
-       "https://www.alwihdainfo.com/lac-tchad-accrochage-de-cinq-heures-entre-larmee-et-boko-haram-plusieurs-victimes/"
       ],
       [
        "24/12/2026",
@@ -17182,28 +16969,6 @@
      "url": "https://www.alwihdainfo.com/tchad-le-commandant-de-la-mnjtf-visite-les-troupes-a-kaiga-kindjiria-apres-des-affrontements-avec-boko-haram/"
     },
     {
-     "date": "01/01/2027",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Tchad: dans son adresse à la Nation, le président a salué «le sacrifice suprême» de soldats tués par des jihadistes",
-     "extrait": "Ce 31 décembre 2026, durant le traditionnel discours de fin d’année, Mahamat Idriss Déby a tenu à rendre hommage aux 56 « martyrs tombés au champ d’honneur » le 24 décembre dans la région du lac…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "RFI Afrique",
-     "url": "https://www.rfi.fr/fr/afrique/20270101-tchad-dans-son-adresse-%C3%A0-la-nation-le-pr%C3%A9sident-a-salu%C3%A9-le-sacrifice-supr%C3%AAme-de-soldats-tu%C3%A9s-par-des-jihadistes"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
-     "extrait": "Le renseignement militaire tchadien a arrêté le mardi 22 décembre le général de brigade aérienne Brahim Oki Dagache, commandant en second de la Force multinationale mixte (FMM) au Tchad, selon…",
-     "lieu": "Lac Tchad",
-     "recoupe": true,
-     "src": "La Nouvelle Tribune",
-     "url": "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
-    },
-    {
      "date": "30/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "mod",
@@ -17213,6 +16978,17 @@
      "recoupe": false,
      "src": "Tchadinfos",
      "url": "https://tchadinfos.com/2026/12/30/tchad-la-fondation-tchad-helping-hands-manifeste-sa-solidarite-envers-larmee/"
+    },
+    {
+     "date": "29/12/2026",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Tchad : arrestation du général Brahim Oki Dagache, numéro deux de la force anti-Boko Haram",
+     "extrait": "Le renseignement militaire tchadien a arrêté le mardi 22 décembre le général de brigade aérienne Brahim Oki Dagache, commandant en second de la Force multinationale mixte (FMM) au Tchad, selon…",
+     "lieu": "Lac Tchad",
+     "recoupe": true,
+     "src": "La Nouvelle Tribune",
+     "url": "https://lanouvelletribune.info/2026/12/tchad-arrestation-du-general-brahim-oki-dagache-numero-deux-de-la-force-anti-boko-haram/"
     },
     {
      "date": "29/12/2026",
@@ -17237,6 +17013,17 @@
      "url": "https://www.alwihdainfo.com/le-koweit-exprime-sa-solidarite-au-tchad-apres-une-attaque/"
     },
     {
+     "date": "27/12/2026",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Lac Tchad : accrochage de cinq heures entre l'armée et Boko Haram, plusieurs victimes",
+     "extrait": "Un accrochage de cinq heures entre l'armée et Boko Haram a fait de lourdes pertes chez les assaillants au lac Tchad, tandis qu'un commandant allié et plusieurs militaires ont été blessés.",
+     "lieu": "Lac Tchad",
+     "recoupe": true,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/lac-tchad-accrochage-de-cinq-heures-entre-larmee-et-boko-haram-plusieurs-victimes/"
+    },
+    {
      "date": "26/12/2026",
      "type": "Autres violences",
      "niveau": "crit",
@@ -17259,17 +17046,6 @@
      "url": "https://www.alwihdainfo.com/attaque-au-tchad-la-france-reaffirme-son-soutien-aux-cotes-du-peuple-tchadien/"
     },
     {
-     "date": "25/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "Lac Tchad : accrochage de cinq heures entre l'armée et Boko Haram, plusieurs victimes",
-     "extrait": "Un accrochage de cinq heures entre l'armée et Boko Haram a fait de lourdes pertes chez les assaillants au lac Tchad, tandis qu'un commandant allié et plusieurs militaires ont été blessés.",
-     "lieu": "Lac Tchad",
-     "recoupe": true,
-     "src": "Alwihda Info (Tchad)",
-     "url": "https://www.alwihdainfo.com/lac-tchad-accrochage-de-cinq-heures-entre-larmee-et-boko-haram-plusieurs-victimes/"
-    },
-    {
      "date": "24/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
@@ -17279,6 +17055,17 @@
      "recoupe": false,
      "src": "Tchadinfos",
      "url": "https://tchadinfos.com/2026/12/24/lac-tchad-des-militaires-tues-dans-des-combats-avec-boko-haram/"
+    },
+    {
+     "date": "24/12/2026",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Opération Dougoukoloko : les FAMa annoncent la neutralisation de plusieurs terroristes à Tinzaouatène et Konna",
+     "extrait": "Entre le 21 et le 23 décembre 2026, les Forces armées maliennes ont mené des frappes ciblées à Tinzaouatène et Konna, détruisant du matériel et neutralisant plusieurs terroristes.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/operation-dougoukoloko-les-fama-annoncent-la-neutralisation-de-plusieurs-terroristes-a-tinzaouatene-et-konna/"
     }
    ]
   },
@@ -17468,7 +17255,7 @@
     2,
     3,
     195,
-    193
+    190
    ],
    "lieux": [
     [
@@ -17565,8 +17352,8 @@
   "TN": {
    "stats": {
     "Manifestations et émeutes": [
+     2,
      3,
-     4,
      1
     ],
     "Attaques et combats": [
@@ -17821,10 +17608,10 @@
     }
    ],
    "tendance": [
-    11,
+    10,
     1,
-    484,
-    16
+    481,
+    17
    ],
    "lieux": [
     [
@@ -17863,19 +17650,6 @@
        "Des centaines de Tunisiens manifestent à Sfax pour protester contre le coût de la vie et la réduction des libertés",
        "Africanews",
        "http://www.africanews.com/2026/11/30/hundreds-of-tunisians-rally-in-sfax-over-cost-of-living-shrinking-freedoms/"
-      ]
-     ]
-    ],
-    [
-     "Tunis",
-     1,
-     0,
-     [
-      [
-       "18/12/2026",
-       "Tunisie : des manifestations à Tunis à l'occasion des 16 ans de la révolution",
-       "France 24",
-       "https://www.france24.com/fr/vid%C3%A9o/20261218-tunisie-des-manifestations-%C3%A0-tunis-%C3%A0-l-occasion-des-16-ans-de-la-r%C3%A9volution"
       ]
      ]
     ]
@@ -17938,17 +17712,6 @@
     },
     {
      "date": "18/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Tunisie : des manifestations à Tunis à l'occasion des 16 ans de la révolution",
-     "extrait": "🇹🇳 À Tunis, près de 2 500 personnes ont manifesté pour les 16 ans de la révolution. Elles dénoncent la dégradation des conditions de vie et les atteintes aux libertés.",
-     "lieu": "Tunis",
-     "recoupe": false,
-     "src": "France 24",
-     "url": "https://www.france24.com/fr/vid%C3%A9o/20261218-tunisie-des-manifestations-%C3%A0-tunis-%C3%A0-l-occasion-des-16-ans-de-la-r%C3%A9volution"
-    },
-    {
-     "date": "18/12/2026",
      "type": "Autres violences",
      "niveau": "high",
      "titre": "Menzel Habib : une grève générale et une ville paralysée pour un marché hebdomadaire",
@@ -17990,6 +17753,17 @@
      "recoupe": false,
      "src": "Kapitalis",
      "url": "https://kapitalis.com/tunisie/2026/12/09/dans-otage-du-silence-nawfel-saidi-raconte-ses-neuf-mois-de-detention-arbitraire/"
+    },
+    {
+     "date": "05/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Club Africain – Young Africans : le onze clubiste est connu, place au combat !",
+     "extrait": "À quelques instants du coup d’envoi face à Young Africans, le Club Africain a levé le voile sur son onze de départ.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "La Presse de Tunisie",
+     "url": "https://www.lapresse.tn/2026/12/05/club-africain-young-africans-le-onze-clubiste-est-connu-place-au-combat/"
     }
    ]
   },
@@ -18149,7 +17923,7 @@
    "tendance": [
     1,
     0,
-    107,
+    106,
     15
    ],
    "lieux": [],
@@ -18175,8 +17949,8 @@
      1
     ],
     "Enlèvements": [
-     1,
      2,
+     3,
      1
     ],
     "Autres violences": [
@@ -18404,10 +18178,10 @@
     }
    ],
    "tendance": [
-    7,
+    8,
     4,
-    180,
-    65
+    178,
+    64
    ],
    "lieux": [
     [
@@ -18477,6 +18251,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "01/01/2027",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Blâmer l'otage, rejeter l'arme et reconquérir la république d'ici 2031",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Observer (Ouganda)",
+     "url": "https://observer.ug/viewpoint/blaming-the-hostage-rejecting-the-gun-and-reclaiming-the-republic-by-2031/"
+    },
     {
      "date": "22/12/2026",
      "type": "Attaques et combats",
@@ -18575,25 +18360,14 @@
      "recoupe": false,
      "src": "Daily Monitor — Ouganda",
      "url": "https://www.monitor.co.ug/uganda/news/world/access-to-hiv-care-and-treatment-under-attack-un-says-5688732"
-    },
-    {
-     "date": "29/11/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "La police traque les assaillants après l'enlèvement et le vol dont a été victime la vice-présidente du NRM de Kabale",
-     "extrait": "",
-     "lieu": "Kabale",
-     "recoupe": false,
-     "src": "Daily Monitor — Ouganda",
-     "url": "https://www.monitor.co.ug/uganda/news/national/police-hunt-assailants-after-kabale-nrm-vice-chairperson-is-kidnapped-robbed-5688376"
     }
    ]
   },
   "ZA": {
    "stats": {
     "Autres violences": [
+     7,
      8,
-     9,
      1
     ],
     "Attaques et combats": [
@@ -18796,10 +18570,10 @@
     }
    ],
    "tendance": [
-    35,
+    34,
     1,
-    385,
-    25
+    379,
+    24
    ],
    "lieux": [
     [
@@ -18843,25 +18617,6 @@
        "Cinq suspects arrêtés à Randfontein après l'enlèvement d'un homme d'affaires et d'un employé du Gauteng",
        "News24",
        "https://www.news24.com/southafrica/5-suspects-arrested-in-randfontein-after-gauteng-businessman-employee-kidnapped-20261213/"
-      ]
-     ]
-    ],
-    [
-     "Johannesburg",
-     2,
-     0,
-     [
-      [
-       "08/12/2026",
-       "Afrique du Sud: le nouveau maire de Johannesburg confronté à l'état désastreux des finances de la ville",
-       "RFI Afrique",
-       "https://www.rfi.fr/fr/afrique/20261208-afrique-du-sud-la-ville-de-johannesburg-au-bord-de-la-banqueroute"
-      ],
-      [
-       "27/11/2026",
-       "Le retour d'Herman Mashaba à la mairie de Johannesburg est confronté à de nouvelles incertitudes, le parti MK étant en conflit avec ses partenaires de coalition.",
-       "iHarare News",
-       "https://iharare.com/herman-mashabas-johannesburg-mayoral-comeback-faces-fresh-uncertainty-as-mk-party-clashes-with-coalition-partners/"
       ]
      ]
     ],
@@ -18926,6 +18681,19 @@
        "Les habitants de Durban arrêtent la circulation pour protester contre l'aggravation de la crise de l'eau",
        "IOL",
        "https://iol.co.za/sunday-tribune/news/2026-12-31-durban-residents-bring-traffic-to-standstill-in-protest-over-worsening-water-crisis/"
+      ]
+     ]
+    ],
+    [
+     "Johannesburg",
+     1,
+     0,
+     [
+      [
+       "27/11/2026",
+       "Le retour d'Herman Mashaba à la mairie de Johannesburg est confronté à de nouvelles incertitudes, le parti MK étant en conflit avec ses partenaires de coalition.",
+       "iHarare News",
+       "https://iharare.com/herman-mashabas-johannesburg-mayoral-comeback-faces-fresh-uncertainty-as-mk-party-clashes-with-coalition-partners/"
       ]
      ]
     ],
@@ -19528,7 +19296,7 @@
    "tendance": [
     8,
     1,
-    98,
+    96,
     17
    ],
    "lieux": [
