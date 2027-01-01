@@ -5,11 +5,13 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- 01/01 (après-midi) : branche `essai/methode-iso-ooda` — Note, Bulletin, Alertes pays et messages partagés en ISO 31000/31030 + OODA ; comparatif `docs/modules-comparatif.md`. Reste : Présentation 1, Agenda, Flux, Tableau de bord. Contrôle hebdo des rendus du 28/12 annulé (plus de 30 min) : à réparer.
-- 01/01 : branche `essai/sources-licence` — BBC, RFI et France 24 retirées (379 → 376). DW, Jeune Afrique et autres : conditions pas lues.
+- Reste du 01/01 : Présentation 1, Agenda, Flux, Tableau de bord pas encore en méthode OODA ; retrait de Synthèse et Géopolitique proposé, non validé. Conditions de DW, Jeune Afrique et autres éditeurs : pas lues. Connexion Microsoft abandonnée (code jamais reçu).
+
 
 
 ## En ligne (main)
+
+- 01/01 (22 h 30), « Ok je valide » : Note de risques, Bulletin, Alertes pays et messages partagés en ISO 31000/31030 + OODA ; BBC, RFI et France 24 retirées (376 sources).
 
 - 01/01, avec son « Ok go » : protections de la vidéo « 5 documents » (écran administrateur : saisies affichées en texte seul ; suppression de compte complète, purge de nuit des restes). Sources inchangées.
 - 30/12 (22 h), avec son « Ajouter » : chaque collecte note pourquoi des flux manquent (journal GitHub, lignes « Flux manquants »). Collectes réelles après la réparation : 88, 87, 62, 87 % de sources lues (avant : 38 à 86 %) ; gain pas encore prouvé.
