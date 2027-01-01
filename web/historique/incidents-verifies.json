@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T02:07:30.493Z",
+ "genere": "2027-01-01T03:07:27.716Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -1573,8 +1573,8 @@
    "tendance": [
     4,
     0,
-    218,
-    113
+    217,
+    114
    ],
    "lieux": [
     [
@@ -6233,7 +6233,7 @@
     "Épidémies": [
      4,
      12,
-     6
+     5
     ],
     "Incendies et explosions accidentelles": [
      2,
@@ -6386,7 +6386,7 @@
     34,
     10,
     429,
-    206
+    205
    ],
    "lieux": [
     [
@@ -9127,8 +9127,8 @@
    "tendance": [
     12,
     0,
-    194,
-    40
+    193,
+    41
    ],
    "lieux": [
     [
@@ -18473,8 +18473,8 @@
      0
     ],
     "Manifestations et émeutes": [
-     3,
-     3,
+     4,
+     4,
      0
     ]
    },
@@ -18656,9 +18656,9 @@
     }
    ],
    "tendance": [
-    34,
+    35,
     1,
-    369,
+    371,
     23
    ],
    "lieux": [
@@ -18818,6 +18818,17 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "\"Nous avons exceptionnellement peur\": les manifestations pourraient faire dérailler 2027 dans les 26 universités de SA",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "News24",
+     "url": "https://www.news24.com/southafrica/education/we-are-exceptionally-afraid-protests-could-derail-2027-start-at-sas-26-universities-20270101/"
+    },
+    {
      "date": "31/12/2026",
      "type": "Manifestations et émeutes",
      "niveau": "high",
@@ -18915,17 +18926,6 @@
      "recoupe": false,
      "src": "News24",
      "url": "https://www.news24.com/southafrica/crime-and-courts/new-beginning-for-donovan-marx-as-he-and-his-family-return-to-scene-of-attack-20261229/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Une fillette de Mpumalanga de 2 mois retrouvée disparue, une femme de 19 ans arrêtée pour enlèvement",
-     "extrait": "",
-     "lieu": "Mpumalanga",
-     "recoupe": false,
-     "src": "News24",
-     "url": "https://www.news24.com/southafrica/crime-and-courts/missing-2-month-old-mpumalanga-girl-found-19-year-old-woman-arrested-for-kidnapping-20261228/"
     }
    ]
   },
