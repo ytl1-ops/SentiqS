@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T13:16:03.740Z",
+ "genere": "2027-01-01T14:15:14.772Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -336,6 +336,17 @@
     "url": "https://www.rfi.fr/fr/afrique/20261215-mauritanie-la-police-disperse-une-manifestation-contre-l-arrestation-arbitraire-de-militants"
    }
   ],
+  "MU": [
+   {
+    "cy": "MU",
+    "date": "01/01/2027",
+    "title": "Écroignard : un enfant de cinq ans meurt après avoir été attaqué par le rottweiler de son père",
+    "level": "marron",
+    "weight": 1,
+    "src": "Defi Media — Maurice · AllAfrica (MU)",
+    "url": "https://defimedia.info/ecroignard-un-enfant-de-cinq-ans-meurt-apres-avoir-ete-attaque-par-le-rottweiler-de-son-pere"
+   }
+  ],
   "MZ": [
    {
     "cy": "MZ",
@@ -461,6 +472,15 @@
    {
     "cy": "NG",
     "date": "29/12/2026",
+    "title": "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+    "level": "rouge",
+    "weight": 2,
+    "src": "The Sun Nigeria · Vanguard",
+    "url": "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
+   },
+   {
+    "cy": "NG",
+    "date": "29/12/2026",
     "title": "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
     "level": "marron",
     "weight": 1,
@@ -484,15 +504,6 @@
     "weight": 1,
     "src": "Business News Nigeria · Vanguard",
     "url": "https://businessday.ng/news-2/article/police-joint-security-forces-rescue-four-abducted-women-in-kogi/"
-   },
-   {
-    "cy": "NG",
-    "date": "27/12/2026",
-    "title": "Le vice-président Shettima revisite les victimes de l'attaque du Plateau, dit FG pour commencer la reconstruction",
-    "level": "marron",
-    "weight": 1,
-    "src": "Premium Times",
-    "url": "https://www.premiumtimesng.com/news/top-news/935031-vp-shettima-revisits-plateau-attack-victims-says-fg-to-begin-reconstruction.html"
    }
   ],
   "SD": [
@@ -891,26 +902,6 @@
     "url": "https://www.lexpress.mg/2026/12/insecurite-toliara-quarante-individus.html"
    }
   ],
-  "MU": [
-   {
-    "date": "01/01/2027",
-    "title": "Écroignard : un enfant de cinq ans meurt après avoir été attaqué par le rottweiler de son père",
-    "src": "Defi Media — Maurice",
-    "url": "https://defimedia.info/ecroignard-un-enfant-de-cinq-ans-meurt-apres-avoir-ete-attaque-par-le-rottweiler-de-son-pere"
-   },
-   {
-    "date": "17/12/2026",
-    "title": "NCE 2026 : malgré des révisions perturbées par les émeutes, Dylan décroche une place au RCPL",
-    "src": "Defi Media — Maurice",
-    "url": "https://defimedia.info/nce-2026-malgre-des-revisions-perturbees-par-les-emeutes-dylan-decroche-une-place-au-rcpl"
-   },
-   {
-    "date": "12/12/2026",
-    "title": "Mort de Chiranjeevi Ramadu : son oncle évoque un enlèvement présumé en mars",
-    "src": "Defi Media — Maurice",
-    "url": "https://defimedia.info/mort-de-chiranjeevi-ramadu-son-oncle-evoque-un-enlevement-presume-en-mars"
-   }
-  ],
   "NA": [
    {
     "date": "10/12/2026",
@@ -964,9 +955,9 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 23,
-   "evenements": 77,
-   "confirmes": 23,
+   "score": 22.8,
+   "evenements": 76,
+   "confirmes": 22,
    "terroristes": 2,
    "terroristesConfirmes": 1
   },
@@ -985,7 +976,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 8.2,
+   "score": 5.6,
    "evenements": 10,
    "confirmes": 3,
    "terroristes": 2,
@@ -1139,9 +1130,9 @@
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 1.5,
+   "score": 2.2,
    "evenements": 8,
-   "confirmes": 0,
+   "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
@@ -1174,9 +1165,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.8,
+   "score": 52.4,
    "evenements": 186,
-   "confirmes": 58,
+   "confirmes": 60,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -1195,7 +1186,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.1,
+   "score": 16,
    "evenements": 33,
    "confirmes": 10,
    "terroristes": 0,
@@ -1216,14 +1207,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 6.3,
+   "score": 6.5,
    "evenements": 23,
    "confirmes": 5,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 17.2,
+   "score": 17.4,
    "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
@@ -1679,8 +1670,8 @@
      1
     ],
     "Accidents de la route": [
-     7,
-     7,
+     8,
+     8,
      0
     ],
     "Inondations et intempéries": [
@@ -1764,6 +1755,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "01/01/2027",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Des accidents de la route tuent six personnes et font 52 blessés au cours de l'année",
+     "extrait": "Flávio da Costa A Direcção Nacional de Trânsito e Segurança Rodoviária da Polícia Nacional registou, durante o dia 31, em todo o território nacional, 38 acidentes rodoviários, mais um…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "O País (Angola)",
+     "url": "https://opais.ao/ultima_hora/acidentes-de-viacao-matam-seis-pessoas-e-deixam-52-feridos-durante-a-passagem-de-ano/"
+    },
     {
      "date": "28/12/2026",
      "type": "Inondations et intempéries",
@@ -1862,24 +1864,13 @@
      "recoupe": false,
      "src": "O País (Angola)",
      "url": "https://opais.ao/ultima_hora/colisao-entre-camiao-e-autocarro-mata-nove-pessoas-e-fere-outras-13-em-cabo-ledo/"
-    },
-    {
-     "date": "30/11/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Un incendie à la sous-station hydroélectrique de Gove provoque des dégâts matériels",
-     "extrait": "[ANGOP] Huambo -- Un incendie de moyenne ampleur s'est déclaré samedi soir à la sous-station de la centrale hydroélectrique du barrage de Gove, dans la municipalité de Cuima (Huambo), ayant causé des…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "AllAfrica (AO)",
-     "url": "https://fr.allafrica.com/stories/202611300569.html"
     }
    ],
    "tendance": [
     1,
     1,
-    137,
-    17
+    139,
+    18
    ],
    "lieux": [
     [
@@ -2071,7 +2062,7 @@
     11,
     7,
     342,
-    200
+    199
    ],
    "lieux": [
     [
@@ -2957,9 +2948,9 @@
      9
     ],
     "Autres violences": [
-     21,
+     20,
      26,
-     5
+     6
     ],
     "Criminalité violente": [
      4,
@@ -2989,8 +2980,8 @@
      11
     ],
     "Accidents de la route": [
-     1,
      2,
+     3,
      1
     ],
     "Effondrements et naufrages": [
@@ -3164,6 +3155,17 @@
    "derniersAccidents": [
     {
      "date": "01/01/2027",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Kwango : au moins 11 morts dans un accident de circulation sur la RN1 à Pont-Kwango",
+     "extrait": "Kwango : au moins 11 morts dans un accident de circulation sur la RN1 à Pont-Kwango Image media Emmanuel Kuzamba ven 01/01/2027 - 14:56 Société Au moins 11 personnes ont perdu la vie dans un accident…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2027/01/01/kwango-au-moins-11-morts-dans-un-accident-de-circulation-sur-la-rn1-pont-kwango"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Incendies et explosions accidentelles",
      "niveau": "mod",
      "titre": "Haut-Uele : cinq personnes périssent dans un incendie à Giro au premier jour de l’année 2027",
@@ -3260,24 +3262,13 @@
      "recoupe": false,
      "src": "France 24",
      "url": "https://www.france24.com/fr/afrique/20261230-aspergee-essence-rdc-agressions-soignants-ebola-hausse"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
-     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
     }
    ],
    "tendance": [
-    96,
-    15,
-    1086,
-    155
+    95,
+    16,
+    1084,
+    163
    ],
    "lieux": [
     [
@@ -4624,7 +4615,7 @@
    "tendance": [
     1,
     0,
-    42,
+    43,
     8
    ],
    "lieux": [
@@ -4883,8 +4874,8 @@
    "tendance": [
     15,
     2,
-    264,
-    48
+    262,
+    50
    ],
    "lieux": [
     [
@@ -5504,8 +5495,8 @@
    "tendance": [
     14,
     2,
-    319,
-    72
+    317,
+    75
    ],
    "lieux": [
     [
@@ -6194,8 +6185,8 @@
    "tendance": [
     3,
     0,
-    294,
-    31
+    293,
+    32
    ],
    "lieux": [
     [
@@ -6251,9 +6242,9 @@
   "GH": {
    "stats": {
     "Attaques et combats": [
-     13,
+     12,
      20,
-     5
+     6
     ],
     "Autres violences": [
      9,
@@ -6435,10 +6426,10 @@
     }
    ],
    "tendance": [
-    32,
-    12,
-    420,
-    209
+    31,
+    13,
+    417,
+    212
    ],
    "lieux": [
     [
@@ -8850,7 +8841,7 @@
     13,
     1,
     381,
-    61
+    62
    ],
    "lieux": [
     [
@@ -9378,8 +9369,8 @@
      2
     ],
     "Criminalité violente": [
-     7,
-     14,
+     8,
+     15,
      7
     ]
    },
@@ -9646,9 +9637,9 @@
     }
    ],
    "tendance": [
-    45,
+    46,
     43,
-    453,
+    454,
     316
    ],
    "lieux": [
@@ -10276,6 +10267,17 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Criminalité violente",
+     "niveau": "high",
+     "titre": "Sébénikoro : la police met la main sur deux présumés braqueurs avec une arme artisanale",
+     "extrait": "Dans le cadre du renforcement des mesures de sécurité en cette période de fin d’année, le Commissariat de Police de Sébénikoro, dirigé par le Commissaire Principal de Police Fousseny OUATTARA, a…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Bamada",
+     "url": "https://bamada.net/sebenikoro-la-police-met-la-main-sur-deux-presumes-braqueurs-avec-une-arme-artisanale"
+    },
+    {
      "date": "31/12/2026",
      "type": "Criminalité violente",
      "niveau": "high",
@@ -10373,17 +10375,6 @@
      "recoupe": false,
      "src": "Bamada",
      "url": "https://bamada.net/insecurite-a-sikasso-le-2e-arrondissement-met-la-main-sur-un-membre-presume-dun-reseau-de-braqueurs"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "Opération Dougoukoloko : les FAMa frappent deux importantes bases terroristes près de Nampala",
-     "extrait": "L’État-Major Général des Armées informe l’opinion nationale que les Forces armées maliennes (FAMa), appuyées par leurs partenaires, poursuivent les opérations permanentes de surveillance, de contrôle…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Bamada",
-     "url": "https://bamada.net/operation-dougoukoloko-les-fama-frappent-deux-importantes-bases-terroristes-pres-de-nampala"
     }
    ]
   },
@@ -10540,7 +10531,7 @@
    "tendance": [
     6,
     3,
-    121,
+    122,
     34
    ],
    "lieux": [
@@ -10867,7 +10858,7 @@
     16,
     4,
     364,
-    79
+    81
    ],
    "lieux": [
     [
@@ -10937,7 +10928,7 @@
      "titre": "Écroignard : un enfant de cinq ans meurt après avoir été attaqué par le rottweiler de son père",
      "extrait": "Un enfant de cinq ans est décédé à Écroignard, Flacq, le 1er janvier après avoir été attaqué par un rottweiler appartenant à son père.",
      "lieu": "Flacq",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/ecroignard-un-enfant-de-cinq-ans-meurt-apres-avoir-ete-attaque-par-le-rottweiler-de-son-pere"
     },
@@ -11140,7 +11131,7 @@
    "tendance": [
     5,
     2,
-    95,
+    96,
     16
    ],
    "lieux": [
@@ -11336,7 +11327,7 @@
    ],
    "derniersAccidents": [
     {
-     "date": "30/12/2026",
+     "date": "01/01/2027",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "Le choléra fait cinq morts à Anquabe",
@@ -11394,7 +11385,7 @@
    "tendance": [
     38,
     3,
-    254,
+    256,
     26
    ],
    "lieux": [
@@ -12020,8 +12011,8 @@
    "tendance": [
     9,
     10,
-    228,
-    162
+    226,
+    164
    ],
    "lieux": [
     [
@@ -12313,8 +12304,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     54,
-     59,
+     55,
+     60,
      5
     ],
     "Criminalité violente": [
@@ -12360,9 +12351,9 @@
      1
     ],
     "Incendies et explosions accidentelles": [
+     7,
      8,
-     8,
-     0
+     1
     ],
     "Inondations et intempéries": [
      4,
@@ -12677,10 +12668,10 @@
     }
    ],
    "tendance": [
-    281,
+    282,
     38,
     2784,
-    349
+    354
    ],
    "lieux": [
     [
@@ -12722,9 +12713,15 @@
     ],
     [
      "Zamfara",
-     20,
+     21,
      5,
      [
+      [
+       "01/01/2027",
+       "Les bandits enlèvent le conseiller de LG à Zamfara",
+       "Daily Post",
+       "https://dailypost.ng/2027/01/01/bandits-abduct-lg-councillor-in-zamfara/"
+      ],
       [
        "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -12748,12 +12745,6 @@
        "Tinubu s'attaque à l'insécurité à Zamfara, déclare Shettima au rassemblement de Gusau",
        "Premium Times",
        "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
-      ],
-      [
-       "30/12/2026",
-       "Tinubu ordonne la répression des attaques rurales par les services de renseignement",
-       "Realnews Magazine",
-       "https://realnewsmagazine.net/tinubu-orders-intelligence-led-crackdown-on-rural-attacks/"
       ]
      ]
     ],
@@ -13356,6 +13347,12 @@
      [
       [
        "01/01/2027",
+       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+       "The Sun Nigeria",
+       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
+      ],
+      [
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13365,12 +13362,6 @@
        "14 passagers sauvés lors d'une tentative d'enlèvement par la police à Katsina",
        "Channels TV",
        "https://www.channelstv.com/2026/12/29/14-passengers-rescued-as-police-foil-kidnap-attempt-in-katsina/"
-      ],
-      [
-       "29/12/2026",
-       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
-       "The Sun Nigeria",
-       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
       ],
       [
        "21/12/2026",
@@ -13430,6 +13421,12 @@
      [
       [
        "01/01/2027",
+       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+       "The Sun Nigeria",
+       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
+      ],
+      [
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13445,12 +13442,6 @@
        "Des bandits tuent Imam, deux autres, bruissent plus de 100 animaux à Sokoto",
        "Daily Trust",
        "https://dailytrust.com/bandits-kill-imam-two-others-rustle-over-100-animals-in-sokoto/"
-      ],
-      [
-       "29/12/2026",
-       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
-       "The Sun Nigeria",
-       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
       ],
       [
        "27/12/2026",
@@ -14096,6 +14087,28 @@
    "derniers": [
     {
      "date": "01/01/2027",
+     "type": "Enlèvements",
+     "niveau": "crit",
+     "titre": "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+     "extrait": "",
+     "lieu": "Katsina, Sokoto",
+     "recoupe": true,
+     "src": "The Sun Nigeria",
+     "url": "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Enlèvements",
+     "niveau": "mod",
+     "titre": "Les bandits enlèvent le conseiller de LG à Zamfara",
+     "extrait": "",
+     "lieu": "Zamfara",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2027/01/01/bandits-abduct-lg-councillor-in-zamfara/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
@@ -14181,28 +14194,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/oriire-school-abduction-oyo-approves-white-paper-faults-security-agencies/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Les infiltrés ont défié mon ordre, imposé le sit-at-home après mon enlèvement - Nnamdi Kanu",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/31/inflltration-defied-my-order-imposed-siit-at-home-after-my-abduction-nnamdi-kanu/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "La communauté Ogun proteste contre la mauvaise route, cherche Abiodun, l’intervention de Yayi",
-     "extrait": "",
-     "lieu": "Ogun",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/ogun-community-protests-bad-road-seeks-abiodun-yayis-intervention/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -14259,8 +14250,8 @@
    "tendance": [
     4,
     0,
-    76,
-    9
+    75,
+    10
    ],
    "lieux": [
     [
@@ -14427,7 +14418,7 @@
    "tendance": [
     40,
     4,
-    281,
+    282,
     36
    ],
    "lieux": [
@@ -15316,8 +15307,8 @@
    "tendance": [
     45,
     16,
-    1491,
-    730
+    1489,
+    736
    ],
    "lieux": [
     [
@@ -17439,8 +17430,8 @@
    "tendance": [
     2,
     3,
-    208,
-    182
+    207,
+    183
    ],
    "lieux": [
     [
@@ -18169,8 +18160,8 @@
    },
    "accidents": {
     "Épidémies": [
-     7,
-     7,
+     8,
+     8,
      0
     ],
     "Accidents de la route": [
@@ -18264,6 +18255,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "01/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "De «trop tôt pour prédire» à 14 000 cas: l'année dévastatrice d'Ebola",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Independent",
+     "url": "https://www.independent.co.ug/from-too-early-to-predict-to-14000-cases-ebolas-devastating-year/"
+    },
     {
      "date": "30/12/2026",
      "type": "Effondrements et naufrages",
@@ -18362,24 +18364,13 @@
      "recoupe": true,
      "src": "Club of Mozambique",
      "url": "https://clubofmozambique.com/news/to-fight-ebola-pressure-rwanda-uganda-to-end-congo-war-nobel-laureate-mukwege-says/"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Trois tués, 14 blessés dans un accident de la route de Mubende",
-     "extrait": "",
-     "lieu": "Mubende",
-     "recoupe": false,
-     "src": "The Observer (Ouganda)",
-     "url": "https://observer.ug/news/three-killed-14-injured-in-mubende-road-accident/"
     }
    ],
    "tendance": [
     7,
     4,
-    180,
-    62
+    181,
+    63
    ],
    "lieux": [
     [
@@ -18770,8 +18761,8 @@
    "tendance": [
     35,
     1,
-    382,
-    23
+    384,
+    24
    ],
    "lieux": [
     [
