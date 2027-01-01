@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- Rien.
+- 01/01 (soir) : branche `essai/sources-licence` — BBC, RFI et France 24 retirées (usage commercial : licence ou autorisation). 379 → 376 sources. DW, Jeune Afrique et les autres éditeurs : conditions pas encore lues.
 
 ## En ligne (main)
 
