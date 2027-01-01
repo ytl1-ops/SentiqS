@@ -250,8 +250,11 @@
       l.push({ t: 'sous', texte: p.titre });
       l.push({ t: 'texte', texte: p.texte });
       const avec = p.preuves.some((x) => x.source);
-      if (p.preuves.length) l.push({ t: 'table', sansTete: true, petit: true, cols: avec ? [['', 9], ['', 15], ['', 56], ['', 20]] : [['', 9], ['', 17], ['', 74]],
-        rangs: p.preuves.map((x) => [{ t: x.date, col: BRONZE, gras: true }, { t: x.pays, gras: true }, { t: x.titre }].concat(avec ? [{ t: x.source, col: GRIS }] : [])) });
+      // 01/01/2027 : un incident saisi en français sortait « French text — not
+      // translated » dans le document anglais. Illisible = non affiché.
+      const preuves = p.preuves.filter((x) => !/not translated|non traduit/i.test(x.titre || ''));
+      if (preuves.length) l.push({ t: 'table', sansTete: true, petit: true, cols: avec ? [['', 9], ['', 15], ['', 56], ['', 20]] : [['', 9], ['', 17], ['', 74]],
+        rangs: preuves.map((x) => [{ t: x.date, col: BRONZE, gras: true }, { t: x.pays, gras: true }, { t: x.titre }].concat(avec ? [{ t: x.source, col: GRIS }] : [])) });
     });
     A.manques.forEach((t) => l.push({ t: 'vide', texte: t }));
     return l;
