@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T19:16:42.966Z",
+ "genere": "2027-01-01T19:52:29.067Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -1157,7 +1157,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.6,
+   "score": 53.7,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -3259,7 +3259,7 @@
    "tendance": [
     95,
     17,
-    1083,
+    1084,
     170
    ],
    "lieux": [
@@ -4296,8 +4296,8 @@
    "tendance": [
     26,
     6,
-    189,
-    34
+    188,
+    35
    ],
    "lieux": [
     [
@@ -4872,8 +4872,8 @@
    "tendance": [
     15,
     2,
-    263,
-    50
+    262,
+    51
    ],
    "lieux": [
     [
@@ -5493,7 +5493,7 @@
    "tendance": [
     14,
     2,
-    311,
+    312,
     81
    ],
    "lieux": [
@@ -6183,8 +6183,8 @@
    "tendance": [
     3,
     0,
-    293,
-    34
+    292,
+    35
    ],
    "lieux": [
     [
@@ -6426,7 +6426,7 @@
    "tendance": [
     30,
     13,
-    414,
+    415,
     218
    ],
    "lieux": [
@@ -9649,7 +9649,7 @@
     45,
     45,
     452,
-    322
+    321
    ],
    "lieux": [
     [
@@ -12043,7 +12043,7 @@
     9,
     10,
     226,
-    163
+    162
    ],
    "lieux": [
     [
@@ -12701,8 +12701,8 @@
    "tendance": [
     281,
     43,
-    2771,
-    382
+    2773,
+    384
    ],
    "lieux": [
     [
@@ -12711,7 +12711,7 @@
      0,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12749,6 +12749,12 @@
      [
       [
        "01/01/2027",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "01/01/2027",
        "Des bandits attaquent un site minier aurifère et brûlent des équipements à Zamfara [VIDÉO]",
        "Daily Post",
        "https://dailypost.ng/2027/01/01/video/"
@@ -12767,12 +12773,6 @@
       ],
       [
        "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "31/12/2026",
        "Bungudu déconseille aux communautés de Zamfara de négocier avec des bandits",
        "Leadership",
        "https://leadership.ng/bungudu-advises-zamfara-communities-against-negotiating-with-bandits/"
@@ -12786,15 +12786,15 @@
      [
       [
        "01/01/2027",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "31/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "01/01/2027",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "30/12/2026",
@@ -12860,15 +12860,15 @@
      [
       [
        "01/01/2027",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "31/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "01/01/2027",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "31/12/2026",
@@ -13045,6 +13045,12 @@
      [
       [
        "01/01/2027",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13054,12 +13060,6 @@
        "Violents affrontements: le Niger établira des implantations peules dans 25 LGA",
        "Leadership",
        "https://leadership.ng/niger-to-establish-fulani-settlements-in-25-lgas/"
-      ],
-      [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "29/12/2026",
@@ -13081,7 +13081,7 @@
      0,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13162,15 +13162,15 @@
       ],
       [
        "01/01/2027",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "31/12/2026",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "01/01/2027",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
        "30/12/2026",
@@ -13192,16 +13192,16 @@
      0,
      [
       [
+       "01/01/2027",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
        "31/12/2026",
        "Des soldats attaquent le camp de bandits de Benue et saisissent neuf fusils",
        "Punch Nigeria",
        "https://punchng.com/soldiers-raid-benue-bandits-camp-seize-nine-rifles/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "24/12/2026",
@@ -13303,7 +13303,7 @@
      0,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13341,6 +13341,12 @@
      [
       [
        "01/01/2027",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "01/01/2027",
        "Imam, chef du village enlevé lors de la cérémonie de mariage à Sokoto",
        "Daily Trust",
        "https://dailytrust.com/imam-village-head-abducted-during-wedding-ceremony-in-sokoto/"
@@ -13358,12 +13364,6 @@
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
       ],
       [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
        "30/12/2026",
        "Des bandits tuent Imam, deux autres, bruissent plus de 100 animaux à Sokoto",
        "Daily Trust",
@@ -13377,7 +13377,7 @@
      1,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13768,6 +13768,12 @@
      [
       [
        "01/01/2027",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "01/01/2027",
        "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
@@ -13777,12 +13783,6 @@
        "Des chasseurs et des jeunes sauvent des résidents enlevés après une bataille d'armes à feu à Taraba",
        "Leadership",
        "https://leadership.ng/hunters-youths-rescue-abducted-residents-after-gun-battle-in-taraba/"
-      ],
-      [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ]
      ]
     ],
@@ -13925,7 +13925,7 @@
      0,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -14129,6 +14129,17 @@
     },
     {
      "date": "01/01/2027",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Criminalité violente",
      "niveau": "crit",
      "titre": "Des bandits attaquent un site minier aurifère et brûlent des équipements à Zamfara [VIDÉO]",
@@ -14214,17 +14225,6 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/niger-to-establish-fulani-settlements-in-25-lgas/"
-    },
-    {
-     "date": "01/01/2027",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Des retraités militaires menacent de protester contre le palliatif non rémunéré de 35 000 nairas",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/military-retirees-threaten-protest-over-unpaid-n35000-palliative/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -14889,8 +14889,8 @@
      1
     ],
     "Manifestations et émeutes": [
-     14,
      15,
+     16,
      1
     ]
    },
@@ -15336,10 +15336,10 @@
     }
    ],
    "tendance": [
-    45,
+    46,
     16,
-    1482,
-    749
+    1481,
+    751
    ],
    "lieux": [
     [
@@ -15381,9 +15381,15 @@
     ],
     [
      "Thiès",
-     4,
+     5,
      0,
      [
+      [
+       "01/01/2027",
+       "Thiès Sud : la sous-préfecture autorise Pastef à sonoriser une manifestation publique",
+       "Pressafrik",
+       "https://www.pressafrik.com/Thies-Sud-la-sous-prefecture-autorise-Pastef-a-sonoriser-une-manifestation-publique_a317056.html"
+      ],
       [
        "01/01/2027",
        "Le combat Sa Thiès-Siteu pour démarrer l’année",
@@ -15574,6 +15580,17 @@
    "derniers": [
     {
      "date": "01/01/2027",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Thiès Sud : la sous-préfecture autorise Pastef à sonoriser une manifestation publique",
+     "extrait": "La coordination départementale de Pastef Thiès a reçu l’autorisation de sonoriser une manifestatio... www.pressafrik.com",
+     "lieu": "Thiès",
+     "recoupe": true,
+     "src": "Pressafrik",
+     "url": "https://www.pressafrik.com/Thies-Sud-la-sous-prefecture-autorise-Pastef-a-sonoriser-une-manifestation-publique_a317056.html"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Attaques et combats",
      "niveau": "high",
      "titre": "Le combat Sa Thiès-Siteu pour démarrer l’année",
@@ -15670,17 +15687,6 @@
      "recoupe": false,
      "src": "Pressafrik",
      "url": "https://www.pressafrik.com/​Indice-Mo-Ibrahim-2026-10-ans-de-gouvernance-recul-dans-8-pays-sur-10-apres-un-coup-d-Etat_a316636.html"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "crit",
-     "titre": "Saint-Pierre des Baobabs : Des prêtres ligotés pendant le cambriolage",
-     "extrait": "Neuf individus ont participé au cambriolage du presbytère Saint-Pierre des Baobabs. Le gardien et des prêtres ont été maîtrisés avant le départ des assaillants.",
-     "lieu": "Dakar",
-     "recoupe": true,
-     "src": "Senego",
-     "url": "https://senego.com/saint-pierre-des-baobabs-des-pretres-ligotes-pendant-le-cambriolage_2038142.html"
     }
    ]
   },
@@ -17461,8 +17467,8 @@
    "tendance": [
     2,
     3,
-    197,
-    192
+    195,
+    193
    ],
    "lieux": [
     [
