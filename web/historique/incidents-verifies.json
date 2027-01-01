@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T03:28:22.741Z",
+ "genere": "2027-01-01T05:13:05.723Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -964,7 +964,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.8,
+   "score": 24.4,
    "evenements": 78,
    "confirmes": 23,
    "terroristes": 2,
@@ -1174,8 +1174,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.9,
-   "evenements": 186,
+   "score": 50.5,
+   "evenements": 187,
    "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -1878,8 +1878,8 @@
    "tendance": [
     1,
     1,
-    138,
-    16
+    137,
+    17
    ],
    "lieux": [
     [
@@ -3264,8 +3264,8 @@
    "tendance": [
     97,
     14,
-    1084,
-    137
+    1082,
+    139
    ],
    "lieux": [
     [
@@ -4295,8 +4295,8 @@
    "tendance": [
     26,
     6,
-    197,
-    25
+    196,
+    26
    ],
    "lieux": [
     [
@@ -5263,9 +5263,9 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     5,
+     4,
      6,
-     1
+     2
     ],
     "Accidents de la route": [
      6,
@@ -5492,8 +5492,8 @@
    "tendance": [
     14,
     2,
-    323,
-    68
+    322,
+    69
    ],
    "lieux": [
     [
@@ -6386,7 +6386,7 @@
     34,
     10,
     430,
-    204
+    203
    ],
    "lieux": [
     [
@@ -7261,7 +7261,7 @@
    "tendance": [
     12,
     7,
-    341,
+    343,
     176
    ],
    "lieux": [
@@ -8220,8 +8220,8 @@
    "tendance": [
     4,
     3,
-    61,
-    33
+    60,
+    34
    ],
    "lieux": [
     [
@@ -9307,7 +9307,7 @@
     "Attaques et combats": [
      10,
      18,
-     5
+     4
     ],
     "Autres violences": [
      6,
@@ -9589,9 +9589,9 @@
    ],
    "tendance": [
     46,
-    43,
-    454,
-    316
+    42,
+    455,
+    315
    ],
    "lieux": [
     [
@@ -10808,8 +10808,8 @@
    "tendance": [
     15,
     4,
-    368,
-    70
+    367,
+    71
    ],
    "lieux": [
     [
@@ -11323,7 +11323,7 @@
    "tendance": [
     37,
     3,
-    251,
+    252,
     22
    ],
    "lieux": [
@@ -11949,7 +11949,7 @@
    "tendance": [
     10,
     9,
-    233,
+    234,
     159
    ],
    "lieux": [
@@ -12252,8 +12252,8 @@
      3
     ],
     "Attaques et combats": [
-     110,
-     122,
+     111,
+     123,
      12
     ],
     "Terrorisme": [
@@ -12600,10 +12600,10 @@
     }
    ],
    "tendance": [
-    283,
+    284,
     35,
-    2767,
-    317
+    2769,
+    318
    ],
    "lieux": [
     [
@@ -12940,6 +12940,43 @@
      ]
     ],
     [
+     "Niger State",
+     10,
+     2,
+     [
+      [
+       "01/01/2027",
+       "Violents affrontements: le Niger établira des implantations peules dans 25 LGA",
+       "Leadership",
+       "https://leadership.ng/niger-to-establish-fulani-settlements-in-25-lgas/"
+      ],
+      [
+       "31/12/2026",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "31/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "29/12/2026",
+       "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
+       "Punch Nigeria",
+       "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "23/12/2026",
+       "Les troupes sauvent 25 commerçants enlevés au Niger",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/23/troops-rescue-25-abducted-traders-in-niger/"
+      ]
+     ]
+    ],
+    [
      "Rivers",
      10,
      0,
@@ -12973,43 +13010,6 @@
        "C’Rivers, Bauchi bouscule: la police lit l’acte d’émeute comme des décès près de 40",
        "Punch Nigeria",
        "https://punchng.com/crivers-bauchi-stampedes-police-read-riot-act-as-deaths-near-40/?utm_source=rss.punchng.com&utm_medium=web"
-      ]
-     ]
-    ],
-    [
-     "Niger State",
-     9,
-     2,
-     [
-      [
-       "31/12/2026",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "29/12/2026",
-       "La police arrête 18 personnes pour enlèvement, d'autres au Niger",
-       "Punch Nigeria",
-       "https://punchng.com/police-arrest-18-over-kidnapping-others-in-niger/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "23/12/2026",
-       "Les troupes sauvent 25 commerçants enlevés au Niger",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/23/troops-rescue-25-abducted-traders-in-niger/"
-      ],
-      [
-       "18/12/2026",
-       "Niger gouvernement admet 500 adorateurs enlevés après 119 jours",
-       "Daily Trust",
-       "https://dailytrust.com/niger-gov-admits-500-worshippers-abducted-after-119-days/"
       ]
      ]
     ],
@@ -14013,6 +14013,17 @@
    "derniers": [
     {
      "date": "01/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Violents affrontements: le Niger établira des implantations peules dans 25 LGA",
+     "extrait": "",
+     "lieu": "Niger State",
+     "recoupe": false,
+     "src": "Leadership",
+     "url": "https://leadership.ng/niger-to-establish-fulani-settlements-in-25-lgas/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Manifestations et émeutes",
      "niveau": "high",
      "titre": "Des retraités militaires menacent de protester contre le palliatif non rémunéré de 35 000 nairas",
@@ -14109,17 +14120,6 @@
      "recoupe": false,
      "src": "Punch Nigeria",
      "url": "https://punchng.com/ogun-community-protests-bad-road-seeks-abiodun-yayis-intervention/?utm_source=rss.punchng.com&utm_medium=web"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "2027 : Shettima attaque Atiku, décrit l'ex-VP comme une « calamité du Nord »",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/31/2027-shettima-attacks-atiku-describes-ex-vp-as-northern-calamity/"
     }
    ]
   },
@@ -15631,8 +15631,8 @@
    "tendance": [
     39,
     6,
-    282,
-    25
+    281,
+    26
    ],
    "lieux": [
     [
@@ -18272,7 +18272,7 @@
    "tendance": [
     7,
     4,
-    182,
+    183,
     59
    ],
    "lieux": [
