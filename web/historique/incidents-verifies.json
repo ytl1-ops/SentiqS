@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T19:52:29.067Z",
+ "genere": "2027-01-01T20:06:02.901Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -919,7 +919,7 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 2.9,
+   "score": 2.8,
    "evenements": 5,
    "confirmes": 1,
    "terroristes": 1,
@@ -1115,7 +1115,7 @@
    "terroristesConfirmes": 1
   },
   "MR": {
-   "score": 2,
+   "score": 1.9,
    "evenements": 3,
    "confirmes": 2,
    "terroristes": 0,
@@ -1157,7 +1157,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.7,
+   "score": 53.8,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -1178,7 +1178,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.4,
+   "score": 16.7,
    "evenements": 34,
    "confirmes": 10,
    "terroristes": 0,
@@ -5729,7 +5729,7 @@
    "tendance": [
     3,
     0,
-    54,
+    55,
     14
    ],
    "lieux": [],
@@ -12701,7 +12701,7 @@
    "tendance": [
     281,
     43,
-    2773,
+    2775,
     384
    ],
    "lieux": [
@@ -17823,7 +17823,7 @@
    "tendance": [
     11,
     1,
-    483,
+    484,
     16
    ],
    "lieux": [
