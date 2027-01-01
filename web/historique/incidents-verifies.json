@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T10:01:57.586Z",
+ "genere": "2027-01-01T12:15:30.819Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -893,6 +893,12 @@
   ],
   "MU": [
    {
+    "date": "01/01/2027",
+    "title": "Écroignard : un enfant de trois ans meurt après avoir été attaqué par le rottweiler de son père",
+    "src": "Defi Media — Maurice",
+    "url": "https://defimedia.info/ecroignard-un-enfant-de-trois-ans-meurt-apres-avoir-ete-attaque-par-le-rottweiler-de-son-pere"
+   },
+   {
     "date": "17/12/2026",
     "title": "NCE 2026 : malgré des révisions perturbées par les émeutes, Dylan décroche une place au RCPL",
     "src": "Defi Media — Maurice",
@@ -903,12 +909,6 @@
     "title": "Mort de Chiranjeevi Ramadu : son oncle évoque un enlèvement présumé en mars",
     "src": "Defi Media — Maurice",
     "url": "https://defimedia.info/mort-de-chiranjeevi-ramadu-son-oncle-evoque-un-enlevement-presume-en-mars"
-   },
-   {
-    "date": "08/12/2026",
-    "title": "L’Escalier : un singe attaque un garçonnet de quatre ans",
-    "src": "Defi Media — Maurice",
-    "url": "https://defimedia.info/lescalier-un-singe-attaque-un-garconnet-de-quatre-ans"
    }
   ],
   "NA": [
@@ -964,7 +964,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.2,
+   "score": 22.8,
    "evenements": 77,
    "confirmes": 23,
    "terroristes": 2,
@@ -985,7 +985,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 6.5,
+   "score": 8.2,
    "evenements": 10,
    "confirmes": 3,
    "terroristes": 2,
@@ -1034,7 +1034,7 @@
    "terroristesConfirmes": 0
   },
   "GA": {
-   "score": 0.9,
+   "score": 0.8,
    "evenements": 3,
    "confirmes": 0,
    "terroristes": 0,
@@ -1076,7 +1076,7 @@
    "terroristesConfirmes": 0
   },
   "KE": {
-   "score": 2.3,
+   "score": 2.2,
    "evenements": 11,
    "confirmes": 1,
    "terroristes": 0,
@@ -1125,7 +1125,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 9,
+   "score": 8.9,
    "evenements": 20,
    "confirmes": 9,
    "terroristes": 4,
@@ -1139,8 +1139,8 @@
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 1.2,
-   "evenements": 7,
+   "score": 1.5,
+   "evenements": 8,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1153,7 +1153,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 9.3,
+   "score": 8.9,
    "evenements": 20,
    "confirmes": 4,
    "terroristes": 7,
@@ -1174,14 +1174,14 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.9,
-   "evenements": 187,
+   "score": 52.1,
+   "evenements": 186,
    "confirmes": 58,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
   "RW": {
-   "score": 0.3,
+   "score": 0.2,
    "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
@@ -1195,7 +1195,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 17.8,
+   "score": 15.8,
    "evenements": 32,
    "confirmes": 10,
    "terroristes": 0,
@@ -1216,14 +1216,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 6.9,
+   "score": 6.4,
    "evenements": 24,
-   "confirmes": 6,
+   "confirmes": 5,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 17.6,
+   "score": 16.9,
    "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
@@ -1237,17 +1237,17 @@
    "terroristesConfirmes": 0
   },
   "SZ": {
-   "score": 0.3,
+   "score": 0.2,
    "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.4,
-   "evenements": 10,
+   "score": 8.9,
+   "evenements": 11,
    "confirmes": 4,
-   "terroristes": 1,
+   "terroristes": 2,
    "terroristesConfirmes": 1
   },
   "TG": {
@@ -1279,7 +1279,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6.2,
+   "score": 6.1,
    "evenements": 23,
    "confirmes": 2,
    "terroristes": 0,
@@ -1934,8 +1934,8 @@
      1
     ],
     "Terrorisme": [
-     6,
-     12,
+     7,
+     13,
      6
     ],
     "Criminalité violente": [
@@ -2068,9 +2068,9 @@
     }
    ],
    "tendance": [
-    10,
+    11,
     7,
-    340,
+    342,
     200
    ],
    "lieux": [
@@ -2160,6 +2160,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "01/01/2027",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "Des militants burkinabè expriment leur solidarité avec Cuba après les frappes militaires américaines",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Africanews",
+     "url": "http://www.africanews.com/2026/12/31/burkina-faso-activists-express-solidarity-with-cuba-following-us-military-strikes/"
+    },
     {
      "date": "30/12/2026",
      "type": "Terrorisme",
@@ -2258,17 +2269,6 @@
      "recoupe": false,
      "src": "GBC Ghana Online",
      "url": "https://www.gbcghanaonline.com/general/burkina-faso-5/2026/"
-    },
-    {
-     "date": "06/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Le président Traoré du Burkina Faso sollicite le soutien du Nigeria pour une guerre commune contre le terrorisme",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/burkina-fasos-traore-woos-nigeria-for-joint-war-against-terrorism/"
     }
    ]
   },
@@ -2583,9 +2583,9 @@
    },
    "accidents": {
     "Accidents de la route": [
-     5,
+     4,
      6,
-     1
+     2
     ],
     "Incendies et explosions accidentelles": [
      5,
@@ -2722,8 +2722,8 @@
    "tendance": [
     15,
     2,
-    165,
-    47
+    164,
+    48
    ],
    "lieux": [
     [
@@ -2999,8 +2999,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Inondations et intempéries": [
@@ -3073,6 +3073,18 @@
        "Goma : la MONUSCO intervient après un nouvel incendie à Birere",
        "Kivu Morning Post",
        "https://kivumorningpost.com/2026/12/15/goma-la-monusco-intervient-apres-un-nouvel-incendie-a-birere/?utm_source=rss&utm_medium=rss&utm_campaign=goma-la-monusco-intervient-apres-un-nouvel-incendie-a-birere"
+      ]
+     ]
+    ],
+    [
+     "Haut-Uele",
+     1,
+     [
+      [
+       "01/01/2027",
+       "Haut-Uele : cinq personnes périssent dans un incendie à Giro au premier jour de l’année 2027",
+       "Actualité.cd",
+       "https://actualite.cd/2027/01/01/haut-uele-cinq-personnes-perissent-dans-un-incendie-giro-au-premier-jour-de-lannee-2027"
       ]
      ]
     ],
@@ -3150,6 +3162,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "01/01/2027",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Haut-Uele : cinq personnes périssent dans un incendie à Giro au premier jour de l’année 2027",
+     "extrait": "Haut-Uele : cinq personnes périssent dans un incendie à Giro au premier jour de l’année 2027 Image media Emmanuel Kuzamba ven 01/01/2027 - 11:26 Société Cinq personnes ont perdu la vie dans un…",
+     "lieu": "Haut-Uele",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2027/01/01/haut-uele-cinq-personnes-perissent-dans-un-incendie-giro-au-premier-jour-de-lannee-2027"
+    },
     {
      "date": "01/01/2027",
      "type": "Épidémies",
@@ -3248,24 +3271,13 @@
      "recoupe": true,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Un bus de Trans Mobembo ravagé par un incendie à Menkao, sur la RN1",
-     "extrait": "Un bus de la société Trans Mobembo a été entièrement détruit par un incendie dans la nuit du samedi 26 au dimanche 27 décembre à Menkao, un quartier de la commune de Maluku, à Kinshasa.",
-     "lieu": "",
-     "recoupe": true,
-     "src": "Radio Okapi (RD Congo)",
-     "url": "https://www.radiookapi.net/2026/12/29/actualite/societe/un-bus-de-trans-mobembo-ravage-par-un-incendie-menkao-sur-la-rn1"
     }
    ],
    "tendance": [
     96,
     15,
-    1080,
-    147
+    1084,
+    154
    ],
    "lieux": [
     [
@@ -4295,8 +4307,8 @@
    "tendance": [
     26,
     6,
-    193,
-    29
+    192,
+    31
    ],
    "lieux": [
     [
@@ -4871,7 +4883,7 @@
    "tendance": [
     15,
     2,
-    263,
+    264,
     48
    ],
    "lieux": [
@@ -5101,7 +5113,7 @@
    "tendance": [
     4,
     0,
-    70,
+    71,
     0
    ],
    "lieux": [
@@ -5786,13 +5798,31 @@
      0
     ]
    },
-   "accidents": {},
+   "accidents": {
+    "Épidémies": [
+     1,
+     1,
+     0
+    ]
+   },
    "zonesAccidents": [],
-   "derniersAccidents": [],
+   "derniersAccidents": [
+    {
+     "date": "01/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Escalade entre le Soudan et l'Éthiopie, cessez-le-feu en RDC, Ebola court toujours : l'hebdo Afrique",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "France 24",
+     "url": "https://www.france24.com/fr/afrique/20270101-escalade-entre-soudan-%C3%A9thiopie-cessez-le-feu-rdc-ebola-court-toujours-l-hebdo-afrique"
+    }
+   ],
    "tendance": [
     10,
     0,
-    136,
+    138,
     10
    ],
    "lieux": [
@@ -6164,8 +6194,8 @@
    "tendance": [
     3,
     0,
-    296,
-    29
+    294,
+    31
    ],
    "lieux": [
     [
@@ -6407,8 +6437,8 @@
    "tendance": [
     34,
     10,
-    428,
-    205
+    424,
+    209
    ],
    "lieux": [
     [
@@ -6757,8 +6787,8 @@
    "tendance": [
     3,
     1,
-    78,
-    19
+    74,
+    24
    ],
    "lieux": [
     [
@@ -6867,8 +6897,8 @@
      1
     ],
     "Accidents de la route": [
-     5,
-     10,
+     6,
+     11,
      5
     ]
    },
@@ -7024,6 +7054,24 @@
      ]
     ],
     [
+     "Kouroussa",
+     2,
+     [
+      [
+       "01/01/2027",
+       "Kouroussa : 96 accidents de la circulation recensés en 2026 pour 31 morts",
+       "Guineematin.com",
+       "https://guineematin.com/2027/01/01/kouroussa-96-accidents-de-la-circulation-recenses-en-2026-pour-31-morts/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-96-accidents-de-la-circulation-recenses-en-2026-pour-31-morts"
+      ],
+      [
+       "18/11/2026",
+       "Kouroussa : 3 morts et plusieurs blessés dans un accident de la circulation",
+       "Guineematin.com",
+       "https://guineematin.com/2026/11/18/kouroussa-3-morts-et-plusieurs-blesses-dans-un-accident-de-la-circulation/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-3-morts-et-plusieurs-blesses-dans-un-accident-de-la-circulation"
+      ]
+     ]
+    ],
+    [
      "Boffa",
      1,
      [
@@ -7096,18 +7144,6 @@
      ]
     ],
     [
-     "Kouroussa",
-     1,
-     [
-      [
-       "18/11/2026",
-       "Kouroussa : 3 morts et plusieurs blessés dans un accident de la circulation",
-       "Guineematin.com",
-       "https://guineematin.com/2026/11/18/kouroussa-3-morts-et-plusieurs-blesses-dans-un-accident-de-la-circulation/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-3-morts-et-plusieurs-blesses-dans-un-accident-de-la-circulation"
-      ]
-     ]
-    ],
-    [
      "Mandiana",
      1,
      [
@@ -7169,6 +7205,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "01/01/2027",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "Kouroussa : 96 accidents de la circulation recensés en 2026 pour 31 morts",
+     "extrait": "La circulation routière a été particulièrement meurtrière dans la commune urbaine de Kouroussa au cours de l’année 2026.",
+     "lieu": "Kouroussa",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2027/01/01/kouroussa-96-accidents-de-la-circulation-recenses-en-2026-pour-31-morts/?utm_source=rss&utm_medium=rss&utm_campaign=kouroussa-96-accidents-de-la-circulation-recenses-en-2026-pour-31-morts"
+    },
     {
      "date": "31/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -7267,23 +7314,12 @@
      "recoupe": false,
      "src": "Guinee7.com",
      "url": "https://www.guinee7.com/2026/12/22/kagbelen-un-incendie-reduit-en-cendres-un-atelier-de-tapisserie-le-proprietaire-lance-un-appel-a-laide/"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Incendies et explosions accidentelles",
-     "niveau": "mod",
-     "titre": "Incendie à N’Zérékoré : le journaliste Alexis Kolié et ses voisins perdent tout dans les flammes",
-     "extrait": "Un incendie a causé d’importants dégâts matériels ce lundi 21 décembre 2026 dans la commune rurale de Samoé, préfecture de N’Zérékoré.",
-     "lieu": "N'Zérékoré",
-     "recoupe": false,
-     "src": "Guineematin.com",
-     "url": "https://guineematin.com/2026/12/21/incendie-a-nzerekore-le-journaliste-alexis-kolie-et-ses-voisins-perdent-tout-dans-les-flammes/?utm_source=rss&utm_medium=rss&utm_campaign=incendie-a-nzerekore-le-journaliste-alexis-kolie-et-ses-voisins-perdent-tout-dans-les-flammes"
     }
    ],
    "tendance": [
     12,
     7,
-    343,
+    346,
     175
    ],
    "lieux": [
@@ -7672,7 +7708,7 @@
    "tendance": [
     2,
     1,
-    66,
+    67,
     28
    ],
    "lieux": [
@@ -7734,9 +7770,9 @@
      3
     ],
     "Manifestations et émeutes": [
+     9,
      10,
-     10,
-     0
+     1
     ],
     "Autres violences": [
      6,
@@ -7929,10 +7965,10 @@
     }
    ],
    "tendance": [
-    27,
-    3,
+    26,
+    4,
     207,
-    28
+    29
    ],
    "lieux": [
     [
@@ -8200,7 +8236,7 @@
    "tendance": [
     1,
     0,
-    15,
+    16,
     6
    ],
    "lieux": [],
@@ -8813,8 +8849,8 @@
    "tendance": [
     13,
     1,
-    382,
-    58
+    380,
+    61
    ],
    "lieux": [
     [
@@ -9612,7 +9648,7 @@
    "tendance": [
     46,
     42,
-    453,
+    451,
     317
    ],
    "lieux": [
@@ -10504,8 +10540,8 @@
    "tendance": [
     6,
     3,
-    124,
-    31
+    122,
+    33
    ],
    "lieux": [
     [
@@ -10651,8 +10687,8 @@
      1
     ],
     "Attaques et combats": [
-     7,
-     10,
+     8,
+     11,
      3
     ],
     "Autres violences": [
@@ -10828,10 +10864,10 @@
     }
    ],
    "tendance": [
-    15,
+    16,
     4,
     363,
-    76
+    77
    ],
    "lieux": [
     [
@@ -10867,6 +10903,19 @@
      ]
     ],
     [
+     "Flacq",
+     1,
+     0,
+     [
+      [
+       "01/01/2027",
+       "Écroignard : un enfant de trois ans meurt après avoir été attaqué par le rottweiler de son père",
+       "Defi Media — Maurice",
+       "https://defimedia.info/ecroignard-un-enfant-de-trois-ans-meurt-apres-avoir-ete-attaque-par-le-rottweiler-de-son-pere"
+      ]
+     ]
+    ],
+    [
      "Port-Louis",
      1,
      0,
@@ -10881,6 +10930,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "01/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Écroignard : un enfant de trois ans meurt après avoir été attaqué par le rottweiler de son père",
+     "extrait": "Un enfant de trois ans est décédé à Écroignard, dans le district de Flacq, après avoir été attaqué par un rottweiler appartenant à son père ce vendredi 1er janvier.",
+     "lieu": "Flacq",
+     "recoupe": false,
+     "src": "Defi Media — Maurice",
+     "url": "https://defimedia.info/ecroignard-un-enfant-de-trois-ans-meurt-apres-avoir-ete-attaque-par-le-rottweiler-de-son-pere"
+    },
     {
      "date": "30/12/2026",
      "type": "Attaques et combats",
@@ -10979,17 +11039,6 @@
      "recoupe": false,
      "src": "Defi Media — Maurice",
      "url": "https://defimedia.info/nce-2026-malgre-des-revisions-perturbees-par-les-emeutes-dylan-decroche-une-place-au-rcpl"
-    },
-    {
-     "date": "12/12/2026",
-     "type": "Enlèvements",
-     "niveau": "crit",
-     "titre": "Mort de Chiranjeevi Ramadu : son oncle évoque un enlèvement présumé en mars",
-     "extrait": "Chiranjeevi Ramadu, 32 ans, est décédé ce samedi des suites de blessures graves reçues sur un terrain boisé près de Le Val. Son oncle, Gaston, évoque un enlèvement présumé ayant eu lieu en mars.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Defi Media — Maurice",
-     "url": "https://defimedia.info/mort-de-chiranjeevi-ramadu-son-oncle-evoque-un-enlevement-presume-en-mars"
     }
    ]
   },
@@ -11091,8 +11140,8 @@
    "tendance": [
     5,
     2,
-    96,
-    15
+    95,
+    16
    ],
    "lieux": [
     [
@@ -11345,7 +11394,7 @@
    "tendance": [
     38,
     3,
-    253,
+    254,
     26
    ],
    "lieux": [
@@ -11971,8 +12020,8 @@
    "tendance": [
     9,
     10,
-    230,
-    160
+    229,
+    162
    ],
    "lieux": [
     [
@@ -12624,8 +12673,8 @@
    "tendance": [
     281,
     38,
-    2783,
-    336
+    2788,
+    342
    ],
    "lieux": [
     [
@@ -14372,7 +14421,7 @@
    "tendance": [
     40,
     4,
-    278,
+    282,
     35
    ],
    "lieux": [
@@ -14839,9 +14888,9 @@
      14
     ],
     "Effondrements et naufrages": [
-     7,
+     6,
      16,
-     8
+     9
     ]
    },
    "zonesAccidents": [
@@ -15261,8 +15310,8 @@
    "tendance": [
     45,
     16,
-    1492,
-    726
+    1493,
+    727
    ],
    "lieux": [
     [
@@ -15670,8 +15719,8 @@
    "tendance": [
     41,
     6,
-    284,
-    27
+    286,
+    28
    ],
    "lieux": [
     [
@@ -16258,7 +16307,7 @@
     40,
     8,
     284,
-    36
+    37
    ],
    "lieux": [
     [
@@ -16691,8 +16740,8 @@
    "tendance": [
     4,
     0,
-    50,
-    19
+    49,
+    20
    ],
    "lieux": [
     [
@@ -16764,8 +16813,8 @@
      2
     ],
     "Terrorisme": [
-     7,
      8,
+     9,
      1
     ],
     "Attaques et combats": [
@@ -16971,10 +17020,10 @@
     }
    ],
    "tendance": [
-    17,
+    18,
     3,
-    274,
-    19
+    276,
+    20
    ],
    "lieux": [
     [
@@ -17088,6 +17137,17 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Tchad: dans son adresse à la Nation, le président a salué «le sacrifice suprême» de soldats tués par des jihadistes",
+     "extrait": "Ce 31 décembre 2026, durant le traditionnel discours de fin d’année, Mahamat Idriss Déby a tenu à rendre hommage aux 56 « martyrs tombés au champ d’honneur » le 24 décembre dans la région du lac…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/afrique/20270101-tchad-dans-son-adresse-%C3%A0-la-nation-le-pr%C3%A9sident-a-salu%C3%A9-le-sacrifice-supr%C3%AAme-de-soldats-tu%C3%A9s-par-des-jihadistes"
+    },
+    {
      "date": "30/12/2026",
      "type": "Terrorisme",
      "niveau": "crit",
@@ -17185,17 +17245,6 @@
      "recoupe": false,
      "src": "Alwihda Info (Tchad)",
      "url": "https://www.alwihdainfo.com/operation-dougoukoloko-les-fama-annoncent-la-neutralisation-de-plusieurs-terroristes-a-tinzaouatene-et-konna/"
-    },
-    {
-     "date": "22/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Mère soudanaise, fille tuée au camp de réfugiés du Tchad",
-     "extrait": "",
-     "lieu": "Adré",
-     "recoupe": true,
-     "src": "Darfur24",
-     "url": "https://darfur24.com/en/2026/12/22/sudanese-mother-daughter-killed-in-chad-refugee-camp/"
     }
    ]
   },
@@ -17514,8 +17563,8 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Effondrements et naufrages": [
@@ -17601,6 +17650,18 @@
      ]
     ],
     [
+     "Sousse",
+     1,
+     [
+      [
+       "01/01/2027",
+       "7 blessés dans l’incendie d’une maison à Sousse: ouverture d’une enquête",
+       "Réalités",
+       "https://realites.com.tn/fr/7-blesses-dans-lincendie-dune-maison-a-sousse-ouverture-dune-enquete/"
+      ]
+     ]
+    ],
+    [
      "Tunis",
      1,
      [
@@ -17614,6 +17675,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "01/01/2027",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "7 blessés dans l’incendie d’une maison à Sousse: ouverture d’une enquête",
+     "extrait": "Une enquête judiciaire a été ouverte à la suite de l’incendie qui s’est déclaré dans une habitation à Kalaa Sghira, dans le gouvernorat de Sousse, dans la nuit du 31… The post 7 blessés dans…",
+     "lieu": "Sousse",
+     "recoupe": false,
+     "src": "Réalités",
+     "url": "https://realites.com.tn/fr/7-blesses-dans-lincendie-dune-maison-a-sousse-ouverture-dune-enquete/"
+    },
     {
      "date": "31/12/2026",
      "type": "Accidents de la route",
@@ -17712,24 +17784,13 @@
      "recoupe": false,
      "src": "Business News",
      "url": "https://businessnews.com.tn/2026/12/18/pension-alimentaire-meurtre-et-incendie-un-pere-soupconne-davoir-tue-son-epouse-avec-la-complicite-de-leur-fils-de-seize-ans/1434463/"
-    },
-    {
-     "date": "17/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Commentaire: Accidents de la route, arrêtons l’hémorragie !",
-     "extrait": "La Presse — Pire qu’une épidémie ou une catastrophe naturelle, les accidents de la route sont à l’origine de centaines de morts et de blessés chaque année.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "La Presse de Tunisie",
-     "url": "https://www.lapresse.tn/2026/12/17/commentaire-accidents-de-la-route-arretons-lhemorragie/"
     }
    ],
    "tendance": [
     11,
     1,
-    477,
-    14
+    476,
+    16
    ],
    "lieux": [
     [
@@ -18054,8 +18115,8 @@
    "tendance": [
     1,
     0,
-    108,
-    12
+    107,
+    13
    ],
    "lieux": [],
    "derniers": [
@@ -18311,8 +18372,8 @@
    "tendance": [
     7,
     4,
-    181,
-    61
+    180,
+    62
    ],
    "lieux": [
     [
@@ -18703,7 +18764,7 @@
    "tendance": [
     35,
     1,
-    378,
+    380,
     23
    ],
    "lieux": [
@@ -19433,8 +19494,8 @@
    "tendance": [
     8,
     1,
-    100,
-    15
+    99,
+    16
    ],
    "lieux": [
     [
