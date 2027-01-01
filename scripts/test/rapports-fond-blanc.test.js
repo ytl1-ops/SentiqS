@@ -29,7 +29,7 @@ test('note, option sans source : ni nom de média, ni lien, ni « AIP / » dans 
   const tout = NR.html(n) + NR.texte(n, 99999) + JSON.stringify(n.marquants) + JSON.stringify(n.signaux);
   assert.doesNotMatch(tout, /Abidjan\.net|ex\.org|AIP \//);
   assert.ok(n.marquants.some((m) => m.titre === 'Attaque armée à Bouna'));
-  assert.strictEqual(NR.plan(n).pop().titre, 'Méthode');
+  assert.strictEqual(NR.plan(n).pop().titre, 'Annexe · Méthode');
   // Sans l'option, la source reste citée.
   assert.match(NR.html(note()), /Abidjan\.net/);
 });

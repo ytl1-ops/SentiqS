@@ -67,7 +67,7 @@ test('la note suit le plan du modèle et n’invente aucun fait', () => {
   assert.match(note.noteProbabilite, /estim/i);
   assert.strictEqual(note.veille, 'Renforcé');
   assert.ok(note.recommandations.some((r) => /trois niveaux/.test(r)));
-  assert.ok(note.recommandations.some((r) => /Revoir cette note le/.test(r)));
+  assert.ok(note.actions.lignes.some((l) => /Revoir cette note/.test(l[1])));
   // 24/12/2026 : un fait n'est écrit qu'une fois. Les statuts se lisent sur
   // les faits marquants, les autres faits prennent la suite sans les redire.
   assert.deepStrictEqual([...new Set(note.marquants.map((m) => m.cotation))].sort(), ['Confirmé', 'Non confirmé', 'Probable']);
@@ -153,7 +153,7 @@ test('la note a la présentation des rapports habituels', () => {
   assert.strictEqual((h.match(/<div class="kpi">(<div><b>\d+<\/b><span>[^<]+<\/span><\/div>){4}<\/div>/g) || []).length, 1);
   assert.ok(!/<b style="color:#[0-9A-F]{6}">\d+<\/b>/.test(h));
   const p = NR.plan(note);
-  assert.deepStrictEqual(p.slice(0, 4).map((s) => s.num + ' ' + s.cle), ['I resume', 'II risques', 'III chiffres', 'IV analyse']);
+  assert.deepStrictEqual(p.slice(0, 4).map((s) => s.num + ' ' + s.cle), ['I resume', 'II marquants', 'III inconnus', 'IV risques']);
   assert.strictEqual(p[p.length - 1].cle, 'sources');
   assert.strictEqual((h.match(/<span class="num">/g) || []).length, p.length);
   assert.deepStrictEqual(NR.chiffres(note).map((k) => k.val), [note.total, note.compte.crit + note.compte.high, note.nConfirmes, note.risques.length]);
@@ -168,4 +168,32 @@ test('la page propose « Aucune » identité par défaut et construit le PDF com
   // Le logo de l'organisation n'apparaît qu'avec une identité choisie.
   assert.ok(/function noteLogo\(note\) \{ return note && note\.signe &&/.test(html));
   assert.ok(!/signatureEnvoiActuelle\('rapports'\)[^\n]*note/.test(html.slice(html.indexOf('async function genererNoteRisques'), html.indexOf('// Bulletins quotidiens'))));
+});
+
+// Méthode ISO 31000 / 31030 en boucle OODA (01/01/2027, demande de YORO).
+test('la note se lit : décider, observer, orienter, agir, annexes', () => {
+  const note = NR.construire(NR.filtrer(FAITS, CRIT), { maintenantMs: NOW, debutMs: CRIT.debutMs, finMs: NOW });
+  const phases = NR.plan(note).map((s) => s.titre.split(' · ')[0]);
+  assert.deepStrictEqual(phases.filter((p, i) => p !== phases[i - 1]), ['Décider', 'Observer', 'Orienter', 'Décider', 'Agir', 'Annexe']);
+  assert.ok(note.resume.some((p) => p.startsWith('Décision proposée')));
+  assert.strictEqual(note.exposition.lignes.length, 4);
+  assert.ok(note.actions.lignes.some((l) => l[0] === 'Sous 24 h'));
+  assert.ok(note.inconnus.length >= 1);
+  const h = NR.html(note);
+  NR.plan(note).forEach((s) => assert.ok(h.includes(s.titre.replace(/'/g, '&#39;')), s.titre));
+  const ordre = NR.plan(note).map((s) => h.indexOf(s.titre.replace(/'/g, '&#39;')));
+  assert.deepStrictEqual(ordre, ordre.slice().sort((x, y) => x - y));
+});
+
+test('un risque grave probable et fort relève la veille, sans toucher le niveau du pays', () => {
+  const F = [1, 2, 3, 4].map((i) => fait('Des hommes armés attaquent le village ' + ['Kafolo', 'Téhini', 'Tougbo', 'Doropo'][i - 1], { niveau: 'crit', ts: NOW - i * J }));
+  const note = NR.construire(F, { maintenantMs: NOW, pays: [{ cy: 'CI', nom: "Côte d'Ivoire", niveau: 'jaune', libelle: 'jaune' }] });
+  assert.strictEqual(note.veille, 'Renforcé');
+  assert.match(note.resume.join(' '), /Côte d'Ivoire jaune.*relevé à cause du risque/s);
+});
+
+test('conseils pratiques et démentis ne sont pas des faits de sûreté', () => {
+  const F = [fait('Riz couché : une étude révèle les risques d’intoxication', {}), fait('Impression de l’ECO : non, aucun affrontement à Abuja n’est attesté', {}), fait('Des hommes armés attaquent un poste à Téhini', { niveau: 'crit' })];
+  const note = NR.construire(NR.filtrer(F, CRIT), { maintenantMs: NOW });
+  assert.deepStrictEqual(note.marquants.map((m) => m.titre), [F[2].titre]);
 });

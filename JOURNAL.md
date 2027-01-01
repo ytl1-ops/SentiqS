@@ -5,7 +5,9 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- Rien.
+- 01/01 (après-midi) : branche `essai/methode-iso-ooda` — Note de risques refaite en méthode ISO 31000/31030, boucle OODA (grille `docs/methode-iso-ooda.md`). Autres modules pas encore faits. Contrôle hebdo des rendus du 28/12 annulé (plus de 30 min) : à réparer.
+- 01/01 : branche `essai/sources-licence` — BBC, RFI et France 24 retirées (379 → 376). DW, Jeune Afrique et autres : conditions pas lues.
+
 
 ## En ligne (main)
 

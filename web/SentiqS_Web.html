@@ -34009,8 +34009,26 @@ async function notePdfOctets(NR, note, logo) {
     });
   };
   const titres = {}; NR.plan(note).forEach((s) => { titres[s.cle] = s.titre; });
+  const B = {};
+  // Tableau simple : colonnes proportionnelles, cellules qui passent à la ligne.
+  const tableau = (t) => {
+    const total = t.largeurs.reduce((x, y) => x + y, 0), larg = t.largeurs.map((v) => v * (W - 2 * M) / total);
+    const ligne = (l, tete) => {
+      const cols = l.map((c, i) => b.wrap(String(c), 9, tete || !i ? fontBold : fontReg, larg[i] - 8));
+      const h = Math.max.apply(null, cols.map((c) => c.length)) * 12 + 6;
+      b.ensure(h + 4);
+      let x = M;
+      cols.forEach((c, i) => { c.forEach((t2, k) => b.page.drawText(t2, { x, y: b.y - k * 12, size: 9, font: tete || !i ? fontBold : fontReg, color: tete ? NAVY : INK })); x += larg[i]; });
+      b.y -= h;
+      b.page.drawLine({ start: { x: M, y: b.y + 11 }, end: { x: W - M, y: b.y + 11 }, thickness: tete ? 1.2 : 0.4, color: tete ? NAVY : hex('D1D9E0') });
+    };
+    ligne(t.entete, true); t.lignes.forEach((l) => ligne(l, false)); b.y -= 8;
+  };
+  B.resume = () => {
   b.heading(titres.resume);
   b.box('SYNTHÈSE DE LA PÉRIODE', note.resume);
+  };
+  B.risques = () => {
   if (note.risques.length) {
     b.ensure(170);
     b.heading(titres.risques);
@@ -34056,6 +34074,8 @@ async function notePdfOctets(NR, note, logo) {
     });
     b.para(note.noteProbabilite, { size: 8, color: MUTED });
   }
+  };
+  B.etat = () => {
   if (note.etat.length) {
     b.heading(titres.etat);
     ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
@@ -34072,7 +34092,11 @@ async function notePdfOctets(NR, note, logo) {
       b.y -= 6;
     });
   }
+  };
+  B.signaux = () => {
   if (note.signaux.length) { b.heading(titres.signaux); note.signaux.forEach((s) => b.bullet(s)); }
+  };
+  B.reco = () => {
   b.heading(titres.reco);
   note.recommandations.forEach((r, i) => {
     b.ensure(16);
@@ -34080,6 +34104,8 @@ async function notePdfOctets(NR, note, logo) {
     dessinerMixte([{ t: r, font: fontReg, color: INK }], 9.5, M + 16, W - 2 * M - 16);
     b.y -= 3;
   });
+  };
+  B.marquants = () => {
   if (note.marquants.length) {
     b.ensure(150);
     b.heading(titres.marquants);
@@ -34103,10 +34129,19 @@ async function notePdfOctets(NR, note, logo) {
       b.y -= 6;
     });
   }
+  };
+  B.agenda = () => {
   if (note.agenda.length) { b.heading(titres.agenda); note.agenda.forEach((a) => b.bullet(a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : ''))); }
+  };
+  B.sources = () => {
   b.heading(titres.sources);
   b.para(NR.listeSources(note, 40), { size: 9 });
   b.para(note.methode, { size: 8, color: MUTED });
+  };
+  B.inconnus = () => { b.heading(titres.inconnus); note.inconnus.forEach((t) => b.bullet(t)); };
+  B.exposition = () => { b.ensure(120); b.heading(titres.exposition); tableau(note.exposition); };
+  B.actions = () => { b.ensure(140); b.heading(titres.actions); tableau(note.actions); };
+  NR.plan(note).forEach((s) => B[s.cle] && B[s.cle]());
   return doc.save();
 }
 async function genererNoteRisques(format, btn) {
