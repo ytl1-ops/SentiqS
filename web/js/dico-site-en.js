@@ -450,6 +450,7 @@
     "Le logo et l'identité d'envoi saisis dans les paramètres restent dans le navigateur de l'utilisateur ; ils ne sont pas envoyés au serveur.": "The logo and sender identity entered in the settings stay in the user's browser; they are not sent to the server.",
     "L'application Android ouvre ce même site. Elle ne collecte aucune donnée supplémentaire : ni localisation, ni contacts, ni identifiant publicitaire.": "The Android app opens this same site. It collects no additional data: no location, no contacts, no advertising ID.",
     "Google LLC (Firebase)": "Google LLC (Firebase)",
+    "si vous choisissez « Continuer avec Microsoft » : vérification de votre identité ; Microsoft transmet à SentiqS votre adresse e-mail et votre nom, jamais votre mot de passe": "if you choose “Continue with Microsoft”: checking your identity; Microsoft sends SentiqS your e-mail address and name, never your password",
     "authentification, profils, journal des connexions, actualités partagées, validations": "authentication, profiles, sign-in log, shared news, validations",
     "[[À COMPLÉTER : région du projet Firebase]]": "[[TO BE COMPLETED: Firebase project region]]",
     "Pour les personnes situées en Côte d'Ivoire, ces droits découlent de la loi n° 2013-450 relative à la protection des données à caractère personnel ; une réclamation peut être adressée à l'ARTCI.": "For people in Côte d'Ivoire, these rights derive from law no. #-# on the protection of personal data; a complaint can be lodged with ARTCI.",

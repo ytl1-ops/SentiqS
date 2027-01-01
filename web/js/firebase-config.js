@@ -45,7 +45,7 @@ window.SENTIQ_FIREBASE_CONFIG = {
 // fournisseur Microsoft n'est pas activé dans la console Firebase (avec
 // l'identifiant et le secret de l'application inscrite chez Microsoft Entra,
 // jamais dans ce dépôt). Une fois activé et essayé, passer à true.
-var CONNEXION_MICROSOFT = false;
+var CONNEXION_MICROSOFT = true;
 var DOMAINE_AUTH_HOSTING = false;
 (function () {
   var c = window.SENTIQ_FIREBASE_CONFIG;

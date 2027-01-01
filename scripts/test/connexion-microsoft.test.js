@@ -13,7 +13,7 @@ const html = lire('web', 'SentiqS_Web.html');
 test('le bouton Microsoft est caché par défaut', () => {
   assert.match(html, /id="msBtn" style="display:none"/);
   assert.match(html, /CONNEXION_MICROSOFT !== 'undefined' && CONNEXION_MICROSOFT/);
-  assert.match(lire('web', 'js', 'firebase-config.js'), /var CONNEXION_MICROSOFT = false;/);
+  assert.match(lire('web', 'js', 'firebase-config.js'), /var CONNEXION_MICROSOFT = true;/);
   assert.match(lire('web', 'js', 'firebase.js'), /new fb\.auth\.OAuthProvider\('microsoft\.com'\)/);
 });
 
