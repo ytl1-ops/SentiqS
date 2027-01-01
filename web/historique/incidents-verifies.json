@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T15:02:09.716Z",
+ "genere": "2027-01-01T17:02:02.597Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -955,10 +955,10 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 23.2,
-   "evenements": 76,
+   "score": 24,
+   "evenements": 77,
    "confirmes": 22,
-   "terroristes": 2,
+   "terroristes": 1,
    "terroristesConfirmes": 1
   },
   "CF": {
@@ -1109,14 +1109,14 @@
    "terroristesConfirmes": 0
   },
   "MG": {
-   "score": 2.8,
+   "score": 2.7,
    "evenements": 12,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 8.8,
+   "score": 8.7,
    "evenements": 19,
    "confirmes": 9,
    "terroristes": 4,
@@ -1144,7 +1144,7 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 9.4,
+   "score": 9.5,
    "evenements": 20,
    "confirmes": 4,
    "terroristes": 7,
@@ -1165,8 +1165,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.5,
-   "evenements": 186,
+   "score": 53,
+   "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -1186,7 +1186,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16,
+   "score": 16.1,
    "evenements": 33,
    "confirmes": 10,
    "terroristes": 0,
@@ -1207,14 +1207,14 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 6.8,
+   "score": 6.7,
    "evenements": 23,
    "confirmes": 5,
    "terroristes": 2,
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 17.4,
+   "score": 17,
    "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
@@ -1235,10 +1235,10 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.7,
-   "evenements": 11,
+   "score": 9,
+   "evenements": 12,
    "confirmes": 4,
-   "terroristes": 2,
+   "terroristes": 3,
    "terroristesConfirmes": 1
   },
   "TG": {
@@ -1565,7 +1565,7 @@
     3,
     1,
     217,
-    116
+    115
    ],
    "lieux": [
     [
@@ -1869,8 +1869,8 @@
    "tendance": [
     1,
     1,
-    139,
-    18
+    138,
+    19
    ],
    "lieux": [
     [
@@ -1939,7 +1939,7 @@
     "Accidents de la route": [
      2,
      4,
-     2
+     1
     ],
     "Incendies et explosions accidentelles": [
      0,
@@ -2061,8 +2061,8 @@
    "tendance": [
     11,
     7,
-    343,
-    199
+    341,
+    198
    ],
    "lieux": [
     [
@@ -2943,8 +2943,8 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     52,
-     61,
+     53,
+     62,
      9
     ],
     "Autres violences": [
@@ -3265,10 +3265,10 @@
     }
    ],
    "tendance": [
-    95,
+    96,
     16,
-    1084,
-    163
+    1080,
+    168
    ],
    "lieux": [
     [
@@ -3309,6 +3309,43 @@
      ]
     ],
     [
+     "Sud-Kivu",
+     14,
+     0,
+     [
+      [
+       "01/01/2027",
+       "Nouvelles attaques signalées dans le Sud-Kivu quelques heures après le début de la trêve",
+       "New Times Rwanda",
+       "https://www.newtimes.co.rw/article/41622/news/africa/fresh-attacks-reported-in-south-kivu-hours-after-truce-begins"
+      ],
+      [
+       "24/12/2026",
+       "Sud-Kivu : les violences armées contraignent patients et soignants à fuir les hôpitaux (MSF)",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2026/12/24/actualite/securite/sud-kivu-les-violences-armees-contraignent-patients-et-soignants-fuir"
+      ],
+      [
+       "23/12/2026",
+       "Des milliers de déplacés sans abri après les combats à Sange",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2026/12/22/actualite/securite/des-milliers-de-deplaces-sans-abri-apres-les-combats-sange"
+      ],
+      [
+       "21/12/2026",
+       "Accalmie à Sange après de violents combats FARDC-FRN",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2026/12/21/actualite/securite/accalmie-sange-apres-de-violents-combats-fardc-frn"
+      ],
+      [
+       "19/12/2026",
+       "Le Conseil de sécurité ouvre la voie à un retour des Casques bleus au Sud-Kivu",
+       "AllAfrica (CD)",
+       "https://fr.allafrica.com/stories/202612190120.html"
+      ]
+     ]
+    ],
+    [
      "Uvira",
      14,
      0,
@@ -3342,43 +3379,6 @@
        "RDC: intenses combats à Sange, au nord d'Uvira, entre l'armée et les rebelles du FRN",
        "RFI Afrique",
        "https://www.rfi.fr/fr/afrique/20261220-rdc-intenses-combats-%C3%A0-sange-au-nord-d-uvira-entre-l-arm%C3%A9e-et-les-rebelles-du-frn"
-      ]
-     ]
-    ],
-    [
-     "Sud-Kivu",
-     13,
-     0,
-     [
-      [
-       "24/12/2026",
-       "Sud-Kivu : les violences armées contraignent patients et soignants à fuir les hôpitaux (MSF)",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/12/24/actualite/securite/sud-kivu-les-violences-armees-contraignent-patients-et-soignants-fuir"
-      ],
-      [
-       "23/12/2026",
-       "Des milliers de déplacés sans abri après les combats à Sange",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/12/22/actualite/securite/des-milliers-de-deplaces-sans-abri-apres-les-combats-sange"
-      ],
-      [
-       "21/12/2026",
-       "Accalmie à Sange après de violents combats FARDC-FRN",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/12/21/actualite/securite/accalmie-sange-apres-de-violents-combats-fardc-frn"
-      ],
-      [
-       "19/12/2026",
-       "Le Conseil de sécurité ouvre la voie à un retour des Casques bleus au Sud-Kivu",
-       "AllAfrica (CD)",
-       "https://fr.allafrica.com/stories/202612190120.html"
-      ],
-      [
-       "17/12/2026",
-       "Combats Wazalendo-FRN : des centaines de nouveaux déplacés enregistrés à Walikale",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/12/15/actualite/securite/combats-wazalendo-frn-des-centaines-de-nouveaux-deplaces-enregistres"
       ]
      ]
     ],
@@ -3636,6 +3636,37 @@
      ]
     ],
     [
+     "South Kivu",
+     4,
+     0,
+     [
+      [
+       "01/01/2027",
+       "Nouvelles attaques signalées dans le Sud-Kivu quelques heures après le début de la trêve",
+       "New Times Rwanda",
+       "https://www.newtimes.co.rw/article/41622/news/africa/fresh-attacks-reported-in-south-kivu-hours-after-truce-begins"
+      ],
+      [
+       "08/12/2026",
+       "De nouveaux affrontements dans la province du Sud-Kivu en RDC menacent les civils",
+       "Africanews",
+       "http://www.africanews.com/2026/12/08/renewed-clashes-in-dr-congos-south-kivu-province-threaten-civilians/"
+      ],
+      [
+       "06/12/2026",
+       "Les rebelles du FRN chassent les troupes gouvernementales de Bitale, au Sud-Kivu",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/06/frn-rebels-push-government-troops-out-of-bitale-south-kivu/"
+      ],
+      [
+       "03/12/2026",
+       "Des attaques de drones submergent un hôpital alors que les combats s'intensifient dans l'est de la RDC",
+       "Africanews",
+       "http://www.africanews.com/2026/12/03/drone-attacks-overwhelm-hospital-as-fighting-intensifies-in-eastern-dr-congo/"
+      ]
+     ]
+    ],
+    [
      "Kisangani",
      3,
      0,
@@ -3682,31 +3713,6 @@
        "Affrontements entre les FARDC et les FRN à Luola et Nzanganano, près de Pinga",
        "Taarifa Rwanda",
        "https://taarifa.rw/2026/12/11/fardc-clash-with-frn-in-luola-and-nzanganano-near-pinga/"
-      ]
-     ]
-    ],
-    [
-     "South Kivu",
-     3,
-     0,
-     [
-      [
-       "08/12/2026",
-       "De nouveaux affrontements dans la province du Sud-Kivu en RDC menacent les civils",
-       "Africanews",
-       "http://www.africanews.com/2026/12/08/renewed-clashes-in-dr-congos-south-kivu-province-threaten-civilians/"
-      ],
-      [
-       "06/12/2026",
-       "Les rebelles du FRN chassent les troupes gouvernementales de Bitale, au Sud-Kivu",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/06/frn-rebels-push-government-troops-out-of-bitale-south-kivu/"
-      ],
-      [
-       "03/12/2026",
-       "Des attaques de drones submergent un hôpital alors que les combats s'intensifient dans l'est de la RDC",
-       "Africanews",
-       "http://www.africanews.com/2026/12/03/drone-attacks-overwhelm-hospital-as-fighting-intensifies-in-eastern-dr-congo/"
       ]
      ]
     ],
@@ -4002,6 +4008,17 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Nouvelles attaques signalées dans le Sud-Kivu quelques heures après le début de la trêve",
+     "extrait": "",
+     "lieu": "South Kivu, Sud-Kivu",
+     "recoupe": false,
+     "src": "New Times Rwanda",
+     "url": "https://www.newtimes.co.rw/article/41622/news/africa/fresh-attacks-reported-in-south-kivu-hours-after-truce-begins"
+    },
+    {
      "date": "31/12/2026",
      "type": "Criminalité violente",
      "niveau": "high",
@@ -4099,17 +4116,6 @@
      "recoupe": false,
      "src": "Taarifa Rwanda",
      "url": "https://taarifa.rw/2026/12/28/demonstrations-scheduled-for-january-17th-in-kinshasa/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje",
-     "extrait": "Walikale : nouvelles frappes de drones du FRN contre les positions de l'armée à Mpety, Mera et Mindjendje Image media PMaki ven 25/12/2026 - 13:05 Sécurité Les positions des Forces armées de la…",
-     "lieu": "Walikale",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/25/walikale-nouvelles-frappes-de-drones-du-frn-contre-les-positions-de-larmee-mpety-mera-et"
     }
    ]
   },
@@ -4298,8 +4304,8 @@
    "tendance": [
     26,
     6,
-    190,
-    33
+    189,
+    34
    ],
    "lieux": [
     [
@@ -5104,7 +5110,7 @@
    "tendance": [
     4,
     0,
-    71,
+    72,
     0
    ],
    "lieux": [
@@ -5495,8 +5501,8 @@
    "tendance": [
     14,
     2,
-    316,
-    76
+    312,
+    80
    ],
    "lieux": [
     [
@@ -5813,8 +5819,8 @@
    "tendance": [
     10,
     0,
-    139,
-    10
+    138,
+    11
    ],
    "lieux": [
     [
@@ -6185,7 +6191,7 @@
    "tendance": [
     3,
     0,
-    293,
+    294,
     32
    ],
    "lieux": [
@@ -6244,7 +6250,7 @@
     "Attaques et combats": [
      12,
      20,
-     6
+     5
     ],
     "Autres violences": [
      9,
@@ -6427,9 +6433,9 @@
    ],
    "tendance": [
     31,
-    13,
-    414,
-    216
+    12,
+    416,
+    214
    ],
    "lieux": [
     [
@@ -7310,8 +7316,8 @@
    "tendance": [
     12,
     7,
-    346,
-    177
+    348,
+    174
    ],
    "lieux": [
     [
@@ -7699,8 +7705,8 @@
    "tendance": [
     2,
     1,
-    66,
-    30
+    64,
+    32
    ],
    "lieux": [
     [
@@ -8841,7 +8847,7 @@
     13,
     1,
     382,
-    62
+    64
    ],
    "lieux": [
     [
@@ -9176,8 +9182,8 @@
    "tendance": [
     12,
     0,
-    193,
-    42
+    189,
+    46
    ],
    "lieux": [
     [
@@ -9369,9 +9375,9 @@
      2
     ],
     "Criminalité violente": [
-     8,
+     7,
      15,
-     7
+     8
     ]
    },
    "accidents": {
@@ -9637,10 +9643,10 @@
     }
    ],
    "tendance": [
-    46,
-    43,
-    454,
-    317
+    45,
+    44,
+    451,
+    321
    ],
    "lieux": [
     [
@@ -10403,9 +10409,9 @@
    },
    "accidents": {
     "Effondrements et naufrages": [
-     2,
+     1,
      3,
-     1
+     2
     ],
     "Accidents de la route": [
      1,
@@ -10531,8 +10537,8 @@
    "tendance": [
     6,
     3,
-    121,
-    35
+    120,
+    37
    ],
    "lieux": [
     [
@@ -10858,7 +10864,7 @@
     16,
     4,
     364,
-    81
+    82
    ],
    "lieux": [
     [
@@ -11263,9 +11269,9 @@
      2
     ],
     "Terrorisme": [
-     22,
+     21,
      23,
-     1
+     2
     ],
     "Autres violences": [
      5,
@@ -11383,10 +11389,10 @@
     }
    ],
    "tendance": [
-    38,
-    3,
+    37,
+    4,
     255,
-    27
+    28
    ],
    "lieux": [
     [
@@ -11432,7 +11438,7 @@
      4,
      [
       [
-       "31/12/2026",
+       "01/01/2027",
        "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
        "Africanews — Chaine panafricaine",
        "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
@@ -11600,6 +11606,17 @@
    "derniers": [
     {
      "date": "01/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+     "extrait": "Au moins huit personnes, dont quatre membres des forces de sécurité, ont été tuées le jour de Noël lors d’une attaque armée contre un marché de Cabo Delgado.",
+     "lieu": "Niassa",
+     "recoupe": true,
+     "src": "Africanews — Chaine panafricaine",
+     "url": "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+    },
+    {
+     "date": "01/01/2027",
      "type": "Terrorisme",
      "niveau": "high",
      "titre": "Au-delà de la « guerre contre le terrorisme » : comment la politique des ressources et la violence étatique alimentent la crise dans le nord du Mozambique",
@@ -11630,17 +11647,6 @@
      "recoupe": false,
      "src": "Carta de Moçambique",
      "url": "https://cartamz.com/destaque/56074/chapo-rejeita-associacao-entre-terrorismo-e-religiao-na-mensagem-de-fim-de-ano/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
-     "extrait": "Au moins huit personnes, dont quatre membres des forces de sécurité, ont été tuées le jour de Noël lors d’une attaque armée contre un marché de Cabo Delgado.",
-     "lieu": "Niassa",
-     "recoupe": true,
-     "src": "Africanews — Chaine panafricaine",
-     "url": "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
     },
     {
      "date": "30/12/2026",
@@ -12011,8 +12017,8 @@
    "tendance": [
     9,
     10,
-    226,
-    163
+    225,
+    164
    ],
    "lieux": [
     [
@@ -12304,8 +12310,8 @@
   "NG": {
    "stats": {
     "Enlèvements": [
-     55,
-     60,
+     56,
+     61,
      5
     ],
     "Criminalité violente": [
@@ -12314,9 +12320,9 @@
      3
     ],
     "Attaques et combats": [
-     109,
+     108,
      123,
-     14
+     15
     ],
     "Terrorisme": [
      38,
@@ -12324,14 +12330,14 @@
      9
     ],
     "Manifestations et émeutes": [
-     22,
+     21,
      25,
-     3
+     4
     ],
     "Autres violences": [
-     41,
+     40,
      46,
-     5
+     6
     ]
    },
    "accidents": {
@@ -12668,10 +12674,10 @@
     }
    ],
    "tendance": [
-    282,
-    39,
-    2783,
-    356
+    280,
+    42,
+    2773,
+    373
    ],
    "lieux": [
     [
@@ -13304,6 +13310,43 @@
      ]
     ],
     [
+     "Sokoto",
+     7,
+     1,
+     [
+      [
+       "01/01/2027",
+       "Imam, chef du village enlevé lors de la cérémonie de mariage à Sokoto",
+       "Daily Trust",
+       "https://dailytrust.com/imam-village-head-abducted-during-wedding-ceremony-in-sokoto/"
+      ],
+      [
+       "01/01/2027",
+       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
+       "The Sun Nigeria",
+       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
+      ],
+      [
+       "01/01/2027",
+       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
+      ],
+      [
+       "31/12/2026",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "30/12/2026",
+       "Des bandits tuent Imam, deux autres, bruissent plus de 100 animaux à Sokoto",
+       "Daily Trust",
+       "https://dailytrust.com/bandits-kill-imam-two-others-rustle-over-100-animals-in-sokoto/"
+      ]
+     ]
+    ],
+    [
      "Abia",
      6,
      1,
@@ -13411,43 +13454,6 @@
        "Des voyous attaquent un véhicule des douanes et emportent le cannabis saisi dans l'État du Delta",
        "Vanguard",
        "https://www.vanguardngr.com/2026/11/hoodlums-attack-customs-vehicle-cart-away-seized-cannabis-in-delta/"
-      ]
-     ]
-    ],
-    [
-     "Sokoto",
-     6,
-     1,
-     [
-      [
-       "01/01/2027",
-       "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
-       "The Sun Nigeria",
-       "https://thesun.ng/three-killed-seven-abducted-in-fresh-katsina-sokoto-attacks/"
-      ],
-      [
-       "01/01/2027",
-       "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-      ],
-      [
-       "31/12/2026",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-      ],
-      [
-       "30/12/2026",
-       "Des bandits tuent Imam, deux autres, bruissent plus de 100 animaux à Sokoto",
-       "Daily Trust",
-       "https://dailytrust.com/bandits-kill-imam-two-others-rustle-over-100-animals-in-sokoto/"
-      ],
-      [
-       "27/12/2026",
-       "Les rivières, Delta, Sokoto, Kebbi et Lagos les plus touchées par les attaques des politiciens",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/violence-ahead-of-2027-rivers-delta-sokoto-kebbi-lagos-worst-hit-as-politicians-attack-opponents-says-amnesty/"
       ]
      ]
     ],
@@ -14089,6 +14095,17 @@
      "date": "01/01/2027",
      "type": "Enlèvements",
      "niveau": "crit",
+     "titre": "Imam, chef du village enlevé lors de la cérémonie de mariage à Sokoto",
+     "extrait": "",
+     "lieu": "Sokoto",
+     "recoupe": false,
+     "src": "Daily Trust",
+     "url": "https://dailytrust.com/imam-village-head-abducted-during-wedding-ceremony-in-sokoto/"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Enlèvements",
+     "niveau": "crit",
      "titre": "Trois tués, sept enlevés dans des attaques fraîches de Katsina, Sokoto",
      "extrait": "",
      "lieu": "Katsina, Sokoto",
@@ -14183,17 +14200,6 @@
      "recoupe": false,
      "src": "Leadership",
      "url": "https://leadership.ng/hunters-youths-rescue-abducted-residents-after-gun-battle-in-taraba/"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "L’armée nigériane clarifie l’intégration des ex-terroristes dans la société",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Daily Post",
-     "url": "https://dailypost.ng/2026/12/31/nigerian-military-clears-air-on-integrating-ex-terrorists-in-society/"
     }
    ]
   },
@@ -14418,7 +14424,7 @@
    "tendance": [
     40,
     4,
-    282,
+    284,
     36
    ],
    "lieux": [
@@ -15307,8 +15313,8 @@
    "tendance": [
     45,
     16,
-    1486,
-    738
+    1485,
+    742
    ],
    "lieux": [
     [
@@ -15716,7 +15722,7 @@
    "tendance": [
     40,
     7,
-    285,
+    287,
     29
    ],
    "lieux": [
@@ -16810,8 +16816,8 @@
      2
     ],
     "Terrorisme": [
-     8,
      9,
+     10,
      1
     ],
     "Attaques et combats": [
@@ -17017,9 +17023,9 @@
     }
    ],
    "tendance": [
-    18,
+    19,
     3,
-    277,
+    280,
     21
    ],
    "lieux": [
@@ -17136,6 +17142,17 @@
     {
      "date": "01/01/2027",
      "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Tchad : le commandant de la MNJTF visite les troupes à Kaiga-Kindjiria après des affrontements avec Boko Haram",
+     "extrait": "En déplacement à Kaiga-Kindjiria au Tchad, le commandant de la force de la MNJTF a rendu hommage aux militaires endeuillés après un récent accrochage avec Boko Haram.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Alwihda Info (Tchad)",
+     "url": "https://www.alwihdainfo.com/tchad-le-commandant-de-la-mnjtf-visite-les-troupes-a-kaiga-kindjiria-apres-des-affrontements-avec-boko-haram/"
+    },
+    {
+     "date": "01/01/2027",
+     "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Tchad: dans son adresse à la Nation, le président a salué «le sacrifice suprême» de soldats tués par des jihadistes",
      "extrait": "Ce 31 décembre 2026, durant le traditionnel discours de fin d’année, Mahamat Idriss Déby a tenu à rendre hommage aux 56 « martyrs tombés au champ d’honneur » le 24 décembre dans la région du lac…",
@@ -17231,17 +17248,6 @@
      "recoupe": false,
      "src": "Tchadinfos",
      "url": "https://tchadinfos.com/2026/12/24/lac-tchad-des-militaires-tues-dans-des-combats-avec-boko-haram/"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Opération Dougoukoloko : les FAMa annoncent la neutralisation de plusieurs terroristes à Tinzaouatène et Konna",
-     "extrait": "Entre le 21 et le 23 décembre 2026, les Forces armées maliennes ont mené des frappes ciblées à Tinzaouatène et Konna, détruisant du matériel et neutralisant plusieurs terroristes.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Alwihda Info (Tchad)",
-     "url": "https://www.alwihdainfo.com/operation-dougoukoloko-les-fama-annoncent-la-neutralisation-de-plusieurs-terroristes-a-tinzaouatene-et-konna/"
     }
    ]
   },
@@ -17285,9 +17291,9 @@
      1
     ],
     "Inondations et intempéries": [
-     2,
+     1,
      3,
-     1
+     2
     ],
     "Accidents de la route": [
      3,
@@ -17430,8 +17436,8 @@
    "tendance": [
     2,
     3,
-    204,
-    186
+    198,
+    192
    ],
    "lieux": [
     [
@@ -17786,7 +17792,7 @@
    "tendance": [
     11,
     1,
-    479,
+    480,
     16
    ],
    "lieux": [
@@ -18112,7 +18118,7 @@
    "tendance": [
     1,
     0,
-    106,
+    107,
     15
    ],
    "lieux": [],
@@ -18762,7 +18768,7 @@
     35,
     1,
     384,
-    24
+    25
    ],
    "lieux": [
     [
@@ -19169,7 +19175,7 @@
     9,
     1,
     86,
-    17
+    18
    ],
    "lieux": [
     [
@@ -19491,8 +19497,8 @@
    "tendance": [
     8,
     1,
-    99,
-    16
+    98,
+    17
    ],
    "lieux": [
     [
