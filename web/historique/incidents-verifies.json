@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T05:58:21.945Z",
+ "genere": "2027-01-01T06:20:11.380Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -1174,9 +1174,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 49.5,
+   "score": 50,
    "evenements": 188,
-   "confirmes": 58,
+   "confirmes": 59,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -1219,8 +1219,8 @@
    "score": 7.3,
    "evenements": 24,
    "confirmes": 6,
-   "terroristes": 3,
-   "terroristesConfirmes": 1
+   "terroristes": 2,
+   "terroristesConfirmes": 0
   },
   "SS": {
    "score": 17.3,
@@ -2347,7 +2347,7 @@
    "tendance": [
     10,
     1,
-    80,
+    81,
     15
    ],
    "lieux": [
@@ -2984,8 +2984,8 @@
    },
    "accidents": {
     "Épidémies": [
-     57,
-     68,
+     58,
+     69,
      11
     ],
     "Accidents de la route": [
@@ -3151,6 +3151,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "01/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "RDC: «Ebola continue de se propager vers de nouvelles zones où les structures sanitaires sont peu préparées»",
+     "extrait": "En République démocratique du Congo, l’année commence sous la pression d’Ebola, avec plus de 14 000 cas confirmés et plus de 7 000 décès, selon les derniers chiffres de l’Institut national de santé…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "RFI Afrique",
+     "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20270101-rdc-ebola-continue-de-se-propager-vers-de-nouvelles-zones-o%C3%B9-les-structures-sanitaires-sont-peu-pr%C3%A9par%C3%A9es"
+    },
+    {
      "date": "31/12/2026",
      "type": "Inondations et intempéries",
      "niveau": "mod",
@@ -3248,23 +3259,12 @@
      "recoupe": true,
      "src": "Radio Okapi (RD Congo)",
      "url": "https://www.radiookapi.net/2026/12/29/actualite/societe/un-bus-de-trans-mobembo-ravage-par-un-incendie-menkao-sur-la-rn1"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Ebola en RDC : le décalage entre les financements annoncés et les besoins sur le terrain fait parler",
-     "extrait": "Ebola en RDC : le décalage entre les financements annoncés et les besoins sur le terrain fait parler Image media PMaki lun 28/12/2026 - 16:38 Santé Médecins Sans Frontières alerte sur les difficultés…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/28/ebola-en-rdc-le-decalage-entre-les-financements-annonces-et-les-besoins-sur-le-terrain"
     }
    ],
    "tendance": [
     97,
     14,
-    1081,
+    1082,
     140
    ],
    "lieux": [
@@ -4295,8 +4295,8 @@
    "tendance": [
     26,
     6,
-    196,
-    26
+    195,
+    27
    ],
    "lieux": [
     [
@@ -7909,8 +7909,8 @@
    "tendance": [
     27,
     3,
-    203,
-    27
+    202,
+    28
    ],
    "lieux": [
     [
@@ -9590,8 +9590,8 @@
    "tendance": [
     46,
     42,
-    455,
-    315
+    454,
+    316
    ],
    "lieux": [
     [
@@ -12267,9 +12267,9 @@
      3
     ],
     "Autres violences": [
-     42,
+     41,
      46,
-     4
+     5
     ]
    },
    "accidents": {
@@ -12600,10 +12600,10 @@
     }
    ],
    "tendance": [
-    284,
-    35,
-    2779,
-    318
+    283,
+    36,
+    2781,
+    320
    ],
    "lieux": [
     [
@@ -15233,8 +15233,8 @@
    "tendance": [
     44,
     16,
-    1497,
-    717
+    1496,
+    718
    ],
    "lieux": [
     [
@@ -16934,7 +16934,7 @@
    "tendance": [
     18,
     2,
-    270,
+    271,
     18
    ],
    "lieux": [
@@ -18480,8 +18480,8 @@
    },
    "accidents": {
     "Accidents de la route": [
-     4,
-     4,
+     5,
+     5,
      0
     ],
     "Inondations et intempéries": [
@@ -18508,8 +18508,14 @@
    "zonesAccidents": [
     [
      "Limpopo",
-     1,
+     2,
      [
+      [
+       "01/01/2027",
+       "12 morts dans l'accident du Limpopo après 16 morts sur la même route",
+       "IOL",
+       "https://iol.co.za/news/crime-and-courts/12-killed-in-limpopo-crash-days-after-16-die-on-same-road/"
+      ],
       [
        "24/12/2026",
        "Deux femmes tuées par la foudre à Vryheid alors que le nombre de morts dans la tempête KZN s'élève à sept",
@@ -18544,6 +18550,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "01/01/2027",
+     "type": "Accidents de la route",
+     "niveau": "mod",
+     "titre": "12 morts dans l'accident du Limpopo après 16 morts sur la même route",
+     "extrait": "",
+     "lieu": "Limpopo",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/news/crime-and-courts/12-killed-in-limpopo-crash-days-after-16-die-on-same-road/"
+    },
     {
      "date": "31/12/2026",
      "type": "Incendies et explosions accidentelles",
@@ -18642,23 +18659,12 @@
      "recoupe": false,
      "src": "News24",
      "url": "https://www.news24.com/business/companies/tesla-sued-over-fatal-2025-crash-tied-to-autopilot-technology-20261223/"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Accidents de la route",
-     "niveau": "mod",
-     "titre": "Sept morts lors d'une terrible collision frontale sur la R56 à Steynsburg — \"le pire accident de cette saison festive\"",
-     "extrait": "EC Transport Department A Toyota minibus collided with a Toyota Urban Cruiser leaving seven dead on Saturday night. Picture: EC Transport Department",
-     "lieu": "",
-     "recoupe": false,
-     "src": "IOL",
-     "url": "https://iol.co.za/news/south-africa/2026-12-20-seven-killed-in-horrific-head-on-collision-on-r56-in-steynsburg-worst-crash-this-festive-season/"
     }
    ],
    "tendance": [
     35,
     1,
-    373,
+    375,
     23
    ],
    "lieux": [
