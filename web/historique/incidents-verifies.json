@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T08:58:48.184Z",
+ "genere": "2027-01-01T09:29:13.987Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -964,7 +964,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.6,
+   "score": 24.8,
    "evenements": 78,
    "confirmes": 23,
    "terroristes": 2,
@@ -992,7 +992,7 @@
    "terroristesConfirmes": 1
   },
   "CV": {
-   "score": 0.3,
+   "score": 0.2,
    "evenements": 1,
    "confirmes": 0,
    "terroristes": 0,
@@ -1027,8 +1027,8 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 3.3,
-   "evenements": 9,
+   "score": 3.6,
+   "evenements": 10,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1069,7 +1069,7 @@
    "terroristesConfirmes": 0
   },
   "GW": {
-   "score": 0.9,
+   "score": 0.8,
    "evenements": 2,
    "confirmes": 1,
    "terroristes": 0,
@@ -1174,7 +1174,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.4,
+   "score": 50.3,
    "evenements": 187,
    "confirmes": 58,
    "terroristes": 11,
@@ -1573,8 +1573,8 @@
    "tendance": [
     4,
     0,
-    219,
-    114
+    218,
+    115
    ],
    "lieux": [
     [
@@ -3264,8 +3264,8 @@
    "tendance": [
     97,
     14,
-    1085,
-    141
+    1084,
+    143
    ],
    "lieux": [
     [
@@ -4871,7 +4871,7 @@
    "tendance": [
     15,
     2,
-    263,
+    264,
     47
    ],
    "lieux": [
@@ -5776,8 +5776,8 @@
      0
     ],
     "Attaques et combats": [
-     6,
-     6,
+     7,
+     7,
      0
     ],
     "Autres violences": [
@@ -5790,9 +5790,9 @@
    "zonesAccidents": [],
    "derniersAccidents": [],
    "tendance": [
-    9,
+    10,
     0,
-    134,
+    135,
     10
    ],
    "lieux": [
@@ -5830,6 +5830,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "01/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "L'escalade des combats fait craindre une contagion régionale",
+     "extrait": "[UN News] L'intensification des combats dans l'est du Soudan, notamment dans l'État du Gedaref et le long de la frontière avec l'Éthiopie, fait craindre une extension régionale du conflit.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "AllAfrica (SD)",
+     "url": "https://fr.allafrica.com/stories/202701010037.html"
+    },
     {
      "date": "01/01/2027",
      "type": "Attaques et combats",
@@ -6746,7 +6757,7 @@
    "tendance": [
     3,
     1,
-    77,
+    78,
     19
    ],
    "lieux": [
@@ -7920,7 +7931,7 @@
    "tendance": [
     27,
     3,
-    205,
+    206,
     28
    ],
    "lieux": [
@@ -8484,7 +8495,7 @@
    "tendance": [
     4,
     4,
-    116,
+    117,
     15
    ],
    "lieux": [
@@ -8802,8 +8813,8 @@
    "tendance": [
     13,
     1,
-    383,
-    57
+    382,
+    58
    ],
    "lieux": [
     [
@@ -9602,7 +9613,7 @@
     46,
     42,
     453,
-    316
+    317
    ],
    "lieux": [
     [
@@ -10493,8 +10504,8 @@
    "tendance": [
     6,
     3,
-    125,
-    30
+    124,
+    31
    ],
    "lieux": [
     [
@@ -10819,8 +10830,8 @@
    "tendance": [
     15,
     4,
-    365,
-    74
+    363,
+    76
    ],
    "lieux": [
     [
@@ -12614,7 +12625,7 @@
     281,
     38,
     2782,
-    332
+    334
    ],
    "lieux": [
     [
@@ -14361,7 +14372,7 @@
    "tendance": [
     40,
     4,
-    277,
+    278,
     34
    ],
    "lieux": [
@@ -15250,8 +15261,8 @@
    "tendance": [
     44,
     16,
-    1494,
-    723
+    1493,
+    724
    ],
    "lieux": [
     [
@@ -16956,7 +16967,7 @@
    "tendance": [
     17,
     3,
-    271,
+    272,
     19
    ],
    "lieux": [
@@ -17367,8 +17378,8 @@
    "tendance": [
     2,
     3,
-    210,
-    180
+    209,
+    181
    ],
    "lieux": [
     [
@@ -17711,7 +17722,7 @@
    "tendance": [
     11,
     1,
-    475,
+    476,
     14
    ],
    "lieux": [
@@ -19416,8 +19427,8 @@
    "tendance": [
     8,
     1,
-    101,
-    14
+    100,
+    15
    ],
    "lieux": [
     [
