@@ -5,6 +5,8 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
+- 01/01 (18 h 30) : branche `essai/connexion-microsoft` — bouton Microsoft affiché + page confidentialité. En attente : YORO inscrit l'application chez Microsoft Entra puis active le fournisseur dans Firebase (secret jamais dans le dépôt ni le chat).
+
 - Rien.
 
 ## En ligne (main)
