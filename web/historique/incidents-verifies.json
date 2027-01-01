@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-01T09:45:14.120Z",
+ "genere": "2027-01-01T10:01:57.586Z",
  "calcule": "2027-01-01",
  "pays": {
   "BF": [
@@ -964,8 +964,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24,
-   "evenements": 78,
+   "score": 24.2,
+   "evenements": 77,
    "confirmes": 23,
    "terroristes": 2,
    "terroristesConfirmes": 1
@@ -1174,7 +1174,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.3,
+   "score": 50.9,
    "evenements": 187,
    "confirmes": 58,
    "terroristes": 11,
@@ -2070,8 +2070,8 @@
    "tendance": [
     10,
     7,
-    342,
-    198
+    340,
+    200
    ],
    "lieux": [
     [
@@ -2952,9 +2952,9 @@
   "CD": {
    "stats": {
     "Attaques et combats": [
-     53,
+     52,
      61,
-     8
+     9
     ],
     "Autres violences": [
      21,
@@ -3262,10 +3262,10 @@
     }
    ],
    "tendance": [
-    97,
-    14,
-    1083,
-    144
+    96,
+    15,
+    1080,
+    147
    ],
    "lieux": [
     [
@@ -5792,7 +5792,7 @@
    "tendance": [
     10,
     0,
-    135,
+    136,
     10
    ],
    "lieux": [
@@ -9613,7 +9613,7 @@
     46,
     42,
     453,
-    316
+    317
    ],
    "lieux": [
     [
@@ -11223,8 +11223,8 @@
      2
     ],
     "Terrorisme": [
-     21,
      22,
+     23,
      1
     ],
     "Autres violences": [
@@ -11343,9 +11343,9 @@
     }
    ],
    "tendance": [
-    37,
+    38,
     3,
-    251,
+    253,
     26
    ],
    "lieux": [
@@ -11559,6 +11559,17 @@
    ],
    "derniers": [
     {
+     "date": "01/01/2027",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Au-delà de la « guerre contre le terrorisme » : comment la politique des ressources et la violence étatique alimentent la crise dans le nord du Mozambique",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/opinion/2027-01-01-beyond-the-war-on-terror-how-resource-politics-and-state-violence-fuel-northern-mozambiques-crisis/"
+    },
+    {
      "date": "31/12/2026",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -11656,17 +11667,6 @@
      "recoupe": false,
      "src": "Carta de Moçambique",
      "url": "https://cartamz.com/destaque/56019/terrorismo-arcebispo-de-nampula-fala-em-chacina-de-32-pessoas-em-nipepe/"
-    },
-    {
-     "date": "27/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "168 étudiants affectés par des attaques terroristes à Cabo Delgado passeront des examens en janvier",
-     "extrait": "",
-     "lieu": "Cabo Delgado",
-     "recoupe": false,
-     "src": "AIM — Agencia de Informacao de Mocambique",
-     "url": "https://aimnews.org/2026/12/27/168-students-affected-by-terrorist-attacks-in-cabo-delgado-to-sit-exams-in-january/"
     }
    ]
   },
@@ -12624,8 +12624,8 @@
    "tendance": [
     281,
     38,
-    2782,
-    335
+    2783,
+    336
    ],
    "lieux": [
     [
@@ -14373,7 +14373,7 @@
     40,
     4,
     278,
-    34
+    35
    ],
    "lieux": [
     [
@@ -15262,7 +15262,7 @@
     45,
     16,
     1492,
-    725
+    726
    ],
    "lieux": [
     [
