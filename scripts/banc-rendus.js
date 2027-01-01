@@ -30,6 +30,8 @@ const FIGER = () => {
     try { lireCollectePartagee = async () => null; lireTetePartagee = async () => null; } catch (_) {}
     try { preTraduireRapport = async () => {}; } catch (_) {}
     try { limiteDeTelechargementAtteinte = () => false; } catch (_) {}
+    // 01/01/2027 : la session du banc est gratuite ; sans cela, Word, Excel et PowerPoint sont refusés.
+    try { _verifierLimiteTelechargement = async () => false; } catch (_) {}
     try { if (typeof rehydrateArticles === 'function') rehydrateArticles(arts); } catch (e) { console.error('rehydrate', e && e.message); }
     _appliquerArticlesPartages(arts);
   };
