@@ -16515,7 +16515,7 @@ function champsPartage(menu, formats, o) {
   } else {
     menu.dataset.identite = 0;
     sig = rangee(en ? 'Sign as' : 'Signer en tant que', _boutonChoix('share-id-btn', 'event.stopPropagation()', '', en ? 'No signature' : 'Sans signature', true))
-      + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en ? 'Signing with your name is part of the Professional plan.' : 'Signer à ton nom est compris dans le forfait Professionnel.') + '</div>';
+      + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en ? 'Signing with your name is part of the Professional plan.' : 'Signer à votre nom est compris dans le forfait Professionnel.') + '</div>';
   }
   const cache = sourcesMasquees();
   const src = [[false, en ? 'Show' : 'Afficher'], [true, en ? 'Hide' : 'Masquer']]
@@ -16523,7 +16523,7 @@ function champsPartage(menu, formats, o) {
   return rangee(en ? 'Sent by' : 'Envoyé par', exp) + rangee(en ? 'Send as' : 'Envoyer en', fmt) + rangee('Sources', src) + (o.avant || '') + sig
     + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en
       ? 'WhatsApp, Telegram and email send from your own account and cannot attach a file by themselves: “Other apps” can.'
-      : 'WhatsApp, Telegram et l’e-mail partent de ton propre compte et ne joignent pas un fichier tout seuls : « Autres applications » le peut.') + '</div>';
+      : 'WhatsApp, Telegram et l’e-mail partent de votre propre compte et ne joignent pas un fichier tout seuls : « Autres applications » le peut.') + '</div>';
 }
 function _choisirSources(btn, masquer) {
   reglerSourcesMasquees(masquer);
@@ -31458,7 +31458,7 @@ function toggleShareMenuDocument(ev) {
   const btn = (ev && ev.currentTarget) || document.activeElement || document.body;
   const ext = String(_dernierDocGenere.name).split('.').pop().toUpperCase();
   const f = { PDF: 'pdf', DOCX: 'word', PPTX: 'pptx', PNG: 'image', XLSX: 'excel', CSV: 'csv', ICS: 'ics' }[ext] || 'texte';
-  const deja = LANG === 'en' ? 'This file is already made as ' + ext + '. Start again from the module for another format.' : 'Ce fichier est déjà créé en ' + ext + '. Repars du module pour un autre format.';
+  const deja = LANG === 'en' ? 'This file is already made as ' + ext + '. Start again from the module for another format.' : 'Ce fichier est déjà créé en ' + ext + '. Repartez du module pour un autre format.';
   ouvrirMenuPartage(btn, 'doc', m => titreMenuPartage(_dernierDocGenere.name) +
     champsPartage(m, [f], { raisons: Object.fromEntries(FORMATS_TOUJOURS.map(x => [x, deja])) }) +
     canauxPartage(c => '_docCanal(\'' + c + '\')'));
