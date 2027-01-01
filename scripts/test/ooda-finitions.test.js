@@ -20,3 +20,9 @@ test('une pièce de théâtre n\'est pas un fait critique, une fusillade sur sc�
   assert.ok(!ecarte('un chanteur abattu sur scene'));
   assert.ok(!ecarte('des hommes armes enlevent des enfants a borno'));
 });
+
+test('un export qui échoue n\'envoie pas le document précédent', () => {
+  const i = HTML.indexOf('async function _envoyerRapportCanalInterne(');
+  const f = HTML.slice(i, HTML.indexOf('await exportWord(type)', i));
+  assert.match(f, /_dernierDocGenere = null;/);
+});

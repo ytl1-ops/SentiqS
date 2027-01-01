@@ -31932,6 +31932,9 @@ async function _envoyerRapportCanalInterne(type, canal, format, identiteIdx) {
     return;
   }
 
+  // 01/01/2027 : si la génération échoue (Excel non chargé), le document
+  // PRÉCÉDENT partait à sa place, sous le nom de celui-ci.
+  _dernierDocGenere = null;
   _suppressAfficherPartage = true;
   try {
     if (format === 'word') await exportWord(type);
