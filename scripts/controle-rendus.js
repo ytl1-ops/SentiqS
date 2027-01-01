@@ -95,4 +95,12 @@ const md = ['# Contrôle des rendus SentiqS', '', `Banc : ${RAC}`, '',
   '## Documents', '', ...bilan.map((b) => '- ' + b), ''].join('\n');
 if (SORTIE) fs.writeFileSync(SORTIE, md);
 console.log(md);
-process.exit(defauts.length ? 1 : 0);
+// 01/01/2027 : un document qui ne sort pas est le défaut le plus grave ; le
+// contrôle ne lisait que les fichiers produits.
+const JOURNAL = path.join(RAC, 'journal.txt');
+const ratés = fs.existsSync(JOURNAL) ? fs.readFileSync(JOURNAL, 'utf8').split('\n').filter((l) => /ÉCHEC|erreur JS/.test(l)) : ['journal absent : le banc n\'a pas fini'];
+if (ratés.length) {
+  console.log('\n## Documents non produits\n' + ratés.map((l) => '- ' + l).join('\n'));
+  if (SORTIE) fs.appendFileSync(SORTIE, '\n## Documents non produits\n' + ratés.map((l) => '- ' + l).join('\n') + '\n');
+}
+process.exit(defauts.length || ratés.length ? 1 : 0);

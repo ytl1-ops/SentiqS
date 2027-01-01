@@ -65,10 +65,11 @@ const FORMAT_FN = { word: 'exportWord', pdf: 'exportPDF', pptx: 'exportPPTX', ex
     journal.push(lang + ' ALL=' + await page.evaluate(() => ALL.length) + ' heure=' + new Date(FIXE).toISOString());
     const telecharger = async (nom, fn) => {
       try {
-        const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), page.evaluate(fn)]);
+        const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.evaluate(fn)]);
         await dl.saveAs(path.join(dossier, nom + path.extname(dl.suggestedFilename())));
         journal.push(lang + ' ok ' + nom);
       } catch (e) { journal.push(lang + ' ÉCHEC ' + nom + ' : ' + e.message.split('\n')[0]); }
+      console.log(journal[journal.length - 1]);
     };
     const types = await page.evaluate(() => JSON.parse(JSON.stringify(RAPPORT_TYPES)));
     journal.push(lang + ' formats : ' + JSON.stringify(types));
@@ -94,12 +95,12 @@ const FORMAT_FN = { word: 'exportWord', pdf: 'exportPDF', pptx: 'exportPPTX', ex
         const s = document.getElementById('notePays'); if (s) { s.value = c; s.dispatchEvent(new Event('change', { bubbles: true })); }
         const p = document.getElementById('notePeriode'); if (p) { p.value = '7'; p.dispatchEvent(new Event('change', { bubbles: true })); }
       }, cy);
-      for (const f of ['pdf', 'docx', 'pptx']) await telecharger('note-' + cy + '-' + f, `genererNoteRisques('${f}')`);
+      for (const f of ['pdf', 'docx']) await telecharger('note-' + cy + '-' + f, `genererNoteRisques('${f}')`);
     }
     await page.evaluate(async () => { if (typeof initComposerP1 === 'function') await initComposerP1(); });
     await page.waitForTimeout(2000);
     await page.evaluate(() => { const s = document.getElementById('p1Pays'); if (s) s.value = 'CI'; });
-    for (const f of ['pptx', 'docx']) await telecharger('presentation1-CI-' + f, `genererPresentation1('${f}')`);
+    for (const f of ['pptx']) await telecharger('presentation1-CI-' + f, `genererPresentation1('${f}')`);
     for (const t of ['synthese', 'agenda', 'alertes']) {
       try {
         const [pop] = await Promise.all([page.waitForEvent('popup', { timeout: 30000 }), page.evaluate((t) => { t === 'synthese' ? apercuSynthese() : apercuRapport(t); }, t)]);

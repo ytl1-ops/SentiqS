@@ -16154,7 +16154,7 @@ async function envoyerActuTelegram(id, format, identiteIdx) {
       const caption = construireContenuPartage(a, 'texte');
       url = 'https://t.me/share/url?url=' + encodeURIComponent(lien) + '&text=' + encodeURIComponent(caption);
     } else {
-      url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(construireContenuPartage(a, format));
+      url = 'https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(construireContenuPartage(a, format));
     }
     if (!window.open(url, '_blank', 'noopener')) {
       _toastRapide(LANG === 'en'
@@ -16649,7 +16649,7 @@ function envoyerTextePartage(canal, texte, sujet, nomFichier) {
   const copier = () => { try { navigator.clipboard.writeText(texte).then(() => _toastRapide(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers', 'ti-check')).catch(() => {}); } catch (_) {} };
   if (canal === 'telecharger') { telechargerPartage(new Blob([texte], { type: 'text/plain;charset=utf-8' }), nomFichier, 'txt'); return; }
   if (canal === 'whatsapp') { window.open('https://wa.me/?text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
-  if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+  if (canal === 'telegram') { window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
   if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(texte); return; }
   if (canal === 'whatsapp_groupe' || canal === 'telegram_groupe' || canal === 'email_groupe') { ouvrirGroupesPartage(canal, texte, sujet); return; }
   if (canal === 'natif' && navigator.share) { navigator.share({ title: sujet, text: texte }).catch(e => { if (!(e && e.name === 'AbortError')) copier(); }); return; }
@@ -16844,7 +16844,7 @@ async function envoyerAlerteWhatsappGroupes(cy) {
 }
 async function envoyerAlerteTelegram(cy) {
   if (_verifierLimitePartage('telegram')) return;
-  const url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(await construireContenuPartageAlerte(cy));
+  const url = 'https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(await construireContenuPartageAlerte(cy));
   window.open(url, '_blank', 'noopener');
   enregistrerAlertePartagee(cy, 'telegram');
 }
@@ -21580,7 +21580,7 @@ function envoyerAgendaCanal(canal) {
     }
     if (canal === 'whatsapp_groupe') { copier(en ? 'Message copied: paste it in the group' : 'Message copié : collez-le dans le groupe'); _docWhatsappGroupes(); return; }
     if (canal === 'telegram_groupe' || canal === 'email_groupe') { ouvrirGroupesPartage(canal, texte, titre); return; }
-    if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+    if (canal === 'telegram') { window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
     if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent(texte); return; }
     if (canal === 'natif' && navigator.share) {
       navigator.share({ title: titre, text: texte }).catch(e => { if (!(e && e.name === 'AbortError')) copier(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers'); });
@@ -31465,7 +31465,7 @@ function _docWhatsappGroupes() {
   getWhatsappContacts().filter(c => c.type === 'groupe').forEach(g => { if (g.lien) window.open(g.lien, '_blank', 'noopener'); });
 }
 function _docTelegram() {
-  window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(_docShareMessage()), '_blank', 'noopener');
+  window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(_docShareMessage()), '_blank', 'noopener');
 }
 function _docEmail() {
   const name = _dernierDocGenere ? _dernierDocGenere.name : '';
@@ -31688,7 +31688,7 @@ function _envoyerRapportTexte(type, canal) {
     _docWhatsappGroupes();
     return;
   }
-  if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+  if (canal === 'telegram') { window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
   if (canal === 'telegram_groupe' || canal === 'email_groupe' || canal === 'telecharger') {
     envoyerTextePartage(canal, texte, nomMarqueActuelle() + ' — ' + (RAPPORT_TITRES[type] || type), nomFichierPartage(type, 'txt'));
     return;
