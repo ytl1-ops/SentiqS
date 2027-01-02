@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T11:50:39.073Z",
+ "genere": "2027-01-02T12:21:08.416Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -884,10 +884,10 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 21.5,
-   "evenements": 74,
+   "score": 22.1,
+   "evenements": 75,
    "confirmes": 21,
-   "terroristes": 1,
+   "terroristes": 2,
    "terroristesConfirmes": 1
   },
   "CF": {
@@ -1060,7 +1060,7 @@
   },
   "MU": {
    "score": 2.1,
-   "evenements": 8,
+   "evenements": 7,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1073,10 +1073,10 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 10.1,
-   "evenements": 21,
+   "score": 10,
+   "evenements": 22,
    "confirmes": 6,
-   "terroristes": 8,
+   "terroristes": 9,
    "terroristesConfirmes": 2
   },
   "NA": {
@@ -1115,7 +1115,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.2,
+   "score": 15,
    "evenements": 33,
    "confirmes": 9,
    "terroristes": 0,
@@ -1481,7 +1481,7 @@
    "tendance": [
     3,
     1,
-    210,
+    212,
     116
    ],
    "lieux": [
@@ -1978,8 +1978,8 @@
    "tendance": [
     11,
     5,
-    328,
-    183
+    327,
+    184
    ],
    "lieux": [
     [
@@ -2875,8 +2875,8 @@
      1
     ],
     "Terrorisme": [
-     10,
-     12,
+     11,
+     13,
      2
     ],
     "Manifestations et émeutes": [
@@ -3182,9 +3182,9 @@
     }
    ],
    "tendance": [
-    94,
+    95,
     17,
-    1042,
+    1044,
     163
    ],
    "lieux": [
@@ -3684,6 +3684,25 @@
      ]
     ],
     [
+     "Isiro",
+     2,
+     1,
+     [
+      [
+       "02/01/2027",
+       "Embuscade des présumés ADF près d’Isiro : plusieurs morts et blessés (Société civile)",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2027/01/02/actualite/securite/embuscade-des-presumes-adf-pres-disiro-plusieurs-morts-et-blesses"
+      ],
+      [
+       "26/11/2026",
+       "Isiro : deux détenus tués lors d’une tentative d’évasion à la prison centrale de Niza",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2026/11/26/actualite/justice/isiro-deux-detenus-tues-lors-dune-tentative-devasion-la-prison-centrale"
+      ]
+     ]
+    ],
+    [
      "Kinshasa",
      2,
      0,
@@ -3788,19 +3807,6 @@
        "Fizi : intensification des combats entre FARDC/Wazalendo contre Twirwaheno/FRN près de Minembwe",
        "Actualité.cd",
        "https://actualite.cd/2026/12/12/fizi-intensification-des-combats-entre-fardcwazalendo-contre-twirwahenofrn-pres-de"
-      ]
-     ]
-    ],
-    [
-     "Isiro",
-     1,
-     0,
-     [
-      [
-       "26/11/2026",
-       "Isiro : deux détenus tués lors d’une tentative d’évasion à la prison centrale de Niza",
-       "Radio Okapi (RD Congo)",
-       "https://www.radiookapi.net/2026/11/26/actualite/justice/isiro-deux-detenus-tues-lors-dune-tentative-devasion-la-prison-centrale"
       ]
      ]
     ],
@@ -3938,6 +3944,17 @@
    "derniers": [
     {
      "date": "02/01/2027",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Embuscade des présumés ADF près d’Isiro : plusieurs morts et blessés (Société civile)",
+     "extrait": "",
+     "lieu": "Isiro",
+     "recoupe": false,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2027/01/02/actualite/securite/embuscade-des-presumes-adf-pres-disiro-plusieurs-morts-et-blesses"
+    },
+    {
+     "date": "02/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Est de la RDC: la trêve déjà fragilisée, le FRN dénonce des attaques",
@@ -4034,17 +4051,6 @@
      "recoupe": false,
      "src": "Taarifa Rwanda",
      "url": "https://taarifa.rw/2026/12/29/kabilas-frn-rebels-capture/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "RDC : les combats à Katoyi poussent des centaines de familles à fuir",
-     "extrait": "Au Nord-Kivu, les violences perturbent la lutte contre une épidémie de choléra qui touche la zone de santé de Katoyi depuis septembre.",
-     "lieu": "Nord-Kivu",
-     "recoupe": false,
-     "src": "Bénin Web TV",
-     "url": "https://beninwebtv.com/rdc-katoyi-combats-familles-biolo-cholera/"
     }
    ]
   },
@@ -4222,8 +4228,8 @@
    "tendance": [
     24,
     7,
-    177,
-    39
+    176,
+    40
    ],
    "lieux": [
     [
@@ -5724,7 +5730,7 @@
    "tendance": [
     9,
     0,
-    132,
+    133,
     10
    ],
    "lieux": [
@@ -6079,8 +6085,8 @@
    "tendance": [
     3,
     0,
-    289,
-    35
+    288,
+    36
    ],
    "lieux": [
     [
@@ -6678,8 +6684,8 @@
    "tendance": [
     3,
     1,
-    72,
-    26
+    68,
+    30
    ],
    "lieux": [
     [
@@ -8768,8 +8774,8 @@
    "tendance": [
     12,
     1,
-    373,
-    70
+    371,
+    72
    ],
    "lieux": [
     [
@@ -9164,7 +9170,7 @@
      "titre": "Discours de fin d’année - Le chef de l’État place la souveraineté au cœur de son combat",
      "extrait": "Dans son allocution de fin d’année et de vœux pour le nouvel an, le colonel Randrianirina remet la lutte contre la capture de l’État au centre de ses priorités.",
      "lieu": "",
-     "recoupe": false,
+     "recoupe": true,
      "src": "L Express de Madagascar",
      "url": "https://www.lexpress.mg/2027/01/discours-de-fin-dannee-le-chef-de-letat.html"
     },
@@ -9272,9 +9278,9 @@
   "ML": {
    "stats": {
     "Terrorisme": [
-     20,
+     19,
      51,
-     25
+     26
     ],
     "Attaques et combats": [
      10,
@@ -9560,10 +9566,10 @@
     }
    ],
    "tendance": [
-    42,
-    38,
-    426,
-    303
+    41,
+    39,
+    424,
+    304
    ],
    "lieux": [
     [
@@ -10578,9 +10584,9 @@
      1
     ],
     "Attaques et combats": [
-     8,
+     7,
      11,
-     3
+     4
     ],
     "Autres violences": [
      2,
@@ -10755,10 +10761,10 @@
     }
    ],
    "tendance": [
-    16,
-    4,
-    357,
-    89
+    15,
+    5,
+    355,
+    91
    ],
    "lieux": [
     [
@@ -11179,8 +11185,8 @@
      2
     ],
     "Terrorisme": [
-     20,
-     23,
+     21,
+     24,
      3
     ],
     "Autres violences": [
@@ -11322,9 +11328,9 @@
     }
    ],
    "tendance": [
-    37,
+    38,
     5,
-    257,
+    259,
     32
    ],
    "lieux": [
@@ -11539,6 +11545,17 @@
    "derniers": [
     {
      "date": "02/01/2027",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "« Ils ont décapité mon grand-père » : au Mozambique, le récit des rescapés d’un nouveau massacre jihadiste",
+     "extrait": "Des assaillants tirant avec leurs armes et criant « Allah akbar » (« Dieu est le plus grand » en arabe) ont confronté son mari alors qu’il se préparait à planter des arachides, a raconté à l’AFP une…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Seneweb",
+     "url": "https://www.seneweb.com/fr/news/Afrique/ils-ont-decapite-mon-grand-pere-au-mozambique-le-recit-des-rescapes-dun-nouveau-massacre-jihadiste_n_999008017.html"
+    },
+    {
+     "date": "02/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Des islamistes présumés ont tué 34 personnes dans une attaque au Mozambique",
@@ -11635,17 +11652,6 @@
      "recoupe": false,
      "src": "3news",
      "url": "https://3news.com/news/world/mozambique-namacande-market-nipepe-chapel-attacks"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Terrorisme: six personnes tuées dans une nouvelle attaque à Muidumbe",
-     "extrait": "",
-     "lieu": "Muidumbe",
-     "recoupe": false,
-     "src": "Carta de Moçambique",
-     "url": "https://cartamz.com/destaque/56021/terrorismo-insurgentes-matam-seis-pessoas-em-novo-ataque-em-muidumbe/"
     }
    ]
   },
@@ -12584,8 +12590,8 @@
    "tendance": [
     280,
     45,
-    2750,
-    416
+    2747,
+    419
    ],
    "lieux": [
     [
@@ -14332,7 +14338,7 @@
    "tendance": [
     39,
     5,
-    268,
+    269,
     41
    ],
    "lieux": [
@@ -14752,9 +14758,9 @@
      7
     ],
     "Autres violences": [
-     7,
+     6,
      12,
-     4
+     5
     ],
     "Enlèvements": [
      2,
@@ -14799,9 +14805,9 @@
      5
     ],
     "Effondrements et naufrages": [
-     6,
+     5,
      16,
-     9
+     10
     ]
    },
    "zonesAccidents": [
@@ -15219,10 +15225,10 @@
     }
    ],
    "tendance": [
-    46,
-    17,
-    1464,
-    750
+    45,
+    18,
+    1460,
+    756
    ],
    "lieux": [
     [
@@ -15636,7 +15642,7 @@
    "tendance": [
     42,
     9,
-    282,
+    283,
     36
    ],
    "lieux": [
@@ -18031,8 +18037,8 @@
    "tendance": [
     1,
     0,
-    103,
-    18
+    102,
+    19
    ],
    "lieux": [],
    "derniers": [
