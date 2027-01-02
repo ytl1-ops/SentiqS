@@ -26,5 +26,7 @@ test('un âge ou des bêtes ne sont pas un bilan', () => {
   const { bilan } = require('../../web/js/importance.js');
   assert.strictEqual(bilan({ titre: 'Un homme de 91 ans tué dans un cambriolage' }), 0);
   assert.strictEqual(bilan({ titre: '29 bovins tués par des hommes armés' }), 0);
+  assert.strictEqual(bilan({ titre: 'Attaque à Plateau', resume: 'Des hommes armés ont tué 29 têtes de bétail' }), 0);
+  assert.strictEqual(bilan({ titre: '36 journalistes tués depuis le début de la guerre' }), 0);
   assert.strictEqual(bilan({ titre: '12 morts dans un accident' }), 12);
 });
