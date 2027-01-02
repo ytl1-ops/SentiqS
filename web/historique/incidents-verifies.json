@@ -1,6 +1,6 @@
 {
- "genere": "2027-01-01T22:38:29.386Z",
- "calcule": "2027-01-01",
+ "genere": "2027-01-02T00:07:32.373Z",
+ "calcule": "2027-01-02",
  "pays": {
   "BF": [
    {
@@ -949,8 +949,8 @@
    "terroristesConfirmes": 0
   },
   "GN": {
-   "score": 0.6,
-   "evenements": 4,
+   "score": 1,
+   "evenements": 5,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -1068,7 +1068,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.6,
+   "score": 51.9,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -3048,12 +3048,12 @@
      "date": "01/01/2027",
      "type": "Épidémies",
      "niveau": "mod",
-     "titre": "Ebola en RDC : MSF rapporte une propagation vers des zones peu préparées",
-     "extrait": "À Butembo, la coordinatrice du projet Ebola de MSF alerte sur la propagation vers des zones peu préparées et sur la fragilité des primes des agents de santé.",
+     "titre": "RDC : Ebola poursuit sa propagation vers des zones sanitaires peu préparées",
+     "extrait": "La République démocratique du Congo entame l'année 2027 sous la pression persistante du virus Ebola. Selon les derniers chiffre...",
      "lieu": "",
      "recoupe": true,
-     "src": "Senego",
-     "url": "https://senego.com/ebola-en-rdc-msf-rapporte-une-propagation-vers-des-zones-peu-preparees_2041397.html"
+     "src": "Leral",
+     "url": "https://www.leral.net/RDC-Ebola-poursuit-sa-propagation-vers-des-zones-sanitaires-peu-preparees_a414472.html"
     },
     {
      "date": "01/01/2027",
@@ -3158,7 +3158,7 @@
    "tendance": [
     93,
     16,
-    1025,
+    1028,
     156
    ],
    "lieux": [
@@ -5375,7 +5375,7 @@
    "tendance": [
     14,
     2,
-    306,
+    307,
     79
    ],
    "lieux": [
@@ -6285,7 +6285,7 @@
     31,
     13,
     420,
-    216
+    217
    ],
    "lieux": [
     [
@@ -6707,8 +6707,8 @@
      0
     ],
     "Autres violences": [
-     3,
-     5,
+     4,
+     6,
      2
     ],
     "Attaques et combats": [
@@ -7170,10 +7170,10 @@
     }
    ],
    "tendance": [
-    11,
+    12,
     7,
-    348,
-    168
+    349,
+    167
    ],
    "lieux": [
     [
@@ -7304,6 +7304,19 @@
      ]
     ],
     [
+     "Gaoual",
+     1,
+     0,
+     [
+      [
+       "01/01/2027",
+       "Koumbia (Gaoual) : un homme tue sa mère et blesse un militaire à l’aide de son fusil",
+       "Guineematin.com",
+       "https://guineematin.com/2027/01/01/koumbia-gaoual-un-homme-tue-sa-mere-et-blesse-un-militaire-a-laide-de-son-fusil/?utm_source=rss&utm_medium=rss&utm_campaign=koumbia-gaoual-un-homme-tue-sa-mere-et-blesse-un-militaire-a-laide-de-son-fusil"
+      ]
+     ]
+    ],
+    [
      "Kaloum",
      1,
      0,
@@ -7357,6 +7370,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "01/01/2027",
+     "type": "Autres violences",
+     "niveau": "high",
+     "titre": "Koumbia (Gaoual) : un homme tue sa mère et blesse un militaire à l’aide de son fusil",
+     "extrait": "Un homme a semé la tristesse et l’inquiétude dans la sous-préfecture de Koumbia, préfecture de Gaoual.",
+     "lieu": "Gaoual",
+     "recoupe": false,
+     "src": "Guineematin.com",
+     "url": "https://guineematin.com/2027/01/01/koumbia-gaoual-un-homme-tue-sa-mere-et-blesse-un-militaire-a-laide-de-son-fusil/?utm_source=rss&utm_medium=rss&utm_campaign=koumbia-gaoual-un-homme-tue-sa-mere-et-blesse-un-militaire-a-laide-de-son-fusil"
+    },
     {
      "date": "31/12/2026",
      "type": "Attaques et combats",
@@ -7455,17 +7479,6 @@
      "recoupe": false,
      "src": "Guineematin.com",
      "url": "https://guineematin.com/2026/12/09/kindia-un-conducteur-de-taxi-moto-retrouve-mort-a-samoreyah-ses-collegues-manifestent-contre-linsecurite/?utm_source=rss&utm_medium=rss&utm_campaign=kindia-un-conducteur-de-taxi-moto-retrouve-mort-a-samoreyah-ses-collegues-manifestent-contre-linsecurite"
-    },
-    {
-     "date": "09/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "high",
-     "titre": "Kankan : 20 personnes interpellées après une manifestation de conducteurs de taxi-motos",
-     "extrait": "Une intervention de la police routière auprès d’un conducteur de taxi-moto a provoqué une vive réaction de ses collègues ce mardi, 8 décembre 2026, à Kankan.",
-     "lieu": "Kankan",
-     "recoupe": false,
-     "src": "Guineematin.com",
-     "url": "https://guineematin.com/2026/12/09/kankan-20-personnes-interpellees-apres-une-manifestation-de-conducteurs-de-taxi-motos/?utm_source=rss&utm_medium=rss&utm_campaign=kankan-20-personnes-interpellees-apres-une-manifestation-de-conducteurs-de-taxi-motos"
     }
    ]
   },
@@ -8556,9 +8569,9 @@
    },
    "accidents": {
     "Accidents de la route": [
+     3,
      4,
-     4,
-     0
+     1
     ],
     "Épidémies": [
      2,
@@ -8695,8 +8708,8 @@
    "tendance": [
     12,
     1,
-    375,
-    67
+    374,
+    68
    ],
    "lieux": [
     [
@@ -9489,8 +9502,8 @@
    "tendance": [
     42,
     39,
-    434,
-    300
+    433,
+    301
    ],
    "lieux": [
     [
@@ -12489,7 +12502,7 @@
     282,
     43,
     2757,
-    387
+    388
    ],
    "lieux": [
     [
@@ -13904,6 +13917,17 @@
    ],
    "derniers": [
     {
+     "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Un adolescent britannique brandissant un couteau attaque un Nigérian lors d'abus racistes",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/knife-wielding-uk-teen-attacks-nigerian-during-racist-abuse/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
      "date": "01/01/2027",
      "type": "Manifestations et émeutes",
      "niveau": "high",
@@ -14001,17 +14025,6 @@
      "recoupe": true,
      "src": "Vanguard",
      "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
-    },
-    {
-     "date": "01/01/2027",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Le Nigeria a enregistré 1 703 attaques en 2026",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Punch Nigeria",
-     "url": "https://punchng.com/nigeria-recorded-1703-attacks-in-2026-dhq/?utm_source=rss.punchng.com&utm_medium=web"
     }
    ]
   },
@@ -15125,8 +15138,8 @@
    "tendance": [
     45,
     17,
-    1464,
-    735
+    1470,
+    736
    ],
    "lieux": [
     [
@@ -17610,7 +17623,7 @@
    "tendance": [
     10,
     1,
-    481,
+    482,
     17
    ],
    "lieux": [
