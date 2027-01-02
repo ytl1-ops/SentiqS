@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T08:04:06.648Z",
+ "genere": "2027-01-02T08:44:58.341Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -301,6 +301,15 @@
    }
   ],
   "MZ": [
+   {
+    "cy": "MZ",
+    "date": "30/12/2026",
+    "title": "Attaques au Mozambique : 6 000 personnes déplacées à Niassa",
+    "level": "marron",
+    "weight": 1,
+    "src": "ANG — Agencia de Noticias da Guine (Guinee-Bissau) · AIM — Agencia de Informacao de Mocambique",
+    "url": "https://ang.gw/mocambique-ataques-mortais-deixam-6-000-deslocados-em-niassa/"
+   },
    {
     "cy": "MZ",
     "date": "30/12/2026",
@@ -866,7 +875,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 22.7,
+   "score": 22.8,
    "evenements": 74,
    "confirmes": 21,
    "terroristes": 1,
@@ -929,7 +938,7 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 3.1,
+   "score": 3.2,
    "evenements": 9,
    "confirmes": 1,
    "terroristes": 0,
@@ -1041,7 +1050,7 @@
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 2.2,
+   "score": 2.1,
    "evenements": 8,
    "confirmes": 1,
    "terroristes": 0,
@@ -1055,11 +1064,11 @@
    "terroristesConfirmes": 0
   },
   "MZ": {
-   "score": 9.4,
+   "score": 10.1,
    "evenements": 20,
-   "confirmes": 4,
-   "terroristes": 7,
-   "terroristesConfirmes": 1
+   "confirmes": 5,
+   "terroristes": 8,
+   "terroristesConfirmes": 2
   },
   "NA": {
    "score": 0.3,
@@ -1076,9 +1085,9 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 50.6,
-   "evenements": 188,
-   "confirmes": 60,
+   "score": 50.4,
+   "evenements": 187,
+   "confirmes": 59,
    "terroristes": 11,
    "terroristesConfirmes": 6
   },
@@ -1097,7 +1106,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15.6,
+   "score": 16.3,
    "evenements": 33,
    "confirmes": 9,
    "terroristes": 0,
@@ -1121,11 +1130,11 @@
    "score": 6.5,
    "evenements": 25,
    "confirmes": 3,
-   "terroristes": 2,
+   "terroristes": 1,
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 16.9,
+   "score": 16.8,
    "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
@@ -1181,7 +1190,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6,
+   "score": 5.9,
    "evenements": 23,
    "confirmes": 2,
    "terroristes": 0,
@@ -1960,8 +1969,8 @@
    "tendance": [
     10,
     5,
-    327,
-    186
+    328,
+    185
    ],
    "lieux": [
     [
@@ -3166,8 +3175,8 @@
    "tendance": [
     94,
     16,
-    1035,
-    159
+    1033,
+    161
    ],
    "lieux": [
     [
@@ -4515,8 +4524,8 @@
    "tendance": [
     1,
     0,
-    43,
-    8
+    42,
+    9
    ],
    "lieux": [
     [
@@ -4555,8 +4564,8 @@
      1
     ],
     "Attaques et combats": [
+     6,
      7,
-     8,
      1
     ],
     "Terrorisme": [
@@ -4772,7 +4781,7 @@
     }
    ],
    "tendance": [
-    14,
+    13,
     2,
     246,
     52
@@ -4946,17 +4955,6 @@
      "url": "https://actucameroun.com/2026/12/16/il-faut-parfois-avoir-honte-jean-de-dieu-momo-charge-le-rdpc-apres-lattaque-de-la-liste-du-paddec/"
     },
     {
-     "date": "16/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Martin Bakole félicité par Francis Ngannou : le Predator ferme définitivement la porte à un combat entre eux",
-     "extrait": "La victoire de Martin Bakole face à Deontay Wilder continue de faire réagir dans le monde de la boxe. Impressionné par la performance du boxeur […]",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Actu Cameroun",
-     "url": "https://actucameroun.com/2026/12/16/martin-bakole-felicite-par-francis-ngannou-le-predator-ferme-definitivement-la-porte-a-un-combat-entre-eux/"
-    },
-    {
      "date": "15/12/2026",
      "type": "Enlèvements",
      "niveau": "high",
@@ -4977,6 +4975,17 @@
      "recoupe": false,
      "src": "Actu Cameroun",
      "url": "https://actucameroun.com/2026/12/12/contentieux-des-legislatives-2027-le-rdpc-le-minat-et-le-pdc-attaquent-quatre-listes-du-mrc/"
+    },
+    {
+     "date": "12/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Tir de Naseri Clovis : Nkonda Titus relie l'attaque à la menace de mort de Noël contre Sky-B",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Mimi Mefo Info",
+     "url": "https://mimimefoinfos.com/naseri-clovis-shooting-sky-b-christmas-threat/"
     }
    ]
   },
@@ -5706,7 +5715,7 @@
    "tendance": [
     9,
     0,
-    131,
+    132,
     10
    ],
    "lieux": [
@@ -5729,7 +5738,7 @@
      0,
      [
       [
-       "31/12/2026",
+       "02/01/2027",
        "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
        "Egypt Independent",
        "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
@@ -5738,6 +5747,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
+     "extrait": "",
+     "lieu": "Addis-Abeba",
+     "recoupe": true,
+     "src": "Egypt Independent",
+     "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
+    },
     {
      "date": "01/01/2027",
      "type": "Attaques et combats",
@@ -5770,17 +5790,6 @@
      "recoupe": false,
      "src": "Garowe Online",
      "url": "https://www.garoweonline.com/en/world/africa/ethiopia-says-sudanese-shelling-killed-scores-of-civilians-in-metema"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Le Soudan accuse l'Éthiopie de frappes de drones transfrontaliers tirant sept missiles",
-     "extrait": "",
-     "lieu": "Addis-Abeba",
-     "recoupe": true,
-     "src": "Egypt Independent",
-     "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
     },
     {
      "date": "30/12/2026",
@@ -7192,8 +7201,8 @@
    "tendance": [
     12,
     7,
-    349,
-    168
+    348,
+    169
    ],
    "lieux": [
     [
@@ -9266,7 +9275,7 @@
     "Épidémies": [
      0,
      1,
-     1
+     0
     ],
     "Incendies et explosions accidentelles": [
      9,
@@ -9523,7 +9532,7 @@
     42,
     39,
     429,
-    305
+    304
    ],
    "lieux": [
     [
@@ -10402,8 +10411,8 @@
    "tendance": [
     6,
     2,
-    114,
-    34
+    113,
+    35
    ],
    "lieux": [
     [
@@ -10717,8 +10726,8 @@
    "tendance": [
     16,
     4,
-    360,
-    84
+    359,
+    85
    ],
    "lieux": [
     [
@@ -11261,7 +11270,7 @@
    "tendance": [
     36,
     5,
-    254,
+    255,
     31
    ],
    "lieux": [
@@ -11308,16 +11317,16 @@
      4,
      [
       [
+       "02/01/2027",
+       "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
+       "O Pais Mozambique",
+       "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
+      ],
+      [
        "01/01/2027",
        "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
        "Africanews — Chaine panafricaine",
        "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
-      ],
-      [
-       "30/12/2026",
-       "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
-       "O Pais Mozambique",
-       "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
       ],
       [
        "30/12/2026",
@@ -11475,6 +11484,17 @@
    ],
    "derniers": [
     {
+     "date": "02/01/2027",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
+     "extrait": "",
+     "lieu": "Niassa",
+     "recoupe": true,
+     "src": "O Pais Mozambique",
+     "url": "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
+    },
+    {
      "date": "01/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -11517,17 +11537,6 @@
      "recoupe": false,
      "src": "Carta de Moçambique",
      "url": "https://cartamz.com/destaque/56074/chapo-rejeita-associacao-entre-terrorismo-e-religiao-na-mensagem-de-fim-de-ano/"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
-     "extrait": "",
-     "lieu": "Niassa",
-     "recoupe": false,
-     "src": "O Pais Mozambique",
-     "url": "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
     },
     {
      "date": "30/12/2026",
@@ -12165,9 +12174,9 @@
      4
     ],
     "Attaques et combats": [
-     109,
+     108,
      124,
-     15
+     16
     ],
     "Terrorisme": [
      37,
@@ -12519,10 +12528,10 @@
     }
    ],
    "tendance": [
-    281,
-    45,
+    280,
+    46,
     2756,
-    403
+    405
    ],
    "lieux": [
     [
@@ -14269,7 +14278,7 @@
    "tendance": [
     40,
     4,
-    267,
+    270,
     38
    ],
    "lieux": [
@@ -14684,8 +14693,8 @@
   "SN": {
    "stats": {
     "Attaques et combats": [
-     16,
-     29,
+     17,
+     30,
      7
     ],
     "Autres violences": [
@@ -14726,9 +14735,9 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     19,
+     18,
      34,
-     13
+     14
     ],
     "Épidémies": [
      2,
@@ -15156,12 +15165,49 @@
     }
    ],
    "tendance": [
-    45,
+    46,
     17,
-    1470,
-    739
+    1469,
+    742
    ],
    "lieux": [
+    [
+     "Thiès",
+     6,
+     0,
+     [
+      [
+       "02/01/2027",
+       "Risque d’affrontement avec PASTEF : le sous-préfet bloque la marche de KIIRAAY à Thiès",
+       "Senego",
+       "https://senego.com/risque-daffrontement-avec-pastef-le-sous-prefet-bloque-la-marche-de-kiiraay-a-thies_2041498.html"
+      ],
+      [
+       "01/01/2027",
+       "Thiès Sud : la sous-préfecture autorise Pastef à sonoriser une manifestation publique",
+       "Pressafrik",
+       "https://www.pressafrik.com/Thies-Sud-la-sous-prefecture-autorise-Pastef-a-sonoriser-une-manifestation-publique_a317056.html"
+      ],
+      [
+       "01/01/2027",
+       "Le combat Sa Thiès-Siteu pour démarrer l’année",
+       "APS — Agence Sénégalaise Presse",
+       "https://aps.sn/le-combat-sa-thies-siteu-pour-demarrer-lannee/"
+      ],
+      [
+       "07/12/2026",
+       "Sa Thiès : “Lamb du yeufu bandit mba waga (…) Je ne me laisserai jamais faire”",
+       "wiwsport",
+       "https://wiwsport.com/2026/12/07/sa-thies-lamb-du-yeufu-bandit-mba-waga-je-ne-me-laisserai-jamais-faire/"
+      ],
+      [
+       "23/11/2026",
+       "Risque d'affrontements entre deux communautés à Thiès : comment la police a désamorcé la bombe",
+       "Seneweb",
+       "https://www.seneweb.com/fr/news/Societe/risque-daffrontements-entre-deux-communautes-a-thies-comment-la-police-a-desamorce-la-bombe_n_999004374.html"
+      ]
+     ]
+    ],
     [
      "Dakar",
      5,
@@ -15196,43 +15242,6 @@
        "Au Sénégal, Bassirou Diomaye Faye parviendra-t-il à faire aboutir les négociations avec les rebelles casamançais ?",
        "Jeune Afrique",
        "https://www.jeuneafrique.com/1858694/politique/au-senegal-bassirou-diomaye-faye-parviendra-t-il-a-faire-aboutir-les-negociations-avec-les-rebelles-casamancais/"
-      ]
-     ]
-    ],
-    [
-     "Thiès",
-     5,
-     0,
-     [
-      [
-       "01/01/2027",
-       "Thiès Sud : la sous-préfecture autorise Pastef à sonoriser une manifestation publique",
-       "Pressafrik",
-       "https://www.pressafrik.com/Thies-Sud-la-sous-prefecture-autorise-Pastef-a-sonoriser-une-manifestation-publique_a317056.html"
-      ],
-      [
-       "01/01/2027",
-       "Le combat Sa Thiès-Siteu pour démarrer l’année",
-       "APS — Agence Sénégalaise Presse",
-       "https://aps.sn/le-combat-sa-thies-siteu-pour-demarrer-lannee/"
-      ],
-      [
-       "07/12/2026",
-       "Sa Thiès : “Lamb du yeufu bandit mba waga (…) Je ne me laisserai jamais faire”",
-       "wiwsport",
-       "https://wiwsport.com/2026/12/07/sa-thies-lamb-du-yeufu-bandit-mba-waga-je-ne-me-laisserai-jamais-faire/"
-      ],
-      [
-       "23/11/2026",
-       "Risque d'affrontements entre deux communautés à Thiès : comment la police a désamorcé la bombe",
-       "Seneweb",
-       "https://www.seneweb.com/fr/news/Societe/risque-daffrontements-entre-deux-communautes-a-thies-comment-la-police-a-desamorce-la-bombe_n_999004374.html"
-      ],
-      [
-       "01/11/2026",
-       "Thiès- ZAC Nord : trois individus déférés après plusieurs attaques de boutiques",
-       "Dakar Actu",
-       "https://www.dakaractu.com/Thies-ZAC-Nord-trois-individus-deferes-apres-plusieurs-attaques-de-boutiques_a277699.html"
       ]
      ]
     ],
@@ -15399,6 +15408,17 @@
    ],
    "derniers": [
     {
+     "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Risque d’affrontement avec PASTEF : le sous-préfet bloque la marche de KIIRAAY à Thiès",
+     "extrait": "Le sous-préfet de Thiès-Sud a bloqué la marche pacifique de KIIRAAY prévue ce samedi 2 janvier 2027, redoutant un affrontement avec PASTEF, qui avait déposé sa déclaration en premier pour un meeting…",
+     "lieu": "Thiès",
+     "recoupe": false,
+     "src": "Senego",
+     "url": "https://senego.com/risque-daffrontement-avec-pastef-le-sous-prefet-bloque-la-marche-de-kiiraay-a-thies_2041498.html"
+    },
+    {
      "date": "01/01/2027",
      "type": "Manifestations et émeutes",
      "niveau": "high",
@@ -15496,17 +15516,6 @@
      "recoupe": false,
      "src": "Senego",
      "url": "https://senego.com/balla-gaye-2-reprend-lentrainement-sans-faire-de-pause-apres-ses-combats_2038601.html"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Indice Mo Ibrahim 2026 : 10 ans de gouvernance, recul dans 8 pays sur 10 après un coup d’État",
-     "extrait": "Selon le Rapport 2026 de l'Indice Ibrahim de la gouvernance e... www.pressafrik.com",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Pressafrik",
-     "url": "https://www.pressafrik.com/​Indice-Mo-Ibrahim-2026-10-ans-de-gouvernance-recul-dans-8-pays-sur-10-apres-un-coup-d-Etat_a316636.html"
     }
    ]
   },
@@ -15573,8 +15582,8 @@
    "tendance": [
     42,
     9,
-    282,
-    35
+    281,
+    36
    ],
    "lieux": [
     [
@@ -17300,7 +17309,7 @@
     2,
     3,
     194,
-    190
+    189
    ],
    "lieux": [
     [
