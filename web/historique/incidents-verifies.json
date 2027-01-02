@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T01:31:53.195Z",
+ "genere": "2027-01-02T03:02:18.174Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -858,7 +858,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 23.1,
+   "score": 23,
    "evenements": 74,
    "confirmes": 21,
    "terroristes": 1,
@@ -1012,14 +1012,14 @@
    "terroristesConfirmes": 0
   },
   "MG": {
-   "score": 2.6,
+   "score": 2.5,
    "evenements": 11,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 6.2,
+   "score": 6.1,
    "evenements": 18,
    "confirmes": 5,
    "terroristes": 3,
@@ -1068,7 +1068,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.1,
+   "score": 51.4,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -1173,7 +1173,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 6.1,
+   "score": 6,
    "evenements": 23,
    "confirmes": 2,
    "terroristes": 0,
@@ -1953,7 +1953,7 @@
     10,
     5,
     328,
-    186
+    185
    ],
    "lieux": [
     [
@@ -4184,8 +4184,8 @@
    "tendance": [
     25,
     6,
-    182,
-    34
+    181,
+    35
    ],
    "lieux": [
     [
@@ -8842,8 +8842,8 @@
   "MG": {
    "stats": {
     "Attaques et combats": [
-     6,
-     6,
+     7,
+     7,
      0
     ],
     "Criminalité violente": [
@@ -9037,9 +9037,9 @@
     }
    ],
    "tendance": [
-    11,
+    12,
     0,
-    181,
+    182,
     44
    ],
    "lieux": [
@@ -9097,6 +9097,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Discours de fin d’année - Le chef de l’État place la souveraineté au cœur de son combat",
+     "extrait": "Dans son allocution de fin d’année et de vœux pour le nouvel an, le colonel Randrianirina remet la lutte contre la capture de l’État au centre de ses priorités.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "L Express de Madagascar",
+     "url": "https://www.lexpress.mg/2027/01/discours-de-fin-dannee-le-chef-de-letat.html"
+    },
     {
      "date": "23/12/2026",
      "type": "Criminalité violente",
@@ -9195,17 +9206,6 @@
      "recoupe": false,
      "src": "AllAfrica (MG)",
      "url": "https://fr.allafrica.com/stories/202612100668.html"
-    },
-    {
-     "date": "07/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "67 HA - Deux suspects arrêtés avant une attaque présumée",
-     "extrait": "[L'Express de Madagascar] La police a interpellé deux hommes aux 67 Ha à la fin de la semaine dernière, à l'issue d'une opération menée pour déjouer une attaque présumée.",
-     "lieu": "",
-     "recoupe": false,
-     "src": "AllAfrica (MG)",
-     "url": "https://fr.allafrica.com/stories/202612070659.html"
     }
    ]
   },
@@ -12501,8 +12501,8 @@
    "tendance": [
     282,
     43,
-    2755,
-    393
+    2754,
+    396
    ],
    "lieux": [
     [
@@ -15138,7 +15138,7 @@
    "tendance": [
     45,
     17,
-    1469,
+    1471,
     737
    ],
    "lieux": [
