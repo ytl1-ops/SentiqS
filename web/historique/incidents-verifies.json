@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T15:52:34.927Z",
+ "genere": "2027-01-02T16:45:08.802Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -745,6 +745,12 @@
  "signalements": {
   "CF": [
    {
+    "date": "31/12/2026",
+    "title": "Centrafrique : retour au calme dans la Vakaga après des combats entre l’armée et des rebelles non loin de la frontière tchadienne",
+    "src": "Radio Ndeke Luka (RCA)",
+    "url": "https://www.radiondekeluka.org/110519-centrafrique-retour-au-calme-dans-la-vakaga-apres-des-combats-entre-larmee-et-des-rebelles-non-loin-de-la-frontiere-tchadienne"
+   },
+   {
     "date": "15/12/2026",
     "title": "Bangui : une jeune maman et son bébé de 6 mois tués dans un braquage",
     "src": "Radio Ndeke Luka (RCA)",
@@ -884,15 +890,15 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 24.6,
+   "score": 24.5,
    "evenements": 76,
    "confirmes": 23,
    "terroristes": 2,
    "terroristesConfirmes": 2
   },
   "CF": {
-   "score": 1.3,
-   "evenements": 7,
+   "score": 1.6,
+   "evenements": 8,
    "confirmes": 0,
    "terroristes": 0,
    "terroristesConfirmes": 0
@@ -961,7 +967,7 @@
    "terroristesConfirmes": 0
   },
   "GH": {
-   "score": 2.7,
+   "score": 2.6,
    "evenements": 12,
    "confirmes": 0,
    "terroristes": 0,
@@ -1115,7 +1121,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 14.9,
+   "score": 14.8,
    "evenements": 33,
    "confirmes": 9,
    "terroristes": 0,
@@ -1164,7 +1170,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.1,
+   "score": 8,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 2,
@@ -1481,7 +1487,7 @@
    "tendance": [
     3,
     1,
-    211,
+    212,
     117
    ],
    "lieux": [
@@ -3196,8 +3202,8 @@
    "tendance": [
     96,
     17,
-    1054,
-    165
+    1051,
+    168
    ],
    "lieux": [
     [
@@ -4069,8 +4075,8 @@
   "CF": {
    "stats": {
     "Attaques et combats": [
-     3,
-     6,
+     4,
+     7,
      3
     ],
     "Enlèvements": [
@@ -4238,9 +4244,9 @@
     }
    ],
    "tendance": [
-    24,
+    25,
     7,
-    176,
+    177,
     40
    ],
    "lieux": [
@@ -4283,9 +4289,15 @@
     ],
     [
      "Vakaga",
-     4,
+     5,
      0,
      [
+      [
+       "31/12/2026",
+       "Centrafrique : retour au calme dans la Vakaga après des combats entre l’armée et des rebelles non loin de la frontière tchadienne",
+       "Radio Ndeke Luka (RCA)",
+       "https://www.radiondekeluka.org/110519-centrafrique-retour-au-calme-dans-la-vakaga-apres-des-combats-entre-larmee-et-des-rebelles-non-loin-de-la-frontiere-tchadienne"
+      ],
       [
        "31/12/2026",
        "Ouanda-Djallé : après avoir été surpris avec son épouse sur son lit, un soldat FACA poignardé par le mari , ses collègues sèment la panique dans la ville",
@@ -4350,6 +4362,17 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/affaire-armel-sayo-avocats-inculpes/"
+    },
+    {
+     "date": "31/12/2026",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Centrafrique : retour au calme dans la Vakaga après des combats entre l’armée et des rebelles non loin de la frontière tchadienne",
+     "extrait": "Le calme revient dans une partie de la Vakaga, après les inquiétudes suscitées par les affrontements qui ont opposé, en début de semaine, l’armée nationale à des combattants rebelles.",
+     "lieu": "Vakaga",
+     "recoupe": false,
+     "src": "Radio Ndeke Luka (RCA)",
+     "url": "https://www.radiondekeluka.org/110519-centrafrique-retour-au-calme-dans-la-vakaga-apres-des-combats-entre-larmee-et-des-rebelles-non-loin-de-la-frontiere-tchadienne"
     },
     {
      "date": "31/12/2026",
@@ -4438,17 +4461,6 @@
      "recoupe": false,
      "src": "Corbeau News Centrafrique",
      "url": "https://corbeaunews-centrafrique.org/une-armee-otage-politique-le-constat-delie-oueifio-sur-linfiltration-des-fibres-ethniques-et-financieres-dans-la-defense-nationale/"
-    },
-    {
-     "date": "24/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "La subordination du pouvoir judiciaire au pouvoir exécutif, les notions d’atteinte à la sûreté de l’État, de comploteur, de terroriste, de criminel en RCA… des qualifications à géométrie variable au service du pouvoir",
-     "extrait": "Écouter l’articleTélécharger Depuis le 21 décembre 2026, des quotidiens indépendants centrafricains évoquent une nouvelle affaire judiciaire en République centrafricaine au travers du prisme de…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Corbeau News Centrafrique",
-     "url": "https://corbeaunews-centrafrique.org/armel-sayo-justice-centrafrique/"
     }
    ]
   },
@@ -5431,7 +5443,7 @@
    "tendance": [
     14,
     2,
-    313,
+    315,
     81
    ],
    "lieux": [
@@ -5678,8 +5690,8 @@
    "tendance": [
     3,
     0,
-    55,
-    13
+    54,
+    14
    ],
    "lieux": [],
    "derniers": [
@@ -6340,8 +6352,8 @@
    "tendance": [
     30,
     14,
-    409,
-    225
+    408,
+    226
    ],
    "lieux": [
     [
@@ -7896,7 +7908,7 @@
     28,
     4,
     208,
-    28
+    29
    ],
    "lieux": [
     [
@@ -8217,7 +8229,7 @@
     4,
     3,
     52,
-    41
+    40
    ],
    "lieux": [
     [
@@ -8798,7 +8810,7 @@
    "tendance": [
     12,
     1,
-    368,
+    369,
     75
    ],
    "lieux": [
@@ -8949,9 +8961,9 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     4,
+     3,
      5,
-     1
+     2
     ],
     "Épidémies": [
      1,
@@ -9129,8 +9141,8 @@
    "tendance": [
     12,
     0,
-    184,
-    45
+    183,
+    46
    ],
    "lieux": [
     [
@@ -9592,8 +9604,8 @@
    "tendance": [
     41,
     39,
-    422,
-    305
+    420,
+    306
    ],
    "lieux": [
     [
@@ -10472,7 +10484,7 @@
    "tendance": [
     7,
     2,
-    114,
+    115,
     36
    ],
    "lieux": [
@@ -11365,7 +11377,7 @@
    "tendance": [
     38,
     5,
-    259,
+    260,
     33
    ],
    "lieux": [
@@ -12284,9 +12296,9 @@
      4
     ],
     "Autres violences": [
-     39,
+     38,
      46,
-     7
+     8
     ]
    },
    "accidents": {
@@ -12623,10 +12635,10 @@
     }
    ],
    "tendance": [
-    277,
-    47,
-    2742,
-    432
+    276,
+    48,
+    2741,
+    436
    ],
    "lieux": [
     [
@@ -15262,8 +15274,8 @@
    "tendance": [
     45,
     18,
-    1449,
-    771
+    1446,
+    774
    ],
    "lieux": [
     [
@@ -17408,8 +17420,8 @@
    "tendance": [
     2,
     3,
-    193,
-    187
+    192,
+    188
    ],
    "lieux": [
     [
@@ -17764,8 +17776,8 @@
    "tendance": [
     11,
     1,
-    486,
-    19
+    485,
+    20
    ],
    "lieux": [
     [
@@ -18535,8 +18547,8 @@
      0
     ],
     "Manifestations et émeutes": [
-     4,
-     4,
+     5,
+     5,
      0
     ]
    },
@@ -18724,9 +18736,9 @@
     }
    ],
    "tendance": [
-    34,
+    35,
     1,
-    383,
+    384,
     26
    ],
    "lieux": [
@@ -18880,6 +18892,17 @@
    ],
    "derniers": [
     {
+     "date": "02/01/2027",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Les habitants de Lethabong protestent contre les coupures de courant persistantes à Sebokeng",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "IOL",
+     "url": "https://iol.co.za/sundayindependent/news/2027-01-02-lethabong-residents-protest-persistent-power-outages-in-sebokeng/"
+    },
+    {
      "date": "01/01/2027",
      "type": "Manifestations et émeutes",
      "niveau": "high",
@@ -18977,17 +19000,6 @@
      "recoupe": false,
      "src": "IOL",
      "url": "https://iol.co.za/business/economy/2026-12-29-us-cuba-confrontation-triggers-rand-volatility-and-south-africas-trade-outlook/"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Un «nouveau départ» pour Donovan Marx alors que lui et sa famille retournent sur les lieux de l'attaque",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "News24",
-     "url": "https://www.news24.com/southafrica/crime-and-courts/new-beginning-for-donovan-marx-as-he-and-his-family-return-to-scene-of-attack-20261229/"
     }
    ]
   },
