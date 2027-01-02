@@ -65,7 +65,8 @@
   // le fichier autonome n'a pas de serveur où les demander, il les embarque
   // en fin de page, après les fonctions d'attente qu'ils remplacent.
   var A_LA_DEMANDE = ['js/exports-documents.js', 'js/veille-active-savoir.js', 'js/assistant.js', 'js/contact.js',
-    'js/google-pay.js', 'js/bulletin-message.js', 'js/identifiants-envoi.js'];
+    'js/google-pay.js', 'js/bulletin-message.js', 'js/identifiants-envoi.js',
+    'js/partage-agenda.js'];
   function scriptsLocaux(html) {
     var res = [], m;
     RE_SCRIPT_LOCAL.lastIndex = 0;

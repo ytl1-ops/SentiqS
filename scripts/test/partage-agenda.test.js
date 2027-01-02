@@ -122,10 +122,11 @@ test('nom de fichier lisible : périmètre, période, date', () => {
   assert.strictEqual(P.nomFichier({ periode: 'tout', maintenant: MAINTENANT }, 'csv'), 'SentiqS_Agenda_tout_2026-12-18.csv');
 });
 
-test('la page charge le module et branche le partage sur ce que l\'Agenda affiche', () => {
+test('la page charge le module à la demande et branche le partage sur ce que l\'Agenda affiche', () => {
   const html = fs.readFileSync(path.join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
-  assert.ok(html.includes('<script src="js/partage-agenda.js"></script>'));
-  assert.ok(html.indexOf('js/calendrier-foules.js') < html.indexOf('js/partage-agenda.js'));
+  assert.ok(html.includes("agenda: [['js/partage-agenda.js', 'SentiqPartageAgenda']]"), 'chargé à la première visite de l’Agenda');
+  assert.ok(html.includes("chargerModule('agenda').then(() => renderAgenda())"));
+  assert.ok(/async function agendaRenduPourAbonnements\(\) \{\n  await chargerModule\('agenda'\);/.test(html), 'la collecte le charge aussi');
   assert.ok(html.includes('onclick="toggleShareMenuAgenda(event)"'), 'bouton Partager dans la barre de l\'Agenda');
   assert.ok(/_agendaAffiche = \{ liste: filt, zone: libelleZone \};/.test(html), 'renderAgenda retient la liste filtrée');
   assert.ok(html.includes('toggleMenuAjoutAgenda(event,'), 'chaque événement a « Ajouter à mon agenda »');

@@ -675,6 +675,30 @@
       el.innerHTML = '<p class="v3-vide">' + ech(L('Ce bloc n\'a pas pu s\'afficher.')) + '</p><button type="button" class="v3-principal" onclick="SentiqV3.remplirMatinee()">' + ech(L('Réessayer')) + '</button>';
     }
   }
+  // OODA, « Décider » : trois actions au plus, tirées des seuls incidents graves.
+  function decider(faits) {
+    const R = window.SentiqReperes, ordre = new Map();
+    if (!R) return [];
+    faits.forEach(({ a }) => {
+      if ((a.level !== 'crit' && a.level !== 'high') || (typeof actuFaitLeNiveau === 'function' && !actuFaitLeNiveau(a))) return;
+      const tr = (a.tr && a.tr.fr) || {};
+      const cle = R.enjeuxSurete({ titre: a.title, titreFr: tr.t, resume: a.analysis, resumeFr: tr.s, cat: a.cat }).cle;
+      if (!R.ACTIONS[cle]) return;
+      if (!ordre.has(cle)) ordre.set(cle, new Set());
+      ordre.get(cle).add(a.cy);
+    });
+    return [...ordre].slice(0, 3).map(([cle, cys]) => ({ cys: [...cys], action: (LANG === 'en' ? R.ACTIONS_EN : R.ACTIONS)[cle] }));
+  }
+  function htmlDecider(actions, muets, calmes) {
+    const en = LANG === 'en', noms = (cys) => cys.map((c) => paysPartage(c).name).join(', ');
+    const parPays = new Map(); // un groupe de pays, une ligne
+    actions.forEach((x) => { const k = noms(x.cys); parPays.set(k, (parPays.get(k) || []).concat(x.action)); });
+    return '<h3>' + (en ? 'Decide: what to do now' : 'Décider : à faire maintenant') + '</h3>'
+      + (actions.length ? '<ul class="v3-bloc">' + [...parPays].map(([k, l]) => '<li><b>' + ech(k) + '</b> : ' + ech(l.join(' ')) + '</li>').join('') + '</ul>' : '')
+      + (calmes.length ? '<p class="v3-vide">' + ech(noms(calmes)) + (en ? ': no serious incident published. Keep your usual precautions.' : ' : aucun incident grave publié. Gardez vos précautions habituelles.') + '</p>' : '')
+      + (muets.length ? '<p class="v3-vide">' + (en ? 'No recent news for ' : 'Aucune actu récente pour ') + ech(noms(muets)) + (en ? '. That does not mean it is calm.' : '. Cela ne veut pas dire que c’est calme.') + '</p>' : '');
+  }
+
   async function dessinerMatinee(el) {
     const moi = ++tirage;
     await lireTaux();
@@ -695,11 +719,14 @@
     const proches = await htmlProches().catch((e) => { console.error(e); return ''; });
     const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));
+    const actions = decider(lus), muets = pays.filter((cy) => !faits.some((f) => f.a.cy === cy));
+    const calmes = pays.filter((cy) => !muets.includes(cy) && !actions.some((x) => x.cys.includes(cy)));
     // Ce que « Envoyer à mon équipe » transmet : ce que l'accueil montre.
     aEnvoyer = {
       lang: typeof LANG !== 'undefined' && LANG === 'en' ? 'en' : 'fr', date,
       niveaux: niveaux.map((n) => ({ cy: n.cy, pays: paysPartage(n.cy).name, niveau: L(NIV[n.cle].label), fond: COULEURS[n.cle][0] })),
       faits: lus.slice(0, 40).map((f) => ({ cy: f.a.cy, theme: THEME_FAIT[f.theme] || 'securite', pays: paysPartage(f.a.cy).name, niveau: L(f.a.level === 'crit' ? 'Critique' : f.a.level === 'high' ? 'Élevé' : 'À suivre'), date: f.a.pubDate ? new Date(f.a.pubDate).toISOString().slice(0, 10) : '', titre: titreEcran(f.a), media: nomMedia(f.a), url: safeUrl(articleLienDirect(f.a), f.a.title) })),
+      actions: actions.map((x) => ({ cys: x.cys, pays: x.cys.map((c) => paysPartage(c).name).join(', '), action: x.action })),
       venir: venir.slice(0, 80).map((e) => ({ date: e.date, titre: titreCourt(e.titre), theme: themeEvenement(e.type), cys: e.cys, pays: e.cys.map((c) => paysPartage(c).name).join(', ') })),
     };
     if (moi !== tirage) return; // un choix plus récent est en cours de dessin
@@ -717,6 +744,7 @@
       + '<div class="v3-pays">' + niveaux.map(htmlPuce).join('') + '</div>'
       + '<details class="v3-choix"' + (ouverte ? ' open' : '') + '><summary>Choisir mes pays (10 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
       + proches
+      + htmlDecider(actions, muets, calmes)
       + '<h3>À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
         : '<p class="v3-vide">Aucun fait publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
       + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e, k) => (k && venir[k - 1].date === e.date ? '' : '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>')

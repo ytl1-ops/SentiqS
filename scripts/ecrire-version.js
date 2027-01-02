@@ -23,7 +23,7 @@ function versionnerExports(html, v) {
   return String(html).replace(/(<meta name="sentiqs-v-exports" content=")[A-Za-z0-9]*(")/, (x, a, b) => a + (v || '') + b);
 }
 /** Empreinte commune des modules chargés à la demande (chargerModule). */
-const MODULES_A_DEMANDE = ['veille-active-savoir', 'assistant', 'contact', 'google-pay', 'bulletin-message', 'identifiants-envoi'];
+const MODULES_A_DEMANDE = ['veille-active-savoir', 'assistant', 'contact', 'google-pay', 'bulletin-message', 'identifiants-envoi', 'partage-agenda'];
 function versionnerModules(html, web) {
   const v = require('crypto').createHash('sha256').update(MODULES_A_DEMANDE.map((m) => empreinteFichier(web, 'js/' + m + '.js')).join('')).digest('hex').slice(0, 10);
   return String(html).replace(/(<meta name="sentiqs-v-modules" content=")[A-Za-z0-9]*(")/, (x, a, b) => a + v + b);

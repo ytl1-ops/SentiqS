@@ -74,7 +74,6 @@
 <script src="js/alertes-popup.js"></script>
 <script src="js/resume-propre.js"></script>
 <script src="js/calendrier-foules.js"></script>
-<script src="js/partage-agenda.js"></script>
 <script src="js/intro.js"></script>
 <!-- Comptes, donnees partagees et connexion : Firebase seul depuis le
      15/11/2026 (voir getClientFirebase et FIREBASE.md). -->
@@ -21421,7 +21420,9 @@ async function renderAgenda() {
   // Partage de l'agenda (18/12/2026) : on partage ce que l'écran montre.
   _agendaAffiche = { liste: filt, zone: libelleZone };
   // Synchroniser avec Google Agenda (19/12/2026) : état de l'abonnement, lu une fois.
-  if (typeof chargerSyncAgenda === 'function' && !_SYNC.charge) chargerSyncAgenda();
+  // Partage et synchronisation chargés à la première visite de l'Agenda.
+  if (typeof SentiqPartageAgenda === 'undefined') chargerModule('agenda').then(() => renderAgenda()).catch(() => {});
+  else if (!_SYNC.charge) chargerSyncAgenda();
 
   const titreEl = document.getElementById('agTitreZone');
   if (titreEl) titreEl.textContent = 'Agenda sûreté — ' + libelleZone;
@@ -21864,6 +21865,7 @@ var _SYNC = { charge: false, enCours: false, uid: null, email: null, doc: null, 
 // Le rendu publié pour les abonnements (appelé par le job de collecte) : ce
 // que l'Agenda affiche, mis en forme comme pour un partage, sans source.
 async function agendaRenduPourAbonnements() {
+  await chargerModule('agenda');
   const toutes = await agendaComplet();
   return toutes.map(e => {
     const x = _entreePartageAgenda(e);
@@ -33527,6 +33529,7 @@ const _p1 = { cumuls: {}, mois: [], ressources: null, minuteur: null };
 // (A_LA_DEMANDE, js/hors-ligne.js). Un échec n'est pas gardé.
 function chargerModule(nom) {
   const table = {
+    agenda: [['js/partage-agenda.js', 'SentiqPartageAgenda']],
     veille: [['js/veille-active-savoir.js', 'trouverFicheSite'], ['js/assistant.js', 'SentiqAssistant']],
     contact: [['js/contact.js', 'SentiqContact']],
     paiement: [['js/google-pay.js', 'SentiqGooglePay']],

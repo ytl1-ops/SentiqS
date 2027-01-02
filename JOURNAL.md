@@ -5,6 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
+- 02/01 (17 h 30) : branche `essai/juridique` (contient `accueil` et `ville`) — CGU et confidentialité (personnes citées, prix et traductions indicatifs, pas un service d’urgence) ; accueil « Décider » + pays sans actu, aussi dans l’envoi à l’équipe. Aperçu « juridique ». PAS en ligne.
 - 02/01 (16 h 20) : branche `essai/accueil` (contient `essai/ville`) — accueil FR/EN : « corrélations » (fonction disparue) remplacé par « Chaque matin », rapports actuels, pays du fait, Afrique/International. Aperçu « accueil ». PAS en ligne.
 - 02/01 (16 h) : branche `essai/ville` — « Ville introuvable » : second essai de position, région ou pays à défaut de ville, dernier lieu gardé, choix manuel du pays ; prix à la pompe vérifiés (CI, Gabon ; `historique/prix-pompe.json`, à revoir chaque mois). Aperçu « ville ». PAS en ligne.
 - 02/01 (13 h 30) : « Met en ligne » (15 h 35) : pays du fait (titres « Pays : … », pays seul, titres arabes, crédits photo) et qualité des rendus (âge/bétail/cumuls hors bilans, fausses localités, querelle politique hors incidents, message du Bulletin = PDF, tableurs en clair, accents). Contrôle des rendus sans défaut. MIS EN LIGNE. Reste : traductions automatiques maladroites, événements d'agenda qui n'en sont pas.
