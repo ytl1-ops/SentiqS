@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T12:49:37.608Z",
+ "genere": "2027-01-02T15:52:34.927Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -36,6 +36,24 @@
    }
   ],
   "CD": [
+   {
+    "cy": "CD",
+    "date": "02/01/2027",
+    "title": "Nouveaux affrontements signalés à Uvira et Kalehe malgré l’annonce d’une trêve humanitaire",
+    "level": "marron",
+    "weight": 1,
+    "src": "Radio Okapi (RD Congo)",
+    "url": "https://www.radiookapi.net/2027/01/02/actualite/securite/nouveaux-affrontements-signales-uvira-et-kalehe-malgre-lannonce-dune"
+   },
+   {
+    "cy": "CD",
+    "date": "02/01/2027",
+    "title": "Embuscade des présumés ADF près d’Isiro : plusieurs morts et blessés (Société civile)",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Radio Okapi (RD Congo) · AllAfrica (CD)",
+    "url": "https://www.radiookapi.net/2027/01/02/actualite/securite/embuscade-des-presumes-adf-pres-disiro-plusieurs-morts-et-blesses"
+   },
    {
     "cy": "CD",
     "date": "28/12/2026",
@@ -89,24 +107,6 @@
     "weight": 1,
     "src": "Radio Okapi (RD Congo) · AllAfrica (CD)",
     "url": "https://www.radiookapi.net/2026/12/20/actualite/securite/retour-progressif-au-calme-apres-une-attaque-des-mai-mai-bakata"
-   },
-   {
-    "cy": "CD",
-    "date": "20/12/2026",
-    "title": "Quatre personnes tuées lors de nouvelles violences armées à Rutshuru",
-    "level": "marron",
-    "weight": 1,
-    "src": "Radio Okapi (RD Congo) · AllAfrica (CD)",
-    "url": "https://www.radiookapi.net/2026/12/20/actualite/securite/quatre-personnes-tuees-lors-de-nouvelles-violences-armees-rutshuru"
-   },
-   {
-    "cy": "CD",
-    "date": "19/12/2026",
-    "title": "Ituri : environ 5 000 civils protégés par la MONUSCO après des attaques de la CODECO à Djugu",
-    "level": "rouge",
-    "weight": 2,
-    "src": "Radio Okapi (RD Congo) · AllAfrica (CD) · ReliefWeb",
-    "url": "https://www.radiookapi.net/2026/12/19/actualite/securite/ituri-environ-5-000-civils-proteges-par-la-monusco-apres-des-attaques"
    }
   ],
   "CM": [
@@ -407,15 +407,6 @@
    {
     "cy": "NG",
     "date": "31/12/2026",
-    "title": "2027 : Shettima attaque Atiku, décrit l'ex-VP comme une « calamité du Nord »",
-    "level": "marron",
-    "weight": 1,
-    "src": "Daily Post",
-    "url": "https://dailypost.ng/2026/12/31/2027-shettima-attacks-atiku-describes-ex-vp-as-northern-calamity/"
-   },
-   {
-    "cy": "NG",
-    "date": "31/12/2026",
     "title": "Gombe: La police arrête quatre personnes pour une attaque mortelle lors d'un rassemblement du PDP",
     "level": "marron",
     "weight": 1,
@@ -466,6 +457,15 @@
     "weight": 1,
     "src": "Premium Times",
     "url": "https://www.premiumtimesng.com/regional/nwest/935342-tinubu-tackling-insecurity-in-zamfara-shettima-says-at-gusau-rally.html"
+   },
+   {
+    "cy": "NG",
+    "date": "27/12/2026",
+    "title": "La police et les forces de sécurité conjointes sauvent quatre femmes enlevées à Kogi",
+    "level": "marron",
+    "weight": 1,
+    "src": "Business News Nigeria · Vanguard",
+    "url": "https://businessday.ng/news-2/article/police-joint-security-forces-rescue-four-abducted-women-in-kogi/"
    }
   ],
   "SD": [
@@ -863,14 +863,14 @@
    "terroristesConfirmes": 1
   },
   "BI": {
-   "score": 2.9,
+   "score": 2.8,
    "evenements": 6,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "BJ": {
-   "score": 1.7,
+   "score": 1.6,
    "evenements": 5,
    "confirmes": 1,
    "terroristes": 0,
@@ -884,11 +884,11 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 22.3,
+   "score": 24.6,
    "evenements": 76,
-   "confirmes": 21,
+   "confirmes": 23,
    "terroristes": 2,
-   "terroristesConfirmes": 1
+   "terroristesConfirmes": 2
   },
   "CF": {
    "score": 1.3,
@@ -905,7 +905,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 7.5,
+   "score": 5.3,
    "evenements": 9,
    "confirmes": 3,
    "terroristes": 1,
@@ -947,7 +947,7 @@
    "terroristesConfirmes": 0
   },
   "ET": {
-   "score": 3.2,
+   "score": 3.1,
    "evenements": 9,
    "confirmes": 1,
    "terroristes": 0,
@@ -1052,14 +1052,14 @@
    "terroristesConfirmes": 1
   },
   "MR": {
-   "score": 1.6,
-   "evenements": 3,
+   "score": 1.9,
+   "evenements": 4,
    "confirmes": 1,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "MU": {
-   "score": 2.1,
+   "score": 2,
    "evenements": 7,
    "confirmes": 1,
    "terroristes": 0,
@@ -1094,10 +1094,10 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.5,
-   "evenements": 187,
-   "confirmes": 59,
-   "terroristes": 11,
+   "score": 53.1,
+   "evenements": 184,
+   "confirmes": 56,
+   "terroristes": 12,
    "terroristesConfirmes": 6
   },
   "RW": {
@@ -1115,7 +1115,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 15,
+   "score": 14.9,
    "evenements": 33,
    "confirmes": 9,
    "terroristes": 0,
@@ -1129,21 +1129,21 @@
    "terroristesConfirmes": 0
   },
   "SN": {
-   "score": 3.9,
+   "score": 3.8,
    "evenements": 14,
    "confirmes": 4,
    "terroristes": 0,
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 6.3,
+   "score": 6.5,
    "evenements": 25,
    "confirmes": 3,
    "terroristes": 1,
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 16.4,
+   "score": 16.6,
    "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
@@ -1164,7 +1164,7 @@
    "terroristesConfirmes": 0
   },
   "TD": {
-   "score": 8.2,
+   "score": 8.1,
    "evenements": 11,
    "confirmes": 4,
    "terroristes": 2,
@@ -1199,7 +1199,7 @@
    "terroristesConfirmes": 0
   },
   "ZA": {
-   "score": 5.9,
+   "score": 5.8,
    "evenements": 23,
    "confirmes": 2,
    "terroristes": 0,
@@ -1481,8 +1481,8 @@
    "tendance": [
     3,
     1,
-    212,
-    116
+    211,
+    117
    ],
    "lieux": [
     [
@@ -1786,7 +1786,7 @@
    "tendance": [
     1,
     1,
-    133,
+    135,
     20
    ],
    "lieux": [
@@ -2892,8 +2892,8 @@
    },
    "accidents": {
     "Épidémies": [
-     52,
-     64,
+     53,
+     65,
      12
     ],
     "Accidents de la route": [
@@ -2902,8 +2902,8 @@
      1
     ],
     "Effondrements et naufrages": [
-     6,
-     6,
+     7,
+     7,
      0
     ],
     "Incendies et explosions accidentelles": [
@@ -2997,6 +2997,18 @@
      ]
     ],
     [
+     "Kasaï",
+     1,
+     [
+      [
+       "02/01/2027",
+       "Kasaï-Central - Les habitants de Dimbelenge confrontés à des difficultés de traversée après l'effondrement du pont Lubudi",
+       "AllAfrica (CD)",
+       "https://fr.allafrica.com/stories/202701020066.html"
+      ]
+     ]
+    ],
+    [
      "Kindu",
      1,
      [
@@ -3072,6 +3084,17 @@
    "derniersAccidents": [
     {
      "date": "02/01/2027",
+     "type": "Effondrements et naufrages",
+     "niveau": "mod",
+     "titre": "Kasaï-Central - Les habitants de Dimbelenge confrontés à des difficultés de traversée après l'effondrement du pont Lubudi",
+     "extrait": "[Radio Okapi] La population du territoire de Dimbelenge, dans la province du Kasaï-Central, éprouve d'importantes difficultés de déplacement depuis l'effondrement du pont Lubudi, qui reliait ce…",
+     "lieu": "Kasaï",
+     "recoupe": true,
+     "src": "AllAfrica (CD)",
+     "url": "https://fr.allafrica.com/stories/202701020066.html"
+    },
+    {
+     "date": "02/01/2027",
      "type": "Épidémies",
      "niveau": "mod",
      "titre": "Ebola en Ituri : 50 millions USD de la Banque mondiale pour appuyer les familles affectées",
@@ -3080,6 +3103,17 @@
      "recoupe": false,
      "src": "Radio Okapi (RD Congo)",
      "url": "https://www.radiookapi.net/2026/11/27/actualite/sante/ebola-en-ituri-50-millions-usd-de-la-banque-mondiale-pour-appuyer-les"
+    },
+    {
+     "date": "02/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Haut-Katanga : 8 décès parmi les 114 cas de choléra enregistrés à Kasumbalesa",
+     "extrait": "Haut-Katanga : 8 décès parmi les 114 cas de choléra enregistrés à Kasumbalesa Image media Michel Tobo sam 02/01/2027 - 14:45 Santé Kasumbalesa, troisième ville de la province du Haut-Katanga, située…",
+     "lieu": "Haut-Katanga",
+     "recoupe": false,
+     "src": "Actualité.cd",
+     "url": "https://actualite.cd/2027/01/02/haut-katanga-8-deces-parmi-les-114-cas-de-cholera-enregistres-kasumbalesa"
     },
     {
      "date": "01/01/2027",
@@ -3157,34 +3191,12 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/30/mambasa-trois-nouveaux-cas-debola-confirmes-katanga-larrivee-tardive-des-malades-aux"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "RDC : plus de 3,2 millions de voyageurs dépistés dans les postes de contrôle Ebola du parc des Virunga",
-     "extrait": "RDC : plus de 3,2 millions de voyageurs dépistés dans les postes de contrôle Ebola du parc des Virunga Image media Patrick Maki mer 30/12/2026 - 10:42 Santé La menace de propagation de la maladie à…",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/30/rdc-plus-de-32-millions-de-voyageurs-depistes-dans-les-postes-de-controle-ebola-du-parc"
-    },
-    {
-     "date": "30/12/2026",
-     "type": "Inondations et intempéries",
-     "niveau": "mod",
-     "titre": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes",
-     "extrait": "Kinshasa : 115 morts et 12 disparus après quatre jours de pluies diluviennes Image media Patient jeu 24/12/2026 - 17:58 Société Les intempéries qui frappent la capitale congolaise ont fait au moins…",
-     "lieu": "Kinshasa",
-     "recoupe": true,
-     "src": "Actualité.cd",
-     "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
     }
    ],
    "tendance": [
     96,
     17,
-    1043,
+    1054,
     165
    ],
    "lieux": [
@@ -3944,25 +3956,25 @@
    "derniers": [
     {
      "date": "02/01/2027",
-     "type": "Attaques et combats",
-     "niveau": "high",
-     "titre": "Nouveaux affrontements signalés à Uvira et Kalehe malgré l’annonce d’une trêve humanitaire",
-     "extrait": "De nouveaux affrontements sont signalés ce samedi 2 janvier 2027 dans la province du Sud-Kivu, dans l’eEst de la RDC.",
-     "lieu": "Uvira",
-     "recoupe": false,
-     "src": "Radio Okapi (RD Congo)",
-     "url": "https://www.radiookapi.net/2027/01/02/actualite/securite/nouveaux-affrontements-signales-uvira-et-kalehe-malgre-lannonce-dune"
-    },
-    {
-     "date": "02/01/2027",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Embuscade des présumés ADF près d’Isiro : plusieurs morts et blessés (Société civile)",
      "extrait": "",
      "lieu": "Isiro",
-     "recoupe": false,
+     "recoupe": true,
      "src": "Radio Okapi (RD Congo)",
      "url": "https://www.radiookapi.net/2027/01/02/actualite/securite/embuscade-des-presumes-adf-pres-disiro-plusieurs-morts-et-blesses"
+    },
+    {
+     "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Nouveaux affrontements signalés à Uvira et Kalehe malgré l’annonce d’une trêve humanitaire",
+     "extrait": "De nouveaux affrontements sont signalés ce samedi 2 janvier 2027 dans la province du Sud-Kivu, dans l’eEst de la RDC.",
+     "lieu": "Uvira",
+     "recoupe": true,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2027/01/02/actualite/securite/nouveaux-affrontements-signales-uvira-et-kalehe-malgre-lannonce-dune"
     },
     {
      "date": "02/01/2027",
@@ -4798,7 +4810,7 @@
    "tendance": [
     13,
     2,
-    246,
+    248,
     55
    ],
    "lieux": [
@@ -5028,7 +5040,7 @@
    "tendance": [
     4,
     0,
-    73,
+    75,
     0
    ],
    "lieux": [
@@ -5419,8 +5431,8 @@
    "tendance": [
     14,
     2,
-    312,
-    80
+    313,
+    81
    ],
    "lieux": [
     [
@@ -5666,7 +5678,7 @@
    "tendance": [
     3,
     0,
-    54,
+    55,
     13
    ],
    "lieux": [],
@@ -5730,8 +5742,8 @@
    "tendance": [
     9,
     0,
-    133,
-    10
+    132,
+    11
    ],
    "lieux": [
     [
@@ -6328,8 +6340,8 @@
    "tendance": [
     30,
     14,
-    412,
-    222
+    409,
+    225
    ],
    "lieux": [
     [
@@ -6684,8 +6696,8 @@
    "tendance": [
     3,
     1,
-    66,
-    32
+    65,
+    33
    ],
    "lieux": [
     [
@@ -6784,9 +6796,9 @@
    },
    "accidents": {
     "Incendies et explosions accidentelles": [
-     13,
+     12,
      18,
-     3
+     4
     ],
     "Effondrements et naufrages": [
      1,
@@ -7223,7 +7235,7 @@
     12,
     7,
     346,
-    171
+    172
    ],
    "lieux": [
     [
@@ -7599,8 +7611,8 @@
    "tendance": [
     0,
     0,
-    16,
-    7
+    15,
+    8
    ],
    "lieux": [],
    "derniers": []
@@ -7624,8 +7636,8 @@
    "tendance": [
     2,
     1,
-    61,
-    28
+    60,
+    29
    ],
    "lieux": [
     [
@@ -7686,8 +7698,8 @@
      3
     ],
     "Manifestations et émeutes": [
-     10,
      11,
+     12,
      1
     ],
     "Autres violences": [
@@ -7881,10 +7893,10 @@
     }
    ],
    "tendance": [
-    27,
+    28,
     4,
-    207,
-    27
+    208,
+    28
    ],
    "lieux": [
     [
@@ -7983,6 +7995,17 @@
      "date": "02/01/2027",
      "type": "Manifestations et émeutes",
      "niveau": "high",
+     "titre": "L'opposition a reporté les manifestations du 5 janvier, selon Gachagua",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": true,
+     "src": "The Standard — Kenya",
+     "url": "https://www.standardmedia.co.ke/article/2001565248/opposition-has-postponed-january-5-protests-gachagua-says"
+    },
+    {
+     "date": "02/01/2027",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
      "titre": "Les gouverneurs protestent contre les nouvelles règles SHA alors que des milliers de personnes risquent de manquer de traitement",
      "extrait": "",
      "lieu": "",
@@ -8077,17 +8100,6 @@
      "recoupe": false,
      "src": "Citizen Digital",
      "url": "https://citizen.digital/article/gachagua-welcomes-dialogue-with-iebc-amid-protest-plans-n396133"
-    },
-    {
-     "date": "23/12/2026",
-     "type": "Attaques et combats",
-     "niveau": "crit",
-     "titre": "Une femme kényane basée aux États-Unis survit à une attaque par un gardien lors de sa visite de Noël",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "The Standard — Kenya",
-     "url": "https://www.standardmedia.co.ke/article/2001564781/us-based-kenyan-woman-survives-attack-by-caretaker-during-christmas-visit"
     }
    ]
   },
@@ -8112,6 +8124,18 @@
    },
    "zonesAccidents": [
     [
+     "Anjouan",
+     1,
+     [
+      [
+       "02/01/2027",
+       "Un bateau de migrants chavire au large des Comores : 1 mort, au moins 17 disparus",
+       "Gabonactu",
+       "https://gabonactu.com/blog/2027/01/02/un-bateau-de-migrants-chavire-au-large-des-comores-1-mort-au-moins-17-disparus/"
+      ]
+     ]
+    ],
+    [
      "Moheli",
      1,
      [
@@ -8131,7 +8155,7 @@
      "niveau": "mod",
      "titre": "Un bateau de migrants chavire au large des Comores : 1 mort, au moins 17 disparus",
      "extrait": "Une personne est morte et au moins 17 autres sont portées disparues après le naufrage dans la nuit de jeudi à vendredi d’une embarcation transportant des migrants au large d’Anjouan,… L’article Un…",
-     "lieu": "",
+     "lieu": "Anjouan",
      "recoupe": false,
      "src": "Gabonactu",
      "url": "https://gabonactu.com/blog/2027/01/02/un-bateau-de-migrants-chavire-au-large-des-comores-1-mort-au-moins-17-disparus/"
@@ -8162,7 +8186,7 @@
    "tendance": [
     0,
     0,
-    17,
+    18,
     6
    ],
    "lieux": [],
@@ -8445,8 +8469,8 @@
    "tendance": [
     3,
     5,
-    106,
-    17
+    105,
+    18
    ],
    "lieux": [
     [
@@ -8774,8 +8798,8 @@
    "tendance": [
     12,
     1,
-    371,
-    72
+    368,
+    75
    ],
    "lieux": [
     [
@@ -9568,8 +9592,8 @@
    "tendance": [
     41,
     39,
-    424,
-    304
+    422,
+    305
    ],
    "lieux": [
     [
@@ -10298,8 +10322,8 @@
   "MR": {
    "stats": {
     "Attaques et combats": [
-     2,
-     4,
+     3,
+     5,
      2
     ],
     "Autres violences": [
@@ -10446,10 +10470,10 @@
     }
    ],
    "tendance": [
-    6,
+    7,
     2,
     114,
-    35
+    36
    ],
    "lieux": [
     [
@@ -10486,6 +10510,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Mauritanie : quand le porte-parole du gouvernement s’attaque au verrou constitutionnel",
+     "extrait": "En remettant en question les fondements historiques et politiques de la limitation des mandats présidentiels, le porte-parole du gouvernement mauritanien vient de franchir une étape politiquement…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Kassataya",
+     "url": "https://kassataya.com/mauritanie-quand-le-porte-parole-du-gouvernement-sattaque-au-verrou-constitutionnel/"
+    },
     {
      "date": "30/12/2026",
      "type": "Attaques et combats",
@@ -10601,9 +10636,9 @@
    },
    "accidents": {
     "Accidents de la route": [
-     12,
+     11,
      13,
-     1
+     2
     ],
     "Inondations et intempéries": [
      2,
@@ -10763,8 +10798,8 @@
    "tendance": [
     15,
     5,
-    354,
-    93
+    353,
+    97
    ],
    "lieux": [
     [
@@ -11042,7 +11077,7 @@
    "tendance": [
     6,
     2,
-    96,
+    98,
     20
    ],
    "lieux": [
@@ -11331,7 +11366,7 @@
     38,
     5,
     259,
-    32
+    33
    ],
    "lieux": [
     [
@@ -11742,8 +11777,8 @@
    "tendance": [
     5,
     0,
-    102,
-    16
+    101,
+    17
    ],
    "lieux": [
     [
@@ -11873,7 +11908,7 @@
     "Accidents de la route": [
      1,
      2,
-     1
+     0
     ],
     "Inondations et intempéries": [
      1,
@@ -11956,7 +11991,7 @@
    "tendance": [
     8,
     7,
-    216,
+    215,
     155
    ],
    "lieux": [
@@ -12234,14 +12269,14 @@
      4
     ],
     "Attaques et combats": [
-     108,
-     124,
-     16
+     105,
+     122,
+     17
     ],
     "Terrorisme": [
      37,
-     47,
-     10
+     48,
+     11
     ],
     "Manifestations et émeutes": [
      22,
@@ -12588,10 +12623,10 @@
     }
    ],
    "tendance": [
-    280,
-    45,
-    2746,
-    420
+    277,
+    47,
+    2742,
+    432
    ],
    "lieux": [
     [
@@ -12600,7 +12635,7 @@
      0,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12637,7 +12672,7 @@
      5,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12674,7 +12709,7 @@
      7,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12748,7 +12783,7 @@
      3,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12933,7 +12968,7 @@
      2,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -12970,7 +13005,7 @@
      0,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13044,16 +13079,16 @@
      2,
      [
       [
+       "02/01/2027",
+       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
        "01/01/2027",
        "Le NSCDC arrête 16 personnes à Adamawa pour enlèvement présumé de téléphone le jour de l'An",
        "Daily Post",
        "https://dailypost.ng/2027/01/01/nscdc-arrests-16-in-adamawa-over-alleged-new-year-day-phone-snatching/"
-      ],
-      [
-       "01/01/2027",
-       "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
       ],
       [
        "01/01/2027",
@@ -13082,15 +13117,15 @@
      [
       [
        "02/01/2027",
-       "Attaques de bergers: Ugboju est devenu une zone de guerre - Akoh déplore",
-       "Daily Post",
-       "https://dailypost.ng/2027/01/02/herdsmen-attacks-ugboju-has-become-a-war-zone-akoh-laments/"
-      ],
-      [
-       "01/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+      ],
+      [
+       "02/01/2027",
+       "Attaques de bergers: Ugboju est devenu une zone de guerre - Akoh déplore",
+       "Daily Post",
+       "https://dailypost.ng/2027/01/02/herdsmen-attacks-ugboju-has-become-a-war-zone-akoh-laments/"
       ],
       [
        "31/12/2026",
@@ -13192,7 +13227,7 @@
      0,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13229,7 +13264,7 @@
      1,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13266,7 +13301,7 @@
      1,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13372,6 +13407,43 @@
      ]
     ],
     [
+     "Yobe",
+     6,
+     4,
+     [
+      [
+       "02/01/2027",
+       "Des terroristes présumés de Boko Haram auraient attaqué la ville de Dapchi à Yobe",
+       "Daily Post",
+       "https://dailypost.ng/2027/01/02/suspected-boko-haram-terrorists-reportedly-attack-dapchi-town-in-yobe/"
+      ],
+      [
+       "31/12/2026",
+       "Deux collecteurs d'impôts terroristes présumés arrêtés à Yobe",
+       "Daily Post",
+       "https://dailypost.ng/2026/12/31/two-suspected-terrorist-tax-collectors-arrested-in-yobe/"
+      ],
+      [
+       "23/12/2026",
+       "Yobe ADC allègue attaque contre des membres, destruction de matériel de campagne",
+       "Vanguard",
+       "https://www.vanguardngr.com/2026/12/yobe-adc-alleges-attack-on-members-destruction-of-campaign-materials/"
+      ],
+      [
+       "12/12/2026",
+       "Yobe CP visite un commissariat attaqué par Boko Haram",
+       "The Sun Nigeria",
+       "https://thesun.ng/yobe-cp-visits-police-station-attacked-by-boko-haram/"
+      ],
+      [
+       "11/12/2026",
+       "Nigeria: quatre douaniers et un policier tués par des jihadistes présumés (milices)",
+       "Dakar Actu",
+       "https://www.dakaractu.com/Nigeria-quatre-douaniers-et-un-policier-tues-par-des-jihadistes-presumes-milices_a279081.html"
+      ]
+     ]
+    ],
+    [
      "Oyo",
      5,
      0,
@@ -13405,43 +13477,6 @@
        "2027 : l'ADC dénonce un complot visant à attaquer la campagne d'Atiku dans le Sud-Ouest",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/2027-adc-alleges-plot-to-attack-atikus-south-west-campaign/"
-      ]
-     ]
-    ],
-    [
-     "Yobe",
-     5,
-     3,
-     [
-      [
-       "31/12/2026",
-       "Deux collecteurs d'impôts terroristes présumés arrêtés à Yobe",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/31/two-suspected-terrorist-tax-collectors-arrested-in-yobe/"
-      ],
-      [
-       "23/12/2026",
-       "Yobe ADC allègue attaque contre des membres, destruction de matériel de campagne",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/yobe-adc-alleges-attack-on-members-destruction-of-campaign-materials/"
-      ],
-      [
-       "12/12/2026",
-       "Yobe CP visite un commissariat attaqué par Boko Haram",
-       "The Sun Nigeria",
-       "https://thesun.ng/yobe-cp-visits-police-station-attacked-by-boko-haram/"
-      ],
-      [
-       "11/12/2026",
-       "Nigeria: quatre douaniers et un policier tués par des jihadistes présumés (milices)",
-       "Dakar Actu",
-       "https://www.dakaractu.com/Nigeria-quatre-douaniers-et-un-policier-tues-par-des-jihadistes-presumes-milices_a279081.html"
-      ],
-      [
-       "11/12/2026",
-       "Quatre agents des douanes seraient morts dans une attaque armée contre une communauté de l'État de Yobe",
-       "Vanguard",
-       "https://www.vanguardngr.com/2026/12/four-customs-officers-feared-dead-as-gunmen-attack-yobe-community/"
       ]
      ]
     ],
@@ -13656,7 +13691,7 @@
      1,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -13814,7 +13849,7 @@
      0,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
@@ -14007,6 +14042,28 @@
    "derniers": [
     {
      "date": "02/01/2027",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
+     "extrait": "",
+     "lieu": "Plateau, Abia",
+     "recoupe": true,
+     "src": "Vanguard",
+     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
+    },
+    {
+     "date": "02/01/2027",
+     "type": "Terrorisme",
+     "niveau": "crit",
+     "titre": "Des terroristes présumés de Boko Haram auraient attaqué la ville de Dapchi à Yobe",
+     "extrait": "",
+     "lieu": "Yobe",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2027/01/02/suspected-boko-haram-terrorists-reportedly-attack-dapchi-town-in-yobe/"
+    },
+    {
+     "date": "02/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
      "titre": "Attaques de bergers: Ugboju est devenu une zone de guerre - Akoh déplore",
@@ -14051,17 +14108,6 @@
     },
     {
      "date": "01/01/2027",
-     "type": "Autres violences",
-     "niveau": "crit",
-     "titre": "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
-     "extrait": "",
-     "lieu": "Plateau, Abia",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/gunmen-kill-five-injure-two-in-fresh-ambushes-on-plateau-communities/"
-    },
-    {
-     "date": "01/01/2027",
      "type": "Criminalité violente",
      "niveau": "crit",
      "titre": "Des bandits attaquent un site minier aurifère et brûlent des équipements à Zamfara [VIDÉO]",
@@ -14103,17 +14149,6 @@
      "recoupe": false,
      "src": "Daily Post",
      "url": "https://dailypost.ng/2027/01/01/bandits-abduct-lg-councillor-in-zamfara/"
-    },
-    {
-     "date": "01/01/2027",
-     "type": "Criminalité violente",
-     "niveau": "high",
-     "titre": "Atiku se moque du gouverneur Radda sur un bandit « repenti » à Katsina",
-     "extrait": "",
-     "lieu": "Katsina",
-     "recoupe": false,
-     "src": "The Sun Nigeria",
-     "url": "https://thesun.ng/atiku-mocks-governor-radda-over-repentant-bandit-in-katsina/"
     }
    ]
   },
@@ -14338,8 +14373,8 @@
    "tendance": [
     39,
     5,
-    269,
-    41
+    266,
+    45
    ],
    "lieux": [
     [
@@ -15227,8 +15262,8 @@
    "tendance": [
     45,
     18,
-    1457,
-    759
+    1449,
+    771
    ],
    "lieux": [
     [
@@ -15642,8 +15677,8 @@
    "tendance": [
     42,
     9,
-    283,
-    36
+    285,
+    37
    ],
    "lieux": [
     [
@@ -16962,7 +16997,7 @@
    "tendance": [
     18,
     3,
-    270,
+    271,
     22
    ],
    "lieux": [
@@ -17373,7 +17408,7 @@
    "tendance": [
     2,
     3,
-    194,
+    193,
     187
    ],
    "lieux": [
@@ -17729,8 +17764,8 @@
    "tendance": [
     11,
     1,
-    488,
-    18
+    486,
+    19
    ],
    "lieux": [
     [
@@ -18691,8 +18726,8 @@
    "tendance": [
     34,
     1,
-    384,
-    25
+    383,
+    26
    ],
    "lieux": [
     [
@@ -19103,7 +19138,7 @@
    "tendance": [
     9,
     1,
-    86,
+    87,
     19
    ],
    "lieux": [
