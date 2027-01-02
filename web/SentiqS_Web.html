@@ -542,6 +542,10 @@ html.force-mobile #globalCyBadge .cy-nom{display:none}
   font-size:var(--fs-micro);flex-shrink:0;display:inline-flex;align-items:center;gap:2px}
 .flashinfo-item .tt-date i,.flashinfo-item .tt-heure i{font-size:var(--fs-micro)}
 .flashinfo-sep{color:var(--lg);flex-shrink:0}
+.flashinfo-item.fi-inter{font-weight:700;color:var(--t);border-left:2px solid var(--bd);cursor:default}
+.perim-flux{display:flex;gap:6px;padding:6px 14px}
+.perim-flux[hidden]{display:none}
+.perim-flux .imp-p{min-height:32px;padding:4px 14px}
 @keyframes flashinfoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .flashinfo-piste:hover .flashinfo-list,.flashinfo-piste:focus-within .flashinfo-list,.flashinfo-piste.fi-arret .flashinfo-list{animation-play-state:paused!important}
 /* Rouge gardé (YORO, 19/12/2026) : seuls la vitesse et l'arrêt changent. */
@@ -4949,6 +4953,10 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
 
     <!-- FLUX -->
     <div class="view" id="v-flux">
+      <div class="perim-flux" id="perimFlux" role="group" aria-label="Afrique ou international">
+        <button type="button" class="imp-p on" data-perim="afrique" aria-pressed="true" onclick="setPerimetreFlux('afrique')"><span data-i18n="perim_af">Afrique</span></button>
+        <button type="button" class="imp-p" data-perim="inter" aria-pressed="false" onclick="setPerimetreFlux('inter')"><span data-i18n="perim_int">International</span></button>
+      </div>
       <div class="tlbr">
         <div class="srch"><i class="ti ti-search"></i><input type="text" id="artQ" data-i18n-ph="ph_rechercher" placeholder="Rechercher..." data-i18n-ph="ph_recherche" oninput="renderFeedDebounced()"></div>
         <div class="chips">
@@ -7350,7 +7358,7 @@ const I18N = {
     nav_alertes:'Alertes', nav_recherche:'Recherche',
     chip_tout:'Tout', chip_critique:'Majeur / important', chip_eleve:'Notable', chip_securite:'Sécurité',
     ph_recherche:'Rechercher...',
-    flashinfo_lbl:'Flash info',
+    flashinfo_lbl:'Flash info', perim_af:'Afrique', perim_int:'International',
     sb_geo:'Filtrer par pays / agence de presse', sb_agences:'Agences nationales',
     note_flux:'Flux opérationnel : actualités sourcées des dernières {h}, triables et filtrables par pays, catégorie et niveau d\'alerte. Le badge « recoupé » signale un fait rapporté par plusieurs sources. Titres et résumés sont traduits automatiquement en français, quelle que soit la langue de la source ; une actu pas encore traduite est masquée jusqu\'à l\'arrivée de sa traduction, et le Flux dit combien attendent.',
     note_recherche:'Recherche : retrouvez un pays, un événement, un thème ou une source dans l\'ensemble des données collectées par SentiqS.',
@@ -7516,7 +7524,7 @@ const I18N = {
     nav_alertes:'Alerts', nav_recherche:'Search',
     chip_tout:'All', chip_critique:'Major / important', chip_eleve:'Notable', chip_securite:'Security',
     ph_recherche:'Search...',
-    flashinfo_lbl:'Breaking news',
+    flashinfo_lbl:'Breaking news', perim_af:'Africa', perim_int:'International',
     sb_geo:'Filter by country / press agency', sb_agences:'National agencies',
     note_flux:'Feed: sourced news from the last {h}, sortable and filterable by country, category and alert level. The cross-checked badge marks a fact reported by several sources. Headlines and summaries are translated automatically into English, whatever the language of the source; a news item not yet translated is hidden until its translation arrives, and the feed says how many are waiting.',
     note_recherche:'Search: find a country, event, theme or source across all data collected by SentiqS.',
@@ -17215,6 +17223,7 @@ function getFiltered() {
   if(fGeo!=='all') a=a.filter(x=>x.cy===fGeo);
   if(fSc!=='all') a=a.filter(x=>x.sc===fSc);
   if(fPastille) a=a.filter(correspondPastille);
+  if (typeof separerPerimetre === 'function') a = separerPerimetre(a);
   const s=document.getElementById('sortSel').value;
   if(s==='date') a.sort((x,y)=>(y.pubDate||0)-(x.pubDate||0));
   else if(s==='level') a.sort((x,y)=>({'crit':0,'high':1,'mod':2,'ok':3}[x.level]||2)-({'crit':0,'high':1,'mod':2,'ok':3}[y.level]||2));
@@ -17861,9 +17870,9 @@ async function majFlashInfo(force) {
   const pool = actusAffichables(actusModules(ALL));
   // "La une" = melange equilibre Afrique (par pays) + Monde (cy 'INT'),
   // les niveaux critique/eleve prioritaires dans chaque groupe.
-  const monde   = pool.filter(a => a.cy === 'INT').sort(cmpUne).slice(0, 6);
-  const afrique = pool.filter(a => a.cy && a.cy !== 'INT').sort(cmpUne).slice(0, 10);
-  const items = [...afrique, ...monde].sort(cmpUne).slice(0, 16);
+  const monde   = pool.filter(a => estInternational(a)).sort(cmpUne).slice(0, 6);
+  const afrique = pool.filter(a => a.cy && !estInternational(a)).sort(cmpUne).slice(0, 10);
+  const items = [...afrique, ...monde];
 
   if (!items.length) {
     piste.innerHTML = '<div class="flashinfo-item" style="color:#6B7280">En attente de collecte des flux en direct</div>';
@@ -17900,10 +17909,10 @@ async function majFlashInfo(force) {
     const dateTxt = d ? d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}) : '—';
     const heureTxt = d ? d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) : '—';
     const npy = (a.cy && a.cy!=='INT') ? niveauAlertePays(a.cy) : null;
-    return '<span class="flashinfo-item" onclick="switchView(\'flux\',document.querySelector(\'.ntab[onclick*=flux]\'));showDet(\''+a.id+'\')" role="button" tabindex="0">'+
+    return (a === monde[0] ? '<span class="flashinfo-item fi-inter">International</span>' : '') + '<span class="flashinfo-item" onclick="switchView(\'flux\',document.querySelector(\'.ntab[onclick*=flux]\'));showDet(\''+a.id+'\')" role="button" tabindex="0">'+
       '<span class="tt-niv" style="background:'+col+';color:#fff;" title="Niveau de cette actu">'+lb+'</span>'+
       // Nom accentué et dans la langue de l'écran (« Sénégal », pas « Senegal ») : 22/12/2026.
-      '<span class="tt-pays">'+c.flag+' '+((a.cy && a.cy!=='INT' && typeof paysR==='function') ? (paysR(a.cy).name || c.name) : paysActu(a).name)+'</span>'+
+      '<span class="tt-pays">'+c.flag+' '+((a.cy && a.cy!=='INT' && typeof paysR==='function') ? (paysR(a.cy).name || c.name) : paysActuEcran(a).name)+'</span>'+
       (npy ? '<span class="cy-niv-pill" style="background:'+npy.col+'" title="Niveau d\'alerte sûreté du pays (distinct du niveau de cette actu)"><i class="ti ti-shield-half" style="font-size:var(--fs-micro)"></i>'+glypheNiveau(npy)+(LANG==='en'?'Country ':'Pays ')+npy.label+'</span>' : '')+
       '<span class="tt-date"><i class="ti ti-calendar"></i>'+dateTxt+'</span>'+
       '<span class="tt-heure"><i class="ti ti-clock"></i>'+heureTxt+'</span>'+
@@ -19125,15 +19134,32 @@ document.addEventListener('keydown', ev => {
   }
 });
 
+let fPerimetre = 'afrique';
+// Un pays choisi est toujours africain : les onglets ne servent alors à rien.
+function perimetreActif() { return (!fCy || fCy === 'all') && (typeof fGeo === 'undefined' || fGeo === 'all'); }
+function separerPerimetre(arts) {
+  return perimetreActif() ? arts.filter(x => estInternational(x) === (fPerimetre === 'inter')) : arts;
+}
+function setPerimetreFlux(v) { fPerimetre = v === 'inter' ? 'inter' : 'afrique'; renderFeed(); }
+function majOngletsPerimetre() {
+  const el = document.getElementById('perimFlux');
+  if (!el) return;
+  el.hidden = !perimetreActif();
+  el.querySelectorAll('[data-perim]').forEach(b => {
+    const k = b.getAttribute('data-perim'), on = k === fPerimetre;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  });
+}
 function fluxSignatureFiltres() {
   const g = id => { const e = document.getElementById(id); return e ? e.value : ''; };
-  return [fCat, fImp, fTerrain, fCy, fGeo, fSc, fPastille ? fPastille.k + ':' + fPastille.v : '', g('artQ'), g('sortSel')].join('|');
+  return [fCat, fImp, fTerrain, fCy, fPerimetre, fGeo, fSc, fPastille ? fPastille.k + ':' + fPastille.v : '', g('artQ'), g('sortSel')].join('|');
 }
 async function renderFeed() {
   const _monGen = ++_renderFeedGen;
   if (typeof majRecapFiltres === 'function') majRecapFiltres();
   _visuelOgpDemandes = 0;
   const artsTous = getFiltered();
+  if (typeof majOngletsPerimetre === 'function') majOngletsPerimetre();
   // Actus masquées parce que pas encore traduites (19/11/2026) : on le dit,
   // pour qu'un Flux plus court en anglais ne se lise pas comme un pays calme.
   const _nbMasquees = Math.max(0, getFiltered(true).length - artsTous.length);
@@ -19224,7 +19250,7 @@ async function renderFeed() {
   function renderOneArt(a){
     const ps=gs(a.primary);
     const pl=pastilleActu(a);
-    const cc=paysActu(a);
+    const cc=paysActuEcran(a);
     const scl={local:'Local',national:'National',regional:'Régional'};
     // Sources masquees pour les utilisateurs non-admin (voir sourcesVisibles) :
     // aucun nom/lien de source dans les modules de lecture, l'actu doit se
@@ -19421,6 +19447,10 @@ async function renderFeed() {
     ? [fGeo]
     : [...new Set(lot.map(a => a.cy).filter(cy => cy && cy !== 'INT' && PAYS_INFO[cy]))];
   const sansVilleGlobal = [];
+  // Hors des 54 pays : ces actus n'étaient rattachées à aucun groupe et ne
+  // s'affichaient jamais en « Tous les pays » (02/01/2027). La carte garde son
+  // lieu (« International · pays »), d'où un bloc sans en-tête de pays.
+  const horsPays = fGeo !== 'all' ? [] : lot.filter(a => !PAYS_INFO[a.cy]);
 
   paysAGrouper.forEach(cyCode => {
     const artsCe = lot.filter(a => a.cy === cyCode);
@@ -19487,6 +19517,11 @@ async function renderFeed() {
     });
     if (fGeo === 'all') html += '</div>';
   });
+
+  if (horsPays.length) {
+    if (!estInternational(horsPays[0])) html += '<div class="geo-group-hd feed-ville" style="margin-top:var(--sp-3)"><i class="ti ti-map" style="color:var(--b)"></i>' + (LANG === 'en' ? 'Africa · regional' : 'Afrique · régional') + '</div>';
+    html += '<div class="flux-liste">' + horsPays.map(renderOneArt).join('') + '</div>';
+  }
 
   // Articles sans ville identifiee (tous pays confondus), regroupes a la fin
   if (sansVilleGlobal.length) {
@@ -19911,7 +19946,7 @@ function getArticlesATraiter(cyFiltre, zoneFiltre) {
   const traitesSet = new Set(traites);
   const LVL_ORDER = {crit:0, high:1, mod:2, ok:3};
   return sansCopiesAutresPays((ALL || [])
-    .filter(a => estActuModule(a) && actuLisible(a) && !traitesSet.has(a.id)
+    .filter(a => estActuModule(a) && actuLisible(a) && !traitesSet.has(a.id) && !estInternational(a)
       && (!cyFiltre || cyFiltre === 'all' || a.cy === cyFiltre)
       && (!zoneFiltre || zoneFiltre === 'all' || (typeof CY_TO_ZONE !== 'undefined' && CY_TO_ZONE[a.cy] === zoneFiltre)))
     // Une actualite internationale ('INT') passe APRES les 54 pays africains a
@@ -20491,7 +20526,7 @@ function veilleDashboard(artsActifs, couleurNiv) {
   const mesPays = (typeof SentiqV3 !== 'undefined' && SentiqV3.mesPays) ? SentiqV3.mesPays() : [];
   const graves = dernieresActusGraves(sansCopiesAutresPays(actusAffichables(artsActifs)).filter(a => !mesPays.includes(a.cy)), 6);
   const lignes = graves.length ? graves.map(a => {
-    const p = paysActu(a, infoPays(a.cy)), l = pastilleActu(a);
+    const p = paysActuEcran(a, infoPays(a.cy)), l = pastilleActu(a);
     return '<div class="vm-ligne" role="button" tabindex="0" onclick="showDet(\'' + escHtml(String(a.id)) + '\');switchView(\'flux\',document.querySelector(\'.ntab[data-view=flux]\'))" title="' + (en ? 'Open this news item' : 'Ouvrir cette actu') + '">'
       + '<span class="vm-date">' + _veilleDate(a.pubDate || 0, true) + '</span>'
       + '<span class="vm-pays">' + (p.flag || '') + ' ' + escHtml(p.name) + '</span>'
@@ -20703,8 +20738,8 @@ function setDashCartoMode(m) { window.dashCartoMode = m; if (typeof renderDashbo
   if (!el) return;
   chargerHistorique();
 
-  // KPI globaux
-  const artsActifs = actusModules(ALL);
+  // KPI globaux : l'Afrique seule, l'international se lit dans son onglet du Flux.
+  const artsActifs = actusModules(ALL).filter(a => !estInternational(a));
   const nbCrit  = artsActifs.filter(a=>a.level==='crit').length;
   const nbHigh  = artsActifs.filter(a=>a.level==='high').length;
   // Exclut 'INT' (actualite internationale, hors des 54 pays d'Afrique) du
@@ -32407,6 +32442,19 @@ function lieuInternational(a) {
 // En-tête d'un groupe d'actus hors des 54 : chaque actu y porte son pays.
 function paysGroupeInternational() {
   return { flag: '🌐', name: LANG === 'en' ? 'International · various countries' : 'International · divers pays', capital: '' };
+}
+// AFRIQUE et INTERNATIONAL séparés à l'écran (02/01/2027, YORO) : un fait est
+// international quand il n'a pas de pays africain ET se situe hors d'Afrique.
+// Un fait continental ou régional (Union africaine, Sahel) reste « Afrique ».
+function estInternational(a) {
+  if (!a || (a.cy && a.cy !== 'INT' && PAYS_INFO[a.cy])) return false;
+  return lieuInternational(a).fr !== 'Afrique';
+}
+function paysActuEcran(a, base, langue) {
+  if (a && !(a.cy && a.cy !== 'INT' && PAYS_INFO[a.cy]) && !estInternational(a)) {
+    return { flag: '🌍', name: (langue || LANG) === 'en' ? 'Africa' : 'Afrique', capital: '' };
+  }
+  return paysActu(a, base, langue);
 }
 function paysActu(a, base, langue) {
   const p = base || paysR((a && a.cy) || 'INT');
