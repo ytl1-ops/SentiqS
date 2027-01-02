@@ -8551,7 +8551,7 @@ function donneesBulletinPays(cy) {
   const maintenant = Date.now();
   const rangLevel = { crit: 0, high: 1, mod: 2 };
   const duJour = (typeof ALL === 'undefined' ? [] : ALL).filter(a => a && a.cy === cy && estRecentReel(a));
-  const candidats = duJour.filter(a => a.level in rangLevel)
+  const candidats = duJour.filter(a => a.level in rangLevel && !(typeof estBruitSurete === 'function' && estBruitSurete(a)))
     .sort((x, y) => (rangLevel[x.level] - rangLevel[y.level]) || ((y.pubDate || 0) - (x.pubDate || 0)));
   // Une seule langue, sûreté seulement, un événement = un fait (25/12/2026).
   const notables = SentiqV3.trierFaits(candidats, cy, {

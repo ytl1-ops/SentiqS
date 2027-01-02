@@ -306,11 +306,17 @@ function estVieInterneOnu(f, nomPays) {
   if (nomPays && sansAccent(t).includes(sansAccent(nomPays))) return false;
   return !ONU_SUJET_PAYS_RE.test(t);
 }
+// 02/01/2027 (YORO) : un fait sans impact possible sur la sûreté du pays ne
+// compte pas.
+function pris(f, cy) {
+  return !horsSurete.estHorsSurete(f, cy) && !estSortiDuRadar(f) && horsSurete.aImpactSurete(f);
+}
+
 function faitsDuMois(cumul, cy, nomPays) {
   const liste = ((cumul && cumul.pays && cumul.pays[cy]) || []).filter((f) => !estVieInterneOnu(f, nomPays));
   // Un fait que le classement courant ramène au niveau normal, au sport ou à
   // la culture (reclasser, 27/11/2026) n'est plus un fait du mois.
-  return regrouper(liste.filter((f) => !horsSurete.estHorsSurete(f, cy) && !estSortiDuRadar(f)), nomPays)
+  return regrouper(liste.filter((f) => pris(f, cy)), nomPays)
     .filter(faitEnFrancais);
 }
 
@@ -321,7 +327,7 @@ function faitsNonTraduits(cumul, cy, nomPays, debut, fin) {
   const liste = (cumul && cumul.pays && cumul.pays[cy]) || [];
   const d = debut ? Date.parse(debut + 'T00:00:00Z') : -Infinity;
   const f2 = fin ? Date.parse(fin + 'T23:59:59Z') : Infinity;
-  return regrouper(liste.filter((f) => !horsSurete.estHorsSurete(f, cy) && !estSortiDuRadar(f)
+  return regrouper(liste.filter((f) => pris(f, cy)
     && (f.publieMs || 0) >= d && (f.publieMs || 0) <= f2), nomPays)
     .filter((f) => !faitEnFrancais(f)).length;
 }

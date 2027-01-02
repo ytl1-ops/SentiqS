@@ -19,3 +19,16 @@ Règles de sûreté :
 3. Rien n'est effacé de la collecte : le tri s'applique à l'affichage et aux
    documents (`web/js/hors-surete.js`). Les niveaux d'alerte ne changent pas.
 4. L'Agenda n'est pas filtré (un match ou un concert reste un rassemblement).
+
+## Règle positive (02/01/2027)
+
+Une actu sans impact possible sur la sûreté du pays n'est **pas prise en
+compte** : ni au Flux, ni dans la recherche, les alertes pop-up, les compteurs,
+les rapports et partages. Pour rester, son titre (d'origine ou traduit) doit
+porter un signe d'atteinte, de trouble, de crise ou de risque collectif :
+violences et criminalité, forces armées, manifestations et grèves, crises
+politiques ou sociales, santé publique, catastrophes, accidents graves,
+pénuries et coupures, frontières, cybermenaces. Les faits qui comptent dans un
+niveau d'alerte ne sont jamais masqués. Un titre non latin pas encore traduit
+est gardé. Mesure sur 5 966 actus réelles du 22/12/2026 : 1 043 retenues
+(17 %), 53 pays couverts. L'Agenda et la collecte elle-même ne changent pas.

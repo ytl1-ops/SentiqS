@@ -37,7 +37,7 @@ class FauxPptx {
 const EM = { identite: 'SentiqS', signature: '', logo: null, logoRatio: null };
 
 function donnees() {
-  const titres = ['Remaniement du gouvernement annoncé', 'Visite du Premier ministre à Bouaké', 'Réforme du code électoral adoptée', 'Le parlement vote le budget', 'Grève des enseignants du privé', 'Nouvelle route inaugurée'];
+  const titres = ['Manifestation dispersée à Abidjan', 'Patrouilles renforcées à Bouaké avant les fêtes', 'Crise politique au parlement', 'Les syndicats menacent de manifester', 'Grève des enseignants du privé', 'Coupure de route après un affrontement'];
   const cumul = { pays: { CI: titres.map((t, i) => brut(t, i ? 'mod' : 'high', i === 4 ? { cat: 'humanitaire' } : {})), ML: [brut('Embuscade près de Gao', 'crit', { cat: 'securite' }), brut('Pénurie de carburant à Bamako', 'mod', { cat: 'economique' })] } };
   const ci = { cy: 'CI', nom: "Côte d'Ivoire", faits: fg.faitsDuMois(cumul, 'CI', "Côte d'Ivoire") };
   const ml = { cy: 'ML', nom: 'Mali', faits: fg.faitsDuMois(cumul, 'ML', 'Mali') };

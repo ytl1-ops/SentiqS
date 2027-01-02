@@ -18,6 +18,19 @@ test('une atteinte reste, même sur un thème écarté', () => {
   assert.ok(!bruit('Les habitants saluent l’arrestation des braqueurs à Korhogo'));
   assert.ok(!bruit('Grève des transporteurs à Abidjan lundi'));
 });
+test('sans impact sûreté possible, l\'actu n\'est pas prise en compte', () => {
+  assert.ok(bruit('Classement FIFA : la Côte d’Ivoire signe la plus forte progression'));
+  assert.ok(bruit('La société Sicable annonce une baisse de son résultat net au 3ème trimestre'));
+  assert.ok(bruit('Taxis électriques à Abidjan : 300 chauffeurs présélectionnés'));
+  assert.ok(bruit('Dominique Ouattara présente ses condoléances aux familles endeuillées'));
+});
+test('ce qui peut toucher la sûreté reste', () => {
+  for (const t of ['Uvira : des tirs opposent les FARDC aux Wazalendo', 'Regain d’insécurité à Bunia avant les fêtes',
+    'La famine va frapper le Soudan du Sud', 'Ebola : le Ghana renforce le contrôle des voyageurs',
+    'Concert à Abidjan : bousculade et évanouissements dans la foule', 'Crise judiciaire au PDCI',
+    'Adzopé : 72 heures sans électricité, les abonnés excédés', 'Police probe deadly mall shooting'])
+    assert.ok(!bruit(t), t);
+});
 test('l\'appli applique la règle et protège les faits qui comptent dans un niveau', () => {
   assert.match(HTML, /<script src="js\/hors-surete\.js">/);
   assert.match(HTML, /H\.estBruit\([^\n]*\) && !actuFaitLeNiveau\(a\)/);

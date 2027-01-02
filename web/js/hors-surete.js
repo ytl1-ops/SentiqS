@@ -72,7 +72,7 @@ const GARDE_RE = new RegExp([
   "\\bdrogue", "\\bevasion\\b", "\\bepidemie", "\\bcholera\\b", "\\bebola\\b", "\\bmpox\\b", "\\bpenurie",
   "\\bkilled\\b", "\\bdead\\b", "\\battack", "\\bkidnap", "\\babduct", "\\bprotest", "\\bclash", "\\barrest",
   "\\bmilitaire", "\\bsecuritaire", "\\bprocureur", "\\bmeur[st]?\\b", "\\bse noie", "\\bnoye", "\\bperi[st]?\\b",
-  "\\bgunmen\\b", "\\bbomb", "\\bfire\\b", "\\bblaze\\b", "\\bstrike\\b", "\\bmorto", "\\bataque",
+  "\\bgunmen\\b", "\\bbomb", "\\bbousculade", "mouvement de foule", "\\bshooting\\b(?! (photo|video|star))", "\\bfire\\b", "\\bblaze\\b", "\\bstrike\\b", "\\bmorto", "\\bataque",
 ].join('|'));
 
 // Thèmes hors sûreté. Chaque famille nomme ce qu'elle retire : une famille
@@ -197,12 +197,60 @@ function estSportSansImpact(f) {
   return estSport(f) && !IMPACT_SPORT_RE.test(norm(f.titreFr || f.titre));
 }
 
+
+// 02/01/2027 (YORO) : une actu sans impact possible sur la sûreté du pays n'est
+// pas prise en compte. La règle est donc POSITIVE : il faut un signe d'atteinte,
+// de trouble, de crise ou de risque collectif (titre d'origine ou traduit).
+const SURETE_RE = new RegExp([
+"\\bdetenus?\\b","\\bprisonniers?\\b","prefet .{0,30}interdit","interdit .{0,30}(combat|rassemblement|manifestation|marche)",
+"bousculade","mouvement de foule","dans la foule","sans (electricite|courant|eau)\\b","orpaillage","mine.{0,15}clandestine",
+"\\bopposants?\\b","(annulation|annule\\w*) .{0,25}\\belection","\\belection .{0,25}annul","zone de turbulence",
+"crise (judiciaire|sociale|interne|au sein|au pdci|de la filiere|filiere|cacao)","comite de crise","stocks invendus",
+"\\btue[es]?\\b","\\btuant\\b","\\d+ (morts?|tues?|dead)\\b","\\bkill","\\bmeurtre","\\bassassin","\\bhomicide","\\bmurder","\\bkidnapp","\\benlev","\\babduct","\\botage","\\bhostage",
+"\\battentat","\\battaque[rs]? (terroriste|armee|djihadiste|a main)","\\battaques? (de|contre) (un|des|le|la) (village|poste|camp|convoi|base|localite|position|civil)","\\bambush","\\bembuscade","\\bexplosion","\\bblast\\b","\\bincendi","\\bfire\\b","\\bblaze",
+"\\bmanifest(ant|ation)","\\bprotest","\\bheurts?\\b","\\baffrontement","\\bclash","\\bdjihad","\\bjihad","\\bterror","\\barmes? (a feu|legeres|saisie)","\\bbandit","\\bbraquage","\\bgunmen","\\bbomb","trafic (de|d') ?(drogue|armes|etres|personnes|migrants)","\\bcocaine","\\bevasion (de|d'une prison)","\\bprison ?break",
+"securite (nationale|publique)","strategie de securite","raisons de securite","raisons securitaires","securite (de|a) l'aeroport","renforce(ment)? (de )?la securite","\\bsecuritaire","\\bpatrouille","security (forces|threat|alert|operation)","\\btreve\\b","ultimatum","crise (dans (les|l')|securitaire|politique|migratoire)","(associations|partis|ong) .{0,20}(interdit|suspendu|dissou)","(interdi|suspen|dissol)\\w* .{0,25}(associations|parti|ong|manifestation)",
+"\\btirs?\\b","\\bdrones?\\b","\\bfrappes? (aerienne|de drone|israel|russe|americaine)","\\bfusill","\\bshooting\\b(?! (photo|video|star|percentage))","mass shooting","\\bshot (dead|and)","\\bgunfire","\\bair ?strike","\\bshelling",
+"insecurit","\\bguerre\\b","\\bwar\\b","\\bconflit","\\bconflict","\\bcombats? (entre|contre|opposent)","cessation des combats","reprise des combats","\\bfighting\\b","cessez-le-feu","ceasefire",
+"\\bmilices?\\b","\\bmilitia","mercenaire","\\brebel","groupes? armes?","armed (group|men)","\\barmee\\b","\\bsoldat","\\btroops?\\b","\\bsoldier","\\bgendarm","operation militaire","\\boffensive\\b",
+"\\bfamine","insecurite alimentaire","food (crisis|insecurity)","\\brefugie","\\bdeplace","\\brefugee","\\bdisplaced","expuls","\\bmigrants?\\b.{0,40}(mort|naufrage|intercept|arrive)","xenophob",
+"epidemi","outbreak","\\bvirus\\b","cholera","ebola","\\bmpox","marburg","dengue",
+"penurie","shortage","coupure","delestage","blackout","power (cut|outage)","emeute","riot","pillage","loot","violen","unrest","troubles (post|a l'ordre|sociaux)","couvre-feu","curfew","etat d'urgence","state of emergency",
+"\\bgreve","\\bgrevistes?\\b","\\bstrike (action|notice|over)","debrayage","\\bmarche (de protestation|contre)","sit-in",
+"coup d'etat","tentative de coup","\\bcoup\\b.*(attempt|plot)","mutiner","mutiny","putsch","crise politique","political crisis","dissolution (du|de l'assemblee)","arrestation d('un|es) (opposant|journaliste)",
+"fraude electorale","violences? electorale","resultats? contestes?",
+"frontiere.{0,30}(ferm|tension|incident)","(fermeture|ferme).{0,30}frontiere","border (closure|clash)","espace aerien","airspace","sanction","rupture des relations","tensions? (diplomatique|entre|avec)",
+"inondation","flood","seisme","earthquake","cyclone","eruption","glissement de terrain","secheresse","drought","feu de brousse","wildfire",
+"piraterie","pirate","\\bcyberattaque|cyberattack|ransomware","sabotage","menace (terroriste|d'attaque|securitaire)","\\balerte (securite|sanitaire|inondation)","naufrage","crash","accident","collision","derail",
+"vol(e|s)? (de|a) (vehicule|main)","\\bvoleur","\\brobber","\\bagress","\\bviol(s|ee?)?\\b","\\brape","lynch","vindicte","\\bfusil","\\bgrenade","engin explosif","\\bied\\b","mine antipersonnel",
+"pertes? en vies","casualt","\\bblesse","wounded","\\binjured","secouru","rescue[ds]? ","disparu","missing",
+"\\bmilitaire","\\bmilitary","malnutrition","\\bfrappes? (contre|sur) "
+].join('|'));
+const FAMILLES_A_RISQUE = ['attaque', 'enlevement', 'liberation', 'operation', 'coup', 'manifestation',
+  'violence_politique', 'criminalite', 'homicide', 'trafic', 'accident', 'naturel', 'frontiere', 'animal'];
+const SPORT_MOTS = /footbal|basket|\blions\b|\bmatch|\bbuteurs?\b|\bligue|lutte (avec|senegalaise)|\battaquant\b|son attaque/;
+
+function aImpactSurete(f) {
+  const titre = String((f && f.titre) || ''), fr = String((f && f.titreFr) || '');
+  const t = norm(fr + ' . ' + titre).replace(/s'attaqu\w*/g, ' ');
+  // Titre sans lettres latines et pas encore traduit : dans le doute, on garde.
+  if (!/[a-z]/.test(t)) return true;
+  if (SURETE_RE.test(t)) return true;
+  const R = (typeof require === 'function') ? require('./reperes-surete.js') : racine.SentiqReperes;
+  if (R && !SPORT_MOTS.test(t)) {
+    const k = R.enjeuxSurete({ titre: t, cat: f && f.cat }).cle;
+    if (FAMILLES_A_RISQUE.includes(k)) return true;
+  }
+  const impact = (typeof require === 'function') ? require('./noyau.js').impactSurete : racine.impactSurete;
+  return !!(impact && impact({ title: fr || titre, cat: f && f.cat }));
+}
+
 function estHorsSurete(f, cy) { return themeHorsSurete(f, cy) !== null; }
 
 // Bruit pour une veille de sûreté : hors thème, ou sport sans impact.
-function estBruit(f, cy) { return themeHorsSurete(f, cy) !== null || estSportSansImpact(f); }
+function estBruit(f, cy) { return themeHorsSurete(f, cy) !== null || estSportSansImpact(f) || !aImpactSurete(f); }
 
-const API = { themeHorsSurete, estHorsSurete, estSport, estSportSansImpact, estBruit, THEMES, GARDE_RE };
+const API = { themeHorsSurete, estHorsSurete, estSport, estSportSansImpact, aImpactSurete, estBruit, THEMES, GARDE_RE };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else racine.SentiqHorsSurete = API;
 }(typeof self !== 'undefined' ? self : this));
