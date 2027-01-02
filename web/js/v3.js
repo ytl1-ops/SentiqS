@@ -388,12 +388,22 @@
     } catch (_) { /* hors ligne : ce qui a déjà été lu reste */ }
     return carburant || {};
   }
+  // Prix à la pompe vérifiés, datés et sourcés.
+  let pompe = null;
+  async function htmlPrix(cy) {
+    try { if (!pompe) { const r = await fetch('historique/prix-pompe.json', { cache: 'no-cache' }); if (r.ok) pompe = await r.json(); } } catch (_) { /* hors ligne */ }
+    const p = pompe && pompe[cy];
+    if (!p || !/^https:/.test(p.url)) return '';
+    return '<a class="v3-fait" style="border-left-color:' + COULEURS.jaune[0] + '" target="_blank" rel="noopener noreferrer" href="' + ech(p.url) + '"><small>'
+      + ech(L('Prix à la pompe')) + ' · ' + jourCourt(p.date) + ' · ' + ech(p.media) + '</small><strong>' + ech(LANG === 'en' ? p.en : p.fr) + '</strong></a>';
+  }
   async function htmlCarburant(cy) {
+    const prix = await htmlPrix(cy);
     const avecMedia = ALL.filter((a) => a.cy === cy).map((a) => Object.assign({}, a, { media: nomMedia(a) }));
     const e = majCarburant(await lireCarburant(), avecMedia)[cy];
     if (e) await traduire([e.titre]);
-    if (!e || !actuLisible({ title: e.titre })) return { url: '', html: '<p class="v3-vide">' + ech(L('Carburant : aucune actu connue pour ce pays.')) + '</p>' };
-    return { url: e.url, html: '<a class="v3-fait" style="border-left-color:' + COULEURS.jaune[0] + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(e.url) ? e.url : '#') + '"><small>'
+    if (!e || !actuLisible({ title: e.titre })) return { url: '', html: prix || '<p class="v3-vide">' + ech(L('Carburant : aucune actu connue pour ce pays.')) + '</p>' };
+    return { url: e.url, html: prix + '<a class="v3-fait" style="border-left-color:' + COULEURS.jaune[0] + '" target="_blank" rel="noopener noreferrer" href="' + ech(/^https?:/.test(e.url) ? e.url : '#') + '"><small>'
       + ech(L('Carburant')) + ' · ' + jourCourt(e.date) + (e.media ? ' · ' + ech(e.media) : '') + '</small><strong>' + ech(L(e.titre)) + '</strong>' + (htmlMontants(e.titre, cy) || htmlMontants(e.resume, cy)) + '</a>' };
   }
 
@@ -513,7 +523,7 @@
     + (x.a.pubDate ? ' · ' + jourCourt(new Date(x.a.pubDate).toISOString()) : '') + (nomMedia(x.a) ? ' · ' + ech(nomMedia(x.a)) : '') + '</small><strong>' + ech(titreEcran(x.a)) + '</strong>' + htmlMontants(x.a.title, x.a.cy) + '</a>';
   async function htmlProches() {
     const tete = '<h3>Autour de moi</h3>';
-    if (!lieu) return tete + '<p class="v3-vide">' + ech(L('Touchez « Afficher ma ville » pour voir les actus autour de vous.')) + '</p>';
+    if (!lieu) return tete + '<p class="v3-vide">' + ech(L('Touchez « Afficher ma ville » ou choisissez votre pays.')) + '</p>';
     if (!PAYS_INFO[lieuPays]) return tete + '<p class="v3-vide">' + ech(L("Hors d'Afrique : pas d'actus locales ici.")) + '</p>';
     // Sept jours : le prix du carburant ou une coupure annoncée ne changent pas toutes les heures.
     const arts = ALL.filter((a) => a.cy === lieuPays && (a.pubDate || 0) > Date.now() - 7 * JOUR);
@@ -535,33 +545,61 @@
   let lieu = '', lieuPays = '', lieuEtat = '', autoFait = false, horloge = null, tirage = 0, periodeDessinee = '', lieuLu = 0;
   const CLE_LIEU = 'sentiqs_ville_ok';
   const heureLocale = () => new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date());
-  const nomLieu = (d) => [d && d.locality, d && d.city].filter((x, i, t) => x && t.indexOf(x) === i).join(', ');
+  // À défaut de ville : région, pays.
+  const nomLieu = (d) => [d && d.locality, d && d.city].filter((x, i, t) => x && t.indexOf(x) === i).join(', ')
+    || (d && (d.principalSubdivision || d.countryName)) || '';
+  // Dernier lieu gardé ; sinon choix du pays.
+  const CLE_DERNIER = 'sentiqs_lieu';
+  let lieuManuel = false, lieuChoix = false;
+  function garderLieu() { try { localStorage.setItem(CLE_DERNIER, JSON.stringify({ lieu, pays: lieuPays, manuel: lieuManuel })); } catch (_) { /* redemandé */ } }
+  try {
+    const d = JSON.parse(localStorage.getItem(CLE_DERNIER) || 'null');
+    if (d && d.lieu) { lieu = String(d.lieu); lieuPays = String(d.pays || ''); lieuManuel = !!d.manuel; }
+  } catch (_) { /* rien de gardé */ }
+  function htmlChoix() {
+    const pays = Object.keys(PAYS_INFO).map((c) => [c, PAYS_INFO[c].name]).sort((x, y) => x[1].localeCompare(y[1], 'fr'));
+    return ' · <select class="v3-lieu" aria-label="' + ech(L('Choisir mon pays')) + '" onchange="SentiqV3.choisirLieuPays(this.value)"><option value="">' + ech(L('Choisir mon pays')) + '</option>'
+      + pays.map(([c, n]) => '<option value="' + c + '">' + ech(L(n)) + '</option>').join('') + '</select> <button type="button" class="v3-lieu" onclick="SentiqV3.localiser(true)">' + ech(L('Ma position')) + '</button>';
+  }
   function htmlLieu() {
-    if (lieu) return ' · ' + ech(lieu);
     if (lieuEtat === 'attente') return ' · …';
-    const bouton = ' · <button type="button" class="v3-lieu" onclick="SentiqV3.localiser()">';
-    if (lieuEtat === 'refus') return ' · ' + ech(L('Localisation non autorisée'));
-    return bouton + ech(L(lieuEtat === 'echec' ? 'Ville introuvable, réessayer' : 'Afficher ma ville')) + '</button>';
+    if (lieuChoix || (!lieu && (lieuEtat === 'echec' || lieuEtat === 'refus'))) return htmlChoix();
+    if (lieu) return ' · <button type="button" class="v3-lieu" onclick="SentiqV3.changerLieu()">' + ech(lieu) + '</button>';
+    return ' · <button type="button" class="v3-lieu" onclick="SentiqV3.localiser(true)">' + ech(L('Afficher ma ville')) + '</button>';
+  }
+  function changerLieu() { lieuChoix = true; dessinerLieu(); }
+  async function choisirLieuPays(cy) {
+    if (!PAYS_INFO[cy]) return;
+    lieu = PAYS_INFO[cy].name; lieuPays = cy; lieuManuel = true; lieuChoix = false; lieuEtat = ''; lieuLu = Date.now();
+    garderLieu();
+    dessinerLieu();
+    await remplirMatinee();
   }
   const dessinerLieu = () => { const z = document.getElementById('v3Lieu'); if (z) z.innerHTML = htmlLieu(); };
-  async function localiser() {
-    if (!navigator.geolocation) return;
+  const position = (opts) => new Promise((ok, ko) => navigator.geolocation.getCurrentPosition(ok, ko, opts));
+  async function localiser(demande) {
+    if (!navigator.geolocation) { lieuEtat = 'echec'; dessinerLieu(); return; }
+    lieuChoix = false;
     lieuEtat = 'attente';
     dessinerLieu();
     try {
-      const p = await new Promise((ok, ko) => navigator.geolocation.getCurrentPosition(ok, ko, { timeout: 15000, maximumAge: 600000 }));
+      const p = await position({ timeout: 10000, maximumAge: 3600000 })
+        .catch((e) => { if (e && e.code === 1) throw e; return position({ enableHighAccuracy: true, timeout: 20000, maximumAge: 3600000 }); });
       // Deux décimales (environ 1 km) : assez pour la localité, rien de plus fin ne sort de l'appareil.
       const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + p.coords.latitude.toFixed(2)
         + '&longitude=' + p.coords.longitude.toFixed(2) + '&localityLanguage=' + (LANG === 'en' ? 'en' : 'fr'));
       const d = r.ok ? await r.json() : null;
-      lieu = d ? nomLieu(d) : '';
-      lieuPays = (d && d.countryCode) || '';
-      lieuLu = Date.now();
-      lieuEtat = lieu ? '' : 'echec';
-      if (lieu) try { localStorage.setItem(CLE_LIEU, '1'); } catch (_) { /* redemandé la prochaine fois */ }
+      const nom = d ? nomLieu(d) : '';
+      if (!nom) throw new Error('lieu inconnu');
+      lieu = nom; lieuPays = d.countryCode || ''; lieuManuel = false; lieuEtat = '';
+      garderLieu();
+      try { localStorage.setItem(CLE_LIEU, '1'); } catch (_) { /* redemandé la prochaine fois */ }
     } catch (e) {
+      // Un lieu déjà connu reste affiché ; demandé d'un geste, on propose le choix.
       lieuEtat = e && e.code === 1 ? 'refus' : 'echec';
+      lieuChoix = !!demande;
     }
+    lieuLu = Date.now();
     dessinerLieu();
     if (lieu) await remplirMatinee();
   }
@@ -570,7 +608,7 @@
     if (autoFait) return;
     autoFait = true;
     try {
-      if (localStorage.getItem(CLE_LIEU) !== '1') return;
+      if (lieuManuel || localStorage.getItem(CLE_LIEU) !== '1') return;
       if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') await localiser();
     } catch (_) { /* pas d'API permissions : le bouton reste */ }
   }
@@ -637,6 +675,30 @@
       el.innerHTML = '<p class="v3-vide">' + ech(L('Ce bloc n\'a pas pu s\'afficher.')) + '</p><button type="button" class="v3-principal" onclick="SentiqV3.remplirMatinee()">' + ech(L('Réessayer')) + '</button>';
     }
   }
+  // OODA, « Décider » : trois actions au plus, tirées des seuls incidents graves.
+  function decider(faits) {
+    const R = window.SentiqReperes, ordre = new Map();
+    if (!R) return [];
+    faits.forEach(({ a }) => {
+      if ((a.level !== 'crit' && a.level !== 'high') || (typeof actuFaitLeNiveau === 'function' && !actuFaitLeNiveau(a))) return;
+      const tr = (a.tr && a.tr.fr) || {};
+      const cle = R.enjeuxSurete({ titre: a.title, titreFr: tr.t, resume: a.analysis, resumeFr: tr.s, cat: a.cat }).cle;
+      if (!R.ACTIONS[cle]) return;
+      if (!ordre.has(cle)) ordre.set(cle, new Set());
+      ordre.get(cle).add(a.cy);
+    });
+    return [...ordre].slice(0, 3).map(([cle, cys]) => ({ cys: [...cys], action: (LANG === 'en' ? R.ACTIONS_EN : R.ACTIONS)[cle] }));
+  }
+  function htmlDecider(actions, muets, calmes) {
+    const en = LANG === 'en', noms = (cys) => cys.map((c) => paysPartage(c).name).join(', ');
+    const parPays = new Map(); // un groupe de pays, une ligne
+    actions.forEach((x) => { const k = noms(x.cys); parPays.set(k, (parPays.get(k) || []).concat(x.action)); });
+    return '<h3>' + (en ? 'Decide: what to do now' : 'Décider : à faire maintenant') + '</h3>'
+      + (actions.length ? '<ul class="v3-bloc">' + [...parPays].map(([k, l]) => '<li><b>' + ech(k) + '</b> : ' + ech(l.join(' ')) + '</li>').join('') + '</ul>' : '')
+      + (calmes.length ? '<p class="v3-vide">' + ech(noms(calmes)) + (en ? ': no serious incident published. Keep your usual precautions.' : ' : aucun incident grave publié. Gardez vos précautions habituelles.') + '</p>' : '')
+      + (muets.length ? '<p class="v3-vide">' + (en ? 'No recent news for ' : 'Aucune actu récente pour ') + ech(noms(muets)) + (en ? '. That does not mean it is calm.' : '. Cela ne veut pas dire que c’est calme.') + '</p>' : '');
+  }
+
   async function dessinerMatinee(el) {
     const moi = ++tirage;
     await lireTaux();
@@ -657,11 +719,14 @@
     const proches = await htmlProches().catch((e) => { console.error(e); return ''; });
     const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const niveaux = pays.map((cy) => ({ cy, cle: calcAlertScore(cy).key }));
+    const actions = decider(lus), muets = pays.filter((cy) => !faits.some((f) => f.a.cy === cy));
+    const calmes = pays.filter((cy) => !muets.includes(cy) && !actions.some((x) => x.cys.includes(cy)));
     // Ce que « Envoyer à mon équipe » transmet : ce que l'accueil montre.
     aEnvoyer = {
       lang: typeof LANG !== 'undefined' && LANG === 'en' ? 'en' : 'fr', date,
       niveaux: niveaux.map((n) => ({ cy: n.cy, pays: paysPartage(n.cy).name, niveau: L(NIV[n.cle].label), fond: COULEURS[n.cle][0] })),
       faits: lus.slice(0, 40).map((f) => ({ cy: f.a.cy, theme: THEME_FAIT[f.theme] || 'securite', pays: paysPartage(f.a.cy).name, niveau: L(f.a.level === 'crit' ? 'Critique' : f.a.level === 'high' ? 'Élevé' : 'À suivre'), date: f.a.pubDate ? new Date(f.a.pubDate).toISOString().slice(0, 10) : '', titre: titreEcran(f.a), media: nomMedia(f.a), url: safeUrl(articleLienDirect(f.a), f.a.title) })),
+      actions: actions.map((x) => ({ cys: x.cys, pays: x.cys.map((c) => paysPartage(c).name).join(', '), action: x.action })),
       venir: venir.slice(0, 80).map((e) => ({ date: e.date, titre: titreCourt(e.titre), theme: themeEvenement(e.type), cys: e.cys, pays: e.cys.map((c) => paysPartage(c).name).join(', ') })),
     };
     if (moi !== tirage) return; // un choix plus récent est en cours de dessin
@@ -679,6 +744,7 @@
       + '<div class="v3-pays">' + niveaux.map(htmlPuce).join('') + '</div>'
       + '<details class="v3-choix"' + (ouverte ? ' open' : '') + '><summary>Choisir mes pays (10 au plus)</summary><div onchange="SentiqV3.choisirMesPays(this.querySelectorAll(\'input\'))">' + options + '</div></details>'
       + proches
+      + htmlDecider(actions, muets, calmes)
       + '<h3>À retenir</h3>' + (lus.length ? repli('retenir', lus.map(carteFait), 5)
         : '<p class="v3-vide">Aucun fait publié pour ces pays dans la fenêtre. Ce n\'est pas forcément le calme.</p>')
       + (venir.length ? '<h3>' + (tard ? 'Demain et après' : 'À venir') + '</h3>' + repli('venir', venir.map((e, k) => (k && venir[k - 1].date === e.date ? '' : '<h4 class="v3-jour">' + ech(jourLong(e.date)) + '</h4>')
@@ -695,7 +761,7 @@
       if (h) h.textContent = heureLocale();
       const age = document.getElementById('v3Age');
       if (age && typeof _majDonneesTs !== 'undefined' && _majDonneesTs) age.textContent = texteAge(_majDonneesTs);
-      if (lieu && Date.now() - lieuLu > 600000) localiser();
+      if (lieu && !lieuManuel && Date.now() - lieuLu > 600000) localiser();
       else if (periode(new Date().getHours()).cle !== periodeDessinee) remplirMatinee();
     }, 30000);
     localiserSiAccorde();
@@ -763,7 +829,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, voir, mesPays, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, fusionnerEntrePays, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, voir, mesPays, nomLieu, localiser, changerLieu, choisirLieuPays, estGrave, horsBulletin, memeEvenement, regrouperEvenements, fusionnerEntrePays, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -7,8 +7,8 @@
   const FORMATS = [['texte', 'Message'], ['liens', 'Message + liens'], ['image', 'Image'], ['pdf', 'PDF'], ['word', 'Word'], ['excel', 'Excel']];
   const CANAUX = [['whatsapp', 'ti-brand-whatsapp', 'WhatsApp'], ['telegram', 'ti-brand-telegram', 'Telegram'], ['email', 'ti-mail', 'Email'], ['copier', 'ti-copy', 'Copier'], ['natif', 'ti-share-2', 'Autres applications…']];
   const MOTS = {
-    fr: { titre: 'Point de situation', de: 'Envoyé par', niveaux: 'Niveaux d’alerte', faits: 'À retenir', venir: 'Demain et après', rien: 'Aucun fait publié pour ce choix dans la fenêtre.', joindre: 'Fichier enregistré : joignez-le depuis vos téléchargements.', col: ['Rubrique', 'Pays', 'Date', 'Niveau', 'Titre', 'Média', 'Lien'] },
-    en: { titre: 'Situation update', de: 'Sent by', niveaux: 'Alert levels', faits: 'Key facts', venir: 'Tomorrow and after', rien: 'No fact published for this selection in the window.', joindre: 'File saved: attach it from your downloads.', col: ['Section', 'Country', 'Date', 'Level', 'Title', 'Outlet', 'Link'] },
+    fr: { titre: 'Point de situation', de: 'Envoyé par', niveaux: 'Niveaux d’alerte', faits: 'À retenir', actions: 'À faire maintenant', venir: 'Demain et après', rien: 'Aucun fait publié pour ce choix dans la fenêtre.', joindre: 'Fichier enregistré : joignez-le depuis vos téléchargements.', col: ['Rubrique', 'Pays', 'Date', 'Niveau', 'Titre', 'Média', 'Lien'] },
+    en: { titre: 'Situation update', de: 'Sent by', niveaux: 'Alert levels', faits: 'Key facts', actions: 'What to do now', venir: 'Tomorrow and after', rien: 'No fact published for this selection in the window.', joindre: 'File saved: attach it from your downloads.', col: ['Section', 'Country', 'Date', 'Level', 'Title', 'Outlet', 'Link'] },
   };
   // Les thématiques que l'expéditeur peut retenir (YORO, 25/12/2026).
   const THEMES = [['securite', 'Sécurité', 'Security'], ['manifs', 'Manifestations et grèves', 'Protests and strikes'], ['routes', 'Routes et transport', 'Roads and transport'], ['evenements', 'Événements', 'Events'], ['eco', 'Économie et prix', 'Economy and prices'], ['sante', 'Santé et météo', 'Health and weather']];
@@ -29,6 +29,8 @@
     return Object.assign({}, d, {
       niveaux: (d.niveaux || []).filter((n) => oui(pays, n.cy)),
       faits: (d.faits || []).filter((f) => oui(pays, f.cy) && oui(themes, f.theme)),
+      actions: (d.actions || []).filter((x) => x.cys.some((c) => oui(pays, c)))
+        .map((x) => (pays.length ? Object.assign({}, x, { pays: x.cys.filter((c) => pays.includes(c)).map((c) => noms.get(c) || c).join(', ') }) : x)),
       venir,
       choix: [
         (d.lang === 'en' ? 'Countries: ' : 'Pays : ') + (pays.length ? pays.map((c) => noms.get(c) || c).join(', ') : tous),
@@ -50,6 +52,7 @@
     l.push('', m.faits.toUpperCase());
     if (!c.faits.length) l.push(m.rien);
     c.faits.slice(0, 5).forEach((f, i) => { l.push((i + 1) + '. ' + f.pays + ' — ' + f.titre); if (liens && f.url) l.push(f.url); });
+    if ((c.actions || []).length) { l.push('', m.actions.toUpperCase()); c.actions.forEach((x) => l.push(x.pays + deux(c) + x.action)); }
     if (c.venir.length) { l.push('', m.venir.toUpperCase()); c.venir.slice(0, 5).forEach((e) => l.push(jour(e.date) + ' ' + e.titre + ' (' + e.pays + ')')); }
     return l.join('\n');
   }
@@ -58,6 +61,7 @@
     const l = [[entete(c)[0]], [c.date]].concat(c.expediteur ? [[m.de, c.expediteur]] : [], (c.choix || []).map((x) => [x]), [[]], [m.col]);
     c.niveaux.forEach((n) => l.push([m.niveaux, n.pays, '', n.niveau, '', '', '']));
     c.faits.forEach((f) => l.push([m.faits, f.pays, f.date ? jour(f.date) : '', f.niveau, f.titre, f.media, f.url]));
+    (c.actions || []).forEach((x) => l.push([m.actions, x.pays, '', '', x.action, '', '']));
     c.venir.forEach((e) => l.push([m.venir, e.pays, jour(e.date), '', e.titre, '', '']));
     // Sans les sources (réservées, comme dans les rapports), les deux colonnes partent.
     return c.sansSources ? l.map((r) => r.slice(0, 5)) : l;
@@ -73,6 +77,7 @@
     p.push(['rubrique', m.faits]);
     if (!c.faits.length) p.push(['petit', m.rien]);
     c.faits.forEach((f, i) => p.push(['fort', (i + 1) + '. ' + f.titre], ['petit', [f.pays, f.niveau, f.date ? jour(f.date) : '', f.media].filter(Boolean).join(' · '), f.url]));
+    if ((c.actions || []).length) { p.push(['rubrique', m.actions]); c.actions.forEach((x) => p.push(['corps', x.pays + deux(c) + x.action])); }
     if (c.venir.length) { p.push(['rubrique', m.venir]); c.venir.forEach((e) => p.push(['corps', jour(e.date) + '  ' + e.titre + ' (' + e.pays + ')'])); }
     return p;
   }

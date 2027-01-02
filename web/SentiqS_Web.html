@@ -74,7 +74,6 @@
 <script src="js/alertes-popup.js"></script>
 <script src="js/resume-propre.js"></script>
 <script src="js/calendrier-foules.js"></script>
-<script src="js/partage-agenda.js"></script>
 <script src="js/intro.js"></script>
 <!-- Comptes, donnees partagees et connexion : Firebase seul depuis le
      15/11/2026 (voir getClientFirebase et FIREBASE.md). -->
@@ -4095,6 +4094,7 @@ html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-
 .v3-date{font-size:var(--fs-xs);color:var(--t2)}.v3-date>span:first-child{display:inline-block}.v3-date>span:first-child::first-letter{text-transform:uppercase}
 .v3 a.v3-fait{display:block;text-decoration:none}.v3 a.v3-fait small,.v3-montants{display:block}.v3-montants{font-size:var(--fs-xs);color:var(--t2);margin-top:4px}
 .v3-plus summary{font-size:var(--fs-xs);color:var(--t2);cursor:pointer;min-height:32px;line-height:32px}
+select.v3-lieu{text-decoration:none;border:1px solid var(--bd);border-radius:var(--r-md);max-width:100%}
 .v3-lieu{background:none;border:0;padding:0;min-height:32px;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .v3-titre{font-size:var(--fs-xl);font-weight:800;margin:0;color:var(--t)}
 .v3 h3{font-size:var(--fs-md);margin:6px 0 0;color:var(--t)}
@@ -21420,7 +21420,9 @@ async function renderAgenda() {
   // Partage de l'agenda (18/12/2026) : on partage ce que l'écran montre.
   _agendaAffiche = { liste: filt, zone: libelleZone };
   // Synchroniser avec Google Agenda (19/12/2026) : état de l'abonnement, lu une fois.
-  if (typeof chargerSyncAgenda === 'function' && !_SYNC.charge) chargerSyncAgenda();
+  // Partage et synchronisation chargés à la première visite de l'Agenda.
+  if (typeof SentiqPartageAgenda === 'undefined') chargerModule('agenda').then(() => renderAgenda()).catch(() => {});
+  else if (!_SYNC.charge) chargerSyncAgenda();
 
   const titreEl = document.getElementById('agTitreZone');
   if (titreEl) titreEl.textContent = 'Agenda sûreté — ' + libelleZone;
@@ -21863,6 +21865,7 @@ var _SYNC = { charge: false, enCours: false, uid: null, email: null, doc: null, 
 // Le rendu publié pour les abonnements (appelé par le job de collecte) : ce
 // que l'Agenda affiche, mis en forme comme pour un partage, sans source.
 async function agendaRenduPourAbonnements() {
+  await chargerModule('agenda');
   const toutes = await agendaComplet();
   return toutes.map(e => {
     const x = _entreePartageAgenda(e);
@@ -33526,6 +33529,7 @@ const _p1 = { cumuls: {}, mois: [], ressources: null, minuteur: null };
 // (A_LA_DEMANDE, js/hors-ligne.js). Un échec n'est pas gardé.
 function chargerModule(nom) {
   const table = {
+    agenda: [['js/partage-agenda.js', 'SentiqPartageAgenda']],
     veille: [['js/veille-active-savoir.js', 'trouverFicheSite'], ['js/assistant.js', 'SentiqAssistant']],
     contact: [['js/contact.js', 'SentiqContact']],
     paiement: [['js/google-pay.js', 'SentiqGooglePay']],
