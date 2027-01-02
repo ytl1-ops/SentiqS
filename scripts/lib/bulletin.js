@@ -194,15 +194,19 @@ function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function cheminBulletin(racine, cy, jour) {
-  return path.join(racine, cy, jour + '.html');
+// Un seul fichier par pays (02/01/2027, YORO : « les rendus ne doivent pas
+// alourdir l'appli ») : les copies datées pesaient 25 Mo et grossissaient
+// chaque jour. Les anciennes restent dans l'historique Git.
+function cheminBulletin(racine, cy) {
+  return path.join(racine, cy, 'dernier.html');
 }
 
 /** Faut-il écrire le bulletin de ce jour ? Heure atteinte et pas déjà écrit. */
 function doitEcrire(racine, cy, jour, maintenantMs) {
   if (!PAYS_BULLETIN[cy]) return false;
   if (new Date(maintenantMs).getUTCHours() < HEURE_BULLETIN_UTC) return false;
-  return !fs.existsSync(cheminBulletin(racine, cy, jour));
+  const f = cheminBulletin(racine, cy);
+  return !fs.existsSync(f) || !fs.readFileSync(f, 'utf8').includes('Bulletin du ' + esc(dateFr(jour)) + '</div>');
 }
 
 // La tendance compare le niveau AFFICHÉ dans ce bulletin au début de la
@@ -368,32 +372,30 @@ function rendre(d, { jour, genereMs, serie, dernier = false } = {}) {
     + '<h2>6. Conseils officiels aux voyageurs</h2>'
     + (cfg.conseils.length ? '<ul>' + cfg.conseils.map((c) => '<li><a href="' + esc(c.url) + '" rel="noopener">' + esc(c.nom) + '</a></li>').join('') + '</ul>'
       + '<p class="meta">Liens vers les avis en vigueur, à consulter à la source : ils ne sont pas résumés ici pour ne jamais en reproduire une version périmée.</p>' : '')
-    + '<p><a class="partage" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(d.nom + ' — niveau ' + d.libelle + ' — bulletin SentiqS du ' + dateFr(jour) + ' : ' + urlPublique(d.cy, jour)) + '">Partager sur WhatsApp</a></p>'
+    + '<p><a class="partage" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(d.nom + ' — niveau ' + d.libelle + ' — bulletin SentiqS du ' + dateFr(jour) + ' : ' + urlPublique(d.cy)) + '">Partager sur WhatsApp</a></p>'
     + blocAbonnement()
     + '<p class="meta"><a href="' + URL_SITE + 'SentiqS_Web.html">Ouvrir SentiqS</a> · <a href="../index.html">Bulletins des 54 pays</a> · Outil d\'aide à la décision : '
     + 'il ne remplace pas l\'appréciation de situation du responsable sûreté.</p>'
     + '</main></body></html>\n';
 }
 
-/** Écrit le bulletin daté et sa copie « dernier.html ». Retourne le chemin daté. */
+/** Écrit le bulletin du pays (il remplace celui de la veille). Retourne le chemin. */
 function ecrire(racine, d, opts) {
   fs.mkdirSync(path.join(racine, d.cy), { recursive: true });
-  const cible = cheminBulletin(racine, d.cy, opts.jour);
-  // Même contenu ; seule la tête de référencement diffère (voir teteSeo).
-  fs.writeFileSync(cible, rendre(d, Object.assign({}, opts, { dernier: false })));
-  fs.writeFileSync(path.join(racine, d.cy, 'dernier.html'), rendre(d, Object.assign({}, opts, { dernier: true })));
+  const cible = cheminBulletin(racine, d.cy);
+  fs.writeFileSync(cible, rendre(d, Object.assign({}, opts, { dernier: true })));
   return cible;
 }
 
-function urlPublique(cy, jour) {
-  return URL_SITE + 'bulletins/' + cy + '/' + jour + '.html';
+function urlPublique(cy) {
+  return URL_SITE + 'bulletins/' + cy + '/dernier.html';
 }
 
 /** Le message court qui annonce le bulletin sur le canal (un par jour). */
 function messageAnnonce(d, jour) {
   return { text: 'SentiqS — Bulletin ' + d.nom + ' du ' + dateFr(jour) + ' : niveau ' + d.libelle
     + ', '
-    + d.faitsNotables + ' fait(s) notable(s).\n' + urlPublique(d.cy, jour) };
+    + d.faitsNotables + ' fait(s) notable(s).\n' + urlPublique(d.cy) };
 }
 
 // ── INDEX DES 54 BULLETINS ────────────────────────────────────────

@@ -5,6 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
+- 02/01 (11 h 10) : branche `essai/purge-rendus` — un seul bulletin par pays (2 600 copies datées supprimées, 25 Mo → 1 Mo) ; rapports PowerPoint/Word/PDF en release, à télécharger (transfert fait par la collecte après la mise en ligne).
 - 02/01 (9 h 45) : Google « bloqué » après la mise en ligne — la CSP `frame-src` n'avait pas `'self'`, la fenêtre de connexion web.app était refusée. Corrigé et MIS EN LIGNE. Reste : essai de YORO sur son téléphone.
 - 02/01 (9 h 30) : connexion Google — URI web.app ajoutée au client OAuth (compte a3fyee, seul à avoir accès au projet ; yorot225 ne l'a pas), `DOMAINE_AUTH_HOSTING = true`. MIS EN LIGNE. Reste : essai réel sur le téléphone de YORO.
 - 02/01 (9 h 30) : branche `essai/sans-reprise` — un fait = une carte dans tous les modules et documents, tous les médias cités avec leur lien (1 054 actus → environ 920 cartes). Cotation inchangée. MIS EN LIGNE (« met en ligne »).
