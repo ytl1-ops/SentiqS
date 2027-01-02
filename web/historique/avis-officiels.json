@@ -1,6 +1,6 @@
 {
  "source": "FCDO — gov.uk Content API (Open Government Licence v3.0) ; Affaires mondiales Canada — données ouvertes (Licence du gouvernement ouvert — Canada) ; Département d'État des États-Unis — flux RSS (domaine public)",
- "lu": "2027-01-01T13:55:54.538Z",
+ "lu": "2027-01-02T00:08:00.734Z",
  "pays": {
   "AO": {
    "statuts": [
@@ -286,8 +286,8 @@
     "avoid_all_travel_to_parts",
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "revu": "2026-12-04T14:25:02Z",
-   "maj": "2026-12-04T14:25:02+00:00",
+   "revu": "2027-01-01T23:10:59Z",
+   "maj": "2027-01-01T23:10:59+00:00",
    "url": "https://www.gov.uk/foreign-travel-advice/egypt",
    "temoins": [
     {
@@ -1156,7 +1156,7 @@
    "source": "Canada",
    "avis": "aat_total",
    "libelle": "voyages déconseillés dans tout le pays",
-   "revuIlYaJ": 30
+   "revuIlYaJ": 31
   },
   {
    "code": "UG",
@@ -1164,7 +1164,7 @@
    "source": "FCDO",
    "avis": "aucun",
    "libelle": "aucune restriction",
-   "revuIlYaJ": 8
+   "revuIlYaJ": 9
   }
  ]
 }
