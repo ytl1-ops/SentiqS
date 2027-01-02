@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- 02/01 (9 h 30) : branche `essai/sans-reprise` — un fait = une carte dans tous les modules et documents, tous les médias cités avec leur lien (1 054 actus → environ 920 cartes). Cotation inchangée.
+- 02/01 (9 h 30) : branche `essai/sans-reprise` — un fait = une carte dans tous les modules et documents, tous les médias cités avec leur lien (1 054 actus → environ 920 cartes). Cotation inchangée. MIS EN LIGNE (« met en ligne »).
 - 02/01 (8 h 45) : branche `essai/suite-flux` — Flux : « Afficher 40 actus de plus » les ajoute sous celles déjà affichées (« Suite · 41 – 80 »). Vérifié sur écran de téléphone. MIS EN LIGNE (« Met en ligne »).
 - 02/01 (8 h 25) : `essai/bruit` (seules les actus pouvant toucher la sûreté d'un pays ; Agenda sans filtre) et `essai/envois-fiables` (e-mails et partages de fichiers) : MIS EN LIGNE le 02/01 (« Met en ligne »). Restent à tester : tri des actus à l'usage, réception réelle sur téléphone.
 
