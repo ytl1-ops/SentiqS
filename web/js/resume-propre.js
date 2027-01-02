@@ -27,8 +27,8 @@
   function sansMentionsDeFlux(t) {
     return String(t || '')
       // « Armand Hough/File En mars… » (crédit photo) ; « www.site.com » seul.
-      .replace(/^\s*\p{Lu}[\p{L}’'.-]+(?: \p{Lu}[\p{L}’'.-]+){0,2}\s?\/\s?(?:File|AFP|Reuters|AP|Getty Images|Supplied|ANA|Independent Newspapers)\b\s*/u, '')
-      .replace(/^\s*(?:https?:\/\/)?www\.[\w.-]+\/?\s*$/i, '')
+      .replace(/^\s*\p{Lu}[\p{L}’'.-]+(?: \p{Lu}[\p{L}’'.-]+){0,2}\s?\/\s?(?:File|AFP|Reuters|AP|Getty Images|Supplied|ANA|Independent Newspapers|African News Agency(?: \(ANA\))?)(?!\p{L})\.?\s*/u, '')
+      .replace(/(^|\s)(?:https?:\/\/)?www\.[\w.-]+\/?\s*$/i, '')
       // Bandeau du site en tête de chapô (« Mali Actu - maliactu.net - Mali
       // Actualités … Mali Actu <titre> … », 02/01/2027).
       .replace(/^\s*([^-]{3,30}?) - [\w.-]+\.(?:net|com|info|org|sn|ci|ml) - [\s\S]{0,140}?(?:\1|Mali News)\s+/i, '')

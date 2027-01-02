@@ -10871,6 +10871,8 @@ const HOMONYME_NIGERIAN_PAYS_RE = {
 const FORCES_EN_RE = /\b(chadian|malian|sudanese|somali|nigerien|cameroonian|congolese|ugandan|rwandan|burundian|ethiopian|eritrean|egyptian|libyan|algerian|moroccan|tunisian|mauritanian|senegalese|ivorian|ghanaian|togolese|beninese|burkinabe|guinean|liberian|mozambican|zimbabwean|zambian|malawian|tanzanian|kenyan|angolan|namibian)\s+(army|forces|troops|military|soldiers|police|government|junta|air force)\b/;
 const FORCES_EN_CY = { chadian: 'TD', malian: 'ML', sudanese: 'SD', somali: 'SO', nigerien: 'NE', cameroonian: 'CM', congolese: 'CD', ugandan: 'UG', rwandan: 'RW', burundian: 'BI', ethiopian: 'ET', eritrean: 'ER', egyptian: 'EG', libyan: 'LY', algerian: 'DZ', moroccan: 'MA', tunisian: 'TN', mauritanian: 'MR', senegalese: 'SN', ivorian: 'CI', ghanaian: 'GH', togolese: 'TG', beninese: 'BJ', burkinabe: 'BF', guinean: 'GN', liberian: 'LR', mozambican: 'MZ', zimbabwean: 'ZW', zambian: 'ZM', malawian: 'MW', tanzanian: 'TZ', kenyan: 'KE', angolan: 'AO', namibian: 'NA' };
 function _detecterPaysCoeur(titre, contenu, srcCy) {
+  // Un crédit photo (« … English/African News Agency ») ne situe pas le fait.
+  if (typeof SentiqResume !== 'undefined') contenu = SentiqResume.sansMentionsDeFlux(contenu);
   const titreL = (titre || '').toLowerCase();
   const contenuL = (contenu || '').toLowerCase();
   const t = (titreL + ' ' + contenuL);
