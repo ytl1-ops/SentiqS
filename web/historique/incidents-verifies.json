@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T12:21:08.416Z",
+ "genere": "2027-01-02T12:49:37.608Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -884,8 +884,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 22.1,
-   "evenements": 75,
+   "score": 22.3,
+   "evenements": 76,
    "confirmes": 21,
    "terroristes": 2,
    "terroristesConfirmes": 1
@@ -1045,7 +1045,7 @@
    "terroristesConfirmes": 0
   },
   "ML": {
-   "score": 6.1,
+   "score": 6,
    "evenements": 18,
    "confirmes": 5,
    "terroristes": 3,
@@ -1094,7 +1094,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 53.2,
+   "score": 53.5,
    "evenements": 187,
    "confirmes": 59,
    "terroristes": 11,
@@ -1143,7 +1143,7 @@
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 16.1,
+   "score": 16.4,
    "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
@@ -2865,8 +2865,8 @@
      6
     ],
     "Attaques et combats": [
-     52,
-     60,
+     53,
+     61,
      8
     ],
     "Criminalité violente": [
@@ -3182,10 +3182,10 @@
     }
    ],
    "tendance": [
-    95,
+    96,
     17,
-    1044,
-    163
+    1043,
+    165
    ],
    "lieux": [
     [
@@ -3226,6 +3226,43 @@
      ]
     ],
     [
+     "Uvira",
+     14,
+     0,
+     [
+      [
+       "02/01/2027",
+       "Nouveaux affrontements signalés à Uvira et Kalehe malgré l’annonce d’une trêve humanitaire",
+       "Radio Okapi (RD Congo)",
+       "https://www.radiookapi.net/2027/01/02/actualite/securite/nouveaux-affrontements-signales-uvira-et-kalehe-malgre-lannonce-dune"
+      ],
+      [
+       "30/12/2026",
+       "Les combats affectent la vie des populations d'Uvira",
+       "AllAfrica (CD)",
+       "https://fr.allafrica.com/stories/202612300274.html"
+      ],
+      [
+       "25/12/2026",
+       "Uvira : combats entre les FARDC et FRN à Malimba",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/25/uvira-combats-entre-les-fardc-et-frn-a-malimba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-combats-entre-les-fardc-et-frn-a-malimba"
+      ],
+      [
+       "24/12/2026",
+       "À Uvira, la menace rebelle ravive les traumatismes de 2025",
+       "AllAfrica (CD)",
+       "https://fr.allafrica.com/stories/202612240179.html"
+      ],
+      [
+       "22/12/2026",
+       "Uvira : nouveaux affrontements entre FARDC et Wazalendo à Kiliba",
+       "Kivu Morning Post",
+       "https://kivumorningpost.com/2026/12/22/uvira-nouveaux-affrontements-entre-fardc-et-wazalendo-a-kiliba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-nouveaux-affrontements-entre-fardc-et-wazalendo-a-kiliba"
+      ]
+     ]
+    ],
+    [
      "Sud-Kivu",
      13,
      0,
@@ -3259,43 +3296,6 @@
        "Le Conseil de sécurité ouvre la voie à un retour des Casques bleus au Sud-Kivu",
        "AllAfrica (CD)",
        "https://fr.allafrica.com/stories/202612190120.html"
-      ]
-     ]
-    ],
-    [
-     "Uvira",
-     13,
-     0,
-     [
-      [
-       "30/12/2026",
-       "Les combats affectent la vie des populations d'Uvira",
-       "AllAfrica (CD)",
-       "https://fr.allafrica.com/stories/202612300274.html"
-      ],
-      [
-       "25/12/2026",
-       "Uvira : combats entre les FARDC et FRN à Malimba",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/25/uvira-combats-entre-les-fardc-et-frn-a-malimba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-combats-entre-les-fardc-et-frn-a-malimba"
-      ],
-      [
-       "24/12/2026",
-       "À Uvira, la menace rebelle ravive les traumatismes de 2025",
-       "AllAfrica (CD)",
-       "https://fr.allafrica.com/stories/202612240179.html"
-      ],
-      [
-       "22/12/2026",
-       "Uvira : nouveaux affrontements entre FARDC et Wazalendo à Kiliba",
-       "Kivu Morning Post",
-       "https://kivumorningpost.com/2026/12/22/uvira-nouveaux-affrontements-entre-fardc-et-wazalendo-a-kiliba/?utm_source=rss&utm_medium=rss&utm_campaign=uvira-nouveaux-affrontements-entre-fardc-et-wazalendo-a-kiliba"
-      ],
-      [
-       "22/12/2026",
-       "Intenses combats à Sange, au nord d'Uvira, entre l'armée et les rebelles du FRN",
-       "AllAfrica (CD)",
-       "https://fr.allafrica.com/stories/202612210314.html"
       ]
      ]
     ],
@@ -3944,6 +3944,17 @@
    "derniers": [
     {
      "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Nouveaux affrontements signalés à Uvira et Kalehe malgré l’annonce d’une trêve humanitaire",
+     "extrait": "De nouveaux affrontements sont signalés ce samedi 2 janvier 2027 dans la province du Sud-Kivu, dans l’eEst de la RDC.",
+     "lieu": "Uvira",
+     "recoupe": false,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2027/01/02/actualite/securite/nouveaux-affrontements-signales-uvira-et-kalehe-malgre-lannonce-dune"
+    },
+    {
+     "date": "02/01/2027",
      "type": "Terrorisme",
      "niveau": "crit",
      "titre": "Embuscade des présumés ADF près d’Isiro : plusieurs morts et blessés (Société civile)",
@@ -4040,17 +4051,6 @@
      "recoupe": true,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2026/12/28/walikale-des-affrontements-signales-kalonge-rusamambu-et-kateku-entre-les-combattants-du"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Les rebelles de Kabila capturent Katoyi et Mitimingi à Masisi",
-     "extrait": "",
-     "lieu": "Masisi",
-     "recoupe": false,
-     "src": "Taarifa Rwanda",
-     "url": "https://taarifa.rw/2026/12/29/kabilas-frn-rebels-capture/"
     }
    ]
   },
@@ -4798,7 +4798,7 @@
    "tendance": [
     13,
     2,
-    244,
+    246,
     55
    ],
    "lieux": [
@@ -5028,7 +5028,7 @@
    "tendance": [
     4,
     0,
-    72,
+    73,
     0
    ],
    "lieux": [
@@ -5419,7 +5419,7 @@
    "tendance": [
     14,
     2,
-    311,
+    312,
     80
    ],
    "lieux": [
@@ -6176,7 +6176,7 @@
     "Épidémies": [
      4,
      12,
-     4
+     3
     ],
     "Incendies et explosions accidentelles": [
      2,
@@ -6328,7 +6328,7 @@
    "tendance": [
     30,
     14,
-    413,
+    412,
     222
    ],
    "lieux": [
@@ -6684,8 +6684,8 @@
    "tendance": [
     3,
     1,
-    68,
-    30
+    66,
+    32
    ],
    "lieux": [
     [
@@ -8192,8 +8192,8 @@
    "tendance": [
     4,
     3,
-    54,
-    39
+    52,
+    41
    ],
    "lieux": [
     [
@@ -9105,7 +9105,7 @@
    "tendance": [
     12,
     0,
-    183,
+    184,
     45
    ],
    "lieux": [
@@ -10763,8 +10763,8 @@
    "tendance": [
     15,
     5,
-    355,
-    91
+    354,
+    93
    ],
    "lieux": [
     [
@@ -11042,7 +11042,7 @@
    "tendance": [
     6,
     2,
-    95,
+    96,
     20
    ],
    "lieux": [
@@ -12590,8 +12590,8 @@
    "tendance": [
     280,
     45,
-    2747,
-    419
+    2746,
+    420
    ],
    "lieux": [
     [
@@ -15227,8 +15227,8 @@
    "tendance": [
     45,
     18,
-    1460,
-    756
+    1457,
+    759
    ],
    "lieux": [
     [
@@ -16108,6 +16108,11 @@
      1,
      1,
      0
+    ],
+    "Terrorisme": [
+     1,
+     1,
+     0
     ]
    },
    "accidents": {
@@ -16239,9 +16244,9 @@
     }
    ],
    "tendance": [
-    40,
+    41,
     8,
-    281,
+    282,
     39
    ],
    "lieux": [
@@ -16540,6 +16545,17 @@
    ],
    "derniers": [
     {
+     "date": "02/01/2027",
+     "type": "Terrorisme",
+     "niveau": "mod",
+     "titre": "L’Afrique en 2027 : Election dans l’AES, le JNIM, l’Eco de la CEDEAO, la CAN et le Soudan du Sud",
+     "extrait": "L’année 2027 s’ouvre sur une Afrique pleine d’espoir de renouveau. Un espoir tourné vers l’éradication du JNIM et vers de probables élections générales dans l’AES.",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Linfodrome",
+     "url": "https://www.linfodrome.com/international/129403-l-afrique-en-2027-election-dans-l-aes-le-jnim-l-eco-de-la-cedeao-la-can-et-le-soudan-du-sud"
+    },
+    {
      "date": "01/01/2027",
      "type": "Enlèvements",
      "niveau": "high",
@@ -16637,17 +16653,6 @@
      "recoupe": true,
      "src": "Sudans Post",
      "url": "https://www.sudanspost.com/msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint/?utm_source=rss&utm_medium=rss&utm_campaign=msf-suspends-boma-and-maruwa-clinics-after-gunmen-rob-staff-at-gunpoint"
-    },
-    {
-     "date": "29/12/2026",
-     "type": "Autres violences",
-     "niveau": "mod",
-     "titre": "Un policier tué par un collègue à Malakal, un suspect arrêté",
-     "extrait": "",
-     "lieu": "Malakal",
-     "recoupe": true,
-     "src": "Eye Radio",
-     "url": "https://eyeradio.org/police-officer-shot-dead-by-colleague-in-malakal-suspect-arrested/?utm_source=rss&utm_medium=rss&utm_campaign=police-officer-shot-dead-by-colleague-in-malakal-suspect-arrested"
     }
    ]
   },
@@ -17725,7 +17730,7 @@
     11,
     1,
     488,
-    17
+    18
    ],
    "lieux": [
     [
