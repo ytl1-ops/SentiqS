@@ -5,6 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
+- 02/01 (13 h 30) : branche `essai/lieu-du-fait` — pays du fait (titres « Pays : … », pays seul, titres arabes, crédits photo) et qualité des rendus (âge/bétail/cumuls hors bilans, fausses localités, querelle politique hors incidents, message du Bulletin = PDF, tableurs en clair, accents). Contrôle des rendus sans défaut. Aperçu « lieu ». PAS en ligne. Reste : traductions automatiques maladroites, événements d'agenda qui n'en sont pas.
 - 02/01 (12 h 45) : « Met en ligne » : Flux : onglets Afrique (défaut) / International ; Flash info, tableau de bord et actus à traiter séparés ; les actus hors d'Afrique ne s'affichaient pas dans le Flux « Tous les pays » (corrigé). Documents inchangés. MIS EN LIGNE.
 - 02/01 (12 h 12), « Met en ligne » : identités d’envoi — partages = Paramètres (module, sinon identité active ; le dernier partage ne les remplace plus), « Alertes pays » a son « Signé par », « Rapport complet » renommé « Présentation 1 et note de risques », composeurs et bulletins programmés alignés, « Autre nom » synchronisé sur le compte. MIS EN LIGNE.
 - 02/01 (11 h 55), « Continue et met en ligne » : six modules rarement ouverts chargés à la demande (`chargerModule`), scripts d’ouverture 262 → 196 Ko compressés. MIS EN LIGNE. Nouveau module rare = même chemin, plus `A_LA_DEMANDE` (hors ligne) et `MODULES_A_DEMANDE` (version).

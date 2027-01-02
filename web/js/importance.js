@@ -25,11 +25,14 @@
   };
   const MARQUES = { dementi: { fr: 'DÉMENTI', en: 'DENIED' }, rumeur: { fr: 'RUMEUR', en: 'RUMOUR' }, opinion: { fr: 'OPINION', en: 'OPINION' } };
   const VICTIMES = '(?:morts?|tue(?:e?s)?|victimes|enleve(?:e?s)?|kidnappe(?:e?s)?|otages|blesse(?:e?s)?|disparus?|dead|killed|abducted|kidnapped|injured|missing)';
-  const BILAN = [new RegExp('(\\d{1,3}(?:[ .,]\\d{3})*|\\d+)\\s+(?:[a-z\']+\\s+){0,2}?' + VICTIMES + '\\b', 'g'),
-    /\b(?:tue|tuent|enleve|enlevent|kills?|abducts?|kidnaps?)\s+(?:au moins\s+|pres de\s+|plus de\s+|at least\s+)?(\d+)/g];
+  // Ni un âge ni des bêtes : « 91 ans tué », « 29 bovins tués ».
+  const BILAN = [new RegExp('(\\d{1,3}(?:[ .,]\\d{3})*|\\d+)\\s+(?!(?:ans|annees?|years?|mois|jours|bovins|tetes|betail|cattle|cows|sheep|goats|moutons|chevres|animaux|animals|anes|donkeys)\\b)(?:[a-z\']+\\s+){0,2}?' + VICTIMES + '\\b', 'g'),
+    /\b(?:tue|tuent|enleve|enlevent|kills?|abducts?|kidnaps?)\s+(?:au moins\s+|pres de\s+|plus de\s+|at least\s+)?(\d+)\b(?!\s+(?:bovins|tetes|betail|cattle|cows|sheep|goats|moutons|chevres|animaux|animals|anes|donkeys)\b)/g];
   function bilan(f) {
     const s = sansAccents(f.titre + ' ' + (f.resume || '')).toLowerCase();
     let max = 0;
+    // « 36 journalistes tués depuis le début de la guerre » : un cumul, pas ce fait.
+    if (/\b(depuis|since)\b/.test(sansAccents(f.titre).toLowerCase())) return 0;
     BILAN.forEach((re) => { re.lastIndex = 0; let m; while ((m = re.exec(s))) { const n = Number(m[1].replace(/\D/g, '')); if (n > max && !(n >= 1900 && n <= 2100)) max = n; } });
     return max;
   }
