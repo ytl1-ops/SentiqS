@@ -386,6 +386,8 @@ function langueTexte(texte, declaree) {
   let es = 0;
   for (const m of mots) if (MOTS_ES.has(m)) es++;
   if (es >= 2 && es > fr) return 'es';
+  // Titre d'agence sans mot-outil (« Bandits Break Peace Deal, Kill 2 »).
+  if (!fr && !/[éèêàâçùûîï]/i.test(t) && /\b(kills?|killed|abducts?|abducted|gunmen|troops|says|warns|foils?|rescues?)\b/i.test(t)) return 'en';
   if (/[éèêàâçùûôîïë]/i.test(t) && !/ç[ãõ]|ção/i.test(t)) fr += 1;
   if (en >= 2 && en > fr) return 'en';
   // Un seul mot-outil anglais suffit sans aucun indice français (même règle
