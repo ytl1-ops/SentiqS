@@ -10898,6 +10898,10 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
   // Gaza est aussi une province du Mozambique.
   const hors = (srcCy === 'MZ' && /\bgaza\b/.test(titreL) && !/bande|faixa|strip/.test(titreL)) ? null : paysHorsAfrique(titre || '');
   const villeSource = villeDuPaysDansTitre(titre || '', srcCy);
+  // Lieu en tête de titre (« Gambie : … ») : il prime sur média et nationalités.
+  const tete = lieuEnTete(titre, srcCy);
+  if (tete) return { cy: tete, confiant: true };
+  if (!paysAfricainDansTitre && !villeSource && /^\s*(US|U\.S\.|UK)\s/.test(titre || '')) return { cy: 'INT', confiant: true };
   if (!paysAfricainDansTitre && !villeSource && ((hors && hors.lieu) || estHorsPerimetreNational(titreL))) {
     return { cy: 'INT', confiant: true };
   }
@@ -11005,6 +11009,11 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
     return { cy: 'NG', confiant: true };
   }
 
+  // Un seul pays au titre, autre que celui du média : le chapô n'y change rien.
+  const auTitre = Object.keys(scores).filter(cy => termesTrouvesPar[cy].some(x => matchMot(titreL, x)));
+  if (auTitre.length === 1 && auTitre[0] !== srcCy && !villeSource
+      && !(srcCy === 'NG' && (auTitre[0] === 'NE' || auTitre[0] === 'BJ'))) return { cy: auTitre[0], confiant: true };
+
   // Si le pays le mieux detecte EST celui de la source : rien a changer.
   if (meilleurCode === srcCy) return { cy: srcCy, confiant: true };
 
@@ -11035,6 +11044,27 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
   return { cy: srcCy, confiant: true };
 }
 
+// « Pays : … » en tête de titre → code africain, 'INT' hors d'Afrique, ou null.
+function lieuEnTete(titre, srcCy) {
+  const m = /^[\s«"“']*([^:|–—«»"]{2,30}?)\s*(?::|\||\s[–—]\s)/.exec(titre || '');
+  if (!m) return null;
+  const nom = normaliserAccents(m[1].toLowerCase()).trim();
+  // Presse nigériane : « Niger » et « Benin » sont d'abord un État et une ville.
+  if (srcCy === 'NG' && (nom === 'niger' || nom === 'benin')) return null;
+  if (typeof PAYS_INFO === 'undefined') return null;
+  if (!lieuEnTete.noms) {
+    lieuEnTete.noms = {};
+    Object.keys(PAYS_INFO).forEach(cy => [PAYS_INFO[cy].name, (typeof PAYS_EN !== 'undefined' && PAYS_EN[cy]) || '']
+      .filter(Boolean).forEach(n => { lieuEnTete.noms[normaliserAccents(n.toLowerCase())] = cy; }));
+    Object.assign(lieuEnTete.noms, { rdc: 'CD', 'drc': 'CD', 'dr congo': 'CD', gambia: 'GM', 'the gambia': 'GM', rca: 'CF' });
+  }
+  if (lieuEnTete.noms[nom]) return lieuEnTete.noms[nom];
+  // « Maroc-Israël : … », « China-Nigeria partnership : … » : le pays africain.
+  const africains = [...new Set(Object.keys(lieuEnTete.noms).filter(n => new RegExp('(^|[^a-z])' + n + '($|[^a-z])').test(nom)).map(n => lieuEnTete.noms[n]))];
+  if (africains.length) return africains.length === 1 ? africains[0] : null;
+  const h = paysHorsAfrique(m[1]);
+  return h && h.lieu && nom.split(/\s+/).length <= 3 && !(srcCy === 'MZ' && nom === 'gaza') ? 'INT' : null;
+}
 // detectPaysFromText(titre, contenu, srcCy) : interface historique
 // INCHANGEE (chaine simple) — 3+ points d'appel existants a travers
 // l'application continuent de l'utiliser telle quelle. Voir
@@ -19447,9 +19477,7 @@ async function renderFeed() {
     ? [fGeo]
     : [...new Set(lot.map(a => a.cy).filter(cy => cy && cy !== 'INT' && PAYS_INFO[cy]))];
   const sansVilleGlobal = [];
-  // Hors des 54 pays : ces actus n'étaient rattachées à aucun groupe et ne
-  // s'affichaient jamais en « Tous les pays » (02/01/2027). La carte garde son
-  // lieu (« International · pays »), d'où un bloc sans en-tête de pays.
+  // Hors des 54 pays : sans ce bloc, elles ne s'affichaient pas (02/01/2027).
   const horsPays = fGeo !== 'all' ? [] : lot.filter(a => !PAYS_INFO[a.cy]);
 
   paysAGrouper.forEach(cyCode => {
@@ -19949,22 +19977,7 @@ function getArticlesATraiter(cyFiltre, zoneFiltre) {
     .filter(a => estActuModule(a) && actuLisible(a) && !traitesSet.has(a.id) && !estInternational(a)
       && (!cyFiltre || cyFiltre === 'all' || a.cy === cyFiltre)
       && (!zoneFiltre || zoneFiltre === 'all' || (typeof CY_TO_ZONE !== 'undefined' && CY_TO_ZONE[a.cy] === zoneFiltre)))
-    // Une actualite internationale ('INT') passe APRES les 54 pays africains a
-    // niveau egal. L'outil couvre l'Afrique : un incident europeen classe
-    // CRITIQUE se placait en tete de la file de triage, au-dessus de signaux
-    // africains reels (observe le 1er septembre 2026 — un differend Allemagne
-    // / Russie ouvrait la liste). Il reste present, il ne passe plus devant.
-    // Le perimetre passe AVANT le niveau, pas apres.
-    //
-    // Premiere version : l'international ne reculait qu'a niveau egal. Mesure
-    // sur le cache du 2 septembre — un differend Allemagne/Russie, seul article
-    // CRITIQUE du cycle, ouvrait encore la file devant tous les signaux
-    // africains. Le tri par niveau le remontait aussitot.
-    //
-    // Cette liste est la file de traitement d'un responsable surete couvrant
-    // 54 pays d'Afrique : un evenement hors de ce perimetre ne doit jamais
-    // passer devant un evenement dedans, quel que soit son niveau. Il reste
-    // present et garde son niveau — il attend son tour.
+    // Le régional après les pays.
     .sort((a, b) => ((a.cy === 'INT' ? 1 : 0) - (b.cy === 'INT' ? 1 : 0))
       || (LVL_ORDER[a.level] - LVL_ORDER[b.level])
       || ((b.pubDate||0) - (a.pubDate||0))));
@@ -32443,9 +32456,7 @@ function lieuInternational(a) {
 function paysGroupeInternational() {
   return { flag: '🌐', name: LANG === 'en' ? 'International · various countries' : 'International · divers pays', capital: '' };
 }
-// AFRIQUE et INTERNATIONAL séparés à l'écran (02/01/2027, YORO) : un fait est
-// international quand il n'a pas de pays africain ET se situe hors d'Afrique.
-// Un fait continental ou régional (Union africaine, Sahel) reste « Afrique ».
+// International = aucun pays africain et hors d'Afrique (02/01/2027).
 function estInternational(a) {
   if (!a || (a.cy && a.cy !== 'INT' && PAYS_INFO[a.cy])) return false;
   return lieuInternational(a).fr !== 'Afrique';
