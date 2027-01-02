@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T09:15:14.277Z",
+ "genere": "2027-01-02T09:29:29.105Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -875,8 +875,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 23.1,
-   "evenements": 74,
+   "score": 23.4,
+   "evenements": 75,
    "confirmes": 21,
    "terroristes": 1,
    "terroristesConfirmes": 1
@@ -1085,7 +1085,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.2,
+   "score": 51.4,
    "evenements": 187,
    "confirmes": 59,
    "terroristes": 11,
@@ -2856,8 +2856,8 @@
      6
     ],
     "Attaques et combats": [
-     51,
-     59,
+     52,
+     60,
      8
     ],
     "Criminalité violente": [
@@ -3173,9 +3173,9 @@
     }
    ],
    "tendance": [
-    94,
+    95,
     16,
-    1032,
+    1033,
     162
    ],
    "lieux": [
@@ -3929,6 +3929,17 @@
    "derniers": [
     {
      "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Est de la RDC: la trêve déjà fragilisée, le FRN dénonce des attaques",
+     "extrait": "Dans l'est de la RDC, les rebelles du Front pour la refondation de la nation (FRN) ont dénoncé... www.pressafrik.com",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Pressafrik",
+     "url": "https://www.pressafrik.com/Est-de-la-RDC-la-treve-deja-fragilisee-le-FRN-denonce-des-attaques_a317062.html"
+    },
+    {
+     "date": "02/01/2027",
      "type": "Autres violences",
      "niveau": "mod",
      "titre": "Les rebelles du M23 et le gouvernement de la RDC n’acceptent pas un cessez-le-feu humanitaire d’un mois",
@@ -4025,17 +4036,6 @@
      "recoupe": false,
      "src": "Bénin Web TV",
      "url": "https://beninwebtv.com/rdc-katoyi-combats-familles-biolo-cholera/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "Masisi : une dizaine de vaches emportées par des hommes armés à Butare",
-     "extrait": "Masisi : une dizaine de vaches emportées par des hommes armés à Butare L’article Masisi : une dizaine de vaches emportées par des hommes armés à Butare est apparu en premier sur Kivu Morning Post.",
-     "lieu": "Masisi",
-     "recoupe": false,
-     "src": "Kivu Morning Post",
-     "url": "https://kivumorningpost.com/2026/12/28/masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare"
     }
    ]
   },
@@ -6070,8 +6070,8 @@
    "tendance": [
     3,
     0,
-    289,
-    34
+    288,
+    35
    ],
    "lieux": [
     [
@@ -7862,7 +7862,7 @@
    "tendance": [
     27,
     4,
-    205,
+    206,
     27
    ],
    "lieux": [
@@ -10726,8 +10726,8 @@
    "tendance": [
     16,
     4,
-    359,
-    86
+    358,
+    87
    ],
    "lieux": [
     [
@@ -11896,8 +11896,8 @@
    "tendance": [
     8,
     7,
-    219,
-    152
+    218,
+    153
    ],
    "lieux": [
     [
@@ -12530,8 +12530,8 @@
    "tendance": [
     280,
     46,
-    2757,
-    405
+    2756,
+    406
    ],
    "lieux": [
     [
@@ -15167,8 +15167,8 @@
    "tendance": [
     46,
     17,
-    1466,
-    745
+    1465,
+    746
    ],
    "lieux": [
     [
@@ -17664,7 +17664,7 @@
    "tendance": [
     11,
     1,
-    483,
+    484,
     17
    ],
    "lieux": [
