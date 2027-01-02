@@ -175,6 +175,19 @@ function retirerDoublonsEntrePays(c, prioritaire) {
   return retires;
 }
 
+// Copie légère pour la chronologie d'une fiche pays (02/01/2027, « allège
+// l'appli ») : faits majeurs et importants seulement, sans les extraits. La
+// fiche téléchargeait tout le mois (2 Mo compressés) pour les afficher.
+const CHAMPS_CHRONO = ['titre', 'titreFr', 'niveau', 'publieMs', 'url', 'source', 'cotation', 'cat'];
+function ecrireChrono(racine, c) {
+  const pays = {};
+  for (const cy of Object.keys(c.pays || {})) {
+    pays[cy] = (c.pays[cy] || []).filter((f) => f.niveau === 'crit' || f.niveau === 'high')
+      .map((f) => CHAMPS_CHRONO.reduce((o, k) => (f[k] === undefined || f[k] === null ? o : Object.assign(o, { [k]: f[k] })), {}));
+  }
+  fs.writeFileSync(path.join(racine, 'chrono-' + c.mois + '.json'), JSON.stringify({ mois: c.mois, pays }) + '\n');
+}
+
 function ecrireCumul(racine, c) {
   fs.mkdirSync(racine, { recursive: true });
   // Règle presse (18/12/2026, web/js/regle-presse.js) : le cumul est un
@@ -182,6 +195,7 @@ function ecrireCumul(racine, c) {
   // court extrait, jamais une image ni un début d'article.
   for (const cy of Object.keys(c.pays || {})) c.pays[cy] = (c.pays[cy] || []).map(reglePresse.faitConforme);
   fs.writeFileSync(cheminCumul(racine, c.mois), JSON.stringify(c) + '\n');
+  ecrireChrono(racine, c);
   return c;
 }
 
@@ -386,4 +400,4 @@ function faitEnFrancais(f) {
   return !(LANGUES_ETRANGERES.has(l) || l === 'es');
 }
 
-module.exports = { estVieInterneOnu, langueTexte, faitEnFrancais, faitsNonTraduits, cheminCumul, cumuler, ecrireCumul, lireCumul, nettoyerTitre, regrouper, faitsDuMois, trier, reattribuer, reclasser, estSortiDuRadar, retirerDoublonsEntrePays };
+module.exports = { ecrireChrono, estVieInterneOnu, langueTexte, faitEnFrancais, faitsNonTraduits, cheminCumul, cumuler, ecrireCumul, lireCumul, nettoyerTitre, regrouper, faitsDuMois, trier, reattribuer, reclasser, estSortiDuRadar, retirerDoublonsEntrePays };

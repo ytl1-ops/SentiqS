@@ -51,6 +51,8 @@ function appliquer(opts) {
       });
     }
     fs.writeFileSync(chemin, JSON.stringify(c) + '\n');
+    // Le fichier léger de la chronologie suit : un média retiré en sort aussi.
+    if (c.mois) require('./lib/faits-grsci').ecrireChrono(DOSSIER, c);
     bilan.fichiers++;
   }
   if (retirer) {
