@@ -20,7 +20,7 @@
 
   // ── Un même événement : même pays, même famille d'aléa, un même lieu, 48 h.
   const FAMILLES = [/inondation|flood|pluies/, /incendie|\bfire\b|\bblaze\b/, /effondrement|collapse|eboulement/, /naufrage|chavire|capsiz/, /accident|collision|\bcrash/];
-  const PAS_UN_LIEU = new Set(('les des une dans pour avec apres selon plus deux trois cinq inondations inondation incendie accident effondrement naufrage fortes pluies morts bilan provisoire afrique drame grave nouveau violent terrible route floods flood fire killed dead heavy rains least').split(' '));
+  const PAS_UN_LIEU = new Set(('jakarta moto les des une dans pour avec apres selon plus deux trois cinq inondations inondation incendie accident effondrement naufrage fortes pluies morts bilan provisoire afrique drame grave nouveau violent terrible route floods flood fire killed dead heavy rains least').split(' '));
   // Six premières lettres : « Kinshassa » et « Kinshasa » sont le même lieu.
   const lieux = (titre) => (String(titre).match(/(?:^|[^\wÀ-ÿ])[A-ZÉÈ][a-zà-ÿ]{3,}/g) || []).map((m) => m.replace(/^[^A-ZÉÈ]+/, '')).map(sansAccents).filter((m) => !PAS_UN_LIEU.has(m)).map((m) => m.slice(0, 6));
   // Chaque titre est lu et analysé une fois : relire et retraduire les deux
@@ -36,20 +36,153 @@
   const concorde = (a, da, b, db) => !!a.cy && a.cy === b.cy && !!da && !!db && Math.abs((a.pubDate || 0) - (b.pubDate || 0)) <= 2 * JOUR
     && da.fam.test(db.n) && da.lieux.some((l) => db.lieux.includes(l));
   const memeEvenement = (a, b, titreLu) => concorde(a, decrire(a, titreLu(a)), b, decrire(b, titreLu(b)));
-  // Le représentant garde sa place dans la liste ; les autres se rangent sous lui.
-  function regrouperEvenements(arts, titreLu) {
+  // ── Même fait dit avec d'autres mots (02/01/2027, YORO : « éviter les reprises
+  // d'actu sur tous les modules »). Même pays, 36 h, mots rares en commun.
+  // Seuils réglés sur 1 054 actus réelles du 22/12 ; des chiffres ou des jours
+  // qui se contredisent interdisent le rapprochement.
+  const VIDES = new Set('avec dans pour plus sont apres alors deux trois quatre cinq leur leurs entre contre selon sous etre cette ces aux des les une par sur son ses qui que est ont ete fait faire police presume presumes nouvelle nouveau pendant face ainsi lors tout tous moins vers chez depuis encore aussi sans dont mais the and for with after from'.split(' '));
+  const NOMBRES = { deux: '2', trois: '3', quatre: '4', cinq: '5', sept: '7', huit: '8', neuf: '9', six: '6', dix: '10' };
+  const JOURS = /\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/;
+  const _mots = new Map();
+  function mots(titre) {
+    let m = _mots.get(titre);
+    if (m) return m;
+    const n = sansAccents(titre);
+    const liste = [...new Set(n.split(/[^a-z0-9]+/).filter((w) => /^\d+$/.test(w) || (w.length > 2 && !VIDES.has(w)) || (NOMBRES[w] && w.length > 3)).map((w) => NOMBRES[w] || w.slice(0, 5)))];
+    m = { liste, set: new Set(liste), nombres: liste.filter((w) => /^\d+$/.test(w)), jour: (n.match(JOURS) || [])[1] || '' };
+    if (_mots.size > 20000) _mots.clear();
+    _mots.set(titre, m);
+    return m;
+  }
+  function memesMots(x, y, df, total) {
+    if (x.jour && y.jour && x.jour !== y.jour) return false;
+    if (x.nombres.length && y.nombres.length && !x.nombres.some((v) => y.set.has(v))) return false;
+    const communs = x.liste.filter((w) => y.set.has(w));
+    if (communs.length < 3) return false;
+    const poids = (l) => l.reduce((t, w) => t + Math.log((total + 1) / (df.get(w) || 1)), 0);
+    const part = poids(communs) / Math.max(1e-9, Math.min(poids(x.liste), poids(y.liste)));
+    const rares = communs.filter((w) => (df.get(w) || 1) <= 3 && !/^\d+$/.test(w)).length;
+    if (communs.length >= 4 && part >= 0.55) return true;
+    if (rares >= 3 && part >= 0.4) return true;
+    return communs.length === 3 && part >= 0.75 && rares >= 1;
+  }
+
+  // ── Même fait raconté autrement : titre et résumé ensemble (02/01/2027,
+  // « vérifier minutieusement les répétitions d'actu citées par plusieurs
+  // sources »). Seuils réglés sur des paires relues une à une : le même fait
+  // dépasse 0,28 avec trois mots du titre en commun, les faits voisins non.
+  const VIDES_RESUME = new Set('comme declare annonce indique affirme elle ils lui nous vous leur meme tres plusieurs cours jour jours annee annees mois semaine decembre janvier lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' '));
+  const racines = (t) => sansAccents(t).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !VIDES.has(w) && !VIDES_RESUME.has(w)).map((w) => w.slice(0, 6));
+  const _textes = new Map();
+  function texte(titre, resume) {
+    const cle = titre + '\u0001' + resume;
+    let v = _textes.get(cle);
+    if (v) return v;
+    const freq = new Map();
+    racines(titre + ' ' + titre + ' ' + String(resume || '').slice(0, 300)).forEach((w) => freq.set(w, (freq.get(w) || 0) + 1));
+    v = { freq, titre: new Set(racines(titre)) };
+    if (_textes.size > 20000) _textes.clear();
+    _textes.set(cle, v);
+    return v;
+  }
+  function vecteurs(liste, titres, resumeLu) {
+    const t = liste.map((a, i) => texte(titres[i], resumeLu(a)));
+    const df = new Map();
+    t.forEach((x) => x.freq.forEach((_, w) => df.set(w, (df.get(w) || 0) + 1)));
+    // Avec peu d'actus, la rareté ne veut rien dire : on la calcule comme sur cent.
+    const total = Math.max(liste.length, 100);
+    return t.map((x) => {
+      const v = new Map(); let n = 0;
+      x.freq.forEach((c, w) => { const p = (1 + Math.log(c)) * Math.log(total / df.get(w)); v.set(w, p); n += p * p; });
+      n = Math.sqrt(n) || 1;
+      v.forEach((p, w) => v.set(w, p / n));
+      return { v, titre: x.titre, communs: (y) => { let k = 0; x.titre.forEach((w) => { if (y.titre.has(w) && df.get(w) <= 40) k++; }); return k; } };
+    });
+  }
+  const proximite = (x, y) => { let s = 0; x.v.forEach((p, w) => { const q = y.v.get(w); if (q) s += p * q; }); return s; };
+  // Deux titres qui nomment chacun un autre lieu (« Thiès – … », « … à Kaolack »)
+  // ne racontent pas le même fait, même avec les mêmes mots.
+  const lieuCite = (t) => {
+    const m = String(t).match(/^([A-ZÉÈ][\wÀ-ÿ-]{3,})\s*[:–—]/) || String(t).match(/(?:^|\s)à ([A-ZÉÈ][\wÀ-ÿ-]{3,})/);
+    return m ? sansAccents(m[1]).slice(0, 6) : '';
+  };
+  const autreLieu = (a, b) => { const x = lieuCite(a), y = lieuCite(b); return !!x && !!y && x !== y; };
+
+  function memeRecit(x, y, entrePays) {
+    const k = x.communs(y);
+    if (k < 2) return false;
+    const c = proximite(x, y);
+    if (entrePays) return (k >= 4 && c >= 0.46) || (k >= 3 && c >= 0.5) || c >= 0.55;
+    return c >= 0.38 || (k >= 3 && c >= 0.3);
+  }
+  const resumeDefaut = (a) => (a.tr && a.tr.fr && a.tr.fr.s) || a.analysis || '';
+
+  // La carte montrée est l'article le plus grave du groupe, jamais un plus
+  // léger qui masquerait un critique et fausserait les comptes.
+  const gravite = (a) => (RANG[a.level] === undefined ? 3 : RANG[a.level]);
+  function carte(g) {
+    if (!g.autres.length) return g.tete;
+    const tous = [g.tete, ...g.autres];
+    const tete = tous.reduce((m, x) => (gravite(x) < gravite(m) ? x : m));
+    const autres = [...new Set([...(g.tete._groupe || []), ...(tete._groupe || []), ...tous.filter((x) => x !== tete)])];
+    // Tous les médias du même fait sont cités, chacun avec le lien de SON article.
+    const srcs = [], liens = {};
+    [tete, ...autres].forEach((x) => (x.srcs && x.srcs.length ? x.srcs : [x.primary]).forEach((id) => {
+      if (!id || srcs.includes(id)) return;
+      srcs.push(id);
+      if (id === x.primary && x.url) liens[id] = x.url;
+    }));
+    return Object.assign({}, tete, { _groupe: autres }, srcs.length ? { srcs, _liens: liens } : {});
+  }
+
+  // Un même fait rangé sous deux pays (succession, frontière, otages) : à
+  // n'appliquer qu'à une vue de toute l'Afrique, sinon le pays le perdrait.
+  function fusionnerEntrePays(arts, titreLu, resumeLu) {
     const lu = titreLu || ((a) => a.title);
-    const groupes = [], parPays = new Map(); // seuls les titres à aléa peuvent se regrouper
-    (arts || []).forEach((a) => {
-      const d = a.cy ? decrire(a, lu(a)) : null;
-      const tetes = d ? parPays.get(a.cy) || parPays.set(a.cy, []).get(a.cy) : null;
-      const g = tetes && tetes.find((x) => concorde(x.tete, x.d, a, d));
-      if (g) { g.autres.push(a); return; }
-      const neuf = { tete: a, autres: [], d };
+    const liste = arts || [], titres = liste.map((a) => String(lu(a) || a.title || ''));
+    const vec = vecteurs(liste, titres, resumeLu || resumeDefaut);
+    const parMot = new Map(), groupes = [];
+    liste.forEach((a, i) => {
+      const proches = new Set();
+      vec[i].titre.forEach((w) => (parMot.get(w) || []).forEach((g) => proches.add(g)));
+      const g = [...proches].find((x) => x.tete.cy !== a.cy
+        && Math.abs((x.tete.pubDate || 0) - (a.pubDate || 0)) <= 1.5 * JOUR && memeRecit(vec[x.i], vec[i], true));
+      if (g) { g.autres.push(a, ...(a._groupe || [])); return; }
+      const neuf = { tete: a, autres: [], i };
+      groupes.push(neuf);
+      vec[i].titre.forEach((w) => { let l = parMot.get(w); if (!l) parMot.set(w, l = []); l.push(neuf); });
+    });
+    return groupes.map(carte);
+  }
+
+  // Le représentant garde sa place dans la liste ; les autres se rangent sous lui.
+  function regrouperEvenements(arts, titreLu, resumeLu) {
+    const lu = titreLu || ((a) => a.title);
+    const liste = arts || [], titres = liste.map((a) => String(lu(a) || a.title || ''));
+    const vec = vecteurs(liste, titres, resumeLu || resumeDefaut);
+    // Rareté d'un mot, pays par pays.
+    const stats = new Map();
+    liste.forEach((a, i) => {
+      if (!a.cy) return;
+      let st = stats.get(a.cy);
+      if (!st) stats.set(a.cy, st = { total: 0, df: new Map() });
+      st.total++;
+      mots(titres[i]).liste.forEach((w) => st.df.set(w, (st.df.get(w) || 0) + 1));
+    });
+    const groupes = [], parPays = new Map();
+    liste.forEach((a, i) => {
+      const d = a.cy ? decrire(a, titres[i]) : null;
+      const m = a.cy ? mots(titres[i]) : null;
+      const tetes = a.cy ? parPays.get(a.cy) || parPays.set(a.cy, []).get(a.cy) : null;
+      const g = tetes && tetes.find((x) => concorde(x.tete, x.d, a, d)
+        || (Math.abs((x.tete.pubDate || 0) - (a.pubDate || 0)) <= 2 * JOUR && !autreLieu(titres[x.i], titres[i]) && memeRecit(vec[x.i], vec[i], false))
+        || (Math.abs((x.tete.pubDate || 0) - (a.pubDate || 0)) <= 1.5 * JOUR && !autreLieu(titres[x.i], titres[i]) && memesMots(x.m, m, stats.get(a.cy).df, stats.get(a.cy).total)));
+      if (g) { g.autres.push(a, ...(a._groupe || [])); return; }
+      const neuf = { tete: a, autres: [], d, m, i };
       groupes.push(neuf);
       if (tetes) tetes.push(neuf);
     });
-    return groupes.map((g) => (g.autres.length ? Object.assign({}, g.tete, { _groupe: g.autres }) : g.tete));
+    return groupes.map(carte);
   }
   // Bilans annoncés : affichés seulement quand les titres divergent.
   function bilans(titres) {
@@ -630,7 +763,7 @@
     dessinerCrise(cy);
   }
 
-  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, voir, mesPays, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
+  const api = { extraireMontants, convertir, estCarburant, majCarburant, periode, themeProche, aImpact, trierImpact, fusionnerVenir, titreCourt, dedoublonnerAgenda, envoyerEquipe, voir, mesPays, nomLieu, localiser, estGrave, horsBulletin, memeEvenement, regrouperEvenements, fusionnerEntrePays, bilans, trierFaits, GRILLE, faitsPays, aVenirPays, htmlTuiles, choisirPays, remplirMatinee, choisirMesPays, htmlQueFaire, ouvrirModeCrise, fermerModeCrise, cocher, noter, effacerCrise, texteCrise };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqV3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

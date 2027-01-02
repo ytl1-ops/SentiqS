@@ -52,6 +52,7 @@ function bacFiche(articles, lang) {
     + 'var SRCS = ' + JSON.stringify(REGISTRE) + ';'
     + 'var LANG = ' + JSON.stringify(lang || 'fr') + ';'
     + 'function actusModules(a) { return a; }'
+    + 'function actusToutes(a) { return a; }'
     + 'function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }', ctx);
   return exposer(ctx, 'ligneSourcesPays', 'couverturePaysCourante');
 }
@@ -98,6 +99,6 @@ test('la fiche d alerte affiche la ligne, et la répartition suit la règle comm
   // Les mêmes actus que le Flux et le tableau de bord (estActuModule) : la
   // fiche ne doit pas compter ce que le Flux écarte.
   const calcul = tranche('function couverturePaysCourante(cy) {', 'function ligneSourcesPays(cy) {');
-  assert.match(calcul, /couvertureMediatique\(actusModules\(ALL\)/);
+  assert.match(calcul, /couvertureMediatique\(actusToutes\(ALL\)/);
   assert.ok(HTML.indexOf('function couverturePaysCourante') !== -1);
 });

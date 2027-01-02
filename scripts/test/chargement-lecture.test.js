@@ -16,7 +16,7 @@ test('le Flux ne rend qu\'une page d\'articles, pas toute la liste', () => {
   const f = tranche('async function renderFeed() {', '\nconst renderFeedDebounced');
   assert.match(f, /const artsTous = getFiltered\(\)/, 'la liste complete doit rester disponible pour les totaux');
   // 25/12/2026 : la liste est d'abord repliée par événement, puis bornée.
-  assert.match(f, /const arts = artsEvt\.slice\(0, _fluxLimite\)/, 'le rendu doit etre borne a la page courante');
+  assert.match(f, /const arts = artsListe\.slice\(0, _fluxLimite\)/, 'le rendu doit etre borne a la page courante');
   assert.match(f, /preTraduireRapport\(arts\.flatMap/, 'la traduction ne doit porter que sur la page rendue');
   assert.doesNotMatch(f, /preTraduireRapport\(artsTous/, 'traduire 2 600 titres avant le premier rendu est le gel lui-meme');
 });
@@ -31,7 +31,7 @@ test('la taille d\'une page reste raisonnable', () => {
 test('« Afficher plus » annonce le reste, et un changement de filtre repart de la premiere page', () => {
   const f = tranche('async function renderFeed() {', '\nconst renderFeedDebounced');
   assert.match(f, /onclick="fluxPlus\(\)"/);
-  assert.match(f, /artsEvt\.length - arts\.length/, 'le reste a afficher doit etre calcule sur le total filtre');
+  assert.match(f, /artsListe\.length - arts\.length/, 'le reste a afficher doit etre calcule sur le total filtre');
   assert.match(f, /_sig !== _fluxSignature[^}]*_fluxLimite = FLUX_PAGE/, 'un filtre ou un tri qui change doit remettre la limite a une page');
   // Les totaux affiches ne doivent pas se mettre a mentir : « 40 articles » alors qu'il y en a 2 600.
   assert.match(f, /artsTous\.length\+' article'/, 'le bandeau pays doit annoncer le total filtre, pas la page');
@@ -39,7 +39,9 @@ test('« Afficher plus » annonce le reste, et un changement de filtre repart de
 });
 
 test('« A la une » se choisit dans toute la liste, pas dans la page', () => {
-  assert.match(HTML, /choisirALaUne\(artsTous, 4\)/);
+  // 02/01/2027 : choisie dans toute la liste regroupée, puis retirée de la liste.
+  assert.match(HTML, /choisirALaUne\(artsEvt, 4\)/);
+  assert.match(HTML, /artsEvt\.filter\(a => !enUne\.has\(a\.id\)\)/);
 });
 
 test('la garde d\'erreurs repetees se declenche a la troisieme erreur en dix secondes', () => {
