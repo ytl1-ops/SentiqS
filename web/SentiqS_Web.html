@@ -16260,6 +16260,8 @@ async function envoyerActuTelegramGroupes(id, format, identiteIdx) {
 // explicite vers le lien plutot que de risquer un email cassé.
 const MAILTO_MAX_URL = 1800;
 function construireMailtoSecurise(destinataires, sujet, corps) {
+  // 02/01/2027 : les retours à la ligne d'un mailto s'écrivent CRLF (RFC 6068).
+  corps = String(corps || '').replace(/\r?\n/g, '\r\n');
   const dest = destinataires ? encodeURIComponent(destinataires).replace(/%2C/g, ',') : '';
   const base = 'mailto:' + dest + '?subject=' + encodeURIComponent(sujet) + '&body=';
   if ((base + encodeURIComponent(corps)).length <= MAILTO_MAX_URL) return base + encodeURIComponent(corps);
@@ -16268,6 +16270,8 @@ function construireMailtoSecurise(destinataires, sujet, corps) {
   const suffixe = LANG === 'en'
     ? (lien ? '\n\n[Message truncated — see link above for the full text]' : '\n\n[Message shortened by e-mail: use “Copy” in SentiqS for the full text, or attach the PDF]')
     : (lien ? '\n\n[Message tronqué — voir le lien ci-dessus pour le texte complet]' : '\n\n[Message raccourci par l\'e-mail : « Copier » dans SentiqS pour le texte entier, ou joignez le PDF]');
+  // Raccourci : le texte entier part dans le presse-papiers, prêt à coller.
+  try { navigator.clipboard.writeText(corps).then(() => _toastRapide(LANG === 'en' ? 'Full text copied: paste it into the e-mail' : 'Texte entier copié : collez-le dans l\'e-mail', 'ti-check')).catch(() => {}); } catch (_) {}
   let corpsFinal = corps;
   while (corpsFinal.length > 0 && (base + encodeURIComponent(corpsFinal + suffixe)).length > MAILTO_MAX_URL) {
     corpsFinal = corpsFinal.slice(0, Math.max(0, corpsFinal.length - 200));
@@ -16628,7 +16632,7 @@ async function envoyerFiche(canal, format, titre, texte, document_, perimetre) {
   }
   const fichier = new File([blob], nom, { type: blob.type });
   if (canal !== 'copier' && navigator.canShare && navigator.canShare({ files: [fichier] })) {
-    try { await navigator.share({ title: sujet, text: sujet, files: [fichier] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.share({ title: sujet, text: sujet + signatureEnvoiActuelle(), files: [fichier] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   // Sinon : le fichier est enregistré (limites du forfait), à joindre à la main.
   _suppressAfficherPartage = true;
@@ -16666,7 +16670,7 @@ function ouvrirGroupesPartage(canal, texte, sujet) {
   const en = LANG === 'en';
   if (canal === 'email_groupe') {
     const a = [...new Set(getEmailGroupes().flatMap(g => g.emails || []))].join(',');
-    window.location.href = 'mailto:' + encodeURIComponent(a).replace(/%2C/g, ',') + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(texte);
+    window.location.href = construireMailtoSecurise(a, sujet, texte);
     return;
   }
   try { navigator.clipboard.writeText(texte).then(() => _toastRapide(en ? 'Message copied: paste it in the group' : 'Message copié : collez-le dans le groupe', 'ti-copy')).catch(() => {}); } catch (_) {}
@@ -16680,7 +16684,7 @@ function envoyerTextePartage(canal, texte, sujet, nomFichier) {
   if (canal === 'telecharger') { telechargerPartage(new Blob([texte], { type: 'text/plain;charset=utf-8' }), nomFichier, 'txt'); return; }
   if (canal === 'whatsapp') { window.open('https://wa.me/?text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
   if (canal === 'telegram') { window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
-  if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(texte); return; }
+  if (canal === 'email') { window.location.href = construireMailtoSecurise('', sujet, texte); return; }
   if (canal === 'whatsapp_groupe' || canal === 'telegram_groupe' || canal === 'email_groupe') { ouvrirGroupesPartage(canal, texte, sujet); return; }
   if (canal === 'natif' && navigator.share) { navigator.share({ title: sujet, text: texte }).catch(e => { if (!(e && e.name === 'AbortError')) copier(); }); return; }
   copier();
@@ -16897,7 +16901,7 @@ async function envoyerAlerteEmail(cy) {
   const pays = PAYS_INFO[cy] || { name: cy };
   const sujet = nomMarqueActuelle() + ' — ' + (LANG === 'en' ? 'Country alert' : 'Alerte pays') + ' — ' + pays.name;
   const corps = await construireContenuPartageAlerte(cy);
-  window.location.href = 'mailto:?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+  window.location.href = construireMailtoSecurise('', sujet, corps);
   enregistrerAlertePartagee(cy, 'email');
 }
 async function envoyerAlerteEmailGroupes(cy) {
@@ -16913,7 +16917,7 @@ async function envoyerAlerteEmailGroupes(cy) {
   const sujet = nomMarqueActuelle() + ' — ' + (LANG === 'en' ? 'Country alert' : 'Alerte pays') + ' — ' + pays.name;
   const destinataires = [...new Set(groupes.flatMap(g => g.emails || []))].join(',');
   const corps = await construireContenuPartageAlerte(cy);
-  window.location.href = 'mailto:' + encodeURIComponent(destinataires).replace(/%2C/g, ',') + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+  window.location.href = construireMailtoSecurise(destinataires, sujet, corps);
   enregistrerAlertePartagee(cy, 'email');
 }
 async function copierAlerteTexte(cy) {
@@ -21611,7 +21615,7 @@ function envoyerAgendaCanal(canal) {
     if (canal === 'whatsapp_groupe') { copier(en ? 'Message copied: paste it in the group' : 'Message copié : collez-le dans le groupe'); _docWhatsappGroupes(); return; }
     if (canal === 'telegram_groupe' || canal === 'email_groupe') { ouvrirGroupesPartage(canal, texte, titre); return; }
     if (canal === 'telegram') { window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
-    if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent(texte); return; }
+    if (canal === 'email') { window.location.href = construireMailtoSecurise('', titre, texte); return; }
     if (canal === 'natif' && navigator.share) {
       navigator.share({ title: titre, text: texte }).catch(e => { if (!(e && e.name === 'AbortError')) copier(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers'); });
       return;
@@ -21640,7 +21644,7 @@ async function _envoyerFichierAgenda(format, canal, titre) {
       const file = new File([f.blob], f.name, { type: f.blob.type });
       if (navigator.canShare({ files: [file] })) {
         if (await _verifierLimiteTelechargement(format)) return;
-        await navigator.share({ title: titre, text: f.name, files: [file] });
+        await navigator.share({ title: titre, text: f.name + signatureEnvoiActuelle('agenda'), files: [file] });
         _dernierDocGenere = { blob: f.blob, name: f.name, module: 'agenda' };
         if (typeof enregistrerTelechargement === 'function') enregistrerTelechargement(f.name);
         return;
@@ -31499,7 +31503,7 @@ function _docTelegram() {
 }
 function _docEmail() {
   const name = _dernierDocGenere ? _dernierDocGenere.name : '';
-  window.location.href = 'mailto:?subject=' + encodeURIComponent(nomMarqueActuelle() + ' — ' + name) + '&body=' + encodeURIComponent(_docShareMessage());
+  window.location.href = construireMailtoSecurise('', nomMarqueActuelle() + ' — ' + name, _docShareMessage());
 }
 function _docCopier() {
   navigator.clipboard.writeText(_docShareMessage()).then(() => {
@@ -31530,7 +31534,7 @@ function _docCanal(canal) {
     try {
       const file = new File([blob], name, { type: blob.type });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ title: sujet, text: name, files: [file] }).catch(e => { if (!(e && e.name === 'AbortError')) _docCopier(); });
+        navigator.share({ title: sujet, text: name + signatureEnvoiActuelle(), files: [file] }).catch(e => { if (!(e && e.name === 'AbortError')) _docCopier(); });
         return;
       }
     } catch (_) {}
@@ -31724,7 +31728,7 @@ function _envoyerRapportTexte(type, canal) {
     return;
   }
   if (canal === 'email') {
-    window.location.href = 'mailto:?subject=' + encodeURIComponent(nomMarqueActuelle() + ' — ' + (RAPPORT_TITRES[type] || type)) + '&body=' + encodeURIComponent(texte);
+    window.location.href = construireMailtoSecurise('', nomMarqueActuelle() + ' — ' + (RAPPORT_TITRES[type] || type), texte);
     return;
   }
   if (canal === 'natif' && navigator.share) {
@@ -31985,7 +31989,7 @@ async function _envoyerRapportCanalInterne(type, canal, format, identiteIdx) {
       try {
         const file = new File([blob], name, { type: blob.type });
         if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ title: nomMarqueActuelle(), text: name, files: [file] });
+          await navigator.share({ title: nomMarqueActuelle(), text: name + signatureEnvoiActuelle(), files: [file] });
           return;
         }
       } catch (e) {

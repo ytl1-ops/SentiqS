@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- 02/01 (9 h) : branche `essai/bruit` — règle positive : seules les actus pouvant toucher la sûreté d'un pays sont prises en compte (1 054 retenues sur 5 966, `docs/criteres-collecte.md`) ; niveaux inchangés. Attend le oui de YORO.
+- 02/01 (8 h 25) : `essai/bruit` (seules les actus pouvant toucher la sûreté d'un pays ; Agenda sans filtre) et `essai/envois-fiables` (e-mails et partages de fichiers) : MIS EN LIGNE le 02/01 (« Met en ligne »). Restent à tester : tri des actus à l'usage, réception réelle sur téléphone.
 
 - 02/01 (7 h 30) : branche `essai/identite-envoi` — image partagée signée « Direction de la Sûreté » (identités pré-remplies restées sur l'appareil) : écartées ; tête de l'image = « Envoyé par » ; tableur et texte d'image signés. Partages vérifiés. MIS EN LIGNE le 02/01 (« Met à jour sur GitHub »).
 

@@ -162,7 +162,7 @@
     const copier = () => navigator.clipboard.writeText(msg).then(() => _toastRapide(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers', 'ti-check')).catch(() => {});
     if (canal === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     else if (canal === 'telegram') window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    else if (canal === 'email') window.location.href = 'mailto:?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(msg);
+    else if (canal === 'email') window.location.href = construireMailtoSecurise('', sujet, msg);
     else if (canal === 'natif' && navigator.share) navigator.share({ title: sujet, text: msg }).catch((e) => { if (!(e && e.name === 'AbortError')) copier(); });
     else copier();
   }
