@@ -5,6 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
+- 02/01 (12 h 10) : branche `essai/identites-conformes` — partages = Paramètres (module, sinon identité active ; le dernier partage ne les remplace plus), « Alertes pays » a son « Signé par », « Rapport complet » renommé « Présentation 1 et note de risques », composeurs et bulletins programmés alignés, « Autre nom » synchronisé sur le compte. Aperçu Firebase « identites ». PAS en ligne.
 - 02/01 (11 h 55), « Continue et met en ligne » : six modules rarement ouverts chargés à la demande (`chargerModule`), scripts d’ouverture 262 → 196 Ko compressés. MIS EN LIGNE. Nouveau module rare = même chemin, plus `A_LA_DEMANDE` (hors ligne) et `MODULES_A_DEMANDE` (version).
 - 02/01 (11 h 30) : purge des rendus, fiche pays allégée et « Média national » MIS EN LIGNE (« met en ligne »). Plafond de poids : `scripts/test/poids-appli.test.js` (ne fait que descendre). Suite possible : découper la page principale.
 - 02/01 (11 h 10) : branche `essai/purge-rendus` — un seul bulletin par pays (2 600 copies datées supprimées, 25 Mo → 1 Mo) ; rapports PowerPoint/Word/PDF en release, à télécharger (transfert fait par la collecte après la mise en ligne).
@@ -18,8 +19,6 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 - 02/01 (7 h 30) : branche `essai/identite-envoi` — image partagée signée « Direction de la Sûreté » (identités pré-remplies restées sur l'appareil) : écartées ; tête de l'image = « Envoyé par » ; tableur et texte d'image signés. Partages vérifiés. MIS EN LIGNE le 02/01 (« Met à jour sur GitHub »).
 
 - 01/01 (23 h) : branche `essai/ooda-modules` — OODA sur Tableau de bord, Flux (filtre « Incidents de terrain »), Agenda, Présentation 1 ; doublon et anglais des pop-up corrigés. Synthèse et Géopolitique : déjà hors navigation depuis le 25/12 (rien à retirer à l'écran). Finitions faites (carte Alertes pays, message Agenda avec « Agir », faux FLASH théâtre). Contrôle hebdo des rendus réparé : aucun défaut le 01/01 à 23 h 36 ; Telegram, mauvais document envoyé et e-mail corrigés. MIS EN LIGNE le 02/01 (« met en ligne »). Conditions de DW, Jeune Afrique et autres éditeurs : pas lues. Connexion Microsoft abandonnée (code jamais reçu).
-
-
 
 ## En ligne (main)
 

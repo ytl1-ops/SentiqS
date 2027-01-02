@@ -5311,6 +5311,7 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
                 <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Alertes pays</span>
               </div>
               <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">Où est le risque, pourquoi et quoi faire : la posture à adopter, la carte des 54 pays et les consignes.</div>
+              <div class="idmod-row" data-id-module-wrap="alertes"><span class="idmod-lbl"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="alertes" onchange="changerIdentiteModule(this)"></select></div>
               <div style="display:flex;gap:8px">
                 <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'alertes')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
                 <button class="btn-dl btn-dl-apercu" onclick="apercuRapport('alertes')" title="Aperçu impression"><i class="ti ti-printer"></i></button>
@@ -15424,6 +15425,7 @@ function _saisirIdentiteLibre(btn) {
   const nom = String(saisi || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (!nom) return;
   try { localStorage.setItem('sentiqs_identite_libre', nom); } catch (_) { return; }
+  if (typeof _persoModifie === 'function') _persoModifie('sentiqs_identite_libre');
   _choisirIdentitePartage(btn, 4);
   btn.textContent = nom;
 }
@@ -16524,15 +16526,17 @@ function signaturePartage(menu, defaut) {
   const m = getMarquePerso();
   const { identite1, identite2, identite3, active } = identitesMarquePerso(m);
   const dispo = [[1, identite1 || nomMarqueActuelle()], [2, identite2], [3, identite3]].filter(([, v]) => v);
-  const choisi = defaut || active;
+  const choisi = defaut || active;   // -1 : aucune identité réglée
   menu.dataset.identite = choisi;
   return '<div class="share-id-lbl">' + (LANG === 'en' ? 'Sign as' : 'Signer en tant que') + '</div><div class="share-fmt-row">' +
     dispo.map(([idx, val]) => '<button type="button" class="share-fmt share-id-btn' + (idx === choisi ? ' on' : '') + '" onclick="_choisirIdentitePartage(this,' + idx + ')" title="' + _apEsc(val) + '">' + _apEsc(_nomIdentiteBouton(val, dispo.length)) + '</button>').join('') +
     boutonAutreNom() + '</div>';
 }
 // CHAQUE ENVOI DEMANDE (YORO, 27/12/2026 : « toujours demander l'identité
-// d'envoi, le format d'envoi et l'identité de signature ») : les derniers
-// choix sont proposés, toujours affichés. Un format impossible reste visible,
+// d'envoi, le format d'envoi et l'identité de signature »). Les identités
+// proposées d'office sont celles des Paramètres (02/01/2027) : désignation du
+// module, sinon identité active ; un autre choix ne vaut que pour cet envoi.
+// Le dernier format est repris. Un format impossible reste visible,
 // grisé, et dit pourquoi.
 const FORMATS_PARTAGE = ['lien', 'texte_lien', 'texte', 'liens', 'image', 'pdf', 'word', 'pptx', 'excel', 'xlsx', 'csv', 'ics'];
 const FORMATS_TOUJOURS = ['lien', 'texte', 'image', 'pdf', 'word', 'pptx'];
@@ -16560,8 +16564,12 @@ function champsPartage(menu, formats, o) {
   o = o || {};
   const en = LANG === 'en', d = _dernierPartage(), noms = _nomsPartage(), pro = offrePro();
   const rangee = (titre, boutons) => '<div class="share-id-lbl">' + titre + '</div><div class="share-fmt-row" style="flex-wrap:wrap">' + boutons + '</div>';
-  // Expéditeur
-  const env = pro && noms.exp[d.envoi] ? Number(d.envoi) : 0;
+  const reglee = !pro ? 0 : (o.module ? identiteParDefautModule(o.module, getMarquePerso()) : identitesMarquePerso(getMarquePerso()).active);
+  // Rien de renseigné dans les Paramètres : rien de signé d'office.
+  const saisies = pro ? identitesMarquePerso(getMarquePerso()) : {};
+  const idReglee = saisies['identite' + reglee] ? reglee : 0;
+  // Expéditeur : la même identité que les documents (emetteurRapport).
+  const env = idReglee;
   menu.dataset.envoi = env;
   let exp = Object.keys(noms.exp).filter(i => i !== '4' && noms.exp[i]).filter((i, k, l) => l.findIndex(j => noms.exp[j] === noms.exp[i]) === k)
     .map(i => _boutonChoix('share-id-btn share-env-btn', 'event.stopPropagation();_choisirExpediteur(this,' + i + ')', noms.exp[i], _apEsc(_nomIdentiteBouton(noms.exp[i], 1)), Number(i) === env)).join('');
@@ -16580,10 +16588,10 @@ function champsPartage(menu, formats, o) {
     return _boutonChoix('share-format-btn', 'event.stopPropagation();_choisirFormatPartage(this,\'' + f + '\')' + (o.apresFormat ? ';' + o.apresFormat + '(\'' + f + '\')' : ''), '', _libFormat(f), f === choisi);
   }).join('');
   // Signature
-  const sigDefaut = d.identite != null && (Number(d.identite) === 0 || noms.sig[d.identite]) ? Number(d.identite) : (o.module && pro ? identiteParDefautModule(o.module, getMarquePerso()) : null);
+  const sigDefaut = idReglee;
   let sig;
   if (pro) {
-    sig = signaturePartage(menu, sigDefaut || undefined);
+    sig = signaturePartage(menu, sigDefaut || -1);
     if (sigDefaut === 0) menu.dataset.identite = 0;
     const aucune = _boutonChoix('share-id-btn', 'event.stopPropagation();_choisirIdentitePartage(this,0)', '', en ? 'No signature' : 'Sans signature', sigDefaut === 0);
     if (sigDefaut === 0) sig = sig.replace(/ on"/g, '"');
@@ -16618,6 +16626,7 @@ function _saisirExpediteurLibre(btn) {
   const nom = String(saisi || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (!nom) return;
   try { localStorage.setItem('sentiqs_expediteur_libre', nom); } catch (_) { return; }
+  if (typeof _persoModifie === 'function') _persoModifie('sentiqs_expediteur_libre');
   _choisirExpediteur(btn, 4);
   btn.textContent = nom;
 }
@@ -25139,7 +25148,8 @@ const PERSO_PROPRIO = 'sentiq_perso_proprio';  // à qui sont les clés de l'app
 function _clesPerso() {
   return [MARQUE_PERSO_KEY, WHATSAPP_CONTACTS_KEY, TELEGRAM_GROUPES_KEY, EMAIL_GROUPES_KEY,
     RAPPEL_WA_KEY, NOTE_SUJETS_PERSO_CLE, NOTE_IDENTITE_CLE, MENTION_DIFFUSION_CLE,
-    'sentiqs_mes_pays']; // « Choisir mes pays » (v3.js) suit aussi le compte (28/12/2026)
+    'sentiqs_mes_pays', // « Choisir mes pays » (v3.js) suit aussi le compte (28/12/2026)
+    'sentiqs_identite_libre', 'sentiqs_expediteur_libre']; // « Autre nom… » au partage (02/01/2027)
 }
 function _persoModifie(cle) {
   _ls(() => {
@@ -26844,7 +26854,7 @@ function bpModifier(i) {
   const p = i >= 0 ? _BP.programmations[i] : null;
   _BP.edition = p ? JSON.parse(JSON.stringify(p)) : {
     id: bpNouvelId(), actif: true, pays: [], heures: ['07:00'], jours: [1, 2, 3, 4, 5, 6, 7], fuseau: bpFuseauDefaut(),
-    langue: LANG === 'en' ? 'en' : 'fr', signature: '', canaux: { titulaire: true, emails: [], telegram: false, whatsapp: [], whatsappAccord: false },
+    langue: LANG === 'en' ? 'en' : 'fr', signature: identiteEnvoiActuelle(), canaux: { titulaire: true, emails: [], telegram: false, whatsapp: [], whatsappAccord: false },
   };
   _BP.edition._index = i;
   renderBulletinsProgrammes();
@@ -27864,6 +27874,8 @@ function pmSaveMarquePerso() {
   saveMarquePerso(nouvelle);
   renderIdentitesModulesParams(true);
   renderIdentitesModules();
+  if (typeof appliquerIdentiteComposeurs === 'function') appliquerIdentiteComposeurs();
+  if (typeof renderPresentationDocuments === 'function') renderPresentationDocuments();
   pmMsg('Personnalisation enregistrée.', 'ok', 'marqueMsg');
 }
 
@@ -27877,6 +27889,8 @@ function pmSaveMarquePerso() {
 //    bouton « Enregistrer la personnalisation », comme les noms d'identites
 //    qu'il propose (qui peuvent etre saisis mais pas encore enregistres).
 function _idmodTitre(module) {
+  // Le « Rapport complet » n'existe plus (22/12/2026) : ce réglage signe la Présentation 1 et la note.
+  if (module === 'rapport_complet') return LANG === 'en' ? 'Presentation 1 and risk note' : 'Présentation 1 et note de risques';
   return (typeof RAPPORT_TITRES !== 'undefined' && RAPPORT_TITRES[module]) || module;
 }
 function renderIdentitesModules() {
@@ -27914,10 +27928,25 @@ function changerIdentiteModule(sel) {
   renderIdentitesModules();
   renderIdentitesModulesParams(true);
   if (!ok) return;
+  if (module === 'rapport_complet') appliquerIdentiteComposeurs();
   const nom = identiteEnvoiActuelle(module);
   if (nom && typeof _toastRapide === 'function') {
     _toastRapide((LANG === 'en' ? _idmodTitre(module) + ' signed as: ' : _idmodTitre(module) + ' — signé en tant que : ') + nom, 'ti-check');
   }
+}
+// Présentation 1 et note de risques : leurs listes « Signé par » reprennent les
+// identités enregistrées et celle réglée dans les Paramètres.
+function appliquerIdentiteComposeurs() {
+  const reglee = p1IdentiteParametres(), ids = noteIdentitesDisponibles();
+  ['p1Identite', 'noteIdentite'].forEach(cle => {
+    const sel = document.getElementById(cle);
+    if (!sel) return;
+    const fixes = [...sel.options].filter(o => o.value === '' || o.value === '__autre');
+    sel.innerHTML = '';
+    [fixes.find(o => o.value === '')].concat(ids.map(t => new Option(t, t)), fixes.find(o => o.value === '__autre')).forEach(o => { if (o) sel.add(o); });
+    sel.value = ids.includes(reglee) ? reglee : '';
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+  });
 }
 // renderIdentitesModulesParams(depuisEnregistre) : (re)construit le tableau de
 // Parametres a partir des 3 identites ACTUELLEMENT saisies (meme non
@@ -27932,7 +27961,7 @@ function renderIdentitesModulesParams(depuisEnregistre) {
   const stocke = identitesModulesMarquePerso(getMarquePerso());
   const en = LANG === 'en';
   const payant = offrePro();
-  const html = MODULES_IDENTITE_ENVOI.map(module => {
+  const html = MODULES_IDENTITE_ENVOI.filter(module => module !== 'sources' || estAdmin(getSession())).map(module => {
     const dom = grid.querySelector('select[data-id-module-param="' + module + '"]');
     let choix = (!depuisEnregistre && dom) ? Number(dom.value) : stocke[module];
     if (!noms[choix]) choix = 0; // l'identite visee n'existe plus (videe en cours de frappe)
@@ -34482,7 +34511,7 @@ function renderPresentationDocuments() {
   const payant = offrePro();
   const m = getMarquePerso();
   const ids = noteIdentitesDisponibles();
-  const marque = payant ? ((m.nomMarque || '').trim() || 'SentiqS') : 'SentiqS';
+  const marque = payant ? (p1IdentiteParametres() || (m.nomMarque || '').trim() || 'SentiqS') : 'SentiqS';
   const logo = !!logoMarqueActuelle();
   res.innerHTML = '<b>Nom des documents :</b> ' + _apEsc(marque)
     + ' · <b>Logo :</b> ' + (logo ? 'oui' : (payant ? 'aucun' : 'forfait Professionnel'))
