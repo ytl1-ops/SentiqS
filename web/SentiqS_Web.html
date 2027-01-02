@@ -9801,7 +9801,14 @@ function srcTypeBadge(src) {
   if (src.rss_method && src.rss_method.includes('Google News RSS')) return {icon:'ti-map-pin',label:'Signal terrain',col:'#15803D'};
   if (src.rss_method && src.rss_method.includes('Twitter')) return {icon:'ti-brand-x',label:'X/Twitter',col:'#1DA1F2'};
   if (src.rss_method && src.rss_method.includes('Facebook')) return {icon:'ti-brand-facebook',label:'Facebook',col:'#1877F2'};
-  if (src.sc === 'national') return {icon:'ti-building-bank',label:'Agence nationale',col:'#4B5563'};
+  // 02/01/2027 (capture de YORO) : « national » est la portée du média, pas son
+  // statut. IOL ou iHarare ne sont pas des agences.
+  if (src.sc === 'national') {
+    const officiel = typeof categorieSource === 'function' ? categorieSource(src) : '';
+    if (officiel === 'agence' || /\bag[eê]n(ce|cia)\b|news agency/i.test(src.n || '')) return {icon:'ti-building-bank',label:'Agence de presse',col:'#4B5563'};
+    if (officiel === 'officielle') return {icon:'ti-building-bank',label:'Source officielle',col:'#4B5563'};
+    return {icon:'ti-news',label:'Média national',col:'#4B5563'};
+  }
   return {icon:'ti-rss',label:'RSS',col:'#E5731B'};
 }
 
@@ -9918,7 +9925,7 @@ function rehydrateArticles(arts, opts) {
     // marqué social, y compris ceux d'un cache écrit avant ce jour.
     a._isSocial = false;
     if (!src) return;
-    if (!a._srcBadge) a._srcBadge = srcTypeBadge(src);
+    a._srcBadge = srcTypeBadge(src); // recalculé : le cache gardait l'ancienne étiquette
   });
   rehydrateArticles.reste = _reste; rehydrateArticles.change = (rehydrateArticles.change || 0) + _change;
   return arts;
