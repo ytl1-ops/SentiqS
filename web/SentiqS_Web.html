@@ -15990,7 +15990,7 @@ async function _partagerImageAvecRepli(blob, nomFichier, texteAlt) {
     try {
       const file = new File([blob], nomFichier, { type: 'image/png' });
       if (navigator.canShare({ files: [file] })) {
-        await navigator.share({ title: nomMarqueActuelle(), text: texteAlt, files: [file] });
+        await navigator.share({ title: nomMarqueActuelle(), text: texteAlt + (String(texteAlt).includes(emetteurRapport()) ? '' : signatureEnvoiActuelle()), files: [file] });
         return true;
       }
     } catch (e) {
@@ -16393,7 +16393,7 @@ async function partagerActuNatif(id, format, identiteIdx) {
       try {
         const file = new File([blob], 'sentinel_' + a.id + '.png', { type: 'image/png' });
         if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ title: nomMarqueActuelle(), text: _texteImage(a.title), files: [file] });
+          await navigator.share({ title: nomMarqueActuelle(), text: _texteImage(a.title) + signatureEnvoiActuelle(), files: [file] });
           enregistrerPartage(a, 'natif', format);
           return;
         }
