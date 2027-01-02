@@ -5,6 +5,8 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
+- 02/01 (8 h) : branche `essai/envois-fiables` — tous les e-mails par `construireMailtoSecurise` (longueur, CRLF, texte entier copié si raccourci) ; le message d'un fichier partagé porte le nom. Réception réelle : à tester sur son téléphone.
+
 - 02/01 (7 h 30) : branche `essai/identite-envoi` — image partagée signée « Direction de la Sûreté » (identités pré-remplies restées sur l'appareil) : écartées ; tête de l'image = « Envoyé par » ; tableur et texte d'image signés. Partages vérifiés. MIS EN LIGNE le 02/01 (« Met à jour sur GitHub »).
 
 - 01/01 (23 h) : branche `essai/ooda-modules` — OODA sur Tableau de bord, Flux (filtre « Incidents de terrain »), Agenda, Présentation 1 ; doublon et anglais des pop-up corrigés. Synthèse et Géopolitique : déjà hors navigation depuis le 25/12 (rien à retirer à l'écran). Finitions faites (carte Alertes pays, message Agenda avec « Agir », faux FLASH théâtre). Contrôle hebdo des rendus réparé : aucun défaut le 01/01 à 23 h 36 ; Telegram, mauvais document envoyé et e-mail corrigés. MIS EN LIGNE le 02/01 (« met en ligne »). Conditions de DW, Jeune Afrique et autres éditeurs : pas lues. Connexion Microsoft abandonnée (code jamais reçu).

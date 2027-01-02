@@ -5,7 +5,7 @@ name: Aperçu de la version de travail
 # (https://<projet>.web.app) n'est PAS touché : seul un push sur main le publie.
 on:
   push:
-    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres, claude/rapport-sans-source, claude/flux-medias-cgu, claude/mobile-appli, claude/veille-legere, claude/pays-actus, claude/fluidite-2, claude/paiement, claude/agent-recherche-rapide, claude/recherche-54, claude/recherche-er-sc, claude/tarifs, claude/accueil-leger, claude/rapports-briefing, claude/rapports-etiquettes, claude/rapports-chiffres, essai/niveaux, claude/tendances-fiches, claude/entreprises, essai/methode-iso-ooda, essai/sources-licence, essai/ooda-modules, essai/identite-envoi]
+    branches: [claude/sources-ouvertes, claude/rapports-neutres, claude/seo-securite-anticopie, claude/sources-libres, claude/rapport-sans-source, claude/flux-medias-cgu, claude/mobile-appli, claude/veille-legere, claude/pays-actus, claude/fluidite-2, claude/paiement, claude/agent-recherche-rapide, claude/recherche-54, claude/recherche-er-sc, claude/tarifs, claude/accueil-leger, claude/rapports-briefing, claude/rapports-etiquettes, claude/rapports-chiffres, essai/niveaux, claude/tendances-fiches, claude/entreprises, essai/methode-iso-ooda, essai/sources-licence, essai/ooda-modules, essai/identite-envoi, essai/envois-fiables]
     paths: ['web/**', 'firebase.json', '.github/workflows/apercu-branche.yml']
 
 permissions:
@@ -74,6 +74,7 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "claude/fluidite-2" ]; then canal=leger; fi
           if [ "$GITHUB_REF_NAME" = "claude/paiement" ]; then canal=paiement; fi
           if [ "$GITHUB_REF_NAME" = "claude/tarifs" ]; then canal=tarifs; fi
+          if [ "$GITHUB_REF_NAME" = "essai/envois-fiables" ]; then canal=envois; fi
           if [ "$GITHUB_REF_NAME" = "essai/identite-envoi" ]; then canal=identite; fi
           if [ "$GITHUB_REF_NAME" = "essai/ooda-modules" ]; then canal=modules; fi
           if [ "$GITHUB_REF_NAME" = "essai/methode-iso-ooda" ]; then canal=methode; fi
