@@ -18131,6 +18131,16 @@ function ouvrirAccesRapide() {
 // YORO : « pas fluide pour les débits faibles ») : l'assistant (Panorama des
 // faits) et la Présentation 1 chargeaient chacun le même fichier, ~1 Mo
 // compressé, soit 2 Mo sur les 2,8 Mo de l'ouverture. Un échec n'est pas gardé.
+const _chronosMois = new Map();
+function chargerChronoMois(cle) {
+  if (!_chronosMois.has(cle)) {
+    _chronosMois.set(cle, lireDonnees('rapports/mensuel/chrono-' + cle + '.json', () => _chronosMois.delete(cle))
+      .then(r => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then(x => { if (!x) _chronosMois.delete(cle); return x; }));
+  }
+  return _chronosMois.get(cle);
+}
 const _cumulsMois = new Map();
 function chargerCumulMois(cle) {
   if (!_cumulsMois.has(cle)) {
@@ -30510,7 +30520,8 @@ async function faitsPays30Jours(cy, maintenantMs) {
     const f = _asFaitDeArticle(a); if (f) { f.enDirect = false; faits.push(f); }
   });
   const mois = [...new Set([depuis, maintenantMs].map(ms => _jourUtc(ms).slice(0, 7)))];
-  const cumuls = await Promise.all(mois.map(_asCumulMois));
+  // Fichier léger d'abord ; à défaut (pas encore écrit, hors ligne), le cumul.
+  const cumuls = await Promise.all(mois.map(async m => (await chargerChronoMois(m)) || _asCumulMois(m)));
   cumuls.forEach(c => ((c && c.pays && c.pays[cy]) || []).forEach(x => {
     if (!x || !x.titre) return;
     const niveau = niveauRejoue(x.titre, x.resume, x.niveau, cy, x.cat);

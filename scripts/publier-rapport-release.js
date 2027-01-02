@@ -1,6 +1,6 @@
 // Dépose le rapport du mois en cours (PowerPoint, Word, PDF) dans la release
 // GitHub `rapport-AAAA-MM`, pose son adresse dans index.json, puis retire les
-// fichiers de l'arbre : seule la version finale d'un mois clos est commitée.
+// fichiers de l'arbre : aucun rendu ne reste dans l'appli (02/01/2027).
 // Choix de YORO du 22/11/2026 (« version finale seule dans Git ») : le rapport,
 // recommité chaque jour, faisait grossir le dépôt de ~700 Mo par mois.
 //
@@ -47,8 +47,7 @@ function publier(o) {
     if (!existe) {
       gh(['release', 'create', tag, '--repo', depot, '--latest=false',
         '--title', 'Présentation 1 — ' + mois,
-        '--notes', 'Rapport mensuel de sûreté du mois en cours, remplacé chaque jour par la collecte planifiée. '
-          + 'La version finale du mois est ensuite commitée dans web/rapports/mensuel/.']);
+        '--notes', 'Rapport mensuel de sûreté, à télécharger. Il n\'est pas servi par l\'application.']);
     }
     gh(['release', 'upload', tag, '--repo', depot, '--clobber'].concat(fichiers));
     const base = baseRelease(depot, mois);
@@ -65,10 +64,17 @@ function publier(o) {
   }
 }
 
-module.exports = { publier, FORMATS };
+function moisLocaux(racine) {
+  return [...new Set(fs.readdirSync(racine).map((f) => (/^(20\d\d-\d\d)\.(pptx|docx|pdf)$/.exec(f) || [])[1]).filter(Boolean))].sort();
+}
+
+module.exports = { publier, moisLocaux, FORMATS };
 
 if (require.main === module) {
   const racine = process.env.RACINE_RAPPORTS_GRSCI || path.join(__dirname, '..', 'web', 'rapports', 'mensuel');
-  const mois = process.env.MOIS_RAPPORT || new Date().toISOString().slice(0, 7);
-  if (fs.existsSync(path.join(racine, 'index.json'))) publier({ racine, depot: process.env.GITHUB_REPOSITORY, mois });
+  // Tout mois encore présent dans l'arbre part dans sa release, clos ou non
+  // (02/01/2027) : l'appli ne sert plus aucun rendu, elle le fait télécharger.
+  if (fs.existsSync(path.join(racine, 'index.json'))) {
+    moisLocaux(racine).forEach((mois) => publier({ racine, depot: process.env.GITHUB_REPOSITORY, mois }));
+  }
 }
