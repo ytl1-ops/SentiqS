@@ -5001,6 +5001,7 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
         <button type="button" class="imp-p" data-imp="important" aria-pressed="false" onclick="setImp(&#39;important&#39;)"><i class="imp-pt" style="background:#C2620A" aria-hidden="true"></i><span data-i18n="imp_important">Important</span></button>
         <button type="button" class="imp-p" data-imp="notable" aria-pressed="false" onclick="setImp(&#39;notable&#39;)"><i class="imp-pt" style="background:#8A7400" aria-hidden="true"></i><span data-i18n="imp_notable">Notable</span></button>
         <button type="button" class="imp-p" data-imp="information" aria-pressed="false" onclick="setImp(&#39;information&#39;)"><i class="imp-pt" style="background:#6B7280" aria-hidden="true"></i><span data-i18n="imp_information">Information</span></button>
+        <button type="button" class="imp-p" id="terrainBtn" aria-pressed="false" onclick="setTerrain()" title="Violences, enlèvements, troubles, crimes : les faits qui comptent dans le niveau d'un pays"><i class="ti ti-map-pin" aria-hidden="true"></i><span data-i18n="imp_terrain">Incidents de terrain</span></button>
       </div>
       <div class="flux-recap" id="fluxRecap" role="status" hidden></div>
 
@@ -5304,6 +5305,18 @@ html.actus-depeches #v-flux .var-lire a{display:inline-flex;align-items:center;m
               <div class="idmod-row" data-id-module-wrap="flux"><span class="idmod-lbl"><i class="ti ti-id" aria-hidden="true"></i><span data-idmod-lbl>Signé par</span></span><select class="idmod-sel" data-id-module="flux" onchange="changerIdentiteModule(this)"></select></div>
               <div style="display:flex;gap:8px">
                 <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'flux')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
+              </div>
+            </div>
+
+            <div class="acard" style="padding:14px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <i class="ti ti-shield-exclamation" style="font-size:var(--fs-md);color:var(--b)"></i>
+                <span style="font-size:var(--fs-sm);font-weight:700;color:var(--t)">Alertes pays</span>
+              </div>
+              <div style="font-size:var(--fs-micro);color:var(--lg);margin-bottom:10px">Où est le risque, pourquoi et quoi faire : la posture à adopter, la carte des 54 pays et les consignes.</div>
+              <div style="display:flex;gap:8px">
+                <button class="share-trigger" style="flex:1;justify-content:center;padding:7px 12px;font-size:var(--fs-xs);" onclick="toggleShareMenuRapport(event,'alertes')"><i class="ti ti-share-2"></i><span data-i18n="btn_partager">Partager</span></button>
+                <button class="btn-dl btn-dl-apercu" onclick="apercuRapport('alertes')" title="Aperçu impression"><i class="ti ti-printer"></i></button>
               </div>
             </div>
 
@@ -7233,7 +7246,7 @@ const I18N = {
     btn_tous_pays:'Tous pays',
     btn_a_valider:'À valider',
     chip_valides:'Validés analyste',
-    imp_lib:'Importance', imp_toutes:'Toutes', imp_majeur:'Majeur', imp_important:'Important', imp_notable:'Notable', imp_information:'Information',
+    imp_lib:'Importance', imp_toutes:'Toutes', imp_majeur:'Majeur', imp_important:'Important', imp_notable:'Notable', imp_information:'Information', imp_terrain:'Incidents de terrain',
     opt_profil_tous:'Autres (vue généraliste)',
     opt_profil_surete:'Vue Sûreté',
     opt_profil_finance:'Vue Finance',
@@ -7399,7 +7412,7 @@ const I18N = {
     btn_tous_pays:'All countries',
     btn_a_valider:'To validate',
     chip_valides:'Analyst-validated',
-    imp_lib:'Importance', imp_toutes:'All', imp_majeur:'Major', imp_important:'Important', imp_notable:'Notable', imp_information:'Information',
+    imp_lib:'Importance', imp_toutes:'All', imp_majeur:'Major', imp_important:'Important', imp_notable:'Notable', imp_information:'Information', imp_terrain:'Field incidents',
     opt_profil_tous:'Other (general view)',
     opt_profil_surete:'Security view',
     opt_profil_finance:'Finance view',
@@ -9521,6 +9534,7 @@ let fCat='all', fCy='all', fSc='all', fGeo='all', fAg='all';
 let fPastille = null;
 // Importance des actus (15/12/2026) : se combine avec fCat (thème).
 let fImp = 'all';
+let fTerrain = false;
 const CATS_FILTRABLES = ['securite', 'humanitaire', 'politique', 'economique', 'divers'];
 
 // ── DETECTION DU MEILLEUR SERVICE DE COLLECTE ───────────────────────────────
@@ -11643,7 +11657,11 @@ function estDeclaration(tTitre) { return (DECLARATION_RE.test(tTitre) || estDeme
 // d'un fait, pas le fait : ÉLEVÉ au plus.
 const ARRESTATION_RE = /^.{0,50}\b(?:arrest(?:s|ed)?|nab(?:s|bed)?|apprehend(?:s|ed)?|ont arrete|arretent|interpelle(?:nt)?|ont interpelle|mettent la main sur)\b/;
 function estArrestation(tTitre) { return ARRESTATION_RE.test(tTitre); }
-function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre); }
+// « Vous avez oublié les enfants kidnappés de Borno, on vous le rappelle sur
+// scène » (pièce de théâtre) ouvrait une alerte FLASH (01/01/2027).
+const SPECTACLE_RE = /\b(?:sur scene|piece de theatre|stage play|on stage)\b/;
+const ATTEINTE_RE = /\b(?:tue|tues|tuee|morts?|blesses?|abattus?|killed|dead|shot|injured)\b/;
+function estNonEvenement(tTitre) { return NON_EVENEMENT_RE.test(tTitre) || (SPECTACLE_RE.test(tTitre) && !ATTEINTE_RE.test(tTitre)); }
 // DÉCÈS NATUREL D'UNE PERSONNALITÉ (22/12/2026, audit des rendus) : « Icône de
 // la pop égyptienne, Mohamed Mounir est mort à l'âge de 72 ans » ouvrait la
 // liste du Flux et de la Synthèse en CRITIQUE. Un décès annoncé avec l'âge,
@@ -16136,7 +16154,7 @@ async function envoyerActuTelegram(id, format, identiteIdx) {
       const caption = construireContenuPartage(a, 'texte');
       url = 'https://t.me/share/url?url=' + encodeURIComponent(lien) + '&text=' + encodeURIComponent(caption);
     } else {
-      url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(construireContenuPartage(a, format));
+      url = 'https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(construireContenuPartage(a, format));
     }
     if (!window.open(url, '_blank', 'noopener')) {
       _toastRapide(LANG === 'en'
@@ -16215,9 +16233,11 @@ function construireMailtoSecurise(destinataires, sujet, corps) {
   const dest = destinataires ? encodeURIComponent(destinataires).replace(/%2C/g, ',') : '';
   const base = 'mailto:' + dest + '?subject=' + encodeURIComponent(sujet) + '&body=';
   if ((base + encodeURIComponent(corps)).length <= MAILTO_MAX_URL) return base + encodeURIComponent(corps);
+  // Sans lien dans le texte (rapports), « voir le lien ci-dessus » mentait (01/01/2027).
+  const lien = /https?:\/\//.test(corps);
   const suffixe = LANG === 'en'
-    ? '\n\n[Message truncated — see link above for the full text]'
-    : '\n\n[Message tronqué — voir le lien ci-dessus pour le texte complet]';
+    ? (lien ? '\n\n[Message truncated — see link above for the full text]' : '\n\n[Message shortened by e-mail: use “Copy” in SentiqS for the full text, or attach the PDF]')
+    : (lien ? '\n\n[Message tronqué — voir le lien ci-dessus pour le texte complet]' : '\n\n[Message raccourci par l\'e-mail : « Copier » dans SentiqS pour le texte entier, ou joignez le PDF]');
   let corpsFinal = corps;
   while (corpsFinal.length > 0 && (base + encodeURIComponent(corpsFinal + suffixe)).length > MAILTO_MAX_URL) {
     corpsFinal = corpsFinal.slice(0, Math.max(0, corpsFinal.length - 200));
@@ -16513,7 +16533,7 @@ function champsPartage(menu, formats, o) {
   } else {
     menu.dataset.identite = 0;
     sig = rangee(en ? 'Sign as' : 'Signer en tant que', _boutonChoix('share-id-btn', 'event.stopPropagation()', '', en ? 'No signature' : 'Sans signature', true))
-      + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en ? 'Signing with your name is part of the Professional plan.' : 'Signer à ton nom est compris dans le forfait Professionnel.') + '</div>';
+      + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en ? 'Signing with your name is part of the Professional plan.' : 'Signer à votre nom est compris dans le forfait Professionnel.') + '</div>';
   }
   const cache = sourcesMasquees();
   const src = [[false, en ? 'Show' : 'Afficher'], [true, en ? 'Hide' : 'Masquer']]
@@ -16521,7 +16541,7 @@ function champsPartage(menu, formats, o) {
   return rangee(en ? 'Sent by' : 'Envoyé par', exp) + rangee(en ? 'Send as' : 'Envoyer en', fmt) + rangee('Sources', src) + (o.avant || '') + sig
     + '<div class="share-id-lbl" style="text-transform:none;font-weight:400;max-width:300px">' + (en
       ? 'WhatsApp, Telegram and email send from your own account and cannot attach a file by themselves: “Other apps” can.'
-      : 'WhatsApp, Telegram et l’e-mail partent de ton propre compte et ne joignent pas un fichier tout seuls : « Autres applications » le peut.') + '</div>';
+      : 'WhatsApp, Telegram et l’e-mail partent de votre propre compte et ne joignent pas un fichier tout seuls : « Autres applications » le peut.') + '</div>';
 }
 function _choisirSources(btn, masquer) {
   reglerSourcesMasquees(masquer);
@@ -16629,7 +16649,7 @@ function envoyerTextePartage(canal, texte, sujet, nomFichier) {
   const copier = () => { try { navigator.clipboard.writeText(texte).then(() => _toastRapide(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers', 'ti-check')).catch(() => {}); } catch (_) {} };
   if (canal === 'telecharger') { telechargerPartage(new Blob([texte], { type: 'text/plain;charset=utf-8' }), nomFichier, 'txt'); return; }
   if (canal === 'whatsapp') { window.open('https://wa.me/?text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
-  if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+  if (canal === 'telegram') { window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
   if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(texte); return; }
   if (canal === 'whatsapp_groupe' || canal === 'telegram_groupe' || canal === 'email_groupe') { ouvrirGroupesPartage(canal, texte, sujet); return; }
   if (canal === 'natif' && navigator.share) { navigator.share({ title: sujet, text: texte }).catch(e => { if (!(e && e.name === 'AbortError')) copier(); }); return; }
@@ -16824,7 +16844,7 @@ async function envoyerAlerteWhatsappGroupes(cy) {
 }
 async function envoyerAlerteTelegram(cy) {
   if (_verifierLimitePartage('telegram')) return;
-  const url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(await construireContenuPartageAlerte(cy));
+  const url = 'https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(await construireContenuPartageAlerte(cy));
   window.open(url, '_blank', 'noopener');
   enregistrerAlertePartagee(cy, 'telegram');
 }
@@ -17104,6 +17124,7 @@ function getFiltered() {
   if(q) a=a.filter(x=>x.title.toLowerCase().includes(q)||x.analysis.toLowerCase().includes(q));
   // « crit » et « high » restent les renvois du tableau de bord (niveau du fait).
   if(fImp!=='all') a=a.filter(x=>(fImp==='crit'||fImp==='high') ? x.level===fImp : impActu(x)===fImp);
+  if (typeof fTerrain !== 'undefined' && fTerrain) a=a.filter(x=>actuFaitLeNiveau(x));
   if(fCat==='crit') a=a.filter(x=>x.level==='crit');
   else if(fCat==='high') a=a.filter(x=>x.level==='high');
   else if(fCat==='valides') a=a.filter(x=>{ const v=typeof validationDe==='function'&&validationDe(x); return !!v&&v.decision==='confirme'; });
@@ -17293,9 +17314,17 @@ function pushToast(carte) {
     return;
   }
   if (_alertesSuspendues()) return;
+  // Même titre déjà ouvert ou en attente (01/01/2027) : la synthèse ajoutait
+  // la carte du fait le plus grave, que la file portait déjà.
+  const t = carte.article && carte.article.title;
+  if (t) {
+    if (_cartesOuvertes.has(t)) return;
+    _cartesOuvertes.add(t);
+  }
   toastQueue.push(carte);
   processToastQueue();
 }
+var _cartesOuvertes = new Set();
 
 // Téléphone : une fenêtre d'alerte à la fois (22/12/2026), trois sur grand écran.
 function _alertesSurTelephone() {
@@ -17418,7 +17447,11 @@ function annoncerAlertes(articles) {
   _ouvrirLienNotification();
   const P = (typeof SentiqAlertesPopup !== 'undefined') ? SentiqAlertesPopup : null;
   if (!P) return;
-  const liste = articles || ALL || [];
+  // 01/01/2027 : deux médias sur le même titre, lus à deux passages, ouvraient
+  // deux fois la même carte ; un titre pas encore traduit s'ouvrait en anglais.
+  // Non lisible = pas marqué vu : il s'annonce dès que la traduction arrive.
+  const titreCle = (a) => 't:' + String(a.title || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const liste = (articles || ALL || []).filter((a) => a && a.title && !_vues().has(titreCle(a)) && actuLisible(a));
   const profil = profilUsageActuel(), pays = paysAlerteActuels(), masques = masquesActuels();
   const sites = sitesAlerteActuels(), seulSites = sitesSeulementActuel();
   const groupes = P.trier(liste, {
@@ -17437,7 +17470,7 @@ function annoncerAlertes(articles) {
   _alertesPremiere = false;
   const ids = groupes.flash.concat(groupes.alerte, groupes.infos).map((a) => a.id);
   if (ids.length) {
-    _marquerVues(ids);
+    _marquerVues(ids.concat(groupes.flash.concat(groupes.alerte, groupes.infos).map(titreCle)));
     if (resume && groupes.alerte.length) { _ajouterAuResume(groupes.alerte); groupes.alerte = []; }
     P.planifier(groupes, { premiere, telephone: _alertesSurTelephone() }).forEach((c) => pushToast(c));
   }
@@ -19008,7 +19041,7 @@ document.addEventListener('keydown', ev => {
 
 function fluxSignatureFiltres() {
   const g = id => { const e = document.getElementById(id); return e ? e.value : ''; };
-  return [fCat, fImp, fCy, fGeo, fSc, fPastille ? fPastille.k + ':' + fPastille.v : '', g('artQ'), g('sortSel')].join('|');
+  return [fCat, fImp, fTerrain, fCy, fGeo, fSc, fPastille ? fPastille.k + ':' + fPastille.v : '', g('artQ'), g('sortSel')].join('|');
 }
 async function renderFeed() {
   const _monGen = ++_renderFeedGen;
@@ -20184,6 +20217,27 @@ function resumeDashboard(scores, enTension, nbCrit, nbHigh, couleurNiv) {
     + '<span data-filtre="confiance:" role="button" tabindex="0">' + scores.filter(x => x.confiance && x.confiance.cle === 'faible').length + (en ? ' countries with low confidence' : ' pays à confiance faible') + '</span></div>'
     + '</section>';
 }
+// Boucle OODA (01/01/2027) : après « combien et où », ce qu'on fait aujourd'hui.
+// Trois actions au plus, tirées des incidents critiques ou élevés de la fenêtre
+// qui comptent dans un niveau pays (mêmes phrases que le message partagé).
+function deciderDashboard() {
+  const R = typeof SentiqReperes !== 'undefined' ? SentiqReperes : null;
+  if (!R || !R.ACTIONS) return '';
+  const en = LANG === 'en', actions = en ? R.ACTIONS_EN : R.ACTIONS, poids = {}, pays = {};
+  actusModules(ALL).forEach(a => {
+    if ((a.level !== 'crit' && a.level !== 'high') || !actuFaitLeNiveau(a)) return;
+    const tr = a.tr && a.tr.fr, k = R.enjeuxSurete({ titre: a.title, titreFr: tr && tr.t, cat: a.cat }).cle;
+    if (!actions[k]) return;
+    poids[k] = (poids[k] || 0) + (a.level === 'crit' ? 2 : 1);
+    if (a.cy && a.cy !== 'INT') (pays[k] = pays[k] || new Set()).add(a.cy);
+  });
+  const cles = Object.keys(poids).sort((x, y) => poids[y] - poids[x]).slice(0, 3);
+  if (!cles.length) return '';
+  return '<section class="dash-resume dash-decider" aria-label="' + (en ? 'To do today' : 'À faire aujourd\'hui') + '" style="display:block">'
+    + '<b>' + (en ? 'Decide · To do today' : 'Décider · À faire aujourd\'hui') + '</b><ul style="margin:6px 0 0;padding-left:18px">'
+    + cles.map(k => '<li style="margin:4px 0">' + escHtml(actions[k]) + ' <span style="color:var(--t2)">' + [...(pays[k] || [])].slice(0, 4).map(c => escHtml((PAYS_INFO[c] || {}).name || c)).join(', ') + '</span></li>').join('')
+    + '</ul></section>';
+}
 function panoramaDashboard(scores, artsActifs, couleurNiv) {
   const en = LANG === 'en';
   const nb = {}; PANO_NIVEAUX.forEach(k => { nb[k] = scores.filter(s => s.key === k).length; });
@@ -20780,6 +20834,7 @@ const cartogramme = () => {
     const accueil = document.getElementById('v3Matinee');
     el.innerHTML = `
       <div id="v3Matinee" class="v3" data-lang="${LANG}"></div>
+      ${deciderDashboard()}
       ${mesSitesDashboard()}
       ${resumeDashboard(scores, enTension.slice().sort((a,b)=>b.score-a.score), nbCrit, nbHigh, k => scoreColor({key:k}))}
       <!-- Veille du moment (15/12/2026) : derniers faits graves, panorama, évolution, à anticiper -->
@@ -21246,7 +21301,7 @@ async function renderAgenda() {
   const vus = _agPoste ? filt.filter(AG_POSTES[_agPoste][2]) : filt;
   _agendaSuite = { filt: vus, SL, IC, TYP, n: AGENDA_PAS };
   const agHtml = filt.length
-    ? htmlPosteAgenda(filt) + vus.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(vus.length - AGENDA_PAS)
+    ? htmlAgirAgenda(filt) + htmlPosteAgenda(filt) + vus.slice(0, AGENDA_PAS).map((e, i) => ligneAgendaHtml(e, i, SL, IC, TYP)).join('') + htmlSuiteAgenda(vus.length - AGENDA_PAS)
     : '<div class="empty"><i class="ti ti-calendar-off"></i><p>' + (LANG === 'en' ? 'No event for this filter' : 'Aucun événement pour ce filtre') + '</p></div>';
   agEl.innerHTML = '';
   requestAnimationFrame(() => { agEl.innerHTML = agHtml; });
@@ -21257,6 +21312,24 @@ async function renderAgenda() {
 // Calendrier (panneau "evenements du jour selectionne", voir
 // renderAgendaCalendrierHtml) sans dupliquer ce template.
 const AGENDA_PAS = 40;
+// Agir (01/01/2027) : ce qui tombe dans les sept jours et ce qu'on fait avant.
+function _agirAgenda(liste) {
+  const en = LANG === 'en', d = Date.now(), f = d + 7 * 86400000;
+  const proches = (liste || []).filter(e => { const t = _agendaTs(e); return t && t >= d - 86400000 && t <= f; });
+  if (!proches.length) return [];
+  const foules = proches.filter(e => ['manifestation', 'meeting', 'election', 'religieux', 'sportif', 'concert', 'festival'].includes(e.type)).length;
+  const routes = proches.filter(e => e.type === 'travaux').length;
+  const l = [];
+  if (foules) l.push(en ? foules + ' gathering(s): avoid the surroundings at peak times and warn staff.' : foules + ' rassemblement(s) : éviter les abords aux heures d\'affluence et prévenir les équipes.');
+  if (routes) l.push(en ? routes + ' road work(s): check routes before travel.' : routes + ' chantier(s) : vérifier les itinéraires avant tout déplacement.');
+  l.push(en ? proches.length + ' event(s) in the next 7 days: check which ones are near your sites.' : proches.length + ' rendez-vous dans les 7 jours : repérer ceux qui touchent vos sites.');
+  return l;
+}
+function htmlAgirAgenda(liste) {
+  const en = LANG === 'en', l = _agirAgenda(liste);
+  if (!l.length) return '';
+  return '<div class="dash-resume" style="display:block;margin:0 0 12px"><b>' + (en ? 'Act · next 7 days' : 'Agir · 7 prochains jours') + '</b><ul style="margin:6px 0 0;padding-left:18px">' + l.map(x => '<li>' + x + '</li>').join('') + '</ul></div>';
+}
 let _agendaSuite = null;
 // Les quatre chiffres : chacun ne montre que ce qu'il compte (25/12/2026).
 let _agPoste = '';
@@ -21507,7 +21580,7 @@ function envoyerAgendaCanal(canal) {
     }
     if (canal === 'whatsapp_groupe') { copier(en ? 'Message copied: paste it in the group' : 'Message copié : collez-le dans le groupe'); _docWhatsappGroupes(); return; }
     if (canal === 'telegram_groupe' || canal === 'email_groupe') { ouvrirGroupesPartage(canal, texte, titre); return; }
-    if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+    if (canal === 'telegram') { window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
     if (canal === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent(texte); return; }
     if (canal === 'natif' && navigator.share) {
       navigator.share({ title: titre, text: texte }).catch(e => { if (!(e && e.name === 'AbortError')) copier(en ? 'Copied to clipboard' : 'Copié dans le presse-papiers'); });
@@ -22302,11 +22375,15 @@ function majImp(v) {
   document.querySelectorAll('.imp-p').forEach(b => { const on = b.getAttribute('data-imp') === fImp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
 }
 function setImp(v) { majImp(fImp === v ? 'all' : v); renderFeed(); }
+// Observer d'abord le terrain (01/01/2027) : se combine avec les autres filtres.
+function majTerrain(v) { fTerrain = !!v; const b = document.getElementById('terrainBtn'); if (b) { b.classList.toggle('on', fTerrain); b.setAttribute('aria-pressed', String(fTerrain)); } }
+function setTerrain() { majTerrain(!fTerrain); renderFeed(); }
 function filtresFluxActifs() {
   const en = LANG === 'en', out = [];
   const cy = (fCy && fCy !== 'all') ? fCy : null;
   if (cy) out.push([en ? 'Country' : 'Pays', ((typeof PAYS_EN !== 'undefined' && en && PAYS_EN[cy]) || (PAYS_INFO[cy] || {}).name || cy)]);
   if (fImp !== 'all') out.push([en ? 'Importance' : 'Importance', IMP_LIB[fImp][en ? 1 : 0]]);
+  if (typeof fTerrain !== 'undefined' && fTerrain) out.push([en ? 'Events' : 'Faits', en ? 'field incidents' : 'incidents de terrain']);
   if (fCat !== 'all') {
     const chip = [...document.querySelectorAll('#v-flux .chip')].find(c => (c.getAttribute('onclick') || '').includes("'" + fCat + "'"));
     out.push([en ? 'Theme' : 'Thème', chip ? chip.textContent.trim() : fCat]);
@@ -22331,6 +22408,7 @@ function reinitialiserFiltresFlux() {
   const q = document.getElementById('artQ'); if (q) q.value = '';
   const prof = document.getElementById('profilSel'); if (prof) prof.value = 'tous';
   majImp('all');
+  majTerrain(false);
   if (fCy !== 'all' && typeof applyGlobalCountryFilter === 'function') applyGlobalCountryFilter('all');
   fPastille = null;
   const tout = [...document.querySelectorAll('#v-flux .chip')].find(c => (c.getAttribute('onclick') || '').includes("'all'"));
@@ -31387,7 +31465,7 @@ function _docWhatsappGroupes() {
   getWhatsappContacts().filter(c => c.type === 'groupe').forEach(g => { if (g.lien) window.open(g.lien, '_blank', 'noopener'); });
 }
 function _docTelegram() {
-  window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(_docShareMessage()), '_blank', 'noopener');
+  window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(_docShareMessage()), '_blank', 'noopener');
 }
 function _docEmail() {
   const name = _dernierDocGenere ? _dernierDocGenere.name : '';
@@ -31403,7 +31481,7 @@ function toggleShareMenuDocument(ev) {
   const btn = (ev && ev.currentTarget) || document.activeElement || document.body;
   const ext = String(_dernierDocGenere.name).split('.').pop().toUpperCase();
   const f = { PDF: 'pdf', DOCX: 'word', PPTX: 'pptx', PNG: 'image', XLSX: 'excel', CSV: 'csv', ICS: 'ics' }[ext] || 'texte';
-  const deja = LANG === 'en' ? 'This file is already made as ' + ext + '. Start again from the module for another format.' : 'Ce fichier est déjà créé en ' + ext + '. Repars du module pour un autre format.';
+  const deja = LANG === 'en' ? 'This file is already made as ' + ext + '. Start again from the module for another format.' : 'Ce fichier est déjà créé en ' + ext + '. Repartez du module pour un autre format.';
   ouvrirMenuPartage(btn, 'doc', m => titreMenuPartage(_dernierDocGenere.name) +
     champsPartage(m, [f], { raisons: Object.fromEntries(FORMATS_TOUJOURS.map(x => [x, deja])) }) +
     canauxPartage(c => '_docCanal(\'' + c + '\')'));
@@ -31463,7 +31541,7 @@ const RAPPORT_TYPES = {
   // documents du jour ; « alertes » ne reste que pour le partage interne.
   flux:            { formats: ['excel'] },
   synthese:        { formats: ['texte','pdf','word'] },
-  agenda:          { formats: ['excel'] },
+  agenda:          { formats: ['texte','excel'] },
   sources:         { formats: ['excel'] },
   alertes:         { formats: ['texte','pdf'] },
 };
@@ -31529,6 +31607,8 @@ function texteRapportPartage(type) {
     const ag = (typeof trierAgenda === 'function') ? trierAgenda(agBrut) : agBrut;
     const SL = en ? { 'en-cours': 'ONGOING', urgent: 'URGENT', planifie: 'PLANNED', surveillance: 'WATCH' } : { 'en-cours': 'EN COURS', urgent: 'URGENT', planifie: 'PLANIFIÉ', surveillance: 'SURVEILLANCE' };
     const lignes = ag.slice(0, 10).map(e => '📅 ' + e.day + ' ' + moisAgendaAff(e.month) + ' · ' + (SL[e.status] || '') + (e.cy ? ' · ' + _cyEvenementTexte(e.cy) : '') + '\n' + _texteImage(e.title));
+    const faire = _agirAgenda(ag);
+    if (faire.length) blocs.push((en ? 'Act · next 7 days' : 'Agir · 7 prochains jours') + '\n' + faire.map(t => '• ' + t).join('\n'));
     blocs.push(lignes.length ? lignes.join('\n\n') : (en ? 'No upcoming event on this scope.' : 'Aucun événement à venir sur ce périmètre.'));
     pied = ag.length > 10 ? (en ? ag.length + ' events in total, see the attached report.' : ag.length + ' événements au total, voir le rapport en pièce jointe.') : '';
   } else if (type === 'synthese' && typeof syntheseRedigee === 'function') {
@@ -31608,7 +31688,7 @@ function _envoyerRapportTexte(type, canal) {
     _docWhatsappGroupes();
     return;
   }
-  if (canal === 'telegram') { window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
+  if (canal === 'telegram') { window.open('https://t.me/share/url?url=' + encodeURIComponent('https://sentiqs-235ce.web.app/') + '&text=' + encodeURIComponent(texte), '_blank', 'noopener'); return; }
   if (canal === 'telegram_groupe' || canal === 'email_groupe' || canal === 'telecharger') {
     envoyerTextePartage(canal, texte, nomMarqueActuelle() + ' — ' + (RAPPORT_TITRES[type] || type), nomFichierPartage(type, 'txt'));
     return;
@@ -31854,6 +31934,9 @@ async function _envoyerRapportCanalInterne(type, canal, format, identiteIdx) {
     return;
   }
 
+  // 01/01/2027 : si la génération échoue (Excel non chargé), le document
+  // PRÉCÉDENT partait à sa place, sous le nom de celui-ci.
+  _dernierDocGenere = null;
   _suppressAfficherPartage = true;
   try {
     if (format === 'word') await exportWord(type);

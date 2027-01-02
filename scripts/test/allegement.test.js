@@ -38,7 +38,8 @@ test('trois documents et deux tableaux : plus d image, de CSV ni de PowerPoint d
   for (const [type, cfg] of Object.entries(ctx.RAPPORT_TYPES)) {
     for (const f of ['image', 'csv', 'pptx']) assert.ok(!cfg.formats.includes(f), type + ' propose encore ' + f);
   }
-  assert.ok(!/toggleShareMenuRapport\(event,'alertes'\)/.test(HTML), 'la carte Alertes pays est revenue');
+  // 01/01/2027 : YORO redemande la carte Alertes pays (« Oui »).
+  assert.ok(/toggleShareMenuRapport\(event,'alertes'\)/.test(HTML), 'carte Alertes pays absente');
   assert.ok(!HTML.includes('data-p1-format="docx"'), 'Rapport mensuel : PowerPoint et PDF seulement');
   assert.ok(!HTML.includes('data-note-format="pptx"'), 'Note de risques : PDF, Word et message');
   assert.ok(!/exportCSV\(&#39;flux&#39;\)/.test(HTML));
