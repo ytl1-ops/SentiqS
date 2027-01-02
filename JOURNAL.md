@@ -5,7 +5,7 @@ Entrées courtes, la plus récente en haut ; garder une vingtaine de lignes au p
 
 ## Attend le oui de YORO (branches d'essai, pas en ligne)
 
-- 02/01 (12 h 10) : branche `essai/identites-conformes` — partages = Paramètres (module, sinon identité active ; le dernier partage ne les remplace plus), « Alertes pays » a son « Signé par », « Rapport complet » renommé « Présentation 1 et note de risques », composeurs et bulletins programmés alignés, « Autre nom » synchronisé sur le compte. Aperçu Firebase « identites ». PAS en ligne.
+- 02/01 (12 h 12), « Met en ligne » : identités d’envoi — partages = Paramètres (module, sinon identité active ; le dernier partage ne les remplace plus), « Alertes pays » a son « Signé par », « Rapport complet » renommé « Présentation 1 et note de risques », composeurs et bulletins programmés alignés, « Autre nom » synchronisé sur le compte. MIS EN LIGNE.
 - 02/01 (11 h 55), « Continue et met en ligne » : six modules rarement ouverts chargés à la demande (`chargerModule`), scripts d’ouverture 262 → 196 Ko compressés. MIS EN LIGNE. Nouveau module rare = même chemin, plus `A_LA_DEMANDE` (hors ligne) et `MODULES_A_DEMANDE` (version).
 - 02/01 (11 h 30) : purge des rendus, fiche pays allégée et « Média national » MIS EN LIGNE (« met en ligne »). Plafond de poids : `scripts/test/poids-appli.test.js` (ne fait que descendre). Suite possible : découper la page principale.
 - 02/01 (11 h 10) : branche `essai/purge-rendus` — un seul bulletin par pays (2 600 copies datées supprimées, 25 Mo → 1 Mo) ; rapports PowerPoint/Word/PDF en release, à télécharger (transfert fait par la collecte après la mise en ligne).
