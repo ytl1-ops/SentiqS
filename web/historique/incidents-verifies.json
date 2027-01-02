@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T11:29:42.110Z",
+ "genere": "2027-01-02T11:50:39.073Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -905,7 +905,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 5.8,
+   "score": 7.5,
    "evenements": 9,
    "confirmes": 3,
    "terroristes": 1,
@@ -1094,7 +1094,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.8,
+   "score": 53.2,
    "evenements": 187,
    "confirmes": 59,
    "terroristes": 11,
@@ -1978,7 +1978,7 @@
    "tendance": [
     11,
     5,
-    329,
+    328,
     183
    ],
    "lieux": [
@@ -3071,6 +3071,17 @@
    ],
    "derniersAccidents": [
     {
+     "date": "02/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Ebola en Ituri : 50 millions USD de la Banque mondiale pour appuyer les familles affectées",
+     "extrait": "Plus de 37 000 personnes affectées par l’épidémie d’Ebola en Ituri vont bénéficier d’un appui social destiné à favoriser leur relèvement économique.",
+     "lieu": "Ituri, Bas-Uele",
+     "recoupe": false,
+     "src": "Radio Okapi (RD Congo)",
+     "url": "https://www.radiookapi.net/2026/11/27/actualite/sante/ebola-en-ituri-50-millions-usd-de-la-banque-mondiale-pour-appuyer-les"
+    },
+    {
      "date": "01/01/2027",
      "type": "Épidémies",
      "niveau": "mod",
@@ -3102,17 +3113,6 @@
      "recoupe": false,
      "src": "Actualité.cd",
      "url": "https://actualite.cd/2027/01/01/haut-uele-cinq-personnes-perissent-dans-un-incendie-giro-au-premier-jour-de-lannee-2027"
-    },
-    {
-     "date": "01/01/2027",
-     "type": "Épidémies",
-     "niveau": "mod",
-     "titre": "Ebola en Ituri : 50 millions USD de la Banque mondiale pour appuyer les familles affectées",
-     "extrait": "Plus de 37 000 personnes affectées par l’épidémie d’Ebola en Ituri vont bénéficier d’un appui social destiné à favoriser leur relèvement économique.",
-     "lieu": "Ituri, Bas-Uele",
-     "recoupe": false,
-     "src": "Radio Okapi (RD Congo)",
-     "url": "https://www.radiookapi.net/2026/11/27/actualite/sante/ebola-en-ituri-50-millions-usd-de-la-banque-mondiale-pour-appuyer-les"
     },
     {
      "date": "01/01/2027",
@@ -3184,7 +3184,7 @@
    "tendance": [
     94,
     17,
-    1038,
+    1042,
     163
    ],
    "lieux": [
@@ -4792,8 +4792,8 @@
    "tendance": [
     13,
     2,
-    245,
-    54
+    244,
+    55
    ],
    "lieux": [
     [
@@ -7216,8 +7216,8 @@
    "tendance": [
     12,
     7,
-    347,
-    170
+    346,
+    171
    ],
    "lieux": [
     [
@@ -8768,7 +8768,7 @@
    "tendance": [
     12,
     1,
-    372,
+    373,
     70
    ],
    "lieux": [
@@ -10757,7 +10757,7 @@
    "tendance": [
     16,
     4,
-    356,
+    357,
     89
    ],
    "lieux": [
@@ -12584,7 +12584,7 @@
    "tendance": [
     280,
     45,
-    2748,
+    2750,
     416
    ],
    "lieux": [
@@ -15221,8 +15221,8 @@
    "tendance": [
     46,
     17,
-    1465,
-    749
+    1464,
+    750
    ],
    "lieux": [
     [
@@ -17363,7 +17363,7 @@
     2,
     3,
     194,
-    188
+    187
    ],
    "lieux": [
     [
