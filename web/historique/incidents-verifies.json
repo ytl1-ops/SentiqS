@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T06:05:30.824Z",
+ "genere": "2027-01-02T07:04:34.885Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -879,7 +879,7 @@
    "terroristesConfirmes": 0
   },
   "CM": {
-   "score": 5.6,
+   "score": 5.8,
    "evenements": 9,
    "confirmes": 3,
    "terroristes": 1,
@@ -900,7 +900,7 @@
    "terroristesConfirmes": 0
   },
   "DZ": {
-   "score": 3.7,
+   "score": 3.6,
    "evenements": 12,
    "confirmes": 2,
    "terroristes": 0,
@@ -1068,8 +1068,8 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.3,
-   "evenements": 187,
+   "score": 50.9,
+   "evenements": 188,
    "confirmes": 60,
    "terroristes": 11,
    "terroristesConfirmes": 6
@@ -3158,15 +3158,21 @@
    "tendance": [
     94,
     16,
-    1028,
+    1033,
     157
    ],
    "lieux": [
     [
      "Ituri",
-     13,
+     14,
      8,
      [
+      [
+       "02/01/2027",
+       "Les rebelles du M23 et le gouvernement de la RDC n’acceptent pas un cessez-le-feu humanitaire d’un mois",
+       "The Observer (Ouganda)",
+       "https://observer.ug/news/m23-rebels-drc-govt-agree-to-one-month-humanitarian-ceasefire/"
+      ],
       [
        "23/12/2026",
        "Ituri - Près de 3 000 civils trouvent refuge auprès de la MONUSCO à Gina face aux violences armées",
@@ -3190,12 +3196,6 @@
        "Ituri : près de 9 000 élèves privés de cours après des attaques des ADF à Mambasa",
        "Actualité.cd",
        "https://actualite.cd/2026/12/18/ituri-pres-de-9-000-eleves-prives-de-cours-apres-des-attaques-des-adf-mambasa"
-      ],
-      [
-       "14/12/2026",
-       "RDC : des combats touchent un poste de santé de MSF dans un camp de déplacés en Ituri",
-       "Actualité.cd",
-       "https://actualite.cd/2026/12/13/rdc-des-combats-touchent-un-poste-de-sante-de-msf-dans-un-camp-de-deplaces-en-ituri"
       ]
      ]
     ],
@@ -3496,6 +3496,74 @@
      ]
     ],
     [
+     "South Kivu",
+     5,
+     0,
+     [
+      [
+       "02/01/2027",
+       "Les rebelles du M23 et le gouvernement de la RDC n’acceptent pas un cessez-le-feu humanitaire d’un mois",
+       "The Observer (Ouganda)",
+       "https://observer.ug/news/m23-rebels-drc-govt-agree-to-one-month-humanitarian-ceasefire/"
+      ],
+      [
+       "01/01/2027",
+       "Nouvelles attaques signalées dans le Sud-Kivu quelques heures après le début de la trêve",
+       "New Times Rwanda",
+       "https://www.newtimes.co.rw/article/41622/news/africa/fresh-attacks-reported-in-south-kivu-hours-after-truce-begins"
+      ],
+      [
+       "08/12/2026",
+       "De nouveaux affrontements dans la province du Sud-Kivu en RDC menacent les civils",
+       "Africanews",
+       "http://www.africanews.com/2026/12/08/renewed-clashes-in-dr-congos-south-kivu-province-threaten-civilians/"
+      ],
+      [
+       "06/12/2026",
+       "Les rebelles du FRN chassent les troupes gouvernementales de Bitale, au Sud-Kivu",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/06/frn-rebels-push-government-troops-out-of-bitale-south-kivu/"
+      ],
+      [
+       "03/12/2026",
+       "Des attaques de drones submergent un hôpital alors que les combats s'intensifient dans l'est de la RDC",
+       "Africanews",
+       "http://www.africanews.com/2026/12/03/drone-attacks-overwhelm-hospital-as-fighting-intensifies-in-eastern-dr-congo/"
+      ]
+     ]
+    ],
+    [
+     "North Kivu",
+     4,
+     0,
+     [
+      [
+       "02/01/2027",
+       "Les rebelles du M23 et le gouvernement de la RDC n’acceptent pas un cessez-le-feu humanitaire d’un mois",
+       "The Observer (Ouganda)",
+       "https://observer.ug/news/m23-rebels-drc-govt-agree-to-one-month-humanitarian-ceasefire/"
+      ],
+      [
+       "18/12/2026",
+       "RD Congo: Les attaques contre les établissements de santé mettent en danger la sécurité des patients et du personnel dans la province du Nord-Kivu, en RDC",
+       "ReliefWeb",
+       "https://reliefweb.int/report/democratic-republic-congo/attacks-healthcare-facilities-jeopardise-patient-and-staff-safety-north-kivu-province-drc"
+      ],
+      [
+       "16/12/2026",
+       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
+      ],
+      [
+       "11/12/2026",
+       "Affrontements entre les FARDC et les FRN à Luola et Nzanganano, près de Pinga",
+       "Taarifa Rwanda",
+       "https://taarifa.rw/2026/12/11/fardc-clash-with-frn-in-luola-and-nzanganano-near-pinga/"
+      ]
+     ]
+    ],
+    [
      "Rutshuru",
      4,
      0,
@@ -3527,37 +3595,6 @@
      ]
     ],
     [
-     "South Kivu",
-     4,
-     0,
-     [
-      [
-       "01/01/2027",
-       "Nouvelles attaques signalées dans le Sud-Kivu quelques heures après le début de la trêve",
-       "New Times Rwanda",
-       "https://www.newtimes.co.rw/article/41622/news/africa/fresh-attacks-reported-in-south-kivu-hours-after-truce-begins"
-      ],
-      [
-       "08/12/2026",
-       "De nouveaux affrontements dans la province du Sud-Kivu en RDC menacent les civils",
-       "Africanews",
-       "http://www.africanews.com/2026/12/08/renewed-clashes-in-dr-congos-south-kivu-province-threaten-civilians/"
-      ],
-      [
-       "06/12/2026",
-       "Les rebelles du FRN chassent les troupes gouvernementales de Bitale, au Sud-Kivu",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/06/frn-rebels-push-government-troops-out-of-bitale-south-kivu/"
-      ],
-      [
-       "03/12/2026",
-       "Des attaques de drones submergent un hôpital alors que les combats s'intensifient dans l'est de la RDC",
-       "Africanews",
-       "http://www.africanews.com/2026/12/03/drone-attacks-overwhelm-hospital-as-fighting-intensifies-in-eastern-dr-congo/"
-      ]
-     ]
-    ],
-    [
      "Kisangani",
      3,
      0,
@@ -3579,31 +3616,6 @@
        "Deux écoles à Kisangani suspendent les cours après des affrontements entre élèves ayant fait une dizaine de blessés",
        "Actualité.cd",
        "https://actualite.cd/2026/12/18/deux-ecoles-kisangani-suspendent-les-cours-apres-des-affrontements-entre-eleves-ayant"
-      ]
-     ]
-    ],
-    [
-     "North Kivu",
-     3,
-     0,
-     [
-      [
-       "18/12/2026",
-       "RD Congo: Les attaques contre les établissements de santé mettent en danger la sécurité des patients et du personnel dans la province du Nord-Kivu, en RDC",
-       "ReliefWeb",
-       "https://reliefweb.int/report/democratic-republic-congo/attacks-healthcare-facilities-jeopardise-patient-and-staff-safety-north-kivu-province-drc"
-      ],
-      [
-       "16/12/2026",
-       "Les rebelles du FRN bombardent les FARDC à Faringo et Luola",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/16/frn-rebels-bombard-fardc-in-faringo-and-luola/"
-      ],
-      [
-       "11/12/2026",
-       "Affrontements entre les FARDC et les FRN à Luola et Nzanganano, près de Pinga",
-       "Taarifa Rwanda",
-       "https://taarifa.rw/2026/12/11/fardc-clash-with-frn-in-luola-and-nzanganano-near-pinga/"
       ]
      ]
     ],
@@ -3904,7 +3916,7 @@
      "niveau": "mod",
      "titre": "Les rebelles du M23 et le gouvernement de la RDC n’acceptent pas un cessez-le-feu humanitaire d’un mois",
      "extrait": "",
-     "lieu": "",
+     "lieu": "North Kivu, South Kivu",
      "recoupe": false,
      "src": "The Observer (Ouganda)",
      "url": "https://observer.ug/news/m23-rebels-drc-govt-agree-to-one-month-humanitarian-ceasefire/"
@@ -4754,7 +4766,7 @@
    "tendance": [
     14,
     2,
-    245,
+    246,
     52
    ],
    "lieux": [
@@ -6284,7 +6296,7 @@
    "tendance": [
     31,
     13,
-    415,
+    416,
     222
    ],
    "lieux": [
@@ -7636,8 +7648,8 @@
      3
     ],
     "Manifestations et émeutes": [
-     9,
      10,
+     11,
      1
     ],
     "Autres violences": [
@@ -7831,9 +7843,9 @@
     }
    ],
    "tendance": [
-    26,
+    27,
     4,
-    202,
+    204,
     27
    ],
    "lieux": [
@@ -7929,6 +7941,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "02/01/2027",
+     "type": "Manifestations et émeutes",
+     "niveau": "high",
+     "titre": "Les gouverneurs protestent contre les nouvelles règles SHA alors que des milliers de personnes risquent de manquer de traitement",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Kenyans.co.ke",
+     "url": "https://www.kenyans.co.ke/news/130632-governors-raise-alarm-over-sha-rules-locking-out-county-hospitals"
+    },
     {
      "date": "31/12/2026",
      "type": "Attaques et combats",
@@ -8027,17 +8050,6 @@
      "recoupe": false,
      "src": "The Standard — Kenya",
      "url": "https://www.standardmedia.co.ke/article/2001564781/us-based-kenyan-woman-survives-attack-by-caretaker-during-christmas-visit"
-    },
-    {
-     "date": "21/12/2026",
-     "type": "Autres violences",
-     "niveau": "high",
-     "titre": "Le KHRC demande l'arrestation d'assaillants de Sifuna, des financiers démasqués",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Citizen Digital",
-     "url": "https://citizen.digital/article/khrc-demands-sifuna-rally-attackers-arrested-financiers-unmasked-n395957"
     }
    ]
   },
@@ -9502,7 +9514,7 @@
    "tendance": [
     42,
     39,
-    432,
+    431,
     303
    ],
    "lieux": [
@@ -10382,8 +10394,8 @@
    "tendance": [
     6,
     2,
-    115,
-    33
+    114,
+    34
    ],
    "lieux": [
     [
@@ -12140,19 +12152,19 @@
      5
     ],
     "Criminalité violente": [
-     18,
+     17,
      21,
-     3
+     4
     ],
     "Attaques et combats": [
-     108,
-     123,
+     109,
+     124,
      15
     ],
     "Terrorisme": [
-     38,
+     37,
      47,
-     9
+     10
     ],
     "Manifestations et émeutes": [
      22,
@@ -12499,10 +12511,10 @@
     }
    ],
    "tendance": [
-    282,
-    43,
-    2758,
-    397
+    281,
+    45,
+    2754,
+    403
    ],
    "lieux": [
     [
@@ -12988,9 +13000,15 @@
     ],
     [
      "Benue",
-     7,
+     8,
      0,
      [
+      [
+       "02/01/2027",
+       "Attaques de bergers: Ugboju est devenu une zone de guerre - Akoh déplore",
+       "Daily Post",
+       "https://dailypost.ng/2027/01/02/herdsmen-attacks-ugboju-has-become-a-war-zone-akoh-laments/"
+      ],
       [
        "01/01/2027",
        "Des tireurs tuent cinq personnes, en blessent deux dans de nouvelles embuscades sur les communautés du Plateau",
@@ -13014,12 +13032,6 @@
        "2027: Dickson dirigera la protestation devant IGP et l'INEC à la suite d'attaques violentes",
        "Vanguard",
        "https://www.vanguardngr.com/2026/12/2027-dickson-to-lead-protest-to-igp-inec-over-violent-attacks/"
-      ],
-      [
-       "23/12/2026",
-       "Le PDP tire la sonnette d'alarme alors que des voyous attaquent un lieu de campagne à Benue",
-       "Daily Post",
-       "https://dailypost.ng/2026/12/22/breaking-gunmen-burn-down-pdp-campaign-venue-in-benue/"
       ]
      ]
     ],
@@ -13920,6 +13932,17 @@
      "date": "02/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
+     "titre": "Attaques de bergers: Ugboju est devenu une zone de guerre - Akoh déplore",
+     "extrait": "",
+     "lieu": "Benue",
+     "recoupe": false,
+     "src": "Daily Post",
+     "url": "https://dailypost.ng/2027/01/02/herdsmen-attacks-ugboju-has-become-a-war-zone-akoh-laments/"
+    },
+    {
+     "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
      "titre": "Un adolescent britannique brandissant un couteau attaque un Nigérian lors d'abus racistes",
      "extrait": "",
      "lieu": "",
@@ -14014,17 +14037,6 @@
      "recoupe": false,
      "src": "The Sun Nigeria",
      "url": "https://thesun.ng/atiku-mocks-governor-radda-over-repentant-bandit-in-katsina/"
-    },
-    {
-     "date": "01/01/2027",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Les troupes tuent deux terroristes et sauvent une personne enlevée à Katsina",
-     "extrait": "",
-     "lieu": "Katsina, Borno",
-     "recoupe": true,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/troops-kill-two-terrorists-rescue-abductee-in-katsina/"
     }
    ]
   },
@@ -14249,8 +14261,8 @@
    "tendance": [
     40,
     4,
-    269,
-    36
+    267,
+    38
    ],
    "lieux": [
     [
@@ -15138,8 +15150,8 @@
    "tendance": [
     45,
     17,
-    1471,
-    737
+    1470,
+    739
    ],
    "lieux": [
     [
@@ -15553,8 +15565,8 @@
    "tendance": [
     40,
     9,
-    281,
-    34
+    280,
+    35
    ],
    "lieux": [
     [
@@ -16856,7 +16868,7 @@
    "tendance": [
     18,
     3,
-    268,
+    269,
     21
    ],
    "lieux": [
@@ -17267,8 +17279,8 @@
    "tendance": [
     2,
     3,
-    195,
-    190
+    194,
+    191
    ],
    "lieux": [
     [
@@ -18585,7 +18597,7 @@
    "tendance": [
     34,
     1,
-    380,
+    382,
     24
    ],
    "lieux": [
