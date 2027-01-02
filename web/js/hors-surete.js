@@ -241,7 +241,10 @@ function aImpactSurete(f) {
     const k = R.enjeuxSurete({ titre: t, cat: f && f.cat }).cle;
     if (FAMILLES_A_RISQUE.includes(k)) return true;
   }
-  const impact = (typeof require === 'function') ? require('./noyau.js').impactSurete : racine.impactSurete;
+  // Dans la Présentation 1 construite pour le navigateur, noyau n'est pas
+  // embarqué : on lit alors la fonction de la page.
+  let impact = racine.impactSurete;
+  if (typeof require === 'function') { try { impact = require('./noyau.js').impactSurete; } catch (e) { /* page */ } }
   return !!(impact && impact({ title: fr || titre, cat: f && f.cat }));
 }
 

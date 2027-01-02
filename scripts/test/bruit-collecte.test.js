@@ -36,3 +36,10 @@ test('l\'appli applique la règle et protège les faits qui comptent dans un niv
   assert.match(HTML, /H\.estBruit\([^\n]*\) && !actuFaitLeNiveau\(a\)/);
   assert.match(HTML, /!estBruitSurete\(a\);/);
 });
+
+test('la Présentation 1 construite pour le navigateur applique la règle sans planter', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'js', 'presentation-1.js'), 'utf8');
+  const racine = {};
+  new Function('self', src)(racine);
+  assert.strictEqual(racine.SentiqPresentation1.horsSurete.aImpactSurete({ titre: 'La société annonce son résultat net' }), false);
+});
