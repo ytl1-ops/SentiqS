@@ -4085,6 +4085,7 @@ html.force-mobile .view-note{display:none}
 html.force-mobile #dashEntete{display:none}
 html.force-mobile .stbar{position:static;flex-direction:column;align-items:flex-start;gap:2px;text-transform:none;letter-spacing:0;font-weight:500}
 
+.feed-suite{padding:10px 14px;font-size:var(--fs-micro);font-weight:700;color:var(--lg);text-align:center;border-top:2px solid var(--b);}
 </style>
 <!-- Sélecteurs [style*=…] compilés en classes : voir web/js/styles-rapides.js (recalcul de style ÷ 10). -->
 <script src="js/styles-rapides.js"></script>
@@ -17916,7 +17917,16 @@ let _renderFeedGen = 0;
 // plus pertinentes selon le tri courant, et « Afficher plus » en ajoute.
 const FLUX_PAGE = 40;
 let _fluxLimite = FLUX_PAGE, _fluxSignature = '';
-function fluxPlus() { _fluxLimite += FLUX_PAGE; renderFeed(); }
+// 02/01/2027 (YORO) : les actus en plus s'ajoutent SOUS celles déjà affichées.
+// Chaque page est groupée par pays à part ; sinon les nouvelles se glissaient
+// plus haut, dans les pays déjà à l'écran, et rien ne semblait arriver.
+let _fluxAjout = false;
+function fluxPlus() { _fluxLimite += FLUX_PAGE; _fluxAjout = true; renderFeed(); }
+function pagesFlux(arts) {
+  const pages = [];
+  for (let i = 0; i < arts.length; i += FLUX_PAGE) pages.push(arts.slice(i, i + FLUX_PAGE));
+  return pages;
+}
 
 // Menu « Plus » de l'en-tete et barres d'export repliees (21/10/2026).
 // Le menu ferme au clic ailleurs et a Echap ; les barres d'export (Flux,
@@ -19329,10 +19339,6 @@ async function renderFeed() {
   // via PAYS_INFO) : il suffit de construire la liste des pays a grouper a
   // partir des articles reellement presents (tous les 54 pays), et non d'une
   // liste figee.
-  const paysAGrouper = fGeo !== 'all'
-    ? [fGeo]
-    : [...new Set(arts.map(a => a.cy).filter(cy => cy && cy !== 'INT' && PAYS_INFO[cy]))];
-
   function buildVilleBlock(ville, g) {
     const total = g.sansCommune.length + Object.values(g.communes).flat().length;
     const badgeEstime = g.estime ? '<span class="feed-estime">'+(LANG==='en'?'Estimated':'Estimé')+'</span>' : '';
@@ -19358,10 +19364,18 @@ async function renderFeed() {
   }
 
   let html = '';
+  pagesFlux(arts).forEach((lot, iPage) => {
+  if (iPage) {
+    html += '<div class="feed-suite" role="separator">'+(LANG==='en'?'More news':'Suite')+' · '+
+      (iPage*FLUX_PAGE+1)+' – '+(iPage*FLUX_PAGE+lot.length)+'</div>';
+  }
+  const paysAGrouper = fGeo !== 'all'
+    ? [fGeo]
+    : [...new Set(lot.map(a => a.cy).filter(cy => cy && cy !== 'INT' && PAYS_INFO[cy]))];
   const sansVilleGlobal = [];
 
   paysAGrouper.forEach(cyCode => {
-    const artsCe = arts.filter(a => a.cy === cyCode);
+    const artsCe = lot.filter(a => a.cy === cyCode);
     if (!artsCe.length) return;
 
     const groups = {}; // ville -> { sansCommune:[], communes:{nom:[...]} }
@@ -19434,6 +19448,7 @@ async function renderFeed() {
     '</div>';
     html += '<div class="flux-liste">'+sansVilleGlobal.map(renderOneArt).join('')+'</div>';
   }
+  });
 
   // ── Bandeau tableau de bord pays : deja construit en tete de fonction
   // (dashBanner0), reutilise ici pour le cas "articles trouves". ──
@@ -19450,7 +19465,9 @@ async function renderFeed() {
   // Rendu différé : on vide d'abord le conteneur pour libérer le thread,
   // puis on injecte le HTML au prochain frame disponible du navigateur.
   // Cela évite le gel de l'interface pendant la construction du DOM.
-  c.innerHTML = '';
+  // Ajout de page : on ne vide pas, la lecture reste où elle est.
+  if (!_fluxAjout) c.innerHTML = '';
+  _fluxAjout = false;
   requestAnimationFrame(() => {
     if (_monGen !== _renderFeedGen) return; // idem, verifie a nouveau juste avant l'ecriture DOM
     const reste = artsEvt.length - arts.length;
