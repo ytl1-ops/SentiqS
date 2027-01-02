@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T10:15:20.802Z",
+ "genere": "2027-01-02T11:29:42.110Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -303,6 +303,15 @@
   "MZ": [
    {
     "cy": "MZ",
+    "date": "02/01/2027",
+    "title": "Des islamistes présumés ont tué 34 personnes dans une attaque au Mozambique",
+    "level": "rouge",
+    "weight": 2,
+    "src": "Punch Nigeria",
+    "url": "https://punchng.com/suspected-islamists-kill-34-in-mozambique-attack/?utm_source=rss.punchng.com&utm_medium=web"
+   },
+   {
+    "cy": "MZ",
     "date": "30/12/2026",
     "title": "Attaques au Mozambique : 6 000 personnes déplacées à Niassa",
     "level": "marron",
@@ -466,7 +475,7 @@
     "title": "Une attaque de drone tue le caméraman d'Al Jazeera Eltayib Hassan au Soudan",
     "level": "rouge",
     "weight": 2,
-    "src": "Hiiraan Online — Somalie · JoyOnline · Zambia Monitor",
+    "src": "Hiiraan Online — Somalie · AllAfrica (SD) · JoyOnline",
     "url": "https://www.hiiraan.com/news4/2026/Dec/207134/drone_attack_kills_al_jazeera_cameraman_eltayib_hassan_in_sudan.aspx"
    },
    {
@@ -875,7 +884,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 22.8,
+   "score": 21.5,
    "evenements": 74,
    "confirmes": 21,
    "terroristes": 1,
@@ -952,7 +961,7 @@
    "terroristesConfirmes": 0
   },
   "GH": {
-   "score": 1.9,
+   "score": 2.7,
    "evenements": 12,
    "confirmes": 0,
    "terroristes": 0,
@@ -987,7 +996,7 @@
    "terroristesConfirmes": 0
   },
   "KE": {
-   "score": 2.2,
+   "score": 2.1,
    "evenements": 11,
    "confirmes": 1,
    "terroristes": 0,
@@ -1065,8 +1074,8 @@
   },
   "MZ": {
    "score": 10.1,
-   "evenements": 20,
-   "confirmes": 5,
+   "evenements": 21,
+   "confirmes": 6,
    "terroristes": 8,
    "terroristesConfirmes": 2
   },
@@ -1085,7 +1094,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52.1,
+   "score": 52.8,
    "evenements": 187,
    "confirmes": 59,
    "terroristes": 11,
@@ -1106,7 +1115,7 @@
    "terroristesConfirmes": 0
   },
   "SD": {
-   "score": 16.3,
+   "score": 16.2,
    "evenements": 33,
    "confirmes": 9,
    "terroristes": 0,
@@ -1127,7 +1136,7 @@
    "terroristesConfirmes": 0
   },
   "SO": {
-   "score": 6.4,
+   "score": 6.3,
    "evenements": 25,
    "confirmes": 3,
    "terroristes": 1,
@@ -1970,7 +1979,7 @@
     11,
     5,
     329,
-    184
+    183
    ],
    "lieux": [
     [
@@ -2246,7 +2255,7 @@
    "tendance": [
     8,
     2,
-    77,
+    78,
     16
    ],
    "lieux": [
@@ -3175,7 +3184,7 @@
    "tendance": [
     94,
     17,
-    1032,
+    1038,
     163
    ],
    "lieux": [
@@ -4783,8 +4792,8 @@
    "tendance": [
     13,
     2,
-    246,
-    53
+    245,
+    54
    ],
    "lieux": [
     [
@@ -5404,7 +5413,7 @@
    "tendance": [
     14,
     2,
-    308,
+    311,
     80
    ],
    "lieux": [
@@ -6070,7 +6079,7 @@
    "tendance": [
     3,
     0,
-    288,
+    289,
     35
    ],
    "lieux": [
@@ -6128,8 +6137,8 @@
    "stats": {
     "Attaques et combats": [
      12,
-     20,
-     5
+     21,
+     6
     ],
     "Autres violences": [
      8,
@@ -6137,9 +6146,9 @@
      3
     ],
     "Manifestations et émeutes": [
-     8,
+     7,
      13,
-     3
+     4
     ],
     "Terrorisme": [
      1,
@@ -6311,10 +6320,10 @@
     }
    ],
    "tendance": [
-    31,
-    12,
-    414,
-    221
+    30,
+    14,
+    413,
+    222
    ],
    "lieux": [
     [
@@ -6339,6 +6348,25 @@
        "1 mort et 5 soldats blessés lors d'affrontements liés à la démolition du Cercle",
        "Ghanaian Times",
        "https://ghanaiantimes.com.gh/1-dead-5-soldiers-injured-in-circle-demolition-clash/"
+      ]
+     ]
+    ],
+    [
+     "Bono",
+     2,
+     1,
+     [
+      [
+       "02/01/2027",
+       "Un tué, 12 tués dans un affrontement de factions rivales de la reine mère dans la région de Bono",
+       "Citi Newsroom",
+       "https://www.citinewsroom.com/2027/01/one-killed-12-shot-in-rival-queen-mother-factions-clash-in-bono-region/"
+      ],
+      [
+       "26/11/2026",
+       "Les parties prenantes de la région de Bono Est appellent à une action collective alors que la menace terroriste se rapproche des frontières du Ghana",
+       "JoyOnline",
+       "https://www.myjoyonline.com/stakeholders-in-the-bono-east-region-call-for-collective-action-as-terrorism-threat-nears-ghanas-borders/"
       ]
      ]
     ],
@@ -6432,19 +6460,6 @@
      ]
     ],
     [
-     "Bono",
-     1,
-     1,
-     [
-      [
-       "26/11/2026",
-       "Les parties prenantes de la région de Bono Est appellent à une action collective alors que la menace terroriste se rapproche des frontières du Ghana",
-       "JoyOnline",
-       "https://www.myjoyonline.com/stakeholders-in-the-bono-east-region-call-for-collective-action-as-terrorism-threat-nears-ghanas-borders/"
-      ]
-     ]
-    ],
-    [
      "Nkwanta",
      1,
      0,
@@ -6498,6 +6513,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "high",
+     "titre": "Un tué, 12 tués dans un affrontement de factions rivales de la reine mère dans la région de Bono",
+     "extrait": "",
+     "lieu": "Bono",
+     "recoupe": false,
+     "src": "Citi Newsroom",
+     "url": "https://www.citinewsroom.com/2027/01/one-killed-12-shot-in-rival-queen-mother-factions-clash-in-bono-region/"
+    },
     {
      "date": "01/01/2027",
      "type": "Terrorisme",
@@ -6596,17 +6622,6 @@
      "recoupe": false,
      "src": "Citi Newsroom",
      "url": "https://www.citinewsroom.com/2026/12/csa-alerts-public-to-ongoing-microsoft-server-attacks/"
-    },
-    {
-     "date": "20/12/2026",
-     "type": "Criminalité violente",
-     "niveau": "crit",
-     "titre": "Ghana : la police déjoue un braquage armé visant le site minier de Kunche, quatre suspects aux arrêts",
-     "extrait": "La police du Haut-Ghana occidental a neutralisé un commando qui préparait l’attaque d’une installation aurifère.",
-     "lieu": "Central Region, Eastern Region",
-     "recoupe": true,
-     "src": "Mali 24",
-     "url": "https://mali24.info/ghana-la-police-dejoue-un-braquage-arme-visant-le-site-minier-de-kunche-quatre-suspects-aux-arrets/"
     }
    ]
   },
@@ -7201,8 +7216,8 @@
    "tendance": [
     12,
     7,
-    348,
-    169
+    347,
+    170
    ],
    "lieux": [
     [
@@ -9084,7 +9099,7 @@
    "tendance": [
     12,
     0,
-    182,
+    183,
     45
    ],
    "lieux": [
@@ -9547,8 +9562,8 @@
    "tendance": [
     42,
     38,
-    429,
-    300
+    426,
+    303
    ],
    "lieux": [
     [
@@ -10427,7 +10442,7 @@
    "tendance": [
     6,
     2,
-    113,
+    114,
     35
    ],
    "lieux": [
@@ -10742,8 +10757,8 @@
    "tendance": [
     16,
     4,
-    358,
-    87
+    356,
+    89
    ],
    "lieux": [
     [
@@ -11022,7 +11037,7 @@
     6,
     2,
     95,
-    19
+    20
    ],
    "lieux": [
     [
@@ -11174,8 +11189,8 @@
      0
     ],
     "Attaques et combats": [
-     3,
-     3,
+     4,
+     4,
      0
     ],
     "Enlèvements": [
@@ -11191,8 +11206,8 @@
      0
     ],
     "Incendies et explosions accidentelles": [
-     1,
-     1,
+     2,
+     2,
      0
     ],
     "Accidents de la route": [
@@ -11224,9 +11239,32 @@
        "https://www.jornalnoticias.co.mz/sociedade-nacional/um-choque-frontal-entre-carros-na-noite-de-sabado-26-de-dezembro-na-estrada-nacional-n-o-1-en1-pouco-depois-das-bombas-de-chidenguele-no-distrito-de-mandlakazi-em-gaza-resultou-na-morte-de-qu/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
       ]
      ]
+    ],
+    [
+     "Quelimane",
+     1,
+     [
+      [
+       "02/01/2027",
+       "Incendie dans un magasin chinois à Quelimane",
+       "O Pais Mozambique",
+       "https://opais.co.mz/incendio-destroi-loja-chinesa-em-quelimane/"
+      ]
+     ]
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "02/01/2027",
+     "type": "Incendies et explosions accidentelles",
+     "niveau": "mod",
+     "titre": "Incendie dans un magasin chinois à Quelimane",
+     "extrait": "",
+     "lieu": "Quelimane",
+     "recoupe": false,
+     "src": "O Pais Mozambique",
+     "url": "https://opais.co.mz/incendio-destroi-loja-chinesa-em-quelimane/"
+    },
     {
      "date": "01/01/2027",
      "type": "Épidémies",
@@ -11284,12 +11322,49 @@
     }
    ],
    "tendance": [
-    36,
+    37,
     5,
     257,
-    31
+    32
    ],
    "lieux": [
+    [
+     "Niassa",
+     9,
+     4,
+     [
+      [
+       "02/01/2027",
+       "Des islamistes présumés ont tué 34 personnes dans une attaque au Mozambique",
+       "Punch Nigeria",
+       "https://punchng.com/suspected-islamists-kill-34-in-mozambique-attack/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "02/01/2027",
+       "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
+       "O Pais Mozambique",
+       "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
+      ],
+      [
+       "01/01/2027",
+       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
+       "Africanews — Chaine panafricaine",
+       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
+      ],
+      [
+       "30/12/2026",
+       "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
+       "Punch Nigeria",
+       "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
+      ],
+      [
+       "30/12/2026",
+       "Le gouvernement reconnaît la gravité des actes terroristes à Cabo Delgado et Niassa",
+       "Jornal Notícias",
+       "https://www.jornalnoticias.co.mz/destaque/governo-reconhece-gravidade-dos-actos-terroristas-em-cabo-delgado-e-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
+      ]
+     ]
+    ],
     [
      "Cabo Delgado",
      8,
@@ -11324,43 +11399,6 @@
        "La FADM admet la mort lors d'une confrontation avec des napamas à Cabo Delgado",
        "O Pais Mozambique",
        "https://opais.co.mz/fadm-admitem-mortos-em-confronto-com-naparamas-em-cabo-delgado/"
-      ]
-     ]
-    ],
-    [
-     "Niassa",
-     8,
-     4,
-     [
-      [
-       "02/01/2027",
-       "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
-       "O Pais Mozambique",
-       "https://opais.co.mz/ataques-armados-no-niassa-deixam-34-pessoas-decapitadas-e-16-desaparecidas/"
-      ],
-      [
-       "01/01/2027",
-       "Nord du Mozambique : au moins 42 morts dans de nouvelles attaques",
-       "Africanews — Chaine panafricaine",
-       "http://fr.africanews.com/2026/12/28/nord-du-mozambique-au-moins-42-morts-dans-de-nouvelles-attaques/"
-      ],
-      [
-       "30/12/2026",
-       "34 hommes enlevés décapités après l'attaque de l'église du Mozambique",
-       "Punch Nigeria",
-       "https://punchng.com/34-abducted-men-found-beheaded-after-mozambique-church-attack/?utm_source=rss.punchng.com&utm_medium=web"
-      ],
-      [
-       "30/12/2026",
-       "Le gouvernement reconnaît la gravité des actes terroristes à Cabo Delgado et Niassa",
-       "Jornal Notícias",
-       "https://www.jornalnoticias.co.mz/destaque/governo-reconhece-gravidade-dos-actos-terroristas-em-cabo-delgado-e-niassa/?utm_source=rss-geral&utm_medium=rss&utm_campaign=rss_feed"
-      ],
-      [
-       "22/12/2026",
-       "Au moins 12 morts après les enlèvements de l'église de Niassa",
-       "Zitamar News",
-       "https://www.zitamar.com/at-least-12-found-dead-after-niassa-church-abductions/"
       ]
      ]
     ],
@@ -11501,6 +11539,17 @@
    "derniers": [
     {
      "date": "02/01/2027",
+     "type": "Attaques et combats",
+     "niveau": "crit",
+     "titre": "Des islamistes présumés ont tué 34 personnes dans une attaque au Mozambique",
+     "extrait": "",
+     "lieu": "Niassa",
+     "recoupe": true,
+     "src": "Punch Nigeria",
+     "url": "https://punchng.com/suspected-islamists-kill-34-in-mozambique-attack/?utm_source=rss.punchng.com&utm_medium=web"
+    },
+    {
+     "date": "02/01/2027",
      "type": "Autres violences",
      "niveau": "crit",
      "titre": "Attentats à Niassa : 34 personnes décapitées et 16 disparues",
@@ -11597,17 +11646,6 @@
      "recoupe": false,
      "src": "Carta de Moçambique",
      "url": "https://cartamz.com/destaque/56021/terrorismo-insurgentes-matam-seis-pessoas-em-novo-ataque-em-muidumbe/"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Terrorisme",
-     "niveau": "crit",
-     "titre": "Terrorisme: l'archevêque de Nampula parle du massacre de 32 personnes à Nipepe",
-     "extrait": "",
-     "lieu": "Nampula",
-     "recoupe": false,
-     "src": "Carta de Moçambique",
-     "url": "https://cartamz.com/destaque/56019/terrorismo-arcebispo-de-nampula-fala-em-chacina-de-32-pessoas-em-nipepe/"
     }
    ]
   },
@@ -12182,7 +12220,7 @@
     "Enlèvements": [
      57,
      62,
-     5
+     4
     ],
     "Criminalité violente": [
      17,
@@ -12545,9 +12583,9 @@
    ],
    "tendance": [
     280,
-    46,
-    2755,
-    409
+    45,
+    2748,
+    416
    ],
    "lieux": [
     [
@@ -14076,9 +14114,9 @@
   "RW": {
    "stats": {
     "Attaques et combats": [
+     1,
      2,
-     2,
-     0
+     1
     ],
     "Terrorisme": [
      1,
@@ -14124,10 +14162,10 @@
     }
    ],
    "tendance": [
-    4,
-    0,
-    74,
-    10
+    3,
+    1,
+    73,
+    11
    ],
    "lieux": [
     [
@@ -14199,9 +14237,9 @@
      1
     ],
     "Attaques et combats": [
-     31,
+     30,
      32,
-     1
+     2
     ],
     "Manifestations et émeutes": [
      3,
@@ -14292,10 +14330,10 @@
     }
    ],
    "tendance": [
-    40,
-    4,
+    39,
+    5,
     268,
-    40
+    41
    ],
    "lieux": [
     [
@@ -15183,7 +15221,7 @@
    "tendance": [
     46,
     17,
-    1461,
+    1465,
     749
    ],
    "lieux": [
@@ -15598,7 +15636,7 @@
    "tendance": [
     42,
     9,
-    281,
+    282,
     36
    ],
    "lieux": [
@@ -16198,7 +16236,7 @@
     40,
     8,
     281,
-    38
+    39
    ],
    "lieux": [
     [
@@ -16631,7 +16669,7 @@
    "tendance": [
     4,
     0,
-    47,
+    48,
     22
    ],
    "lieux": [
@@ -17325,7 +17363,7 @@
     2,
     3,
     194,
-    189
+    188
    ],
    "lieux": [
     [
@@ -17680,7 +17718,7 @@
    "tendance": [
     11,
     1,
-    485,
+    488,
     17
    ],
    "lieux": [
@@ -17993,8 +18031,8 @@
    "tendance": [
     1,
     0,
-    105,
-    16
+    103,
+    18
    ],
    "lieux": [],
    "derniers": [
@@ -18932,8 +18970,8 @@
    },
    "accidents": {
     "Épidémies": [
-     4,
      5,
+     6,
      1
     ],
     "Accidents de la route": [
@@ -18962,6 +19000,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "02/01/2027",
+     "type": "Épidémies",
+     "niveau": "mod",
+     "titre": "Lusaka représente 66% des infections au choléra en Zambie",
+     "extrait": "",
+     "lieu": "Lusaka",
+     "recoupe": false,
+     "src": "Zambia Monitor",
+     "url": "https://www.zambiamonitor.com/lusaka-accounts-for-66-of-zambias-cholera-infections/"
+    },
     {
      "date": "31/12/2026",
      "type": "Épidémies",
@@ -19043,7 +19092,7 @@
    "tendance": [
     9,
     1,
-    85,
+    86,
     19
    ],
    "lieux": [
