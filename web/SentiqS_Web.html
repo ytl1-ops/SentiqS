@@ -12307,7 +12307,8 @@ function marquerDoublonsEntrePays(arts) {
 // qu'une fois (marques posées ci-dessus ; même règle que le Flux « tous pays »).
 function sansCopiesAutresPays(liste) {
   const vis = new Set(liste.map(x => x.id));
-  return liste.filter(x => !x._repliEntrePays || !vis.has(x._repliEntrePays));
+  const l = liste.filter(x => !x._repliEntrePays || !vis.has(x._repliEntrePays));
+  return typeof unFaitEntrePays === 'function' ? unFaitEntrePays(l) : l;
 }
 
 function attachConfidenceScores() {
@@ -12603,7 +12604,27 @@ function estActuModule(a) {
   return typeof estBruitSurete !== 'function' || !estBruitSurete(a);
 }
 function actusModules(arts) {
+  const l = (arts || (typeof ALL !== 'undefined' ? ALL : []) || []).filter(estActuModule);
+  return typeof unFaitUneFois === 'function' ? unFaitUneFois(l) : l;
+}
+// actusToutes : la même règle, sans regrouper les reprises (compter les médias).
+function actusToutes(arts) {
   return (arts || (typeof ALL !== 'undefined' ? ALL : []) || []).filter(estActuModule);
+}
+// Un fait, une carte, dans tous les modules (02/01/2027) : les reprises des
+// autres médias se rangent sous la première (a._groupe).
+function unFaitUneFois(arts) {
+  return (typeof SentiqV3 !== 'undefined' && SentiqV3.regrouperEvenements)
+    ? SentiqV3.regrouperEvenements(arts, a => titreLuPourDoublons(a) || a.title, resumeLuPourDoublons) : arts;
+}
+function resumeLuPourDoublons(a) {
+  const t = String(L(a.analysis, true) || '');
+  return /^(Traduction en cours|Translating)/i.test(t) ? '' : t;
+}
+// Vue de toute l'Afrique : un fait rangé sous deux pays n'y figure qu'une fois.
+function unFaitEntrePays(arts) {
+  return (typeof SentiqV3 !== 'undefined' && SentiqV3.fusionnerEntrePays)
+    ? SentiqV3.fusionnerEntrePays(arts, a => titreLuPourDoublons(a) || a.title, resumeLuPourDoublons) : arts;
 }
 // actusAffichables(arts) : les actus que l'écran MONTRE en liste. Une actu
 // dont le titre n'est pas (encore) dans la langue choisie est masquée
@@ -19108,8 +19129,14 @@ async function renderFeed() {
   const _sig = fluxSignatureFiltres();
   if (_sig !== _fluxSignature) { _fluxSignature = _sig; _fluxLimite = FLUX_PAGE; }
   // Un événement = une carte (25/12/2026) : les autres articles se rangent sous la première.
-  const artsEvt = SentiqV3.regrouperEvenements(artsTous, a => titreLuPourDoublons(a) || a.title);
-  const arts = artsEvt.slice(0, _fluxLimite);
+  const artsPays = unFaitUneFois(artsTous);
+  const artsEvt = (typeof fCy === 'undefined' || fCy === 'all') && (typeof fGeo === 'undefined' || fGeo === 'all') ? unFaitEntrePays(artsPays) : artsPays;
+  // « À la une » montre ces faits en grand : la liste ne les répète pas.
+  const choisis = artsEvt.length >= 4 ? choisirALaUne(artsEvt, 4) : [];
+  const une = choisis.length >= 3 ? choisis : [];
+  const enUne = new Set(une.map(a => a.id));
+  const artsListe = artsEvt.filter(a => !enUne.has(a.id));
+  const arts = artsListe.slice(0, _fluxLimite);
   const c=document.getElementById('feed');
   // Bandeau tableau de bord pays : construit tot pour s'afficher meme si
   // le pays selectionne n'a aucun article actif dans le Flux (le score
@@ -19181,12 +19208,12 @@ async function renderFeed() {
     // Sources masquees pour les utilisateurs non-admin (voir sourcesVisibles) :
     // aucun nom/lien de source dans les modules de lecture, l'actu doit se
     // comprendre par son propre texte (titre + analyse).
-    const chips = sourcesVisibles() ? (a.srcs||[a.primary]).slice(0,3).map(sid=>{
+    const chips = sourcesVisibles() ? (a.srcs||[a.primary]).slice(0,6).map(sid=>{
       const s=gs(sid);
       // Lien direct vers la depeche pour la source primaire (celle dont on a
       // capture le lien exact a la collecte) ; page de la source pour les
       // autres sources corroborantes (aucun lien specifique disponible pour elles).
-      const lien = (sid === a.primary) ? articleLienDirect(a) : s.url;
+      const lien = (sid === a.primary) ? articleLienDirect(a) : ((a._liens && a._liens[sid]) || s.url);
       return '<a href="'+safeUrl(lien, s.n+' actualite')+'" target="_blank" class="slink" onclick="event.stopPropagation()">'+
              '<span class="dot" style="background:'+s.col+'"></span>'+s.n+
              '<i class="ti ti-external-link"></i></a>';
@@ -19208,7 +19235,7 @@ async function renderFeed() {
     const quand = a.pubDate ? new Date(a.pubDate).toLocaleString(LANG==='en'?'en-GB':'fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).replace(':','h') : '';
     const enTete = '<div class="var-dep"><span class="rpill '+pl[0]+'">'+pl[1]+'</span><span>'+escHtml([quand, cc.name].filter(Boolean).join(' · '))+'</span></div>';
     const selon = sourcesVisibles() && resumeEcran(a) ? '<span class="var-selon">'+(LANG==='en'?'According to ':'Selon ')+escHtml(ps.n)+' : </span>' : '';
-    const lire = sourcesVisibles() ? '<div class="var-lire">'+(a.srcs||[a.primary]).slice(0,3).map(sid=>{ const s=gs(sid); return '<a href="'+safeUrl(sid===a.primary?articleLienDirect(a):s.url, s.n+' actualite')+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+(LANG==='en'?'Read on ':'Lire sur ')+escHtml(s.n)+'</a>'; }).join('')+'</div>' : '';
+    const lire = sourcesVisibles() ? '<div class="var-lire">'+(a.srcs||[a.primary]).slice(0,6).map(sid=>{ const s=gs(sid); return '<a href="'+safeUrl(sid===a.primary?articleLienDirect(a):((a._liens&&a._liens[sid])||s.url), s.n+' actualite')+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+(LANG==='en'?'Read on ':'Lire sur ')+escHtml(s.n)+'</a>'; }).join('')+'</div>' : '';
     return '<div class="art imp-bord-'+impActu(a)+' l'+a.level.charAt(0)+'2'+isnew+'" data-level="'+a.level+'" data-id="'+escHtml(String(a.id))+'" onclick="showDet(\''+a.id+'\')">'+
       // Visuel de l'actu (image de la source, video, ou repli) — voir visuelActu().
       visuelActu(a, 'vignette')+
@@ -19288,7 +19315,7 @@ async function renderFeed() {
           // 23/12/2026 (YORO) : « Non vérifié 57 % », « Fiabilité source 68 % » et
           // « Non confirmé » disaient trois fois la même chose. La carte garde la
           // cotation ; les scores restent dans le détail de l'actu.
-          (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+(a.crosses?.length||1)+(LANG==='en'?' sources':' sources')+'</span>':'')+
+          (a.verified?'<span class="vtg" title="'+(LANG==='en'?'Reported by several sources':'Rapporté par plusieurs sources')+'"><i class="ti ti-shield-check"></i>'+(LANG==='en'?'Corroborated · ':'Recoupé · ')+Math.max(a.crosses?.length||1, a._groupe?(a.srcs||[]).length:0)+(LANG==='en'?' sources':' sources')+'</span>':'')+
           (typeof badgeValidation==='function' ? badgeValidation(a) : '')+
           // Cotation en clair sur la carte (présentations éditoriales : masquée
           // ailleurs, la ligne ci-dessus portait déjà « Recoupé / Source unique »).
@@ -19456,8 +19483,7 @@ async function renderFeed() {
   // ── « A la une » : les faits les plus graves, image d'abord (une par pays).
   // Pas en dessous de quatre articles : une bande qui repete la liste juste
   // en dessous n'apporte rien.
-  const une = artsTous.length >= 4 ? choisirALaUne(artsTous, 4) : [];
-  const uneHtml = une.length >= 3
+  const uneHtml = une.length
     ? '<section class="une-bande" aria-label="'+(LANG==='en'?'Top stories':'À la une')+'"><span class="sur-titre">'+(LANG==='en'?'Most serious first':'Le plus grave d\'abord')+'</span><h2 class="une-titre">'+(LANG==='en'?'Top stories':'À la une')+'</h2><div class="une-grille">'+une.map(carteUneHtml).join('')+'</div></section>'
     : '';
 
@@ -19470,13 +19496,13 @@ async function renderFeed() {
   _fluxAjout = false;
   requestAnimationFrame(() => {
     if (_monGen !== _renderFeedGen) return; // idem, verifie a nouveau juste avant l'ecriture DOM
-    const reste = artsEvt.length - arts.length;
+    const reste = artsListe.length - arts.length;
     const plusHtml = reste > 0
       ? '<div class="feed-plus"><button type="button" class="feed-plus-btn" onclick="fluxPlus()">'+
           (LANG==='en' ? 'Show '+Math.min(FLUX_PAGE,reste)+' more' : 'Afficher '+Math.min(FLUX_PAGE,reste)+' actus de plus')+
-          '</button><span class="feed-plus-n">'+arts.length+' / '+artsEvt.length+'</span></div>'
+          '</button><span class="feed-plus-n">'+arts.length+' / '+artsListe.length+'</span></div>'
       : '';
-    c.innerHTML = dashBanner0 + noteMasquees + uneHtml + (html || '<div class="empty"><i class="ti ti-inbox"></i><p>Aucun article</p></div>') + plusHtml;
+    c.innerHTML = dashBanner0 + noteMasquees + uneHtml + (html || (uneHtml ? '' : '<div class="empty"><i class="ti ti-inbox"></i><p>Aucun article</p></div>')) + plusHtml;
     animerEntreeCartes(c);
   });
 }
@@ -19556,7 +19582,7 @@ async function showDet(id) {
   // comprendre par son propre texte, sans avoir a cliquer vers la source.
   const srcHtml = sourcesVisibles() ? (a.srcs||[a.primary]).map(sid=>{
     const s=gs(sid);
-    const lien = (sid === a.primary) ? articleLienDirect(a) : s.url;
+    const lien = (sid === a.primary) ? articleLienDirect(a) : ((a._liens && a._liens[sid]) || s.url);
     return '<a href="'+safeUrl(lien, s.n+' actualite')+'" target="_blank"><span class="dot" style="background:'+s.col+'"></span>'+
            s.n+'<i class="ti ti-external-link" style="font-size:var(--fs-micro);margin-left:2px"></i></a>';
   }).join('') : '';
@@ -20134,7 +20160,7 @@ function couverturePaysCourante(cy) {
   if (_couverturePays.ref !== ALL || _couverturePays.n !== ALL.length || maintenant - _couverturePays.t > 60000) {
     const parId = new Map(SRCS.map(s => [s.id, s]));
     _couverturePays = { ref: ALL, n: ALL.length, t: maintenant,
-      val: couvertureMediatique(actusModules(ALL), id => parId.get(id), SEUIL_SOURCE_ALERTE) };
+      val: couvertureMediatique(actusToutes(ALL), id => parId.get(id), SEUIL_SOURCE_ALERTE) };
   }
   return _couverturePays.val[cy] || null;
 }
@@ -21460,7 +21486,9 @@ function _enregistrerEvenementPartage(e, cle) {
 function descAgendaDoc(e, strict) {
   const t = L(e.desc, strict !== false);
   if (!t || typeof SentiqResume === 'undefined' || !SentiqResume.sansMentionsDeFlux) return t;
-  return SentiqResume.sansMentionsDeFlux(t);
+  const propre = SentiqResume.sansMentionsDeFlux(t);
+  // La description qui recopie le titre le faisait lire deux fois (02/01/2027).
+  return SentiqResume.resumeSansTitre ? SentiqResume.resumeSansTitre(propre, [L(e.title), e.title]) : propre;
 }
 function texteEvenementAgenda(e) {
   const en = LANG === 'en';
@@ -30405,6 +30433,16 @@ function _jourUtc(ms) { return new Date(ms).toISOString().slice(0, 10); }
 
 // lignesSerie : [[AAAA-MM-JJ, niveau], …] (serie.json, pays donné).
 // faits : [{ titre, niveau:'crit'|'high'|…, publieMs, url, … }].
+// Un fait, une ligne (02/01/2027) : les reprises d'autres médias se rangent
+// sous la première publication, qui les cite (f.autres).
+function unFaitChrono(faits) {
+  if (typeof SentiqV3 === 'undefined' || !SentiqV3.regrouperEvenements) return faits;
+  const vues = [...faits].sort((a, b) => a.publieMs - b.publieMs).map((f, i) => ({ title: f.titreFr || f.titre, cy: 'x', level: f.niveau, pubDate: f.publieMs, primary: 'c' + i, f }));
+  return SentiqV3.regrouperEvenements(vues, a => a.title, () => '').map(g => {
+    const autres = (g._groupe || []).map(x => x.f);
+    return autres.length ? Object.assign({}, g.f, { autres }) : g.f;
+  });
+}
 function chronologie30Jours(lignesSerie, faits, maintenantMs, nbJours) {
   const n = nbJours || CHRONO_PAYS_JOURS;
   const parJour = new Map((lignesSerie || []).filter(l => Array.isArray(l) && l[0]).map(l => [l[0], l[1] || null]));
@@ -30432,8 +30470,8 @@ function chronologie30Jours(lignesSerie, faits, maintenantMs, nbJours) {
   const vus = new Set();
   const gardes = [];
   let nbFaits = 0;
-  (faits || [])
-    .filter(f => f && f.titre && (f.niveau === 'crit' || f.niveau === 'high') && f.publieMs >= debutMs && f.publieMs <= maintenantMs)
+  unFaitChrono((faits || [])
+    .filter(f => f && f.titre && (f.niveau === 'crit' || f.niveau === 'high') && f.publieMs >= debutMs && f.publieMs <= maintenantMs))
     // Du plus ancien au plus récent : une reprise du même article garde la
     // date de la première publication, pas celle de la reprise.
     .sort((a, b) => (a.publieMs - b.publieMs) || ((a.niveau === 'crit' ? 0 : 1) - (b.niveau === 'crit' ? 0 : 1)))
@@ -30502,7 +30540,9 @@ function chronologie30JoursHtml(c) {
       reste--;
       const titre = (!en && f.titreFr) ? f.titreFr : L(f.titre);
       const cot = (typeof COTATION_LIBELLES !== 'undefined') ? libelleCotationR({ cle: f.cotation, libelle: COTATION_LIBELLES[f.cotation] || '' }) : '';
-      const lien = (sourcesVisibles() && f.url && /^https:\/\//.test(f.url)) ? ` <a href="${escHtml(f.url)}" target="_blank" rel="noopener">${escHtml(f.source || (en ? 'source' : 'source'))}</a>` : '';
+      const noms = new Set();
+      const lien = !sourcesVisibles() ? '' : [f, ...(f.autres || [])].filter(x => x.url && /^https:\/\//.test(x.url) && !noms.has(x.source) && noms.add(x.source))
+        .map(x => ` <a href="${escHtml(x.url)}" target="_blank" rel="noopener">${escHtml(x.source || 'source')}</a>`).join(' ·');
       items.push(`<li><span class="c30-niv">${SentiqImportance.IMPORTANCE[SentiqImportance.importance({ titre: f.titreFr || f.titre, resume: f.resume || '', niveau: f.niveau, famille: (typeof SentiqReperes !== 'undefined') ? SentiqReperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreFr }).cle : '' })][en ? 'en' : 'fr']}</span> ${escHtml(titre)}<span class="c30-meta">${cot ? ' · ' + escHtml(cot) : ''}${lien}</span></li>`);
     });
     return items.length ? `<div class="c30-jour"><div class="c30-date">${fmtJour(j.jour)}</div><ul>${items.join('')}</ul></div>` : '';
@@ -32183,7 +32223,11 @@ function dedoublonnerExport(arts) {
 }
 function getExportData(){
   const arts = filtrerPorteeDocument(filtrerLangueDocument(ALL.filter(a=>estActuModule(a) && filtreZonePaysActif(a.cy))));
-  return (typeof dedoublonnerExport === 'function') ? dedoublonnerExport(arts) : arts;
+  const repli = (typeof dedoublonnerExport === 'function') ? dedoublonnerExport(arts) : arts;
+  if (typeof unFaitUneFois !== 'function') return repli;
+  const uns = unFaitUneFois(repli);
+  const tout = (typeof fRapportCy === 'undefined' || fRapportCy === 'all') && (typeof fRapportZone === 'undefined' || !fRapportZone || fRapportZone === 'all');
+  return tout ? unFaitEntrePays(uns) : uns;
 }
 // PORTÉE D'UN DOCUMENT (22/12/2026). YORO : « Trop d'erreurs dans les
 // rapports. » Le banc du jour sur le cache réel (5 016 actus) : la Synthèse,

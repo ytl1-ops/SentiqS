@@ -26,6 +26,9 @@
   // Mentions ajoutées par les flux, en anglais ET en français.
   function sansMentionsDeFlux(t) {
     return String(t || '')
+      // Bandeau du site en tête de chapô (« Mali Actu - maliactu.net - Mali
+      // Actualités … Mali Actu <titre> … », 02/01/2027).
+      .replace(/^\s*([^-]{3,30}?) - [\w.-]+\.(?:net|com|info|org|sn|ci|ml) - [\s\S]{0,140}?(?:\1|Mali News)\s+/i, '')
       // Mention coupée par le flux avant « appeared first » : après « […] ».
       .replace(/\s*\[(…|\.\.\.)\]\s*(The post|L[’']article)\b[\s\S]*$/i, ' …')
       // Même mention coupée après « … » sans crochets (« … The post Boss LAJ’s
