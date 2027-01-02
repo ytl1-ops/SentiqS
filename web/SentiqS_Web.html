@@ -14745,11 +14745,23 @@ const MARQUE_PERSO_KEY = 'sentinel_marque_perso';
 // forcément la sienne. Les champs de Paramètres gardent leurs exemples
 // grisés ; sans enregistrement, les documents portent la marque, comme en
 // offre gratuite.
+// Les trois identités pré-remplies jusqu'au 18/12/2026 restent enregistrées
+// sur les appareils qui ont touché « Enregistrer » : elles signaient encore les
+// envois au nom d'une « Direction de la Sûreté » jamais choisie (02/01/2027).
+// Deux sur trois intactes = jamais personnalisées : on les écarte.
+const IDENTITES_PREREMPLIES = [['Direction de la Sûreté', 'Security Directorate'], ['Cellule de Veille Sécuritaire', 'Security Monitoring Cell'], ['Service de Renseignement', 'Intelligence Service']];
+function sansIdentitesPreremplies(m) {
+  const pre = IDENTITES_PREREMPLIES.map((noms, i) => noms.indexOf(String(m['identite' + (i + 1)] || '').trim()) >= 0);
+  if (pre.filter(Boolean).length < 2) return m;
+  const net = Object.assign({}, m);
+  pre.forEach((oui, i) => { if (oui) net['identite' + (i + 1)] = ''; });
+  return net;
+}
 function getMarquePerso() {
   try {
     const brut = localStorage.getItem(MARQUE_PERSO_KEY);
     if (brut === null) return {};
-    return JSON.parse(brut) || {};
+    return sansIdentitesPreremplies(JSON.parse(brut) || {});
   } catch (e) { return {}; }
 }
 function saveMarquePerso(m) {
@@ -15743,8 +15755,10 @@ async function genererImageActuBlob(a, canal) {
   // l'identite choisie pour CE partage, avec le logo de l'organisation ; la
   // marque ne passe en pied que si elle differe. Jusqu'au 14/11/2026 la tete
   // portait la marque et l'identite n'etait qu'une mention en petit en pied.
+  // 02/01/2027 : la tête est « Envoyé par » (comme les documents), pas la
+  // signature ; la signature, si elle diffère, est rappelée en pied.
   const identiteImg = identiteEnvoiActuelle();
-  const emetteurImg = identiteImg || nomMarqueActuelle();
+  const emetteurImg = emetteurRapport();
   const marqueImg = nomMarqueActuelle();
   const logoIm = await _chargerLogoImage(logoMarqueActuelle());
   await _traduireAvantImage([a.title, (a.analysis && !/^voir sur /i.test(a.analysis.trim())) ? a.analysis.trim() : ''], 2500);
@@ -15942,9 +15956,11 @@ async function genererImageActuBlob(a, canal) {
   // champ different) sans jamais tenir compte du choix "Signer en tant que".
   // Depuis le 14/11/2026 l'identite est en tete : le pied rappelle la
   // marque de la veille, seulement si elle differe de l'emetteur.
-  if (identiteImg && marqueImg && marqueImg !== identiteImg) {
+  const pied = identiteImg && identiteImg !== emetteurImg ? '— ' + identiteImg
+    : marqueImg && marqueImg !== emetteurImg ? (LANG === 'en' ? 'Monitoring: ' : 'Veille : ') + marqueImg : '';
+  if (pied) {
     ctx.textAlign = 'right';
-    ctx.fillText((LANG === 'en' ? 'Monitoring: ' : 'Veille : ') + marqueImg, w - pad, h - Math.round(w * 0.05));
+    ctx.fillText(pied, w - pad, h - Math.round(w * 0.05));
     ctx.textAlign = 'left'; // repli par defaut pour un appel canvas ulterieur
   }
 
