@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T05:03:46.476Z",
+ "genere": "2027-01-02T06:05:30.824Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -858,7 +858,7 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 22.8,
+   "score": 23,
    "evenements": 74,
    "confirmes": 21,
    "terroristes": 1,
@@ -1068,7 +1068,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 52,
+   "score": 51.3,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -1117,7 +1117,7 @@
    "terroristesConfirmes": 0
   },
   "SS": {
-   "score": 17,
+   "score": 16.9,
    "evenements": 33,
    "confirmes": 8,
    "terroristes": 0,
@@ -1952,8 +1952,8 @@
    "tendance": [
     10,
     5,
-    328,
-    185
+    327,
+    186
    ],
    "lieux": [
     [
@@ -3158,8 +3158,8 @@
    "tendance": [
     94,
     16,
-    1029,
-    156
+    1028,
+    157
    ],
    "lieux": [
     [
@@ -6284,8 +6284,8 @@
    "tendance": [
     31,
     13,
-    420,
-    217
+    415,
+    222
    ],
    "lieux": [
     [
@@ -7172,8 +7172,8 @@
    "tendance": [
     12,
     7,
-    350,
-    167
+    349,
+    168
    ],
    "lieux": [
     [
@@ -7549,8 +7549,8 @@
    "tendance": [
     0,
     0,
-    17,
-    6
+    16,
+    7
    ],
    "lieux": [],
    "derniers": []
@@ -7833,7 +7833,7 @@
    "tendance": [
     26,
     4,
-    201,
+    202,
     27
    ],
    "lieux": [
@@ -8126,8 +8126,8 @@
    "tendance": [
     4,
     3,
-    55,
-    38
+    54,
+    39
    ],
    "lieux": [
     [
@@ -9040,7 +9040,7 @@
     12,
     0,
     182,
-    44
+    45
    ],
    "lieux": [
     [
@@ -9502,8 +9502,8 @@
    "tendance": [
     42,
     39,
-    433,
-    302
+    432,
+    303
    ],
    "lieux": [
     [
@@ -10976,8 +10976,8 @@
    "tendance": [
     6,
     2,
-    97,
-    17
+    96,
+    18
    ],
    "lieux": [
     [
@@ -11867,7 +11867,7 @@
    "tendance": [
     8,
     7,
-    220,
+    221,
     152
    ],
    "lieux": [
@@ -12501,7 +12501,7 @@
    "tendance": [
     282,
     43,
-    2756,
+    2758,
     397
    ],
    "lieux": [
@@ -15554,7 +15554,7 @@
     40,
     9,
     281,
-    32
+    34
    ],
    "lieux": [
     [
@@ -15596,9 +15596,15 @@
     ],
     [
      "Mogadiscio",
-     5,
-     3,
+     6,
+     4,
      [
+      [
+       "02/01/2027",
+       "Les forces de sécurité de Galmudug arrêtent deux recruteurs présumés d'al-Shabaab",
+       "Mustaqbal Media",
+       "https://mustaqbalmedia.net/en/galmudug-security-forces-arrest-two-suspected-al-shabaab-recruiters/"
+      ],
       [
        "26/12/2026",
        "L’ancien ambassadeur américain Larry André dit qu’Al-Shabaab est plus organisé et plus fiable que le gouvernement somalien",
@@ -15622,12 +15628,6 @@
        "La Somalie dit que 40 militants al-Shabab se sont rendus aux forces gouvernementales",
        "Hiiraan Online — Somalie",
        "https://www.hiiraan.com/security4/2026/Dec/206907/somalia_says_40_alshabab_militants_have_surrendered_to_government_forces.aspx"
-      ],
-      [
-       "01/12/2026",
-       "De violents affrontements entre clans éclatent dans le district d'Adale, faisant des morts et provoquant des destructions à grande échelle",
-       "Hiiraan Online — Somalie",
-       "https://www.hiiraan.com/news4/2026/Dec/206893/heavy_clan_fighting_erupts_in_adale_district_leaving_deaths_and_widespread_destruction.aspx"
       ]
      ]
     ],
@@ -15875,6 +15875,17 @@
    ],
    "derniers": [
     {
+     "date": "02/01/2027",
+     "type": "Terrorisme",
+     "niveau": "high",
+     "titre": "Les forces de sécurité de Galmudug arrêtent deux recruteurs présumés d'al-Shabaab",
+     "extrait": "",
+     "lieu": "Mogadiscio",
+     "recoupe": true,
+     "src": "Mustaqbal Media",
+     "url": "https://mustaqbalmedia.net/en/galmudug-security-forces-arrest-two-suspected-al-shabaab-recruiters/"
+    },
+    {
      "date": "01/01/2027",
      "type": "Manifestations et émeutes",
      "niveau": "high",
@@ -15895,17 +15906,6 @@
      "recoupe": false,
      "src": "Hiiraan Online — Somalie",
      "url": "https://www.hiiraan.com/security4/2027/Jan/207150/galmudug_police_arrests_four_elders_accused_of_collaborating_with_alshabaab_seeks_10_others.aspx"
-    },
-    {
-     "date": "31/12/2026",
-     "type": "Terrorisme",
-     "niveau": "high",
-     "titre": "Les forces de sécurité de Galmudug arrêtent deux recruteurs présumés d'al-Shabaab",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Mustaqbal Media",
-     "url": "https://mustaqbalmedia.net/en/galmudug-security-forces-arrest-two-suspected-al-shabaab-recruiters/"
     },
     {
      "date": "29/12/2026",
@@ -16140,8 +16140,8 @@
    "tendance": [
     40,
     8,
-    283,
-    36
+    281,
+    38
    ],
    "lieux": [
     [
@@ -18193,8 +18193,8 @@
    "tendance": [
     8,
     4,
-    178,
-    64
+    177,
+    65
    ],
    "lieux": [
     [
@@ -18585,7 +18585,7 @@
    "tendance": [
     34,
     1,
-    379,
+    380,
     24
    ],
    "lieux": [
