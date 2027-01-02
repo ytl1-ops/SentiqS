@@ -34483,7 +34483,8 @@ async function exportExcel(type){
     const wsMeta=XLSX.utils.aoa_to_sheet([
       [nomMarqueActuelle()+' — Export de données'],[''],
       ['Généré le',nowStr()],
-      ...(identiteXlsx ? [[(LANG==='en'?'Shared by':'Partagé par'),identiteXlsx]] : []),
+      [(LANG==='en'?'Sent by':'Envoyé par'),emetteurRapport(type)],
+      ...(identiteXlsx && identiteXlsx !== emetteurRapport(type) ? [[(LANG==='en'?'Signed by':'Signé par'),identiteXlsx]] : []),
       ['Filtre','Articles <'+libelleFenetreCourt()+' uniquement'],
       ['Sources actives',Object.values(SRC_ST).filter(s=>s?.ok).length+'/'+SRCS.length],
       ['Articles exportés',getExportData().length],

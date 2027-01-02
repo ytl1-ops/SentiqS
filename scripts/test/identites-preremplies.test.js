@@ -20,3 +20,6 @@ test('une identité saisie par l\'utilisateur reste', () => {
 test('l\'image porte « Envoyé par » en tête', () => {
   assert.match(HTML, /const emetteurImg = emetteurRapport\(\);/);
 });
+test('le tableur porte aussi « Envoyé par »', () => {
+  assert.match(HTML, /'Sent by':'Envoyé par'\),emetteurRapport\(type\)/);
+});
