@@ -57,7 +57,7 @@
   const LETTRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10 };
   const N = '(\\d{1,3}(?:[ .\\u00a0\\u202f]\\d{3})+|\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)';
   const AVANT = '(?:au moins\\s+|pres de\\s+|plus de\\s+|at least\\s+|over\\s+)?';
-  const motif = (apres, avant) => [new RegExp('\\b' + N + '\\s+(?!(?:ans|annees?|years?|mois|jours?|heures?|h|km)\\b)(?:[a-z\']+\\s+){0,2}?(?:' + apres + ')\\b', 'g')]
+  const motif = (apres, avant) => [new RegExp('\\b' + N + '\\s+(?!(?:ans|annees?|years?|mois|jours?|heures?|h|km|bovins|tetes|betail|cattle|cows|sheep|goats|moutons|chevres|animaux|animals|anes|donkeys)\\b)(?:[a-z\']+\\s+){0,2}?(?:' + apres + ')\\b', 'g')]
     .concat(avant ? [new RegExp('\\b(?:' + avant + ')\\s+' + AVANT + N + '\\b(?!\\s*(?:ans|years))', 'g')] : []);
   const VICTIMES = [
     { cle: 'morts', fr: 'morts', en: 'dead', m: motif('morts?|tuee?s?|killed|dead', 'tue|tuent|tuant|kills?') },

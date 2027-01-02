@@ -21,3 +21,10 @@ test('les titres arabes situent le fait', () => {
   assert.strictEqual(ou('المغرب يوقع اتفاقا مع تركيا', 'MA'), 'MA');
   assert.strictEqual(ou('رئيس الحكومة يناقش التعاون مع تركيا', 'MA'), null);
 });
+
+test('un âge ou des bêtes ne sont pas un bilan', () => {
+  const { bilan } = require('../../web/js/importance.js');
+  assert.strictEqual(bilan({ titre: 'Un homme de 91 ans tué dans un cambriolage' }), 0);
+  assert.strictEqual(bilan({ titre: '29 bovins tués par des hommes armés' }), 0);
+  assert.strictEqual(bilan({ titre: '12 morts dans un accident' }), 12);
+});
