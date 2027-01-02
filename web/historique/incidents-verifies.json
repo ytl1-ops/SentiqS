@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T09:29:29.105Z",
+ "genere": "2027-01-02T09:43:58.254Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -847,8 +847,8 @@
    "terroristesConfirmes": 0
   },
   "BF": {
-   "score": 2.5,
-   "evenements": 4,
+   "score": 3,
+   "evenements": 5,
    "confirmes": 1,
    "terroristes": 1,
    "terroristesConfirmes": 1
@@ -875,8 +875,8 @@
    "terroristesConfirmes": 0
   },
   "CD": {
-   "score": 23.4,
-   "evenements": 75,
+   "score": 22.5,
+   "evenements": 74,
    "confirmes": 21,
    "terroristes": 1,
    "terroristesConfirmes": 1
@@ -1472,7 +1472,7 @@
    "tendance": [
     3,
     1,
-    209,
+    210,
     116
    ],
    "lieux": [
@@ -1823,8 +1823,8 @@
   "BF": {
    "stats": {
     "Autres violences": [
-     1,
      2,
+     3,
      0
     ],
     "Attaques et combats": [
@@ -1967,9 +1967,9 @@
     }
    ],
    "tendance": [
-    10,
+    11,
     5,
-    328,
+    329,
     185
    ],
    "lieux": [
@@ -2059,6 +2059,17 @@
     ]
    ],
    "derniers": [
+    {
+     "date": "02/01/2027",
+     "type": "Autres violences",
+     "niveau": "crit",
+     "titre": "Burkina Faso: une vingtaine de civils tués par l'armée dans le nord du pays",
+     "extrait": "Au Burkina Faso, une vingtaine de civils - dont plusieurs enfants - ont été tués par l'armée burkinabè lundi 28 décembre à Tataye, dans le nord du pays, près de la frontière malienne, selon des…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Dakar Actu",
+     "url": "https://www.dakaractu.com/Burkina-Faso-une-vingtaine-de-civils-tues-par-l-armee-dans-le-nord-du-pays_a280016.html"
+    },
     {
      "date": "01/01/2027",
      "type": "Terrorisme",
@@ -2157,17 +2168,6 @@
      "recoupe": false,
      "src": "GBC Ghana Online",
      "url": "https://www.gbcghanaonline.com/general/burkina-faso-5/2026/"
-    },
-    {
-     "date": "06/12/2026",
-     "type": "Terrorisme",
-     "niveau": "mod",
-     "titre": "Le président Traoré du Burkina Faso sollicite le soutien du Nigeria pour une guerre commune contre le terrorisme",
-     "extrait": "",
-     "lieu": "",
-     "recoupe": false,
-     "src": "Vanguard",
-     "url": "https://www.vanguardngr.com/2026/12/burkina-fasos-traore-woos-nigeria-for-joint-war-against-terrorism/"
     }
    ]
   },
@@ -2866,9 +2866,9 @@
      1
     ],
     "Terrorisme": [
-     11,
+     10,
      12,
-     1
+     2
     ],
     "Manifestations et émeutes": [
      6,
@@ -3173,10 +3173,10 @@
     }
    ],
    "tendance": [
-    95,
-    16,
-    1033,
-    162
+    94,
+    17,
+    1032,
+    163
    ],
    "lieux": [
     [
@@ -4783,8 +4783,8 @@
    "tendance": [
     13,
     2,
-    247,
-    52
+    246,
+    53
    ],
    "lieux": [
     [
@@ -5404,7 +5404,7 @@
    "tendance": [
     14,
     2,
-    307,
+    308,
     80
    ],
    "lieux": [
@@ -6314,7 +6314,7 @@
     31,
     13,
     413,
-    226
+    225
    ],
    "lieux": [
     [
@@ -8082,6 +8082,11 @@
      1,
      1,
      0
+    ],
+    "Effondrements et naufrages": [
+     1,
+     1,
+     0
     ]
    },
    "zonesAccidents": [
@@ -8099,6 +8104,17 @@
     ]
    ],
    "derniersAccidents": [
+    {
+     "date": "02/01/2027",
+     "type": "Effondrements et naufrages",
+     "niveau": "mod",
+     "titre": "Un bateau de migrants chavire au large des Comores : 1 mort, au moins 17 disparus",
+     "extrait": "Une personne est morte et au moins 17 autres sont portées disparues après le naufrage dans la nuit de jeudi à vendredi d’une embarcation transportant des migrants au large d’Anjouan,… L’article Un…",
+     "lieu": "",
+     "recoupe": false,
+     "src": "Gabonactu",
+     "url": "https://gabonactu.com/blog/2027/01/02/un-bateau-de-migrants-chavire-au-large-des-comores-1-mort-au-moins-17-disparus/"
+    },
     {
      "date": "20/12/2026",
      "type": "Inondations et intempéries",
@@ -8125,7 +8141,7 @@
    "tendance": [
     0,
     0,
-    15,
+    16,
     6
    ],
    "lieux": [],
@@ -11896,8 +11912,8 @@
    "tendance": [
     8,
     7,
-    218,
-    153
+    216,
+    155
    ],
    "lieux": [
     [
@@ -12530,8 +12546,8 @@
    "tendance": [
     280,
     46,
-    2756,
-    406
+    2753,
+    409
    ],
    "lieux": [
     [
@@ -15167,8 +15183,8 @@
    "tendance": [
     46,
     17,
-    1465,
-    746
+    1463,
+    747
    ],
    "lieux": [
     [
