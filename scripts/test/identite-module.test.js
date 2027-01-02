@@ -245,3 +245,14 @@ test('chaque module de rapport a sa liste d identite dans le module Rapports', (
   // Synthèse, du Flux et de l'Agenda) : plus de carte, donc plus de liste.
   assert.ok(!HTML.includes('data-id-module="rapport_complet"'));
 });
+
+// 02/01/2027, YORO : « mettre en conformité les identités d'envoi des partages et des paramètres ».
+test('le menu de partage part des Paramètres, pas du dernier partage', () => {
+  const h = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../web/SentiqS_Web.html'), 'utf8');
+  const corps = h.slice(h.indexOf('function champsPartage(menu, formats, o)'), h.indexOf('function _choisirSources'));
+  assert.match(corps, /identiteParDefautModule\(o\.module, getMarquePerso\(\)\) : identitesMarquePerso\(getMarquePerso\(\)\)\.active/);
+  assert.match(corps, /const env = idReglee;/);
+  assert.match(corps, /const sigDefaut = idReglee;/);
+  assert.doesNotMatch(corps, /d\.identite|d\.envoi/);
+  assert.ok(h.includes('data-id-module="alertes"'), 'la carte Alertes pays a son « Signé par »');
+});
