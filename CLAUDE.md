@@ -6911,3 +6911,14 @@ largeur, c'est voulu). Niveaux, chiffres, sources et rapports inchangés.
 - Français seulement (refus explicite si l'appli est en anglais). Offre Professionnel.
 - La couverture écrit la période réellement couverte (actus collectées depuis octobre 2026) ; rien n'est extrapolé. Les tendances comparent des parts, pas des volumes.
 - Les modèles fournis par YORO sont d'un tiers : ne jamais les mettre dans le dépôt, ni reprendre leurs textes, logos ou charte.
+
+---
+
+## Poids de l'appli : un cliquet — 02/01/2027
+
+YORO : « maintenir ou réduire encore en continu ». Aucun rendu (bulletin daté,
+PowerPoint, Word, PDF) n'est servi par l'appli : un bulletin `dernier.html` par
+pays, les rapports dans une release. La fiche pays lit `chrono-AAAA-MM.json`.
+`scripts/test/poids-appli.test.js` plafonne la page et les scripts chargés à
+l'ouverture : un nouveau module se charge à la demande (`chargerScriptLocal`),
+et un plafond ne se relève qu'avec l'accord de YORO.
