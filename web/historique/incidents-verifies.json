@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T00:23:58.527Z",
+ "genere": "2027-01-02T01:26:52.379Z",
  "calcule": "2027-01-02",
  "pays": {
   "BF": [
@@ -1068,7 +1068,7 @@
    "terroristesConfirmes": 0
   },
   "NG": {
-   "score": 51.2,
+   "score": 51.3,
    "evenements": 187,
    "confirmes": 60,
    "terroristes": 11,
@@ -2834,8 +2834,8 @@
   "CD": {
    "stats": {
     "Autres violences": [
-     20,
-     26,
+     21,
+     27,
      6
     ],
     "Attaques et combats": [
@@ -3156,9 +3156,9 @@
     }
    ],
    "tendance": [
-    93,
+    94,
     16,
-    1028,
+    1029,
     156
    ],
    "lieux": [
@@ -3899,6 +3899,17 @@
    ],
    "derniers": [
     {
+     "date": "02/01/2027",
+     "type": "Autres violences",
+     "niveau": "mod",
+     "titre": "Les rebelles du M23 et le gouvernement de la RDC n’acceptent pas un cessez-le-feu humanitaire d’un mois",
+     "extrait": "",
+     "lieu": "",
+     "recoupe": false,
+     "src": "The Observer (Ouganda)",
+     "url": "https://observer.ug/news/m23-rebels-drc-govt-agree-to-one-month-humanitarian-ceasefire/"
+    },
+    {
      "date": "01/01/2027",
      "type": "Attaques et combats",
      "niveau": "crit",
@@ -3996,17 +4007,6 @@
      "recoupe": false,
      "src": "Kivu Morning Post",
      "url": "https://kivumorningpost.com/2026/12/28/masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare/?utm_source=rss&utm_medium=rss&utm_campaign=masisi-une-dizaine-de-vaches-emportees-par-des-hommes-armes-a-butare"
-    },
-    {
-     "date": "28/12/2026",
-     "type": "Manifestations et émeutes",
-     "niveau": "mod",
-     "titre": "Manifestations prévues pour le 17 janvier à Kinshasa",
-     "extrait": "",
-     "lieu": "Kinshasa",
-     "recoupe": false,
-     "src": "Taarifa Rwanda",
-     "url": "https://taarifa.rw/2026/12/28/demonstrations-scheduled-for-january-17th-in-kinshasa/"
     }
    ]
   },
@@ -6905,7 +6905,7 @@
      2,
      [
       [
-       "01/01/2027",
+       "02/01/2027",
        "Boffa : un pêcheur tué dans une collision entre un navire et une pirogue à Koukoudé",
        "Guineematin.com",
        "https://guineematin.com/2027/01/01/boffa-un-pecheur-tue-dans-une-collision-entre-un-navire-et-une-pirogue-a-koukoude/?utm_source=rss&utm_medium=rss&utm_campaign=boffa-un-pecheur-tue-dans-une-collision-entre-un-navire-et-une-pirogue-a-koukoude"
@@ -7059,7 +7059,7 @@
    ],
    "derniersAccidents": [
     {
-     "date": "01/01/2027",
+     "date": "02/01/2027",
      "type": "Accidents de la route",
      "niveau": "mod",
      "titre": "Boffa : un pêcheur tué dans une collision entre un navire et une pirogue à Koukoudé",
@@ -7172,7 +7172,7 @@
    "tendance": [
     12,
     7,
-    349,
+    350,
     167
    ],
    "lieux": [
@@ -12501,8 +12501,8 @@
    "tendance": [
     282,
     43,
-    2757,
-    389
+    2754,
+    393
    ],
    "lieux": [
     [
