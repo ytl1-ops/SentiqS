@@ -1,0 +1,20 @@
+name: Diagnostic connexion Google (temporaire, sans secret)
+on:
+  push:
+    branches: [essai/diag-google]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          K=$(grep -oE "apiKey: '[^']+'" web/js/firebase-config.js | cut -d"'" -f2)
+          R=$(curl -s -H "Referer: https://sentiqs-235ce.web.app/" -H 'content-type: application/json' "https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=$K" -d '{"providerId":"google.com","continueUri":"https://sentiqs-235ce.web.app/__/auth/handler"}')
+          U=$(echo "$R" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("authUri",""))')
+          for d in firebaseapp.com web.app; do
+            V=$(python3 -c 'import sys,urllib.parse as p; u=p.urlparse(sys.argv[1]); q=dict(p.parse_qsl(u.query)); q["redirect_uri"]="https://sentiqs-235ce."+sys.argv[2]+"/__/auth/handler"; print(p.urlunparse(u._replace(query=p.urlencode(q))))' "$U" $d)
+            F=$(curl -s -L -o /tmp/p.html -w '%{url_effective}' -A 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36' "$V")
+            case "$F" in *signin/oauth/error*) echo "RESULTAT $d : REFUSE";; *) echo "RESULTAT $d : ACCEPTE";; esac
+          done

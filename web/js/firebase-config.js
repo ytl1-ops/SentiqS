@@ -32,21 +32,15 @@ window.SENTIQ_FIREBASE_CONFIG = {
 // revient sans session, et l'écran de connexion réapparaît sans message
 // (01/11/2026, compte administrateur). Sur GitHub Pages, rien ne change.
 //
-// SUSPENDU le 18/11/2026 : Google refuse alors la connexion (« Accès bloqué :
-// la demande de cette appli n'est pas valide », redirect_uri_mismatch), parce
-// que https://sentiqs-235ce.web.app/__/auth/handler n'est pas dans les URI de
-// redirection du client OAuth « Web client (auto created by Google Service) »
-// (console Google Cloud > API et services > Identifiants). Aucune API ne
-// permet de l'y ajouter. Tant qu'il n'y est pas, la connexion passe par
-// firebaseapp.com : la fenêtre Google (signInWithPopup) fonctionne, seul le
-// repli par redirection, quand le navigateur bloque la fenêtre, peut revenir
-// sans session. L'URI ajoutée, passer DOMAINE_AUTH_HOSTING à true.
+// Rétabli le 02/01/2027 : l'URI https://sentiqs-235ce.web.app/__/auth/handler
+// est ajoutée au client OAuth « Web client » (console Google Cloud). La retirer
+// de la console sans repasser à false redonnerait redirect_uri_mismatch.
 // « Continuer avec Microsoft » (28/12/2026) : bouton caché tant que le
 // fournisseur Microsoft n'est pas activé dans la console Firebase (avec
 // l'identifiant et le secret de l'application inscrite chez Microsoft Entra,
 // jamais dans ce dépôt). Une fois activé et essayé, passer à true.
 var CONNEXION_MICROSOFT = false;
-var DOMAINE_AUTH_HOSTING = false;
+var DOMAINE_AUTH_HOSTING = true;
 (function () {
   var c = window.SENTIQ_FIREBASE_CONFIG;
   var h = typeof location !== 'undefined' ? String(location.hostname || '') : '';
