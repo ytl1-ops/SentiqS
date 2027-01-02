@@ -89,7 +89,7 @@ test('la page : formulaire et tableau de l\'admin échappent tout, plus aucun st
   assert.ok(corps.length > 500, 'tranche vide');
   for (const champ of ['m.nom', 'm.email', 'm.message', 'm.id']) assert.ok(corps.includes('escHtml(' + champ), champ);
   assert.ok(!HTML.includes('sentinel_reclamations_v1'));
-  assert.ok(HTML.includes('<script src="js/contact.js"></script>'));
+  assert.ok(HTML.includes("contact: [['js/contact.js', 'SentiqContact']]"));
   // Accessible sans compte : écran de connexion et lien #contact.
   assert.match(HTML, /onclick="ouvrirContact\(\)" role="button" tabindex="0"><i class="ti ti-mail"><\/i><span data-i18n="public_contact">Nous contacter/);
   assert.match(HTML, /public_contact:'Nous contacter'[\s\S]*public_contact:'Contact us'/);

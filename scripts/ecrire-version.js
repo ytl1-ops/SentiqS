@@ -22,7 +22,13 @@ function empreinteFichier(web, src) {
 function versionnerExports(html, v) {
   return String(html).replace(/(<meta name="sentiqs-v-exports" content=")[A-Za-z0-9]*(")/, (x, a, b) => a + (v || '') + b);
 }
-if (require.main !== module) { module.exports = { versionnerScripts, versionnerExports, empreinteFichier }; return; }
+/** Empreinte commune des modules chargés à la demande (chargerModule). */
+const MODULES_A_DEMANDE = ['veille-active-savoir', 'assistant', 'contact', 'google-pay', 'bulletin-message', 'identifiants-envoi'];
+function versionnerModules(html, web) {
+  const v = require('crypto').createHash('sha256').update(MODULES_A_DEMANDE.map((m) => empreinteFichier(web, 'js/' + m + '.js')).join('')).digest('hex').slice(0, 10);
+  return String(html).replace(/(<meta name="sentiqs-v-modules" content=")[A-Za-z0-9]*(")/, (x, a, b) => a + v + b);
+}
+if (require.main !== module) { module.exports = { versionnerScripts, versionnerExports, versionnerModules, empreinteFichier }; return; }
 const web = path.join(__dirname, '..', 'web');
 const html = fs.readFileSync(path.join(web, 'SentiqS_Web.html'), 'utf8');
 const v = { signature: signaturePage(html), deploye: new Date().toISOString(), commit: process.env.GITHUB_SHA || null };
@@ -38,6 +44,7 @@ fs.writeFileSync(path.join(web, 'version.json'), JSON.stringify(v) + '\n');
 // ci-dessus ne lit que les scripts intégrés : elle ne change pas.
 let marquee = versionnerScripts(html, (src) => empreinteFichier(web, src));
 marquee = versionnerExports(marquee, empreinteFichier(web, 'js/exports-documents.js'));
+marquee = versionnerModules(marquee, web);
 if (marquee !== html) fs.writeFileSync(path.join(web, 'SentiqS_Web.html'), marquee);
 
 console.log('version.json : ' + v.signature + ' (' + v.deploye + ')');

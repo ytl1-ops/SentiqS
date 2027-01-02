@@ -46,7 +46,7 @@ test('l\'assistant répond par la fiche, avec le bouton « Nous contacter »', (
   assert.strictEqual(i.intention, 'faq');
   assert.strictEqual(i.faq, 'site:contact');
   assert.match(HTML, /b\.t === 'contact'/, 'le bloc contact est rendu');
-  assert.match(HTML, /<script src="js\/veille-active-savoir\.js"><\/script>\s*<script src="js\/assistant\.js">/);
+  assert.match(HTML, /veille: \[\['js\/veille-active-savoir\.js', 'trouverFicheSite'\], \['js\/assistant\.js', 'SentiqAssistant'\]\]/);
 });
 
 test('une question sur un pays reste une question de veille', () => {

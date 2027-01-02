@@ -6,6 +6,7 @@
   Voir LICENSE et legal/mentions-legales.html. Empreinte : sqs-128675fcd44a5781
 -->
 <html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="sentiqs-v-modules" content="">
 <meta name="sentiqs-v-exports" content="">
 <script>
 /* Appli Android (Play Store, 18/12/2026). L'appli Android ouvre ce site avec
@@ -72,13 +73,8 @@
 <script src="js/v3.js"></script>
 <script src="js/alertes-popup.js"></script>
 <script src="js/resume-propre.js"></script>
-<script src="js/veille-active-savoir.js"></script>
-<script src="js/assistant.js"></script>
 <script src="js/calendrier-foules.js"></script>
 <script src="js/partage-agenda.js"></script>
-<script src="js/bulletin-message.js"></script>
-<script src="js/identifiants-envoi.js"></script>
-<script src="js/google-pay.js"></script>
 <script src="js/intro.js"></script>
 <!-- Comptes, donnees partagees et connexion : Firebase seul depuis le
      15/11/2026 (voir getClientFirebase et FIREBASE.md). -->
@@ -87,7 +83,6 @@
 <script src="js/cache-firestore.js"></script>
 <script src="js/traductions-partagees.js"></script>
 <script src="js/agent-recherche.js"></script>
-<script src="js/contact.js"></script>
 <!-- Le kit se télécharge dès l'ouverture, pendant l'animation de garde, au lieu
      d'attendre checkAuth : la connexion ne patiente plus après la vidéo. -->
 <!-- Et l'écran de connexion passe en mode Firebase (bouton Google, lien
@@ -18538,7 +18533,7 @@ function _asLibelles() {
   d.querySelector('.as-fermer').setAttribute('aria-label', en ? 'Close' : 'Fermer');
 }
 function ouvrirAssistant(q) {
-  if (typeof SentiqAssistant === 'undefined') return;
+  if (typeof SentiqAssistant === 'undefined') { chargerModule('veille').then(() => ouvrirAssistant(q), moduleIndisponible); return; }
   let d = document.getElementById('assistant');
   if (!d) {
     d = document.createElement('div');
@@ -26753,6 +26748,11 @@ function bpResumeResultat(r) {
 function renderBulletinsProgrammes() {
   const box = document.getElementById('bpCorps');
   if (!box) return;
+  if (typeof BulletinsProgrammes === 'undefined' || typeof IdentifiantsEnvoi === 'undefined') {
+    box.innerHTML = '<div class="bp-aide">Chargement…</div>';
+    chargerModule('bulletins').then(renderBulletinsProgrammes, () => { box.innerHTML = '<div class="bp-aide">Module indisponible : vérifiez la connexion.</div>'; });
+    return;
+  }
   if (!_BP.charge) { box.innerHTML = '<div class="bp-aide">Chargement…</div>'; chargerBulletinsProgrammes().then(renderBulletinsProgrammes); return; }
   const limite = bpLimite();
   const badge = document.getElementById('bpPlanBadge');
@@ -28246,7 +28246,8 @@ function majPeriodePaiement() {
 }
 async function majGooglePay() {
   const box = document.getElementById('pdGooglePay');
-  if (!box || typeof SentiqGooglePay === 'undefined') return;
+  if (!box) return;
+  try { await chargerModule('paiement'); } catch (_) { return; }
   box.hidden = true;
   const test = SentiqGooglePay.CONFIG.environnement === 'TEST';
   // Sans prestataire d'encaissement le bouton ne fait rien payer : seul
@@ -28477,6 +28478,7 @@ function _contactTextes() {
 }
 // ouvrirContact(objet) : objet présélectionné (ex. 'droits_suppression').
 function ouvrirContact(objet) {
+  if (!window.SentiqContact) { chargerModule('contact').then(() => ouvrirContact(objet), moduleIndisponible); return; }
   const panneau = document.getElementById('contactPanel');
   const boite = document.getElementById('contactBox');
   if (!panneau || !boite) return;
@@ -28588,7 +28590,8 @@ let _messagesContact = null;
 async function renderMessagesContact() {
   const body = document.getElementById('contactMsgBody');
   const compte = document.getElementById('contactMsgCount');
-  if (!body || !window.SentiqContact || !estAdmin(getSession())) return;
+  if (!body || !estAdmin(getSession())) return;
+  try { await chargerModule('contact'); } catch (_) { return; }
   const en = LANG === 'en';
   const entetes = await _entetesFirestore();
   const liste = await SentiqContact.lister(window.SENTIQ_FIREBASE_CONFIG, entetes, fetch.bind(window));
@@ -28653,7 +28656,8 @@ function _majBadgeContact(n) {
 // Notification de l'administrateur à l'ouverture de sa session : une seule
 // fois par onglet, et seulement s'il y a du nouveau.
 async function verifierMessagesContact() {
-  if (!window.SentiqContact || !estAdmin(getSession())) return;
+  if (!estAdmin(getSession())) return;
+  try { await chargerModule('contact'); } catch (_) { return; }
   if (typeof estHorsLigne === 'function' && estHorsLigne()) return;
   const entetes = await _entetesFirestore();
   const liste = await SentiqContact.lister(window.SENTIQ_FIREBASE_CONFIG, entetes, fetch.bind(window));
@@ -33403,6 +33407,36 @@ function chargerRapportsAuto(){
 const P1_IMAGES_MODELE = ['couverture-abidjan.jpg', 'carte-ci.jpg', 'afrique.png'];
 const P1_IMAGES_MAX = 24;
 const _p1 = { cumuls: {}, mois: [], ressources: null, minuteur: null };
+// Modules rarement ouverts (02/01/2027, YORO : « réduire encore le poids ») :
+// lus au premier usage seulement. Le fichier hors ligne les embarque
+// (A_LA_DEMANDE, js/hors-ligne.js). Un échec n'est pas gardé.
+function chargerModule(nom) {
+  const table = {
+    veille: [['js/veille-active-savoir.js', 'trouverFicheSite'], ['js/assistant.js', 'SentiqAssistant']],
+    contact: [['js/contact.js', 'SentiqContact']],
+    paiement: [['js/google-pay.js', 'SentiqGooglePay']],
+    bulletins: [['js/bulletin-message.js', 'BulletinsProgrammes'], ['js/identifiants-envoi.js', 'IdentifiantsEnvoi']],
+  };
+  const attente = chargerModule.attente || (chargerModule.attente = {});
+  return table[nom].reduce((avant, [src, globale]) => avant.then(() => {
+    if (window[globale]) return window[globale];
+    attente[src] = attente[src] || new Promise((ok, ko) => {
+      // Empreinte posée au déploiement (scripts/ecrire-version.js).
+      const m = document.querySelector('meta[name="sentiqs-v-modules"]');
+      const v = ((m && m.getAttribute('content')) || '').replace(/[^A-Za-z0-9]/g, '');
+      const el = document.createElement('script');
+      el.src = src + (v ? '?v=' + v : ''); el.async = true;
+      const raté = () => { delete attente[src]; el.remove(); ko(new Error(src + ' non chargé')); };
+      el.onload = () => (window[globale] ? ok(window[globale]) : raté());
+      el.onerror = raté;
+      document.head.appendChild(el);
+    });
+    return attente[src];
+  }), Promise.resolve());
+}
+function moduleIndisponible() {
+  alert(LANG === 'en' ? 'Module unavailable: check the connection and try again.' : 'Module indisponible : vérifiez la connexion et réessayez.');
+}
 function chargerScriptLocal(src, globale) {
   if (window[globale]) return Promise.resolve(window[globale]);
   _p1['s_' + src] = _p1['s_' + src] || new Promise((resolve, reject) => {

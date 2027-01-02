@@ -276,8 +276,8 @@ test('SMTP : en-têtes sûrs et conversation complète', async () => {
 });
 
 test('la page charge le module partagé et rend la section', () => {
-  assert.ok(HTML.indexOf('<script src="js/bulletin-message.js"></script>') > 0);
-  assert.ok(HTML.indexOf('js/bulletin-message.js') < HTML.indexOf('function resumeBulletinProgramme('));
+  assert.match(HTML, /bulletins: \[\['js\/bulletin-message\.js', 'BulletinsProgrammes'\]/);
+  assert.match(HTML, /chargerModule\('bulletins'\)\.then\(renderBulletinsProgrammes/);
   assert.match(HTML, /id="pmBulletins"/);
   assert.match(HTML, /function renderBulletinsProgrammes\(\)/);
   // Le job de collecte écrit l'instantané lu par l'envoi.

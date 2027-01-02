@@ -172,7 +172,7 @@ test('règles : identifiants jamais relisibles, écrits par leur titulaire seul,
 
 test('aucun secret WhatsApp côté éditeur, et la page chiffre avant d\'écrire', () => {
   assert.ok(!/WHATSAPP_/.test(FLUX), 'le job ne lit plus de compte WhatsApp de l\'éditeur');
-  assert.match(HTML, /<script src="js\/identifiants-envoi\.js"><\/script>/);
+  assert.match(HTML, /\['js\/identifiants-envoi\.js', 'IdentifiantsEnvoi'\]/);
   const f = HTML.slice(HTML.indexOf('async function bpEnregistrerCompte'), HTML.indexOf('async function bpEssaiCompte'));
   assert.ok(f.indexOf('IdentifiantsEnvoi.chiffrer') > 0 && f.indexOf('IdentifiantsEnvoi.chiffrer') < f.indexOf('.upsert('), 'chiffré avant l\'écriture');
   assert.ok(!/ligne\.(jeton|motDePasse)\s*=/.test(f), 'le secret en clair n\'est jamais dans la ligne écrite');

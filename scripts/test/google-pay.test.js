@@ -81,7 +81,8 @@ test('en TEST, un clic ne débite rien, n\'envoie rien et n\'active rien', async
 });
 
 test('la page charge le module, autorise pay.google.com et n\'écrit aucun forfait', () => {
-  assert.ok(PAGE.includes('<script src="js/google-pay.js"></script>'));
+  assert.ok(PAGE.includes("paiement: [['js/google-pay.js', 'SentiqGooglePay']]"));
+  assert.ok(PAGE.includes("await chargerModule('paiement')"));
   const csp = PAGE.match(/Content-Security-Policy" content="([^"]+)"/)[1];
   for (const d of ['script-src', 'frame-src', 'connect-src']) {
     assert.ok(new RegExp(d + ' [^;]*https://pay\\.google\\.com').test(csp), d);
