@@ -14,10 +14,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const RACINE = path.join(__dirname, '..');
-const MODULES = ['hors-surete', 'faits-grsci', 'redaction-grsci', 'rapport-grsci', 'rapport-grsci-word'];
+const MODULES = ['faits-grsci', 'redaction-grsci', 'rapport-grsci', 'rapport-grsci-word'];
 // Modules partagés avec la page (double export), lus hors de scripts/lib :
 // la rédaction lit les repères de sûreté de web/js depuis le 26/11/2026.
-const MODULES_WEB = ['reperes-surete', 'resume-propre', 'regle-presse', 'chiffres-cles'];
+const MODULES_WEB = ['hors-surete', 'reperes-surete', 'resume-propre', 'regle-presse', 'chiffres-cles'];
 const cheminSource = (m) => MODULES_WEB.includes(m)
   ? path.join(RACINE, 'web', 'js', m + '.js')
   : path.join(RACINE, 'scripts', 'lib', m + '.js');

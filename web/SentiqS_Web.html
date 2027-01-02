@@ -65,6 +65,7 @@
 <script src="js/incidents-auto.js"></script>
 <script src="js/garde-donnees.js"></script>
 <script src="js/reperes-surete.js"></script>
+<script src="js/hors-surete.js"></script>
 <script src="js/importance.js"></script>
 <script src="js/mes-sites.js"></script>
 <script src="js/securite-pays.js"></script>
@@ -12581,11 +12582,24 @@ function estRecentReel(article) {
 //      (règle du Flux, 13-14/11/2026) ;
 // Le niveau d'alerte (getLiveAlertEvents) garde sa propre fenêtre, plus
 // courte et voulue : ce n'est pas un affichage d'actus.
+// Bruit : hors sûreté selon le titre. Un fait qui compte dans le niveau d'un
+// pays n'est JAMAIS masqué (docs/criteres-collecte.md). Mémorisé par article.
+const _bruitCache = new WeakMap();
+function estBruitSurete(a) {
+  const H = (typeof SentiqHorsSurete !== 'undefined') ? SentiqHorsSurete : null;
+  if (!H) return false;
+  const fr = a.tr && a.tr.fr && a.tr.fr.t, cle = a.title + '|' + (fr || '') + '|' + a.cy;
+  const vu = _bruitCache.get(a);
+  if (vu && vu.cle === cle) return vu.bruit;
+  const bruit = H.estBruit({ titre: a.title, titreFr: fr, cat: a.cat }, a.cy) && !actuFaitLeNiveau(a);
+  _bruitCache.set(a, { cle, bruit });
+  return bruit;
+}
 function estActuModule(a) {
   if (!a || !estRecentReel(a)) return false;
   if (!a.primary || !a.title || a.title.length < 8) return false;
   if (a._estAgenda && !AGENDA_AUSSI_AU_FLUX.has(a._agendaType) && a.level !== 'crit' && a.level !== 'high') return false;
-  return true;
+  return typeof estBruitSurete !== 'function' || !estBruitSurete(a);
 }
 function actusModules(arts) {
   return (arts || (typeof ALL !== 'undefined' ? ALL : []) || []).filter(estActuModule);
@@ -17467,7 +17481,7 @@ function annoncerAlertes(articles) {
   // deux fois la même carte ; un titre pas encore traduit s'ouvrait en anglais.
   // Non lisible = pas marqué vu : il s'annonce dès que la traduction arrive.
   const titreCle = (a) => 't:' + String(a.title || '').toLowerCase().replace(/\s+/g, ' ').trim();
-  const liste = (articles || ALL || []).filter((a) => a && a.title && !_vues().has(titreCle(a)) && actuLisible(a));
+  const liste = (articles || ALL || []).filter((a) => a && a.title && !_vues().has(titreCle(a)) && actuLisible(a) && !estBruitSurete(a));
   const profil = profilUsageActuel(), pays = paysAlerteActuels(), masques = masquesActuels();
   const sites = sitesAlerteActuels(), seulSites = sitesSeulementActuel();
   const groupes = P.trier(liste, {
