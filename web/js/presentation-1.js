@@ -504,6 +504,8 @@ function compteDansNiveau(f) {
   const titre = sansFigure(sansAccents([f.titreFr, f.titre].filter(Boolean).join(' ')));
   if (!titre.trim()) return false;
   if (HORS_INCIDENT_RE.test(titre) || SPORT_ANIMAL_RE.test(titre)) return false;
+  // « Shettima attaque Atiku, décrit l'ex-VP comme une calamité » : des mots.
+  if (/\battaqu\w*\b.*\b(decri[tv]|qualifi|traite)\w*\b.*\bcomme\b|\battacks?\b.*\b(describ\w*|calls him|brands)\b/.test(titre) && !/\b(morts?|tues?|blesse\w*|killed|dead|injured)\b/.test(titre)) return false;
   if (COMBAT_RE.test(titre)) return true;
   if (TUERIE_RE.test(titre) && !PAS_TUERIE_RE.test(titre)) return true;
   // Les familles du 22/12/2026 (libération, opération des forces, violence
@@ -675,6 +677,9 @@ const SURVEILLER_EN = {
   // Mentions ajoutées par les flux, en anglais ET en français.
   function sansMentionsDeFlux(t) {
     return String(t || '')
+      // « Armand Hough/File En mars… » (crédit photo) ; « www.site.com » seul.
+      .replace(/^\s*\p{Lu}[\p{L}’'.-]+(?: \p{Lu}[\p{L}’'.-]+){0,2}\s?\/\s?(?:File|AFP|Reuters|AP|Getty Images|Supplied|ANA|Independent Newspapers)\b\s*/u, '')
+      .replace(/^\s*(?:https?:\/\/)?www\.[\w.-]+\/?\s*$/i, '')
       // Bandeau du site en tête de chapô (« Mali Actu - maliactu.net - Mali
       // Actualités … Mali Actu <titre> … », 02/01/2027).
       .replace(/^\s*([^-]{3,30}?) - [\w.-]+\.(?:net|com|info|org|sn|ci|ml) - [\s\S]{0,140}?(?:\1|Mali News)\s+/i, '')
@@ -942,7 +947,7 @@ const SURVEILLER_EN = {
   const LETTRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10 };
   const N = '(\\d{1,3}(?:[ .\\u00a0\\u202f]\\d{3})+|\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)';
   const AVANT = '(?:au moins\\s+|pres de\\s+|plus de\\s+|at least\\s+|over\\s+)?';
-  const motif = (apres, avant) => [new RegExp('\\b' + N + '\\s+(?:[a-z\']+\\s+){0,2}?(?:' + apres + ')\\b', 'g')]
+  const motif = (apres, avant) => [new RegExp('\\b' + N + '\\s+(?!(?:ans|annees?|years?|mois|jours?|heures?|h|km)\\b)(?:[a-z\']+\\s+){0,2}?(?:' + apres + ')\\b', 'g')]
     .concat(avant ? [new RegExp('\\b(?:' + avant + ')\\s+' + AVANT + N + '\\b(?!\\s*(?:ans|years))', 'g')] : []);
   const VICTIMES = [
     { cle: 'morts', fr: 'morts', en: 'dead', m: motif('morts?|tuee?s?|killed|dead', 'tue|tuent|tuant|kills?') },

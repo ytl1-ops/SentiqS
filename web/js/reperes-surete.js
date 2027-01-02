@@ -220,6 +220,8 @@ function compteDansNiveau(f) {
   const titre = sansFigure(sansAccents([f.titreFr, f.titre].filter(Boolean).join(' ')));
   if (!titre.trim()) return false;
   if (HORS_INCIDENT_RE.test(titre) || SPORT_ANIMAL_RE.test(titre)) return false;
+  // « Shettima attaque Atiku, décrit l'ex-VP comme une calamité » : des mots.
+  if (/\battaqu\w*\b.*\b(decri[tv]|qualifi|traite)\w*\b.*\bcomme\b|\battacks?\b.*\b(describ\w*|calls him|brands)\b/.test(titre) && !/\b(morts?|tues?|blesse\w*|killed|dead|injured)\b/.test(titre)) return false;
   if (COMBAT_RE.test(titre)) return true;
   if (TUERIE_RE.test(titre) && !PAS_TUERIE_RE.test(titre)) return true;
   // Les familles du 22/12/2026 (libération, opération des forces, violence

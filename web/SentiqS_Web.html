@@ -11044,8 +11044,7 @@ function _detecterPaysCoeur(titre, contenu, srcCy) {
   return { cy: srcCy, confiant: true };
 }
 
-// Titres arabes : noms de pays et de grandes villes. Un pays africain l'emporte
-// (celui du média s'il est nommé) ; à défaut, un lieu étranger vaut 'INT'.
+// Titres arabes : un pays africain l'emporte, sinon un lieu étranger vaut 'INT'.
 const LIEUX_AR = 'EG:مصر,القاهرة|LY:ليبيا,ليبي,بنغازي,مصراتة,المنفي,الدبيبة,تكالة|TN:تونس,صفاقس|DZ:الجزائر,وهران|MA:المغرب,الرباط,الدار البيضاء,مراكش,طنجة,أكادير,لفتيت,أخنوش|MR:موريتانيا,نواكشوط|SS:جنوب السودان,جوبا|SD:السودان,الخرطوم,دارفور,بورتسودان,كردفان,الفاشر,مدني|SO:الصومال,مقديشو|DJ:جيبوتي|ER:إريتريا|ET:إثيوبيا,أديس أبابا|TD:تشاد,أنجمينا|NE:النيجر|NG:نيجيريا|KE:كينيا|ZA:جنوب إفريقيا|CI:كوت ديفوار,ساحل العاج|SN:السنغال|ML:باماكو|CD:الكونغو الديمقراطية'
   + '|INT:غزة,إسرائيل,فلسطين,الضفة الغربية,لبنان,سوريا,العراق,إيران,اليمن,الأردن,السعودية,الإمارات,قطر,الكويت,البحرين,تركيا,روسيا,أوكرانيا,أمريكا,الولايات المتحدة,واشنطن,فرنسا,باريس,إسبانيا,مدريد,إيطاليا,ألمانيا,بريطانيا,لندن,هولندا,الصين,اليابان,الهند,باكستان,أفغانستان';
 const _platAr = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
@@ -11061,7 +11060,7 @@ function lieuArabe(titre, srcCy) {
   }
   let t = _platAr(titre);
   const vus = [];
-  // Le plus long d'abord, puis retiré : « جنوب السودان » n'est pas « السودان ».
+  // Le plus long d'abord : « جنوب السودان » n'est pas « السودان ».
   lieuArabe.liste.forEach(([cy, , re]) => {
     // « مع تركيا » (avec la Turquie) ne situe pas le fait à l'étranger.
     if (!re.test(t) || (cy === 'INT' && new RegExp('مع +' + re.source.slice(re.source.indexOf(')') + 1)).test(t))) return;
@@ -17241,17 +17240,7 @@ function getFiltered() {
   // Règle commune à tous les modules (estActuModule, 18/11/2026) ; à
   // l'écran, une actu pas encore dans la langue choisie est masquée.
   let a = sansMasqueLangue ? actusModules(ALL) : actusAffichables(actusModules(ALL));
-  // Les evenements planifies (colloque, seminaire, concert, conseil des
-  // ministres, senat, CESE...) sont achemines vers le module Agenda, pas le
-  // Flux. Exception : les manifestations/greves restent aussi visibles en
-  // Flux (contrairement aux autres types, purement calendaires, ce sont de
-  // vraies actualites securitaires, deja prises en compte dans le score
-  // d'alerte du pays).
-  // Un fait CRITIQUE ou ÉLEVÉ reste aussi au Flux, quel que soit son type
-  // d'agenda : le 13/11/2026, « Thugs attacks NDC in Lagos » et « Nigerian
-  // opposition leader vows after campaign event attack » (critiques) étaient
-  // retirés du Flux parce que leur corps citait un « forum » — un faux
-  // négatif. Un meeting attaqué est d'abord une attaque.
+  // Événements planifiés : à l'Agenda ; manifestations et faits graves restent au Flux.
   const q=document.getElementById('artQ').value.toLowerCase();
   if(q) a=a.filter(x=>x.title.toLowerCase().includes(q)||x.analysis.toLowerCase().includes(q));
   // « crit » et « high » restent les renvois du tableau de bord (niveau du fait).
@@ -29029,12 +29018,12 @@ const ALERTE_EVENTS = [
  {cy:'GM',date:'22/08/2025',title:'23 arrestations lors d\'une manifestation à Serekunda contre une hausse du coût de l\'internet',level:'orange',weight:1,src:'ARTICLE 19'},
  {cy:'GM',date:'Septembre 2025',title:'Révocation anticipée du vérificateur général Modou Ceesay par le gouvernement Barrow, manifestations et arrestations à Banjul',level:'orange',weight:1,src:'Africa Center - BTI 2026'},
  {cy:'GQ',date:'Mars 2025',title:'Piraterie au large de l\'île de Principe : dix membres d\'équipage d\'un tanker asphaltier enlevés, libérés le 14 avril 2025',level:'rouge',weight:3,src:'OSAC'},
- {cy:'GQ',date:'Juillet-Aout 2025',title:'Répression des manifestations sur l\'île d\'Annobon contre la pollution minière : une quarantaine d\'arrestations, coupure d\'internet et des télécommunications',level:'marron',weight:3,src:'UNPO - Experts des Nations Unies'},
+ {cy:'GQ',date:'Juillet-Août 2025',title:'Répression des manifestations sur l\'île d\'Annobon contre la pollution minière : une quarantaine d\'arrestations, coupure d\'internet et des télécommunications',level:'marron',weight:3,src:'UNPO - Experts des Nations Unies'},
  {cy:'GW',date:'31/10/2025',title:'Arrestation d\'officiers supérieurs de l\'armée pour tentative de coup d\'État présumée',level:'marron',weight:3,src:'Al Jazeera'},
  {cy:'GW',date:'26/11/2025',title:'Coup d\'État militaire : arrestation du président Umaro Sissoco Embalo la veille de l\'annonce des résultats de la présidentielle, suspension du pays par la CEDEAO, l\'Union africaine et la CPLP',level:'rouge',weight:4,src:'Al Jazeera - UN News'},
- {cy:'GW',date:'Decembre 2025',title:'Au moins 18 personnes (responsables gouvernementaux, magistrats, opposants) détenues arbitrairement après le coup ; manifestations et grèves interdites par la junte',level:'marron',weight:2,src:'Amani Africa'},
+ {cy:'GW',date:'Décembre 2025',title:'Au moins 18 personnes (responsables gouvernementaux, magistrats, opposants) détenues arbitrairement après le coup ; manifestations et grèves interdites par la junte',level:'marron',weight:2,src:'Amani Africa'},
  {cy:'KE',date:'26/01/2026',title:'Attaques d\'Al-Shabaab dans le comté de Garissa : assassinat d\'un agent du renseignement kényan à Hulugho et attaque contre une base de l\'armée à Wel Marer',level:'rouge',weight:3,src:'Intelligence Briefs - Hiiraan Online'},
- {cy:'KE',date:'Decembre 2025',title:'Attaque repoussée d\'environ 40 miliciens d\'Al-Shabaab contre un site logeant des ouvriers chinois à Elwak',level:'rouge',weight:3,src:'Africa Defense Forum'},
+ {cy:'KE',date:'Décembre 2025',title:'Attaque repoussée d\'environ 40 miliciens d\'Al-Shabaab contre un site logeant des ouvriers chinois à Elwak',level:'rouge',weight:3,src:'Africa Defense Forum'},
  {cy:'KE',date:'Fevrier 2026',title:'Attentat déjoué à Nairobi : la police antiterroriste kényane saisit armes et explosifs liés à des suspects d\'Al-Shabaab planifiant une attaque pendant le Ramadan',level:'marron',weight:2,src:'Hiiraan Online - The Kenya Times'},
  {cy:'KM',date:'13/09/2024',title:'Attaque au couteau contre le président Azali Assoumani lors de funérailles à Itsandra ; l\'agresseur retrouvé mort en détention le lendemain',level:'rouge',weight:3,src:'France 24 - The National'},
  {cy:'KM',date:'09/05/2026',title:'Blocage économique de l\'archipel et grève contre une hausse des prix des hydrocarbures',level:'orange',weight:2,src:'HabarizaComores'},
@@ -29076,23 +29065,23 @@ const ALERTE_EVENTS = [
 const FACTEURS_SPECIAUX = {
   CD:[
     {label:'Conflit M23/AFC actif Nord et Sud-Kivu, deux grandes villes sous contrôle rebelle',bonus:3},
-    {label:'Frappes de drones recurrentes, brouillage GPS documente',bonus:2},
-    {label:'Crimes de guerre signales (frappe Goma, enquete justice francaise)',bonus:2},
+    {label:'Frappes de drones récurrentes, brouillage GPS documenté',bonus:2},
+    {label:'Crimes de guerre signalés (frappe Goma, enquête justice francaise)',bonus:2},
   ],
   RW:[
-    {label:'Sanctions internationales pour soutien militaire documente au M23',bonus:2},
+    {label:'Sanctions internationales pour soutien militaire documenté au M23',bonus:2},
     {label:'Tension diplomatique avec RDC autour du retrait des troupes',bonus:1},
   ],
   MZ:[
-    {label:'Insurrection EIS active a Cabo Delgado depuis 2017, plus de 6600 morts cumules',bonus:3},
-    {label:'Risque d extension de l insecurite au-dela de la province',bonus:1},
+    {label:'Insurrection EIS active a Cabo Delgado depuis 2017, plus de 6600 morts cumulés',bonus:3},
+    {label:'Risque d’extension de l’insécurité au-delà de la province',bonus:1},
   ],
   LY:[
-    {label:'Deux gouvernements rivaux, absence d Etat unifie depuis 2014',bonus:2},
-    {label:'Affrontements armes recurrents a Tripoli et zones frontalieres',bonus:2},
+    {label:'Deux gouvernements rivaux, absence d’État unifié depuis 2014',bonus:2},
+    {label:'Affrontements armés récurrents a Tripoli et zones frontalières',bonus:2},
   ],
   MA:[
-    {label:'Conflit arme Sahara occidental actif depuis rupture cessez-le-feu 2020',bonus:1},
+    {label:'Conflit armé Sahara occidental actif depuis rupture cessez-le-feu 2020',bonus:1},
   ],
   SD:[
     {label:'Guerre civile FAS/FSR depuis 2023 — pire crise humanitaire mondiale (ONU)',bonus:3},
@@ -29100,46 +29089,46 @@ const FACTEURS_SPECIAUX = {
     {label:'24,6 millions en faim aiguë, risque de famine confirmé',bonus:2},
   ],
   SS:[
-    {label:'Pays au bord de la guerre civile, acces humanitaire bloque',bonus:3},
-    {label:'Contagion regionale du conflit soudanais en zone frontaliere',bonus:1},
+    {label:'Pays au bord de la guerre civile, accès humanitaire bloqué',bonus:3},
+    {label:'Contagion régionale du conflit soudanais en zone frontalière',bonus:1},
   ],
   CF:[
-    {label:'Conflit arme actif sur la majeure partie du territoire',bonus:3},
+    {label:'Conflit armé actif sur la majeure partie du territoire',bonus:3},
     {label:'Élection présidentielle contestée, tensions politiques post-électorales',bonus:1},
   ],
   CM:[
-    {label:'Boko Haram actif en Extreme-Nord depuis pres de 10 ans',bonus:2},
+    {label:'Boko Haram actif en Extrême-Nord depuis près de 10 ans',bonus:2},
     {label:'Crise anglophone Nord-Ouest/Sud-Ouest active depuis 2017',bonus:2},
   ],
   TD:[
-    {label:'Pression frontaliere Est liee a la crise soudanaise — 900 000+ refugies',bonus:2},
-    {label:'Incursions armees FSR documentees avec pertes militaires tchadiennes',bonus:1},
+    {label:'Pression frontalière Est liee a la crise soudanaise — 900 000+ refugies',bonus:2},
+    {label:'Incursions armees FSR documentées avec pertes militaires tchadiennes',bonus:1},
   ],
   ZW:[
     {label:'Verrouillage constitutionnel juin 2026 — suppression élection présidentielle directe',bonus:2},
-    {label:'Repression systematique de l opposition documentee par HRW et Amnesty',bonus:1},
+    {label:'Répression systématique de l’opposition documentée par HRW et Amnesty',bonus:1},
   ],
   GH:[
-    {label:'Convoi militaire attaque a Bawku — conflit de chefferie recurrent Nord-Est',bonus:1},
+    {label:'Convoi militaire attaqué a Bawku — conflit de chefferie récurrent Nord-Est',bonus:1},
   ],
   DZ:[
-    {label:'Tensions persistantes avec le Mali malgre rechauffement avec Niger/Burkina',bonus:1},
+    {label:'Tensions persistantes avec le Mali malgré réchauffement avec Niger/Burkina',bonus:1},
   ],
   CG:[
     {label:'Répression pré-électorale documentée (enlèvement opposant Mbouity)',bonus:1},
   ],
   BF:[
     {label:'Rupture diplomatique BF-France 26/06/2026',bonus:3},
-    {label:'Rupture acces humanitaire 3 provinces Sahel',bonus:2},
-    {label:'Attaques JNIM coordonnees zone AES en cours',bonus:1},
+    {label:'Rupture accès humanitaire 3 provinces Sahel',bonus:2},
+    {label:'Attaques JNIM coordonnées zone AES en cours',bonus:1},
   ],
   ML:[
-    {label:'Offensive JNIM/FLA 25/04 — instabilite persistante capitales',bonus:3},
-    {label:'Acces Menaka et Tombouctou coupes',bonus:2},
+    {label:'Offensive JNIM/FLA 25/04 — instabilité persistante capitales',bonus:3},
+    {label:'Accès Ménaka et Tombouctou coupés',bonus:2},
     {label:'Retrait MINUSMA — vide sécuritaire nord Mali',bonus:1},
   ],
   NE:[
-    {label:'Double attaque aeroport Niamey (EIS janv. + JNIM juin 2026)',bonus:3},
+    {label:'Double attaque aéroport Niamey (EIS janv. + JNIM juin 2026)',bonus:3},
     {label:'Fermeture bureau OCHA Diffa',bonus:1},
   ],
   CI:[
@@ -29152,7 +29141,7 @@ const FACTEURS_SPECIAUX = {
     {label:'Pression transfrontalière nord (frontières Burkina Faso et Mali, Savanes, Zanzan) — FCDO',bonus:1,revu:'2026-10'},
   ],
   NG:[
-    {label:'Enlevements Kaduna potentiel ressortissants etrangers',bonus:1},
+    {label:'Enlèvements à Kaduna, ressortissants étrangers exposés',bonus:1},
     {label:'Crise humanitaire persistante Borno/nord-est Nigeria',bonus:1},
   ],
 };
@@ -31800,6 +31789,28 @@ function _ligneActuRapportTexte(a, numero) {
 function _cyEvenementTexte(cy) {
   return (typeof PAYS_INFO !== 'undefined' && PAYS_INFO[cy]) ? paysPartage(cy).name : cy;
 }
+// Même sélection que le PDF, préparée à l'ouverture du menu de partage.
+let _modeleMessage = null;
+function preparerMessageBulletin() {
+  _modeleMessage = null;
+  return modeleBriefing('synthese').then(m => { _modeleMessage = { lang: LANG, m }; }, () => {});
+}
+function _texteDuBulletin(m) {
+  const en = LANG === 'en';
+  const blocs = m.blocs || [];
+  const chiffres = blocs.find(b => b.t === 'chiffres');
+  const faits = blocs.filter(b => b.t === 'fait');
+  const t = [chiffres ? chiffres.items.map(i => i.n + ' ' + i.nom.toLowerCase()).join(' · ') : ''];
+  let taille = t[0].length;
+  for (const f of faits) {
+    const l = '• ' + f.pays + (f.lieu ? ' · ' + f.lieu : '') + ' · ' + f.niveau + '\n' + f.titre;
+    if (taille + l.length > TEXTE_RAPPORT_MAX) break;
+    t.push(l); taille += l.length + 2;
+  }
+  if (!faits.length) t.push(en ? 'No significant incident on this scope.' : 'Aucun incident marquant sur ce périmètre.');
+  t.push(en ? 'Details in the attached document. Analysis: automatic markers, to be validated by the analyst.' : 'Le détail est dans le document joint. Analyse : repères automatiques, à valider par l\'analyste.');
+  return t.filter(Boolean).join('\n\n');
+}
 function texteRapportPartage(type) {
   const en = LANG === 'en';
   const titreRapport = RAPPORT_TITRES[type] || type;
@@ -31828,23 +31839,8 @@ function texteRapportPartage(type) {
     if (faire.length) blocs.push((en ? 'Act · next 7 days' : 'Agir · 7 prochains jours') + '\n' + faire.map(t => '• ' + t).join('\n'));
     blocs.push(lignes.length ? lignes.join('\n\n') : (en ? 'No upcoming event on this scope.' : 'Aucun événement à venir sur ce périmètre.'));
     pied = ag.length > 10 ? (en ? ag.length + ' events in total, see the attached report.' : ag.length + ' événements au total, voir le rapport en pièce jointe.') : '';
-  } else if (type === 'synthese' && typeof syntheseRedigee === 'function') {
-    // Le message de la Synthèse recopiait celui du Flux (22/12/2026) : il
-    // reprend désormais la Synthèse rédigée, thème par thème (combien, où, le
-    // pays qui domine), comme le document joint.
-    const arts = getExportData().filter(a => actuLisible(a) && a.level !== 'ok' && (typeof concerneAfrique !== 'function' || concerneAfrique(a)));
-    const red = syntheseRedigee(arts);
-    const nivT = niveauxBulletin();
-    blocs.push(nivT.titre + '\n' + nivT.intro + nivT.lignes.map(t => '\n• ' + t).join(''));
-    let taille = entete.length + blocs[0].length;
-    red.forEach(r => {
-      const bloc = r.libelle + ' (' + r.nb + ')\n' + r.ouverture + (r.pays[0] ? '\n• ' + r.pays[0] : '') + (r.aFaire[0] ? '\n→ ' + r.aFaire[0] : '');
-      if (taille + bloc.length > TEXTE_RAPPORT_MAX && blocs.length) return;
-      blocs.push(bloc); taille += bloc.length + 2;
-    });
-    if (!blocs.length) blocs.push(en ? 'No significant item on this scope.' : 'Aucun fait marquant sur ce périmètre.');
-    pied = (en ? 'Details in the attached document. ' : 'Le détail est dans le document joint. ')
-      + (en ? 'Analysis: automatic markers, to be validated by the analyst.' : 'Analyse : repères automatiques, à valider par l\'analyste.');
+  } else if (type === 'synthese' && _modeleMessage && _modeleMessage.lang === LANG) {
+    return entete + '\n\n' + _texteDuBulletin(_modeleMessage.m) + signatureEnvoiActuelle(type);
   } else {
     const arts = getExportData().filter(a => actuLisible(a));
     const rang = { crit: 0, high: 1, mod: 2, ok: 3 };
@@ -32077,6 +32073,7 @@ function toggleShareMenuRapport(ev, type) {
   const cfg = RAPPORT_TYPES[type];
   if (!cfg) return;
   // Identité désignée pour ce module, modifiable pour cet envoi seulement.
+  if (type === 'synthese') preparerMessageBulletin();
   const menu = ouvrirMenuPartage(ev.currentTarget, 'rapport-' + type, m => titreMenuPartage(RAPPORT_TITRES[type] || type) +
     champsPartage(m, cfg.formats, { module: type }) +
     canauxPartage(c => 'envoyerRapportCanal(\'' + type + '\',\'' + c + '\',shareFormatCourant(),shareIdentiteCourante())'));
@@ -33215,7 +33212,7 @@ async function donneesBriefing(type) {
     const poids = incident * 3 + (rubriqueRapport(a) === 'securite' ? 1 : 0) + Math.min(2, Math.max(0, (a.crosses ? a.crosses.length : 1) - 1));
     return {
       poids,
-      id: a.id, cy, pays: cy ? (paysR(cy).name || cy) : paysGroupeInternational().name, region: nomRegion(cy), ville: cy ? _lieuLu(a) : '',
+      id: a.id, cy, pays: cy ? (paysR(cy).name || cy) : paysActuEcran(a).name, region: nomRegion(cy), ville: cy ? _lieuLu(a) : '',
       niveau: a.level, famille, incident: !!incident, ts: a.pubDate || 0, date: a.pubDate ? _jourBriefing(a.pubDate) : '',
       titre: String(L(a.title) || '').trim(), resume: String(resumeCourtActu(a, 220) || '').trim(),
       implique: _implicationFamille(famille) || (an && an.implique) || '',
@@ -34679,9 +34676,10 @@ async function exportExcel(type){
         .concat(['Publié il y a']);
       const rows=arts.map(a=>{
         const geo=detectGeo(a.cy, a.title+' '+(a.analysis||''), a.title||'');
-        const villeTxt=geo.ville?(geo.ville+(geo.estime?' (estimé)':'')):'';
+        // Une ville devinée (capitale par défaut) n'est pas une donnée.
+        const villeTxt=geo.ville && !geo.estime ? geo.ville : '';
         return [
-          lvlFr(a.level), a.cy === 'INT' ? paysActu(a).name : (a.cy||''), villeTxt, a.sc||'',
+          lvlFr(a.level), a.cy === 'INT' ? paysActu(a).name : (paysR(a.cy).name||a.cy||''), villeTxt, ({national:'National',regional:'Régional',local:'Local'})[a.sc]||a.sc||'',
           L(a.title), L(a.analysis, true)||'',
           catFr(a.cat), a.score||'',
         ].concat(sourcesDoc() ? [srcName(a.primary), articleLienDirect(a)] : [])
@@ -34737,8 +34735,9 @@ async function exportExcel(type){
       ['Contact',CONTACT_LIEN],
     ]);
     XLSX.utils.book_append_sheet(wb, wsMeta, 'Métadonnées');
-    // Chiffres et mots clés des actus exportées (chiffres-cles.js).
-    try {
+    // Chiffres et mots clés des actus exportées (chiffres-cles.js) : pas dans
+    // l'Agenda, qui ne liste pas les actus.
+    if (type !== 'agenda' && type !== 'sources') try {
       const Ch = await chargerScriptLocal('js/chiffres-cles.js', 'SentiqChiffres');
       const A = Ch.analyser(getExportData().filter(a => a.level !== 'ok').map(a => ({ titre: String(L(a.title) || ''), resume: a.analysis || '', ts: a.pubDate || 0,
         pays: (PAYS_INFO[a.cy] || {}).name || '', niveau: a.level, sources: (a.srcs || []).length || 1, media: sourcesDoc() ? srcName(a.primary) : '' })), { lang: LANG, sources: sourcesDoc() });

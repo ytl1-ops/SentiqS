@@ -2518,7 +2518,7 @@ function _lieuValide(x) {
   const nom = String(x).replace(/[’']$/, '').trim();
   if (nom.length < 3 || nom.length > 40) return '';
   if (nom === nom.toUpperCase()) return ''; // sigle (RHDP, PDCI-RDA)
-  if (PAS_UN_LIEU.has(_sansAccentsMin(nom))) return '';
+  if (PAS_UN_LIEU.has(_sansAccentsMin(nom)) || /[’']s$|^(new year|nouvel an|donald|trump|biden|putin|poutine|macron|sudan|egypt|chad|ethiopia|somalia|uganda|tanzania|zambia|south|north|christmas)\b/.test(_sansAccentsMin(nom))) return '';
   if (_sansAccentsMin(nom).split(/[\s-]+/).some((m) => PAS_UN_LIEU.has(m) && m.length > 3 && !/^(saint|sainte|grand|petit|port|san|santa|bouna)$/.test(m))) return '';
   return nom;
 }

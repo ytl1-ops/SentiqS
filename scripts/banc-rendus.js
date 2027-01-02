@@ -80,7 +80,7 @@ const FORMAT_FN = { word: 'exportWord', pdf: 'exportPDF', pptx: 'exportPPTX', ex
       for (const f of cfg.formats) {
         if (FORMAT_FN[f]) { await telecharger(t + '-' + f, `${FORMAT_FN[f]}('${t}')`); continue; }
         if (f === 'texte') {
-          try { const txt = await page.evaluate((t) => texteRapportPartage(t), t); fs.writeFileSync(path.join(dossier, t + '-texte.txt'), String(txt)); journal.push(lang + ' ok ' + t + '-texte'); } catch (e) { journal.push(lang + ' ÉCHEC ' + t + '-texte : ' + e.message.split('\n')[0]); }
+          try { const txt = await page.evaluate(async (t) => { if (t === 'synthese' && typeof preparerMessageBulletin === 'function') await preparerMessageBulletin(); return texteRapportPartage(t); }, t); fs.writeFileSync(path.join(dossier, t + '-texte.txt'), String(txt)); journal.push(lang + ' ok ' + t + '-texte'); } catch (e) { journal.push(lang + ' ÉCHEC ' + t + '-texte : ' + e.message.split('\n')[0]); }
         }
         if (f === 'image') {
           try {
