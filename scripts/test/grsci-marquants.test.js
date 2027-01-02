@@ -37,7 +37,7 @@ class FauxPptx {
     const s = { textes: [], images: [] };
     s.addText = (t) => s.textes.push(typeof t === 'string' ? t : t.map((x) => x.text).join(''));
     s.addImage = (o) => s.images.push(o);
-    s.addShape = () => {};
+    s.addShape = () => {}; s.addTable = (r) => { if (s.textes) s.textes.push(r.flat().map((c) => (typeof c === 'object' ? c.text : c)).join(' | ')); };
     this.slides.push(s);
     return s;
   }
@@ -121,47 +121,7 @@ test('le job illustre un fait avec l’image du flux, sinon l’aperçu de l’a
   assert.strictEqual(c.photo, undefined, 'une icône n’illustre rien');
 });
 
-test('PowerPoint : une page rédigée par fait marquant, la photo seulement si elle existe', () => {
-  const avec = F('Attaque contre un poste de gendarmerie', 'crit', { resume: 'Des hommes armés ont ouvert le feu.', photo: { data: jpeg(1200, 675), type: 'jpg', w: 1200, h: 675, credit: 'koaci.example', lien: 'https://koaci.example/a' } });
-  const sans = F('Braquage sur un axe', 'high');
-  const ci = { cy: 'CI', nom: "Côte d'Ivoire", confiance: { libelle: 'moyenne' }, faits: [avec, sans] };
-  const p = g.construire(FauxPptx, { jour: '2026-10-23', ci, regionaux: [] });
-  // Le sommaire écrit les titres en casse de phrase depuis le 14/11/2026 : on
-  // cherche la page du fait, pas sa ligne de sommaire.
-  const page = (t) => p.slides.find((s) => s.textes.some((x) => x.includes(t)) && !s.textes.some((x) => x.includes('TABLE DES MATIÈRES') || x.includes('ESSENTIEL EN UNE PAGE')));
-  const pa = page('Attaque contre un poste de gendarmerie');
-  // Depuis le 25/11/2026 le texte coule sans intertitre ni libellé « Analyse »
-  // (YORO) : la citation, puis le paragraphe qui la commente.
-  assert.ok(pa.textes.some((x) => x.includes('« Des hommes armés ont ouvert le feu. »') && x.includes('À surveiller : ') && !/Analyse|Ce que rapportent les sources|Contexte|Implications :/.test(x)));
-  const photo = pa.images.find((i) => i.data);
-  assert.ok(photo && /^image\/jpeg;base64,/.test(photo.data), 'photo embarquée');
-  assert.ok(Math.abs(photo.w / photo.h - 1200 / 675) < 0.01, 'proportions respectées');
-  assert.ok(pa.textes.some((x) => x.includes('Photo : © koaci.example')), 'crédit');
-  const ps = page('Braquage sur un axe');
-  assert.ok(!ps.images.some((i) => i.data), 'pas de photo : aucune image de remplacement');
-  assert.ok(p.slides.some((s) => s.textes.some((x) => x.includes('à valider et compléter avant diffusion'))), 'la méthode est dite');
-});
 
-test('Word : même texte rédigé, photo avec crédit, rien sans photo', () => {
-  const runs = [];
-  const images = [];
-  const D = new Proxy({}, {
-    get(_, nom) {
-      if (['WidthType', 'ShadingType', 'AlignmentType', 'BorderStyle', 'PageNumber', 'PageOrientation', 'HeightRule', 'VerticalAlign', 'HorizontalPositionRelativeFrom', 'VerticalPositionRelativeFrom', 'TextWrappingType'].includes(nom)) return new Proxy({}, { get: (__, k) => String(k) });
-      return function (o) { if (nom === 'TextRun' && o && o.text) runs.push(o.text); if (nom === 'ImageRun') images.push(o); this.o = o; };
-    },
-  });
-  const photo = { data: png(800, 600), type: 'png', w: 800, h: 600, credit: 'aip.ci', lien: 'https://aip.ci/a' };
-  const ci = { cy: 'CI', nom: "Côte d'Ivoire", faits: [F('Grève des enseignants', 'high', { cat: 'humanitaire', resume: 'Mot d’ordre de 72 heures.', photo }), F('Braquage', 'high')] };
-  require('../lib/rapport-grsci-word.js').construireWord(D, { jour: '2026-10-23', ci, regionaux: [] });
-  const t = runs.join('\n');
-  for (const x of ['« Mot d’ordre de 72 heures. »', 'À surveiller : ', 'Photo : © aip.ci']) assert.ok(t.includes(x), x);
-  // Ni intertitre ni libellé « Analyse » depuis le 25/11/2026.
-  for (const x of ['Contexte', 'Ce que rapportent les sources', 'Analyse sûreté', 'Implications : ']) assert.ok(!runs.includes(x), x);
-  const photos = images.filter((i) => i.data === photo.data);
-  assert.strictEqual(photos.length, 1, 'une seule photo : celle du fait qui en a une');
-  assert.strictEqual(photos[0].transformation.width / photos[0].transformation.height, 800 / 600);
-});
 
 test('le job fournit chapô et ville au cumul, jamais la photo du média (règle presse)', () => {
   const fn = tranche('function faitsMoisPays(cy, depuisMs) {', '// TR_CONCURRENCE_MAX');

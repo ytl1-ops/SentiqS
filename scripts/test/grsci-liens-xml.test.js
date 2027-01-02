@@ -19,7 +19,7 @@ function collecteur() {
       const s = {};
       s.addText = (t, o) => { voir(o); if (Array.isArray(t)) t.forEach((x) => voir(x.options)); };
       s.addImage = (o) => voir(o);
-      s.addShape = () => {};
+      s.addShape = () => {}; s.addTable = (r) => { if (s.textes) s.textes.push(r.flat().map((c) => (typeof c === 'object' ? c.text : c)).join(' | ')); };
       this.slides.push(s);
       return s;
     }

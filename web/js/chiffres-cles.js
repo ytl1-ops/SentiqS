@@ -145,10 +145,6 @@
     // Quand le document ne garde que des faits graves, « 100 % » n'apprend rien.
     if (graves.length < total) chiffres.splice(1, 0, { nom: T('Faits graves', 'Serious facts'), valeur: graves.length + ' (' + pc(graves.length, total, lang) + ')', base: T('niveaux critique et élevé, sur ' + total + ' faits', 'critical and high levels, out of ' + total + ' facts') });
     if (lourd) chiffres.push({ nom: T('Bilan le plus lourd cité', 'Heaviest toll quoted'), valeur: lourdNom, base: [lourd.pays, jourDe(lourd.ts, lang), nommer ? nomsDe(lourd)[0] : ''].filter(Boolean).join(', ') });
-    if (sourcesConnues) {
-      chiffres.push({ nom: T('Faits recoupés', 'Corroborated facts'), valeur: recoupes.length + ' (' + pc(recoupes.length, total, lang) + ')', base: T('rapportés par 2 médias ou plus, sur ' + total, 'reported by 2 outlets or more, out of ' + total) });
-      if (medias.size) chiffres.push({ nom: T('Médias distincts', 'Distinct outlets'), valeur: String(medias.size), base: T('cités dans les faits retenus', 'quoted in the facts kept') });
-    }
     if (o.perimetre !== 'pays' && pays.length) chiffres.push({ nom: T('Pays concernés', 'Countries concerned'), valeur: String(pays.length), base: o.paysSuivis ? T('sur ' + o.paysSuivis + ' suivis', 'out of ' + o.paysSuivis + ' monitored') : T('avec au moins un fait', 'with at least one fact') });
     if (o.incidents != null) chiffres.push({ nom: T('Incidents vérifiés', 'Verified incidents'), valeur: String(o.incidents), base: T('recoupés et datés, sur la période', 'corroborated and dated, over the period') });
 
@@ -183,12 +179,6 @@
     if (lourd && !cites.has(lourd)) {
       points.push({ titre: T('Le fait le plus lourd', 'The heaviest fact'), texte: T('Bilan le plus élevé cité dans un titre : ', 'Highest toll quoted in a headline: ') + lourdNom + '.', preuves: [preuve(lourd)] });
       cites.add(lourd);
-    }
-    if (sourcesConnues && total) {
-      points.push({ titre: T('Solidité de l’information', 'How solid the information is'),
-        texte: T(recoupes.length + ' faits sur ' + total + ' sont recoupés par 2 médias ou plus ; les ' + (total - recoupes.length) + ' autres reposent sur un seul média et restent à confirmer avant décision.',
-          recoupes.length + ' of ' + total + ' facts are reported by 2 outlets or more; the other ' + (total - recoupes.length) + ' rest on a single outlet and should be confirmed before acting.'),
-        preuves: [] });
     }
 
     const manques = [];

@@ -29,7 +29,7 @@ class FauxPptx {
     const s = { textes: [], images: [] };
     s.addText = (t) => s.textes.push(typeof t === 'string' ? t : t.map((x) => x.text).join(''));
     s.addImage = (o) => s.images.push(o);
-    s.addShape = () => {};
+    s.addShape = () => {}; s.addTable = (r) => { if (s.textes) s.textes.push(r.flat().map((c) => (typeof c === 'object' ? c.text : c)).join(' | ')); };
     this.slides.push(s);
     return s;
   }
@@ -54,22 +54,6 @@ test('toutes les actus du rapport sont illustrées par le job, les rédigées d�
   assert.deepStrictEqual(illustres.slice(0, rediges.length), rediges, 'si le budget manque, ce sont les fiches qui attendent');
 });
 
-test('PowerPoint : chaque actu montre son texte, et sa photo quand il y en a une', () => {
-  const { ci, regionaux } = donnees();
-  const plan = g.planRapport(ci, regionaux);
-  const listees = plan.ci.flatMap((x) => x.liste).concat(plan.regionaux.flatMap((x) => x.liste));
-  assert.ok(listees.length >= 3);
-  listees[0].photo = photo('media-a.example');
-  const pp = g.construire(FauxPptx, { jour: '2026-11-14', ci, regionaux, emetteur: EM });
-  const tout = pp.slides.map((s) => s.textes.join('\n')).join('\n');
-  for (const f of listees) assert.ok(tout.includes('Chapô détaillé de « ' + f.titre), 'texte présent pour « ' + f.titre + ' »');
-  const avecPhoto = pp.slides.find((s) => s.images.some((i) => /Photo : media-a/.test(i.altText || '')));
-  assert.ok(avecPhoto, 'la photo de la source est posée');
-  assert.ok(avecPhoto.textes.some((t) => t.includes('Photo : © media-a.example')), 'avec son crédit');
-  // Sans photo, rien : aucune image pour les autres actus listées.
-  const images = pp.slides.flatMap((s) => s.images).filter((i) => /^Photo/.test(i.altText || ''));
-  assert.strictEqual(images.length, 1);
-});
 
 // 19/11/2026, YORO : « tout type de rapport sera soit en FR soit en ENG ».
 test('un extrait non traduit n\'est pas cité, et un fait au titre non traduit n\'entre pas au rapport', () => {
@@ -102,18 +86,3 @@ function fauxDocx() {
   return { D, textes, images: () => images };
 }
 
-test('Word : chaque actu montre son texte, et sa photo quand il y en a une', () => {
-  const { ci, regionaux } = donnees();
-  const plan = g.planRapport(ci, regionaux);
-  const listees = plan.ci.flatMap((x) => x.liste).concat(plan.regionaux.flatMap((x) => x.liste));
-  const { D, textes, images } = fauxDocx();
-  w.construireWord(D, { jour: '2026-11-14', ci, regionaux, emetteur: EM });
-  const sansPhoto = images();
-  const tout = textes.join('\n');
-  for (const f of listees) assert.ok(tout.includes('« Chapô détaillé de « ' + f.titre), 'texte présent pour « ' + f.titre + ' »');
-  listees[0].photo = photo('media-b.example');
-  const b = fauxDocx();
-  w.construireWord(b.D, { jour: '2026-11-14', ci, regionaux, emetteur: EM });
-  assert.strictEqual(b.images(), sansPhoto + 1, 'la photo de la fiche est posée');
-  assert.ok(b.textes.some((t) => t.includes('Photo : © media-b.example')));
-});

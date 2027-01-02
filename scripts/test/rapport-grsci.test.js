@@ -35,33 +35,25 @@ const tout = (p) => p.slides.map((s) => s.textes.join(' | ')).join('\n');
 // de pages », pour tous les rapports) : plus de photo de couverture, plus de
 // pages intercalaires grises ni de page MERCI ; la note de rédaction passe
 // sous la table des matières.
-test('le rapport suit le plan du modèle : couverture blanche, sommaire, CI, régional, sans intercalaire ni merci', () => {
+test('le rapport suit le plan du modèle : couverture, essentiel, matrice, une page par pays, sans merci', () => {
   const ci = pays('CI', "Côte d'Ivoire", [fait('Attaque sur un axe', 'securite'), fait('Réforme électorale', 'politique'), fait('Grève', 'humanitaire')]);
   const reg = g.PAYS_REGIONAUX.map((c) => pays(c, 'Pays ' + c, [fait('Fait ' + c, 'securite')]));
   const p = g.construire(FauxPptx, { jour: '2026-10-25', ci, regionaux: reg });
   const t = tout(p);
   assert.ok(t.includes('RAPPORT MENSUEL') && t.includes('DE SÛRETÉ'));
-  assert.ok(t.includes('TABLE DES MATIÈRES'));
-  assert.ok(t.includes("FAITS MARQUANTS EN CÔTE D'IVOIRE"));
-  assert.ok(t.includes('- POLITIQUE') && t.includes('- SÉCURITÉ') && t.includes('- SOCIAL'));
+  // 02/01/2027 : essentiel, matrice des risques, puis une page par pays.
   assert.ok(!t.includes('MERCI'));
-  assert.ok(!t.includes('DYNAMIQUES RÉGIONALES'), 'plus de page intercalaire');
-  // 27/12/2026 : la synthèse d'une page suit la couverture, avant le sommaire.
   assert.ok(p.slides[1].textes.some((x) => x.includes('ESSENTIEL EN UNE PAGE')));
-  assert.ok(p.slides[2].textes.some((x) => x.startsWith('Faits marquants :')), 'la note de rédaction est sous le sommaire');
-  assert.strictEqual(p.slides.filter((s) => s.textes.some((x) => x.includes('situation Fin octobre'))).length, 1);
+  assert.ok(p.slides[2].textes.some((x) => x.includes('MATRICE DES RISQUES')));
+  assert.strictEqual(p.slides.length, 3 + 1 + reg.length);
   assert.ok(!p.slides[0].images.some((i) => String(i).endsWith('couverture-abidjan.jpg')));
   for (const s of p.slides) assert.ok(s.textes.includes(g.piedTexte(g.EMETTEUR_DEFAUT)), 'signature absente du pied');
 });
 
-test('une rubrique sans fait ne produit pas de page, et beaucoup de faits se paginent', () => {
-  const ci = pays('CI', 'CI', Array.from({ length: 7 }, (_, i) => fait('Sécurité ' + i, 'securite')));
+test('le pays principal tient en deux pages, quel que soit le nombre de faits', () => {
+  const ci = pays('CI', 'CI', Array.from({ length: 40 }, (_, i) => fait('Sécurité ' + i, 'securite')));
   const p = g.construire(FauxPptx, { jour: '2026-10-25', ci, regionaux: [] });
-  const t = tout(p);
-  assert.ok(!t.includes('- POLITIQUE'));
-  // Quatre faits rédigés (une page chacun), les trois autres en fiches, trois
-  // par page quand elles restent lisibles (19/12/2026) : une page.
-  assert.strictEqual(p.slides.filter((s) => s.textes.some((x) => x.includes('- SÉCURITÉ'))).length, 4 + 1);
+  assert.strictEqual(p.slides.length, 3 + 2);
 });
 
 // Garde de la demande du 21/10/2026 : le rapport suit le modèle du groupe, pas
@@ -79,18 +71,18 @@ test("ni niveau, ni score, ni indice de confiance, mais la cotation, dans le Pow
   // Les espaces de « Cotation : … » sont insécables depuis le 14/11/2026.
   const t = tout(g.construire(FauxPptx, { jour: '2026-10-25', ci, regionaux: reg })).replace(/\u00a0/g, ' ');
   assert.doesNotMatch(t, VOCABULAIRE_APPLI);
-  for (const attendu of ['Cotation : Confirmé', 'Cotation : Non confirmé', 'Cotation : Probable']) assert.ok(t.includes(attendu), attendu);
+  for (const attendu of ['Confirmé', 'Non confirmé', 'Probable']) assert.ok(t.includes(attendu), attendu);
   const { docx, textes } = fauxDocx();
   await require('../lib/rapport-grsci-word.js').ecrireWord(fs.mkdtempSync(path.join(os.tmpdir(), 'grsci-')), docx, { jour: '2026-10-25', ci, regionaux: reg });
   const w = textes.join('\n').replace(/\u00a0/g, ' ');
   assert.doesNotMatch(w, VOCABULAIRE_APPLI);
-  assert.ok(/Cotation : Probable/.test(w));
+  assert.ok(/Probable/.test(w));
 });
 
 test('chaque fait porte sa source et sa date, sans rien ajouter', () => {
   const ci = pays('CI', 'CI', [fait('Attaque sur un axe', 'securite')]);
   const t = tout(g.construire(FauxPptx, { jour: '2026-10-25', ci, regionaux: [] }));
-  assert.ok(/attaque sur un axe/i.test(t) && /KOACI/.test(t) && /Source/.test(t));
+  assert.ok(/attaque sur un axe/i.test(t) && /KOACI/.test(t));
 });
 
 test('le rapport du mois se réécrit chaque jour sur sa période', () => {
@@ -200,7 +192,7 @@ test('la version Word reprend les pages du PowerPoint avec de vrais textes', asy
   const chemin = await w.ecrireWord(dir, docx, { jour: '2026-10-25', ci, regionaux: [pays('ML', 'Mali', [])] });
   assert.ok(chemin.endsWith('2026-10.docx') && fs.existsSync(chemin) && !fs.existsSync(path.join(dir, 'dernier.docx')));
   const tout = textes.join('\n');
-  for (const attendu of ['RAPPORT MENSUEL', 'DE SÛRETÉ', g.piedTexte(g.EMETTEUR_DEFAUT), 'TABLE DES MATIÈRES', '- POLITIQUE', '- SOCIAL', 'Manifestation anti 4e mandat']) {
+  for (const attendu of ['RAPPORT MENSUEL', 'DE SÛRETÉ', g.piedTexte(g.EMETTEUR_DEFAUT), 'MATRICE DES RISQUES', 'Orienter : les risques', 'Manifestation anti 4e mandat']) {
     assert.ok(tout.includes(attendu), attendu);
   }
   assert.ok(!tout.includes('MERCI'), 'plus de page MERCI (19/12/2026)');

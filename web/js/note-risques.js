@@ -21,7 +21,7 @@
 
   const JOUR = 86400000;
   const repli = typeof dedoublonnerPourDocument === 'function' ? dedoublonnerPourDocument
-    : (typeof require === 'function' ? require('./noyau.js').dedoublonnerPourDocument : null);
+    : (() => { try { return require('./noyau.js').dedoublonnerPourDocument; } catch (_) { return null; } })();
   const RANG = { crit: 4, high: 3, mod: 2, ok: 1 };
   const NIVEAU_FAIT = { crit: 'Critique', high: 'Élevé', mod: 'Modéré', ok: 'Faible' };
   const MENTION_DEFAUT = 'USAGE RESTREINT — RESPONSABLES SÛRETÉ';
@@ -260,7 +260,7 @@
   // unique » se contredisent sous les yeux du lecteur.
   function mentionSources(f) {
     if (sansSource) return RANG_COT[f.cotation] >= 3 && !(f.nSources > 1) ? 'source officielle' : '';
-    if (f.nSources > 1) return f.nSources + ' sources';
+    if (f.nSources > 1) return ''; // la cotation « Confirmé » le dit (02/01/2027)
     if (f.cotation === 'valide') return 'validé par l\'analyste';
     if (RANG_COT[f.cotation] >= 3) return 'source officielle';
     return '';
@@ -449,7 +449,7 @@
     // ce compte voit les sources (même règle que les autres documents).
     const parSource = {};
     if (!sansSource) tries.forEach((f) => { if (f.source) parSource[f.source] = (parSource[f.source] || 0) + 1; });
-    const sources = Object.keys(parSource).sort((a, b) => parSource[b] - parSource[a]).map((s) => s + ' (' + parSource[s] + ')');
+    const sources = Object.keys(parSource).sort((a, b) => parSource[b] - parSource[a]);
 
     // Chiffres, mots clés et analyse appuyée sur les faits (chiffres-cles.js).
     const appui = Chiffres && tries.length ? Chiffres.analyser(tries.map((f) => ({ titre: libelleFait(f), resume: f.resume, ts: f.ts, pays: f.pays, ville: f.ville, niveau: f.niveau,

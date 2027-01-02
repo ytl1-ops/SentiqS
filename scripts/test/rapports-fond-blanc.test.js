@@ -41,26 +41,11 @@ test('note : couverture sur fond blanc en HTML, Word et PowerPoint', () => {
   assert.doesNotMatch(src, /background = \{ color: NUIT \}/);
 });
 
-test('rapport : sans source, aucune photo (son crédit nommerait le média)', () => {
-  const f = { titre: 'Attaque à Bouna', cat: 'securite', niveau: 'high', source: 'KOACI', publieMs: 1, photo: { data: Buffer.from('x'), credit: 'KOACI', type: 'jpeg' } };
-  redaction.reglerRendu({ sansSource: false });
-  const avec = g.paginerFiches([f], [f]);
-  assert.strictEqual(avec.length, 1);
-  const src = require('fs').readFileSync(require.resolve('../lib/rapport-grsci.js'), 'utf8');
-  assert.match(src, /function photoDe\(f\) \{\n  return f && f\.photo && f\.photo\.data && !redaction\.rendu\(\)\.sansSource/);
-  const w = require('fs').readFileSync(require.resolve('../lib/rapport-grsci-word.js'), 'utf8');
-  assert.strictEqual((w.match(/!redaction\.rendu\(\)\.sansSource \? f\.photo : null/g) || []).length, 2);
-});
 
-test('rapport : jusqu\'à trois fiches courtes par page', () => {
-  redaction.reglerRendu({ sansSource: false });
-  const fiches = Array.from({ length: 6 }, (_, i) => ({ titre: 'Fait court ' + i, cat: 'securite', niveau: 'mod', source: 'KOACI', publieMs: 1 }));
-  assert.deepStrictEqual(g.paginerFiches(fiches, fiches).map((p) => p.length), [3, 3]);
-});
 
-test('Word du rapport : document continu, sans saut de page avant chaque en-tête ni page MERCI', () => {
+test('Word du rapport : une page par pays, sans page MERCI', () => {
   const w = require('fs').readFileSync(require.resolve('../lib/rapport-grsci-word.js'), 'utf8');
-  assert.doesNotMatch(w, /pageBreakBefore: true/);
+  assert.match(w, /pageBreakBefore: true/);
   assert.doesNotMatch(w, /'MERCI'/);
 });
 

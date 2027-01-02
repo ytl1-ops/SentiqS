@@ -101,10 +101,10 @@ test('le rapport figé au 21 octobre est réécrit au passage suivant, période 
   assert.match(html, /période du 1er au /, 'la liste des rapports dit la période couverte');
 });
 
-test('« VIII » tient dans la pastille, et dix faits par rubrique au plus', () => {
+test('« VIII » tient dans la pastille, et deux pages au plus pour le pays principal', () => {
   class FauxPptx {
     constructor() { this.slides = []; }
-    addSlide() { const s = { t: [] }; s.addText = (x, o) => s.t.push([x, o]); s.addImage = () => {}; s.addShape = () => {}; this.slides.push(s); return s; }
+    addSlide() { const s = { t: [] }; s.addText = (x, o) => s.t.push([x, o]); s.addImage = () => {}; s.addShape = () => {}; s.addTable = () => {}; this.slides.push(s); return s; }
   }
   const pays = (cy, faits) => ({ cy, nom: 'Pays ' + cy, faits });
   const ci = pays('CI', Array.from({ length: 25 }, (_, i) => T('Sécurité ' + i, 'A')));
@@ -112,11 +112,11 @@ test('« VIII » tient dans la pastille, et dix faits par rubrique au plus', () 
   const p = g.construire(FauxPptx, { jour: '2026-10-24', ci, regionaux: reg });
   const viii = p.slides.flatMap((s) => s.t).find(([x]) => x === 'VIII');
   assert.ok(viii && viii[1].fontSize < 24);
-  const pagesSecu = p.slides.filter((s) => s.t.some(([x]) => x === '- SÉCURITÉ'));
-  // 25 faits → 10 retenus ; les 4 plus graves rédigés (une page chacun), les
-  // 6 autres en fiches, trois par page quand elles restent lisibles depuis le
-  // 19/12/2026 (2 pages) : jamais plus de dix faits pour une rubrique.
-  assert.strictEqual(pagesSecu.length, 4 + 2);
+  // 02/01/2027 : deux pages au plus pour le pays principal, une par autre pays.
+  const plan = g.planPages(g.perimetreModele(ci, reg), '2026-10-24');
+  assert.strictEqual(plan[0].faits.length + plan[0].suite.length, 12);
+  assert.ok(plan.slice(1).every((x) => !x.suite.length));
+  assert.strictEqual(p.slides.length, 3 + plan.length + 1, 'couverture, essentiel, matrice, puis une page par pays et la suite');
 });
 
 test('le job cumule le mois à chaque passage et la page fournit la matière', () => {

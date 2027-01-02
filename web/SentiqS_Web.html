@@ -33953,26 +33953,10 @@ function htmlImpressionP1(S, donnees) {
   const R = S.rapport, Red = S.redaction, P = donnees.perimetre, em = donnees.emetteur;
   const e = _apEsc;
   const lien = (u, t) => (/^https?:\/\//.test(String(u || '')) ? '<a href="' + e(u) + '" rel="noopener">' + e(t) + '</a>' : e(t));
-  const photo = (f) => (f.photo && f.photo.data && !donnees.sansSource ? '<figure><img src="data:image/jpeg;base64,' + R.enBase64(f.photo.data) + '" alt="Photo : ' + e(f.photo.credit) + '"><figcaption>Photo : ' + lien(f.photo.lien, '© ' + f.photo.credit) + '</figcaption></figure>' : '');
-  const ligneSources = (t, liens, sources, video) => '<p class="src"><b>' + e(t.etiquette) + '</b>' + (liens.length ? liens.slice(0, 4).map((l) => lien(l.url, l.source || 'article')).join(' · ') : e(t.source)) + (t.quand ? ' — ' + e(t.quand) : '') + (t.cotation ? ' · <b>Cotation : ' + e(t.cotation) + '</b>' : '') + (video ? ' · ' + lien(video, 'Voir la vidéo de la source') : '') + '</p>';
-  const fiche = (f, faitsPays) => {
-    const c = R.ficheTexte(f, faitsPays);
-    return '<div class="fiche">' + photo(f) + '<h3>' + e(c.titre) + '</h3>'
-      + (c.extrait ? '<p><b>' + e(c.extrait.source) + ' :</b> <i>« ' + e(c.extrait.texte) + ' »</i></p>' : '<p class="leg"><i>' + e(c.sansExtrait) + '</i></p>')
-      + (c.extrait2 ? '<p><b>' + e(c.extrait2.source) + ' :</b> <i>« ' + e(c.extrait2.texte) + ' »</i></p>' : '')
-      + '<p>' + e(R.texteAnalyse(c.analyse)) + '</p>' + ligneSources(c.t, c.liens, c.sources, c.video) + '</div>';
-  };
-  const redige = (f, nom, faitsPays) => {
-    const r = Red.rediger(f, nom); const a = Red.analyserFait(f, faitsPays); const t = R.faitTexte(f);
-    return '<div class="fiche seule">' + photo(f) + '<h2 class="fait">' + e(r.titre) + '</h2><p class="leg">' + e(r.contexte) + '</p>'
-      + (r.extraits.length ? r.extraits.map((x) => '<p><b>' + e(x.source) + ' :</b> <i>« ' + e(x.texte) + ' »</i></p>').join('') : '<p class="leg"><i>' + e(r.sansExtrait) + '</i></p>')
-      + '<p>' + e([a.lecture, r.enjeux].filter(Boolean).join(' ')) + '</p><p>' + e(a.surveiller) + '</p>' + ligneSources(t, r.liens, r.sources, r.video) + '</div>';
-  };
   let n = 0;
   const page = (titre, corps, cls) => '<section class="page ' + (cls || '') + '">' + (titre ? '<header>' + titre + '</header>' : '') + '<div class="corps">' + corps + '</div><footer><span>' + e(R.piedTexte(em)) + '</span><span class="num">' + (++n) + '</span></footer></section>';
   const titrePage = (num, t) => '<span class="num-r">' + e(num) + '</span> ' + e(t);
   const pages = [];
-  const appui = R.appuiRapport(P, donnees.sansSource);
   pages.push(page('', '<p class="emet">' + e(em.identite) + '</p><h1>' + e(R.TITRE_COUVERTURE.join(' ')) + '</h1>' + (P.libelle ? '<p class="lib">' + e(P.libelle) + '</p>' : '') + '<p class="date">' + e(R.dateLongue(donnees.jour)) + '<br>' + e(R.libellePeriode(donnees.jour, P.debut)) + '</p>', 'couv'));
   const syn = R.syntheseRapport(P);
   if (syn.chiffres[0].n) {
@@ -33980,32 +33964,21 @@ function htmlImpressionP1(S, donnees) {
     pages.push(page(titrePage('★', "- L'ESSENTIEL EN UNE PAGE"), '<div class="skpis">' + syn.chiffres.map((c) => '<div><strong>' + c.n + '</strong>' + e(c.nom) + '</div>').join('') + '</div><div class="scols"><div>' + barres('Par rubrique', syn.rubriques) + (syn.lieux.length ? barres(syn.titreLieux, syn.lieux) : '') + '</div><div><h4>À retenir</h4>' + syn.retenir.map((r) => '<p class="sret' + (r.grave ? ' grave' : '') + '"><small>' + e([r.date, r.lieu].filter(Boolean).join(' · ')) + '</small><br><b>' + e(r.titre) + '</b></p>').join('') + '</div></div>'));
   }
 
-  const cadres = R.cadresSommaire(P);
-  // 19/12/2026 (YORO : fond blanc, pages réduites au plus juste) : plus de
-  // pages intercalaires grises ni de page MERCI ; la note de rédaction et les
-  // pays sans fait passent sous la table des matières, comme le PowerPoint.
-  const noteSom = [(typeof Red.noteRedaction === "function") ? Red.noteRedaction() : Red.NOTE_REDACTION,
-    P.groupe && P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null].filter(Boolean).join(' ');
-  pages.push(page(titrePage('0', '- TABLE DES MATIÈRES'), '<div class="cadres">' + cadres.map((c) => '<div class="cadre"><h4>' + e(c.titre) + '</h4><ul>' + c.lignes.map((l) => (l.titre ? '<li class="t">' : l.puce ? '<li class="p">' : '<li>') + e(l.t) + '</li>').join('') + '</ul></div>').join('') + '</div>' + (noteSom ? '<p class="note">' + e(noteSom) + '</p>' : '')));
-  if (appui) {
-    pages.push(page(titrePage('★', '- CHIFFRES CLÉS, MOTS CLÉS ET ANALYSE'), '<div class="appui2"><div><table class="appui">' + appui.chiffres.map((k) => '<tr><td><b>' + e(k.nom) + '</b><small>' + e(k.base) + '</small></td><td><b>' + e(k.valeur) + '</b></td></tr>').join('') + '</table>'
-      + appui.lignesMots.map((x) => '<p>' + e(x) + '</p>').join('') + '<p class="leg"><i>' + e(appui.methode) + '</i></p></div><div>'
-      + appui.points.map((pt) => '<h4>' + e(pt.titre) + '</h4><p>' + e(pt.texte) + '</p>' + (pt.preuves.length ? '<ul>' + pt.preuves.map((x) => '<li>' + e(x.titre) + ' <small>(' + e([x.date, x.pays, x.source].filter(Boolean).join(' · ')) + ')</small></li>').join('') + '</ul>' : '')).join('') + '</div></div>'));
-  }
-  const plan = R.planPerimetre(P);
-  if (P.principal) {
-    const d = P.principal.d;
-    plan.principal.forEach(({ rub, marquants, liste }) => {
-      marquants.forEach((f) => pages.push(page(titrePage(rub.num, '- ' + rub.titre), redige(f, d.nom, d.faits))));
-      R.paginerFiches(liste, d.faits).forEach((p) => pages.push(page(titrePage(rub.num, '- ' + rub.titre), p.map((f) => fiche(f, d.faits)).join('<hr>'))));
-    });
-  }
-  if (P.groupe && (P.groupe.pays.length || !P.principal)) {
-    plan.groupe.forEach(({ d, marquants, liste }, i) => {
-      marquants.forEach((f) => pages.push(page(titrePage(R.romain(i + 1), d.nom), redige(f, d.nom, d.faits))));
-      R.paginerFiches(liste, d.faits).forEach((p) => pages.push(page(titrePage(R.romain(i + 1), d.nom), p.map((f) => fiche(f, d.faits)).join('<hr>'))));
-    });
-  }
+  // Matrice puis une page par pays : le même plan que le PowerPoint.
+  const plan = R.planPages(P, donnees.jour);
+  const niv = (v) => '<b style="color:#' + (R.COUL_NIVEAU[v] || '1F2937') + '">' + e(v) + '</b>';
+  const table = (entetes, lignes) => '<table class="risq"><tr>' + entetes.map((t) => '<th>' + e(t) + '</th>').join('') + '</tr>' + lignes.map((l) => '<tr><td>' + l.join('</td><td>') + '</td></tr>').join('') + '</table>';
+  const fait = (f) => '<div class="f1"><small' + (f.grave ? ' class="grave"' : '') + '>' + e([f.date, f.ville, f.cotation].filter(Boolean).join(' · ')) + (f.source ? ' · ' + lien(f.url, f.source) : '') + '</small><h3>' + e(f.titre) + '</h3>' + (f.resume ? '<p>' + e(f.resume) + '</p>' : '') + '</div>';
+  const puces = (titre, l) => (l.length ? '<h4>' + e(titre) + '</h4><ul>' + l.map((t) => '<li>' + e(t) + '</li>').join('') + '</ul>' : '');
+  pages.push(page(titrePage('★', '- MATRICE DES RISQUES : DÉCIDER'), table(['Pays', 'Risque prioritaire', 'Probabilité', 'Impact', 'Priorité', 'À faire'],
+    R.matriceRisques(plan).map((l) => ['<b>' + e(l.pays) + '</b>', e(l.risque), niv(l.probabilite), niv(l.impact), niv(l.priorite), e(l.action)])) + '<p class="note">' + e(R.noteMethode(P)) + '</p>'));
+  plan.forEach((p) => {
+    pages.push(page(titrePage(p.num, p.nom), '<div class="deux"><div><h4>Observer : les faits</h4>' + (p.faits.length ? p.faits.map(fait).join('') : '<p class="leg"><i>Aucun fait publié sur la période. Ce n\'est pas forcément le calme.</i></p>') + '</div><div><h4>Orienter : les risques</h4>'
+      + (p.risques.length ? table(['Risque', 'Probabilité', 'Impact', 'Priorité'], p.risques.map((r) => [e(r.nom), niv(r.probabilite), niv(r.impact), niv(r.priorite)])) : '<p>Aucun risque dégagé des faits publiés.</p>')
+      + puces('Décider : à faire', p.risques.map((r) => r.action).filter(Boolean).slice(0, 3))
+      + puces('Agir : à surveiller', p.risques.filter((r) => r.surveiller).slice(0, 2).map((r) => r.nom + ' : ' + r.surveiller)) + '</div></div>'));
+    if (p.suite.length) pages.push(page(titrePage(p.num, p.nom + ' : autres faits'), '<div class="deux egal"><div>' + p.suite.slice(0, Math.ceil(p.suite.length / 2)).map(fait).join('') + '</div><div>' + p.suite.slice(Math.ceil(p.suite.length / 2)).map(fait).join('') + '</div></div>'));
+  });
   return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + e('Présentation 1 — ' + (P.libelle || '')) + '</title><style>'
     + '@page{size:13.33in 7.5in;margin:0}*{box-sizing:border-box}body{margin:0;background:#9CA3AF;font-family:Calibri,Carlito,Arial,sans-serif;color:#1F2937}'
     + '.barre{position:sticky;top:0;background:#1E2530;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:var(--fs-base)}.barre span{margin-right:auto}.barre button{padding:7px 14px;border:0;border-radius:6px;background:#0F4F2A;color:#fff;font-weight:700;cursor:pointer}'
@@ -34013,11 +33986,9 @@ function htmlImpressionP1(S, donnees) {
     + 'header{font-size:var(--fs-xl);color:#0F4F2A;border-bottom:2px solid #0F4F2A;padding-bottom:6px;margin-bottom:12px}.num-r{display:inline-block;background:#0F4F2A;color:#fff;border-radius:50%;min-width:34px;text-align:center;padding:2px 6px;margin-right:6px}'
     + 'footer{position:absolute;left:.55in;right:.55in;bottom:.22in;display:flex;justify-content:center;font-size:var(--fs-sm);border-top:1px solid #0F4F2A;padding-top:4px}footer .num{position:absolute;right:0}'
     + '.couv .corps{padding-top:1.1in}.couv h1{font-size:44px;color:#1F6B5E;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid #1F6B5E}.couv .emet{font-size:var(--fs-xl);font-weight:700;color:#6B7280;margin:0 0 6px}.couv .lib{font-size:var(--fs-xl);font-weight:700;margin:0 0 6px}.couv .date{font-size:var(--fs-lg);color:#6B7280}'
+    + '.deux{display:grid;grid-template-columns:53% 1fr;gap:.3in}.deux.egal{grid-template-columns:1fr 1fr}.deux h4{color:#0F4F2A;font-size:var(--fs-md);margin:4px 0}.deux ul{margin:2px 0 6px;padding-left:16px;font-size:var(--fs-xs)}.f1{margin-bottom:9px}.f1 small{font-size:var(--fs-micro);color:#6B7280}.f1 small.grave{color:#B91C1C}.f1 h3{margin:1px 0;font-size:var(--fs-sm)}.f1 p{margin:0;font-size:var(--fs-xs)}'
+    + '.risq{width:100%;border-collapse:collapse;font-size:var(--fs-xs)}.risq th{background:#0F4F2A;color:#fff;text-align:left}.risq th,.risq td{border:1px solid #D1D5DB;padding:3px 6px}'
     + '.note{font-style:italic;color:#6B7280;font-size:var(--fs-sm);margin:10px 0 0}'
-    + '.appui2{display:grid;grid-template-columns:2fr 3fr;gap:18px;font-size:8.5pt;line-height:1.25}.appui2 h4{margin:6px 0 2px;font-size:10pt}.appui2 p{margin:2px 0}.appui2 ul{margin:2px 0;padding-left:14px}.appui{width:100%;border-collapse:collapse;font-size:9pt}.appui small{display:block;color:#6B7280;font-size:7pt}.appui td{border-bottom:1px solid #D9D9D9;padding:2px 8px 2px 0}.leg small{color:#6B7280}.skpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skpis div{background:#F3F7F6;border-left:5px solid #1F6B5E;padding:8px 12px}.skpis strong{display:block;font-size:30pt;color:#1F6B5E}.scols{display:grid;grid-template-columns:2fr 3fr;gap:24px}.scols h4{color:#1F6B5E;margin:12px 0 4px}.sbar{display:flex;align-items:center;gap:6px;margin:3px 0}.sbar span{width:110px}.sbar i{height:11px;background:#1F6B5E;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sret{border-left:5px solid #D97706;padding-left:8px;margin:7px 0}.sret.grave{border-color:#B91C1C}'
-    + '.cadres{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cadre{border:1px solid #1F2937;padding:8px 14px;height:4.5in;overflow:hidden}.cadre h4{color:#0F4F2A;text-align:center;margin:4px 0 8px}.cadre ul{list-style:none;padding:0;margin:0;font-size:var(--fs-sm)}.cadre li.t{color:#0F4F2A;font-weight:700;margin-top:6px}.cadre li.p::before{content:"◆";color:#9D732E;margin-right:8px;font-size:.85em}'
-    + '.fiche{font-size:var(--fs-md);line-height:1.35;overflow:hidden}.fiche h3{color:#0F4F2A;margin:0 0 6px;font-size:var(--fs-lg)}.fiche h2.fait{color:#0F4F2A;font-size:var(--fs-xl);margin:0 0 8px}.fiche p{margin:0 0 6px}.leg{color:#6B7280}.src{font-size:var(--fs-base)}'
-    + 'figure{float:right;width:3.6in;margin:0 0 8px 16px}figure img{width:100%;max-height:3.4in;object-fit:contain}figcaption{text-align:right;font-size:var(--fs-micro);color:#6B7280}hr{border:0;border-top:1px solid #D1D5DB;margin:10px 0;clear:both}a{color:#0F4F2A}'
     + '@media print{body{background:#fff}.barre{display:none}.page{margin:0}}'
     + '</style></head><body><div class="barre"><span>Présentation 1 — ' + e(P.libelle || '') + '</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>' + pages.join('') + '</body></html>';
 }
@@ -35734,9 +35705,21 @@ async function _buildRapportFluxHTML(arts) {
   ]);
   return _apPageWrap('Flux opérationnel', 'Événements des dernières '+libelleFenetre(), stats, body, 'flux');
 }
+// Une ligne par événement (02/01/2027, YORO : « trop de pages mal exploitées ») :
+// l'ancien bloc de deux lignes aérées faisait dix pages pour 162 événements.
+function _apAgendaTableau(agenda) {
+  const td = 'padding:3px 8px 3px 0;border-bottom:1px solid #E5E7EB;vertical-align:top;';
+  const etat = { 'en-cours': 'En cours', urgent: 'Urgent', surveillance: 'Surveillance' };
+  return '<table style="width:100%;border-collapse:collapse;font-size:11px;line-height:1.3;color:#111827">' + agenda.map((e) => {
+    const cy = resolveAgendaCy(e.cy);
+    return '<tr style="break-inside:avoid"><td style="' + td + 'white-space:nowrap;color:#8A5D1A;font-weight:700">' + _apEsc([e.day, moisAgendaAff(e.month)].filter(Boolean).join(' ')) + '</td>'
+      + '<td style="' + td + '">' + (etat[e.status] ? '<b style="color:#8A5D1A">' + etat[e.status] + ' · </b>' : '') + _apEsc(L(e.title)) + '</td>'
+      + '<td style="' + td + 'white-space:nowrap;color:#6B7280">' + _apEsc(cy ? paysR(cy).name : (e.cy || '')) + '</td></tr>';
+  }).join('') + '</table>';
+}
 async function _buildRapportAgendaHTML(agenda) {
   await preTraduireRapport(agenda.flatMap(e => [e.title, e.desc]));
-  const body = _apSectionBand('AGENDA SÛRETÉ — ÉVÉNEMENTS EN COURS ET À VENIR') + (agenda.length ? agenda.map(_apAgendaItem).join('') : '<div style="font-size:12.5px;color:#6B7280;font-style:italic;">Aucun événement pour ce périmètre.</div>');
+  const body = _apSectionBand('AGENDA SÛRETÉ — ÉVÉNEMENTS EN COURS ET À VENIR') + (agenda.length ? _apAgendaTableau(agenda) : '<div style="font-size:12.5px;color:#6B7280;font-style:italic;">Aucun événement pour ce périmètre.</div>');
   const stats = _apStatsGrid([{value:agenda.length, label:'ÉVÉNEMENTS', color:'#16233A'}]);
   return _apPageWrap('Agenda sûreté', 'Événements en cours et à venir', stats, body, 'agenda');
 }

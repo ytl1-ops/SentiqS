@@ -637,8 +637,8 @@ async function exportPPTX(type) {
     s.addText('Méthodologie', {x:0.7,y:2.0,w:9,h:0.6,fontSize:24,bold:true,color:INK,fontFace:'Arial'});
     s.addText(
       LANG==='en'
-        ? 'Data from a watch of '+nbSrcs+' open sources active over the period; only time-stamped, sourced articles are kept. Alert levels are computed automatically from verified incidents and feed signals, with a cap on uncorroborated signals.'
-        : 'Données issues d\'une veille de '+nbSrcs+' sources ouvertes actives sur la période ; '+
+        ? 'Data from a watch of open sources active over the period; only time-stamped, sourced articles are kept. Alert levels are computed automatically from verified incidents and feed signals, with a cap on uncorroborated signals.'
+        : 'Données issues d\'une veille de sources ouvertes actives sur la période ; '+
       'seuls les articles horodatés et sourcés sont retenus. Niveaux d\'alerte calculés '+
       'automatiquement à partir des incidents vérifiés et des signaux de flux, avec plafonnement des '+
       'signaux non corroborés.',
@@ -1815,7 +1815,7 @@ async function exportWord(type){
       children.push(topBar('II. Flux opérationnel — articles de moins de '+libelleFenetreCourt()));
       // « Filtre anti-hallucination » : jargon des modèles de langue, hors de
       // propos dans un document de sûreté (19/12/2026).
-      children.push(para(arts.length+' articles collectés · '+SRCS.length+' sources suivies'));
+      children.push(para(arts.length+' articles collectés'));
 
       // Classé par rubrique puis par pays (International pour les pays hors
       // Afrique), sans répéter les articles déjà montrés en section I.

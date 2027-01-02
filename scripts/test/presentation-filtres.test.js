@@ -15,7 +15,7 @@ class FauxPptx {
     const s = { textes: [], images: [] };
     s.addText = (t) => s.textes.push(typeof t === 'string' ? t : t.map((x) => x.text).join(''));
     s.addImage = (o) => s.images.push(o);
-    s.addShape = () => {};
+    s.addShape = () => {}; s.addTable = (r) => { if (s.textes) s.textes.push(r.flat().map((c) => (typeof c === 'object' ? c.text : c)).join(' | ')); };
     this.slides.push(s);
     return s;
   }
@@ -80,7 +80,7 @@ test('le générateur suit le périmètre : libellé en couverture, titres du pa
   const pptx = g.construire(class extends FauxPptx {}, { jour: '2026-11-25', emetteur: { identite: 'SentiqS', logo: null }, perimetre: P });
   const tout = pptx.slides.map((s) => s.textes.join(' | ')).join('\n');
   assert.match(tout, /Côte d’Ivoire — Nord/);
-  assert.match(tout, /FAITS MARQUANTS — CÔTE D’IVOIRE — NORD/);
+  assert.match(tout, /MATRICE DES RISQUES/);
   assert.match(tout, /Zone : Nord/);
   assert.doesNotMatch(tout, /DYNAMIQUES RÉGIONALES/, 'un seul pays : pas d’intercalaire régional');
   assert.doesNotMatch(tout, /Conseil des ministres/);

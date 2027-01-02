@@ -1,5 +1,5 @@
 // FICHIER CONSTRUIT — ne pas modifier : node scripts/construire-presentation-web.js
-// Sources : le générateur de la Présentation 1 du job (scripts/lib), 9 modules.
+// Sources : le générateur de la Présentation 1 du job (scripts/lib), 10 modules.
 (function (racine) {
   'use strict';
   const defs = {}; const faits = {};
@@ -1035,10 +1035,6 @@ const SURVEILLER_EN = {
     // Quand le document ne garde que des faits graves, « 100 % » n'apprend rien.
     if (graves.length < total) chiffres.splice(1, 0, { nom: T('Faits graves', 'Serious facts'), valeur: graves.length + ' (' + pc(graves.length, total, lang) + ')', base: T('niveaux critique et élevé, sur ' + total + ' faits', 'critical and high levels, out of ' + total + ' facts') });
     if (lourd) chiffres.push({ nom: T('Bilan le plus lourd cité', 'Heaviest toll quoted'), valeur: lourdNom, base: [lourd.pays, jourDe(lourd.ts, lang), nommer ? nomsDe(lourd)[0] : ''].filter(Boolean).join(', ') });
-    if (sourcesConnues) {
-      chiffres.push({ nom: T('Faits recoupés', 'Corroborated facts'), valeur: recoupes.length + ' (' + pc(recoupes.length, total, lang) + ')', base: T('rapportés par 2 médias ou plus, sur ' + total, 'reported by 2 outlets or more, out of ' + total) });
-      if (medias.size) chiffres.push({ nom: T('Médias distincts', 'Distinct outlets'), valeur: String(medias.size), base: T('cités dans les faits retenus', 'quoted in the facts kept') });
-    }
     if (o.perimetre !== 'pays' && pays.length) chiffres.push({ nom: T('Pays concernés', 'Countries concerned'), valeur: String(pays.length), base: o.paysSuivis ? T('sur ' + o.paysSuivis + ' suivis', 'out of ' + o.paysSuivis + ' monitored') : T('avec au moins un fait', 'with at least one fact') });
     if (o.incidents != null) chiffres.push({ nom: T('Incidents vérifiés', 'Verified incidents'), valeur: String(o.incidents), base: T('recoupés et datés, sur la période', 'corroborated and dated, over the period') });
 
@@ -1074,12 +1070,6 @@ const SURVEILLER_EN = {
       points.push({ titre: T('Le fait le plus lourd', 'The heaviest fact'), texte: T('Bilan le plus élevé cité dans un titre : ', 'Highest toll quoted in a headline: ') + lourdNom + '.', preuves: [preuve(lourd)] });
       cites.add(lourd);
     }
-    if (sourcesConnues && total) {
-      points.push({ titre: T('Solidité de l’information', 'How solid the information is'),
-        texte: T(recoupes.length + ' faits sur ' + total + ' sont recoupés par 2 médias ou plus ; les ' + (total - recoupes.length) + ' autres reposent sur un seul média et restent à confirmer avant décision.',
-          recoupes.length + ' of ' + total + ' facts are reported by 2 outlets or more; the other ' + (total - recoupes.length) + ' rest on a single outlet and should be confirmed before acting.'),
-        preuves: [] });
-    }
 
     const manques = [];
     if (!total) manques.push(T('Aucun fait retenu : ni chiffre ni analyse à présenter.', 'No fact kept: no figure or analysis to show.'));
@@ -1105,6 +1095,1003 @@ const SURVEILLER_EN = {
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.SentiqChiffres = api;
 })(typeof window !== 'undefined' ? window : globalThis);
+
+  });
+  definir("./note-risques", function (module, exports, require, __dirname) {
+// NOTE DE RISQUES SÛRETÉ — 18/12/2026.
+// Demande de YORO : « Dans les rapports configure de création de notes de
+// risque sûreté via des sélections pays, sujet ou autres paramètres », sur le
+// modèle de sa note « succession présidentielle en Côte d'Ivoire », puis « en
+// version pdf, word et powerpoint ».
+// Plan repris de ce modèle : résumé, risques classés (probabilité, impact,
+// effets), ce qui est confirmé et ce qui ne l'est pas, signaux faibles,
+// recommandations au responsable sûreté, sources.
+// Rien n'est inventé ni généré par un modèle de langue : chaque ligne vient
+// des faits collectés par SentiqS sur le périmètre choisi et des repères de
+// js/reperes-surete.js (familles d'événements, implications, signaux). La
+// probabilité est une estimation par la fréquence des faits relevés, et la
+// note le dit. Module pur : la page lui passe les faits déjà normalisés, il
+// rend la note et ses trois sorties (page imprimable, Word, PowerPoint) et
+// le message texte. Testé en Node (scripts/test/note-risques.test.js).
+(function (racine, fabrique) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrique(require('./reperes-surete.js'), require('./chiffres-cles.js'));
+  else racine.SentiqNoteRisques = fabrique(racine.SentiqReperes, racine.SentiqChiffres);
+})(typeof self !== 'undefined' ? self : this, function (Reperes, Chiffres) {
+  'use strict';
+
+  const JOUR = 86400000;
+  const repli = typeof dedoublonnerPourDocument === 'function' ? dedoublonnerPourDocument
+    : (() => { try { return require('./noyau.js').dedoublonnerPourDocument; } catch (_) { return null; } })();
+  const RANG = { crit: 4, high: 3, mod: 2, ok: 1 };
+  const NIVEAU_FAIT = { crit: 'Critique', high: 'Élevé', mod: 'Modéré', ok: 'Faible' };
+  const MENTION_DEFAUT = 'USAGE RESTREINT — RESPONSABLES SÛRETÉ';
+  const COTATION = { confirme: 'Confirmé', valide: 'Confirmé (validé par l\'analyste)', probable: 'Probable', non_confirme: 'Non confirmé', infirme: 'Démenti' };
+  const RANG_COT = { infirme: 0, non_confirme: 1, probable: 2, confirme: 3, valide: 3 };
+
+  // Familles d'événements de js/reperes-surete.js, dites comme un risque.
+  const FAMILLES = {
+    attaque: { nom: 'Attaques armées et terrorisme', scenario: 'Nouvelles attaques armées sur les axes et localités de la zone' },
+    enlevement: { nom: 'Enlèvements', scenario: 'Nouveaux enlèvements visant des civils, des personnels ou des visiteurs' },
+    coup: { nom: 'Instabilité institutionnelle', scenario: 'Coup de force, mutinerie ou crise au sommet de l\'État' },
+    manifestation: { nom: 'Manifestations et grèves', scenario: 'Mobilisations, grèves ou troubles à l\'ordre public' },
+    criminalite: { nom: 'Criminalité', scenario: 'Braquages, vols et criminalité visant les personnes et les biens' },
+    trafic: { nom: 'Trafics et criminalité organisée', scenario: 'Trafics (drogue, médicaments, contrefaçons) et criminalité organisée' },
+    societe: { nom: 'Faits de société', scenario: 'Faits de société qui éclairent le contexte social' },
+    homicide: { nom: 'Violences criminelles', scenario: 'Violences meurtrières localisées' },
+    politique: { nom: 'Climat politique', scenario: 'Tensions autour des échéances et décisions politiques' },
+    justice: { nom: 'Cadre juridique et judiciaire', scenario: 'Décisions de justice ou nouvelles règles ayant un effet sur la sûreté' },
+    accident: { nom: 'Accidents et incendies', scenario: 'Accidents graves, incendies ou explosions' },
+    naturel: { nom: 'Risques naturels et sanitaires', scenario: 'Inondations, épidémies ou crise sanitaire' },
+    frontiere: { nom: 'Frontières et déplacements de population', scenario: 'Fermeture de frontières ou afflux de déplacés' },
+    animal: { nom: 'Risques sanitaires de terrain', scenario: 'Morsures, piqûres ou cas sanitaires sur le terrain' },
+    drame: { nom: 'Drames individuels', scenario: 'Drames individuels sans lien établi avec la sûreté' },
+    contexte: { nom: 'Faits de contexte', scenario: 'Décisions, procédures ou déclarations qui éclairent la situation' },
+    categorie: { nom: 'Autres faits', scenario: 'Autres faits relevés par la veille' },
+  };
+  // Une mesure par famille, pour les recommandations : ce que le responsable
+  // sûreté peut faire, pas une redite de l'implication.
+  const MESURES = {
+    attaque: 'Revoir les déplacements terrestres dans la zone : trajets de jour uniquement, convois si nécessaire, itinéraires de repli et points de contact définis à l\'avance.',
+    enlevement: 'Limiter et tracer les déplacements des expatriés et des visiteurs, varier horaires et itinéraires, relire la procédure de crise en cas d\'enlèvement.',
+    coup: 'Vérifier le plan d\'évacuation et de continuité : réserves d\'eau, de carburant et de liquidités, moyens de communication de secours, points de regroupement.',
+    manifestation: 'Éviter les lieux de rassemblement, prévoir horaires décalés ou télétravail les jours d\'appel à manifester, informer les personnels la veille.',
+    criminalite: 'Renforcer la sécurité des sites, des véhicules et des transferts de fonds, et rappeler les consignes sur les arrêts et les trajets de nuit.',
+    trafic: 'Vérifier les prestataires et les approvisionnements sensibles, et signaler aux personnels les zones de trafic connues.',
+    homicide: 'Rappeler la vigilance aux personnels de la zone et éviter les déplacements isolés dans les localités touchées.',
+    politique: 'Caler la veille et les déplacements sur le calendrier politique : éviter les déplacements non essentiels les jours sensibles (annonces, scrutins, décisions).',
+    justice: 'Intégrer les nouvelles règles à la sensibilisation des personnels expatriés et locaux.',
+    accident: 'Rappeler les consignes de sécurité routière et incendie, et vérifier l\'exposition des sites et des prestataires.',
+    naturel: 'Préparer les mesures sanitaires et logistiques : stocks, consignes d\'hygiène, état des routes, centres de soins de référence.',
+    frontiere: 'Vérifier avant chaque passage l\'état des points de frontière et des zones d\'accueil sur les itinéraires utilisés.',
+    animal: 'Rappeler les gestes de premiers secours et l\'emplacement des centres de soins disposant de sérums ou de vaccins.',
+  };
+  // Familles qui ne sont pas des risques en soi : rangées après les autres,
+  // jamais citées comme signal ni comme risque principal.
+  const FAIBLES = ['categorie', 'contexte', 'drame', 'societe'];
+  const FAMILLES_GRAVES = ['coup', 'attaque', 'enlevement', 'manifestation', 'criminalite', 'homicide'];
+  // Niveau d'alerte du pays (rouge … vert) vers le niveau de veille du modèle.
+  const VEILLE = {
+    rouge: { nom: 'Crise', texte: 'cellule de crise activée, déplacements limités au strict nécessaire, point de situation quotidien' },
+    marron: { nom: 'Renforcé', texte: 'déplacements soumis à autorisation, contacts d\'urgence vérifiés, point de situation au moins tous les deux jours' },
+    orange: { nom: 'Renforcé', texte: 'déplacements soumis à autorisation, contacts d\'urgence vérifiés, point de situation au moins tous les deux jours' },
+    jaune: { nom: 'Vigilance', texte: 'veille quotidienne, rappel des consignes aux personnels, déplacements maintenus avec prudence' },
+    vert: { nom: 'Vigilance', texte: 'veille quotidienne, rappel des consignes aux personnels, déplacements maintenus avec prudence' },
+  };
+
+  // MÉTHODE (01/01/2027, demande de YORO) : la note suit la boucle OODA
+  // (Observer, Orienter, Décider, Agir) et l'appréciation du risque des normes
+  // ISO 31000 / 31030 (identifier, analyser, évaluer, traiter, surveiller).
+  // Rien n'est ajouté aux faits : ce sont les mêmes, ordonnés pour décider.
+  const CIBLES = [
+    { nom: 'Personnel', familles: ['attaque', 'enlevement', 'coup', 'manifestation', 'criminalite', 'homicide', 'accident', 'naturel', 'animal'] },
+    { nom: 'Déplacements', familles: ['attaque', 'enlevement', 'coup', 'manifestation', 'criminalite', 'accident', 'naturel', 'frontiere', 'politique'] },
+    { nom: 'Sites et biens', familles: ['attaque', 'coup', 'manifestation', 'criminalite', 'accident', 'naturel', 'trafic'] },
+    { nom: 'Activité et approvisionnement', familles: ['coup', 'manifestation', 'politique', 'justice', 'frontiere', 'trafic', 'naturel'] },
+  ];
+
+  function sansAccents(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function nettoyer(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function maj1(s) { s = nettoyer(s); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function pluriel(n, mot, motPl) { return n + ' ' + (n > 1 ? (motPl || mot + 's') : mot); }
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  function dateLongue(ms) { const d = new Date(ms); return d.getUTCDate() + (d.getUTCDate() === 1 ? 'er' : '') + ' ' + MOIS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+  function dateCourte(ms) { const d = new Date(ms); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0'); }
+
+  // Le sujet : des termes séparés par des virgules ; un fait est retenu s'il
+  // contient l'un d'eux (titre ou résumé, sans accents ni majuscules). Un
+  // terme de plusieurs mots est cherché tel quel (« succession présidentielle »).
+  function termesSujet(sujet) {
+    return String(sujet || '').split(/[,;\n]+/).map((t) => sansAccents(nettoyer(t))).filter((t) => t.length >= 2);
+  }
+  function correspondSujet(f, termes) {
+    if (!termes.length) return true;
+    const txt = ' ' + sansAccents([f.titre, f.titreLu, f.resume].filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g, ' ') + ' ';
+    return termes.some((t) => {
+      const m = t.replace(/[^a-z0-9]+/g, ' ').trim();
+      return m && txt.indexOf(' ' + m) !== -1;
+    });
+  }
+
+  // CONTRÔLE AVANT AFFICHAGE (18/12/2026). Erreur relevée par YORO : une
+  // note sur la Côte d'Ivoire concluait au « risque d'enlèvement des
+  // personnels en mission » à partir d'une affaire de chèques de la filière
+  // cacao, parce que son chapô parlait de « l'enlèvement des stocks ». Une
+  // famille grave (attaque, enlèvement, coup de force, violences) n'est donc
+  // retenue que si le TITRE la porte : lue dans le seul chapô, elle ne peut
+  // pas faire une conclusion. Le chapô reste utile pour les familles sans
+  // gravité (naturel, frontière…).
+  function _enjeu(f) {
+    if (!Reperes) return { cle: 'categorie', texte: '' };
+    const complet = Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, resume: f.resume, cat: f.cat }, { sansFamillesDu22: true });
+    if (FAMILLES_GRAVES.indexOf(complet.cle) === -1) return complet;
+    const titreSeul = Reperes.enjeuxSurete({ titre: f.titre, titreFr: f.titreLu, cat: f.cat }, { sansFamillesDu22: true });
+    return titreSeul.cle === complet.cle ? complet : titreSeul;
+  }
+  function familleDe(f) {
+    if (f.famille) return f.famille;
+    return _enjeu(f).cle;
+  }
+  function implicationDe(f) {
+    if (f.famille === 'contexte' && Reperes && Reperes.CONTEXTE) return Reperes.CONTEXTE.texte;
+    return _enjeu(f).texte;
+  }
+
+  // Formats qui ne relatent pas un fait : revue de presse (même après un
+  // préfixe « Afrique: »), florilège « 5 infos à ne pas manquer » (souvent
+  // coupé en « 5 inf »), tribune signée « (Par Untel) », éditorial.
+  const FORMAT_RE = /^(?:revue de (?:la )?presse|editorial|edito|chronique|billet|tribune|lu pour vous)\b|(?:^|[:\-–|]\s*)revue de (?:la )?presse\b|\b\d+\s+inf(?:os?)?(?:\s+a\s+ne\s+pas(?:\s+\w+)?)?\s*(?:\.{3}|…)?\s*$|\(\s*par\s+[^)]{3,60}\)\s*$/;
+  // controler(faits) : ce que la note peut affirmer. Écarte les faits
+  // rattachés à un autre pays (f.ecarte, posé par la page) et les formats de
+  // presse ; ramène à « modéré » un fait critique ou élevé dont le titre ne
+  // décrit aucun événement (famille de contexte ou « autres faits ») ;
+  // range en contexte un fait d'attaque, d'enlèvement ou de coup de force
+  // qui n'est pas un incident sur le terrain (procès, mise en garde,
+  // commémoration). Rend des copies : le fait de la page n'est pas modifié.
+  // Conseils et vie pratique : pas un fait de sûreté (vu dans la note Côte
+  // d'Ivoire du 22/12 : « Cuisson des aliments… », « Riz couché… »).
+  const CONSEIL_RE = /idees recues|une etude revele|voici comment|comment (?:eviter|reagir|se proteger|conserver)|cuisson|recette|bienfaits|astuces?\b|bons gestes/;
+  // Un démenti (« Non, aucun affrontement… n'est attesté ») n'est pas un
+  // incident : il était en tête de la note Côte d'Ivoire du 22/12.
+  const DEMENTI_RE = /(?:^|:\s*)non,\s|n'est (?:pas )?(?:atteste|confirme|avere)|\bfake news\b|\bintox\b/;
+  function controler(faits) {
+    const garde = []; let ecartes = 0, revus = 0;
+    (faits || []).forEach((f) => {
+      if (!f) return;
+      const titre = sansAccents(f.titreLu || f.titre).replace(/[’‘`]/g, "'").trim();
+      if (f.ecarte || (CONSEIL_RE.test(titre) && !estIncident(f)) || DEMENTI_RE.test(titre) || FORMAT_RE.test(titre) || FORMAT_RE.test(sansAccents(f.titre).trim())) { ecartes++; return; }
+      const g = Object.assign({}, f);
+      const fam = familleDe(g);
+      if (['coup', 'attaque', 'enlevement'].indexOf(fam) !== -1 && !estIncident(g)) { g.famille = 'contexte'; }
+      const famFin = g.famille || fam;
+      if ((RANG[g.niveau] || 0) >= 3 && (famFin === 'contexte' || famFin === 'categorie')) { g.niveau = 'mod'; g.niveauRevu = true; revus++; }
+      garde.push(g);
+    });
+    return { faits: garde, ecartes, revus };
+  }
+  function estIncident(f) {
+    return !!(Reperes && typeof Reperes.compteDansNiveau === 'function' && Reperes.compteDansNiveau({ titre: f.titre, titreFr: f.titreLu, cat: f.cat }));
+  }
+
+  // Filtre les faits normalisés selon les critères. Un même fait vu deux
+  // fois (flux du jour et cumul du mois) n'est gardé qu'une fois.
+  function filtrer(faits, c) {
+    c = c || {};
+    const cys = c.pays && c.pays.length ? new Set(c.pays) : null;
+    const rubs = c.rubriques && c.rubriques.length ? new Set(c.rubriques) : null;
+    const termes = termesSujet(c.sujet);
+    const fams = c.familles && c.familles.length ? new Set(c.familles) : null;
+    const nivMin = RANG[c.niveauMin] || 0;
+    const cotMin = c.cotationMin ? RANG_COT[c.cotationMin] : -1;
+    const vus = new Set(), garde = [];
+    (faits || []).forEach((f) => {
+      if (!f || !f.titre) return;
+      if (cys && !cys.has(f.cy)) return;
+      if (rubs && !rubs.has(f.cat)) return;
+      if (c.debutMs && f.ts && f.ts < c.debutMs) return;
+      if (c.finMs && f.ts && f.ts > c.finMs) return;
+      if ((RANG[f.niveau] || 0) < nivMin) return;
+      if (f.cotation === 'infirme') return;
+      if (cotMin >= 0 && (RANG_COT[f.cotation] == null ? 1 : RANG_COT[f.cotation]) < cotMin) return;
+      if (!correspondSujet(f, termes)) return;
+      if (fams && !fams.has(familleDe(f))) return;
+      const cle = (f.url || '') + '|' + sansAccents(f.titreLu || f.titre).replace(/[^a-z0-9]+/g, '').slice(0, 80);
+      const cleT = 't|' + sansAccents(f.titreLu || f.titre).replace(/[^a-z0-9]+/g, '').slice(0, 80);
+      const cleU = f.url ? 'u|' + f.url : null;
+      if (vus.has(cleT) || (cleU && vus.has(cleU))) return;
+      vus.add(cleT); if (cleU) vus.add(cleU); vus.add(cle);
+      garde.push(f);
+    });
+    return regrouper(garde);
+  }
+
+  // Un même événement raconté par plusieurs titres n'est qu'un fait
+  // (noyau.js, même règle que les autres documents) ; deux médias distincts
+  // le recoupent.
+  function regrouper(faits) {
+    if (!repli) return faits;
+    const arts = faits.map((f, i) => ({
+      title: f.titre, pubDate: f.ts || 0, level: f.niveau, cy: f.cy, score: RANG_COT[f.cotation] || 0,
+      srcs: [f.source || ('#' + i)], i,
+    }));
+    return repli(arts, { titreLu: (a) => faits[a.i].titreLu || '' }).map((o) => {
+      const f = faits[o.i];
+      if (!o._versionsRepliees) return f;
+      const n = Math.max(f.nSources || 1, o.srcs.filter((s) => s[0] !== '#').length);
+      return Object.assign({}, f, { nSources: n }, n > 1 && (RANG_COT[f.cotation] || 0) < 3 ? { cotation: 'confirme' } : null);
+    });
+  }
+
+  function ordreGravite(a, b) {
+    return (RANG[b.niveau] || 0) - (RANG[a.niveau] || 0)
+      || (RANG_COT[b.cotation] || 0) - (RANG_COT[a.cotation] || 0)
+      || (b.nSources || 1) - (a.nSources || 1)
+      || (b.ts || 0) - (a.ts || 0);
+  }
+
+  // Probabilité estimée qu'un fait de la même famille se reproduise dans la
+  // période qui vient : par le nombre de faits relevés, rapporté à la durée
+  // observée, et par leur confirmation. Une estimation, dite comme telle.
+  function probabilite(n, nConf, jours) {
+    const parSemaine = n * 7 / Math.max(1, jours);
+    if (parSemaine >= 3 || (nConf >= 2 && parSemaine >= 1.5)) return { cle: 3, nom: 'Élevée' };
+    if (parSemaine >= 1 || nConf >= 1) return { cle: 2, nom: 'Moyenne' };
+    return { cle: 1, nom: 'Faible' };
+  }
+  function impact(fam, rangMax) {
+    let r = rangMax >= 4 ? 3 : rangMax >= 3 ? 2 : 1;
+    if (['drame', 'contexte', 'categorie', 'justice', 'societe'].includes(fam)) r = Math.min(r, 1);
+    if (['accident', 'politique', 'frontiere', 'animal', 'trafic'].includes(fam)) r = Math.min(r, 2);
+    if (['coup', 'attaque', 'enlevement'].includes(fam) && rangMax >= 3) r = 3;
+    return { cle: r, nom: ['', 'Faible', 'Moyen', 'Fort'][r] };
+  }
+
+  // Option « sans source » (YORO, 19/12/2026) : ni nom de média, ni lien,
+  // ni « AIP / » en tête de titre ; le fait est présenté et analysé seul.
+  let sansSource = false;
+  function sansMarque(t, f) {
+    if (!sansSource) return t;
+    t = t.replace(/^\s*[A-Z][A-Za-z0-9.]{1,15}(?:-[A-Za-z-]{2,25})?\s*\/\s+/, '');
+    const src = f && f.source ? String(f.source).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+    return src ? t.replace(new RegExp('\\s+[-–—|:]\\s*' + src + '\\s*$', 'i'), '') : t;
+  }
+  // « Confirmé » à une seule source (captures de YORO, 21/12/2026) : depuis
+  // le 18/12/2026 une source officielle capable d'alerter confirme seule
+  // (cotationArticle). La ligne doit le dire, sinon « Confirmé » et « source
+  // unique » se contredisent sous les yeux du lecteur.
+  function mentionSources(f) {
+    if (sansSource) return RANG_COT[f.cotation] >= 3 && !(f.nSources > 1) ? 'source officielle' : '';
+    if (f.nSources > 1) return ''; // la cotation « Confirmé » le dit (02/01/2027)
+    if (f.cotation === 'valide') return 'validé par l\'analyste';
+    if (RANG_COT[f.cotation] >= 3) return 'source officielle';
+    return '';
+  }
+  function libelleFait(f) { return sansMarque(nettoyer(f.titreLu || f.titre), f); }
+  function lieuFait(f) { return [f.ville, f.pays].filter(Boolean).join(', '); }
+
+  // opts : { pays: [{cy, nom, niveau: 'rouge'…, libelle}], sujet, debutMs,
+  //   finMs, maintenantMs, signe, agenda: [{ts, titre, pays}], sourcesVisibles,
+  //   libellePerimetre }
+  function construire(faits, opts) {
+    opts = opts || {};
+    sansSource = !!opts.sansSource;
+    const ctl = controler(faits);
+    faits = ctl.faits;
+    const maintenant = opts.maintenantMs || Date.now();
+    const debut = opts.debutMs || (faits.length ? Math.min.apply(null, faits.map((f) => f.ts || maintenant)) : maintenant);
+    const fin = Math.min(opts.finMs || maintenant, maintenant);
+    const jours = Math.max(1, Math.round((fin - debut) / JOUR));
+    const tries = faits.slice().sort(ordreGravite);
+    const sujet = nettoyer(opts.sujet);
+    const perim = opts.libellePerimetre || (opts.pays || []).map((p) => p.nom).join(', ') || 'Afrique';
+    const titre = 'Note de risques sûreté : ' + (sujet ? sujet + ' — ' + perim : perim);
+
+    const nb = { crit: 0, high: 0, mod: 0, ok: 0 };
+    tries.forEach((f) => { nb[f.niveau] = (nb[f.niveau] || 0) + 1; });
+    const nConf = tries.filter((f) => RANG_COT[f.cotation] >= 3).length;
+    // « Non confirmé » : la cotation de SentiqS (source seule, non recoupée).
+    const nUnique = tries.filter((f) => !f.cotation || f.cotation === 'non_confirme').length;
+
+    // Risques classés, par famille d'événement.
+    const parFam = {};
+    tries.forEach((f) => {
+      const k = familleDe(f);
+      (parFam[k] = parFam[k] || []).push(f);
+    });
+    const risquesTous = Object.keys(parFam).map((k) => {
+      const l = parFam[k];
+      const nc = l.filter((f) => RANG_COT[f.cotation] >= 3).length;
+      const p = probabilite(l.length, nc, jours);
+      let im = impact(k, Math.max.apply(null, l.map((f) => RANG[f.niveau] || 0)));
+      // Une famille grave sans aucun incident sur le terrain (grève sans
+      // trouble, trafic sans violence) ne peut pas porter un impact fort.
+      const soutenu = l.some(estIncident);
+      if (!soutenu && im.cle > 2) im = { cle: 2, nom: 'Moyen' };
+      return {
+        cle: k,
+        nom: (FAMILLES[k] || FAMILLES.categorie).nom,
+        scenario: (FAMILLES[k] || FAMILLES.categorie).scenario,
+        probabilite: p.nom, impact: im.nom, score: p.cle * im.cle,
+        effets: implicationDe(l[0]),
+        n: l.length, nConfirmes: nc, soutenu,
+      };
+    }).sort((a, b) => b.score - a.score || b.n - a.n);
+    // Le tableau garde les vrais risques ; les faits de contexte, drames
+    // individuels et autres faits sont comptés à part (horsRisques).
+    const horsRisques = risquesTous.filter((r) => FAIBLES.includes(r.cle)).reduce((t, r) => t + r.n, 0);
+    const risques = risquesTous.filter((r) => !FAIBLES.includes(r.cle)).slice(0, 8);
+
+    // Niveau du pays et niveau de veille proposé.
+    const paysNiv = (opts.pays || []).filter((p) => p.niveau);
+    const ordreNiv = ['vert', 'jaune', 'orange', 'marron', 'rouge'];
+    const pire = paysNiv.slice().sort((a, b) => ordreNiv.indexOf(b.niveau) - ordreNiv.indexOf(a.niveau))[0] || null;
+    let veille = VEILLE[pire ? pire.niveau : 'vert'];
+
+    // Résumé, comme l'ouverture du modèle : ce qui est rapporté, ce qui ne
+    // l'est pas encore, le risque principal pour les entreprises.
+    // Le risque principal est celui qui vient en tête du tableau ; à score
+    // égal, une famille grave passe devant, pour que le résumé et le tableau
+    // disent la même chose.
+    const tete = risques.length ? risques[0].score : 0;
+    const principal = risques.find((r) => r.score === tete && FAMILLES_GRAVES.includes(r.cle) && r.soutenu) || risques[0] || null;
+    // Un risque grave, décrit par des titres, probable et fort, ne peut pas
+    // laisser la posture à « vigilance » parce que le niveau du pays est bas :
+    // la note propose « renforcé » et dit pourquoi (ISO 31000 : évaluer avant
+    // de traiter). Le niveau d'alerte du pays, lui, ne change pas.
+    const grave = veille.nom === 'Vigilance' ? risques.find((r) => r.score >= 6 && r.soutenu && ['coup', 'attaque', 'enlevement'].includes(r.cle)) : null;
+    if (grave) veille = VEILLE.orange;
+
+    const resume = [];
+    if (tries.length) {
+      resume.push('Du ' + dateLongue(debut) + ' au ' + dateLongue(fin) + ', ' + pluriel(tries.length, 'fait relevé', 'faits relevés')
+        + (sujet ? ' sur « ' + sujet + ' »' : '') + ' (périmètre : ' + perim + ')'
+        + (nb.crit || nb.high ? ', dont ' + [nb.crit ? pluriel(nb.crit, 'critique') : '', nb.high ? pluriel(nb.high, 'élevé') : ''].filter(Boolean).join(' et ') : '') + '.');
+      if (paysNiv.length && paysNiv.length <= 3) resume.push('Niveau d\'alerte : ' + paysNiv.map((p) => p.nom + ' ' + p.libelle).join(', ') + '.');
+      else if (paysNiv.length) {
+        // Une région : les pays les plus exposés d'abord, les autres en nombre.
+        const hauts = paysNiv.filter((p) => ordreNiv.indexOf(p.niveau) >= 2).sort((a, b) => ordreNiv.indexOf(b.niveau) - ordreNiv.indexOf(a.niveau));
+        const reste = paysNiv.length - hauts.length;
+        resume.push(hauts.length
+          ? 'Niveaux d\'alerte les plus hauts : ' + hauts.map((p) => p.nom + ' ' + p.libelle).join(', ') + (reste ? ' ; ' + pluriel(reste, 'autre pays', 'autres pays') + ' en jaune ou en vert.' : '.')
+          : 'Niveau d\'alerte : ' + pluriel(paysNiv.length, 'pays', 'pays') + ' en jaune ou en vert.');
+      }
+      resume.push('Cotation : ' + [nConf ? pluriel(nConf, 'fait confirmé', 'faits confirmés') : '', tries.length - nConf - nUnique ? pluriel(tries.length - nConf - nUnique, 'probable') : '',
+        nUnique ? pluriel(nUnique, 'non confirmé', 'non confirmés') + ' (à vérifier)' : ''].filter(Boolean).join(', ') + '.');
+      if (principal) resume.push('Risque principal pour les entreprises : ' + principal.nom.toLowerCase() + '.');
+    } else {
+      resume.push('Aucun fait ne correspond à ces critères du ' + dateLongue(debut) + ' au ' + dateLongue(fin) + '.');
+    }
+
+    // Un responsable sûreté lit d'abord les incidents sur le terrain : ils
+    // passent devant les annonces et les déclarations, puis la gravité.
+    const lecture = tries.slice().sort((a, b) => (estIncident(b) ? 1 : 0) - (estIncident(a) ? 1 : 0) || ordreGravite(a, b));
+
+    // Ce qui est confirmé, ce qui ne l'est pas.
+    const statut = (f) => (RANG_COT[f.cotation] >= 3 ? 'Confirmé' : f.cotation === 'probable' ? 'Probable' : 'Non confirmé');
+    // Les plus graves de chaque statut : 4 confirmés, 3 probables, 3 non
+    // confirmés au plus, pour que la section dise les trois.
+    const enTete = new Set(lecture.slice(0, opts.maxFaits || 8));
+    const parStatut = (st, k) => lecture.filter((f) => !FAIBLES.includes(familleDe(f))).filter((f) => statut(f) === st && !enTete.has(f)).slice(0, k);
+    const etat = parStatut('Confirmé', 4).concat(parStatut('Probable', 3), parStatut('Non confirmé', 3)).map((f) => ({
+      statut: statut(f), fait: libelleFait(f), lieu: lieuFait(f), date: f.ts ? dateCourte(f.ts) : '',
+      sources: mentionSources(f),
+    })).sort((a, b) => ['Confirmé', 'Probable', 'Non confirmé'].indexOf(a.statut) - ['Confirmé', 'Probable', 'Non confirmé'].indexOf(b.statut));
+
+    // Signaux faibles : ce qui ferait évoluer la lecture (repères par
+    // famille) et les faits sérieux encore non recoupés.
+    const signaux = [];
+    risques.slice(0, 4).forEach((r) => {
+      const s = Reperes && Reperes.SURVEILLER[r.cle];
+      if (s) signaux.push(r.nom + ' : ' + s);
+    });
+
+    // Décider : le traitement, risque par risque.
+    const reco = [];
+    reco.push('Tenir une veille à trois niveaux (vigilance, renforcé, crise). Niveau proposé aujourd\'hui : ' + veille.nom.toLowerCase()
+      + (grave ? ', relevé au-dessus du niveau du pays à cause du risque « ' + grave.nom.toLowerCase() + ' »' : pire ? ', d\'après le niveau ' + pire.libelle + ' de ' + pire.nom : '') + ' : ' + veille.texte + '.');
+    const declencheur = risques.filter((r) => ['coup', 'attaque', 'enlevement'].includes(r.cle) && r.soutenu)[0];
+    reco.push('Ne déclencher une mesure lourde que sur un fait confirmé ou recoupé, jamais sur une rumeur' + (nUnique ? ' (' + pluriel(nUnique, 'fait non confirmé', 'faits non confirmés') + ' dans cette note)' : '') + '.');
+    risques.filter((r) => MESURES[r.cle]).slice(0, 4).forEach((r) => reco.push(r.nom + ' : ' + MESURES[r.cle]));
+    const revue = veille.nom === 'Crise' ? 1 : veille.nom === 'Renforcé' ? 3 : 7;
+
+    // Orienter : ce qui est exposé (ISO 31030 : personnes, déplacements,
+    // sites, activité), avec le numéro des risques du tableau.
+    const exposition = !risques.length ? null : {
+      entete: ['Ce qui est exposé', 'Risques en cause (n° du tableau)', 'Probabilité', 'Impact'],
+      largeurs: [2300, 4300, 1300, 1300],
+      lignes: CIBLES.map((c) => {
+        const l = risques.map((r, i) => ({ r, i })).filter((x) => c.familles.includes(x.r.cle));
+        if (!l.length) return [c.nom, 'Aucun risque relevé sur la période (ce n\'est pas une absence de risque)', '—', '—'];
+        const pire = l.slice().sort((x, y) => y.r.score - x.r.score)[0].r;
+        return [c.nom, l.map((x) => (x.i + 1) + '. ' + x.r.nom).join(' ; '), pire.probabilite, pire.impact];
+      }),
+    };
+
+    // Agir : qui fait quoi, quand, et ce qui fait changer de posture.
+    const plan_action = {
+      entete: ['Quand', 'Action', 'Qui'],
+      largeurs: [2000, 5200, 2000],
+      lignes: [
+        ['Sous 24 h', 'Diffuser l\'essentiel et le niveau de veille « ' + veille.nom.toLowerCase() + ' » aux équipes concernées', 'Responsable sûreté'],
+        ['Sous 24 h', 'Tester la chaîne d\'appel et les contacts d\'urgence des personnels présents', 'Responsable sûreté, RH'],
+        ['Sous 7 jours', reco.length > 2 ? 'Mettre en œuvre les mesures de la section « Décider » et désigner un responsable pour chacune' : 'Rappeler les consignes aux personnels', 'Chefs de site'],
+        ['Dès un fait critique confirmé', 'Passer au niveau de veille supérieur' + (() => { const d = risques.find((r) => ['coup', 'attaque', 'enlevement'].includes(r.cle) && r.soutenu); return d ? ' (en particulier : ' + d.nom.toLowerCase() + ')' : ''; })(), 'Direction'],
+        ['Le ' + dateLongue(maintenant + revue * JOUR), 'Revoir cette note, ou plus tôt si un fait critique est confirmé', 'Responsable sûreté'],
+      ],
+    };
+
+    // Observer : ce qu'on ne sait pas (ISO 31000 : dire l'incertitude).
+    const inconnus = [];
+    if (tries.length) {
+      if (nUnique) inconnus.push(pluriel(nUnique, 'fait n\'est rapporté', 'faits ne sont rapportés') + ' que par une source, sans recoupement.');
+      const seuls = risques.filter((r) => r.n === 1).map((r) => r.nom.toLowerCase());
+      if (seuls.length) inconnus.push('Tendance non établie (un seul fait) : ' + seuls.join(', ') + '.');
+      const sansLieu = tries.filter((f) => !f.ville).length;
+      if (sansLieu) inconnus.push(pluriel(sansLieu, 'fait sans localité précise', 'faits sans localité précise') + ' : leur proximité avec vos sites n\'est pas établie.');
+    } else inconnus.push('Aucun fait retenu : la veille ne permet pas de conclure au calme.');
+    inconnus.push('La note ne connaît ni vos sites, ni vos trajets, ni vos effectifs : l\'exposition réelle est à confirmer par le responsable sûreté.');
+
+    // La décision proposée, dès la première section.
+    if (tries.length) resume.push('Décision proposée : niveau de veille « ' + veille.nom.toLowerCase() + ' » (' + veille.texte + ')' + (grave ? ', relevé à cause du risque « ' + grave.nom.toLowerCase() + ' »' : '') + '. Prochaine revue le ' + dateLongue(maintenant + revue * JOUR) + '.');
+
+    // Faits marquants, avec leur analyse.
+    const marquants = lecture.slice(0, opts.maxFaits || 8).map((f) => ({
+      titre: libelleFait(f), lieu: lieuFait(f), date: f.ts ? dateCourte(f.ts) : '',
+      niveau: NIVEAU_FAIT[f.niveau] || 'Info', cotation: COTATION[f.cotation] || 'Non confirmé',
+      sources: mentionSources(f),
+      source: sansSource ? '' : (f.source || ''), url: !sansSource && opts.sourcesVisibles ? (f.url || '') : '',
+    }));
+
+    // Agenda à venir sur le périmètre.
+    const agenda = (opts.agenda || []).filter((e) => e && e.ts && e.ts >= maintenant - JOUR).sort((a, b) => a.ts - b.ts).slice(0, 8)
+      .map((e) => ({ date: dateLongue(e.ts), titre: nettoyer(e.titre), pays: e.pays || '' }));
+
+    // Sources : noms des médias et nombre de faits ; les liens seulement si
+    // ce compte voit les sources (même règle que les autres documents).
+    const parSource = {};
+    if (!sansSource) tries.forEach((f) => { if (f.source) parSource[f.source] = (parSource[f.source] || 0) + 1; });
+    const sources = Object.keys(parSource).sort((a, b) => parSource[b] - parSource[a]);
+
+    // Chiffres, mots clés et analyse appuyée sur les faits (chiffres-cles.js).
+    const appui = Chiffres && tries.length ? Chiffres.analyser(tries.map((f) => ({ titre: libelleFait(f), resume: f.resume, ts: f.ts, pays: f.pays, ville: f.ville, niveau: f.niveau,
+      sources: f.nSources || 1, media: f.source, marque: f.cotation === 'infirme' ? 'dementi' : '' })), { sources: !sansSource, perimetre: (opts.pays || []).length === 1 ? 'pays' : '' }) : null;
+
+    // Un fait n'est écrit qu'une fois : la preuve renvoie à sa section.
+    if (appui) appui.points.forEach((pt) => pt.preuves.forEach((x) => {
+      if (marquants.some((m) => m.titre === x.titre)) x.titre = 'Détail dans « Faits marquants »';
+      else if (etat.some((e) => e.fait === x.titre)) x.titre = 'Détail dans « Autres faits relevés »';
+    }));
+
+    return {
+      appui,
+      titre, sujet, perimetre: perim,
+      // Identité d'envoi : vide par défaut (YORO, 18/12 : « sans afficher mon
+      // nom ») ; la note est alors signée du seul nom de l'outil.
+      date: dateLongue(maintenant), signe: nettoyer(opts.signe), emetteur: nettoyer(opts.signe) || 'SentiqS',
+      // Mention de diffusion au choix de l'abonné (18/12 : rapports impersonnels) ;
+      // chaîne vide = aucune mention ; non précisée = la mention historique.
+      mention: typeof opts.mention === 'string' ? nettoyer(opts.mention).slice(0, 60) : MENTION_DEFAUT,
+      titreCourt: sujet ? sujet + ' — ' + perim : perim,
+      chiffres: { faits: tries.length, graves: nb.crit + nb.high, confirmes: nConf, sources: Object.keys(parSource).length },
+      periode: 'Du ' + dateLongue(debut) + ' au ' + dateLongue(fin),
+      total: tries.length, compte: nb, horsRisques, nConfirmes: nConf, nSourceUnique: nUnique,
+      resume, risques, etat, signaux, recommandations: reco, marquants, agenda, sources, sansSource,
+      exposition, actions: plan_action, inconnus,
+      veille: veille.nom,
+      noteProbabilite: (horsRisques ? pluriel(horsRisques, 'fait de contexte ou divers', 'faits de contexte ou divers') + ' ne sont pas classés comme risques. ' : '') + 'Probabilité estimée d\'après la fréquence des faits relevés sur la période et leur confirmation ; impact d\'après le fait le plus grave. Estimations non vérifiées, à valider avant diffusion.',
+      controle: { ecartes: ctl.ecartes, revus: ctl.revus },
+      methode: 'Note établie à partir des faits relevés dans les médias, agences et institutions suivis, filtrés selon les critères choisis. Contrôle automatique avant édition : un risque grave n\'est retenu que si le titre d\'un fait le décrit'
+        + (ctl.ecartes ? ' ; ' + pluriel(ctl.ecartes, 'fait écarté', 'faits écartés') + ' (autre pays, revue de presse, tribune, démenti ou conseil pratique)' : '')
+        + (ctl.revus ? ' ; ' + pluriel(ctl.revus, 'niveau ramené', 'niveaux ramenés') + ' à modéré faute d\'événement décrit' : '')
+        + (sansSource ? '. Les médias à l\'origine des faits ne sont pas nommés dans ce document' : '')
+        + '. Implications, signaux et mesures : repères automatiques par type d\'événement, à valider avant diffusion. Aucun texte n\'est produit par une intelligence artificielle.',
+    };
+  }
+
+  // ─── Sorties ────────────────────────────────────────────────────────────
+  // Même présentation que les rapports habituels de SentiqS (YORO, 18/12 :
+  // « ameliore comme les rapport habituels ») : couverture bleu nuit à filet
+  // or, surtitre or, nom de l'émetteur en serif, bandeau de chiffres clés,
+  // sections numérotées en chiffres romains, ruban bleu nuit en pied de page.
+  const NAVY = '0D1B2A', NUIT = '071431', OR = 'E6BA6E', CLAIR = 'CBD9EE', BLEU = '1B5FA8', ROUGE = '8B1A1A', VERT = '0F4F2A',
+    ENCRE = '0B1621', GRIS = '6B7280', FILET = 'D1D9E0', FOND = 'F7F9FB';
+  // 19/12/2026 (« moins générique, plus professionnel ») : Arial partout,
+  // installée chez tous les lecteurs ; le bronze (or de la marque, foncé)
+  // numérote les sections.
+  const SANS = 'Arial', SERIF = 'Arial', BRONZE = '9D732E';
+  const COUL_PROBA = { 'Élevée': 'B91C1C', Moyenne: 'B45309', Faible: '15803D' };
+  const COUL_IMPACT = { Fort: 'B91C1C', Moyen: 'B45309', Faible: '15803D' };
+  const COUL_STATUT = { 'Confirmé': '15803D', Probable: 'B45309', 'Non confirmé': 'B91C1C' };
+  const SURTITRE = 'NOTE DE RISQUES SÛRETÉ';
+  const ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+  // Plan commun aux quatre sorties : une section n'apparaît que si elle a
+  // du contenu, et la numérotation suit les sections présentes.
+  function plan(n) {
+    const s = [{ cle: 'resume', titre: 'Décider · L\'essentiel' }];
+    const ajoute = (oui, cle, titre) => { if (oui) s.push({ cle, titre }); };
+    ajoute(n.marquants.length, 'marquants', 'Observer · Faits marquants');
+    ajoute(n.etat.length, 'etat', 'Observer · Autres faits relevés au ' + n.date);
+    ajoute(n.inconnus && n.inconnus.length, 'inconnus', 'Observer · Ce que nous ne savons pas');
+    ajoute(n.risques.length, 'risques', 'Orienter · Risques classés');
+    ajoute(n.exposition, 'exposition', 'Orienter · Ce qui est exposé');
+    ajoute(n.appui && n.appui.points.length, 'analyse', 'Orienter · Analyse étayée');
+    ajoute(true, 'reco', 'Décider · Recommandations pour le responsable sûreté');
+    ajoute(n.actions, 'actions', 'Agir · Plan d\'action');
+    ajoute(n.signaux.length, 'signaux', 'Agir · Signaux faibles à surveiller');
+    ajoute(n.agenda.length, 'agenda', 'Agir · À venir');
+    ajoute(n.appui, 'chiffres', 'Annexe · Chiffres et mots clés');
+    s.push({ cle: 'sources', titre: n.sansSource ? 'Annexe · Méthode' : 'Annexe · Sources et méthode' });
+    const R = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
+    return s.map((x, i) => Object.assign(x, { num: R[i] || String(i + 1) }));
+  }
+  function chiffres(n) {
+    const c = n.chiffres || {};
+    return [
+      { val: c.faits || 0, lib: 'Faits relevés', coul: NAVY },
+      { val: c.graves || 0, lib: 'Critiques ou élevés', coul: ROUGE },
+      { val: c.confirmes || 0, lib: 'Confirmés', coul: VERT },
+      { val: n.risques.length, lib: 'Types de risque', coul: BLEU },
+    ];
+  }
+  function chapeau(n) { return n.periode + '. Niveau de veille proposé : ' + n.veille.toLowerCase() + '.'; }
+  // Matrice des risques : l'impact en lignes, la probabilité en colonnes, chaque
+  // risque désigné par son numéro dans la liste classée.
+  const PROBAS = ['Faible', 'Moyenne', 'Élevée'], IMPACTS = ['Fort', 'Moyen', 'Faible'];
+  function matrice(n) {
+    return IMPACTS.map((im, y) => ({ impact: im, cases: PROBAS.map((p, x) => {
+      const poids = (3 - y) * (x + 1);
+      return { proba: p, fond: poids >= 6 ? 'F5C6C6' : poids >= 3 ? 'FBE3B5' : 'D5ECDA',
+        numeros: n.risques.map((r, i) => (r.probabilite === p && r.impact === im ? i + 1 : 0)).filter(Boolean) };
+    }) }));
+  }
+  function legendeRisque(r) { return pluriel(r.n, 'fait relevé', 'faits relevés') + (r.nConfirmes ? ', dont ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + '.'; }
+  function metaFait(m) { return [m.lieu, m.date, 'niveau ' + m.niveau.toLowerCase(), m.cotation, m.sources].filter(Boolean).join(' · '); }
+  function listeSources(n, max) { if (n.sansSource) return ''; return n.sources.length ? n.sources.slice(0, max).join(' · ') + (n.sources.length > max ? ' · …' : '') : 'Aucune source pour ce périmètre.'; }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+
+  // Message texte (WhatsApp, Telegram, courriel) : l'essentiel, court.
+  function texte(n, max) {
+    const l = [];
+    l.push('🛡️ ' + n.titre.toUpperCase());
+    l.push(n.date + (n.signe ? ' · ' + n.signe : ''));
+    l.push('');
+    l.push(n.resume.join(' '));
+    if (n.risques.length) {
+      l.push(''); l.push('RISQUES CLASSÉS');
+      n.risques.slice(0, 4).forEach((r, i) => l.push((i + 1) + '. ' + r.scenario + ' — probabilité ' + r.probabilite.toLowerCase() + ', impact ' + r.impact.toLowerCase()));
+    }
+    if (n.actions) { l.push(''); l.push('À FAIRE'); n.actions.lignes.slice(0, 4).forEach((a) => l.push('• ' + a[0] + ' : ' + a[1])); }
+    if (n.signaux.length) { l.push(''); l.push('À SURVEILLER'); n.signaux.slice(0, 3).forEach((s) => l.push('• ' + s)); }
+    l.push(''); l.push('MESURES');
+    n.recommandations.slice(0, 4).forEach((r, i) => l.push((i + 1) + '. ' + r));
+    l.push(''); l.push('(' + n.noteProbabilite + ')');
+    let t = l.join('\n');
+    max = max || 3500;
+    if (t.length > max) t = t.slice(0, max - 2).replace(/\s+\S*$/, '') + ' …';
+    return t;
+  }
+
+  // Page imprimable (aperçu, et PDF par « Enregistrer en PDF » si besoin).
+  // o.logo : data URL du logo de l'identité d'envoi (facultatif).
+  function html(n, o) {
+    o = o || {};
+    const tag = (lib, val, coul) => '<span class="tag">' + esc(lib) + ' <b style="color:#' + coul + '">' + esc(val) + '</b></span>';
+    const sections = plan(n);
+    const sect = (cle) => { const x = sections.find((y) => y.cle === cle); return '<h2><span class="num">' + x.num + '</span>' + esc(x.titre) + '</h2>'; };
+    let h = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + esc(n.titre) + '</title><style>'
+      + '@page{size:A4;margin:14mm 14mm 16mm}*{box-sizing:border-box}body{margin:0;background:#9CA3AF;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#' + ENCRE + ';font-size:10.5pt;line-height:1.45}'
+      + '.barre{position:sticky;top:0;z-index:2;background:#1E2530;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:13px}.barre span{margin-right:auto}.barre button{padding:7px 14px;border:0;border-radius:6px;background:#' + BLEU + ';color:#fff;font-weight:700;cursor:pointer}'
+      + '.feuille{max-width:210mm;margin:16px auto;background:#fff;padding:0 0 12mm}'
+      + '.couv{background:#fff;color:#' + NAVY + ';padding:10mm 14mm 6mm;border-bottom:3px solid #' + OR + '}'
+      + '.couv .meta{display:flex;justify-content:space-between;gap:12px;font-size:7.5pt;color:#' + GRIS + ';border-bottom:1px solid #' + FILET + ';padding-bottom:5px;margin-bottom:14px}.couv .meta b{color:#' + ROUGE + '}'
+      + '.couv .bloc{display:flex;gap:18px;align-items:center}.couv .logo{padding:0}.couv .logo img{display:block;max-height:46px;max-width:140px}'
+      + '.emet{font-size:8pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#' + BRONZE + ';margin:0 0 8px}.titdoc{font-weight:700;font-size:22pt;line-height:1.15;margin:0}'
+      + '.tit{font-size:11pt;color:#' + GRIS + ';margin:6px 0 0}'
+      + '.corps{padding:0 14mm}.chap{color:#' + GRIS + ';margin:12px 0 10px}'
+      + '.kpi{display:flex;border-top:1px solid #' + FILET + ';border-bottom:1px solid #' + FILET + ';margin:0 0 14px}.kpi div{flex:1;text-align:center;padding:8px 4px}.kpi div+div{border-left:1px solid #' + FILET + '}.kpi b{display:block;font-size:18pt;line-height:1.1;color:#' + NAVY + '}.kpi span{font-size:7.5pt;color:#' + GRIS + '}'
+      + 'h2{display:flex;align-items:center;gap:10px;font-size:13.5pt;color:#' + NAVY + ';margin:18px 0 10px;padding-bottom:7px;border-bottom:1px solid #' + FILET + ';break-after:avoid}h2 .num{min-width:24px;color:#' + BRONZE + '}'
+      + '.boite{border-left:3px solid #' + OR + ';padding:4px 12px}.boite p{margin:0 0 5px}.boite p:last-child{margin:0}'
+      + '.risque{padding:4px 0 6px;margin:0 0 8px;border-bottom:1px solid #' + FILET + ';break-inside:avoid}.risque .s{font-weight:700;color:#' + NAVY + '}.leg{color:#' + GRIS + ';font-size:9pt}'
+      + '.tag{display:inline-block;font-size:8.5pt;color:#' + GRIS + ';white-space:nowrap;margin-right:12px}.tag b{font-weight:700}'
+      + 'h3{font-size:10.5pt;margin:10px 0 4px;padding-bottom:2px}ul,ol{margin:0 0 6px;padding-left:20px}li{margin:0 0 4px}ol li::marker{color:#' + NAVY + ';font-weight:700}'
+      + '.fait{padding:4px 0 6px;margin:0 0 8px;border-bottom:1px solid #' + FILET + ';break-inside:avoid}.fait b.t{color:#' + NAVY + '}.fait p{margin:3px 0}a{color:#' + BLEU + '}'
+      + '.pied{margin:16px 14mm 0;border-top:1px solid #' + FILET + ';color:#' + GRIS + ';font-size:8pt;padding:6px 0;display:flex;justify-content:space-between}.pied b{color:#' + NAVY + '}'
+      + '@media print{body{background:#fff}.barre{display:none}.feuille{margin:0;max-width:none}}'
+      + '</style></head><body><div class="barre"><span>' + esc(n.titre) + '</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div><div class="feuille">';
+    h += '<div class="couv"><div class="meta"><span>Généré le ' + esc(n.date) + '</span><b>' + esc(String(n.mention || '').toUpperCase()) + '</b></div><div class="bloc">'
+      + (o.logo ? '<div class="logo"><img src="' + esc(o.logo) + '" alt=""></div>' : '')
+      + '<div><p class="emet">' + esc(n.emetteur) + '</p><p class="titdoc">' + esc(SURTITRE.charAt(0) + SURTITRE.slice(1).toLowerCase()) + '</p><p class="tit">' + esc(n.titreCourt) + '</p></div></div></div>';
+    h += '<div class="corps"><p class="chap">' + esc(chapeau(n)) + '</p>';
+    h += '<div class="kpi">' + chiffres(n).map((k) => '<div><b>' + k.val + '</b><span>' + esc(k.lib.charAt(0).toUpperCase() + k.lib.slice(1).toLowerCase()) + '</span></div>').join('') + '</div>';
+    const A = n.appui, B = {};
+    const meta = (x) => [x.date, x.pays, x.source].filter(Boolean).join(' · ');
+    const tableau = (t) => '<table style="width:100%;border-collapse:collapse;font-size:9.5pt;margin:2px 0 10px"><tr>' + t.entete.map((c) => '<th style="text-align:left;color:#' + NAVY + ';border-bottom:1.5px solid #' + NAVY + ';padding:3px 6px 3px 0">' + esc(c) + '</th>').join('') + '</tr>'
+      + t.lignes.map((l) => '<tr style="break-inside:avoid">' + l.map((c, i) => '<td style="vertical-align:top;border-bottom:1px solid #' + FILET + ';padding:4px 6px 4px 0' + (i ? '' : ';font-weight:700') + '">' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table>';
+    B.resume = () => {
+    h += sect('resume') + '<div class="boite">' + n.resume.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+    };
+    B.risques = () => {
+    if (n.risques.length) {
+      h += sect('risques') + '<table style="border-collapse:separate;border-spacing:3px;margin:4px 0 12px;font-size:11px;text-align:center">' + matrice(n).map((l) => '<tr><th style="font-weight:700;text-align:right;padding-right:6px">Impact ' + esc(l.impact.toLowerCase()) + '</th>' + l.cases.map((k) => '<td style="width:92px;height:34px;background:#' + k.fond + ';font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact">' + k.numeros.join(' · ') + '</td>').join('') + '</tr>').join('')
+        + '<tr><th></th>' + PROBAS.map((p) => '<td style="color:#6B7280">Probabilité ' + p.toLowerCase() + '</td>').join('') + '</tr></table>'
+        + n.risques.map((r, i) => '<div class="risque"><div class="s">' + (i + 1) + '. ' + esc(r.scenario) + '</div>'
+        + '<div>' + tag('Probabilité', r.probabilite.toLowerCase(), COUL_PROBA[r.probabilite]) + tag('Impact', r.impact.toLowerCase(), COUL_IMPACT[r.impact]) + '</div>'
+        + '<div><b>Effets possibles :</b> ' + esc(r.effets) + '</div><div class="leg">' + esc(legendeRisque(r)) + '</div></div>').join('')
+        + '<p class="leg">' + esc(n.noteProbabilite) + '</p>';
+    }
+    };
+    B.chiffres = () => {
+    if (A) {
+      h += sect('chiffres') + '<table style="width:100%;border-collapse:collapse;font-size:9.5pt">' + A.chiffres.map((k) => '<tr><td style="border-bottom:1px solid #' + FILET + ';padding:3px 6px 3px 0;font-weight:700">' + esc(k.nom) + '</td><td style="border-bottom:1px solid #' + FILET + ';padding:3px 6px;font-weight:700;color:#' + NAVY + '">' + esc(k.valeur) + '</td><td style="border-bottom:1px solid #' + FILET + ';padding:3px 0;color:#' + GRIS + '">' + esc(k.base) + '</td></tr>').join('') + '</table>'
+        + A.lignesMots.map((t) => '<p style="margin:5px 0">' + esc(t) + '</p>').join('') + '<p class="leg">' + esc(A.methode) + '</p>';
+    }
+    };
+    B.analyse = () => {
+    if (A && A.points.length) {
+      h += sect('analyse') + A.points.map((pt) => '<h3>' + esc(pt.titre) + '</h3><p style="margin:2px 0 4px">' + esc(pt.texte) + '</p>' + (pt.preuves.length ? '<ul>' + pt.preuves.map((x) => '<li>' + esc(x.titre) + ' <span class="leg">(' + esc(meta(x)) + ')</span></li>').join('') + '</ul>' : '')).join('')
+        + A.manques.map((t) => '<p class="leg">' + esc(t) + '</p>').join('');
+    }
+    };
+    B.etat = () => {
+    if (n.etat.length) {
+      h += sect('etat');
+      ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
+        const l = n.etat.filter((e) => e.statut === st);
+        if (l.length) h += '<h3 style="color:#' + NAVY + ';border-bottom:1px solid #' + FILET + '"><span style="display:inline-block;width:8px;height:8px;margin-right:7px;background:#' + COUL_STATUT[st] + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></span>' + esc(st) + '</h3><ul>' + l.map((e) => '<li>' + esc(e.fait) + ' <span class="leg">(' + esc([e.lieu, e.date, e.sources].filter(Boolean).join(' · ')) + ')</span></li>').join('') + '</ul>';
+      });
+    }
+    };
+    B.signaux = () => {
+    if (n.signaux.length) h += sect('signaux') + '<ul>' + n.signaux.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+    };
+    B.reco = () => {
+    h += sect('reco') + '<ol>' + n.recommandations.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ol>';
+    };
+    B.marquants = () => {
+    if (n.marquants.length) {
+      h += sect('marquants') + n.marquants.map((m) => '<div class="fait"><b class="t">' + esc(m.titre) + '</b>'
+        + '<p class="leg">' + esc(metaFait(m)) + '</p>'
+        + (m.implication ? '<p><b>Ce que ça implique :</b> ' + esc(m.implication) + '</p>' : '')
+        + (m.surveiller ? '<p><b>À surveiller :</b> ' + esc(m.surveiller) + '</p>' : '')
+        + (m.url ? '<p class="leg"><a href="' + esc(m.url) + '" rel="noopener">' + esc(m.source || 'Source') + '</a></p>' : (m.source ? '<p class="leg">Source : ' + esc(m.source) + '</p>' : '')) + '</div>').join('');
+    }
+    };
+    B.agenda = () => {
+    if (n.agenda.length) h += sect('agenda') + '<ul>' + n.agenda.map((a) => '<li><b>' + esc(a.date) + '</b> — ' + esc(a.titre) + (a.pays ? ' <span class="leg">(' + esc(a.pays) + ')</span>' : '') + '</li>').join('') + '</ul>';
+    };
+    B.sources = () => {
+    h += sect('sources') + (n.sansSource ? '' : '<p>' + esc(listeSources(n, 40)) + '</p>') + '<p class="leg">' + esc(n.methode) + '</p>';
+    };
+    B.inconnus = () => { h += sect('inconnus') + '<ul>' + n.inconnus.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>'; };
+    B.exposition = () => { h += sect('exposition') + tableau(n.exposition); };
+    B.actions = () => { h += sect('actions') + tableau(n.actions); };
+    sections.forEach((x) => B[x.cle] && B[x.cle]());
+    h += '</div>';
+    h += '<div class="pied"><b>' + esc(n.emetteur) + '</b><span>' + esc(n.date + '  ·  ' + n.perimetre) + '</span></div>';
+    return h + '</div></body></html>';
+  }
+
+  // Word (bibliothèque docx 8.x, passée par la page).
+  // o.logo : { data: Uint8Array, ratio } (facultatif).
+  function word(D, n, o) {
+    o = o || {};
+    // Corps un peu plus petit (27/12/2026, pages réduites) : 92 % des tailles voulues.
+    const T = (t, x) => new D.TextRun(Object.assign({ text: String(t == null ? '' : t), font: SANS }, x || {}, x && x.size ? { size: Math.round(x.size * 0.92) } : { size: 19 }));
+    const P = (enfants, x) => new D.Paragraph(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], spacing: { after: 60 } }, x || {}));
+    const AUCUN = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+    const SANS_BORD = { top: AUCUN, bottom: AUCUN, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: AUCUN };
+    const cell = (enfants, x) => new D.TableCell(Object.assign({ children: Array.isArray(enfants) ? enfants : [enfants], margins: { top: 40, bottom: 40, left: 90, right: 90 } }, x || {}));
+    const sections = plan(n);
+    const H = (cle) => {
+      const s = sections.find((y) => y.cle === cle);
+      return new D.Paragraph({ keepNext: true, spacing: { before: 220, after: 100 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET, space: 4 } },
+        children: [T(s.num + '.', { bold: true, color: BRONZE, size: 26 }), T('   ' + s.titre, { bold: true, color: NAVY, size: 26 })] });
+    };
+    const corps = [];
+    // Bandeau méta, puis couverture bleu nuit à filet or (logo à gauche).
+    corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: SANS_BORD, rows: [new D.TableRow({ children: [
+      cell(P(T('Généré le ' + n.date, { size: 15, color: GRIS })), { borders: SANS_BORD }),
+      cell(P(T(String(n.mention || '').toUpperCase(), { bold: true, size: 15, color: ROUGE }), { alignment: D.AlignmentType.RIGHT }), { borders: SANS_BORD }),
+    ] })] }));
+    const bordCouv = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 18, color: OR } };
+    const cellules = [];
+    let logoRun = null;
+    if (o.logo && D.ImageRun) {
+      try { const w = Math.round(Math.min(56 * o.logo.ratio, 150)); logoRun = new D.ImageRun({ data: o.logo.data, transformation: { width: w, height: Math.round(w / o.logo.ratio) } }); } catch (e) { logoRun = null; }
+    }
+    if (logoRun) cellules.push(cell(P(logoRun, { alignment: D.AlignmentType.CENTER }), { width: { size: 1800, type: D.WidthType.DXA }, shading: { type: D.ShadingType.CLEAR, fill: 'FFFFFF', color: 'auto' }, verticalAlign: D.VerticalAlign.CENTER, borders: bordCouv }));
+    cellules.push(cell([
+      P(T(String(n.emetteur).toUpperCase(), { bold: true, size: 16, color: BRONZE }), { spacing: { after: 60 } }),
+      P(T(SURTITRE.charAt(0) + SURTITRE.slice(1).toLowerCase(), { bold: true, size: 40, color: NAVY }), { spacing: { after: 40 } }),
+      P(T(n.titreCourt, { size: 22, color: GRIS }), { spacing: { after: 0 } }),
+    ], { width: { size: logoRun ? 7200 : 9000, type: D.WidthType.DXA }, borders: bordCouv, margins: { top: 120, bottom: 160, left: 120, right: 120 } }));
+    corps.push(new D.Table({ width: { size: 9000, type: D.WidthType.DXA }, columnWidths: logoRun ? [1800, 7200] : [9000], borders: SANS_BORD, rows: [new D.TableRow({ cantSplit: true, children: cellules })] }));
+    corps.push(P(T(chapeau(n), { size: 20, color: GRIS }), { spacing: { before: 160, after: 160 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET, space: 4 } } }));
+    // Bandeau de chiffres clés.
+    const bordKpi = { top: { style: D.BorderStyle.SINGLE, size: 6, color: FILET }, bottom: { style: D.BorderStyle.SINGLE, size: 6, color: FILET }, left: AUCUN, right: AUCUN, insideHorizontal: AUCUN, insideVertical: { style: D.BorderStyle.SINGLE, size: 4, color: FILET } };
+    corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: bordKpi, rows: [new D.TableRow({ children: chiffres(n).map((k) => cell([
+      P(T(String(k.val), { bold: true, size: 36, color: NAVY }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
+      P(T(k.lib.charAt(0).toUpperCase() + k.lib.slice(1).toLowerCase(), { size: 15, color: GRIS }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }),
+    ], { width: { size: 25, type: D.WidthType.PERCENTAGE } })) })] }));
+    const A = n.appui, B = {};
+    const puce = (t) => corps.push(P(T(t, { size: 20 }), { bullet: { level: 0 } }));
+    const tableau = (t) => {
+      const bas = (c, e) => ({ top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: e, color: c } });
+      const ligne = (l, tete) => new D.TableRow({ cantSplit: true, tableHeader: tete, children: l.map((c, i) => cell(P(T(c, { bold: tete || !i, color: tete ? NAVY : ENCRE, size: 18 }), { spacing: { after: 0 } }), { width: { size: t.largeurs[i], type: D.WidthType.DXA }, borders: tete ? bas(NAVY, 10) : bas(FILET, 4) })) });
+      corps.push(new D.Table({ width: { size: t.largeurs.reduce((a, b) => a + b, 0), type: D.WidthType.DXA }, columnWidths: t.largeurs, borders: SANS_BORD, rows: [ligne(t.entete, true)].concat(t.lignes.map((l) => ligne(l, false))) }), P(T('')));
+    };
+    B.resume = () => {
+    // I. L'essentiel, dans un encadré.
+    corps.push(H('resume'));
+    n.resume.forEach((p) => corps.push(P(T(p, { size: 20 }), { border: { left: { style: D.BorderStyle.SINGLE, size: 18, color: OR, space: 8 } }, indent: { left: 160 }, spacing: { after: 60 } })));
+    };
+    B.risques = () => {
+    if (n.risques.length) {
+      corps.push(H('risques'));
+      const entete = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => cell(P(T(t, { bold: true, color: NAVY, size: 18 })), { borders: { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 10, color: NAVY } } }));
+      const blanc = { style: D.BorderStyle.SINGLE, size: 16, color: 'FFFFFF' };
+      const casier = (t, fond, larg, x) => cell(P(T(t, Object.assign({ size: 16 }, x || {})), { alignment: D.AlignmentType.CENTER, spacing: { before: 40, after: 40 } }), { width: { size: larg, type: D.WidthType.DXA }, shading: fond ? { type: D.ShadingType.CLEAR, fill: fond, color: 'auto' } : undefined, borders: { top: blanc, bottom: blanc, left: blanc, right: blanc } });
+      corps.push(new D.Table({ columnWidths: [1500, 1700, 1700, 1700], width: { size: 6600, type: D.WidthType.DXA }, borders: SANS_BORD, rows: matrice(n).map((l) => new D.TableRow({ children: [casier('Impact ' + l.impact.toLowerCase(), '', 1500, { bold: true })].concat(l.cases.map((k) => casier(k.numeros.join(' · '), k.fond, 1700, { bold: true, size: 20 }))) }))
+        .concat(new D.TableRow({ children: [casier('', '', 1500)].concat(PROBAS.map((p) => casier('Probabilité ' + p.toLowerCase(), '', 1700, { color: GRIS }))) })) }), P(T('')));
+      const lignes = n.risques.map((r, i) => new D.TableRow({ cantSplit: true, children: [
+        cell([P(T((i + 1) + '. ' + r.scenario, { bold: true, size: 19 })), P(T(legendeRisque(r), { italics: true, color: GRIS, size: 16 }))]),
+        cell(P(T(r.probabilite, { bold: true, color: COUL_PROBA[r.probabilite], size: 19 }))),
+        cell(P(T(r.impact, { bold: true, color: COUL_IMPACT[r.impact], size: 19 }))),
+        cell(P(T(r.effets, { size: 18 }))),
+      ] }));
+      const bordT = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, insideHorizontal: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, insideVertical: AUCUN };
+      corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, columnWidths: [3000, 1300, 1300, 3800], borders: bordT, rows: [new D.TableRow({ tableHeader: true, children: entete })].concat(lignes) }));
+      corps.push(P(T(n.noteProbabilite, { italics: true, color: GRIS, size: 16 }), { spacing: { before: 80, after: 100 } }));
+    }
+    };
+    B.chiffres = () => {
+    if (A) {
+      corps.push(H('chiffres'));
+      const bas = { top: AUCUN, left: AUCUN, right: AUCUN, bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET } };
+      const moitie = Math.ceil(A.chiffres.length / 2);
+      const paire = (k) => (k ? [cell([P(T(k.nom, { bold: true, size: 15 }), { spacing: { after: 0 } }), P(T(k.base, { color: GRIS, size: 12 }), { spacing: { after: 0 } })], { borders: bas }), cell(P(T(k.valeur, { bold: true, color: NAVY, size: 18 }), { spacing: { after: 0 } }), { borders: bas })]
+        : [cell(P(T('')), { borders: bas }), cell(P(T('')), { borders: bas })]);
+      corps.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, columnWidths: [3100, 1600, 3100, 1600], borders: SANS_BORD, rows: Array.from({ length: moitie }, (_, i) => new D.TableRow({ cantSplit: true, children: paire(A.chiffres[i]).concat(paire(A.chiffres[i + moitie])) })) }));
+      A.lignesMots.forEach((t) => corps.push(P(T(t, { size: 17 }), { spacing: { before: 40, after: 0 } })));
+      corps.push(P(T(A.methode, { italics: true, color: GRIS, size: 16 }), { spacing: { before: 80 } }));
+    }
+    };
+    B.analyse = () => {
+    if (A && A.points.length) {
+      corps.push(H('analyse'));
+      A.points.forEach((pt) => {
+        corps.push(P(T(pt.titre, { bold: true, color: NAVY, size: 18 }), { keepNext: true, spacing: { before: 60, after: 0 } }));
+        corps.push(P(T(pt.texte, { size: 16 }), { keepNext: !!pt.preuves.length, spacing: { after: 0 } }));
+        pt.preuves.forEach((x) => corps.push(P([T(x.titre, { size: 15 }), T(' (' + [x.date, x.pays, x.source].filter(Boolean).join(' · ') + ')', { color: GRIS, size: 13 })], { bullet: { level: 0 }, spacing: { after: 0 } })));
+      });
+      A.manques.forEach((t) => corps.push(P(T(t, { italics: true, color: GRIS, size: 16 }))));
+    }
+    };
+    B.etat = () => {
+    if (n.etat.length) {
+      corps.push(H('etat'));
+      ['Confirmé', 'Probable', 'Non confirmé'].forEach((st) => {
+        const l = n.etat.filter((e) => e.statut === st);
+        if (!l.length) return;
+        corps.push(P([T('■  ', { size: 18, color: COUL_STATUT[st] }), T(st, { bold: true, size: 22, color: NAVY })], { keepNext: true, spacing: { before: 120, after: 60 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 4, color: FILET, space: 2 } } }));
+        l.forEach((e) => corps.push(P([T(e.fait, { size: 20 }), T(' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', { color: GRIS, size: 17 })], { bullet: { level: 0 } })));
+      });
+    }
+    };
+    B.signaux = () => {
+    if (n.signaux.length) { corps.push(H('signaux')); n.signaux.forEach((s) => corps.push(P(T(s, { size: 20 }), { bullet: { level: 0 } }))); }
+    };
+    B.reco = () => {
+    corps.push(H('reco'));
+    n.recommandations.forEach((r, i) => corps.push(P([T((i + 1) + '. ', { bold: true, color: NAVY, size: 20 }), T(r, { size: 20 })], { indent: { left: 300, hanging: 300 } })));
+    };
+    B.marquants = () => {
+    if (n.marquants.length) {
+      corps.push(H('marquants'));
+      const bordFait = {};
+      n.marquants.forEach((m) => {
+        corps.push(P(T(m.titre, { bold: true, color: NAVY, size: 21 }), { keepNext: true, spacing: { before: 100, after: 20 }, border: bordFait }));
+        corps.push(P(T(metaFait(m), { color: GRIS, size: 16 }), { keepNext: true, spacing: { after: 30 }, border: bordFait }));
+        if (m.implication) corps.push(P([T('Ce que ça implique : ', { bold: true, size: 19 }), T(m.implication, { size: 19 })], { spacing: { after: 30 }, border: bordFait }));
+        if (m.surveiller) corps.push(P([T('À surveiller : ', { bold: true, size: 19 }), T(m.surveiller, { size: 19 })], { spacing: { after: 30 }, border: bordFait }));
+        if (m.url && D.ExternalHyperlink) corps.push(P(new D.ExternalHyperlink({ link: m.url, children: [T(m.source || 'Source', { color: BLEU, underline: {}, size: 16 })] }), { border: bordFait }));
+        else if (m.source) corps.push(P(T('Source : ' + m.source, { color: GRIS, size: 16 }), { border: bordFait }));
+      });
+    }
+    };
+    B.agenda = () => {
+    if (n.agenda.length) { corps.push(H('agenda')); n.agenda.forEach((a) => corps.push(P([T(a.date + ' — ', { bold: true, size: 20 }), T(a.titre + (a.pays ? ' (' + a.pays + ')' : ''), { size: 20 })], { bullet: { level: 0 } }))); }
+    };
+    B.sources = () => {
+    corps.push(H('sources'));
+    if (!n.sansSource) corps.push(P(T(listeSources(n, 40), { size: 18 })));
+    corps.push(P(T(n.methode, { italics: true, color: GRIS, size: 16 })));
+    };
+    B.inconnus = () => { corps.push(H('inconnus')); n.inconnus.forEach(puce); };
+    B.exposition = () => { corps.push(H('exposition')); tableau(n.exposition); };
+    B.actions = () => { corps.push(H('actions')); tableau(n.actions); };
+    sections.forEach((x) => B[x.cle] && B[x.cle]());
+    // Pied sobre (19/12/2026) : un filet fin, émetteur, date et périmètre, page.
+    const FIL = { top: { style: D.BorderStyle.SINGLE, size: 4, color: FILET }, bottom: AUCUN, left: AUCUN, right: AUCUN };
+    const pied = new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: SANS_BORD, rows: [new D.TableRow({ children: [
+      cell(P(T(n.emetteur, { bold: true, size: 15, color: NAVY }), { spacing: { after: 0 } }), { borders: FIL, width: { size: 35, type: D.WidthType.PERCENTAGE } }),
+      cell(P(T(n.date + '  ·  ' + n.perimetre, { size: 14, color: GRIS }), { alignment: D.AlignmentType.CENTER, spacing: { after: 0 } }), { borders: FIL, width: { size: 45, type: D.WidthType.PERCENTAGE } }),
+      cell(P([T('Page ', { size: 14, color: GRIS }), new D.TextRun({ children: [D.PageNumber.CURRENT], size: 14, color: GRIS, font: SANS })], { alignment: D.AlignmentType.RIGHT, spacing: { after: 0 } }), { borders: FIL, width: { size: 20, type: D.WidthType.PERCENTAGE } }),
+    ] })] });
+    return new D.Document({
+      creator: n.emetteur, title: n.titre,
+      styles: { default: { document: { run: { font: SANS } } } },
+      sections: [{
+        properties: { page: { margin: { top: 720, bottom: 760, left: 850, right: 850, footer: 280 } } },
+        footers: { default: new D.Footer({ children: [pied] }) },
+        children: corps,
+      }],
+    });
+  }
+
+  // PowerPoint (pptxgenjs 3.x, passé par la page) : 16:9, une idée par diapo.
+  // o.logo : { data: data URL, ratio } (facultatif).
+  function powerpoint(PptxGenJS, n, o) {
+    o = o || {};
+    const pptx = new PptxGenJS();
+    pptx.layout = 'LAYOUT_WIDE';
+    pptx.title = n.titre; pptx.author = n.emetteur;
+    const W = 13.33, M = 0.6, FORME = (k) => (pptx.ShapeType || pptx.shapes || {})[k] || k;
+    const sections = plan(n);
+    let num = 0;
+    const ruban = (s) => {
+      num++;
+      // Pied sobre (19/12/2026) : filet fin et texte gris.
+      s.addShape(FORME('line'), { x: M, y: 7.08, w: W - 2 * M, h: 0, line: { color: FILET, width: 0.75 } });
+      s.addText(n.emetteur, { x: M, y: 7.1, w: 4.5, h: 0.3, fontSize: 9, bold: true, color: NAVY, fontFace: SANS, valign: 'middle' });
+      s.addText(n.date + '  ·  ' + n.perimetre, { x: 4.2, y: 7.1, w: 5, h: 0.3, fontSize: 9, color: GRIS, fontFace: SANS, valign: 'middle', align: 'center' });
+      s.addText('Page ' + num, { x: W - M - 1.25, y: 7.1, w: 1.25, h: 0.3, fontSize: 9, color: GRIS, fontFace: SANS, valign: 'middle', align: 'right' });
+    };
+    const diapo = (cle, suite) => {
+      const x = sections.find((y) => y.cle === cle);
+      const s = pptx.addSlide();
+      s.background = { color: 'FFFFFF' };
+      s.addText(x.num + '.', { x: M, y: 0.38, w: 0.75, margin: 0, h: 0.6, fontSize: 20, bold: true, color: BRONZE, valign: 'middle', fontFace: SANS });
+      s.addText(x.titre + (suite || ''), { x: M + 0.7, y: 0.38, w: W - 2 * M - 0.7, h: 0.6, fontSize: 24, bold: true, color: ENCRE, valign: 'middle', fontFace: SANS, fit: 'shrink' });
+      s.addShape(FORME('line'), { x: M, y: 1.08, w: W - 2 * M, h: 0, line: { color: FILET, width: 1 } });
+      ruban(s);
+      return s;
+    };
+    const puces = (s, items, x) => s.addText(items.map((t) => (typeof t === 'string' ? { text: t, options: { bullet: true, breakLine: true } } : t)), Object.assign({ x: M, y: 1.25, w: W - 2 * M, h: 5.7, fontSize: 15, color: ENCRE, valign: 'top', fontFace: SANS, paraSpaceAfter: 6, fit: 'shrink' }, x || {}));
+
+    // Couverture sur fond blanc (YORO, 19/12/2026 : « fond blanc
+    // modifiable ») : textes en zones de texte, filet or, logo à gauche.
+    const c = pptx.addSlide();
+    c.background = { color: 'FFFFFF' };
+    c.addText('Généré le ' + n.date, { x: M, y: 0.3, w: 6, h: 0.3, fontSize: 9, color: GRIS, fontFace: SANS });
+    if (n.mention) c.addText(String(n.mention).toUpperCase(), { x: W - M - 6, y: 0.3, w: 6, h: 0.3, fontSize: 9, bold: true, color: ROUGE, align: 'right', fontFace: SANS });
+    c.addShape(FORME('line'), { x: M, y: 0.68, w: W - 2 * M, h: 0, line: { color: FILET, width: 0.75 } });
+    let tx = M;
+    if (o.logo && o.logo.data) {
+      const lh = 0.9, lw = Math.min(lh * o.logo.ratio, 3);
+      c.addImage({ data: o.logo.data, x: M + 0.1, y: 2.45, w: lw, h: lh });
+      tx = M + lw + 0.6;
+    }
+    // 19/12/2026 : le titre du document en grand, l'émetteur au-dessus.
+    c.addText(String(n.emetteur).toUpperCase(), { x: tx, y: 2.0, w: W - tx - M, h: 0.4, fontSize: 12, bold: true, color: BRONZE, fontFace: SANS, charSpacing: 1 });
+    c.addText(SURTITRE.charAt(0) + SURTITRE.slice(1).toLowerCase(), { x: tx, y: 2.45, w: W - tx - M, h: 1.1, fontSize: 40, bold: true, color: NAVY, fontFace: SANS, fit: 'shrink' });
+    c.addShape(FORME('rect'), { x: tx, y: 3.7, w: 0.6, h: 0.04, fill: { color: OR }, line: { color: OR } });
+    c.addText(n.titreCourt, { x: tx, y: 3.9, w: W - tx - M, h: 0.7, fontSize: 22, color: GRIS, fontFace: SANS, fit: 'shrink' });
+    c.addText(chapeau(n), { x: tx, y: 4.65, w: W - tx - M, h: 0.5, fontSize: 13, color: GRIS, fontFace: SANS });
+    // Chiffres clés en bas de couverture.
+    const k = chiffres(n), kw = (W - 2 * M) / k.length;
+    k.forEach((x, i) => {
+      c.addText(String(x.val), { x: M + i * kw, y: 5.55, w: kw, h: 0.6, fontSize: 30, bold: true, color: NAVY, align: 'center', fontFace: SANS });
+      c.addText(x.lib.charAt(0).toUpperCase() + x.lib.slice(1).toLowerCase(), { x: M + i * kw, y: 6.15, w: kw, h: 0.3, fontSize: 11, color: GRIS, align: 'center', fontFace: SANS });
+    });
+    c.addShape(FORME('line'), { x: M, y: 5.4, w: W - 2 * M, h: 0, line: { color: FILET, width: 0.75 } });
+    ruban(c);
+
+    // Diapos regroupées (YORO, 18/12/2026 : « trop de place vide, regroupe
+    // pour réduire le nombre de pages ») : deux sections courtes partagent une
+    // diapo, chacune avec son numéro ; quatre faits marquants par diapo.
+    const sousTitre = (s, cle, x, y, w) => {
+      const z = sections.find((v) => v.cle === cle);
+      s.addText(z.num + '.', { x, y, w: 0.56, h: 0.42, margin: 0, fontSize: 16, bold: true, color: BRONZE, valign: 'middle', fontFace: SANS });
+      s.addText(z.titre, { x: x + 0.56, y, w: w - 0.56, h: 0.42, fontSize: 16, bold: true, color: ENCRE, valign: 'middle', fontFace: SANS, fit: 'shrink' });
+    };
+    const L2 = (W - 2 * M - 0.4) / 2;
+
+    // L'essentiel et la décision proposée, seuls sur leur diapo.
+    puces(diapo('resume'), n.resume.map((p) => ({ text: p, options: { breakLine: true, paraSpaceAfter: 8 } })), { fontSize: 17 });
+    const tableau = (s, t, y) => s.addTable([t.entete.map((c) => ({ text: c, options: { bold: true, color: NAVY } }))].concat(t.lignes.map((l) => l.map((c, i) => ({ text: c, options: { bold: !i } })))),
+      { x: M, y, w: W - 2 * M, colW: t.largeurs.map((v) => v * (W - 2 * M) / t.largeurs.reduce((a, b) => a + b, 0)), fontSize: 12, fontFace: SANS, color: ENCRE, border: { type: 'solid', pt: 0.5, color: FILET }, valign: 'top', margin: 0.06, autoPage: false });
+    // Observer : faits marquants, autres faits, ce qu'on ignore.
+    // Faits marquants : six sur une diapo, en deux colonnes.
+    const nbM = Math.min(n.marquants.length, 6), HB = 1.6, LM = (W - 2 * M - 0.3) / 2;
+    if (nbM) {
+      const s = diapo('marquants');
+      n.marquants.slice(0, nbM).forEach((m, j) => {
+        const x = M + (j % 2) * (LM + 0.3), y = 1.22 + Math.floor(j / 2) * (HB + 0.07);
+        if (j > 1) s.addShape(FORME('line'), { x, y: y - 0.04, w: LM, h: 0, line: { color: FILET, width: 0.75 } });
+        s.addText([
+          { text: m.titre, options: { bold: true, color: NAVY, fontSize: 11, breakLine: true } },
+          { text: metaFait(m), options: { color: GRIS, fontSize: 8.5, breakLine: true } },
+          m.implication ? { text: 'Ce que ça implique : ', options: { bold: true, fontSize: 9 } } : null,
+          m.implication ? { text: m.implication, options: { fontSize: 9, breakLine: true } } : null,
+          m.surveiller ? { text: 'À surveiller : ', options: { bold: true, fontSize: 9 } } : null,
+          m.surveiller ? { text: m.surveiller, options: { fontSize: 9, breakLine: true } } : null,
+          m.url ? { text: m.source || 'Source', options: { fontSize: 8.5, color: BLEU, hyperlink: { url: m.url } } } : (m.source ? { text: 'Source : ' + m.source, options: { fontSize: 8.5, color: GRIS } } : null),
+        ].filter(Boolean), { x, y, w: LM, h: HB, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 3 });
+      });
+    }
+    {
+      const lignesEtat = n.etat.slice(0, 8).reduce((acc, e) => acc.concat([
+        { text: e.statut + ' : ', options: { bold: true, color: COUL_STATUT[e.statut], bullet: true } },
+        { text: e.fait, options: {} },
+        { text: ' (' + [e.lieu, e.date, e.sources].filter(Boolean).join(' · ') + ')', options: { color: GRIS, fontSize: 10, breakLine: true } },
+      ]), []);
+      if (n.etat.length) {
+        const s = diapo('etat');
+        puces(s, lignesEtat, { w: L2 + 1.2, fontSize: 12, paraSpaceAfter: 4 });
+        const x = M + L2 + 1.6, w = W - M - x;
+        sousTitre(s, 'inconnus', x, 1.2, w);
+        puces(s, n.inconnus, { x, y: 1.7, w, h: 5.25, fontSize: 12, paraSpaceAfter: 4 });
+      } else puces(diapo('inconnus'), n.inconnus, { fontSize: 15 });
+    }
+    // Orienter : risques classés, ce qui est exposé, analyse.
+    if (n.risques.length) {
+      const s = diapo('risques');
+      const ent = ['Risque', 'Probabilité', 'Impact sûreté', 'Effets possibles sur les opérations'].map((t) => ({ text: t, options: { bold: true, color: NAVY } }));
+      const rows = [ent].concat(n.risques.slice(0, 6).map((r, i) => [
+        { text: (i + 1) + '. ' + r.scenario + ' (' + pluriel(r.n, 'fait', 'faits') + (r.nConfirmes ? ', ' + r.nConfirmes + ' confirmé' + (r.nConfirmes > 1 ? 's' : '') : '') + ')', options: { bold: true } },
+        { text: r.probabilite, options: { bold: true, color: COUL_PROBA[r.probabilite] } },
+        { text: r.impact, options: { bold: true, color: COUL_IMPACT[r.impact] } },
+        { text: r.effets },
+      ]));
+      s.addTable(rows, { x: M, y: 1.25, w: W - 2 * M, colW: [3.6, 1.2, 1.2, W - 2 * M - 6], fontSize: 11, fontFace: SANS, color: ENCRE, border: { type: 'solid', pt: 0.5, color: FILET }, valign: 'top', margin: 0.05, autoPage: false });
+      s.addText(n.noteProbabilite, { x: M, y: 6.72, w: W - 2 * M, h: 0.38, fontSize: 8, italic: true, color: GRIS, fontFace: SANS });
+    }
+    if (n.exposition) tableau(diapo('exposition'), n.exposition, 1.3);
+    if (n.appui && n.appui.points.length) {
+      const runs = [];
+      n.appui.points.forEach((pt) => {
+        runs.push({ text: pt.titre, options: { bold: true, fontSize: 13, color: NAVY, breakLine: true, paraSpaceBefore: 6 } });
+        runs.push({ text: pt.texte, options: { fontSize: 11, breakLine: true } });
+        pt.preuves.forEach((v) => runs.push({ text: v.titre + ' (' + [v.date, v.pays, v.source].filter(Boolean).join(' · ') + ')', options: { bullet: true, fontSize: 10, color: ENCRE, breakLine: true } }));
+      });
+      diapo('analyse').addText(runs, { x: M, y: 1.25, w: W - 2 * M, h: 5.75, valign: 'top', fontFace: SANS, color: ENCRE, fit: 'shrink', margin: 0 });
+    }
+    // Décider.
+    puces(diapo('reco'), n.recommandations.map((r) => ({ text: r, options: { bullet: { type: 'number' }, breakLine: true } })), { fontSize: 14, paraSpaceAfter: 6 });
+    // Agir : plan d'action, puis signaux et rendez-vous.
+    if (n.actions) tableau(diapo('actions'), n.actions, 1.3);
+    if (n.signaux.length && n.agenda.length) {
+      const s = diapo('signaux');
+      puces(s, n.signaux.slice(0, 8), { w: L2, fontSize: 12 });
+      sousTitre(s, 'agenda', M + L2 + 0.4, 1.2, L2);
+      puces(s, n.agenda.map((a) => a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : '')), { x: M + L2 + 0.4, y: 1.7, w: L2, h: 5.25, fontSize: 11 });
+    } else if (n.signaux.length) puces(diapo('signaux'), n.signaux.slice(0, 8), { fontSize: 15 });
+    else if (n.agenda.length) puces(diapo('agenda'), n.agenda.map((a) => a.date + ' — ' + a.titre + (a.pays ? ' (' + a.pays + ')' : '')), { fontSize: 13 });
+    // Annexe : chiffres et mots clés, sources et méthode.
+    if (n.appui) {
+      const A = n.appui, s = diapo('chiffres');
+      s.addTable(A.chiffres.map((k) => [{ text: [{ text: k.nom, options: { bold: true, breakLine: true } }, { text: k.base, options: { color: GRIS, fontSize: 7.5 } }] }, { text: k.valeur, options: { bold: true, color: NAVY, fontSize: 12 } }]),
+        { x: M, y: 1.25, w: 6, colW: [4.5, 1.5], fontSize: 9.5, fontFace: SANS, color: ENCRE, border: { type: 'solid', pt: 0.5, color: FILET }, valign: 'middle', rowH: 0.42, margin: 0.03, autoPage: false });
+      s.addText(A.lignesMots.concat(A.methode).map((t, i) => ({ text: t, options: { breakLine: true, fontSize: i < A.lignesMots.length ? 11 : 9, italic: i >= A.lignesMots.length, color: i < A.lignesMots.length ? ENCRE : GRIS, paraSpaceAfter: 4 } })),
+        { x: M + 6.4, y: 1.25, w: W - 2 * M - 6.4, h: 5.7, valign: 'top', fontFace: SANS, fit: 'shrink', margin: 0 });
+    }
+    {
+      const s = diapo('sources');
+      if (!n.sansSource) s.addText(listeSources(n, 30), { x: M, y: 1.25, w: W - 2 * M, h: 3.8, fontSize: 13, color: ENCRE, valign: 'top', fontFace: SANS, fit: 'shrink' });
+      s.addText(n.methode, { x: M, y: 5.25, w: W - 2 * M, h: 1.4, fontSize: 12, italic: true, color: GRIS, valign: 'top', fontFace: SANS });
+    }
+    return pptx;
+  }
+
+  function nomFichier(n, ext) {
+    const s = sansAccents((n.sujet ? n.sujet + '-' : '') + n.perimetre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+    return 'SentiqS_Note-de-risques_' + (s || 'surete') + '_' + new Date().toISOString().slice(0, 10) + '.' + ext;
+  }
+
+  return { FAMILLES, MESURES, VEILLE, COUL_PROBA, COUL_IMPACT, COUL_STATUT, SURTITRE, termesSujet, correspondSujet, filtrer, construire, plan, chiffres, chapeau, legendeRisque, metaFait, listeSources, texte, html, word, powerpoint, matrice, nomFichier, familleDe, probabilite, controler };
+});
 
   });
   definir("./faits-p1", function (module, exports, require, __dirname) {
@@ -1617,7 +2604,7 @@ function analyserFait(f, faitsPays) {
   // Pas de mot de gravité : le niveau qu'attribue la veille à un article
   // (« crit » pour « 2 morts par jour sur les routes ») n'est pas une gravité
   // de terrain, et l'écrire ici l'aurait fait passer pour une.
-  if (sources.length > 1) morceaux.push('Fait recoupé par ' + sources.length + ' médias distincts.');
+  if (sources.length > 1) morceaux.push('Fait recoupé.');
   // La récurrence n'est lue que pour les incidents : « fait politique relevé
   // pour le 13e jour » ne dit rien qu'un lecteur ne sache, la politique fait
   // l'actualité tous les jours.
@@ -1735,7 +2722,7 @@ function rediger(f, nomPays) {
   const contexte = (quand ? 'Fait rapporté le ' + quand + '. ' : '')
     + (lieu ? 'Lieu : ' + lieu + '. ' : '') + 'Actualité ' + rub + '. '
     + (sources.length > 1
-      ? 'Repris par ' + sources.length + ' médias distincts' + (RENDU.sansSource ? '' : ' (' + sources.join(', ') + ')') + ' : le fait est recoupé.'
+      ? (RENDU.sansSource ? 'Le fait est recoupé.' : 'Repris par ' + sources.join(', ') + ' : le fait est recoupé.')
       : '');
   // Un chapô par média, au plus deux, en français quand la traduction existe.
   const vus = new Set();
@@ -1826,8 +2813,8 @@ const path = require('node:path');
 const { nettoyerTitre } = require('./faits-p1');
 const redaction = require('./redaction-p1');
 const reglePresse = require('../../web/js/regle-presse.js');
-const chiffresCles = require('../../web/js/chiffres-cles.js');
 const reperes = require('../../web/js/reperes-surete.js');
+const noteRisques = require('../../web/js/note-risques.js');
 
 const ASSETS = path.join(__dirname, '..', 'assets', 'presentation-1');
 
@@ -2041,9 +3028,6 @@ const RUBRIQUES = [
   { cle: 'securite', num: 'III', titre: 'SÉCURITÉ', cats: ['securite'] },
   { cle: 'divers', num: 'IV', titre: 'DIVERS', cats: ['economique', 'economie', 'divers', null] },
 ];
-// Deux fiches d'actu (texte + photo) par page depuis le 14/11/2026 (cinq
-// titres auparavant).
-const FAITS_PAR_PAGE = 2;
 // Un mois de collecte donne des dizaines de faits par rubrique ; le groupe en
 // lit dix, les plus graves d'abord (l'ordre vient de faits-p1.js).
 const MAX_FAITS_RUBRIQUE = 10;
@@ -2256,11 +3240,6 @@ function ficheTexte(f, faitsPays) {
     analyse: redaction.analyserFait(f, faitsPays),
   };
 }
-// L'analyse d'une fiche tient en un paragraphe : la lecture, les implications,
-// les points à surveiller.
-function texteAnalyse(a) {
-  return [a.lecture, a.implications, a.surveiller].filter(Boolean).join(' ');
-}
 
 // Taille de corps qui fait tenir une fiche dans sa hauteur (pouces).
 function tailleFiche(blocs, largeur, hauteur) {
@@ -2278,261 +3257,6 @@ function tailleFiche(blocs, largeur, hauteur) {
 // le dessin (ficheSlide) et la mise en page (paginerFiches), pour que la
 // taille calculée soit celle qui sera dessinée.
 const LARGE_PHOTO_FICHE = 3.85;
-// Option « sans source » : pas de photo, son crédit nommerait le média.
-function photoDe(f) {
-  return f && f.photo && f.photo.data && !redaction.rendu().sansSource ? f.photo : null;
-}
-function largeurFiche(f) {
-  return photoDe(f) ? 12.15 - LARGE_PHOTO_FICHE - 0.25 : 12.15;
-}
-function blocsFiche(c) {
-  const ligneSources = c.t.etiquette + c.sources.join(' · ') + (c.t.quand ? ' — ' + c.t.quand : '') + (c.t.cotation ? ' · Cotation : ' + c.t.cotation : '');
-  const extraitTxt = c.extrait ? c.extrait.source + ' : « ' + c.extrait.texte + ' »' : c.sansExtrait;
-  // Le titre est écrit 2 pt plus grand que le corps : compté en conséquence.
-  return [c.titre + ' '.repeat(Math.ceil(c.titre.length / 5)), extraitTxt]
-    .concat(c.extrait2 ? [c.extrait2.source + ' : « ' + c.extrait2.texte + ' »'] : [])
-    .concat([texteAnalyse(c.analyse), ligneSources], c.video ? ['Voir la vidéo de la source'] : []);
-}
-// Hauteur utile d'une page de fiches (pouces) et écart entre deux fiches.
-const FICHES_Y0 = 1.3;
-const FICHES_ECART = 0.25;
-const hauteurFiche = (n) => (6.5 - FICHES_Y0 - FICHES_ECART * (n - 1)) / n;
-// Plus petit corps accepté pour mettre deux fiches sur une page : en dessous,
-// une fiche prend la page entière plutôt que d'être illisible projetée.
-const CORPS_MIN_DEUX_FICHES = 10;
-const FICHES_MAX_PAGE = 3;
-// Trois fiches : 10,5 pt au moins (YORO, 19/12/2026, pages réduites au plus
-// juste). Le seuil de deux fiches reste à 11 pt.
-const CORPS_MIN_TROIS_FICHES = 9.5;
-/**
- * Les fiches d'une rubrique ou d'un pays, rangées par page : deux par page
- * quand chacune tient en demi-page à CORPS_MIN_DEUX_FICHES pt au moins, sinon
- * une. Avant le 25/11/2026 toujours deux (FAITS_PAR_PAGE) : le texte plus long
- * demandé par YORO serait descendu à 9 pt.
- */
-function paginerFiches(liste, faitsPays) {
-  const tient = (f, n) => tailleFiche(blocsFiche(ficheTexte(f, faitsPays)), largeurFiche(f), hauteurFiche(n)) >= (n >= 3 ? CORPS_MIN_TROIS_FICHES : CORPS_MIN_DEUX_FICHES);
-  const pages = [];
-  let i = 0;
-  // YORO, 19/12/2026 : « réduire au max le nombre de pages ». Trois fiches
-  // par page quand les trois restent lisibles au même corps minimal, sinon
-  // deux, sinon une.
-  while (i < liste.length) {
-    const n = [FICHES_MAX_PAGE, FAITS_PAR_PAGE].find((k) => i + k <= liste.length && liste.slice(i, i + k).every((f) => tient(f, k))) || 1;
-    pages.push(liste.slice(i, i + n));
-    i += n;
-  }
-  return pages;
-}
-
-// L'analyse suit la citation sans libellé (YORO, 25/11/2026 : « fait l'analyse
-// en dessous de l'actu sans indiquer analyse ») : un paragraphe en romain,
-// après l'extrait en italique et entre guillemets. La citation et ce qui la
-// commente restent distincts à l'œil ; la note de l'intercalaire dit ce
-// qu'est ce paragraphe.
-function ficheSlide(s, f, x0, y, hauteur, faitsPays) {
-  const c = ficheTexte(f, faitsPays);
-  const photo = photoDe(f);
-  const LARGE_PHOTO = LARGE_PHOTO_FICHE;
-  const largeur = largeurFiche(f);
-  const taille = tailleFiche(blocsFiche(c), largeur, hauteur);
-  const corps = [{ text: c.titre, options: { bold: true, color: VERT, fontSize: taille + 2, breakLine: true } }];
-  if (c.extrait) {
-    corps.push({ text: c.extrait.source + ' : ' + c.extrait.langue, options: { bold: true, paraSpaceBefore: 4 } },
-      { text: '« ' + c.extrait.texte + ' »', options: { italic: true, breakLine: true } });
-  } else corps.push({ text: c.sansExtrait, options: { italic: true, color: LEGERE, breakLine: true, paraSpaceBefore: 4 } });
-  if (c.extrait2) {
-    corps.push({ text: c.extrait2.source + ' : ', options: { bold: true, paraSpaceBefore: 2 } },
-      { text: '« ' + c.extrait2.texte + ' »', options: { italic: true, breakLine: true } });
-  }
-  corps.push({ text: texteAnalyse(c.analyse), options: { breakLine: true, paraSpaceBefore: 6 } });
-  corps.push({ text: c.t.etiquette, options: { bold: true, fontSize: taille - 1, paraSpaceBefore: 4 } });
-  if (c.liens.length) {
-    c.liens.forEach((l, i) => corps.push({ text: (i ? ' · ' : '') + (l.source || 'article'), options: { color: VERT, fontSize: taille - 1, hyperlink: lienPptx(l.url) } }));
-    const restants = c.sources.filter((x) => !c.liens.some((l) => l.source === x));
-    if (restants.length) corps.push({ text: ' · ' + restants.join(' · '), options: { fontSize: taille - 1 } });
-  } else corps.push({ text: c.t.source, options: { fontSize: taille - 1 } });
-  corps.push({ text: (c.t.quand ? ' — ' + c.t.quand : '') + (c.t.cotation ? '   ·   ' + COTATION_LIB + c.t.cotation : ''), options: { fontSize: taille - 1, bold: !!c.t.cotation, breakLine: !!c.video } });
-  if (c.video) corps.push({ text: 'Voir la vidéo de la source', options: { color: VERT, fontSize: taille - 1, hyperlink: lienPptx(c.video) } });
-  s.addText(corps, { x: x0, y, w: largeur, h: hauteur, fontFace: POLICE, fontSize: taille, color: TEXTE, valign: 'top', paraSpaceAfter: 2, margin: 0 });
-  if (photo) {
-    const xp = x0 + 12.15 - LARGE_PHOTO;
-    const b = boiteImage(photo, xp, y, LARGE_PHOTO, hauteur - 0.3);
-    s.addImage({ data: 'image/' + (photo.type === 'png' ? 'png' : 'jpeg') + ';base64,' + enBase64(photo.data), altText: 'Photo : ' + (photo.credit || 'source'), x: b.x, y: b.y, w: b.w, h: b.h, hyperlink: lienPptx(photo.lien) });
-    s.addText([{ text: 'Photo : © ' + (photo.credit || 'source'), options: photo.lien ? { hyperlink: lienPptx(photo.lien), color: VERT } : {} }],
-      { x: xp, y: b.y + b.h + 0.02, w: LARGE_PHOTO, h: 0.24, fontFace: POLICE, fontSize: 9, color: LEGERE, align: 'right', margin: 0 });
-  }
-}
-
-function pageFaits(pptx, ctx, titreNum, titre, faits, pays, vide, confiance, faitsPays) {
-  const s = pptx.addSlide();
-  titrePage(s, titreNum, titre, pays);
-  if (confiance) s.addText(confiance, { x: 0.7, y: 1.1, w: 12.0, h: 0.32, fontFace: POLICE, fontSize: 11, italic: true, color: LEGERE });
-  const y0 = confiance ? 1.5 : FICHES_Y0;
-  if (!faits.length) {
-    s.addText(vide || 'Aucun fait marquant relevé sur la période.', { x: 0.7, y: y0, w: 12.0, h: 0.5, fontFace: POLICE, fontSize: 13, italic: true, color: LEGERE });
-  } else {
-    const ecart = FICHES_ECART;
-    // Une fiche seule sur sa page (paginerFiches) en prend toute la hauteur.
-    const h = (6.5 - y0 - ecart * (faits.length - 1)) / faits.length;
-    faits.forEach((f, i) => {
-      const y = y0 + i * (h + ecart);
-      if (i) s.addShape('line', { x: 0.7, y: y - ecart / 2, w: 12.15, h: 0, line: { color: 'D1D5DB', width: 0.75 } });
-      ficheSlide(s, f, 0.7, y, h, faitsPays);
-    });
-  }
-  pied(s, ctx, ctx.numero());
-}
-
-// Un fait marquant rédigé, une page (demande du 23/10/2026) : le titre en
-// phrase, puis Contexte, Ce que rapportent les sources (chapôs cités), Enjeux
-// sûreté, et la ligne des sources avec la cotation. La photo de la source à
-// droite, avec son crédit et le lien vers l'article ; sans photo, le texte
-// prend toute la largeur — jamais d'image de remplacement.
-function boiteImage(photo, x, y, wMax, hMax) {
-  const r = photo.w / photo.h;
-  let w = wMax, h = wMax / r;
-  if (h > hMax) { h = hMax; w = hMax * r; }
-  return { x: x + (wMax - w) / 2, y, w, h };
-}
-
-function pageMarquant(pptx, ctx, titreNum, titre, f, pays, nomPays, confiance, faitsPays) {
-  const s = pptx.addSlide();
-  titrePage(s, titreNum, titre, pays);
-  let y = 1.12;
-  if (confiance) { s.addText(confiance, { x: 0.7, y, w: 12.0, h: 0.3, fontFace: POLICE, fontSize: 11, italic: true, color: LEGERE }); y += 0.3; }
-  const r = redaction.rediger(f, nomPays);
-  const a = redaction.analyserFait(f, faitsPays);
-  const photo = photoDe(f);
-  const largeurTexte = photo ? 7.45 : 12.0;
-  // Un titre de trois lignes chevauchait « Contexte » dans une boîte de 0,75 po
-  // (rapport de novembre, Liberia, p. 65) : la boîte suit le nombre de lignes,
-  // et le corps descend à 18 pt au-delà de deux lignes.
-  const tailleTitre = r.titre.length > 2 * Math.floor(12.0 * 72 / (22 * 0.55)) ? 18 : 22;
-  const lignesTitre = Math.ceil(r.titre.length / Math.floor(12.0 * 72 / (tailleTitre * 0.55)));
-  const hTitre = lignesTitre * tailleTitre * 1.2 / 72 + 0.1;
-  s.addText([{ text: r.titre, options: { bold: true, color: VERT, fontSize: tailleTitre, fontFace: POLICE_TITRE } }],
-    { x: 0.7, y, w: 12.0, h: hTitre, valign: 'top', margin: 0 });
-  y += hTitre + 0.08;
-  const t = faitTexte(f);
-  const hauteur = 6.45 - y;
-  // Le plus grand corps qui tient dans la page (14 pt, puis 13, 12, 11) :
-  // le texte est lu en réunion, projeté, et ne doit jamais déborder sur le pied.
-  const blocs = [r.contexte, ...r.extraits.map((e) => e.source + ' : « ' + e.texte + ' »'), r.sansExtrait || '', a.lecture, r.enjeux, a.surveiller, t.etiquette + r.sources.join(' · ') + ' — ' + t.quand + ' · Cotation : ' + (t.cotation || '')].filter(Boolean);
-  const taille = [14, 13, 12, 11].find((pt) => {
-    const parLigne = Math.floor(largeurTexte * 72 / (pt * 0.5));
-    const lignes = blocs.reduce((n, b) => n + Math.ceil(b.length / parLigne), 0) + 3;
-    return lignes * pt * 1.25 / 72 + 4 * 0.12 <= hauteur;
-  }) || 10.5;
-  // Le texte coule sous le titre, sans intertitre (YORO, 25/11/2026 : « fait
-  // l'analyse en dessous de l'actu sans indiquer analyse ») : le contexte, les
-  // citations des médias en italique et entre guillemets, puis ce qui les
-  // commente — la lecture du fait dans son mois, les implications, les points
-  // à surveiller — en romain. Jusqu'au 24/11 : « Contexte », « Ce que
-  // rapportent les sources », « Analyse sûreté », « Implications : ».
-  const corps = [{ text: r.contexte, options: { breakLine: true, color: LEGERE } }];
-  if (r.extraits.length) {
-    r.extraits.forEach((e) => corps.push(
-      { text: e.source + ' : ', options: { bold: true, paraSpaceBefore: 6 } },
-      { text: '« ' + e.texte + ' »', options: { italic: true, breakLine: true } }));
-  } else corps.push({ text: r.sansExtrait, options: { italic: true, color: LEGERE, breakLine: true, paraSpaceBefore: 6 } });
-  corps.push({ text: [a.lecture, r.enjeux].filter(Boolean).join(' '), options: { breakLine: true, paraSpaceBefore: 8 } },
-    { text: a.surveiller, options: { breakLine: true, paraSpaceBefore: 4 } });
-  corps.push({ text: t.etiquette, options: { bold: true, paraSpaceBefore: 8 } });
-  if (r.liens.length) {
-    r.liens.slice(0, 4).forEach((l, i) => corps.push({ text: (i ? ' · ' : '') + (l.source || 'article'), options: { color: VERT, hyperlink: lienPptx(l.url) } }));
-    const restants = r.sources.filter((x) => !r.liens.slice(0, 4).some((l) => l.source === x));
-    if (restants.length) corps.push({ text: ' · ' + restants.join(' · '), options: {} });
-  } else corps.push({ text: t.source, options: {} });
-  corps.push({ text: (t.quand ? ' — ' + t.quand : '') + (t.cotation ? '   ·   ' + COTATION_LIB + t.cotation : ''), options: { bold: !!t.cotation, breakLine: true } });
-  if (r.video) corps.push({ text: 'Voir la vidéo de la source', options: { color: VERT, hyperlink: lienPptx(r.video), breakLine: true } });
-  s.addText(corps, { x: 0.7, y, w: largeurTexte, h: hauteur, fontFace: POLICE, fontSize: taille, color: TEXTE, valign: 'top', paraSpaceAfter: 3 });
-  if (photo) {
-    const b = boiteImage(photo, 8.35, y + 0.05, 4.5, 4.0);
-    s.addImage({ data: 'image/' + (photo.type === 'png' ? 'png' : 'jpeg') + ';base64,' + enBase64(photo.data), altText: 'Photo : ' + (photo.credit || 'source'), x: b.x, y: b.y, w: b.w, h: b.h, hyperlink: lienPptx(photo.lien) });
-    s.addText([{ text: 'Photo : © ' + (photo.credit || 'source'), options: photo.lien ? { hyperlink: lienPptx(photo.lien), color: VERT } : {} }],
-      { x: 8.35, y: b.y + b.h + 0.04, w: 4.5, h: 0.28, fontFace: POLICE, fontSize: 9, color: LEGERE, align: 'right' });
-  }
-  pied(s, ctx, ctx.numero());
-}
-
-
-const LIGNES_SOMMAIRE = 24;
-// Casse de phrase et titre entier (28/12/2026 : plus rien de coupé). Un titre
-// long prend deux ou trois lignes : on met alors moins d'entrées, pour ne pas
-// dépasser LIGNES_SOMMAIRE lignes par cadre (débordement de novembre).
-function entreeSommaire(f) {
-  const marque = !f.titreFr && LANGUE_ORIGINE[f.langue] ? '(' + LANGUE_ORIGINE[f.langue] + ') ' : '';
-  const t = marque + redaction.phraseDe(f);
-  return t;
-}
-/**
- * Les deux cadres de la table des matières, partagés par le PowerPoint et le
- * Word : [{ titre, lignes: [{ t, titre? , puce? }] }]. Le modèle : à gauche
- * les rubriques du pays principal, à droite un fait par pays du groupe. Un
- * rapport filtré sans pays principal répartit ses pays sur les deux cadres ;
- * un rapport sur un seul pays dit son périmètre à droite.
- */
-function cadresSommaire(P) {
-  const principal = P.principal;
-  const lignesPays = (liste) => liste.flatMap((d) => [{ t: d.nom.toUpperCase(), titre: true }]
-    .concat((d.faits || []).slice(0, 1).map((f) => ({ t: entreeSommaire(f), puce: true }))));
-  const cadres = [];
-  if (principal) {
-    const d = principal.d;
-    const gauche = [];
-    const rubriquesPleines = RUBRIQUES.filter((r) => faitsRubrique(d, r, P.max).length).length || 1;
-    const parRubrique = Math.max(2, Math.min(6, Math.floor((LIGNES_SOMMAIRE - 1.5 * rubriquesPleines) / rubriquesPleines)));
-    for (const r of RUBRIQUES) {
-      const faits = faitsRubrique(d, r, P.max);
-      if (!faits.length) continue;
-      gauche.push({ t: r.titre, titre: true });
-      let lignes = 0;
-      faits.slice(0, parRubrique).forEach((f, i) => {
-        const t = entreeSommaire(f);
-        lignes += Math.ceil(t.length / 68);
-        if (!i || lignes <= parRubrique) gauche.push({ t, puce: true });
-      });
-    }
-    cadres.push({ titre: principal.sommaire, lignes: gauche });
-    if (P.groupe && P.groupe.pays.length) cadres.push({ titre: P.groupe.sommaire, lignes: lignesPays(P.groupe.pays) });
-    else cadres.push({ titre: 'PÉRIMÈTRE DU RAPPORT', lignes: lignesPerimetre(P) });
-  } else {
-    const pays = (P.groupe && P.groupe.pays) || [];
-    const moitie = Math.ceil(pays.length / 2);
-    cadres.push({ titre: P.groupe ? P.groupe.sommaire : 'PAYS', lignes: lignesPays(pays.slice(0, moitie)) });
-    cadres.push(pays.length > 1
-      ? { titre: (P.groupe ? P.groupe.sommaire : 'PAYS') + ' (SUITE)', lignes: lignesPays(pays.slice(moitie)).concat(P.absents && P.absents.length ? [{ t: 'Sans fait retenu sur la période', titre: true }, { t: P.absents.join(', ') }] : []) }
-      : { titre: 'PÉRIMÈTRE DU RAPPORT', lignes: lignesPerimetre(P) });
-  }
-  cadres.forEach((c) => { if (!c.lignes.length) c.lignes.push({ t: 'Aucun fait marquant relevé sur la période.', vide: true }); });
-  return cadres;
-}
-function lignesPerimetre(P) {
-  const l = (P.criteres || []).map((c) => ({ t: c, puce: true }));
-  if (P.absents && P.absents.length) l.push({ t: 'Sans fait retenu sur la période', titre: true }, { t: P.absents.join(', ') });
-  return l;
-}
-function pageSommaire(pptx, ctx, P) {
-  const s = pptx.addSlide();
-  titrePage(s, '0', '- TABLE DES MATIÈRES');
-  const bloc = (x, titre, lignes) => {
-    const h = ctx.noteSommaire ? 4.3 : 5.2;
-    s.addShape('rect', { x, y: 1.25, w: 6.05, h, fill: { color: 'FFFFFF' }, line: { color: TEXTE, width: 0.75 } });
-    s.addText(titre, { x, y: 1.3, w: 6.05, h: 0.4, fontFace: POLICE_TITRE, fontSize: 15, color: VERT, align: 'center' });
-    s.addText(lignes, { x: x + 0.2, y: 1.8, w: 5.65, h: h - 0.65, fontFace: POLICE, fontSize: 10, color: TEXTE, valign: 'top', paraSpaceAfter: 2, fit: 'shrink' });
-  };
-  const runs = (lignes) => lignes.map((l) => (l.titre ? { text: l.t, options: { bold: true, color: VERT, breakLine: true, paraSpaceBefore: 6 } }
-    : l.puce ? { text: l.t, options: { bullet: { code: '25C6' }, breakLine: true } }
-      : { text: l.t, options: { italic: !!l.vide, breakLine: true } }));
-  const [g, d] = cadresSommaire(P);
-  bloc(0.5, g.titre, runs(g.lignes));
-  bloc(6.8, d.titre, runs(d.lignes));
-  if (ctx.noteSommaire) s.addText(ctx.noteSommaire, { x: 0.5, y: 5.65, w: 12.35, h: 0.85, fontFace: POLICE, fontSize: 10, italic: true, color: LEGERE, valign: 'top', fit: 'shrink' });
-  pied(s, ctx, ctx.numero());
-}
-
-
 // Numéros romains des pays : le modèle s'arrête à X, un rapport filtré sur
 // une région d'Afrique en compte plus (Afrique de l'Ouest : seize pays).
 function romain(n) {
@@ -2571,7 +3295,7 @@ function perimetreDe(donnees) {
 const RANG_GRAVITE = { crit: 0, high: 1, mod: 2 };
 // Rumeurs démenties, hommages, campagnes et prises de parole : ce ne sont pas
 // des faits à retenir, même classés graves par le flux.
-const PAS_UN_FAIT_RE = /\b(d[ée]ment\w*|rumeurs?|intox|infox|fake|n.est attest[ée]|prise? au s[ée]rieux|condamne|sensibilis\w*|deuil|savoure|hommage|comm[ée]mor\w*|journ[ée]e (mondiale|internationale)|salue|exhorte|appelle [àa])/i;
+const PAS_UN_FAIT_RE = /^interview\b|\b(d[ée]ment\w*|rumeurs?|intox|infox|fake|n.est attest[ée]|prise? au s[ée]rieux|condamne|sensibilis\w*|deuil|savoure|hommage|comm[ée]mor\w*|journ[ée]e (mondiale|internationale)|salue|exhorte|appelle [àa])/i;
 function syntheseRapport(P) {
   const paquets = (P.principal ? [P.principal.d] : []).concat((P.groupe && P.groupe.pays) || []);
   const tous = paquets.flatMap((d) => (d.faits || []).map((f) => ({ f, d })));
@@ -2619,38 +3343,6 @@ function syntheseRapport(P) {
     retenir,
   };
 }
-// Chiffres clés, mots clés et analyse appuyée sur les faits (chiffres-cles.js) :
-// les mêmes en PowerPoint, Word et page imprimable.
-function appuiRapport(P, sansSource) {
-  const paquets = (P.principal ? [P.principal.d] : []).concat((P.groupe && P.groupe.pays) || []);
-  const faits = paquets.flatMap((d) => (d.faits || []).map((f) => ({ titre: ficheTexte(f, d.faits).titre, resume: f.resume, ts: f.publieMs, pays: d.nom, ville: f.ville,
-    niveau: f.niveau, sources: Array.isArray(f.sources) && f.sources.length ? f.sources : undefined, media: f.source })))
-    .filter((f) => !PAS_UN_FAIT_RE.test(f.titre));
-  return faits.length ? chiffresCles.analyser(faits, { sources: !sansSource, perimetre: paquets.length === 1 ? 'pays' : '' }) : null;
-}
-const metaPreuve = (x) => [x.date, x.pays, x.source].filter(Boolean).join(' · ');
-function pageAppui(pptx, ctx, P, sansSource) {
-  const A = appuiRapport(P, sansSource);
-  if (!A) return;
-  const s = pptx.addSlide();
-  titrePage(s, '★', '- CHIFFRES CLÉS, MOTS CLÉS ET ANALYSE');
-  // Une seule diapo (27/12/2026, pages réduites) : chiffres à gauche, analyse à droite.
-  A.chiffres.forEach((k, j) => {
-    s.addText([{ text: k.nom + ' : ', options: { bold: true } }, { text: k.valeur, options: { bold: true, color: VERT, breakLine: true } }, { text: k.base, options: { color: LEGERE, fontSize: 8 } }],
-      { x: 0.5, y: 1.18 + j * 0.46, w: 4.9, h: 0.44, fontFace: POLICE, fontSize: 11, color: TEXTE, valign: 'middle', fit: 'shrink', margin: 0 });
-  });
-  const y = 1.24 + A.chiffres.length * 0.46;
-  s.addText(A.lignesMots.concat(A.methode).map((t, i) => ({ text: t, options: { breakLine: true, fontSize: i < A.lignesMots.length ? 9.5 : 8, italic: i >= A.lignesMots.length, paraSpaceAfter: 2 } })),
-    { x: 0.5, y, w: 4.9, h: Math.max(0.6, 6.85 - y), fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
-  const runs = [];
-  A.points.forEach((pt) => {
-    runs.push({ text: pt.titre, options: { bold: true, fontSize: 12, color: VERT, breakLine: true, paraSpaceBefore: 6 } });
-    runs.push({ text: pt.texte, options: { fontSize: 10, breakLine: true } });
-    pt.preuves.forEach((x) => runs.push({ text: x.titre + ' (' + metaPreuve(x) + ')', options: { bullet: true, fontSize: 9, breakLine: true } }));
-  });
-  if (runs.length) s.addText(runs, { x: 5.75, y: 1.18, w: 7.1, h: 5.7, fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
-  pied(s, ctx, ctx.numero());
-}
 function pageSynthese(pptx, ctx, P) {
   const y = syntheseRapport(P);
   if (!y.chiffres[0].n) return;
@@ -2693,6 +3385,142 @@ function pageSynthese(pptx, ctx, P) {
   pied(s, ctx, ctx.numero());
 }
 
+// MISE EN PAGE PAR LE RISQUE (YORO, 02/01/2027 : « révise la méthode de mise en
+// page qui donne trop de pages mal exploitées », ISO et OODA). Avant : deux
+// fiches par page et la même phrase d'analyse sous chaque actu (81 pages en
+// novembre). Désormais : l'essentiel, la matrice des risques par pays, puis une
+// page par pays. Le PowerPoint, le Word et la page à imprimer lisent ce plan.
+const FAITS_PAR_PAYS = 4;
+const FAITS_SUITE = 8;
+const METHODE = 'Méthode (ISO 31000 / 31030) : la probabilité est estimée d\'après la fréquence des faits de même nature sur la période, l\'impact d\'après leur gravité ; la priorité croise les deux. Estimations et actions à valider avant diffusion.';
+const PRIORITE = (score) => (score >= 6 ? 'Haute' : score >= 3 ? 'Moyenne' : 'Faible');
+const COUL_NIVEAU = { Haute: 'B91C1C', 'Élevée': 'B91C1C', Fort: 'B91C1C', Moyenne: 'B45309', Moyen: 'B45309', Faible: '15803D' };
+
+function faitCourt(f, d) {
+  const c = ficheTexte(f, d.faits);
+  const q = f.publieMs ? new Date(f.publieMs) : null;
+  const source = redaction.rendu().sansSource ? '' : ((f.sources && f.sources[0]) || f.source || '');
+  return {
+    date: q ? q.getUTCDate() + ' ' + MOIS[q.getUTCMonth()] : '',
+    ville: f.ville || '',
+    titre: redaction.sansMarqueMedia(redaction.phraseDe(f)),
+    // Le résumé : le court extrait de la source, seulement s'il est en français.
+    resume: c.extrait && !c.extrait.langue ? c.extrait.texte : '',
+    source,
+    url: redaction.rendu().sansSource ? null : lienSur(f),
+    cotation: COTATION[f.cotation] || '',
+    grave: f.niveau === 'crit',
+  };
+}
+
+function analysePays(d, jour, debut) {
+  // Les incidents de terrain d'abord : une interview classée « sécurité » ne
+  // passe pas devant une attaque.
+  const terrain = (f) => (reperes.compteDansNiveau({ titre: ficheTexte(f, d.faits).titre, cat: f.cat }) ? 0 : 1);
+  const faits = (d.faits || []).filter((f) => !PAS_UN_FAIT_RE.test(ficheTexte(f, d.faits).titre))
+    .sort((a, b) => terrain(a) - terrain(b) || (rubriqueDe(a) === 'securite' ? 0 : 1) - (rubriqueDe(b) === 'securite' ? 0 : 1)
+      || (RANG_GRAVITE[a.niveau] ?? 3) - (RANG_GRAVITE[b.niveau] ?? 3) || (b.publieMs || 0) - (a.publieMs || 0));
+  const fin = Date.parse(String(jour).slice(0, 10) + 'T23:59:00Z');
+  const note = noteRisques.construire(faits.map((f) => ({
+    titre: ficheTexte(f, d.faits).titre, ts: f.publieMs, niveau: f.niveau || 'mod', cy: d.cy, pays: d.nom,
+    ville: f.ville, source: f.source, url: f.url, cotation: f.cotation, resume: f.resume,
+    nSources: Array.isArray(f.sources) ? f.sources.length : 1,
+  })), { pays: [{ cy: d.cy, nom: d.nom }], maintenantMs: fin, finMs: fin,
+    debutMs: Date.parse(String(debut || String(jour).slice(0, 8) + '01').slice(0, 10) + 'T00:00:00Z') });
+  const risques = (note.risques || []).slice(0, 4).map((r) => ({
+    nom: r.nom, probabilite: r.probabilite, impact: r.impact, priorite: PRIORITE(r.score),
+    action: reperes.ACTIONS[r.cle] || '', surveiller: reperes.SURVEILLER[r.cle] || '',
+  }));
+  return { risques, faits: faits.map((f) => faitCourt(f, d)) };
+}
+
+function planPages(P, jour) {
+  const pays = [];
+  if (P.principal) pays.push({ d: P.principal.d, principal: true });
+  ((P.groupe && P.groupe.pays) || []).forEach((d) => pays.push({ d, principal: false }));
+  return pays.map((x, i) => {
+    const a = analysePays(x.d, jour, P.debut);
+    return {
+      num: romain(i + 1), nom: x.d.nom || 'Côte d\'Ivoire', cy: x.d.cy, risques: a.risques,
+      faits: a.faits.slice(0, FAITS_PAR_PAYS),
+      suite: x.principal ? a.faits.slice(FAITS_PAR_PAYS, FAITS_PAR_PAYS + FAITS_SUITE) : [],
+    };
+  });
+}
+
+// La matrice de décision : un pays, son risque prioritaire, quoi faire.
+function matriceRisques(pages) {
+  return pages.map((p) => {
+    const r = p.risques[0];
+    return r ? { pays: p.nom, risque: r.nom, probabilite: r.probabilite, impact: r.impact, priorite: r.priorite, action: r.action || 'Maintenir la vigilance.' }
+      : { pays: p.nom, risque: p.faits.length ? 'Aucun risque dégagé' : 'Aucun fait publié', probabilite: '—', impact: '—', priorite: '—',
+        action: p.faits.length ? 'Maintenir la vigilance.' : 'Ce n\'est pas forcément le calme : vérifier localement.' };
+  });
+}
+const noteMethode = (P) => [METHODE, (P.criteres || []).length ? 'Périmètre : ' + P.criteres.join(' · ') + '.' : '', P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : ''].filter(Boolean).join(' ');
+
+function tableauPptx(s, x, y, w, entetes, lignes, largeurs, taille) {
+  const tete = entetes.map((t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: VERT } } }));
+  s.addTable([tete].concat(lignes), { x, y, w, colW: largeurs, fontFace: POLICE, fontSize: taille, color: TEXTE, valign: 'middle',
+    border: { type: 'solid', color: 'D1D5DB', pt: 0.5 }, margin: 0.04 });
+}
+const cellNiveau = (v) => ({ text: v, options: { bold: true, color: COUL_NIVEAU[v] || TEXTE } });
+
+function pageMatrice(pptx, ctx, P, pages) {
+  const lignes = matriceRisques(pages);
+  for (let i = 0; i < lignes.length; i += 10) {
+    const s = pptx.addSlide();
+    titrePage(s, '★', '- MATRICE DES RISQUES : DÉCIDER' + (i ? ' (SUITE)' : ''));
+    tableauPptx(s, 0.5, 1.2, 12.35, ['Pays', 'Risque prioritaire', 'Probabilité', 'Impact', 'Priorité', 'À faire'],
+      lignes.slice(i, i + 10).map((l) => [{ text: l.pays, options: { bold: true } }, l.risque, cellNiveau(l.probabilite), cellNiveau(l.impact), cellNiveau(l.priorite), l.action]),
+      [1.7, 2.4, 1.05, 0.85, 0.9, 5.45], 12);
+    s.addText(noteMethode(P), { x: 0.5, y: 6.25, w: 12.35, h: 0.55, fontFace: POLICE, fontSize: 9, italic: true, color: LEGERE, valign: 'bottom', fit: 'shrink' });
+    pied(s, ctx, ctx.numero());
+  }
+}
+
+function runsFait(f, avecResume) {
+  const meta = [f.date, f.ville, f.cotation].filter(Boolean).join(' · ');
+  const runs = [{ text: meta + (f.source ? ' · ' : ''), options: { fontSize: 9, color: f.grave ? 'B91C1C' : LEGERE } }];
+  if (f.source) runs.push({ text: f.source, options: Object.assign({ fontSize: 9, color: VERT }, f.url ? { hyperlink: lienPptx(f.url) } : {}) });
+  runs[runs.length - 1].options.breakLine = true;
+  runs.push({ text: f.titre, options: { fontSize: avecResume ? 12 : 11, bold: true, breakLine: true } });
+  if (avecResume && f.resume) runs.push({ text: f.resume, options: { fontSize: 10, color: TEXTE, breakLine: true } });
+  return runs;
+}
+
+function pagePays(pptx, ctx, p) {
+  const s = pptx.addSlide();
+  titrePage(s, p.num, p.nom, p.cy);
+  s.addText('Observer : les faits', { x: 0.5, y: 1.12, w: 6.4, h: 0.32, fontFace: POLICE_TITRE, fontSize: 15, color: VERT, margin: 0 });
+  if (!p.faits.length) s.addText('Aucun fait publié sur la période. Ce n\'est pas forcément le calme.', { x: 0.5, y: 1.55, w: 6.4, h: 0.4, fontFace: POLICE, fontSize: 12, italic: true, color: LEGERE, margin: 0 });
+  p.faits.forEach((f, i) => {
+    s.addText(runsFait(f, true), { x: 0.5, y: 1.52 + i * 1.33, w: 6.4, h: 1.27, fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
+  });
+  s.addText('Orienter : les risques', { x: 7.3, y: 1.12, w: 5.55, h: 0.32, fontFace: POLICE_TITRE, fontSize: 15, color: VERT, margin: 0 });
+  if (p.risques.length) {
+    tableauPptx(s, 7.3, 1.5, 5.55, ['Risque', 'Probabilité', 'Impact', 'Priorité'],
+      p.risques.map((r) => [r.nom, cellNiveau(r.probabilite), cellNiveau(r.impact), cellNiveau(r.priorite)]), [2.55, 1.15, 0.9, 0.95], 10);
+  } else s.addText('Aucun risque dégagé des faits publiés.', { x: 7.3, y: 1.5, w: 5.55, h: 0.35, fontFace: POLICE, fontSize: 11, color: TEXTE, margin: 0 });
+  const runs = [];
+  const bloc = (titre, lignes) => {
+    if (!lignes.length) return;
+    runs.push({ text: titre, options: { bold: true, fontFace: POLICE_TITRE, fontSize: 15, color: VERT, breakLine: true, paraSpaceBefore: 8 } });
+    lignes.forEach((t) => runs.push({ text: t, options: { bullet: true, breakLine: true } }));
+  };
+  bloc('Décider : à faire', p.risques.map((r) => r.action).filter(Boolean).slice(0, 3));
+  bloc('Agir : à surveiller', p.risques.filter((r) => r.surveiller).slice(0, 2).map((r) => r.nom + ' : ' + r.surveiller));
+  if (runs.length) s.addText(runs, { x: 7.3, y: 3.15, w: 5.55, h: 3.65, fontFace: POLICE, fontSize: 11, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
+  pied(s, ctx, ctx.numero());
+  if (!p.suite.length) return;
+  const t = pptx.addSlide();
+  titrePage(t, p.num, p.nom + ' : autres faits', p.cy);
+  p.suite.forEach((f, i) => {
+    t.addText(runsFait(f, true), { x: i % 2 ? 6.8 : 0.5, y: 1.2 + Math.floor(i / 2) * 1.4, w: 6.05, h: 1.32, fontFace: POLICE, color: TEXTE, valign: 'top', fit: 'shrink', margin: 0 });
+  });
+  pied(t, ctx, ctx.numero());
+}
+
 // Construit le classeur. `ci` et chaque élément de `regionaux` ont la forme
 // de `donneesBulletinPays` ; seuls leurs faits (titre, source, date, lien) sont
 // lus. Le niveau d'alerte, la confiance, le score et la cotation de l'appli
@@ -2711,35 +3539,11 @@ function construire(PptxGenJS, donnees) {
   let n = 0;
   const ctx = { jour, emetteur: em, numero: () => ++n, libelle: P.libelle, debut: P.debut || null };
 
-  // Pages d'intercalaire et page MERCI retirées (YORO, 19/12/2026 : « réduire
-  // au max le nombre de pages ») : la note de rédaction et la liste des pays
-  // sans fait passent en bas de la table des matières.
-  const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
-  ctx.noteSommaire = [redaction.noteRedaction(), absents].filter(Boolean).join('\n');
   pageCouverture(pptx, ctx);
   pageSynthese(pptx, ctx, P);
-  pageSommaire(pptx, ctx, P);
-  pageAppui(pptx, ctx, P, donnees.sansSource);
-  const plan = planPerimetre(P);
-  if (P.principal) {
-    const d = P.principal.d;
-    for (const { rub, marquants, liste } of plan.principal) {
-      marquants.forEach((f) => pageMarquant(pptx, ctx, rub.num, '- ' + rub.titre, f, d.cy, d.nom || 'Côte d\'Ivoire', null, d.faits));
-      paginerFiches(liste, d.faits).forEach((p) => pageFaits(pptx, ctx, rub.num, '- ' + rub.titre, p, d.cy, null, null, d.faits));
-    }
-  }
-  // Le modèle garde toujours son intercalaire régional ; un rapport composé
-  // sur un seul pays n'en a pas.
-  if (P.groupe && (P.groupe.pays.length || !P.principal || !P.libelle)) {
-    plan.groupe.forEach(({ d, marquants, liste }, i) => {
-      const titre0 = i === 0 ? d.nom + ' : situation ' + periode(jour) : d.nom;
-      let k = 0;
-      marquants.forEach((f) => { pageMarquant(pptx, ctx, romain(i + 1), k ? d.nom : titre0, f, d.cy, d.nom, null, d.faits); k++; });
-      const pages = paginerFiches(liste, d.faits);
-      if (!pages.length && !k) pages.push([]);
-      pages.forEach((p) => { pageFaits(pptx, ctx, romain(i + 1), k ? d.nom : titre0, p, d.cy, null, null, d.faits); k++; });
-    });
-  }
+  const pages = planPages(P, jour);
+  pageMatrice(pptx, ctx, P, pages);
+  pages.forEach((p) => pagePays(pptx, ctx, p));
   return pptx;
 }
 
@@ -2934,10 +3738,10 @@ function majIndex(racine, chemin, jour, maintenant) {
 module.exports = {
   urlPptx,
   tagRelease, nomAsset, baseRelease, baseValide, marquerRelease,
-  PAYS_REGIONAUX, syntheseRapport, appuiRapport, construire, planRapport, planPerimetre, perimetreModele, perimetreDe, cadresSommaire, paginerFiches, romain, utiliserRessources, ressources, enBase64, imageModele, faitsMarquants, faitsIllustres, ficheTexte, texteAnalyse, rapportsAActualiser, dernierJourMois, moisPrecedent, libellePeriode, ecrire, majIndex, reconstruireIndex, cheminRapport, rubriqueDe, RUBRIQUES,
+  COUL_NIVEAU, planPages, matriceRisques, analysePays, noteMethode, METHODE, PAYS_REGIONAUX, syntheseRapport, construire, planRapport, planPerimetre, perimetreModele, perimetreDe, romain, utiliserRessources, ressources, enBase64, imageModele, faitsMarquants, faitsIllustres, ficheTexte, rapportsAActualiser, dernierJourMois, moisPrecedent, libellePeriode, ecrire, majIndex, reconstruireIndex, cheminRapport, rubriqueDe, RUBRIQUES,
   // partagés avec la version Word (rapport-p1-word.js)
   ASSETS, NOM_MODELE, EMETTEUR_DEFAUT, CONFIG_EMETTEUR, lireEmetteur, fixerEmetteurMois, emetteurDuMois, cheminEmetteurMois, piedTexte, cadreLogo, ratioImage, TITRE_COUVERTURE, TITRE_DOCUMENT, VERT, TEXTE, LEGERE, POLICE, POLICE_TITRE, DRAPEAUX, rectsDrapeau,
-  dateLongue, dateCourte, paginer, faitTexte, ligneConfiance, COTATION, LANGUE_ORIGINE, faitsRubrique, MAX_FAITS_RUBRIQUE, FAITS_PAR_PAGE, ROMAIN, MAX_FAITS_PAYS, periode, titreDeFait, taillePastille,
+  dateLongue, dateCourte, paginer, faitTexte, ligneConfiance, COTATION, LANGUE_ORIGINE, faitsRubrique, MAX_FAITS_RUBRIQUE, ROMAIN, MAX_FAITS_PAYS, periode, titreDeFait, taillePastille,
 };
 
   });
@@ -3025,100 +3829,6 @@ function construireWord(D, donnees) {
     return [new Paragraph({ children: [], keepNext: true, spacing: { after: 0, before: 160 }, run: { size: 2 } }), tableau, par(run('', { size: 12 }), { keepNext: true, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'A3A3A3', space: 1 } } })];
   }
 
-  // Une fiche par actu (demande de YORO du 14/11/2026), même contenu que le
-  // PowerPoint (g.ficheTexte) : titre, extrait cité, sources, photo de la
-  // source à droite avec son crédit ; sans photo, le texte prend la largeur.
-  function ficheWord(f, derniere, faitsPays) {
-    const c = g.ficheTexte(f, faitsPays);
-    const texte = [par(run(c.titre, { bold: true, color: g.VERT, size: 19 }), { spacing: { before: 80, after: 40 } })];
-    texte.push(c.extrait
-      ? par([run(c.extrait.source + ' : ' + c.extrait.langue, { bold: true, size: 19 }), run('« ' + c.extrait.texte + ' »', { italics: true, size: 17 })], { spacing: { after: 40 } })
-      : par(run(c.sansExtrait, { italics: true, color: g.LEGERE, size: 19 }), { spacing: { after: 40 } }));
-    if (c.extrait2) texte.push(par([run(c.extrait2.source + ' : ', { bold: true, size: 19 }), run('« ' + c.extrait2.texte + ' »', { italics: true, size: 17 })], { spacing: { after: 40 } }));
-    // L'analyse après chaque actu (24/11/2026), même texte que le PowerPoint,
-    // sans libellé depuis le 25/11/2026 (YORO : « sans indiquer analyse »).
-    texte.push(par(run(g.texteAnalyse(c.analyse), { size: 19 }), { spacing: { before: 40, after: 40 } }));
-    const restants = c.sources.filter((x) => !c.liens.some((l) => l.source === x));
-    texte.push(par([
-      run(c.t.etiquette, { bold: true, size: 19 }),
-      ...c.liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 19 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 19, underline: {} })] })]),
-      ...(c.liens.length ? [] : [run(c.t.source, { size: 17 })]),
-      run((restants.length && c.liens.length ? ' · ' + restants.join(' · ') : '') + (c.t.quand ? ' \u2014 ' + c.t.quand : ''), { size: 19 }),
-      ...(c.t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + c.t.cotation, { size: 19, bold: true })] : []),
-    ]));
-    if (c.video) texte.push(par(new ExternalHyperlink({ link: c.video, children: [run('Voir la vidéo de la source', { color: g.VERT, size: 19, underline: {} })] })));
-    const photo = f.photo && f.photo.data && !redaction.rendu().sansSource ? f.photo : null;
-    const bas = derniere ? AUCUNE : { style: BorderStyle.SINGLE, size: 4, color: 'D1D5DB' };
-    const bordures = { top: AUCUNE, left: AUCUNE, right: AUCUNE, bottom: bas };
-    const LARGE_PHOTO = 5200;
-    const cellules = [new TableCell({ borders: bordures, width: { size: photo ? UTILE - LARGE_PHOTO : UTILE, type: WidthType.DXA }, margins: { right: 200, bottom: 80 }, children: texte })];
-    if (photo) {
-      // Pixels à 96 ppp : 330 px de large au plus, 190 de haut.
-      let w = 330, h = Math.round(330 * photo.h / photo.w);
-      if (h > 190) { h = 190; w = Math.round(190 * photo.w / photo.h); }
-      const credit = photo.lien
-        ? new ExternalHyperlink({ link: photo.lien, children: [run('Photo : \u00A9 ' + (photo.credit || 'source'), { size: 16, color: g.VERT, underline: {} })] })
-        : run('Photo : \u00A9 ' + (photo.credit || 'source'), { size: 16, color: g.LEGERE });
-      cellules.push(new TableCell({ borders: bordures, width: { size: LARGE_PHOTO, type: WidthType.DXA }, margins: { bottom: 120 }, children: [
-        par(new ImageRun({ data: photo.data, transformation: { width: w, height: h } }), { alignment: AlignmentType.CENTER, spacing: { before: 120 } }),
-        par(credit, { alignment: AlignmentType.RIGHT }),
-      ] }));
-    }
-    return new Table({ width: { size: UTILE, type: WidthType.DXA }, columnWidths: photo ? [UTILE - LARGE_PHOTO, LARGE_PHOTO] : [UTILE], rows: [new TableRow({ cantSplit: true, children: cellules })] });
-  }
-  function lignesFaits(faits, faitsPays) {
-    return faits.map((f, i) => ficheWord(f, i === faits.length - 1, faitsPays));
-  }
-
-  // Un fait marquant rédigé (demande du 23/10/2026) : même texte que la page
-  // PowerPoint (redaction-p1.js), photo de la source à droite avec son
-  // crédit et le lien ; sans photo, le texte prend toute la largeur.
-  function faitMarquant(f, nomPays, faitsPays) {
-    const r = redaction.rediger(f, nomPays);
-    const a = redaction.analyserFait(f, faitsPays);
-    const t = g.faitTexte(f);
-    // Le texte coule sous le titre, sans intertitre (25/11/2026), comme le
-    // PowerPoint : contexte, citations, puis ce qui les commente.
-    const texte = [
-      par(run(r.titre, { bold: true, color: g.VERT, size: 28, font: g.POLICE_TITRE }), { spacing: { before: 100, after: 40 } }),
-      par(run(r.contexte, { size: 19, color: g.LEGERE }), { spacing: { after: 40 } }),
-      ...(r.extraits.length
-        ? r.extraits.map((e) => par([run(e.source + ' : ', { bold: true, size: 19 }), run('« ' + e.texte + ' »', { italics: true, size: 17 })], { spacing: { after: 40 } }))
-        : [par(run(r.sansExtrait, { italics: true, color: g.LEGERE, size: 19 }))]),
-      par(run([a.lecture, r.enjeux].filter(Boolean).join(' '), { size: 19 }), { spacing: { before: 60, after: 40 } }),
-      par(run(a.surveiller, { size: 19 })),
-    ];
-    const liens = r.liens.slice(0, 4);
-    const restants = r.sources.filter((x) => !liens.some((l) => l.source === x));
-    texte.push(par([
-      run(t.etiquette, { bold: true, size: 19 }),
-      ...liens.flatMap((l, i) => [run(i ? ' · ' : '', { size: 19 }), new ExternalHyperlink({ link: l.url, children: [run(l.source || 'article', { color: g.VERT, size: 19, underline: {} })] })]),
-      ...(liens.length ? [] : [run(t.source, { size: 17 })]),
-      run((restants.length && liens.length ? ' · ' + restants.join(' · ') : '') + (t.quand ? ' \u2014 ' + t.quand : ''), { size: 19 }),
-      ...(t.cotation ? [run('   \u00B7   Cotation\u00A0:\u00A0' + t.cotation, { size: 19, bold: true })] : []),
-    ], { spacing: { before: 60 } }));
-    if (r.video) texte.push(par(new ExternalHyperlink({ link: r.video, children: [run('Voir la vidéo de la source', { color: g.VERT, size: 19, underline: {} })] })));
-    const photo = f.photo && f.photo.data && !redaction.rendu().sansSource ? f.photo : null;
-    if (!photo) return texte;
-    // Pixels à 96 ppp : 400 px de large au plus, 300 de haut.
-    let w = 400, h = Math.round(400 * photo.h / photo.w);
-    if (h > 300) { h = 300; w = Math.round(300 * photo.w / photo.h); }
-    const credit = photo.lien
-      ? new ExternalHyperlink({ link: photo.lien, children: [run('Photo : \u00A9 ' + (photo.credit || 'source'), { size: 16, color: g.VERT, underline: {} })] })
-      : run('Photo : \u00A9 ' + (photo.credit || 'source'), { size: 16, color: g.LEGERE });
-    const LARGE_PHOTO = 6400;
-    return [new Table({
-      width: { size: UTILE, type: WidthType.DXA }, columnWidths: [UTILE - LARGE_PHOTO, LARGE_PHOTO],
-      rows: [new TableRow({ children: [
-        new TableCell({ borders: SANS_BORDURE, width: { size: UTILE - LARGE_PHOTO, type: WidthType.DXA }, margins: { right: 200 }, children: texte }),
-        new TableCell({ borders: SANS_BORDURE, width: { size: LARGE_PHOTO, type: WidthType.DXA }, children: [
-          par(new ImageRun({ data: photo.data, transformation: { width: w, height: h } }), { alignment: AlignmentType.CENTER, spacing: { before: 200 } }),
-          par(credit, { alignment: AlignmentType.RIGHT }),
-        ] }),
-      ] })],
-    })];
-  }
-
   const corps = [];
 
   // — Couverture sur fond blanc (YORO, 19/12/2026 : « fond blanc modifiable ») :
@@ -3146,7 +3856,6 @@ function construireWord(D, donnees) {
       corps.push(par(run(titre, { font: g.POLICE_TITRE, size: 28, color: g.VERT }), { spacing: { before: 160, after: 40 }, keepNext: true }));
       lignes.forEach((l) => corps.push(par([run(l.nom + '\t', { size: 20 }), run('\u2588'.repeat(Math.round(24 * l.nombre / max)) + ' ', { size: 16, color: g.VERT }), run(String(l.nombre), { size: 20, bold: true })], { tabStops: [{ type: 'left', position: 2600 }] })));
     };
-    barres('Par rubrique', syn.rubriques);
     if (syn.lieux.length) barres(syn.titreLieux, syn.lieux);
     corps.push(par(run('\u00C0 retenir', { font: g.POLICE_TITRE, size: 28, color: g.VERT }), { spacing: { before: 160 }, keepNext: true }));
     syn.retenir.forEach((r) => corps.push(par([run([r.date, r.lieu].filter(Boolean).join(' \u00B7 ') + '  ', { size: 18, color: g.LEGERE }), run(r.titre, { size: 22, bold: true })], { spacing: { before: 60 }, border: { left: { style: BorderStyle.SINGLE, size: 24, color: r.grave ? 'B91C1C' : 'D97706', space: 8 } } })));
@@ -3156,71 +3865,54 @@ function construireWord(D, donnees) {
     }
   }
 
-  // — Table des matières : deux cadres, comme le modèle.
-  corps.push(...entete('0', '- TABLE DES MATIÈRES'));
-  {
-    // Mêmes cadres que le sommaire du PowerPoint (g.cadresSommaire).
-    const lignes = (l) => l.map((x) => (x.titre ? par(run(x.t, { bold: true, color: g.VERT, size: 20 }), { spacing: { before: 100 } })
-      : x.puce ? par([run('\u25C6  ', { size: 16, color: '9D732E' }), run(x.t, { size: 18 })], { indent: { left: 240 } })
-        : par(run(x.t, { italics: !!x.vide, size: 18 }))));
-    const [cg, cd] = g.cadresSommaire(P);
-    const bloc = (titre, enfants) => new TableCell({
-      borders: CADRE, width: { size: Math.floor(UTILE / 2) - 100, type: WidthType.DXA }, margins: { top: 100, left: 150, right: 150 },
-      children: [par(run(titre, { font: g.POLICE_TITRE, color: g.VERT, size: 30 }), { alignment: AlignmentType.CENTER }), ...enfants],
-    });
-    corps.push(par(run('', { size: 12 })));
-    corps.push(new Table({
-      width: { size: UTILE, type: WidthType.DXA }, columnWidths: [Math.floor(UTILE / 2), UTILE - Math.floor(UTILE / 2)],
-      rows: [new TableRow({ children: [bloc(cg.titre, lignes(cg.lignes)), bloc(cd.titre, lignes(cd.lignes))] })],
-    }));
-  }
+  // — Matrice des risques puis une page par pays : le même plan que le
+  // PowerPoint (g.planPages), depuis le 02/01/2027.
+  const pages = g.planPages(P, jour);
+  const filet = { style: BorderStyle.SINGLE, size: 4, color: 'D1D5DB' };
+  const FINES = { top: filet, bottom: filet, left: filet, right: filet };
+  const cellule = (enfants, w, o) => new TableCell(Object.assign({ borders: FINES, width: { size: w, type: WidthType.DXA }, margins: { top: 40, bottom: 40, left: 90, right: 90 }, children: enfants }, o || {}));
+  const grille = (entetes, lignes, largeurs) => new Table({
+    width: { size: largeurs.reduce((x, y) => x + y, 0), type: WidthType.DXA }, columnWidths: largeurs,
+    rows: [new TableRow({ tableHeader: true, children: entetes.map((t, i) => cellule([par(run(t, { bold: true, color: 'FFFFFF' }))], largeurs[i], { shading: { type: ShadingType.CLEAR, fill: g.VERT, color: 'auto' } })) })]
+      .concat(lignes.map((l) => new TableRow({ cantSplit: true, children: l.map((v, i) => cellule([par(run(v, { bold: i === 0 || !!g.COUL_NIVEAU[v], color: g.COUL_NIVEAU[v] || g.TEXTE }))], largeurs[i])) }))),
+  });
+  corps.push(new Paragraph({ children: [], pageBreakBefore: true, run: { size: 2 } }), ...entete('\u2605', '- MATRICE DES RISQUES : DÉCIDER'));
+  corps.push(grille(['Pays', 'Risque prioritaire', 'Probabilité', 'Impact', 'Priorité', 'À faire'],
+    g.matriceRisques(pages).map((l) => [l.pays, l.risque, l.probabilite, l.impact, l.priorite, l.action]),
+    [2600, 3600, 1600, 1300, 1300, UTILE - 10400]));
+  corps.push(par(run(g.noteMethode(P), { italics: true, size: 16, color: g.LEGERE }), { spacing: { before: 100 } }));
 
-  // Plus de page ni d'intertitre intercalaire (19/12/2026, pages réduites) :
-  // la note de rédaction et les pays sans fait suivent la table des matières,
-  // comme dans le PowerPoint.
-  const plan = g.planPerimetre(P);
-  const absents = P.absents && P.absents.length ? 'Sans fait retenu sur la période : ' + P.absents.join(', ') + '.' : null;
-  [redaction.noteRedaction(), absents].filter(Boolean).forEach((x) => corps.push(par(run(x, { italics: true, size: 18, color: g.LEGERE }), { spacing: { before: 60, after: 40 } })));
-  // — Chiffres clés, mots clés et analyse étayée, comme le PowerPoint.
-  const appui = g.appuiRapport(P, donnees.sansSource);
-  if (appui) {
-    corps.push(...entete('\u2605', '- CHIFFRES CLÉS, MOTS CLÉS ET ANALYSE'));
-    appui.chiffres.forEach((k) => corps.push(par([run(k.nom + ' : ', { size: 16, bold: true }), run(k.valeur, { size: 16, bold: true, color: g.VERT }), run('   ' + k.base, { size: 14, color: g.LEGERE })], { spacing: { before: 40 } })));
-    appui.lignesMots.forEach((t) => corps.push(par(run(t, { size: 16 }), { spacing: { before: 20 } })));
-    corps.push(par(run(appui.methode, { italics: true, size: 16, color: g.LEGERE }), { spacing: { before: 80 } }));
-    if (appui.points.length) corps.push(par(run('Analyse étayée', { font: g.POLICE_TITRE, size: 22, color: g.VERT }), { spacing: { before: 80 }, keepNext: true }));
-    appui.points.forEach((pt) => {
-      corps.push(par(run(pt.titre, { bold: true, size: 18, color: g.VERT }), { spacing: { before: 60 }, keepNext: true }));
-      corps.push(par(run(pt.texte, { size: 16 }), { keepNext: !!pt.preuves.length }));
-      pt.preuves.forEach((x) => corps.push(par([run('\u2022  ' + x.titre, { size: 15 }), run('  (' + [x.date, x.pays, x.source].filter(Boolean).join(' \u00B7 ') + ')', { size: 13, color: g.LEGERE })], { indent: { left: 240 } })));
-    });
-  }
-
-  // — Pays principal (la Côte d'Ivoire dans le modèle) : rubriques, faits
-  // rédigés d'abord, puis les fiches.
-  if (P.principal) {
-    const d = P.principal.d;
-    for (const { rub, marquants, liste } of plan.principal) {
-      if (!marquants.length && !liste.length) continue;
-      corps.push(...entete(rub.num, '- ' + rub.titre, d.cy));
-      marquants.forEach((f) => corps.push(...faitMarquant(f, d.nom || 'Côte d\'Ivoire', d.faits)));
-      if (liste.length) corps.push(...lignesFaits(liste, d.faits));
+  const faitWord = (f) => [
+    par([run([f.date, f.ville, f.cotation].filter(Boolean).join(' \u00B7 ') + (f.source ? ' \u00B7 ' : ''), { size: 15, color: f.grave ? 'B91C1C' : g.LEGERE }),
+      ...(f.source ? [f.url ? new ExternalHyperlink({ link: f.url, children: [run(f.source, { size: 15, color: g.VERT, underline: {} })] }) : run(f.source, { size: 15, color: g.VERT })] : [])], { spacing: { before: 100 }, keepNext: true }),
+    par(run(f.titre, { bold: true, size: 20 }), { keepNext: !!f.resume }),
+    ...(f.resume ? [par(run(f.resume, { size: 17 }))] : []),
+  ];
+  const sous = (t) => par(run(t, { font: g.POLICE_TITRE, size: 26, color: g.VERT }), { spacing: { before: 80, after: 60 }, keepNext: true });
+  const GAUCHE = Math.round(UTILE * 0.53), DROITE = UTILE - GAUCHE;
+  const colonnes = (gauche, droite) => new Table({ width: { size: UTILE, type: WidthType.DXA }, columnWidths: [GAUCHE, DROITE], rows: [new TableRow({ children: [
+    new TableCell({ borders: SANS_BORDURE, width: { size: GAUCHE, type: WidthType.DXA }, margins: { right: 300 }, children: gauche }),
+    new TableCell({ borders: SANS_BORDURE, width: { size: DROITE, type: WidthType.DXA }, children: droite }),
+  ] })] });
+  const saut = () => new Paragraph({ children: [], pageBreakBefore: true, run: { size: 2 } });
+  pages.forEach((p) => {
+    corps.push(saut(), ...entete(p.num, p.nom, p.cy));
+    const gauche = [sous('Observer : les faits')].concat(p.faits.length ? p.faits.flatMap(faitWord)
+      : [par(run('Aucun fait publié sur la période. Ce n\'est pas forcément le calme.', { italics: true, color: g.LEGERE }))]);
+    const droite = [sous('Orienter : les risques')];
+    const w = DROITE - 300;
+    if (p.risques.length) droite.push(grille(['Risque', 'Probabilité', 'Impact', 'Priorité'], p.risques.map((r) => [r.nom, r.probabilite, r.impact, r.priorite]), [w - 3900, 1600, 1100, 1200]));
+    else droite.push(par(run('Aucun risque dégagé des faits publiés.')));
+    const puces = (titre, lignes) => { if (lignes.length) droite.push(sous(titre), ...lignes.map((t) => par(run('\u2022 ' + t, { size: 18 }), { spacing: { after: 30 } }))); };
+    puces('Décider : à faire', p.risques.map((r) => r.action).filter(Boolean).slice(0, 3));
+    puces('Agir : à surveiller', p.risques.filter((r) => r.surveiller).slice(0, 2).map((r) => r.nom + ' : ' + r.surveiller));
+    corps.push(colonnes(gauche, droite.concat(par(run('')))));
+    if (p.suite.length) {
+      corps.push(saut(), ...entete(p.num, p.nom + ' : autres faits', p.cy));
+      const moitie = Math.ceil(p.suite.length / 2);
+      corps.push(colonnes(p.suite.slice(0, moitie).flatMap(faitWord), p.suite.slice(moitie).flatMap(faitWord).concat(par(run('')))));
     }
-  }
-
-  // — Groupe de pays (dynamiques régionales du modèle) : une rubrique
-  // numérotée par pays, avec son drapeau.
-  // Le modèle garde toujours son intercalaire régional ; un rapport composé
-  // sur un seul pays n'en a pas.
-  if (P.groupe && (P.groupe.pays.length || !P.principal || !P.libelle)) {
-    plan.groupe.forEach(({ d, marquants, liste }, i) => {
-      const titre0 = i === 0 ? d.nom + ' : situation ' + g.periode(jour) : d.nom;
-      corps.push(...entete(g.romain(i + 1), titre0, d.cy));
-      marquants.forEach((f) => corps.push(...faitMarquant(f, d.nom, d.faits)));
-      if (liste.length) corps.push(...lignesFaits(liste, d.faits));
-      else if (!marquants.length) corps.push(par(run('Aucun fait marquant relevé sur la période.', { italics: true, color: g.LEGERE, size: 20 }), { spacing: { before: 80 } }));
-    });
-  }
+  });
 
   // Plus de page « MERCI » (19/12/2026) : une page de moins.
 

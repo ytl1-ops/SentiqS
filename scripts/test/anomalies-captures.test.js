@@ -145,7 +145,8 @@ test('note de risques : « Confirmé » à une seule source dit pourquoi', () =>
   const n = Note.construire(faits, { pays: [{ cy: 'CI', nom: 'Côte d’Ivoire', niveau: 'jaune', libelle: 'JAUNE' }], debutMs: t0 - 6 * 86400000, finMs: t0, maintenantMs: t0 });
   // 24/12/2026 : un fait n'est écrit qu'une fois ; les deux sont ici marquants.
   assert.strictEqual(n.marquants.find((e) => /messages clés/.test(e.titre)).sources, 'source officielle');
-  assert.strictEqual(n.marquants.find((e) => /Thiam/.test(e.titre)).sources, '9 sources');
+  // 02/01/2027, YORO : « ne plus citer le nombre de sources ».
+  assert.strictEqual(n.marquants.find((e) => /Thiam/.test(e.titre)).sources, '');
   assert.strictEqual(n.etat.length, 0);
 });
 

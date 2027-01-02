@@ -99,7 +99,7 @@ function analyserFait(f, faitsPays) {
   // Pas de mot de gravité : le niveau qu'attribue la veille à un article
   // (« crit » pour « 2 morts par jour sur les routes ») n'est pas une gravité
   // de terrain, et l'écrire ici l'aurait fait passer pour une.
-  if (sources.length > 1) morceaux.push('Fait recoupé par ' + sources.length + ' médias distincts.');
+  if (sources.length > 1) morceaux.push('Fait recoupé.');
   // La récurrence n'est lue que pour les incidents : « fait politique relevé
   // pour le 13e jour » ne dit rien qu'un lecteur ne sache, la politique fait
   // l'actualité tous les jours.
@@ -217,7 +217,7 @@ function rediger(f, nomPays) {
   const contexte = (quand ? 'Fait rapporté le ' + quand + '. ' : '')
     + (lieu ? 'Lieu : ' + lieu + '. ' : '') + 'Actualité ' + rub + '. '
     + (sources.length > 1
-      ? 'Repris par ' + sources.length + ' médias distincts' + (RENDU.sansSource ? '' : ' (' + sources.join(', ') + ')') + ' : le fait est recoupé.'
+      ? (RENDU.sansSource ? 'Le fait est recoupé.' : 'Repris par ' + sources.join(', ') + ' : le fait est recoupé.')
       : '');
   // Un chapô par média, au plus deux, en français quand la traduction existe.
   const vus = new Set();

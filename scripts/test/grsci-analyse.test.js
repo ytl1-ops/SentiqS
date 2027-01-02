@@ -23,14 +23,14 @@ class FauxPptx {
   addSlide() {
     const s = { textes: [] };
     s.addText = (t) => s.textes.push(typeof t === 'string' ? t : t.map((x) => x.text).join(''));
-    s.addImage = () => {}; s.addShape = () => {};
+    s.addImage = () => {}; s.addShape = () => {}; s.addTable = (r) => { if (s.textes) s.textes.push(r.flat().map((c) => (typeof c === 'object' ? c.text : c)).join(' | ')); };
     this.slides.push(s);
     return s;
   }
 }
 const EM = { identite: 'SentiqS', signature: '', logo: null, logoRatio: null };
 
-test('chaque fiche et chaque fait rédigé du PowerPoint porte son analyse', () => {
+test('le PowerPoint analyse chaque pays par le risque, sans paragraphe répété', () => {
   const titres = ['Attaque d\'un poste à Ménaka', 'Embuscade sur l\'axe Gao-Ansongo', 'Grève des transporteurs à Bamako',
     'Accident de car à Ségou, 8 morts', 'Le gouvernement adopte un projet de loi', 'Hausse du prix du pain'];
   const cumul = { pays: { CI: titres.map((t, i) => fait(t, i)), ML: titres.map((t, i) => fait(t + ' (Mali)', i)) } };
@@ -38,12 +38,10 @@ test('chaque fiche et chaque fait rédigé du PowerPoint porte son analyse', () 
   const ml = { cy: 'ML', nom: 'Mali', faits: fg.faitsDuMois(cumul, 'ML', 'Mali') };
   const p = g.construire(FauxPptx, { jour: '2026-11-24', ci, regionaux: [ml], emetteur: EM });
   const textes = p.slides.flatMap((s) => s.textes).join('\n');
-  // Une analyse par actu, fiches et rédigés, chacune finissant par ses points
-  // à surveiller — et, depuis le 25/11/2026, sans le mot « Analyse » ni
-  // intertitre (YORO : « fait l'analyse en dessous de l'actu sans indiquer
-  // analyse »). Vu échouer sur la version du 24/11.
-  assert.strictEqual((textes.match(/À surveiller : /g) || []).length, ci.faits.length + ml.faits.length);
-  assert.doesNotMatch(textes, /Analyse :|Analyse sûreté|Implications :/);
+  // 02/01/2027 : l'analyse est portée une fois par pays (risques, décider,
+  // surveiller) au lieu d'un paragraphe répété sous chaque actu.
+  for (const attendu of ['Orienter : les risques', 'Probabilité', 'Priorité', 'Décider : à faire', 'Agir : à surveiller']) assert.ok(textes.includes(attendu), attendu);
+  assert.doesNotMatch(textes, /Analyse :|Analyse sûreté|Implications :|médias distincts|seule source/);
 });
 
 test('la lecture situe le fait parmi ceux de même nature, comptés par jour', () => {
@@ -68,7 +66,8 @@ test('deux reprises du même jour ne font pas une série', () => {
 
 test('recoupement dit tel quel, sans mot de gravité ni niveau', () => {
   const recoupe = fait('Attaque à Djibo', 0, { sources: ['A', 'B'] });
-  assert.match(r.analyserFait(recoupe, [recoupe]).lecture, /recoupé par 2 médias distincts/);
+  assert.match(r.analyserFait(recoupe, [recoupe]).lecture, /^Fait recoupé\./);
+  assert.doesNotMatch(r.analyserFait(recoupe, [recoupe]).lecture, /\d+ médias/);
   const seul = fait('Attaque à Djibo', 0);
   const l = r.analyserFait(seul, [seul]).lecture;
   // YORO, 19/12/2026 : plus de « rapporté par une seule source, à confirmer ».
